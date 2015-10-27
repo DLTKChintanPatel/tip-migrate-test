@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GPnToOperation" optimistic-lock="version" schema="TEST_78" table="G_PN_TO_OPERATION">
+    <comment>Part Number to Operation Code Relationship Table. Each Part Number can be associated to multiple Operation Codes.</comment>
+    <id name="GPnToOperationPk" type="long">
+      <column name="G_PN_TO_OPERATION_PK" precision="10" scale="0"/>
+      <generator class="assigned"/>
+    </id>
+    <property name="partNumber" type="string">
+      <column length="50" name="PART_NUMBER" not-null="true"/>
+    </property>
+    <property name="operationCode" type="string">
+      <column length="15" name="OPERATION_CODE" not-null="true">
+        <comment>Operation Code: The operation code is the user-defined code denoting the operation that will be used to collect data. or for which defects will be
+                recorded.</comment>
+      </column>
+    </property>
+    <property name="opportunityCount" type="java.lang.Long">
+      <column name="OPPORTUNITY_COUNT" precision="10" scale="0">
+        <comment>Opportunities: The number of opportunities found per this sample.</comment>
+      </column>
+    </property>
+    <property name="loginid" type="string">
+      <column length="8" name="LOGINID">
+        <comment>Login ID: Login ID is a unique identification assigned by a System Administrator for the person(s) requiring access to the quality system.</comment>
+      </column>
+    </property>
+    <property name="dateModified" type="date">
+      <column length="7" name="DATE_MODIFIED">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="groupSize" type="java.lang.Long">
+      <column name="GROUP_SIZE" precision="10" scale="0">
+        <comment>Calculation Group Size: Number of parts (SN/Serial number combinations) to be included in one group.</comment>
+      </column>
+    </property>
+    <property name="lastCalcDate" type="date">
+      <column length="7" name="LAST_CALC_DATE">
+        <comment>The last Date/Time the Defects Per Million Opportunities calculation was calculated for this reocrd</comment>
+      </column>
+    </property>
+    <property name="emailTo" type="string">
+      <column length="8" name="EMAIL_TO">
+        <comment>The Login ID of the user that should receive email notification on the DPMO Results.</comment>
+      </column>
+    </property>
+    <property name="cpv" type="java.lang.Long">
+      <column name="CPV" precision="10" scale="0">
+        <comment>Control Point Value: DPM Value that if exceeded will result in email notification</comment>
+      </column>
+    </property>
+    <property name="calcFrequency" type="java.lang.Long">
+      <column name="CALC_FREQUENCY" precision="10" scale="0">
+        <comment>Calculation Frequency: Time between calculations</comment>
+      </column>
+    </property>
+    <property name="processCode" type="string">
+      <column length="20" name="PROCESS_CODE" not-null="true">
+        <comment>Process Code: A user-defined code that defines some type of Process or Activity to associate with Audits and/or Suppliers for the purpose of reporting and
+                criteria establishment.</comment>
+      </column>
+    </property>
+    <property name="processDefault" type="string">
+      <column length="1" name="PROCESS_DEFAULT" not-null="true">
+        <comment>Flag to denote whether the Process Code should be autofilled via the Operation Code when creating a new In-Process Inspection. Note that only one Part
+                Number/Operation Code/Process Code combination can have this flag set to True.</comment>
+      </column>
+    </property>
+    <property name="applyToDpm" type="string">
+      <column length="1" name="APPLY_TO_DPM" not-null="true">
+        <comment>Field (True/False) to denotes that Part/Operation/Process Code combination should be applied to the Defect Per Million (DPM) calculations.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SpcResultId" optimistic-lock="version" schema="TEST_78" table="SPC_RESULT_ID">
+    <comment>Grouping table to sequence all Statistical Process Control Results.</comment>
+    <id name="spcResultIdPk" type="long">
+      <column name="SPC_RESULT_ID_PK" precision="10" scale="0"/>
+      <generator class="assigned"/>
+    </id>
+    <property name="critSn" type="long">
+      <column name="CRIT_SN" not-null="true" precision="10" scale="0">
+        <comment>Internal id for criteria</comment>
+      </column>
+    </property>
+    <property name="operationCode" type="string">
+      <column length="15" name="OPERATION_CODE" not-null="true">
+        <comment>Operation Code: The operation code is the user-defined code denoting the operation that will be used to collect data. or for which defects will be
+                recorded.</comment>
+      </column>
+    </property>
+    <property name="partNumber" type="string">
+      <column length="50" name="PART_NUMBER" not-null="true"/>
+    </property>
+    <property name="machine" type="string">
+      <column length="6" name="MACHINE" not-null="true">
+        <comment>The computer name, as returned from MS Windows</comment>
+      </column>
+    </property>
+    <property name="nextId" type="long">
+      <column name="NEXT_ID" not-null="true" precision="10" scale="0">
+        <comment>The next unique id that will be used for the table/field combination. This can usually be calculated to be MAX(FIELD_NAME) + 1 from TABLE_NAME.Note that
+                if external data entry or data conversion is being performed, the appropriate NEXT_ID information should be updated.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>
