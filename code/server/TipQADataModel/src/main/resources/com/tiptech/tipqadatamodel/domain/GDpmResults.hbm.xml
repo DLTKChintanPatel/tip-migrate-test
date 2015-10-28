@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GDpmResults" optimistic-lock="version" schema="TEST_78" table="G_DPM_RESULTS">
+    <comment>Defect Per Million Opportunities (DPM) Results Table.</comment>
+    <id name="GDpmResultsPk" type="long">
+      <column name="G_DPM_RESULTS_PK" precision="10" scale="0"/>
+      <generator class="assigned"/>
+    </id>
+    <property name="dpmSn" type="long">
+      <column name="DPM_SN" not-null="true" precision="10" scale="0">
+        <comment>Internal ID for Defect Per Million Calculation Records. This field is unique on the G_DPM_RESULTS table, non-unique on all other tables.</comment>
+      </column>
+    </property>
+    <property name="partNumber" type="string">
+      <column length="50" name="PART_NUMBER"/>
+    </property>
+    <property name="operationCode" type="string">
+      <column length="15" name="OPERATION_CODE">
+        <comment>Operation Code: The operation code is the user-defined code denoting the operation that will be used to collect data. or for which defects will be
+                recorded.</comment>
+      </column>
+    </property>
+    <property name="calcDate" type="date">
+      <column length="7" name="CALC_DATE">
+        <comment>Date Calculated: The date / time of calculation.</comment>
+      </column>
+    </property>
+    <property name="opportunityQty" type="big_decimal">
+      <column name="OPPORTUNITY_QTY" precision="14" scale="4">
+        <comment>Opportunities: The number of opportunities found per this sample.</comment>
+      </column>
+    </property>
+    <property name="defectQty" type="big_decimal">
+      <column name="DEFECT_QTY" precision="14" scale="4">
+        <comment>Defects: The number of defects found per this sample.</comment>
+      </column>
+    </property>
+    <property name="dpm1" type="big_decimal">
+      <column name="DPM_1" precision="10">
+        <comment>One-point DPM calculation.</comment>
+      </column>
+    </property>
+    <property name="dpm3" type="big_decimal">
+      <column name="DPM_3" precision="10">
+        <comment>Three-point DPM calculation (current plus last two calculations).</comment>
+      </column>
+    </property>
+    <property name="appliesTo" type="string">
+      <column length="1" name="APPLIES_TO" not-null="true">
+        <comment>Applies To : When the field contains a module it denotes whether or not this setup parameter, code, type, etc., can be used in that specific
+                module.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.ZNextId" optimistic-lock="version" schema="TEST_78" table="Z_NEXT_ID">
+    <comment>System Table used to maintain the next unique ID for each of the specified tables. The TABLE_NAME.FIELD_NAME is usually a unique key within the system and can be
+        queried to find the maximum current value. For example: select max(FIELD_NAME) from TABLE_NAME;The exceptions to this rule are the criteria tables were the Common/Specific
+        Criteria ID's should not duplicate. For example: RI_CRITERIA.CRIT_SN and RI_COMM_CRIT.CRIT_SN will never be equal. CRIT_SN is unique between the 2 tables.NOTE: This table
+        used to be named G_NEXT_ID prior to 6.6.4 sp1.</comment>
+    <id name="ZNextIdPk" type="long">
+      <column name="Z_NEXT_ID_PK" precision="10" scale="0"/>
+      <generator class="assigned"/>
+    </id>
+    <property name="tableName" type="string">
+      <column length="32" name="TABLE_NAME" not-null="true">
+        <comment>TIPQA(tm) Application Table Name</comment>
+      </column>
+    </property>
+    <property name="fieldName" type="string">
+      <column length="32" name="FIELD_NAME" not-null="true">
+        <comment>TIPQA(tm) Application Field Name</comment>
+      </column>
+    </property>
+    <property name="nextId" type="long">
+      <column name="NEXT_ID" not-null="true" precision="10" scale="0">
+        <comment>The next unique id that will be used for the table/field combination. This can usually be calculated to be MAX(FIELD_NAME) + 1 from TABLE_NAME.Note that
+                if external data entry or data conversion is being performed, the appropriate NEXT_ID information should be updated.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>

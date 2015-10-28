@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GEmailAttach" optimistic-lock="version" schema="TEST_78" table="G_EMAIL_ATTACH">
+    <comment>Email Attachment Table. Used to store Supplier Rating Letters.</comment>
+    <id name="GEmailAttachPk" type="long">
+      <column name="G_EMAIL_ATTACH_PK" precision="10" scale="0"/>
+      <generator class="assigned"/>
+    </id>
+    <property name="attachId" type="long">
+      <column name="ATTACH_ID" not-null="true" precision="10" scale="0">
+        <comment>A numerical value used to reference the Email attachment information</comment>
+      </column>
+    </property>
+    <property name="msgId" type="long">
+      <column name="MSG_ID" not-null="true" precision="10" scale="0">
+        <comment>Internal ID used to denote a specific email message</comment>
+      </column>
+    </property>
+    <property name="attachment" type="blob">
+      <column name="ATTACHMENT">
+        <comment>Binary Large Object (BLOB) field used to store attachment data. Borland restriction on this file cannot exceed 1000KB</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="filename" type="string">
+      <column name="FILENAME" not-null="true">
+        <comment>Path and Filename of the linked attachment file.</comment>
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>
