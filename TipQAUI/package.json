@@ -1,0 +1,31 @@
+{
+  "jspm": {
+    "directories": {
+      "lib": "."
+    },
+    "dependencies": {
+      "angular": "github:angular/bower-angular@^1.4.7",
+      "angular-ui": "github:angular-ui/bootstrap-bower@^0.14.3",
+      "angular/router": "github:angular/router@^0.5.3",
+      "bootstrap": "github:twbs/bootstrap@^3.3.5"
+    },
+    "devDependencies": {
+      "babel": "npm:babel-core@^5.8.30",
+      "babel-runtime": "npm:babel-runtime@^5.8.29",
+      "core-js": "npm:core-js@^1.2.3"
+    }
+  },
+  "devDependencies": {
+    "gulp": "^3.9.0",
+    "gulp-connect": "^2.2.0"
+  },
+  "name": "tiptechqa_ui",
+  "description": "1. npm install jspm gulp -g 2. npm init 3. jspm init",
+  "version": "1.0.0",
+  "main": "config.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}
