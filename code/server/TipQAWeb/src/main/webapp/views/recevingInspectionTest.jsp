@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-	pageEncoding="ISO-8859-1"%>
+         pageEncoding="ISO-8859-1"%>
 <%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
 <%@ taglib prefix="s" uri="http://www.springframework.org/tags/form"%>
 <!DOCTYPE html>
@@ -9,11 +9,9 @@
         <title>JSP Page</title>
     </head>
     <body>
-        <s:form method="POST" action="test.html" commandName="testDataModel">
-        <h1>Hello World!</h1>
-        <s:button id="savePerson" name="savePerson">
-            Test
-	</s:button>
+        <s:form method="POST" action="/TipQAWeb/test" >
+            <h1>Hello World!</h1>
+            <input type="submit" value="Submit"/>
         </s:form>
     </body>
 </html>
