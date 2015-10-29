@@ -1,4 +1,8 @@
-<!DOCTYPE html>
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+	pageEncoding="ISO-8859-1"%>
+<%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
+<%@ taglib prefix="s" uri="http://www.springframework.org/tags/form"%>
+<%@ taglib uri="http://tiles.apache.org/tags-tiles" prefix="tiles"%>
 <html>
     <head>
         <link rel="stylesheet" type="text/css" href="TIPCSS.css">
@@ -6,8 +10,7 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     </head>
     <body>
-      <div id='rightPanel'>
-        Hello World!whatever!
-      </div>
+        <s:form method="POST" action="personSave.html" commandName="person">    
+        </s:form>
     </body>
 </html>
