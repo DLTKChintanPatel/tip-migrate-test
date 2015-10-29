@@ -16,7 +16,8 @@ System.config({
   map: {
     "angular": "github:angular/bower-angular@1.4.7",
     "angular-ui": "github:angular-ui/bootstrap-bower@0.14.3",
-    "babel": "npm:babel-core@5.8.30",
+    "angular/router": "github:angular/router@0.5.3",
+    "babel": "npm:babel-core@5.8.33",
     "babel-runtime": "npm:babel-runtime@5.8.29",
     "bootstrap": "github:twbs/bootstrap@3.3.5",
     "core-js": "npm:core-js@1.2.3",

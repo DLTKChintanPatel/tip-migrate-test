@@ -1,54 +1,23 @@
-import angular from 'angular';
-import * as UserModule from './user/user.module';
+import angular  from 'angular'
+import $  from 'angular-ui'
+import ngNewRouter  from 'angular/router'
+import * as HomeModule  from './home/home.module'
 
 console.log(angular.version);
 
-angular.module('tiptechqa_ui', [ 'ngRoute','ui.bootstrap' ]).config(function($routeProvider, $httpProvider) {
+angular.module('tiptechqa_ui', ['ngNewRouter','ui.bootstrap'])
+  .config(['$componentLoaderProvider', SetTemplatesPath])
+  .controller('AppController', ['$router', AppController])
+  .service('HomeService',HomeModule.svc)
+  .controller('HomeController',HomeModule.ctrl);
 
-	$routeProvider.when('/', {
-		templateUrl : 'home.html',
-		controller : 'home'
-	}).otherwise('/');
+function SetTemplatesPath ($componentLoaderProvider){
+  $componentLoaderProvider.setTemplateMapping(name => `app/${name}/${name}.html`);
+}
 
-	$httpProvider.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
-
-}).controller('navigation',
-
-function($rootScope, $scope, $http, $location, $route) {
-
-	$scope.tab = function(route) {
-		return $route.current && route === $route.current.controller;
-	};
-
-	$http.get('user').success(function(data) {
-		if (data.name) {
-			$rootScope.authenticated = true;
-		} else {
-			$rootScope.authenticated = false;
-		}
-	}).error(function() {
-		$rootScope.authenticated = false;
-	});
-
-	$scope.credentials = {};
-
-	$scope.logout = function() {
-		$http.post('logout', {}).success(function() {
-			$rootScope.authenticated = false;
-			$location.path("/");
-		}).error(function(data) {
-			console.log("Logout failed")
-			$rootScope.authenticated = false;
-		});
-	}
-
-}).controller('home', function($scope, $http) {
-	$http.get('resource/').success(function(data) {
-		$scope.greeting = data;
-	})
-});
-/*
-angular.module('tiptechqa_ui',['ui.bootstrap'])
-.factory('userSvc', UserModule.svc)
-.controller('userCtrl', UserModule.ctrl);
-*/
+function AppController ($router) {
+  $router.config([
+    { path: '/', redirectTo: '/home' },
+    { path: '/home', component: 'home' }
+  ]);
+}
