@@ -74,8 +74,16 @@ gulp.task('clean-build', function (cb) {
   });
 });
 
+gulp.task('update-packages',function(){
+  console.log("npm install");
+  shell.task("npm install");
+  console.log("jspm install");
+  shell.task("jspm install");
+});
+
 gulp.task('build', function(cb) {
   runSequence('clean-build',
+              'update-packages',
               'jspm-bundle',
               'index-js-replace',
               'copy-html',
@@ -83,4 +91,6 @@ gulp.task('build', function(cb) {
 });
 
 //default is to serve!
-gulp.task('default', ['serve']);
+gulp.task('default', function(cb) {
+  runSequence('update-packages','serve');
+});
