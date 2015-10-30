@@ -1,6 +1,7 @@
 import angular  from 'angular'
 import $  from 'angular-ui'
 import ngNewRouter  from 'angular/router'
+import * as GridModule  from './components/grid/grid.module'
 import * as HomeModule  from './components/home/home.module'
 
 console.log(angular.version);
@@ -18,6 +19,7 @@ function SetTemplatesPath ($componentLoaderProvider){
 function AppController ($router) {
   $router.config([
     { path: '/', redirectTo: '/home' },
-    { path: '/home', component: 'home' }
+    { path: '/home', component: 'home' },
+    { path: '/grid', component: 'grid' }
   ]);
 }
