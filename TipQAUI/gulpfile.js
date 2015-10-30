@@ -5,15 +5,37 @@ var sass        = require('gulp-sass');
 var shell = require('gulp-shell')
 var del = require('del');
 var runSequence = require('run-sequence');
+var fatalLevel = require('yargs').argv.fatal;
+var ERROR_LEVELS = ['error', 'warning'];
+
+//ERROR handler
+
+function isFatal(level) {
+   return ERROR_LEVELS.indexOf(level) <= ERROR_LEVELS.indexOf(fatalLevel || 'error');
+}
+
+function handleError(level, error) {
+   gutil.log(error.message);
+   if (isFatal(level)) {
+      process.exit(1);
+   }
+}
+
+function onError(error) { handleError.call(this, 'error', error);}
+function onWarning(error) { handleError.call(this, 'warning', error);}
+
+
+//** GULP TASKS **//
 
 gulp.task('serve', function () {
+  fatalLevel = fatalLevel || 'off';
 
     browserSync.init({
         server: {
             baseDir: "./"
         }
     });
-    gulp.watch("app/scss/*.scss", ['sass']);
+    gulp.watch("app/scss/*.scss", ['sass','error']);
     gulp.watch("app/*").on("change", browserSync.reload);
 });
 
@@ -26,20 +48,30 @@ gulp.task('sass', function() {
 });
 
 
-gulp.task('jspm-bundle', shell.task("jspm bundle-sfx --minify app build/app.js"));
+gulp.task('jspm-bundle', function() {
+  console.log("Executing: jspm bundle-sfx --minify app/app build/app.js");
+  shell.task("jspm bundle-sfx --minify app/app build/app.js");
+});
 
 gulp.task('index-js-replace', function () {
   return gulp.src('index.html')
     .pipe(htmlreplace({'js': 'app.js'}))
-    .pipe(gulp.dest('./build/'));
+    .pipe(gulp.dest('./build/')
+  .on('error',onError));
 });
 
 gulp.task('copy-html', function () {
-  return gulp.src('./app/**/*.html').pipe(gulp.dest('./build/app/'));
+  return gulp.src('./app/**/*.html').pipe(gulp.dest('./build/app/').on('error',onError));
 });
 
 gulp.task('clean-build', function (cb) {
-  del("./build/", cb);
+  return del("./build/", cb)
+  .then(function(paths){
+    console.log('Deleted files/folders:\n', paths.join('\n'));
+  })
+  .catch(function(error){
+    console.log("Error deleting ",JSON.stringify(error));
+  });
 });
 
 gulp.task('build', function(cb) {
