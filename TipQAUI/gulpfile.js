@@ -1,30 +1,54 @@
-var gulp = require('gulp'),
-  connect = require('gulp-connect');
+var gulp = require('gulp');
+var browserSync = require('browser-sync').create();
+var htmlreplace = require('gulp-html-replace');
+var sass        = require('gulp-sass');
+var shell = require('gulp-shell')
+var del = require('del');
+var runSequence = require('run-sequence');
 
-// Html task
-gulp.task('html', function() {
-  gulp.src('*.html')
-  .pipe(connect.reload());
+gulp.task('serve', function () {
+
+    browserSync.init({
+        server: {
+            baseDir: "./"
+        }
+    });
+    gulp.watch("app/scss/*.scss", ['sass']);
+    gulp.watch("app/*").on("change", browserSync.reload);
 });
 
-//Js task
-gulp.task('js', function() {
-  gulp.src('./app/**/*.js')
-  .pipe(connect.reload());
+// Compile sass into CSS & auto-inject into browsers
+gulp.task('sass', function() {
+    return gulp.src("app/scss/*.scss")
+        .pipe(sass())
+        .pipe(gulp.dest("app/css"))
+        .pipe(browserSync.stream());
 });
 
-// Watch our changes
-gulp.task('watch', function(){
-  //html
-  gulp.watch(['*.html'], ['html']);
-  gulp.watch(['./app/**/*.js'], ['js']);
+
+gulp.task('jspm-bundle', shell.task("jspm bundle-sfx --minify app build/app.js"));
+
+gulp.task('index-js-replace', function () {
+  return gulp.src('index.html')
+    .pipe(htmlreplace({'js': 'app.js'}))
+    .pipe(gulp.dest('./build/'));
 });
 
-gulp.task('connect', function() {
-  connect.server({
-    livereload: true
-  });
+gulp.task('copy-html', function () {
+  return gulp.src('./app/**/*.html').pipe(gulp.dest('./build/app/'));
 });
 
-// Start the tasks
-gulp.task('default', ['connect','watch']);
+gulp.task('clean-build', function (cb) {
+  del("./build/", cb);
+});
+
+gulp.task('build', function(cb) {
+  runSequence('clean-build',
+              'jspm-bundle',
+              'index-js-replace',
+              'copy-html',
+              cb);
+});
+
+//default is to serve!
+gulp.task('default', ['serve']);
