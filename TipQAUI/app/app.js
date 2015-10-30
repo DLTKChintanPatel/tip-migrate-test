@@ -1,7 +1,7 @@
 import angular  from 'angular'
 import $  from 'angular-ui'
 import ngNewRouter  from 'angular/router'
-import * as HomeModule  from './home/home.module'
+import * as HomeModule  from './components/home/home.module'
 
 console.log(angular.version);
 
@@ -12,7 +12,7 @@ angular.module('tiptechqa_ui', ['ngNewRouter','ui.bootstrap'])
   .controller('HomeController',HomeModule.ctrl);
 
 function SetTemplatesPath ($componentLoaderProvider){
-  $componentLoaderProvider.setTemplateMapping(name => `app/${name}/${name}.html`);
+  $componentLoaderProvider.setTemplateMapping(name => `app/components/${name}/${name}.html`);
 }
 
 function AppController ($router) {
