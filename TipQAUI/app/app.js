@@ -2,6 +2,7 @@ import angular  from 'angular'
 import $  from 'angular-ui'
 import ngNewRouter  from 'angular/router'
 import * as HomeModule  from './home/home.module'
+import * as GridModule from './grid/grid.module'
 
 console.log(angular.version);
 
@@ -10,6 +11,8 @@ angular.module('tiptechqa_ui', ['ngNewRouter','ui.bootstrap'])
   .controller('AppController', ['$router', AppController])
   .service('HomeService',HomeModule.svc)
   .controller('HomeController',HomeModule.ctrl);
+  .service('GridService',GridModule.svc)
+  .controller('GridController',GridModule.ctrl);
 
 function SetTemplatesPath ($componentLoaderProvider){
   $componentLoaderProvider.setTemplateMapping(name => `app/${name}/${name}.html`);
@@ -18,6 +21,7 @@ function SetTemplatesPath ($componentLoaderProvider){
 function AppController ($router) {
   $router.config([
     { path: '/', redirectTo: '/home' },
-    { path: '/home', component: 'home' }
+    { path: '/home', component: 'home' },
+    { path: '/grid', component: 'grid'}
   ]);
 }
