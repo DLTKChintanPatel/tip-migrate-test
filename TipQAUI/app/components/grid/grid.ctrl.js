@@ -5,5 +5,5 @@ class GridController{
   }
 }
 
-GridController.$inject = ['gridService'];
+GridController.$inject = ['GridService'];
 export { GridController }

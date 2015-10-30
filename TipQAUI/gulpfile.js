@@ -36,8 +36,9 @@ gulp.task('serve', function () {
         }
     });
     gulp.watch("app/scss/*.scss", ['sass','error']);
-    gulp.watch("app/*").on("change", browserSync.reload);
+    gulp.watch("app/**/*.js").on("change", browserSync.reload);
     gulp.watch("*.html").on("change",browserSync.reload);
+    gulp.watch("**/*.html").on("change",browserSync.reload);
 });
 
 // Compile sass into CSS & auto-inject into browsers

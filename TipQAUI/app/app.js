@@ -10,7 +10,9 @@ angular.module('tiptechqa_ui', ['ngNewRouter','ui.bootstrap'])
   .config(['$componentLoaderProvider', SetTemplatesPath])
   .controller('AppController', ['$router', AppController])
   .service('HomeService',HomeModule.svc)
-  .controller('HomeController',HomeModule.ctrl);
+  .controller('HomeController',HomeModule.ctrl)
+  .service('GridService',GridModule.svc)
+  .controller('GridController',GridModule.ctrl);
 
 function SetTemplatesPath ($componentLoaderProvider){
   $componentLoaderProvider.setTemplateMapping(name => `app/components/${name}/${name}.html`);

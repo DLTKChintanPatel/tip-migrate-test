@@ -1,7 +1,7 @@
 'use strict';
 
-import { GridService } from './grid.svc'
 import { GridController } from './grid.ctrl'
+import { GridService } from './grid.svc'
 
 let ctrl = GridController;
 let svc = GridService.factory;
