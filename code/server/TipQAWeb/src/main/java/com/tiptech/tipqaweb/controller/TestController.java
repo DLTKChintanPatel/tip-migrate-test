@@ -19,7 +19,7 @@ public class TestController {
     public TestController() {
     }
 
-    @RequestMapping(value = "/test", method = RequestMethod.POST)
+    @RequestMapping(value = "/testReceivingInspection", method = RequestMethod.POST)
     public ModelAndView testDataModel() {
         List stuff = receivingInspectionService.getReceivingInspectionRecords("222", "DEM", "S");
         return new ModelAndView("asdf", "asdf", "asdf");

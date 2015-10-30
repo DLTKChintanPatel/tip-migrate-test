@@ -9,7 +9,7 @@
         <title>JSP Page</title>
     </head>
     <body>
-        <s:form method="POST" action="/TipQAWeb/test" >
+        <s:form method="POST" action="/TipQAWeb/testReceivingInspection" >
             <h1>Hello World!</h1>
             <input type="submit" value="Submit"/>
         </s:form>
