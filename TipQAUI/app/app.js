@@ -1,10 +1,8 @@
 import angular  from 'angular'
-import $  from 'angular-ui'
+import 'angular-ui'
 import ngNewRouter  from 'angular/router'
 import * as GridModule  from './components/grid/grid.module'
 import * as HomeModule  from './components/home/home.module'
-//import * as jquery  from 'jquery'
-//import * as devexpress  from 'devexpress/bower-devextreme'
 
 console.log(angular.version);
 
