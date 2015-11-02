@@ -8,7 +8,7 @@ import * as HomeModule  from './components/home/home.module'
 
 console.log(angular.version);
 
-angular.module('tiptechqa', ['ngNewRouter','ui.bootstrap'])
+let mainModule = angular.module('tiptechqa', ['ngNewRouter','ui.bootstrap'])
   .config(['$componentLoaderProvider', SetTemplatesPath])
   .controller('AppController', ['$router', AppController])
   .service('HomeService',HomeModule.svc)
@@ -27,3 +27,5 @@ function AppController ($router) {
     { path: '/grid', component: 'grid' }
   ]);
 }
+
+export default mainModule;
