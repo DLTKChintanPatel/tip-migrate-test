@@ -1,0 +1,21 @@
+<script type="text/javascript" src="http://cdn3.devexpress.com/jslib/15.1.7/js/dx.webappjs.js"></script>
+<script>
+var books = ['title' = 'test'];
+</script>
+<div style="height:420px; max-width:750px; margin: 0 auto" data-bind="dx-data-grid="{
+            dataSource: books,
+            columns: [
+          { dataField: 'title', allowGrouping: false }
+            ],
+            columnChooser: { enabled: true },
+            allowColumnReordering: true,
+            sorting: { mode: 'multiple' },
+            groupPanel: { visible: true, emptyPanelText: 'Drag a column header here to group grid records' },
+            pager: { visible: true },
+            paging: { pageSize: 7 },
+            filterRow: { visible: true },
+            searchPanel: { visible: true },
+            selection: { mode: 'none' }
+        }">
+        Grid working
+      </div>
