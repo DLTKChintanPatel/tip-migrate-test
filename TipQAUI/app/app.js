@@ -1,5 +1,5 @@
 import angular  from 'angular'
-import $  from 'angular-ui'
+import 'angular-ui'
 import ngNewRouter  from 'angular/router'
 import * as HomeModule  from './components/home/home.module'
 import * as SupRateHistoryModule from './components/supRateHistory/supRateHistory.module'
