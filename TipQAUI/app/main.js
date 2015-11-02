@@ -6,7 +6,7 @@ import * as SupRateHistoryModule from './components/supRateHistory/supRateHistor
 
 console.log(angular.version);
 
-let mainModule = angular.module('tiptechqa', ['ngNewRouter','ui.bootstrap'])
+let mainModule = angular.module('tiptechqa_ui', ['ngNewRouter','ui.bootstrap'])
   .config(['$componentLoaderProvider', SetTemplatesPath])
   .controller('AppController', ['$router', AppController])
   .service('HomeService',HomeModule.svc)
