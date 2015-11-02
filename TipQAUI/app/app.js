@@ -3,10 +3,12 @@ import 'angular-ui'
 import ngNewRouter  from 'angular/router'
 import * as GridModule  from './components/grid/grid.module'
 import * as HomeModule  from './components/home/home.module'
+//import jQuery  from 'jquery'
+//import $  from 'devexpress'
 
 console.log(angular.version);
 
-angular.module('tiptechqa_ui', ['ngNewRouter','ui.bootstrap'])
+angular.module('tiptechqa', ['ngNewRouter','ui.bootstrap'])
   .config(['$componentLoaderProvider', SetTemplatesPath])
   .controller('AppController', ['$router', AppController])
   .service('HomeService',HomeModule.svc)
