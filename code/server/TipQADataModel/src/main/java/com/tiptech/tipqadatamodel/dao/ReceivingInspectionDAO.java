@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
@@ -23,11 +24,17 @@ public class ReceivingInspectionDAO {
         Session session = sessionFactory.openSession();
         Criteria cr = session.createCriteria(RiRecord.class);
         cr.add(Restrictions.eq("supplier", supplier));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if ((businessUnit == null) || (businessUnit.length() == 0)) {
+            // ignore businessUnit
+        } else {
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+        }
         cr.add(Restrictions.eq("inspOrigin", inspOrigin));
         cr.add(Restrictions.in("inspStatus", inspStatuses));
         List riRecords = cr.list();
         return riRecords;
+        
+        
     }
 
     public void setSessionFactory(SessionFactory sessionFactory) {

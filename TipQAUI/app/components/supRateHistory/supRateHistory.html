@@ -1,0 +1,36 @@
+        <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+        <script type="text/javascript" src="http://cdnjs.cloudflare.com/ajax/libs/knockout/3.3.0/knockout-min.js"></script>
+        <script type="text/javascript" src="http://ajax.aspnetcdn.com/ajax/globalize/0.1.1/globalize.min.js"></script>
+        <script type="text/javascript" src="http://cdn3.devexpress.com/jslib/15.1.7/js/dx.webappjs.js"></script>
+        <link rel="stylesheet" type="text/css" href="http://cdn3.devexpress.com/jslib/15.1.7/css/dx.common.css" />
+        <link rel="stylesheet" type="text/css" href="http://cdn3.devexpress.com/jslib/15.1.7/css/dx.light.css" />
+        <script type="text/javascript" src="grid.js"></script>
+
+        <script>
+        var books = ['title' = 'test'];
+        </script>
+
+      test
+        <div style="height:420px; max-width:750px; margin: 0 auto" data-bind="dxDataGrid: {
+            dataSource: books,
+            columns: [
+    			{ dataField: 'author', width: 125 },
+                { dataField: 'title', allowGrouping: false },
+    			{ dataField: 'year', width: 60, sortIndex: 0, sortOrder: 'asc', allowGrouping: false },
+    			{ dataField: 'genre', visible: false },
+    			{ dataField: 'price', width: 60, format: 'currency', precision: 2, visible: false, allowGrouping: false },
+    			{ dataField: 'length', width: 65, allowGrouping: false },
+    			{ dataField: 'format', width: 90 }
+            ],
+            columnChooser: { enabled: true },
+            allowColumnReordering: true,
+            sorting: { mode: 'multiple' },
+            groupPanel: { visible: true, emptyPanelText: 'Drag a column header here to group grid records' },
+            pager: { visible: true },
+            paging: { pageSize: 7 }
+            },
+            filterRow: { visible: true },
+            searchPanel: { visible: true },
+            selection: { mode: 'none' }
+        }">
+        </div>
