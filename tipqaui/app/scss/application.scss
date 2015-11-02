@@ -20,9 +20,16 @@ $GroupHeader: white;
 $GroupFooter: white;
 $GridFooter: white;
 
+div.body {
+  width: 1024px;
+  margin-left: auto;
+  margin-right: auto;
+}
 .bluebar {
-  height: 30px;
+  height: 28px;
   background: $TIPTechBlue;
   color: white;
-  font-size: 8;
+  font-size: 10px;
+  text-align: right;
+  padding: 3px;
 }
