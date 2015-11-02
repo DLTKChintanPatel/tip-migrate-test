@@ -6,5 +6,6 @@
         <property name="hibernate.show_sql">true</property> 
         <property name="hibernate.default_schema">test_78</property>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiRecord.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/Correct.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
