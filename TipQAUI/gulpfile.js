@@ -35,7 +35,9 @@ gulp.task('serve', function () {
             baseDir: "./"
         }
     });
+    console.log("watchign scss");
     gulp.watch("app/scss/*.scss", ['sass','error']);
+    console.log("watching app");
     gulp.watch("app/**/*.js").on("change", browserSync.reload);
     gulp.watch("*.html").on("change",browserSync.reload);
     gulp.watch("**/*.html").on("change",browserSync.reload);
