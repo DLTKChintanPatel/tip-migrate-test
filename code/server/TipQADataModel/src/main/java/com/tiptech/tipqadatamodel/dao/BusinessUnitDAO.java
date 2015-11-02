@@ -1,0 +1,33 @@
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+@Repository
+@Transactional
+public class BusinessUnitDAO {
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    public GBusinessUnit getGBusinessUnit(String businessUnit) {
+
+        Session session = sessionFactory.openSession();
+        Criteria cr = session.createCriteria(GBusinessUnit.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GBusinessUnit gBusinessUnit =  (GBusinessUnit)cr.uniqueResult();
+        return gBusinessUnit;
+        
+        
+    }
+
+    public void setSessionFactory(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
+    }
+}
