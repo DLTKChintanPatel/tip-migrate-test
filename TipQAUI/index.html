@@ -8,8 +8,28 @@
 	<script>
 		System.import('./app/main');
 	</script>
+	<style>
+	div.body {
+		width: 1024px;
+		margin-left: auto;
+    margin-right: auto;
+	}
+	.bluebar {
+ 		height: 30px;
+ 		background: #00215A;
+		color: white;
+		font-size: 10;
+	}
+	</style>
 </head>
 <body ng-app="tiptechqa_ui" ng-controller="AppController as app">
-	    <ng-viewport></ng-viewport>
+	<div id='body' class='body'>
+	  <div id='header'>
+		  <img id="Logo" class="img " src="/app/images/logo.jpg"/>
+		  <div id='TopBlueBar' class='bluebar'>	</div>
+  	</div>
+	  <ng-viewport></ng-viewport>
+		<div id='FooterBlueBar' class='bluebar align-right'> testing </div>
+  </div>
 </body>
 </html>
