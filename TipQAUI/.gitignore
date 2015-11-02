@@ -6,3 +6,4 @@ dist
 .DS_STORE
 npm-debug.log
 build
+css
