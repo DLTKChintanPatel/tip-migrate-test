@@ -5,6 +5,11 @@
         <property name="hibernate.dialect">org.hibernate.dialect.OracleDialect</property>
         <property name="hibernate.show_sql">true</property> 
         <property name="hibernate.default_schema">test_78</property>
+        <!-- enable second level cache and query cache -->
+        <property name="hibernate.cache.use_second_level_cache">true</property>
+        <property name="hibernate.cache.use_query_cache">true</property>
+        <property name="hibernate.cache.region.factory_class">org.hibernate.cache.ehcache.EhCacheRegionFactory</property>
+        <!-- Table mappings -->
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiRecord.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
