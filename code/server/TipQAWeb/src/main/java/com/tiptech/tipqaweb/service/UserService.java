@@ -29,6 +29,11 @@ public class UserService {
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, acIds.getDfltBusinessUnit());
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(acIds.getDfltBusinessUnit());
         
+        
+        
+        userMap.put("acids", acIds);
+        userMap.put("acIdsBum", acIdsBum);
+        userMap.put("gBusinessUnit", gBusinessUnit);
         return userMap;
     }
     

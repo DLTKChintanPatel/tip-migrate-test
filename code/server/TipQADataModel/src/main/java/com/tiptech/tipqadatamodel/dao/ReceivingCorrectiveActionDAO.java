@@ -20,9 +20,9 @@ public class ReceivingCorrectiveActionDAO {
         //TODO: Fix query, currently using '*' in place of specified select.
        /*
         String sqlString =  "SELECT * " +//DISTINCT CORRECT.CANUMBER, CORRECT.CA_TYPE, CORRECT.CA_PN, CORRECT.CA_DATE_CREAT, CORRECT.PROCESS_DATE_CLS, CORRECT.CA_STATUS, CORRECT.CA_PROGRAMCODE,  CORRECT.CA_SUMMARY, CORRECT.BUSINESS_UNIT, CORRECT.CA_LOCATION, CORRECT.SITE_CODE, NVL(CORRECT.CA_EXTENSION, CORRECT.CA_DATE_REQ) as CA_DATE_REQ \n" +
-                            "FROM CORRECT, CALINE_CA_CO, CA_TYPE_HIST\n" +
-                            "WHERE (CORRECT.CA_TYPE=CA_TYPE_HIST.TYPE (+)) \n" +
-                            "AND  (CORRECT.TYPE_REV=CA_TYPE_HIST.TYPE_REV (+)) \n" +
+                            "FROM CORRECT, CALINE_CA_CO, CA_TYPE_HIST " +
+                            "WHERE (CORRECT.CA_TYPE=CA_TYPE_HIST.TYPE (+)) " +
+                            "AND  (CORRECT.TYPE_REV=CA_TYPE_HIST.TYPE_REV (+)) " +
                             "AND (CORRECT.BUSINESS_UNIT=CA_TYPE_HIST.BUSINESS_UNIT (+)) \n" +
                             "AND (CORRECT.CASN=CALINE_CA_CO.CASN (+)) \n" +
                             "AND (CORRECT.BUSINESS_UNIT=CALINE_CA_CO.BUSINESS_UNIT(+)) \n" +

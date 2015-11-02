@@ -18,5 +18,10 @@
             <h1>Corrective Action</h1>
             <input type="submit" value="Submit"/>
         </s:form>
+
+        <s:form method="POST" action="/TipQAWeb/testLogin" >
+            <h1>Login</h1>
+            <input type="submit" value="Submit"/>
+        </s:form>
     </body>
 </html>
