@@ -1,17 +1,34 @@
 <!doctype html>
 <html>
   <head>
-    <link rel="stylesheet" type="text/css" href="styles/application.css">
+    <link rel="stylesheet" type="text/css" href="app/css/application.css">
+    <script src="scripts/globalize/globalize.js"></script>
+    <script src="scripts/jquery/jquery.min.js"></script>
+    <script src="scripts/DevExpress/dx.all.debug.js"></script>
     <script src="jspm_packages/system.js"></script>
     <script src="config.js"></script>
     <script>
-      System.import('app/bootstrap');
+      System.import('app/bootstrap').catch(function (e) {
+          console.error(e, "ARRRGHH .. Run teh jolly roger up yonder pole!");
+        });
+
     </script>
+		<style>
+		div.body {
+			width: 1024px;
+			margin-left: auto;
+			margin-right: auto;
+		}
+		</style>
   </head>
   <body>
-
-    <div ng-controller="AppController as app">
-			<ng-viewport></ng-viewport>
-    </div>
+		<div ng-controller="AppController as app" id='body' class='body'>
+		  <div id='header'>
+			  <img id="Logo" class="img " src="/app/images/logo.jpg"/>
+			  <div id='TopBlueBar' class='bluebar'>	</div>
+	  	</div>
+		  <ng-viewport>woot</ng-viewport>
+			<div id='FooterBlueBar' class='bluebar'><p class='text-right'> testing </p></div>
+	  </div>
   </body>
 </html>
