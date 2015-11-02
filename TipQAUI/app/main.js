@@ -11,8 +11,8 @@ let mainModule = angular.module('tiptechqa', ['ngNewRouter','ui.bootstrap'])
   .controller('AppController', ['$router', AppController])
   .service('HomeService',HomeModule.svc)
   .controller('HomeController',HomeModule.ctrl)
-  .service('SupRateHistoryService',GridModule.svc)
-  .controller('SupRateHistoryController',GridModule.ctrl);
+  .service('SupRateHistoryService',SupRateHistoryModule.svc)
+  .controller('SupRateHistoryController',SupRateHistoryModule.ctrl);
 
 function SetTemplatesPath ($componentLoaderProvider){
   $componentLoaderProvider.setTemplateMapping(name => `app/components/${name}/${name}.html`);
