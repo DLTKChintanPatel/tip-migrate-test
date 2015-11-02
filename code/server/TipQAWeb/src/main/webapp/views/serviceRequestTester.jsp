@@ -10,7 +10,12 @@
     </head>
     <body>
         <s:form method="POST" action="/TipQAWeb/testReceivingInspection" >
-            <h1>Hello World!</h1>
+            <h1>Receiving Inspection </h1>
+            <input type="submit" value="Submit"/>
+        </s:form>
+        <br>
+        <s:form method="POST" action="/TipQAWeb/testReceivingCorrectiveAction" >
+            <h1>Corrective Action</h1>
             <input type="submit" value="Submit"/>
         </s:form>
     </body>

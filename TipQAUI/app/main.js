@@ -1,14 +1,16 @@
 import angular  from 'angular'
 import 'angular-ui'
 import ngNewRouter  from 'angular/router'
+import { $ as jQuery } from 'jquery';
+import {$ as knockout} from 'knockout';
+import {$ as Globalize} from "globalize";
+import { $ as devexpress} from 'devexpress';
 import * as GridModule  from './components/grid/grid.module'
 import * as HomeModule  from './components/home/home.module'
-//import jQuery  from 'jquery'
-//import $  from 'devexpress'
 
 console.log(angular.version);
 
-angular.module('tiptechqa', ['ngNewRouter','ui.bootstrap'])
+let mainModule = angular.module('tiptechqa', ['ngNewRouter','ui.bootstrap'])
   .config(['$componentLoaderProvider', SetTemplatesPath])
   .controller('AppController', ['$router', AppController])
   .service('HomeService',HomeModule.svc)
@@ -27,3 +29,5 @@ function AppController ($router) {
     { path: '/grid', component: 'grid' }
   ]);
 }
+
+export default mainModule;
