@@ -1,0 +1,28 @@
+@import "base/normalize";
+@import "base/variables";
+@import "base/global";
+@import "modules/spinner";
+@import "modules/user_list";
+
+$TIPTechBlue: #00215A;
+$TIPTechRed: #ED1C2E;
+
+$BlueBarHeadFoot: $TIPTechBlue;
+$DragHead: #305496;
+$OddRow: #DDEBF7;
+$EvenRow: #BDD7EE;
+$HighlightedRow: #357FC2;
+$ColHeadFont: #305496;
+$SelectedRow: #C00000;
+$ColumnHead: #E7EBF2;
+$SelectRowMargin: #E7EBF2;
+$GroupHeader: white;
+$GroupFooter: white;
+$GridFooter: white;
+
+.bluebar {
+  height: 30px;
+  background: $TIPTechBlue;
+  color: white;
+  font-size: 8;
+}
