@@ -1,10 +1,6 @@
 import angular  from 'angular'
 import 'angular-ui'
 import ngNewRouter  from 'angular/router'
-import { $ as jQuery } from 'jquery';
-import {$ as knockout} from 'knockout';
-import {$ as Globalize} from "globalize";
-import { $ as devexpress} from 'devexpress';
 import * as GridModule  from './components/grid/grid.module'
 import * as HomeModule  from './components/home/home.module'
 

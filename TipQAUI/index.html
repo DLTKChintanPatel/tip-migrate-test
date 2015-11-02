@@ -2,10 +2,16 @@
 <html>
   <head>
     <link rel="stylesheet" type="text/css" href="styles/application.css">
+    <script src="scripts/globalize/globalize.js"></script>
+    <script src="scripts/jquery/jquery.min.js"></script>
+    <script src="scripts/DevExpress/dx.all.debug.js"></script>
     <script src="jspm_packages/system.js"></script>
     <script src="config.js"></script>
     <script>
-      System.import('app/bootstrap');
+      System.import('app/bootstrap').catch(function (e) {
+          console.error(e, "ARRRGHH .. Run teh jolly roger up yonder pole!");
+        });
+
     </script>
   </head>
   <body>
