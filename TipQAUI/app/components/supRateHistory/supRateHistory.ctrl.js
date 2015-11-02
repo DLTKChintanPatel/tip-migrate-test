@@ -5,5 +5,5 @@ class SupRateHistoryController{
   }
 }
 
-SupRateHistoryController.$inject = ['supRateHistoryService'];
+SupRateHistoryController.$inject = ['SupRateHistoryService'];
 export { SupRateHistoryController }
