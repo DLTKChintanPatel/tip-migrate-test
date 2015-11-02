@@ -10,8 +10,6 @@ Open command prompt from project path
 
 3. jspm install
 
-4. jspm registry create bower jspm-bower-endpoint
-
 4. launch the server: gulp
 
 5. navigate to http://localhost:8080
