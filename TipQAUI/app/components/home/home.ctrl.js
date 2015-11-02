@@ -5,5 +5,5 @@ class HomeController{
   }
 }
 
-HomeController.$inject = ['homeService'];
+HomeController.$inject = ['HomeService'];
 export { HomeController }
