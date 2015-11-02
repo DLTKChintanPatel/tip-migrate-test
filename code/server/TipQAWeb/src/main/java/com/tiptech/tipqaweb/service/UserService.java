@@ -15,7 +15,7 @@ import org.springframework.stereotype.Service;
 public class UserService {
   
     @Autowired
-    BusinessUnitDAO businessUnitDAO;
+    private BusinessUnitDAO businessUnitDAO;
     
     public Map login(String loginId, String password) {
         Map userMap = new HashMap();
