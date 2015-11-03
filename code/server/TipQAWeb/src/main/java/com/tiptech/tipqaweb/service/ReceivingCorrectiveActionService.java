@@ -14,7 +14,7 @@ public class ReceivingCorrectiveActionService {
     private ReceivingCorrectiveActionDAO receivingCorrectiveActionDAO;
     
     public List getReceivingCorrectiveActionRecords(String businessUnit) {
-        List receivingCorrectiveActions = receivingCorrectiveActionDAO.getReceivingCorrectiveActions(businessUnit);
+        List receivingCorrectiveActions = receivingCorrectiveActionDAO.getReceivingCorrectiveActions(businessUnit, "222", null, null, null, null, null, null);
         return receivingCorrectiveActions;
     }
 }
