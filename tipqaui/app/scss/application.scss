@@ -1,5 +1,3 @@
-@import "bootstrap_sass/bootstrap";
-
 $TIPTechBlue: #00215A;
 $TIPTechRed: #ED1C2E;
 
@@ -29,3 +27,21 @@ div.body {
   padding: 9px;
   clear: both;
 }
+.loginSpacer{
+  clear: both;
+  height: 3px;
+}
+.LoginBox{
+  background: $OddRow;
+}
+.CompanyNameFont {
+  font-family:'Arial Bold', 'Arial';
+  font-weight:700;
+  font-style:normal;
+  font-size:24px;
+  color:#000000;
+  text-align:left;
+  line-height:normal;
+}
+
+@import "bootstrap_sass/bootstrap";
