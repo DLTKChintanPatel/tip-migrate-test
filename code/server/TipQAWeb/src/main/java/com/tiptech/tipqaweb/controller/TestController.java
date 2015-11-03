@@ -42,7 +42,7 @@ public class TestController {
     
     @RequestMapping(value = "/testLogin", method = RequestMethod.POST)
     public ModelAndView testLogin() { //Check if correct method name.
-        Map userMap = userService.login("asdf", "fdsa");  
+        Map userMap = userService.login("vps", "vps");  
         return new ModelAndView("asdf", "asdf", "asdf");
     }  
     
