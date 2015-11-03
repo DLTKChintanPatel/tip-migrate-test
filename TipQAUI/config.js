@@ -16,11 +16,16 @@ System.config({
   map: {
     "angular": "github:angular/bower-angular@1.4.7",
     "angular-ui": "github:angular-ui/bootstrap-bower@0.14.3",
+    "angular-ui-layout": "github:angular-ui/ui-layout@1.3.1",
     "angular/router": "github:angular/router@0.5.3",
     "babel": "npm:babel-core@5.8.33",
     "babel-runtime": "npm:babel-runtime@5.8.29",
     "bootstrap": "github:twbs/bootstrap@3.3.5",
+    "bootstrap-sass": "github:twbs/bootstrap-sass@3.3.5",
     "core-js": "npm:core-js@1.2.3",
+    "github:angular-ui/ui-layout@1.3.1": {
+      "angular": "github:angular/bower-angular@1.4.7"
+    },
     "github:jspm/nodelibs-assert@0.1.0": {
       "assert": "npm:assert@1.3.0"
     },

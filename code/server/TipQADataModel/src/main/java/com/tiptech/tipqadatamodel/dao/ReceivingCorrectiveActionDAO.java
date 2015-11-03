@@ -59,7 +59,7 @@ public class ReceivingCorrectiveActionDAO {
                 sqlString += " AND (NOT c.CA_STATUS = 'VD')";
             }
         }
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sqlString);
         query.addEntity(Correct.class);
         //query.setParameter("BUSINESS_UNIT", businessUnit);

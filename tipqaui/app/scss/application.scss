@@ -1,9 +1,3 @@
-@import "base/normalize";
-@import "base/variables";
-@import "base/global";
-@import "modules/spinner";
-@import "modules/user_list";
-
 $TIPTechBlue: #00215A;
 $TIPTechRed: #ED1C2E;
 
@@ -20,9 +14,34 @@ $GroupHeader: white;
 $GroupFooter: white;
 $GridFooter: white;
 
+div.body {
+  width: 1024px;
+  margin-left: auto;
+  margin-right: auto;
+}
 .bluebar {
-  height: 30px;
+  height: 28px;
   background: $TIPTechBlue;
   color: white;
-  font-size: 8;
+  font-size: 11px;
+  padding: 9px;
+  clear: both;
 }
+.loginSpacer{
+  clear: both;
+  height: 3px;
+}
+.LoginBox{
+  background: $OddRow;
+}
+.CompanyNameFont {
+  font-family:'Arial Bold', 'Arial';
+  font-weight:700;
+  font-style:normal;
+  font-size:24px;
+  color:#000000;
+  text-align:left;
+  line-height:normal;
+}
+
+@import "bootstrap_sass/bootstrap";
