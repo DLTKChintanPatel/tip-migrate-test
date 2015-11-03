@@ -21,7 +21,7 @@ public class ReceivingInspectionDAO {
     public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, String inspOrigin) {
 
         String inspStatuses[] = {"W", "S"};
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
         cr.add(Restrictions.eq("supplier", supplier));
         if ((businessUnit == null) || (businessUnit.length() == 0)) {

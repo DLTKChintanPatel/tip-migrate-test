@@ -19,7 +19,7 @@ public class BusinessUnitDAO {
     private SessionFactory sessionFactory;
 
     public AcIdsBum getAcIdsBum(String loginId, String businessUnit) {
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdsBum.class);
         cr.add(Restrictions.eq("loginid", loginId));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -28,7 +28,7 @@ public class BusinessUnitDAO {
     }
 
     public AcIds getAcIds(String loginId) {
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIds.class);
         cr.add(Restrictions.eq("loginid", loginId));
         AcIds acIds = (AcIds) cr.uniqueResult();
@@ -38,9 +38,10 @@ public class BusinessUnitDAO {
 
     public GBusinessUnit getGBusinessUnit(String businessUnit) {
 
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GBusinessUnit.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
         GBusinessUnit gBusinessUnit = (GBusinessUnit) cr.uniqueResult();
         return gBusinessUnit;
     }
