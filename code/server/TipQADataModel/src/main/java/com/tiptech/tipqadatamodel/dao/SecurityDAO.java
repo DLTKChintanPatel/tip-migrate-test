@@ -1,14 +1,15 @@
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
-import com.tiptech.tipqadatamodel.domain.Correct;
-import java.util.ArrayList;
-import java.util.Iterator;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import static org.jboss.logging.MDC.put;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,7 +23,7 @@ public class SecurityDAO {
 
     public List<AcSecurityGroup> getSecurityGroups(String loginId, String businessUnit) {
 
-        StringBuilder sb = new StringBuilder(100);
+        StringBuilder sb = new StringBuilder(2000);
         sb.append(" select asg.AC_SECURITY_GROUP_PK,asg.SECURITY_GROUP,asg.BUSINESS_UNIT,asg.SECURITY_DESC,asg.ITAR_ALLOW_FIND_PART_FORM,");
         sb.append("asg.ITAR_ALLOW_FIND_PROCESS_FORM,asg.ALLOW_DASHBOARD_CONFIG,asg.ALLOW_PROPRIETARY_ATTACHMENTS,asg.ALLOW_DENY_CA_TYPE,");
         sb.append("asg.ALLOW_DENY_CH_TYPE,asg.ALLOW_DENY_DM_TYPE,asg.ALLOW_DENY_NC_TYPE,asg.ALLOW_DENY_AM_TYPE,");
@@ -45,5 +46,36 @@ public class SecurityDAO {
         List securityGroups = query.list();
         return securityGroups;
     }
- 
+
+    public Map getMenuAccess(List securityGroupList, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MNU.MODULE_TYPE, MNU.PARENT_MENU_ID ");
+        sb.append("FROM AC_MODULE_ACCESS MA, AC_MENU MNU ");
+        sb.append("WHERE MA.MENU_ID = MNU.MENU_ID ");
+        sb.append("AND MA.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sb.append("AND MA.SECURITY_GROUP IN ( :SECURITYGROUP ) ");
+        sb.append("AND BUSINESS_UNIT = MA.BUSINESS_UNIT ");
+        sb.append("AND MA.MODULE_TYPE = 'PS' ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameterList("SECURITYGROUP", securityGroupList);
+        List menuAccessList = query.list();
+        
+        Map menuAccessMap = new HashMap(40);
+        for (Object o :menuAccessList){
+            MenuItemDTO menuItemDTO = new MenuItemDTO();
+            Object j[] = (Object[])o;
+            menuItemDTO.setAccessType((String)j[0]);
+            menuItemDTO.setMenuItem((String)j[1]);
+            menuItemDTO.setModuleType((String)j[2]);
+            BigDecimal bd = ((BigDecimal)j[3]);
+            menuItemDTO.setParentMenuId(bd.longValue());
+            menuAccessMap.put(menuItemDTO.getMenuItem(), menuItemDTO);
+        }
+        return menuAccessMap;
+    }
+    
+    
 }

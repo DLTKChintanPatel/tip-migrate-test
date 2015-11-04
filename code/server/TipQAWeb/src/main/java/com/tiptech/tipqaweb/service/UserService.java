@@ -43,11 +43,12 @@ public class UserService {
             securityGroupList.add(acSecurityGroup.getSecurityGroup());
         }
         
-        //Map menuAccessMap = securityDAO.getMenuAccess(securityGroupList);
+        Map menuAccessMap = securityDAO.getMenuAccess(securityGroupList, acIds.getDfltBusinessUnit());
         
         userMap.put("availableBusinessUnits", acIdsBum);
         userMap.put("currentBusinessUnit", gBusinessUnit);
         userMap.put("securityGroupMap", consolidatedSecurityGroupMap);
+        userMap.put("menuAccessMap", menuAccessMap);
         return userMap;
     }
     
