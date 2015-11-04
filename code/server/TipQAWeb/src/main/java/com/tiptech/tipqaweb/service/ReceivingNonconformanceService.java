@@ -15,7 +15,7 @@ public class ReceivingNonconformanceService {
     
     public List getReceivingCorrectiveActionRecords(String businessUnit) {
         try {
-            List receivingNonconformances = receivingNonconformanceDAO.getReceivingNonconformances(businessUnit);
+            List receivingNonconformances = receivingNonconformanceDAO.getReceivingNonconformances(businessUnit,null,null,null,null,null,null);
             return receivingNonconformances;
         }
         catch (Exception e){
