@@ -2,6 +2,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaweb.service.ReceivingInspectionService;
 import com.tiptech.tipqaweb.service.ReceivingCorrectiveActionService;
+import com.tiptech.tipqaweb.service.ReceivingNonconformanceService;
 import com.tiptech.tipqaweb.service.UserService;
 import java.util.List;
 import java.util.Map;
@@ -23,6 +24,9 @@ public class TestController {
     private ReceivingCorrectiveActionService receivingCorrectiveActionService;
     
     @Autowired
+    private ReceivingNonconformanceService receivingNonconformanceService;
+    
+    @Autowired
     private UserService userService;
     
     public TestController() {
@@ -39,6 +43,12 @@ public class TestController {
         List stuff = receivingCorrectiveActionService.getReceivingCorrectiveActionRecords("MBU");//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
     }  
+
+    @RequestMapping(value = "/testReceivingNonconformance", method = RequestMethod.POST)
+    public ModelAndView testNonconformance() { //Check if correct method name.
+        List stuff = receivingNonconformanceService.getReceivingCorrectiveActionRecords("MBU");//Hardcoded for test.
+        return new ModelAndView("asdf", "asdf", "asdf");
+    }     
     
     @RequestMapping(value = "/testLogin", method = RequestMethod.POST)
     public ModelAndView testLogin() { //Check if correct method name.
@@ -55,5 +65,9 @@ public class TestController {
     
     public void setReceivingCorrectiveActionService(ReceivingCorrectiveActionService receivingCorrectiveActionService) {
         this.receivingCorrectiveActionService = receivingCorrectiveActionService;
+    }
+    
+    public void setReceivingNonconformanceService(ReceivingNonconformanceService receivingNonconformanceService) {
+        this.receivingNonconformanceService = receivingNonconformanceService;
     }
 }

@@ -14,7 +14,12 @@ public class ReceivingCorrectiveActionService {
     private ReceivingCorrectiveActionDAO receivingCorrectiveActionDAO;
     
     public List getReceivingCorrectiveActionRecords(String businessUnit) {
-        List receivingCorrectiveActions = receivingCorrectiveActionDAO.getReceivingCorrectiveActions(businessUnit, "222", null, null, null, null, null, null);
-        return receivingCorrectiveActions;
+        try {
+            List receivingCorrectiveActions = receivingCorrectiveActionDAO.getReceivingCorrectiveActions(businessUnit, "222", null, null, null, null, null, null);
+            return receivingCorrectiveActions;
+        }
+        catch (Exception e){
+            throw e;
+        }
     }
 }

@@ -13,12 +13,14 @@
             <h1>Receiving Inspection </h1>
             <input type="submit" value="Submit"/>
         </s:form>
-        <br>
         <s:form method="POST" action="/TipQAWeb/testReceivingCorrectiveAction" >
             <h1>Corrective Action</h1>
             <input type="submit" value="Submit"/>
         </s:form>
-
+        <s:form method="POST" action="/TipQAWeb/testReceivingNonconformance" >
+            <h1>Nonconformance</h1>
+            <input type="submit" value="Submit"/>
+        </s:form>
         <s:form method="POST" action="/TipQAWeb/testLogin" >
             <h1>Login</h1>
             <input type="submit" value="Submit"/>
