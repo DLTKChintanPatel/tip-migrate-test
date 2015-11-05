@@ -9,6 +9,10 @@
         <title>JSP Page</title>
     </head>
     <body>
+        <s:form method="POST" action="/TipQAWeb/testLogin" >
+            <h1>Login</h1>
+            <input type="submit" value="Submit"/>
+        </s:form>
         <s:form method="POST" action="/TipQAWeb/testReceivingInspection" >
             <h1>Receiving Inspection </h1>
             <input type="submit" value="Submit"/>
@@ -19,10 +23,6 @@
         </s:form>
         <s:form method="POST" action="/TipQAWeb/testReceivingNonconformance" >
             <h1>Nonconformance</h1>
-            <input type="submit" value="Submit"/>
-        </s:form>
-        <s:form method="POST" action="/TipQAWeb/testLogin" >
-            <h1>Login</h1>
             <input type="submit" value="Submit"/>
         </s:form>
     </body>

@@ -4,17 +4,20 @@ import com.tiptech.tipqaweb.service.ReceivingInspectionService;
 import com.tiptech.tipqaweb.service.ReceivingCorrectiveActionService;
 import com.tiptech.tipqaweb.service.ReceivingNonconformanceService;
 import com.tiptech.tipqaweb.service.UserService;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
 @Controller
-@SessionAttributes
+@SessionAttributes("userMap")
 public class TestController {
 
     @Autowired
@@ -32,10 +35,21 @@ public class TestController {
     public TestController() {
     }
 
+    
+    @RequestMapping(value = "/testLogin", method = RequestMethod.POST)
+    public ModelAndView testLogin() { 
+        Map userMap = userService.login("vps", "vps");  
+        ModelAndView modelAndView = new ModelAndView();
+        modelAndView.addObject("userMap", userMap);
+        modelAndView.setViewName("serviceRequestTester");
+        return modelAndView;
+    }  
+    
     @RequestMapping(value = "/testReceivingInspection", method = RequestMethod.POST)
-    public ModelAndView testDataModel() {
+    public ModelAndView testDataModel(HttpSession session) {
+        Map userMap = (HashMap)session.getAttribute("userMap");
         List stuff = receivingInspectionService.getReceivingInspectionRecords("222", "DEM", "S");
-        return new ModelAndView("asdf", "asdf", "asdf");
+        return new ModelAndView("serviceRequestTester");
     }
 
     @RequestMapping(value = "/testReceivingCorrectiveAction", method = RequestMethod.POST)
@@ -49,14 +63,6 @@ public class TestController {
         List stuff = receivingNonconformanceService.getReceivingCorrectiveActionRecords("MBU");//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
     }     
-    
-    @RequestMapping(value = "/testLogin", method = RequestMethod.POST)
-    public ModelAndView testLogin() { //Check if correct method name.
-        Map userMap = userService.login("vps", "vps");  
-        return new ModelAndView("asdf", "asdf", "asdf");
-    }  
-    
-    
     
     
     public void setReceivingInspectionService(ReceivingInspectionService receivingInspectionService) {
