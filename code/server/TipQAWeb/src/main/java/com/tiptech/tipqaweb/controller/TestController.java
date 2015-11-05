@@ -23,34 +23,44 @@ public class TestController {
 
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
-    
+
     @Autowired
     private ReceivingCorrectiveActionService receivingCorrectiveActionService;
-    
+
     @Autowired
     private ReceivingNonconformanceService receivingNonconformanceService;
-    
+
     @Autowired
     private UserService userService;
-    
+
     public TestController() {
     }
 
-    
     @RequestMapping(value = "/testLogin", method = RequestMethod.POST)
-    public ModelAndView testLogin() { 
-        Map userMap = userService.login("vps", "vps");  
+    public ModelAndView testLogin() {
+        Map userMap = userService.login("vps", "vps");
         ModelAndView modelAndView = new ModelAndView();
         modelAndView.addObject("userMap", userMap);
         modelAndView.setViewName("serviceRequestTester");
         return modelAndView;
-    }  
-    
+    }
+
     @RequestMapping(value = "/testReceivingInspection", method = RequestMethod.POST)
     public ModelAndView testDataModel(HttpSession session) {
-        RecordStatus recordStatus = RecordStatus.Open;
-        Map userMap = (HashMap)session.getAttribute("userMap");
-        List stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
+        Map userMap = (HashMap) session.getAttribute("userMap");
+        try {
+            RecordStatus recordStatus = RecordStatus.Open;
+            List stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
+
+            recordStatus = RecordStatus.ClosedInLast365;
+            stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
+
+            recordStatus = RecordStatus.All;
+            stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+            e.printStackTrace();;
+        }
         return new ModelAndView("serviceRequestTester");
     }
 
@@ -60,7 +70,7 @@ public class TestController {
         Map userMap = (HashMap)session.getAttribute("userMap");
         List stuff = receivingCorrectiveActionService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
-    }  
+    }
 
     @RequestMapping(value = "/testReceivingNonconformance", method = RequestMethod.POST)
     public ModelAndView testNonconformance(HttpSession session) { //Check if correct method name.
@@ -68,17 +78,16 @@ public class TestController {
         Map userMap = (HashMap)session.getAttribute("userMap");
         List stuff = receivingNonconformanceService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
-    }     
-    
-    
+    }
+
     public void setReceivingInspectionService(ReceivingInspectionService receivingInspectionService) {
         this.receivingInspectionService = receivingInspectionService;
     }
-    
+
     public void setReceivingCorrectiveActionService(ReceivingCorrectiveActionService receivingCorrectiveActionService) {
         this.receivingCorrectiveActionService = receivingCorrectiveActionService;
     }
-    
+
     public void setReceivingNonconformanceService(ReceivingNonconformanceService receivingNonconformanceService) {
         this.receivingNonconformanceService = receivingNonconformanceService;
     }
