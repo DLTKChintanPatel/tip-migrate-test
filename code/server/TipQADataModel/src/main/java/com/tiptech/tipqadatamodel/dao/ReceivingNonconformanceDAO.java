@@ -16,7 +16,7 @@ public class ReceivingNonconformanceDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<Correct> getReceivingNonconformances(String businessUnit, String custNum, String supplier, String siteCode, String loginID, String recordStatus, String date) {
+    public List<Correct> getReceivingNonconformances(String businessUnit, String custNum, String supplier, String siteCode, String loginID, String userAvailNCTypes, String recordStatus, String date) {
         try {
             String sqlString = "SELECT distinct NONCONFORM.NCNUMBER, NONCONFORM.NC_TYPE, NONCONFORM.NC_PN, NONCONFORM.NC_DATE_CREAT, NONCONFORM.NC_DATE_CLS, NONCONFORM.NC_STATUS, NONCONFORM.NC_PROGRAMCODE, NONCONFORM.NC_SUMMARY, NONCONFORM.BUSINESS_UNIT, NONCONFORM.NC_LOCATION, NONCONFORM.SITE_CODE FROM  NONCONFORM, NC_TYPE_HIST, NCLINE_C, NCLINE_D \n" +
                                 "WHERE  (NONCONFORM.NC_TYPE=NC_TYPE_HIST.TYPE_CODE (+))  "
@@ -68,7 +68,7 @@ public class ReceivingNonconformanceDAO {
                 if (recordStatus.compareToIgnoreCase("Open")==0){
                     sqlString += " AND (NOT(NONCONFORM.CA_STATUS IN ('CLS,'VD')))";
                 }
-                else if (recordStatus.compareToIgnoreCase("Closed in past 365 Days")==0){
+                else if (recordStatus.compareToIgnoreCase("ClosedInLast365")==0){
                     sqlString += " AND (NONCONFORM.NC_STATUS = 'CLS') AND (NC_DATE_CLS >= '"+date+"')";
                 }
                 else if (recordStatus.compareToIgnoreCase("All")==0){
