@@ -44,7 +44,7 @@ public class ReceivingCorrectiveActionDAO {
                                     + "OR CHARGE_V = 'T')))";
             }
             if (userAvailCATypes != null){//This needs to be looked at.
-                sqlString += " AND (c.CA_TYPE IN User Available Ca Types View)";
+                sqlString += " AND (c.CA_TYPE IN  User Available Ca Types View)";
             }
             else{//If 'User Available Ca Types View' is blank:
                 sqlString += " AND (c.CA_TYPE IN ('999'))";
