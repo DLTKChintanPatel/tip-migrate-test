@@ -43,17 +43,19 @@ public class ReceivingCorrectiveActionDAO {
                                     + "WHERE ALLOW_PORTAL_VIEW = 'T' "
                                     + "OR CHARGE_V = 'T')))";
             }
+            /* Commented out until user log in process is documented.
             if (userAvailCATypes != null){//This needs to be looked at.
                 sqlString += " AND (c.CA_TYPE IN User Available Ca Types View)";
             }
             else{//If 'User Available Ca Types View' is blank:
                 sqlString += " AND (c.CA_TYPE IN ('999'))";
             }
+            */
             if (recordStatus != null){
                 if (recordStatus.compareToIgnoreCase("Open")==0){
-                    sqlString += " AND (NOT(c.CA_STATUS IN ('CLS,'VD')))";
+                    sqlString += " AND (NOT(c.CA_STATUS IN ('CLS','VD')))";
                 }
-                else if (recordStatus.compareToIgnoreCase("Closed in past 365 Days")==0){
+                else if (recordStatus.compareToIgnoreCase("ClosedInLast365")==0){
                     sqlString += " AND (c.NC_STATUS = 'CLS') AND (NC_DATE_CLS >= '"+date+"')";
                 }
                 else if (recordStatus.compareToIgnoreCase("All")==0){
