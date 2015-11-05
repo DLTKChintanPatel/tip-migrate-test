@@ -30,7 +30,7 @@ import org.springframework.web.util.WebUtils;
 @RestController
 @SessionAttributes
 public class LoginController {
-    
+ /*   
     UserService userService;
     
     public LoginController() {
@@ -107,4 +107,5 @@ public class LoginController {
         public String username;
         public String password;
     }
+    */
 }
