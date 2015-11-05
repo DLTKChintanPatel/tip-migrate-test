@@ -53,8 +53,9 @@ public class TestController {
     }
 
     @RequestMapping(value = "/testReceivingCorrectiveAction", method = RequestMethod.POST)
-    public ModelAndView testCorrectiveAction() { //Check if correct method name.
-        List stuff = receivingCorrectiveActionService.getReceivingCorrectiveActionRecords("MBU");//Hardcoded for test.
+    public ModelAndView testCorrectiveAction(HttpSession session) { //Check if correct method name.
+        Map userMap = (HashMap)session.getAttribute("userMap");
+        List stuff = receivingCorrectiveActionService.getReceivingCorrectiveActionRecords(userMap);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
     }  
 
