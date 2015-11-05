@@ -1,5 +1,6 @@
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqaweb.service.ReceivingInspectionService;
 import com.tiptech.tipqaweb.service.ReceivingCorrectiveActionService;
 import com.tiptech.tipqaweb.service.ReceivingNonconformanceService;
@@ -47,8 +48,9 @@ public class TestController {
     
     @RequestMapping(value = "/testReceivingInspection", method = RequestMethod.POST)
     public ModelAndView testDataModel(HttpSession session) {
+        RecordStatus recordStatus = RecordStatus.Open;
         Map userMap = (HashMap)session.getAttribute("userMap");
-        List stuff = receivingInspectionService.getReceivingInspectionRecords("222", "DEM", "S");
+        List stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
         return new ModelAndView("serviceRequestTester");
     }
 
