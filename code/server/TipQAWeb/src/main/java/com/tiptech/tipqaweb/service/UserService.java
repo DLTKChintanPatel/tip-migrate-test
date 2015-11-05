@@ -45,8 +45,8 @@ public class UserService {
         
         Map menuAccessMap = securityDAO.getMenuAccess(securityGroupList, acIds.getDfltBusinessUnit());
         
-        userMap.put("availableBusinessUnits", acIdsBum);
-        userMap.put("currentBusinessUnit", gBusinessUnit);
+        userMap.put("acIdsBum", acIdsBum);
+        userMap.put("gBusinessUnit", gBusinessUnit);
         userMap.put("securityGroupMap", consolidatedSecurityGroupMap);
         userMap.put("menuAccessMap", menuAccessMap);
         return userMap;
