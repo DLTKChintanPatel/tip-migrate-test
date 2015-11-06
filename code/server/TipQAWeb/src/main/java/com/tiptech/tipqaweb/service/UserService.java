@@ -2,13 +2,13 @@ package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,6 +37,7 @@ public class UserService {
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(acIds.getDfltBusinessUnit());
         List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(loginId,acIds.getDfltBusinessUnit());
         Map consolidatedSecurityGroupMap = consolidateSecurityGroups(securityGroups, gBusinessUnit);
+        AcIdSupplierRel acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, acIds.getDfltBusinessUnit());
         
         List securityGroupList = new ArrayList();
         for (AcSecurityGroup acSecurityGroup: securityGroups){
@@ -49,6 +50,7 @@ public class UserService {
         userMap.put("gBusinessUnit", gBusinessUnit);
         userMap.put("securityGroupMap", consolidatedSecurityGroupMap);
         userMap.put("menuAccessMap", menuAccessMap);
+        userMap.put("acIdSupplierRel", acIdSupplierRel);
         return userMap;
     }
     

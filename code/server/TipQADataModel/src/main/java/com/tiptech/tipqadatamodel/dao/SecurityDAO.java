@@ -1,15 +1,18 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import static org.jboss.logging.MDC.put;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -77,5 +80,13 @@ public class SecurityDAO {
         return menuAccessMap;
     }
     
+    public AcIdSupplierRel getAcidSupplierRel(String loginId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdSupplierRel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("loginid", loginId));
+        AcIdSupplierRel acIdSupplierRel = (AcIdSupplierRel)cr.uniqueResult();
+        return acIdSupplierRel;
+    }
     
 }
