@@ -2,6 +2,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalResponse;
+import com.tiptech.tipqadatamodel.dto.CorrectiveActionDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformanceDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqaweb.service.ItemApprovalService;
 import com.tiptech.tipqaweb.service.ReceivingInspectionService;
@@ -71,18 +73,18 @@ public class TestController {
     }
 
     @RequestMapping(value = "/testReceivingCorrectiveAction", method = RequestMethod.POST)
-    public ModelAndView testCorrectiveAction(HttpSession session) { //Check if correct method name.
+    public ModelAndView testCorrectiveAction(HttpSession session) throws Exception { //Check if correct method name.
         RecordStatus recordStatus = RecordStatus.Open;
         Map userMap = (HashMap)session.getAttribute("userMap");
-        List stuff = receivingCorrectiveActionService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
+        List<CorrectiveActionDTO> stuff = receivingCorrectiveActionService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
     }
 
     @RequestMapping(value = "/testReceivingNonconformance", method = RequestMethod.POST)
-    public ModelAndView testNonconformance(HttpSession session) { //Check if correct method name.
+    public ModelAndView testNonconformance(HttpSession session) throws Exception{ //Check if correct method name.
         RecordStatus recordStatus = RecordStatus.Open;
         Map userMap = (HashMap)session.getAttribute("userMap");
-        List stuff = receivingNonconformanceService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
+        List<NonconformanceDTO> stuff = receivingNonconformanceService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
     }
     
