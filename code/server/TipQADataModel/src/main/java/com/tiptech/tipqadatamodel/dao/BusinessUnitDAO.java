@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -28,10 +29,18 @@ public class BusinessUnitDAO {
     }
 
     public AcIds getAcIds(String loginId) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIds.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        AcIds acIds = (AcIds) cr.uniqueResult();
+        AcIds acIds = new AcIds();
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            session.beginTransaction();
+            Criteria cr = session.createCriteria(AcIds.class);
+            cr.add(Restrictions.eq("loginid", loginId));
+            acIds = (AcIds) cr.uniqueResult();
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println(e.getMessage());
+        }
         return acIds;
 
     }

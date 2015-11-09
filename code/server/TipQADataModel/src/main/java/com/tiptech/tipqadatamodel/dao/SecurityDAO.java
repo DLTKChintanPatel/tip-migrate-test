@@ -12,6 +12,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -65,28 +66,28 @@ public class SecurityDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameterList("SECURITYGROUP", securityGroupList);
         List menuAccessList = query.list();
-        
+
         Map menuAccessMap = new HashMap(40);
-        for (Object o :menuAccessList){
+        for (Object o : menuAccessList) {
             MenuItemDTO menuItemDTO = new MenuItemDTO();
-            Object j[] = (Object[])o;
-            menuItemDTO.setAccessType((String)j[0]);
-            menuItemDTO.setMenuItem((String)j[1]);
-            menuItemDTO.setModuleType((String)j[2]);
-            BigDecimal bd = ((BigDecimal)j[3]);
+            Object j[] = (Object[]) o;
+            menuItemDTO.setAccessType((String) j[0]);
+            menuItemDTO.setMenuItem((String) j[1]);
+            menuItemDTO.setModuleType((String) j[2]);
+            BigDecimal bd = ((BigDecimal) j[3]);
             menuItemDTO.setParentMenuId(bd.longValue());
             menuAccessMap.put(menuItemDTO.getMenuItem(), menuItemDTO);
         }
         return menuAccessMap;
     }
-    
+
     public AcIdSupplierRel getAcidSupplierRel(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdSupplierRel.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("loginid", loginId));
-        AcIdSupplierRel acIdSupplierRel = (AcIdSupplierRel)cr.uniqueResult();
+        AcIdSupplierRel acIdSupplierRel = (AcIdSupplierRel) cr.uniqueResult();
         return acIdSupplierRel;
     }
-    
+
 }

@@ -36,7 +36,7 @@ public class TestController {
     public TestController() {
     }
 
-    @RequestMapping(value = "/testLogin", method = RequestMethod.POST)
+    @RequestMapping(value = "/testLogin", method = {RequestMethod.POST, RequestMethod.GET})
     public ModelAndView testLogin() {
         Map userMap = userService.login("vps", "vps");
         ModelAndView modelAndView = new ModelAndView();
@@ -45,7 +45,7 @@ public class TestController {
         return modelAndView;
     }
 
-    @RequestMapping(value = "/testReceivingInspection", method = RequestMethod.POST)
+    @RequestMapping(value = "/testReceivingInspection", method = {RequestMethod.POST, RequestMethod.GET})
     public ModelAndView testDataModel(HttpSession session) {
         Map userMap = (HashMap) session.getAttribute("userMap");
         try {
@@ -64,7 +64,7 @@ public class TestController {
         return new ModelAndView("serviceRequestTester");
     }
 
-    @RequestMapping(value = "/testReceivingCorrectiveAction", method = RequestMethod.POST)
+    @RequestMapping(value = "/testReceivingCorrectiveAction", method = {RequestMethod.POST, RequestMethod.GET})
     public ModelAndView testCorrectiveAction(HttpSession session) { //Check if correct method name.
         RecordStatus recordStatus = RecordStatus.Open;
         Map userMap = (HashMap)session.getAttribute("userMap");
@@ -72,7 +72,7 @@ public class TestController {
         return new ModelAndView("asdf", "asdf", "asdf");
     }
 
-    @RequestMapping(value = "/testReceivingNonconformance", method = RequestMethod.POST)
+    @RequestMapping(value = "/testReceivingNonconformance", method = {RequestMethod.POST, RequestMethod.GET})
     public ModelAndView testNonconformance(HttpSession session) { //Check if correct method name.
         RecordStatus recordStatus = RecordStatus.Open;
         Map userMap = (HashMap)session.getAttribute("userMap");

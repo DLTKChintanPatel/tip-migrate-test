@@ -51,5 +51,6 @@
     <modules>
         <module>TipQAWeb</module>
         <module>TipQADataModel</module>
+        <module>mavenproject1</module>
     </modules>
 </project>

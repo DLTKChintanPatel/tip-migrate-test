@@ -12,7 +12,9 @@ import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.ObjectPostProcessor;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.web.csrf.CsrfFilter;
@@ -30,13 +32,16 @@ import org.springframework.web.util.WebUtils;
 @RestController
 @SessionAttributes
 public class LoginController {
- /*   
+    
+    @Autowired
     UserService userService;
     
+   
     public LoginController() {
         userService = new UserService();
     }
 
+    /*
     // Split this out into SecurityConfig.java?
     @Configuration
     //@Order(SecurityProperties.ACCESS_OVERRIDE_ORDER) //Spring security uses this, but this isn't working properly, likely due to some changes required in the pom.xml
@@ -81,7 +86,7 @@ public class LoginController {
             }
 
     }
-
+*/
     //This is used for simple checks of whether the user is authentificated
     @RequestMapping("/user")
     public Principal user(Principal user) {
@@ -95,7 +100,7 @@ public class LoginController {
             return Collections.singletonMap("token", session.getId());
     }
     
-    @RequestMapping(value="/login", method=RequestMethod.POST)
+    @RequestMapping(value="/login", method={RequestMethod.POST, RequestMethod.GET})
     public Map<String,Object> login(Login login)
     {
         Map info = userService.login(login.username, login.password);
@@ -107,5 +112,5 @@ public class LoginController {
         public String username;
         public String password;
     }
-    */
+
 }
