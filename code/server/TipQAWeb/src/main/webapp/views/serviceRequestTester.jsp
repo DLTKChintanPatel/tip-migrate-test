@@ -21,6 +21,10 @@
             <h1>Corrective Action</h1>
             <input type="submit" value="Submit"/>
         </s:form>
+        <s:form method="POST" action="/TipQAWeb/itemApproval" >
+            <h1>Corrective Action</h1>
+            <input type="submit" value="Submit"/>
+        </s:form>
         <s:form method="POST" action="/TipQAWeb/testReceivingNonconformance" >
             <h1>Nonconformance</h1>
             <input type="submit" value="Submit"/>
