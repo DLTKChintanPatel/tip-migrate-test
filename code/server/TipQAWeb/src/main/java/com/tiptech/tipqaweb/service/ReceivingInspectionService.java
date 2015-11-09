@@ -1,6 +1,7 @@
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.ReceivingInspectionDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -25,8 +26,10 @@ public class ReceivingInspectionService {
         AcIdsBum acIdsBum = (AcIdsBum)userMap.get("acIdsBum");
         String restrictedSupplier = acIdsBum.getRestrictSupplier();
         GBusinessUnit gBusinessUnit = (GBusinessUnit)userMap.get("gBusinessUnit");
-        List<RiRecord> receivingInspections = receivingInspectionDAO.getReceivingInspections(restrictedSupplier, gBusinessUnit.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode(), gBusinessUnit.getDefaultSiteCode(), recordStatus);
-
+        AcIdSupplierRel acIdSupplierRel = (AcIdSupplierRel) userMap.get("acIdSupplierRel");
+        
+        List<RiRecord> receivingInspections = receivingInspectionDAO.getReceivingInspections(restrictedSupplier, acIdSupplierRel.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode(), acIdSupplierRel.getSiteCode(), recordStatus);
+        
         List<ReceivingInspectionDTO> dtoList = new ArrayList(receivingInspections.size());
         for (RiRecord riRecord: receivingInspections) {
             ReceivingInspectionDTO receivingInspectionDTO = new ReceivingInspectionDTO();

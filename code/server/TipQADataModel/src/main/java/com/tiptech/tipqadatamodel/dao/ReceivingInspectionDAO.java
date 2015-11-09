@@ -8,6 +8,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -45,7 +46,13 @@ public class ReceivingInspectionDAO {
         }
 
         if (activateSupplierBySiteCode.equals("T")) {
-            cr.add(Restrictions.eq("siteCode", siteCode));
+            if (siteCode == null) {
+                Disjunction disjunction = Restrictions.disjunction();
+                disjunction.add(Restrictions.isNull("siteCode"));
+                cr.add(disjunction);
+            } else {
+                cr.add(Restrictions.eq("siteCode", siteCode));
+            }
             cr.add(Restrictions.eq("businessUnit", businessUnit));
         }
 
