@@ -43,17 +43,10 @@
           class="org.springframework.web.servlet.mvc.annotation.DefaultAnnotationHandlerMapping">
     </bean>
     
-    <!-- Configure Spring Security -->
-    <bean id="csrfTokenRepository"
-          class="org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository">
-        <property name="headerName" value="X-XSRF-TOKEN" />
-    </bean>
-    
+    <!--
     <security:http auto-config="true">
         <security:intercept-url pattern="/login" access="permitAll" />
         <security:intercept-url pattern="/test**" access="hasRole('USER')" />
-        <security:csrf token-repository-ref="csrfTokenRepository"/>
-        <form-login  authentication-failure-url="/login" />
     </security:http>
  
     <security:authentication-manager>
@@ -63,5 +56,5 @@
             </security:user-service>
         </security:authentication-provider>
     </security:authentication-manager>
-    
+    -->
 </beans>

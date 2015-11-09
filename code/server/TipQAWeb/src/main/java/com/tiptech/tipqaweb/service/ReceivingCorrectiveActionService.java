@@ -40,7 +40,7 @@ public class ReceivingCorrectiveActionService {
                                                 supplierSite,
                                                 caWhoResp,
                                                 null, 
-                                                recordStatus.toString(), 
+                                                recordStatus, 
                                                 null);
             return receivingCorrectiveActions;
         }
