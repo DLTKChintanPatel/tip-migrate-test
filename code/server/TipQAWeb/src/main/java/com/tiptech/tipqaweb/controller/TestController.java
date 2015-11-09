@@ -96,7 +96,7 @@ public class TestController {
         req.setOrderNum(null);
         req.setPartNum(null);
         req.setSerials(null);
-        ItemApprovalResponse stuff = itemApprovalService.getItemApprovals(req);//Hardcoded for test.
+        List<ItemApprovalResponse> stuff = itemApprovalService.getItemApprovals(req);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
     }
 

@@ -29,9 +29,9 @@ public class ItemApprovalDAO {
         cr.add(Restrictions.eq("partNum", itemApprovalRequest.getPartNum()));
         cr.add(Restrictions.eq("serials", itemApprovalRequest.getSerials()));
 
-        List asdf = cr.list();
+        List approvalList = cr.list();
         
-        return asdf;
+        return approvalList;
     }
     
     public void setSessionFactory(SessionFactory sessionFactory) {

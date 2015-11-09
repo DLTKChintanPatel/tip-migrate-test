@@ -16,9 +16,9 @@ public class ItemApprovalService {
     @Autowired
     private ItemApprovalDAO itemApprovalDAO ;
 
-    public ItemApprovalResponse getItemApprovals(ItemApprovalRequest itemApprovalRequest) {
-        List asdf = itemApprovalDAO.getItemApprovalResponse(itemApprovalRequest);
-        return new ItemApprovalResponse();
+    public List<ItemApprovalResponse> getItemApprovals(ItemApprovalRequest itemApprovalRequest) {
+        List<ItemApprovalResponse> approvalList = itemApprovalDAO.getItemApprovalResponse(itemApprovalRequest);
+        return approvalList;
     }
     
 }
