@@ -1,9 +1,0 @@
-node_modules
-jspm_packages
-bower_components
-compiled
-dist
-.DS_STORE
-npm-debug.log
-build
-css
