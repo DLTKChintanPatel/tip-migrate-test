@@ -10,15 +10,15 @@ import org.springframework.web.bind.annotation.RestController;
  
 @RestController
 public class DeviceApprovalController {
-/*    Ben    
+  
     @Autowired
-    ItemApprovalService itemApprovalService
+    ItemApprovalService itemApprovalService;
 
     @RequestMapping("/integration/DeviceApproval")
     public ItemApprovalResponse itemApproval(@RequestParam(value="itemApprovalRequest") ItemApprovalRequest itemApprovalRequest) {
         ItemApprovalResponse itemApprovalResponse = new ItemApprovalResponse();
-        itemApprovalService.getItemApproval(itemApprovalRequest);
+        itemApprovalService.getItemApprovals(itemApprovalRequest);
         return itemApprovalResponse;
     }
-*/    
+   
 }

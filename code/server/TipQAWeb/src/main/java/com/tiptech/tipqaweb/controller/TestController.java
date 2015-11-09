@@ -1,6 +1,11 @@
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
+import com.tiptech.tipqadatamodel.dto.ItemApprovalResponse;
+import com.tiptech.tipqadatamodel.dto.CorrectiveActionDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformanceDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqaweb.service.ItemApprovalService;
 import com.tiptech.tipqaweb.service.ReceivingInspectionService;
 import com.tiptech.tipqaweb.service.ReceivingCorrectiveActionService;
 import com.tiptech.tipqaweb.service.ReceivingNonconformanceService;
@@ -31,12 +36,15 @@ public class TestController {
     private ReceivingNonconformanceService receivingNonconformanceService;
 
     @Autowired
+    private ItemApprovalService itemApprovalService;
+    
+    @Autowired
     private UserService userService;
 
     public TestController() {
     }
 
-    @RequestMapping(value = "/testLogin", method = {RequestMethod.POST, RequestMethod.GET})
+    @RequestMapping(value = "/testLogin", method = RequestMethod.POST)
     public ModelAndView testLogin() {
         Map userMap = userService.login("vps", "vps");
         ModelAndView modelAndView = new ModelAndView();
@@ -45,7 +53,7 @@ public class TestController {
         return modelAndView;
     }
 
-    @RequestMapping(value = "/testReceivingInspection", method = {RequestMethod.POST, RequestMethod.GET})
+    @RequestMapping(value = "/testReceivingInspection", method = RequestMethod.POST)
     public ModelAndView testDataModel(HttpSession session) {
         Map userMap = (HashMap) session.getAttribute("userMap");
         try {
@@ -64,19 +72,31 @@ public class TestController {
         return new ModelAndView("serviceRequestTester");
     }
 
-    @RequestMapping(value = "/testReceivingCorrectiveAction", method = {RequestMethod.POST, RequestMethod.GET})
-    public ModelAndView testCorrectiveAction(HttpSession session) { //Check if correct method name.
+    @RequestMapping(value = "/testReceivingCorrectiveAction", method = RequestMethod.POST)
+    public ModelAndView testCorrectiveAction(HttpSession session) throws Exception { //Check if correct method name.
         RecordStatus recordStatus = RecordStatus.Open;
         Map userMap = (HashMap)session.getAttribute("userMap");
-        List stuff = receivingCorrectiveActionService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
+        List<CorrectiveActionDTO> stuff = receivingCorrectiveActionService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
     }
 
-    @RequestMapping(value = "/testReceivingNonconformance", method = {RequestMethod.POST, RequestMethod.GET})
-    public ModelAndView testNonconformance(HttpSession session) { //Check if correct method name.
+    @RequestMapping(value = "/testReceivingNonconformance", method = RequestMethod.POST)
+    public ModelAndView testNonconformance(HttpSession session) throws Exception{ //Check if correct method name.
         RecordStatus recordStatus = RecordStatus.Open;
         Map userMap = (HashMap)session.getAttribute("userMap");
-        List stuff = receivingNonconformanceService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
+        List<NonconformanceDTO> stuff = receivingNonconformanceService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
+        return new ModelAndView("asdf", "asdf", "asdf");
+    }
+    
+    
+    @RequestMapping(value = "/itemApproval", method = RequestMethod.POST)
+    public ModelAndView itemApproval(HttpSession session) { //Check if correct method name.
+        ItemApprovalRequest req = new ItemApprovalRequest();
+        req.setBusinessUnit(null);
+        req.setOrderNum(null);
+        req.setPartNum(null);
+        req.setSerials(null);
+        ItemApprovalResponse stuff = itemApprovalService.getItemApprovals(req);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
     }
 
