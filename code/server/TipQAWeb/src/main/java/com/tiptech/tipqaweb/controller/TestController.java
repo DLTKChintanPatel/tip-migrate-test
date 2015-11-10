@@ -17,14 +17,18 @@ import java.util.List;
 import java.util.Map;
 import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
-@Controller
+@RestController
 @SessionAttributes("userMap")
 public class TestController {
 
@@ -101,6 +105,7 @@ public class TestController {
         return new ModelAndView("asdf", "asdf", "asdf");
     } 
     
+    /*
     @RequestMapping(value = "/itemApproval", method = RequestMethod.POST)
     public ModelAndView itemApproval(HttpSession session) { //Check if correct method name.
         ItemApprovalRequest req = new ItemApprovalRequest();
@@ -110,6 +115,28 @@ public class TestController {
         req.setSerials(null);
         List<ItemApprovalResponse> stuff = itemApprovalService.getItemApprovals(req);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
+    }*/
+    
+    @RequestMapping(value = "/itemApproval", method = RequestMethod.GET)
+    public List<ItemApprovalResponse> itemApproval() { //Check if correct method name.
+        ItemApprovalRequest req = new ItemApprovalRequest();
+        req.setBusinessUnit(null);
+        req.setOrderNum(null);
+        req.setPartNum(null);
+        req.setSerials(null);
+        List<ItemApprovalResponse> stuff = itemApprovalService.getItemApprovals(req);//Hardcoded for test.
+        return stuff;
+    }
+    
+    @RequestMapping(value = "/itemApprovalPost", method = RequestMethod.POST)
+    public ResponseEntity<Integer> itemApproval(@RequestBody int test) { //Check if correct method name.
+        ItemApprovalRequest req = new ItemApprovalRequest();
+        req.setBusinessUnit(null);
+        req.setOrderNum(null);
+        req.setPartNum(null);
+        req.setSerials(null);
+        List<ItemApprovalResponse> stuff = itemApprovalService.getItemApprovals(req);//Hardcoded for test.
+        return new ResponseEntity<Integer>(123, HttpStatus.OK);
     }
 
     public void setReceivingInspectionService(ReceivingInspectionService receivingInspectionService) {
