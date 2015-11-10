@@ -29,18 +29,10 @@ public class BusinessUnitDAO {
     }
 
     public AcIds getAcIds(String loginId) {
-        AcIds acIds = new AcIds();
-        try {
-            Session session = sessionFactory.getCurrentSession();
-            session.beginTransaction();
-            Criteria cr = session.createCriteria(AcIds.class);
-            cr.add(Restrictions.eq("loginid", loginId));
-            acIds = (AcIds) cr.uniqueResult();
-            session.getTransaction().commit();
-        } catch (Exception e) {
-            e.printStackTrace();
-            System.out.println(e.getMessage());
-        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIds.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        AcIds acIds = (AcIds) cr.uniqueResult();
         return acIds;
 
     }
