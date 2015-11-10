@@ -29,6 +29,11 @@
             <h1>Nonconformance</h1>
             <input type="submit" value="Submit"/>
         </s:form>
+        <s:form method="POST" action="/TipQAWeb/testReceivingCommodity" >
+            <h1>Commodity</h1>
+            <input type="submit" value="Submit"/>
+        </s:form>
+        <br>
         <div class="alert alert-danger" ng-show="error">
                 There was a problem logging in. Please try again.
         </div>

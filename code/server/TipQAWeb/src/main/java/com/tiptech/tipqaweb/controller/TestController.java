@@ -123,4 +123,8 @@ public class TestController {
     public void setReceivingNonconformanceService(ReceivingNonconformanceService receivingNonconformanceService) {
         this.receivingNonconformanceService = receivingNonconformanceService;
     }
+    
+    public void setReceivingCommodityService(ReceivingCommodityService receivingCommodityService) {
+        this.receivingCommodityService = receivingCommodityService;
+    }
 }

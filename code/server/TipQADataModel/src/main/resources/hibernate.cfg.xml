@@ -15,6 +15,8 @@
     <!-- Table mappings -->
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiRecord.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/Correct.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/Nonconform.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrCommodityStatus.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdsBum.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIds.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GBusinessUnit.hbm.xml"/>
