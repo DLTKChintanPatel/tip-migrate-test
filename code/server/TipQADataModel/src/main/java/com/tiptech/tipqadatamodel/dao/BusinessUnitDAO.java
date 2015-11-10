@@ -57,8 +57,4 @@ public class BusinessUnitDAO {
         List<GBusinessUnit> children = cr.list();
         return children;
     }
-
-    public void setSessionFactory(SessionFactory sessionFactory) {
-        this.sessionFactory = sessionFactory;
-    }
 }

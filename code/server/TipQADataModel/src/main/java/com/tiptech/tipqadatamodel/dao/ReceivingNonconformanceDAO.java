@@ -86,8 +86,4 @@ public class ReceivingNonconformanceDAO {
             throw e;
         }
     }
-
-    public void setSessionFactory(SessionFactory sessionFactory) {
-        this.sessionFactory = sessionFactory;
-    }
 }
