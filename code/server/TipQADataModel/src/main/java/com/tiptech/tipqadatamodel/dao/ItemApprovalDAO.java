@@ -9,6 +9,8 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +22,7 @@ public class ItemApprovalDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
+    private static final Logger log = LoggerFactory.getLogger(ItemApprovalDAO.class);
 
     public List getItemApprovalResponse(ItemApprovalRequest itemApprovalRequest) {
         Session session = sessionFactory.getCurrentSession();
@@ -27,8 +30,10 @@ public class ItemApprovalDAO {
         cr.add(Restrictions.eq("businessUnit", itemApprovalRequest.getBusinessUnit()));
         cr.add(Restrictions.eq("orderNum", itemApprovalRequest.getOrderNum()));
         cr.add(Restrictions.eq("partNum", itemApprovalRequest.getPartNum()));
-        cr.add(Restrictions.eq("serials", itemApprovalRequest.getSerials()));
+        cr.add(Restrictions.in("serials", itemApprovalRequest.getSerials()));
 
+        log.debug("Yup, we're logging");
+                
         List approvalList = cr.list();
         
         return approvalList;
