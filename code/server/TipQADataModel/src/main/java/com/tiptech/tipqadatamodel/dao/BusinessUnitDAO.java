@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -44,6 +45,16 @@ public class BusinessUnitDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         GBusinessUnit gBusinessUnit = (GBusinessUnit) cr.uniqueResult();
         return gBusinessUnit;
+    }
+    
+    public List<GBusinessUnit> getGBusinessUnitChildren(String parentUnit) {
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GBusinessUnit.class);
+        cr.add(Restrictions.eq("parentBu", parentUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GBusinessUnit> children = cr.list();
+        return children;
     }
 
     public void setSessionFactory(SessionFactory sessionFactory) {
