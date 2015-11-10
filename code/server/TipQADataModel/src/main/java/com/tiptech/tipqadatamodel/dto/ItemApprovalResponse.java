@@ -5,8 +5,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import java.util.List;
-
 /**
  *
  * @author avmin

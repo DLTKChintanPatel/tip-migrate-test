@@ -5,6 +5,8 @@ import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalResponse;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqaweb.service.ItemApprovalService;
 import com.tiptech.tipqaweb.service.ReceivingCommodityService;
@@ -12,6 +14,7 @@ import com.tiptech.tipqaweb.service.ReceivingInspectionService;
 import com.tiptech.tipqaweb.service.ReceivingCorrectiveActionService;
 import com.tiptech.tipqaweb.service.ReceivingNonconformanceService;
 import com.tiptech.tipqaweb.service.UserService;
+import com.tiptech.tipqaweb.service.WorkOrderCompleteService;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -36,15 +39,18 @@ public class TestController {
 
     @Autowired
     private ReceivingNonconformanceService receivingNonconformanceService;
-    
+
     @Autowired
     private ReceivingCommodityService receivingCommodityService;
 
     @Autowired
     private ItemApprovalService itemApprovalService;
-    
+
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    WorkOrderCompleteService workOrderCompleteService;
 
     public TestController() {
     }
@@ -80,27 +86,27 @@ public class TestController {
     @RequestMapping(value = "/testReceivingCorrectiveAction", method = RequestMethod.POST)
     public ModelAndView testCorrectiveAction(HttpSession session) throws Exception { //Check if correct method name.
         RecordStatus recordStatus = RecordStatus.Open;
-        Map userMap = (HashMap)session.getAttribute("userMap");
+        Map userMap = (HashMap) session.getAttribute("userMap");
         List<CorrectiveActionDTO> stuff = receivingCorrectiveActionService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
     }
 
     @RequestMapping(value = "/testReceivingNonconformance", method = RequestMethod.POST)
-    public ModelAndView testNonconformance(HttpSession session) throws Exception{ //Check if correct method name.
+    public ModelAndView testNonconformance(HttpSession session) throws Exception { //Check if correct method name.
         RecordStatus recordStatus = RecordStatus.Open;
-        Map userMap = (HashMap)session.getAttribute("userMap");
+        Map userMap = (HashMap) session.getAttribute("userMap");
         List<NonconformanceDTO> stuff = receivingNonconformanceService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
     }
-   
+
     @RequestMapping(value = "/testReceivingCommodity", method = RequestMethod.POST)
-    public ModelAndView testCommodity(HttpSession session) throws Exception{ //Check if correct method name.
+    public ModelAndView testCommodity(HttpSession session) throws Exception { //Check if correct method name.
         RecordStatus recordStatus = RecordStatus.Open;
-        Map userMap = (HashMap)session.getAttribute("userMap");
+        Map userMap = (HashMap) session.getAttribute("userMap");
         List<CommodityDTO> stuff = receivingCommodityService.getReceivingCommodityRecords(userMap, recordStatus);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
-    } 
-    
+    }
+
     @RequestMapping(value = "/itemApproval", method = RequestMethod.POST)
     public ModelAndView itemApproval(HttpSession session) { //Check if correct method name.
         ItemApprovalRequest req = new ItemApprovalRequest();
@@ -110,6 +116,15 @@ public class TestController {
         req.setSerials(null);
         List<ItemApprovalResponse> stuff = itemApprovalService.getItemApprovals(req);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
+    }
+
+    @RequestMapping(value = "/testIntegration/WOComplete", method = RequestMethod.POST)
+    public ModelAndView workOrderComplete(HttpSession session) { //Check if correct method name.
+        WorkOrderCompleteRequest workOrderCompleteRequest = new WorkOrderCompleteRequest();
+        workOrderCompleteRequest.setBusinessUnit("DEM");
+        workOrderCompleteRequest.setOrderNum("TG1000");
+        WorkOrderCompleteResponse workOrderCompleteResponse = workOrderCompleteService.calculateWorkOrderComplete(workOrderCompleteRequest);
+        return  new ModelAndView("serviceRequestTester");
     }
 
     public void setReceivingInspectionService(ReceivingInspectionService receivingInspectionService) {

@@ -25,6 +25,11 @@
             <h1>Item Approval</h1>
             <input type="submit" value="Submit"/>
         </s:form>
+        <s:form method="POST" action="/TipQAWeb/testIntegration/WOComplete" >
+            <h1>Work Order Complete</h1>
+            <input type="submit" value="Submit"/>
+        </s:form>
+
         <s:form method="POST" action="/TipQAWeb/testReceivingNonconformance" >
             <h1>Nonconformance</h1>
             <input type="submit" value="Submit"/>
