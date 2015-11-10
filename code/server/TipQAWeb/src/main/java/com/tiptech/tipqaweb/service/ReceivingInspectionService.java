@@ -1,6 +1,6 @@
 package com.tiptech.tipqaweb.service;
 
-import com.tiptech.tipqadatamodel.dao.ReceivingInspectionDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
 public class ReceivingInspectionService {
   
     @Autowired
-    private ReceivingInspectionDAO receivingInspectionDAO;
+    private InspectionDAO receivingInspectionDAO;
     
     public List<ReceivingInspectionDTO> getReceivingInspectionRecords(Map userMap, RecordStatus recordStatus) throws Exception {
         AcIdsBum acIdsBum = (AcIdsBum)userMap.get("acIdsBum");

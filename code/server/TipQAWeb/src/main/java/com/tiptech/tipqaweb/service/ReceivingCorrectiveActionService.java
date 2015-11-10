@@ -1,7 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.service;
 
-import com.tiptech.tipqadatamodel.dao.ReceivingCorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
 public class ReceivingCorrectiveActionService {
   
     @Autowired
-    private ReceivingCorrectiveActionDAO receivingCorrectiveActionDAO;
+    private InspectionDAO inspectionDAO;
     
     public List getReceivingCorrectiveActionRecords(Map userMap, RecordStatus recordStatus) {
         try {
@@ -34,7 +34,7 @@ public class ReceivingCorrectiveActionService {
                 supplierSite = acIdsBum.getRestrictSupplierSite();
                 caWhoResp = acIdsBum.getLoginid();
             }
-            List receivingCorrectiveActions = receivingCorrectiveActionDAO.getReceivingCorrectiveActions(
+            List receivingCorrectiveActions = inspectionDAO.getReceivingCorrectiveActions(
                                                 businessUnit, 
                                                 custNum, 
                                                 supplier,

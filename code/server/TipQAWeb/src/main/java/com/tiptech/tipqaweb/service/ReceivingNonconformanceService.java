@@ -1,7 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.service;
 
-import com.tiptech.tipqadatamodel.dao.ReceivingNonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
 public class ReceivingNonconformanceService {
   
     @Autowired
-    private ReceivingNonconformanceDAO receivingNonconformanceDAO;
+    private InspectionDAO inspectionDAO;
     
     public List<NonconformanceDTO> getReceivingCorrectiveActionRecords(Map userMap, RecordStatus recordStatus) throws Exception{
         try {
@@ -45,7 +45,7 @@ public class ReceivingNonconformanceService {
                 }
                 loginID = acIdsBum.getLoginid();
             }
-            List<Nonconform> receivingNonconformances = receivingNonconformanceDAO.getReceivingNonconformances(
+            List<Nonconform> receivingNonconformances = inspectionDAO.getReceivingNonconformances(
                                             businessUnit,
                                             custNum,
                                             supplier,

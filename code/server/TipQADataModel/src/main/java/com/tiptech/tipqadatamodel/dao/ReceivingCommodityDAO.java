@@ -37,8 +37,4 @@ public class ReceivingCommodityDAO {
             throw e;
         }
     }
-    
-    public void setSessionFactory(SessionFactory sessionFactory) {
-        this.sessionFactory = sessionFactory;
-    }    
 }
