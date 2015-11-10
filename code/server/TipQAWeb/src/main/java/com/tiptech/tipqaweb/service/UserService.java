@@ -35,7 +35,7 @@ public class UserService {
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, acIds.getDfltBusinessUnit());
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(acIds.getDfltBusinessUnit());
-        List<GBusinessUnit> childBusinessUnits = businessUnitDAO.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
+        //List<GBusinessUnit> childBusinessUnits = businessUnitDAO.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
         List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(loginId,acIds.getDfltBusinessUnit());
         Map consolidatedSecurityGroupMap = consolidateSecurityGroups(securityGroups, gBusinessUnit);
         AcIdSupplierRel acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, acIds.getDfltBusinessUnit());
@@ -49,7 +49,7 @@ public class UserService {
         
         userMap.put("acIdsBum", acIdsBum);
         userMap.put("gBusinessUnit", gBusinessUnit);
-        userMap.put("childBusinessUnits", childBusinessUnits);
+       // userMap.put("childBusinessUnits", childBusinessUnits);
         userMap.put("securityGroupMap", consolidatedSecurityGroupMap);
         userMap.put("menuAccessMap", menuAccessMap);
         userMap.put("acIdSupplierRel", acIdSupplierRel);
