@@ -1,8 +1,11 @@
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
+import com.tiptech.tipqadatamodel.dto.ItemApprovalResponse;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqaweb.service.ItemApprovalService;
 import com.tiptech.tipqaweb.service.ReceivingInspectionService;
 import com.tiptech.tipqaweb.service.ReceivingCorrectiveActionService;
 import com.tiptech.tipqaweb.service.ReceivingNonconformanceService;
@@ -32,6 +35,9 @@ public class TestController {
     @Autowired
     private ReceivingNonconformanceService receivingNonconformanceService;
 
+    @Autowired
+    private ItemApprovalService itemApprovalService;
+    
     @Autowired
     private UserService userService;
 
@@ -79,6 +85,18 @@ public class TestController {
         RecordStatus recordStatus = RecordStatus.Open;
         Map userMap = (HashMap)session.getAttribute("userMap");
         List<NonconformanceDTO> stuff = receivingNonconformanceService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
+        return new ModelAndView("asdf", "asdf", "asdf");
+    }
+    
+    
+    @RequestMapping(value = "/itemApproval", method = RequestMethod.POST)
+    public ModelAndView itemApproval(HttpSession session) { //Check if correct method name.
+        ItemApprovalRequest req = new ItemApprovalRequest();
+        req.setBusinessUnit(null);
+        req.setOrderNum(null);
+        req.setPartNum(null);
+        req.setSerials(null);
+        List<ItemApprovalResponse> stuff = itemApprovalService.getItemApprovals(req);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
     }
 

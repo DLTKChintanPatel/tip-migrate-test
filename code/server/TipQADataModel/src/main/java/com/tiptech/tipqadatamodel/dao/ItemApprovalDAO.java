@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalResponse;
+import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -19,23 +20,18 @@ public class ItemApprovalDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-/*    Ben
-    public ItemApprovalResponse getItemApprovalResponse(ItemApprovalRequest itemApprovalRequest) {
+
+    public List getItemApprovalResponse(ItemApprovalRequest itemApprovalRequest) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", itemApprovalRequest.getBusinessUnit()));
-        cr.add(Restrictions.eq("RStatus", "A"))  ;
+        cr.add(Restrictions.eq("orderNum", itemApprovalRequest.getOrderNum()));
+        cr.add(Restrictions.eq("partNum", itemApprovalRequest.getPartNum()));
+        cr.add(Restrictions.eq("serials", itemApprovalRequest.getSerials()));
 
-    }
-*/    
-   // throw-out all of the following: 
-    public AcIdsBum getAcIdsBum(String loginId, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIdsBum.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
-        return acIdsBum;
+        List approvalList = cr.list();
+        
+        return approvalList;
     }
     
     public void setSessionFactory(SessionFactory sessionFactory) {
