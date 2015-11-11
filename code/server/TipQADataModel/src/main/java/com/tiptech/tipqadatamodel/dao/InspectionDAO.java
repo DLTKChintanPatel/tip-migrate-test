@@ -1,6 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -61,8 +62,8 @@ public class InspectionDAO {
 
         List riRecords = cr.list();
         return riRecords;
-
     }
+
     public List<Nonconform> getReceivingNonconformances(String businessUnit, String custNum, String supplier, String siteCode, String loginID, String userAvailNCTypes, RecordStatus recordStatus, String date) {
         try {
             //Base query:
@@ -78,44 +79,44 @@ public class InspectionDAO {
             sql.append("AND  (n.BUSINESS_UNIT=NCLINE_D.BUSINESS_UNIT (+)) ");
             sql.append("AND  (n.BUSINESS_UNIT = :BUSINESS_UNIT) ");
             //Now we append additional filters based on session information:
-            if (custNum != null){
+            if (custNum != null) {
                 sql.append(" AND (n.CUSTOMER_NUMBER = :CUST_NUM) ");
             }
-            if (supplier != null){
+            if (supplier != null) {
                 sql.append(" AND (n.NC_SUPPLIER = :SUPPLIER) ");
             }
-            if (siteCode != null){
+            if (siteCode != null) {
                 sql.append("AND (n.SITE_CODE = :SITE_CODE) ");
                 sql.append("AND (n.NC_WHO_RESP = :LOGIN_ID ");
                 sql.append("OR NC_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE = 'T' ");
-                    sql.append("OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' ");
-                    sql.append("AND NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'C' ");
-                    sql.append("AND NCLINE_C.CA_CODE ");
-                    sql.append("IN (SELECT CAUSE_CODE ");
-                        sql.append("FROM G_CAUSE_CODES ");
-                        sql.append("WHERE ALLOW_PORTAL_VIEW = 'T' ");
-                        sql.append("OR CHARGE_V = 'T')) ");
-                    sql.append("OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' ");
-                    sql.append("AND NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'D' ");
-                    sql.append("AND NCLINE_D.CAUSE_CODE ");
-                    sql.append("IN (SELECT CAUSE_CODE ");
-                        sql.append("FROM G_CAUSE_CODES ");
-                        sql.append("WHERE ALLOW_PORTAL_VIEW = 'T' ");
-                        sql.append("OR CHARGE_V = 'T')) ");
-                    sql.append("OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' ");
-                    sql.append("AND (NCLINE_D.CAUSE_CODE ");
-                        sql.append("IN (Select CAUSE_CODE ");
-                            sql.append("FROM G_CAUSE_CODES ");
-                            sql.append("WHERE ALLOW_PORTAL_VIEW = 'T' ");
-                            sql.append("OR CHARGE_V = 'T')) ");
-                    sql.append("OR (NCLINE_C.CA_CODE ");
-                    sql.append("IN (SELECT CAUSE_CODE ");
-                        sql.append("FROM G_CAUSE_CODES ");
-                        sql.append("WHERE ALLOW_PORTAL_VIEW = 'T' ");
-                        sql.append("OR CHARGE_V = 'T')))) ");
+                sql.append("OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' ");
+                sql.append("AND NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'C' ");
+                sql.append("AND NCLINE_C.CA_CODE ");
+                sql.append("IN (SELECT CAUSE_CODE ");
+                sql.append("FROM G_CAUSE_CODES ");
+                sql.append("WHERE ALLOW_PORTAL_VIEW = 'T' ");
+                sql.append("OR CHARGE_V = 'T')) ");
+                sql.append("OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' ");
+                sql.append("AND NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'D' ");
+                sql.append("AND NCLINE_D.CAUSE_CODE ");
+                sql.append("IN (SELECT CAUSE_CODE ");
+                sql.append("FROM G_CAUSE_CODES ");
+                sql.append("WHERE ALLOW_PORTAL_VIEW = 'T' ");
+                sql.append("OR CHARGE_V = 'T')) ");
+                sql.append("OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' ");
+                sql.append("AND (NCLINE_D.CAUSE_CODE ");
+                sql.append("IN (Select CAUSE_CODE ");
+                sql.append("FROM G_CAUSE_CODES ");
+                sql.append("WHERE ALLOW_PORTAL_VIEW = 'T' ");
+                sql.append("OR CHARGE_V = 'T')) ");
+                sql.append("OR (NCLINE_C.CA_CODE ");
+                sql.append("IN (SELECT CAUSE_CODE ");
+                sql.append("FROM G_CAUSE_CODES ");
+                sql.append("WHERE ALLOW_PORTAL_VIEW = 'T' ");
+                sql.append("OR CHARGE_V = 'T')))) ");
             }
             //TODO add "User Avilable NC Types View List" stuff
-            switch (recordStatus){
+            switch (recordStatus) {
                 case Open:
                     sql.append(" AND (NOT(n.NC_STATUS IN ('CLS','VD')))");
                     break;
@@ -132,26 +133,26 @@ public class InspectionDAO {
             query.addEntity(Nonconform.class);
             //Set up the sql bindings:
             query.setParameter("BUSINESS_UNIT", businessUnit);
-            if (custNum != null){
+            if (custNum != null) {
                 query.setParameter("CUST_NUM", custNum);
             }
-            if (supplier != null){
+            if (supplier != null) {
                 query.setParameter("SUPPLIER", supplier);
             }
-            if (siteCode != null){
+            if (siteCode != null) {
                 query.setParameter("SITE_CODE", siteCode);
                 query.setParameter("LOGIN_ID", loginID);
             }
-            if (recordStatus.toString().compareToIgnoreCase("ClosedInLast365")==0){
+            if (recordStatus.toString().compareToIgnoreCase("ClosedInLast365") == 0) {
                 query.setParameter("DATE", date);
             }
             List nonconformances = query.list();
             return nonconformances;
-        }
-        catch (Exception e){
+        } catch (Exception e) {
             throw e;
         }
     }
+
     public List<Correct> getReceivingCorrectiveActions(String businessUnit, String custNum, String supplier, String supplierSite, String caWhoResp, String userAvailCATypes, RecordStatus recordStatus, String date) {
         try {
             StringBuilder sql = new StringBuilder(2048);
@@ -165,13 +166,13 @@ public class InspectionDAO {
             sql.append("AND (c.BUSINESS_UNIT=CALINE_CA_CO.BUSINESS_UNIT(+)) ");
             sql.append("AND (c.BUSINESS_UNIT = :BUSINESS_UNIT)");
             //Now we append additional filters based on session information:
-            if (custNum != null){
+            if (custNum != null) {
                 sql.append(" AND (c.CUSTOMER_NUMBER = :CUST_NUM)");
             }
-            if (supplier != null){
+            if (supplier != null) {
                 sql.append(" AND (c.CA_SUPPLIER = :SUPPLIER)");
             }
-            if (supplierSite != null){
+            if (supplierSite != null) {
                 sql.append(" AND (c.SITE_CODE = :SUPPLIER_SITE)");
                 sql.append(" AND (c.CA_WHO_RESP = :CA_WHO_RESP ");
                 sql.append("OR CA_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE = 'T' ");
@@ -181,14 +182,14 @@ public class InspectionDAO {
                 sql.append("OR CHARGE_V = 'T')))");
             }
             /* Commented out until user log in process is documented.
-            if (userAvailCATypes != null){//This needs to be looked at.
-                sqlString += " AND (c.CA_TYPE IN  User Available Ca Types View)";
-            }
-            else{//If 'User Available Ca Types View' is blank:
-                sqlString += " AND (c.CA_TYPE IN ('999'))";
-            }
-            */
-            switch (recordStatus){
+             if (userAvailCATypes != null){//This needs to be looked at.
+             sqlString += " AND (c.CA_TYPE IN  User Available Ca Types View)";
+             }
+             else{//If 'User Available Ca Types View' is blank:
+             sqlString += " AND (c.CA_TYPE IN ('999'))";
+             }
+             */
+            switch (recordStatus) {
                 case Open:
                     sql.append(" AND (NOT(c.CA_STATUS IN ('CLS','VD')))");
                     break;
@@ -205,25 +206,77 @@ public class InspectionDAO {
             query.addEntity(Correct.class);
             //Set up the sql bindings:
             query.setParameter("BUSINESS_UNIT", businessUnit);
-            if (custNum != null){
+            if (custNum != null) {
                 query.setParameter("CUST_NUM", custNum);
             }
-            if (supplier != null){
+            if (supplier != null) {
                 query.setParameter("SUPPLIER", supplier);
             }
-            if (supplierSite != null){
+            if (supplierSite != null) {
                 query.setParameter("SUPPLIER_SITE", supplierSite);
                 query.setParameter("CA_WHO_RESP", caWhoResp);
             }
-            if (recordStatus.toString().compareToIgnoreCase("ClosedInLast365")==0){
+            if (recordStatus.toString().compareToIgnoreCase("ClosedInLast365") == 0) {
                 query.setParameter("DATE", date);
             }
             List correctiveActions = query.list();
             return correctiveActions;
-        }
-        catch (Exception e){
+        } catch (Exception e) {
             throw e;
         }
     }
 
+    public Long getNonConformCount(String workOrder, String businessUnit) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT count(*) as OPEN_NC_COUNT ");
+        sql.append("from NONCONFORM  ");
+        sql.append("where ((WORK_ORDER = :WORK_ORDER) or exists (Select WORK_ORDER  ");
+        sql.append("						from NC_MULTIPLE_WORK_ORDERS  ");
+        sql.append("						where NCSN = NONCONFORM.NCSN  ");
+        sql.append("    					and BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT  ");
+        sql.append("						and WORK_ORDER = :WORK_ORDER))  ");
+        sql.append("						and (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+        sql.append("						and (NC_STATUS <> 'VD')  ");
+        sql.append("						and (NC_STATUS <> 'CLS') ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("WORK_ORDER", workOrder);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        Long count = (Long)query.uniqueResult();
+        return count;
+    }
+    
+    public int getOpenInspectionCount(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpRecord.class);
+
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        String inspStatuses[] = {"W", "S"};
+        cr.add(Restrictions.in("inspStatus", inspStatuses));
+        
+        cr.add(Restrictions.eq("rStatus", "A"));
+
+
+        int openInspectionCount = cr.list().size();
+
+        return openInspectionCount;
+    }
+
+        public IpRecord getOneIpRecord(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpRecord.class);
+
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.eq("stepOrder", stepOrder));
+        cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
+        
+        IpRecord ipRecord = (IpRecord) cr.uniqueResult();
+
+        return ipRecord;
+    }
 }
