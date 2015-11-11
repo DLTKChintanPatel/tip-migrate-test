@@ -118,8 +118,8 @@ public class TestController {
 
     @RequestMapping(value = "/itemApproval", method = RequestMethod.POST)
     public @ResponseBody List<ItemApprovalResponse> itemApproval(@RequestBody ItemApprovalRequest req) { //Check if correct method name.
-        List<ItemApprovalResponse> stuff = itemApprovalService.getItemApprovals(req);//Hardcoded for test.
-        return stuff;
+        List<ItemApprovalResponse> resp = itemApprovalService.getItemApprovals(req);//Hardcoded for test.
+        return resp;
     }
 
     @RequestMapping(value = "/testIntegration/WOComplete", method = RequestMethod.POST)
