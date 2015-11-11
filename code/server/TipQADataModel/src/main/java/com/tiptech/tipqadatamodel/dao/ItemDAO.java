@@ -75,7 +75,7 @@ public class ItemDAO {
 
     public Long getSnUpperLevelSumUlQuantity(String workOrder, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append("SELECT SUM(UL_QUANTITY) as CONFIG_COUNT ");
+        sb.append("SELECT SUM(UL_QUANTITY)  ");
         sb.append("from SN_UPPER_LEVEL  ");
         sb.append("where (WORK_ORDER = :WORK_ORDER)  ");
         sb.append("and ((UL_SERIAL_NUMBER IS NULL) or (UL_SERIAL_NUMBER = '')) ");
@@ -87,7 +87,8 @@ public class ItemDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
         Long configCount = (Long) query.uniqueResult();
-
+        
+        if (configCount == null) configCount = 0L;
         return configCount;
     }
 
@@ -101,11 +102,11 @@ public class ItemDAO {
         sb.append("and (R_STATUS = 'A') ");
 
         if (isConfigComplete.length() > 0) {
-            sb.append("and (IS_CONFIG_COMPLETE = " + isConfigComplete + ") ");
+            sb.append("and (IS_CONFIG_COMPLETE = '" + isConfigComplete + "') ");
         }
 
         if (deviceApproved.length() > 0) {
-            sb.append("and DEVICE_APPROVED = " + deviceApproved + ") ");
+            sb.append("and (DEVICE_APPROVED = '" + deviceApproved + "') ");
         }
 
         Session session = sessionFactory.getCurrentSession();
@@ -134,11 +135,11 @@ public class ItemDAO {
         sb.append("								and OPERATION = :SCRAP_OPERATION) ");
 
         if (isConfigComplete.length() > 0) {
-            sb.append("and (IS_CONFIG_COMPLETE = " + isConfigComplete + ") ");
+            sb.append("and (IS_CONFIG_COMPLETE = '" + isConfigComplete + "') ");
         }
 
         if (deviceApproved.length() > 0) {
-            sb.append("and DEVICE_APPROVED = " + deviceApproved + ") ");
+            sb.append("and DEVICE_APPROVED = '" + deviceApproved + "') ");
         }
         
         Session session = sessionFactory.getCurrentSession();

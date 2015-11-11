@@ -1,6 +1,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.SnSetup;
+import java.math.BigDecimal;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -15,7 +15,7 @@ public class TransactionDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public Long getSnTransHistDateCodeQty(String workOrder, String businessUnit, String operation, long stepOrder, long stepOrderSub) {
+    public BigDecimal getSnTransHistDateCodeQty(String workOrder, String businessUnit, String operation, long stepOrder, long stepOrderSub) {
         StringBuilder sb = new StringBuilder(200);
         sb.append("SELECT SUM(DATE_CODE_QUANTITY) as DATE_CODE_QUANTITY_SUM ");
         sb.append("	from SN_TRANS_HIST  ");
@@ -28,18 +28,17 @@ public class TransactionDAO {
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
-        query.addEntity(SnSetup.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("OPERATION", operation);
         query.setParameter("STEP_ORDER", stepOrder);
         query.setParameter("STEP_ORDER_SUB", stepOrderSub);
 
-        Long dateCodeQty = (Long) query.uniqueResult();
+        BigDecimal dateCodeQty = (BigDecimal) query.uniqueResult();
         return dateCodeQty;
     }
 
-    public Long getSnTransHistScrappedSerialNumbers(String workOrder, String businessUnit, String operation) {
+    public BigDecimal getSnTransHistScrappedSerialNumbers(String workOrder, String businessUnit, String operation) {
         StringBuilder sb = new StringBuilder(200);
         sb.append("select count(distinct SERIALNUM) ");
         sb.append("from SN_TRANS_HIST  ");
@@ -52,12 +51,11 @@ public class TransactionDAO {
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
-        query.addEntity(SnSetup.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("OPERATION", operation);
 
-        Long scrapCount = (Long) query.uniqueResult();
+        BigDecimal scrapCount = (BigDecimal) query.uniqueResult();
         return scrapCount;
     }
 

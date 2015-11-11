@@ -45,8 +45,8 @@ public class WorkOrderCompleteService {
         BigDecimal orderQty = new BigDecimal(0L);
         GBusinessUnit gBusinessUnit = null;
         GItemMaster gItemMaster = null;
-        Long orderQtySN = 0L;
-        Long orderQtySNScrapped = 0L;
+        BigDecimal orderQtySN = new BigDecimal(0L);
+        BigDecimal orderQtySNScrapped = new BigDecimal(0L);
         Long orderQtyIP = 0L;
         BigDecimal orderQtyIPAccept = new BigDecimal(0L);
         BigDecimal orderQtyIPScrap = new BigDecimal(0L);
@@ -66,10 +66,10 @@ public class WorkOrderCompleteService {
 
         // Check for open NCs 
         if ((gBusinessUnit.getPrvntWoCloseOpenNc().equals("T")) && (gItemMaster.getPrvntWoCloseOpenNc().equals("T"))) {
-            long openNcCount = inspectionDAO.getNonConformCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
-            if (openNcCount > 0) {
+            BigDecimal openNcCount = inspectionDAO.getNonConformCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
+            if (openNcCount.compareTo(new BigDecimal(0)) == 1) {
                 workOrderCompleteResponse.setCanClose("N");
-                workOrderCompleteResponse.getResults().add("There are " + openNcCount + " Open Nonconformance(s)");
+                workOrderCompleteResponse.getResults().add("There are " + openNcCount.toPlainString() + " Open Nonconformance(s)");
             }
         }
         // Check for open IPs
@@ -84,8 +84,8 @@ public class WorkOrderCompleteService {
         if ((gBusinessUnit.getPrvntWoCloseMissingConfig().equals("T")) && (gItemMaster.getPrvntWoCloseMissingConfig().equals("T"))) {
             Long configCount = itemDAO.getSnUpperLevelSumUlQuantity(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
             if (configCount == 0) {
-                configCount = itemDAO.getSnUpperLevelConfigScrapCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, null, null);
-                if (configCount == 0) {
+                BigDecimal scrapCount = itemDAO.getSnUpperLevelConfigScrapCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, "", "");
+                if (scrapCount.compareTo(new BigDecimal(0)) == 0) {
                     workOrderCompleteResponse.setCanClose("N");
                     workOrderCompleteResponse.getResults().add("The Part Number associated to the Work Order requires a Traceable Configuration and none is on file");
                 }
@@ -101,24 +101,24 @@ public class WorkOrderCompleteService {
         // Check for incomplete configurations associated to the work order
         if ((gBusinessUnit.getPrvntWoCloseIncompConfig().equals("T")) && (gItemMaster.getPrvntWoCloseIncompConfig().equals("T"))) {
             //First check and see if any non-serialized configuration have been created for this work order that are not marked complete
-            Long configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), "F", "");
-            if (configCount == 0) {
+            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), "F", "");
+            if (configCount.compareTo(new BigDecimal(0)) == 1) {
                 // no incomplete configurations were found for the work order, so now lets check the individual Serial Numbers assigned to the work 
                 // order and the Part Number from the work order that are not marked complete and have not been scrapped.   
                 configCount = itemDAO.getSnUpperLevelConfigScrapCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, "F", "");
-                if (configCount > 0) {
+                if (configCount.compareTo(new BigDecimal(0)) == 1) {
                     workOrderCompleteResponse.setCanClose("N");
-                    workOrderCompleteResponse.getResults().add("The Work Order has " + configCount + " incomplete Traceable Configuration(s)");
+                    workOrderCompleteResponse.getResults().add("The Work Order has " + configCount.toPlainString() + " incomplete Traceable Configuration(s)");
                 }
             }
         }
 
         // Check for non device approved non-serialized configurations associated to the work order
         if ((gBusinessUnit.getPrvntWoCloseDeviceConfig().equals("T")) && (gItemMaster.getPrvntWoCloseDeviceConfig().equals("T"))) {
-            Long configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), "", "F");
-            if (configCount == 0) {
+            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), "", "F");
+            if (configCount.compareTo(new BigDecimal(0)) == 1) {
                 configCount = itemDAO.getSnUpperLevelConfigScrapCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, "", "F");
-                if (configCount > 0) {
+                if (configCount.compareTo(new BigDecimal(0)) == 1) {
                     workOrderCompleteResponse.setCanClose("N");
                     workOrderCompleteResponse.getResults().add("The Work Order has " + configCount + " Traceable Configuration(s) that are not Device Approved");
                 }
@@ -130,15 +130,17 @@ public class WorkOrderCompleteService {
         if ((gBusinessUnit.getPrvntWoCloseRoutedQty().equals("T")) && (gItemMaster.getPrvntWoCloseRoutedQty().equals("T")) && (routeRev > 0)) {
             List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), routeRev);
             for (GWorkOrderOperationSteps gWorkOrderOperationSteps: gWorkOrderOperationStepsList) {
-                orderQtySN = orderQtySN + (Long)transactionDAO.getSnTransHistDateCodeQty(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub());
-                orderQtySNScrapped = orderQtySNScrapped + (Long)transactionDAO.getSnTransHistScrappedSerialNumbers(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode());
+                orderQtySN.add((BigDecimal)transactionDAO.getSnTransHistDateCodeQty(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub()));
+                orderQtySNScrapped.add((BigDecimal)transactionDAO.getSnTransHistScrappedSerialNumbers(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode()));
 
                 IpRecord ipRecord = (IpRecord)inspectionDAO.getOneIpRecord(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub());
-                orderQtyIPAccept.add(ipRecord.getQtyAccepted());
-                orderQtyIPScrap.add(ipRecord.getQtyScrap());
+                if (ipRecord != null) {
+                    orderQtyIPAccept.add(ipRecord.getQtyAccepted());
+                    orderQtyIPScrap.add(ipRecord.getQtyScrap());
+                }
             }
         
-                    if ((orderQtySNScrapped + orderQtyIP + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQtySN) {
+                    if ((orderQtySNScrapped.longValue() + orderQtyIP + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQtySN.longValue()) {
                         workOrderCompleteResponse.setCanClose("N");
                         List tempList = workOrderCompleteResponse.getResults();
                         workOrderCompleteResponse.getResults().clear();

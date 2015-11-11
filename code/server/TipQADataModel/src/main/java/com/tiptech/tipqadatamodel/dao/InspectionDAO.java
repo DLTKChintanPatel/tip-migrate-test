@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
@@ -226,9 +227,9 @@ public class InspectionDAO {
         }
     }
 
-    public Long getNonConformCount(String workOrder, String businessUnit) {
+    public BigDecimal getNonConformCount(String workOrder, String businessUnit) {
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT count(*) as OPEN_NC_COUNT ");
+        sql.append("SELECT count(*) ");
         sql.append("from NONCONFORM  ");
         sql.append("where ((WORK_ORDER = :WORK_ORDER) or exists (Select WORK_ORDER  ");
         sql.append("						from NC_MULTIPLE_WORK_ORDERS  ");
@@ -243,7 +244,7 @@ public class InspectionDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        Long count = (Long)query.uniqueResult();
+        BigDecimal count = (BigDecimal)query.uniqueResult();
         return count;
     }
     
@@ -257,7 +258,7 @@ public class InspectionDAO {
         String inspStatuses[] = {"W", "S"};
         cr.add(Restrictions.in("inspStatus", inspStatuses));
         
-        cr.add(Restrictions.eq("rStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", "A"));
 
 
         int openInspectionCount = cr.list().size();
