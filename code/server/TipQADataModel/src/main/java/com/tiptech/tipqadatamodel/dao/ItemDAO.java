@@ -27,7 +27,7 @@ public class ItemDAO {
         cr.add(Restrictions.eq("businessUnit", itemApprovalRequest.getBusinessUnit()));
         cr.add(Restrictions.eq("orderNum", itemApprovalRequest.getOrderNum()));
         cr.add(Restrictions.eq("partNum", itemApprovalRequest.getPartNum()));
-        cr.add(Restrictions.eq("serials", itemApprovalRequest.getSerials()));
+        cr.add(Restrictions.in("serials", itemApprovalRequest.getSerials()));
 
         List approvalList = cr.list();
 
