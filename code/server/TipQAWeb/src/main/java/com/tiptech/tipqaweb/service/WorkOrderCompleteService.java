@@ -3,15 +3,19 @@ package com.tiptech.tipqaweb.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -31,6 +35,9 @@ public class WorkOrderCompleteService {
 
     @Autowired
     private InspectionDAO inspectionDAO;
+    
+    @Autowired
+    TransactionDAO transactionDAO;
 
     public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest workOrderCompleteRequest) {
         String defaultScrapOperation = new String();
@@ -38,6 +45,12 @@ public class WorkOrderCompleteService {
         BigDecimal orderQty = new BigDecimal(0L);
         GBusinessUnit gBusinessUnit = null;
         GItemMaster gItemMaster = null;
+        Long orderQtySN = 0L;
+        Long orderQtySNScrapped = 0L;
+        Long orderQtyIP = 0L;
+        BigDecimal orderQtyIPAccept = new BigDecimal(0L);
+        BigDecimal orderQtyIPScrap = new BigDecimal(0L);
+        
         WorkOrderCompleteResponse workOrderCompleteResponse = new WorkOrderCompleteResponse();
 
         SnSetup snSetup = itemDAO.getSnSetup(workOrderCompleteRequest.getBusinessUnit());
@@ -110,6 +123,28 @@ public class WorkOrderCompleteService {
                     workOrderCompleteResponse.getResults().add("The Work Order has " + configCount + " Traceable Configuration(s) that are not Device Approved");
                 }
             }
+        }
+        
+        
+        // Check for Routed Operations do not have full Order Quantity completed
+        if ((gBusinessUnit.getPrvntWoCloseRoutedQty().equals("T")) && (gItemMaster.getPrvntWoCloseRoutedQty().equals("T")) && (routeRev > 0)) {
+            List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), routeRev);
+            for (GWorkOrderOperationSteps gWorkOrderOperationSteps: gWorkOrderOperationStepsList) {
+                orderQtySN = orderQtySN + (Long)transactionDAO.getSnTransHistDateCodeQty(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub());
+                orderQtySNScrapped = orderQtySNScrapped + (Long)transactionDAO.getSnTransHistScrappedSerialNumbers(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode());
+
+                IpRecord ipRecord = (IpRecord)inspectionDAO.getOneIpRecord(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub());
+                orderQtyIPAccept.add(ipRecord.getQtyAccepted());
+                orderQtyIPScrap.add(ipRecord.getQtyScrap());
+            }
+        
+                    if ((orderQtySNScrapped + orderQtyIP + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQtySN) {
+                        workOrderCompleteResponse.setCanClose("N");
+                        List tempList = workOrderCompleteResponse.getResults();
+                        workOrderCompleteResponse.getResults().clear();
+                        workOrderCompleteResponse.getResults().add("Cannot Close This Work Order due to the following reasons:");
+                        workOrderCompleteResponse.getResults().addAll(tempList);
+                    }
         }
         return workOrderCompleteResponse;
     }
