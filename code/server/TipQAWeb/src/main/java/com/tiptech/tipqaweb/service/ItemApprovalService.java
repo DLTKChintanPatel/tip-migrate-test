@@ -22,22 +22,28 @@ public class ItemApprovalService {
 
     public List<ItemApprovalResponse> getItemApprovals(ItemApprovalRequest itemApprovalRequest) {
         List<SnUpperLevel> snUpperLevelList = itemApprovalDAO.getItemApprovalResponse(itemApprovalRequest);
-        Map resultMap = new HashMap();
+        List<String> serials = new ArrayList(snUpperLevelList.size());
+        
+        //Add serial numbers that are Device Approved to resultMap
         for (SnUpperLevel snUpperLevel : snUpperLevelList) {
-            resultMap.put("serialNumber", snUpperLevel.getUlSerialNumber());
+            serials.add(snUpperLevel.getUlSerialNumber());
         }
-
+        
+        //With all the serial numbers passed in, match with the serial numbers
+        // returned from the DeviceApproval query.  If there is a match mark as Y.
+        // If no match mark as N.
         List<ItemApprovalResponse> itemApprovalResponseList = new ArrayList(snUpperLevelList.size());
-        for (SnUpperLevel snUpperLevel : snUpperLevelList) {
+        for (String serialNumber : itemApprovalRequest.getSerials()) {
             ItemApprovalResponse itemApprovalResponse = new ItemApprovalResponse();
-            itemApprovalResponse.setSerialNumber(snUpperLevel.getUlSerialNumber());
-            if (resultMap.containsValue(snUpperLevel.getUlSerialNumber())) {
+            itemApprovalResponse.setSerialNumber(serialNumber);
+            if (serials.contains(serialNumber)) {
                 itemApprovalResponse.setResult("Y");
             } else {
                 itemApprovalResponse.setResult("N");
             }
             itemApprovalResponseList.add(itemApprovalResponse);
         }
+
         return itemApprovalResponseList;
     }
 
