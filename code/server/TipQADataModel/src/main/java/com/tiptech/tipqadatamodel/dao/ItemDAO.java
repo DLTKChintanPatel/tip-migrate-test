@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
+import java.math.BigDecimal;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -29,6 +30,7 @@ public class ItemDAO {
         cr.add(Restrictions.eq("ulPartNumber", itemApprovalRequest.getPartNum()));
         cr.add(Restrictions.in("ulSerialNumber", itemApprovalRequest.getSerials()));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("deviceApproved", "T"));
 
         List approvalList = cr.list();
 
@@ -37,7 +39,7 @@ public class ItemDAO {
 
     public SnSetup getSnSetup(String businessUnit) {
         StringBuilder sb = new StringBuilder(200);
-        sb.append("SELECT DFLT_SCRAP_OP_CODE ");
+        sb.append("SELECT * ");
         sb.append("from SN_SETUP  ");
         sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
         sb.append("and SNSETUP_SN = (select Max(SNSETUP_SN)  ");
@@ -54,9 +56,7 @@ public class ItemDAO {
 
     public GItemMaster getItemMaster(String workOrder, String businessUnit) {
         StringBuilder sb = new StringBuilder(256);
-        sb.append("Select PART_NUMBER, CONFIGURATION_REQUIRED, PRVNT_WO_CLOSE_OPEN_IP, PRVNT_WO_CLOSE_OPEN_NC, ");
-        sb.append("PRVNT_WO_CLOSE_MISSING_CONFIG, PRVNT_WO_CLOSE_INCOMP_CONFIG, PRVNT_WO_CLOSE_DEVICE_CONFIG, ");
-        sb.append("PRVNT_WO_CLOSE_ROUTED_QTY  ");
+        sb.append("Select * ");
         sb.append("from G_ITEM_MASTER  gim ");
         sb.append("where gim.BUSINESS_UNIT = :BUSINESS_UNIT ");
         sb.append("and gim.PART_NUMBER = (Select PART_NUMBER  ");
@@ -66,6 +66,7 @@ public class ItemDAO {
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(GItemMaster.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
         GItemMaster gItemMaster = (GItemMaster) query.uniqueResult();
@@ -90,9 +91,9 @@ public class ItemDAO {
         return configCount;
     }
 
-    public Long getSnUpperLevelConfigCount(String workOrder, String businessUnit, String isConfigComplete, String deviceApproved) {
+    public BigDecimal getSnUpperLevelConfigCount(String workOrder, String businessUnit, String isConfigComplete, String deviceApproved) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append("SELECT count(*) as CONFIG_COUNT ");
+        sb.append("SELECT count(*)  ");
         sb.append("from SN_UPPER_LEVEL  ");
         sb.append("where (WORK_ORDER = :WORK_ORDER)  ");
         sb.append("and ((UL_SERIAL_NUMBER IS NULL) or (UL_SERIAL_NUMBER = ''))  ");
@@ -111,14 +112,14 @@ public class ItemDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
-        Long configCount = (Long) query.uniqueResult();
+        BigDecimal configCount = (BigDecimal) query.uniqueResult();
 
         return configCount;
     }
 
-    public long getSnUpperLevelConfigScrapCount(String workOrder, String businessUnit, String ulPartNumber, String scrapOperation, String isConfigComplete, String deviceApproved) {
+    public BigDecimal getSnUpperLevelConfigScrapCount(String workOrder, String businessUnit, String ulPartNumber, String scrapOperation, String isConfigComplete, String deviceApproved) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append("SELECT count(*) as CONFIG_COUNT ");
+        sb.append("SELECT count(*) ");
         sb.append("from SN_UPPER_LEVEL  ");
         sb.append("where BUSINESS_UNIT = :BUSINESS_UNIT  ");
         sb.append("and (R_STATUS = 'A')  ");
@@ -146,7 +147,7 @@ public class ItemDAO {
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("UL_PART_NUMBER", ulPartNumber);
         query.setParameter("SCRAP_OPERATION", scrapOperation);
-        Long configCount = (Long) query.uniqueResult();
+        BigDecimal configCount = (BigDecimal) query.uniqueResult();
 
         return configCount;
     }
