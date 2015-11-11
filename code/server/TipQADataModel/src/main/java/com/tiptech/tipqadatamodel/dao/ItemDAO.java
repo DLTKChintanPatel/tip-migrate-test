@@ -21,13 +21,13 @@ public class ItemDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List getItemApprovalResponse(ItemApprovalRequest itemApprovalRequest) {
+    public List<SnUpperLevel> getItemApprovalResponse(ItemApprovalRequest itemApprovalRequest) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", itemApprovalRequest.getBusinessUnit()));
-        cr.add(Restrictions.eq("orderNum", itemApprovalRequest.getOrderNum()));
-        cr.add(Restrictions.eq("partNum", itemApprovalRequest.getPartNum()));
-        cr.add(Restrictions.in("serials", itemApprovalRequest.getSerials()));
+        cr.add(Restrictions.eq("workOrder", itemApprovalRequest.getOrderNum()));
+        cr.add(Restrictions.eq("ulPartNumber", itemApprovalRequest.getPartNum()));
+        cr.add(Restrictions.in("ulSerialNumber", itemApprovalRequest.getSerials()));
 
         List approvalList = cr.list();
 
