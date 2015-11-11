@@ -21,12 +21,6 @@ public class DeviceApprovalController {
     }
 
     @RequestMapping(value = "/integration/DeviceApproval", method = RequestMethod.PUT)
-    public @ResponseBody List<ItemApprovalResponse> deviceApproval(@RequestBody ItemApprovalRequest req) {
-        List<ItemApprovalResponse> resp = itemApprovalService.getItemApprovals(req);
-        return resp;
-    }
-
-    @RequestMapping(value = "/itemApproval", method = RequestMethod.PUT)
     public @ResponseBody List<ItemApprovalResponse> itemApproval(@RequestBody ItemApprovalRequest req) { 
         List<ItemApprovalResponse> resp = itemApprovalService.getItemApprovals(req);
         return resp;
