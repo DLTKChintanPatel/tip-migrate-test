@@ -19,17 +19,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.servlet.http.HttpSession;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
@@ -114,12 +109,6 @@ public class TestController {
         Map userMap = (HashMap) session.getAttribute("userMap");
         List<CommodityDTO> stuff = receivingCommodityService.getReceivingCommodityRecords(userMap, recordStatus);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
-    }
-
-    @RequestMapping(value = "/itemApproval", method = RequestMethod.POST)
-    public @ResponseBody List<ItemApprovalResponse> itemApproval(@RequestBody ItemApprovalRequest req) { //Check if correct method name.
-        List<ItemApprovalResponse> resp = itemApprovalService.getItemApprovals(req);//Hardcoded for test.
-        return resp;
     }
 
     @RequestMapping(value = "/testIntegration/WOComplete", method = RequestMethod.POST)
