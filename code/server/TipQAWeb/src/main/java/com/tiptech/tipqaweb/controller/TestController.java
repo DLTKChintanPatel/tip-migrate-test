@@ -19,17 +19,26 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.servlet.http.HttpSession;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 @SessionAttributes("userMap")
 public class TestController {
+    
+//    	private static final Logger logger = 
+//		LoggerFactory.getLogger(TestController.class);
 
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
@@ -108,14 +117,9 @@ public class TestController {
     }
 
     @RequestMapping(value = "/itemApproval", method = RequestMethod.POST)
-    public ModelAndView itemApproval(HttpSession session) { //Check if correct method name.
-        ItemApprovalRequest req = new ItemApprovalRequest();
-        req.setBusinessUnit(null);
-        req.setOrderNum(null);
-        req.setPartNum(null);
-        req.setSerials(null);
+    public @ResponseBody List<ItemApprovalResponse> itemApproval(@RequestBody ItemApprovalRequest req) { //Check if correct method name.
         List<ItemApprovalResponse> stuff = itemApprovalService.getItemApprovals(req);//Hardcoded for test.
-        return new ModelAndView("asdf", "asdf", "asdf");
+        return stuff;
     }
 
     @RequestMapping(value = "/testIntegration/WOComplete", method = RequestMethod.POST)
