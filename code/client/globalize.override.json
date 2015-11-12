@@ -1,0 +1,10 @@
+{
+  "main": "lib/globalize",
+  "format": "global",
+  "shim": {
+    "deps": [
+      "jquery"
+    ],
+    "exports": "Globalize"
+  }
+}
