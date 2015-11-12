@@ -125,7 +125,7 @@ gulp.task('templatecache', ['clean-code'], function() {
  */
 gulp.task('wiredep', function() {
     log('Wiring the bower dependencies into the html');
-
+/*
     var wiredep = require('wiredep').stream;
     var options = config.getWiredepDefaultOptions();
 
@@ -137,9 +137,10 @@ gulp.task('wiredep', function() {
         .pipe(wiredep(options))
         .pipe(inject(js, '', config.jsOrder))
         .pipe(gulp.dest(config.client));
+        */
 });
 
-gulp.task('inject', ['wiredep', 'styles', 'templatecache'], function() {
+gulp.task('inject', ['templatecache'], function() {//['wiredep', 'styles', 'templatecache'], function() {
     log('Wire up css into the html, after files are ready');
 
     return gulp
@@ -325,7 +326,8 @@ gulp.task('autotest', function(done) {
  * --debug-brk or --debug
  * --nosync
  */
-gulp.task('serve-dev', ['inject'], function() {
+//gulp.task('serve-dev', ['inject'], function() {
+gulp.task('serve-dev',  function() {
     serve(true /*isDev*/);
 });
 

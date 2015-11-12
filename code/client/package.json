@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "scripts": {
     "init": "npm install",
-    "install": "bower install",
+    "install": "jspm install",
     "start": "node src/server/app.js",
     "test": "gulp test"
   },

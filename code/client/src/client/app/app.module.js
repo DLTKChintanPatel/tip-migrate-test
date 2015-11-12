@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    angular.module('app', [
+ let mainModule = angular.module('app', [
         'app.core',
         'app.widgets',
         'app.admin',
@@ -9,4 +9,8 @@
         'app.layout'
     ]);
 
+
 })();
+
+export default mainModule;
+
