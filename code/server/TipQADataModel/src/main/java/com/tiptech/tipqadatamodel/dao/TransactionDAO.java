@@ -15,6 +15,34 @@ public class TransactionDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
+    public BigDecimal getIpTransactionTotQty(String workOrder, String businessUnit, String operation, long stepOrder, long stepOrderSub) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("select SUM(QUANTITY)  ");
+        sb.append("	from IP_TRANSACT  ");
+        sb.append("	where (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+        sb.append("	and ((MRP_STATUS = 'A') or (MRP_STATUS = 'S'))  ");
+        sb.append("	and IPSN in (Select IPSN from IP_RECORD  ");
+        sb.append("				  where (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+        sb.append("				  and (WORK_ORDER = :WORK_ORDER)  ");
+        sb.append("				  and (OPERATION_CODE = :OPERATION_CODE)  ");
+        sb.append("				  and (STEP_ORDER = :STEP_ORDER)  ");
+        sb.append("				  and (STEP_ORDER_SUB = :STEP_ORDER_SUB)) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("WORK_ORDER", workOrder);
+        query.setParameter("OPERATION_CODE", operation);
+        query.setParameter("STEP_ORDER", stepOrder);
+        query.setParameter("STEP_ORDER_SUB", stepOrderSub);
+
+        BigDecimal quantity = (BigDecimal) query.uniqueResult();
+        if (quantity == null) {
+            quantity = new BigDecimal(0L);
+        }
+        return quantity;
+    }
+
     public BigDecimal getSnTransHistDateCodeQty(String workOrder, String businessUnit, String operation, long stepOrder, long stepOrderSub) {
         StringBuilder sb = new StringBuilder(200);
         sb.append("SELECT SUM(DATE_CODE_QUANTITY) as DATE_CODE_QUANTITY_SUM ");
@@ -35,6 +63,9 @@ public class TransactionDAO {
         query.setParameter("STEP_ORDER_SUB", stepOrderSub);
 
         BigDecimal dateCodeQty = (BigDecimal) query.uniqueResult();
+        if (dateCodeQty == null) {
+            dateCodeQty = new BigDecimal(0L);
+        }
         return dateCodeQty;
     }
 
@@ -56,6 +87,9 @@ public class TransactionDAO {
         query.setParameter("OPERATION", operation);
 
         BigDecimal scrapCount = (BigDecimal) query.uniqueResult();
+        if (scrapCount == null) {
+            scrapCount = new BigDecimal(0);
+        }
         return scrapCount;
     }
 

@@ -139,7 +139,7 @@ public class ItemDAO {
         }
 
         if (deviceApproved.length() > 0) {
-            sb.append("and DEVICE_APPROVED = '" + deviceApproved + "') ");
+            sb.append("and (DEVICE_APPROVED = '" + deviceApproved + "') ");
         }
         
         Session session = sessionFactory.getCurrentSession();
