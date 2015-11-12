@@ -26,12 +26,16 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 @SessionAttributes("userMap")
 public class TestController {
+    
+//    	private static final Logger logger = 
+//		LoggerFactory.getLogger(TestController.class);
 
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
@@ -123,17 +127,6 @@ public class TestController {
                                     "1", 
                                     "DEFAULT", 
                                     "'B15060107', 'B15060108', 'B15060109', 'B15060110'");
-        return new ModelAndView("asdf", "asdf", "asdf");
-    }
-
-    @RequestMapping(value = "/itemApproval", method = RequestMethod.POST)
-    public ModelAndView itemApproval(HttpSession session) { //Check if correct method name.
-        ItemApprovalRequest req = new ItemApprovalRequest();
-        req.setBusinessUnit(null);
-        req.setOrderNum(null);
-        req.setPartNum(null);
-        req.setSerials(null);
-        List<ItemApprovalResponse> stuff = itemApprovalService.getItemApprovals(req);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
     }
 
