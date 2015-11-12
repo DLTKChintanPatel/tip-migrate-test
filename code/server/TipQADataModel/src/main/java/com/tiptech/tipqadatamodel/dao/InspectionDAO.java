@@ -3,16 +3,21 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
+import com.tiptech.tipqadatamodel.dto.InspectionListingDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.engine.query.spi.sql.NativeSQLQueryReturn;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -220,6 +225,43 @@ public class InspectionDAO {
             }
             List correctiveActions = query.list();
             return correctiveActions;
+        }
+        catch (Exception e){
+            throw e;
+        }
+    }
+    
+    public List getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, String stepOrder, String subStepOrder, String ipType, String serials){
+        try {
+            StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT T.SERIAL_NUM, IP.IPSN, IP.INSP_STATUS, IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, IP.DATE_INSP, IP.STARTED_BY, IP.DATE_COMPLETED, IP.INSP_BY, IP.PART_NUMBER, (SELECT PART_DESC FROM G_ITEM_MASTER WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:BUSINESS_UNIT, :MBU)) AS PART_DESC ");
+            sql.append("FROM IP_RECORD IP, IP_TRANSACT T ");
+            sql.append("WHERE IP.IPSN = T.IPSN AND IP.BUSINESS_UNIT = T.BUSINESS_UNIT ");
+            sql.append("AND WORK_ORDER = :OrderNum ");
+            sql.append("AND OPERATION_CODE = :Operation ");
+            sql.append("AND STEP_ORDER = :StepOrder ");
+            sql.append("AND STEP_ORDER_SUB = :SubStepOrder ");
+            sql.append("AND TYPE_CODE = :IpType ");
+            //Serials is a list of multiple values, and so can't be added as a parameter.
+            sql.append("AND T.SERIAL_NUM IN ("); sql.append(serials); sql.append(") ");
+            sql.append("ORDER BY IPSN");
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            //Define what to map query to:
+            //query.addEntity(InspectionListingDTO.class);
+            //query.addEntity(IpRecord.class);
+            //query.addEntity(IpTransact.class);
+            //Set up SQL bindings:
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("MBU", masterBusinessUnit);
+            query.setParameter("OrderNum", OrderNum);
+            query.setParameter("Operation", operation);
+            query.setParameter("StepOrder", stepOrder);
+            query.setParameter("SubStepOrder", subStepOrder);
+            query.setParameter("IpType", ipType);
+            //Get the query:
+            List<NativeSQLQueryReturn> inspectionListings = query.list();
+            return inspectionListings;
         }
         catch (Exception e){
             throw e;
