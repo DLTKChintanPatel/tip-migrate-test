@@ -4,7 +4,9 @@ package com.tiptech.tipqaweb.service;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.InspectionListingDTO;
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import org.apache.commons.beanutils.BeanUtils;
@@ -28,10 +30,34 @@ public class ReceivingInspectionListingService {
                 businessUnit = gBusinessUnit.getBusinessUnit();
                 masterBusinessUnit = gBusinessUnit.getParentBu();
             }
-            List receivingInspectionListings = inspectionDAO.getReceivingInspectionListingRecords(businessUnit, masterBusinessUnit, OrderNum, operation, stepOrder, subStepOrder, ipType, serials);
+            if (operation.compareTo("") == 0){
+                operation = null;
+            }
+            if (stepOrder.compareTo("") == 0){
+                stepOrder = null;
+            }
+            if (subStepOrder.compareTo("") == 0){
+                subStepOrder = null;
+            }
+            if (serials.compareTo("") == 0){
+                serials = null;
+            }
+            List<Object[]> receivingInspectionListings = inspectionDAO.getReceivingInspectionListingRecords(businessUnit, masterBusinessUnit, OrderNum, operation, stepOrder, subStepOrder, ipType, serials);
             List<InspectionListingDTO> dtoList = new ArrayList(receivingInspectionListings.size());
-            for (Object inspection: receivingInspectionListings){
+            for (Object[] inspection: receivingInspectionListings){
                 InspectionListingDTO inspectionListingDTO = new InspectionListingDTO();
+                inspectionListingDTO.setSerialNum((String)inspection[0]);
+                inspectionListingDTO.setIspn((BigDecimal)inspection[1]);
+                inspectionListingDTO.setIspnStatus((String)inspection[2]);
+                inspectionListingDTO.setOperationCode((String)inspection[3]);
+                inspectionListingDTO.setStepOrder((BigDecimal)inspection[4]);
+                inspectionListingDTO.setStepOrderSub((BigDecimal)inspection[5]);
+                inspectionListingDTO.setDateInsp((Date)inspection[6]);
+                inspectionListingDTO.setStartedBy((String)inspection[7]);
+                inspectionListingDTO.setDateCompleted((Date)inspection[8]);
+                inspectionListingDTO.setInspBy((String)inspection[9]);
+                inspectionListingDTO.setPartNumber((String)inspection[10]);
+                inspectionListingDTO.setPartDesc((String)inspection[11]);
                 dtoList.add(inspectionListingDTO);
             }
             return dtoList;

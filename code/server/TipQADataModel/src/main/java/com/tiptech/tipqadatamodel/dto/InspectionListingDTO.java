@@ -1,19 +1,20 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 
 public class InspectionListingDTO {
     private String serialNum;
-    private String ispn;
+    private Long ispn;
     private String ispnStatus;
     private String operationCode;
     private Long stepOrder;
     private Long stepOrderSub;
     private Date dateInsp;
     private String startedBy;
-    private String dateCompleted;
+    private Date dateCompleted;
     private String inspBy;
     private String partNumber;
     private String partDesc;
@@ -26,12 +27,16 @@ public class InspectionListingDTO {
         this.serialNum = serialNum;
     }
 
-    public String getIspn() {
+    public Long getIspn() {
         return ispn;
     }
 
-    public void setIspn(String ispn) {
+    public void setIspn(Long ispn) {
         this.ispn = ispn;
+    }
+    
+    public void setIspn(BigDecimal ispn){
+        this.ispn = ispn.longValue();
     }
 
     public String getIspnStatus() {
@@ -57,6 +62,10 @@ public class InspectionListingDTO {
     public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
     }
+    
+    public void setStepOrder(BigDecimal stepOrder){
+        this.stepOrder = stepOrder.longValue();
+    }
 
     public Long getStepOrderSub() {
         return stepOrderSub;
@@ -64,6 +73,10 @@ public class InspectionListingDTO {
 
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
+    }
+    
+    public void setStepOrderSub(BigDecimal stepOrderSub){
+        this.stepOrderSub = stepOrderSub.longValue();
     }
 
     public Date getDateInsp() {
@@ -82,11 +95,11 @@ public class InspectionListingDTO {
         this.startedBy = startedBy;
     }
 
-    public String getDateCompleted() {
+    public Date getDateCompleted() {
         return dateCompleted;
     }
 
-    public void setDateCompleted(String dateCompleted) {
+    public void setDateCompleted(Date dateCompleted) {
         this.dateCompleted = dateCompleted;
     }
 
