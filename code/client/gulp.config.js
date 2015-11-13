@@ -1,4 +1,7 @@
-module.exports = function() {
+var path        = require('path');
+
+
+    module.exports = function() {
     var client = './src/client/';
     var server = './src/server/';
     var clientApp = client + 'app/';
@@ -6,6 +9,7 @@ module.exports = function() {
     var root = './';
     var specRunnerFile = 'specs.html';
     var temp = './.tmp/';
+
    // var wiredep = require('wiredep');
    // var bowerFiles = wiredep({devDependencies: true})['js'];
    /* var bower = {
@@ -14,6 +18,11 @@ module.exports = function() {
         ignorePath: '../..'
     };*/
     var nodeModules = 'node_modules';
+
+
+
+
+
 
     var config = {
         /**
@@ -26,8 +35,9 @@ module.exports = function() {
         ],
         build: './build/',
         client: client,
-        css: temp + 'styles.css',
+        //css: temp + 'styles.css',
         //fonts: bower.directory + 'font-awesome/fonts/**/*.*',
+
         html: client + '**/*.html',
         htmltemplates: clientApp + '**/*.html',
         images: client + 'images/**/*.*',
@@ -44,6 +54,15 @@ module.exports = function() {
             '**/*.js'
         ],
         less: client + 'styles/styles.less',
+        paths: {
+            css: resolveToApp('**/*.css'),
+            html: [
+                resolveToApp('**/*.html'),
+                path.join(root, 'index.html')
+            ],
+            blankTemplates: path.join(__dirname, 'generator', 'component/**/*.**'),
+            dist: path.join(__dirname, 'dist/')
+        },
         report: report,
         root: root,
         server: server,

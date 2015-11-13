@@ -1,5 +1,5 @@
 System.config({
-  baseURL: "/",
+  baseURL: "client",
   defaultJSExtensions: true,
   transpiler: "babel",
   babelOptions: {

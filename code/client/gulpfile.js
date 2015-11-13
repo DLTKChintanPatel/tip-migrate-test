@@ -1,12 +1,22 @@
 var args = require('yargs').argv;
 var browserSync = require('browser-sync');
-var config = require('./gulp.config')();
 var del = require('del');
 var glob = require('glob');
 var gulp = require('gulp');
 var path = require('path');
+var jspm = require('jspm');
+var template    = require('gulp-template');
+var rename      = require('gulp-rename');
+var uglify      = require('gulp-uglify');
+var htmlreplace = require('gulp-html-replace');
+var ngAnnotate  = require('gulp-ng-annotate');
+var rimraf      = require('rimraf');
+
 var _ = require('lodash');
 var $ = require('gulp-load-plugins')({lazy: true});
+
+//import config
+var config = require('./gulp.config')();
 
 var colors = $.util.colors;
 var envenv = $.util.env;
@@ -686,5 +696,46 @@ function notify(options) {
     _.assign(notifyOptions, options);
     notifier.notify(notifyOptions);
 }
+
+
+/**
+ * From NG6-starter
+ */
+//from ng6-generator
+// helper method to resolveToApp paths
+var resolveTo = function(resolvePath) {
+    return function(glob) {
+        glob = glob || '';
+        return path.resolve(path.join(root, resolvePath, glob));
+    };
+};
+
+//var root = 'client';
+var resolveToApp = resolveTo('app'); // app/{glob}
+var resolveToComponents = resolveTo('app/components'); // app/components/{glob}
+
+/**
+ * From NG6-starter - Generator
+ * @type {Gulp|*|exports|module.exports}
+ */
+gulp.task('component', function(){
+    var cap = function(val){
+        return val.charAt(0).toUpperCase() + val.slice(1);
+    };
+
+    var name = args.name;
+    var parentPath = args.parent || '';
+    var destPath = path.join(resolveToComponents(), parentPath, name);
+
+    return gulp.src(paths.blankTemplates)
+        .pipe(template({
+            name: name,
+            upCaseName: cap(name)
+        }))
+        .pipe(rename(function(path){
+            path.basename = path.basename.replace('temp', name);
+        }))
+        .pipe(gulp.dest(destPath));
+});
 
 module.exports = gulp;
