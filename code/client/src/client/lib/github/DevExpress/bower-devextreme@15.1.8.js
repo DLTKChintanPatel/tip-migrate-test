@@ -1,1 +1,0 @@
-module.exports = require("github:DevExpress/bower-devextreme@15.1.8/js/dx.all");
