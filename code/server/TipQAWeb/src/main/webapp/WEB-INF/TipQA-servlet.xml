@@ -13,6 +13,6 @@
     <import resource="classpath:tipQADataModelContext.xml"/>
     
     <mvc:annotation-driven />
-    <context:component-scan base-package="com.tiptech.tipqaweb" />
+    <context:component-scan base-package="com.tiptech" />
     <mvc:resources mapping="/resources/**" location="/resources/" />
 </beans>

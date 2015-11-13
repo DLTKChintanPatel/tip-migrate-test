@@ -1,4 +1,4 @@
-package com.tiptech.tipqaweb.controller;
+package com.tiptech.api;
 
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalResponse;
