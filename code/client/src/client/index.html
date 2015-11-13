@@ -1,23 +1,72 @@
+<!doctype html>
+<html>
+<head>
+
+</head>
+<body>
+
+<div ng-controller="AppController as app" id='body' class='body container'>
+
+    <div id='header'>
+        <div class="row banner">
+            <div class='col-md-4 logo'></div>
+            <div class="col-md-4 CompanyNameFont">
+                <div id="companyName" class="text ng-cloak">
+                    <p><span>Company XYZ QMS Portal</span></p>
+                    <p><span ng-if='user'  ng-cloak>Welcome {{user.Name}}</span><p>
+                </div>
+            </div>
+            <div class='col-md-4 logoutButtonBox' ng-if='user'>
+                <div class="center-Block">
+                    <!-- Logout button change password -->
+                    <input class="btn btn-primary" type="button" value="Logout">
+                    <input class="btn btn-primary" type="button" value="Change Password">
+                </div>
+            </div>
+        </div>
+        <div id='TopBlueBar' class='row'><div class='col-md-12 bluebar'></div></div>
+    </div>
+    <div class='row'>
+        <div  class='col-md-2' ng-viewport="menu"></div>
+        <div  class='col-md-10' ng-viewport="detail"></div>
+    </div>
+    <div class='row bluebarSpacer'></div>
+    <div class='row'>
+        <div id='FooterBlueBar' class='col-md-12 bluebar text-right'>&#169; 2015 TIP Technologies - N14 W24200 Tower Place Suite 100 Waukesha, WI 53188 - (262) 544-1211 </div>
+    </div>
+</div>
+
+<script src="lib/system.js"></script>
+<script src="config.js"></script>
+<script>
+    System.import('bootstrap').catch(function (e) {
+        console.error(e, "ARRRGHH .. Run teh jolly roger up yonder pole!");
+    });
+</script>
+
+</body>
+</html>
+
+<!--
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>angular-jspm-starter</title>
+  <title>TipTechQA</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
   <div id="app-container">
     <app></app>
   </div>
-  <!-- build:js -->
-  <script src="jspm_packages/system.js"></script>
-  <script src="jspm.config.js"></script>
+  <script src="./lib/system.js"></script>
+  <script src="config.js"></script>
   <script>
     if(location.origin.match(/localhost/)) {
       System.trace = true;
     }
-    System.import('app/app').catch(console.error.bind(console));
+    System.import('./bootstrap').catch(console.error.bind(console));
   </script>
-  <!-- endbuild -->
 </body>
 </html>
+-->

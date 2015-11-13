@@ -528,8 +528,8 @@ function startBrowserSync(isDev, specRunner) {
         },
         injectChanges: true,
         logFileChanges: true,
-        logLevel: 'info',
-        logPrefix: 'hottowel',
+        logLevel: 'debug',
+        logPrefix: 'Tippy',
         notify: true,
         reloadDelay: 0 //1000
     } ;
@@ -698,21 +698,6 @@ function notify(options) {
 }
 
 
-/**
- * From NG6-starter
- */
-//from ng6-generator
-// helper method to resolveToApp paths
-var resolveTo = function(resolvePath) {
-    return function(glob) {
-        glob = glob || '';
-        return path.resolve(path.join(root, resolvePath, glob));
-    };
-};
-
-//var root = 'client';
-var resolveToApp = resolveTo('app'); // app/{glob}
-var resolveToComponents = resolveTo('app/components'); // app/components/{glob}
 
 /**
  * From NG6-starter - Generator
