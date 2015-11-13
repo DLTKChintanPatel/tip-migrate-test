@@ -5,18 +5,15 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
-import com.tiptech.tipqadatamodel.dto.ItemApprovalResponse;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
-import com.tiptech.tipqaweb.service.ItemApprovalService;
 import com.tiptech.tipqaweb.service.WorkOrderCompleteService;
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.stereotype.Controller;
  
@@ -31,7 +28,21 @@ public class WorkOrderController {
     
     @RequestMapping(value = "/integration/WOComplete", method = RequestMethod.PUT)
     public @ResponseBody WorkOrderCompleteResponse workOrder(@RequestBody WorkOrderCompleteRequest req) {
-        WorkOrderCompleteResponse resp = workOrderCompleteService.calculateWorkOrderComplete(req);
+        WorkOrderCompleteResponse resp = new WorkOrderCompleteResponse(); 
+        try {
+            resp = workOrderCompleteService.calculateWorkOrderComplete(req);
+        } catch (Exception e) {
+            resp.setCanClose("N");
+            StringBuffer sb = new StringBuffer(128);
+            sb.append("This data combination was not found: businessUnit=");
+            sb.append(req.getBusinessUnit());
+            sb.append(", orderNum=");
+            sb.append(req.getOrderNum());
+            List<String> resultList = new ArrayList();
+            resultList.add(sb.toString());
+            resp.setResults(resultList);
+            return resp;
+        }
         return resp;
     }
    
