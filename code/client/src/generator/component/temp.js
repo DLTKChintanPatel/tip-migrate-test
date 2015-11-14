@@ -1,9 +1,9 @@
 import angular from 'angular';
-import ngNewRouter from 'angular/router';
+import 'angular-ui-router';
 import <%= name %>Component from './<%= name %>.component';
 
 let <%= name %>Module = angular.module('<%= name %>', [
-	'ngNewRouter'
+	'ui.router'
 ])
 .directive('<%= name %>', <%= name %>Component);
 
