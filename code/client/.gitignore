@@ -2,8 +2,8 @@
 # https://docs.npmjs.com/misc/faq#should-i-check-my-node-modules-folder-into-git
 node_modules/
 bower_components/
-jspm_packages/
-lib
+jspm_packages
+
 # other
 .tmp
 .idea
