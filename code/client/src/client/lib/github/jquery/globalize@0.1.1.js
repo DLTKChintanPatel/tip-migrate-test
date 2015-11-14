@@ -1,0 +1,1 @@
+module.exports = require("github:jquery/globalize@0.1.1/lib/globalize");
