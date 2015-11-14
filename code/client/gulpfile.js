@@ -1,3 +1,5 @@
+'use strict';
+
 var args = require('yargs').argv;
 var browserSync = require('browser-sync');
 var del = require('del');
@@ -11,12 +13,15 @@ var uglify      = require('gulp-uglify');
 var htmlreplace = require('gulp-html-replace');
 var ngAnnotate  = require('gulp-ng-annotate');
 var rimraf      = require('rimraf');
+var gutil   = require('gulp-util');
 
 var _ = require('lodash');
 var $ = require('gulp-load-plugins')({lazy: true});
 
 //import config
 var config = require('./gulp.config')();
+
+
 
 var colors = $.util.colors;
 var envenv = $.util.env;
@@ -697,7 +702,32 @@ function notify(options) {
     notifier.notify(notifyOptions);
 }
 
+/**
+ * From NG6-starter
+ */
 
+//var root = 'client';
+// helper method to resolveToApp paths
+var resolveTo = function(resolvePath) {
+    return function(glob) {
+        glob = glob || '';
+        return path.resolve(path.join(config.root, resolvePath, glob));
+    }
+};
+
+var resolveToApp = resolveTo('app'); // app/{glob}
+var resolveToComponents = resolveTo('app/components'); // app/components/{glob}
+
+// map of all our paths
+var paths = {
+    css: resolveToApp('**/*.css'),
+    html: [
+        resolveToApp('**/*.html'),
+        path.join(config.root, 'index.html')
+    ],
+    blankTemplates: path.join(__dirname, 'src/generator', 'component/**/*.**'),
+    dist: path.join(__dirname, 'dist/')
+};
 
 /**
  * From NG6-starter - Generator
@@ -710,7 +740,11 @@ gulp.task('component', function(){
 
     var name = args.name;
     var parentPath = args.parent || '';
+
     var destPath = path.join(resolveToComponents(), parentPath, name);
+
+    gutil.log("Component creation @ ",destPath);
+    gutil.log("blankTemplates path @ ",paths.blankTemplates);
 
     return gulp.src(paths.blankTemplates)
         .pipe(template({
@@ -722,5 +756,7 @@ gulp.task('component', function(){
         }))
         .pipe(gulp.dest(destPath));
 });
+
+
 
 module.exports = gulp;

@@ -1,11 +1,13 @@
     var path        = require('path');
+    var gutil       = require('gulp-util');
 
     module.exports = function() {
+
     var client = './src/client/';
     var server = './src/server/';
     var clientApp = client + 'app/';
     var report = './report/';
-    var root = './';
+    var root = './src/client';
     var specRunnerFile = 'specs.html';
     var temp = './.tmp/';
 
@@ -48,15 +50,6 @@
             '**/*.js'
         ],
         less: client + 'styles/styles.less',
-        paths: {
-            css: resolveToApp('**/*.css'),
-            html: [
-                resolveToApp('**/*.html'),
-                path.join(root, 'index.html')
-            ],
-            blankTemplates: path.join(__dirname, 'generator', 'component/**/*.**'),
-            dist: path.join(__dirname, 'dist/')
-        },
         report: report,
         root: root,
         server: server,
@@ -186,24 +179,5 @@
     }
 };
 
-    /**
-     * From NG6-starter
-     */
-//from ng6-generator
-// helper method to resolveToApp paths
-    resolveTo = function(resolvePath) {
-        return function(glob) {
-            glob = glob || '';
-            return path.resolve(path.join(root, resolvePath, glob));
-        };
-    };
 
-    //var root = 'client';
-    resolveToApp = function(){
-        resolveTo('app');
-    };
-
-    resolveToComponents = function() {
-        resolveTo('app/components');
-    };
 
