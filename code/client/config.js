@@ -1,5 +1,5 @@
 System.config({
-  baseURL: "client",
+  baseURL: "./",
   defaultJSExtensions: true,
   transpiler: "babel",
   babelOptions: {
@@ -21,6 +21,7 @@ System.config({
     "angular-mocks": "npm:angular-mocks@1.4.7",
     "angular-sanitize": "github:angular/bower-angular-sanitize@1.4.7",
     "angular-ui": "github:angular-ui/bootstrap-bower@0.14.3",
+    "angular-ui-router": "github:angular-ui/ui-router@0.2.15",
     "angular/router": "github:angular/router@0.5.3",
     "babel": "npm:babel-core@5.8.34",
     "babel-runtime": "npm:babel-runtime@5.8.34",
@@ -43,6 +44,9 @@ System.config({
     "github:DevExpress/bower-devextreme@15.1.8": {
       "globalize": "github:jquery/globalize@0.1.1",
       "jquery": "github:components/jquery@2.1.4"
+    },
+    "github:angular-ui/ui-router@0.2.15": {
+      "angular": "github:angular/bower-angular@1.4.7"
     },
     "github:angular/bower-angular-animate@1.4.7": {
       "angular": "github:angular/bower-angular@1.4.7"

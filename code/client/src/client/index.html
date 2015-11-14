@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>angular-jspm-starter</title>
+  <title>TipTechQS</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
@@ -11,12 +11,12 @@
   </div>
   <!-- build:js -->
   <script src="jspm_packages/system.js"></script>
-  <script src="jspm.config.js"></script>
+  <script src="config.js"></script>
   <script>
     if(location.origin.match(/localhost/)) {
       System.trace = true;
     }
-    System.import('app/app').catch(console.error.bind(console));
+    System.import('./bootstrap').catch(console.error.bind(console));
   </script>
   <!-- endbuild -->
 </body>

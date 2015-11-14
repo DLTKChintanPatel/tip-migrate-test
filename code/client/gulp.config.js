@@ -1,5 +1,4 @@
-var path        = require('path');
-
+    var path        = require('path');
 
     module.exports = function() {
     var client = './src/client/';
@@ -18,11 +17,6 @@ var path        = require('path');
         ignorePath: '../..'
     };*/
     var nodeModules = 'node_modules';
-
-
-
-
-
 
     var config = {
         /**
@@ -191,3 +185,25 @@ var path        = require('path');
         return options;
     }
 };
+
+    /**
+     * From NG6-starter
+     */
+//from ng6-generator
+// helper method to resolveToApp paths
+    resolveTo = function(resolvePath) {
+        return function(glob) {
+            glob = glob || '';
+            return path.resolve(path.join(root, resolvePath, glob));
+        };
+    };
+
+    //var root = 'client';
+    resolveToApp = function(){
+        resolveTo('app');
+    };
+
+    resolveToComponents = function() {
+        resolveTo('app/components');
+    };
+

@@ -17,8 +17,8 @@
     "plusplus": false,
     "quotmark": "single",
     "undef": true,
-    "unused": false,
-    "strict": false,
+    "unused": true,
+    "strict": true,
     "maxparams": 10,
     "maxdepth": 5,
     "maxstatements": 40,
@@ -29,7 +29,7 @@
     "boss": false,
     "debug": false,
     "eqnull": true,
-    "esnext": false,
+    "esnext": true,
     "evil": false,
     "expr": false,
     "funcscope": false,
@@ -51,10 +51,17 @@
     "validthis": false,
     "noyield": false,
 
+    "regexp": true,
+    "trailing": true,
+    "smarttabs": true,
+    "white": true,
+
     "browser": true,
     "node": true,
 
     "globals": {
         "angular": false
     }
+
+
 }
