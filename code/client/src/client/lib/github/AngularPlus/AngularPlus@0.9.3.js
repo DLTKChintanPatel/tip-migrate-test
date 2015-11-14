@@ -1,1 +1,0 @@
-module.exports = require("github:AngularPlus/AngularPlus@0.9.3/ngplus-overlay");
