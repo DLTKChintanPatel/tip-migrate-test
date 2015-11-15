@@ -1,3 +1,4 @@
+'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import heroComponent from './hero.component';

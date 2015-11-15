@@ -1,3 +1,4 @@
+'use strict';
 // Have to import angular first before angular-mocks
 // https://github.com/Workiva/karma-jspm/issues/23
 import angular from 'angular';

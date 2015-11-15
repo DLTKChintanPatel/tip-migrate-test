@@ -1,3 +1,4 @@
+'use strict';
 class IplistingController {
 	constructor(){
 		this.name = 'iplisting';

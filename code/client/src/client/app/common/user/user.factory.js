@@ -1,15 +1,16 @@
+'use strict';
 let UserFactory = function(){
 	const user = {};
-	
+
 	let getUser = ()=>{
-		return user;			
+		return user;
 	};
-	
+
 	let isSignedIn = ()=>{
-		return user.isSignedIn; 
+		return user.isSignedIn;
 	};
 
 	return { getUser, isSignedIn };
 };
 
-export default UserFactory; 
+export default UserFactory;

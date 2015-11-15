@@ -1,3 +1,5 @@
+'use strict';
+
 import template from './app.html!text';
 import './app.css!';
 

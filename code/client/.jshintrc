@@ -3,7 +3,6 @@
     "camelcase": true,
     "curly": true,
     "eqeqeq": true,
-    "es3": false,
     "forin": true,
     "freeze": true,
     "immed": true,
@@ -58,6 +57,7 @@
 
     "browser": true,
     "node": true,
+    "jasmine": true,
 
     "globals": {
         "angular": false

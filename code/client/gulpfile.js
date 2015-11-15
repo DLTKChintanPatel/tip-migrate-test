@@ -107,7 +107,7 @@ gulp.task('images', ['clean-images'], function() {
 
     return gulp
         .src(config.images)
-        .pipe($.imagemin({optimizationLevel: 4}))
+            .pipe($.imagemin({optimizationLevel: 4}))
         .pipe(gulp.dest(config.build + 'images'));
 });
 
@@ -272,7 +272,7 @@ gulp.task('optimize', ['inject', 'test'], function() {
 gulp.task('clean', function(done) {
     var delconfig = [].concat(config.build, config.temp, config.report);
     log('Cleaning: ' + $.util.colors.blue(delconfig));
-    del(delconfig, done);
+    del(delconfig,done);
 });
 
 /**
@@ -288,6 +288,7 @@ gulp.task('clean-fonts', function(done) {
  * @param  {Function} done - callback when complete
  */
 gulp.task('clean-images', function(done) {
+    log('clean-images is calling clean');
     clean(config.build + 'images/**/*.*', done);
 });
 

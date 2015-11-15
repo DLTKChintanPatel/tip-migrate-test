@@ -1,0 +1,4 @@
+src/generator/**/*
+config.js
+gulpfile.js
+gulp.config.js

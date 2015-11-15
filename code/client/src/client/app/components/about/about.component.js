@@ -1,3 +1,4 @@
+'use strict';
 import template from './about.html!text';
 import controller from './about.controller';
 import './about.css!';

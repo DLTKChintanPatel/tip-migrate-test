@@ -1,3 +1,4 @@
+'use strict';
 import template from './iplisting.html!text';
 import controller from './iplisting.controller';
 import './iplisting.css!';
