@@ -39,7 +39,7 @@
         html: client + '**/*.html',
         htmltemplates: clientApp + '**/*.html',
         images: client + 'images/**/*.*',
-        index: client + 'index.html',
+        index: client + 'iframe.html',
         // app js, with no specs
         js: [
             clientApp + '**/*.module.js',
