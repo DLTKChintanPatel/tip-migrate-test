@@ -12,6 +12,16 @@
         <commons-dbcp2-version>2.0</commons-dbcp2-version>
         <jcl.slf4j.version>1.7.12</jcl.slf4j.version>
         <logback.version>1.1.3</logback.version>
+        
+        
+        <!-- deploy stuff -->
+        <!-- the user/password has to be in your tomcat.users.xml -->
+        <!-- <user username="deploy" password="deploy#!" roles="standard,manager-script,manager-jmx"/>-->
+        <apache.tomcat.maven.deploy.version>2.2</apache.tomcat.maven.deploy.version>
+        <!--<deploy.server>prod.server.com</deploy.server>-->
+        <deploy.server>localhost:8080</deploy.server>
+        <deploy.user>deploy</deploy.user>
+        <deploy.password>deploy#!</deploy.password>
     </properties>
     <dependencies>
         <dependency>
@@ -55,19 +65,39 @@
             <artifactId>slf4j-api</artifactId>
             <version>${jcl.slf4j.version}</version>
         </dependency>
-        	<dependency>
+        <dependency>
 		<groupId>org.slf4j</groupId>
 		<artifactId>jcl-over-slf4j</artifactId>
 		<version>${jcl.slf4j.version}</version>
 	</dependency>
-        	<dependency>
+        <dependency>
 		<groupId>ch.qos.logback</groupId>
 		<artifactId>logback-classic</artifactId>
 		<version>${logback.version}</version>
 	</dependency>
+        <dependency>
+            <groupId>org.apache.tomcat.maven</groupId>
+            <artifactId>tomcat7-maven-plugin</artifactId>
+            <version>${apache.tomcat.maven.deploy.version}</version>
+        </dependency>
     </dependencies>   
     <modules>
         <module>TipQAWeb</module>
         <module>TipQADataModel</module>
     </modules>
+    <build>
+        <plugins>
+               <plugin>
+                <groupId>org.apache.tomcat.maven</groupId>
+                <artifactId>tomcat7-maven-plugin</artifactId>
+                <version>${apache.tomcat.maven.deploy.version}</version>
+                <configuration>
+                    <update>true</update>
+                    <url>http://${deploy.server}/manager/text</url>
+                    <username>${deploy.user}</username>
+                    <password>${deploy.password}</password>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
