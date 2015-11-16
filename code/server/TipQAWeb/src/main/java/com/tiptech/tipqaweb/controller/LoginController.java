@@ -21,7 +21,7 @@ public class LoginController {
 
     @RequestMapping(value = "/login", method = RequestMethod.PUT)
     public @ResponseBody UserLoginResponseDTO itemApproval(@RequestBody UserLoginRequestDTO req) {
-        UserLoginResponseDTO resp = userService.login(req.getLoginId(), req.getPassword());
+        UserLoginResponseDTO resp = userService.login(req);
         return resp;
     }
 }
