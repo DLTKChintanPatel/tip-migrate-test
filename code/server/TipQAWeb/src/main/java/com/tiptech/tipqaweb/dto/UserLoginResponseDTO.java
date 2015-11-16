@@ -1,9 +1,9 @@
 package com.tiptech.tipqaweb.dto;
 
-import java.io.Serializable;
+import java.util.Map;
 import org.springframework.util.StringUtils;
 
-public class UserLoginResponseDTO implements Serializable {
+public class UserLoginResponseDTO extends BaseDTO {
 
     private String businessUnit;
     private String masterBusinessUnit;
@@ -11,6 +11,8 @@ public class UserLoginResponseDTO implements Serializable {
     private String restrictSupplier;
     private String restrictSupplierSite;
     private String loginId;
+    private Map securityGroupMap;
+    private Map menuAccessMap;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -76,6 +78,22 @@ public class UserLoginResponseDTO implements Serializable {
             loginId = null;
         }
         this.loginId = loginId;
+    }
+    
+    public Map getSecurityGroupMap() {
+        return securityGroupMap;
+    }
+
+    public void setSecurityGroupMap(Map securityGroupMap) {
+        this.securityGroupMap = securityGroupMap;
+    }
+
+    public Map getMenuAccessMap() {
+        return menuAccessMap;
+    }
+
+    public void setMenuAccessMap(Map menuAccessMap) {
+        this.menuAccessMap = menuAccessMap;
     }
     
 }
