@@ -1,8 +1,9 @@
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.CorrectiveActionDTO;
 import com.tiptech.tipqaweb.dto.ReceivingCorrectiveActionRequestDTO;
+import com.tiptech.tipqaweb.dto.ReceivingCorrectiveActionResponseDTO;
 import com.tiptech.tipqaweb.service.ReceivingCorrectiveActionService;
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,8 +22,14 @@ public class ReceivingCorrectiveActionController {
     }
 
     @RequestMapping(value = "/receivingCorrectiveAction", method = RequestMethod.PUT)
-    public @ResponseBody List<CorrectiveActionDTO> receivingCorrectiveAction(@RequestBody ReceivingCorrectiveActionRequestDTO req) {
-        List<CorrectiveActionDTO> resp = receivingCorrectiveActionService.getReceivingCorrectiveActionRecords(req);
+    public @ResponseBody List<ReceivingCorrectiveActionResponseDTO> receivingCorrectiveAction(@RequestBody ReceivingCorrectiveActionRequestDTO req) {
+        List<ReceivingCorrectiveActionResponseDTO> resp = new ArrayList();
+        try {
+            resp = receivingCorrectiveActionService.getReceivingCorrectiveActionRecords(req);
+        } catch (Exception e) {
+            // TODO: ADD logging here.
+            // TODO: return error message to user.
+        }
         return resp;
     }
 }
