@@ -79,50 +79,7 @@ public class UserLoginResponseDTO extends BaseDTO {
         }
         this.loginId = loginId;
     }
-    public String getRestrictCustomer() {
-        return restrictCustomer;
-    }
-
-    public void setRestrictCustomer(String restrictCustomer) {
-        if (StringUtils.isEmpty(restrictCustomer)) {
-            restrictCustomer = null;
-        }
-        this.restrictCustomer = restrictCustomer;
-    }
-
-    public String getRestrictSupplier() {
-        return restrictSupplier;
-    }
-
-    public void setRestrictSupplier(String restrictSupplier) {
-        if (StringUtils.isEmpty(restrictSupplier)) {
-            restrictSupplier = null;
-        }
-        this.restrictSupplier = restrictSupplier;
-    }
-
-    public String getRestrictSupplierSite() {
-        return restrictSupplierSite;
-    }
-
-    public void setRestrictSupplierSite(String restrictSupplierSite) {
-        if (StringUtils.isEmpty(restrictSupplierSite)){
-            restrictSupplierSite = null;
-        }
-        this.restrictSupplierSite = restrictSupplierSite;
-    }
-
-    public String getLoginId() {
-        return loginId;
-    }
-
-    public void setLoginId(String loginId) {
-        if (StringUtils.isEmpty(loginId)) {
-            loginId = null;
-        }
-        this.loginId = loginId;
-    }
-
+    
     public Map getSecurityGroupMap() {
         return securityGroupMap;
     }
