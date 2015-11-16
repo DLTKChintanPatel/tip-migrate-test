@@ -120,7 +120,8 @@ public class TestController {
     public ModelAndView testInspectionListing(HttpSession session) throws Exception {
         Map userMap = (HashMap)session.getAttribute("userMap");
         List<InspectionListingDTO> stuff = receivingInspectionListingService.getReceivingInspectionListingRecords(
-                                    userMap,
+                                    "DEM",
+                                    "MBU",
                                     "IP WO", 
                                     "SIMPLE IP", 
                                     "20", 
