@@ -50,6 +50,7 @@ public class UserService {
         //---------------------------------------
         // These are needed for the ReceivingCorrectiveActionService.
         userLoginResponse.setBusinessUnit(gBusinessUnit.getBusinessUnit());
+        userLoginResponse.setMasterBusinessUnit(gBusinessUnit.getParentBu());
         userLoginResponse.setRestrictCustomer(acIdsBum.getRestrictCustomer());
         userLoginResponse.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
         userLoginResponse.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());

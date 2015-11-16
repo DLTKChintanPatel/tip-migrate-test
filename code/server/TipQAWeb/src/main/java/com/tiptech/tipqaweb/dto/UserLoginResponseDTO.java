@@ -6,6 +6,7 @@ import org.springframework.util.StringUtils;
 public class UserLoginResponseDTO implements Serializable {
 
     private String businessUnit;
+    private String masterBusinessUnit;
     private String restrictCustomer;
     private String restrictSupplier;
     private String restrictSupplierSite;
@@ -22,6 +23,17 @@ public class UserLoginResponseDTO implements Serializable {
         this.businessUnit = businessUnit;
     }
 
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        if (StringUtils.isEmpty(masterBusinessUnit)) {
+            masterBusinessUnit = null;
+        }
+        this.masterBusinessUnit = masterBusinessUnit;
+    }    
+    
     public String getRestrictCustomer() {
         return restrictCustomer;
     }
@@ -65,4 +77,5 @@ public class UserLoginResponseDTO implements Serializable {
         }
         this.loginId = loginId;
     }
+    
 }
