@@ -86,6 +86,7 @@ public class SecurityDAO {
         Criteria cr = session.createCriteria(AcIdSupplierRel.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("isDefault", "T"));
         AcIdSupplierRel acIdSupplierRel = (AcIdSupplierRel) cr.uniqueResult();
         return acIdSupplierRel;
     }

@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -24,12 +25,11 @@ public class UserService {
     @Autowired
     private SecurityDAO securityDAO;
     
-    public Map login(String loginId, String password) {
-        Map userMap = new HashMap();
+    public UserLoginResponseDTO login(String loginId, String password) {
+        UserLoginResponseDTO userLoginResponse = new UserLoginResponseDTO();
         
         if (!validate(loginId, password)) {
-            userMap.put("message", "Some login error message");
-            return userMap;
+            // TODO: RJH 
         }
         
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
@@ -47,13 +47,14 @@ public class UserService {
         
         Map menuAccessMap = securityDAO.getMenuAccess(securityGroupList, acIds.getDfltBusinessUnit());
         
-        userMap.put("acIdsBum", acIdsBum);
-        userMap.put("gBusinessUnit", gBusinessUnit);
-        userMap.put("childBusinessUnits", childBusinessUnits);
-        userMap.put("securityGroupMap", consolidatedSecurityGroupMap);
-        userMap.put("menuAccessMap", menuAccessMap);
-        userMap.put("acIdSupplierRel", acIdSupplierRel);
-        return userMap;
+        //---------------------------------------
+        // These are needed for the ReceivingCorrectiveActionService.
+        userLoginResponse.setBusinessUnit(gBusinessUnit.getBusinessUnit());
+        userLoginResponse.setRestrictCustomer(acIdsBum.getRestrictCustomer());
+        userLoginResponse.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
+        userLoginResponse.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
+        userLoginResponse.setLoginId(loginId);
+        return userLoginResponse;
     }
     
     // The default menu item access is false ("F").
@@ -97,8 +98,6 @@ public class UserService {
         }
         return consolidatedSecurityGroupMap;
     }
-    
-    
     //TODO: RJH - Complete this later
     private boolean validate(String user, String password) {
         return true;
