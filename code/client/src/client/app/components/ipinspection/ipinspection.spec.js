@@ -1,21 +1,23 @@
-'use strict';
 // Have to import angular first before angular-mocks
 // https://github.com/Workiva/karma-jspm/issues/23
+'use strict';
 import angular from 'angular';
 import 'angular-mocks';
-import HeroModule from './hero';
-import HeroController from './hero.controller';
-import HeroComponent from './hero.component';
-import HeroTemplate from './hero.html!text';
+import IpinspectionModule from './ipinspection'
+import IpinspectionController from './ipinspection.controller';
+import IpinspectionComponent from './ipinspection.component';
+import IpinspectionTemplate from './ipinspection.html!text';
 
-describe('Hero', ()=>{
+describe('Ipinspection', ()=>{
 	let $rootScope,
 	makeController;
 
-	beforeEach(angular.mock.module(HeroModule.name));
+	beforeEach(angular.mock.module(IpinspectionModule.name));
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
-		makeController = ()=> new HeroController();
+		makeController = ()=>{
+			return new IpinspectionController();
+		};
 	}));
 
 	describe('Module', ()=>{
@@ -40,17 +42,17 @@ describe('Hero', ()=>{
 		// use Regexes to test that you are using the right bindings {{  }}
 
 		it('should have name in template [REMOVE]', ()=>{
-			expect(HeroTemplate).to.match(/{{\s?vm\.name\s?}}/g);
+			expect(IpinspectionTemplate).to.match(/{{\s?vm\.name\s?}}/g);
 		});
 	});
 
 
 	describe('Component', ()=>{
 			// test the component/directive itself
-			let component = HeroComponent();
+			let component = IpinspectionComponent();
 
 			it('should use the right template',()=>{
-				expect(component.template).to.equal(HeroTemplate);
+				expect(component.template).to.equal(IpinspectionTemplate);
 			});
 
 			it('should use controllerAs', ()=>{
@@ -58,7 +60,7 @@ describe('Hero', ()=>{
 			});
 
 			it('should use the right controller', ()=>{
-				expect(component.controller).to.equal(HeroController);
+				expect(component.controller).to.equal(IpinspectionController);
 			});
 	});
 });

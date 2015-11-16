@@ -1,22 +1,23 @@
 'use strict';
-class IpInspectionController {
-	constructor(){
-		this.name = 'ipInspection';
+class IpinspectionController {
+    constructor() {
+        this.name = 'ipinspection';
         this.gridDataSourceConfiguration = {
-            store: [{
-                SerialNumber: 'GE12446',
-                SequenceNumber: 11234,
-                Status: 'Complete',
-                Operation: '',
-                StepOrder: 1,
-                SubStepOrder: '1a',
-                DateStarted: '8/15/2015',
-                StartedBy: 'mjk1234',
-                DateCompleted: '8/16/2015',
-                CompletedBy: 'mjk1234',
-                PartNumber: '1234',
-                Description: 'Some Description'
-            },
+            store: [
+                {
+                    SerialNumber: 'GE12446',
+                    SequenceNumber: 11234,
+                    Status: 'Complete',
+                    Operation: '',
+                    StepOrder: 1,
+                    SubStepOrder: '1a',
+                    DateStarted: '8/15/2015',
+                    StartedBy: 'mjk1234',
+                    DateCompleted: '8/16/2015',
+                    CompletedBy: 'mjk1234',
+                    PartNumber: '1234',
+                    Description: 'Some Description'
+                },
                 {
                     SerialNumber: 'GE12447',
                     SequenceNumber: 11235,
@@ -156,16 +157,44 @@ class IpInspectionController {
                     CompletedBy: 'mjk1234',
                     PartNumber: '124',
                     Description: 'Some Description'
-                }]
+                }
+            ]
+        };
+    }
+
+    get gridConfiguration() {
+
+        let result = {
+            dataSource: this.gridDataSourceConfiguration,
+            columns: [
+                'SerialNumber', 'SequenceNumber', 'Status', 'Operation', 'StepOrder',
+                'SubStepOrder', 'DateStarted', 'StartedBy', 'DateCompleted', 'CompletedBy',
+                {dataField: 'PartNumber', visible: false},
+                {dataField: 'Description', visible: false}
+            ],
+            wordWrapEnabled: true,
+            rowAlternationEnabled: true,
+            //rowClick: showPayment,
+            selection: {mode: 'single'},
+            stateStoring: {
+                enabled: true,
+                type: 'localStorage',
+                storageKey: 'storage'
+            },
+            headerFilter: {
+                visible: true,
+            },
+            paging: {
+                pageSize: 8
+            },
+            pager: {
+                showPageSizeSelector: true,
+                showNavigationButtons: true,
+                allowedPageSizes: [5, 10, 20]
+            }
         };
 
-        $(function () {
-            $("#gridContainer").dxDataGrid({
-
-            });
-        });
-	}
+        return result;
+    }
 }
-
-
-export default IpInspectionController;
+export default IpinspectionController;

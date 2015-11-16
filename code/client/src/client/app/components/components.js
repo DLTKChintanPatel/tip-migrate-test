@@ -1,12 +1,8 @@
 import angular from 'angular';
-import Home from './home/home';
-import About from './about/about';
-import IpInspection from './ipInspection/ipInspection';
+import Ipinspection from './ipinspection/ipinspection';
 
 let componentModule = angular.module('app.components', [
-	Home.name,
-	About.name,
-    IpInspection.name,
+    Ipinspection.name,
 ]);
 
 export default componentModule;
