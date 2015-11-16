@@ -64,6 +64,57 @@ public class UserService {
 
         //---------------------------------------
         // These are needed for the ReceivingCorrectiveActionService.
+package com.tiptech.tipqaweb.service;
+
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+@Service
+@Scope("singleton")
+public class UserService {
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private SecurityDAO securityDAO;
+    
+    public UserLoginResponseDTO login(String loginId, String password) {
+        UserLoginResponseDTO userLoginResponse = new UserLoginResponseDTO();
+        
+        if (!validate(loginId, password)) {
+            // TODO: RJH 
+        }
+        
+        AcIds acIds = businessUnitDAO.getAcIds(loginId);
+        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, acIds.getDfltBusinessUnit());
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(acIds.getDfltBusinessUnit());
+        List<GBusinessUnit> childBusinessUnits = businessUnitDAO.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
+        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(loginId,acIds.getDfltBusinessUnit());
+        Map consolidatedSecurityGroupMap = consolidateSecurityGroups(securityGroups, gBusinessUnit);
+        AcIdSupplierRel acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, acIds.getDfltBusinessUnit());
+        
+        List securityGroupList = new ArrayList();
+        for (AcSecurityGroup acSecurityGroup: securityGroups){
+            securityGroupList.add(acSecurityGroup.getSecurityGroup());
+        }
+        
+        Map menuAccessMap = securityDAO.getMenuAccess(securityGroupList, acIds.getDfltBusinessUnit());
+        
+        //---------------------------------------
+        // These are needed for the ReceivingCorrectiveActionService.
         userLoginResponseDTO.setBusinessUnit(gBusinessUnit.getBusinessUnit());
         userLoginResponseDTO.setRestrictCustomer(acIdsBum.getRestrictCustomer());
         userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());

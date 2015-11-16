@@ -1,0 +1,149 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaweb.dto;
+
+public class InspectionListingRequestDTO {
+    private String businessUnit;
+    private String orderNum;
+    private String Operation;
+    private int stepOrder;
+    private int subStepOrder;
+    private String[] serials;
+    private String ipType;
+    private int lotQty;
+    private String location;
+    private String factory;
+    private String workCenter;
+    private String drawingRev;
+    private int releaseNum;
+    private String warehouse;
+    private String programCode;
+    private String[] processCodes;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getOrderNum() {
+        return orderNum;
+    }
+
+    public void setOrderNum(String orderNum) {
+        this.orderNum = orderNum;
+    }
+
+    public String getOperation() {
+        return Operation;
+    }
+
+    public void setOperation(String Operation) {
+        this.Operation = Operation;
+    }
+
+    public int getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(int stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public int getSubStepOrder() {
+        return subStepOrder;
+    }
+
+    public void setSubStepOrder(int subStepOrder) {
+        this.subStepOrder = subStepOrder;
+    }
+
+    public String[] getSerials() {
+        return serials;
+    }
+
+    public void setSerials(String[] serials) {
+        this.serials = serials;
+    }
+
+    public String getIpType() {
+        return ipType;
+    }
+
+    public void setIpType(String ipType) {
+        this.ipType = ipType;
+    }
+
+    public int getLotQty() {
+        return lotQty;
+    }
+
+    public void setLotQty(int lotQty) {
+        this.lotQty = lotQty;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getFactory() {
+        return factory;
+    }
+
+    public void setFactory(String factory) {
+        this.factory = factory;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getDrawingRev() {
+        return drawingRev;
+    }
+
+    public void setDrawingRev(String drawingRev) {
+        this.drawingRev = drawingRev;
+    }
+
+    public int getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(int releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getProgramCode() {
+        return programCode;
+    }
+
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
+    }
+
+    public String[] getProcessCodes() {
+        return processCodes;
+    }
+
+    public void setProcessCodes(String[] processCodes) {
+        this.processCodes = processCodes;
+    }
+}

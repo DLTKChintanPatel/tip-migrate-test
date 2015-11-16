@@ -1,6 +1,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.CommodityDTO;
+import com.tiptech.tipqaweb.dto.InspectionListingResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
@@ -9,6 +10,7 @@ import com.tiptech.tipqaweb.service.ItemApprovalService;
 import com.tiptech.tipqaweb.service.ReceivingCommodityService;
 import com.tiptech.tipqaweb.service.ReceivingInspectionService;
 import com.tiptech.tipqaweb.service.ReceivingCorrectiveActionService;
+import com.tiptech.tipqaweb.service.ReceivingInspectionListingService;
 import com.tiptech.tipqaweb.service.ReceivingNonconformanceService;
 import com.tiptech.tipqaweb.service.UserService;
 import com.tiptech.tipqaweb.service.WorkOrderCompleteService;
@@ -42,6 +44,9 @@ public class TestController {
     @Autowired
     private ReceivingCommodityService receivingCommodityService;
 
+    @Autowired
+    private ReceivingInspectionListingService receivingInspectionListingService;
+    
     @Autowired
     private ItemApprovalService itemApprovalService;
 
@@ -99,10 +104,25 @@ public class TestController {
     }
 
     @RequestMapping(value = "/testReceivingCommodity", method = RequestMethod.POST)
-    public ModelAndView testCommodity(HttpSession session) throws Exception { //Check if correct method name.
+    public ModelAndView testCommodity(HttpSession session) throws Exception {
         RecordStatus recordStatus = RecordStatus.Open;
         Map userMap = (HashMap) session.getAttribute("userMap");
         List<CommodityDTO> stuff = receivingCommodityService.getReceivingCommodityRecords(userMap, recordStatus);//Hardcoded for test.
+        return new ModelAndView("asdf", "asdf", "asdf");
+    }
+    
+    @RequestMapping(value = "/testReceivingInspectionListing", method = RequestMethod.POST)
+    public ModelAndView testInspectionListing(HttpSession session) throws Exception {
+        Map userMap = (HashMap)session.getAttribute("userMap");
+        List<InspectionListingResponseDTO> stuff = receivingInspectionListingService.getReceivingInspectionListingRecords(
+                                    "DEM",
+                                    "MBU",
+                                    "IP WO", 
+                                    "SIMPLE IP", 
+                                    "20", 
+                                    "1", 
+                                    "DEFAULT", 
+                                    "'B15060107', 'B15060108', 'B15060109', 'B15060110'");
         return new ModelAndView("asdf", "asdf", "asdf");
     }
 
@@ -129,5 +149,9 @@ public class TestController {
     
     public void setReceivingCommodityService(ReceivingCommodityService receivingCommodityService) {
         this.receivingCommodityService = receivingCommodityService;
+    }
+    
+    public void setReceivingInspectionListingService(ReceivingInspectionListingService receivingInspectionListingService) {
+        this.receivingInspectionListingService = receivingInspectionListingService;
     }
 }
