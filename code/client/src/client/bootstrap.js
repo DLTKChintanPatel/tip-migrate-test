@@ -10,7 +10,9 @@ var container = document.getElementById('app-container');
 var noAngularDOM;
 
 angular.element(document).ready(() => {
+    /*
     if(System.trace) {
+        console.log('System.trace!');
         noAngularDOM = container.cloneNode(true);
         if ((!System.hotReloader)) {
             System.import('capaj/jspm-hot-reloader').then(HotReloader => {
@@ -21,6 +23,7 @@ angular.element(document).ready(() => {
             })
         }
     }
+    */
     angular.bootstrap(container, [appModule.name]), {
         strictDi: true
     }

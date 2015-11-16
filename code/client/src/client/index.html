@@ -14,19 +14,19 @@
     <div class="row">
             <!--<img src="/images/common/header.png" />-->
             <div class="col-md-2">
-                <button type="button" class="btn btn-default" onclick="setURL('index.spa.html')">Instructions</button>
+                <button type="button" class="btn btn-default" onclick="setURL('home')">Instructions</button>
             </div>
             <div class="col-md-2">
-                <button type="button" class="btn btn-default" onclick="setURL('index.spa.html')">Nonconformance</button>
+                <button type="button" class="btn btn-default" onclick="setURL('nonconformance')">Nonconformance</button>
             </div>
             <div class="col-md-2">
-                <button type="button" class="btn btn-default" onclick="setURL('index.spa.html')">Traceable Configuration</button>
+                <button type="button" class="btn btn-default" onclick="setURL('traceableConfiguration')">Traceable Configuration</button>
             </div>
             <div class="col-md-2">
-                <button type="button" class="btn btn-default" onclick="setURL('index.spa.html')">IP Inspection</button>
+                <button type="button" class="btn btn-default" onclick="setURL('ipInspection')">IP Inspection</button>
             </div>
             <div class="col-md-2">
-                <button type="button" class="btn btn-default" onclick="setURL('index.spa.html')">WO Status</button>
+                <button type="button" class="btn btn-default" onclick="setURL('woStatus')">WO Status</button>
             </div>
     </div>
 </div>
@@ -39,7 +39,7 @@
 </div>
 <script>
     function setURL(url){
-        document.getElementById('iframe').src = url;
+        document.getElementById('iframe').src = './index.spa.html#/'+url;
     }
 </script>
 </body>

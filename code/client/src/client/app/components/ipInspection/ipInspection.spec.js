@@ -1,23 +1,22 @@
-'use strict';
-
 // Have to import angular first before angular-mocks
 // https://github.com/Workiva/karma-jspm/issues/23
+'use strict';
 import angular from 'angular';
 import 'angular-mocks';
-import IplistingModule from './iplisting'
-import IplistingController from './iplisting.controller';
-import IplistingComponent from './iplisting.component';
-import IplistingTemplate from './iplisting.html!text';
+import IpInspectionModule from './ipInspection'
+import IpInspectionController from './ipInspection.controller';
+import IpInspectionComponent from './ipInspection.component';
+import IpInspectionTemplate from './ipInspection.html!text';
 
-describe('Iplisting', ()=>{
+describe('IpInspection', ()=>{
 	let $rootScope,
 	makeController;
 
-	beforeEach(angular.mock.module(IplistingModule.name));
+	beforeEach(angular.mock.module(IpInspectionModule.name));
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
 		makeController = ()=>{
-			return new IplistingController();
+			return new IpInspectionController();
 		};
 	}));
 
@@ -43,17 +42,17 @@ describe('Iplisting', ()=>{
 		// use Regexes to test that you are using the right bindings {{  }}
 
 		it('should have name in template [REMOVE]', ()=>{
-			expect(IplistingTemplate).to.match(/{{\s?vm\.name\s?}}/g);
+			expect(IpInspectionTemplate).to.match(/{{\s?vm\.name\s?}}/g);
 		});
 	});
 
 
 	describe('Component', ()=>{
 			// test the component/directive itself
-			let component = IplistingComponent();
+			let component = IpInspectionComponent();
 
 			it('should use the right template',()=>{
-				expect(component.template).to.equal(IplistingTemplate);
+				expect(component.template).to.equal(IpInspectionTemplate);
 			});
 
 			it('should use controllerAs', ()=>{
@@ -61,7 +60,7 @@ describe('Iplisting', ()=>{
 			});
 
 			it('should use the right controller', ()=>{
-				expect(component.controller).to.equal(IplistingController);
+				expect(component.controller).to.equal(IpInspectionController);
 			});
 	});
 });
