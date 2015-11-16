@@ -1,11 +1,9 @@
-//Matthew P Menze - Saturn Systems - 2015
-package com.tiptech.tipqadatamodel.dto;
+package com.tiptech.tipqaweb.dto;
 
-import java.io.Serializable;
 import java.util.Date;
 
-public class CorrectiveActionDTO  implements Serializable{
-    
+public class ReceivingCorrectiveActionResponseDTO {
+   
     private String siteCode;
     private String canumber;
     private String businessUnit;
@@ -114,4 +112,5 @@ public class CorrectiveActionDTO  implements Serializable{
     public void setCaSummary(String caSummary) {
         this.caSummary = caSummary;
     }
+
 }
