@@ -1,0 +1,68 @@
+package com.tiptech.tipqaweb.dto;
+
+import java.io.Serializable;
+import org.springframework.util.StringUtils;
+
+public class UserLoginResponseDTO implements Serializable {
+
+    private String businessUnit;
+    private String restrictCustomer;
+    private String restrictSupplier;
+    private String restrictSupplierSite;
+    private String loginId;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        if (StringUtils.isEmpty(businessUnit)) {
+            businessUnit = null;
+        }
+        this.businessUnit = businessUnit;
+    }
+
+    public String getRestrictCustomer() {
+        return restrictCustomer;
+    }
+
+    public void setRestrictCustomer(String restrictCustomer) {
+        if (StringUtils.isEmpty(restrictCustomer)) {
+            restrictCustomer = null;
+        }
+        this.restrictCustomer = restrictCustomer;
+    }
+
+    public String getRestrictSupplier() {
+        return restrictSupplier;
+    }
+
+    public void setRestrictSupplier(String restrictSupplier) {
+        if (StringUtils.isEmpty(restrictSupplier)) {
+            restrictSupplier = null;
+        }
+        this.restrictSupplier = restrictSupplier;
+    }
+
+    public String getRestrictSupplierSite() {
+        return restrictSupplierSite;
+    }
+
+    public void setRestrictSupplierSite(String restrictSupplierSite) {
+        if (StringUtils.isEmpty(restrictSupplierSite)){
+            restrictSupplierSite = null;
+        }
+        this.restrictSupplierSite = restrictSupplierSite;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        if (StringUtils.isEmpty(loginId)) {
+            loginId = null;
+        }
+        this.loginId = loginId;
+    }
+}

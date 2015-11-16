@@ -1,9 +1,6 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.CommodityDTO;
-import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
-import com.tiptech.tipqadatamodel.dto.ItemApprovalResponse;
-import com.tiptech.tipqadatamodel.dto.CorrectiveActionDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionListingDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
@@ -23,10 +20,8 @@ import java.util.Map;
 import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
@@ -63,7 +58,7 @@ public class TestController {
 
     public TestController() {
     }
-
+/*
     @RequestMapping(value = "/testLogin", method = RequestMethod.POST)
     public ModelAndView testLogin() {
         Map userMap = userService.login("vps", "vps");
@@ -72,7 +67,7 @@ public class TestController {
         modelAndView.setViewName("serviceRequestTester");
         return modelAndView;
     }
-
+*/
     @RequestMapping(value = "/testReceivingInspection", method = RequestMethod.POST)
     public ModelAndView testDataModel(HttpSession session) {
         Map userMap = (HashMap) session.getAttribute("userMap");
@@ -91,7 +86,7 @@ public class TestController {
         }
         return new ModelAndView("serviceRequestTester");
     }
-
+/* see ReceivingCorrectiveActionController.
     @RequestMapping(value = "/testReceivingCorrectiveAction", method = RequestMethod.POST)
     public ModelAndView testCorrectiveAction(HttpSession session) throws Exception { //Check if correct method name.
         RecordStatus recordStatus = RecordStatus.Open;
@@ -99,7 +94,7 @@ public class TestController {
         List<CorrectiveActionDTO> stuff = receivingCorrectiveActionService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
         return new ModelAndView("asdf", "asdf", "asdf");
     }
-
+*/
     @RequestMapping(value = "/testReceivingNonconformance", method = RequestMethod.POST)
     public ModelAndView testNonconformance(HttpSession session) throws Exception { //Check if correct method name.
         RecordStatus recordStatus = RecordStatus.Open;
