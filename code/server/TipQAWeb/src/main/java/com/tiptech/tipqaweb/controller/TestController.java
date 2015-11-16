@@ -1,7 +1,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.CommodityDTO;
-import com.tiptech.tipqadatamodel.dto.InspectionListingDTO;
+import com.tiptech.tipqaweb.dto.InspectionListingResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
@@ -114,7 +114,7 @@ public class TestController {
     @RequestMapping(value = "/testReceivingInspectionListing", method = RequestMethod.POST)
     public ModelAndView testInspectionListing(HttpSession session) throws Exception {
         Map userMap = (HashMap)session.getAttribute("userMap");
-        List<InspectionListingDTO> stuff = receivingInspectionListingService.getReceivingInspectionListingRecords(
+        List<InspectionListingResponseDTO> stuff = receivingInspectionListingService.getReceivingInspectionListingRecords(
                                     "DEM",
                                     "MBU",
                                     "IP WO", 

@@ -2,7 +2,7 @@
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
-import com.tiptech.tipqadatamodel.dto.InspectionListingDTO;
+import com.tiptech.tipqaweb.dto.InspectionListingResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -17,7 +17,7 @@ public class ReceivingInspectionListingService {
     @Autowired
     private InspectionDAO inspectionDAO;
     
-    public List<InspectionListingDTO> getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, String stepOrder, String subStepOrder, String ipType, String serials) throws Exception{
+    public List<InspectionListingResponseDTO> getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, String stepOrder, String subStepOrder, String ipType, String serials) throws Exception{
         try{
             if (operation.compareTo("") == 0){
                 operation = null;
@@ -32,9 +32,9 @@ public class ReceivingInspectionListingService {
                 serials = null;
             }
             List<Object[]> receivingInspectionListings = inspectionDAO.getReceivingInspectionListingRecords(businessUnit, masterBusinessUnit, OrderNum, operation, stepOrder, subStepOrder, ipType, serials);
-            List<InspectionListingDTO> dtoList = new ArrayList(receivingInspectionListings.size());
+            List<InspectionListingResponseDTO> dtoList = new ArrayList(receivingInspectionListings.size());
             for (Object[] inspection: receivingInspectionListings){
-                InspectionListingDTO inspectionListingDTO = new InspectionListingDTO();
+                InspectionListingResponseDTO inspectionListingDTO = new InspectionListingResponseDTO();
                 inspectionListingDTO.setSerialNum((String)inspection[0]);
                 inspectionListingDTO.setIspn((BigDecimal)inspection[1]);
                 inspectionListingDTO.setIspnStatus((String)inspection[2]);

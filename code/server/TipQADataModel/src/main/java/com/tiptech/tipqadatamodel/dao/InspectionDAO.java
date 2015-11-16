@@ -6,7 +6,6 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
-import com.tiptech.tipqadatamodel.dto.InspectionListingDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.math.BigDecimal;
 import java.time.LocalDate;

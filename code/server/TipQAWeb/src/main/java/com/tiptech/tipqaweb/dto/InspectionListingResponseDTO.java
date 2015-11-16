@@ -1,11 +1,11 @@
 //Matthew P Menze - Saturn Systems - 2015
-package com.tiptech.tipqadatamodel.dto;
+package com.tiptech.tipqaweb.dto;
 
 import java.math.BigDecimal;
 import java.util.Date;
 
 
-public class InspectionListingDTO {
+public class InspectionListingResponseDTO {
     private String serialNum;
     private Long ispn;
     private String ispnStatus;
