@@ -5,6 +5,7 @@ import org.springframework.util.StringUtils;
 
 public class UserLoginResponseDTO extends BaseDTO {
 
+    private boolean isAuthenticated;
     private String businessUnit;
     private String masterBusinessUnit;
     private String restrictCustomer;
@@ -14,6 +15,11 @@ public class UserLoginResponseDTO extends BaseDTO {
     private Map securityGroupMap;
     private Map menuAccessMap;
 
+    public UserLoginResponseDTO() {
+        setIsAuthenticated(false);
+    }
+    
+    
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -94,6 +100,14 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setMenuAccessMap(Map menuAccessMap) {
         this.menuAccessMap = menuAccessMap;
+    }
+
+    public boolean isIsAuthenticated() {
+        return isAuthenticated;
+    }
+
+    public void setIsAuthenticated(boolean isAuthenticated) {
+        this.isAuthenticated = isAuthenticated;
     }
     
 }
