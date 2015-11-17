@@ -1,34 +1,29 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
-import com.tiptech.tipqadatamodel.domain.IpTransact;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 import org.hibernate.Criteria;
-import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.engine.query.spi.sql.NativeSQLQueryReturn;
-import org.hibernate.transform.Transformers;
-import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
-public class InspectionDAO {
+public class InspectionDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -241,24 +236,26 @@ public class InspectionDAO {
             sql.append("FROM IP_RECORD IP, IP_TRANSACT T ");
             sql.append("WHERE IP.IPSN = T.IPSN AND IP.BUSINESS_UNIT = T.BUSINESS_UNIT ");
             sql.append("AND IP.WORK_ORDER = :OrderNum ");
-            if (operation != null){
+            if (operation != null) {
                 sql.append("AND IP.OPERATION_CODE = :Operation ");
             }
-            if (stepOrder != null){
+            if (stepOrder != null) {
                 sql.append("AND IP.STEP_ORDER = :StepOrder ");
             }
-            if (subStepOrder != null){
+            if (subStepOrder != null) {
                 sql.append("AND IP.STEP_ORDER_SUB = :SubStepOrder ");
             }
             sql.append("AND IP.TYPE_CODE = :IpType ");
             //Serials is a list of multiple values, and so can't be added as a parameter.
-            if (serials != null){
-                sql.append("AND T.SERIAL_NUM IN ("); sql.append(serials); sql.append(") ");
+            if (serials != null) {
+                sql.append("AND T.SERIAL_NUM IN (");
+                sql.append(serials);
+                sql.append(") ");
             }
             sql.append("ORDER BY IP.IPSN");
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
-            
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("MBU", masterBusinessUnit);
             query.setParameter("OrderNum", OrderNum);
@@ -275,8 +272,7 @@ public class InspectionDAO {
             //Get the query:
             List inspectionListings = query.list();
             return inspectionListings;
-        }
-        catch (Exception e){
+        } catch (Exception e) {
             throw e;
         }
     }
@@ -293,15 +289,15 @@ public class InspectionDAO {
         sql.append("						and (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
         sql.append("						and (NC_STATUS <> 'VD')  ");
         sql.append("						and (NC_STATUS <> 'CLS') ");
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        BigDecimal count = (BigDecimal)query.uniqueResult();
+        BigDecimal count = (BigDecimal) query.uniqueResult();
         return count;
     }
-    
+
     public int getOpenInspectionCount(String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpRecord.class);
@@ -311,16 +307,15 @@ public class InspectionDAO {
 
         String inspStatuses[] = {"W", "S"};
         cr.add(Restrictions.in("inspStatus", inspStatuses));
-        
-        cr.add(Restrictions.eq("RStatus", "A"));
 
+        cr.add(Restrictions.eq("RStatus", "A"));
 
         int openInspectionCount = cr.list().size();
 
         return openInspectionCount;
     }
 
-        public IpRecord getOneIpRecord(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub) {
+    public IpRecord getOneIpRecord(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpRecord.class);
 
@@ -329,9 +324,35 @@ public class InspectionDAO {
         cr.add(Restrictions.eq("operationCode", operationCode));
         cr.add(Restrictions.eq("stepOrder", stepOrder));
         cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
-        
+
         IpRecord ipRecord = (IpRecord) cr.uniqueResult();
 
         return ipRecord;
+    }
+
+    public void testNextIdFunctionality() {
+        Session session = sessionFactory.getCurrentSession();
+        Transaction tx = session.beginTransaction();
+        tx.begin();
+        try {
+            Criteria cr = session.createCriteria(IpRecord.class);
+            cr.add(Restrictions.eq("workOrder", "V20090319-1239"));
+            cr.add(Restrictions.eq("businessUnit", "DEM"));
+            cr.add(Restrictions.eq("operationCode", "12511 FAI"));
+            cr.add(Restrictions.eq("stepOrder", null));
+            cr.add(Restrictions.eq("stepOrderSub", 1L));
+            IpRecord ipRecord = (IpRecord) cr.uniqueResult();
+
+            ZNextId zNextId = getNext("IpRecord", "DEM", "IPSN");
+            ipRecord.setIpsn(zNextId.getNextId());
+            ipRecord.setBusinessUnit("TestBusinessUnit");
+            session.save(ipRecord);
+            saveNext(zNextId);
+
+            tx.commit();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+        }
     }
 }

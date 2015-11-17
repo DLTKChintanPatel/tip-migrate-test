@@ -49,7 +49,10 @@ public class UserService {
             userLoginResponseDTO.setMessage("This " + loginId + " is not associated to a Supplier or Customer.");
             return userLoginResponseDTO;
         }
-
+        userLoginResponseDTO.setIsAuthenticated(true);
+        userLoginResponseDTO.setLastName(acIds.getLastname());
+        userLoginResponseDTO.setFirstName(acIds.getFirstname());
+        
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(acIds.getDfltBusinessUnit());
         List<GBusinessUnit> childBusinessUnits = businessUnitDAO.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
         List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(loginId, acIds.getDfltBusinessUnit());

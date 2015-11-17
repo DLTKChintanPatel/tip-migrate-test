@@ -5,15 +5,24 @@ import org.springframework.util.StringUtils;
 
 public class UserLoginResponseDTO extends BaseDTO {
 
+    private boolean isAuthenticated;
     private String businessUnit;
     private String masterBusinessUnit;
     private String restrictCustomer;
     private String restrictSupplier;
     private String restrictSupplierSite;
     private String loginId;
+    private String lastName;
+    private String firstName;
     private Map securityGroupMap;
     private Map menuAccessMap;
+    
 
+    public UserLoginResponseDTO() {
+        setIsAuthenticated(false);
+    }
+    
+    
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -94,6 +103,30 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setMenuAccessMap(Map menuAccessMap) {
         this.menuAccessMap = menuAccessMap;
+    }
+
+    public boolean isIsAuthenticated() {
+        return isAuthenticated;
+    }
+
+    public void setIsAuthenticated(boolean isAuthenticated) {
+        this.isAuthenticated = isAuthenticated;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
     
 }

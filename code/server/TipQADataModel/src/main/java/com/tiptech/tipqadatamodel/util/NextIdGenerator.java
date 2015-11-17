@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import org.hibernate.Criteria;
+import org.hibernate.LockMode;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
@@ -26,16 +27,16 @@ public class NextIdGenerator {
         this.fieldId = fieldId;
     }
 
-    public synchronized Long getNext() {
+    public synchronized ZNextId getNext() {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ZNextId.class);
         cr.add(Restrictions.eq("tableName", tableName));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("fieldId", fieldId));
+        cr.setLockMode(LockMode.PESSIMISTIC_WRITE);
         ZNextId zNextId = (ZNextId)cr.uniqueResult();
-        Long nextId = new Long(zNextId.getNextId());
+        Long nextId = zNextId.getNextId();
         zNextId.setNextId(nextId++);
-        session.saveOrUpdate(zNextId);
-        return nextId;
+        return zNextId;
     }
 }

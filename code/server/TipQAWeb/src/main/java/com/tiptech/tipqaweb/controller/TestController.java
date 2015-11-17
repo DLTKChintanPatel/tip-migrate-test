@@ -6,12 +6,15 @@ import com.tiptech.tipqadatamodel.dto.NonconformanceDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaweb.service.ItemApprovalService;
 import com.tiptech.tipqaweb.service.ReceivingCommodityService;
 import com.tiptech.tipqaweb.service.ReceivingInspectionService;
 import com.tiptech.tipqaweb.service.ReceivingCorrectiveActionService;
 import com.tiptech.tipqaweb.service.ReceivingInspectionListingService;
 import com.tiptech.tipqaweb.service.ReceivingNonconformanceService;
+import com.tiptech.tipqaweb.service.TestNextIdService;
 import com.tiptech.tipqaweb.service.UserService;
 import com.tiptech.tipqaweb.service.WorkOrderCompleteService;
 import java.util.HashMap;
@@ -20,8 +23,10 @@ import java.util.Map;
 import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
@@ -55,6 +60,9 @@ public class TestController {
     
     @Autowired
     WorkOrderCompleteService workOrderCompleteService;
+    
+    @Autowired
+    TestNextIdService testNextIdService;
 
     public TestController() {
     }
@@ -124,6 +132,13 @@ public class TestController {
         workOrderCompleteRequest.setOrderNum("TG1000");
         WorkOrderCompleteResponse workOrderCompleteResponse = workOrderCompleteService.calculateWorkOrderComplete(workOrderCompleteRequest);
         return  new ModelAndView("serviceRequestTester");
+    }
+    
+     @RequestMapping(value = "/testNextId", method = RequestMethod.PUT)
+    public @ResponseBody UserLoginResponseDTO itemApproval(@RequestBody UserLoginRequestDTO req) {
+        UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
+        testNextIdService.testNextId();
+        return userLoginResponseDTO;
     }
 
     public void setReceivingInspectionService(ReceivingInspectionService receivingInspectionService) {
