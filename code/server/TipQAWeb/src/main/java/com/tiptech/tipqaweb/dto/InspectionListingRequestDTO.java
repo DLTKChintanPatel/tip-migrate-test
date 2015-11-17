@@ -6,16 +6,16 @@ public class InspectionListingRequestDTO {
     private String masterBusinessUnit;
     private String orderNum;
     private String operation;
-    private int stepOrder;
-    private int subStepOrder;
+    private Integer stepOrder;
+    private Integer subStepOrder;
     private String[] serials;
     private String ipType;
-    private int lotQty;
+    private Integer lotQty;
     private String location;
     private String factory;
     private String workCenter;
     private String drawingRev;
-    private int releaseNum;
+    private Integer releaseNum;
     private String warehouse;
     private String programCode;
     private String[] processCodes;
@@ -52,19 +52,19 @@ public class InspectionListingRequestDTO {
         this.operation = Operation;
     }
 
-    public int getStepOrder() {
+    public Integer getStepOrder() {
         return stepOrder;
     }
 
-    public void setStepOrder(int stepOrder) {
+    public void setStepOrder(Integer stepOrder) {
         this.stepOrder = stepOrder;
     }
 
-    public int getSubStepOrder() {
+    public Integer getSubStepOrder() {
         return subStepOrder;
     }
 
-    public void setSubStepOrder(int subStepOrder) {
+    public void setSubStepOrder(Integer subStepOrder) {
         this.subStepOrder = subStepOrder;
     }
 
@@ -84,11 +84,11 @@ public class InspectionListingRequestDTO {
         this.ipType = ipType;
     }
 
-    public int getLotQty() {
+    public Integer getLotQty() {
         return lotQty;
     }
 
-    public void setLotQty(int lotQty) {
+    public void setLotQty(Integer lotQty) {
         this.lotQty = lotQty;
     }
 
@@ -128,7 +128,7 @@ public class InspectionListingRequestDTO {
         return releaseNum;
     }
 
-    public void setReleaseNum(int releaseNum) {
+    public void setReleaseNum(Integer releaseNum) {
         this.releaseNum = releaseNum;
     }
 

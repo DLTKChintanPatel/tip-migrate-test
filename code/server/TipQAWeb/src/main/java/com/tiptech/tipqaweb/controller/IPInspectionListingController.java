@@ -20,23 +20,15 @@ public class IPInspectionListingController {
 
     @RequestMapping(value = "/IPInspectionListing", method = RequestMethod.PUT)
     public @ResponseBody List<InspectionListingResponseDTO> ipInspectionListing(@RequestBody InspectionListingRequestDTO req) throws Exception{
-        StringBuilder serialsStr = new StringBuilder();
-        if (req.getSerials() != null){
-            for (String serial : req.getSerials()) {
-                serialsStr.append("'");
-                serialsStr.append(serial);
-                serialsStr.append("', ");
-            }
-        }
         List<InspectionListingResponseDTO> stuff = inspectionListingService.getReceivingInspectionListingRecords(
                                     req.getBusinessUnit(),
                                     req.getMasterBusinessUnit(),
                                     req.getOrderNum(), 
                                     req.getOperation(), 
-                                    req.getStepOrder()+"", 
-                                    req.getStepOrder()+"", 
+                                    req.getStepOrder(), 
+                                    req.getSubStepOrder(), 
                                     req.getIpType(), 
-                                    serialsStr.toString());
+                                    req.getSerials());
         return stuff;
     }
 }

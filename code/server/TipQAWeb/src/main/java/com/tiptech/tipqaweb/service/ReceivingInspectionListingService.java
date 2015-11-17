@@ -17,21 +17,25 @@ public class ReceivingInspectionListingService {
     @Autowired
     private InspectionDAO inspectionDAO;
     
-    public List<InspectionListingResponseDTO> getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, String stepOrder, String subStepOrder, String ipType, String serials) throws Exception{
+    public List<InspectionListingResponseDTO> getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String[] serials) throws Exception{
         try{
-            if (operation.compareTo("") == 0){
+            StringBuilder serialsStr = new StringBuilder();
+            if (serials != null && serials.length > 0){
+                for (int i=0; i<serials.length; i++) {
+                    serialsStr.append("'");
+                    serialsStr.append(serials[i]);
+                    if (i<serials.length-1){
+                        serialsStr.append("', ");
+                    }
+                    else{
+                        serialsStr.append("' ");
+                    }
+                }
+            }
+            if ("".compareTo(operation)==0){
                 operation = null;
             }
-            if (stepOrder.compareTo("") == 0){
-                stepOrder = null;
-            }
-            if (subStepOrder.compareTo("") == 0){
-                subStepOrder = null;
-            }
-            if (serials.compareTo("") == 0){
-                serials = null;
-            }
-            List<Object[]> receivingInspectionListings = inspectionDAO.getReceivingInspectionListingRecords(businessUnit, masterBusinessUnit, OrderNum, operation, stepOrder, subStepOrder, ipType, serials);
+            List<Object[]> receivingInspectionListings = inspectionDAO.getReceivingInspectionListingRecords(businessUnit, masterBusinessUnit, OrderNum, operation, stepOrder, subStepOrder, ipType, serialsStr.toString());
             List<InspectionListingResponseDTO> dtoList = new ArrayList(receivingInspectionListings.size());
             for (Object[] inspection: receivingInspectionListings){
                 InspectionListingResponseDTO inspectionListingDTO = new InspectionListingResponseDTO();
