@@ -12,8 +12,11 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String restrictSupplier;
     private String restrictSupplierSite;
     private String loginId;
+    private String lastName;
+    private String firstName;
     private Map securityGroupMap;
     private Map menuAccessMap;
+    
 
     public UserLoginResponseDTO() {
         setIsAuthenticated(false);
@@ -108,6 +111,22 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setIsAuthenticated(boolean isAuthenticated) {
         this.isAuthenticated = isAuthenticated;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
     
 }

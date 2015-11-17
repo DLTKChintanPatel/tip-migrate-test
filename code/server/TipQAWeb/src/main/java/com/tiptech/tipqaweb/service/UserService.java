@@ -50,6 +50,8 @@ public class UserService {
             return userLoginResponseDTO;
         }
         userLoginResponseDTO.setIsAuthenticated(true);
+        userLoginResponseDTO.setLastName(acIds.getLastname());
+        userLoginResponseDTO.setFirstName(acIds.getFirstname());
         
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(acIds.getDfltBusinessUnit());
         List<GBusinessUnit> childBusinessUnits = businessUnitDAO.getGBusinessUnitChildren(gBusinessUnit.getParentBu());

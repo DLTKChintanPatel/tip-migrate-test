@@ -22,7 +22,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
-// TODO: RJH - try this @Transactional
+@Transactional
 public class InspectionDAO extends BaseDAO {
 
     @Autowired
