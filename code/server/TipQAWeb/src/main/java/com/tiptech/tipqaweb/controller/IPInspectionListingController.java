@@ -18,17 +18,19 @@ public class IPInspectionListingController {
     @Autowired
     ReceivingInspectionListingService inspectionListingService;
 
-    @RequestMapping(value = "/IPInspectionListing", method = RequestMethod.POST)
+    @RequestMapping(value = "/IPInspectionListing", method = RequestMethod.PUT)
     public @ResponseBody List<InspectionListingResponseDTO> ipInspectionListing(@RequestBody InspectionListingRequestDTO req) throws Exception{
         StringBuilder serialsStr = new StringBuilder();
-        for (String serial : req.getSerials()) {
-            serialsStr.append("'");
-            serialsStr.append(serial);
-            serialsStr.append("', ");
+        if (req.getSerials() != null){
+            for (String serial : req.getSerials()) {
+                serialsStr.append("'");
+                serialsStr.append(serial);
+                serialsStr.append("', ");
+            }
         }
         List<InspectionListingResponseDTO> stuff = inspectionListingService.getReceivingInspectionListingRecords(
                                     req.getBusinessUnit(),
-                                    "MBU",
+                                    req.getMasterBusinessUnit(),
                                     req.getOrderNum(), 
                                     req.getOperation(), 
                                     req.getStepOrder()+"", 

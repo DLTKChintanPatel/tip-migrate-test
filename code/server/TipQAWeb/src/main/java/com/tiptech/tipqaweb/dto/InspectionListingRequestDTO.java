@@ -3,8 +3,9 @@ package com.tiptech.tipqaweb.dto;
 
 public class InspectionListingRequestDTO {
     private String businessUnit;
+    private String masterBusinessUnit;
     private String orderNum;
-    private String Operation;
+    private String operation;
     private int stepOrder;
     private int subStepOrder;
     private String[] serials;
@@ -26,6 +27,14 @@ public class InspectionListingRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+    
+    public String getMasterBusinessUnit(){
+        return masterBusinessUnit;
+    }
+    
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
+    }
 
     public String getOrderNum() {
         return orderNum;
@@ -36,11 +45,11 @@ public class InspectionListingRequestDTO {
     }
 
     public String getOperation() {
-        return Operation;
+        return operation;
     }
 
     public void setOperation(String Operation) {
-        this.Operation = Operation;
+        this.operation = Operation;
     }
 
     public int getStepOrder() {
