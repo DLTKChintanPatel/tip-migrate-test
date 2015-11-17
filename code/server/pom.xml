@@ -17,11 +17,15 @@
         <!-- deploy stuff -->
         <!-- the user/password has to be in your tomcat.users.xml -->
         <!-- <user username="deploy" password="deploy#!" roles="standard,manager-script,manager-jmx"/>-->
-<!-- Remarked-out for local build       <apache.tomcat.maven.deploy.version>2.2</apache.tomcat.maven.deploy.version> -->
-        <!--<deploy.server>prod.server.com</deploy.server>-->
-<!-- Remarked-out for local build        <deploy.server>localhost:8080</deploy.server> -->
-<!-- Remarked-out for local build        <deploy.user>deploy</deploy.user>             -->
-<!-- Remarked-out for local build        <deploy.password>deploy#!</deploy.password>   -->
+ <!-- TODO: RJH - remarked-out for testing only            
+        <apache.tomcat.maven.deploy.version>2.2</apache.tomcat.maven.deploy.version>
+-->
+        <!--<deploy.server>prod.server.com</deploy.server> -->
+<!-- TODO: RJH - remarked-out for testing only     
+        <deploy.server>localhost:8080</deploy.server>
+        <deploy.user>deploy</deploy.user>            
+        <deploy.password>deploy#!</deploy.password>  
+-->        
     </properties>
     <dependencies>
         <dependency>
@@ -44,10 +48,10 @@
             <artifactId>spring-core</artifactId>
             <version>${org.springframework-version}</version>
             <exclusions>
-              <exclusion>
+                <exclusion>
                     <groupId>commons-logging</groupId>
-                <artifactId>commons-logging</artifactId>
-              </exclusion>
+                    <artifactId>commons-logging</artifactId>
+                </exclusion>
             </exclusions>
         </dependency>
         <dependency>
@@ -66,31 +70,31 @@
             <version>${jcl.slf4j.version}</version>
         </dependency>
         <dependency>
-		<groupId>org.slf4j</groupId>
-		<artifactId>jcl-over-slf4j</artifactId>
-		<version>${jcl.slf4j.version}</version>
-	</dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>jcl-over-slf4j</artifactId>
+            <version>${jcl.slf4j.version}</version>
+        </dependency>
         <dependency>
-		<groupId>ch.qos.logback</groupId>
-		<artifactId>logback-classic</artifactId>
-		<version>${logback.version}</version>
-	</dependency>
-<!-- Remarked-out for local build
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>${logback.version}</version>
+        </dependency>
+<!-- TODO: RJH - remarked-out for testing only     
         <dependency>
             <groupId>org.apache.tomcat.maven</groupId>
             <artifactId>tomcat7-maven-plugin</artifactId>
             <version>${apache.tomcat.maven.deploy.version}</version>
         </dependency>
 -->        
-    </dependencies>   
+     </dependencies>   
     <modules>
         <module>TipQAWeb</module>
         <module>TipQADataModel</module>
     </modules>
-<!-- Remarked-out for local build    
+<!-- TODO: RJH - remarked-out for testing only         
     <build>
         <plugins>
-               <plugin>
+            <plugin>
                 <groupId>org.apache.tomcat.maven</groupId>
                 <artifactId>tomcat7-maven-plugin</artifactId>
                 <version>${apache.tomcat.maven.deploy.version}</version>
