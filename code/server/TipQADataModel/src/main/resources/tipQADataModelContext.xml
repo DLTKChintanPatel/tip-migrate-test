@@ -20,7 +20,7 @@
  
     <!-- Hibernate -->
     <bean id="sessionFactory"
-              class="org.springframework.orm.hibernate4.LocalSessionFactoryBean">
+          class="org.springframework.orm.hibernate4.LocalSessionFactoryBean">
         <property name="dataSource" ref="dataSource" />
         <property name="configLocation" value="classpath:hibernate.cfg.xml" />
     </bean>
@@ -30,4 +30,7 @@
           class="org.springframework.orm.hibernate4.HibernateTransactionManager">
         <property name="sessionFactory" ref="sessionFactory" />
     </bean> 
+
+    <bean id="nextIdGeneratorFactory"
+          class="com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory"/>
 </beans>

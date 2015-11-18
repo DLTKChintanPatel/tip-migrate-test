@@ -25,9 +25,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class InspectionDAO extends BaseDAO {
 
-    @Autowired
-    private SessionFactory sessionFactory;
-
     public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, String activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {
 
         Session session = sessionFactory.getCurrentSession();
@@ -327,8 +324,8 @@ public class InspectionDAO extends BaseDAO {
 
     public void testNextIdFunctionality() {
         Session session = sessionFactory.getCurrentSession();
-        Transaction tx = session.beginTransaction();
-        tx.begin();
+//        Transaction tx = session.beginTransaction();
+//        tx.begin();
         try {
             Criteria cr = session.createCriteria(IpRecord.class);
             cr.add(Restrictions.eq("workOrder", "V20090319-1239"));
@@ -344,9 +341,9 @@ public class InspectionDAO extends BaseDAO {
             session.save(ipRecord);
             saveNext(zNextId);
 
-            tx.commit();
+//            tx.commit();
         } catch (Exception e) {
-            tx.rollback();
+//            tx.rollback();
             session.close();
         }
     }
