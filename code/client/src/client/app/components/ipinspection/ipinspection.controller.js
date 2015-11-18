@@ -175,7 +175,7 @@ class IpinspectionController {
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             rowClick: function (selecteditems) {
-                location.href='#/showHeader'
+                location.href='#showheader'
             },
             //rowClick: showPayment,
             selection: {mode: 'single'},

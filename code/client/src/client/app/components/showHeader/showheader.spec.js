@@ -3,25 +3,28 @@
 'use strict';
 import angular from 'angular';
 import 'angular-mocks';
-import ShowHeaderModule from './showHeader'
-import ShowHeaderController from './showHeader.controller';
-import ShowHeaderComponent from './showHeader.component';
-import ShowHeaderTemplate from './showHeader.html!text';
+import ShowheaderModule from './showheader'
+import ShowheaderController from './showheader.controller';
+import ShowheaderComponent from './showheader.component';
+import ShowheaderTemplate from './showheader.html!text';
 
-describe('ShowHeader', ()=>{
+describe('Showheader', ()=>{
 	let $rootScope,
 	makeController;
 
-	beforeEach(angular.mock.module(ShowHeaderModule.name));
+	beforeEach(angular.mock.module(ShowheaderModule.name));
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
 		makeController = ()=>{
-			return new ShowHeaderController();
+			return new ShowheaderController();
 		};
 	}));
 
 	describe('Module', ()=>{
 		// test things about the component module
+		// checking to see if it registers certain things and what not
+		// test for best practices with naming too
+		// test for routing
 	});
 
 	describe('Controller', ()=>{
@@ -39,17 +42,17 @@ describe('ShowHeader', ()=>{
 		// use Regexes to test that you are using the right bindings {{  }}
 
 		it('should have name in template [REMOVE]', ()=>{
-			expect(ShowHeaderTemplate).to.match(/{{\s?vm\.name\s?}}/g);
+			expect(ShowheaderTemplate).to.match(/{{\s?vm\.name\s?}}/g);
 		});
 	});
 
 
 	describe('Component', ()=>{
 			// test the component/directive itself
-			let component = ShowHeaderComponent();
+			let component = ShowheaderComponent();
 
 			it('should use the right template',()=>{
-				expect(component.template).to.equal(ShowHeaderTemplate);
+				expect(component.template).to.equal(ShowheaderTemplate);
 			});
 
 			it('should use controllerAs', ()=>{
@@ -57,7 +60,7 @@ describe('ShowHeader', ()=>{
 			});
 
 			it('should use the right controller', ()=>{
-				expect(component.controller).to.equal(ShowHeaderController);
+				expect(component.controller).to.equal(ShowheaderController);
 			});
 	});
 });

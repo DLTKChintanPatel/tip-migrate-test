@@ -1,25 +1,20 @@
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
-import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/bower-devextreme';
+import showheaderComponent from './showheader.component';
 
-import showHeaderComponent from './showHeader.component';
-
-let showHeaderModule = angular.module('showHeader', [
-	'ui.router','dx','ngSanitize'
+let showheaderModule = angular.module('showheader', [
+	'ui.router'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('showHeader', {
-                url: '/showHeader',
-                template: '<showHeader></showHeader>'
+            .state('showheader', {
+                url: '/showheader',
+                template: '<showheader></showheader>'
             });
     })
-.directive('showHeader', showHeaderComponent);
+.directive('showheader', showheaderComponent);
 
-export default showHeaderModule;
+export default showheaderModule;

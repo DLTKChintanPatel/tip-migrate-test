@@ -1,10 +1,9 @@
 'use strict';
-import template from './showHeader.html!text';
-import controller from './showHeader.controller';
-import './showHeader.css!';
+import template from './showheader.html!text';
+import controller from './showheader.controller';
+import './showheader.css!';
 
-
-let showHeaderComponent = function(){
+let showheaderComponent = function(){
 	return {
 		template,
 		controller,
@@ -15,4 +14,4 @@ let showHeaderComponent = function(){
 	};
 };
 
-export default showHeaderComponent;
+export default showheaderComponent;
