@@ -15,14 +15,13 @@ public class BaseDAO {
     @Autowired
     private NextIdGeneratorFactory nextIdGeneratorFactory;
     
-    public ZNextId getNext(String tableName, String businessUnit, String fieldId) {
+    public ZNextId getNext(String tableName, String businessUnit, String fieldId, Session session) {
         NextIdGenerator nextIdGenerator = nextIdGeneratorFactory.getNextIdGenerator(tableName, businessUnit, fieldId);
-        ZNextId zNextId = nextIdGenerator.getNext();
+        ZNextId zNextId = nextIdGenerator.getNext(session);
         return zNextId;
     }
     
-    public void saveNext(ZNextId zNextId) {
-        Session session = sessionFactory.getCurrentSession();
+    public void saveNext(ZNextId zNextId, Session session) {
         session.saveOrUpdate(zNextId);
     }
 }

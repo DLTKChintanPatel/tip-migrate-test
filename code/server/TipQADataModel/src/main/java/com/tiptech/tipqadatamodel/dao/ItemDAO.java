@@ -17,7 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
-public class ItemDAO {
+public class ItemDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;

@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
-public class WorkOrderDAO {
+public class WorkOrderDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;

@@ -13,11 +13,9 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -225,8 +223,8 @@ public class InspectionDAO extends BaseDAO {
             throw e;
         }
     }
-    
-    public List getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String serials){
+
+    public List getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String serials) {
         try {
             StringBuilder sql = new StringBuilder(2048);
             sql.append("SELECT T.SERIAL_NUM, IP.IPSN, IP.INSP_STATUS, IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, IP.DATE_INSP, IP.STARTED_BY, IP.DATE_COMPLETED, IP.INSP_BY, IP.PART_NUMBER, (SELECT G_ITEM_MASTER.PART_DESC FROM G_ITEM_MASTER WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:BUSINESS_UNIT, :MBU)) AS PART_DESC ");
@@ -256,13 +254,13 @@ public class InspectionDAO extends BaseDAO {
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("MBU", masterBusinessUnit);
             query.setParameter("OrderNum", OrderNum);
-            if (operation != null){
+            if (operation != null) {
                 query.setParameter("Operation", operation);
             }
-            if (stepOrder != null){
+            if (stepOrder != null) {
                 query.setParameter("StepOrder", stepOrder);
             }
-            if (subStepOrder != null){
+            if (subStepOrder != null) {
                 query.setParameter("SubStepOrder", subStepOrder);
             }
             query.setParameter("IpType", ipType);
@@ -326,30 +324,29 @@ public class InspectionDAO extends BaseDAO {
 
         return ipRecord;
     }
-
+/*
     public void testNextIdFunctionality() {
-        Session session = sessionFactory.getCurrentSession();
-//        Transaction tx = session.beginTransaction();
-//        tx.begin();
+        Session session = sessionFactory.openSession() ;
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        Criteria cr = session.createCriteria(IpRecord.class);
+        cr.add(Restrictions.eq("workOrder", "20081024-1026"));
+        cr.add(Restrictions.eq("businessUnit", "REP"));
+        cr.add(Restrictions.eq("operationCode", "TRAIN"));
+        cr.add(Restrictions.eq("stepOrderSub", new Long(1L)));
+        IpRecord ipRecord = (IpRecord) cr.uniqueResult();
+
+        ZNextId zNextId = getNext("IP_RECORD", "REP", "IPSN", session);
+        ipRecord.setIpsn(zNextId.getNextId());
+        ipRecord.setLotNumber("test2");
         try {
-            Criteria cr = session.createCriteria(IpRecord.class);
-            cr.add(Restrictions.eq("workOrder", "V20090319-1239"));
-            cr.add(Restrictions.eq("businessUnit", "DEM"));
-            cr.add(Restrictions.eq("operationCode", "12511 FAI"));
-            cr.add(Restrictions.eq("stepOrder", null));
-            cr.add(Restrictions.eq("stepOrderSub", 1L));
-            IpRecord ipRecord = (IpRecord) cr.uniqueResult();
-
-            ZNextId zNextId = getNext("IpRecord", "DEM", "IPSN");
-            ipRecord.setIpsn(zNextId.getNextId());
-            ipRecord.setBusinessUnit("TestBusinessUnit");
             session.save(ipRecord);
-            saveNext(zNextId);
-
-//            tx.commit();
+            saveNext(zNextId, session);
+            tx.commit();
         } catch (Exception e) {
-//            tx.rollback();
+            tx.rollback();
             session.close();
         }
     }
+*/    
 }
