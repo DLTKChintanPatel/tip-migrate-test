@@ -122,15 +122,6 @@ public class TestController {
     @RequestMapping(value = "/testReceivingInspectionListing", method = RequestMethod.POST)
     public ModelAndView testInspectionListing(HttpSession session) throws Exception {
         Map userMap = (HashMap)session.getAttribute("userMap");
-        List<InspectionListingResponseDTO> stuff = receivingInspectionListingService.getReceivingInspectionListingRecords(
-                                    "DEM",
-                                    "MBU",
-                                    "IP WO", 
-                                    "SIMPLE IP", 
-                                    "20", 
-                                    "1", 
-                                    "DEFAULT", 
-                                    "'B15060107', 'B15060108', 'B15060109', 'B15060110'");
         return new ModelAndView("asdf", "asdf", "asdf");
     }
 

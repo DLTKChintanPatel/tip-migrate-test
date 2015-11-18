@@ -225,8 +225,8 @@ public class InspectionDAO extends BaseDAO {
             throw e;
         }
     }
-
-    public List getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, String stepOrder, String subStepOrder, String ipType, String serials) {
+    
+    public List getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String serials){
         try {
             StringBuilder sql = new StringBuilder(2048);
             sql.append("SELECT T.SERIAL_NUM, IP.IPSN, IP.INSP_STATUS, IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, IP.DATE_INSP, IP.STARTED_BY, IP.DATE_COMPLETED, IP.INSP_BY, IP.PART_NUMBER, (SELECT G_ITEM_MASTER.PART_DESC FROM G_ITEM_MASTER WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:BUSINESS_UNIT, :MBU)) AS PART_DESC ");
@@ -256,12 +256,17 @@ public class InspectionDAO extends BaseDAO {
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("MBU", masterBusinessUnit);
             query.setParameter("OrderNum", OrderNum);
-            query.setParameter("Operation", operation);
-            query.setParameter("StepOrder", stepOrder);
-            query.setParameter("SubStepOrder", subStepOrder);
+            if (operation != null){
+                query.setParameter("Operation", operation);
+            }
+            if (stepOrder != null){
+                query.setParameter("StepOrder", stepOrder);
+            }
+            if (subStepOrder != null){
+                query.setParameter("SubStepOrder", subStepOrder);
+            }
             query.setParameter("IpType", ipType);
             //Get the query:
-            String wangs = query.toString();
             List inspectionListings = query.list();
             return inspectionListings;
         } catch (Exception e) {
