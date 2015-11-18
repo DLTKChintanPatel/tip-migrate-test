@@ -44,9 +44,10 @@ public class UserService {
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, acIds.getDfltBusinessUnit());
         AcIdSupplierRel acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, acIds.getDfltBusinessUnit());
         
-        if (StringUtils.isEmpty(acIdsBum.getRestrictCustomer()) && StringUtils.isEmpty(acIdSupplierRel.getSupplierNumber())) {
+        if ((acIdSupplierRel == null) || 
+                (StringUtils.isEmpty(acIdsBum.getRestrictCustomer()) && StringUtils.isEmpty(acIdSupplierRel.getSupplierNumber()))) {
             userLoginResponseDTO.setLoginId(loginId);
-            userLoginResponseDTO.setMessage("This " + loginId + " is not associated to a Supplier or Customer.");
+            userLoginResponseDTO.setMessage("The login, " + loginId + ", is not associated to a Supplier or Customer.");
             return userLoginResponseDTO;
         }
         userLoginResponseDTO.setIsAuthenticated(true);
