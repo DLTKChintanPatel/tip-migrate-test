@@ -1,5 +1,125 @@
-<navbar></navbar>
+<!--<navbar></navbar>
 <h1>{{ vm.name }}</h1>
 <section>
     this is the {{vm.name}} section. Remove me if you don't need me please
-</section>
+</section>-->
+<div class="container-fluid well" id="ip-inspection-container">
+        <!--inspection status and buttons-->
+        <div class="row">
+            <div class="col-sm-3">
+                <h5 class="pull-left">Inspection Status</h5>
+                <div class="dropdown pull-left">
+                    <button id="dLabel" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn">
+                        Started
+                        <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dLabel">
+                        <li>
+                            <form class="form-horizontal" id="ISDropDown">
+                                <div class="form-group form-group-sm">
+                                    <label class="col-sm-5 control-label" for="ISDropDown_InspectionStatus">Inspection Status</label>
+                                    <div class="col-sm-7">
+                                        <input class="form-control" type="text" id="ISDropDown_InspectionStatus" placeholder="Inspection Status">
+                                    </div>
+                                </div>
+                                <div class="form-group form-group-sm">
+                                    <label class="col-sm-4 control-label" for="ISDropDown_OpenQuantity">Open Qty</label>
+                                    <div class="col-sm-8">
+                                        <input class="form-control" type="text" id="ISDropDown_OpenQuantity" placeholder="Open Qty">
+                                    </div>
+                                </div>
+                                <div class="form-group form-group-sm">
+                                    <label class="col-sm-4 control-label" for="ISDropDown_AcceptQuantity">Accept Qty</label>
+                                    <div class="col-sm-8">
+                                        <input class="form-control" type="text" id="ISDropDown_AcceptQuantity" placeholder="Accept Qty">
+                                    </div>
+                                </div>
+                                <div class="form-group form-group-sm">
+                                    <label class="col-sm-4 control-label" for="ISDropDown_NCRQuantity">NCR Qty</label>
+                                    <div class="col-sm-8">
+                                        <input class="form-control" type="text" id="ISDropDown_NCRQuantity" placeholder="NCR Qty">
+                                    </div>
+                                </div>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-sm-7">
+                <button class="btn btn-default btn-sm" type="submit">Show Header</button>
+                <button class="btn btn-default btn-sm" type="submit">Traceable Configuration</button>
+                <button class="btn btn-default btn-sm" type="submit">Manage Rows</button>
+                <button class="btn btn-default btn-sm" type="submit">Insert Criteria</button>
+            </div>
+            <div class="col-sm-2">
+                <button class="btn btn-default btn-sm" type="submit">Save</button>
+                <button class="btn btn-default btn-sm" type="submit">Complete</button>
+            </div>
+        </div>
+        <!--image and text boxes-->
+        <div class="row">
+            <!-- left column-->
+            <div class="col-sm-6">
+                <img src="images/ipinspection/u1629.png" id="ip-inspection-image"/>
+            </div>
+            <!-- right column-->
+            <div class="col-sm-6">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <span>Instructions</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea class="form-control form-control-static" rows="3" readonly>Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.
+                        </textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button class="glyphicon glyphicon-paperclip"></button>
+                        <button class="glyphicon glyphicon-search"></button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <span>Result Remarks</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-9">
+                        <textarea class="form-control" rows="3">Inspector Records failure remarks. Will auto flow to Nonconformance</textarea>
+                    </div>
+                    <div class="col-sm-3">
+                        <button class="btn btn-default btn-wordwrap col-sm-12"> Standard Remark</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button class="glyphicon glyphicon-paperclip"></button>
+                        <button class="glyphicon glyphicon-search"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--grid container-->
+        <div class="row">
+            <div class="col-sm-12">
+                <div id="gridContainer"></div>
+            </div>
+        </div>
+        <!--radio button filters-->
+        <div class="row ">
+            <div class="col-sm-12">
+                <form class="criteriaFilterRow">
+                    Criteria Filter
+                    <label class="radio-inline">
+                        <input type="radio" name="inlineRadioOptions" id="Incomplete" value="option1"> Incomplete
+                    </label>
+                    <label class="radio-inline">
+                        <input type="radio" name="inlineRadioOptions" id="All" value="option2"> All
+                    </label>
+                </form>
+            </div>
+        </div>
+    </div> <!-- end of container and well-->

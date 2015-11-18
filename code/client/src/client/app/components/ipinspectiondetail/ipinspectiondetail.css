@@ -1,3 +1,47 @@
-.ipinspectiondetail {
+/*.ipinspectiondetail {
 	color: red;
 }
+
+.show-grid [class^=col-] {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-color: #eee;
+    background-color: rgba(86,61,124,.15);
+    border: 1px solid #ddd;
+    border: 1px solid rgba(86,61,124,.2);
+}*/
+
+ipinspectiondetail #ip-inspection-container {
+    padding-top: 5px
+}
+
+ipinspectiondetail #ip-inspection-image {
+    height: 230px;
+    width: 476px;
+}
+
+/*spec*/
+ipinspectiondetail #gridContainer {
+    height: 190px;
+    width: 100%;
+}
+
+ipinspectiondetail .btn-wordwrap {
+    white-space: normal;
+}
+
+ipinspectiondetail .dx-datagrid-rowsview td[role=gridcell].readonly {
+    background-color: lightpink;
+}
+
+/*ipinspectiondetail .dx-datagrid-rowsview{
+    height:124px;
+}
+
+ipinspectiondetail .dx-datagrid-pager{
+    margin-top:-45px;
+}*/
+
+/*ipinspectiondetail .criteriaFilterRow{
+    margin-top:-35px;
+}*/
