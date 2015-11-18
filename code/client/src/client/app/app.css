@@ -12,7 +12,13 @@
   darkTextColor = #212121
 */
 
+#app-container{
+	height:465px;
+	width:984px;	
+}
+
 .app {
 	height: 100%;
 	background-color: #EFEFEF;
 }
+

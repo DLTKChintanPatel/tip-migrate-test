@@ -1,14 +1,6 @@
 .ipinspection {
 	color: red;
 }
-.show-grid [class^=col-] {
-    padding-top: 10px;
-    padding-bottom: 10px;
-    background-color: #eee;
-    background-color: rgba(86,61,124,.15);
-    border: 1px solid #ddd;
-    border: 1px solid rgba(86,61,124,.2);
-}
 
 .h1, .h2, .h3, h1, h2, h3, .margin2 {
     margin-top: 2px;
@@ -29,4 +21,8 @@ hr {
 
 .dx-datagrid-headers .dx-row {
   background-color: #E7EBF2;
+}
+
+ipinspection .well{
+  padding:4px;
 }
