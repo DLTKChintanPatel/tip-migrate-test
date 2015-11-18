@@ -18,15 +18,8 @@
             </div>
         </div>
         <div class='row'>
-            <div class="form-inline">
-                <div class='col-xs-6'>
-                    <label for="txtPartNumber">Part Number:</label>
-                    <input type="text" class="form-control" id="txtPartNumber">
+                <div class='col-xs-12'>
+                    <div ng-repeat="n in vm.serialNumberList">{{n.SerialNumber}}</div>
                 </div>
-                <div class='col-xs-6'>
-                    <label for="txtDescription">Description:</label>
-                    <input type="text" class="form-control" id="txtDescription">
-                </div>
-            </div>
         </div>
     </div>
