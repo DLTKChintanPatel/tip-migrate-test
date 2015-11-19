@@ -31,7 +31,7 @@ ipinspectiondetail .btn-wordwrap {
 }
 
 ipinspectiondetail .dx-datagrid-rowsview td[role=gridcell].readonly {
-    background-color: lightpink;
+    background-color: lightgrey;
 }
 
 /*ipinspectiondetail .dx-datagrid-rowsview{
@@ -42,9 +42,9 @@ ipinspectiondetail .dx-datagrid-pager{
     margin-top:-45px;
 }*/
 
-/*ipinspectiondetail .criteriaFilterRow{
+ipinspectiondetail .criteriaFilterRow{
     margin-top:-35px;
-}*/
+}
 
 .modal-backdrop.in {    
     opacity: 0;
