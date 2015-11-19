@@ -3,9 +3,75 @@ class TraceabilityController {
         constructor() {
                 this.name = 'traceability';
                 this.currentPage = 0;
-                this.pageSize = 10;
+                this.pageSize = 50;
 
                 this.serialNumberList = [
+                        {
+                                SerialNumber: '123045678911243101'
+                        },
+                        {
+                                SerialNumber: '123045678911243102'
+                        },
+                        {
+                                SerialNumber: '123045678911243103'
+                        },
+                        {
+                                SerialNumber: '123045678911243104'
+                        },
+                        {
+                                SerialNumber: '123045678911243105'
+                        },
+                        {
+                                SerialNumber: '123045678911243106'
+                        },
+                        {
+                                SerialNumber: '123045678911243107'
+                        },
+                        {
+                                SerialNumber: '123045678911243109'
+                        },
+                        {
+                                SerialNumber: '123045678911243109'
+                        },
+                        {
+                                SerialNumber: '123045678911243110'
+                        },
+                        {
+                                SerialNumber: '123045678911243111'
+                        },
+                        {
+                                SerialNumber: '123045678911243112'
+                        },
+                        {
+                                SerialNumber: '123045678911243113'
+                        },
+                        {
+                                SerialNumber: '123045678911243114'
+                        },
+                        {
+                                SerialNumber: '123045678911243115'
+                        },
+                        {
+                                SerialNumber: '123045678911243116'
+                        },
+                        {
+                                SerialNumber: '123045678911243117'
+                        },
+                        {
+                                SerialNumber: '123045678911243118'
+                        },
+                        {
+                                SerialNumber: '123045678911243119'
+                        },
+                        {
+                                SerialNumber: '123045678911243120'
+                        },
+                        {
+                                SerialNumber: '123045678911243121'
+                        },
+                        {
+                                SerialNumber: '123045678911243122'
+                        },
                         {
                                 SerialNumber: '123045678911243123'
                         },
@@ -101,6 +167,18 @@ class TraceabilityController {
                         },
                         {
                                 SerialNumber: '123045678911244154'
+                        },
+                        {
+                                SerialNumber: '123045678911244155'
+                        },
+                        {
+                                SerialNumber: '123045678911244156'
+                        },
+                        {
+                                SerialNumber: '123045678911244157'
+                        },
+                        {
+                                SerialNumber: '123045678911244158'
                         }
                 ];
 
