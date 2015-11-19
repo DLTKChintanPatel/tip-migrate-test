@@ -11,4 +11,4 @@ let componentModule = angular.module('app.components', [
     NcCriteriaSelect.name
 ]);
 
-export default componentModule;
+export default componentModule; 
