@@ -2,16 +2,17 @@ package com.tiptech.tipqadatamodel.util;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 
 @Scope("singleton")
 public class NextIdGeneratorFactory {
 
-    @Autowired
     private static volatile Map tableMap = new HashMap();
 
-    public static synchronized NextIdGenerator getNextIdGenerator(String tableName, String businessUnit, String fieldId) {
+    public synchronized NextIdGenerator getNextIdGenerator(String tableName, String businessUnit, String fieldId) {
         NextIdGenerator nextIdGenerator = null;
         StringBuilder sb = new StringBuilder(128);
         sb.append(tableName);

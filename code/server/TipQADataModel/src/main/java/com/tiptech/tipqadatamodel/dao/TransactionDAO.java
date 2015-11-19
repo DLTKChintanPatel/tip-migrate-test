@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
-public class TransactionDAO {
+public class TransactionDAO extends BaseDAO{
 
     @Autowired
     private SessionFactory sessionFactory;
