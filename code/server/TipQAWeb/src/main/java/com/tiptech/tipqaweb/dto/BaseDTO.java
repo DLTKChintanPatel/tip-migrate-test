@@ -1,8 +1,6 @@
 package com.tiptech.tipqaweb.dto;
 
-import java.io.Serializable;
-
-public class BaseDTO implements Serializable {
+public class BaseDTO {
     String message;
 
     public String getMessage() {

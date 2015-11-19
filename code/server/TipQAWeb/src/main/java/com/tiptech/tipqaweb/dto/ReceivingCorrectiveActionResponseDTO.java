@@ -16,6 +16,10 @@ public class ReceivingCorrectiveActionResponseDTO {
     private String caLocation;
     private String caProgramcode;
     private String caSummary;
+    private String caPo;
+    private Long caLn;
+    private Date caFlwActionDue;
+    
 
     public String getSiteCode() {
         return siteCode;
@@ -111,6 +115,30 @@ public class ReceivingCorrectiveActionResponseDTO {
 
     public void setCaSummary(String caSummary) {
         this.caSummary = caSummary;
+    }
+
+    public String getCaPo() {
+        return caPo;
+    }
+
+    public void setCaPo(String caPo) {
+        this.caPo = caPo;
+    }
+
+    public Long getCaLn() {
+        return caLn;
+    }
+
+    public void setCaLn(Long caLn) {
+        this.caLn = caLn;
+    }
+
+    public Date getCaFlwActionDue() {
+        return caFlwActionDue;
+    }
+
+    public void setCaFlwActionDue(Date caFlwActionDue) {
+        this.caFlwActionDue = caFlwActionDue;
     }
 
 }

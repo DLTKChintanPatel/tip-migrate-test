@@ -29,30 +29,32 @@ public class UserService {
     @Autowired
     private SecurityDAO securityDAO;
 
-    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO) {
+    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal) {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         final String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
-
-        if (!validate(loginId, password, acIds)) {
-            userLoginResponseDTO.setLoginId(loginId);
-            userLoginResponseDTO.setMessage("Invalid login id or password");
-            return userLoginResponseDTO;
-        }
-
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, acIds.getDfltBusinessUnit());
         AcIdSupplierRel acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, acIds.getDfltBusinessUnit());
-        
-        if (StringUtils.isEmpty(acIdsBum.getRestrictCustomer()) && StringUtils.isEmpty(acIdSupplierRel.getSupplierNumber())) {
-            userLoginResponseDTO.setLoginId(loginId);
-            userLoginResponseDTO.setMessage("This " + loginId + " is not associated to a Supplier or Customer.");
-            return userLoginResponseDTO;
+
+        if (isPortal) {
+            if (!validate(loginId, password, acIds)) {
+                userLoginResponseDTO.setLoginId(loginId);
+                userLoginResponseDTO.setMessage("Invalid login id or password");
+                return userLoginResponseDTO;
+            }
+            if ((acIdSupplierRel == null)
+                    || (StringUtils.isEmpty(acIdsBum.getRestrictCustomer()) && StringUtils.isEmpty(acIdSupplierRel.getSupplierNumber()))) {
+                userLoginResponseDTO.setLoginId(loginId);
+                userLoginResponseDTO.setMessage("The login, " + loginId + ", is not associated to a Supplier or Customer.");
+                return userLoginResponseDTO;
+            }
         }
+        
         userLoginResponseDTO.setIsAuthenticated(true);
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
-        
+
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(acIds.getDfltBusinessUnit());
         List<GBusinessUnit> childBusinessUnits = businessUnitDAO.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
         List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(loginId, acIds.getDfltBusinessUnit());
@@ -64,7 +66,7 @@ public class UserService {
         }
 
         Map menuAccessMap = securityDAO.getMenuAccess(securityGroupList, acIds.getDfltBusinessUnit());
-      
+
         //---------------------------------------
         // These are needed for the ReceivingCorrectiveActionService.
         userLoginResponseDTO.setBusinessUnit(gBusinessUnit.getBusinessUnit());
@@ -77,7 +79,7 @@ public class UserService {
         // Adding menu security
         userLoginResponseDTO.setSecurityGroupMap(consolidatedSecurityGroupMap);
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
-        
+
         return userLoginResponseDTO;
     }
 
@@ -173,10 +175,10 @@ public class UserService {
 
     private boolean validate(String user, String password, AcIds acIds) {
         boolean isValid = false;
-        
+
         ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
         final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
-        
+
         if (hashedPassword.equals(acIds.getPasswd())) {
             isValid = true;
         }

@@ -14,7 +14,6 @@ import com.tiptech.tipqaweb.service.ReceivingInspectionService;
 import com.tiptech.tipqaweb.service.ReceivingCorrectiveActionService;
 import com.tiptech.tipqaweb.service.ReceivingInspectionListingService;
 import com.tiptech.tipqaweb.service.ReceivingNonconformanceService;
-import com.tiptech.tipqaweb.service.TestNextIdService;
 import com.tiptech.tipqaweb.service.UserService;
 import com.tiptech.tipqaweb.service.WorkOrderCompleteService;
 import java.util.HashMap;
@@ -61,9 +60,6 @@ public class TestController {
     @Autowired
     WorkOrderCompleteService workOrderCompleteService;
     
-    @Autowired
-    TestNextIdService testNextIdService;
-
     public TestController() {
     }
 /*
@@ -134,13 +130,6 @@ public class TestController {
         return  new ModelAndView("serviceRequestTester");
     }
     
-     @RequestMapping(value = "/testNextId", method = RequestMethod.PUT)
-    public @ResponseBody UserLoginResponseDTO itemApproval(@RequestBody UserLoginRequestDTO req) {
-        UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
-        testNextIdService.testNextId();
-        return userLoginResponseDTO;
-    }
-
     public void setReceivingInspectionService(ReceivingInspectionService receivingInspectionService) {
         this.receivingInspectionService = receivingInspectionService;
     }

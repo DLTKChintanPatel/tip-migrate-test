@@ -3,14 +3,14 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaweb.service.UserService;
+import javax.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
+@RestController
 public class LoginController {
 
     @Autowired
@@ -20,8 +20,17 @@ public class LoginController {
     }
 
     @RequestMapping(value = "/login", method = RequestMethod.PUT)
-    public @ResponseBody UserLoginResponseDTO itemApproval(@RequestBody UserLoginRequestDTO req) {
-        UserLoginResponseDTO resp = userService.login(req);
+    public UserLoginResponseDTO portalLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO) {
+        UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, true);
+        return resp;
+    }
+
+    @RequestMapping(value = "/iframe/login", method = RequestMethod.POST)
+    public UserLoginResponseDTO iframeLogin(HttpServletRequest httpRequest) {
+        String loginId = (String)httpRequest.getHeader("ge_sub");
+        UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+        userLoginRequestDTO.setLoginId(loginId);
+        UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false);
         return resp;
     }
 }
