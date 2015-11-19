@@ -7,4 +7,4 @@ let componentModule = angular.module('app.components', [
     IpinspectionDetail.name
 ]);
 
-export default componentModule;
+export default componentModule; 
