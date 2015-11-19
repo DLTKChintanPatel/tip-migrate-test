@@ -328,7 +328,6 @@ class IpinspectiondetailController {
                                 //}
                         }
                         return gridConfig;
-                        //$("#gridContainer").dxDataGrid(gridConfig);
                 }
 
                 this.gridConfiguration = RenderTipTech();
