@@ -45,3 +45,7 @@ ipinspectiondetail .dx-datagrid-pager{
 /*ipinspectiondetail .criteriaFilterRow{
     margin-top:-35px;
 }*/
+
+.modal-backdrop.in {    
+    opacity: 0;
+}
