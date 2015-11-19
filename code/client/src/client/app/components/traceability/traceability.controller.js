@@ -104,25 +104,24 @@ class TraceabilityController {
                         }
                 ];
 
-               
 
-           
+
+
         }// end of constructor
-         numberOfPages () {
-                        console.log('number of pages called');
-                        return Math.ceil(this.serialNumberList.length / this.pageSize);
-                }
-
-               
-                
-                onclickShowHeader (selecteditems) {
-                        console.log('Show Header Onclick');
-                        location.href = '#showheader';
-                }
-                onclickIpInsp (selecteditems) {
-                        console.log('Ip Inspection Onclick');
-                        location.href = '#ipinspection';
-                }
+        numberOfPages() {
+                console.log('number of pages called');
+                return Math.ceil(this.serialNumberList.length / this.pageSize);
+        }
+        
+        onclickShowHeader(selecteditems) {
+                console.log('Show Header Onclick');
+                location.href = '#showheader';
+        }
+        
+        onclickIpInsp(selecteditems) {
+                console.log('Ip Inspection Onclick');
+                location.href = '#ipinspection';
+        }
 }
 
 

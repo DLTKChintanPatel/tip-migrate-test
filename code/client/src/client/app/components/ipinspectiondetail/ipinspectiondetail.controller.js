@@ -3,7 +3,10 @@ class IpinspectiondetailController {
         constructor() {
                 //var vm = this;
                 this.name = 'ipinspectiondetail';
-		
+                this.NavToShowHeader = () => {
+                        console.log("NavToShowHeader");
+                        location.href = '#showheader';
+                }		
                 // summary
                 // http://js.devexpress.com/Documentation/Guide/UI_Widgets/Data_Grid/Summaries/?version=15_1#Custom_Aggregate_Functions
         

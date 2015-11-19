@@ -5,7 +5,6 @@ import './app.css!';
 import 'bootstrap/css/bootstrap.css!';
 import 'bootstrap';
 import 'DevExpress/bower-devextreme/css/dx.common.css!';
-import './devExTheme.css!';
 
 let appComponent = ()=>{
 	return {

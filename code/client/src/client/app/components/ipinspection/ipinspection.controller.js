@@ -3,19 +3,21 @@ class IpinspectionController {
     constructor() {
         this.name = 'ipinspection';
         this.hidden = true;
-          
+        this.navToIpInspectionDetail = () => {
+            location.href = "#ipinspectiondetail";
+        }
         this.onclickHideShow = () => {
             console.log('HideShow Onclick');
             var dataGrid = $('#gridContainer').dxDataGrid('instance');
-        if (this.hidden){
-          dataGrid.showColumnChooser();
-        }
-        else {
-          dataGrid.hideColumnChooser();
-        }
-        this.hidden = !this.hidden;
+            if (this.hidden) {
+                dataGrid.showColumnChooser();
+            }
+            else {
+                dataGrid.hideColumnChooser();
+            }
+            this.hidden = !this.hidden;
         };
-    
+
         this.gridDataSourceConfiguration = {
             store: [
                 {
@@ -183,21 +185,21 @@ class IpinspectionController {
             columns: [
                 'SerialNumber', 'SequenceNumber', 'Status', 'Operation', 'StepOrder',
                 'SubStepOrder', 'DateStarted', 'StartedBy', 'DateCompleted', 'CompletedBy',
-                {dataField: 'PartNumber', visible: false},
-                {dataField: 'Description', visible: false}
+                { dataField: 'PartNumber', visible: false },
+                { dataField: 'Description', visible: false }
             ],
-  /*  columnChooser: {
-        enabled: true,
-        height: 180,
-        width: 400,
-        emptyPanelText: 'A place to hide the columns'
-    }, */
+            /*  columnChooser: {
+                  enabled: true,
+                  height: 180,
+                  width: 400,
+                  emptyPanelText: 'A place to hide the columns'
+              }, */
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             rowClick: function (selecteditems) {
-                location.href='#showheader'
+                location.href = '#ipinspectiondetail'
             },
-            selection: {mode: 'single'},
+            selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
