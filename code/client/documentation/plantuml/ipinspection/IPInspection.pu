@@ -1,0 +1,156 @@
+@startuml
+'http://plantuml.com/state.html'
+[*] --> View_OperationMenu
+
+state View_OperationMenu {
+  'Button_Instruction --> Module_Instruction : Click [Parameters?]
+  'Button_Nonconformance --> Module_NonConformance : Click [Parameters?]
+  'Button_TraceableConfiguration --> Module_TraceableConfiguration : Click [Parameters?]
+  Button_IPInspection --> Module_IPInspection : Click [Parameters?]
+}
+
+state Module_IPInspection{
+  [*] --> View_IPInspectionShell
+
+  state View_IPInspectionShell{
+    state View_IPInspectionListing{
+      View_IPInspectionListing : IPInspectionListingViewModel
+      Button_CreateIPInspection --> View_IPInspectionScreen : Click [Parameters?]
+
+      Filter_PartNumber --> View_IPInspectionListing : Type [Model?::Part Number]
+      Filter_PartNumber : All Table data is in the client
+
+      Filter_Description --> View_IPInspectionListing : Type [Model?::Description]
+      Filter_Description : All Table data is in the client
+
+      RowSelect_InspectionListingTable --> View_IPInspectionScreen : Click [Parameters?]
+
+      TableColumn_Filter_Sort --> View_IPInspectionListing
+      TableColumn_Filter_Sort : All Table data is in the client
+
+      Buttons_Page_First_Previous_Next_Last --> View_IPInspectionListing
+      Buttons_Page_First_Previous_Next_Last : All Table data is in the client
+    }
+
+    state View_IPInspectionScreen{
+      View_IPInspectionScreen : IPInspectionScreenViewModel
+
+      DropDown_InspectionStatus --> View_InspectionStatusModal
+      Button_ShowHeader --> View_IPInspectionScreenUNKOWN
+      Button_TraceableConfiguration --> View_IPInspectionScreenUNKOWN
+      Button_ManageRows --> View_IPInspectionScreenUNKOWN
+      Button_InsertCriteria --> View_IPInspectionScreenUNKOWN
+      Button_Save --> View_IPInspectionScreenUNKOWN
+      Button_Complete --> View_IPInspectionScreenUNKOWN
+      Button_StandardRemark --> View_IPInspectionScreenUNKOWN
+      Button_ImageZoomIn --> View_IPInspectionScreenUNKOWN
+      Button_ImageZoomOut --> View_IPInspectionScreenUNKOWN
+      Button_InstructionAttachment --> View_IPInspectionScreen
+      Button_InstructionMagnifier --> View_IPInspectionScreen
+      Button_ResultRemarkAttachment --> View_IPInspectionScreen
+      Button_ResultRemarkMagnifier --> View_IPInspectionScreen
+      Buttons_Page_First_Previous_Next_Last : All Table data is in the client --> View_IPInspectionScreen
+
+    }
+    note "What is the behavior of the TextBox resize buttons?\nWe dont really have much in the way of screen realestate\nand there isn't any defined behavior" as n1
+
+    state View_InspectionStatusModal{
+      View_InspectionStatusModal : ???
+    }
+    note bottom of View_InspectionStatusModal
+    It isn't clear what we can do with
+    this modal. Are they filters? Are they
+    one or two way databound from the
+    IPInspectionViewModel?
+    end note
+
+
+    State View_IPInspectionScreenUNKOWN{
+
+    }
+
+  }
+}
+
+@enduml
+
+@startuml
+Class IPInspectionListingViewModel{
+  string PartNumberFilterInput
+  string PartNumberFilterLabel
+  string PartNumberFilter_Filter()
+  string DescriptionFilterInput
+  string DescriptionFilterLabel
+  string DescriptionFilter_Filter()
+  void CreateIPInspection_Click()
+  list<IPInspectionListingRow> IPInspectionListingTable
+}
+
+IPInspectionListingViewModel *-- IPInspectionListingRow
+
+Class IPInspectionListingRow{
+  string SerialNumber
+  int SequenceNumber
+  string Status
+  string Operation
+  int StepOrder
+  int SubStepOrder
+  date DateStarted
+  string StartedBy
+  date DateCompleted
+  string CompletedBy
+}
+
+Class IPInspectionViewModel{
+  string ImageUrl
+  IPInspectionStatus IPInspectionStatus
+  string Instructions
+  string Result Remarks
+  string SelectedCriteriaTotal1
+  string SelectedCriteriaTotal2
+  list<
+
+  Complete_Click()
+  InsertCriteria_Click()
+  InstructionAttachment_Click()
+  InstructionMagnifier_Click()
+  ImageZoomIn_Click()
+  ImageZoomOut_Click()
+  ManageRows_Click()
+  Save_Click()
+  StandardRemark_Click()
+  ResultRemarkAttachment_Click()
+  ResultRemarkMagnifier_Click()
+  ShowHeader_Click()
+  TraceableConfiguration_Click()
+}
+
+IPInspectionViewModel o-- IPInspectionStatus
+
+Class IPInspectionStatus{
+  string InspectionStatus
+  string OpenQuantity
+  string AcceptQuantity
+  string NCRQuantity
+}
+
+Class HostDataFromProphecy{
+  string BusinessUnit
+  string OrderNum
+  string Operation
+  int StepOrder
+  int SubStepOrder
+  array Serials
+  string IpType
+  int LotQty
+  string Location
+  string Factory
+  string WorkCenter
+  string DrawingRev
+  int ReleaseNum
+  string Warehouse
+  string ProgramCode
+  array<string> ProcessCodes
+}
+
+@enduml

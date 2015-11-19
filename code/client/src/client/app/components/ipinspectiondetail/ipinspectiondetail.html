@@ -1,8 +1,3 @@
-<!--<navbar></navbar>
-<h1>{{ vm.name }}</h1>
-<section>
-    this is the {{vm.name}} section. Remove me if you don't need me please
-</section>-->
 <div class="container-fluid well" id="ip-inspection-container">
     <!--inspection status and buttons-->
     <div class="row">
@@ -49,11 +44,11 @@
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToShowHeader()">Show Header</button>
             <button class="btn btn-default btn-sm" type="submit">Traceable Configuration</button>
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows">Manage Rows</button>
-            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" >Insert Criteria</button>
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria">Insert Criteria</button>
         </div>
         <div class="col-sm-2">
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToIpInspection()">Save</button>
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToNcCriteriaSelect()"  >Complete</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToNcCriteriaSelect()">Complete</button>
         </div>
     </div>
     <!--image and text boxes-->
@@ -71,7 +66,8 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <textarea class="form-control form-control-static" rows="3" readonly>Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.
+                    <textarea class="form-control form-control-static" rows="3" readonly>Instructions will be presented to the user at a Criteria Level, including any attachments and Visible
+                        Image Presentation.
                     </textarea>
                 </div>
             </div>
@@ -91,7 +87,7 @@
                     <textarea class="form-control" rows="3">Inspector Records failure remarks. Will auto flow to Nonconformance</textarea>
                 </div>
                 <div class="col-sm-3">
-                    <button class="btn btn-default btn-wordwrap col-sm-12"> Standard Remark</button>
+                    <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark"> Standard Remark</button>
                 </div>
             </div>
             <div class="row">
@@ -126,14 +122,14 @@
 <!-- end of container and well-->
 
 <!-- Manage Row Modal -->
-<div class="modal fade" id="manageRows" tabindex="-1" role="dialog">
+<div class="modal " id="manageRows" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-sm" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                
+
                 <h4 class="modal-title text-center">Mangage Rows to Record </h4>
                 <h4 class="modal-title text-center">Variable Data</h4>
-                
+
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -155,24 +151,82 @@
 </div>
 
 <!-- Manage Row Modal -->
-<div class="modal fade" id="insertCriteria" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-sm" role="document">
+<div class="modal " id="insertCriteria" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
-            <div class="modal-header">                
+            <div class="modal-header">
                 <h4 class="modal-title text-center">Maintain unplanned insertion of additional criteria</h4>
             </div>
             <div class="modal-body">
-                TABS!
-                <!--<div dx-tab-panel="{
-                    dataSource: tabPanelData,
-                    swipeEnabled: true,
-                    loop: true,
-                    animationEnabled: false
-}"></div>-->
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default center-block" data-dismiss="modal">Cancel</button>
+                <div>
+
+                    <!-- Nav tabs -->
+                    <ul class="nav nav-pills" role="tablist">
+                        <li role="presentation" class="active"><a href="#insertBlank" aria-controls="insertBlank" role="tab" data-toggle="tab">Insert Blank</a></li>
+                        <li role="presentation"><a href="#insertCommon" aria-controls="insertCommon" role="tab" data-toggle="tab">Insert Common</a></li>
+                        <li role="presentation"><a href="#editInserted" aria-controls="messages" role="tab" data-toggle="tab">Edit Inserted</a></li>
+                        <li role="presentation"><a href="#deleteInserted" aria-controls="settings" role="tab" data-toggle="tab">Delete Inserted</a></li>
+                    </ul>
+
+                    <!-- Tab panes -->
+                    <div class="tab-content">
+                        <div role="tabpanel" class="tab-pane active" id="insertBlank">
+                            <form class="form-inline">
+                                <div class="form-group">
+                                    <label for="exampleInputName2">Description</label>
+                                    <input type="text" class="form-control" id="exampleInputName2" value="Blank Criteria Description Text"></input>
+                                </div>
+                            </form>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="insertCommon">Insert Common</div>
+                        <div role="tabpanel" class="tab-pane" id="editInserted">Edit Inserted</div>
+                        <div role="tabpanel" class="tab-pane" id="deleteInserted">Delete Inserted</div>
+                    </div>
+
+                </div>
+                <button class="btn" </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default center-block" data-dismiss="modal">Cancel</button>
+                    </div>
             </div>
         </div>
     </div>
-</div>
+
+
+    <!-- Manage Row Modal -->
+    <div class="modal " id="standardRemark" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title text-center">Standard Remark</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            table
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            Standard Remark
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <textarea>Example of Standard Remark / Attachment that will auto populate the "Result Remarks text box
+                                if selected</textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default center-block" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>

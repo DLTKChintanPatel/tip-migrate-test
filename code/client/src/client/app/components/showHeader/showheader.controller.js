@@ -9,7 +9,7 @@ class ShowheaderController {
 		};
 		this.onclickIpInsp = (selecteditems) => {
 			console.log('IpInspection Onclick');
-			location.href = '#ipinspection';
+			location.href = '#ipinspectiondetail';
 		};
 	}
 }
