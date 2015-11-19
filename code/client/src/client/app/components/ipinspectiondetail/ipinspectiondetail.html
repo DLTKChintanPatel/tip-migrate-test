@@ -46,14 +46,14 @@
             </div>
         </div>
         <div class="col-sm-7">
-            <button class="btn btn-default btn-sm" type="submit">Show Header</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToShowHeader()">Show Header</button>
             <button class="btn btn-default btn-sm" type="submit">Traceable Configuration</button>
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows">Manage Rows</button>
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" >Insert Criteria</button>
         </div>
         <div class="col-sm-2">
-            <button class="btn btn-default btn-sm" type="submit">Save</button>
-            <button class="btn btn-default btn-sm" type="submit">Complete</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToIpInspection()">Save</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToNcCriteriaSelect()"  >Complete</button>
         </div>
     </div>
     <!--image and text boxes-->
@@ -71,8 +71,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <textarea class="form-control form-control-static" rows="3" readonly>Instructions will be presented to the user at a Criteria Level, including any attachments and Visible
-                        Image Presentation.
+                    <textarea class="form-control form-control-static" rows="3" readonly>Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.
                     </textarea>
                 </div>
             </div>
