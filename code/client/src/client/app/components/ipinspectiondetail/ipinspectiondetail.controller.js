@@ -6,7 +6,15 @@ class IpinspectiondetailController {
                 this.NavToShowHeader = () => {
                         console.log("NavToShowHeader");
                         location.href = '#showheader';
-                }		
+                };
+                this.NavToIpInspection = () => {
+                        console.log("NavToIpInspection");
+                        location.href = '#ipinspection';
+                };
+                this.NavToNcCriteriaSelect = () => {
+                        console.log("NavToNcCriteriaSelect");
+                        location.href = '#nccriteriaselect';
+                };	
                 // summary
                 // http://js.devexpress.com/Documentation/Guide/UI_Widgets/Data_Grid/Summaries/?version=15_1#Custom_Aggregate_Functions
         
