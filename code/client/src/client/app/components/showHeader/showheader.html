@@ -28,7 +28,7 @@
             <label for="txtPartNum" class='input-sm '>Part Number:</label>
           </div>
           <div class='col-xs-4'>
-            <input type="text" style="width:300px;" readonly class="form-control input-sm" id="txtPartNum">
+            <input type="text" style="width:300px;" value='abc-123-789-XYZ' readonly class="form-control input-sm" id="txtPartNum">
           </div>
           <div class='col-xs-2 text-right'>
             <label for="txtWorkOrder" class='input-sm '>Work Order:</label>
@@ -56,9 +56,9 @@
             <label for="txtStepOrder" class='input-sm '>Step Order:</label>
           </div>
           <div class='col-xs-4'>
-            <input type="text" style="width:65px;" readonly class="form-control input-sm" id="txtStepOrder">
+            <input type="text" style="width:65px;" readonly value='0100' class="form-control input-sm" id="txtStepOrder">
             <label for="txtOperationCode" class='input-sm '>Operation Code:</label>
-            <input type="text" style="width:65px;" readonly class="form-control input-sm" id="txtOperationCode">
+            <input type="text" style="width:65px;" readonly value='ASSY'  class="form-control input-sm" id="txtOperationCode">
           </div>
           <div class='col-xs-2 text-right'>
             <label for="txtDrawingRev" class='input-sm '>Drawing Revision:</label>
@@ -78,21 +78,21 @@
             <label for="txtInspectionStyle" class='input-sm '>Inspection Style:</label>
           </div>
           <div class='col-xs-4'>
-            <input type="text" readonly class="form-control input-sm" id="txtInspectionStyle">
+            <input type="text" readonly value='STANDARD LOT' class="form-control input-sm" id="txtInspectionStyle">
           </div>
         </div>
         <div class="row">
           <div class='col-xs-2 text-right'>
-            <label for="txtPartyCriticality" class='input-sm '>Party Criticality Code:</label>
+            <label for="txtPartyCriticality" class='input-sm '>Part Criticality Code:</label>
           </div>
           <div class='col-xs-4'>
             <input type="text" readonly class="form-control input-sm" id="txtPartyCriticality">
           </div>
           <div class='col-xs-2 text-right'>
-            <label for="txtInspectionType" class='input-sm '>Inspection Type:</label>
+            <label for="txtInspectionType" class='input-sm ' >Inspection Type:</label>
           </div>
           <div class='col-xs-4'>
-            <input type="text" readonly class="form-control input-sm" id="txtInspectionType">
+            <input type="text" readonly class="form-control input-sm" value='DEFAULT' id="txtInspectionType">
           </div>
         </div>
         <div class="row">
@@ -138,9 +138,9 @@
           </div>
         </div>
         <div class="row">
-          <div class='col-xs-8 text-right'></div>
+          <div class='col-xs-8 text-right'><label></label></div>
           <div class='col-xs-4'>
-            <input type="checkbox" class="form-control input-sm" id="cbxReinspection" title='Reinspection'>
+            <input type="checkbox" class="form-control input-sm"  disabled id="cbxReinspection" title='Reinspection'>
             <label for="cbxReinspection">Reinspection</label>
           </div>
         </div>
