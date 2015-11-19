@@ -340,8 +340,66 @@ class IpinspectiondetailController {
                         }
                         return gridConfig;
                 }
-
                 this.gridConfiguration = RenderTipTech();
+                
+                function RenderStandardRemarkGrid(){
+                         var data = [
+                                {
+                                        "ID": 1,
+                                        "Description": "Example Standard Remark 1",
+                                        "BusinessUnit": "PRD"
+                                },
+                                {
+                                        "ID": 2,
+                                        "Description": "Example Standard Remark 2",
+                                        "BusinessUnit": "PRD"
+                                },
+                                {
+                                        "ID": 3,
+                                        "Description": "Example Standard Remark 3",
+                                        "BusinessUnit": "PRD"
+                                },
+                                {
+                                        "ID": 4,
+                                        "Description": "Example Standard Remark 4",
+                                        "BusinessUnit": "PRD"
+                                }                                
+                        ];
+
+                        var gridColumns = [
+                                {
+                                        alignment: config.columns.alignment.center,
+                                        allowEditing: false,
+                                        caption: 'Description',
+                                        // cssClass: 'readonly',
+                                        dataField: 'Description'                                        
+                                }, {
+                                        alignment: config.columns.alignment.center,
+                                        allowEditing: false,
+                                        caption: 'Business Unit',
+                                        // cssClass: 'readonly',
+                                        dataField: 'BusinessUnit',
+                                }
+                        ];
+
+                        var gridConfig = {
+                                dataSource: data,
+                                allowColumnReordering: true,
+                                allowColumnResizing: true,
+                                columnAutoWidth: true,
+                                editing: {
+                                        editMode: 'cell',
+                                        editEnabled: true
+                                },
+                                paging: { pageSize: 3 },
+                                wordWrapEnabled: true,
+                                selection: { mode: 'single' },
+                                columns: gridColumns
+                             
+                        }
+                        return gridConfig;
+                }
+                this.standardRemarkGridConfiguration = RenderStandardRemarkGrid();
         }
 }
 
