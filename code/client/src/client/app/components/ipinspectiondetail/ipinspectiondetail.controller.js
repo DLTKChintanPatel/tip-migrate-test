@@ -6,7 +6,15 @@ class IpinspectiondetailController {
                 this.NavToShowHeader = () => {
                         console.log("NavToShowHeader");
                         location.href = '#showheader';
-                }		
+                };
+                this.NavToIpInspection = () => {
+                        console.log("NavToIpInspection");
+                        location.href = '#ipinspection';
+                };
+                this.NavToNcCriteriaSelect = () => {
+                        console.log("NavToNcCriteriaSelect");
+                        location.href = '#nccriteriaselect';
+                };	
                 // summary
                 // http://js.devexpress.com/Documentation/Guide/UI_Widgets/Data_Grid/Summaries/?version=15_1#Custom_Aggregate_Functions
         
@@ -305,21 +313,21 @@ class IpinspectiondetailController {
                                 //    type: 'localStorage'
                                 //    storageKey: 'storage'
                                 //}
-                                summary: {
-                                        //http://js.devexpress.com/Documentation/ApiReference/UI_Widgets/dxDataGrid/Configuration/summary/?version=15_1
-                                        //http://js.devexpress.com/Demos/WidgetsGallery/#demo/data_grid-data_summaries-custom_summaries
-                                        totalItems: [
-                                                {
-                                                        column: 'FailQuantity',
-                                                        summaryType: config.summaryType.sum,
-                                                        displayFormat: "{0}"
-                                                }, {
-                                                        column: 'PassQuantity',
-                                                        summaryType: config.summaryType.sum,
-                                                        displayFormat: "{0}"
-                                                }
-                                        ]
-                                },
+                                // summary: {
+                                //         //http://js.devexpress.com/Documentation/ApiReference/UI_Widgets/dxDataGrid/Configuration/summary/?version=15_1
+                                //         //http://js.devexpress.com/Demos/WidgetsGallery/#demo/data_grid-data_summaries-custom_summaries
+                                //         totalItems: [
+                                //                 {
+                                //                         column: 'FailQuantity',
+                                //                         summaryType: config.summaryType.sum,
+                                //                         displayFormat: "{0}"
+                                //                 }, {
+                                //                         column: 'PassQuantity',
+                                //                         summaryType: config.summaryType.sum,
+                                //                         displayFormat: "{0}"
+                                //                 }
+                                //         ]
+                                // },
                                 columns: gridColumns
                                 // , summary: {
                                 //    totalItems: [
