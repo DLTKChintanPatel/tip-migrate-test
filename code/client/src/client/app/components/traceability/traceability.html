@@ -1,0 +1,34 @@
+ <div class="container-fluid well form-height">
+        <div class="row">
+            <div class="col-xs-8 h2 margin2">IP Inspection Traceability</div>
+            <div class="col-xs-4">
+                <div id="ShowHeader"  class='input-sm ' dx-button="{
+                                  text: 'Show Header',
+                                  onClick: vm.onclickShowHeader
+                              }"></div>
+                <div id="IpInpsection"  class='input-sm ' dx-button="{
+                                  text: 'IP Inspection',
+                                  onClick: vm.onclickIpInsp
+                              }"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class='col-xs-12'>
+                <hr>
+            </div>
+        </div>
+        <div class='row'>
+                <div class='col-xs-12'>
+                    <span class='trace-span-format' ng-repeat="n in vm.serialNumberList  | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize"> 
+                        <span><label class='trace-span-format'>{{n.SerialNumber}}</label></div></span>
+                    </span>
+                </div>
+        </div>
+        <div>
+            <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1">Previous</button>
+    {{vm.currentPage+1}}/{{vm.numberOfPages()}}
+    <button ng-disabled="vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1">
+        Next
+    </button>
+        </div>
+    </div>

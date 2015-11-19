@@ -2,6 +2,20 @@
 class IpinspectionController {
     constructor() {
         this.name = 'ipinspection';
+        this.hidden = true;
+          
+        this.onclickHideShow = () => {
+            console.log('HideShow Onclick');
+            var dataGrid = $('#gridContainer').dxDataGrid('instance');
+        if (this.hidden){
+          dataGrid.showColumnChooser();
+        }
+        else {
+          dataGrid.hideColumnChooser();
+        }
+        this.hidden = !this.hidden;
+        };
+    
         this.gridDataSourceConfiguration = {
             store: [
                 {
@@ -10,7 +24,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 1,
-                    SubStepOrder: '1a',
+                    SubStepOrder: 1,
                     DateStarted: '8/15/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -24,7 +38,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 1,
-                    SubStepOrder: '1b',
+                    SubStepOrder: 2,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -38,7 +52,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 1,
-                    SubStepOrder: '1c',
+                    SubStepOrder: 3,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -52,7 +66,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 1,
-                    SubStepOrder: '1d',
+                    SubStepOrder: 4,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -66,7 +80,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 2,
-                    SubStepOrder: '2a',
+                    SubStepOrder: 1,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -80,7 +94,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 2,
-                    SubStepOrder: '2b',
+                    SubStepOrder: 2,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -94,7 +108,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 2,
-                    SubStepOrder: '2c',
+                    SubStepOrder: 3,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -108,7 +122,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 2,
-                    SubStepOrder: '2d',
+                    SubStepOrder: 4,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -122,7 +136,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 2,
-                    SubStepOrder: '2e',
+                    SubStepOrder: 5,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -136,7 +150,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 2,
-                    SubStepOrder: '2f',
+                    SubStepOrder: 6,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -150,7 +164,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 3,
-                    SubStepOrder: '3a',
+                    SubStepOrder: 1,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -172,9 +186,17 @@ class IpinspectionController {
                 {dataField: 'PartNumber', visible: false},
                 {dataField: 'Description', visible: false}
             ],
+  /*  columnChooser: {
+        enabled: true,
+        height: 180,
+        width: 400,
+        emptyPanelText: 'A place to hide the columns'
+    }, */
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
-            //rowClick: showPayment,
+            rowClick: function (selecteditems) {
+                location.href='#showheader'
+            },
             selection: {mode: 'single'},
             stateStoring: {
                 enabled: true,
