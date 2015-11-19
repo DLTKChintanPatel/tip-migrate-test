@@ -13,3 +13,13 @@ hr {
   background-color: black;
   height: 2px;
 }
+
+.trace-span-format {
+  width: 150px;
+  height: 25px;
+  background-color: white;
+  margin: 4px;
+  padding: 3px;
+  font-size: 1.1em;
+  font-weight: normal;
+}

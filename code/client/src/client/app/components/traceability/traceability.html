@@ -19,7 +19,9 @@
         </div>
         <div class='row'>
                 <div class='col-xs-12'>
-                    <div ng-repeat="n in vm.serialNumberList">{{n.SerialNumber}}</div>
+                    <span class='trace-span-format' ng-repeat="n in vm.serialNumberList"> 
+                        <span><label class='trace-span-format'>{{n.SerialNumber}}</label></div></span>
+                    </span>
                 </div>
         </div>
     </div>

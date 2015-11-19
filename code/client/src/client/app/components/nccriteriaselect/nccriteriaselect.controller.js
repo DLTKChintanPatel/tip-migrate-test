@@ -1,7 +1,7 @@
 'use strict';
 class NccriteriaselectController {
     constructor() {
-
+    
         this.name = 'nccriteriaselect';
 
         this.onclickCancel = () => {
