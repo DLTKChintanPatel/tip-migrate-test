@@ -32,7 +32,14 @@ ipinspectiondetail .btn-wordwrap {
 
 ipinspectiondetail .dx-datagrid-rowsview td[role=gridcell].readonly {
     background-color: lightgrey;
+        border-bottom: 1px solid lightgrey;
+    border-top: 1px solid lightgrey;
 }
+ipinspectiondetail .dx-selection td[role=gridcell].readonly {
+        color: #ffffff;
+    background-color: #305496;
+}
+
 
 /*ipinspectiondetail .dx-datagrid-rowsview{
     height:124px;
