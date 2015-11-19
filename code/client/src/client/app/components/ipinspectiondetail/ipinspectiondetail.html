@@ -48,8 +48,8 @@
         <div class="col-sm-7">
             <button class="btn btn-default btn-sm" type="submit">Show Header</button>
             <button class="btn btn-default btn-sm" type="submit">Traceable Configuration</button>
-            <button class="btn btn-default btn-sm" type="submit">Manage Rows</button>
-            <button class="btn btn-default btn-sm" type="submit">Insert Criteria</button>
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows">Manage Rows</button>
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" >Insert Criteria</button>
         </div>
         <div class="col-sm-2">
             <button class="btn btn-default btn-sm" type="submit">Save</button>
@@ -125,3 +125,55 @@
     </div>
 </div>
 <!-- end of container and well-->
+
+<!-- Manage Row Modal -->
+<div class="modal fade" id="manageRows" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                
+                <h4 class="modal-title text-center">Mangage Rows to Record </h4>
+                <h4 class="modal-title text-center">Variable Data</h4>
+                
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button class="btn btn-default center-block" type="submit" data-dismiss="modal">Add Additional Row</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button class="btn btn-default center-block" type="submit" data-dismiss="modal">Remove Added Row</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default center-block" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Manage Row Modal -->
+<div class="modal fade" id="insertCriteria" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">                
+                <h4 class="modal-title text-center">Maintain unplanned insertion of additional criteria</h4>
+            </div>
+            <div class="modal-body">
+                TABS!
+                <!--<div dx-tab-panel="{
+                    dataSource: tabPanelData,
+                    swipeEnabled: true,
+                    loop: true,
+                    animationEnabled: false
+}"></div>-->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default center-block" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
