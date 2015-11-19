@@ -9,6 +9,6 @@ let componentModule = angular.module('app.components', [
     ShowHeader.name,
     Traceability.name,
     NcCriteriaSelect.name
-]);  
+]);
 
 export default componentModule;
