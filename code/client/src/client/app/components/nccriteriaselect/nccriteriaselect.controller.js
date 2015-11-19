@@ -3,11 +3,6 @@ class NccriteriaselectController {
     constructor() {
     
         this.name = 'nccriteriaselect';
-
-        this.onclickCancel = () => {
-            console.log('Cancel Onclick');
-            location.href = '#ipinspection';
-        };
         this.onclickCreateNC = () => {
             console.log('Create NC Onclick');
             alert('Creating NC!');
