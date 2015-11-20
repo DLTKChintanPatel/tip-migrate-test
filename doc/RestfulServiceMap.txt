@@ -248,3 +248,147 @@ Response:
     }
 ]
 
+-------------------------------------------------------
+Inspection Listing
+------------------
+
+Endpoint: /IPInspectionListing
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/IPInspectionListing
+
+Request:
+{
+	"businessUnit": "DEM",
+	"masterBusinessUnit": "MBU",
+	"orderNum": "IP WO"
+	"operation": "SIMPLE IP",
+	"stepOrder": null,
+	"subStepOrder": null,
+	"serials": ["B15060107", "B15060108", "B15060109", "B15060110"],
+	"ipType": "DEFAULT",
+	"lotQty": null,
+	"location": null,
+	"factory": null,
+	"workCenter": null,
+	"drawingRev": null,
+	"releaseNum": null,
+	"warehouse": null,
+	"programCode": null,
+	"processCodes": null
+}
+
+Response:
+[
+  {
+    "serialNum": "B15060107",
+    "ispn": 199,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 10,
+    "stepOrderSub": 1,
+    "dateInsp": 1433942922000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "lmh",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060108",
+    "ispn": 199,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 10,
+    "stepOrderSub": 1,
+    "dateInsp": 1433942922000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "lmh",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060109",
+    "ispn": 199,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 10,
+    "stepOrderSub": 1,
+    "dateInsp": 1433942922000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "lmh",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060110",
+    "ispn": 199,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 10,
+    "stepOrderSub": 1,
+    "dateInsp": 1433942922000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "lmh",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060107",
+    "ispn": 201,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 20,
+    "stepOrderSub": 1,
+    "dateInsp": 1433944284000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "jdj",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060108",
+    "ispn": 201,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 20,
+    "stepOrderSub": 1,
+    "dateInsp": 1433944284000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "jdj",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060109",
+    "ispn": 201,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 20,
+    "stepOrderSub": 1,
+    "dateInsp": 1433944284000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "jdj",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060110",
+    "ispn": 201,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 20,
+    "stepOrderSub": 1,
+    "dateInsp": 1433944284000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "jdj",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  }
+]
