@@ -188,6 +188,8 @@ class IpinspectionController {
                 { dataField: 'PartNumber', visible: false },
                 { dataField: 'Description', visible: false }
             ],
+                          allowColumnReordering: true,
+                                allowColumnResizing: true,
             /*  columnChooser: {
                   enabled: true,
                   height: 180,

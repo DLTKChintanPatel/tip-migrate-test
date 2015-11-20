@@ -287,9 +287,10 @@ class IpinspectiondetailController {
                         ];
 
                         var gridConfig = {
-                                dataSource: data
+                                dataSource: data,
+                                rowAlternationEnabled: true,
                         //, allowEditing: true
-                                ,
+                                
                                 allowColumnReordering: true,
                                 allowColumnResizing: true,
                                 columnAutoWidth: true
