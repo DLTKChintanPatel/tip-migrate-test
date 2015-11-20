@@ -287,25 +287,19 @@ class IpinspectiondetailController {
                         ];
 
                         var gridConfig = {
-                                dataSource: data,
-                                rowAlternationEnabled: true,
-                        //, allowEditing: true
-                                
                                 allowColumnReordering: true,
                                 allowColumnResizing: true,
-                                columnAutoWidth: true
-                        //, columnChooser: {
-                        //    enabled: true
-                        //}
-                        //, editEnabled: true
-                                ,
+                                columnAutoWidth: true,
+                                columns: gridColumns,
+                                dataSource: data,
                                 editing: {
                                         editMode: 'cell',
                                         editEnabled: true
                                 },
                                 paging: { pageSize: 4 },
-                                wordWrapEnabled: true,
+                                rowAlternationEnabled: true,
                                 selection: { mode: 'single' },
+                                wordWrapEnabled: true,                                
                                 //scrolling: {
                                 //    mode: 'virtual'
                                 //},
@@ -329,15 +323,6 @@ class IpinspectiondetailController {
                                 //                 }
                                 //         ]
                                 // },
-                                columns: gridColumns
-                                // , summary: {
-                                //    totalItems: [
-                                //    {
-                                //        column: 'Zipcode'
-                                //        summaryType: 'count'
-                                //    }
-                                //    ]
-                                //}
                         }
                         return gridConfig;
                 }

@@ -1,7 +1,7 @@
 'use strict';
 class NccriteriaselectController {
     constructor() {
-    
+
         this.name = 'nccriteriaselect';
         this.onclickCreateNC = () => {
             console.log('Create NC Onclick');
@@ -12,29 +12,29 @@ class NccriteriaselectController {
             store: [
                 {
                     Select: true,
-                    CriteriaCode: 'Attrib 1',
-                    Description: 'Some Description',
+                    CriteriaCode: 'ATTRIB 1',
+                    Description: 'Pass/Fail Attribute 1',
                     Quantity: 1,
                     SerialNumber: 'GE12447',
-                    LotCode: '',
+                    DefectCode: 'ASSY',
                     PartNumber: "Something"
                 },
                 {
                     Select: true,
-                    CriteriaCode: 'Attrib 2',
-                    Description: 'Some Description',
+                    CriteriaCode: 'VARM 2',
+                    Description: 'Variable Measure 1',
                     Quantity: 2,
                     SerialNumber: 'GE124547',
-                    LotCode: '',
+                    DefectCode: 'DIM',
                     PartNumber: "Something"
                 },
                 {
                     Select: true,
-                    CriteriaCode: 'Attrib 3',
+                    CriteriaCode: 'ATTRIB 3',
                     Description: 'Some Description',
                     Quantity: 3,
                     SerialNumber: 'GE12450',
-                    LotCode: '',
+                    DefectCode: 'ASSY',
                     PartNumber: "Something"
                 }
             ]
@@ -43,13 +43,23 @@ class NccriteriaselectController {
 
     get gridConfiguration() {
 
-        let result = {
-            dataSource: this.gridDataSourceConfiguration,
+        let result = {            
             columns: [
-                'Select', 'CriteriaCode', 'Description', 'Quantity', 'SerialNumber', 'LotCode',
+                'Select', 'CriteriaCode', 'Description', 'Quantity', 'SerialNumber', 'DefectCode',
                 { dataField: 'PartNumber', visible: false }
             ],
-            wordWrapEnabled: true,
+            dataSource: this.gridDataSourceConfiguration,
+            headerFilter: {
+                visible: true,
+            },
+            pager: {
+                showPageSizeSelector: true,
+                showNavigationButtons: true,
+                allowedPageSizes: [5, 10, 20]
+            },
+            paging: {
+                pageSize: 8
+            },
             rowAlternationEnabled: true,
             selection: { mode: 'single' },
             stateStoring: {
@@ -57,17 +67,7 @@ class NccriteriaselectController {
                 type: 'localStorage',
                 storageKey: 'storage'
             },
-            headerFilter: {
-                visible: true,
-            },
-            paging: {
-                pageSize: 8
-            },
-            pager: {
-                showPageSizeSelector: true,
-                showNavigationButtons: true,
-                allowedPageSizes: [5, 10, 20]
-            }
+            wordWrapEnabled: true,
         };
 
         return result;

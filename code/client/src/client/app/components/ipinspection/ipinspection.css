@@ -11,6 +11,9 @@ ipinspection #gridContainer {
     height: 365px;
     width: 100%;
 }
+ipinspection #staticDataHeader .form-control{
+  width:75%
+}
 
 hr {
   margin-top: 3px;
