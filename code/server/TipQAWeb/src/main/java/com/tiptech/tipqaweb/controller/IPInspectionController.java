@@ -1,0 +1,23 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
+import com.tiptech.tipqaweb.service.InspectionService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class IPInspectionController {
+
+    @Autowired
+    InspectionService inspectionService;
+
+    @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
+    // TODO: RJH - will need to return a DTO.
+    public void ipInspectionListing(@RequestBody InspectionListingRequestDTO req) throws Exception{
+        inspectionService.getInspectionDTOs(req);
+    }
+}

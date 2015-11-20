@@ -1,9 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.dto;
 
-public class InspectionListingRequestDTO {
-    private String businessUnit;
-    private String masterBusinessUnit;
+public class InspectionListingRequestDTO extends UserLoginResponseDTO {
     private String orderNum;
     private String operation;
     private Integer stepOrder;
@@ -19,22 +17,6 @@ public class InspectionListingRequestDTO {
     private String warehouse;
     private String programCode;
     private String[] processCodes;
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-    
-    public String getMasterBusinessUnit(){
-        return masterBusinessUnit;
-    }
-    
-    public void setMasterBusinessUnit(String masterBusinessUnit) {
-        this.masterBusinessUnit = masterBusinessUnit;
-    }
 
     public String getOrderNum() {
         return orderNum;
