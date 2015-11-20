@@ -62,6 +62,10 @@ public class UserService {
         for (AcSecurityGroup acSecurityGroup : securityGroups) {
             securityGroupList.add(acSecurityGroup.getSecurityGroup());
         }
+        List businessUnitList = new ArrayList();
+        for (GBusinessUnit businessUnit : childBusinessUnits){
+            businessUnitList.add(businessUnit.getBusinessUnit());
+        }
 
         Map menuAccessMap = securityDAO.getMenuAccess(securityGroupList, acIds.getDfltBusinessUnit());
       
@@ -78,6 +82,11 @@ public class UserService {
         userLoginResponseDTO.setSecurityGroupMap(consolidatedSecurityGroupMap);
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
         
+        // ---------------------------------------
+        // Adding Available Document Type List:
+        //NC Types Create List
+        getAllowTypes(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList, "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_DENY_NC_TYPE", "ALLOW_CREATE");
+        getDenyTypes(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList, "TYPE_CODE", "NC_TYPE_HIST", "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_VIEW", "ALLOW_DENY_NC_TYPE");
         return userLoginResponseDTO;
     }
 
@@ -183,5 +192,85 @@ public class UserService {
 
         return isValid;
     }
+    
+    private void getAllowTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeSecurityTable, String allowDenyField, String allowTypeField){
+        StringBuilder businessUnitListStr = new StringBuilder();
+        for (int i=0; i<businessUnitList.size(); i++){
+            businessUnitListStr.append(" '").append(businessUnitList.get(i)).append("'");
+            if (i<businessUnitList.size()-1){
+                businessUnitListStr.append(",");
+            }
+        }
+        StringBuilder sqlStr = new StringBuilder();
+        sqlStr.append(" select distinct ").append(typeField).append(" \n");
+        sqlStr.append(" from ").append(typeSecurityTable).append(" \n");
+        sqlStr.append(" where BUSINESS_UNIT in (").append(businessUnitListStr).append(") \n");
+        sqlStr.append(" and SECURITY_GROUP in ( \n");
+        sqlStr.append("     select SECURITY_GROUP \n");
+        sqlStr.append("     from AC_SECURITY_GROUP \n");
+        sqlStr.append("     where (").append(allowDenyField).append(" = 'A') \n");
+        sqlStr.append("     and ( \n");
+        sqlStr.append("         (R_STATUS = 'A') \n");
+        sqlStr.append("         and (BUSINESS_UNIT = :BUSINESS_UNIT) \n");      
+        //Build up block of SQL based on securityGroupList:
+        StringBuilder securityBlock = new StringBuilder();
+        securityBlock.append("         and (");
+        for (int i=0; i<securityGroupList.size(); i++){
+            String securityGroup = securityGroupList.get(i);
+            securityBlock.append(typeField).append(" in ( \n");
+            securityBlock.append("          select ").append(typeField).append(" \n");
+            securityBlock.append("          from ").append(typeSecurityTable).append(" \n");
+            securityBlock.append("          where SECURITY_GROUP = '").append(securityGroup).append("' \n");
+            securityBlock.append("          and (").append(allowTypeField).append("='T') \n");
+            securityBlock.append("          and (BUSINESS_UNIT=:BUSINESS_UNIT))");
+            if (i<securityGroupList.size()-1){
+                securityBlock.append("      or ");
+            }
+        }
+        securityBlock.append("))) \n");//Close block with ).
+        //Add the block to end of sqlString.
+        sqlStr.append(securityBlock);
+        String test = sqlStr.toString();
+    }
 
+    private void getDenyTypes(String buisnessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeTable, String securityField, String securityTable, String allowField, String allowDenyField){
+        StringBuilder businessUnitListStr = new StringBuilder();
+        for (int i=0; i<businessUnitList.size(); i++){
+            businessUnitListStr.append(" '").append(businessUnitList.get(i)).append("'");
+            if (i<businessUnitList.size()-1){
+                businessUnitListStr.append(",");
+            }
+        }
+        StringBuilder sqlStr = new StringBuilder();
+        sqlStr.append("select distinct ").append(typeField).append("\n");
+        sqlStr.append("from ").append(typeTable).append("\n");
+        sqlStr.append("where BUSINESS_UNIT in (").append(businessUnitListStr).append(")\n");
+        //Now build up block of SQL related to each security group:
+        StringBuilder securityBlock = new StringBuilder();
+        securityBlock.append("and (\n");
+        for (int i=0; i<securityGroupList.size(); i++){
+            String securityGroup = securityGroupList.get(i);
+            securityBlock.append(typeField).append(" not in (\n");
+            securityBlock.append(" select ").append(securityField).append("\n");
+            securityBlock.append(" from ").append(securityTable).append("\n");
+            securityBlock.append(" where SECURITY_GROUP = '").append(securityGroup).append("'\n");
+            securityBlock.append(" and (").append(allowField).append("= 'F')\n");
+            securityBlock.append(" and (BUSINESS_UNIT = :businessUnit)\n");
+            securityBlock.append(" and SECURITY_GROUP in (\n");
+            securityBlock.append("     select SECURITY_GROUP\n");
+            securityBlock.append("     from AC_SECURITY_GROUP\n");
+            securityBlock.append("     where (").append(allowDenyField).append("='D')\n");
+            securityBlock.append("     and (BUSINESS_UNIT = :businessUnit))\n");
+            securityBlock.append("     and 'D' in (\n");
+            securityBlock.append("         select ").append(allowDenyField).append("\n");
+            securityBlock.append("         from AC_SECURITY_GROUP\n");
+            securityBlock.append("         where (SECURITY_GROUP = ").append(securityGroup).append(")\n");
+            securityBlock.append("         and BUSINESS_UNIT = :businessUnit))");
+            if (i<securityGroupList.size()-1){
+                securityBlock.append("      or ");
+            }
+        }
+        securityBlock.append(") \n");//Close block with ).
+        sqlStr.append(securityBlock);
+    }
 }
