@@ -11,7 +11,6 @@ class NccriteriaselectController {
         this.gridDataSourceConfiguration = {
             store: [
                 {
-                    Select: true,
                     CriteriaCode: 'ATTRIB 1',
                     Description: 'Pass/Fail Attribute 1',
                     Quantity: 1,
@@ -20,34 +19,142 @@ class NccriteriaselectController {
                     PartNumber: "Something"
                 },
                 {
-                    Select: true,
                     CriteriaCode: 'VARM 2',
                     Description: 'Variable Measure 1',
                     Quantity: 2,
-                    SerialNumber: 'GE124547',
+                    SerialNumber: 'GE124548',
                     DefectCode: 'DIM',
                     PartNumber: "Something"
                 },
                 {
-                    Select: true,
                     CriteriaCode: 'ATTRIB 3',
                     Description: 'Some Description',
                     Quantity: 3,
+                    SerialNumber: 'GE12449',
+                    DefectCode: 'ASSY',
+                    PartNumber: "Something"
+                }, {
+                    CriteriaCode: 'ATTRIB 1',
+                    Description: 'Pass/Fail Attribute 1',
+                    Quantity: 1,
                     SerialNumber: 'GE12450',
                     DefectCode: 'ASSY',
                     PartNumber: "Something"
-                }
+                },
+                {
+                    CriteriaCode: 'VARM 2',
+                    Description: 'Variable Measure 1',
+                    Quantity: 2,
+                    SerialNumber: 'GE124551',
+                    DefectCode: 'DIM',
+                    PartNumber: "Something"
+                },
+                {
+                    CriteriaCode: 'ATTRIB 3',
+                    Description: 'Some Description',
+                    Quantity: 3,
+                    SerialNumber: 'GE12452',
+                    DefectCode: 'ASSY',
+                    PartNumber: "Something"
+                }, {
+                    CriteriaCode: 'ATTRIB 1',
+                    Description: 'Pass/Fail Attribute 1',
+                    Quantity: 1,
+                    SerialNumber: 'GE12453',
+                    DefectCode: 'ASSY',
+                    PartNumber: "Something"
+                },
+                {
+                    CriteriaCode: 'VARM 2',
+                    Description: 'Variable Measure 1',
+                    Quantity: 2,
+                    SerialNumber: 'GE124554',
+                    DefectCode: 'DIM',
+                    PartNumber: "Something"
+                },
+                {
+                    CriteriaCode: 'ATTRIB 3',
+                    Description: 'Some Description',
+                    Quantity: 3,
+                    SerialNumber: 'GE12455',
+                    DefectCode: 'ASSY',
+                    PartNumber: "Something"
+                }, {
+                    CriteriaCode: 'ATTRIB 1',
+                    Description: 'Pass/Fail Attribute 1',
+                    Quantity: 1,
+                    SerialNumber: 'GE12456',
+                    DefectCode: 'ASSY',
+                    PartNumber: "Something"
+                },
+                {
+                    CriteriaCode: 'VARM 2',
+                    Description: 'Variable Measure 1',
+                    Quantity: 2,
+                    SerialNumber: 'GE124557',
+                    DefectCode: 'DIM',
+                    PartNumber: "Something"
+                },
+                {
+                    CriteriaCode: 'ATTRIB 3',
+                    Description: 'Some Description',
+                    Quantity: 3,
+                    SerialNumber: 'GE12458',
+                    DefectCode: 'ASSY',
+                    PartNumber: "Something"
+                }, {
+                    CriteriaCode: 'ATTRIB 1',
+                    Description: 'Pass/Fail Attribute 1',
+                    Quantity: 1,
+                    SerialNumber: 'GE12459',
+                    DefectCode: 'ASSY',
+                    PartNumber: "Something"
+                },
+                {
+                    CriteriaCode: 'VARM 2',
+                    Description: 'Variable Measure 1',
+                    Quantity: 2,
+                    SerialNumber: 'GE124560',
+                    DefectCode: 'DIM',
+                    PartNumber: "Something"
+                },
+                {
+                    CriteriaCode: 'ATTRIB 3',
+                    Description: 'Some Description',
+                    Quantity: 3,
+                    SerialNumber: 'GE12461',
+                    DefectCode: 'ASSY',
+                    PartNumber: "Something"
+                },
             ]
         };
     }
 
     get gridConfiguration() {
 
-        let result = {            
-            columns: [
-                'Select', 'CriteriaCode', 'Description', 'Quantity', 'SerialNumber', 'DefectCode',
-                { dataField: 'PartNumber', visible: false }
-            ],
+
+        var gridColumns = [
+            {
+                alignment: "center",
+                dataField: 'CriteriaCode'
+            },
+            {
+                alignment: "center",
+                dataField: 'Description'
+            }, {
+                alignment: "center",
+                dataField: 'Quantity'
+            }, {
+                alignment: "center",
+                dataField: 'SerialNumber'
+            }, {
+                alignment: "center",
+                dataField: 'DefectCode'
+            }
+        ];
+
+        let result = {
+            columns: gridColumns,
             dataSource: this.gridDataSourceConfiguration,
             headerFilter: {
                 visible: true,
@@ -58,10 +165,10 @@ class NccriteriaselectController {
                 allowedPageSizes: [5, 10, 20]
             },
             paging: {
-                pageSize: 8
+                pageSize: 10
             },
             rowAlternationEnabled: true,
-            selection: { mode: 'single' },
+            selection: { mode: 'multiple' },
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
