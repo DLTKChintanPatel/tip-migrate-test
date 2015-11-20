@@ -5,7 +5,7 @@ class NccriteriaselectController {
         this.name = 'nccriteriaselect';
         this.onclickCreateNC = () => {
             console.log('Create NC Onclick');
-            alert('Creating NC!');
+            // alert('Creating NC!');
         };
 
         this.gridDataSourceConfiguration = {

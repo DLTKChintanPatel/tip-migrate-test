@@ -1,15 +1,13 @@
-<div class="container-fluid well">
+<div class="container-fluid">
     <div class="row">
         <div class="col-xs-8 h2 margin2">IP Inspection - Serial Numbers</div>
         <div class="col-xs-4">
-            <div id="ShowHeader" class='input-sm ' dx-button="{
-                                  text: 'Show Header',
-                                  onClick: vm.onclickShowHeader
-                              }"></div>
-            <div id="IpInpsection" class='input-sm ' dx-button="{
-                                  text: 'IP Inspection',
-                                  onClick: vm.onclickIpInsp
-                              }"></div>
+            <button class="btn btn-default" ng-click="vm.onclickShowHeader()">
+                Show Header
+            </button>
+            <button class="btn btn-default" ng-click="vm.onclickIpInsp()">
+                IP Inspection
+            </button>
         </div>
     </div>
     <div class="row">

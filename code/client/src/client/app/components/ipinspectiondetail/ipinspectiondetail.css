@@ -1,29 +1,19 @@
-/*.ipinspectiondetail {
-	color: red;
-}
-
-.show-grid [class^=col-] {
-    padding-top: 10px;
-    padding-bottom: 10px;
-    background-color: #eee;
-    background-color: rgba(86,61,124,.15);
-    border: 1px solid #ddd;
-    border: 1px solid rgba(86,61,124,.2);
-}*/
-
 ipinspectiondetail #ip-inspection-container {
     padding-top: 5px
 }
 
 ipinspectiondetail #ip-inspection-image {
-    height: 230px;
+    height: 218px;
     width: 476px;
 }
 
 /*spec*/
 ipinspectiondetail #gridContainer {
-    height: 190px;
+    padding:1px; 
+    margin-top:2px;    
+    height: 198px;
     width: 100%;
+    /*border: 1px solid dimgray;*/
 }
 
 ipinspectiondetail .btn-wordwrap {
@@ -35,6 +25,16 @@ ipinspectiondetail .dx-datagrid-rowsview td[role=gridcell].readonly {
         border-bottom: 1px solid lightgrey;
     border-top: 1px solid lightgrey;
 }
+
+ipinspectiondetail .dx-pager{
+    /*padding-top:2px;*/
+    /*padding-bottom:3px;*/
+}
+
+/*ipinspectiondetail .dx-pager .dx-pages .dx-page{
+    padding:0px;
+}*/
+
 ipinspectiondetail .dx-selection td[role=gridcell].readonly {
         color: #ffffff;
     background-color: #305496;
@@ -56,6 +56,6 @@ ipinspectiondetail .criteriaFilterRow{
     margin-top:-35px;
 }
 
-.modal-backdrop.in {    
-    opacity: 0;
+ipinspectiondetail #insertCriteria .tab-content{
+    height:75px;
 }

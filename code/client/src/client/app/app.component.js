@@ -1,10 +1,11 @@
 'use strict';
 
 import template from './app.html!text';
-import './app.css!';
-import 'bootstrap/css/bootstrap.css!';
 import 'bootstrap';
+
+import 'bootstrap/css/bootstrap.css!';
 import 'DevExpress/bower-devextreme/css/dx.common.css!';
+import './app.css!';
 
 let appComponent = ()=>{
 	return {
