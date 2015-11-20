@@ -1,4 +1,6 @@
 'use strict';
+import '/styles/devExTheme.css!';
+
 import template from './nccriteriaselect.html!text';
 import controller from './nccriteriaselect.controller';
 import './nccriteriaselect.css!';

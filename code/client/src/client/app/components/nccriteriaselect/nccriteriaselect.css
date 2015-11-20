@@ -5,3 +5,7 @@
 nccriteriaselect button{
 	margin-top:20px;
 }
+
+nccriteriaselect #gridContainer{
+	height: 308px;
+}

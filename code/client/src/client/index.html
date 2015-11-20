@@ -1,23 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>TipTechQA iFrame Wrapper</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
     <!-- Latest compiled and minified CSS -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" integrity="sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ==" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" integrity="sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ=="
+    crossorigin="anonymous">
     <!-- Latest compiled and minified JavaScript -->
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js" integrity="sha512-K1qjQ+NcF2TYO/eI3M6v8EiNYZfA95pQumfvcVrTHtwQVDG+aHRqLi/ETn2uB+1JqwYqVG3LIvdm9lj6imS/pQ==" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="styles/styles.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js" integrity="sha512-K1qjQ+NcF2TYO/eI3M6v8EiNYZfA95pQumfvcVrTHtwQVDG+aHRqLi/ETn2uB+1JqwYqVG3LIvdm9lj6imS/pQ=="
+    crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="styles/shell.css">
 </head>
+
 <body>
-     <div class="container" id="root">
+    <div class="container" id="root">
         <div class="row">
             <div class="col-md-12">
                 <img src="images\common\header.png" />
-            </div>            
-        </div>    
+            </div>
+        </div>
         <div class="row ">
             <div class="col-md-12">
                 <div class="well well-sm main-nav">
@@ -31,32 +35,15 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-        <iframe id="iframe" class="" scrolling="no" seamless src=""></iframe>        
+                <iframe id="iframe" class="" scrolling="no" seamless src=""></iframe>
             </div>
         </div>
-        
-
-<!--
-        <div class="row show-grid">
-            <div class="col-md-1">1</div>
-            <div class="col-md-1">2</div>
-            <div class="col-md-1">3</div>
-            <div class="col-md-1">4</div>
-            <div class="col-md-1">5</div>
-            <div class="col-md-1">6</div>
-            <div class="col-md-1">7</div>
-            <div class="col-md-1">8</div>
-            <div class="col-md-1">9</div>
-            <div class="col-md-1">0</div>
-            <div class="col-md-1">1</div>
-            <div class="col-md-1">2</div>
-        </div>
-    </div>
--->
-<script>
-    function setURL(url){
+        <script>
+            function setURL(url){
         document.getElementById('iframe').src = './index.spa.html#/'+url;
     }
-</script>
+
+        </script>
 </body>
+
 </html>

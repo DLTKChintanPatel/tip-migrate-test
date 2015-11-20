@@ -1,4 +1,4 @@
-<div class="container-fluid well form-height">
+<div class="container-fluid">
   <div class="row">
     <div class="form-inline">
       <div class='col-sm-12'>
@@ -8,14 +8,8 @@
         <input type="text" style="width:40px;" class="form-control input-sm " readonly id="txtInspStatus">
         <label for="txtInspQty" class='input-sm '>Inspection Qty:</label>
         <input type="text" style="width:65px;" class="form-control input-sm " readonly id="txtInspQty">
-        <div id="traceability" class='input-sm' dx-button="{
-                                  text: 'Serial Numbers',
-                                  onClick: vm.onclickTrace
-                              }"></div>
-        <div id="ipInpsection" class='input-sm ' dx-button="{
-                                  text: 'IP Inspection',
-                                  onClick: vm.onclickIpInsp
-                              }"></div>
+        <button class="btn btn-default" ng-click="vm.onclickTrace()">Serial Numbers</button>
+        <button class="btn btn-default" ng-click="vm.onclickIpInsp()">IP Inspection</button>
       </div>
     </div>
   </div>

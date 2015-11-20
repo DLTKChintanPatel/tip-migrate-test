@@ -3,6 +3,7 @@ class IpinspectiondetailController {
         constructor() {
                 //var vm = this;
                 this.name = 'ipinspectiondetail';
+                this.Instructions = "Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.";
                 this.NavToShowHeader = () => {
                         console.log("NavToShowHeader");
                         location.href = '#showheader';

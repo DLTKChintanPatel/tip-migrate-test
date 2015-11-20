@@ -1,4 +1,6 @@
 'use strict';
+import '/styles/devExTheme.css!';
+
 import template from './showheader.html!text';
 import controller from './showheader.controller';
 import './showheader.css!';

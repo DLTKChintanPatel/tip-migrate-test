@@ -1,4 +1,4 @@
-<div class="container-fluid well" id="ip-inspection-container">
+<div class="container-fluid" id="ip-inspection-container">
     <!--inspection status and buttons-->
     <div class="row">
         <div class="col-sm-3">
@@ -43,8 +43,8 @@
         <div class="col-sm-7">
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToShowHeader()">Show Header</button>
             <button class="btn btn-default btn-sm" type="submit">Traceable Configuration</button>
-            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows">Manage Rows</button>  
-            
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows">Manage Rows</button>
+
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria">Insert Criteria</button>
         </div>
         <div class="col-sm-2">
@@ -67,8 +67,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <textarea class="form-control form-control-static" rows="3" readonly>Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.
-                    </textarea>
+                    <textarea class="form-control form-control-static" rows="3" readonly ng-model="vm.Instructions"></textarea>
                 </div>
             </div>
             <div class="row">
@@ -128,7 +127,7 @@
             <div class="modal-header">
 
                 <h4 class="modal-title text-center">Mangage Rows to Record </h4>
-                
+
                 <h4 class="modal-title text-center">Variable Data</h4>
 
             </div>
@@ -138,7 +137,7 @@
                         <button class="btn btn-default center-block" type="submit" data-dismiss="modal">Add Additional Row</button>
                     </div>
                 </div>
-                </br>          
+                </br>
                 <div class="row">
                     <div class="col-sm-12">
                         <button class="btn btn-default center-block" type="submit" data-dismiss="modal">Remove Added Row</button>
@@ -152,7 +151,7 @@
     </div>
 </div>
 
-<!-- Manage Row Modal -->
+<!-- Insert Criteria Modal -->
 <div class="modal " id="insertCriteria" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
@@ -180,7 +179,26 @@
                                 </div>
                             </form>
                         </div>
-                        <div role="tabpanel" class="tab-pane" id="insertCommon">Insert Common</div>
+                        <div role="tabpanel" class="tab-pane" id="insertCommon">
+                            <form class="form-inline">
+                                <div class="form-group">
+                                    <label for="exampleInputName2">Common Criteria</label>
+                                    <div class="dropdown form-input">
+                                        <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true"
+                                        aria-expanded="true">
+                                            Dropdown
+                                            <span class="caret"></span>
+                                        </button>
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+                                            <li><a href="#">COM_INSP1</a></li>
+                                            <li><a href="#">COM_INSP2</a></li>
+                                            <li><a href="#">COM_INSP3</a></li>
+                                        </ul>
+                                    </div>
+                                    <input type="text" class="form-control" id="exampleInputName2" value="Blank Criteria Description Text"></input>
+                                </div>
+                            </form>
+                        </div>
                         <div role="tabpanel" class="tab-pane" id="editInserted">Edit Inserted</div>
                         <div role="tabpanel" class="tab-pane" id="deleteInserted">Delete Inserted</div>
                     </div>
@@ -195,7 +213,7 @@
     </div>
 
 
-    <!-- Manage Row Modal -->
+    <!-- Standard Remark Modal -->
     <div class="modal " id="standardRemark" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -219,16 +237,18 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <textarea class="form-control form-control-static" rows="4" readonly>Example of Standard Remark / Attachment that will auto populate the "Result Remarks text box if selected</textarea>
+                            <textarea class="form-control form-control-static" rows="4" readonly>Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if
+                                selected
+                            </textarea>
                         </div>
                     </div>
                     <div class="row">
-                <div class="col-sm-12">
-                    <button class="glyphicon glyphicon-paperclip"></button>
-                    <button class="glyphicon glyphicon-search"></button>
-                </div>
-            </div>
-                  
+                        <div class="col-sm-12">
+                            <button class="glyphicon glyphicon-paperclip"></button>
+                            <button class="glyphicon glyphicon-search"></button>
+                        </div>
+                    </div>
+
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn" data-dismiss="modal">Cancel</button>

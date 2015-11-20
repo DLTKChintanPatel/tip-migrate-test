@@ -2,7 +2,7 @@
 	color: red;
 }
 
-.h1, .h2, .h3, h1, h2, h3, .margin2 {
+ipinspection .h1, .h2, .h3, h1, h2, h3, .margin2 {
     margin-top: 2px;
     margin-bottom: 2px;
 }
@@ -15,14 +15,14 @@ ipinspection #staticDataHeader .form-control{
   width:75%
 }
 
-hr {
+ipinspection hr {
   margin-top: 3px;
   margin-bottom: 3px;
   background-color: black;
   height: 2px;
 }
 
-.dx-datagrid-headers .dx-row {
+ipinspection .dx-datagrid-headers .dx-row {
   background-color: #E7EBF2;
 }
 
