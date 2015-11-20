@@ -4,14 +4,13 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpType;
-import java.math.BigDecimal;
+import com.tiptech.tipqadatamodel.dto.SpecificCriteriaDTO;
 import java.util.Date;
 import java.util.List;
 
 public class InspectionResponseDTO {
 
-    // populate this from the InspectionListingRequestDTO
-
+    // This is populated from the InspectionListingRequestDTO
     private String orderNum;
     private String operation;
     private Integer stepOrder;
@@ -36,53 +35,9 @@ public class InspectionResponseDTO {
      type Number(13,6) in the database.  6 decimal places without rounding errors 
      are required for these fields. 
      */
-    private long critSN;
-    private String critCode;
-    private String critType;
-    private long critRev;
-    private String critDesc;
-    private String blankCritDesc;
-    private String businessUnit;
-    private String originatingBusinessUnit;
-    private long revision;
-    private String loginID;
-    private String skillLevel;
-    private long sampleSize;
-    private boolean measurementRequired;
-    private String toleranceType;
-    private String measurementType;
-    private String preloadQtyType;
-    private long numberRowsPerPiece;
-    private BigDecimal specMin;
-    private BigDecimal specMax;
-    private BigDecimal target;
-    private BigDecimal measure;
-    private String attribute;
-    private long numResultSN;
-    private String serialNumber;
-    private String piece;
-    private long passQty;
-    private long failQty;
-    private String operationStatus;
-    private String defectCode;
-    private String result;
-    private long resultMTSN;
-    private String instructions;
-    private long instructionsMTSN;
-    private long blankInstructionsMTSN;
-    private String blankInstructions;
-    private Date revisionDate;
-    private long critGroupOrder;
-    private long critCodeOrder;
-    private long attachmentGrp;
-    private String periodType;
-    private String internalCritType;
-    private long resultAttachmentGrp;
-    private long attachmentGrpViewable;
-    private String whoModified;
-    private Date dateModified;
-    private long rowOrder;
-
+    private List<SpecificCriteriaDTO> specificCriteriaDTOList;
+    
+    
     /*This comes from the initial json request*/
     
     private String serialNum;
@@ -94,10 +49,205 @@ public class InspectionResponseDTO {
     // SEE IP Type.Each inspection is related 
     private IpType ipTypeObj;
 
-    private List<IpSetup> ipSetupList;
+    
+    private IpSetup ipSetup;
     private List<GOperationStatus> gOperationStatusList;
 
     // SEE Defect Code lookup.A list of Defect Codes used to populate the Defect Code cell drop down
     
+    
     private List<GSkillsToEmp> gSkillsToEmpList;
+
+    public String getOrderNum() {
+        return orderNum;
+    }
+
+    public void setOrderNum(String orderNum) {
+        this.orderNum = orderNum;
+    }
+
+    public String getOperation() {
+        return operation;
+    }
+
+    public void setOperation(String operation) {
+        this.operation = operation;
+    }
+
+    public Integer getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Integer stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Integer getSubStepOrder() {
+        return subStepOrder;
+    }
+
+    public void setSubStepOrder(Integer subStepOrder) {
+        this.subStepOrder = subStepOrder;
+    }
+
+    public String[] getSerials() {
+        return serials;
+    }
+
+    public void setSerials(String[] serials) {
+        this.serials = serials;
+    }
+
+    public String getIpType() {
+        return ipType;
+    }
+
+    public void setIpType(String ipType) {
+        this.ipType = ipType;
+    }
+
+    public Integer getLotQty() {
+        return lotQty;
+    }
+
+    public void setLotQty(Integer lotQty) {
+        this.lotQty = lotQty;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getFactory() {
+        return factory;
+    }
+
+    public void setFactory(String factory) {
+        this.factory = factory;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getDrawingRev() {
+        return drawingRev;
+    }
+
+    public void setDrawingRev(String drawingRev) {
+        this.drawingRev = drawingRev;
+    }
+
+    public Integer getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Integer releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getProgramCode() {
+        return programCode;
+    }
+
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
+    }
+
+    public String[] getProcessCodes() {
+        return processCodes;
+    }
+
+    public void setProcessCodes(String[] processCodes) {
+        this.processCodes = processCodes;
+    }
+
+    public List<SpecificCriteriaDTO> getSpecificCriteriaDTOList() {
+        return specificCriteriaDTOList;
+    }
+
+    public void setSpecificCriteriaDTOList(List<SpecificCriteriaDTO> specificCriteriaDTOList) {
+        this.specificCriteriaDTOList = specificCriteriaDTOList;
+    }
+
+    public String getSerialNum() {
+        return serialNum;
+    }
+
+    public void setSerialNum(String serialNum) {
+        this.serialNum = serialNum;
+    }
+
+    public String getMrpStatus() {
+        return mrpStatus;
+    }
+
+    public void setMrpStatus(String mrpStatus) {
+        this.mrpStatus = mrpStatus;
+    }
+
+    public Date getDateTransact() {
+        return dateTransact;
+    }
+
+    public void setDateTransact(Date dateTransact) {
+        this.dateTransact = dateTransact;
+    }
+
+    public long getIpTransactSn() {
+        return ipTransactSn;
+    }
+
+    public void setIpTransactSn(long ipTransactSn) {
+        this.ipTransactSn = ipTransactSn;
+    }
+
+    public IpType getIpTypeObj() {
+        return ipTypeObj;
+    }
+
+    public void setIpTypeObj(IpType ipTypeObj) {
+        this.ipTypeObj = ipTypeObj;
+    }
+
+    public IpSetup getIpSetup() {
+        return ipSetup;
+    }
+
+    public void setIpSetup(IpSetup ipSetup) {
+        this.ipSetup = ipSetup;
+    }
+
+    public List<GOperationStatus> getgOperationStatusList() {
+        return gOperationStatusList;
+    }
+
+    public void setgOperationStatusList(List<GOperationStatus> gOperationStatusList) {
+        this.gOperationStatusList = gOperationStatusList;
+    }
+
+    public List<GSkillsToEmp> getgSkillsToEmpList() {
+        return gSkillsToEmpList;
+    }
+
+    public void setgSkillsToEmpList(List<GSkillsToEmp> gSkillsToEmpList) {
+        this.gSkillsToEmpList = gSkillsToEmpList;
+    }
+
 }

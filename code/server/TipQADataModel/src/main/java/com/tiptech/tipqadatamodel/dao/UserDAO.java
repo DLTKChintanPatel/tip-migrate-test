@@ -17,7 +17,7 @@ public class UserDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GSkillsToEmp.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", "A"));
         List  gSkillsToEmpList =  cr.list();
         return gSkillsToEmpList;
     }

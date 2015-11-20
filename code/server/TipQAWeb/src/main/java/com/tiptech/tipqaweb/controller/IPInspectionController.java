@@ -17,9 +17,8 @@ public class IPInspectionController {
     InspectionService inspectionService;
 
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
-    public InspectionResponseDTO ipInspectionListing(@RequestBody InspectionListingRequestDTO req) throws Exception{
-        InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
-        inspectionResponseDTO = inspectionService.getInspectionDTO(req);
+    public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req) throws Exception{
+        InspectionResponseDTO inspectionResponseDTO = inspectionService.getInspectionDTO(req);
         return inspectionResponseDTO;
     }
 }
