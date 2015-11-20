@@ -4,6 +4,7 @@ class IpinspectiondetailController {
                 //var vm = this;
                 this.name = 'ipinspectiondetail';
                 this.Instructions = "Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.";
+                this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
                 this.NavToShowHeader = () => {
                         console.log("NavToShowHeader");
                         location.href = '#showheader';

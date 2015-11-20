@@ -6,8 +6,11 @@
 	    margin-left: 19px;
 		margin-bottom: 0px;
 		width:984px;
+		background-color: #CCCCCC;
 }
-
+.main-nav a{
+	background-color: #F7F8FA;
+}
 #iframe{
 	height:465px;
 	width:984px;

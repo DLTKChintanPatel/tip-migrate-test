@@ -25,11 +25,13 @@
         <div class="row ">
             <div class="col-md-12">
                 <div class="well well-sm main-nav">
-                    <button type="button" class="btn btn-default" onclick="setURL('home')">Instructions</button>
-                    <button type="button" class="btn btn-default" onclick="setURL('nonconformance')">Nonconformance</button>
-                    <button type="button" class="btn btn-default" onclick="setURL('traceableConfiguration')">Traceable Configuration</button>
-                    <button type="button" class="btn btn-default" onclick="setURL('ipinspection')">IP Inspection</button>
-                    <button type="button" class="btn btn-default" onclick="setURL('woStatus')">WO Status</button>
+                    <ul class="nav nav-pills">
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a></li>
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('nonconformance')">Nonconformance</a></li>
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableConfiguration')">Traceable Configuration</a></li>
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('ipinspection')">IP Inspection</a></li>
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('woStatus')">WO Status</a></li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -39,10 +41,7 @@
             </div>
         </div>
         <script>
-            function setURL(url){
-        document.getElementById('iframe').src = './index.spa.html#/'+url;
-    }
-
+            function setURL(url){ document.getElementById('iframe').src = './index.spa.html#/'+url; }
         </script>
 </body>
 
