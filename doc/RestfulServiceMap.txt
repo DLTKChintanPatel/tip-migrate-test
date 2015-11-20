@@ -1,0 +1,394 @@
+TipQA Restful Service Map
+
+This document is subject to change without notice.  Please be sure to pull the most recent version from Basecamp.
+
+
+------------------------------------------------------------
+Login
+-----
+
+Endpoint: /login
+
+Example Endpoint URL: http://localhost:8080/TipQAWeb/login
+
+Request:
+{
+  "loginId": "vps",
+  "password": "vps"
+}
+
+Response:
+{
+    "message": "null",   -- for successful authentication
+    "businessUnit": null,
+    "restrictCustomer": null,
+    "restrictSupplier": null,
+    "restrictSupplierSite": null,
+    "loginId": "vps"
+	* 
+	*
+	// menu and page security is listed here (see next message below)
+}
+
+{
+    "message": "Invalid login id or password",  -- for authentication failure.
+    "businessUnit": null,
+    "restrictCustomer": null,
+    "restrictSupplier": null,
+    "restrictSupplierSite": null,
+    "loginId": "vps"
+	 "securityGroupMap": {
+        "80": {
+            "acSecurityGroupPk": 80,
+            "securityGroup": "SUPPLIER",
+            "securityDesc": null,
+            "businessUnit": "DEM",
+            "itarAllowFindPartForm": "T",
+            "itarAllowFindProcessForm": "T",
+            "allowDashboardConfig": "F",
+            "allowProprietaryAttachments": "F",
+            "allowDenyCaType": "F",
+            "allowDenyChType": "F",
+            "allowDenyDmType": "F",
+            "allowDenyNcType": "F",
+            "allowDenyAmType": "F",
+            "allowDenySprType": "F",
+            "allowEnterpriseIdChange": "F",
+            "allowToReprintSerialnum": "F",
+            "enablePartControl": "F",
+            "allowPartHoldRelease": "F",
+            "allowCombAccessToTooltypes": "F",
+            "allowWoCloseVerification": "T",
+            "allowAmUseCriteriaStatus": "F",
+            "allowGtUseCriteriaStatus": "F",
+            "allowIpUseCriteriaStatus": "F",
+            "allowRiUseCriteriaStatus": "F",
+            "allowViewArchive": "T",
+            "allowQueryLbuCodeMaint": "F",
+            "allowModifyAltOperation": "T",
+            "limitUserToCurrOp": "T",
+            "rstatus": "A"
+        }
+    },
+    "menuAccessMap": {
+        "frmNcProcess": {
+            "accessType": "E",
+            "menuItem": "frmNcProcess",
+            "moduleType": "NC",
+            "parentMenuId": 65
+        },
+        "tsApprovals": {
+            "accessType": "E",
+            "menuItem": "tsApprovals",
+            "moduleType": "CA",
+            "parentMenuId": 336
+        },
+        "frmCalcRating": {
+            "accessType": "E",
+            "menuItem": "frmCalcRating",
+            "moduleType": "SR",
+            "parentMenuId": 3
+        },
+        "tsSummary": {
+            "accessType": "E",
+            "menuItem": "tsSummary",
+            "moduleType": "PS",
+            "parentMenuId": 7
+        },
+        "tsPnCertifications": {
+            "accessType": "E",
+            "menuItem": "tsPnCertifications",
+            "moduleType": "SR",
+            "parentMenuId": 7
+        },
+        "tsCreatePreNew": {
+            "accessType": "E",
+            "menuItem": "tsCreatePreNew",
+            "moduleType": "NC",
+            "parentMenuId": 349
+        },
+        "tsDiscrepancy": {
+            "accessType": "E",
+            "menuItem": "tsDiscrepancy",
+            "moduleType": "CA",
+            "parentMenuId": 336
+        },
+        "tsStatusUpdates": {
+            "accessType": "E",
+            "menuItem": "tsStatusUpdates",
+            "moduleType": "SR",
+            "parentMenuId": 7
+        },
+        "frmSupplier": {
+            "accessType": "E",
+            "menuItem": "frmSupplier",
+            "moduleType": "SR",
+            "parentMenuId": 3
+        },
+        "frmRiPoLineItem": {
+            "accessType": "E",
+            "menuItem": "frmRiPoLineItem",
+            "moduleType": "RI",
+            "parentMenuId": 2
+        },
+        "tsDisposition": {
+            "accessType": "E",
+            "menuItem": "tsDisposition",
+            "moduleType": "NC",
+            "parentMenuId": 349
+        },
+        "tsCauseCorrect": {
+            "accessType": "E",
+            "menuItem": "tsCauseCorrect",
+            "moduleType": "CA",
+            "parentMenuId": 336
+        },
+        "tsProcessCapability": {
+            "accessType": "E",
+            "menuItem": "tsProcessCapability",
+            "moduleType": "SR",
+            "parentMenuId": 7
+        },
+        "tsCreatePrePredis": {
+            "accessType": "E",
+            "menuItem": "tsCreatePrePredis",
+            "moduleType": "NC",
+            "parentMenuId": 349
+        },
+        "tsAssocDox": {
+            "accessType": "E",
+            "menuItem": "tsAssocDox",
+            "moduleType": "SR",
+            "parentMenuId": 7
+        },
+        "tsClosure": {
+            "accessType": "E",
+            "menuItem": "tsClosure",
+            "moduleType": "CA",
+            "parentMenuId": 336
+        },
+        "frmCaProcess": {
+            "accessType": "E",
+            "menuItem": "frmCaProcess",
+            "moduleType": "CA",
+            "parentMenuId": 1
+        },
+        "frmRIInspect": {
+            "accessType": "E",
+            "menuItem": "frmRIInspect",
+            "moduleType": "RI",
+            "parentMenuId": 2
+        },
+        "tsFollowup": {
+            "accessType": "E",
+            "menuItem": "tsFollowup",
+            "moduleType": "CA",
+            "parentMenuId": 336
+        },
+        "tsCreatePreSupRvw": {
+            "accessType": "E",
+            "menuItem": "tsCreatePreSupRvw",
+            "moduleType": "NC",
+            "parentMenuId": 349
+        }
+    }
+}
+
+
+
+
+------------------------------------------------------------
+Receiving Corrective Action
+---------------------------
+
+
+Endpoint: /receivingCorrectiveAction
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/receivingCorrectiveAction
+
+Request:
+{
+    "businessUnit": "DEM",
+    "restrictCustomer": "", -- or null works as well
+    "restrictSupplier": "222",
+    "restrictSupplierSite": "", -- or null works as well
+    "loginId": "vps",
+    "recordStatus": "Open"
+}
+
+Response:
+[
+    {
+        "siteCode": null,
+        "canumber": "FC00000063",
+        "businessUnit": "DEM",
+        "caType": "FC",
+        "caStatus": "NEW",
+        "caPn": "ASSEMBLY 2A",
+        "caDateCreat": 931842000000,
+        "caDateReq": 932014800000,
+        "processDateCls": null,
+        "caLocation": null,
+        "caProgramcode": null,
+        "caSummary": "Late Shipments"
+    },
+   {
+        "siteCode": "DFLT",
+        "canumber": "EA00000239",
+        "businessUnit": "DEM",
+        "caType": "EA",
+        "caStatus": "NEW",
+        "caPn": "ASSEMBLY 1A",
+        "caDateCreat": 1216739856000,
+        "caDateReq": 1220936400000,
+        "processDateCls": null,
+        "caLocation": "NORTHPORT FAC",
+        "caProgramcode": "MILITARY 1",
+        "caSummary": "This is a CA test"
+    }
+]
+
+-------------------------------------------------------
+Inspection Listing
+------------------
+
+Endpoint: /IPInspectionListing
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/IPInspectionListing
+
+Request:
+{
+	"businessUnit": "DEM",
+	"masterBusinessUnit": "MBU",
+	"orderNum": "IP WO"
+	"operation": "SIMPLE IP",
+	"stepOrder": null,
+	"subStepOrder": null,
+	"serials": ["B15060107", "B15060108", "B15060109", "B15060110"],
+	"ipType": "DEFAULT",
+	"lotQty": null,
+	"location": null,
+	"factory": null,
+	"workCenter": null,
+	"drawingRev": null,
+	"releaseNum": null,
+	"warehouse": null,
+	"programCode": null,
+	"processCodes": null
+}
+
+Response:
+[
+  {
+    "serialNum": "B15060107",
+    "ispn": 199,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 10,
+    "stepOrderSub": 1,
+    "dateInsp": 1433942922000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "lmh",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060108",
+    "ispn": 199,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 10,
+    "stepOrderSub": 1,
+    "dateInsp": 1433942922000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "lmh",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060109",
+    "ispn": 199,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 10,
+    "stepOrderSub": 1,
+    "dateInsp": 1433942922000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "lmh",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060110",
+    "ispn": 199,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 10,
+    "stepOrderSub": 1,
+    "dateInsp": 1433942922000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "lmh",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060107",
+    "ispn": 201,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 20,
+    "stepOrderSub": 1,
+    "dateInsp": 1433944284000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "jdj",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060108",
+    "ispn": 201,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 20,
+    "stepOrderSub": 1,
+    "dateInsp": 1433944284000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "jdj",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060109",
+    "ispn": 201,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 20,
+    "stepOrderSub": 1,
+    "dateInsp": 1433944284000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "jdj",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060110",
+    "ispn": 201,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 20,
+    "stepOrderSub": 1,
+    "dateInsp": 1433944284000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "jdj",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  }
+]

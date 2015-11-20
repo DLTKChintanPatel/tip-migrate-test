@@ -1,10 +1,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -13,7 +14,6 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
@@ -324,29 +324,48 @@ public class InspectionDAO extends BaseDAO {
 
         return ipRecord;
     }
-/*
-    public void testNextIdFunctionality() {
-        Session session = sessionFactory.openSession() ;
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-        Criteria cr = session.createCriteria(IpRecord.class);
-        cr.add(Restrictions.eq("workOrder", "20081024-1026"));
-        cr.add(Restrictions.eq("businessUnit", "REP"));
-        cr.add(Restrictions.eq("operationCode", "TRAIN"));
-        cr.add(Restrictions.eq("stepOrderSub", new Long(1L)));
-        IpRecord ipRecord = (IpRecord) cr.uniqueResult();
 
-        ZNextId zNextId = getNext("IP_RECORD", "REP", "IPSN", session);
-        ipRecord.setIpsn(zNextId.getNextId());
-        ipRecord.setLotNumber("test2");
-        try {
-            session.save(ipRecord);
-            saveNext(zNextId, session);
-            tx.commit();
-        } catch (Exception e) {
-            tx.rollback();
-            session.close();
-        }
+    public List<IpSetup> getIpSetup(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpSetup.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<IpSetup> ipSetupList = (List) cr.list();
+        return ipSetupList;
     }
-*/    
+
+    public List<GOperationStatus> getGOperationStatus(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GOperationStatus.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        
+        
+        List<GOperationStatus> gOperationStatusList = (List) cr.list();
+        return gOperationStatusList;
+    }
+
+    /*
+     public void testNextIdFunctionality() {
+     Session session = sessionFactory.openSession() ;
+     Transaction tx = session.beginTransaction();
+     tx.setTimeout(10000);
+     Criteria cr = session.createCriteria(IpRecord.class);
+     cr.add(Restrictions.eq("workOrder", "20081024-1026"));
+     cr.add(Restrictions.eq("businessUnit", "REP"));
+     cr.add(Restrictions.eq("operationCode", "TRAIN"));
+     cr.add(Restrictions.eq("stepOrderSub", new Long(1L)));
+     IpRecord ipRecord = (IpRecord) cr.uniqueResult();
+
+     ZNextId zNextId = getNext("IP_RECORD", "REP", "IPSN", session);
+     ipRecord.setIpsn(zNextId.getNextId());
+     ipRecord.setLotNumber("test2");
+     try {
+     session.save(ipRecord);
+     saveNext(zNextId, session);
+     tx.commit();
+     } catch (Exception e) {
+     tx.rollback();
+     session.close();
+     }
+     }
+     */
 }
