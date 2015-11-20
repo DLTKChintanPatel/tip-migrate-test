@@ -40,6 +40,9 @@ ipinspectiondetail .dx-selection td[role=gridcell].readonly {
     background-color: #305496;
 }
 
+ipinspectiondetail #resultRemarksContainer{
+    padding-right:0px;
+}
 
 /*ipinspectiondetail .dx-datagrid-rowsview{
     height:124px;

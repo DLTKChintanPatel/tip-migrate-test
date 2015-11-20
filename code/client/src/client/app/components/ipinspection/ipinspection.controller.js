@@ -180,21 +180,54 @@ class IpinspectionController {
 
     get gridConfiguration() {
 
+        var gridColumns = [
+            {
+                alignment: "center",
+                dataField: 'SerialNumber',
+            },{
+                alignment: "center",
+                dataField: 'SequenceNumber',
+            },{
+                alignment: "center",
+                dataField: 'Status',
+            },{
+                alignment: "center",
+                dataField: 'Operation',
+            },{
+                alignment: "center",
+                dataField: 'StepOrder',
+            },{
+                alignment: "center",
+                dataField: 'SubStepOrder',
+            },{
+                alignment: "center",
+                dataField: 'DateStarted',
+            },{
+                alignment: "center",
+                dataField: 'StartedBy',
+            },{
+                alignment: "center",
+                dataField: 'DateCompleted',
+            },{
+                alignment: "center",
+                dataField: 'CompletedBy',
+            },
+            
+            //  [
+            //     'SerialNumber', 'SequenceNumber', 'Status', 'Operation', 'StepOrder',
+            //     'SubStepOrder', 'DateStarted', 'StartedBy', 'DateCompleted', 'CompletedBy',
+            //     { dataField: 'PartNumber', visible: false },
+            //     { dataField: 'Description', visible: false }
+            // ],
+        ];
         let result = {
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columns: gridColumns,            
             dataSource: this.gridDataSourceConfiguration,
-            columns: [
-                'SerialNumber', 'SequenceNumber', 'Status', 'Operation', 'StepOrder',
-                'SubStepOrder', 'DateStarted', 'StartedBy', 'DateCompleted', 'CompletedBy',
-                { dataField: 'PartNumber', visible: false },
-                { dataField: 'Description', visible: false }
-            ],
-            /*  columnChooser: {
-                  enabled: true,
-                  height: 180,
-                  width: 400,
-                  emptyPanelText: 'A place to hide the columns'
-              }, */
-            wordWrapEnabled: true,
+            headerFilter: {
+                visible: true,
+            },
             rowAlternationEnabled: true,
             rowClick: function (selecteditems) {
                 location.href = '#ipinspectiondetail'
@@ -205,17 +238,15 @@ class IpinspectionController {
                 type: 'localStorage',
                 storageKey: 'storage'
             },
-            headerFilter: {
-                visible: true,
-            },
-            paging: {
-                pageSize: 8
-            },
             pager: {
                 showPageSizeSelector: true,
                 showNavigationButtons: true,
                 allowedPageSizes: [5, 10, 20]
-            }
+            },
+            paging: {
+                pageSize: 8
+            },
+            wordWrapEnabled: true,
         };
 
         return result;
