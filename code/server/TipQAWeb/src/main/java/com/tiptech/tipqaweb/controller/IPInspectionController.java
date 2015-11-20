@@ -2,6 +2,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
+import com.tiptech.tipqaweb.dto.InspectionResponseDTO;
 import com.tiptech.tipqaweb.service.InspectionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -16,8 +17,9 @@ public class IPInspectionController {
     InspectionService inspectionService;
 
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
-    // TODO: RJH - will need to return a DTO.
-    public void ipInspectionListing(@RequestBody InspectionListingRequestDTO req) throws Exception{
-        inspectionService.getInspectionDTOs(req);
+    public InspectionResponseDTO ipInspectionListing(@RequestBody InspectionListingRequestDTO req) throws Exception{
+        InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
+        inspectionResponseDTO = inspectionService.getInspectionDTO(req);
+        return inspectionResponseDTO;
     }
 }

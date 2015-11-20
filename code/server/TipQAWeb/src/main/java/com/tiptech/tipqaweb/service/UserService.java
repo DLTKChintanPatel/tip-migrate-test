@@ -2,11 +2,13 @@ package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
 import java.util.ArrayList;
@@ -29,6 +31,15 @@ public class UserService {
     @Autowired
     private SecurityDAO securityDAO;
 
+    @Autowired
+    private UserDAO userDAO;
+    
+    public List<GSkillsToEmp> getGSkillsToEmpList(String loginId, String businessUnit) {
+        List<GSkillsToEmp> gSkillsToEmpList = userDAO.getGSkillsToEmpList( loginId,  businessUnit);
+        return gSkillsToEmpList;
+    }
+    
+    
     public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal) {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         final String loginId = userLoginRequestDTO.getLoginId();

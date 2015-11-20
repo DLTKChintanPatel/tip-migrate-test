@@ -15,6 +15,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Disjunction;
+import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -333,16 +334,22 @@ public class InspectionDAO extends BaseDAO {
         return ipSetupList;
     }
 
-    public List<GOperationStatus> getGOperationStatus(String businessUnit) {
+    public List<GOperationStatus> getGOperationStatus(String businessUnit, String securityGroupMap) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GOperationStatus.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         
+        if ("T".equals(securityGroupMap)) {
+            cr.add(Restrictions.eq("excludeCriteriaReportsIp", "F"));
+            cr.add(Restrictions.eq("suppressCriteriaMeasureIp", "F"));
+        }
+        
+        cr.addOrder(Property.forName("statusCode").asc());
         
         List<GOperationStatus> gOperationStatusList = (List) cr.list();
         return gOperationStatusList;
     }
-
+ 
     /*
      public void testNextIdFunctionality() {
      Session session = sessionFactory.openSession() ;
@@ -369,3 +376,4 @@ public class InspectionDAO extends BaseDAO {
      }
      */
 }
+
