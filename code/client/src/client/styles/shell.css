@@ -1,0 +1,30 @@
+#root{
+	width:1024px;
+}
+
+.main-nav{
+	    margin-left: 19px;
+		margin-bottom: 0px;
+		width:984px;
+		background-color: #CCCCCC;
+}
+.main-nav a{
+	background-color: #F7F8FA;
+}
+#iframe{
+	height:465px;
+	width:984px;
+	margin-left: 19px;
+}
+
+iframe[seamless] {
+	background-color: transparent;
+	border: 0 none transparent;
+	padding: 0;
+	overflow: hidden;
+}
+
+.well{
+      /*padding: 4px !important;*/
+      border: 1px solid #D0D0D0 !important;
+}

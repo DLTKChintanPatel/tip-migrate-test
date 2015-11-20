@@ -1,9 +1,8 @@
-<main>
-    <div class="container-fluid well">
+<div class="container-fluid">
         <div class="row">
-            <div class="col-xs-9 h2 ">IP Inspection Listing</div>
+            <div class="col-xs-9 h2 margin2">IP Inspection Listing</div>
             <div class="col-xs-3">
-                <div id="createIpInpsection" class='dx-button '>Create IP Inspection</div>
+                <div id="createIpInpsection" class="btn btn-default" ng-click="vm.navToIpInspectionDetail()">Create IP Inspection</div>
             </div>
         </div>
         <div class="row">
@@ -12,16 +11,14 @@
             </div>
         </div>
         <div class='row'>
-            <div class="form-inline">
-                <div class='col-xs-6'>
+            <div class="form-inline" id="staticDataHeader">
+                <div class='col-sm-6'>
                     <label for="txtPartNumber">Part Number:</label>
-                    <input type="text" class="form-control" id="txtPartNumber">
+                    <input type="text" class="form-control" readonly id="txtPartNumber" value="1234">
                 </div>
-                <div class='col-xs-6'>
+                <div class='col-sm-6'>
                     <label for="txtDescription">Description:</label>
-                    <input type="text" class="form-control" id="txtDescription">
-
-                    <div id="hideColumnChooserButton" class='dx-button ' style="height: 25px">Choose Columns</div>
+                    <input type="text" class="form-control" readonly id="txtDescription" value="Description of part">
                 </div>
             </div>
         </div>
@@ -36,4 +33,3 @@
             </div>
         </div>
     </div>
-</main>

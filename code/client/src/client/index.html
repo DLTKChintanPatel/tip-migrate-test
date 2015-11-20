@@ -1,48 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>TipTechQA iFrame Wrapper</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
     <!-- Latest compiled and minified CSS -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" integrity="sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ==" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" integrity="sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ=="
+    crossorigin="anonymous">
     <!-- Latest compiled and minified JavaScript -->
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js" integrity="sha512-K1qjQ+NcF2TYO/eI3M6v8EiNYZfA95pQumfvcVrTHtwQVDG+aHRqLi/ETn2uB+1JqwYqVG3LIvdm9lj6imS/pQ==" crossorigin="anonymous"></script>
-
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js" integrity="sha512-K1qjQ+NcF2TYO/eI3M6v8EiNYZfA95pQumfvcVrTHtwQVDG+aHRqLi/ETn2uB+1JqwYqVG3LIvdm9lj6imS/pQ=="
+    crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="styles/shell.css">
 </head>
+
 <body>
-<div class="container">
-    <div class="row">
-            <!--<img src="/images/common/header.png" />-->
-            <div class="col-md-2">
-                <button type="button" class="btn btn-default" onclick="setURL('home')">Instructions</button>
+    <div class="container" id="root">
+        <div class="row">
+            <div class="col-md-12">
+                <img src="images\common\header.png" />
             </div>
-            <div class="col-md-2">
-                <button type="button" class="btn btn-default" onclick="setURL('nonconformance')">Nonconformance</button>
-            </div>
-            <div class="col-md-2">
-                <button type="button" class="btn btn-default" onclick="setURL('traceableConfiguration')">Traceable Configuration</button>
-            </div>
-            <div class="col-md-2">
-                <button type="button" class="btn btn-default" onclick="setURL('ipinspection')">IP Inspection</button>
-            </div>
-            <div class="col-md-2">
-                <button type="button" class="btn btn-default" onclick="setURL('woStatus')">WO Status</button>
-            </div>
-    </div>
-</div>
-<div class="container">
-    <div class="row">
-        <div class="col-lg-12">
-            <iframe id="iframe" height="465" width="984" scrolling="no" seamless src=""></iframe>
         </div>
-    </div>
-</div>
-<script>
-    function setURL(url){
-        document.getElementById('iframe').src = './index.spa.html#/'+url;
-    }
-</script>
+        <div class="row ">
+            <div class="col-md-12">
+                <div class="well well-sm main-nav">
+                    <ul class="nav nav-pills">
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a></li>
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('nonconformance')">Nonconformance</a></li>
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableConfiguration')">Traceable Configuration</a></li>
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('ipinspection')">IP Inspection</a></li>
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('woStatus')">WO Status</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <iframe id="iframe" class="" scrolling="no" seamless src=""></iframe>
+            </div>
+        </div>
+        <script>
+            function setURL(url){ document.getElementById('iframe').src = './index.spa.html#/'+url; }
+        </script>
 </body>
+
 </html>

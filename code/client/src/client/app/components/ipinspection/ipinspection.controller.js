@@ -2,6 +2,22 @@
 class IpinspectionController {
     constructor() {
         this.name = 'ipinspection';
+        this.hidden = true;
+        this.navToIpInspectionDetail = () => {
+            location.href = "#ipinspectiondetail";
+        }
+        this.onclickHideShow = () => {
+            console.log('HideShow Onclick');
+            var dataGrid = $('#gridContainer').dxDataGrid('instance');
+            if (this.hidden) {
+                dataGrid.showColumnChooser();
+            }
+            else {
+                dataGrid.hideColumnChooser();
+            }
+            this.hidden = !this.hidden;
+        };
+
         this.gridDataSourceConfiguration = {
             store: [
                 {
@@ -10,7 +26,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 1,
-                    SubStepOrder: '1a',
+                    SubStepOrder: 1,
                     DateStarted: '8/15/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -24,7 +40,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 1,
-                    SubStepOrder: '1b',
+                    SubStepOrder: 2,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -38,7 +54,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 1,
-                    SubStepOrder: '1c',
+                    SubStepOrder: 3,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -52,7 +68,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 1,
-                    SubStepOrder: '1d',
+                    SubStepOrder: 4,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -66,7 +82,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 2,
-                    SubStepOrder: '2a',
+                    SubStepOrder: 1,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -80,7 +96,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 2,
-                    SubStepOrder: '2b',
+                    SubStepOrder: 2,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -94,7 +110,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 2,
-                    SubStepOrder: '2c',
+                    SubStepOrder: 3,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -108,7 +124,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 2,
-                    SubStepOrder: '2d',
+                    SubStepOrder: 4,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -122,7 +138,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 2,
-                    SubStepOrder: '2e',
+                    SubStepOrder: 5,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -136,7 +152,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 2,
-                    SubStepOrder: '2f',
+                    SubStepOrder: 6,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -150,7 +166,7 @@ class IpinspectionController {
                     Status: 'Complete',
                     Operation: '',
                     StepOrder: 3,
-                    SubStepOrder: '3a',
+                    SubStepOrder: 1,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
@@ -164,34 +180,73 @@ class IpinspectionController {
 
     get gridConfiguration() {
 
+        var gridColumns = [
+            {
+                alignment: "center",
+                dataField: 'SerialNumber',
+            },{
+                alignment: "center",
+                dataField: 'SequenceNumber',
+            },{
+                alignment: "center",
+                dataField: 'Status',
+            },{
+                alignment: "center",
+                dataField: 'Operation',
+            },{
+                alignment: "center",
+                dataField: 'StepOrder',
+            },{
+                alignment: "center",
+                dataField: 'SubStepOrder',
+            },{
+                alignment: "center",
+                dataField: 'DateStarted',
+            },{
+                alignment: "center",
+                dataField: 'StartedBy',
+            },{
+                alignment: "center",
+                dataField: 'DateCompleted',
+            },{
+                alignment: "center",
+                dataField: 'CompletedBy',
+            },
+            
+            //  [
+            //     'SerialNumber', 'SequenceNumber', 'Status', 'Operation', 'StepOrder',
+            //     'SubStepOrder', 'DateStarted', 'StartedBy', 'DateCompleted', 'CompletedBy',
+            //     { dataField: 'PartNumber', visible: false },
+            //     { dataField: 'Description', visible: false }
+            // ],
+        ];
         let result = {
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columns: gridColumns,            
             dataSource: this.gridDataSourceConfiguration,
-            columns: [
-                'SerialNumber', 'SequenceNumber', 'Status', 'Operation', 'StepOrder',
-                'SubStepOrder', 'DateStarted', 'StartedBy', 'DateCompleted', 'CompletedBy',
-                {dataField: 'PartNumber', visible: false},
-                {dataField: 'Description', visible: false}
-            ],
-            wordWrapEnabled: true,
+            headerFilter: {
+                visible: true,
+            },
             rowAlternationEnabled: true,
-            //rowClick: showPayment,
-            selection: {mode: 'single'},
+            rowClick: function (selecteditems) {
+                location.href = '#ipinspectiondetail'
+            },
+            selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
                 storageKey: 'storage'
             },
-            headerFilter: {
-                visible: true,
-            },
-            paging: {
-                pageSize: 8
-            },
             pager: {
                 showPageSizeSelector: true,
                 showNavigationButtons: true,
                 allowedPageSizes: [5, 10, 20]
-            }
+            },
+            paging: {
+                pageSize: 8
+            },
+            wordWrapEnabled: true,
         };
 
         return result;

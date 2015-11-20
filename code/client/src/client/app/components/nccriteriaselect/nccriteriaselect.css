@@ -1,0 +1,11 @@
+.nccriteriaselect {
+	color: red;
+}
+
+nccriteriaselect button{
+	margin-top:10px;
+}
+
+nccriteriaselect #gridContainer{
+	height: 340px;
+}

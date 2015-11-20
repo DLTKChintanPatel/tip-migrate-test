@@ -11,8 +11,22 @@
   lightTextColor = #F5F5F5
   darkTextColor = #212121
 */
+#app-container{
+  width:984px;
+  height:465px;
+	/*height: 100%;*/
+	/*background-color: #EFEFEF;  */
+}
 
-.app {
-	height: 100%;
-	background-color: #EFEFEF;
+.well{      
+      border: 1px solid #D0D0D0 !important;
+}
+
+.modal-backdrop.in {    
+    opacity: 0 !important;
+}
+
+.well-xsm {
+    padding: 2px !important;
+    border-radius: 3px !important;
 }

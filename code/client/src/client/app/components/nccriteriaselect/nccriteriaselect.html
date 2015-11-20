@@ -1,0 +1,18 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-xs-12 h1 margin2 text-center">Select Transactions to Assign to NC</div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 margin2 text-center">Select the unassigned transactions that should be included in the Nonconformance you are about to create</div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+        </div>
+    </div>
+    <div class="row">        
+        <div class="col-xs-4 col-xs-offset-8">
+            <button class="btn bth-primary" ng-click="vm.onclickCreateNC()">Create NC</button>
+        </div>
+    </div>
+</div>

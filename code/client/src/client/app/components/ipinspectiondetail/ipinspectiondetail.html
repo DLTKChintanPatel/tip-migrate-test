@@ -1,0 +1,268 @@
+<div class="container-fluid" id="ip-inspection-container">
+    <!--inspection status and buttons-->
+    <div class="row">
+        <div class="col-sm-3">
+            <h5 class="pull-left">Inspection Status</h5>
+            <div class="dropdown pull-left">
+                <button id="dLabel" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn">
+                    Started
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dLabel">
+                    <li>
+                        <form class="form-horizontal" id="ISDropDown">
+                            <div class="form-group form-group-sm">
+                                <label class="col-sm-5 control-label" for="ISDropDown_InspectionStatus">Inspection Status</label>
+                                <div class="col-sm-7">
+                                    <input class="form-control" type="text" id="ISDropDown_InspectionStatus" placeholder="Inspection Status">
+                                </div>
+                            </div>
+                            <div class="form-group form-group-sm">
+                                <label class="col-sm-4 control-label" for="ISDropDown_OpenQuantity">Open Qty</label>
+                                <div class="col-sm-8">
+                                    <input class="form-control" type="text" id="ISDropDown_OpenQuantity" placeholder="Open Qty">
+                                </div>
+                            </div>
+                            <div class="form-group form-group-sm">
+                                <label class="col-sm-4 control-label" for="ISDropDown_AcceptQuantity">Accept Qty</label>
+                                <div class="col-sm-8">
+                                    <input class="form-control" type="text" id="ISDropDown_AcceptQuantity" placeholder="Accept Qty">
+                                </div>
+                            </div>
+                            <div class="form-group form-group-sm">
+                                <label class="col-sm-4 control-label" for="ISDropDown_NCRQuantity">NCR Qty</label>
+                                <div class="col-sm-8">
+                                    <input class="form-control" type="text" id="ISDropDown_NCRQuantity" placeholder="NCR Qty">
+                                </div>
+                            </div>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-sm-7">
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToShowHeader()">Show Header</button>
+            <button class="btn btn-default btn-sm" type="submit">Traceable Configuration</button>
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows">Manage Rows</button>
+
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria">Insert Criteria</button>
+        </div>
+        <div class="col-sm-2">
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToIpInspection()">Save</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToNcCriteriaSelect()">Complete</button>
+        </div>
+    </div>
+    <!--image and text boxes-->
+    <div class="row">
+        <!-- left column-->
+        <div class="col-sm-6">
+            <img src="images/ipinspection/u1629.png" id="ip-inspection-image" />
+        </div>
+        <!-- right column-->
+        <div class="col-sm-6">
+            <div class="row">
+                <div class="col-sm-12">
+                    <span>Instructions</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <textarea class="form-control form-control-static" rows="3" readonly ng-model="vm.Instructions"></textarea>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <button class="glyphicon glyphicon-paperclip"></button>
+                    <button class="glyphicon glyphicon-search"></button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <span>Result Remarks</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-9" id="resultRemarksContainer">
+                    <textarea class="form-control" rows="3">Inspector Records failure remarks. Will auto flow to Nonconformance</textarea>
+                </div>
+                <div class="col-sm-3">
+                    <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark"> Standard Remark</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <button class="glyphicon glyphicon-paperclip"></button>
+                    <button class="glyphicon glyphicon-search"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--grid container-->
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+        </div>
+    </div>
+    <!--radio button filters-->
+    <div class="row ">
+        <div class="col-sm-12">
+            <form class="criteriaFilterRow">
+                Criteria Filter
+                <label class="radio-inline">
+                    <input type="radio" name="inlineRadioOptions" id="Incomplete" value="option1"> Incomplete
+                </label>
+                <label class="radio-inline">
+                    <input type="radio" name="inlineRadioOptions" id="All" value="option2"> All
+                </label>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- end of container-->
+
+<!-- Manage Row Modal -->
+<div class="modal " id="manageRows" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h4 class="modal-title text-center">Mangage Rows to Record </h4>
+
+                <h4 class="modal-title text-center">Variable Data</h4>
+
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button class="btn btn-default center-block" type="submit" data-dismiss="modal">Add Additional Row</button>
+                    </div>
+                </div>
+                </br>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button class="btn btn-default center-block" type="submit" data-dismiss="modal">Remove Added Row</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default center-block" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Insert Criteria Modal -->
+<div class="modal " id="insertCriteria" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">Maintain unplanned insertion of additional criteria</h4>
+            </div>
+            <div class="modal-body">
+                <div>
+
+                    <!-- Nav tabs -->
+                    <ul class="nav nav-pills" role="tablist">
+                        <!--<li role="presentation"><a href="#isblank" aria-controls="isblank" role="tab" data-toggle="tab">asdf</a></li>-->
+                        <li role="presentation"><a href="#insertBlank" aria-controls="insertBlank" role="tab" data-toggle="tab">Insert Blank</a></li>
+                        <li role="presentation"><a href="#insertCommon" aria-controls="insertCommon" role="tab" data-toggle="tab">Insert Common</a></li>
+                        <li role="presentation"><a href="#editInserted" aria-controls="editInserted" role="tab" data-toggle="tab">Edit Inserted</a></li>
+                        <li role="presentation"><a href="#deleteInserted" aria-controls="deleteInserted" role="tab" data-toggle="tab">Delete Inserted</a></li>
+                    </ul>
+
+                    <!-- Tab panes -->
+                    <div class="tab-content well">
+                        <div role="tabpanel" class="tab-pane " id="insertBlank">
+                            <form class="form-inline">
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <input type="text" class="form-control" value="Blank Criteria Description Text"></input>
+                                </div>
+                            </form>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="insertCommon">
+                            <form class="form-inline">
+                                <div class="form-group">
+                                    <label>Common Criteria</label>
+                                    <select class="form-control">
+                                        <option>COM_INSP1</option>
+                                        <option>COM_INSP2</option>
+                                        <option>COM_INSP3</option>
+                                    </select>
+                                    <input type="text" class="form-control" value="Criteria Description Text"></input>
+                                </div>
+                            </form>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="editInserted">
+
+                            <form class="form-inline">
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <input type="text" class="form-control" value="Blank Criteria Description Text"></input>
+                                </div>
+                            </form>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="deleteInserted">Delete Inserted</div>
+                    </div>
+                </div>
+                <!-- end of tabs -->
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-toggle="collapse" data-target="#collapseExample" aria-expanded="false"
+                    aria-controls="collapseExample">Insert Criteria Instruction</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Done</button>
+                </div>
+                <div class="collapse" id="collapseExample">
+                    <div class="">
+
+                        <textarea rows="5" class="form-control"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Standard Remark Modal -->
+<div class="modal " id="standardRemark" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">Standard Remark</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        Standard Remark
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea class="form-control form-control-static" rows="4" readonly ng-model="vm.StandardRemark"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button class="glyphicon glyphicon-paperclip"></button>
+                        <button class="glyphicon glyphicon-search"></button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
