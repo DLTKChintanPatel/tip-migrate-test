@@ -26,7 +26,7 @@ angular.element(document).ready(() => {
     */
     angular.bootstrap(container, [appModule.name]), {
         strictDi: true
-    }
+    };
 });
 
 export function __unload(){

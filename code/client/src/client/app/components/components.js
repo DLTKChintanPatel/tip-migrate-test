@@ -5,12 +5,11 @@ import ShowHeader from './showheader/showheader';
 import Traceability from './traceability/traceability';
 import NcCriteriaSelect from './nccriteriaselect/nccriteriaselect';
 
-let componentModule = angular.module('app.components', [
+export default angular.module('app.components', [
     Ipinspection.name,
-    IpinspectionDetail.name, 
+    IpinspectionDetail.name,
     ShowHeader.name,
     Traceability.name,
     NcCriteriaSelect.name
 ]);
 
-export default componentModule;

@@ -5,19 +5,7 @@ class IpinspectionController {
         this.hidden = true;
         this.navToIpInspectionDetail = () => {
             location.href = "#ipinspectiondetail";
-        }
-        this.onclickHideShow = () => {
-            console.log('HideShow Onclick');
-            var dataGrid = $('#gridContainer').dxDataGrid('instance');
-            if (this.hidden) {
-                dataGrid.showColumnChooser();
-            }
-            else {
-                dataGrid.hideColumnChooser();
-            }
-            this.hidden = !this.hidden;
         };
-
         this.gridDataSourceConfiguration = {
             store: [
                 {
@@ -183,36 +171,35 @@ class IpinspectionController {
         var gridColumns = [
             {
                 alignment: "center",
-                dataField: 'SerialNumber',
+                dataField: 'SerialNumber'
             },{
                 alignment: "center",
-                dataField: 'SequenceNumber',
+                dataField: 'SequenceNumber'
             },{
                 alignment: "center",
-                dataField: 'Status',
+                dataField: 'Status'
             },{
                 alignment: "center",
-                dataField: 'Operation',
+                dataField: 'Operation'
             },{
                 alignment: "center",
-                dataField: 'StepOrder',
+                dataField: 'StepOrder'
             },{
                 alignment: "center",
-                dataField: 'SubStepOrder',
+                dataField: 'SubStepOrder'
             },{
                 alignment: "center",
-                dataField: 'DateStarted',
+                dataField: 'DateStarted'
             },{
                 alignment: "center",
-                dataField: 'StartedBy',
+                dataField: 'StartedBy'
             },{
                 alignment: "center",
-                dataField: 'DateCompleted',
+                dataField: 'DateCompleted'
             },{
-                alignment: "center",
-                dataField: 'CompletedBy',
-            },
-            
+                alignment: "center"
+            }
+
             //  [
             //     'SerialNumber', 'SequenceNumber', 'Status', 'Operation', 'StepOrder',
             //     'SubStepOrder', 'DateStarted', 'StartedBy', 'DateCompleted', 'CompletedBy',
@@ -223,14 +210,14 @@ class IpinspectionController {
         let result = {
             allowColumnReordering: true,
             allowColumnResizing: true,
-            columns: gridColumns,            
+            columns: gridColumns,
             dataSource: this.gridDataSourceConfiguration,
             headerFilter: {
-                visible: true,
+                visible: true
             },
             rowAlternationEnabled: true,
-            rowClick: function (selecteditems) {
-                location.href = '#ipinspectiondetail'
+            rowClick: function () {
+                location.href = '#ipinspectiondetail';
             },
             selection: { mode: 'single' },
             stateStoring: {
@@ -246,7 +233,7 @@ class IpinspectionController {
             paging: {
                 pageSize: 8
             },
-            wordWrapEnabled: true,
+            wordWrapEnabled: true
         };
 
         return result;

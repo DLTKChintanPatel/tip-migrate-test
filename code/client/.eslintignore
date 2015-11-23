@@ -13,4 +13,6 @@ generator/**/*
 src/**/*/*.spec.js
 src/server/*
 src/server/**/*
+src/client/bootstrap.js
+src/generator/component/*
 

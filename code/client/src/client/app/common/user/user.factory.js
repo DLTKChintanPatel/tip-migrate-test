@@ -10,7 +10,7 @@ let UserFactory = function(){
 		return user.isSignedIn;
 	};
 
-	return { getUser, isSignedIn };
+	return { getUser , isSignedIn };
 };
 
 export default UserFactory;

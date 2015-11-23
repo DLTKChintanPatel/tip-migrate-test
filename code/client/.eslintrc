@@ -4,7 +4,8 @@
   "env": {
     "browser": true,
     "mocha": true,
-    "node": false
+    "node": false,
+      "es6":true
   },
 
   "globals": {
@@ -13,22 +14,14 @@
   },
 
   "rules": {
-    "semi": [2, "always"]
+    "semi": [2, "always"],
+      "angular/di": [2,"array"]
   },
 
   "plugins": ["angular","es6-recommended"],
 
   "ecmaFeatures": {
-	"blockBindings":true,
-	"classes":true,
-	"arrowFunctions":true,
-	"modules":true,
-	"superInFunctions":true,
-	"templateStrings":true,
-	"defaultParams":true,
-	"generators":true,
-	"spread":true,
-	"restParams":true
+	"modules":true
   }
 
 }

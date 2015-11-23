@@ -7,9 +7,9 @@ import 'bootstrap/css/bootstrap.css!';
 import 'DevExpress/bower-devextreme/css/dx.common.css!';
 import './app.css!';
 
-let appComponent = ()=>{
+let appComponent = function() {
 	return {
-		template, // because we have a variable name template we can use the shorcut here
+		template,
 		restrict: 'E'
 	};
 };
