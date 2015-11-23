@@ -2,6 +2,10 @@
 import angular from 'angular';
 import 'angular-ui-router';
 import <%= name %>Component from './<%= name %>.component';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress/bower-devextreme';
 
 let <%= name %>Module = angular.module('<%= name %>', [
 	'ui.router'
