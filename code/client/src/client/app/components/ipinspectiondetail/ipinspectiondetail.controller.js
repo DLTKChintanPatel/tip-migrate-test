@@ -82,15 +82,15 @@ class IpinspectiondetailController {
                                         "Piece": "001",
                                         "Description": "Pass/Fail Attribute 1",
                                         "SerialNumber": 1,
-                                        "VariableActual": 0.506,
+                                        "VariableActual": null,
                                         "PassFail": 1,
-                                        "Target": 0.506,
-                                        "SampleQuantity": 123,
+                                        "Target": null,
+                                        "SampleQuantity": null,
                                         "DefectCode": 1,
                                         "Status": 1,
-                                        "PassQuantity": 123,
+                                        "PassQuantity": 1,
                                         "DepartmentID": 123,
-                                        "FailQuantity": 123
+                                        "FailQuantity": 0
                                 },
                                 {
                                         "ID": 2,
@@ -99,66 +99,66 @@ class IpinspectiondetailController {
                                         "Piece": "002",
                                         "Description": "Pass/Fail Attribute 1",
                                         "SerialNumber": 2,
-                                        "VariableActual": 0.506,
-                                        "PassFail": 1,
-                                        "Target": 0.506,
-                                        "SampleQuantity": 4,
+                                        "VariableActual": null,
+                                        "PassFail": 2,
+                                        "Target": null,
+                                        "SampleQuantity": null,
                                         "DefectCode": 1,
                                         "Status": 1,
-                                        "PassQuantity": 3,
+                                        "PassQuantity": 0,
                                         "DepartmentID": 2,
                                         "FailQuantity": 1
                                 },
                                 {
                                         "ID": 3,
-                                        "CriteriaCode": "PFA1",
+                                        "CriteriaCode": "VM1",
                                         "RowOrder": 3,
-                                        "Piece": "003",
-                                        "Description": "Pass/Fail Attribute 1",
+                                        "Piece": "001",
+                                        "Description": "Variable Measure 1",
                                         "SerialNumber": 3,
                                         "VariableActual": 0.506,
-                                        "PassFail": 1,
-                                        "Target": 0.506,
-                                        "SampleQuantity": 2,
+                                        "PassFail": 2,
+                                        "Target": 0.500,
+                                        "SampleQuantity": null,
                                         "DefectCode": 1,
                                         "Status": 1,
-                                        "PassQuantity": 2,
+                                        "PassQuantity": 0,
                                         "DepartmentID": 3,
-                                        "FailQuantity": 4
+                                        "FailQuantity": 1
                                 },
                                 {
                                         "ID": 4,
-                                        "CriteriaCode": "PFA1",
+                                        "CriteriaCode": "VM1",
                                         "RowOrder": 4,
-                                        "Piece": "004",
-                                        "Description": "Pass/Fail Attribute 1",
+                                        "Piece": "002",
+                                        "Description": "Process Variable",
                                         "SerialNumber": 1,
-                                        "VariableActual": 0.506,
+                                        "VariableActual": 0.500,
                                         "PassFail": 1,
-                                        "Target": 0.506,
-                                        "SampleQuantity": 3,
+                                        "Target": null,
+                                        "SampleQuantity": null,
                                         "DefectCode": 1,
                                         "Status": 1,
-                                        "PassQuantity": 3,
+                                        "PassQuantity": 1,
                                         "DepartmentID": 21,
-                                        "FailQuantity": 4
+                                        "FailQuantity": null
                                 },
                                 {
                                         "ID": 5,
-                                        "CriteriaCode": "PFA1",
+                                        "CriteriaCode": "VM1",
                                         "RowOrder": 5,
-                                        "Piece": "005",
-                                        "Description": "Pass/Fail Attribute 1",
-                                        "SerialNumber": 2,
-                                        "VariableActual": 0.506,
+                                        "Piece": "002",
+                                        "Description": "Process Variable",
+                                        "SerialNumber": 1,
+                                        "VariableActual": 0.500,
                                         "PassFail": 1,
-                                        "Target": 0.506,
-                                        "SampleQuantity": 4,
+                                        "Target": null,
+                                        "SampleQuantity": null,
                                         "DefectCode": 1,
                                         "Status": 1,
-                                        "PassQuantity": 4,
-                                        "DepartmentID": 2,
-                                        "FailQuantity": 1
+                                        "PassQuantity": 1,
+                                        "DepartmentID": 21,
+                                        "FailQuantity": null
                                 }
                         ];
 
@@ -174,11 +174,14 @@ class IpinspectiondetailController {
                         ];
                         var statusCodes = [
                                 { key: 1, value: 'COMP' },
-                                { key: 2, value: 'PMOC' }
+                                { key: 2, value: 'HOLD' },
+                                { key: 3, value: 'N/A' },
                         ];
                         var defectCode = [
                                 { key: 1, value: 'ASSY' },
-                                { key: 2, value: 'DIM' }
+                                { key: 2, value: 'DIM' },
+                                { key: 3, value: 'ENG' },
+                                { key: 4, value: 'SU' },
                         ];
 
                         // Configuration of the lookup datasource
@@ -235,13 +238,31 @@ class IpinspectiondetailController {
                                         alignment: config.columns.alignment.center,
                                         caption: 'Variable Actual',
                                         dataField: 'VariableActual',
-                                        width: '57px'
+                                        dataType: config.columns.dataType.number,
+                                        format: config.columns.format.decimal,
+                                        width: '57px',
+                                        cellTemplate: function (container, options) {
+                                                console.log("container", container);
+                                                console.log("options", options);
+                                                if (options.data.VariableActual !== null) {
+                                                        container[0].innerText = options.data.VariableActual;
+                                                        container.css('background-color', '#01FFFF');
+                                                }
+                                        }
                                 }, {
                                         alignment: config.columns.alignment.center,
                                         caption: 'Pass/Fail',
                                         dataField: 'PassFail',
                                         lookup: lookups.passfail,
-                                        width: '63px'
+                                        width: '63px',
+                                        // cellTemplate: function (container, options) {
+                                        //         console.log("container", container);
+                                        //         console.log("options", options);
+                                        //         if (options.data.VariableActual !== null) {
+                                        //                 container[0].innerText = options.data.VariableActual;
+                                        //                 container.css('background-color', 'lightblue');
+                                        //         }
+                                        // }
                                 }, {
                                         alignment: config.columns.alignment.center,
                                         allowEditing: false,
@@ -260,12 +281,28 @@ class IpinspectiondetailController {
                                         alignment: config.columns.alignment.center,
                                         caption: 'Pass Qty',
                                         dataField: 'PassQuantity',
-                                        width: '57px'
+                                        width: '57px',
+                                        cellTemplate: function (container, options) {
+                                                console.log("container", container);
+                                                console.log("options", options);
+                                                if (options.data.PassQuantity > 0) {
+                                                        container[0].innerText = options.data.PassQuantity;
+                                                        container.css('background-color', '#01FF33');
+                                                }
+                                        }
                                 }, {
                                         alignment: config.columns.alignment.center,
                                         caption: 'Fail Qty',
                                         dataField: 'FailQuantity',
-                                        width: '57px'
+                                        width: '57px',                                        
+                                        cellTemplate: function (container, options) {
+                                                console.log("container", container);
+                                                console.log("options", options);
+                                                if (options.data.FailQuantity > 0) {
+                                                        container[0].innerText = options.data.FailQuantity;
+                                                        container.css('background-color', 'red');
+                                                }
+                                        }
                                 }, {
                                         alignment: config.columns.alignment.center,
                                         caption: 'Status',
@@ -329,9 +366,9 @@ class IpinspectiondetailController {
                         return gridConfig;
                 }
                 this.gridConfiguration = RenderTipTech();
-                
-                function RenderStandardRemarkGrid(){
-                         var data = [
+
+                function RenderStandardRemarkGrid() {
+                        var data = [
                                 {
                                         "ID": 1,
                                         "Description": "Example Standard Remark 1",
@@ -351,7 +388,7 @@ class IpinspectiondetailController {
                                         "ID": 4,
                                         "Description": "Example Standard Remark 4",
                                         "BusinessUnit": "PRD"
-                                }                                
+                                }
                         ];
 
                         var gridColumns = [
@@ -360,7 +397,7 @@ class IpinspectiondetailController {
                                         allowEditing: false,
                                         caption: 'Description',
                                         // cssClass: 'readonly',
-                                        dataField: 'Description'                                        
+                                        dataField: 'Description'
                                 }, {
                                         alignment: config.columns.alignment.center,
                                         allowEditing: false,
@@ -383,7 +420,7 @@ class IpinspectiondetailController {
                                 wordWrapEnabled: true,
                                 selection: { mode: 'single' },
                                 columns: gridColumns
-                             
+
                         }
                         return gridConfig;
                 }

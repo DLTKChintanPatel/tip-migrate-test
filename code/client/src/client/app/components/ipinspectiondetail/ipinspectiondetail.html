@@ -12,26 +12,26 @@
                     <li>
                         <form class="form-horizontal" id="ISDropDown">
                             <div class="form-group form-group-sm">
-                                <label class="col-sm-5 control-label" for="ISDropDown_InspectionStatus">Inspection Status</label>
-                                <div class="col-sm-7">
+                                <label class="col-sm-6 control-label" for="ISDropDown_InspectionStatus">Inspection Status</label>
+                                <div class="col-sm-6">
                                     <input class="form-control" type="text" id="ISDropDown_InspectionStatus" placeholder="Inspection Status">
                                 </div>
                             </div>
                             <div class="form-group form-group-sm">
-                                <label class="col-sm-4 control-label" for="ISDropDown_OpenQuantity">Open Qty</label>
-                                <div class="col-sm-8">
+                                <label class="col-sm-6 control-label" for="ISDropDown_OpenQuantity">Open Qty</label>
+                                <div class="col-sm-6">
                                     <input class="form-control" type="text" id="ISDropDown_OpenQuantity" placeholder="Open Qty">
                                 </div>
                             </div>
                             <div class="form-group form-group-sm">
-                                <label class="col-sm-4 control-label" for="ISDropDown_AcceptQuantity">Accept Qty</label>
-                                <div class="col-sm-8">
+                                <label class="col-sm-6 control-label" for="ISDropDown_AcceptQuantity">Accept Qty</label>
+                                <div class="col-sm-6">
                                     <input class="form-control" type="text" id="ISDropDown_AcceptQuantity" placeholder="Accept Qty">
                                 </div>
                             </div>
                             <div class="form-group form-group-sm">
-                                <label class="col-sm-4 control-label" for="ISDropDown_NCRQuantity">NCR Qty</label>
-                                <div class="col-sm-8">
+                                <label class="col-sm-6 control-label" for="ISDropDown_NCRQuantity">NCR Qty</label>
+                                <div class="col-sm-6">
                                     <input class="form-control" type="text" id="ISDropDown_NCRQuantity" placeholder="NCR Qty">
                                 </div>
                             </div>
@@ -173,32 +173,39 @@
                     <!-- Tab panes -->
                     <div class="tab-content well">
                         <div role="tabpanel" class="tab-pane " id="insertBlank">
-                            <form class="form-inline">
+                            <form class="form-horizontal">
                                 <div class="form-group">
-                                    <label>Description</label>
-                                    <input type="text" class="form-control" value="Blank Criteria Description Text"></input>
+                                    <label class="control-label col-sm-3">Description</label>
+                                    <div class="col-sm-9">
+                                        <input type="<tex></tex>t" class="form-control" value="Blank Criteria Description Text"></input>
+                                    </div>
                                 </div>
                             </form>
                         </div>
                         <div role="tabpanel" class="tab-pane" id="insertCommon">
-                            <form class="form-inline">
+                            <form class="form-horizontal">
                                 <div class="form-group">
-                                    <label>Common Criteria</label>
-                                    <select class="form-control">
-                                        <option>COM_INSP1</option>
-                                        <option>COM_INSP2</option>
-                                        <option>COM_INSP3</option>
-                                    </select>
-                                    <input type="text" class="form-control" value="Criteria Description Text"></input>
+                                    <label class="control-label col-sm-3">Common Criteria</label>
+                                    <div class="col-sm-3">
+                                        <select class="form-control">
+                                            <option>COM_INSP1</option>
+                                            <option>COM_INSP2</option>
+                                            <option>COM_INSP3</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <input type="text" class="form-control" value="Criteria Description Text"></input>
+                                    </div>
                                 </div>
                             </form>
                         </div>
                         <div role="tabpanel" class="tab-pane" id="editInserted">
-
-                            <form class="form-inline">
+                            <form class="form-horizontal">
                                 <div class="form-group">
-                                    <label>Description</label>
-                                    <input type="text" class="form-control" value="Blank Criteria Description Text"></input>
+                                    <label class="control-label col-sm-3">Description</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" value="Blank Criteria Description Text"></input>
+                                    </div>
                                 </div>
                             </form>
                         </div>
