@@ -373,43 +373,36 @@ public class InspectionDAO extends BaseDAO {
         return ipType;
     }
 
-    public List<SpecificCriteriaDTO> getCriteria(String tableName, String[] processCodes,
-            Integer lotQty, String businessUnit, /*add partnumber here */
-            String operation, /*add customerNumber here*/ Integer stepOrder,
-            Integer subStepOrder, /* add partRevision here*/ /* add host organization here*/
+    public List<SpecificCriteriaDTO> getCriteria(String[] processCodes,
+            Integer lotQty, String businessUnit, String partNumber,
+            String operation, String customerNumber, Integer stepOrder,
+            Integer subStepOrder, String partRevision, String hostOrganization,
             String masterBusinessUnit, String loginId, String reqCritApproval,
             String dfltKeyValue) {
 
         List<SpecificCriteriaDTO> specificCriteriaDTOList = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
-        String criteria = " select * from ";
-         if ("T".equals(reqCritApproval)) { 
-             criteria = criteria = "  IP_CRITERIA_HIST ";
-         } else {
-             criteria = criteria = "  IP_CRITERIA ";
-         }
-        criteria = criteria + buildQueryCriteriaForInspectionCriteria(processCodes, lotQty, businessUnit, /*add partnumber here */
-                operation, /*add customerNumber here*/ stepOrder,
-                subStepOrder, /* add partRevision here*/ /* add host organization here*/
-                masterBusinessUnit, loginId, reqCritApproval,
-                dfltKeyValue);
+        String sql = " select * from ";
+        if ("T".equals(reqCritApproval)) {
+            sql = sql = "  IP_CRITERIA_HIST ";
+        } else {
+            sql = sql = "  IP_CRITERIA ";
+        }
+        sql = sql + buildQueryCriteriaForInspectionCriteria(reqCritApproval);
 
-        SQLQuery query = session.createSQLQuery(criteria);
+        SQLQuery query = session.createSQLQuery(sql);
+
+        query = bindParametersForInspectionCriteria(query, processCodes, businessUnit, partNumber,
+                operation, customerNumber, stepOrder,
+                subStepOrder, partRevision, hostOrganization,
+                masterBusinessUnit, dfltKeyValue);
         
-        query = bindParametersForInspectionCriteria(query, processCodes, lotQty, businessUnit, /*add partnumber here */
-                operation, /*add customerNumber here*/ stepOrder,
-                subStepOrder, /* add partRevision here*/ /* add host organization here*/
-                masterBusinessUnit, loginId, reqCritApproval,
-                dfltKeyValue);
+        specificCriteriaDTOList = query.list();
+        
         return specificCriteriaDTOList;
     }
 
-    private String buildQueryCriteriaForInspectionCriteria(String[] processCodes,
-            Integer lotQty, String businessUnit, /*add partnumber here */
-            String operation, /*add customerNumber here*/ Integer stepOrder,
-            Integer subStepOrder, /* add partRevision here*/ /* add host organization here*/
-            String masterBusinessUnit, String loginId, String reqCritApproval,
-            String dfltKeyValue) {
+    private String buildQueryCriteriaForInspectionCriteria(String reqCritApproval) {
 
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" where ((PART_NUMBER = :PART_NUMBER) or (PART_NUMBER = :SUB)) ");
@@ -421,27 +414,46 @@ public class InspectionDAO extends BaseDAO {
         sb.append(" and ((PART_REVISION = '') or (PART_REVISION IS NULL) or (PART_REVISION = :PART_REVISION))  ");
         sb.append(" and ((HOST_ORGANIZATION = '') or (HOST_ORGANIZATION IS NULL) or (HOST_ORGANIZATION = :HOST_ORGANIZATION)) ");
 
+        if ("T".equals(reqCritApproval)) {
+            sb.append(" and AND CRIT_REV = ");
+            sb.append("     (SELECT MAX(CRIT_REV) ");
+            sb.append("        FROM IP_CRITERIA_HIST B ");
+            sb.append("        WHERE B.CRIT_SN = IP_CRITERIA_HIST.CRIT_SN ");
+            sb.append("          AND B.BUSINESS_UNIT = IP_CRITERIA_HIST.BUSINESS_UNIT ");
+            sb.append("          AND B.CRIT_STATUS = 'A') ");
+            sb.append(" AND EXISTS ");
+            sb.append("    (SELECT CRIT_SN ");
+            sb.append("       FROM IP_CRITERIA C ");
+            sb.append("      WHERE C.CRIT_SN = IP_CRITERIA_HIST.CRIT_SN ");
+            sb.append("        AND C.BUSINESS_UNIT = IP_CRITERIA_HIST.BUSINESS_UNIT ) ");
+        }
+
+        sb.append(" AND BUSINESS_UNIT in (:BUSINESS_UNIT, :MBU) ");
+        sb.append(" AND LOT_BY_LOT = 'T' ");
+        sb.append(" order by DISPLAY_ORDER ");
+
         return sb.toString();
     }
 
-    private SQLQuery  bindParametersForInspectionCriteria(SQLQuery query, String[] processCodes,
-            Integer lotQty, String businessUnit, /*add partnumber here */
-            String operation, /*add customerNumber here*/ Integer stepOrder,
-            Integer subStepOrder, /* add partRevision here*/ /* add host organization here*/
-            String masterBusinessUnit, String loginId, String reqCritApproval,
-            String dfltKeyValue) {
-        /* add partnumber binding here */
+    private SQLQuery bindParametersForInspectionCriteria(SQLQuery query, String[] processCodes,
+            String businessUnit, String partNumber, String operation, String customerNumber, 
+            Integer stepOrder, Integer subStepOrder, String partRevision, String hostOrganization,
+            String masterBusinessUnit, String dfltKeyValue) {
+        query.setParameter("PART_NUMBER", partNumber);
         query.setParameter("SUB", dfltKeyValue);
         query.setParameter("OPERATION_CODE", operation);
         query.setParameter("PROCESS_CODE", processCodes);
-        /*add customerNumber binding here*/
+        query.setParameter("CUSTOMER_NUMBER", customerNumber);
         query.setParameter("STEP_ORDER", stepOrder);
         query.setParameter("STEP_ORDER_SUB", subStepOrder);
-        /* add partRevision here binding */
-       
+        query.setParameter("PART_REVISION", partRevision);
+        query.setParameter("HOST_ORGANIZATION", hostOrganization);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("MBU", masterBusinessUnit);
+
         return query;
     }
-    
+
     /*
      public void testNextIdFunctionality() {
      Session session = sessionFactory.openSession() ;
