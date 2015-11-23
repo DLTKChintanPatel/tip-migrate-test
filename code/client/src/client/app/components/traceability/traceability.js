@@ -4,23 +4,23 @@ import 'angular-ui-router';
 import traceabilityComponent from './traceability.component';
 
 let traceabilityModule = angular.module('traceability', [
-	'ui.router'
+	  'ui.router'
 ])
-    .config(($stateProvider, $urlRouterProvider)=>{
-        $urlRouterProvider.otherwise('/');
+    .config(($stateProvider, $urlRouterProvider) => {
+      $urlRouterProvider.otherwise('/');
 
-        $stateProvider
+      $stateProvider
             .state('traceability', {
-                url: '/traceability',
-                template: '<traceability></traceability>'
+              url: '/traceability',
+              template: '<traceability></traceability>'
             });
     })
 .directive('traceability', traceabilityComponent)
-.filter('startFrom', function() {
-    return function(input, start) {
-        start = +start; //parse to int
-        return input.slice(start);
-    }
+.filter('startFrom', function () {
+  return function (input, start) {
+      start = +start; //parse to int
+      return input.slice(start);
+    };
 });
 
 export default traceabilityModule;

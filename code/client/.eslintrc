@@ -1,5 +1,5 @@
 {
-  "extends": ["eslint-config-standard","eslint-config-angular"],
+  "extends": ["eslint:recommended","eslint-config-angular"],
 
   "env": {
     "browser": true,

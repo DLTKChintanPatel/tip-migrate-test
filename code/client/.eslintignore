@@ -10,3 +10,7 @@ gulpfile.js
 karma.conf.js
 package.json
 generator/**/*
+src/**/*/*.spec.js
+src/server/*
+src/server/**/*
+
