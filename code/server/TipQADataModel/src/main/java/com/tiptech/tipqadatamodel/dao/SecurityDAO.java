@@ -217,18 +217,34 @@ public class SecurityDAO extends BaseDAO {
     }
     
     public List getUserCATypesView (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
-        return null;
+        List<String> userCATypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_DENY_CA_TYPE", "ALLOW_VIEW");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CA_TYPE_HIST", "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_VIEW", "ALLOW_DENY_CA_TYPE");
+        temp.removeAll(userCATypesViewList);//Remove duplicate entries.
+        userCATypesViewList.addAll(temp);//Join lists together.
+        return userCATypesViewList;
     }
     
     public List getUserCATypesCreate (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
-        return null;
+        List<String> userCATypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_DENY_CA_TYPE", "ALLOW_CREATE");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CA_TYPE_HIST", "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_CREATE", "ALLOW_DENY_CA_TYPE");
+        temp.removeAll(userCATypesCreateList);//Remove duplicate entries.
+        userCATypesCreateList.addAll(temp);//Join lists together.
+        return userCATypesCreateList;
     }
     
     public List getUserCATypesEdit (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
-        return null;
+        List<String> userCATypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_DENY_CA_TYPE", "ALLOW_EDIT");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CA_TYPE_HIST", "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_EDIT", "ALLOW_DENY_CA_TYPE");
+        temp.removeAll(userCATypesEditList);//Remove duplicate entries.
+        userCATypesEditList.addAll(temp);//Join lists together.
+        return userCATypesEditList;
     }
     
     public List getUserCATypesClose (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
-        return null;
+        List<String> userCATypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_DENY_CA_TYPE", "ALLOW_CLOSE");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CA_TYPE_HIST", "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_CA_TYPE");
+        temp.removeAll(userCATypesCloseList);//Remove duplicate entries.
+        userCATypesCloseList.addAll(temp);//Join lists together.
+        return userCATypesCloseList;
     }
 }

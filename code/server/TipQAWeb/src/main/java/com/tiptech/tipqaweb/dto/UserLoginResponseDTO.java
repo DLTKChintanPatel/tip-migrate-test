@@ -16,6 +16,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String firstName;
     private Map securityGroupMap;
     private Map menuAccessMap;
+    private Map allowDenyMap;
     
 
     public UserLoginResponseDTO() {
@@ -127,6 +128,14 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setFirstName(String firstName) {
         this.firstName = firstName;
+    }
+
+    public Map getAllowDenyMap() {
+        return allowDenyMap;
+    }
+
+    public void setAllowDenyMap(Map allowDenyMap) {
+        this.allowDenyMap = allowDenyMap;
     }
     
 }

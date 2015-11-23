@@ -104,10 +104,10 @@ public class UserService {
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
 
         // ---------------------------------------
-        // Adding Available Document Type List:
-        //NC Types Create List
-        List allowTypes = securityDAO.getAllowTypes(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList, "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_DENY_NC_TYPE", "ALLOW_CREATE");
-        List denyTypes = securityDAO.getDenyTypes(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList, "TYPE_CODE", "NC_TYPE_HIST", "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_VIEW", "ALLOW_DENY_NC_TYPE");
+        // Adding Available Document Type Map
+        Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);
+        userLoginResponseDTO.setAllowDenyMap(allowDenyMap);
+        
         return userLoginResponseDTO;
     }
 
@@ -212,5 +212,26 @@ public class UserService {
         }
 
         return isValid;
+    }
+    
+    private Map<String, List<String>> getAllowDenyMap(String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List userNCTypesView = securityDAO.getUserNCTypesView(businessUnit, businessUnitList, securityGroupList);
+        List userNCTypesCreate = securityDAO.getUserNCTypesCreate(businessUnit, businessUnitList, securityGroupList);
+        List userNCTypesEdit = securityDAO.getUserNCTypesEdit(businessUnit, businessUnitList, securityGroupList);
+        List userNCTypesClose = securityDAO.getUserNCTypesClose(businessUnit, businessUnitList, securityGroupList);
+        List userCATypesView = securityDAO.getUserCATypesView(businessUnit, businessUnitList, securityGroupList);
+        List userCATypesCreate = securityDAO.getUserCATypesCreate(businessUnit, businessUnitList, securityGroupList);
+        List userCATypesEdit = securityDAO.getUserCATypesEdit(businessUnit, businessUnitList, securityGroupList);
+        List userCATypesClose = securityDAO.getUserCATypesClose(businessUnit, businessUnitList, securityGroupList);
+        Map<String, List<String>> allowDenyMap = new HashMap<String, List<String>>();
+        allowDenyMap.put("NCTypesView", userNCTypesView);
+        allowDenyMap.put("NCTypesCreate", userNCTypesCreate);
+        allowDenyMap.put("NCTypesEdit", userNCTypesEdit);
+        allowDenyMap.put("NCTypesClose", userNCTypesClose);
+        allowDenyMap.put("CATypesView", userCATypesView);
+        allowDenyMap.put("CATypesCreate", userCATypesCreate);
+        allowDenyMap.put("CATypesEdit", userCATypesEdit);
+        allowDenyMap.put("CATypesClose", userCATypesClose);
+        return allowDenyMap;
     }
 }
