@@ -5,18 +5,21 @@ var browserSync = require('browser-sync');
 var del = require('del');
 var glob = require('glob');
 var gulp = require('gulp');
+var $ = require('gulp-load-plugins')({DEBUG:false});
 var path = require('path');
 var jspm = require('jspm');
+/*
 var template    = require('gulp-template');
 var rename      = require('gulp-rename');
 var uglify      = require('gulp-uglify');
 var htmlreplace = require('gulp-html-replace');
 var ngAnnotate  = require('gulp-ng-annotate');
+*/
 var rimraf      = require('rimraf');
 var gutil   = require('gulp-util');
 
 var _ = require('lodash');
-var $ = require('gulp-load-plugins')({lazy: true});
+
 
 //import config
 var config = require('./gulp.config')();
@@ -49,6 +52,15 @@ gulp.task('default', ['help']);
  * @return {Stream}
  */
 gulp.task('vet', function() {
+    log('Analyzing source with ESLint and JSCS');
+    return gulp
+        .src(config.alljs)
+        .pipe($.if(args.verbose, $.print()))
+        .pipe($.eslint())
+        .pipe($.eslint.format())
+        .pipe($.jscs());
+
+    /*
     log('Analyzing source with JSHint and JSCS');
 
     return gulp
@@ -58,6 +70,7 @@ gulp.task('vet', function() {
         .pipe($.jshint.reporter('jshint-stylish', {verbose: true}))
         .pipe($.jshint.reporter('fail'))
         .pipe($.jscs());
+        */
 });
 
 /**

@@ -1,0 +1,12 @@
+dist/
+docs/
+gulp/
+config.js
+gulp.config.js
+jspm_packages
+node_modules
+.esdoc.json
+gulpfile.js
+karma.conf.js
+package.json
+generator/**/*

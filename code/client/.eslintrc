@@ -1,0 +1,34 @@
+{
+  "extends": ["eslint-config-standard","eslint-config-angular"],
+
+  "env": {
+    "browser": true,
+    "mocha": true,
+    "node": false
+  },
+
+  "globals": {
+    "document": true,
+    "window": true
+  },
+
+  "rules": {
+    "semi": [2, "always"]
+  },
+
+  "plugins": ["angular","es6-recommended"],
+
+  "ecmaFeatures": {
+	"blockBindings":true,
+	"classes":true,
+	"arrowFunctions":true,
+	"modules":true,
+	"superInFunctions":true,
+	"templateStrings":true,
+	"defaultParams":true,
+	"generators":true,
+	"spread":true,
+	"restParams":true
+  }
+
+}
