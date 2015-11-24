@@ -7,6 +7,7 @@ import IpncCriteriaSelect from './ipnccriteriaselect/ipnccriteriaselect';
 import NcListing from './nclisting/nclisting';
 import NcShowHeader from './ncshowheader/ncshowheader';
 import NcSerialNumbers from './ncserialnumbers/ncserialnumbers';
+import NcWorkFlow from './ncworkflow/ncworkflow';
 
 export default angular.module('app.components', [
     Ipinspection.name,
@@ -16,5 +17,6 @@ export default angular.module('app.components', [
     IpncCriteriaSelect.name,
     NcListing.name,
     NcShowHeader.name,
-    NcSerialNumbers.name
+    NcSerialNumbers.name,
+    NcWorkFlow.name
 ]);
