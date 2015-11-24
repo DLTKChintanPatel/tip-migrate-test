@@ -1,21 +1,21 @@
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
-import traceabilityComponent from './traceability.component';
+import iptraceabilityComponent from './iptraceability.component';
 
-let traceabilityModule = angular.module('traceability', [
+let iptraceabilityModule = angular.module('iptraceability', [
 	  'ui.router'
 ])
     .config(($stateProvider, $urlRouterProvider) => {
       $urlRouterProvider.otherwise('/');
 
       $stateProvider
-            .state('traceability', {
-              url: '/traceability',
-              template: '<traceability></traceability>'
+            .state('iptraceability', {
+              url: '/iptraceability',
+              template: '<iptraceability></iptraceability>'
             });
     })
-.directive('traceability', traceabilityComponent)
+.directive('iptraceability', iptraceabilityComponent)
 .filter('startFrom', function () {
   return function (input, start) {
       start = +start; //parse to int
@@ -23,4 +23,4 @@ let traceabilityModule = angular.module('traceability', [
     };
 });
 
-export default traceabilityModule;
+export default iptraceabilityModule;

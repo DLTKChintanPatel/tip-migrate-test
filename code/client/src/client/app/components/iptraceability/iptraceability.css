@@ -1,20 +1,16 @@
-.traceability {
-	color: red;
-}
-
-.h1, .h2, .h3, h1, h2, h3, .margin2 {
+iptraceability .h1, .h2, .h3, h1, h2, h3, .margin2 {
     margin-top: 2px;
     margin-bottom: 2px;
 }
 
-hr {
+iptraceability hr {
   margin-top: 3px;
   margin-bottom: 3px;
   background-color: black;
   height: 2px;
 }
 
-.trace-span-format {
+iptraceability .trace-span-format {
   width: 150px;
   height: 25px;
   background-color: white;
@@ -24,6 +20,6 @@ hr {
   font-weight: normal;
 }
 
-.form-height{
+iptraceability .form-height{
   height: 355px;
 }

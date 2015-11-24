@@ -20,10 +20,6 @@
 'state Module_Instruction{
 '}
 
-state Module_Nonconformance{
-  [*] --> View_NC_Shell
-
-  state View_NC_Shell{
     [*] --> View_NC_Listing
 
     state View_NC_Listing{
@@ -31,54 +27,93 @@ state Module_Nonconformance{
       View_NC_Listing : Assuming this is the Nonconformance Status
 
       Click_Row --> View_NC_Closure
-      Click_Row: View_NC_Closure
+      Click_Row : View_NC_Closure
+
+
       Button_CreateNC --> View_NC_AssignSerialNumbers
-      Button_CreateNC:View_NC_AssignSerialNumbers
+      Button_CreateNC : View_NC_AssignSerialNumbers
     }
+
     state View_NC_Closure{
       View_NC_Closure : 31158 Allen
       View_NC_Closure : abbr NCCL
 
       Button_NCCL_Reassign --> View_NC_Reassign
+      Button_NCCL_Reassign : View_NC_Reassign
+
       Button_NCCL_ShowHeader --> View_NC_Header
+      Button_NCCL_ShowHeader : View_NC_Header
+
       Button_NCCL_Save --> View_NC_Listing
+      Button_NCCL_Save : View_NC_Listing
+
       Button_NCCL_Process --> View_NC_SecurityGroupLoginID
+      Button_NCCL_Process : View_NC_SecurityGroupLoginID
+
       Button_NCCL_AllocateDeallocate --> View_NC_AllocateCreateSerialNumbers
+      Button_NCCL_AllocateDeallocate : View_NC_AllocateCreateSerialNumbers
+
       Button_NCCL_TaskPlan --> View_NC_TaskPlan
+      Button_NCCL_TaskPlan : View_NC_TaskPlan
     }
+
     state View_NC_Create{
       View_NC_Create : 31157 Allen
       View_NC_Create : abbr NCCR
 
       Button_NCCR_Reassign --> View_NC_Reassign
+      Button_NCCR_Reassign : View_NC_Reassign
+
       Button_NCCR_ShowHeader --> View_NC_Header
+      Button_NCCR_ShowHeader : View_NC_Header
+
       Button_NCCR_AllocateDeallocate --> View_NC_AllocateCreateSerialNumbers
+      Button_NCCR_AllocateDeallocate : View_NC_AllocateCreateSerialNumbers
+
       Button_NCCR_Save --> View_NC_Create
+      Button_NCCR_Save : View_NC_Create
+
       Button_NCCR_Process --> View_NC_SecurityGroupLoginID
+      Button_NCCR_Process : View_NC_SecurityGroupLoginID
 
       state View_NC_AllocateCreateSerialNumbers{
         View_NC_AllocateCreateSerialNumbers : 31162 Caleb
         View_NC_AllocateCreateSerialNumbers : abbr NCACSN
 
         Button_NCACSN_Cancel --> View_NC_Create
+        Button_NCACSN_Cancel : View_NC_Create
+
         Button_NCACSN_Submit --> View_NC_Create
+        Button_NCACSN_Submit : View_NC_Create
       }
+
       state View_NC_SecurityGroupLoginID{
         View_NC_SecurityGroupLoginID : 31312 Allen
         View_NC_SecurityGroupLoginID : abbr NCSGL
 
         Button_NCSGL_OK --> View_NC_Create
+        Button_NCSGL_OK : View_NC_Create
       }
     }
+
     state View_NC_Header{
       View_NC_Header : 31159 Caleb
       View_NC_Header : abbr NCH
 
       Button_NCH_Reassign --> View_NC_Reassign
+      Button_NCH_Reassign : View_NC_Reassign
+
       Button_NCH_SerialNumber --> View_NC_SerialNumberList
+      Button_NCH_SerialNumber : View_NC_SerialNumberList
+
       Button_NCH_Workflow --> View_NC_Workflow
+      Button_NCH_Workflow : View_NC_Workflow
+
       Button_NCH_Nonconformance --> View_NC_Closure
+      Button_NCH_Nonconformance : View_NC_Closure
+
       Button_NCH_Nonconformance --> View_NC_Create
+      Button_NCH_Nonconformance : View_NC_Create
 
       state View_NC_Workflow{
         View_NC_Workflow : 31163 Chris
@@ -90,24 +125,23 @@ state Module_Nonconformance{
         View_NC_SerialNumberList : abbr NCSNL
 
         Button_NCSNL_Nonconformance --> View_NC_Header
+        Button_NCSNL_Nonconformance : View_NC_Header
+
         Button_NCSNL_ShowHeader --> View_NC_Header
+        Button_NCSNL_ShowHeader : View_NC_Header
       }
     }
-
-
 
     state View_NC_AssignSerialNumbers{
       View_NC_AssignSerialNumbers : 31161 Allen
       View_NC_AssignSerialNumbers : abbr NCASN
 
       Button_NCASN_Submit --> View_NC_Create
+      Button_NCASN_Submit : View_NC_Create
+
       Button_NCASN_Cancel --> View_NC_Listing
+      Button_NCASN_Cancel : View_NC_Listing
     }
-
-
-
-
-
 
     state View_NC_Reassign{
       View_NC_Reassign : 31147 Chris
@@ -116,29 +150,33 @@ state Module_Nonconformance{
       state View_NC_Reassign_ResultList{
         Button_NCRE_RL_OK --> View_NC_Create
         Button_NCRE_RL_OK --> View_NC_Closure
+        Button_NCRE_RL_OK : View_NC_Create
+        Button_NCRE_RL_OK : View_NC_Closure
+
         Button_NCRE_RL_Cancel --> View_NC_Reassign_Query
+        Button_NCRE_RL_Cancel : View_NC_Reassign_Query
       }
 
       state View_NC_Reassign_Query{
         Button_NCRE_Q_OK --> View_NC_Reassign_ResultList
+        Button_NCRE_Q_OK : View_NC_Reassign_ResultList
+
         Button_NCRE_Q_Cancel --> View_NC_Create
         Button_NCRE_Q_Cancel --> View_NC_Closure
+        Button_NCRE_Q_Cancel : View_NC_Create
+        Button_NCRE_Q_Cancel : View_NC_Closure
       }
     }
-
-
-
-
 
     state View_NC_TaskPlan{
       View_NC_TaskPlan : 31164 Chris
       View_NC_TaskPlan : abbr NCTP
 
       Button_NCTP_OK --> View_NC_Closure
-      'Button_NCTP_OK : View_NC_Closure
+      Button_NCTP_OK : View_NC_Closure
     }
-  }
-}
+  
+
 
 @enduml
 
@@ -161,28 +199,6 @@ Class HostDataFromProphecy{
   string Warehouse
   string ProgramCode
   array<string> ProcessCodes
-}
-
-@enduml
-
-@startuml
-state centerState{
-  buttonleft -left->leftState
-  buttonright -right-> rightState
-  buttonup -up-> upState
-  buttondown -down-> downState
-}
-state leftState{
-
-}
-state rightState{
-
-}
-state upState{
-
-}
-state downState{
-
 }
 
 @enduml
