@@ -8,7 +8,7 @@ class IpinspectiondetailController {
                 this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
                 this.NavToShowHeader = () => {
                         $log.debug("NavToShowHeader");
-                        location.href = '#showheader';
+                        location.href = '#ipshowheader';
                 };
                 this.NavToIpInspection = () => {
                         $log.debug("NavToIpInspection");
@@ -16,7 +16,7 @@ class IpinspectiondetailController {
                 };
                 this.NavToNcCriteriaSelect = () => {
                         $log.debug("NavToNcCriteriaSelect");
-                        location.href = '#nccriteriaselect';
+                        location.href = '#ipnccriteriaselect';
                 };
                 // summary
                 // http://js.devexpress.com/Documentation/Guide/UI_Widgets/Data_Grid/Summaries/?version=15_1#Custom_Aggregate_Functions

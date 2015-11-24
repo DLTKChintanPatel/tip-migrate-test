@@ -3,20 +3,20 @@
 'use strict';
 import angular from 'angular';
 import 'angular-mocks';
-import TraceabilityModule from './traceability'
-import TraceabilityController from './traceability.controller';
-import TraceabilityComponent from './traceability.component';
-import TraceabilityTemplate from './traceability.html!text';
+import IptraceabilityModule from './iptraceability'
+import IptraceabilityController from './iptraceability.controller';
+import IptraceabilityComponent from './iptraceability.component';
+import IptraceabilityTemplate from './iptraceability.html!text';
 
-describe('Traceability', ()=>{
+describe('Iptraceability', ()=>{
 	let $rootScope,
 	makeController;
 
-	beforeEach(angular.mock.module(TraceabilityModule.name));
+	beforeEach(angular.mock.module(IptraceabilityModule.name));
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
 		makeController = ()=>{
-			return new TraceabilityController();
+			return new IptraceabilityController();
 		};
 	}));
 
@@ -42,17 +42,17 @@ describe('Traceability', ()=>{
 		// use Regexes to test that you are using the right bindings {{  }}
 
 		it('should have name in template [REMOVE]', ()=>{
-			expect(TraceabilityTemplate).to.match(/{{\s?vm\.name\s?}}/g);
+			expect(IptraceabilityTemplate).to.match(/{{\s?vm\.name\s?}}/g);
 		});
 	});
 
 
 	describe('Component', ()=>{
 			// test the component/directive itself
-			let component = TraceabilityComponent();
+			let component = IptraceabilityComponent();
 
 			it('should use the right template',()=>{
-				expect(component.template).to.equal(TraceabilityTemplate);
+				expect(component.template).to.equal(IptraceabilityTemplate);
 			});
 
 			it('should use controllerAs', ()=>{
@@ -60,7 +60,7 @@ describe('Traceability', ()=>{
 			});
 
 			it('should use the right controller', ()=>{
-				expect(component.controller).to.equal(TraceabilityController);
+				expect(component.controller).to.equal(IptraceabilityController);
 			});
 	});
 });

@@ -3,20 +3,20 @@
 'use strict';
 import angular from 'angular';
 import 'angular-mocks';
-import NccriteriaselectModule from './nccriteriaselect'
-import NccriteriaselectController from './nccriteriaselect.controller';
-import NccriteriaselectComponent from './nccriteriaselect.component';
-import NccriteriaselectTemplate from './nccriteriaselect.html!text';
+import IpnccriteriaselectModule from './ipnccriteriaselect'
+import IpnccriteriaselectController from './ipnccriteriaselect.controller';
+import IpnccriteriaselectComponent from './ipnccriteriaselect.component';
+import IpnccriteriaselectTemplate from './ipnccriteriaselect.html!text';
 
 describe('Nccriteriaselect', ()=>{
 	let $rootScope,
 	makeController;
 
-	beforeEach(angular.mock.module(NccriteriaselectModule.name));
+	beforeEach(angular.mock.module(IpnccriteriaselectModule.name));
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
 		makeController = ()=>{
-			return new NccriteriaselectController();
+			return new IpnccriteriaselectController();
 		};
 	}));
 
@@ -42,17 +42,17 @@ describe('Nccriteriaselect', ()=>{
 		// use Regexes to test that you are using the right bindings {{  }}
 
 		it('should have name in template [REMOVE]', ()=>{
-			expect(NccriteriaselectTemplate).to.match(/{{\s?vm\.name\s?}}/g);
+			expect(IpnccriteriaselectTemplate).to.match(/{{\s?vm\.name\s?}}/g);
 		});
 	});
 
 
 	describe('Component', ()=>{
 			// test the component/directive itself
-			let component = NccriteriaselectComponent();
+			let component = IpnccriteriaselectComponent();
 
 			it('should use the right template',()=>{
-				expect(component.template).to.equal(NccriteriaselectTemplate);
+				expect(component.template).to.equal(IpnccriteriaselectTemplate);
 			});
 
 			it('should use controllerAs', ()=>{
@@ -60,7 +60,7 @@ describe('Nccriteriaselect', ()=>{
 			});
 
 			it('should use the right controller', ()=>{
-				expect(component.controller).to.equal(NccriteriaselectController);
+				expect(component.controller).to.equal(IpnccriteriaselectController);
 			});
 	});
 });

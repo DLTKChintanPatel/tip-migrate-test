@@ -1,10 +1,10 @@
 'use strict';
 import $log from 'hlog';
 
-class NccriteriaselectController {
+class IpnccriteriaselectController {
     constructor() {
 
-        this.name = 'nccriteriaselect';
+        this.name = 'ipnccriteriaselect';
         this.onclickCreateNC = () => {
             $log.debug('Create NC Onclick');
             // alert('Creating NC!');
@@ -184,4 +184,4 @@ class NccriteriaselectController {
 }
 
 
-export default NccriteriaselectController;
+export default IpnccriteriaselectController;
