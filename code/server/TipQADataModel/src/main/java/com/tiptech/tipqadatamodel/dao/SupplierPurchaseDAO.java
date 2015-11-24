@@ -1,0 +1,91 @@
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPurchaseResponseDTO;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Rich Werning
+ */
+
+@Repository
+@Transactional
+public class SupplierPurchaseDAO {
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    
+    public List<SupplierPurchaseResponseDTO> getSupplierPurchaseOrder(SupplierPortalRequestDTO aSupplierPortalRequest) {    
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT R.SITE_CODE, R.BUSINESS_UNIT, R.PO_NUMBER, R.PO_LINE, R.PO_LINE_STATUS, R.PART_NUMBER, R.PART_REVISION, ");
+        sql.append("R.SCHEDULE_DATE, R.DATE_ORG_PROMISED, G_ITEM_MASTER.COMM_REF_NUM, G_ITEM_MASTER.PART_GROUP ");
+        sql.append("FROM RI_PO_LINE_ITEM R ");
+        sql.append("LEFT JOIN G_ITEM_MASTER I ON (R.PART_NUMBER = I.PART_NUMBER) AND (I.BUSINESS_UNIT IN (:BUSINESS_UNIT, :MBU)) ");
+        sql.append("WHERE R.SUPPLIER = :SUPPLIER_NUMBER ");
+        if ((aSupplierPortalRequest.getActivateSupplierBySiteCode()) && (aSupplierPortalRequest.getSiteCode() != null)) {
+          sql.append("AND (SITE_CODE = :SUPPLIER_SITE) ");
+        }
+        sql.append("AND (R.BUSINESS_UNIT IN (:BUSINESS_UNIT, :MBU)) ");
+        sql.append("AND (R.R_STATUS = 'A') ");  // TODO temp hard code value
+        sql.append("ORDER BY PART_NUMBER ");
+
+// TODO - Rich
+// a.    If the value of G_BUSINESS_UNIT.PO_FROM for the user's logged in business unit is "I" then add this SQL:
+//     AND (RI_PO_LINE_ITEM.R_STATUS = 'A')
+// 
+// 2.    Depending on the Record Status radio button group box 
+//   a.    “Open” then add this SQL
+//     AND (PO_LINE_STATUS = 'O')
+// 
+//   b.    “Closed in past 365 Days” then add this SQL
+//     AND (PO_LINE_STATUS = 'C') AND (PROCESS_DATE >= :PROCESS_DATE)
+//   Parameter PROCESS_DATE is the current date minus 365 days
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        if (aSupplierPortalRequest.getMBU() != null) {
+            query.setParameter("MBU", aSupplierPortalRequest.getMBU());
+        } else {
+            query.setParameter("MBU", "");
+        }
+        
+        if ((aSupplierPortalRequest.getActivateSupplierBySiteCode()) && (aSupplierPortalRequest.getSiteCode() != null)) {
+            query.setParameter("SUPPLIER_SITE", aSupplierPortalRequest.getSiteCode());
+        }        
+        query.setParameter("SUPPLIER_NUMBER", aSupplierPortalRequest.getSupplier());
+        query.setParameter("BUSINESS_UNIT", aSupplierPortalRequest.getBusinessUnit());
+        
+        List<Object[]> resultList = query.list();
+        List<SupplierPurchaseResponseDTO> responseList = new ArrayList(resultList.size());
+        for (Object[] approval: resultList){
+            SupplierPurchaseResponseDTO responseDTO = new SupplierPurchaseResponseDTO();
+            responseDTO.setSiteCode((String)approval[0]);
+            responseDTO.setBusinessUnit((String)approval[1]);
+            responseDTO.setPoNumber((String)approval[2]);
+            responseDTO.setPoLineNumber((Long)approval[3]);
+            responseDTO.setPoLineStatus((String)approval[4]);
+            responseDTO.setPartNumber((String)approval[5]);
+            responseDTO.setPartRevision((String)approval[6]);
+            responseDTO.setDateScheduled((Date)approval[7]);
+            responseDTO.setDatePromised((Date)approval[8]);
+            responseDTO.setCommRefNum((String)approval[9]);
+            responseDTO.setPartGroup((String)approval[10]);
+            responseList.add(responseDTO);
+        }
+        
+        return responseList;
+    }
+}    
