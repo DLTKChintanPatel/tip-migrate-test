@@ -45,7 +45,7 @@ gulp.task('default', ['help']);
  * @return {Stream}
  */
 gulp.task('vet', function() {
-    log('Analyzing source with ESLint and JSCS');
+    log('Analyzing source with ESLint');
     return gulp
         .src(config.alljs)
         .pipe($.if(args.verbose, $.print()))
@@ -202,6 +202,7 @@ gulp.task('build-specs', ['templatecache'], function(done) {
  * optimize before handling image or fonts
  */
 gulp.task('build', ['optimize', 'images', 'fonts'], function() {
+
     log('Building everything');
 
     var msg = {
@@ -742,11 +743,11 @@ gulp.task('component', function(){
     gutil.log("blankTemplates path @ ",paths.blankTemplates);
 
     return gulp.src(paths.blankTemplates)
-        .pipe(template({
+        .pipe($.template({
             name: name,
             upCaseName: cap(name)
         }))
-        .pipe(rename(function(path){
+        .pipe($.rename(function(path){
             path.basename = path.basename.replace('temp', name);
         }))
         .pipe(gulp.dest(destPath));
