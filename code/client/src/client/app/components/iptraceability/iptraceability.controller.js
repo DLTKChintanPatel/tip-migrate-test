@@ -1,9 +1,9 @@
 'use strict';
 import $log from 'hlog';
 
-class TraceabilityController {
+class IptraceabilityController {
         constructor() {
-                this.name = 'traceability';
+                this.name = 'iptraceability';
                 this.currentPage = 0;
                 this.pageSize = 50;
 
@@ -195,7 +195,7 @@ class TraceabilityController {
 
         onclickShowHeader(selecteditems) {
                 $log.debug('Show Header Onclick');
-                location.href = '#showheader';
+                location.href = '#ipshowheader';
         }
 
         onclickIpInsp(selecteditems) {
@@ -205,4 +205,4 @@ class TraceabilityController {
 }
 
 
-export default TraceabilityController;
+export default IptraceabilityController;

@@ -3,20 +3,20 @@
 'use strict';
 import angular from 'angular';
 import 'angular-mocks';
-import ShowheaderModule from './showheader'
-import ShowheaderController from './showheader.controller';
-import ShowheaderComponent from './showheader.component';
-import ShowheaderTemplate from './showheader.html!text';
+import IpshowheaderModule from './ipshowheader'
+import IpshowheaderController from './ipshowheader.controller';
+import IpshowheaderComponent from './ipshowheader.component';
+import IpshowheaderTemplate from './ipshowheader.html!text';
 
-describe('Showheader', ()=>{
+describe('Ipshowheader', ()=>{
 	let $rootScope,
 	makeController;
 
-	beforeEach(angular.mock.module(ShowheaderModule.name));
+	beforeEach(angular.mock.module(IpshowheaderModule.name));
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
 		makeController = ()=>{
-			return new ShowheaderController();
+			return new IpshowheaderController();
 		};
 	}));
 
@@ -42,17 +42,17 @@ describe('Showheader', ()=>{
 		// use Regexes to test that you are using the right bindings {{  }}
 
 		it('should have name in template [REMOVE]', ()=>{
-			expect(ShowheaderTemplate).to.match(/{{\s?vm\.name\s?}}/g);
+			expect(IpshowheaderTemplate).to.match(/{{\s?vm\.name\s?}}/g);
 		});
 	});
 
 
 	describe('Component', ()=>{
 			// test the component/directive itself
-			let component = ShowheaderComponent();
+			let component = IpshowheaderComponent();
 
 			it('should use the right template',()=>{
-				expect(component.template).to.equal(ShowheaderTemplate);
+				expect(component.template).to.equal(IpshowheaderTemplate);
 			});
 
 			it('should use controllerAs', ()=>{
@@ -60,7 +60,7 @@ describe('Showheader', ()=>{
 			});
 
 			it('should use the right controller', ()=>{
-				expect(component.controller).to.equal(ShowheaderController);
+				expect(component.controller).to.equal(IpshowheaderController);
 			});
 	});
 });
