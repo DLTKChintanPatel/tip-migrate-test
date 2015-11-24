@@ -6,15 +6,20 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.dto.SpecificCriteriaDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Disjunction;
+import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -325,22 +330,128 @@ public class InspectionDAO extends BaseDAO {
         return ipRecord;
     }
 
-    public List<IpSetup> getIpSetup(String businessUnit) {
+    public IpSetup getIpSetup(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpSetup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<IpSetup> ipSetupList = (List) cr.list();
-        return ipSetupList;
+        StringBuilder sb = new StringBuilder(200);
+        sb.append(" SELECT * ");
+        sb.append(" FROM IP_SETUP ");
+        sb.append(" WHERE IPSETUP_SN = ");
+        sb.append(" (SELECT MAX(IPSETUP_SN) ");
+        sb.append("  FROM IP_SETUP ");
+        sb.append("  WHERE (BUSINESS_UNIT =:BUSINESS_UNIT)) ");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(IpSetup.class);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        IpSetup ipSetup = (IpSetup) query.uniqueResult();
+        return ipSetup;
     }
 
-    public List<GOperationStatus> getGOperationStatus(String businessUnit) {
+    public List<GOperationStatus> getGOperationStatus(String businessUnit, String securityGroupMap) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GOperationStatus.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        
-        
+
+        if ("T".equals(securityGroupMap)) {
+            cr.add(Restrictions.eq("excludeCriteriaReportsIp", "F"));
+            cr.add(Restrictions.eq("suppressCriteriaMeasureIp", "F"));
+        }
+
+        cr.addOrder(Property.forName("statusCode").asc());
+
         List<GOperationStatus> gOperationStatusList = (List) cr.list();
         return gOperationStatusList;
+    }
+
+    public IpType getIpType(String typeCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpType.class);
+        cr.add(Restrictions.eq("typeCode", typeCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        IpType ipType = (IpType) cr.uniqueResult();
+        return ipType;
+    }
+
+    public List<SpecificCriteriaDTO> getCriteria(String[] processCodes,
+            Integer lotQty, String businessUnit, String partNumber,
+            String operation, String customerNumber, Integer stepOrder,
+            Integer subStepOrder, String partRevision, String hostOrganization,
+            String masterBusinessUnit, String loginId, String reqCritApproval,
+            String dfltKeyValue) {
+
+        List<SpecificCriteriaDTO> specificCriteriaDTOList = new ArrayList();
+        Session session = sessionFactory.getCurrentSession();
+        String sql = " select * from ";
+        if ("T".equals(reqCritApproval)) {
+            sql = sql = "  IP_CRITERIA_HIST ";
+        } else {
+            sql = sql = "  IP_CRITERIA ";
+        }
+        sql = sql + buildQueryCriteriaForInspectionCriteria(reqCritApproval);
+
+        SQLQuery query = session.createSQLQuery(sql);
+
+        query = bindParametersForInspectionCriteria(query, processCodes, businessUnit, partNumber,
+                operation, customerNumber, stepOrder,
+                subStepOrder, partRevision, hostOrganization,
+                masterBusinessUnit, dfltKeyValue);
+        
+        specificCriteriaDTOList = query.list();
+        
+        return specificCriteriaDTOList;
+    }
+
+    private String buildQueryCriteriaForInspectionCriteria(String reqCritApproval) {
+
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" where ((PART_NUMBER = :PART_NUMBER) or (PART_NUMBER = :SUB)) ");
+        sb.append(" and ((OPERATION_CODE = :OPERATION_CODE) or (OPERATION_CODE = :SUB))  ");
+        sb.append(" and ((PROCESS_CODE in (:processCodes)) or (PROCESS_CODE =:SUB))  ");
+        sb.append(" and ((CUSTOMER_NUMBER = :CUSTOMER_NUMBER) or (CUSTOMER_NUMBER =:SUB))  ");
+        sb.append(" and ((STEP_ORDER IS NULL) or (STEP_ORDER = :STEP_ORDER))  ");
+        sb.append(" and ((STEP_ORDER_SUB IS NULL) or (STEP_ORDER_SUB = :STEP_ORDER_SUB))  ");
+        sb.append(" and ((PART_REVISION = '') or (PART_REVISION IS NULL) or (PART_REVISION = :PART_REVISION))  ");
+        sb.append(" and ((HOST_ORGANIZATION = '') or (HOST_ORGANIZATION IS NULL) or (HOST_ORGANIZATION = :HOST_ORGANIZATION)) ");
+
+        if ("T".equals(reqCritApproval)) {
+            sb.append(" and AND CRIT_REV = ");
+            sb.append("     (SELECT MAX(CRIT_REV) ");
+            sb.append("        FROM IP_CRITERIA_HIST B ");
+            sb.append("        WHERE B.CRIT_SN = IP_CRITERIA_HIST.CRIT_SN ");
+            sb.append("          AND B.BUSINESS_UNIT = IP_CRITERIA_HIST.BUSINESS_UNIT ");
+            sb.append("          AND B.CRIT_STATUS = 'A') ");
+            sb.append(" AND EXISTS ");
+            sb.append("    (SELECT CRIT_SN ");
+            sb.append("       FROM IP_CRITERIA C ");
+            sb.append("      WHERE C.CRIT_SN = IP_CRITERIA_HIST.CRIT_SN ");
+            sb.append("        AND C.BUSINESS_UNIT = IP_CRITERIA_HIST.BUSINESS_UNIT ) ");
+        }
+
+        sb.append(" AND BUSINESS_UNIT in (:BUSINESS_UNIT, :MBU) ");
+        sb.append(" AND LOT_BY_LOT = 'T' ");
+        sb.append(" order by DISPLAY_ORDER ");
+
+        return sb.toString();
+    }
+
+    private SQLQuery bindParametersForInspectionCriteria(SQLQuery query, String[] processCodes,
+            String businessUnit, String partNumber, String operation, String customerNumber, 
+            Integer stepOrder, Integer subStepOrder, String partRevision, String hostOrganization,
+            String masterBusinessUnit, String dfltKeyValue) {
+        query.setParameter("PART_NUMBER", partNumber);
+        query.setParameter("SUB", dfltKeyValue);
+        query.setParameter("OPERATION_CODE", operation);
+        query.setParameter("PROCESS_CODE", processCodes);
+        query.setParameter("CUSTOMER_NUMBER", customerNumber);
+        query.setParameter("STEP_ORDER", stepOrder);
+        query.setParameter("STEP_ORDER_SUB", subStepOrder);
+        query.setParameter("PART_REVISION", partRevision);
+        query.setParameter("HOST_ORGANIZATION", hostOrganization);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("MBU", masterBusinessUnit);
+
+        return query;
     }
 
     /*

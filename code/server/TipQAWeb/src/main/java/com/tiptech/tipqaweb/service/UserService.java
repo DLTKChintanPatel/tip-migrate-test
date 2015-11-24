@@ -2,11 +2,13 @@ package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
 import java.util.ArrayList;
@@ -29,6 +31,15 @@ public class UserService {
     @Autowired
     private SecurityDAO securityDAO;
 
+    @Autowired
+    private UserDAO userDAO;
+    
+    public List<GSkillsToEmp> getGSkillsToEmpList(String loginId, String businessUnit) {
+        List<GSkillsToEmp> gSkillsToEmpList = userDAO.getGSkillsToEmpList( loginId,  businessUnit);
+        return gSkillsToEmpList;
+    }
+    
+    
     public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal) {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         final String loginId = userLoginRequestDTO.getLoginId();
@@ -64,11 +75,19 @@ public class UserService {
         for (AcSecurityGroup acSecurityGroup : securityGroups) {
             securityGroupList.add(acSecurityGroup.getSecurityGroup());
         }
+        
+        //This is a list of business units for use with getAllowTypes() & getDenyTypes().
         List businessUnitList = new ArrayList();
-        for (GBusinessUnit businessUnit : childBusinessUnits){
-            businessUnitList.add(businessUnit.getBusinessUnit());
+        if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu())==0){
+        //If logged in as a master business unit, BU and MBU will be the same, and we need a list of all child business units.
+            for (GBusinessUnit businessUnit : childBusinessUnits){
+                businessUnitList.add(businessUnit.getBusinessUnit());
+            }  
+        } else {//Otherwise, we only need the BU and parent BU.
+            businessUnitList.add(gBusinessUnit.getBusinessUnit());
+            businessUnitList.add(gBusinessUnit.getParentBu());
         }
-
+        
         Map menuAccessMap = securityDAO.getMenuAccess(securityGroupList, acIds.getDfltBusinessUnit());
 
         //---------------------------------------
@@ -85,10 +104,10 @@ public class UserService {
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
 
         // ---------------------------------------
-        // Adding Available Document Type List:
-        //NC Types Create List
-        getAllowTypes(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList, "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_DENY_NC_TYPE", "ALLOW_CREATE");
-        getDenyTypes(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList, "TYPE_CODE", "NC_TYPE_HIST", "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_VIEW", "ALLOW_DENY_NC_TYPE");
+        // Adding Available Document Type Map
+        Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);
+        userLoginResponseDTO.setAllowDenyMap(allowDenyMap);
+        
         return userLoginResponseDTO;
     }
 
@@ -195,84 +214,24 @@ public class UserService {
         return isValid;
     }
     
-    private void getAllowTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeSecurityTable, String allowDenyField, String allowTypeField){
-        StringBuilder businessUnitListStr = new StringBuilder();
-        for (int i=0; i<businessUnitList.size(); i++){
-            businessUnitListStr.append(" '").append(businessUnitList.get(i)).append("'");
-            if (i<businessUnitList.size()-1){
-                businessUnitListStr.append(",");
-            }
-        }
-        StringBuilder sqlStr = new StringBuilder();
-        sqlStr.append(" select distinct ").append(typeField).append(" \n");
-        sqlStr.append(" from ").append(typeSecurityTable).append(" \n");
-        sqlStr.append(" where BUSINESS_UNIT in (").append(businessUnitListStr).append(") \n");
-        sqlStr.append(" and SECURITY_GROUP in ( \n");
-        sqlStr.append("     select SECURITY_GROUP \n");
-        sqlStr.append("     from AC_SECURITY_GROUP \n");
-        sqlStr.append("     where (").append(allowDenyField).append(" = 'A') \n");
-        sqlStr.append("     and ( \n");
-        sqlStr.append("         (R_STATUS = 'A') \n");
-        sqlStr.append("         and (BUSINESS_UNIT = :BUSINESS_UNIT) \n");      
-        //Build up block of SQL based on securityGroupList:
-        StringBuilder securityBlock = new StringBuilder();
-        securityBlock.append("         and (");
-        for (int i=0; i<securityGroupList.size(); i++){
-            String securityGroup = securityGroupList.get(i);
-            securityBlock.append(typeField).append(" in ( \n");
-            securityBlock.append("          select ").append(typeField).append(" \n");
-            securityBlock.append("          from ").append(typeSecurityTable).append(" \n");
-            securityBlock.append("          where SECURITY_GROUP = '").append(securityGroup).append("' \n");
-            securityBlock.append("          and (").append(allowTypeField).append("='T') \n");
-            securityBlock.append("          and (BUSINESS_UNIT=:BUSINESS_UNIT))");
-            if (i<securityGroupList.size()-1){
-                securityBlock.append("      or ");
-            }
-        }
-        securityBlock.append("))) \n");//Close block with ).
-        //Add the block to end of sqlString.
-        sqlStr.append(securityBlock);
-        String test = sqlStr.toString();
-    }
-
-    private void getDenyTypes(String buisnessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeTable, String securityField, String securityTable, String allowField, String allowDenyField){
-        StringBuilder businessUnitListStr = new StringBuilder();
-        for (int i=0; i<businessUnitList.size(); i++){
-            businessUnitListStr.append(" '").append(businessUnitList.get(i)).append("'");
-            if (i<businessUnitList.size()-1){
-                businessUnitListStr.append(",");
-            }
-        }
-        StringBuilder sqlStr = new StringBuilder();
-        sqlStr.append("select distinct ").append(typeField).append("\n");
-        sqlStr.append("from ").append(typeTable).append("\n");
-        sqlStr.append("where BUSINESS_UNIT in (").append(businessUnitListStr).append(")\n");
-        //Now build up block of SQL related to each security group:
-        StringBuilder securityBlock = new StringBuilder();
-        securityBlock.append("and (\n");
-        for (int i=0; i<securityGroupList.size(); i++){
-            String securityGroup = securityGroupList.get(i);
-            securityBlock.append(typeField).append(" not in (\n");
-            securityBlock.append(" select ").append(securityField).append("\n");
-            securityBlock.append(" from ").append(securityTable).append("\n");
-            securityBlock.append(" where SECURITY_GROUP = '").append(securityGroup).append("'\n");
-            securityBlock.append(" and (").append(allowField).append("= 'F')\n");
-            securityBlock.append(" and (BUSINESS_UNIT = :businessUnit)\n");
-            securityBlock.append(" and SECURITY_GROUP in (\n");
-            securityBlock.append("     select SECURITY_GROUP\n");
-            securityBlock.append("     from AC_SECURITY_GROUP\n");
-            securityBlock.append("     where (").append(allowDenyField).append("='D')\n");
-            securityBlock.append("     and (BUSINESS_UNIT = :businessUnit))\n");
-            securityBlock.append("     and 'D' in (\n");
-            securityBlock.append("         select ").append(allowDenyField).append("\n");
-            securityBlock.append("         from AC_SECURITY_GROUP\n");
-            securityBlock.append("         where (SECURITY_GROUP = ").append(securityGroup).append(")\n");
-            securityBlock.append("         and BUSINESS_UNIT = :businessUnit))");
-            if (i<securityGroupList.size()-1){
-                securityBlock.append("      or ");
-            }
-        }
-        securityBlock.append(") \n");//Close block with ).
-        sqlStr.append(securityBlock);
+    private Map<String, List<String>> getAllowDenyMap(String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List userNCTypesView = securityDAO.getUserNCTypesView(businessUnit, businessUnitList, securityGroupList);
+        List userNCTypesCreate = securityDAO.getUserNCTypesCreate(businessUnit, businessUnitList, securityGroupList);
+        List userNCTypesEdit = securityDAO.getUserNCTypesEdit(businessUnit, businessUnitList, securityGroupList);
+        List userNCTypesClose = securityDAO.getUserNCTypesClose(businessUnit, businessUnitList, securityGroupList);
+        List userCATypesView = securityDAO.getUserCATypesView(businessUnit, businessUnitList, securityGroupList);
+        List userCATypesCreate = securityDAO.getUserCATypesCreate(businessUnit, businessUnitList, securityGroupList);
+        List userCATypesEdit = securityDAO.getUserCATypesEdit(businessUnit, businessUnitList, securityGroupList);
+        List userCATypesClose = securityDAO.getUserCATypesClose(businessUnit, businessUnitList, securityGroupList);
+        Map<String, List<String>> allowDenyMap = new HashMap<String, List<String>>();
+        allowDenyMap.put("NCTypesView", userNCTypesView);
+        allowDenyMap.put("NCTypesCreate", userNCTypesCreate);
+        allowDenyMap.put("NCTypesEdit", userNCTypesEdit);
+        allowDenyMap.put("NCTypesClose", userNCTypesClose);
+        allowDenyMap.put("CATypesView", userCATypesView);
+        allowDenyMap.put("CATypesCreate", userCATypesCreate);
+        allowDenyMap.put("CATypesEdit", userCATypesEdit);
+        allowDenyMap.put("CATypesClose", userCATypesClose);
+        return allowDenyMap;
     }
 }

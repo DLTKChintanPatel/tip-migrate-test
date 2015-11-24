@@ -1,0 +1,423 @@
+package com.tiptech.tipqadatamodel.dto;
+
+import java.math.BigDecimal;
+import java.util.Date;
+
+public class SpecificCriteriaDTO {
+
+    private long critSN;
+    private String critCode;
+    private String critType;
+    private long critRev;
+    private String critDesc;
+    private String blankCritDesc;
+    private String businessUnit;
+    private String originatingBusinessUnit;
+    private long revision;
+    private String loginID;
+    private String skillLevel;
+    private long sampleSize;
+    private boolean measurementRequired;
+    private String toleranceType;
+    private String measurementType;
+    private String preloadQtyType;
+    private long numberRowsPerPiece;
+    private BigDecimal specMin;
+    private BigDecimal specMax;
+    private BigDecimal target;
+    private BigDecimal measure;
+    private String attribute;
+    private long numResultSN;
+    private String serialNumber;
+    private String piece;
+    private long passQty;
+    private long failQty;
+    private String operationStatus;
+    private String defectCode;
+    private String result;
+    private long resultMTSN;
+    private String instructions;
+    private long instructionsMTSN;
+    private long blankInstructionsMTSN;
+    private String blankInstructions;
+    private Date revisionDate;
+    private long critGroupOrder;
+    private long critCodeOrder;
+    private long attachmentGrp;
+    private String periodType;
+    private String internalCritType;
+    private long resultAttachmentGrp;
+    private long attachmentGrpViewable;
+    private String whoModified;
+    private Date dateModified;
+    private long rowOrder;
+
+    public long getCritSN() {
+        return critSN;
+    }
+
+    public void setCritSN(long critSN) {
+        this.critSN = critSN;
+    }
+
+    public String getCritCode() {
+        return critCode;
+    }
+
+    public void setCritCode(String critCode) {
+        this.critCode = critCode;
+    }
+
+    public String getCritType() {
+        return critType;
+    }
+
+    public void setCritType(String critType) {
+        this.critType = critType;
+    }
+
+    public long getCritRev() {
+        return critRev;
+    }
+
+    public void setCritRev(long critRev) {
+        this.critRev = critRev;
+    }
+
+    public String getCritDesc() {
+        return critDesc;
+    }
+
+    public void setCritDesc(String critDesc) {
+        this.critDesc = critDesc;
+    }
+
+    public String getBlankCritDesc() {
+        return blankCritDesc;
+    }
+
+    public void setBlankCritDesc(String blankCritDesc) {
+        this.blankCritDesc = blankCritDesc;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
+    }
+
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
+
+    public String getLoginID() {
+        return loginID;
+    }
+
+    public void setLoginID(String loginID) {
+        this.loginID = loginID;
+    }
+
+    public String getSkillLevel() {
+        return skillLevel;
+    }
+
+    public void setSkillLevel(String skillLevel) {
+        this.skillLevel = skillLevel;
+    }
+
+    public long getSampleSize() {
+        return sampleSize;
+    }
+
+    public void setSampleSize(long sampleSize) {
+        this.sampleSize = sampleSize;
+    }
+
+    public boolean isMeasurementRequired() {
+        return measurementRequired;
+    }
+
+    public void setMeasurementRequired(boolean measurementRequired) {
+        this.measurementRequired = measurementRequired;
+    }
+
+    public String getToleranceType() {
+        return toleranceType;
+    }
+
+    public void setToleranceType(String toleranceType) {
+        this.toleranceType = toleranceType;
+    }
+
+    public String getMeasurementType() {
+        return measurementType;
+    }
+
+    public void setMeasurementType(String measurementType) {
+        this.measurementType = measurementType;
+    }
+
+    public String getPreloadQtyType() {
+        return preloadQtyType;
+    }
+
+    public void setPreloadQtyType(String preloadQtyType) {
+        this.preloadQtyType = preloadQtyType;
+    }
+
+    public long getNumberRowsPerPiece() {
+        return numberRowsPerPiece;
+    }
+
+    public void setNumberRowsPerPiece(long numberRowsPerPiece) {
+        this.numberRowsPerPiece = numberRowsPerPiece;
+    }
+
+    public BigDecimal getSpecMin() {
+        return specMin;
+    }
+
+    public void setSpecMin(BigDecimal specMin) {
+        this.specMin = specMin;
+    }
+
+    public BigDecimal getSpecMax() {
+        return specMax;
+    }
+
+    public void setSpecMax(BigDecimal specMax) {
+        this.specMax = specMax;
+    }
+
+    public BigDecimal getTarget() {
+        return target;
+    }
+
+    public void setTarget(BigDecimal target) {
+        this.target = target;
+    }
+
+    public BigDecimal getMeasure() {
+        return measure;
+    }
+
+    public void setMeasure(BigDecimal measure) {
+        this.measure = measure;
+    }
+
+    public String getAttribute() {
+        return attribute;
+    }
+
+    public void setAttribute(String attribute) {
+        this.attribute = attribute;
+    }
+
+    public long getNumResultSN() {
+        return numResultSN;
+    }
+
+    public void setNumResultSN(long numResultSN) {
+        this.numResultSN = numResultSN;
+    }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
+
+    public String getPiece() {
+        return piece;
+    }
+
+    public void setPiece(String piece) {
+        this.piece = piece;
+    }
+
+    public long getPassQty() {
+        return passQty;
+    }
+
+    public void setPassQty(long passQty) {
+        this.passQty = passQty;
+    }
+
+    public long getFailQty() {
+        return failQty;
+    }
+
+    public void setFailQty(long failQty) {
+        this.failQty = failQty;
+    }
+
+    public String getOperationStatus() {
+        return operationStatus;
+    }
+
+    public void setOperationStatus(String operationStatus) {
+        this.operationStatus = operationStatus;
+    }
+
+    public String getDefectCode() {
+        return defectCode;
+    }
+
+    public void setDefectCode(String defectCode) {
+        this.defectCode = defectCode;
+    }
+
+    public String getResult() {
+        return result;
+    }
+
+    public void setResult(String result) {
+        this.result = result;
+    }
+
+    public long getResultMTSN() {
+        return resultMTSN;
+    }
+
+    public void setResultMTSN(long resultMTSN) {
+        this.resultMTSN = resultMTSN;
+    }
+
+    public String getInstructions() {
+        return instructions;
+    }
+
+    public void setInstructions(String instructions) {
+        this.instructions = instructions;
+    }
+
+    public long getInstructionsMTSN() {
+        return instructionsMTSN;
+    }
+
+    public void setInstructionsMTSN(long instructionsMTSN) {
+        this.instructionsMTSN = instructionsMTSN;
+    }
+
+    public long getBlankInstructionsMTSN() {
+        return blankInstructionsMTSN;
+    }
+
+    public void setBlankInstructionsMTSN(long blankInstructionsMTSN) {
+        this.blankInstructionsMTSN = blankInstructionsMTSN;
+    }
+
+    public String getBlankInstructions() {
+        return blankInstructions;
+    }
+
+    public void setBlankInstructions(String blankInstructions) {
+        this.blankInstructions = blankInstructions;
+    }
+
+    public Date getRevisionDate() {
+        return revisionDate;
+    }
+
+    public void setRevisionDate(Date revisionDate) {
+        this.revisionDate = revisionDate;
+    }
+
+    public long getCritGroupOrder() {
+        return critGroupOrder;
+    }
+
+    public void setCritGroupOrder(long critGroupOrder) {
+        this.critGroupOrder = critGroupOrder;
+    }
+
+    public long getCritCodeOrder() {
+        return critCodeOrder;
+    }
+
+    public void setCritCodeOrder(long critCodeOrder) {
+        this.critCodeOrder = critCodeOrder;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getPeriodType() {
+        return periodType;
+    }
+
+    public void setPeriodType(String periodType) {
+        this.periodType = periodType;
+    }
+
+    public String getInternalCritType() {
+        return internalCritType;
+    }
+
+    public void setInternalCritType(String internalCritType) {
+        this.internalCritType = internalCritType;
+    }
+
+    public long getResultAttachmentGrp() {
+        return resultAttachmentGrp;
+    }
+
+    public void setResultAttachmentGrp(long resultAttachmentGrp) {
+        this.resultAttachmentGrp = resultAttachmentGrp;
+    }
+
+    public long getAttachmentGrpViewable() {
+        return attachmentGrpViewable;
+    }
+
+    public void setAttachmentGrpViewable(long attachmentGrpViewable) {
+        this.attachmentGrpViewable = attachmentGrpViewable;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public long getRowOrder() {
+        return rowOrder;
+    }
+
+    public void setRowOrder(long rowOrder) {
+        this.rowOrder = rowOrder;
+    }
+
+}
