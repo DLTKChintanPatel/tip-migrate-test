@@ -1,0 +1,35 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-xs-8 h2 margin2">Nonconformance - Serial Numbers</div>
+        <div class="col-xs-4">
+            <button class="btn btn-default" ng-click="vm.onclickShowHeader()">
+                Show Header
+            </button>
+            <button class="btn btn-default" ng-click="vm.onclickNonconformance()">
+                IP Inspection
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <hr>
+        </div>
+    </div>
+    <div class='row'>
+        <div class='col-xs-12 form-height'>
+            <span class='trace-span-format' ng-repeat="n in vm.serialNumberList  | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize"> 
+                        <span><label class='trace-span-format'>{{n.SerialNumber}}</label></div></span>
+            </span>
+        </div>
+    <div class='row'>
+        <div class='col-xs-10'>
+        </div>
+        <div class='col-xs-2'>
+            <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1">Previous</button>
+            {{vm.currentPage+1}}/{{vm.numberOfPages()}}
+            <button ng-disabled="vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1">
+                Next
+            </button>
+        </div>
+    </div>
+</div>

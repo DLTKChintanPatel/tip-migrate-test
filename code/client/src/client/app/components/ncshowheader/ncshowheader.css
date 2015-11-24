@@ -1,3 +1,24 @@
-.ncshowheader {
-	color: red;
+ncshowheader .h1, .h2, .h3, h1, h2, h3, .margin2 {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+ncshowheader hr {
+  margin-top: 3px;
+  margin-bottom: 3px;
+  background-color: black;
+  height: 2px;
+}
+
+ncshowheader .form-height{
+  height: 465px;
+}
+
+ncshowheader .smallgroupbox {
+  border: 1px solid black;
+  width: 152px;
+  display:inline-block;
+  height: 37px;
+  border-radius: 5px;
+
 }
