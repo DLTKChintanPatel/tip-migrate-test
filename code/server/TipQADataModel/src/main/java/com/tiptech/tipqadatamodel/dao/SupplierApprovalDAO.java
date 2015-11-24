@@ -28,8 +28,8 @@ public class SupplierApprovalDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
+//    @Autowired
+//    private BusinessUnitDAO businessUnitDAO;
     
     public List<SupplierApprovalResponseDTO> getSupplierApprovalHistory(SupplierApprovalRequestDTO aSupplierApprovalRequest) {    
         StringBuilder sql = new StringBuilder(2048);

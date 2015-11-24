@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Controller
 public class SupplierApprovalController {
     @Autowired
-    SupplierApprovalService supplierApprovalService;
+    private SupplierApprovalService supplierApprovalService;
     
     @RequestMapping(value = "/SupplierApprovalHistory", method = RequestMethod.PUT)
     public @ResponseBody List<SupplierApprovalResponseDTO> getSupplierApprovals(@RequestBody SupplierApprovalRequestDTO req) throws Exception{
