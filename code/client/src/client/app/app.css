@@ -30,3 +30,7 @@
     padding: 2px !important;
     border-radius: 3px !important;
 }
+
+.dx-datagrid-headers .dx-row {
+  background-color: #E7EBF2;
+}
