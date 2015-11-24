@@ -1,10 +1,12 @@
 'use strict';
+import $log from 'hlog';
+
 class NccriteriaselectController {
     constructor() {
 
         this.name = 'nccriteriaselect';
         this.onclickCreateNC = () => {
-            console.log('Create NC Onclick');
+            $log.debug('Create NC Onclick');
             // alert('Creating NC!');
         };
 
@@ -125,7 +127,7 @@ class NccriteriaselectController {
                     SerialNumber: 'GE12461',
                     DefectCode: 'ASSY',
                     PartNumber: "Something"
-                },
+                }
             ]
         };
     }
@@ -157,7 +159,7 @@ class NccriteriaselectController {
             columns: gridColumns,
             dataSource: this.gridDataSourceConfiguration,
             headerFilter: {
-                visible: true,
+                visible: true
             },
             pager: {
                 showPageSizeSelector: true,
@@ -174,7 +176,7 @@ class NccriteriaselectController {
                 type: 'localStorage',
                 storageKey: 'storage'
             },
-            wordWrapEnabled: true,
+            wordWrapEnabled: true
         };
 
         return result;

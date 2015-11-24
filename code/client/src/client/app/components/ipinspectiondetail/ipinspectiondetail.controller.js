@@ -1,25 +1,26 @@
 'use strict';
+import $log from 'hlog';
+
 class IpinspectiondetailController {
         constructor() {
-                //var vm = this;
                 this.name = 'ipinspectiondetail';
                 this.Instructions = "Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.";
                 this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
                 this.NavToShowHeader = () => {
-                        console.log("NavToShowHeader");
+                        $log.debug("NavToShowHeader");
                         location.href = '#showheader';
                 };
                 this.NavToIpInspection = () => {
-                        console.log("NavToIpInspection");
+                        $log.debug("NavToIpInspection");
                         location.href = '#ipinspection';
                 };
                 this.NavToNcCriteriaSelect = () => {
-                        console.log("NavToNcCriteriaSelect");
+                        $log.debug("NavToNcCriteriaSelect");
                         location.href = '#nccriteriaselect';
-                };	
+                };
                 // summary
                 // http://js.devexpress.com/Documentation/Guide/UI_Widgets/Data_Grid/Summaries/?version=15_1#Custom_Aggregate_Functions
-        
+
                 // config contains devextreme specific config values from
                 // http://js.devexpress.com/Documentation/ApiReference/UI_Widgets/dxDataGrid/Configuration/?version=15_1
                 var config = {
@@ -175,13 +176,13 @@ class IpinspectiondetailController {
                         var statusCodes = [
                                 { key: 1, value: 'COMP' },
                                 { key: 2, value: 'HOLD' },
-                                { key: 3, value: 'N/A' },
+                                { key: 3, value: 'N/A' }
                         ];
                         var defectCode = [
                                 { key: 1, value: 'ASSY' },
                                 { key: 2, value: 'DIM' },
                                 { key: 3, value: 'ENG' },
-                                { key: 4, value: 'SU' },
+                                { key: 4, value: 'SU' }
                         ];
 
                         // Configuration of the lookup datasource
@@ -206,7 +207,7 @@ class IpinspectiondetailController {
                                         valueExpr: 'key',
                                         displayExpr: 'value'
                                 }
-                        }
+                        };
 
                         var gridColumns = [
                                 {
@@ -242,8 +243,8 @@ class IpinspectiondetailController {
                                         format: config.columns.format.decimal,
                                         width: '57px',
                                         cellTemplate: function (container, options) {
-                                                console.log("container", container);
-                                                console.log("options", options);
+                                                $log.debug("container", container);
+                                                $log.debug("options", options);
                                                 if (options.data.VariableActual !== null) {
                                                         container[0].innerText = options.data.VariableActual;
                                                         container.css('background-color', '#01FFFF');
@@ -254,10 +255,10 @@ class IpinspectiondetailController {
                                         caption: 'Pass/Fail',
                                         dataField: 'PassFail',
                                         lookup: lookups.passfail,
-                                        width: '63px',
+                                        width: '63px'
                                         // cellTemplate: function (container, options) {
-                                        //         console.log("container", container);
-                                        //         console.log("options", options);
+                                        //         $log.debug("container", container);
+                                        //         $log.debug("options", options);
                                         //         if (options.data.VariableActual !== null) {
                                         //                 container[0].innerText = options.data.VariableActual;
                                         //                 container.css('background-color', 'lightblue');
@@ -283,8 +284,8 @@ class IpinspectiondetailController {
                                         dataField: 'PassQuantity',
                                         width: '57px',
                                         cellTemplate: function (container, options) {
-                                                console.log("container", container);
-                                                console.log("options", options);
+                                                $log.debug("container", container);
+                                                $log.debug("options", options);
                                                 if (options.data.PassQuantity > 0) {
                                                         container[0].innerText = options.data.PassQuantity;
                                                         container.css('background-color', '#01FF33');
@@ -294,10 +295,10 @@ class IpinspectiondetailController {
                                         alignment: config.columns.alignment.center,
                                         caption: 'Fail Qty',
                                         dataField: 'FailQuantity',
-                                        width: '57px',                                        
+                                        width: '57px',
                                         cellTemplate: function (container, options) {
-                                                console.log("container", container);
-                                                console.log("options", options);
+                                                $log.debug("container", container);
+                                                $log.debug("options", options);
                                                 if (options.data.FailQuantity > 0) {
                                                         container[0].innerText = options.data.FailQuantity;
                                                         container.css('background-color', 'red');
@@ -338,7 +339,7 @@ class IpinspectiondetailController {
                                 paging: { pageSize: 4 },
                                 rowAlternationEnabled: true,
                                 selection: { mode: 'single' },
-                                wordWrapEnabled: true,                                
+                                wordWrapEnabled: true
                                 //scrolling: {
                                 //    mode: 'virtual'
                                 //},
@@ -362,7 +363,7 @@ class IpinspectiondetailController {
                                 //                 }
                                 //         ]
                                 // },
-                        }
+                        };
                         return gridConfig;
                 }
                 this.gridConfiguration = RenderTipTech();
@@ -403,7 +404,7 @@ class IpinspectiondetailController {
                                         allowEditing: false,
                                         caption: 'Business Unit',
                                         // cssClass: 'readonly',
-                                        dataField: 'BusinessUnit',
+                                        dataField: 'BusinessUnit'
                                 }
                         ];
 
@@ -421,7 +422,7 @@ class IpinspectiondetailController {
                                 selection: { mode: 'single' },
                                 columns: gridColumns
 
-                        }
+                        };
                         return gridConfig;
                 }
                 this.standardRemarkGridConfiguration = RenderStandardRemarkGrid();

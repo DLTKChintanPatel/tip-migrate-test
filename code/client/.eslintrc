@@ -14,8 +14,10 @@
   },
 
   "rules": {
-    "semi": [2, "always"],
-      "angular/di": [2,"array"]
+      "semi": [2, "always"],
+      "angular/di": [1,"function"],
+      "no-unused-vars": 1,
+      "no-mixed-spaces-and-tabs":1
   },
 
   "plugins": ["angular","es6-recommended"],

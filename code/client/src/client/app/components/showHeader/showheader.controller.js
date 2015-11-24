@@ -1,14 +1,15 @@
 'use strict';
+import $log from 'hlog';
 class ShowheaderController {
 	constructor() {
 		this.name = 'showheader';
 
 		this.onclickTrace = (selecteditems) => {
-			console.log('Traceability Onclick');
+			$log.debug('Traceability Onclick');
 			location.href = '#traceability';
 		};
 		this.onclickIpInsp = (selecteditems) => {
-			console.log('IpInspection Onclick');
+			$log.debug('IpInspection Onclick');
 			location.href = '#ipinspectiondetail';
 		};
 	}
