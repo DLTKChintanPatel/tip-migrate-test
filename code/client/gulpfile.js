@@ -8,13 +8,6 @@ var gulp = require('gulp');
 var $ = require('gulp-load-plugins')({DEBUG:false});
 var path = require('path');
 var jspm = require('jspm');
-/*
-var template    = require('gulp-template');
-var rename      = require('gulp-rename');
-var uglify      = require('gulp-uglify');
-var htmlreplace = require('gulp-html-replace');
-var ngAnnotate  = require('gulp-ng-annotate');
-*/
 var rimraf      = require('rimraf');
 var gutil   = require('gulp-util');
 
@@ -57,20 +50,8 @@ gulp.task('vet', function() {
         .src(config.alljs)
         .pipe($.if(args.verbose, $.print()))
         .pipe($.eslint())
-        .pipe($.eslint.format())
-        .pipe($.jscs());
+        .pipe($.eslint.format());
 
-    /*
-    log('Analyzing source with JSHint and JSCS');
-
-    return gulp
-        .src(config.alljs)
-        .pipe($.if(args.verbose, $.print()))
-        .pipe($.jshint())
-        .pipe($.jshint.reporter('jshint-stylish', {verbose: true}))
-        .pipe($.jshint.reporter('fail'))
-        .pipe($.jscs());
-        */
 });
 
 /**
@@ -94,7 +75,7 @@ gulp.task('styles', ['clean-styles'], function() {
         .src(config.less)
         .pipe($.plumber()) // exit gracefully if something fails after this
         .pipe($.less())
-//        .on('error', errorLogger) // more verbose and dupe output. requires emit.
+        .on('error', errorLogger) // more verbose and dupe output. requires emit.
         .pipe($.autoprefixer({browsers: ['last 2 version', '> 5%']}))
         .pipe(gulp.dest(config.temp));
 });
@@ -168,7 +149,7 @@ gulp.task('wiredep', function() {
         */
 });
 
-gulp.task('inject', ['templatecache'], function() {//['wiredep', 'styles', 'templatecache'], function() {
+gulp.task('inject', ['styles','templatecache'], function() {//['wiredep', 'styles', 'templatecache'], function() {
     log('Wire up css into the html, after files are ready');
 
     return gulp
