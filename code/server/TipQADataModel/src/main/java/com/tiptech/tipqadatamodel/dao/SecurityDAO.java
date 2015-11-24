@@ -59,6 +59,7 @@ public class SecurityDAO extends BaseDAO {
         sb.append("AND MA.SECURITY_GROUP IN ( :SECURITYGROUP ) ");
         sb.append("AND BUSINESS_UNIT = MA.BUSINESS_UNIT ");
         sb.append("AND MA.MODULE_TYPE = 'PS' ");
+        sb.append("AND (MA.ACCESS_TYPE in ('E', 'V')) ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());

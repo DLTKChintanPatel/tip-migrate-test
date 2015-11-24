@@ -24,7 +24,7 @@ public class SupplierCommodityDAO {
     private SessionFactory sessionFactory;
     
     @Autowired
-//    private BusinessUnitDAO businessUnitDAO;
+    private BusinessUnitDAO businessUnitDAO;
     
     public List<SupplierCommodityResponseDTO> getSupplierCommodityStatus(SupplierCommodityRequestDTO aSupplierCommodityRequest) {    
         StringBuilder sql = new StringBuilder(2048);
@@ -51,7 +51,7 @@ public class SupplierCommodityDAO {
             query.setParameter("SUPPLIER_SITE", aSupplierCommodityRequest.getSiteCode());
         }
         
-        query.setParameter("SUPPLIER", aSupplierCommodityRequest.getSupplier());
+        query.setParameter("SUPPLIER_NUMBER", aSupplierCommodityRequest.getSupplier());
         query.setParameter("BUSINESS_UNIT", aSupplierCommodityRequest.getBusinessUnit());
 // http://stackoverflow.com/questions/5216386/how-to-display-data-obtained-from-dao-in-jsp        
         List<Object[]> resultList = query.list();
