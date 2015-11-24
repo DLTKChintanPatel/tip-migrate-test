@@ -4,11 +4,17 @@ import IpinspectionDetail from './ipinspectiondetail/ipinspectiondetail';
 import IpshowHeader from './ipshowheader/ipshowheader';
 import Iptraceability from './iptraceability/iptraceability';
 import IpncCriteriaSelect from './ipnccriteriaselect/ipnccriteriaselect';
+import NcListing from './nclisting/nclisting';
+import NcShowHeader from './ncshowheader/ncshowheader';
+import NcSerialNumbers from './ncserialnumbers/ncserialnumbers';
 
 export default angular.module('app.components', [
     Ipinspection.name,
     IpinspectionDetail.name,
     IpshowHeader.name,
     Iptraceability.name,
-    IpncCriteriaSelect.name
+    IpncCriteriaSelect.name,
+    NcListing.name,
+    NcShowHeader.name,
+    NcSerialNumbers.name
 ]);

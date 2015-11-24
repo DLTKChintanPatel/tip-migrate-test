@@ -1,0 +1,139 @@
+<div class="container-fluid">
+  <div class="form-inline">
+    <div class="row">
+      <div class='col-sm-12'>
+        <label for="txtNCNum" class='input-sm'>NC Number:</label>
+        <input type="text" style="width:65px;" class="form-control input-sm " readonly id="txtNCNum">
+        <label for="txtNonconforming" class='input-sm '>Nonconforming:</label>
+        <input type="text" style="width:40px;" class="form-control input-sm " readonly id="txtNonconforming">
+        <label for="txtNcStatus" class='input-sm '>NC Status:</label>
+        <input type="text" style="width:65px;" class="form-control input-sm " readonly id="txtNcStatus">
+        <span class='smallgroupbox'>
+          <input type="text" style="width:65px;" class="form-control input-sm " readonly id="txtAssign">
+          <button class="btn btn-default" ng-click="vm.onclickReassign()">Reassign</button>
+        </span>
+        <button class="btn btn-default" ng-click="vm.onclickSerialNum()">Serial #</button>
+        <button class="btn btn-default" ng-click="vm.onclickWorkFlow()">Workflow</button>
+        <button class="btn btn-default" ng-click="vm.onclickNonconformance()">Nonconformance</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class='col-sm-12'>
+        <label for="txtSummary" class='input-sm'>Summary:</label>
+        <input type="text" style="width:860px;" class="form-control input-sm " readonly id="txtSummary">
+      </div>
+    </div>
+    <div class="row">
+      <div class='col-sm-12'>
+        <label for="txtAuthor" class='input-sm'>Author:</label>
+        <input type="text" style="width:70px;" class="form-control input-sm " readonly id="txtAuthor">
+        <label for="txtCreated" class='input-sm'>Date Created:</label>
+        <input type="text" style="width:70px;" class="form-control input-sm " readonly id="txtCreated">
+        <label for="txtLotQty" class='input-sm'>Lot Quantity:</label>
+        <input type="text" style="width:70px;" class="form-control input-sm " readonly id="txtLotQty">
+        <label for="txtInspectedQty" class='input-sm'>tInspected Quantity:</label>
+        <input type="text" style="width:70px;" class="form-control input-sm " readonly id="txtInspectedQty">
+        <label for="txtNoncomQty" class='input-sm'>Nonconforming Quantity:</label>
+        <input type="text" style="width:70px;" class="form-control input-sm " readonly id="txtNoncomQty">
+
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class='col-sm-12'>
+      <hr>
+    </div>
+  </div>
+  <div class="row">
+    <div class="form-inline">
+      <div class="row">
+        <div class='col-sm-2 text-right'>
+          <label for="txtPartNum" class='input-sm '>Part Number:</label>
+        </div>
+        <div class='col-sm-5'>
+          <input type="text" style="width:300px;" value='abc-123-789-XYZ' readonly class="form-control input-sm" id="txtPartNum">
+        </div>
+        <div class='col-sm-2 text-right'>
+          <label for="txtWorkOrder" class='input-sm '>Work Order:</label>
+        </div>
+        <div class='col-sm-3'>
+          <input type="text" class="form-control input-sm" readonly id="txtWorkOrder">
+        </div>
+      </div>
+      <div class="row">
+        <div class='col-sm-2 text-right'>
+          <label for="txtDescription" class='input-sm '>Description:</label>
+        </div>
+        <div class='col-sm-5'>
+          <input type="text" style="width:300px;" class="form-control input-sm" readonly id="txtDescription">
+        </div>
+        <div class='col-sm-2 text-right'>
+          <label for="txtHostOrder" class='input-sm '>Host Order Number:</label>
+        </div>
+        <div class='col-sm-3'>
+          <input type="text" class="form-control input-sm" readonly id="txtHostOrder">
+        </div>
+      </div>
+      <div class="row">
+        <div class='col-sm-2 text-right'>
+          <label for="txtStepOrder" class='input-sm '>Step Order:</label>
+        </div>
+        <div class='col-sm-5'>
+          <input type="text" style="width:65px;" readonly value='0100' class="form-control input-sm" id="txtStepOrder">
+          <label for="txtOperationCode" class='input-sm '>Oper. Code:</label>
+          <input type="text" style="width:65px;" readonly value='ASSY' class="form-control input-sm" id="txtOperationCode">
+          <label for="txtSubStepOrder" class='input-sm '>Sub Step:</label>
+          <input type="text" style="width:65px;" readonly value='ASSY' class="form-control input-sm" id="txtSubStepOrder">
+        </div>
+        <div class='col-sm-2 text-right'>
+          <label for="txtDrawingRev" class='input-sm '>Drawing Revision:</label>
+        </div>
+        <div class='col-sm-3'>
+          <input type="text" readonly class="form-control input-sm" id="txtDrawingRev">
+        </div>
+      </div>
+      <div class="row">
+        <div class='col-sm-2 text-right'>
+          <label for="txtCommodityCode" class='input-sm '>Commodity Code:</label>
+        </div>
+        <div class='col-sm-5'>
+          <input type="text" readonly class="form-control input-sm" id="txtCommodityCode">
+        </div>
+        <div class='col-sm-2 text-right'>
+          <label for="txtFactoryCode" class='input-sm '>Factory Code:</label>
+        </div>
+        <div class='col-sm-3'>
+          <input type="text" readonly value='STANDARD LOT' class="form-control input-sm" id="txtFactoryCode">
+        </div>
+      </div>
+      <div class="row">
+        <div class='col-sm-2 text-right'>
+          <label for="txtPartyCriticality" class='input-sm '>Part Criticality Code:</label>
+        </div>
+        <div class='col-sm-5'>
+          <input type="text" readonly class="form-control input-sm" id="txtPartyCriticality">
+        </div>
+        <div class='col-sm-2 text-right'>
+          <label for="txtWarehouse" class='input-sm '>Warehouse:</label>
+        </div>
+        <div class='col-sm-3'>
+          <input type="text" readonly class="form-control input-sm" value='DEFAULT' id="txtWarehouse">
+        </div>
+      </div>
+      <div class="row">
+        <div class='col-sm-2 text-right'>
+          <label for="txtLocationCode" class='input-sm '>Location Code:</label>
+        </div>
+        <div class='col-sm-5'>
+          <input type="text" readonly class="form-control input-sm" id="txtLocationCode">
+        </div>
+        <div class='col-sm-2 text-right'>
+          <label for="txtProgramCode" class='input-sm '>Program Code:</label>
+        </div>
+        <div class='col-sm-3'>
+          <input type="text" readonly class="form-control input-sm" id="txtProgramCode">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
