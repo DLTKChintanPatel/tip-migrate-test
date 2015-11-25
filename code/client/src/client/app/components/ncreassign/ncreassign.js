@@ -1,5 +1,6 @@
 'use strict';
 import angular from 'angular';
+import 'angular-ui';
 import 'angular-ui-router';
 import ncreassignComponent from './ncreassign.component';
 import 'angular-sanitize';
@@ -8,7 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/bower-devextreme';
 
 let ncreassignModule = angular.module('ncreassign', [
-	'ui.router'
+	'ui.router','ui.bootstrap'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

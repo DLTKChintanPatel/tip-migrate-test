@@ -2,9 +2,27 @@
 	color: red;
 }
 
-ncreassign .h1, .h2, .h3, h1, h2, h3, .margin2 {
+ncreassign .h1, .h2, .h3, h1, h2, h3, .margin2, .panel{
     margin-top: 2px;
     margin-bottom: 2px;
+}
+
+ncreassign .form-group {
+    margin-bottom:7px;
+}
+
+ncreassign .panel-heading {
+    padding-top: 3px;
+    padding-right: 7px;
+    padding-bottom: 3px;
+    padding-left: 7px;
+}
+
+ncreassign .form-horizontal .radio {
+    padding-top:3px;
+}
+ncreassign .panel-body {
+    padding: 5px;
 }
 
 ncreassign #gridContainer {
@@ -29,3 +47,8 @@ ncreassign .dx-datagrid-headers .dx-row {
 ncreassign .well{
     padding:4px;
 }
+
+/*
+ncreassign
+shrink panel
+*/
