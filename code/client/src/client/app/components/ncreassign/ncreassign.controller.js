@@ -22,6 +22,76 @@ class NcreassignController {
                     lastName: 'White',
                     telephone: '1-800-223-2775',
                     email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
                 }
             ]
         };
@@ -58,7 +128,7 @@ class NcreassignController {
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             rowClick: function (selecteditems) {
-                location.href = '#nctaskplanscreen';
+                location.href = '#';
             },
             selection: { mode: 'single' },
             stateStoring: {
@@ -80,7 +150,7 @@ class NcreassignController {
         };
 
         return result;
-    }// End of Constructor
+    }
 }
 
 

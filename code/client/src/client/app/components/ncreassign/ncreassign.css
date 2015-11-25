@@ -2,6 +2,7 @@
 	color: red;
 }
 
+
 ncreassign .h1, .h2, .h3, h1, h2, h3, .margin2, .panel{
     margin-top: 2px;
     margin-bottom: 2px;
@@ -9,6 +10,11 @@ ncreassign .h1, .h2, .h3, h1, h2, h3, .margin2, .panel{
 
 ncreassign .form-group {
     margin-bottom:7px;
+}
+
+ncreassign .tab-pane{
+    height: 305px;
+    width: 100%;
 }
 
 ncreassign .panel-heading {
@@ -23,14 +29,6 @@ ncreassign .form-horizontal .radio {
 }
 ncreassign .panel-body {
     padding: 5px;
-}
-
-ncreassign #gridContainer {
-    height: 305px;
-    width: 100%;
-}
-ncreassign #staticDataHeader .form-control{
-    width:75%
 }
 
 ncreassign hr {
@@ -49,7 +47,3 @@ ncreassign .well{
     margin-bottom:0px;
 }
 
-/*
-ncreassign
-shrink panel
-*/

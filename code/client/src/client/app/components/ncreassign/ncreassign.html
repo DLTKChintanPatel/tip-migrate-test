@@ -13,156 +13,163 @@
         </div>
     </div>
 
-    
-    <uib-tabset>
-        <uib-tab heading="Result List">
-            <div class="row">
-                <div class="col-xs-12">
-
-                    <h5>Reassign Result List</h5>
-                </div>
-            </div>
-            <div class="row">
-                <div class='col-xs-12'>
-                    <hr>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-12">
-                    <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
-                </div>
-            </div>
-
-        </uib-tab>
-        <uib-tab heading="Query" active="true">
-            <!-- first row-->
-            <div class="row">
-                <!-- radio input panel-->
-                <div class="col-xs-3 col-xs-offset-2">
-                    <div class="panel panel-default">
-                        <div class="panel-heading">
-                            <h6>Search On</h6>
+    <div class="row">
+        <div class="col-xs-12">
+            <uib-tabset>
+                <uib-tab heading="Result List">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <h5>Reassign Result List</h5>
                         </div>
-                        <div class="panel-body">
-                            <form class="form-horizontal">
-                                <div class="form-group">
-                                    <div class="radio col-xs-12">
-                                        <label>
-                                            <input type="radio" name="optionsRadiosContent" id="personRadio"
-                                                   value="person" ng-model="vm.searchContent">
-                                            Person
-                                        </label>
-                                    </div>
-                                    <div class="radio col-xs-12">
-                                        <label>
-                                            <input type="radio" name="optionsRadiosContent"
-                                                   id="approvalGroupRadio"
-                                                   value="approvalGroup" ng-model="vm.searchContent">
-                                            Approval Group
-                                        </label>
+                    </div>
+                    <div class="row">
+                        <div class='col-xs-12'>
+                            <hr>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+                        </div>
+                    </div>
+                </uib-tab>
+
+                <uib-tab heading="Query" active="true">
+                    <!-- first row-->
+                    <div class="row">
+                        <!-- radio input panel-->
+                        <div class="col-xs-3 col-xs-offset-2">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h6>Search On</h6>
+                                </div>
+                                <div class="panel-body">
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="radio col-xs-12">
+                                                <label>
+                                                    <input type="radio" name="optionsRadiosContent" id="personRadio"
+                                                           value="person" ng-model="vm.searchContent">
+                                                    Person
+                                                </label>
+                                            </div>
+                                            <div class="radio col-xs-12">
+                                                <label>
+                                                    <input type="radio" name="optionsRadiosContent"
+                                                           id="approvalGroupRadio"
+                                                           value="approvalGroup" ng-model="vm.searchContent">
+                                                    Approval Group
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--ok cancel -->
+                        <div class="col-xs-3 col-xs-offset-4">
+                            <button type="button" class="btn btn-default">Cancel</button>
+                            <button type="button" class="btn btn-default">Ok</button>
+                        </div>
+                    </div>
+
+                    <!-- search criteria row -->
+                    <div class="row">
+                        <div class="col-xs-8 col-xs-offset-2" id="searchCriteriaWrapper">
+
+                            <!-- person search content -->
+                            <div ng-show="vm.searchContent == 'person'">
+                                <div class="panel panel-default">
+                                    <div class="panel-body">
+                                        <form class="form-horizontal">
+                                            <!--login id -->
+                                            <div class="form-group">
+                                                <label for="inputLoginId" class="col-xs-3 control-label">Login
+                                                    ID</label>
+
+                                                <div class="col-xs-9">
+                                                    <input type="text" class="form-control" id="inputLoginId">
+                                                </div>
+                                            </div>
+                                            <!--Department Number-->
+                                            <div class="form-group">
+                                                <label for="inputDepartmentNumber" class="col-xs-3 control-label">Department
+                                                    Number</label>
+
+                                                <div class="col-xs-9">
+                                                    <input type="text" class="form-control" id="inputDepartmentNumber">
+                                                </div>
+                                            </div>
+                                            <!--First Name -->
+                                            <div class="form-group">
+                                                <label for="inputFirstName" class="col-xs-3 control-label">First
+                                                    Name</label>
+
+                                                <div class="col-xs-9">
+                                                    <input type="text" class="form-control" id="inputFirstName">
+                                                </div>
+                                            </div>
+                                            <!--Last Name -->
+                                            <div class="form-group">
+                                                <label for="inputLastName" class="col-xs-3 control-label">Last
+                                                    Name</label>
+
+                                                <div class="col-xs-9">
+                                                    <input type="text" class="form-control" id="inputLastName">
+                                                </div>
+                                            </div>
+                                            <!--Email-->
+                                            <div class="form-group">
+                                                <label for="inputEmail" class="col-xs-3 control-label">Email</label>
+
+                                                <div class="col-xs-9">
+                                                    <input type="email" class="form-control" id="inputEmail">
+                                                </div>
+                                            </div>
+                                        </form>
                                     </div>
                                 </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
+                            </div>
 
-                <!--ok cancel -->
-                <div class="col-xs-3 col-xs-offset-4">
-                    <button type="button" class="btn btn-default">Cancel</button>
-                    <button type="button" class="btn btn-default">Ok</button>
-                </div>
-            </div>
+                            <!-- approvalGropu search content -->
+                            <div ng-show="vm.searchContent == 'approvalGroup'">
+                                <div class="panel panel-default">
+                                    <div class="panel-body">
+                                        <form class="form-horizontal">
+                                            <!--Approval Group -->
+                                            <div class="form-group">
+                                                <label for="inputApprovalGroup" class="col-xs-3 control-label">Approval
+                                                    Group</label>
 
-            <!-- search criteria row -->
-            <div class="row">
-                <div class="col-xs-8 col-xs-offset-2" id="searchCriteriaWrapper">
+                                                <div class="col-xs-9">
+                                                    <input type="text" class="form-control" id="inputApprovalGroup">
+                                                </div>
+                                            </div>
+                                            <!--Department Number-->
+                                            <div class="form-group">
+                                                <label for="inputDescription"
+                                                       class="col-xs-3 control-label">Description</label>
 
-                    <!-- person search content -->
-                    <div ng-show="vm.searchContent == 'person'">
-                        <div class="panel panel-default">
-                            <div class="panel-body">
-                                <form class="form-horizontal">
-                                    <!--login id -->
-                                    <div class="form-group">
-                                        <label for="inputLoginId" class="col-xs-3 control-label">Login
-                                            ID</label>
-
-                                        <div class="col-xs-9">
-                                            <input type="text" class="form-control" id="inputLoginId">
-                                        </div>
+                                                <div class="col-xs-9">
+                                                    <input type="text" class="form-control" id="inputDescription">
+                                                </div>
+                                            </div>
+                                        </form>
                                     </div>
-                                    <!--Department Number-->
-                                    <div class="form-group">
-                                        <label for="inputDepartmentNumber" class="col-xs-3 control-label">Department
-                                            Number</label>
+                                </div>
 
-                                        <div class="col-xs-9">
-                                            <input type="text" class="form-control" id="inputDepartmentNumber">
-                                        </div>
-                                    </div>
-                                    <!--First Name -->
-                                    <div class="form-group">
-                                        <label for="inputFirstName" class="col-xs-3 control-label">First
-                                            Name</label>
-
-                                        <div class="col-xs-9">
-                                            <input type="text" class="form-control" id="inputFirstName">
-                                        </div>
-                                    </div>
-                                    <!--Last Name -->
-                                    <div class="form-group">
-                                        <label for="inputLastName" class="col-xs-3 control-label">Last
-                                            Name</label>
-
-                                        <div class="col-xs-9">
-                                            <input type="text" class="form-control" id="inputLastName">
-                                        </div>
-                                    </div>
-                                    <!--Email-->
-                                    <div class="form-group">
-                                        <label for="inputEmail" class="col-xs-3 control-label">Email</label>
-
-                                        <div class="col-xs-9">
-                                            <input type="email" class="form-control" id="inputEmail">
-                                        </div>
-                                    </div>
-                                </form>
                             </div>
                         </div>
                     </div>
-
-                    <!-- approvalGropu search content -->
-                    <div ng-show="vm.searchContent == 'approvalGroup'">
-                        <div class="panel panel-default">
-                            <div class="panel-body">
-                                <form class="form-horizontal">
-                                    <!--Approval Group -->
-                                    <div class="form-group">
-                                        <label for="inputApprovalGroup" class="col-xs-3 control-label">Approval
-                                            Group</label>
-
-                                        <div class="col-xs-9">
-                                            <input type="text" class="form-control" id="inputApprovalGroup">
-                                        </div>
-                                    </div>
-                                    <!--Department Number-->
-                                    <div class="form-group">
-                                        <label for="inputDescription"
-                                               class="col-xs-3 control-label">Description</label>
-
-                                        <div class="col-xs-9">
-                                            <input type="text" class="form-control" id="inputDescription">
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </uib-tab>
-    </uib-tabset>
-
+                </uib-tab>
+            </uib-tabset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-offset-8 col-xs-4">
+            <button type="button" class="btn btn-default">Cancel</button>
+            <button type="button" class="btn btn-default">Ok</button>
+        </div>
+    </div>
 </div>
