@@ -46,6 +46,7 @@ ncreassign .dx-datagrid-headers .dx-row {
 
 ncreassign .well{
     padding:4px;
+    margin-bottom:0px;
 }
 
 /*
