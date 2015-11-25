@@ -26,7 +26,7 @@ ncreassign .panel-body {
 }
 
 ncreassign #gridContainer {
-    height: 265px;
+    height: 205px;
     width: 100%;
 }
 ncreassign #staticDataHeader .form-control{
