@@ -1,9 +1,10 @@
 'use strict';
+import $log from 'hlog';
 
-console.log('Begin of NclistingController');
+$log.debug('Begin of NclistingController');
 class NclistingController {
 	constructor(){
-        console.log('Constructor NC Main Listing ');
+        $log.debug('Constructor NC Main Listing ');
 		this.name = 'nclisting';
         this.hidden = true;
 
@@ -172,43 +173,43 @@ class NclistingController {
   var gridColumns = [
             {
                 alignment: "center",
-                dataField: 'SerialNumber',
+                dataField: 'SerialNumber'
             },{
                 alignment: "center",
-                dataField: 'NCNumber',
+                dataField: 'NCNumber'
             },{
                 alignment: "center",
-                dataField: 'Status',
+                dataField: 'Status'
             },{
                 alignment: "center",
-                dataField: 'Operation',
+                dataField: 'Operation'
             },{
                 alignment: "center",
-                dataField: 'StepOrder',
+                dataField: 'StepOrder'
             },{
                 alignment: "center",
-                dataField: 'SubStepOrder',
+                dataField: 'SubStepOrder'
             },{
                 alignment: "center",
-                dataField: 'DateStarted',
+                dataField: 'DateStarted'
             },{
                 alignment: "center",
-                dataField: 'StartedBy',
+                dataField: 'StartedBy'
             },{
                 alignment: "center",
-                dataField: 'DateCompleted',
+                dataField: 'DateCompleted'
             },{
                 alignment: "center",
-                dataField: 'CompletedBy',
-            },
+                dataField: 'CompletedBy'
+            }
         ];
         let result = {
             dataSource: this.gridDataSourceConfiguration,
-            columns: gridColumns,            
+            columns: gridColumns,
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             rowClick: function (selecteditems) {
-                location.href = '#nctaskplanscreen'
+                location.href = '#nctaskplanscreen';
             },
             selection: { mode: 'single' },
             stateStoring: {
@@ -217,7 +218,7 @@ class NclistingController {
                 storageKey: 'storage'
             },
             headerFilter: {
-                visible: true,
+                visible: true
             },
             paging: {
                 pageSize: 8
@@ -231,11 +232,11 @@ class NclistingController {
 
         return result;
     }// End of Constructor
-    
+
     navToIpInspectionDetail() {
         location.href = "#nctaskplanscreen";
     }
 }
 
-console.log('End of NclistingController');
+$log.debug('End of NclistingController');
 export default NclistingController;
