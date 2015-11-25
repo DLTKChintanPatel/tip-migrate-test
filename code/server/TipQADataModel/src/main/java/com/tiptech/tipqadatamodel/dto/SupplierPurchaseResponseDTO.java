@@ -1,6 +1,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
+import java.math.BigDecimal;
 
 /**
  *
@@ -42,6 +43,10 @@ public class SupplierPurchaseResponseDTO {
 
     public void setPoLineNumber(Long poLineNumber) {
         this.poLineNumber = poLineNumber;
+    }
+
+    public void setPoLineNumber(BigDecimal poLineNumber){
+        this.poLineNumber = poLineNumber.longValue();
     }
 
     public String getPoLineStatus() {

@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierPurchaseResponseDTO;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.math.BigDecimal;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -75,7 +76,7 @@ public class SupplierPurchaseDAO {
             responseDTO.setSiteCode((String)approval[0]);
             responseDTO.setBusinessUnit((String)approval[1]);
             responseDTO.setPoNumber((String)approval[2]);
-            responseDTO.setPoLineNumber((Long)approval[3]);
+            responseDTO.setPoLineNumber((BigDecimal)approval[3]);
             responseDTO.setPoLineStatus((String)approval[4]);
             responseDTO.setPartNumber((String)approval[5]);
             responseDTO.setPartRevision((String)approval[6]);
