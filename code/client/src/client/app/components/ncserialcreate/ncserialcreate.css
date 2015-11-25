@@ -25,6 +25,10 @@ ncserialcreate .form-height{
 }
 
 ncserialcreate .selectedserial{
-  background-color: #0f2539;
+  background-color: #305496;
   color: white;
+}
+
+.clickable{
+ cursor: pointer;  
 }

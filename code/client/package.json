@@ -25,6 +25,7 @@
     "debug": "^2.2.0",
     "del": "^2.1.0",
     "eslint-config-angular": "^0.4.0",
+    "eslint-plugin-es6-recommended": "^0.1.2",
     "glob": "^6.0.1",
     "gulp": "^3.9.0",
     "gulp-angular-templatecache": "^1.8.0",

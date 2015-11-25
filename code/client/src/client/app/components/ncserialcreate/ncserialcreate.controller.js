@@ -6,6 +6,7 @@ class NcserialcreateController {
 		this.name = 'ncserialcreate';
 		this.currentPage = 0;
 		this.pageSize = 50;
+		this.allSelected = false;
 
 		this.serialNumberList = [
 			{
@@ -37,7 +38,7 @@ class NcserialcreateController {
 				Selected: false
 			},
 			{
-				SerialNumber: '123045678911243109',
+				SerialNumber: '123045678911243108',
 				Selected: false
 			},
 			{
@@ -243,35 +244,34 @@ class NcserialcreateController {
 		];
 
 
-
-
 	}// end of constructor
 	numberOfPages() {
 		$log.debug('number of pages called');
 		return Math.ceil(this.serialNumberList.length / this.pageSize);
 	}
 
-	onclickAllSerialNumbers(selecteditems) {
-		$log.debug('Select All Numbers Onclick');
-		//location.href = '#ncshowheader';
+	onclickAllSerialNumbers() {
+		$log.info('Select All Numbers Onclick');
+		this.allSelected = !this.allSelected;
+		this.serialNumberList.forEach(function(element) {
+			element.Selected = this.allSelected;
+		}, this);
 	}
 
 	onclickCancel() {
-		$log.debug('Create NC Cancel Onclick');
+		$log.info('Create NC Cancel Onclick');
 		location.href = '#nclisting';
 	}
-		onclickCreateNC(selecteditems) {
-		$log.debug('Create NC Cancel Onclick');
+	
+	onclickCreateNC(selecteditems) {
+		$log.info('Create NC Cancel Onclick');
 		//location.href = '#nonconformance';
 		alert('Creating NC!');
 	}
-		onclickToggleSelected(selected) {
-		$log.debug('toggle selected Onclick');
-alert('selected ' + selected);
-		if (selected)
-		{
-			
-		}
+	
+	onclickToggleSelected(index) {
+		$log.info('toggle selected Onclick');
+		this.serialNumberList[index].Selected = !this.serialNumberList[index].Selected;
 	}
 }
 
