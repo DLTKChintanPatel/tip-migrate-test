@@ -1,31 +1,27 @@
-.nclisting {
-	color: red;
-}
-
-ipinspection .h1, .h2, .h3, h1, h2, h3, .margin2 {
+nclisting .h1, .h2, .h3, h1, h2, h3, .margin2 {
     margin-top: 2px;
     margin-bottom: 2px;
 }
 
-ipinspection #gridContainer {
+nclisting #gridContainer {
     height: 365px;
     width: 100%;
 }
-ipinspection #staticDataHeader .form-control{
+nclisting #staticDataHeader .form-control{
   width:75%
 }
 
-ipinspection hr {
+nclisting hr {
   margin-top: 3px;
   margin-bottom: 3px;
   background-color: black;
   height: 2px;
 }
 
-ipinspection .dx-datagrid-headers .dx-row {
+nclisting .dx-datagrid-headers .dx-row {
   background-color: #E7EBF2;
 }
 
-ipinspection .well{
+nclisting .well{
   padding:4px;
 }

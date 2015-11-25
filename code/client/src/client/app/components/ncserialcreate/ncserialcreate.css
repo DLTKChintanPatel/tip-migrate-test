@@ -1,0 +1,34 @@
+ncserialcreate .h1, .h2, .h3, h1, h2, h3, .margin2 {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+ncserialcreate hr {
+  margin-top: 3px;
+  margin-bottom: 3px;
+  background-color: black;
+  height: 2px;
+}
+
+ncserialcreate .trace-span-format {
+  width: 150px;
+  height: 25px;
+  background-color: white;
+  margin: 4px;
+  padding: 3px;
+  font-size: 1.1em;
+  font-weight: normal;
+}
+
+ncserialcreate .form-height{
+  height: 355px;
+}
+
+ncserialcreate .selectedserial{
+  background-color: #305496;
+  color: white;
+}
+
+.clickable{
+ cursor: pointer;  
+}
