@@ -1,0 +1,63 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.SrPnCert;
+import com.tiptech.tipqadatamodel.dto.PartCertificationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartCertificationsResponseDTO;
+import java.util.ArrayList;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Criterion;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author lgh
+ */
+
+@Repository
+@Transactional
+public class PartCertificationsDAO {
+
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    public List<PartCertificationsResponseDTO> getPartCertifications(PartCertificationsRequestDTO aPartCertificationsRequest) { 
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrPnCert.class);
+        
+        Criterion bu1 = Restrictions.eq("businessUnit", aPartCertificationsRequest.getBusinessUnit());
+        Criterion bu2 = Restrictions.eq("businessUnit", aPartCertificationsRequest.getMBU());
+        
+        cr.add(Restrictions.eq("supplierNumber", aPartCertificationsRequest.getSupplier()));
+        cr.add(Restrictions.or(bu1, bu2));      
+        
+        if ((aPartCertificationsRequest.getActivateSupplierBySiteCode()) && (aPartCertificationsRequest.getSiteCode() != null))
+            cr.add(Restrictions.eq("siteCode", aPartCertificationsRequest.getSiteCode()));
+
+        List<SrPnCert> pnCerts = cr.list();
+        
+        List<PartCertificationsResponseDTO> partCertifications = new ArrayList(pnCerts.size());
+        for (SrPnCert pnCert: pnCerts){
+            PartCertificationsResponseDTO responseDTO = new PartCertificationsResponseDTO();
+            responseDTO.setSiteCode(pnCert.getSiteCode());
+            responseDTO.setBusinessUnit(pnCert.getBusinessUnit());
+            responseDTO.setPartNumber(pnCert.getPartNumber());
+            responseDTO.setCertified((pnCert.getCertificationFlag() == "T"));
+            responseDTO.setLoginId(pnCert.getLoginId());
+            responseDTO.setChangeDate(pnCert.getChangeDate());
+        }
+        
+        return partCertifications;
+    }
+    
+}

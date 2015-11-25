@@ -9,9 +9,16 @@
         http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
         http://www.springframework.org/schema/security
         http://www.springframework.org/schema/security/spring-security.xsd">
- 
-    <import resource="classpath:tipQADataModelContext.xml"/>
+     
+    <bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
+        <property name="driverClassName" value="oracle.jdbc.driver.OracleDriver" />
+        <property name="url" value="jdbc:oracle:thin:@ora12c:1521:ORA12C" />
+        <property name="username" value="test_78" />
+        <property name="password" value="test_78" />
+    </bean>    
     
+    <import resource="classpath:tipQADataModelContext.xml"/>
+ 
     <mvc:annotation-driven />
     <context:component-scan base-package="com.tiptech" />
     <mvc:resources mapping="/resources/**" location="/resources/" />
