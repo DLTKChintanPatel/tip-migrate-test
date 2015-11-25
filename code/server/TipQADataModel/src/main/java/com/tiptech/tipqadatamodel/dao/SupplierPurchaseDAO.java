@@ -30,7 +30,7 @@ public class SupplierPurchaseDAO {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT R.SITE_CODE, R.BUSINESS_UNIT, R.PO_NUMBER, R.PO_LINE, R.PO_LINE_STATUS, R.PART_NUMBER, R.PART_REVISION, ");
-        sql.append("R.SCHEDULE_DATE, R.DATE_ORG_PROMISED, G_ITEM_MASTER.COMM_REF_NUM, G_ITEM_MASTER.PART_GROUP ");
+        sql.append("R.SCHEDULE_DATE, R.DATE_ORG_PROMISED, I.COMM_REF_NUM, I.PART_GROUP ");
         sql.append("FROM RI_PO_LINE_ITEM R ");
         sql.append("LEFT JOIN G_ITEM_MASTER I ON (R.PART_NUMBER = I.PART_NUMBER) AND (I.BUSINESS_UNIT IN (:BUSINESS_UNIT, :MBU)) ");
         sql.append("WHERE R.SUPPLIER = :SUPPLIER_NUMBER ");
