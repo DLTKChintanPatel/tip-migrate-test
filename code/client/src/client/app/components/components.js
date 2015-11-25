@@ -8,6 +8,7 @@ import NcListing from './nclisting/nclisting';
 import NcShowHeader from './ncshowheader/ncshowheader';
 import NcSerialNumbers from './ncserialnumbers/ncserialnumbers';
 import NcWorkFlow from './ncworkflow/ncworkflow';
+import NcReAssign from './ncreassign/ncreassign';
 
 export default angular.module('app.components', [
     Ipinspection.name,
@@ -18,5 +19,6 @@ export default angular.module('app.components', [
     NcListing.name,
     NcShowHeader.name,
     NcSerialNumbers.name,
-    NcWorkFlow.name
+    NcWorkFlow.name,
+    NcReAssign.name
 ]);
