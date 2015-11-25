@@ -5,6 +5,7 @@ class NcreassignController {
 	constructor(){
 		this.name = 'ncreassign';
         this.searchContent="person";
+        this.currentlyAssignedTo="Santa";
 	}
 }
 
