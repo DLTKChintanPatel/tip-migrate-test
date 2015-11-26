@@ -1,0 +1,216 @@
+'use strict';
+import $log from 'hlog';
+
+class NctaskplanController {
+    constructor() {
+        this.name = 'nctaskplan';
+        this.gridDataSourceConfiguration = {
+            store: [
+                {
+                    taskCode: 'T1',
+                    description: 'First Task',
+                    taskSequence: 1,
+                    ncLetter: 'A',
+                    taskComplete: true,
+                    inspectionComplete: true,
+                    assignedTo: 'Santa',
+                    dateActionDue: '11/23/2015',
+                    dateExtended: '',
+                    completedBy: 'mjk1234',
+                    dateInspected: '11/21/2015',
+                    inspectedBy: 'Santa'
+                },
+                {
+                    taskCode: 'T2',
+                    description: 'Second Task',
+                    taskSequence: 2,
+                    ncLetter: 'A',
+                    taskComplete: true,
+                    inspectionComplete: false,
+                    assignedTo: 'Santa',
+                    dateActionDue: '11/23/2015',
+                    dateExtended: '',
+                    completedBy: 'mjk1234',
+                    dateInspected: '',
+                    inspectedBy: 'Santa'
+                },
+                {
+                    taskCode: 'T3',
+                    description: 'Third Task',
+                    taskSequence: 1,
+                    ncLetter: 'A',
+                    taskComplete: false,
+                    inspectionComplete: false,
+                    assignedTo: 'Santa',
+                    dateActionDue: '11/23/2015',
+                    dateExtended: '',
+                    completedBy: 'mjk1234',
+                    dateInspected: '',
+                    inspectedBy: 'Santa'
+                },
+                {
+                    taskCode: 'T4',
+                    description: 'Fourth Task',
+                    taskSequence: 1,
+                    ncLetter: 'B',
+                    taskComplete: false,
+                    inspectionComplete: false,
+                    assignedTo: 'Santa',
+                    dateActionDue: '11/23/2015',
+                    dateExtended: '',
+                    completedBy: 'mjk1234',
+                    dateInspected: '',
+                    inspectedBy: 'Santa'
+                },
+                {
+                    taskCode: 'T5',
+                    description: 'Fifth Task',
+                    taskSequence: 1,
+                    ncLetter: 'B',
+                    taskComplete: false,
+                    inspectionComplete: false,
+                    assignedTo: 'Santa',
+                    dateActionDue: '11/23/2015',
+                    dateExtended: '',
+                    completedBy: 'mjk1234',
+                    dateInspected: '',
+                    inspectedBy: 'Santa'
+                },
+                {
+                    taskCode: 'T6',
+                    description: 'Sixth Task',
+                    taskSequence: 9,
+                    ncLetter: 'C',
+                    taskComplete: false,
+                    inspectionComplete: false,
+                    assignedTo: 'Santa',
+                    dateActionDue: '11/23/2015',
+                    dateExtended: '',
+                    completedBy: 'mjk1234',
+                    dateInspected: '',
+                    inspectedBy: 'Santa'
+                },
+                {
+                    taskCode: 'T7',
+                    description: 'Seventh Task',
+                    taskSequence: 5,
+                    ncLetter: 'F',
+                    taskComplete: false,
+                    inspectionComplete: false,
+                    assignedTo: 'Santa',
+                    dateActionDue: '11/23/2015',
+                    dateExtended: '',
+                    completedBy: 'mjk1234',
+                    dateInspected: '',
+                    inspectedBy: 'Santa'
+                },
+                {
+                    taskCode: 'T8',
+                    description: 'Eigth Task',
+                    taskSequence: 1,
+                    ncLetter: 'P',
+                    taskComplete: false,
+                    inspectionComplete: false,
+                    assignedTo: 'Santa',
+                    dateActionDue: '11/23/2015',
+                    dateExtended: '',
+                    completedBy: 'mjk1234',
+                    dateInspected: '',
+                    inspectedBy: 'Santa'
+                }
+            ]
+        };
+    }
+
+    navToEditNc() {
+
+    }
+
+    get gridConfiguration() {
+
+        var gridColumns = [
+            {
+                alignment: "center",
+                dataField: 'taskCode',
+                caption: 'Task Code',
+                dataType: 'string'
+            }, {
+                alignment: "center",
+                dataField: 'description',
+                caption: 'Description',
+                dataType: 'string'
+            }, {
+                alignment: "center",
+                dataField: 'taskSequence',
+                caption: 'Task Sequence',
+                dataType: 'number'
+            }, {
+                alignment: "center",
+                dataField: 'ncLetter',
+                caption: 'NC Letter',
+                dataType: 'string'
+            }, {
+                alignment: "center",
+                dataField: 'taskComplete',
+                caption: 'Task Complete',
+                dataType: 'boolean'
+            }, {
+                alignment: "center",
+                dataField: 'inspectionComplete',
+                caption: 'Inspection Complete',
+                dataType: 'boolean'
+            }, {
+                alignment: "center",
+                dataField: 'assignedTo',
+                caption: 'Assigned To',
+                dataType: 'string'
+            }, {
+                alignment: "center",
+                dataField: 'dateActionDue',
+                caption: 'Date Action Due',
+                dataType: 'date'
+            }, {
+                alignment: "center",
+                dataField: 'dateExtended',
+                caption: 'Date Extended'
+            }, {
+                alignment: "center",
+                dataField: 'dateCompletedBy',
+                caption: 'Date Completed By',
+                dataType: 'date'
+            }, {
+                alignment: "center",
+                dataField: 'dateInspected',
+                caption: 'Date Inspected',
+                dataType: 'date'
+            }, {
+                alignment: "center",
+                dataField: 'inspectedBy',
+                caption: 'Inspected By',
+                dataType: 'string'
+            }
+
+        ];
+        let result = {
+
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            columns: gridColumns,
+            dataSource: this.gridDataSourceConfiguration,
+            editing: {
+                editMode: 'cell',
+                editEnabled: true
+            },
+            paging: {pageSize: 5},
+            rowAlternationEnabled: true,
+            selection: {mode: 'single'},
+            wordWrapEnabled: true
+        };
+
+        return result;
+    }
+}
+
+
+export default NctaskplanController;
