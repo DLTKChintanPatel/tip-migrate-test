@@ -205,10 +205,32 @@ class NctaskplanController {
             paging: {pageSize: 5},
             rowAlternationEnabled: true,
             selection: {mode: 'single'},
-            wordWrapEnabled: true
+            wordWrapEnabled: true,
+            onCellClick: this.onCellClick
         };
-
         return result;
+    }
+
+    onCellClick(clickedCell){
+        let column = clickedCell.column;
+        let dataField = column.dataField;
+        let data = clickedCell.data;
+
+        $log.info('clickedCell.. dataField ',dataField,' data ',JSON.stringify(data));
+
+        if (angular.equals(dataField,'inspectionComplete')){
+            let value = clickedCell.data.inspectionComplete;
+            clickedCell.data.inspectionComplete = !value;
+
+            if(value) {
+                clickedCell.data.dateInspected = new Date();
+            }
+        }else if (angular.equals(dataField,'taskComplete')){
+
+        }else{
+            $log.info('Not processing cellclick for dataField: ',dataField);
+        }
+
     }
 }
 
