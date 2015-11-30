@@ -253,7 +253,7 @@ class NcserialcreateController {
 	onclickAllSerialNumbers() {
 		$log.info('Select All Numbers Onclick');
 		this.allSelected = !this.allSelected;
-		this.serialNumberList.forEach(function(element) {
+		this.serialNumberList.forEach(function (element) {
 			element.Selected = this.allSelected;
 		}, this);
 	}
@@ -262,19 +262,16 @@ class NcserialcreateController {
 		$log.info('Create NC Cancel Onclick');
 		location.href = '#nclisting';
 	}
-	
+
 	onclickCreateNC(selecteditems) {
 		$log.info('Create NC Cancel Onclick');
-		//location.href = '#nonconformance';
-		alert('Creating NC!');
-	}
-	
-	onclickToggleSelected(index) {
-		$log.info('toggle selected Onclick');
-		this.serialNumberList[index].Selected = !this.serialNumberList[index].Selected;
+		for (var i = this.serialNumberList.length - 1; i >= 0; i--) {
+			if (this.serialNumberList[i].Selected) {
+				//add to selected list to create Noncon.
+				this.serialNumberList.splice(i, 1);
+			}
+		}
 	}
 }
-
-
 
 export default NcserialcreateController;
