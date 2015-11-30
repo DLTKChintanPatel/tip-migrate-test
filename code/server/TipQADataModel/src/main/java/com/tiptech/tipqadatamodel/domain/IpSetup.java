@@ -57,6 +57,8 @@ public class IpSetup  implements java.io.Serializable {
      private String lockoutZCritInspLevel;
      private String reqNewCritReadyAppr;
 
+     // This transient value is used to handle special characters in the DFLT_KEY_VALUE column
+     private String cleanDfltKeyValue;
     public IpSetup() {
     }
 
@@ -451,9 +453,13 @@ public class IpSetup  implements java.io.Serializable {
         this.reqNewCritReadyAppr = reqNewCritReadyAppr;
     }
 
-
-
-
+    public String getCleanDfltKeyValue() {
+        if ("N/A".equals(this.dfltKeyValue)) {
+            return "N//A";
+        } else {
+            return this.dfltKeyValue;
+        }
+    }
 }
 
 

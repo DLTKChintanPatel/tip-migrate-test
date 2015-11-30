@@ -3,60 +3,60 @@ package com.tiptech.tipqadatamodel.dto;
 import java.math.BigDecimal;
 import java.util.Date;
 
-public class SpecificCriteriaDTO {
+public class InspectionCriteriaDTO {
 
-    private long critSN;
+    private Long critSN;
     private String critCode;
     private String critType;
-    private long critRev;
+    private Long critRev;
     private String critDesc;
     private String blankCritDesc;
     private String businessUnit;
     private String originatingBusinessUnit;
-    private long revision;
+    private Long revision;
     private String loginID;
     private String skillLevel;
-    private long sampleSize;
+    private Long sampleSize;
     private boolean measurementRequired;
     private String toleranceType;
     private String measurementType;
     private String preloadQtyType;
-    private long numberRowsPerPiece;
+    private Long numberRowsPerPiece;
     private BigDecimal specMin;
     private BigDecimal specMax;
     private BigDecimal target;
     private BigDecimal measure;
     private String attribute;
-    private long numResultSN;
+    private Long numResultSN;
     private String serialNumber;
     private String piece;
-    private long passQty;
-    private long failQty;
+    private Long passQty;
+    private Long failQty;
     private String operationStatus;
     private String defectCode;
     private String result;
-    private long resultMTSN;
+    private Long resultMTSN;
     private String instructions;
-    private long instructionsMTSN;
-    private long blankInstructionsMTSN;
+    private Long instructionsMTSN;
+    private Long blankInstructionsMTSN;
     private String blankInstructions;
     private Date revisionDate;
-    private long critGroupOrder;
-    private long critCodeOrder;
-    private long attachmentGrp;
+    private Long critGroupOrder;
+    private Long critCodeOrder;
+    private Long attachmentGrp;
     private String periodType;
     private String internalCritType;
-    private long resultAttachmentGrp;
-    private long attachmentGrpViewable;
+    private Long resultAttachmentGrp;
+    private Long attachmentGrpViewable;
     private String whoModified;
     private Date dateModified;
-    private long rowOrder;
+    private Long rowOrder;
 
-    public long getCritSN() {
+    public Long getCritSN() {
         return critSN;
     }
 
-    public void setCritSN(long critSN) {
+    public void setCritSN(Long critSN) {
         this.critSN = critSN;
     }
 
@@ -76,11 +76,11 @@ public class SpecificCriteriaDTO {
         this.critType = critType;
     }
 
-    public long getCritRev() {
+    public Long getCritRev() {
         return critRev;
     }
 
-    public void setCritRev(long critRev) {
+    public void setCritRev(Long critRev) {
         this.critRev = critRev;
     }
 
@@ -116,11 +116,11 @@ public class SpecificCriteriaDTO {
         this.originatingBusinessUnit = originatingBusinessUnit;
     }
 
-    public long getRevision() {
+    public Long getRevision() {
         return revision;
     }
 
-    public void setRevision(long revision) {
+    public void setRevision(Long revision) {
         this.revision = revision;
     }
 
@@ -140,11 +140,11 @@ public class SpecificCriteriaDTO {
         this.skillLevel = skillLevel;
     }
 
-    public long getSampleSize() {
+    public Long getSampleSize() {
         return sampleSize;
     }
 
-    public void setSampleSize(long sampleSize) {
+    public void setSampleSize(Long sampleSize) {
         this.sampleSize = sampleSize;
     }
 
@@ -180,11 +180,11 @@ public class SpecificCriteriaDTO {
         this.preloadQtyType = preloadQtyType;
     }
 
-    public long getNumberRowsPerPiece() {
+    public Long getNumberRowsPerPiece() {
         return numberRowsPerPiece;
     }
 
-    public void setNumberRowsPerPiece(long numberRowsPerPiece) {
+    public void setNumberRowsPerPiece(Long numberRowsPerPiece) {
         this.numberRowsPerPiece = numberRowsPerPiece;
     }
 
@@ -228,11 +228,11 @@ public class SpecificCriteriaDTO {
         this.attribute = attribute;
     }
 
-    public long getNumResultSN() {
+    public Long getNumResultSN() {
         return numResultSN;
     }
 
-    public void setNumResultSN(long numResultSN) {
+    public void setNumResultSN(Long numResultSN) {
         this.numResultSN = numResultSN;
     }
 
@@ -252,19 +252,19 @@ public class SpecificCriteriaDTO {
         this.piece = piece;
     }
 
-    public long getPassQty() {
+    public Long getPassQty() {
         return passQty;
     }
 
-    public void setPassQty(long passQty) {
+    public void setPassQty(Long passQty) {
         this.passQty = passQty;
     }
 
-    public long getFailQty() {
+    public Long getFailQty() {
         return failQty;
     }
 
-    public void setFailQty(long failQty) {
+    public void setFailQty(Long failQty) {
         this.failQty = failQty;
     }
 
@@ -292,11 +292,11 @@ public class SpecificCriteriaDTO {
         this.result = result;
     }
 
-    public long getResultMTSN() {
+    public Long getResultMTSN() {
         return resultMTSN;
     }
 
-    public void setResultMTSN(long resultMTSN) {
+    public void setResultMTSN(Long resultMTSN) {
         this.resultMTSN = resultMTSN;
     }
 
@@ -308,19 +308,19 @@ public class SpecificCriteriaDTO {
         this.instructions = instructions;
     }
 
-    public long getInstructionsMTSN() {
+    public Long getInstructionsMTSN() {
         return instructionsMTSN;
     }
 
-    public void setInstructionsMTSN(long instructionsMTSN) {
+    public void setInstructionsMTSN(Long instructionsMTSN) {
         this.instructionsMTSN = instructionsMTSN;
     }
 
-    public long getBlankInstructionsMTSN() {
+    public Long getBlankInstructionsMTSN() {
         return blankInstructionsMTSN;
     }
 
-    public void setBlankInstructionsMTSN(long blankInstructionsMTSN) {
+    public void setBlankInstructionsMTSN(Long blankInstructionsMTSN) {
         this.blankInstructionsMTSN = blankInstructionsMTSN;
     }
 
@@ -340,27 +340,27 @@ public class SpecificCriteriaDTO {
         this.revisionDate = revisionDate;
     }
 
-    public long getCritGroupOrder() {
+    public Long getCritGroupOrder() {
         return critGroupOrder;
     }
 
-    public void setCritGroupOrder(long critGroupOrder) {
+    public void setCritGroupOrder(Long critGroupOrder) {
         this.critGroupOrder = critGroupOrder;
     }
 
-    public long getCritCodeOrder() {
+    public Long getCritCodeOrder() {
         return critCodeOrder;
     }
 
-    public void setCritCodeOrder(long critCodeOrder) {
+    public void setCritCodeOrder(Long critCodeOrder) {
         this.critCodeOrder = critCodeOrder;
     }
 
-    public long getAttachmentGrp() {
+    public Long getAttachmentGrp() {
         return attachmentGrp;
     }
 
-    public void setAttachmentGrp(long attachmentGrp) {
+    public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
 
@@ -380,19 +380,19 @@ public class SpecificCriteriaDTO {
         this.internalCritType = internalCritType;
     }
 
-    public long getResultAttachmentGrp() {
+    public Long getResultAttachmentGrp() {
         return resultAttachmentGrp;
     }
 
-    public void setResultAttachmentGrp(long resultAttachmentGrp) {
+    public void setResultAttachmentGrp(Long resultAttachmentGrp) {
         this.resultAttachmentGrp = resultAttachmentGrp;
     }
 
-    public long getAttachmentGrpViewable() {
+    public Long getAttachmentGrpViewable() {
         return attachmentGrpViewable;
     }
 
-    public void setAttachmentGrpViewable(long attachmentGrpViewable) {
+    public void setAttachmentGrpViewable(Long attachmentGrpViewable) {
         this.attachmentGrpViewable = attachmentGrpViewable;
     }
 
@@ -412,11 +412,11 @@ public class SpecificCriteriaDTO {
         this.dateModified = dateModified;
     }
 
-    public long getRowOrder() {
+    public Long getRowOrder() {
         return rowOrder;
     }
 
-    public void setRowOrder(long rowOrder) {
+    public void setRowOrder(Long rowOrder) {
         this.rowOrder = rowOrder;
     }
 

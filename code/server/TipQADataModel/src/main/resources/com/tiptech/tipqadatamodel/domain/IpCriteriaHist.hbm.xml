@@ -30,7 +30,7 @@
     <property name="critCode" type="string">
       <column length="20" name="CRIT_CODE"/>
     </property>
-    <property name="critRev" type="long">
+    <property name="critRev" type="java.lang.Long">
       <column name="CRIT_REV" not-null="true" precision="10" scale="0">
         <comment>Revision: An alpha character denoting the number of times the Criteria Code has been revised from one or more statuses and reprocessed in the
                 system.</comment>
