@@ -6,7 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
-import com.tiptech.tipqadatamodel.dto.PartCertificationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCertificationsResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +30,7 @@ public class PartCertificationsDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<PartCertificationsResponseDTO> getPartCertifications(PartCertificationsRequestDTO aPartCertificationsRequest) { 
+    public List<PartCertificationsResponseDTO> getPartCertifications(SupplierPortalRequestDTO aPartCertificationsRequest) { 
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(SrPnCert.class);
