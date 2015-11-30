@@ -17,7 +17,9 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
     private String warehouse;
     private String programCode;
     private String[] processCodes;
-
+    private String commRefNum;
+    private String partGroup;
+    
     public String getOrderNum() {
         return orderNum;
     }
@@ -138,4 +140,19 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
         this.processCodes = processCodes;
     }
 
+    public String getCommRefNum() {
+        return commRefNum;
+    }
+
+    public void setCommRefNum(String commRefNum) {
+        this.commRefNum = commRefNum;
+    }
+
+    public String getPartGroup() {
+        return partGroup;
+    }
+
+    public void setPartGroup(String partGroup) {
+        this.partGroup = partGroup;
+    }
 }

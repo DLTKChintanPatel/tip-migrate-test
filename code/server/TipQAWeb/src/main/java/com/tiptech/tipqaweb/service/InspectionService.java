@@ -6,13 +6,20 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
-import com.tiptech.tipqadatamodel.dto.SpecificCriteriaDTO;
+import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
+import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
+import com.tiptech.tipqadatamodel.enums.CriteriaType;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionResponseDTO;
+import com.tiptech.tipqaweb.util.CalculationHelper;
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,19 +33,22 @@ public class InspectionService {
 
     @Autowired
     UserService userService;
-    
+
     @Autowired
     WorkOrderDAO workOrderDAO;
 
     public InspectionResponseDTO getInspectionDTO(InspectionListingRequestDTO inspectionListingRequestDTO) throws Exception {
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
+        List<InspectionCriteriaDTO> criteriaDTOList = new ArrayList();
 
-        // Populate values from request dto.
+        // default the values from the request dto.
         BeanUtils.copyProperties(inspectionResponseDTO, inspectionListingRequestDTO);
 
-        // Get the IP Setup.
         IpSetup ipSetup = inspectionDAO.getIpSetup(inspectionListingRequestDTO.getBusinessUnit());
         inspectionResponseDTO.setIpSetup(ipSetup);
+
+        IpType ipType = inspectionDAO.getIpType(inspectionListingRequestDTO.getIpType(), inspectionListingRequestDTO.getBusinessUnit());
+        inspectionResponseDTO.setIpTypeObj(ipType);
 
         Map securityGroupMap = inspectionListingRequestDTO.getSecurityGroupMap();
         String allowIpUseCriteriaStatus = (String) securityGroupMap.get("securityGroupMap");
@@ -49,20 +59,172 @@ public class InspectionService {
         inspectionResponseDTO.setgSkillsToEmpList(gSkillsToEmpList);
 
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(inspectionListingRequestDTO.getOrderNum(), inspectionListingRequestDTO.getBusinessUnit());
-        
-        List<SpecificCriteriaDTO> specificCriteriaDTOList = inspectionDAO.getCriteria(inspectionListingRequestDTO.getProcessCodes(), inspectionListingRequestDTO.getLotQty(), inspectionListingRequestDTO.getBusinessUnit(), gWorkOrders.getPartNumber(), inspectionListingRequestDTO.getOperation(), gWorkOrders.getCustomerId(), inspectionListingRequestDTO.getStepOrder(), inspectionListingRequestDTO.getSubStepOrder(), gWorkOrders.getPartRevision(), gWorkOrders.getHostOrganization(), inspectionListingRequestDTO.getMasterBusinessUnit(), inspectionListingRequestDTO.getLoginId(), ipSetup.getReqCritApproval(), ipSetup.getDfltKeyValue());
 
-        specificCriteriaDTOList = filterCriteria(specificCriteriaDTOList);
-        
+        Long stepOrder = inspectionListingRequestDTO.getStepOrder() == null ? null : new Long(inspectionListingRequestDTO.getStepOrder());
+        Long subStepOrder = inspectionListingRequestDTO.getSubStepOrder() == null ? null : new Long(inspectionListingRequestDTO.getSubStepOrder());
+        List<IpCriteriaIntfc> ipCriteriaList = inspectionDAO.getSpecificCriteria(inspectionListingRequestDTO.getProcessCodes(), inspectionListingRequestDTO.getLotQty(), inspectionListingRequestDTO.getBusinessUnit(), gWorkOrders.getPartNumber(), inspectionListingRequestDTO.getOperation(), gWorkOrders.getCustomerId(),
+                stepOrder, subStepOrder, gWorkOrders.getPartRevision(), gWorkOrders.getHostOrganization(), inspectionListingRequestDTO.getMasterBusinessUnit(), inspectionListingRequestDTO.getLoginId(), ipSetup.getReqCritApproval(), ipSetup.getCleanDfltKeyValue());
+        criteriaDTOList = filterSpecificCriteria(ipCriteriaList, inspectionListingRequestDTO.getLotQty(), ipType);
+
+        List<IpCriteriaIntfc> ipCommonCriteria = new ArrayList();
+        for (CriteriaType criteriaType : CriteriaType.values()) {
+            if (criteriaType.name().equals("C") || criteriaType.name().equals("P") || criteriaType.name().equals("R")) {
+                ipCommonCriteria.addAll(inspectionDAO.getCommonCriteria(inspectionListingRequestDTO.getProcessCodes(), inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getOperation(),
+                        inspectionListingRequestDTO.getMasterBusinessUnit(), ipSetup.getReqCritApproval(), criteriaType.name(), inspectionListingRequestDTO.getCommRefNum(),
+                        inspectionListingRequestDTO.getPartGroup()));
+                criteriaDTOList.addAll(loadCommonCriteria(ipCommonCriteria, criteriaType, inspectionListingRequestDTO.getLotQty(), ipType));
+            }
+        }
+
+        if (( criteriaDTOList==null || criteriaDTOList.isEmpty()) && ("T".equals(ipType.getUseDefIfnoCrit()))) {
+            List<IpCriteriaIntfc> defaultCriteriaList = new ArrayList();
+            String businessUnitForCriteria = new String();
+            if ((inspectionListingRequestDTO.getMasterBusinessUnit() == null ) || (inspectionListingRequestDTO.getMasterBusinessUnit().trim().length()==0)) {
+                businessUnitForCriteria = inspectionListingRequestDTO.getBusinessUnit();
+            } else {    
+                businessUnitForCriteria = inspectionListingRequestDTO.getMasterBusinessUnit();
+            }
+            defaultCriteriaList = inspectionDAO.getCriteria(businessUnitForCriteria);
+            criteriaDTOList.addAll(loadDefaultCriteria(defaultCriteriaList, inspectionListingRequestDTO.getLotQty(), ipType));
+        }
+
+        inspectionResponseDTO.setSpecificCriteriaDTOList(criteriaDTOList);
+
         return inspectionResponseDTO;
     }
-    
-    private List<SpecificCriteriaDTO> filterCriteria(List<SpecificCriteriaDTO> specificCriteriaDTOList) {
-        for (SpecificCriteriaDTO specificCriteriaDTO: specificCriteriaDTOList) {
-            boolean loadThis = false;
-            //TODO: RJH - RESUME HERE if (("S".equals(specificCriteriaDTO.getPeriodType()) && (specificCriteriaDTO. > new Date())));
+
+    private List<InspectionCriteriaDTO> filterSpecificCriteria(List<IpCriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType) throws Exception {
+        List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCriteriaList.size());
+        for (IpCriteriaIntfc ipCriteria : ipCriteriaList) {
+            int qtyCompare = ipCriteria.getQuantity().compareTo(new BigDecimal(0L));
+
+            BigDecimal totalQuantity = ipCriteria.getQuantityCount().add(new BigDecimal(lotQty));
+            int totalQtyCompare = totalQuantity.compareTo(ipCriteria.getQuantity());
+
+            BigDecimal qtyPlusOne = ipCriteria.getQuantityCount().add(new BigDecimal(1L));
+            int qtyPlusOneCompare = qtyPlusOne.compareTo(ipCriteria.getQuantity());
+
+            if (("S".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateNextLoad().after(new Date())))) {
+                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
+                break;
+            }
+            if (("E".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateExpires().before(new Date())))) {
+                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
+                break;
+            }
+            if (("E".equals(ipCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == 1))) {
+                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
+                break;
+            }
+            if (("E".equals(ipCriteria.getPeriodType()) && ("L".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == 1))) {
+                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
+                break;
+            }
+            if (("Q".equals(ipCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == -1))) {
+                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, true, ipType, lotQty);
+                break;
+            }
+            if (("Q".equals(ipCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == -1))) {
+                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, true, ipType, lotQty);
+                break;
+            }
         }
-        
+        return inspectionCriteriaDTOList;
+    }
+
+    private List<InspectionCriteriaDTO> loadSpecificCriteriaDTO(List<InspectionCriteriaDTO> specificCriteriaDTOList, IpCriteriaIntfc ipCriteria, boolean isHidden, IpType ipType, Integer lotQty) throws Exception {
+        InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
+        BeanUtils.copyProperties(inspectionCriteriaDTO, ipCriteria);
+
+        if (isHidden) {
+            inspectionCriteriaDTO.setCritType("H");
+        } else {
+            inspectionCriteriaDTO.setCritType("D");
+        }
+
+        inspectionCriteriaDTO.setOriginatingBusinessUnit(ipCriteria.getBusinessUnit());
+        if ("Y".equals(ipCriteria.getMeasurementReq())) {
+            inspectionCriteriaDTO.setMeasurementRequired(true);
+        } else {
+            inspectionCriteriaDTO.setMeasurementRequired(true);
+        }
+
+        inspectionCriteriaDTO.setCritGroupOrder(ipType.getSpecGrpOrd());
+        inspectionCriteriaDTO.setPassQty(0L);
+        inspectionCriteriaDTO.setFailQty(0L);
+        inspectionCriteriaDTO.setRevision(0L);
+        inspectionCriteriaDTO.setInternalCritType("N");
+        inspectionCriteriaDTO.setSampleSize(CalculationHelper.getSamplingValues(ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), lotQty.longValue()).longValue());
+
+        specificCriteriaDTOList.add(inspectionCriteriaDTO);
+
         return specificCriteriaDTOList;
+    }
+
+    private List<InspectionCriteriaDTO> loadCommonCriteria(List<IpCriteriaIntfc> ipCommonCriteriaList, CriteriaType criteriaType, Integer lotQty, IpType ipType) throws Exception {
+        List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCommonCriteriaList.size());
+        for (IpCriteriaIntfc ipCriteriaIntfc : ipCommonCriteriaList) {
+            InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
+
+            BeanUtils.copyProperties(inspectionCriteriaDTO, ipCriteriaIntfc);
+
+            inspectionCriteriaDTO.setCritType(criteriaType.getDescr());
+            inspectionCriteriaDTO.setMeasurementRequired(ipCriteriaIntfc.getMeasurementReq().equals("Y") ? true : false);
+
+            inspectionCriteriaDTO.setCritGroupOrder(deriveCritGroupOrder(criteriaType.name(), ipType));
+
+            inspectionCriteriaDTO.setPassQty(0L);
+            inspectionCriteriaDTO.setFailQty(0L);
+            inspectionCriteriaDTO.setRevision(0L);
+
+            inspectionCriteriaDTO.setInternalCritType("N");
+
+            inspectionCriteriaDTO.setSampleSize(CalculationHelper.getSamplingValues(ipCriteriaIntfc.getPlanCode(), ipCriteriaIntfc.getPercentQty(), lotQty.longValue()).longValue());
+        }
+
+        return inspectionCriteriaDTOList;
+    }
+
+    private List<InspectionCriteriaDTO> loadDefaultCriteria(List<IpCriteriaIntfc> ipDefaultCriteriaList, Integer lotQty, IpType ipType) throws Exception {
+        List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipDefaultCriteriaList.size());
+        for (IpCriteriaIntfc ipCriteriaIntfc : ipDefaultCriteriaList) {
+            InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
+
+            BeanUtils.copyProperties(inspectionCriteriaDTO, ipCriteriaIntfc);
+
+            inspectionCriteriaDTO.setOriginatingBusinessUnit(ipCriteriaIntfc.getBusinessUnit());
+            inspectionCriteriaDTO.setCritType("D");
+            inspectionCriteriaDTO.setMeasurementRequired(ipCriteriaIntfc.getMeasurementReq().equals("Y") ? true : false);
+
+            inspectionCriteriaDTO.setCritGroupOrder(ipType.getSpecGrpOrd());
+
+            inspectionCriteriaDTO.setPassQty(0L);
+            inspectionCriteriaDTO.setFailQty(0L);
+            inspectionCriteriaDTO.setRevision(0L);
+
+            inspectionCriteriaDTO.setInternalCritType("N");
+
+            inspectionCriteriaDTO.setSampleSize(CalculationHelper.getSamplingValues(ipCriteriaIntfc.getPlanCode(), ipCriteriaIntfc.getPercentQty(), lotQty.longValue()).longValue());
+
+            inspectionCriteriaDTOList.add(inspectionCriteriaDTO);
+        }
+
+        return inspectionCriteriaDTOList;
+    }
+
+    private Long deriveCritGroupOrder(String criteriaType, IpType ipType) {
+        String criteriaGroupOrder = new String();
+        switch (criteriaType) {
+            case "P":
+                return ipType.getPgrpGrpOrd();
+            case "C": 
+                return ipType.getCommGrpOrd();
+            case "R":
+                return ipType.getProcessGrpOrd();
+            case "O":
+                return ipType.getOperationGrpOrd();
+            default:
+                return null;
+        }
     }
 }

@@ -6,7 +6,7 @@
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.PartCertificationsDAO;
-import com.tiptech.tipqadatamodel.dto.PartCertificationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCertificationsResponseDTO;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +24,7 @@ public class PartCertificationsService {
     @Autowired
     private PartCertificationsDAO partCertificationsDAO;
     
-    public List<PartCertificationsResponseDTO> getPartCertifications(PartCertificationsRequestDTO aRequest) {
+    public List<PartCertificationsResponseDTO> getPartCertifications(SupplierPortalRequestDTO aRequest) {
         return partCertificationsDAO.getPartCertifications(aRequest);
     }
     

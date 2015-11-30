@@ -5,7 +5,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.PartCertificationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCertificationsResponseDTO;
 import com.tiptech.tipqaweb.service.PartCertificationsService;
 import java.util.List;
@@ -27,7 +27,7 @@ public class PartCertificationsController {
     private PartCertificationsService partCertificationsService;
     
     @RequestMapping(value = "/PartCertifications", method = RequestMethod.PUT)
-    public @ResponseBody List<PartCertificationsResponseDTO> getSupplierApprovals(@RequestBody PartCertificationsRequestDTO req) throws Exception{
+    public @ResponseBody List<PartCertificationsResponseDTO> getSupplierApprovals(@RequestBody SupplierPortalRequestDTO req) throws Exception{
         return partCertificationsService.getPartCertifications(req);
     }
 }
