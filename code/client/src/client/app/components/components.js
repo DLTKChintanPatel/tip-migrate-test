@@ -10,6 +10,8 @@ import NcSerialNumbers from './ncserialnumbers/ncserialnumbers';
 import NcWorkFlow from './ncworkflow/ncworkflow';
 import NcReAssign from './ncreassign/ncreassign';
 import NcCreate from './nccreate/nccreate';
+import NcSerialCreate from './ncserialcreate/ncserialcreate';
+import NcTaskPlan from './nctaskplan/nctaskplan';
 
 export default angular.module('app.components', [
     Ipinspection.name,
@@ -22,5 +24,7 @@ export default angular.module('app.components', [
     NcSerialNumbers.name,
     NcWorkFlow.name,
     NcReAssign.name,
-    NcCreate.name
+    NcCreate.name,
+    NcSerialCreate.name,
+    NcTaskPlan.name
 ]);

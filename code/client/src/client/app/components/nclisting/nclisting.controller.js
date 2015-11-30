@@ -236,6 +236,12 @@ class NclistingController {
     navToIpInspectionDetail() {
         location.href = "#nctaskplanscreen";
     }
+    
+    navToCreateNC() {
+		$log.debug('Nave to Create NC Onclick');
+		location.href = '#ncserialcreate';
+	}
+
 }
 
 $log.debug('End of NclistingController');
