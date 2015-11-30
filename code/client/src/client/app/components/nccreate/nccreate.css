@@ -1,3 +1,7 @@
 .nccreate {
 	color: red;
 }
+
+.first-row .form-inline .form-group input {
+	width:50px;
+}
