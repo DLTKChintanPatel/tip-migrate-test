@@ -16,6 +16,7 @@ class NccreateController {
 		};
 		this.clickShowHeader = () => {
 			$log.debug("clickShowHeader");
+			location.href = '#ncshowheader';
 		};
 		this.clickSave = () => {
 			$log.debug("showclickSaveHeader");

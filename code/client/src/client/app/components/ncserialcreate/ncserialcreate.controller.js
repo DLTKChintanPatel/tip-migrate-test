@@ -271,6 +271,7 @@ class NcserialcreateController {
 				this.serialNumberList.splice(i, 1);
 			}
 		}
+		location.href = '#nccreate';
 	}
 }
 
