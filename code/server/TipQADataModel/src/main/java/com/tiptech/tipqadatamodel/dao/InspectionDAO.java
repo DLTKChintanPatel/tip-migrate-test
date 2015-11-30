@@ -11,11 +11,9 @@ import com.tiptech.tipqadatamodel.dto.SpecificCriteriaDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
-import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Disjunction;
@@ -380,13 +378,13 @@ public class InspectionDAO extends BaseDAO {
             String masterBusinessUnit, String loginId, String reqCritApproval,
             String dfltKeyValue) {
 
-        List<SpecificCriteriaDTO> specificCriteriaDTOList = new ArrayList();
+        //lgh 11/25/2015: List object specificCriteriaDTOList created here originally for no reason. Removed.
         Session session = sessionFactory.getCurrentSession();
         String sql = " select * from ";
         if ("T".equals(reqCritApproval)) {
-            sql = sql = "  IP_CRITERIA_HIST ";
+            sql = sql + "  IP_CRITERIA_HIST ";
         } else {
-            sql = sql = "  IP_CRITERIA ";
+            sql = sql + "  IP_CRITERIA ";
         }
         sql = sql + buildQueryCriteriaForInspectionCriteria(reqCritApproval);
 
@@ -397,7 +395,7 @@ public class InspectionDAO extends BaseDAO {
                 subStepOrder, partRevision, hostOrganization,
                 masterBusinessUnit, dfltKeyValue);
         
-        specificCriteriaDTOList = query.list();
+        List<SpecificCriteriaDTO> specificCriteriaDTOList = query.list();
         
         return specificCriteriaDTOList;
     }

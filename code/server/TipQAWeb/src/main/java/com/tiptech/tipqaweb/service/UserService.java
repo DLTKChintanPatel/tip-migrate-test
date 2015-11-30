@@ -97,6 +97,9 @@ public class UserService {
         userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
         userLoginResponseDTO.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
         userLoginResponseDTO.setLoginId(loginId);
+        
+        // Need to be able to check for site code enabled
+        userLoginResponseDTO.setActivateSupplierBySiteCode(gBusinessUnit.getActivateSupplierBySiteCode().equals("T"));
 
         // ---------------------------------------
         // Adding menu security
