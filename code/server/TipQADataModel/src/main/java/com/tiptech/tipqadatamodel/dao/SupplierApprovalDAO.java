@@ -27,10 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class SupplierApprovalDAO {
     @Autowired
     private SessionFactory sessionFactory;
-    
-//    @Autowired
-//    private BusinessUnitDAO businessUnitDAO;
-    
+       
     public List<SupplierApprovalResponseDTO> getSupplierApprovalHistory(SupplierPortalRequestDTO aSupplierApprovalRequest) {    
         StringBuilder sql = new StringBuilder(2048);
 

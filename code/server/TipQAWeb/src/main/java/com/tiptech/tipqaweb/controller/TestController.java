@@ -2,7 +2,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.CommodityDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingResponseDTO;
-import com.tiptech.tipqadatamodel.dto.NonconformanceDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -99,13 +99,13 @@ public class TestController {
         return new ModelAndView("asdf", "asdf", "asdf");
     }
 */
-    @RequestMapping(value = "/testReceivingNonconformance", method = RequestMethod.POST)
-    public ModelAndView testNonconformance(HttpSession session) throws Exception { //Check if correct method name.
-        RecordStatus recordStatus = RecordStatus.Open;
-        Map userMap = (HashMap) session.getAttribute("userMap");
-        List<NonconformanceDTO> stuff = receivingNonconformanceService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
-        return new ModelAndView("asdf", "asdf", "asdf");
-    }
+//    @RequestMapping(value = "/testReceivingNonconformance", method = RequestMethod.POST)
+//    public ModelAndView testNonconformance(HttpSession session) throws Exception { //Check if correct method name.
+//        RecordStatus recordStatus = RecordStatus.Open;
+//        Map userMap = (HashMap) session.getAttribute("userMap");
+//        List<NonconformanceResponseDTO> stuff = receivingNonconformanceService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
+//        return new ModelAndView("asdf", "asdf", "asdf");
+//    }
 
     @RequestMapping(value = "/testReceivingCommodity", method = RequestMethod.POST)
     public ModelAndView testCommodity(HttpSession session) throws Exception {

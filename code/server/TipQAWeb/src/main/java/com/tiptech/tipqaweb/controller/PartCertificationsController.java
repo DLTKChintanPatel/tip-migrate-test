@@ -26,7 +26,7 @@ public class PartCertificationsController {
     @Autowired
     private PartCertificationsService partCertificationsService;
     
-    @RequestMapping(value = "/PartCertifications", method = RequestMethod.PUT)
+    @RequestMapping(value = "/SupplierPartCertifications", method = RequestMethod.PUT)
     public @ResponseBody List<PartCertificationsResponseDTO> getSupplierApprovals(@RequestBody SupplierPortalRequestDTO req) throws Exception{
         return partCertificationsService.getPartCertifications(req);
     }

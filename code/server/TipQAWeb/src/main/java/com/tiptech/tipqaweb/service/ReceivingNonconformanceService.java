@@ -1,11 +1,11 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.service;
 
-import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.dto.NonconformanceDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,9 +20,9 @@ import org.springframework.stereotype.Service;
 public class ReceivingNonconformanceService {
   
     @Autowired
-    private InspectionDAO inspectionDAO;
+    private NonconformanceDAO nonconformanceDAO;
     
-    public List<NonconformanceDTO> getReceivingCorrectiveActionRecords(Map userMap, RecordStatus recordStatus) throws Exception{
+    public List<NonconformanceResponseDTO> getNonconformances(Map userMap, RecordStatus recordStatus) throws Exception{
         try {
             String businessUnit = null, custNum = null, supplier = null, siteCode = null, loginID = null;
             GBusinessUnit gBusinessUnit = null;
@@ -45,7 +45,7 @@ public class ReceivingNonconformanceService {
                 }
                 loginID = acIdsBum.getLoginid();
             }
-            List<Nonconform> receivingNonconformances = inspectionDAO.getReceivingNonconformances(
+            List<NonconformanceResponseDTO> receivingNonconformances = nonconformanceDAO.getNonconformances(
                                             businessUnit,
                                             custNum,
                                             supplier,
@@ -54,9 +54,9 @@ public class ReceivingNonconformanceService {
                                             null,
                                             recordStatus,
                                             null);
-            List<NonconformanceDTO> dtoList = new ArrayList(receivingNonconformances.size());
-            for (Nonconform nonconform: receivingNonconformances){
-                NonconformanceDTO nonconformanceDTO = new NonconformanceDTO();
+            List<NonconformanceResponseDTO> dtoList = new ArrayList(receivingNonconformances.size());
+            for (NonconformanceResponseDTO nonconform: receivingNonconformances){
+                NonconformanceResponseDTO nonconformanceDTO = new NonconformanceResponseDTO();
                 BeanUtils.copyProperties(nonconformanceDTO, nonconform);
                 dtoList.add(nonconformanceDTO);
             }
