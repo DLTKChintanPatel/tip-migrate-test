@@ -1,17 +1,12 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
 
 /**
  *
- * @author lgh
+ * @author Rich Werning
  */
-public class SupplierApprovalRequestDTO {
+public class SupplierPortalRequestDTO {
     private String supplier;
     private String businessUnit;
     private String masterBusinessUnit;

@@ -11,13 +11,13 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.dto.SpecificCriteriaDTO;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.enums.CriteriaType;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -414,7 +414,7 @@ public class InspectionDAO extends BaseDAO {
                 subStepOrder, partRevision, hostOrganization,
                 masterBusinessUnit, dfltKeyValue);
 
-        specificCriteriaDTOList = query.list();
+        List<SpecificCriteriaDTO> specificCriteriaDTOList = query.list();
         return specificCriteriaDTOList;
     }
 

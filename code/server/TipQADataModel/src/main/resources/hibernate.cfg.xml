@@ -34,6 +34,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GOperationStatus.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GSkillsToEmp.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpCriteria.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrPnCert.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpCriteriaHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpCommCrit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpCommCritHist.hbm.xml"/>
