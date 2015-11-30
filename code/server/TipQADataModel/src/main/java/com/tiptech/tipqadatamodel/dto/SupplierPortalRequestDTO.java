@@ -6,7 +6,7 @@ import java.util.Date;
  *
  * @author Rich Werning
  */
-public class SupplierCommodityRequestDTO {
+public class SupplierPortalRequestDTO {
     private String supplier;
     private String businessUnit;
     private String masterBusinessUnit;
