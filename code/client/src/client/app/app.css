@@ -18,6 +18,11 @@
 	/*background-color: #EFEFEF;  */
 }
 
+.container{
+  width:984px !important;
+  margin:0px !important;
+}
+
 .well{      
       border: 1px solid #D0D0D0 !important;
 }
@@ -33,4 +38,17 @@
 
 .dx-datagrid-headers .dx-row {
   background-color: #E7EBF2;
+}
+
+.show-grid {
+    margin-bottom: 15px;
+}
+
+.show-grid [class^=col-] {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-color: #eee;
+    background-color: rgba(86,61,124,.15);
+    border: 1px solid #ddd;
+    border: 1px solid rgba(86,61,124,.2);
 }
