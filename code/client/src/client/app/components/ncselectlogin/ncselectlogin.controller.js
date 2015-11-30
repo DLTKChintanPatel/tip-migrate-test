@@ -139,15 +139,14 @@ class NcselectloginController {
 
     onclickSelectLogin() {
         $log.info('Assigned User: ' + this.selectedUserId);
-        alert('Assigned User: ' + this.selectedUserId);
-       // location.href = "#nctaskplanscreen";
+        location.href = '#nccreate';
     }
-    
-    onrowClick(e){
+
+    onrowClick(e) {
         //Somewhere either in the Dev Express or in the transpiling this funciton gets moved to a different level 
         // and as such needs to drill back down into the 'vm' to be scoped correctly.
         this.vm.selectedUserId = e.values[0];
-         $log.info('Assigned User: ' + this.vm.selectedUserId);
+        $log.info('Assigned User: ' + this.vm.selectedUserId);
     }
 }
 
