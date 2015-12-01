@@ -59,13 +59,13 @@ class NccreateController {
 		this.defectQuantity = 5;
 		this.defectCodes = [];
 		this.defectCode = "DAM1";
-		this.defectCodeDescription = "defectCodeDescription";
+		this.defectCodeDescription = "Damaged section 1";
 		this.defectLocations = [];
 		this.defectLocation = "ASSEMBLY";
 		this.ncDescription = "Example of a Nonconformance Description";
-		this.componentPart = "componentPart";
-		this.componentSerialNumber ="componentSerialNumber";
-		this.referenceDesignator = "referenceDesignator"; 
+		this.componentPart = "";
+		this.componentSerialNumber ="";
+		this.referenceDesignator = ""; 
 	}
 	
 }
