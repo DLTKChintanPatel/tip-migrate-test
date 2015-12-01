@@ -11,10 +11,18 @@ public class GridLayoutDTO {
     private Clob LData;
 
     public GridLayoutDTO(GUserSettings gUserSettings){
-        this.loginId = gUserSettings.getLoginid();
-        this.moduleId = gUserSettings.getModule();
-        this.screenName = gUserSettings.getGenericName();
-        this.LData = gUserSettings.getLData();
+        if (gUserSettings != null){
+            this.loginId = gUserSettings.getLoginid();
+            this.moduleId = gUserSettings.getModule();
+            this.screenName = gUserSettings.getGenericName();
+            this.LData = gUserSettings.getLData();
+        }
+        else {
+             this.loginId = null;
+             this.moduleId = null;
+             this.screenName = null;
+             this.LData = null;
+        }
     }
 
     public String getLoginId() {

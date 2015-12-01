@@ -17,13 +17,13 @@ public class GridLayoutController {
     @Autowired
     GridLayoutService gridLayoutService;
     
-    @RequestMapping(value = "/GetGridLayout", method = RequestMethod.PUT)
+    @RequestMapping(value = "/getGridLayout", method = RequestMethod.PUT)
     public GridLayoutDTO getGridLayout(@RequestBody GetGridLayoutRequestDTO req) throws Exception{
         GridLayoutDTO gridLayoutDTO = gridLayoutService.getGridLayout(req);
         return gridLayoutDTO;
     }
     
-    @RequestMapping(value = "/SetGridLayout", method = RequestMethod.PUT)
+    @RequestMapping(value = "/setGridLayout", method = RequestMethod.PUT)
     public SetGridLayoutResponseDTO setGridLayout(@RequestBody GridLayoutDTO layout) throws Exception{
         SetGridLayoutResponseDTO setGridLayoutResponseDTO = gridLayoutService.setGridLayout(layout);
         return setGridLayoutResponseDTO;

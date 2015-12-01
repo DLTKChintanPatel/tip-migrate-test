@@ -24,6 +24,7 @@ public class GridLayoutDAO extends BaseDAO{
         cr.add(Restrictions.eq("specificName", "DX_GRID_SETTINGS"));
         cr.add(Restrictions.eq("settingType", 4));
         cr.add(Restrictions.eq("genericName", screenName));
+        String str = cr.toString();
         GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
         return gUserSettings;
     }
