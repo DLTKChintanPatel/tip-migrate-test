@@ -49,3 +49,13 @@ ncclosure .set-labelwidth-1 .control-label {
 ncclosure .btn-wordwrap {
     white-space: normal;
 }
+
+/*ncclosure .row{
+    border-width:1px;
+    border-color: red;
+    border-style: solid;
+}*/
+
+ncclosure .btn{
+    margin-bottom:4px;
+}
