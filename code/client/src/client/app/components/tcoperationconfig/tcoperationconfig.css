@@ -1,0 +1,24 @@
+tcoperationconfig .h1, .h2, .h3, h1, h2, h3, .margin2 {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+tcoperationconfig #gridContainer {
+    height: 365px;
+    width: 100%;
+}
+tcoperationconfig #staticDataHeader .form-control{
+  width:75%
+}
+
+tcoperationconfig hr {
+  margin-top: 3px;
+  margin-bottom: 3px;
+  background-color: black;
+  height: 2px;
+}
+
+tcoperationconfig .well{
+  padding:4px;
+}
+

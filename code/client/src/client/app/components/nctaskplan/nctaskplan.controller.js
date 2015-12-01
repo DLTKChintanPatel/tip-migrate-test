@@ -240,7 +240,7 @@ class NctaskplanController {
         let dataField = column.dataField;
         let data = clickedCell.data;
 
-        $log.info('clickedCell.. dataField ',dataField,' data ',JSON.stringify(data));
+        $log.info('clickedCell.. dataField ',dataField,' data ',angular.toJson(data));
 
         if (angular.equals(dataField,'inspectionComplete')){
             let value = clickedCell.data.inspectionComplete;
@@ -248,9 +248,11 @@ class NctaskplanController {
 
             if(value) {
                 clickedCell.data.dateInspected = new Date();
+            }else{
+                clickedCell.data.dateInspected = '';
             }
-        }else if (angular.equals(dataField,'taskComplete')){
-
+        }else if (angular.equals(dataField,'taskComplete')) {
+            $log.info("row click for task complete");
         }else{
             $log.info('Not processing cellclick for dataField: ',dataField);
         }
