@@ -22,3 +22,20 @@ ncshowheader .smallgroupbox {
   border-radius: 5px;
 
 }
+
+ncshowheader .modal-body{
+    padding: 5px;
+}
+
+ncshowheader .panel-heading {
+    padding: 2px 7px;
+}
+
+ncshowheader .panel-body {
+    padding: 5px;
+}
+
+ncshowheader #ncworkflow-dialog .form-group{
+  /*padding-bottom:0px;*/
+      margin-bottom: 0px;
+}
