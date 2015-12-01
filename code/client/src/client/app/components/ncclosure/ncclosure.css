@@ -59,3 +59,7 @@ ncclosure .btn-wordwrap {
 ncclosure .btn{
     margin-bottom:4px;
 }
+
+ncclosure .form-group-sm .form-control {    
+    padding: 2px 5px;    
+}
