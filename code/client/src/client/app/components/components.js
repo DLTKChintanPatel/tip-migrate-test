@@ -30,5 +30,5 @@ export default angular.module('app.components', [
     NcTaskPlan.name,
     NcSelectLogin.name,
     NcCreateSerialNumbers.name,
-    NcClosure.name,
+    NcClosure.name
 ]);
