@@ -72,24 +72,24 @@ public class TestController {
         return modelAndView;
     }
 */
-    @RequestMapping(value = "/testReceivingInspection", method = RequestMethod.POST)
-    public ModelAndView testDataModel(HttpSession session) {
-        Map userMap = (HashMap) session.getAttribute("userMap");
-        try {
-            RecordStatus recordStatus = RecordStatus.Open;
-            List stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
-
-            recordStatus = RecordStatus.ClosedInLast365;
-            stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
-
-            recordStatus = RecordStatus.All;
-            stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
-        } catch (Exception e) {
-            System.err.println(e.getMessage());
-            e.printStackTrace();;
-        }
-        return new ModelAndView("serviceRequestTester");
-    }
+//    @RequestMapping(value = "/testReceivingInspection", method = RequestMethod.POST)
+//    public ModelAndView testDataModel(HttpSession session) {
+//        Map userMap = (HashMap) session.getAttribute("userMap");
+//        try {
+//            RecordStatus recordStatus = RecordStatus.Open;
+//            List stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
+//
+//            recordStatus = RecordStatus.ClosedInLast365;
+//            stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
+//
+//            recordStatus = RecordStatus.All;
+//            stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
+//        } catch (Exception e) {
+//            System.err.println(e.getMessage());
+//            e.printStackTrace();;
+//        }
+//        return new ModelAndView("serviceRequestTester");
+//    }
 /* see ReceivingCorrectiveActionController.
     @RequestMapping(value = "/testReceivingCorrectiveAction", method = RequestMethod.POST)
     public ModelAndView testCorrectiveAction(HttpSession session) throws Exception { //Check if correct method name.
