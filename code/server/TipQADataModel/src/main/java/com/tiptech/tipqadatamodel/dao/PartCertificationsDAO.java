@@ -6,14 +6,13 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
-import com.tiptech.tipqadatamodel.dto.PartCertificationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCertificationsResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -31,19 +30,23 @@ public class PartCertificationsDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<PartCertificationsResponseDTO> getPartCertifications(PartCertificationsRequestDTO aPartCertificationsRequest) { 
+    public List<PartCertificationsResponseDTO> getPartCertifications(SupplierPortalRequestDTO aPartCertificationsRequest) { 
         Session session = sessionFactory.getCurrentSession();
+        
         Criteria cr = session.createCriteria(SrPnCert.class);
-        
-        Criterion bu1 = Restrictions.eq("businessUnit", aPartCertificationsRequest.getBusinessUnit());
-        Criterion bu2 = Restrictions.eq("businessUnit", aPartCertificationsRequest.getMBU());
-        
         cr.add(Restrictions.eq("supplierNumber", aPartCertificationsRequest.getSupplier()));
-        cr.add(Restrictions.or(bu1, bu2));      
+        
+        if (aPartCertificationsRequest.getMBU() != null) {
+            String businessUnits[] = {aPartCertificationsRequest.getBusinessUnit(), aPartCertificationsRequest.getMBU()};
+            cr.add(Restrictions.in("businessUnit", businessUnits));
+        }
+        else {
+            cr.add(Restrictions.eq("businessUnit", aPartCertificationsRequest.getBusinessUnit()));    
+        }
         
         if ((aPartCertificationsRequest.getActivateSupplierBySiteCode()) && (aPartCertificationsRequest.getSiteCode() != null))
             cr.add(Restrictions.eq("siteCode", aPartCertificationsRequest.getSiteCode()));
-
+       
         List<SrPnCert> pnCerts = cr.list();
         
         List<PartCertificationsResponseDTO> partCertifications = new ArrayList(pnCerts.size());
@@ -52,9 +55,10 @@ public class PartCertificationsDAO {
             responseDTO.setSiteCode(pnCert.getSiteCode());
             responseDTO.setBusinessUnit(pnCert.getBusinessUnit());
             responseDTO.setPartNumber(pnCert.getPartNumber());
-            responseDTO.setCertified((pnCert.getCertificationFlag() == "T"));
+            responseDTO.setCertified((pnCert.getCertificationFlag().equals("T")));
             responseDTO.setLoginId(pnCert.getLoginId());
             responseDTO.setChangeDate(pnCert.getChangeDate());
+            partCertifications.add(responseDTO);
         }
         
         return partCertifications;

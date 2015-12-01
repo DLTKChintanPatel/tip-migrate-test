@@ -64,6 +64,7 @@ public class ReceivingInspectionDTO implements Serializable {
     private String programCode;
     private String reinspect;
     private String ardNumber;
+    private String businessUnit;
 
     public long getRiRecordPk() {
         return riRecordPk;
@@ -457,4 +458,12 @@ public class ReceivingInspectionDTO implements Serializable {
         this.ardNumber = ardNumber;
     }
     
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
 }

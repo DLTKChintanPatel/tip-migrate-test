@@ -4,7 +4,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpType;
-import com.tiptech.tipqadatamodel.dto.SpecificCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import java.util.Date;
 import java.util.List;
 
@@ -35,7 +35,7 @@ public class InspectionResponseDTO {
      type Number(13,6) in the database.  6 decimal places without rounding errors 
      are required for these fields. 
      */
-    private List<SpecificCriteriaDTO> specificCriteriaDTOList;
+    private List<InspectionCriteriaDTO> specificCriteriaDTOList;
     
     
     /*This comes from the initial json request*/
@@ -178,11 +178,11 @@ public class InspectionResponseDTO {
         this.processCodes = processCodes;
     }
 
-    public List<SpecificCriteriaDTO> getSpecificCriteriaDTOList() {
+    public List getSpecificCriteriaDTOList() {
         return specificCriteriaDTOList;
     }
 
-    public void setSpecificCriteriaDTOList(List<SpecificCriteriaDTO> specificCriteriaDTOList) {
+    public void setSpecificCriteriaDTOList(List specificCriteriaDTOList) {
         this.specificCriteriaDTOList = specificCriteriaDTOList;
     }
 
@@ -227,6 +227,9 @@ public class InspectionResponseDTO {
     }
 
     public IpSetup getIpSetup() {
+        if ("N//A".equals(ipSetup.getDfltKeyValue())) {
+            ipSetup.setDfltKeyValue("N/A");
+        }
         return ipSetup;
     }
 
