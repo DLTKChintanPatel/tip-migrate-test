@@ -7,7 +7,6 @@ import IpncCriteriaSelect from './ipnccriteriaselect/ipnccriteriaselect';
 import NcListing from './nclisting/nclisting';
 import NcShowHeader from './ncshowheader/ncshowheader';
 import NcSerialNumbers from './ncserialnumbers/ncserialnumbers';
-import NcWorkFlow from './ncworkflow/ncworkflow';
 import NcReAssign from './ncreassign/ncreassign';
 import NcCreate from './nccreate/nccreate';
 import NcSerialCreate from './ncserialcreate/ncserialcreate';
@@ -25,7 +24,6 @@ export default angular.module('app.components', [
     NcListing.name,
     NcShowHeader.name,
     NcSerialNumbers.name,
-    NcWorkFlow.name,
     NcReAssign.name,
     NcCreate.name,
     NcSerialCreate.name,
