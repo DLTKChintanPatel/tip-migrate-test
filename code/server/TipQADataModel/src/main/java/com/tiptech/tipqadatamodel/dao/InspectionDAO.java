@@ -376,6 +376,25 @@ public class InspectionDAO extends BaseDAO {
         return ipType;
     }
 
+    public IpType getLatestIpTypeRevision(String typeCode, String businessUnit) {
+        StringBuilder sql = new StringBuilder(256);
+        sql.append(" select * ");
+        sql.append(" from IP_TYPE ");
+        sql.append(" where TYPE_REV = (select max(TYPE_REV) ");
+        sql.append("                     from IP_TYPE ");
+        sql.append("                    where (TYPE_CODE = :IP_TYPE) ");
+        sql.append("                      and (R_STATUS='A') ");
+        sql.append("                      and (BUSINESS_UNIT = :BUSINESS_UNIT)) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(IpType.class);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("IP_TYPE", typeCode);
+        IpType ipType = (IpType) query.uniqueResult();
+        return ipType;
+    }
+    
     public List<IpCriteriaIntfc> getSpecificCriteria(String[] processCodes,
             Integer lotQty, String businessUnit, String partNumber,
             String operation, String customerNumber, Long stepOrder,
@@ -412,7 +431,12 @@ public class InspectionDAO extends BaseDAO {
                 subStepOrder, partRevision, hostOrganization,
                 masterBusinessUnit, dfltKeyValue);
 
-        specificCriteriaDTOList = query.list();
+        try {
+            specificCriteriaDTOList = query.list();
+        } catch(Exception e) {
+            System.err.println(e.getMessage());
+            e.printStackTrace();
+        }
         return specificCriteriaDTOList;
     }
 
@@ -422,15 +446,16 @@ public class InspectionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(1024);
 
         sb.append(" where ((PART_NUMBER = :PART_NUMBER) or (PART_NUMBER = :SUB)) ");
+
         sb.append(" and ((OPERATION_CODE = :OPERATION_CODE) or (OPERATION_CODE = :SUB))  ");
-        sb.append(" and ((PROCESS_CODE in (:PROCESS_CODE)) or (PROCESS_CODE = :SUB))  ");
+        sb.append(" and (PROCESS_CODE in (:PROCESS_CODE, :SUB)) ");
         sb.append(" and ((CUSTOMER_NUMBER = :CUSTOMER_NUMBER) or (CUSTOMER_NUMBER =:SUB))  ");
 
+        
         if (stepOrder == null) {
             sb.append(" and (STEP_ORDER IS NULL) ");
         } else {
             sb.append(" and (STEP_ORDER = :STEP_ORDER) ");
-
         }
 
         if (subStepOrder == null) {
@@ -471,14 +496,17 @@ public class InspectionDAO extends BaseDAO {
         query.setParameter("PART_NUMBER", partNumber);
         query.setParameter("SUB", dfltKeyValue);
         query.setParameter("OPERATION_CODE", operation);
-        query.setParameter("PROCESS_CODE", processCodes);
+        query.setParameterList("PROCESS_CODE", processCodes);
         query.setParameter("CUSTOMER_NUMBER", customerNumber);
+
         if (stepOrder != null) {
             query.setParameter("STEP_ORDER", stepOrder);
         }
+      
         if (subStepOrder != null) {
-            query.setParameter("STEP_ORDER_SUB", subStepOrder);
+            query.setParameter("STEP_ORDER_SUB", 1);
         }
+
         query.setParameter("PART_REVISION", partRevision);
         query.setParameter("HOST_ORGANIZATION", hostOrganization);
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -490,6 +518,15 @@ public class InspectionDAO extends BaseDAO {
     public List<IpCriteriaIntfc> getCommonCriteria(String[] processCodes, String businessUnit, String operation,
             String masterBusinessUnit, String reqCritApproval, String criteriaType,
             String commRefNum, String partGroup) {
+        
+        return getCommonCriteria(processCodes, businessUnit, operation,
+            masterBusinessUnit, reqCritApproval, criteriaType,
+            commRefNum, partGroup, false) ;
+        
+    }
+    public List<IpCriteriaIntfc> getCommonCriteria(String[] processCodes, String businessUnit, String operation,
+            String masterBusinessUnit, String reqCritApproval, String criteriaType,
+            String commRefNum, String partGroup, boolean processUsesOperationCode) {
 
         List<IpCriteriaIntfc> commonCriteriaList = new ArrayList();
         String tableName = new String();
@@ -500,7 +537,7 @@ public class InspectionDAO extends BaseDAO {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        String sql = buildQueryCriteriaForCommonCriteria(tableName, criteriaType);
+        String sql = buildQueryCriteriaForCommonCriteria(tableName, criteriaType, processUsesOperationCode);
         SQLQuery query = session.createSQLQuery(sql);
 
         if ("T".equals(reqCritApproval)) {
@@ -510,20 +547,17 @@ public class InspectionDAO extends BaseDAO {
         }
 
         query = bindParametersForCommonCriteria(query, processCodes, businessUnit,
-                operation, masterBusinessUnit, criteriaType, commRefNum, partGroup);
+                operation, masterBusinessUnit, criteriaType, commRefNum, partGroup, processUsesOperationCode);
 
         commonCriteriaList = query.list();
 
         return commonCriteriaList;
     }
 
-    private String buildQueryCriteriaForCommonCriteria(String tableName, String criteriaType) {
+    private String buildQueryCriteriaForCommonCriteria(String tableName, String criteriaType, boolean processUsesOperationCode) {
         StringBuilder sb = new StringBuilder(1024);
 
-        sb.append(" SELECT DISTINCT c.crit_code, c.crit_rev, c.crit_desc, c.aql, c.percent_qty, c.inst_mtsn, c.plan_code, c.skill_level, ");
-        sb.append("                 c.spec_min, c.spec_max, c.target, c.measurement_req, c.attachment_grp, x.crit_code_order, c.BUSINESS_UNIT, ");
-        sb.append("                 c.TOLERANCE_TYPE, c.MEASUREMENT_TYPE, c.PRELOAD_QTY_TYPE, c.NUMBER_ROWS_PER_PIECE, c.ATTACHMENT_GRP_VIEWABLE  ");
-        sb.append(" FROM ");
+        sb.append(" SELECT * FROM ");
         sb.append(tableName + " c ");
         switch (criteriaType) {
             case "C":
@@ -549,7 +583,11 @@ public class InspectionDAO extends BaseDAO {
                 sb.append(" AND (x.operation_code = :OPERATION_CODE) ");
                 break;
             case "R":
-                sb.append(" AND (x.process_code in (:PROCESS_CODE)) ");
+                if (processUsesOperationCode) {
+                    sb.append(" AND (x.operation_code = :OPERATION_CODE) ");    
+                } else {
+                    sb.append(" AND (x.process_code in (:PROCESS_CODE)) ");
+                }
                 break;
         }
         sb.append(" AND x.BUSINESS_UNIT in (:BUSINESS_UNIT, :MBU) ");
@@ -571,7 +609,7 @@ public class InspectionDAO extends BaseDAO {
     }
 
     private SQLQuery bindParametersForCommonCriteria(SQLQuery query, String[] processCodes, String businessUnit,
-            String operation, String masterBusinessUnit, String criteriaType, String commRefNum, String partGroup) {
+            String operation, String masterBusinessUnit, String criteriaType, String commRefNum, String partGroup, boolean processUsesOperationCode) {
 
         switch (criteriaType) {
             case "C":
@@ -583,7 +621,11 @@ public class InspectionDAO extends BaseDAO {
                 query.setParameter("OPERATION_CODE", operation);
                 break;
             case "R":
-                query.setParameter("PROCESS_CODE", processCodes);
+                if (processUsesOperationCode) {
+                    query.setParameter("OPERATION_CODE", operation);
+                } else {
+                    query.setParameter("PROCESS_CODE", processCodes);
+                }
                 break;
         }
         query.setParameter("BUSINESS_UNIT", businessUnit);

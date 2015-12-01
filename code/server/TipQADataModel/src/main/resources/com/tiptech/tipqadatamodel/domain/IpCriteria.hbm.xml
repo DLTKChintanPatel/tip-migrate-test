@@ -343,7 +343,7 @@
         <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
       </column>
     </property>
-    <property name="stepOrder" type="java.lang.Long">
+    <property name="stepOrder" type="long">
       <column name="STEP_ORDER" precision="10" scale="0">
         <comment>The order of the operations on the routing</comment>
       </column>
