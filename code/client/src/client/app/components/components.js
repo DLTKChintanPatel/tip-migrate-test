@@ -14,6 +14,7 @@ import NcTaskPlan from './nctaskplan/nctaskplan';
 import NcSelectLogin from './ncselectlogin/ncselectlogin';
 import NcCreateSerialNumbers from './nccreatesn/nccreatesn';
 import NcClosure from './ncclosure/ncclosure';
+import TcOperationConfig from './tcoperationconfig/tcoperationconfig';
 
 export default angular.module('app.components', [
     Ipinspection.name,
@@ -30,5 +31,6 @@ export default angular.module('app.components', [
     NcTaskPlan.name,
     NcSelectLogin.name,
     NcCreateSerialNumbers.name,
-    NcClosure.name
+    NcClosure.name,
+    TcOperationConfig.name
 ]);

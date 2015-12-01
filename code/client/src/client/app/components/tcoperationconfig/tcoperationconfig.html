@@ -1,0 +1,35 @@
+<div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-9 h2 margin2">Operational Configuration Status</div>
+            <div class="col-xs-3">
+                <div id="createIpInpsection" class="btn btn-default" ng-click="vm.navToIpInspectionDetail()">Create IP Inspection</div>
+            </div>
+        </div>
+        <div class="row">
+            <div class='col-xs-12'>
+                <hr>
+            </div>
+        </div>
+        <div class='row'>
+            <div class="form-inline" id="staticDataHeader">
+                <div class='col-sm-6'>
+                    <label for="txtPartNumber">Part Number:</label>
+                    <input type="text" class="form-control" readonly id="txtPartNumber" value="1234">
+                </div>
+                <div class='col-sm-6'>
+                    <label for="txtDescription">Description:</label>
+                    <input type="text" class="form-control" readonly id="txtDescription" value="Description of part">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class='col-xs-12'>
+                <hr>
+            </div>
+        </div>
+        <div class="row">
+            <div class='col-xs-12'>
+                <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+            </div>
+        </div>
+    </div>
