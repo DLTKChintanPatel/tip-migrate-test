@@ -23,7 +23,7 @@ class NcshowheaderController {
 
 	onclickNonconformance(selecteditems) {
 		$log.debug('Nonconformance Onclick');
-		location.href = '#ncnonconformance';
+		location.href = '#nccreate';
 	}
 }
 

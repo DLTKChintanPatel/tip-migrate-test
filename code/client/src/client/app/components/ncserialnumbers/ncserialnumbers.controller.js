@@ -2,7 +2,7 @@
 import $log from 'hlog';
 
 class NcserialnumbersController {
-	constructor() {
+	constructor($log) {
 		this.name = 'ncserialnumbers';
 		this.currentPage = 0;
 		this.pageSize = 50;
@@ -199,8 +199,8 @@ class NcserialnumbersController {
 	}
 
 	onclickNonconformance(selecteditems) {
-		$log.debug('Ip Inspection Onclick');
-		location.href = '#nonconformance';
+		$log.debug('nonconformance Onclick');
+		location.href = '#nccreate';
 	}
 }
 
