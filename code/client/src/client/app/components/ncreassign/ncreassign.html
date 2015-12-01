@@ -53,12 +53,12 @@
                                         <div class="form-group">
                                             <div class="radio col-xs-12">
                                                 <label>
-                                                    <input type="radio" name="optionsRadiosContent" id="personRadio" value="person" ng-model="vm.searchContent"> Person
+                                                    <input type="radio" name="optionsRadiosContent" ng-click="vm.onClickSearchOnPerson()" id="personRadio" value="person" ng-model="vm.searchContent"> Person
                                                 </label>
                                             </div>
                                             <div class="radio col-xs-12">
                                                 <label>
-                                                    <input type="radio" name="optionsRadiosContent" id="approvalGroupRadio" value="approvalGroup" ng-model="vm.searchContent"> Approval Group
+                                                    <input type="radio" name="optionsRadiosContent" ng-click="vm.onClickSearchOnGroup()"  id="approvalGroupRadio" value="approvalGroup" ng-model="vm.searchContent"> Approval Group
                                                 </label>
                                             </div>
                                         </div>

@@ -99,8 +99,134 @@ class NcreassignController {
                 }
             ]
         };
-    }//end constructor
+       
+         this.gridDataSourceApproval = {
+            store: [
+                {
+                    group: 'sclause',
+                    description: 'elves',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Fridges'
+                },
+                {
+                    group: 'sclause2',
+                    description: 'MORE elves',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Fridges'
+                },
+                {
+                    group: 'sclause3',
+                    description: 'some elves',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Fridges'                },
+                {
+                    group: 'sclause4',
+                    description: 'Lotsa elves',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Fridges'                },
+                {
+                    group: 'sclause5',
+                    description: 'Other',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Freezers'
+                },
+                {
+                    group: 'The Group',
+                    description: 'elves',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Freezers'
+                },
+                {
+                    group: 'The Group2',
+                    description: 'elves',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Washing Machines'
+                },
+                {
+                    group: 'sclThe Groupause',
+                    description: 'elves',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Fridges'
+                },
+                {
+                    group: 'The Group3',
+                    description: 'elves',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Fridges'
+                },
+                {
+                    group: 'The Group4',
+                    description: 'elves',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Fridges'
+                },
+                {
+                    group: 'Another Group',
+                    description: 'elves',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Fridges'
+                },
+                {
+                    group: 'And Another Group',
+                    description: 'elves',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Fridges'
+                }
+            ]
+        };
+    }
 
+    get gridConfigApproval() {
+
+        var gridColumns = [
+            {
+                alignment: "center",
+                dataField: 'group',
+                caption: 'Approval Group'
+            },{
+                alignment: "center",
+                dataField: 'description',
+                caption: 'Description'
+            },{
+                alignment: "center",
+                dataField: 'escalationEmail',
+                caption: 'NC Escalation Email User'
+            },{
+                alignment: "center",
+                dataField: 'busUnit',
+                caption: 'Buisiness Unit'
+            }
+        ];
+        let result = {
+            dataSource: this.gridDataSourceApproval,
+            columns: gridColumns,
+            wordWrapEnabled: true,
+            rowAlternationEnabled: true,
+            rowClick: function (selecteditems) {
+                location.href = '#';
+            },
+            selection: { mode: 'single' },
+            stateStoring: {
+                enabled: true,
+                type: 'localStorage',
+                storageKey: 'storage'
+            },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 10
+            },
+            pager: {
+               
+                showNavigationButtons: true,
+                allowedPageSizes: [10]
+            }
+        };
+
+        return result;
+    }
+    
     get gridConfiguration() {
 
         var gridColumns = [
@@ -174,6 +300,16 @@ class NcreassignController {
     onClickResultListCancel(){
         $log.info('onClickResultListCancel()');
         this.queryListTabActive=true;
+    }
+    
+    onClickSearchOnPerson(){
+        $log.info('onClickSearchOnPerson()');
+        $("#gridContainer").dxDataGrid(this.gridConfiguration);
+    }
+
+    onClickSearchOnGroup(){
+        $log.info('onClickSearchOnGroup()');
+        $("#gridContainer").dxDataGrid(this.gridConfigApproval);
     }
 }
 
