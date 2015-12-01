@@ -209,8 +209,8 @@ class NclistingController {
             columns: gridColumns,
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
-            rowClick: function (selecteditems) {
-                location.href = '#nctaskplanscreen';
+            rowClick: function (selecteditems) {                
+                location.href = '#ncclosure';
             },
             selection: { mode: 'single' },
             stateStoring: {

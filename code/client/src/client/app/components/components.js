@@ -14,6 +14,7 @@ import NcSerialCreate from './ncserialcreate/ncserialcreate';
 import NcTaskPlan from './nctaskplan/nctaskplan';
 import NcSelectLogin from './ncselectlogin/ncselectlogin';
 import NcCreateSerialNumbers from './nccreatesn/nccreatesn';
+import NcClosure from './ncclosure/ncclosure';
 
 export default angular.module('app.components', [
     Ipinspection.name,
@@ -30,5 +31,6 @@ export default angular.module('app.components', [
     NcSerialCreate.name,
     NcTaskPlan.name,
     NcSelectLogin.name,
-    NcCreateSerialNumbers.name
+    NcCreateSerialNumbers.name,
+    NcClosure.name,
 ]);
