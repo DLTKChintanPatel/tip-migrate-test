@@ -139,7 +139,7 @@ class NcselectloginController {
 
     onclickSelectLogin() {
         $log.info('Assigned User: ' + this.selectedUserId);
-        location.href = '#nccreate';
+        location.href = '#nclisting';
     }
 
     onrowClick(e) {
