@@ -122,8 +122,8 @@ class NctaskplanController {
         };
     }
 
-    navToEditNc() {
-        location.href = '#nccreate';
+    navToEditNc(e) {
+        location.href = "#nccreate";
     }
 
     get gridConfiguration() {
@@ -149,6 +149,7 @@ class NctaskplanController {
                 caption: 'Task Sequence',
                 allowEditing: false,
                 cssClass: 'readonly',
+                width: 70,
                 dataType: 'number'
             }, {
                 alignment: "center",
@@ -156,16 +157,19 @@ class NctaskplanController {
                 caption: 'NC Letter',
                 allowEditing: false,
                 cssClass: 'readonly',
+                width: 50,
                 dataType: 'string'
             }, {
                 alignment: "center",
                 dataField: 'taskComplete',
                 caption: 'Task Complete',
+                width: 65,
                 dataType: 'boolean'
             }, {
                 alignment: "center",
                 dataField: 'inspectionComplete',
                 caption: 'Inspection Complete',
+                width: 68,
                 dataType: 'boolean'
             }, {
                 alignment: "center",
@@ -190,7 +194,7 @@ class NctaskplanController {
             }, {
                 alignment: "center",
                 dataField: 'dateCompletedBy',
-                caption: 'Date Completed By',
+                caption: 'Date Completed',
                 allowEditing: false,
                 cssClass: 'readonly',
                 dataType: 'date'
