@@ -1,6 +1,6 @@
 <div class="container-fluid well" id="ncreassign">
     <div class="row">
-        <div class="col-xs-6 h3 margin2">Nonconformance Status</div>
+        <div class="col-xs-6 h3 margin2">Nonconformance Reassign</div>
         <div class="form-inline col-xs-6">
             <label for="currentlyAssignedTo">Currently Assigned To:</label>
             <input type="text" class="form-control" readonly id="currentlyAssignedTo" ng-value="vm.currentlyAssignedTo" />
@@ -15,7 +15,7 @@
     <div class="row">
         <div class="col-xs-12">
             <uib-tabset>
-                <uib-tab heading="Result List">
+                <uib-tab heading="Result List" active="vm.resultListTabActive">
                     <div class="row">
                         <div class="col-xs-12">
                             <h5>Reassign Result List</h5>
@@ -36,13 +36,13 @@
                     </div>
                     <div class="row">
                         <div class="col-xs-offset-8 col-xs-4">
-                            <button type="button" class="btn btn-default">Cancel</button>
-                            <button type="button" class="btn btn-default">Ok</button>
+                            <button type="button" class="btn btn-default" ng-click="vm.onClickResultListCancel()">Cancel</button>
+                            <button type="button" class="btn btn-default" ng-click="vm.onClickResultListOk()">Ok</button>
                         </div>
                     </div>
                 </uib-tab>
 
-                <uib-tab heading="Query" active="true">
+                <uib-tab heading="Query" active="vm.queryListTabActive">
                     <!-- first row-->
                     <div class="row">
                         <!-- radio input panel-->
@@ -72,8 +72,8 @@
 
                         <!--ok cancel -->
                         <div class="col-xs-3 col-xs-offset-4">
-                            <button type="button" class="btn btn-default">Cancel</button>
-                            <button type="button" class="btn btn-default">Ok</button>
+                            <button type="button" class="btn btn-default" ng-click="vm.onClickQueryCancel()">Cancel</button>
+                            <button type="button" class="btn btn-default" ng-click="vm.onClickQueryOk()">Ok</button>
                         </div>
                     </div>
 
