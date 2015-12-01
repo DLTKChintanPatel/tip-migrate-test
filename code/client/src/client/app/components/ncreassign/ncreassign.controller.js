@@ -2,10 +2,14 @@
 import $log from 'hlog';
 
 class NcreassignController {
+
 	constructor(){
 		this.name = 'ncreassign';
         this.searchContent="person";
         this.currentlyAssignedTo="Santa";
+
+        this.queryListTabActive=true;
+        this.resultListTabActive=false;
 
         this.gridDataSourceConfiguration = {
             store: [
@@ -95,7 +99,7 @@ class NcreassignController {
                 }
             ]
         };
-    }
+    }//end constructor
 
     get gridConfiguration() {
 
@@ -143,13 +147,33 @@ class NcreassignController {
                 pageSize: 10
             },
             pager: {
-               
+
                 showNavigationButtons: true,
                 allowedPageSizes: [10]
             }
         };
 
         return result;
+    }//end get gridconfiguration
+
+    onClickQueryOk() {
+        $log.info('onClickQueryOk()');
+        this.resultListTabActive=true;
+    }
+
+    onClickQueryCancel(){
+        $log.info('onClickQueryCancel()');
+        location.href='#ncclosure';
+    }
+
+    onClickResultListOk() {
+        $log.info('onClickResultListOk()');
+        location.href='#ncclosure';
+    }
+
+    onClickResultListCancel(){
+        $log.info('onClickResultListCancel()');
+        this.queryListTabActive=true;
     }
 }
 
