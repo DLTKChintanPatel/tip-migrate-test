@@ -10,10 +10,10 @@ class NccreateController {
 		this.ncQuantity = 10;
 		this.ncStatus = "NEW";
 		this.assignedTo = "DP1234";
-		this.summary = "W/O: 123456 Operation: IRD Step Order : 20 Part Number: GE 1234"
+		this.summary = "W/O: 123456 Operation: IRD Step Order : 20 Part Number: GE 1234";
 		this.clickReassign = () => {
 			$log.debug("clickReassign");
-			location.href = '#ncreassign';			
+			location.href = '#ncreassign';
 		};
 		this.clickShowHeader = () => {
 			$log.debug("clickShowHeader");
@@ -24,11 +24,11 @@ class NccreateController {
 		};
 		this.clickProcess = () => {
 			$log.debug("clickProcess");
-			location.href = '#ncselectlogin';	
+			location.href = '#ncselectlogin';
 		};
 		this.clickAllocateDeallocate = () => {
 			$log.debug("clickAllocateDeallocate");
-			location.href = '#nccreatesn';			
+			location.href = '#nccreatesn';
 		};
 
 		this.clickFirst = () => {
@@ -52,9 +52,9 @@ class NccreateController {
 		this.clickCancel = () => {
 			$log.debug("clickCancel");
 		};
-		
+
 		this.letterCurrent="A";
-		this.letterHighest = "B"
+		this.letterHighest = "B";
 		this.quantity = 5;
 		this.defectQuantity = 5;
 		this.defectCodes = [];
@@ -67,7 +67,7 @@ class NccreateController {
 		this.componentSerialNumber ="";
 		this.referenceDesignator = ""; 
 	}
-	
+
 }
 
 

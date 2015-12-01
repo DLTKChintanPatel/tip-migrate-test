@@ -14,7 +14,7 @@
 
     <div class="row">
         <div class="col-xs-12">
-            <uib-tabset>
+            <uib-tabset id="reassignTabset">
                 <uib-tab heading="Result List" active="vm.resultListTabActive">
                     <div class="row">
                         <div class="col-xs-12">
@@ -30,9 +30,6 @@
                         <div class="col-xs-12">
                             <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
                         </div>
-                    </div>
-                    <div class="row">
-                       <br><br>
                     </div>
                     <div class="row">
                         <div class="col-xs-offset-8 col-xs-4">
@@ -56,12 +53,12 @@
                                         <div class="form-group">
                                             <div class="radio col-xs-12">
                                                 <label>
-                                                    <input type="radio" name="optionsRadiosContent" id="personRadio" value="person" ng-model="vm.searchContent"> Person
+                                                    <input type="radio" name="optionsRadiosContent" ng-click="vm.onClickSearchOnPerson()" id="personRadio" value="person" ng-model="vm.searchContent"> Person
                                                 </label>
                                             </div>
                                             <div class="radio col-xs-12">
                                                 <label>
-                                                    <input type="radio" name="optionsRadiosContent" id="approvalGroupRadio" value="approvalGroup" ng-model="vm.searchContent"> Approval Group
+                                                    <input type="radio" name="optionsRadiosContent" ng-click="vm.onClickSearchOnGroup()"  id="approvalGroupRadio" value="approvalGroup" ng-model="vm.searchContent"> Approval Group
                                                 </label>
                                             </div>
                                         </div>

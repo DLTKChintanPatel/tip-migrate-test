@@ -7,10 +7,12 @@ ncreassign .form-group {
     margin-bottom:7px;
 }
 
+/*
 ncreassign .tab-pane{
     height: 305px;
     width: 100%;
 }
+*/
 
 ncreassign .panel-heading {
     padding-top: 3px;
@@ -26,10 +28,21 @@ ncreassign .panel-body {
     padding: 5px;
 }
 
+ncreassign #reassignTabset {
+    height:410px;
+    width:100%;
+}
+
+ncreassign #resultListTab {
+    height:371px;
+    width:100%;
+}
+/*
 ncreassign #gridContainer {
     height: 264px;
     width: 100%;
 }
+*/
 
 ncreassign hr {
     margin-top: 3px;
