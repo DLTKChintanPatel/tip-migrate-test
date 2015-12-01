@@ -133,21 +133,29 @@ class NctaskplanController {
                 alignment: "center",
                 dataField: 'taskCode',
                 caption: 'Task Code',
+                allowEditing: false,
+                cssClass: 'readonly',
                 dataType: 'string'
             }, {
                 alignment: "center",
                 dataField: 'description',
                 caption: 'Description',
+                allowEditing: false,
+                cssClass: 'readonly',
                 dataType: 'string'
             }, {
                 alignment: "center",
                 dataField: 'taskSequence',
                 caption: 'Task Sequence',
+                allowEditing: false,
+                cssClass: 'readonly',
                 dataType: 'number'
             }, {
                 alignment: "center",
                 dataField: 'ncLetter',
                 caption: 'NC Letter',
+                allowEditing: false,
+                cssClass: 'readonly',
                 dataType: 'string'
             }, {
                 alignment: "center",
@@ -163,30 +171,42 @@ class NctaskplanController {
                 alignment: "center",
                 dataField: 'assignedTo',
                 caption: 'Assigned To',
+                allowEditing: false,
+                cssClass: 'readonly',
                 dataType: 'string'
             }, {
                 alignment: "center",
                 dataField: 'dateActionDue',
                 caption: 'Date Action Due',
+                allowEditing: false,
+                cssClass: 'readonly',
                 dataType: 'date'
             }, {
                 alignment: "center",
                 dataField: 'dateExtended',
+                allowEditing: false,
+                cssClass: 'readonly',
                 caption: 'Date Extended'
             }, {
                 alignment: "center",
                 dataField: 'dateCompletedBy',
                 caption: 'Date Completed By',
+                allowEditing: false,
+                cssClass: 'readonly',
                 dataType: 'date'
             }, {
                 alignment: "center",
                 dataField: 'dateInspected',
                 caption: 'Date Inspected',
+                allowEditing: false,
+                cssClass: 'readonly',
                 dataType: 'date'
             }, {
                 alignment: "center",
                 dataField: 'inspectedBy',
                 caption: 'Inspected By',
+                allowEditing: false,
+                cssClass: 'readonly',
                 dataType: 'string'
             }
 
