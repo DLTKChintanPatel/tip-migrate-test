@@ -11,6 +11,7 @@ class NcreassignController {
         this.queryListTabActive=true;
         this.resultListTabActive=false;
 
+
         this.gridDataSourceConfiguration = {
             store: [
                 {
@@ -96,10 +97,38 @@ class NcreassignController {
                     lastName: 'White',
                     telephone: '1-800-223-2775',
                     email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite6',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite7',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite8',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
+                },
+                {
+                    loginId: 'swhite9',
+                    firstName: 'Snow',
+                    lastName: 'White',
+                    telephone: '1-800-223-2775',
+                    email: 'swhite@fairydust.us'
                 }
             ]
         };
-       
+
          this.gridDataSourceApproval = {
             store: [
                 {
@@ -218,7 +247,6 @@ class NcreassignController {
                 pageSize: 10
             },
             pager: {
-               
                 showNavigationButtons: true,
                 allowedPageSizes: [10]
             }
@@ -226,7 +254,7 @@ class NcreassignController {
 
         return result;
     }
-    
+
     get gridConfiguration() {
 
         var gridColumns = [
@@ -273,7 +301,6 @@ class NcreassignController {
                 pageSize: 10
             },
             pager: {
-
                 showNavigationButtons: true,
                 allowedPageSizes: [10]
             }
@@ -301,15 +328,15 @@ class NcreassignController {
         $log.info('onClickResultListCancel()');
         this.queryListTabActive=true;
     }
-    
+
     onClickSearchOnPerson(){
         $log.info('onClickSearchOnPerson()');
-        $("#gridContainer").dxDataGrid(this.gridConfiguration);
+
     }
 
     onClickSearchOnGroup(){
         $log.info('onClickSearchOnGroup()');
-        $("#gridContainer").dxDataGrid(this.gridConfigApproval);
+        angular.element('gridContainer').dxDataGrid(this.gridConfigApproval);
     }
 }
 
