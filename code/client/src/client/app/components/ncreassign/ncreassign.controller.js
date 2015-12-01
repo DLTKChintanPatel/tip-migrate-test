@@ -109,65 +109,65 @@ class NcreassignController {
                     busUnit: 'Fridges'
                 },
                 {
-                    group: 'sclause',
-                    description: 'elves',
+                    group: 'sclause2',
+                    description: 'MORE elves',
                     escalationEmail: 'sclause@northpole.com',
                     busUnit: 'Fridges'
                 },
                 {
-                    group: 'sclause',
-                    description: 'elves',
+                    group: 'sclause3',
+                    description: 'some elves',
                     escalationEmail: 'sclause@northpole.com',
                     busUnit: 'Fridges'                },
                 {
-                    group: 'sclause',
-                    description: 'elves',
+                    group: 'sclause4',
+                    description: 'Lotsa elves',
                     escalationEmail: 'sclause@northpole.com',
                     busUnit: 'Fridges'                },
                 {
-                    group: 'sclause',
+                    group: 'sclause5',
+                    description: 'Other',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Freezers'
+                },
+                {
+                    group: 'The Group',
+                    description: 'elves',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Freezers'
+                },
+                {
+                    group: 'The Group2',
+                    description: 'elves',
+                    escalationEmail: 'sclause@northpole.com',
+                    busUnit: 'Washing Machines'
+                },
+                {
+                    group: 'sclThe Groupause',
                     description: 'elves',
                     escalationEmail: 'sclause@northpole.com',
                     busUnit: 'Fridges'
                 },
                 {
-                    group: 'sclause',
+                    group: 'The Group3',
                     description: 'elves',
                     escalationEmail: 'sclause@northpole.com',
                     busUnit: 'Fridges'
                 },
                 {
-                    group: 'sclause',
+                    group: 'The Group4',
                     description: 'elves',
                     escalationEmail: 'sclause@northpole.com',
                     busUnit: 'Fridges'
                 },
                 {
-                    group: 'sclause',
+                    group: 'Another Group',
                     description: 'elves',
                     escalationEmail: 'sclause@northpole.com',
                     busUnit: 'Fridges'
                 },
                 {
-                    group: 'sclause',
-                    description: 'elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Fridges'
-                },
-                {
-                    group: 'sclause',
-                    description: 'elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Fridges'
-                },
-                {
-                    group: 'sclause',
-                    description: 'elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Fridges'
-                },
-                {
-                    group: 'sclause',
+                    group: 'And Another Group',
                     description: 'elves',
                     escalationEmail: 'sclause@northpole.com',
                     busUnit: 'Fridges'
@@ -227,7 +227,7 @@ class NcreassignController {
         return result;
     }
     
-        get gridConfiguration() {
+    get gridConfiguration() {
 
         var gridColumns = [
             {
@@ -300,6 +300,16 @@ class NcreassignController {
     onClickResultListCancel(){
         $log.info('onClickResultListCancel()');
         this.queryListTabActive=true;
+    }
+    
+    onClickSearchOnPerson(){
+        $log.info('onClickSearchOnPerson()');
+        $("#gridContainer").dxDataGrid(this.gridConfiguration);
+    }
+
+    onClickSearchOnGroup(){
+        $log.info('onClickSearchOnGroup()');
+        $("#gridContainer").dxDataGrid(this.gridConfigApproval);
     }
 }
 
