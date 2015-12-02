@@ -4,6 +4,8 @@ import $log from 'hlog';
 class TcdeviceapprovalController {
 	constructor(){
 		this.name = 'tcdeviceapproval';
+		
+		this.exceptionTxt = '';
 	}
 	
 		onclickOK(){
@@ -12,15 +14,15 @@ class TcdeviceapprovalController {
 		};
 		onclickExceptions(){
 			$log.info('onclickExceptions Onclick');
-			txtExceptions.value = '*** DEVICE HISTORY EXCEPTIONS WERE FOUND - CANNOT APPROVE ***';
+			this.exceptionTxt = '*** DEVICE HISTORY EXCEPTIONS WERE FOUND - CANNOT APPROVE ***';
 		};
 		onclickApproval(){
 			$log.info('onclickApproval Onclick');
-			txtExceptions.value = '*** No Exceptions Found. Device Approved ***';
+			this.exceptionTxt = '*** No Exceptions Found. Device Approved ***';
 		};
 		onclickClear(){
 			$log.info('onclickClear Onclick');
-			txtExceptions.value = '';
+			this.exceptionTxt = '';
 		};
 }
 
