@@ -3,20 +3,20 @@
 'use strict';
 import angular from 'angular';
 import 'angular-mocks';
-import TcdeviceapprovalModule from './tcdeviceapproval'
-import TcdeviceapprovalController from './tcdeviceapproval.controller';
-import TcdeviceapprovalComponent from './tcdeviceapproval.component';
-import TcdeviceapprovalTemplate from './tcdeviceapproval.html!text';
+import TcListModule from './tcList'
+import TcListController from './tcList.controller';
+import TcListComponent from './tcList.component';
+import TcListTemplate from './tcList.html!text';
 
-describe('Tcdeviceapproval', ()=>{
+describe('TcList', ()=>{
 	let $rootScope,
 	makeController;
 
-	beforeEach(angular.mock.module(TcdeviceapprovalModule.name));
+	beforeEach(angular.mock.module(TcListModule.name));
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
 		makeController = ()=>{
-			return new TcdeviceapprovalController();
+			return new TcListController();
 		};
 	}));
 
@@ -42,17 +42,17 @@ describe('Tcdeviceapproval', ()=>{
 		// use Regexes to test that you are using the right bindings {{  }}
 
 		it('should have name in template [REMOVE]', ()=>{
-			expect(TcdeviceapprovalTemplate).to.match(/{{\s?vm\.name\s?}}/g);
+			expect(TcListTemplate).to.match(/{{\s?vm\.name\s?}}/g);
 		});
 	});
 
 
 	describe('Component', ()=>{
 			// test the component/directive itself
-			let component = TcdeviceapprovalComponent();
+			let component = TcListComponent();
 
 			it('should use the right template',()=>{
-				expect(component.template).to.equal(TcdeviceapprovalTemplate);
+				expect(component.template).to.equal(TcListTemplate);
 			});
 
 			it('should use controllerAs', ()=>{
@@ -60,7 +60,7 @@ describe('Tcdeviceapproval', ()=>{
 			});
 
 			it('should use the right controller', ()=>{
-				expect(component.controller).to.equal(TcdeviceapprovalController);
+				expect(component.controller).to.equal(TcListController);
 			});
 	});
 });

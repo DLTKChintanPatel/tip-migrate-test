@@ -3,20 +3,20 @@
 'use strict';
 import angular from 'angular';
 import 'angular-mocks';
-import TcoperationconfigModule from './tcoperationconfig'
-import TcoperationconfigController from './tcoperationconfig.controller';
-import TcoperationconfigComponent from './tcoperationconfig.component';
-import TcoperationconfigTemplate from './tcoperationconfig.html!text';
+import TcDetailConfigurationModule from './tcDetailConfiguration'
+import TcDetailConfigurationController from './tcDetailConfiguration.controller';
+import TcDetailConfigurationComponent from './tcDetailConfiguration.component';
+import TcDetailConfigurationTemplate from './tcDetailConfiguration.html!text';
 
-describe('Tcoperationconfig', ()=>{
+describe('TcDetailConfiguration', ()=>{
 	let $rootScope,
 	makeController;
 
-	beforeEach(angular.mock.module(TcoperationconfigModule.name));
+	beforeEach(angular.mock.module(TcDetailConfigurationModule.name));
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
 		makeController = ()=>{
-			return new TcoperationconfigController();
+			return new TcDetailConfigurationController();
 		};
 	}));
 
@@ -42,17 +42,17 @@ describe('Tcoperationconfig', ()=>{
 		// use Regexes to test that you are using the right bindings {{  }}
 
 		it('should have name in template [REMOVE]', ()=>{
-			expect(TcoperationconfigTemplate).to.match(/{{\s?vm\.name\s?}}/g);
+			expect(TcDetailConfigurationTemplate).to.match(/{{\s?vm\.name\s?}}/g);
 		});
 	});
 
 
 	describe('Component', ()=>{
 			// test the component/directive itself
-			let component = TcoperationconfigComponent();
+			let component = TcDetailConfigurationComponent();
 
 			it('should use the right template',()=>{
-				expect(component.template).to.equal(TcoperationconfigTemplate);
+				expect(component.template).to.equal(TcDetailConfigurationTemplate);
 			});
 
 			it('should use controllerAs', ()=>{
@@ -60,7 +60,7 @@ describe('Tcoperationconfig', ()=>{
 			});
 
 			it('should use the right controller', ()=>{
-				expect(component.controller).to.equal(TcoperationconfigController);
+				expect(component.controller).to.equal(TcDetailConfigurationController);
 			});
 	});
 });
