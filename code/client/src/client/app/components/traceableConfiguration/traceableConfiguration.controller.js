@@ -5,7 +5,10 @@ class TraceableConfigurationController {
     constructor($state, $log){
         $log.debug("TraceableConfigurationController");
         this.name = 'traceableConfiguration';
-        $state.go("traceableconfiguration.tclist");
+
+        if($state.current.url === "/traceableconfiguration"){
+            $state.go("traceableconfiguration.tclist");
+        }
     }
 }
 

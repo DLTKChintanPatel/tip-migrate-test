@@ -10,7 +10,7 @@ import NcTaskPlan from './nctaskplan/nctaskplan';
 import NcSelectLogin from './ncselectlogin/ncselectlogin';
 import NcCreateSerialNumbers from './nccreatesn/nccreatesn';
 import NcClosure from './ncclosure/ncclosure';
-import nonconformance from './nonconformance/nonconformance';
+
 import traceableconfiguration from './traceableconfiguration/traceableconfiguration';
 
 export default angular.module('app.components', [

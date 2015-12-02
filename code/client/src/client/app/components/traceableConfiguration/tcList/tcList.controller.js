@@ -2,7 +2,10 @@
 import $log from 'hlog';
 
 class TcListController {
-    constructor(){
+    constructor($log, $state){
+        this.$log = $log;
+        this.$state = $state;
+
         this.name = 'tclist';
         this.hidden = true;
 
@@ -189,7 +192,9 @@ class TcListController {
             },
             rowAlternationEnabled: true,
             rowClick: function () {
-                location.href = '#tcoperationdetail';
+                this.vm.$log.debug("rowClick");
+                this.vm.$state.go("traceableconfiguration.tcdetail");
+                //location.href = '#tcoperationdetail';
             },
             selection: { mode: 'single' },
             stateStoring: {
