@@ -1,0 +1,27 @@
+wostatus .h1, .h2, .h3, h1, h2, h3, .margin2 {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+wostatus #gridContainer {
+    height: 129px;
+    width: 100%;
+}
+wostatus #staticDataHeader .form-control{
+  width:75%
+}
+
+wostatus hr {
+  margin-top: 3px;
+  margin-bottom: 3px;
+  background-color: black;
+  height: 2px;
+}
+
+wostatus .dx-pager{
+  padding: 1px;
+}
+
+wostatus .well{
+  padding:4px;
+}

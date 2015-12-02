@@ -17,6 +17,7 @@ import NcClosure from './ncclosure/ncclosure';
 import nonconformance from './nonconformance/nonconformance';
 import TcOperationConfig from './tcoperationconfig/tcoperationconfig';
 import TcDeviceApproval from './tcdeviceapproval/tcdeviceapproval';
+import WoStatus from './wostatus/wostatus';
 
 export default angular.module('app.components', [
     Ipinspection.name,
@@ -35,5 +36,6 @@ export default angular.module('app.components', [
     NcCreateSerialNumbers.name,
     NcClosure.name,
     TcOperationConfig.name,
-    TcDeviceApproval.name
+    TcDeviceApproval.name,
+    WoStatus.name
 ]);

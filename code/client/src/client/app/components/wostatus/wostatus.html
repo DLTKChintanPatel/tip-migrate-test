@@ -1,0 +1,30 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-xs-7 margin2">IP Inspections</div>
+        <div class="col-xs-5">
+            <div id="createIpInpsection" class="btn btn-default input-sm" ng-click="vm.toggleAllCurrent()">{{vm.toggleButtonText}}</div>
+            <label id='viewingLabel'>{{vm.toggleLabelText}}</label>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <div id="gridContainer" dx-data-grid="vm.gridConfigurationInspections"></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 margin2">Nonconformance</div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <div id="gridContainer" dx-data-grid="vm.gridConfigurationNonconformance"></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 margin2">Traceable Configuration</div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <div id="gridContainer" dx-data-grid="vm.gridConfigurationTrace"></div>
+        </div>
+    </div>
+</div>
