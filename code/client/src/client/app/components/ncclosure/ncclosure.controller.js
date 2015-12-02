@@ -3,7 +3,6 @@ import $log from 'hlog';
 
 class NcclosureController {
     constructor() {
-        var vm = this;
         this.name = 'ncclosure';
 
         vm.ncNumber = 'PD12345';

@@ -30,8 +30,7 @@
                         <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('nclisting')">Nonconformance</a></li>
                         <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('tcoperationconfig')">Operational Configuration</a></li>
                         <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('ipinspection')">IP Inspection</a></li>
-                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('woStatus')">WO Status</a></li>                        
-                        <!--<li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('ncshowheader')">NCshowheader</a></li>-->
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('woStatus')">WO Status</a></li>
                     </ul>
                 </div>
             </div>
@@ -42,7 +41,28 @@
             </div>
         </div>
         <script>
-            function setURL(url){ document.getElementById('iframe').src = './index.spa.html#/'+url; }
+            function setURL(url){
+                document.getElementById('iframe').src = './index.spa.html#/app/'+url;
+
+                var win = document.getElementById("iframe").contentWindow;
+
+                var ipInspectionPostMessage = {
+                    loginId: "vps",
+                    BusinessUnit: "DEM",
+                    OrderNum: "123456",
+                    Operation: "IRD",
+                    StepOrder: 1,
+                    "Serials": [
+                        "GE1234",
+                        "GE1235",
+                        "GE1236",
+                        "GE1237"
+                    ],
+                    "IpType": "PR"
+                };
+
+                win.postMessage(JSON.stringify(ipInspectionPostMessage),'*');
+            }
         </script>
     </div>
 </body>
