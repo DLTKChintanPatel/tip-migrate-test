@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -54,7 +55,7 @@ public class ItemDAO extends BaseDAO {
         return snSetup;
     }
 
-    public GItemMaster getItemMaster(String workOrder, String businessUnit) {
+    public GItemMaster getItemMasterWithMatchingWorkOrder(String workOrder, String businessUnit) {
         StringBuilder sb = new StringBuilder(256);
         sb.append("Select * ");
         sb.append("from G_ITEM_MASTER  gim ");
@@ -72,6 +73,23 @@ public class ItemDAO extends BaseDAO {
         GItemMaster gItemMaster = (GItemMaster) query.uniqueResult();
         return gItemMaster;
     }
+    
+   public GItemMaster getItemMaster(String partNumber, String businessUnit, String masterBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(businessUnit);
+        businessUnitList.add(masterBusinessUnit);
+        
+        Criteria cr = session.createCriteria(GItemMaster.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        GItemMaster gItemMaster = (GItemMaster)cr.uniqueResult();
+        return gItemMaster;
+   }
+           
 
     public Long getSnUpperLevelSumUlQuantity(String workOrder, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);

@@ -468,6 +468,9 @@ public class IpCriteriaHist  implements java.io.Serializable, IpCriteriaIntfc {
         this.dateNextLoad = dateNextLoad;
     }
     public BigDecimal getQuantityCount() {
+        if (this.quantityCount == null) {
+            return new BigDecimal("0");
+        } 
         return this.quantityCount;
     }
     

@@ -2,6 +2,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
+import com.tiptech.tipqaweb.dto.InspectionMemoTextRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionResponseDTO;
 import com.tiptech.tipqaweb.service.InspectionService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,4 +22,11 @@ public class IPInspectionController {
         InspectionResponseDTO inspectionResponseDTO = inspectionService.getInspectionDTO(req);
         return inspectionResponseDTO;
     }
+/*
+    @RequestMapping(value = "/IPInspection/memotext", method = RequestMethod.PUT)
+    public InspectionMemoTextResponseDTO ipInspectionMemoText(@RequestBody InspectionMemoTextRequestDTO req) throws Exception{
+        InspectionMemoTextDTO inspectionMemoTextDTO = inspectionService.getMemoText(req);
+        return inspectionMemoTextDTO;
+    }
+*/    
 }

@@ -514,84 +514,68 @@ public class IpCommCrit  implements java.io.Serializable, IpCriteriaIntfc {
         this.minDecimalPrecision = minDecimalPrecision;
     }
 
-    @Override
     public long getPk() {
         return ipCommCritPk;
     }
 
-    @Override
     public void setPk(long pk) {
         this.ipCommCritPk = pk;
     }
 
-    @Override
     public long getCritSn() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        return getPk();
     }
 
-    @Override
     public void setCritSn(long critSn) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        setPk(critSn);
     }
 
-    @Override
     public String getPeriodType() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        return null;
     }
 
-    @Override
     public void setPeriodType(String periodType) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        // do nothing.
     }
 
-    @Override
     public String getQuantityType() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        return null;
     }
 
-    @Override
     public void setQuantityType(String quantityType) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        // do nothing
     }
 
-    @Override
     public BigDecimal getQuantity() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        return new BigDecimal("0");
     }
 
-    @Override
     public void setQuantity(BigDecimal quantity) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        // do nothing
     }
 
-    @Override
     public Date getDateExpires() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        return null;
     }
 
-    @Override
     public void setDateExpires(Date dateExpires) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        // do nothing
     }
 
-    @Override
     public Date getDateNextLoad() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        return null;
     }
 
-    @Override
     public void setDateNextLoad(Date dateNextLoad) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        // do nothing
     }
 
-    @Override
     public BigDecimal getQuantityCount() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        return new BigDecimal("0");
     }
 
-    @Override
     public void setQuantityCount(BigDecimal quantityCount) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        // do nothing
     }
 
     public String getCritCodeOrder() {
