@@ -124,8 +124,10 @@
         View_NC_SerialNumberList : 31160 Caleb
         View_NC_SerialNumberList : abbr NCSNL
 
-        Button_NCSNL_Nonconformance --> View_NC_Header
-        Button_NCSNL_Nonconformance : View_NC_Header
+        Button_NCSNL_Nonconformance --> View_NC_Create
+        Button_NCSNL_Nonconformance : View_NC_Create
+        Button_NCSNL_Nonconformance --> View_NC_Closure
+        Button_NCSNL_Nonconformance : View_NC_Closure
 
         Button_NCSNL_ShowHeader --> View_NC_Header
         Button_NCSNL_ShowHeader : View_NC_Header
@@ -175,7 +177,7 @@
       Button_NCTP_OK --> View_NC_Closure
       Button_NCTP_OK : View_NC_Closure
     }
-  
+
 
 
 @enduml
