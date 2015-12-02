@@ -123,7 +123,7 @@ class NctaskplanController {
     }
 
     navToEditNc(e) {
-        location.href = "#nccreate";
+        location.href = "#ncclosure";
     }
 
     get gridConfiguration() {

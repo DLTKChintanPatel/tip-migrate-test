@@ -6,7 +6,7 @@ class NcclosureController {
         var vm = this;
         this.name = 'ncclosure';
 
-        vm.ncNumber = 12345;
+        vm.ncNumber = 'PD12345';
         vm.ncQuantity = 10;
         vm.ncStatus = "WCL";
         vm.assignedTo = "DP1234";
@@ -29,7 +29,7 @@ class NcclosureController {
         vm.dispositionCauseDescription = "Rework to Description";
         vm.causeCode = "WRK_IN";
         vm.causeDescription = "Work Instructions";
-        vm.physicalQuantity = "2";
+        vm.physicalQuantity = "1";
         vm.dispositionInstructions = "Rework / Repair Disposition Instruction Example";
         vm.closureComments = "Final Closure Comments";
 
