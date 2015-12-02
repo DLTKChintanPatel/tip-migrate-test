@@ -14,6 +14,7 @@ import NcTaskPlan from './nctaskplan/nctaskplan';
 import NcSelectLogin from './ncselectlogin/ncselectlogin';
 import NcCreateSerialNumbers from './nccreatesn/nccreatesn';
 import NcClosure from './ncclosure/ncclosure';
+import nonconformance from './nonconformance/nonconformance';
 import TcOperationConfig from './tcoperationconfig/tcoperationconfig';
 
 export default angular.module('app.components', [
@@ -32,5 +33,4 @@ export default angular.module('app.components', [
     NcSelectLogin.name,
     NcCreateSerialNumbers.name,
     NcClosure.name,
-    TcOperationConfig.name
 ]);
