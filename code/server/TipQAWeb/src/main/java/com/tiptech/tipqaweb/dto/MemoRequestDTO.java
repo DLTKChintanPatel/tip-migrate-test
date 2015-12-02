@@ -1,8 +1,6 @@
 package com.tiptech.tipqaweb.dto;
 
-import java.io.Serializable;
-
-public class MemoRequestDTO implements Serializable {
+public class MemoRequestDTO extends UserLoginResponseDTO {
     private String moduleType;
     private String rStatus;
     private String businessUnit;

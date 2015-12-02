@@ -385,7 +385,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append("                    where (TYPE_CODE = :IP_TYPE) ");
         sql.append("                      and (R_STATUS='A') ");
         sql.append("                      and (BUSINESS_UNIT = :BUSINESS_UNIT)) ");
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.addEntity(IpType.class);
@@ -394,7 +394,7 @@ public class InspectionDAO extends BaseDAO {
         IpType ipType = (IpType) query.uniqueResult();
         return ipType;
     }
-    
+
     public List<IpCriteriaIntfc> getSpecificCriteria(String[] processCodes,
             Integer lotQty, String businessUnit, String partNumber,
             String operation, String customerNumber, Long stepOrder,
@@ -433,7 +433,7 @@ public class InspectionDAO extends BaseDAO {
 
         try {
             specificCriteriaDTOList = query.list();
-        } catch(Exception e) {
+        } catch (Exception e) {
             System.err.println(e.getMessage());
             e.printStackTrace();
         }
@@ -451,7 +451,6 @@ public class InspectionDAO extends BaseDAO {
         sb.append(" and (PROCESS_CODE in (:PROCESS_CODE, :SUB)) ");
         sb.append(" and ((CUSTOMER_NUMBER = :CUSTOMER_NUMBER) or (CUSTOMER_NUMBER =:SUB))  ");
 
-        
         if (stepOrder == null) {
             sb.append(" and (STEP_ORDER IS NULL) ");
         } else {
@@ -502,7 +501,7 @@ public class InspectionDAO extends BaseDAO {
         if (stepOrder != null) {
             query.setParameter("STEP_ORDER", stepOrder);
         }
-      
+
         if (subStepOrder != null) {
             query.setParameter("STEP_ORDER_SUB", 1);
         }
@@ -518,12 +517,13 @@ public class InspectionDAO extends BaseDAO {
     public List<IpCriteriaIntfc> getCommonCriteria(String[] processCodes, String businessUnit, String operation,
             String masterBusinessUnit, String reqCritApproval, String criteriaType,
             String commRefNum, String partGroup) {
-        
+
         return getCommonCriteria(processCodes, businessUnit, operation,
-            masterBusinessUnit, reqCritApproval, criteriaType,
-            commRefNum, partGroup, false) ;
-        
+                masterBusinessUnit, reqCritApproval, criteriaType,
+                commRefNum, partGroup, false);
+
     }
+
     public List<IpCriteriaIntfc> getCommonCriteria(String[] processCodes, String businessUnit, String operation,
             String masterBusinessUnit, String reqCritApproval, String criteriaType,
             String commRefNum, String partGroup, boolean processUsesOperationCode) {
@@ -584,7 +584,7 @@ public class InspectionDAO extends BaseDAO {
                 break;
             case "R":
                 if (processUsesOperationCode) {
-                    sb.append(" AND (x.operation_code = :OPERATION_CODE) ");    
+                    sb.append(" AND (x.operation_code = :OPERATION_CODE) ");
                 } else {
                     sb.append(" AND (x.process_code in (:PROCESS_CODE)) ");
                 }
@@ -634,7 +634,7 @@ public class InspectionDAO extends BaseDAO {
         return query;
     }
 
-    public List<IpCriteriaIntfc> getCriteria(String businessUnit) {
+    public List<IpCriteriaIntfc> getDefaultCriteria(String businessUnit) {
         List<IpCriteriaIntfc> criteriaList = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpCriteria.class);
@@ -646,19 +646,41 @@ public class InspectionDAO extends BaseDAO {
         return criteriaList;
     }
 
+    public IpCriteria getCriteria(String critCode, Long critRev, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpCriteria.class);
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.eq("critRev", critRev));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        IpCriteria ipCriteria = (IpCriteria) cr.uniqueResult();
+        return ipCriteria;
+    }
+
+    public IpCriteria getCriteria(long critSn, Long critRev, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpCriteria.class);
+        cr.add(Restrictions.eq("critSn", critSn));
+        cr.add(Restrictions.eq("critRev", critRev));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        IpCriteria ipCriteria = (IpCriteria) cr.uniqueResult();
+        return ipCriteria;
+    }
 
     /*
      public void testNextIdFunctionality() {
-     Session session = sessionFactory.openSession() ;
+     Session session = sessionFactory.openSession();
      Transaction tx = session.beginTransaction();
      tx.setTimeout(10000);
+     // --------------------------------
+     // for testing only
+     // normally we'd build-out the new row from a dto.
      Criteria cr = session.createCriteria(IpRecord.class);
      cr.add(Restrictions.eq("workOrder", "20081024-1026"));
      cr.add(Restrictions.eq("businessUnit", "REP"));
      cr.add(Restrictions.eq("operationCode", "TRAIN"));
      cr.add(Restrictions.eq("stepOrderSub", new Long(1L)));
      IpRecord ipRecord = (IpRecord) cr.uniqueResult();
-
+     // --------------------------------
      ZNextId zNextId = getNext("IP_RECORD", "REP", "IPSN", session);
      ipRecord.setIpsn(zNextId.getNextId());
      ipRecord.setLotNumber("test2");

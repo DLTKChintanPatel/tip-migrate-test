@@ -30,17 +30,26 @@ public class MemosDAO extends BaseDAO {
         return nidg.getNext(session).getNextId();
     }
     
-    public String getMemoText(String moduleType, String rStatus, String businessUnit, long mtsn)
+    public String getMemoText(String moduleType, String rStatus, String businessUnit, long mtsn) {
+        return getMemoText(moduleType, rStatus, businessUnit, mtsn, false);
+    }
+    
+    public String getMemoText(String moduleType, String rStatus, String businessUnit, long mtsn, boolean useHistory)
     {
         if (mtsn == 0)
             return "";
         
         StringBuilder sb = new StringBuilder(200);
         sb.append("SELECT MEMO_TEXT");
-        sb.append("     FROM :MODULE_TYPE" + "_MEMO_TEXT");
-        sb.append("	WHERE (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
-        sb.append("	and (mtsn = :MTSN)");
-        sb.append("	and (r_status = :RStatus)");
+        sb.append("  FROM :MODULE_TYPE"  );
+        if (useHistory) {
+            sb.append("_MEMO_HIST_TEXT");
+        } else {
+            sb.append("_MEMO_TEXT");
+        }
+        sb.append(" WHERE (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+        sb.append("   and (mtsn = :MTSN)");
+        sb.append("   and (r_status = :RStatus)");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());

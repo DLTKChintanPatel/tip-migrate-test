@@ -45,6 +45,11 @@ public class UserService {
         final String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
+        if (acIds == null ) {
+            userLoginResponseDTO.setLoginId(loginId);
+            userLoginResponseDTO.setMessage("Invalid login id");  
+            return userLoginResponseDTO;
+        }
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, acIds.getDfltBusinessUnit());
         AcIdSupplierRel acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, acIds.getDfltBusinessUnit());
 
