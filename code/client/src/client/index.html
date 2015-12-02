@@ -44,24 +44,26 @@
             function setURL(url){
                 document.getElementById('iframe').src = './index.spa.html#/app/'+url;
 
-                var win = document.getElementById("iframe").contentWindow;
+                $("iframe").ready(function(){
+                    var win = document.getElementById("iframe").contentWindow;
 
-                var ipInspectionPostMessage = {
-                    loginId: "vps",
-                    BusinessUnit: "DEM",
-                    OrderNum: "123456",
-                    Operation: "IRD",
-                    StepOrder: 1,
-                    "Serials": [
-                        "GE1234",
-                        "GE1235",
-                        "GE1236",
-                        "GE1237"
-                    ],
-                    "IpType": "PR"
-                };
+                    var ipInspectionPostMessage = {
+                        loginId: "vps",
+                        BusinessUnit: "DEM",
+                        OrderNum: "123456",
+                        Operation: "IRD",
+                        StepOrder: 1,
+                        "Serials": [
+                            "GE1234",
+                            "GE1235",
+                            "GE1236",
+                            "GE1237"
+                        ],
+                        "IpType": "PR"
+                    };
 
-                win.postMessage(JSON.stringify(ipInspectionPostMessage),'*');
+                    win.postMessage(JSON.stringify(ipInspectionPostMessage),'*');
+                });
             }
         </script>
     </div>
