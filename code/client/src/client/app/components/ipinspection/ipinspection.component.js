@@ -1,19 +1,18 @@
-'use strict';
-import '/styles/devExTheme.css!';
+/**
+ * Created by cmorton on 12/2/15.
+ */
+import angular from 'angular';
+import Ipinspection from './ipinspection/ipinspection';
+import IpinspectionDetail from './ipinspectiondetail/ipinspectiondetail';
+import IpshowHeader from './ipshowheader/ipshowheader';
+import Iptraceability from './iptraceability/iptraceability';
+import IpncCriteriaSelect from './ipnccriteriaselect/ipnccriteriaselect';
 
-import template from './ipinspection.html!text';
-import controller from './ipinspection.controller';
-import './ipinspection.css!';
 
-let ipinspectionComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
-};
-
-export default ipinspectionComponent;
+export default angular.module('app.ipinspection', [
+    Ipinspection.name,
+    IpinspectionDetail.name,
+    IpshowHeader.name,
+    Iptraceability.name,
+    IpncCriteriaSelect.name
+]);

@@ -1,9 +1,5 @@
 import angular from 'angular';
-import Ipinspection from './ipinspection/ipinspection';
-import IpinspectionDetail from './ipinspectiondetail/ipinspectiondetail';
-import IpshowHeader from './ipshowheader/ipshowheader';
-import Iptraceability from './iptraceability/iptraceability';
-import IpncCriteriaSelect from './ipnccriteriaselect/ipnccriteriaselect';
+import './ipinspection/ipinspection.component';
 import NcListing from './nclisting/nclisting';
 import NcShowHeader from './ncshowheader/ncshowheader';
 import NcSerialNumbers from './ncserialnumbers/ncserialnumbers';
@@ -17,12 +13,7 @@ import NcClosure from './ncclosure/ncclosure';
 import nonconformance from './nonconformance/nonconformance';
 import TcOperationConfig from './tcoperationconfig/tcoperationconfig';
 
-export default angular.module('app.components', [
-    Ipinspection.name,
-    IpinspectionDetail.name,
-    IpshowHeader.name,
-    Iptraceability.name,
-    IpncCriteriaSelect.name,
+export default angular.module('app.components', ['app.ipinspection',
     NcListing.name,
     NcShowHeader.name,
     NcSerialNumbers.name,
