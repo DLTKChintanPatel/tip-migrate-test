@@ -11,10 +11,10 @@ import NcSelectLogin from './ncselectlogin/ncselectlogin';
 import NcCreateSerialNumbers from './nccreatesn/nccreatesn';
 import NcClosure from './ncclosure/ncclosure';
 import nonconformance from './nonconformance/nonconformance';
-import TcOperationConfig from './tcoperationconfig/tcoperationconfig';
-import TcDeviceApproval from './tcdeviceapproval/tcdeviceapproval';
+import traceableconfiguration from './traceableconfiguration/traceableconfiguration';
 
-export default angular.module('app.components', ['app.ipinspection',
+export default angular.module('app.components', [
+    'app.ipinspection',
     NcListing.name,
     NcShowHeader.name,
     NcSerialNumbers.name,
@@ -25,6 +25,5 @@ export default angular.module('app.components', ['app.ipinspection',
     NcSelectLogin.name,
     NcCreateSerialNumbers.name,
     NcClosure.name,
-    TcOperationConfig.name,
-    TcDeviceApproval.name
+    traceableconfiguration.name
 ]);

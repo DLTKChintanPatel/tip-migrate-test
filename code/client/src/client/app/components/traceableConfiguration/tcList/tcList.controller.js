@@ -1,16 +1,16 @@
 'use strict';
 import $log from 'hlog';
 
-class TcoperationconfigController {
-	constructor(){
-		this.name = 'tcoperationconfig';
-     this.hidden = true;
+class TcListController {
+    constructor(){
+        this.name = 'tclist';
+        this.hidden = true;
 
-     this.gridDataSourceConfiguration = {
+        this.gridDataSourceConfiguration = {
             store: [
                 {
                     SerialNumber: 'GE12446',
-					Operation: 'ASBLT',
+                    Operation: 'ASBLT',
                     ConfigurationComplete: false,
                     DeviceApproved: false,
                     DateStarted: '8/16/2015',
@@ -22,7 +22,7 @@ class TcoperationconfigController {
                 },
                 {
                     SerialNumber: 'GE12447',
-					Operation: 'ASBLT',
+                    Operation: 'ASBLT',
                     ConfigurationComplete: true,
                     DeviceApproved: false,
                     DateStarted: '8/16/2015',
@@ -34,7 +34,7 @@ class TcoperationconfigController {
                 },
                 {
                     SerialNumber: 'GE12448',
-					Operation: 'ASBLT',
+                    Operation: 'ASBLT',
                     ConfigurationComplete: false,
                     DeviceApproved: true,
                     DateStarted: '8/16/2015',
@@ -46,7 +46,7 @@ class TcoperationconfigController {
                 },
                 {
                     SerialNumber: 'GE12449',
-					Operation: 'ASBLT',
+                    Operation: 'ASBLT',
                     ConfigurationComplete: true,
                     DeviceApproved: true,
                     DateStarted: '8/16/2015',
@@ -58,7 +58,7 @@ class TcoperationconfigController {
                 },
                 {
                     SerialNumber: 'GE12450',
-					Operation: 'ASBLT',
+                    Operation: 'ASBLT',
                     ConfigurationComplete: false,
                     DeviceApproved: false,
                     DateStarted: '8/16/2015',
@@ -70,7 +70,7 @@ class TcoperationconfigController {
                 },
                 {
                     SerialNumber: 'GE12451',
-					Operation: 'ASBLT',
+                    Operation: 'ASBLT',
                     ConfigurationComplete: false,
                     DeviceApproved: false,
                     DateStarted: '8/16/2015',
@@ -82,7 +82,7 @@ class TcoperationconfigController {
                 },
                 {
                     SerialNumber: 'GE12452',
-					Operation: 'ASBLT',
+                    Operation: 'ASBLT',
                     ConfigurationComplete: false,
                     DeviceApproved: false,
                     DateStarted: '8/16/2015',
@@ -94,7 +94,7 @@ class TcoperationconfigController {
                 },
                 {
                     SerialNumber: 'GE12453',
-					Operation: 'ASBLT',
+                    Operation: 'ASBLT',
                     ConfigurationComplete: true,
                     DeviceApproved: true,
                     DateStarted: '8/16/2015',
@@ -106,7 +106,7 @@ class TcoperationconfigController {
                 },
                 {
                     SerialNumber: 'GE12454',
-					Operation: 'ASBLT',
+                    Operation: 'ASBLT',
                     ConfigurationComplete: false,
                     DeviceApproved: true,
                     DateStarted: '8/16/2015',
@@ -118,7 +118,7 @@ class TcoperationconfigController {
                 },
                 {
                     SerialNumber: 'GE12455',
-					Operation: 'ASBLT',
+                    Operation: 'ASBLT',
                     ConfigurationComplete: true,
                     DeviceApproved: false,
                     DateStarted: '8/16/2015',
@@ -139,7 +139,7 @@ class TcoperationconfigController {
                     CompletedBy: 'mjk1234',
                     DateApproved: '8/16/2015',
                     ApprovedBy: 'mjk1234'
-				}
+                }
             ]
         };
     }
@@ -212,4 +212,5 @@ class TcoperationconfigController {
     }
 }
 
-export default TcoperationconfigController;
+
+export default TcListController;
