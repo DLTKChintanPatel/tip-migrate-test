@@ -78,16 +78,16 @@
       Button_TCDCA_OK --> View_TC_Detail
       Button_TCDCA_OK : View_TC_Detail
 
-      Button_TCDCA_CheckForExceptions --> View_TC_DetailConfiguration
-      Button_TCDCA_CheckForExceptions : View_TC_DetailConfiguration
+      Button_TCDCA_CheckForExceptions --> View_TC_DeviceApproval
+      Button_TCDCA_CheckForExceptions : View_TC_DeviceApproval
 
-      Button_TCDCA_ApproveDeviceHistory --> View_TC_DetailConfiguration
-      Button_TCDCA_ApproveDeviceHistory : View_TC_DetailConfiguration
+      Button_TCDCA_ApproveDeviceHistory --> View_TC_DeviceApproval
+      Button_TCDCA_ApproveDeviceHistory : View_TC_DeviceApproval
 
-      Button_TCDCA_DisapproveDeviceHistory --> View_TC_DetailConfiguration
-      Button_TCDCA_DisapproveDeviceHistory : View_TC_DetailConfiguration
+      Button_TCDCA_DisapproveDeviceHistory --> View_TC_DeviceApproval
+      Button_TCDCA_DisapproveDeviceHistory : View_TC_DeviceApproval
 
-      Button_TCDCA_Clear --> View_TC_DetailConfiguration
-      Button_TCDCA_Clear : View_TC_DetailConfiguration
+      Button_TCDCA_Clear --> View_TC_DeviceApproval
+      Button_TCDCA_Clear : View_TC_DeviceApproval
     }
 @enduml
