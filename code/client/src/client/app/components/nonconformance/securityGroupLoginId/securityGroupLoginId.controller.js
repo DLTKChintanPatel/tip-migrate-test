@@ -2,9 +2,9 @@
 import $log from 'hlog';
 
 class SecurityGroupLoginIdController {
-	constructor(){
+    constructor($log){
 	    this.name = 'securityGroupLoginId';
-	    console.log(this.name);
+	    $log.debug(this.name);
 	}
 }
 

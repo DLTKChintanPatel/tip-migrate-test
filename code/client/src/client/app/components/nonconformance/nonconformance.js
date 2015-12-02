@@ -32,7 +32,7 @@ let nonconformanceModule = angular.module('nonconformance', [
     reassign.name,
     securityGroupLoginId.name,
     serialNumberList.name,
-    taskPlan.name,    
+    taskPlan.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

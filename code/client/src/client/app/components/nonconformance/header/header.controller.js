@@ -2,9 +2,9 @@
 import $log from 'hlog';
 
 class HeaderController {
-	constructor(){
+    constructor($log){
 	    this.name = 'header';
-	    console.log(this.name);
+	    $log.debug(this.name);
 	}
 }
 

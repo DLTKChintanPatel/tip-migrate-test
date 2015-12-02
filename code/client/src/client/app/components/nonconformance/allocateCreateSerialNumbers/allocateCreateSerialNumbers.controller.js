@@ -2,9 +2,9 @@
 import $log from 'hlog';
 
 class AllocateCreateSerialNumbersController {
-	constructor(){
+    constructor($log){
 	    this.name = 'allocateCreateSerialNumbers';
-	    console.log(this.name);
+	    $log.debug(this.name);
 	}
 }
 

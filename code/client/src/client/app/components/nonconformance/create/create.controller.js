@@ -2,9 +2,9 @@
 import $log from 'hlog';
 
 class CreateController {
-	constructor(){
+    constructor($log){
 	    this.name = 'create';
-	    console.log(this.name);
+	    $log.debug(this.name);
 	}
 }
 

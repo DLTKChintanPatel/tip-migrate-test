@@ -2,9 +2,9 @@
 import $log from 'hlog';
 
 class ClosureController {
-	constructor(){
+    constructor($log){
 	    this.name = 'closure';
-	    console.log(this.name);
+	    $log.debug(this.name);
 	}
 }
 

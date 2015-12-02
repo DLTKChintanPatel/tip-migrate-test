@@ -21,7 +21,7 @@ class NccreateController {
 		};
 		this.clickSave = () => {
 			$log.debug("showclickSaveHeader");
-			location.href = '#nclisting'
+			location.href = '#nclisting';
 		};
 		this.clickProcess = () => {
 			$log.debug("clickProcess");

@@ -2,7 +2,7 @@
 import $log from 'hlog';
 
 class ListController {
-    constructor(){
+    constructor($log){
         this.name = 'list';
         this.hidden = true;
 
@@ -222,17 +222,17 @@ class ListController {
                 }
             };
             return result;
-        }
+        };
     }
 
     get navToIpInspectionDetail() {
         location.href = "#nctaskplanscreen";
-    };
+    }
 
     get navToCreateNC() {
         $log.debug('Nave to Create NC Onclick');
         location.href = '#ncserialcreate';
-    };
+    }
 }
 
 export default ListController;

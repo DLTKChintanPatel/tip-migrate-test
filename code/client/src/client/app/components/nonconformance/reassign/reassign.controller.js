@@ -2,9 +2,9 @@
 import $log from 'hlog';
 
 class ReassignController {
-	constructor(){
+    constructor($log){
 	    this.name = 'reassign';
-	    console.log(this.name);
+	    $log.debug(this.name);
 	}
 }
 

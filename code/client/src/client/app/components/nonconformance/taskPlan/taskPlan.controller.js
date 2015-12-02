@@ -2,9 +2,9 @@
 import $log from 'hlog';
 
 class TaskPlanController {
-	constructor(){
+    constructor($log){
 	    this.name = 'taskPlan';
-	    console.log(this.name);
+	    $log.debug(this.name);
 	}
 }
 

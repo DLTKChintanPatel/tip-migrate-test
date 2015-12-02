@@ -2,10 +2,11 @@
 import $log from 'hlog';
 
 class TraceableConfigurationController {
-	constructor($state){
-	    this.name = 'traceableConfiguration';
-	    $state.go("traceableconfiguration.tclist")
-	}
+    constructor($state, $log){
+        $log.debug("TraceableConfigurationController");
+        this.name = 'traceableConfiguration';
+        $state.go("traceableconfiguration.tclist");
+    }
 }
 
 
