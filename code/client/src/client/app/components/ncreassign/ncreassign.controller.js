@@ -207,7 +207,7 @@ class NcreassignController {
 
     get gridConfigApproval() {
 
-        var gridColumns = [
+        let gridColumns = [
             {
                 alignment: "center",
                 dataField: 'group',
@@ -257,7 +257,7 @@ class NcreassignController {
 
     get gridConfiguration() {
 
-        var gridColumns = [
+        let gridColumns = [
             {
                 alignment: "center",
                 dataField: 'loginId',
@@ -331,12 +331,12 @@ class NcreassignController {
 
     onClickSearchOnPerson(){
         $log.info('onClickSearchOnPerson()');
-
+        angular.element('#gridContainer').dxDataGrid(this.gridConfiguration);
     }
 
     onClickSearchOnGroup(){
         $log.info('onClickSearchOnGroup()');
-        angular.element('gridContainer').dxDataGrid(this.gridConfigApproval);
+        angular.element('#gridContainer').dxDataGrid(this.gridConfigApproval);
     }
 }
 
