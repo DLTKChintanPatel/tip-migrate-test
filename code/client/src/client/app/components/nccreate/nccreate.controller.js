@@ -6,7 +6,7 @@ class NccreateController {
 		$log.debug("NavToShowHeader");
 		$log.debug("NccreateController::constructor");
 		this.name = 'nccreate';
-		this.ncNumber = 12345;
+		this.ncNumber = 'PD12345';
 		this.ncQuantity = 10;
 		this.ncStatus = "NEW";
 		this.assignedTo = "DP1234";
@@ -21,6 +21,7 @@ class NccreateController {
 		};
 		this.clickSave = () => {
 			$log.debug("showclickSaveHeader");
+			location.href = '#nclisting'
 		};
 		this.clickProcess = () => {
 			$log.debug("clickProcess");
@@ -55,8 +56,8 @@ class NccreateController {
 
 		this.letterCurrent="A";
 		this.letterHighest = "B";
-		this.quantity = 5;
-		this.defectQuantity = 5;
+		this.quantity = 3;
+		this.defectQuantity = 3;
 		this.defectCodes = [];
 		this.defectCode = "DAM1";
 		this.defectCodeDescription = "Damaged section 1";
