@@ -1,0 +1,38 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaweb.dto.RecordLockingRequestDTO;
+import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaweb.service.RecordLockingService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class RecordLockingController {
+    
+    @Autowired
+    RecordLockingService recordLockingService;
+    
+    @RequestMapping(value = "/lockRecord", method = RequestMethod.PUT)
+    public RecordLockingResponseDTO lockRecord(@RequestBody RecordLockingRequestDTO req) throws Exception{
+        Long lockSN = req.getLockSN();
+        String moduleCode = req.getModuleCode();
+        String loginId = req.getLoginId();
+        String businessUnit = req.getBusinessUnit();
+        RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit);
+        return recordLockingResponseDTO;
+    }
+    
+    @RequestMapping(value = "/unLockRecord", method = RequestMethod.PUT)
+    public RecordLockingResponseDTO unLockRecord(@RequestBody RecordLockingRequestDTO req) throws Exception{
+        Long lockSN = req.getLockSN();
+        String moduleCode = req.getModuleCode();
+        String loginId = req.getLoginId();
+        String businessUnit = req.getBusinessUnit();
+        RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.unLockRecord(lockSN, moduleCode, loginId, businessUnit);
+        return recordLockingResponseDTO;
+    }
+}
