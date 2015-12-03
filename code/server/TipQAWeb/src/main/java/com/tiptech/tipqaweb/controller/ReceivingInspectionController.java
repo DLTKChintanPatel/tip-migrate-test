@@ -1,5 +1,6 @@
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqaweb.dto.ReceivingInspectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqaweb.service.ReceivingInspectionService;
@@ -22,7 +23,7 @@ public class ReceivingInspectionController {
     }
 
     @RequestMapping(value = "/receivingInspection", method = RequestMethod.PUT)
-    public @ResponseBody List<ReceivingInspectionDTO> receivingInspection(@RequestBody ReceivingInspectionRequestDTO req) {
+    public @ResponseBody List<ReceivingInspectionDTO> receivingInspection(@RequestBody PortalRequestDTO req) {
         List<ReceivingInspectionDTO> resp = new ArrayList();
         try {
             resp = receivingInspectionService.getReceivingInspectionRecords(req);
