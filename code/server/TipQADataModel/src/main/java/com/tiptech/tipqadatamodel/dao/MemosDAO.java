@@ -1,8 +1,12 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.IpMemoHist;
+import com.tiptech.tipqadatamodel.domain.IpMemoText;
+import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
-import static java.sql.JDBCType.NULL;
+import java.util.HashMap;
+import java.util.Map;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -19,54 +23,59 @@ public class MemosDAO extends BaseDAO {
 
     @Autowired
     private NextIdGeneratorFactory idFactory;
-    
-    private long getMemoSN(String moduleType, String rStatus, String businessUnit)
-    {
+
+    private Map<String, Class> memoTextTableMap = new HashMap();
+
+    public MemosDAO() {
+        memoTextTableMap.put("IP_MEMO_HIST", IpMemoHist.class);
+        memoTextTableMap.put("IP_MEMO_TEXT", IpMemoText.class);
+    }
+
+    private long getMemoSN(String moduleType, String rStatus, String businessUnit) {
         String tablename = moduleType + "_MEMO_TEXT";
         //TODO: use the NextID functionality somehow?
-        
+
         NextIdGenerator nidg = idFactory.getNextIdGenerator(tablename, businessUnit, "MTSN");
         Session session = sessionFactory.getCurrentSession();
         return nidg.getNext(session).getNextId();
     }
-    
-    public String getMemoText(String moduleType, String rStatus, String businessUnit, long mtsn) {
-        return getMemoText(moduleType, rStatus, businessUnit, mtsn, false);
+
+    public MemoTextIntfc getMemoText(String moduleType, String rStatus, String businessUnit, long mtsn) {
+        return getMemoText(businessUnit, moduleType, rStatus, mtsn, false);
     }
-    
-    public String getMemoText(String moduleType, String rStatus, String businessUnit, long mtsn, boolean useHistory)
-    {
-        if (mtsn == 0)
-            return "";
-        
-        StringBuilder sb = new StringBuilder(200);
-        sb.append("SELECT MEMO_TEXT");
-        sb.append("  FROM :MODULE_TYPE"  );
+
+    public MemoTextIntfc getMemoText(String businessUnit, String moduleType, String rStatus, long mtsn, boolean useHistory) {
+        StringBuilder sql = new StringBuilder(200);
+        StringBuilder tableName = new StringBuilder(16);
+        tableName.append(moduleType);
         if (useHistory) {
-            sb.append("_MEMO_HIST_TEXT");
+            tableName.append("_MEMO_HIST");
         } else {
-            sb.append("_MEMO_TEXT");
+            tableName.append("_MEMO_TEXT");
         }
-        sb.append(" WHERE (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
-        sb.append("   and (mtsn = :MTSN)");
-        sb.append("   and (r_status = :RStatus)");
+
+        sql.append(" SELECT * FROM ");
+        sql.append(tableName.toString());
+        sql.append(" WHERE (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+        sql.append("   and (mtsn = :MTSN)");
+        if (!useHistory) {
+            sql.append("   and (r_status = :RStatus)");
+        }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity((Class) memoTextTableMap.get(tableName.toString()));
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("MTSN", mtsn);
-        query.setParameter("MODULE_TYPE", moduleType);
-        query.setParameter("RStatus", rStatus);
-
-        if (query.uniqueResult() == NULL){
-            return "";
-        } else {
-            return query.uniqueResult().toString();   
+        if (!useHistory) {
+            query.setParameter("RStatus", rStatus);
         }
+
+        MemoTextIntfc memoBase = (MemoTextIntfc) query.uniqueResult();
+        return memoBase;
     }
-    
-    public void deleteMemo(String moduleType, String businessUnit, long mtsn)
-    {
+
+    public void deleteMemo(String moduleType, String businessUnit, long mtsn) {
         StringBuilder sb = new StringBuilder(200);
         sb.append("UPDATE :MODULE_TYPE");
         sb.append("_MEMO_TEXT SET r_status = 'I' ");
@@ -81,10 +90,9 @@ public class MemosDAO extends BaseDAO {
 
         query.executeUpdate();
     }
-    
-    private void insertMemo(String moduleType, String businessUnit, String text, long mtsn)
-    {
-        
+
+    private void insertMemo(String moduleType, String businessUnit, String text, long mtsn) {
+
         StringBuilder sb = new StringBuilder(200);
         sb.append("INSERT INTO :MODULE_TYPE");
         sb.append("_MEMO_TEXT (mtsn, memo_text, r_status, Business_Unit) ");
@@ -102,21 +110,19 @@ public class MemosDAO extends BaseDAO {
 
     }
 
-    public long updateMemo(String moduleType, String text, String businessUnit, long mtsn)
-    {
+    public long updateMemo(String moduleType, String text, String businessUnit, long mtsn) {
         //First delete the memo, if there is one
         deleteMemo(moduleType, businessUnit, mtsn);
-        
+
         long memoSN = 0;
-        
-        if (!text.isEmpty())
-        {
+
+        if (!text.isEmpty()) {
             //Get a new memo sequence number
             memoSN = getMemoSN(moduleType, "", businessUnit);
             //Next insert the memo
             insertMemo(moduleType, businessUnit, text, memoSN);
         }
-        
+
         //Based on the specs we don't do anything if the text is empty
         return memoSN;
     }

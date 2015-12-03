@@ -8,7 +8,7 @@ import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import java.util.Date;
 import java.util.List;
 
-public class InspectionResponseDTO {
+public class InspectionResponseDTO extends BaseDTO {
 
     // This is populated from the InspectionListingRequestDTO
     private String orderNum;
