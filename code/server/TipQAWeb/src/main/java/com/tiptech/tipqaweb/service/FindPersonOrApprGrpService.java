@@ -18,11 +18,32 @@ public class FindPersonOrApprGrpService {
     public FindPersonOrApprGrpResponseDTO findPersonOrApprGrp(FindPersonOrApprGrpRequestDTO request) throws Exception{
         FindPersonOrApprGrpResponseDTO response = new FindPersonOrApprGrpResponseDTO();
         response.setSearchItem(request.getSearchItem());
+        String moduleType = request.getModuleType();
+        String businessUnit = request.getBusinessUnit();
+        String masterBusinessUnit = request.getMasterBusinessUnit();
+        String approvalGroup = request.getApprovalGroup();
+        String description = request.getDescription();
+        String loginId = request.getLoginId();
+        String firstName = request.getFirstName();
+        String lastName = request.getLastName();
+        String department = request.getDepartment();
+        String email = request.getEmail();
+        //DAO expects null, not empty strings.
+        if ("".equals(moduleType)) moduleType = null;
+        if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
+        if ("".equals(approvalGroup)) approvalGroup = null;
+        if ("".equals(description)) description = null;
+        if ("".equals(loginId)) loginId = null;
+        if ("".equals(firstName)) firstName = null;
+        if ("".equals(lastName)) lastName = null;
+        if ("".equals(department)) department = null;
+        if ("".equals(email)) email = null;
         if (request.getSearchItem() == 0){
-            response.setFindApprGrpResponse(findPersonOrApprGrpDAO.getApprovals());
+            response.setFindPersonResponse(findPersonOrApprGrpDAO.getPersons(businessUnit, loginId, firstName, lastName, department, email));
         }
         else if (request.getSearchItem() == 1){
-            response.setFindPersonResponse(findPersonOrApprGrpDAO.getPersons());
+            response.setFindApprGrpResponse(findPersonOrApprGrpDAO.getApprovals(moduleType, businessUnit, masterBusinessUnit, approvalGroup, description));
         }
         return response;
     }

@@ -6,7 +6,7 @@
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.SupplierApprovalDAO;
-import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierApprovalResponseDTO;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +24,7 @@ public class SupplierApprovalService {
     @Autowired
     private SupplierApprovalDAO supplierApprovalDAO;
     
-    public List<SupplierApprovalResponseDTO> getSupplierApprovalHistory(SupplierPortalRequestDTO aRequest) {
+    public List<SupplierApprovalResponseDTO> getSupplierApprovalHistory(PortalRequestDTO aRequest) {
         return supplierApprovalDAO.getSupplierApprovalHistory(aRequest);
     }
 }

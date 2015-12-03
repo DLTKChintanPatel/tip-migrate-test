@@ -10,6 +10,15 @@ public class FindPersonResponseDTO{
     private String email;
     private String department;
 
+    public FindPersonResponseDTO(Object[] queryResult){
+        this.loginId = (String)queryResult[0];
+        this.firstName = (String)queryResult[1];
+        this.lastName = (String)queryResult[2];
+        this.phone = (String)queryResult[3];
+        this.email = (String)queryResult[4];
+        this.department = (String)queryResult[5];
+    }
+    
     public String getLoginId() {
         return loginId;
     }
