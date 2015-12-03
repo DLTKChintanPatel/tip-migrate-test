@@ -13,7 +13,7 @@ import com.tiptech.tipqaweb.service.ReceivingCommodityService;
 import com.tiptech.tipqaweb.service.ReceivingInspectionService;
 import com.tiptech.tipqaweb.service.ReceivingCorrectiveActionService;
 import com.tiptech.tipqaweb.service.ReceivingInspectionListingService;
-import com.tiptech.tipqaweb.service.ReceivingNonconformanceService;
+import com.tiptech.tipqaweb.service.NonconformanceService;
 import com.tiptech.tipqaweb.service.UserService;
 import com.tiptech.tipqaweb.service.WorkOrderCompleteService;
 import java.util.HashMap;
@@ -43,7 +43,7 @@ public class TestController {
     private ReceivingCorrectiveActionService receivingCorrectiveActionService;
 
     @Autowired
-    private ReceivingNonconformanceService receivingNonconformanceService;
+    private NonconformanceService receivingNonconformanceService;
 
     @Autowired
     private ReceivingCommodityService receivingCommodityService;
@@ -138,7 +138,7 @@ public class TestController {
         this.receivingCorrectiveActionService = receivingCorrectiveActionService;
     }
 
-    public void setReceivingNonconformanceService(ReceivingNonconformanceService receivingNonconformanceService) {
+    public void setReceivingNonconformanceService(NonconformanceService receivingNonconformanceService) {
         this.receivingNonconformanceService = receivingNonconformanceService;
     }
     

@@ -11,10 +11,14 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.apache.commons.beanutils.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.security.authentication.encoding.ShaPasswordEncoder;
@@ -33,6 +37,9 @@ public class UserService {
 
     @Autowired
     private UserDAO userDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     public List<GSkillsToEmp> getGSkillsToEmpList(String loginId, String businessUnit) {
         List<GSkillsToEmp> gSkillsToEmpList = userDAO.getGSkillsToEmpList( loginId,  businessUnit);
@@ -93,6 +100,7 @@ public class UserService {
         //---------------------------------------
         // These are needed for the ReceivingCorrectiveActionService.
         userLoginResponseDTO.setBusinessUnit(gBusinessUnit.getBusinessUnit());
+        userLoginResponseDTO.setMasterBusinessUnit(gBusinessUnit.getParentBu());
         userLoginResponseDTO.setRestrictCustomer(acIdsBum.getRestrictCustomer());
         userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
         userLoginResponseDTO.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
@@ -111,6 +119,11 @@ public class UserService {
         Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);
         userLoginResponseDTO.setAllowDenyMap(allowDenyMap);
         
+        try {
+            BeanUtils.copyProperties(userInfo, userLoginResponseDTO);
+        } catch (IllegalAccessException | InvocationTargetException ex) {
+            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
+        }
         return userLoginResponseDTO;
     }
 

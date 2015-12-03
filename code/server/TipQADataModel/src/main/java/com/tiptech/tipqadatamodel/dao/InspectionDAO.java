@@ -31,7 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class InspectionDAO extends BaseDAO {
 
-    public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, String activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {
+    public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, Boolean activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {
 
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
@@ -55,7 +55,7 @@ public class InspectionDAO extends BaseDAO {
             // to nothing
         }
 
-        if (activateSupplierBySiteCode.equals("T")) {
+        if (activateSupplierBySiteCode) {
             if (siteCode == null) {
                 Disjunction disjunction = Restrictions.disjunction();
                 disjunction.add(Restrictions.isNull("siteCode"));

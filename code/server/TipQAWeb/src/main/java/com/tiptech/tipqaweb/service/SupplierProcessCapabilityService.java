@@ -5,9 +5,9 @@
  */
 package com.tiptech.tipqaweb.service;
 
-import com.tiptech.tipqadatamodel.dao.PartCertificationsDAO;
-import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartCertificationsResponseDTO;
+import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
+import com.tiptech.tipqadatamodel.dto.SupplierProcessCapabilityResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -20,12 +20,11 @@ import org.springframework.stereotype.Service;
 
 @Service
 @Scope("singleton")
-public class PartCertificationsService {
+public class SupplierProcessCapabilityService {
     @Autowired
-    private PartCertificationsDAO partCertificationsDAO;
+    SupplierProcessCapabilityDAO processCapabilityDAO;
     
-    public List<PartCertificationsResponseDTO> getPartCertifications(SupplierPortalRequestDTO aRequest) {
-        return partCertificationsDAO.getPartCertifications(aRequest);
+    public List<SupplierProcessCapabilityResponseDTO> getProcessCapabilities(PortalRequestDTO aRequest) {
+        return processCapabilityDAO.getProcessCapabilities(aRequest);
     }
-    
 }

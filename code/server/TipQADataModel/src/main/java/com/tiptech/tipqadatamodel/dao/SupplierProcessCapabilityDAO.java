@@ -5,8 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.dto.ProcessCapabilityResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierProcessCapabilityResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -24,11 +24,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
-public class ProcessCapabilityDAO {
+public class SupplierProcessCapabilityDAO {
     @Autowired
     private SessionFactory sessionFactory;
        
-    public List<ProcessCapabilityResponseDTO> getProcessCapabilities(SupplierPortalRequestDTO aProcessCapabilityRequest) {    
+    public List<SupplierProcessCapabilityResponseDTO> getProcessCapabilities(PortalRequestDTO aProcessCapabilityRequest) {    
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT s.SITE_CODE, s.STATUS, s.PROCESS_CODE, s.LOGIN_ID, s.ADD_DATE, s.BUSINESS_UNIT, p.STATUS_DESC ");
@@ -59,9 +59,9 @@ public class ProcessCapabilityDAO {
         query.setParameter("BUSINESS_UNIT", aProcessCapabilityRequest.getBusinessUnit());
         
         List<Object[]> resultList = query.list();
-        List<ProcessCapabilityResponseDTO> processCapability = new ArrayList(resultList.size());
+        List<SupplierProcessCapabilityResponseDTO> processCapability = new ArrayList(resultList.size());
         for (Object[] process: resultList){
-            ProcessCapabilityResponseDTO approvalDTO = new ProcessCapabilityResponseDTO();
+            SupplierProcessCapabilityResponseDTO approvalDTO = new SupplierProcessCapabilityResponseDTO();
             approvalDTO.setSiteCode((String)process[0]);
             approvalDTO.setStatus((String)process[1]);
             approvalDTO.setProcessCode((String)process[2]);

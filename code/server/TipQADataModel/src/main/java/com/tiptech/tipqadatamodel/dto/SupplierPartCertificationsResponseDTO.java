@@ -11,7 +11,7 @@ import java.util.Date;
  *
  * @author lgh
  */
-public class PartCertificationsResponseDTO {
+public class SupplierPartCertificationsResponseDTO {
     private String siteCode;
     private String partNumber;
     private Boolean certified;

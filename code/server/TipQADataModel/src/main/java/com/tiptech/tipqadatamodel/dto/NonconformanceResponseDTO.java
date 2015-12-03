@@ -13,7 +13,7 @@ public class NonconformanceResponseDTO {
     private Date ncDateCreat;
     private Date ncDateCls;
     private String ncLocation;
-    private String ncProgramcode;
+    private String ncProgramCode;
     private String ncSummary;
 
     public String getSiteCode() {
@@ -88,12 +88,12 @@ public class NonconformanceResponseDTO {
         this.ncLocation = ncLocation;
     }
 
-    public String getNcProgramcode() {
-        return ncProgramcode;
+    public String getNcProgramCode() {
+        return ncProgramCode;
     }
 
-    public void setNcProgramcode(String ncProgramcode) {
-        this.ncProgramcode = ncProgramcode;
+    public void setNcProgramCode(String ncProgramCode) {
+        this.ncProgramCode = ncProgramCode;
     }
 
     public String getNcSummary() {

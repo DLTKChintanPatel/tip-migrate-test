@@ -11,7 +11,7 @@ import java.util.Date;
  *
  * @author lgh
  */
-public class ProcessCapabilityResponseDTO {
+public class SupplierProcessCapabilityResponseDTO {
     private String siteCode;
     private String status;
     private String processCode;

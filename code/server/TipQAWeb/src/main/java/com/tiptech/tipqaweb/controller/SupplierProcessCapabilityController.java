@@ -5,9 +5,9 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.ProcessCapabilityResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
-import com.tiptech.tipqaweb.service.ProcessCapabilityService;
+import com.tiptech.tipqadatamodel.dto.SupplierProcessCapabilityResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqaweb.service.SupplierProcessCapabilityService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -22,12 +22,12 @@ import org.springframework.web.bind.annotation.ResponseBody;
  */
 
 @Controller
-public class ProcessCapabilityController {
+public class SupplierProcessCapabilityController {
     @Autowired
-    ProcessCapabilityService processCapabilityService;
+    SupplierProcessCapabilityService processCapabilityService;
     
     @RequestMapping(value = "/SupplierProcessCapability", method = RequestMethod.PUT)
-    public @ResponseBody List<ProcessCapabilityResponseDTO> getProcessCababilities(@RequestBody SupplierPortalRequestDTO req) throws Exception{
+    public @ResponseBody List<SupplierProcessCapabilityResponseDTO> getProcessCababilities(@RequestBody PortalRequestDTO req) throws Exception{
         return processCapabilityService.getProcessCapabilities(req);
     }
     

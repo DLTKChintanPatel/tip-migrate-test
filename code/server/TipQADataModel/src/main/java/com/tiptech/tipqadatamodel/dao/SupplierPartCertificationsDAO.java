@@ -6,8 +6,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
-import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartCertificationsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPartCertificationsResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -25,12 +25,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
-public class PartCertificationsDAO {
+public class SupplierPartCertificationsDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<PartCertificationsResponseDTO> getPartCertifications(SupplierPortalRequestDTO aPartCertificationsRequest) { 
+    public List<SupplierPartCertificationsResponseDTO> getPartCertifications(PortalRequestDTO aPartCertificationsRequest) { 
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(SrPnCert.class);
@@ -49,9 +49,9 @@ public class PartCertificationsDAO {
        
         List<SrPnCert> pnCerts = cr.list();
         
-        List<PartCertificationsResponseDTO> partCertifications = new ArrayList(pnCerts.size());
+        List<SupplierPartCertificationsResponseDTO> partCertifications = new ArrayList(pnCerts.size());
         for (SrPnCert pnCert: pnCerts){
-            PartCertificationsResponseDTO responseDTO = new PartCertificationsResponseDTO();
+            SupplierPartCertificationsResponseDTO responseDTO = new SupplierPartCertificationsResponseDTO();
             responseDTO.setSiteCode(pnCert.getSiteCode());
             responseDTO.setBusinessUnit(pnCert.getBusinessUnit());
             responseDTO.setPartNumber(pnCert.getPartNumber());

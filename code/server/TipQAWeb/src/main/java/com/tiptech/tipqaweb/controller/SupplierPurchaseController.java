@@ -1,6 +1,6 @@
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPurchaseResponseDTO;
 import com.tiptech.tipqaweb.service.SupplierPurchaseService;
 import java.util.List;
@@ -22,7 +22,7 @@ public class SupplierPurchaseController {
     SupplierPurchaseService supplierPurchaseService;
     
     @RequestMapping(value = "/SupplierPurchaseOrder", method = RequestMethod.PUT)
-    public @ResponseBody List<SupplierPurchaseResponseDTO> getSupplierPurchase(@RequestBody SupplierPortalRequestDTO req) throws Exception{
+    public @ResponseBody List<SupplierPurchaseResponseDTO> getSupplierPurchase(@RequestBody PortalRequestDTO req) throws Exception{
         return supplierPurchaseService.getSupplierPurchaseOrder(req);
     }
 }

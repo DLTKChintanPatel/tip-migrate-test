@@ -7,8 +7,8 @@ package com.tiptech.tipqaweb.service;
 //import java.util.Map;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqaweb.dto.ReceivingInspectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,17 +25,17 @@ public class ReceivingInspectionService {
     @Autowired
     private InspectionDAO inspectionDAO;
 
-    public List<ReceivingInspectionDTO> getReceivingInspectionRecords(ReceivingInspectionRequestDTO dto) throws Exception {
-        String businessUnit = null, supplier = null, supplierSite = null, activateSupplierBySiteCode = null;
+    public List<ReceivingInspectionDTO> getReceivingInspectionRecords(PortalRequestDTO dto) throws Exception {
+        String businessUnit = null, supplier = null, supplierSite = null;
 //       String custNum, caWhoResp = null, 
 //        RecordStatus recordStatus = null;
 //        custNum = dto.getRestrictCustomer();
 //        caWhoResp = dto.getLoginId();
         businessUnit = dto.getBusinessUnit();
-        supplier = dto.getRestrictSupplier();
-        supplierSite = dto.getRestrictSupplierSite();
+        supplier = dto.getSupplier();
+        supplierSite = dto.getSiteCode();
         RecordStatus recordStatus = dto.getRecordStatus();
-        activateSupplierBySiteCode = dto.getActivateSupplierBySiteCode();
+        Boolean activateSupplierBySiteCode = dto.getActivateSupplierBySiteCode();
 
         List<RiRecord> receivingInspection = inspectionDAO.getReceivingInspections(
                 supplier,
