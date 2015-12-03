@@ -33,13 +33,13 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             sql.append("AND (AB.DEPT_NUM = :department) \n");
         }
         if (firstName != null){
-            sql.append("AND (UPPER(AC.FIRSTNAME) = :firstName) \n");
+            sql.append("AND (UPPER(AC.FIRSTNAME) = UPPER(:firstName)) \n");
         }
         if (lastName != null){
-            sql.append("AND (UPPER(AC.LASTNAME) = :lastName) \n");
+            sql.append("AND (UPPER(AC.LASTNAME) = UPPER(:lastName)) \n");
         }
         if (email != null){
-            sql.append("AND (UPPER(AC.EMAIL) = :email) \n");
+            sql.append("AND (UPPER(AC.EMAIL) = UPPER(:email)) \n");
         }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -90,7 +90,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             sql.append("AND (G_APPR_GROUPS.APPROVAL_GROUP = :approvalGroup) \n");
         }
         if (description != null){
-            sql.append("AND (UPPER(G_APPR_GROUPS.GROUP_NAME) = :description) \n");
+            sql.append("AND (UPPER(G_APPR_GROUPS.GROUP_NAME) = UPPER(:description)) \n");
         }
         sql.append("ORDER BY G_APPR_GROUPS.APPROVAL_GROUP \n");
         //Get current session and create query:
