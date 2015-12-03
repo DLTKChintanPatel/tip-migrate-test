@@ -15,7 +15,7 @@ let ipinspectionModule = angular.module('ipinspection', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('ipinspection', {
+            .state('app.ipinspection', {
                 url: '/ipinspection',
                 template: '<ipinspection></ipinspection>'
             });
