@@ -1,4 +1,13 @@
-.tcDetailConfiguration {
-	color: red;
+tcdetailconfiguration .well {
+    /*margin: 0;*/
+    padding: 4px;
 }
 
+tcdetailconfiguration .form-group {
+    margin-bottom: 4px;
+}
+
+tcdetailconfiguration #gridContainer {
+    height: 182px;
+    width: 100%;
+}

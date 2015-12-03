@@ -1,5 +1,52 @@
-<navbar></navbar>
-<h1>{{ vm.name }}</h1>
-<section>
-    this is the {{vm.name}} section. Remove me if you don't need me please
-</section>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12">
+            <h1>Traceable Configuration - Fully Indentured View</h1>
+        </div>
+    </div>
+    <hr />
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-6">
+                    <form class="form-horizontal">
+                        <div class="form-group">
+                            <label for="" class="col-sm-3 control-label">Serial Number</label>
+                            <div class="col-sm-4">
+                                <input type="text" class="form-control" id="" placeholder="" ng-model="vm.serialNumber">
+                            </div>
+                            <label for="" class="col-sm-2 control-label">Operation</label>
+                            <div class="col-sm-3">
+                                <input type="text" class="form-control" id="" placeholder="" ng-model="vm.operation">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="" class="col-sm-3 control-label">Part Number</label>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control" id="" placeholder="" ng-model="vm.partNumber">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-sm-3">
+                    <div class="well">
+                        <label class="radio-inline">
+                            <input type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1" ng-model="vm.isIncludeNonconformances"> Include NCs
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2" ng-model="vm.excludeNonconformances"> Exclude NCs
+                        </label>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <button class="btn btn-default" type="submit" ng-click="vm.clickOk()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+        </div>
+    </div>
+</div>
