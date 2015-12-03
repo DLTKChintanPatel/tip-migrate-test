@@ -498,7 +498,7 @@ class WostatusController {
                 stateStoring: {
                     enabled: true,
                     type: 'localStorage',
-                    storageKey: 'storage'
+                    storageKey: 'wo_noncon'
                 },
                 headerFilter: {
                     visible: true
@@ -554,26 +554,18 @@ class WostatusController {
             allowColumnResizing: true,
             columns: gridColumns,
             dataSource: this.gridDataSourceInspections,
-            headerFilter: {
-                visible: true
-            },
+            headerFilter: { visible: true },
             rowAlternationEnabled: true,
             rowClick: function () {
                 location.href = '#ipinspectiondetail';
             },
             selection: { mode: 'single' },
-            stateStoring: {
-                enabled: true,
-                type: 'localStorage',
-                storageKey: 'storage'
-            },
-            paging: {
-                pageSize: 2
-            },
-            pager: {
-                showNavigationButtons: true,
-                allowedPageSizes: [2,4]
-            },
+            stateStoring: { enabled: true,
+                            type: 'localStorage',
+                            storageKey: 'wo_insp' },
+            paging: { pageSize: 2 },
+            pager: { showNavigationButtons: true,
+                     allowedPageSizes: [2] },
             wordWrapEnabled: true
         };
 
@@ -631,7 +623,7 @@ class WostatusController {
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
-                storageKey: 'storage'
+                storageKey: 'wo_trace'
             },
             pager: {
                 showNavigationButtons: true,
