@@ -2,15 +2,17 @@
 import $log from 'hlog';
 
 class AppController {
+
     constructor(PrintToConsole, $rootScope) {
         this.debugger = PrintToConsole;
         this.postData = {};
-        $rootScope.$on('$messageIncoming', this.messageIncoming());
+        this.rootScope = $rootScope;
+        this.rootScope.$on('$messageIncoming', this.messageIncoming());
     }
 
     messageIncoming(event,data){
         return () => {
-            $log.info("AppController.messageIncoming ",angular.fromJson(data));
+            $log.info("AppController.messageIncoming (event,data)",event,' ',angular.fromJson(data));
             this.postData = data;
         };
     }
