@@ -6,6 +6,7 @@ public class FindPersonOrApprGrpRequestDTO extends BaseDTO{
     private int searchItem;
     private String moduleType;
     private String businessUnit;
+    private String masterBusinessUnit;
     private String approvalGroup;
     private String description;
     private String loginId;
@@ -34,6 +35,14 @@ public class FindPersonOrApprGrpRequestDTO extends BaseDTO{
         return businessUnit;
     }
 
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
+    }
+    
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
@@ -93,4 +102,5 @@ public class FindPersonOrApprGrpRequestDTO extends BaseDTO{
     public void setEmail(String email) {
         this.email = email;
     }
+
 }

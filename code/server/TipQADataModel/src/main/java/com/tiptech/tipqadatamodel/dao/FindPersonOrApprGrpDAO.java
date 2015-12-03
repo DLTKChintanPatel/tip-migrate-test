@@ -3,11 +3,15 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.FindApprGrpResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindPersonResponseDTO;
+import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
 
 public class FindPersonOrApprGrpDAO extends BaseDAO{
 
-    public List<FindPersonResponseDTO> getPersons() throws Exception{
+    public List<FindPersonResponseDTO> getPersons(String businessUnit, String loginId, String firstName, String lastName, String department, String email) throws Exception{
+        //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DISTINCT AC.LOGINID, AC.FIRSTNAME, AC.LASTNAME, AC.PHONE, AC.EMAIL, AB.DEPT_NUM \n");
         sql.append("FROM AC_IDS AC, AC_IDS_BUM AB LEFT JOIN G_DEPARTMENTS GD \n");
@@ -18,11 +22,95 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append("AND (AB.ALLOW_BU_ACCESS='T') \n");
         sql.append("AND (AC.R_STATUS='A') \n");
         sql.append("AND (AB.BUSINESS_UNIT = :businessUnit) \n");
-        return null;
+        if (loginId != null){
+            sql.append("AND (AC.LOGINID = :loginId) \n");
+        }
+        if (department != null){
+            sql.append("AND (AB.DEPT_NUM = :department) \n");
+        }
+        if (firstName != null){
+            sql.append("AND (UPPER(AC.FIRSTNAME) = :firstName) \n");
+        }
+        if (lastName != null){
+            sql.append("AND (UPPER(AC.LASTNAME) = :lastName) \n");
+        }
+        if (email != null){
+            sql.append("AND (UPPER(AC.EMAIL) = :email) \n");
+        }
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("businessUnit", businessUnit);
+        if (loginId != null){
+            query.setParameter("loginId", loginId);
+        }
+        if (department != null){
+            query.setParameter("department", department);
+        }
+        if (firstName != null){
+            query.setParameter("firstName", firstName);
+        }
+        if (lastName != null){
+            query.setParameter("lastName", lastName);
+        }
+        if (email != null){
+            query.setParameter("email", email);
+        }
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        List<FindPersonResponseDTO> response = new ArrayList();
+        //Convert query response to return type:
+        for (Object[] queryResponse : queryResponseList) {
+            response.add(new FindPersonResponseDTO(queryResponse));
+        }
+        return response;
     }
     
-    public List<FindApprGrpResponseDTO> getApprovals() throws Exception{
+    public List<FindApprGrpResponseDTO> getApprovals(String moduleType, String businessUnit, String masterBusinessUnit, String approvalGroup, String description) throws Exception{
+        //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        return null;
+        if ("AM".equals(moduleType) || "CA".equals(moduleType) || "CH".equals(moduleType) || "DM".equals(moduleType) || "NC".equals(moduleType) || "SPR".equals(moduleType) || "TM".equals(moduleType)){
+            sql.append("SELECT G_APPR_GROUPS.APPROVAL_GROUP, G_APPR_GROUPS.GROUP_NAME, G_APPR_GROUPS_TO_LOGIN_REL.LOGINID, G_APPR_GROUPS.BUSINESS_UNIT \n");
+            sql.append("FROM G_APPR_GROUPS LEFT JOIN G_APPR_GROUPS_TO_LOGIN_REL ON (G_APPR_GROUPS.APPROVAL_GROUP = G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP) \n");
+            sql.append("AND (G_APPR_GROUPS.BUSINESS_UNIT = G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT) \n"); 
+            sql.append("AND (G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_ESCALATION = 'T') \n");
+            sql.append("AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = :moduleType) \n");
+            sql.append("WHERE (G_APPR_GROUPS.BUSINESS_UNIT in (:businessUnit, :MBU)) \n");
+        } else {
+            sql.append("SELECT APPROVAL_GROUP, GROUP_NAME, '' as LOGINID, BUSINESS_UNIT \n");
+            sql.append("FROM G_APPR_GROUPS \n");
+            sql.append("WHERE BUSINESS_UNIT in (:businessUnit, :MBU) \n");
+        }
+        if (approvalGroup != null){
+            sql.append("AND (G_APPR_GROUPS.APPROVAL_GROUP = :approvalGroup) \n");
+        }
+        if (description != null){
+            sql.append("AND (UPPER(G_APPR_GROUPS.GROUP_NAME) = :description) \n");
+        }
+        sql.append("ORDER BY G_APPR_GROUPS.APPROVAL_GROUP \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("MBU", masterBusinessUnit);
+        if ("AM".equals(moduleType) || "CA".equals(moduleType) || "CH".equals(moduleType) || "DM".equals(moduleType) || "NC".equals(moduleType) || "SPR".equals(moduleType) || "TM".equals(moduleType)){
+            query.setParameter("moduleType", moduleType);
+        }
+        if (approvalGroup != null){
+            query.setParameter("approvalGroup", approvalGroup);
+        }
+        if (description != null){
+            query.setParameter("description", description);
+        }
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        List<FindApprGrpResponseDTO> response = new ArrayList();
+        //Convert query response to return type:
+        for (Object[] queryResponse : queryResponseList) {
+            response.add(new FindApprGrpResponseDTO(queryResponse));
+        }
+        return response;
     }
 }
