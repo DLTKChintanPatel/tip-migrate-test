@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+<script>
+    window.addEventListener("message", function(e) {
+        e.source.postMessage("blargh", "*");
+    }, false);
+</script>
 <head>
   <meta charset="UTF-8">
   <title>TipTechQS</title>
@@ -17,7 +22,8 @@
       System.trace = true;
     }
     System.import('./bootstrap').catch(console.error.bind(console));
+
   </script>
-  <!-- endbuild -->    
+  <!-- endbuild -->
 </body>
 </html>

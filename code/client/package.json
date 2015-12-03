@@ -43,6 +43,7 @@
     "gulp-imagemin": "^2.4.0",
     "gulp-inject": "^3.0.0",
     "gulp-jscs": "^3.0.2",
+    "gulp-jspm": "^0.5.5",
     "gulp-less": "^3.0.5",
     "gulp-load-plugins": "^1.1.0",
     "gulp-minify-css": "^1.2.1",
@@ -91,17 +92,17 @@
   "jspm": {
     "dependencies": {
       "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@^0.9.3",
-      "DevExpress/bower-devextreme": "github:DevExpress/bower-devextreme@^15.1.7",
-      "angular": "github:angular/bower-angular@^1.4.7",
-      "angular-animate": "github:angular/bower-angular-animate@^1.4.7",
-      "angular-mocks": "npm:angular-mocks@^1.4.7",
-      "angular-sanitize": "github:angular/bower-angular-sanitize@^1.4.7",
+      "DevExpress/bower-devextreme": "github:DevExpress/bower-devextreme@^15.2.3",
+      "angular": "github:angular/bower-angular@^1.4.8",
+      "angular-animate": "github:angular/bower-angular-animate@^1.4.8",
+      "angular-mocks": "npm:angular-mocks@^1.4.8",
+      "angular-sanitize": "github:angular/bower-angular-sanitize@^1.4.8",
       "angular-ui": "github:angular-ui/bootstrap-bower@^0.14.3",
       "angular-ui-router": "github:angular-ui/ui-router@^0.2.15",
-      "bootstrap": "github:twbs/bootstrap@^3.3.5",
+      "bootstrap": "github:twbs/bootstrap@^3.3.6",
       "capaj/jspm-hot-reloader": "github:capaj/jspm-hot-reloader@^0.3.0",
-      "css": "github:systemjs/plugin-css@^0.1.19",
-      "font-awesome": "npm:font-awesome@^4.4.0",
+      "css": "github:systemjs/plugin-css@^0.1.20",
+      "font-awesome": "npm:font-awesome@^4.5.0",
       "hlog": "github:hiramsoft/es6-logger@^0.0.3",
       "jquery": "github:components/jquery@^2.1.4",
       "jquery/globalize": "github:jquery/globalize@0.1.1",
@@ -127,7 +128,7 @@
           "exports": "Globalize"
         }
       },
-      "github:DevExpress/bower-devextreme@15.1.7": {
+      "github:DevExpress/bower-devextreme@15.2.3": {
         "dependencies": {
           "jquery": "github:components/jquery",
           "globalize": "github:jquery/globalize@0.1.1"
