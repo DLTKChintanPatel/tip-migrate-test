@@ -4,7 +4,11 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.FindApprGrpResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindPersonResponseDTO;
 import java.util.List;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
+@Repository
+@Transactional
 public class FindPersonOrApprGrpDAO extends BaseDAO{
 
     public List<FindPersonResponseDTO> getPersons() throws Exception{
