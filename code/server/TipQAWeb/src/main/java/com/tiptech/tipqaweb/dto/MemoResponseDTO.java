@@ -1,6 +1,6 @@
 package com.tiptech.tipqaweb.dto;
 
-public class MemoResponseDTO extends BaseDTO {
+public class MemoResponseDTO extends MemoRequestDTO {
 
     private String text;
 

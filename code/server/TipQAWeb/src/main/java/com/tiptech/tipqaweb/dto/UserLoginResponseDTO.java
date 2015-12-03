@@ -11,17 +11,18 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String restrictCustomer;
     private String restrictSupplier;
     private String restrictSupplierSite;
+    private boolean activateSupplierBySiteCode;
     private String loginId;
     private String lastName;
     private String firstName;
     private Map securityGroupMap;
     private Map menuAccessMap;
+    private Map allowDenyMap;
     
 
     public UserLoginResponseDTO() {
         setIsAuthenticated(false);
     }
-    
     
     public String getBusinessUnit() {
         return businessUnit;
@@ -127,6 +128,22 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setFirstName(String firstName) {
         this.firstName = firstName;
+    }
+
+    public Map getAllowDenyMap() {
+        return allowDenyMap;
+    }
+
+    public void setAllowDenyMap(Map allowDenyMap) {
+        this.allowDenyMap = allowDenyMap;
+    }
+
+    public boolean isActivateSupplierBySiteCode() {
+        return activateSupplierBySiteCode;
+    }
+
+    public void setActivateSupplierBySiteCode(boolean activateSupplierBySiteCode) {
+        this.activateSupplierBySiteCode = activateSupplierBySiteCode;
     }
     
 }

@@ -5,7 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.dto.SupplierApprovalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierApprovalResponseDTO;
 import java.util.ArrayList;
 import java.util.Date;
@@ -27,11 +27,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class SupplierApprovalDAO {
     @Autowired
     private SessionFactory sessionFactory;
-    
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-    
-    public List<SupplierApprovalResponseDTO> getSupplierApprovalHistory(SupplierApprovalRequestDTO aSupplierApprovalRequest) {    
+       
+    public List<SupplierApprovalResponseDTO> getSupplierApprovalHistory(PortalRequestDTO aSupplierApprovalRequest) {    
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT s.SITE_CODE, s.SUPPLIER_STATUS, s.NEW_STATUS, s.C_REASON, s.LOGINID, s.C_DATETIME, v.STATUS_DESC, v.REVISED_BY, s.BUSINESS_UNIT ");

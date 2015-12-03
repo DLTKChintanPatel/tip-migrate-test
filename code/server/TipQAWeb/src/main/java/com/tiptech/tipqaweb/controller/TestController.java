@@ -2,7 +2,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.CommodityDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingResponseDTO;
-import com.tiptech.tipqadatamodel.dto.NonconformanceDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -13,7 +13,7 @@ import com.tiptech.tipqaweb.service.ReceivingCommodityService;
 import com.tiptech.tipqaweb.service.ReceivingInspectionService;
 import com.tiptech.tipqaweb.service.ReceivingCorrectiveActionService;
 import com.tiptech.tipqaweb.service.ReceivingInspectionListingService;
-import com.tiptech.tipqaweb.service.ReceivingNonconformanceService;
+import com.tiptech.tipqaweb.service.NonconformanceService;
 import com.tiptech.tipqaweb.service.UserService;
 import com.tiptech.tipqaweb.service.WorkOrderCompleteService;
 import java.util.HashMap;
@@ -43,7 +43,7 @@ public class TestController {
     private ReceivingCorrectiveActionService receivingCorrectiveActionService;
 
     @Autowired
-    private ReceivingNonconformanceService receivingNonconformanceService;
+    private NonconformanceService receivingNonconformanceService;
 
     @Autowired
     private ReceivingCommodityService receivingCommodityService;
@@ -72,24 +72,24 @@ public class TestController {
         return modelAndView;
     }
 */
-    @RequestMapping(value = "/testReceivingInspection", method = RequestMethod.POST)
-    public ModelAndView testDataModel(HttpSession session) {
-        Map userMap = (HashMap) session.getAttribute("userMap");
-        try {
-            RecordStatus recordStatus = RecordStatus.Open;
-            List stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
-
-            recordStatus = RecordStatus.ClosedInLast365;
-            stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
-
-            recordStatus = RecordStatus.All;
-            stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
-        } catch (Exception e) {
-            System.err.println(e.getMessage());
-            e.printStackTrace();;
-        }
-        return new ModelAndView("serviceRequestTester");
-    }
+//    @RequestMapping(value = "/testReceivingInspection", method = RequestMethod.POST)
+//    public ModelAndView testDataModel(HttpSession session) {
+//        Map userMap = (HashMap) session.getAttribute("userMap");
+//        try {
+//            RecordStatus recordStatus = RecordStatus.Open;
+//            List stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
+//
+//            recordStatus = RecordStatus.ClosedInLast365;
+//            stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
+//
+//            recordStatus = RecordStatus.All;
+//            stuff = receivingInspectionService.getReceivingInspectionRecords(userMap, recordStatus);
+//        } catch (Exception e) {
+//            System.err.println(e.getMessage());
+//            e.printStackTrace();;
+//        }
+//        return new ModelAndView("serviceRequestTester");
+//    }
 /* see ReceivingCorrectiveActionController.
     @RequestMapping(value = "/testReceivingCorrectiveAction", method = RequestMethod.POST)
     public ModelAndView testCorrectiveAction(HttpSession session) throws Exception { //Check if correct method name.
@@ -99,13 +99,13 @@ public class TestController {
         return new ModelAndView("asdf", "asdf", "asdf");
     }
 */
-    @RequestMapping(value = "/testReceivingNonconformance", method = RequestMethod.POST)
-    public ModelAndView testNonconformance(HttpSession session) throws Exception { //Check if correct method name.
-        RecordStatus recordStatus = RecordStatus.Open;
-        Map userMap = (HashMap) session.getAttribute("userMap");
-        List<NonconformanceDTO> stuff = receivingNonconformanceService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
-        return new ModelAndView("asdf", "asdf", "asdf");
-    }
+//    @RequestMapping(value = "/testReceivingNonconformance", method = RequestMethod.POST)
+//    public ModelAndView testNonconformance(HttpSession session) throws Exception { //Check if correct method name.
+//        RecordStatus recordStatus = RecordStatus.Open;
+//        Map userMap = (HashMap) session.getAttribute("userMap");
+//        List<NonconformanceResponseDTO> stuff = receivingNonconformanceService.getReceivingCorrectiveActionRecords(userMap, recordStatus);//Hardcoded for test.
+//        return new ModelAndView("asdf", "asdf", "asdf");
+//    }
 
     @RequestMapping(value = "/testReceivingCommodity", method = RequestMethod.POST)
     public ModelAndView testCommodity(HttpSession session) throws Exception {
@@ -138,7 +138,7 @@ public class TestController {
         this.receivingCorrectiveActionService = receivingCorrectiveActionService;
     }
 
-    public void setReceivingNonconformanceService(ReceivingNonconformanceService receivingNonconformanceService) {
+    public void setReceivingNonconformanceService(NonconformanceService receivingNonconformanceService) {
         this.receivingNonconformanceService = receivingNonconformanceService;
     }
     

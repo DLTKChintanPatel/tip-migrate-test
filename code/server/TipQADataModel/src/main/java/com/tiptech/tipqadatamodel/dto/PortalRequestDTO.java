@@ -1,22 +1,21 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.util.Date;
 
 /**
  *
- * @author lgh
+ * @author Rich Werning
  */
-public class SupplierApprovalRequestDTO {
+public class PortalRequestDTO {
+    private String loginId;
     private String supplier;
+    private String customer;
     private String businessUnit;
     private String masterBusinessUnit;
     private String siteCode;
     private Boolean activateSupplierBySiteCode;
+    private RecordStatus recordStatus;
 
     public String getSupplier() {
         return supplier;
@@ -56,6 +55,30 @@ public class SupplierApprovalRequestDTO {
 
     public void setActivateSupplierBySiteCode(Boolean activateSupplierBySiteCode) {
         this.activateSupplierBySiteCode = activateSupplierBySiteCode;
+    }
+
+    public String getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(String customer) {
+        this.customer = customer;
+    }
+
+    public RecordStatus getRecordStatus() {
+        return recordStatus;
+    }
+
+    public void setRecordStatus(RecordStatus recordStatus) {
+        this.recordStatus = recordStatus;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
     }
     
 }
