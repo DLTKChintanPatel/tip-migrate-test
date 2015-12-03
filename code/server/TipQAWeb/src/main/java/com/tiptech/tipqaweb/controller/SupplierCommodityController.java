@@ -1,6 +1,6 @@
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierCommodityResponseDTO;
 import com.tiptech.tipqaweb.service.SupplierCommodityService;
 import java.util.List;
@@ -22,7 +22,7 @@ public class SupplierCommodityController {
     SupplierCommodityService supplierCommodityService;
     
     @RequestMapping(value = "/SupplierCommodityStatus", method = RequestMethod.PUT)
-    public @ResponseBody List<SupplierCommodityResponseDTO> getSupplierCommodity(@RequestBody SupplierPortalRequestDTO req) throws Exception{
+    public @ResponseBody List<SupplierCommodityResponseDTO> getSupplierCommodity(@RequestBody PortalRequestDTO req) throws Exception{
         return supplierCommodityService.getSupplierCommodityStatus(req);
     }
 }

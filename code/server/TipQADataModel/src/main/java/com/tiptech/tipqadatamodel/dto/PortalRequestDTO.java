@@ -1,17 +1,21 @@
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.util.Date;
 
 /**
  *
  * @author Rich Werning
  */
-public class SupplierPortalRequestDTO {
+public class PortalRequestDTO {
+    private String loginId;
     private String supplier;
+    private String customer;
     private String businessUnit;
     private String masterBusinessUnit;
     private String siteCode;
     private Boolean activateSupplierBySiteCode;
+    private RecordStatus recordStatus;
 
     public String getSupplier() {
         return supplier;
@@ -51,6 +55,30 @@ public class SupplierPortalRequestDTO {
 
     public void setActivateSupplierBySiteCode(Boolean activateSupplierBySiteCode) {
         this.activateSupplierBySiteCode = activateSupplierBySiteCode;
+    }
+
+    public String getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(String customer) {
+        this.customer = customer;
+    }
+
+    public RecordStatus getRecordStatus() {
+        return recordStatus;
+    }
+
+    public void setRecordStatus(RecordStatus recordStatus) {
+        this.recordStatus = recordStatus;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
     }
     
 }

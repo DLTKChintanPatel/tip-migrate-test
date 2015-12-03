@@ -3,9 +3,9 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
 
-public class NonconformanceDTO {
+public class NonconformanceResponseDTO {
     private String siteCode;
-    private String ncnumber;
+    private String ncNumber;
     private String businessUnit;
     private String ncType;
     private String ncStatus;
@@ -13,7 +13,7 @@ public class NonconformanceDTO {
     private Date ncDateCreat;
     private Date ncDateCls;
     private String ncLocation;
-    private String ncProgramcode;
+    private String ncProgramCode;
     private String ncSummary;
 
     public String getSiteCode() {
@@ -24,12 +24,12 @@ public class NonconformanceDTO {
         this.siteCode = siteCode;
     }
 
-    public String getNcnumber() {
-        return ncnumber;
+    public String getNcNumber() {
+        return ncNumber;
     }
 
-    public void setNcnumber(String ncnumber) {
-        this.ncnumber = ncnumber;
+    public void setNcNumber(String ncNumber) {
+        this.ncNumber = ncNumber;
     }
 
     public String getBusinessUnit() {
@@ -88,12 +88,12 @@ public class NonconformanceDTO {
         this.ncLocation = ncLocation;
     }
 
-    public String getNcProgramcode() {
-        return ncProgramcode;
+    public String getNcProgramCode() {
+        return ncProgramCode;
     }
 
-    public void setNcProgramcode(String ncProgramcode) {
-        this.ncProgramcode = ncProgramcode;
+    public void setNcProgramCode(String ncProgramCode) {
+        this.ncProgramCode = ncProgramCode;
     }
 
     public String getNcSummary() {

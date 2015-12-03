@@ -1,6 +1,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPartResponseDTO;
 import java.util.ArrayList;
 import java.util.Date;
@@ -26,7 +26,7 @@ public class SupplierPartDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
     
-    public List<SupplierPartResponseDTO> getSupplierPartStatus(SupplierPortalRequestDTO aSupplierPortalRequest) {    
+    public List<SupplierPartResponseDTO> getSupplierPartStatus(PortalRequestDTO aSupplierPortalRequest) {    
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT S.PART_NUMBER, S.SUPPLIER_STATUS, S.EFFECTIVE_FROM, S.EFFECTIVE_TO, ");

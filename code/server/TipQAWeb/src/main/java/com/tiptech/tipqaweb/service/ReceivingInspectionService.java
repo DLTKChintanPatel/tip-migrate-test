@@ -7,9 +7,10 @@ package com.tiptech.tipqaweb.service;
 //import java.util.Map;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqaweb.dto.ReceivingInspectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqaweb.dto.ReceivingInspectionRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.beanutils.BeanUtils;
@@ -26,7 +27,7 @@ public class ReceivingInspectionService {
     private InspectionDAO inspectionDAO;
 
     public List<ReceivingInspectionDTO> getReceivingInspectionRecords(ReceivingInspectionRequestDTO dto) throws Exception {
-        String businessUnit = null, supplier = null, supplierSite = null, activateSupplierBySiteCode = null;
+        String businessUnit = null, supplier = null, supplierSite = null;
 //       String custNum, caWhoResp = null, 
 //        RecordStatus recordStatus = null;
 //        custNum = dto.getRestrictCustomer();
@@ -35,7 +36,7 @@ public class ReceivingInspectionService {
         supplier = dto.getRestrictSupplier();
         supplierSite = dto.getRestrictSupplierSite();
         RecordStatus recordStatus = dto.getRecordStatus();
-        activateSupplierBySiteCode = dto.getActivateSupplierBySiteCode();
+        Boolean activateSupplierBySiteCode = dto.getActivateSupplierBySiteCode().equals("T");
 
         List<RiRecord> receivingInspection = inspectionDAO.getReceivingInspections(
                 supplier,

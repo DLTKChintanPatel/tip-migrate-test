@@ -5,9 +5,9 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartCertificationsResponseDTO;
-import com.tiptech.tipqaweb.service.PartCertificationsService;
+import com.tiptech.tipqadatamodel.dto.NonconformanceResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqaweb.service.NonconformanceService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -22,12 +22,13 @@ import org.springframework.web.bind.annotation.ResponseBody;
  */
 
 @Controller
-public class PartCertificationsController {
+public class NonconformanceController {
     @Autowired
-    private PartCertificationsService partCertificationsService;
+    private NonconformanceService nonconformanceService;
     
-    @RequestMapping(value = "/PartCertifications", method = RequestMethod.PUT)
-    public @ResponseBody List<PartCertificationsResponseDTO> getSupplierApprovals(@RequestBody SupplierPortalRequestDTO req) throws Exception{
-        return partCertificationsService.getPartCertifications(req);
+    @RequestMapping(value = "/Nonconformances", method = RequestMethod.PUT)
+    public @ResponseBody List<NonconformanceResponseDTO> getNonconformances(@RequestBody PortalRequestDTO req) throws Exception{
+        return nonconformanceService.getNonconformances(req);
     }
+    
 }

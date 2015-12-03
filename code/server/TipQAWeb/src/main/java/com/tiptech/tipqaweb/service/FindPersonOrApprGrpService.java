@@ -28,6 +28,17 @@ public class FindPersonOrApprGrpService {
         String lastName = request.getLastName();
         String department = request.getDepartment();
         String email = request.getEmail();
+        //DAO expects null, not empty strings.
+        if ("".equals(moduleType)) moduleType = null;
+        if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
+        if ("".equals(approvalGroup)) approvalGroup = null;
+        if ("".equals(description)) description = null;
+        if ("".equals(loginId)) loginId = null;
+        if ("".equals(firstName)) firstName = null;
+        if ("".equals(lastName)) lastName = null;
+        if ("".equals(department)) department = null;
+        if ("".equals(email)) email = null;
         if (request.getSearchItem() == 0){
             response.setFindPersonResponse(findPersonOrApprGrpDAO.getPersons(businessUnit, loginId, firstName, lastName, department, email));
         }
