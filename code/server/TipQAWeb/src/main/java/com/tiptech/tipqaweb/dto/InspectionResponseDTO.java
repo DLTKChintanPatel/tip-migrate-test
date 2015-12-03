@@ -12,6 +12,19 @@ public class InspectionResponseDTO {
 
     // This is populated from the InspectionListingRequestDTO
     private String orderNum;
+    private String partNumber;
+    private String partRevision;
+    private Date dueDate;
+    private Date orderDate;
+    private String project;
+    private String contract;
+    private String partPlanner;
+    private String workSupervisor;
+    private String fracasIdentifier;
+    private String productGroup;
+    private String productSubgroup;
+    private String hostOrganization;
+    private String customerNumber;
     private String operation;
     private Integer stepOrder;
     private Integer subStepOrder;
@@ -26,36 +39,36 @@ public class InspectionResponseDTO {
     private String warehouse;
     private String programCode;
     private String[] processCodes;
-
-    /*
-     SEE:
-     Load New Criteria.   & loadSpecCrit
-     IpInspectionCriteria 
-     IpInspectionCriteria domain.  Fields, specMin, specMax, target, measure map to data 
-     type Number(13,6) in the database.  6 decimal places without rounding errors 
-     are required for these fields. 
-     */
     private List<InspectionCriteriaDTO> specificCriteriaDTOList;
-    
-    
-    /*This comes from the initial json request*/
-    
     private String serialNum;
     private String mrpStatus;
     private Date dateTransact;
     private long ipTransactSn;
-
-    
-    // SEE IP Type.Each inspection is related 
     private IpType ipTypeObj;
-
-    
     private IpSetup ipSetup;
+    private String partGroup;
+    private String commRefNum;
+    private String partCriticalityCode;
+    private String inspStatus;
+    private String fromHost;
+    private String isSerialized;
+    private String serializedFrmHst;
+    private String isLotControlled;
+    private Long lotResultMtsn;
+    private Long typeRev;
+    private String inspBy;
+    private String startedBy;
+    private String whoModified;
+    private String rStatus;
+    private long attachmentGrp;
+    private String reinspect;
+    private String usedInZ14Samp;
+    private String isKeyDataModified;
+    private String checkedOut;
+    private String copiedOffline;
     private List<GOperationStatus> gOperationStatusList;
 
     // SEE Defect Code lookup.A list of Defect Codes used to populate the Defect Code cell drop down
-    
-    
     private List<GSkillsToEmp> gSkillsToEmpList;
 
     public String getOrderNum() {
@@ -227,9 +240,6 @@ public class InspectionResponseDTO {
     }
 
     public IpSetup getIpSetup() {
-        if ("N//A".equals(ipSetup.getDfltKeyValue())) {
-            ipSetup.setDfltKeyValue("N/A");
-        }
         return ipSetup;
     }
 
@@ -251,6 +261,270 @@ public class InspectionResponseDTO {
 
     public void setgSkillsToEmpList(List<GSkillsToEmp> gSkillsToEmpList) {
         this.gSkillsToEmpList = gSkillsToEmpList;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+
+    public Date getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(Date dueDate) {
+        this.dueDate = dueDate;
+    }
+
+    public Date getOrderDate() {
+        return orderDate;
+    }
+
+    public void setOrderDate(Date orderDate) {
+        this.orderDate = orderDate;
+    }
+
+    public String getProject() {
+        return project;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+
+    public String getPartPlanner() {
+        return partPlanner;
+    }
+
+    public void setPartPlanner(String partPlanner) {
+        this.partPlanner = partPlanner;
+    }
+
+    public String getWorkSupervisor() {
+        return workSupervisor;
+    }
+
+    public void setWorkSupervisor(String workSupervisor) {
+        this.workSupervisor = workSupervisor;
+    }
+
+    public String getFracasIdentifier() {
+        return fracasIdentifier;
+    }
+
+    public void setFracasIdentifier(String fracasIdentifier) {
+        this.fracasIdentifier = fracasIdentifier;
+    }
+
+    public String getProductGroup() {
+        return productGroup;
+    }
+
+    public void setProductGroup(String productGroup) {
+        this.productGroup = productGroup;
+    }
+
+    public String getProductSubgroup() {
+        return productSubgroup;
+    }
+
+    public void setProductSubgroup(String productSubgroup) {
+        this.productSubgroup = productSubgroup;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
+    public String getCustomerNumber() {
+        return customerNumber;
+    }
+
+    public void setCustomerNumber(String customerNumber) {
+        this.customerNumber = customerNumber;
+    }
+
+    public String getPartGroup() {
+        return partGroup;
+    }
+
+    public void setPartGroup(String partGroup) {
+        this.partGroup = partGroup;
+    }
+
+    public String getCommRefNum() {
+        return commRefNum;
+    }
+
+    public void setCommRefNum(String commRefNum) {
+        this.commRefNum = commRefNum;
+    }
+
+    public String getPartCriticalityCode() {
+        return partCriticalityCode;
+    }
+
+    public void setPartCriticalityCode(String partCriticalityCode) {
+        this.partCriticalityCode = partCriticalityCode;
+    }
+
+    public String getInspStatus() {
+        return inspStatus;
+    }
+
+    public void setInspStatus(String inspStatus) {
+        this.inspStatus = inspStatus;
+    }
+
+    public String getFromHost() {
+        return fromHost;
+    }
+
+    public void setFromHost(String fromHost) {
+        this.fromHost = fromHost;
+    }
+
+    public String getIsSerialized() {
+        return isSerialized;
+    }
+
+    public void setIsSerialized(String isSerialized) {
+        this.isSerialized = isSerialized;
+    }
+
+    public String getSerializedFrmHst() {
+        return serializedFrmHst;
+    }
+
+    public void setSerializedFrmHst(String serializedFrmHst) {
+        this.serializedFrmHst = serializedFrmHst;
+    }
+
+    public String getIsLotControlled() {
+        return isLotControlled;
+    }
+
+    public void setIsLotControlled(String isLotControlled) {
+        this.isLotControlled = isLotControlled;
+    }
+
+    public Long getLotResultMtsn() {
+        return lotResultMtsn;
+    }
+
+    public void setLotResultMtsn(Long lotResultMtsn) {
+        this.lotResultMtsn = lotResultMtsn;
+    }
+
+    public Long getTypeRev() {
+        return typeRev;
+    }
+
+    public void setTypeRev(Long typeRev) {
+        this.typeRev = typeRev;
+    }
+
+    public String getInspBy() {
+        return inspBy;
+    }
+
+    public void setInspBy(String inspBy) {
+        this.inspBy = inspBy;
+    }
+
+    public String getStartedBy() {
+        return startedBy;
+    }
+
+    public void setStartedBy(String startedBy) {
+        this.startedBy = startedBy;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getReinspect() {
+        return reinspect;
+    }
+
+    public void setReinspect(String reinspect) {
+        this.reinspect = reinspect;
+    }
+
+    public String getUsedInZ14Samp() {
+        return usedInZ14Samp;
+    }
+
+    public void setUsedInZ14Samp(String usedInZ14Samp) {
+        this.usedInZ14Samp = usedInZ14Samp;
+    }
+
+    public String getIsKeyDataModified() {
+        return isKeyDataModified;
+    }
+
+    public void setIsKeyDataModified(String isKeyDataModified) {
+        this.isKeyDataModified = isKeyDataModified;
+    }
+
+    public String getCheckedOut() {
+        return checkedOut;
+    }
+
+    public void setCheckedOut(String checkedOut) {
+        this.checkedOut = checkedOut;
+    }
+
+    public String getCopiedOffline() {
+        return copiedOffline;
+    }
+
+    public void setCopiedOffline(String copiedOffline) {
+        this.copiedOffline = copiedOffline;
     }
 
 }

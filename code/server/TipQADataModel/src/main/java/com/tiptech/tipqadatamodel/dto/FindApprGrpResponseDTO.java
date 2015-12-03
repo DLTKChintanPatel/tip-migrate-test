@@ -1,0 +1,42 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqadatamodel.dto;
+
+public class FindApprGrpResponseDTO{
+    
+    private String approvalGroup;
+    private String description;
+    private String loginId;
+    private String businessUnit;
+
+    public String getApprovalGroup() {
+        return approvalGroup;
+    }
+
+    public void setApprovalGroup(String approvalGroup) {
+        this.approvalGroup = approvalGroup;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+}

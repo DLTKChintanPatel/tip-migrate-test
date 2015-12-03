@@ -454,11 +454,7 @@ public class IpSetup  implements java.io.Serializable {
     }
 
     public String getCleanDfltKeyValue() {
-        if ("N/A".equals(this.dfltKeyValue)) {
-            return "N//A";
-        } else {
-            return this.dfltKeyValue;
-        }
+        return this.dfltKeyValue;
     }
 }
 

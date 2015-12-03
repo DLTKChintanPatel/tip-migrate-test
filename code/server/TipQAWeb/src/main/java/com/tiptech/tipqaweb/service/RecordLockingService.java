@@ -1,0 +1,47 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaweb.service;
+
+import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
+import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+@Service
+@Scope("singleton")
+public class RecordLockingService {
+    
+    @Autowired
+    private RecordLockingDAO recordLockingDAO;
+    
+    public RecordLockingResponseDTO lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
+        Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, loginId, businessUnit);
+        RecordLockingResponseDTO recordLockingResponse = new RecordLockingResponseDTO();
+        if (lockedResponse == null){
+            recordLockingDAO.lockRecord(lockSN, moduleCode, loginId, businessUnit);
+            recordLockingResponse.setSuccess(true);
+            recordLockingResponse.setMessage("The record has been locked successfully.");
+            return recordLockingResponse;
+        }
+        else {
+            StringBuilder response = new StringBuilder();
+            response.append(lockedResponse[0]).append(": ").append(lockedResponse[2]).append(" on ").append(lockedResponse[1]);
+            recordLockingResponse.setSuccess(false);
+            recordLockingResponse.setMessage(response.toString());//Temporary.
+            return recordLockingResponse;
+        }
+    }
+    
+    public RecordLockingResponseDTO unLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
+        boolean success = recordLockingDAO.deleteLockRecord(lockSN, moduleCode, loginId, businessUnit);
+        RecordLockingResponseDTO recordLockingResponse = new RecordLockingResponseDTO();
+        if (success){
+            recordLockingResponse.setSuccess(success);
+            recordLockingResponse.setMessage("Lock has been removed");
+        } else {
+            recordLockingResponse.setSuccess(success);
+            recordLockingResponse.setMessage("Lock failed to be removed");
+        }
+        return recordLockingResponse;
+    }
+}
