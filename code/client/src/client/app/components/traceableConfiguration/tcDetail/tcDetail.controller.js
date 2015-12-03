@@ -11,8 +11,10 @@ class TcDetailController {
         vm.operation = "ASBLT";
         vm.partNumber = "UWA12345-001";
         vm.upperLevelComments = "upperLevelComments";
-        vm.isComplete = false;
-        vm.isDeviceApproval = false;
+        vm.isMissing = true;
+        vm.isAllRows = false;
+        vm.isComplete = true;
+        vm.isDeviceApproval = true;
         vm.componentPartNumberFilter = "componentPartNumberFilter";
         vm.blankTextArea = "blankTextArea";
 
