@@ -40,9 +40,7 @@ public class InspectionDAO extends BaseDAO {
         return ipRecord;
     }
 
-    public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, String activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {
     public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, Boolean activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {
-
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
 
