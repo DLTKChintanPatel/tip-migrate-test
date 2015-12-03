@@ -85,7 +85,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-12">
-                                        <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickComplete()">Complete</button>
+                                        <button type="button" class="btn btn-default btn-sm" data-toggle="modal" data-target="#myModal" ng-click="vm.clickComplete()">Complete</button>
                                         <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickApproval()">Approval</button>
                                     </div>
                                 </div>
@@ -164,3 +164,20 @@
         </div>
     </div>
 </div>
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">            
+            <div class="modal-body">
+                The Configuration has been Completed. Do you wish to Approve the Device History?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.clickDeviceApprovalQuestionCancel()">Cancel</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickDeviceApprovalQuestionOk()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+

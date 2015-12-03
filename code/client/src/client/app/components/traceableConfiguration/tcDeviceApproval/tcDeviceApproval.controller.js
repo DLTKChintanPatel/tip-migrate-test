@@ -2,15 +2,17 @@
 import $log from 'hlog';
 
 class TcDeviceApprovalController {
-    constructor(){
+    constructor($log, $state){
         this.name = 'tcdeviceapproval';
-		
+        this.$log = $log;
+        this.$state = $state;
         this.exceptionTxt = '';
+
     }
 	
     onclickOK(){
         $log.info('onclickOK Onclick');
-        location.href = '';
+        this.$state.go("traceableconfiguration.tcdetail");
     }
 
     onclickExceptions(){

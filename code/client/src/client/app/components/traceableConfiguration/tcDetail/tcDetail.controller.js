@@ -2,79 +2,93 @@
 import $log from 'hlog';
 
 class TcDetailController {
-    constructor($log){
+    constructor($log, $state){
+        this.$log = $log;
+        this.$state = $state;
         $log.debug("TcDetailController!");
 
-        var vm = this;
-        vm.name = 'tcDetail';
-        vm.serialNumber = "GE12345";
-        vm.operation = "ASBLT";
-        vm.partNumber = "UWA12345-001";
-        vm.upperLevelComments = "upperLevelComments";
-        vm.isMissing = true;
-        vm.isAllRows = false;
-        vm.isComplete = true;
-        vm.isDeviceApproval = true;
-        vm.componentPartNumberFilter = "componentPartNumberFilter";
-        vm.blankTextArea = "blankTextArea";
+        this.name = 'tcDetail';
+        this.serialNumber = "GE12345";
+        this.operation = "ASBLT";
+        this.partNumber = "UWA12345-001";
+        this.upperLevelComments = "upperLevelComments";
+        this.isMissing = true;
+        this.isAllRows = false;
+        this.isComplete = true;
+        this.isDeviceApproval = true;
+        this.componentPartNumberFilter = "componentPartNumberFilter";
+        this.blankTextArea = "blankTextArea";
 
-        vm.gridConfiguration = {
-
+        this.gridConfiguration = {
         };
 
-        vm.clickViewConfiguration = () => {
+        this.clickViewConfiguration = () => {
             $log.debug("clickViewConfiguration");
+            $state.go("traceableconfiguration.tcdetailconfiguration");
         };
-        vm.clickFirst = () => {
+        this.clickFirst = () => {
             $log.debug("clickFirst");
         };
-        vm.clickPrevious = () => {
+        this.clickPrevious = () => {
             $log.debug("clickPrevious");
         };
-        vm.clickNext = () => {
+        this.clickNext = () => {
             $log.debug("clickNext");
         };
-        vm.clickLast = () => {
+        this.clickLast = () => {
             $log.debug("clickLast");
         };
-        vm.clickSave = () => {
+        this.clickSave = () => {
             $log.debug("clickSave");
+            $state.go("traceableconfiguration.tclist");
         };
-        vm.clickUpperLevelCommentsPaperclip = () => {
+        this.clickUpperLevelCommentsPaperclip = () => {
             $log.debug("clickUpperLevelCommentsPaperclip");
         };
-        vm.clickUpperLevelCommentsMagnifier = () => {
+        this.clickUpperLevelCommentsMagnifier = () => {
             $log.debug("clickUpperLevelCommentsMagnifier");
         };
-        vm.clickComplete = () => {
+        this.clickComplete = () => {
             $log.debug("clickComplete");
         };
-        vm.clickApproval = () => {
+        this.clickApproval = () => {
             $log.debug("clickApproval");
+            $state.go("traceableconfiguration.tcdeviceapproval");
         };
-        vm.clickDrillUp = () => {
+        this.clickDrillUp = () => {
             $log.debug("clickDrillUp");
         };
-        vm.clickDrillDown = () => {
+        this.clickDrillDown = () => {
             $log.debug("clickDrillDown");
         };
-        vm.clickApplyChanges = () => {
+        this.clickApplyChanges = () => {
             $log.debug("clickApplyChanges");
         };
-        vm.clickComponentPlus = () => {
+        this.clickComponentPlus = () => {
             $log.debug("clickComponentPlus");
         };
-        vm.clickComponentMinus = () => {
+        this.clickComponentMinus = () => {
             $log.debug("clickComponentMinus");
         };
-        vm.clickComponentX = () => {
+        this.clickComponentX = () => {
             $log.debug("clickComponentX");
         };
-        vm.clickblankTextAreaPaperClip = () => {
+        this.clickblankTextAreaPaperClip = () => {
             $log.debug("clickblankTextAreaPaperClip");
         };
-        vm.clickblankTextAreaMagnifier = () => {
+        this.clickblankTextAreaMagnifier = () => {
             $log.debug("clickblankTextAreaMagnifier");
+        };
+        this.clickDeviceApprovalQuestionCancel = () => {
+            $log.debug("clickDeviceApprovalQuestionCancel");
+            $('#myModal').modal('hide');
+        };        
+        this.clickDeviceApprovalQuestionOk = () => {
+            $log.debug("clickDeviceApprovalQuestionOk");
+            $('#myModal').on('hidden.bs.modal', function (e) {
+                $state.go("traceableconfiguration.tcdeviceapproval");
+            });
+            $('#myModal').modal('hide');
         };
         
     }
