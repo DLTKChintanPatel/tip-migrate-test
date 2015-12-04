@@ -1,0 +1,24 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaweb.dto.WOStatusRequestDTO;
+import com.tiptech.tipqaweb.dto.WOStatusResponseDTO;
+import com.tiptech.tipqaweb.service.WOStatusService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class WOStatusController {
+    
+    @Autowired
+    private WOStatusService woStatusService;
+
+    @RequestMapping(value = "/getWOStatus", method = RequestMethod.PUT)
+    public WOStatusResponseDTO getWOStatus(@RequestBody WOStatusRequestDTO request) throws Exception{
+        WOStatusResponseDTO response = woStatusService.getWOStatus(request);
+        return response;
+    }
+}
