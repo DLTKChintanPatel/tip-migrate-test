@@ -3,29 +3,22 @@ import $log from 'hlog';
 
 class AppController {
 
-    constructor(PrintToConsole, $scope) {
+    constructor(PrintToConsole, $scope, UserService) {
         this.debugger = PrintToConsole;
         this.$scope = $scope;
-        this.messages = [];
         this.postData = {};
+        this.userService = UserService;
 
         //bind the service to the incoming message
-        this.$scope.$root.$on('$messageIncoming', this.onMessage);
-    }
+        this.$scope.$root.$on('$messageIncoming', (event, data) => {
+            $log.info('got ', angular.fromJson(data));
 
-    onMessage(event,data){
-        $log.info('got ',angular.fromJson(data));
-    }
+            this.postData = data;
 
-    get postData(){
-    }
-
-    set postData(data){
-    }
-
-    messageIncoming(event,data){
-        $log.info("AppController.messageIncoming (event,data)",event,' ',angular.fromJson(data));
-        this.postData = data;
+            if (!this.userService.isValid(this.postData.loginId)) {
+                location.url = '#/';
+            }
+        });
     }
 }
 

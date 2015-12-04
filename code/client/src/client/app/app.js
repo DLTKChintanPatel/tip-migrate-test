@@ -20,13 +20,30 @@ let appModule = angular.module('app', [
                 template: '<ui-view/>'
             });
     })
-    .directive('app', AppComponent)
     .config(($logProvider) => {
         "use strict";
         $logProvider.debuEnabled=true;
-    }).run(['PrintToConsole', function(PrintToConsole) {
+    })
+    .config((restServiceProvider) => {
+        restServiceProvider.setBaseUrl('http://localhost:8080');
+        restServiceProvider.setApiPath('/iframe/');
+    })
+    .config(['$httpProvider', ConfigureHttpProvider])
+
+    .directive('app', AppComponent)
+    .run(['PrintToConsole', function(PrintToConsole) {
         PrintToConsole.active = true;
     }]);
+
+
+function ConfigureHttpProvider ($httpProvider) {
+    $log.info('Configuring httpProvider');
+    $httpProvider.defaults.useXDomain = true;
+    $httpProvider.defaults.withCredentials = true;
+    delete $httpProvider.defaults.headers.common['X-Requested-With'];
+    $httpProvider.defaults.headers.common['Accept'] = 'application/json';
+    $httpProvider.defaults.headers.common['Content-Type'] = 'application/json';
+}
 
 
 export default appModule;

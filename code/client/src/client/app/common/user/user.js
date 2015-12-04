@@ -1,8 +1,7 @@
 'use strict';
 import angular from 'angular';
-import UserFactory from './user.factory';
+import UserService from './user.svc.js';
 
-let userModule = angular.module('user', [])
-	.factory('User', UserFactory);
+export default angular.module('app.user', [])
+	.service('UserService', UserService);
 
-export default userModule;

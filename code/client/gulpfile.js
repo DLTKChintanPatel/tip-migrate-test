@@ -532,6 +532,12 @@ function startBrowserSync(isDev, specRunner) {
         logLevel: 'debug',
         logPrefix: 'TeeterTotter',
         notify: true,
+
+            middleware: function (req, res, next) {
+                res.setHeader('Access-Control-Allow-Origin', '*');
+                next();
+            },
+
         reloadDelay: 0 //1000
     } ;
     if (specRunner) {
