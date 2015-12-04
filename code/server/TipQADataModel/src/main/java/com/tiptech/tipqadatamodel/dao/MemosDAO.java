@@ -5,6 +5,8 @@ import com.tiptech.tipqadatamodel.domain.IpMemoText;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import java.io.BufferedReader;
+import java.sql.Clob;
 import java.util.HashMap;
 import java.util.Map;
 import org.hibernate.SQLQuery;
@@ -144,7 +146,19 @@ public class MemosDAO extends BaseDAO {
         query.setParameter("MTSN", mtsn);
         query.setParameter("BU", businessUnit);
         //Execute query and convert response to String.
-        String result = (String)query.uniqueResult();
-        return result;
+        Clob queryResult = (Clob)query.uniqueResult();
+        //Check if there was a result:
+        if (queryResult == null){
+            return "";
+        }
+        //Convert Clob to String:
+        StringBuilder resultString = new StringBuilder(2048);
+        BufferedReader resultReader = new BufferedReader(queryResult.getCharacterStream());
+        String resultLine;
+        while ((resultLine=resultReader.readLine())!=null){
+            resultString.append(resultLine);
+            resultString.append(System.getProperty("line.separator"));
+        }
+        return resultString.toString();
     }
 }
