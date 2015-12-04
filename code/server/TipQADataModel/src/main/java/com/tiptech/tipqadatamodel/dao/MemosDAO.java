@@ -5,6 +5,8 @@ import com.tiptech.tipqadatamodel.domain.IpMemoText;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import java.io.BufferedReader;
+import java.sql.Clob;
 import java.util.HashMap;
 import java.util.Map;
 import org.hibernate.SQLQuery;
@@ -125,5 +127,38 @@ public class MemosDAO extends BaseDAO {
 
         //Based on the specs we don't do anything if the text is empty
         return memoSN;
+    }
+    
+    public String getMemoHistText(String moduleType, String businessUnit, long mtsn) throws Exception{
+        if (moduleType == null || businessUnit == null){
+            return "Invalid input.";
+        }
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT MEMO_TEXT \n");
+        sql.append("FROM ").append(moduleType).append("_MEMO_HIST \n");
+        sql.append("WHERE (mtsn = :MTSN) \n");
+        sql.append("AND (business_unit=:BU) \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("MTSN", mtsn);
+        query.setParameter("BU", businessUnit);
+        //Execute query and convert response to String.
+        Clob queryResult = (Clob)query.uniqueResult();
+        //Check if there was a result:
+        if (queryResult == null){
+            return "";
+        }
+        //Convert Clob to String:
+        StringBuilder resultString = new StringBuilder(2048);
+        BufferedReader resultReader = new BufferedReader(queryResult.getCharacterStream());
+        String resultLine;
+        while ((resultLine=resultReader.readLine())!=null){
+            resultString.append(resultLine);
+            resultString.append(System.getProperty("line.separator"));
+        }
+        return resultString.toString();
     }
 }

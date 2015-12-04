@@ -31,4 +31,10 @@ public class MemoController {
         }
         return resp;
     }
+    
+    @RequestMapping(value = "/getMemoHistText", method = RequestMethod.PUT)
+    public @ResponseBody MemoResponseDTO getMemoHistText(@RequestBody MemoRequestDTO request) throws Exception{
+        MemoResponseDTO response = memoService.getMemoHistText(request);
+        return response;
+    }
 }

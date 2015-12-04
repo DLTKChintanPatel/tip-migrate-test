@@ -43,4 +43,20 @@ public class MemoService {
         }
         return memoResponseDTO;
     }
+    
+    public MemoResponseDTO getMemoHistText(MemoRequestDTO request) throws Exception{
+        MemoResponseDTO response = new MemoResponseDTO();
+        if (request.getMtsn() < 1){
+            response.setText("");
+        } else {
+            String moduleType = request.getModuleType();
+            String businessUnit = request.getBusinessUnit();
+            long mtsn = request.getMtsn();
+            //DAO expects null if empty.
+            if ("".equals(moduleType)) moduleType = null;
+            if ("".equals(businessUnit)) businessUnit = null;
+            response.setText(memosDAO.getMemoHistText(moduleType, businessUnit, mtsn));
+        }
+        return response;
+    }
 }
