@@ -199,19 +199,12 @@ class IpinspectionController {
             },{
                 alignment: "center"
             }
-
-            //  [
-            //     'SerialNumber', 'SequenceNumber', 'Status', 'Operation', 'StepOrder',
-            //     'SubStepOrder', 'DateStarted', 'StartedBy', 'DateCompleted', 'CompletedBy',
-            //     { dataField: 'PartNumber', visible: false },
-            //     { dataField: 'Description', visible: false }
-            // ],
         ];
         let result = {
             allowColumnReordering: true,
             allowColumnResizing: true,
             columns: gridColumns,
-            dataSource: this.gridDataSourceConfiguration,
+            dataSource: service.getIpInspectionListing(),
             headerFilter: {
                 visible: true
             },
