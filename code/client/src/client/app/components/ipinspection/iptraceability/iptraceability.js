@@ -10,7 +10,7 @@ let iptraceabilityModule = angular.module('iptraceability', [
       $urlRouterProvider.otherwise('/');
 
       $stateProvider
-            .state('iptraceability', {
+            .state('app.iptraceability', {
               url: '/iptraceability',
               template: '<iptraceability></iptraceability>'
             });

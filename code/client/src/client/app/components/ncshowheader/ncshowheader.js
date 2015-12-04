@@ -14,7 +14,7 @@ let ncshowheaderModule = angular.module('ncshowheader', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('ncshowheader', {
+            .state('app.ncshowheader', {
                 url: '/ncshowheader',
                 template: '<ncshowheader></ncshowheader>'
             });

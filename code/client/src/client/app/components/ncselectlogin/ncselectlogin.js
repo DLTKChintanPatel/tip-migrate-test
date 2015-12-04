@@ -15,7 +15,7 @@ let ncselectloginModule = angular.module('ncselectlogin', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('ncselectlogin', {
+            .state('app.ncselectlogin', {
                 url: '/ncselectlogin',
                 template: '<ncselectlogin></ncselectlogin>'
             });

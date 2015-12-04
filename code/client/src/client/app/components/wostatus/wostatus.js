@@ -15,7 +15,7 @@ let wostatusModule = angular.module('wostatus', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('wostatus', {
+            .state('app.wostatus', {
                 url: '/wostatus',
                 template: '<wostatus></wostatus>'
             });

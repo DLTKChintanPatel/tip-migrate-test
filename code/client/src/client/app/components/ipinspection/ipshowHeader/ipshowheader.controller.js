@@ -3,16 +3,17 @@ import $log from 'hlog';
 class IpshowheaderController {
 	constructor() {
 		this.name = 'ipshowheader';
-
-		this.onclickTrace = (selecteditems) => {
-			$log.debug('Traceability Onclick');
-			location.href = '#iptraceability';
-		};
-		this.onclickIpInsp = (selecteditems) => {
-			$log.debug('IpInspection Onclick');
-			location.href = '#ipinspectiondetail';
-		};
 	}
+
+    onclickTrace(selecteditems){
+        $log.debug('Traceability Onclick');
+        location.href = '#app/iptraceability';
+    }
+
+    onclickIpInsp(selecteditems) {
+        $log.debug('IpInspection Onclick');
+        location.href = '#app/ipinspectiondetail';
+    }
 }
 
 

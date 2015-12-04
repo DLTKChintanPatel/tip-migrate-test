@@ -15,7 +15,7 @@ let nctaskplanModule = angular.module('nctaskplan', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('nctaskplan', {
+            .state('app.nctaskplan', {
                 url: '/nctaskplan',
                 template: '<nctaskplan></nctaskplan>'
             });

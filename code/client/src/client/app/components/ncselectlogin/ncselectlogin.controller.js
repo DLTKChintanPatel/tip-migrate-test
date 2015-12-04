@@ -119,7 +119,7 @@ class NcselectloginController {
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
-                storageKey: 'storage'
+                storageKey: 'ncSelectLoginStorage'
             },
             headerFilter: {
                 visible: true
@@ -139,7 +139,7 @@ class NcselectloginController {
 
     onclickSelectLogin() {
         $log.info('Assigned User: ' + this.selectedUserId);
-        location.href = '#nclisting';
+        location.href = '#app/nclisting';
     }
 
     onRowClick(e) {

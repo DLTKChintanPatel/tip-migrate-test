@@ -492,7 +492,7 @@ class WostatusController {
                 wordWrapEnabled: true,
                 rowAlternationEnabled: true,
                 onRowClick: function (selecteditems) {
-                    location.href = '#ncclosure';
+                    location.href = '#app/ncclosure';
                 },
                 selection: { mode: 'single' },
                 stateStoring: {
@@ -557,7 +557,7 @@ class WostatusController {
             headerFilter: { visible: true },
             rowAlternationEnabled: true,
             onRowClick: function () {
-                location.href = '#ipinspectiondetail';
+                location.href = '#app/ipinspectiondetail';
             },
             selection: { mode: 'single' },
             stateStoring: { enabled: true,
@@ -617,7 +617,7 @@ class WostatusController {
             },
             rowAlternationEnabled: true,
             onRowClick: function () {
-                location.href = '#tcoperationdetail';
+                location.href = '#app/tcoperationdetail';
             },
             selection: { mode: 'single' },
             stateStoring: {

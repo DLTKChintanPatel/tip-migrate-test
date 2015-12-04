@@ -14,7 +14,7 @@ let nccreateModule = angular.module('nccreate', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('nccreate', {
+            .state('app.nccreate', {
                 url: '/nccreate',
                 template: '<nccreate></nccreate>'
             });

@@ -193,16 +193,14 @@ class TcListController {
             },
             rowAlternationEnabled: true,
             onRowClick: function () {
-                this.vm.$log.debug("onRowClick");
-                this.vm.$state.go("traceableconfiguration.tcdetail");
-                //location.href = '#tcoperationdetail';
+                location.href = '#app/tcoperationdetail';
             },
             selection: { mode: 'single' },
-            //stateStoring: {
-            //    enabled: true,
-            //    type: 'localStorage',
-            //    storageKey: 'storage'
-            //},
+            stateStoring: {
+                enabled: true,
+                type: 'localStorage',
+                storageKey: 'tcListStorage'
+            },
             pager: {
                 showPageSizeSelector: true,
                 showNavigationButtons: true,

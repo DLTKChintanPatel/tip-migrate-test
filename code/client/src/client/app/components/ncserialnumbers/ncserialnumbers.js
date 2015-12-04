@@ -14,7 +14,7 @@ let ncserialnumbersModule = angular.module('ncserialnumbers', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('ncserialnumbers', {
+            .state('app.ncserialnumbers', {
                 url: '/ncserialnumbers',
                 template: '<ncserialnumbers></ncserialnumbers>'
             });

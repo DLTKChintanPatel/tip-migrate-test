@@ -210,13 +210,13 @@ class NclistingController {
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             onRowClick: function (selecteditems) {
-                location.href = '#ncclosure';
+                location.href = '#app/ncclosure';
             },
             selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
-                storageKey: 'storage'
+                storageKey: 'ncListingStorage'
             },
             headerFilter: {
                 visible: true
@@ -235,12 +235,12 @@ class NclistingController {
     }// End of Constructor
 
     navToIpInspectionDetail() {
-        location.href = "#nctaskplanscreen";
+        location.href = "#app/nctaskplanscreen";
     }
 
     navToCreateNC() {
 		$log.debug('Nave to Create NC Onclick');
-		location.href = '#ncserialcreate';
+		location.href = '#app/ncserialcreate';
 	}
 
 }
