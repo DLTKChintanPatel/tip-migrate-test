@@ -2,11 +2,11 @@
 import $log from 'hlog';
 
 class IpnccriteriaselectController {
-    constructor() {
-
+    constructor($state) {
+        this.$state = $state;
+                
         this.name = 'ipnccriteriaselect';
-
-
+        
         this.gridDataSourceConfiguration = {
             store: [
                 {
@@ -181,6 +181,7 @@ class IpnccriteriaselectController {
 
     onclickCreateNC() {
         $log.debug('Create NC Onclick');
+        this.$state.go('app.nclisting');
         // alert('Creating NC!');
     }
 }

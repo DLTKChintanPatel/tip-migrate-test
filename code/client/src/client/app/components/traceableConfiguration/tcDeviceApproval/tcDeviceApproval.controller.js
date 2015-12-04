@@ -12,7 +12,7 @@ class TcDeviceApprovalController {
 	
     onclickOK(){
         $log.info('onclickOK Onclick');
-        this.$state.go("traceableconfiguration.tcdetail");
+        this.$state.go("app.traceableconfiguration.tcdetail");
     }
 
     onclickExceptions(){

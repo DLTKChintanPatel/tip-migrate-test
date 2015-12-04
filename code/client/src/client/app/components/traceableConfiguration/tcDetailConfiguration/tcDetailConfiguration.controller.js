@@ -14,7 +14,7 @@ class TcDetailConfigurationController {
         this.excludeNonconformances = false;
         this.clickOk = ()=>{
             $log.debug("clickOk");
-            $state.go("traceableconfiguration.tcdetail");
+            $state.go("app.traceableconfiguration.tcdetail");
         }
     }
 

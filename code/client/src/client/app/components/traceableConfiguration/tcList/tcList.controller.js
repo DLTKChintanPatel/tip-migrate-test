@@ -193,7 +193,7 @@ class TcListController {
             },
             rowAlternationEnabled: true,
             onRowClick: function () {
-                location.href = '#app/tcoperationdetail';
+                this.vm.$state.go('app.traceableconfiguration.tcdetail');
             },
             selection: { mode: 'single' },
             stateStoring: {
@@ -215,6 +215,5 @@ class TcListController {
         return result;
     }
 }
-
 
 export default TcListController;

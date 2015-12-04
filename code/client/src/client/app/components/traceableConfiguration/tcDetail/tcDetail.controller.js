@@ -24,7 +24,7 @@ class TcDetailController {
 
         this.clickViewConfiguration = () => {
             $log.debug("clickViewConfiguration");
-            $state.go("traceableconfiguration.tcdetailconfiguration");
+            $state.go("app.traceableconfiguration.tcdetailconfiguration");
         };
         this.clickFirst = () => {
             $log.debug("clickFirst");
@@ -40,7 +40,7 @@ class TcDetailController {
         };
         this.clickSave = () => {
             $log.debug("clickSave");
-            $state.go("traceableconfiguration.tclist");
+            $state.go("app.traceableconfiguration.tclist");
         };
         this.clickUpperLevelCommentsPaperclip = () => {
             $log.debug("clickUpperLevelCommentsPaperclip");
@@ -53,7 +53,7 @@ class TcDetailController {
         };
         this.clickApproval = () => {
             $log.debug("clickApproval");
-            $state.go("traceableconfiguration.tcdeviceapproval");
+            $state.go("app.traceableconfiguration.tcdeviceapproval");
         };
         this.clickDrillUp = () => {
             $log.debug("clickDrillUp");
@@ -86,7 +86,7 @@ class TcDetailController {
         this.clickDeviceApprovalQuestionOk = () => {
             $log.debug("clickDeviceApprovalQuestionOk");
             $('#myModal').on('hidden.bs.modal', function (e) {
-                $state.go("traceableconfiguration.tcdeviceapproval");
+                $state.go("app.traceableconfiguration.tcdeviceapproval");
             });
             $('#myModal').modal('hide');
         };

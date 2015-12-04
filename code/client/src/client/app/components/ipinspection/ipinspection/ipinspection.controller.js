@@ -216,8 +216,7 @@ class IpinspectionController {
             headerFilter: {
                 visible: true
             },
-            rowAlternationEnabled: true,
-            rowClick: function () {
+            rowAlternationEnabled: true,            
             onRowClick: this.navToIpInspectionDetail,
             selection: { mode: 'single' },
             stateStoring: {
