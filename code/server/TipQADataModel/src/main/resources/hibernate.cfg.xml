@@ -41,5 +41,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpCriteriaHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpMemoHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpMemoText.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpNumResult.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpResult.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

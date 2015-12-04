@@ -6,12 +6,14 @@ import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
+import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.math.BigDecimal;
@@ -22,6 +24,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
@@ -32,12 +35,28 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class InspectionDAO extends BaseDAO {
 
+    public void saveIpRecord(IpRecord ipRecord) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        ZNextId zNextId = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN", session);
+        ipRecord.setIpsn(zNextId.getNextId());
+        try {
+            session.save(ipRecord);
+            saveNext(zNextId, session);
+            tx.commit();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+        }
+    }
+
     public IpRecord getInspection(String businessUnit, long ipsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpRecord.class);
         cr.add(Restrictions.eq("ipsn", ipsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        IpRecord ipRecord = (IpRecord)cr.uniqueResult();
+        IpRecord ipRecord = (IpRecord) cr.uniqueResult();
         return ipRecord;
     }
 
@@ -50,8 +69,7 @@ public class InspectionDAO extends BaseDAO {
         return ipResultList;
 
     }
-    
-    
+
     public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, Boolean activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
@@ -178,7 +196,6 @@ public class InspectionDAO extends BaseDAO {
 //            throw e;
 //        }
 //    }
-
     public List<Correct> getReceivingCorrectiveActions(String businessUnit, String custNum, String supplier, String supplierSite, String caWhoResp, String userAvailCATypes, RecordStatus recordStatus, String date) {
         try {
             StringBuilder sql = new StringBuilder(2048);
@@ -421,7 +438,9 @@ public class InspectionDAO extends BaseDAO {
             Long subStepOrder, String partRevision, String hostOrganization,
             String masterBusinessUnit, String loginId, String reqCritApproval,
             String dfltKeyValue) {
-
+        if (processCodes == null) {
+            processCodes = new String[0];
+        }
         List<IpCriteriaIntfc> specificCriteriaDTOList = new ArrayList();
         String tableName = new String();
         if ("T".equals(reqCritApproval)) {
@@ -666,9 +685,18 @@ public class InspectionDAO extends BaseDAO {
         return criteriaList;
     }
 
-    public IpCriteria getCriteria(String critCode, Long critRev, String businessUnit) {
+    public IpCriteriaIntfc getCriteria(String critCode, Long critRev, String businessUnit) {
+        return getCriteria(critCode, critRev, businessUnit, false);
+    }
+
+    public IpCriteriaIntfc getCriteria(String critCode, Long critRev, String businessUnit, boolean useHistory) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpCriteria.class);
+        Criteria cr = null;
+        if (useHistory) {
+            cr = session.createCriteria(IpCriteriaHist.class);
+        } else {
+            cr = session.createCriteria(IpCriteria.class);
+        }
         cr.add(Restrictions.eq("critCode", critCode));
         cr.add(Restrictions.eq("critRev", critRev));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -676,14 +704,33 @@ public class InspectionDAO extends BaseDAO {
         return ipCriteria;
     }
 
-    public IpCriteria getCriteria(long critSn, Long critRev, String businessUnit) {
+    public IpCriteriaIntfc getCriteria(long critSn, Long critRev, String businessUnit) {
+        return getCriteria(critSn, critRev, businessUnit, false);
+    }
+
+    public IpCriteriaIntfc getCriteria(long critSn, Long critRev, String businessUnit, boolean useHistory) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpCriteria.class);
+        Criteria cr = null;
+        if (useHistory) {
+            cr = session.createCriteria(IpCriteriaHist.class);
+        } else {
+            cr = session.createCriteria(IpCriteria.class);
+        }
         cr.add(Restrictions.eq("critSn", critSn));
         cr.add(Restrictions.eq("critRev", critRev));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         IpCriteria ipCriteria = (IpCriteria) cr.uniqueResult();
         return ipCriteria;
+    }
+
+    public IpNumResult getIpNumResult(long ipsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpNumResult.class);
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        IpNumResult ipNumResult = (IpNumResult) cr.uniqueResult();
+        return ipNumResult;
     }
 
     /*
