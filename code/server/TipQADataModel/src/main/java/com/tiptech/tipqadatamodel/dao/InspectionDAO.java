@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
@@ -40,6 +41,17 @@ public class InspectionDAO extends BaseDAO {
         return ipRecord;
     }
 
+    public List<IpResult> getIpResultList(String businessUnit, long ipsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpResult.class);
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<IpResult> ipResultList = cr.list();
+        return ipResultList;
+
+    }
+    
+    
     public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, Boolean activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
@@ -687,13 +699,13 @@ public class InspectionDAO extends BaseDAO {
      cr.add(Restrictions.eq("businessUnit", "REP"));
      cr.add(Restrictions.eq("operationCode", "TRAIN"));
      cr.add(Restrictions.eq("stepOrderSub", new Long(1L)));
-     IpRecord ipRecord = (IpRecord) cr.uniqueResult();
+     IpRecord ipResultList = (IpRecord) cr.uniqueResult();
      // --------------------------------
      ZNextId zNextId = getNext("IP_RECORD", "REP", "IPSN", session);
-     ipRecord.setIpsn(zNextId.getNextId());
-     ipRecord.setLotNumber("test2");
+     ipResultList.setIpsn(zNextId.getNextId());
+     ipResultList.setLotNumber("test2");
      try {
-     session.save(ipRecord);
+     session.save(ipResultList);
      saveNext(zNextId, session);
      tx.commit();
      } catch (Exception e) {

@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
@@ -22,6 +23,7 @@ import com.tiptech.tipqaweb.dto.InspectionResponseDTO;
 import com.tiptech.tipqaweb.dto.MemoResponseDTO;
 import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaweb.util.CalculationHelper;
+import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -65,12 +67,14 @@ public class InspectionService {
 
         BeanUtils.copyProperties(inspectionResponseDTO, inspectionListingRequestDTO);
 
+        IpType ipType = inspectionDAO.getLatestIpTypeRevision(inspectionListingRequestDTO.getIpType(), inspectionListingRequestDTO.getBusinessUnit());
+        
         if (inspectionListingRequestDTO.getIpsn() == 0) {
-            inspectionResponseDTO = createInspection(inspectionListingRequestDTO);
+            inspectionResponseDTO = createInspection(inspectionListingRequestDTO, ipType);
         } else {
             RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.lockRecord(inspectionListingRequestDTO.getIpsn(), "IP", inspectionListingRequestDTO.getLoginId(), inspectionListingRequestDTO.getBusinessUnit());
             if (recordLockingResponseDTO.isSuccess()) {
-                inspectionResponseDTO = getInspectionRecord(inspectionListingRequestDTO);
+                inspectionResponseDTO = getInspectionRecord(inspectionListingRequestDTO, ipType);
             } else {
                 inspectionResponseDTO.setMessage(recordLockingResponseDTO.getMessage());
             }
@@ -78,11 +82,11 @@ public class InspectionService {
         return inspectionResponseDTO;
     }
 
-    private InspectionResponseDTO getInspectionRecord(InspectionListingRequestDTO inspectionListingRequestDTO) throws Exception {
+    private InspectionResponseDTO getInspectionRecord(InspectionListingRequestDTO inspectionListingRequestDTO, IpType ipType) throws Exception {
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
         IpRecord ipRecord = inspectionDAO.getInspection(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
         BeanUtils.copyProperties(inspectionResponseDTO, ipRecord);
-
+       
         if (inspectionResponseDTO.getPartGroup() == null || inspectionResponseDTO.getCommRefNum() == null) {
             GItemMaster gItemMaster = itemDAO.getItemMaster(inspectionResponseDTO.getPartNumber(), inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getMasterBusinessUnit());
             if (StringUtils.isEmpty(inspectionResponseDTO.getPartGroup())) {
@@ -93,22 +97,38 @@ public class InspectionService {
             }
         }
         
-        
         List<IpTransact> ipTransactionList = transactionDAO.getTransactionList(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
         String[] serialArray = (String[])ipTransactionList.toArray();
         inspectionResponseDTO.setSerials(serialArray);
         
+        List<IpResult> ipResultList = inspectionDAO.getIpResultList(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
+        inspectionResponseDTO.setSpecificCriteriaDTOList(loadIpResults(ipResultList, ipType));
+        
         return inspectionResponseDTO;
     }
 
-    private InspectionResponseDTO createInspection(InspectionListingRequestDTO inspectionListingRequestDTO) throws Exception {
+    List<InspectionCriteriaDTO> loadIpResults(List<IpResult> ipResultList, IpType ipType) throws IllegalAccessException,  InvocationTargetException {
+        List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList();
+        for (IpResult ipResult: ipResultList) {
+            InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
+            BeanUtils.copyProperties(inspectionCriteriaDTO, ipResult);
+            inspectionCriteriaDTO.setPk(ipResult.getIpResultPk());
+            inspectionCriteriaDTO.setLoginID(ipResult.getLoginId());
+            inspectionCriteriaDTO.setCritGroupOrder(ipType.getSpecGrpOrd());
+            
+            inspectionCriteriaDTOList.add(inspectionCriteriaDTO);
+        }
+
+        return this.removeDuplicates(inspectionCriteriaDTOList);
+    }
+    
+    private InspectionResponseDTO createInspection(InspectionListingRequestDTO inspectionListingRequestDTO, IpType ipType) throws Exception {
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
         List<InspectionCriteriaDTO> criteriaDTOList = new ArrayList();
 
         IpSetup ipSetup = inspectionDAO.getIpSetup(inspectionListingRequestDTO.getBusinessUnit());
         inspectionResponseDTO.setIpSetup(ipSetup);
 
-        IpType ipType = inspectionDAO.getLatestIpTypeRevision(inspectionListingRequestDTO.getIpType(), inspectionListingRequestDTO.getBusinessUnit());
         inspectionResponseDTO.setIpTypeObj(ipType);
         inspectionResponseDTO.setTypeRev(ipType.getTypeRev());
 
