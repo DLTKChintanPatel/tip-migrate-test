@@ -10,7 +10,7 @@ let nclistingModule = angular.module('nclisting', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('nclisting', {
+            .state('app.nclisting', {
                 url: '/nclisting',
                 template: '<nclisting></nclisting>'
             });

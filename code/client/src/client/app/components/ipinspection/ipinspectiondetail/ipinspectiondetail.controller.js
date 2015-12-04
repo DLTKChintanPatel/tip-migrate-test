@@ -6,18 +6,7 @@ class IpinspectiondetailController {
                 this.name = 'ipinspectiondetail';
                 this.Instructions = "Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.";
                 this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
-                this.NavToShowHeader = () => {
-                        $log.debug("NavToShowHeader");
-                        location.href = '#ipshowheader';
-                };
-                this.NavToIpInspection = () => {
-                        $log.debug("NavToIpInspection");
-                        location.href = '#ipinspection';
-                };
-                this.NavToNcCriteriaSelect = () => {
-                        $log.debug("NavToNcCriteriaSelect");
-                        location.href = '#ipnccriteriaselect';
-                };
+
                 // summary
                 // http://js.devexpress.com/Documentation/Guide/UI_Widgets/Data_Grid/Summaries/?version=15_1#Custom_Aggregate_Functions
 
@@ -427,6 +416,20 @@ class IpinspectiondetailController {
                 }
                 this.standardRemarkGridConfiguration = RenderStandardRemarkGrid();
         }
+    NavToShowHeader () {
+        $log.debug("NavToShowHeader");
+        location.href = '#app/ipshowheader';
+    };
+
+    NavToIpInspection() {
+        $log.debug("NavToIpInspection");
+        location.href = '#app/ipinspection';
+    }
+
+    NavToNcCriteriaSelect() {
+        $log.debug("NavToNcCriteriaSelect");
+        location.href = '#app/ipnccriteriaselect';
+    }
 }
 
 

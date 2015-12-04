@@ -15,7 +15,7 @@ let tcListModule = angular.module('tcList', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('traceableconfiguration.tclist', {
+            .state('app.traceableconfiguration.tclist', {
                 url: '/tclist',
                 template: '<tclist></tclist>'
             });

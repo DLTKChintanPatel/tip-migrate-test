@@ -8,22 +8,22 @@ class NcshowheaderController {
 
 	onclickReassign(selecteditems) {
 		$log.debug('Reassign Onclick');
-		location.href = '#ncreassign';
+		location.href = '#app/ncreassign';
 	}
 
 	onclickSerialNum(selecteditems) {
 		$log.debug('Serial Number Onclick');
-		location.href = '#ncserialnumbers';
+		location.href = '#app/ncserialnumbers';
 	}
 
 	onclickWorkFlow(selecteditems) {
 		$log.debug('Workflow Onclick');
-		location.href = '#ncworkflow';
+		location.href = '#app/ncworkflow';
 	}
 
 	onclickNonconformance(selecteditems) {
 		$log.debug('Nonconformance Onclick');
-		location.href = '#nccreate';
+		location.href = '#app/nccreate';
 	}
 }
 

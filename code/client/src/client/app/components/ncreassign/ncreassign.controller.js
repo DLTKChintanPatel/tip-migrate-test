@@ -238,7 +238,7 @@ class NcreassignController {
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
-                storageKey: 'storage'
+                storageKey: 'approvalListStorage'
             },
             headerFilter: {
                 visible: true
@@ -292,7 +292,7 @@ class NcreassignController {
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
-                storageKey: 'storage'
+                storageKey: 'loginQueryStorage'
             },
             headerFilter: {
                 visible: true
@@ -316,12 +316,12 @@ class NcreassignController {
 
     onClickQueryCancel(){
         $log.info('onClickQueryCancel()');
-        location.href='#ncclosure';
+        location.href='#app/ncclosure';
     }
 
     onClickResultListOk() {
         $log.info('onClickResultListOk()');
-        location.href='#ncclosure';
+        location.href='#app/ncclosure';
     }
 
     onClickResultListCancel(){

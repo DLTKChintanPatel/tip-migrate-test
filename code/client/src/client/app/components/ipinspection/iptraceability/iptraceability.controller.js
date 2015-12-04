@@ -195,12 +195,12 @@ class IptraceabilityController {
 
         onclickShowHeader(selecteditems) {
                 $log.debug('Show Header Onclick');
-                location.href = '#ipshowheader';
+                location.href = '#app/ipshowheader';
         }
 
         onclickIpInsp(selecteditems) {
                 $log.debug('Ip Inspection Onclick');
-                location.href = '#ipinspection';
+                location.href = '#app/ipinspection';
         }
 }
 

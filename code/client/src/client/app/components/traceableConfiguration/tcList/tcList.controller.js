@@ -189,13 +189,13 @@ class TcListController {
             },
             rowAlternationEnabled: true,
             rowClick: function () {
-                location.href = '#tcoperationdetail';
+                location.href = '#app/tcoperationdetail';
             },
             selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
-                storageKey: 'storage'
+                storageKey: 'tcListStorage'
             },
             pager: {
                 showPageSizeSelector: true,

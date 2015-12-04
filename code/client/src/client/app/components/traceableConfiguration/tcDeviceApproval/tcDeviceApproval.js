@@ -15,7 +15,7 @@ let tcDeviceApprovalModule = angular.module('tcDeviceApproval', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('traceableconfiguration.tcdeviceapproval', {
+            .state('app.traceableconfiguration.tcdeviceapproval', {
                 url: '/tcdeviceapproval',
                 template: '<tcdeviceapproval></tcdeviceapproval>'
             });

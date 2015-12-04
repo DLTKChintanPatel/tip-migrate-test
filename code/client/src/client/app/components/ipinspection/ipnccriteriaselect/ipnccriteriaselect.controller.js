@@ -5,10 +5,7 @@ class IpnccriteriaselectController {
     constructor() {
 
         this.name = 'ipnccriteriaselect';
-        this.onclickCreateNC = () => {
-            $log.debug('Create NC Onclick');
-            // alert('Creating NC!');
-        };
+
 
         this.gridDataSourceConfiguration = {
             store: [
@@ -174,12 +171,17 @@ class IpnccriteriaselectController {
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
-                storageKey: 'storage'
+                storageKey: 'ipncCriterialSelectStorage'
             },
             wordWrapEnabled: true
         };
 
         return result;
+    }
+
+    onclickCreateNC() {
+        $log.debug('Create NC Onclick');
+        // alert('Creating NC!');
     }
 }
 

@@ -15,7 +15,7 @@ let ncclosureModule = angular.module('ncclosure', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('ncclosure', {
+            .state('app.ncclosure', {
                 url: '/ncclosure',
                 template: '<ncclosure></ncclosure>'
             });
