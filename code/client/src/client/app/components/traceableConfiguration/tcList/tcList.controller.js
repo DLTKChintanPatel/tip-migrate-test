@@ -5,9 +5,10 @@ class TcListController {
     constructor($log, $state){
         this.$log = $log;
         this.$state = $state;
-
         this.name = 'tclist';
         this.hidden = true;
+
+        $log.debug(this.name + " constructor");
 
         this.gridDataSourceConfiguration = {
             store: [
@@ -197,11 +198,11 @@ class TcListController {
                 //location.href = '#tcoperationdetail';
             },
             selection: { mode: 'single' },
-            stateStoring: {
-                enabled: true,
-                type: 'localStorage',
-                storageKey: 'storage'
-            },
+            //stateStoring: {
+            //    enabled: true,
+            //    type: 'localStorage',
+            //    storageKey: 'storage'
+            //},
             pager: {
                 showPageSizeSelector: true,
                 showNavigationButtons: true,
