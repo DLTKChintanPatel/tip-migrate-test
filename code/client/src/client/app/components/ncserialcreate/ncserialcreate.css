@@ -29,6 +29,6 @@ ncserialcreate .selectedserial{
   color: white;
 }
 
-.clickable{
- cursor: pointer;  
+ncserialcreate .clickable{
+ cursor: pointer;
 }
