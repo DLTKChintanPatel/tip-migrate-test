@@ -2,9 +2,15 @@ package com.tiptech.tipqaweb.dto;
 
 public class MemoResponseDTO extends MemoRequestDTO {
 
+    private long ipMemoTextPk;
     private String text;
 
-    public MemoResponseDTO() {
+    public long getIpMemoTextPk() {
+        return ipMemoTextPk;
+    }
+
+    public void setIpMemoTextPk(long ipMemoTextPk) {
+        this.ipMemoTextPk = ipMemoTextPk;
     }
 
     public String getText() {
@@ -14,5 +20,5 @@ public class MemoResponseDTO extends MemoRequestDTO {
     public void setText(String text) {
         this.text = text;
     }
-    
+ 
 }

@@ -1,5 +1,6 @@
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqaweb.dto.MemoRequestDTO;
 import com.tiptech.tipqaweb.dto.MemoResponseDTO;
 import com.tiptech.tipqaweb.service.MemoService;
@@ -21,9 +22,9 @@ public class MemoController {
 
     @RequestMapping(value = "/memo", method = RequestMethod.GET)
     public @ResponseBody MemoResponseDTO receivingCorrectiveAction(@RequestBody MemoRequestDTO req) {
-        MemoResponseDTO resp = new MemoResponseDTO();
+        MemoResponseDTO resp = null;
         try {
-            resp = memoService.getMemoText(req);
+            resp = memoService.getMemoText(req, req.getBusinessUnit());
         } catch (Exception e) {
             // TODO: ADD logging here.
             // TODO: return error message to user.

@@ -31,8 +31,16 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class InspectionDAO extends BaseDAO {
 
-    public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, Boolean activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {
+    public IpRecord getInspection(String businessUnit, long ipsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpRecord.class);
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        IpRecord ipRecord = (IpRecord)cr.uniqueResult();
+        return ipRecord;
+    }
 
+    public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, Boolean activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
 
