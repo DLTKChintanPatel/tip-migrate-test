@@ -5,7 +5,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.SupplierPortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierApprovalResponseDTO;
 import com.tiptech.tipqaweb.service.SupplierApprovalService;
 import java.util.List;
@@ -27,7 +27,7 @@ public class SupplierApprovalController {
     private SupplierApprovalService supplierApprovalService;
     
     @RequestMapping(value = "/SupplierApprovalHistory", method = RequestMethod.PUT)
-    public @ResponseBody List<SupplierApprovalResponseDTO> getSupplierApprovals(@RequestBody SupplierPortalRequestDTO req) throws Exception{
+    public @ResponseBody List<SupplierApprovalResponseDTO> getSupplierApprovals(@RequestBody PortalRequestDTO req) throws Exception{
         return supplierApprovalService.getSupplierApprovalHistory(req);
     }
 }

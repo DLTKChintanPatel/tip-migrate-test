@@ -62,7 +62,7 @@ public class WorkOrderCompleteService {
 
         gBusinessUnit = (GBusinessUnit) businessUnitDAO.getGBusinessUnit(workOrderCompleteRequest.getBusinessUnit());
 
-        gItemMaster = itemDAO.getItemMaster(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
+        gItemMaster = itemDAO.getItemMasterWithMatchingWorkOrder(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
 
         // Check for open NCs 
         if ((gBusinessUnit.getPrvntWoCloseOpenNc().equals("T")) && (gItemMaster.getPrvntWoCloseOpenNc().equals("T"))) {

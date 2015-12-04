@@ -4,8 +4,11 @@ import java.math.BigDecimal;
 
 public class CalculationHelper {
 
-    public static BigDecimal getSamplingValues(String sampleMethod, long qtyOrPercent, long lotQty) {
+    public static BigDecimal calculateSamplingValues(String sampleMethod, Long qtyOrPercent, Long lotQty) {
         BigDecimal result = new BigDecimal(0L);
+        qtyOrPercent = qtyOrPercent==null ? 0L : qtyOrPercent;
+        lotQty = lotQty==null ? 0L : lotQty;
+        
         if ("F".equals(sampleMethod)) {
             result = new BigDecimal(qtyOrPercent);
         } else {

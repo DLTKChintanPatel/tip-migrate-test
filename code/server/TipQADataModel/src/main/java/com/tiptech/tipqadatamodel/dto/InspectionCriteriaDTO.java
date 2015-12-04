@@ -51,6 +51,7 @@ public class InspectionCriteriaDTO {
     private String whoModified;
     private Date dateModified;
     private Long rowOrder;
+    private long pk;
 
     public Long getCritSN() {
         return critSN;
@@ -418,6 +419,14 @@ public class InspectionCriteriaDTO {
 
     public void setRowOrder(Long rowOrder) {
         this.rowOrder = rowOrder;
+    }
+
+    public long getPk() {
+        return pk;
+    }
+
+    public void setPk(long pk) {
+        this.pk = pk;
     }
 
 }

@@ -554,12 +554,12 @@ public class IpCommCritHist  implements java.io.Serializable, IpCriteriaIntfc{
 
     @Override
     public BigDecimal getQuantity() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        return new BigDecimal("0");
     }
 
     @Override
     public void setQuantity(BigDecimal quantity) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        // do nothing
     }
 
     @Override
@@ -584,12 +584,12 @@ public class IpCommCritHist  implements java.io.Serializable, IpCriteriaIntfc{
 
     @Override
     public BigDecimal getQuantityCount() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        return new BigDecimal("0");
     }
 
     @Override
     public void setQuantityCount(BigDecimal quantityCount) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        // do nothing
     }
 
     public String getCritCodeOrder() {

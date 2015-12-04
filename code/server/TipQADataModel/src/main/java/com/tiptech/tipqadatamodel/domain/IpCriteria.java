@@ -447,6 +447,9 @@ public class IpCriteria  implements java.io.Serializable, IpCriteriaIntfc {
         this.quantityType = quantityType;
     }
     public BigDecimal getQuantity() {
+        if (this.quantity == null) {
+            return new BigDecimal("0");
+        }
         return this.quantity;
     }
     
@@ -468,6 +471,9 @@ public class IpCriteria  implements java.io.Serializable, IpCriteriaIntfc {
         this.dateNextLoad = dateNextLoad;
     }
     public BigDecimal getQuantityCount() {
+        if (this.quantityCount == null) {
+            return new BigDecimal("0");
+        }
         return this.quantityCount;
     }
     
