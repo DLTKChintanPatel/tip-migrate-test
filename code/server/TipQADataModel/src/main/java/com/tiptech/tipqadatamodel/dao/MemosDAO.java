@@ -120,4 +120,25 @@ public class MemosDAO extends BaseDAO {
         //Based on the specs we don't do anything if the text is empty
         return memoSN;
     }
+    
+    public String getMemoHistText(String moduleType, String businessUnit, long mtsn) throws Exception{
+        if (moduleType == null || businessUnit == null){
+            return "Invalid input.";
+        }
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT MEMO_TEXT \n");
+        sql.append("FROM ").append(moduleType).append("_MEMO_HIST \n");
+        sql.append("WHERE (mtsn = :MTSN) \n");
+        sql.append("AND (business_unit=:BU) \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("MTSN", mtsn);
+        query.setParameter("BU", businessUnit);
+        //Execute query and convert response to String.
+        String result = (String)query.uniqueResult();
+        return result;
+    }
 }
