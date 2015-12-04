@@ -217,10 +217,7 @@ class IpinspectionController {
                 visible: true
             },
             rowAlternationEnabled: true,
-            rowClick: function (){
-                 console.log('rowclick');
-                location.href = '#app/ipinspectiondetail';
-            },
+            onRowClick: this.navToIpInspectionDetail,
             selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,

@@ -114,7 +114,7 @@ class NcselectloginController {
             selectedRowKeys: [1],
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
-            rowClick: this.onrowClick,
+            onRowClick: this.onrowClick,
             selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,

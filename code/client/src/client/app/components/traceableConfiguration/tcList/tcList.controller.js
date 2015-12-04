@@ -188,7 +188,7 @@ class TcListController {
                 visible: true
             },
             rowAlternationEnabled: true,
-            rowClick: function () {
+            onRowClick: function () {
                 location.href = '#app/tcoperationdetail';
             },
             selection: { mode: 'single' },

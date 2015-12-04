@@ -285,7 +285,7 @@ class NcreassignController {
             columns: gridColumns,
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
-            rowClick: function (selecteditems) {
+            onRowClick: function (selecteditems) {
                 location.href = '#';
             },
             selection: { mode: 'single' },

@@ -209,7 +209,7 @@ class NclistingController {
             columns: gridColumns,
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
-            rowClick: function (selecteditems) {
+            onRowClick: function (selecteditems) {
                 location.href = '#app/ncclosure';
             },
             selection: { mode: 'single' },
