@@ -6,6 +6,7 @@ import java.util.List;
 public class WOStatusRequestDTO {
     
     private String businessUnit;
+    private String masterBusinessUnit;
     private String orderNum;
     private String operation;
     private String stepOrder;
@@ -21,6 +22,14 @@ public class WOStatusRequestDTO {
         this.businessUnit = businessUnit;
     }
 
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
+    }
+    
     public String getOrderNum() {
         return orderNum;
     }

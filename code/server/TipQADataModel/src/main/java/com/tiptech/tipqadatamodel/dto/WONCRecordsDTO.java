@@ -3,4 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 public class WONCRecordsDTO {
     
+    public WONCRecordsDTO(Object[] queryResponse){
+        
+    }
 }

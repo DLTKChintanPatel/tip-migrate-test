@@ -18,6 +18,7 @@ public class WOStatusService {
     
     public WOStatusResponseDTO getWOStatus(WOStatusRequestDTO request) throws Exception{
         String businessUnit = request.getBusinessUnit();
+        String masterBusinessUnit = request.getMasterBusinessUnit();
         String orderNum = request.getOrderNum();
         String operation = request.getOperation();
         String stepOrder = request.getStepOrder();
@@ -26,6 +27,7 @@ public class WOStatusService {
         String partNum = request.getPartNum();
         //DAO expects null, not empty parameters.
         if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
         if ("".equals(orderNum)) orderNum = null;
         if ("".equals(operation)) operation = null;
         if ("".equals(stepOrder)) stepOrder = null;
@@ -34,9 +36,9 @@ public class WOStatusService {
         if ("".equals(partNum)) partNum = null;
         //Build response DTO:
         WOStatusResponseDTO response = new WOStatusResponseDTO();
-        response.setIp(woStatusDAO.getWOIPRecords(businessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));
-        response.setNc(woStatusDAO.getWONCRecords(businessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));
-        response.setTc(woStatusDAO.getWOTCRecords(businessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));
+        response.setIp(woStatusDAO.getWOIPRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));
+        response.setNc(woStatusDAO.getWONCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));
+        response.setTc(woStatusDAO.getWOTCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));
         return response;
     }
 }
