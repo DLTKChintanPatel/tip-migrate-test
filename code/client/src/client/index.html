@@ -38,17 +38,11 @@
     </div>
     <div class="row">
         <div class="col-md-12">
-            <iframe id="iframe" class="" scrolling="no" seamless src=""></iframe>
+            <!-- source this here so that we at least get loading going prior to them clicking a button..=. this allows the message to make it -->
+            <iframe id="iframe" class="" scrolling="no" seamless src="./index.spa.html"></iframe>
         </div>
     </div>
     <script>
-        window.onload = function() {
-            window.addEventListener("message", function(e) {
-                console.log('got: ',e);
-            }, false);
-            document.querySelector("iframe").contentWindow.postMessage(null, "*");
-        };
-
 
         function setURL(url) {
             document.getElementById('iframe').src = './index.spa.html#/app/' + url;

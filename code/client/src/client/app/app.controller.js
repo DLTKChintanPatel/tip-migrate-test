@@ -9,12 +9,12 @@ class AppController {
         this.messages = [];
         this.postData = {};
 
-        this.$scope.$root.$on('$messageIncoming', function (event, data) {
-      //      this.messages.push(angular.fromJson(data));
+        //bind the service to the incoming message
+        this.$scope.$root.$on('$messageIncoming', this.onMessage);
+    }
 
-            $log.info('got ',angular.fromJson(data));
-        });
-        this.$scope.init = this.init();
+    onMessage(event,data){
+        $log.info('got ',angular.fromJson(data));
     }
 
     get postData(){
@@ -26,14 +26,6 @@ class AppController {
     messageIncoming(event,data){
         $log.info("AppController.messageIncoming (event,data)",event,' ',angular.fromJson(data));
         this.postData = data;
-    }
-
-    sendMessage(){
-        this.$scope.$emit('$messageOutgoing', angular.toJson({"message":"loaded"}));
-    }
-
-    init(){
-
     }
 }
 
