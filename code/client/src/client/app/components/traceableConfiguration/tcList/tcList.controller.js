@@ -192,8 +192,8 @@ class TcListController {
                 visible: true
             },
             rowAlternationEnabled: true,
-            rowClick: function () {
-                this.vm.$log.debug("rowClick");
+            onRowClick: function () {
+                this.vm.$log.debug("onRowClick");
                 this.vm.$state.go("traceableconfiguration.tcdetail");
                 //location.href = '#tcoperationdetail';
             },

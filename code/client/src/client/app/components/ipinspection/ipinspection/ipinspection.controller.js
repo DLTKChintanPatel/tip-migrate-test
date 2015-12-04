@@ -216,7 +216,7 @@ class IpinspectionController {
                 visible: true
             },
             rowAlternationEnabled: true,
-            rowClick: function () {
+            onRowClick: function () {
                 location.href = '#ipinspectiondetail';
             },
             selection: { mode: 'single' },

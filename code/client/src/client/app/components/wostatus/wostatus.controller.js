@@ -301,7 +301,7 @@ class WostatusController {
 				}
             ]
         };
-        
+
         this.gridDataSourceNonconformance = {
             store: [
                     {
@@ -452,7 +452,7 @@ class WostatusController {
      }
 
     get gridConfigurationNonconformance() {
-        
+
            var gridColumns = [{
                     alignment: "center",
                     dataField: 'SerialNumber'
@@ -485,13 +485,13 @@ class WostatusController {
                     alignment: "center",
                     dataField: 'CompletedBy'
                 }];
-                
+
             let result = {
                 columns: gridColumns,
                 dataSource: this.gridDataSourceNonconformance,
                 wordWrapEnabled: true,
                 rowAlternationEnabled: true,
-                rowClick: function (selecteditems) {                
+                onRowClick: function (selecteditems) {
                     location.href = '#ncclosure';
                 },
                 selection: { mode: 'single' },
@@ -513,7 +513,7 @@ class WostatusController {
             };
             return result;
     }
- 
+
     get gridConfigurationInspections() {
 
         var gridColumns = [
@@ -556,7 +556,7 @@ class WostatusController {
             dataSource: this.gridDataSourceInspections,
             headerFilter: { visible: true },
             rowAlternationEnabled: true,
-            rowClick: function () {
+            onRowClick: function () {
                 location.href = '#ipinspectiondetail';
             },
             selection: { mode: 'single' },
@@ -571,7 +571,7 @@ class WostatusController {
 
         return result;
     }
-    
+
     get gridConfigurationTrace() {
 
         var gridColumns = [
@@ -616,7 +616,7 @@ class WostatusController {
                 visible: true
             },
             rowAlternationEnabled: true,
-            rowClick: function () {
+            onRowClick: function () {
                 location.href = '#tcoperationdetail';
             },
             selection: { mode: 'single' },
@@ -637,7 +637,7 @@ class WostatusController {
 
         return result;
     }
-    
+
      toggleAllCurrent(){
          if (this.viewAll){
             this.toggleButtonText = 'Show All Operations';

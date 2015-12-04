@@ -209,7 +209,7 @@ class NclistingController {
             columns: gridColumns,
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
-            rowClick: function (selecteditems) {                
+            onRowClick: function (selecteditems) {
                 location.href = '#ncclosure';
             },
             selection: { mode: 'single' },
@@ -237,7 +237,7 @@ class NclistingController {
     navToIpInspectionDetail() {
         location.href = "#nctaskplanscreen";
     }
-    
+
     navToCreateNC() {
 		$log.debug('Nave to Create NC Onclick');
 		location.href = '#ncserialcreate';
