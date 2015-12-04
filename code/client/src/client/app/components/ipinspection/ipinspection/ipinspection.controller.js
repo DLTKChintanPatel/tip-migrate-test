@@ -3,168 +3,11 @@
 import $log from 'hlog';
 
 class IpinspectionController {
-    constructor() {
+    constructor(IpListingService) {
         this.name = 'ipinspection';
         this.hidden = true;
-
-        this.gridDataSourceConfiguration = {
-            store: [
-                {
-                    SerialNumber: 'GE12446',
-                    SequenceNumber: 11234,
-                    Status: 'C',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/15/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12447',
-                    SequenceNumber: 11234,
-                    Status: 'C',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12448',
-                    SequenceNumber: 11234,
-                    Status: 'C',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '34f778',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12449',
-                    SequenceNumber: 11237,
-                    Status: 'C',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12450',
-                    SequenceNumber: 11237,
-                    Status: 'C',
-                    Operation: 'INSP',
-                    StepOrder: 20,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '24f5',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12451',
-                    SequenceNumber: 11239,
-                    Status: 'C',
-                    Operation: 'INSP',
-                    StepOrder: 20,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12452',
-                    SequenceNumber: 11240,
-                    Status: 'C',
-                    Operation: 'INSP',
-                    StepOrder: 20,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: 'ghj5644',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12453',
-                    SequenceNumber: 11240,
-                    Status: 'C',
-                    Operation: 'INSP',
-                    StepOrder: 20,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '6deg',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12454',
-                    SequenceNumber: 11240,
-                    Status: 'C',
-                    Operation: 'INSP',
-                    StepOrder: 20,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '345df',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12455',
-                    SequenceNumber: 11240,
-                    Status: 'C',
-                    Operation: 'INSP',
-                    StepOrder: 20,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '345345d',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12456',
-                    SequenceNumber: 11240,
-                    Status: 'C',
-                    Operation: 'INSP',
-                    StepOrder: 30,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '124',
-                    Description: 'Some Description'
-                }
-            ]
-        };
+        this.ipservice = IpListingService;
+        this.getGridAndData();
     }
 
     get gridConfiguration() {
@@ -172,47 +15,50 @@ class IpinspectionController {
         var gridColumns = [
             {
                 alignment: "center",
-                dataField: 'SerialNumber'
+                dataField: 'serialNum',
+                caption: 'Serial Number'
             },{
                 alignment: "center",
-                dataField: 'SequenceNumber'
+                dataField: 'ispn',
+                caption: 'SequenceNumber'
             },{
                 alignment: "center",
-                dataField: 'Status'
+                dataField: 'ispnStatus',
+                caption: 'Status'
             },{
                 alignment: "center",
-                dataField: 'Operation'
+                dataField: 'operationCode',
+                caption: 'Operation'
             },{
                 alignment: "center",
-                dataField: 'StepOrder'
+                dataField: 'stepOrder',
+                caption: 'StepOrder'
             },{
                 alignment: "center",
-                dataField: 'SubStepOrder'
+                dataField: 'stepOrderSub',
+                caption: 'SubStepOrder'
             },{
                 alignment: "center",
-                dataField: 'DateStarted'
+                dataField: 'dateInsp',
+                caption: 'DateStarted'
             },{
                 alignment: "center",
-                dataField: 'StartedBy'
+                dataField: 'startedBy',
+                caption: 'StartedBy'
             },{
                 alignment: "center",
-                dataField: 'DateCompleted'
+                dataField: 'dateCompleted',
+                caption: 'DateCompleted'
             },{
-                alignment: "center"
+                alignment: "center",
+                dataField: 'inspBy',
+                caption: 'CompletedBy'
             }
-
-            //  [
-            //     'SerialNumber', 'SequenceNumber', 'Status', 'Operation', 'StepOrder',
-            //     'SubStepOrder', 'DateStarted', 'StartedBy', 'DateCompleted', 'CompletedBy',
-            //     { dataField: 'PartNumber', visible: false },
-            //     { dataField: 'Description', visible: false }
-            // ],
         ];
         let result = {
             allowColumnReordering: true,
             allowColumnResizing: true,
             columns: gridColumns,
-            dataSource: this.gridDataSourceConfiguration,
             headerFilter: {
                 visible: true
             },
@@ -238,10 +84,25 @@ class IpinspectionController {
         return result;
     }
 
+  getGridAndData(){
+    $log.info('ipservice getData()');
+    return this.ipservice.getIpInspectionListing()
+        .then(data => {
+          this.gridConfig = this.gridConfiguration;
+          this.gridConfig.dataSource = data;
+          this.partNumber = data[0].partNumber;
+          this.description = data[0].partDesc;
+          $log.info('grid config: ' + angular.fromJson(this.gridConfig));
+          $log.info('date:' + angular.fromJson(data));
+          return this.gridConfig;
+        });
+  }
+  
     navToIpInspectionDetail() {
         $log.info('navToIpInspectionDetail');
         location.href = "#app/ipinspectiondetail";
-        //$state.go('app.ipinspectiondetail');
     }
 }
+
+//IpinspectionController.$inject = ['service'];
 export default IpinspectionController;
