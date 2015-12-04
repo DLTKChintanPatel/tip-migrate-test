@@ -10,7 +10,7 @@ let ipnccriteriaselectModule = angular.module('ipnccriteriaselect', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('ipnccriteriaselect', {
+            .state('app.ipnccriteriaselect', {
                 url: '/ipnccriteriaselect',
                 template: '<ipnccriteriaselect></ipnccriteriaselect>'
             });

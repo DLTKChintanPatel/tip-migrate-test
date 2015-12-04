@@ -1,11 +1,12 @@
 'use strict';
+
+import $log from 'hlog';
+
 class IpinspectionController {
     constructor() {
         this.name = 'ipinspection';
         this.hidden = true;
-        this.navToIpInspectionDetail = () => {
-            location.href = "#ipinspectiondetail";
-        };
+
         this.gridDataSourceConfiguration = {
             store: [
                 {
@@ -209,14 +210,12 @@ class IpinspectionController {
                 visible: true
             },
             rowAlternationEnabled: true,
-            rowClick: function () {
-                location.href = '#ipinspectiondetail';
-            },
+            onRowClick: this.navToIpInspectionDetail,
             selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
-                storageKey: 'storage'
+                storageKey: 'ipInspectionStorage'
             },
             pager: {
                 showPageSizeSelector: true,
@@ -230,6 +229,12 @@ class IpinspectionController {
         };
 
         return result;
+    }
+
+    navToIpInspectionDetail() {
+        $log.info('navToIpInspectionDetail');
+        location.href = "#app/ipinspectiondetail";
+        //$state.go('app.ipinspectiondetail');
     }
 }
 export default IpinspectionController;

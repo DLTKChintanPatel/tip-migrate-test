@@ -25,7 +25,7 @@ let traceableConfigurationModule = angular.module('app.traceableConfiguration', 
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('traceableconfiguration', {
+            .state('app.traceableconfiguration', {
                 url: '/traceableconfiguration',
                 template: '<traceableconfiguration></traceableconfiguration>'
             });

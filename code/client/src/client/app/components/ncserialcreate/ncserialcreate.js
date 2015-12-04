@@ -14,7 +14,7 @@ let ncserialcreateModule = angular.module('ncserialcreate', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('ncserialcreate', {
+            .state('app.ncserialcreate', {
                 url: '/ncserialcreate',
                 template: '<ncserialcreate></ncserialcreate>'
             });

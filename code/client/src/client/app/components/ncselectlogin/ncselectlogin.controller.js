@@ -114,12 +114,12 @@ class NcselectloginController {
             selectedRowKeys: [1],
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
-            rowClick: this.onrowClick,
+            onRowClick: this.onrowClick,
             selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
-                storageKey: 'storage'
+                storageKey: 'ncSelectLoginStorage'
             },
             headerFilter: {
                 visible: true
@@ -139,11 +139,11 @@ class NcselectloginController {
 
     onclickSelectLogin() {
         $log.info('Assigned User: ' + this.selectedUserId);
-        location.href = '#nclisting';
+        location.href = '#app/nclisting';
     }
 
     onrowClick(e) {
-        //Somewhere either in the Dev Express or in the transpiling this funciton gets moved to a different level 
+        //Somewhere either in the Dev Express or in the transpiling this funciton gets moved to a different level
         // and as such needs to drill back down into the 'vm' to be scoped correctly.
         this.vm.selectedUserId = e.values[0];
         $log.info('Assigned User: ' + this.vm.selectedUserId);

@@ -195,12 +195,12 @@ class NcserialnumbersController {
 
 	onclickShowHeader(selecteditems) {
 		$log.debug('Show Header Onclick');
-		location.href = '#ncshowheader';
+		location.href = '#app/ncshowheader';
 	}
 
 	onclickNonconformance(selecteditems) {
 		$log.debug('nonconformance Onclick');
-		location.href = '#nccreate';
+		location.href = '#app/nccreate';
 	}
 }
 

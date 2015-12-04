@@ -15,7 +15,7 @@ let tcDetailConfigurationModule = angular.module('tcDetailConfiguration', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('traceableconfiguration.tcdetailconfiguration', {
+            .state('app.traceableconfiguration.tcdetailconfiguration', {
                 url: '/tcdetailconfiguration',
                 template: '<tcdetailconfiguration></tcdetailconfiguration>'
             });

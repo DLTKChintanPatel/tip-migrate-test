@@ -188,14 +188,14 @@ class TcListController {
                 visible: true
             },
             rowAlternationEnabled: true,
-            rowClick: function () {
-                location.href = '#tcoperationdetail';
+            onRowClick: function () {
+                location.href = '#app/tcoperationdetail';
             },
             selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
-                storageKey: 'storage'
+                storageKey: 'tcListStorage'
             },
             pager: {
                 showPageSizeSelector: true,

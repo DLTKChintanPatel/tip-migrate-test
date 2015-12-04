@@ -5,54 +5,54 @@ class NcclosureController {
     constructor() {
         this.name = 'ncclosure';
 
-        vm.ncNumber = 'PD12345';
-        vm.ncQuantity = 10;
-        vm.ncStatus = "WCL";
-        vm.assignedTo = "DP1234";
-        vm.letterCurrent = "A";
-        vm.letterHighest = "B";
-        vm.lhQuantity = "1";
-        vm.defectQuantity = "1";
-        vm.defectCode = "DAM1";
-        vm.defectCodeDescription = "DAMAGE";
-        vm.defectLocation = "ASSEMBLY";
-        vm.ncDescription = "Blueprint specified characteristic is over high limit";
-        vm.componentPart = "";
-        vm.componentSerialNumber = "";
-        vm.referenceDesignator = "";
-        vm.ncChild = "";
-        vm.status = "";
-        vm.physicalQuantity = "1";
-        vm.costOfQuality = "0";
-        vm.dispositionCode = "RWK";
-        vm.dispositionCauseDescription = "Rework to Description";
-        vm.causeCode = "WRK_IN";
-        vm.causeDescription = "Work Instructions";
-        vm.physicalQuantity = "1";
-        vm.dispositionInstructions = "Rework / Repair Disposition Instruction Example";
-        vm.closureComments = "Final Closure Comments";
+        this.ncNumber = 'PD12345';
+        this.ncQuantity = 10;
+        this.ncStatus = "WCL";
+        this.assignedTo = "DP1234";
+        this.letterCurrent = "A";
+        this.letterHighest = "B";
+        this.lhQuantity = "1";
+        this.defectQuantity = "1";
+        this.defectCode = "DAM1";
+        this.defectCodeDescription = "DAMAGE";
+        this.defectLocation = "ASSEMBLY";
+        this.ncDescription = "Blueprint specified characteristic is over high limit";
+        this.componentPart = "";
+        this.componentSerialNumber = "";
+        this.referenceDesignator = "";
+        this.ncChild = "";
+        this.status = "";
+        this.physicalQuantity = "1";
+        this.costOfQuality = "0";
+        this.dispositionCode = "RWK";
+        this.dispositionCauseDescription = "Rework to Description";
+        this.causeCode = "WRK_IN";
+        this.causeDescription = "Work Instructions";
+        this.physicalQuantity = "1";
+        this.dispositionInstructions = "Rework / Repair Disposition Instruction Example";
+        this.closureComments = "Final Closure Comments";
 
 
 
         this.clickReassign = () => {
             $log.debug("clickReassign");
-            location.href = '#ncreassign';
+            location.href = '#app/ncreassign';
         };
         this.clickShowHeader = () => {
             $log.debug("clickShowHeader");
-            location.href = '#ncshowheader';
+            location.href = '#app/ncshowheader';
         };
         this.clickSave = () => {
             $log.debug("showclickSaveHeader");
-            location.href = '#nclisting';
+            location.href = '#app/nclisting';
         };
         this.clickProcess = () => {
             $log.debug("clickProcess");
-            location.href = '#ncselectlogin';
+            location.href = '#app/ncselectlogin';
         };
         this.clickAllocateDeallocate = () => {
             $log.debug("clickAllocateDeallocate");
-            location.href = '#nccreatesn';
+            location.href = '#app/nccreatesn';
         };
 
         this.clickFirst = () => {
@@ -78,7 +78,7 @@ class NcclosureController {
         };
         this.clickTaskPlan = () => {
             $log.debug("clickCancel");
-            location.href = '#nctaskplan';
+            location.href = '#app/nctaskplan';
         };
     }
 }

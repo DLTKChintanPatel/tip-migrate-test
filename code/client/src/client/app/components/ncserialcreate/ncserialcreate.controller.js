@@ -260,7 +260,7 @@ class NcserialcreateController {
 
 	onclickCancel() {
 		$log.info('Create NC Cancel Onclick');
-		location.href = '#nclisting';
+		location.href = '#app/nclisting';
 	}
 
 	onclickCreateNC(selecteditems) {
@@ -271,7 +271,7 @@ class NcserialcreateController {
 				this.serialNumberList.splice(i, 1);
 			}
 		}
-		location.href = '#nccreate';
+		location.href = '#app/nccreate';
 	}
 }
 

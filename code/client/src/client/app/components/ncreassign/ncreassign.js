@@ -15,7 +15,7 @@ let ncreassignModule = angular.module('ncreassign', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('ncreassign', {
+            .state('app.ncreassign', {
                 url: '/ncreassign',
                 template: '<ncreassign></ncreassign>'
             });

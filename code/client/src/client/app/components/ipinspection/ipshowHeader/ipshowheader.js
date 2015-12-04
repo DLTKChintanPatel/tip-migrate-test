@@ -10,7 +10,7 @@ let ipshowheaderModule = angular.module('ipshowheader', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('ipshowheader', {
+            .state('app.ipshowheader', {
                 url: '/ipshowheader',
                 template: '<ipshowheader></ipshowheader>'
             });
