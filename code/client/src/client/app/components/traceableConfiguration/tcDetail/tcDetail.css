@@ -1,4 +1,19 @@
-.tcDetail {
-	color: red;
+/*.row{
+    border-color:red;
+    border-width:1px;
+    border-style:solid;
+}*/
+
+tcdetail .well {
+    margin: 0;
+    padding: 0;
 }
 
+tcdetail .form-group {
+    margin-bottom: 1px;
+}
+
+tcdetail #gridContainer {
+    height: 182px;
+    width: 100%;
+}

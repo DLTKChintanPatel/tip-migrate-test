@@ -2,9 +2,13 @@
 import $log from 'hlog';
 
 class TcListController {
-    constructor(){
+    constructor($log, $state){
+        this.$log = $log;
+        this.$state = $state;
         this.name = 'tclist';
         this.hidden = true;
+
+        $log.debug(this.name + " constructor");
 
         this.gridDataSourceConfiguration = {
             store: [
@@ -189,7 +193,7 @@ class TcListController {
             },
             rowAlternationEnabled: true,
             onRowClick: function () {
-                location.href = '#app/tcoperationdetail';
+                this.vm.$state.go('app.traceableconfiguration.tcdetail');
             },
             selection: { mode: 'single' },
             stateStoring: {
@@ -211,6 +215,5 @@ class TcListController {
         return result;
     }
 }
-
 
 export default TcListController;

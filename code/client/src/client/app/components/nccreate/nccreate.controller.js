@@ -11,6 +11,7 @@ class NccreateController {
         this.ncStatus = "NEW";
         this.assignedTo = "DP1234";
         this.summary = "W/O: 123456 Operation: IRD Step Order : 20 Part Number: GE 1234";
+			location.href = '#nclisting'
 
         this.letterCurrent = "A";
         this.letterHighest = "B";

@@ -491,7 +491,7 @@ class WostatusController {
                 dataSource: this.gridDataSourceNonconformance,
                 wordWrapEnabled: true,
                 rowAlternationEnabled: true,
-                rowClick: function (selecteditems) {
+                onRowClick: function (selecteditems) {
                     location.href = '#app/ncclosure';
                 },
                 selection: { mode: 'single' },
@@ -556,7 +556,7 @@ class WostatusController {
             dataSource: this.gridDataSourceInspections,
             headerFilter: { visible: true },
             rowAlternationEnabled: true,
-            rowClick: function () {
+            onRowClick: function () {
                 location.href = '#app/ipinspectiondetail';
             },
             selection: { mode: 'single' },

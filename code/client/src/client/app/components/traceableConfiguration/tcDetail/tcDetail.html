@@ -1,5 +1,183 @@
-<navbar></navbar>
-<h1>{{ vm.name }}</h1>
-<section>
-    this is the {{vm.name}} section. Remove me if you don't need me please
-</section>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+            <form class="form-horizontal">
+                <div class="form-group form-group-sm">
+                    <label for="" class="col-sm-3 control-label">Serial Number</label>
+                    <div class="col-sm-4">
+                        <input type="text" class="form-control" id="" placeholder="" ng-model="vm.serialNumber">
+                    </div>
+                    <label for="" class="col-sm-2 control-label">Operation</label>
+                    <div class="col-sm-3">
+                        <input type="text" class="form-control" id="" placeholder="" ng-model="vm.operation">
+                    </div>
+                </div>
+                <div class="form-group form-group-sm">
+                    <label for="" class="col-sm-3 control-label">Part Number</label>
+                    <div class="col-sm-9">
+                        <input type="text" class="form-control" id="" placeholder="" ng-model="vm.partNumber">
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="col-sm-6">
+            <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickViewConfiguration()">View Configuration</button>
+            <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickFirst()"><span class='glyphicon glyphicon-step-backward '></span></button>
+            <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickPrevious()"><span class='glyphicon glyphicon-backward '></span></button>
+            <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickNext()"><span class='glyphicon glyphicon-forward '></span></button>
+            <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickLast()"><span class='glyphicon glyphicon-step-forward '></span></button>
+
+            <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickSave()">Save</button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <form>
+                                <div class="form-group form-group-sm">
+                                    <label for="">Upper Level Comments</label>
+                                    <input type="text" class="form-control" id="" placeholder="" ng-model="vm.upperLevelComments">
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <button class="glyphicon glyphicon-paperclip" ng-click="vm.clickUpperLevelCommentsPaperclip()"></button>
+                            <button class="glyphicon glyphicon-search" ng-click="vm.clickUpperLevelCommentsMagnifier()"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-8">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="">
+                                <label>Traceability Filter</label>
+                                <label class="radio-inline">
+                                    <input type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1" ng-model="vm.isMissing"> Missing
+                                </label>
+                                <label class="radio-inline">
+                                    <input type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2" ng-model="isAllRows"> All Rows
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="well">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="checkbox-inline disabled">
+                                            <label>
+                                                <input type="checkbox" value="" disabled ng-model="vm.isComplete">
+                                                Complete
+                                            </label>
+                                        </div>
+                                        <div class="checkbox-inline disabled">
+                                            <label>
+                                                <input type="checkbox" value="" disabled ng-model="vm.isDeviceApproval">
+                                                Device Approval
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <button type="button" class="btn btn-default btn-sm" data-toggle="modal" data-target="#myModal" ng-click="vm.clickComplete()">Complete</button>
+                                        <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickApproval()">Approval</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--<div class="row show-grid">
+        <div class="col-sm-1">1</div>
+        <div class="col-sm-1">1</div>
+        <div class="col-sm-1">1</div>
+        <div class="col-sm-1">1</div>
+        <div class="col-sm-1">1</div>
+        <div class="col-sm-1">1</div>
+        <div class="col-sm-1">1</div>
+        <div class="col-sm-1">1</div>
+        <div class="col-sm-1">1</div>
+        <div class="col-sm-1">1</div>
+        <div class="col-sm-1">1</div>
+        <div class="col-sm-1">1</div>
+    </div>-->
+
+    <div class="row">
+        <div class="col-sm-12">
+            <label for="">Component Part Number</label>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-4">
+            <form>
+                <div class="form-group form-group-sm">
+                    <!--<label for="">Component Part Number</label>-->
+                    <input type="text" class="form-control" id="" placeholder="" ng-model="vm.componentPartNumberFilter">
+                </div>
+            </form>
+        </div>
+        <div class="col-sm-4">
+            <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickDrillUp()">Drill Up</button>
+            <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickDrillDown()">Drill Down</button>
+            <button type="button" class="btn btn-default btn-sm btn-wordwrap" ng-click="vm.clickApplyChanges()">Apply Changes</button>
+        </div>
+        <div class="col-sm-4">
+            <div class="well">
+                <span>Component: Add/Remove</span>
+                <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickComponentPlus()">
+                    <span class='glyphicon glyphicon-plus'></span>
+                </button>
+                <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickComponentMinus()">
+                    <span class='glyphicon glyphicon-minus'></span>
+                </button>
+                <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickComponentX()">
+                    <span class='glyphicon glyphicon-remove'></span>
+                </button>
+
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <textarea class="form-control" rows="3" ng-model="vm.blankTextArea"></textarea>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <button class="glyphicon glyphicon-paperclip" ng-click="vm.clickblankTextAreaPaperClip()"></button>
+            <button class="glyphicon glyphicon-search" ng-click="vm.clickblankTextAreaMagnifier()"></button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">            
+            <div class="modal-body">
+                The Configuration has been Completed. Do you wish to Approve the Device History?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.clickDeviceApprovalQuestionCancel()">Cancel</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickDeviceApprovalQuestionOk()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
