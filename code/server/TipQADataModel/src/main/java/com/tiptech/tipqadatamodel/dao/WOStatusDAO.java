@@ -15,8 +15,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class WOStatusDAO extends BaseDAO{
     
-    public List<WOIPRecordsDTO> getWOIPRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, List<String> serials, String partNum){
-        if (businessUnit == null || masterBusinessUnit == null || orderNum == null){
+    public List<WOIPRecordsDTO> getWOIPRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+        if (businessUnit == null || masterBusinessUnit == null || orderNum == null || serials == null){
             return null;//Malformed input.
         }
         //Build the query string:
@@ -45,15 +45,7 @@ public class WOStatusDAO extends BaseDAO{
             sql.append("AND IP.PART_NUMBER = :partNum \n");
         }
         if (serials != null){
-            String serialStr = "";
-            for (int i=0; i<serials.size(); i++){
-                if (i<serials.size()-1){
-                    serialStr = serialStr+"'"+serials.get(i)+"', ";
-                } else {
-                    serialStr = serialStr+"'"+serials.get(i)+"'";
-                }
-            }
-            sql.append("AND T.SERIAL_NUM IN (").append(serialStr).append(") \n");
+            sql.append("AND T.SERIAL_NUM IN (").append(serials).append(") \n");
         }
         sql.append("ORDER BY IP.IPSN \n");
         //Get current session and create query:
@@ -75,6 +67,7 @@ public class WOStatusDAO extends BaseDAO{
         if (partNum != null){
             query.setParameter("partNum", partNum);
         }
+        //Get query response and convert it to required return object:
         List<Object[]> queryResponse = query.list();
         List<WOIPRecordsDTO> response = new ArrayList();
         for (Object[] record : queryResponse){
@@ -83,15 +76,95 @@ public class WOStatusDAO extends BaseDAO{
         return response;
     }
     
-    public List<WONCRecordsDTO> getWONCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, List<String> serials, String partNum){
+    public List<WONCRecordsDTO> getWONCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+        if (businessUnit == null || orderNum == null || serials == null){
+            return null;//Malformed input.
+        }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        return null;
+        sql.append("SELECT S.SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED \n");
+        sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S \n");
+        sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT AND S.SN IN (").append(serials).append(") \n");
+        sql.append("AND ( \n");
+        sql.append("    (N.WORK_ORDER = :orderNum) \n");
+        sql.append("    OR ( \n");
+        sql.append("        N.NCSN IN ( \n");
+        sql.append("            SELECT NCSN \n");
+        sql.append("            FROM NC_MULTIPLE_WORK_ORDERS NMWO \n");
+        sql.append("            WHERE NMWO.WORK_ORDER = :orderNum \n");
+        sql.append("            AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
+        if (operation != null){
+            sql.append("AND N.OPERATION_CODE = :operation \n");
+        }
+        if (stepOrder != null){
+            sql.append("AND N.STEP_ORDER = :stepOrder \n");
+        }
+        if (subStepOrder != null){
+            sql.append("AND N.STEP_ORDER_SUB = :subStepOrder \n");
+        }
+        if (partNum != null){
+            sql.append("AND N.NC_PN = :partNum \n");
+        }
+        sql.append("AND N.BUSINESS_UNIT = :businessUnit AND N.NC_STATUS <> 'VD'  \n");
+        sql.append("ORDER BY N.NCSN \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("orderNum", orderNum);
+        if (operation != null){
+            query.setParameter("operation", operation);
+        }
+        if (stepOrder != null){
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if (subStepOrder != null){
+            query.setParameter("subStepOrder", subStepOrder);
+        }
+        if (partNum != null){
+            query.setParameter("partNum", partNum);
+        }
+        //Get query response and convert it to required return object:
+        List<Object[]> queryResponse = query.list();
+        List<WONCRecordsDTO> response = new ArrayList();
+        for (Object[] record : queryResponse){
+            response.add(new WONCRecordsDTO(record));
+        }
+        return response;
     }
         
-    public List<WOTCRecordsDTO> getWOTCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, List<String> serials, String partNum){
+    public List<WOTCRecordsDTO> getWOTCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+        if (businessUnit == null || orderNum == null || serials == null){
+            return null;//Malformed input.
+        }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        return null;
+        sql.append("SELECT UL_SERIAL_NUMBER, IS_CONFIG_COMPLETE, DEVICE_APPROVED, UL_OPERATION, DATE_MODIFIED, WHO_MODIFIED \n");
+        sql.append("FROM SN_UPPER_LEVEL \n");
+        sql.append("WHERE (BUSINESS_UNIT = :businessUnit) \n");
+        sql.append("AND (WORK_ORDER = :orderNum) \n");
+        if (partNum != null){
+            sql.append("AND (UL_PART_NUMBER = :partNum) \n");
+        }
+        sql.append("AND (UL_SERIAL_NUMBER in (").append(serials).append(")) \n");
+        sql.append("AND (SN_UPPER_LEVEL.R_STATUS = 'A') \n");
+        sql.append("ORDER BY UL_PART_NUMBER, UL_SERIAL_NUMBER \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("orderNum", orderNum);
+        if (partNum != null){
+            query.setParameter("partNum", partNum);
+        }
+        //Get query response and convert it to required return object:
+        List<Object[]> queryResponse = query.list();
+        List<WOTCRecordsDTO> response = new ArrayList();
+        for (Object[] record : queryResponse){
+            response.add(new WOTCRecordsDTO(record));
+        }
+        return response;
     }
 }
