@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -28,7 +29,7 @@ public class InspectionResponseDTO extends BaseDTO {
     private String operation;
     private Integer stepOrder;
     private Integer subStepOrder;
-    private String[] serials;
+    private List<SerialDTO> serialList;
     private String ipType;
     private Integer lotQty;
     private String location;
@@ -71,6 +72,11 @@ public class InspectionResponseDTO extends BaseDTO {
     // SEE Defect Code lookup.A list of Defect Codes used to populate the Defect Code cell drop down
     private List<GSkillsToEmp> gSkillsToEmpList;
 
+    public InspectionResponseDTO() {
+        serialList = new ArrayList();
+    }
+    
+    
     public String getOrderNum() {
         return orderNum;
     }
@@ -103,12 +109,16 @@ public class InspectionResponseDTO extends BaseDTO {
         this.subStepOrder = subStepOrder;
     }
 
-    public String[] getSerials() {
-        return serials;
+    public List getSerialList() {
+        return serialList;
     }
 
-    public void setSerials(String[] serials) {
-        this.serials = serials;
+    public void setSerialList(List serialList) {
+        this.serialList = serialList;
+    }
+
+    public List<InspectionCriteriaDTO> getSpecificCriteriaDTOList() {
+        return specificCriteriaDTOList;
     }
 
     public String getIpType() {
@@ -189,10 +199,6 @@ public class InspectionResponseDTO extends BaseDTO {
 
     public void setProcessCodes(String[] processCodes) {
         this.processCodes = processCodes;
-    }
-
-    public List getSpecificCriteriaDTOList() {
-        return specificCriteriaDTOList;
     }
 
     public void setSpecificCriteriaDTOList(List specificCriteriaDTOList) {
