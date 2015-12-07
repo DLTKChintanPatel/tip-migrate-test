@@ -1,5 +1,5 @@
 ipinspectiondetail #ip-inspection-container {
-    padding-top: 5px
+    padding-top: 5px;
 }
 
 ipinspectiondetail #ip-inspection-image {
@@ -9,8 +9,8 @@ ipinspectiondetail #ip-inspection-image {
 
 /*spec*/
 ipinspectiondetail #gridContainer {
-    padding:1px;
-    margin-top:2px;
+    padding: 1px;
+    margin-top: 2px;
     height: 198px;
     width: 100%;
     /*border: 1px solid dimgray;*/
@@ -26,7 +26,7 @@ ipinspectiondetail .dx-datagrid-rowsview td[role=gridcell].readonly {
     border-top: 1px solid lightgrey;
 }
 
-ipinspectiondetail .dx-pager{
+ipinspectiondetail .dx-pager {
     /*padding-top:2px;*/
     /*padding-bottom:3px;*/
 }
@@ -36,12 +36,12 @@ ipinspectiondetail .dx-pager{
 }*/
 
 ipinspectiondetail .dx-selection td[role=gridcell].readonly {
-        color: #ffffff;
+    color: #ffffff;
     background-color: #305496;
 }
 
-ipinspectiondetail #resultRemarksContainer{
-    padding-right:0px;
+ipinspectiondetail #resultRemarksContainer {
+    padding-right: 0px;
 }
 
 /*ipinspectiondetail .dx-datagrid-rowsview{
@@ -52,15 +52,15 @@ ipinspectiondetail .dx-datagrid-pager{
     margin-top:-45px;
 }*/
 
-ipinspectiondetail .criteriaFilterRow{
-    margin-top:-35px;
+ipinspectiondetail .criteriaFilterRow {
+    margin-top: -35px;
 }
 
-ipinspectiondetail #insertCriteria .tab-content{
-    height:75px;
+ipinspectiondetail #insertCriteria .tab-content {
+    height: 75px;
 }
 
-ipinspectiondetail .dropdown-menu{
+ipinspectiondetail .dropdown-menu {
     min-width: 300px;
-    padding:10px;
+    padding: 10px;
 }

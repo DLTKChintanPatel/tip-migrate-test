@@ -196,11 +196,11 @@ class TcListController {
                 this.vm.$state.go('app.traceableconfiguration.tcdetail');
             },
             selection: { mode: 'single' },
-            stateStoring: {
-                enabled: true,
-                type: 'localStorage',
-                storageKey: 'tcListStorage'
-            },
+            //stateStoring: {
+            //    enabled: true,
+            //    type: 'localStorage',
+            //    storageKey: 'tcListStorage'
+            //},
             pager: {
                 showPageSizeSelector: true,
                 showNavigationButtons: true,

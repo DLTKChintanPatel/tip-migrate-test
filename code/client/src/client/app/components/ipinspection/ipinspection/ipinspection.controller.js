@@ -63,7 +63,7 @@ class IpinspectionController {
                 visible: true
             },
             rowAlternationEnabled: true,            
-            onRowClick: this.navToIpInspectionDetail,
+            onRowClick: (e)=> { this.navToIpInspectionDetail(e);},
             selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,
@@ -98,11 +98,12 @@ class IpinspectionController {
         });
   }
   
-    navToIpInspectionDetail() {
+    navToIpInspectionDetail(e) {
         $log.info('navToIpInspectionDetail');
+        $log.info(e.data);
         location.href = "#app/ipinspectiondetail";
+        //location.href = "#app/ipinspectiondetail/" + e.data.serialNum + "/" + e.data.ispn;
     }
 }
 
-//IpinspectionController.$inject = ['service'];
 export default IpinspectionController;
