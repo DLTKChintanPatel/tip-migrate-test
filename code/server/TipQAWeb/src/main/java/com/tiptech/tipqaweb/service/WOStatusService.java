@@ -23,7 +23,7 @@ public class WOStatusService {
         String operation = request.getOperation();
         String stepOrder = request.getStepOrder();
         String subStepOrder = request.getSubStepOrder();
-        List<String> serials = request.getSerials();
+        List<String> serialsList = request.getSerials();
         String partNum = request.getPartNum();
         //DAO expects null, not empty parameters.
         if ("".equals(businessUnit)) businessUnit = null;
@@ -32,8 +32,21 @@ public class WOStatusService {
         if ("".equals(operation)) operation = null;
         if ("".equals(stepOrder)) stepOrder = null;
         if ("".equals(subStepOrder)) subStepOrder = null;
-        if (serials.isEmpty()) serials = null;
+        if (serialsList.isEmpty()) serialsList = null;
         if ("".equals(partNum)) partNum = null;
+        //Convert serialsList to string format expected by DAO:
+        String serials = "";
+        if (serialsList != null){    
+            for (int i=0; i<serialsList.size(); i++){
+                if (i<serialsList.size()-1){
+                    serials = serials+"'"+serialsList.get(i)+"', ";
+                } else {
+                    serials = serials+"'"+serialsList.get(i)+"'";
+                }
+            }
+        } else {
+            serials = null;
+        }
         //Build response DTO:
         WOStatusResponseDTO response = new WOStatusResponseDTO();
         response.setIp(woStatusDAO.getWOIPRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));

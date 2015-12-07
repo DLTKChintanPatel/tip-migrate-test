@@ -2186,3 +2186,741 @@ Response:
     ],
     "gSkillsToEmpList": []
 }
+
+
+-------------------------------------------------------
+WO Status
+------------------
+
+Endpoint: /getWOStatus
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/getWOStatus
+
+Request (IP):
+{
+  "businessUnit": "DEM",
+  "masterBusinessUnit": "MBU",
+  "orderNum": "IP WO",
+  "operation": "SIMPLE IP",
+  "stepOrder": 20,
+  "subStepOrder": 1,
+  "serials": [
+    "B15060107", "B15060108", "B15060109", "B15060110"
+  ],
+  "partNum": ""
+}
+
+Response:
+{
+    "ip": [
+        {
+            "serialNum": "B15060107",
+            "ipsn": 201,
+            "inspStatus": "S",
+            "operationCode": "SIMPLE IP",
+            "stepOrder": 20,
+            "subStepOrder": 1,
+            "dateInsp": 1433944284000,
+            "startedBy": "lmh",
+            "dateCompleted": null,
+            "inspBy": "jdj",
+            "partNumber": "SN",
+            "partDesc": "Part from SN storage.",
+            "ncNumber": null,
+            "ncStatus": null
+        },
+        {
+            "serialNum": "B15060110",
+            "ipsn": 201,
+            "inspStatus": "S",
+            "operationCode": "SIMPLE IP",
+            "stepOrder": 20,
+            "subStepOrder": 1,
+            "dateInsp": 1433944284000,
+            "startedBy": "lmh",
+            "dateCompleted": null,
+            "inspBy": "jdj",
+            "partNumber": "SN",
+            "partDesc": "Part from SN storage.",
+            "ncNumber": null,
+            "ncStatus": null
+        },
+        {
+            "serialNum": "B15060109",
+            "ipsn": 201,
+            "inspStatus": "S",
+            "operationCode": "SIMPLE IP",
+            "stepOrder": 20,
+            "subStepOrder": 1,
+            "dateInsp": 1433944284000,
+            "startedBy": "lmh",
+            "dateCompleted": null,
+            "inspBy": "jdj",
+            "partNumber": "SN",
+            "partDesc": "Part from SN storage.",
+            "ncNumber": null,
+            "ncStatus": null
+        },
+        {
+            "serialNum": "B15060108",
+            "ipsn": 201,
+            "inspStatus": "S",
+            "operationCode": "SIMPLE IP",
+            "stepOrder": 20,
+            "subStepOrder": 1,
+            "dateInsp": 1433944284000,
+            "startedBy": "lmh",
+            "dateCompleted": null,
+            "inspBy": "jdj",
+            "partNumber": "SN",
+            "partDesc": "Part from SN storage.",
+            "ncNumber": null,
+            "ncStatus": null
+        }
+    ],
+    "nc": [],
+    "tc": []
+}
+
+Request (NC):
+{
+  "businessUnit": "DEM",
+  "masterBusinessUnit": "MBU",
+  "orderNum": "J100714-01",
+  "operation": "INSP02",
+  "stepOrder": 10,
+  "subStepOrder": 1,
+  "serials": [
+    "1007-001", "1007-002", "1007-003", "1007-004", "1007-005"
+  ],
+  "partNum": ""
+}
+
+Response:
+{
+    "ip": [],
+    "nc": [
+        {
+            "sn": "1007-005",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system"
+        },
+        {
+            "sn": "1007-004",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system"
+        },
+        {
+            "sn": "1007-001",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system"
+        },
+        {
+            "sn": "1007-002",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system"
+        },
+        {
+            "sn": "1007-003",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system"
+        }
+    ],
+    "tc": []
+}
+
+Request (TC):
+{
+  "businessUnit": "DEM",
+  "masterBusinessUnit": "MBU",
+  "orderNum": "W20345-2",
+  "operation": "",
+  "stepOrder": "",
+  "subStepOrder": "",
+  "serials": [
+    "20-002", "20-003", "20-001", "20-004"
+  ],
+  "partNum": ""
+}
+
+Response:
+{
+    "ip": [],
+    "nc": [],
+    "tc": [
+        {
+            "ulSerialNumber": "20-001",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "ulOperation": "INSP01",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj"
+        },
+        {
+            "ulSerialNumber": "20-002",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "ulOperation": "INSP01",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj"
+        },
+        {
+            "ulSerialNumber": "20-003",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "ulOperation": "INSP01",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj"
+        },
+        {
+            "ulSerialNumber": "20-004",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "ulOperation": "INSP01",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj"
+        }
+    ]
+}
+
+-----------------------
+Memo Hist Text
+------------------
+
+Endpoint: /getMemoHistText
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/getMemoHistTest
+
+Request:
+{
+    
+	"moduleType": "IP",
+
+	"businessUnit": "DEM",
+    
+	"mtsn": "420"
+
+}
+
+Response
+{
+  "message": null,
+  "isAuthenticated": false,
+  "businessUnit": null,
+  "masterBusinessUnit": null,
+  "restrictCustomer": null,
+  "restrictSupplier": null,
+  "restrictSupplierSite": null,
+  "activateSupplierBySiteCode": false,
+  "loginId": null,
+  "lastName": null,
+  "firstName": null,
+  "securityGroupMap": null,
+  "menuAccessMap": null,
+  "allowDenyMap": null,
+  "moduleType": null,
+  "rStatus": null,
+  "mtsn": 0,
+  "ipMemoTextPk": 0,
+  "text": "{\rtf1\ansi\ansicpg1252\deff0\deflang1033{\fonttbl{\f0\fnil MS Sans Serif;}}\r\n\viewkind4\uc1\pard\f0\fs16 1.  Compare the work data package presented with the material and validate:\r\n\par     a.  Work Order Quantity versus material issued is correct\r\n\par     b.  Sufficient Serial Numbers, if any, have been allocated to the work order\r\n\par     c.  Drawing package provided i1.  Compare the work data package presented with the material and validate:\r\n\par     d.  Job Work Instructions are current and complete to accomplish the task.\r\n\par 2.  Record results as acceptable if all items above are correct.\r\n\par 3.  Generate a Nonconformance type 'IP' for any or all items aboves for the work order and material in hand\r\n\par 4.  Contact your Supervisor if Job Work Instructions are not adequate to accomplish the task. \r\n\par  that are not correct.\r\n\par \r\n\par }\r\n\u0000\r\n"
+}
+
+-----------------------
+Find Person or Approval Group
+------------------
+
+Endpoint: /findPersonOrApprGrp
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/findPersonOrApprGrp
+
+Request:
+{
+
+    "searchItem": 1,
+
+    "moduleType": "",
+
+    "businessUnit": "DEM",
+
+    "masterBusinessUnit": "MBU",
+
+    "approvalGroup": "",
+
+    "description": null,
+
+    "loginId": "",
+
+    "firstName": "",
+
+    "lastName": "",
+
+    "department": "",
+
+    "email": ""
+
+}
+
+Response:
+{
+    "message": null,
+    "searchItem": 1,
+    "findPersonResponse": null,
+    "findApprGrpResponse": [
+        {
+            "approvalGroup": "16414GE",
+            "description": "GE Aviation issue",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "28827APP",
+            "description": "j",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "998.",
+            "description": "Test Approval Group 998.",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "999.",
+            "description": "www",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AC-01",
+            "description": "AC-TEST-Description",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AC-03",
+            "description": "AC-TEST-Description-M",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AC-04",
+            "description": "AC-TEST-Description",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AG-ASSY",
+            "description": "Approval Group - Assembly",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AG-DE",
+            "description": "Approval Group - Design Engineerin",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AG-ME",
+            "description": "Manufacturing Engineering",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AG-MS",
+            "description": "Approval Group - Machine Shop",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AG-QA",
+            "description": "Approval Group - Quality Assurance",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AG-RI",
+            "description": "Appoval Group - Receiving Inspection",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AP16284",
+            "description": "Force Login ID Entry When Reassigning",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "APPROVER",
+            "description": null,
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "BAE_SBCH",
+            "description": "MBU Approval Group 4 RI",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "BOBNEW",
+            "description": "Bob's New Group for testing 16457",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "CUSTOMER",
+            "description": "Customer - Gov't or Non Company Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DAEMON",
+            "description": "InuYasha approval group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DBADMIN",
+            "description": "Database Administrator",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DCHAPPRV",
+            "description": "DCH Test",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DEMGAF",
+            "description": "Dem Approval Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DESIGN",
+            "description": "Design Engineering",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DM",
+            "description": "Doc Management test group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DOC RVW",
+            "description": "Documentation Review",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "ENGINEER",
+            "description": "Engineering Organization",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "ESAPPROV",
+            "description": "Escalation approval groups",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "ESCALATE",
+            "description": "User for Module Login ID Relation Test",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "FORCE",
+            "description": "Force Login ID to be used = T",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "GAF16457",
+            "description": "Test OT 16457",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "GAFAP",
+            "description": "test for ap group to WA",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "GETEST",
+            "description": "test for the approval group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "GTDESIGN",
+            "description": "Gage & Tool Design Engineering",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "INSTALL",
+            "description": "Installation approval for infrastructure",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "ISOAUDIT",
+            "description": "ISO 9001 Audit Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "JDJTEST",
+            "description": "JDJ Test Approval  Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "JDJTEST1",
+            "description": "JDJTEST1 Approval Group Desc",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "L3 TEST",
+            "description": "L3 Test Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "MBUAG",
+            "description": "Master Approval Group",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "MBUAPPRV",
+            "description": "MBU Test Approval Group - JDJ",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "MBUDMAPV",
+            "description": "MBU DM Approval Group",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "MBU_APPR",
+            "description": "MBU_APPR",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "MBU_SECR",
+            "description": "MBU_SECR",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "MFG",
+            "description": "Manufacturing Organization",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "MRKTNG",
+            "description": "Sales and Marketing",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "MTEST101",
+            "description": null,
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "MWI",
+            "description": "test",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "NOESCALA",
+            "description": "This was Grayed Out until after I posted",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "PROCURE",
+            "description": "Procurement Personnel",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "PRODINSP",
+            "description": "In Process Inspection Personnel",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "QAUTO",
+            "description": "Automation testing group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "QE",
+            "description": "Quality Engineer",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "QRS",
+            "description": "QRS Test Approval group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "QUALITY",
+            "description": "Quality Control/Assurance Organization",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "RECINSP",
+            "description": "Receiving Inspection",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "RECTEST",
+            "description": "Receiving Test Personnel",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "REWORK",
+            "description": "TEST REPAIR / REWORK",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "RI LIMIT",
+            "description": "RI with Limted Access",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "SAKAG1",
+            "description": "SAK AG test",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "SUPPORT",
+            "description": "Thanks for your Support",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TAPP",
+            "description": "aptest",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TAPPR",
+            "description": "test approval group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TEST",
+            "description": "In Process Test Personnel",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TEST101",
+            "description": "test",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TESTGRP",
+            "description": "Test NC Login ID Relation",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TIP EDU",
+            "description": "TIPQA Training and Education",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TNPTEST",
+            "description": "Tonia Test Approval Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TOOLING",
+            "description": "Tooling Control",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "UKAPPROV",
+            "description": "U.K. Approval Group (MBU) Level",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "VENDOR",
+            "description": "Supplier / Vendor Review",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "WDRJOYFL",
+            "description": "Test Approval Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        }
+    ]
+}

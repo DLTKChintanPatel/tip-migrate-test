@@ -1,0 +1,37 @@
+package com.tiptech.tipqaweb.dto;
+import java.io.Serializable;
+
+/**
+ *
+ * @author rjw  12/2/15 : Created for Portal System use
+ */
+public class UserChangePasswordRequestDTO implements Serializable {
+    private String loginId;
+    private String password;
+    private String newpassword;
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }    
+    
+    public String getNewpassword() {
+        return newpassword;
+    }
+
+    public void setNewpassword(String newpassword) {
+        this.newpassword = newpassword;
+    }    
+}
+
