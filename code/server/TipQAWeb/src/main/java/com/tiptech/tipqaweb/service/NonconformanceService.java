@@ -22,15 +22,10 @@ public class NonconformanceService {
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
-    public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{
-        try {           
-            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-            List<String> ncTypes = allowDenyMap.get("NCTypesView");
-            
-            return nonconformanceDAO.getPortalNonconformances(aPortalRequest, ncTypes);
-        }
-        catch (Exception e){
-            throw e;
-        }
+    public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{          
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> ncTypes = allowDenyMap.get("NCTypesView");
+
+        return nonconformanceDAO.getPortalNonconformances(aPortalRequest, ncTypes);
     }
 }
