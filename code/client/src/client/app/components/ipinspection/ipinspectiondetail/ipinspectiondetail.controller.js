@@ -1,11 +1,14 @@
 'use strict';
 import $log from 'hlog';
 
+
 class IpinspectiondetailController {
-    constructor($log) {
+    constructor($log, IpDetailService, $stateParams) {
         this.name = 'ipinspectiondetail';
         this.Instructions = "Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.";
         this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
+        this.ipdetailservice = IpDetailService;
+        this.getGridAndData();
 
         // summary
         // http://js.devexpress.com/Documentation/Guide/UI_Widgets/Data_Grid/Summaries/?version=15_1#Custom_Aggregate_Functions
@@ -245,14 +248,6 @@ class IpinspectiondetailController {
                         dataField: 'PassFail',
                         lookup: lookups.passfail,
                         width: '63px'
-                        // cellTemplate: function (container, options) {
-                        //         $log.debug("container", container);
-                        //         $log.debug("options", options);
-                        //         if (options.data.VariableActual !== null) {
-                        //                 container[0].innerText = options.data.VariableActual;
-                        //                 container.css('background-color', 'lightblue');
-                        //         }
-                        // }
                     }, {
                         alignment: config.columns.alignment.center,
                         allowEditing: false,
@@ -329,29 +324,6 @@ class IpinspectiondetailController {
                 rowAlternationEnabled: true,
                 selection: { mode: 'single' },
                 wordWrapEnabled: true
-                //scrolling: {
-                //    mode: 'virtual'
-                //},
-                //, stateStoring: {
-                //    enabled: true
-                //    type: 'localStorage'
-                //    storageKey: 'storage'
-                //}
-                // summary: {
-                //         //http://js.devexpress.com/Documentation/ApiReference/UI_Widgets/dxDataGrid/Configuration/summary/?version=15_1
-                //         //http://js.devexpress.com/Demos/WidgetsGallery/#demo/data_grid-data_summaries-custom_summaries
-                //         totalItems: [
-                //                 {
-                //                         column: 'FailQuantity',
-                //                         summaryType: config.summaryType.sum,
-                //                         displayFormat: "{0}"
-                //                 }, {
-                //                         column: 'PassQuantity',
-                //                         summaryType: config.summaryType.sum,
-                //                         displayFormat: "{0}"
-                //                 }
-                //         ]
-                // },
             };
             return gridConfig;
         }
@@ -430,7 +402,25 @@ class IpinspectiondetailController {
         $log.debug("NavToNcCriteriaSelect");
         location.href = '#app/ipnccriteriaselect';
     }
+    
+    getGridAndData(){
+    $log.info('ip details getData()');
+    let parms = [$location.search().serialnum]
+    $log.info('parms' + parms);
+    $log.info('$routeParams' + $routeParams);
+    return this.ipdetailsservice.getIpInspectionDetails(parms)
+        .then(data => {
+          this.gridConfig = this.gridConfiguration;
+          this.gridConfig.dataSource = data;
+          this.partNumber = data[0].partNumber;
+          this.description = data[0].partDesc;
+          $log.info('grid config: ' + angular.fromJson(this.gridConfig));
+          $log.info('date:' + angular.fromJson(data));
+          return this.gridConfig;
+        });
+  }
 }
+
 
 
 export default IpinspectiondetailController;

@@ -101,8 +101,8 @@ class IpinspectionController {
     navToIpInspectionDetail(e) {
         $log.info('navToIpInspectionDetail');
         $log.info(e.data);
-        location.href = "#app/ipinspectiondetail";
-        //location.href = "#app/ipinspectiondetail/" + e.data.serialNum + "/" + e.data.ispn;
+        //location.href = "#app/ipinspectiondetail";
+        location.href = "#app/ipinspectiondetail/" + e.data.serialNum + "/" + e.data.stepOrder + "/" + e.data.stepOrderSub;
     }
 }
 
