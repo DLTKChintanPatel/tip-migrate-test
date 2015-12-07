@@ -1,0 +1,44 @@
+package com.tiptech.tipqadatamodel.util;
+
+import java.util.Calendar;
+import java.util.Date;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+/**
+ *
+ * @author rjw
+ */
+@Component
+@Scope("singleton")
+public class DateUtils {
+    // rjw 12/4/15 : Create standard date routines to use. For now we're just
+    //  using the server date, but this should be changed to use the DB date.
+    //  lgh says there is a way to get an offset of db vs server, so we could
+    //  cache that and just apply that to the server date without needing to
+    //  hit the DB every time.
+    public Date getDateTime() {
+        Calendar cal = Calendar.getInstance();
+        Date result = cal.getTime();
+        return result;
+    };
+
+    public Date getTime() {
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.YEAR, 0);
+        cal.set(Calendar.MONTH, 0);
+        cal.set(Calendar.DATE, 0);
+        Date result = cal.getTime();
+        return result;
+    };
+    
+    public Date getDate() {
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        Date result = cal.getTime();
+        return result;
+    };
+}

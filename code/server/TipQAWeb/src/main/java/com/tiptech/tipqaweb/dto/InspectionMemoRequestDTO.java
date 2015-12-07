@@ -9,7 +9,7 @@ package com.tiptech.tipqaweb.dto;
  *
  * @author avmin
  */
-public class InspectionMemoRequestDTO  {
+public class InspectionMemoRequestDTO  extends UserLoginResponseDTO{
     private String critType;
     private long critSN;
     private String critCode;

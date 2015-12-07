@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class GridLayoutController {
 
     @Autowired
-    GridLayoutService gridLayoutService;
+    private GridLayoutService gridLayoutService;
     
     @RequestMapping(value = "/getGridLayout", method = RequestMethod.PUT)
     public GridLayoutDTO getGridLayout(@RequestBody GetGridLayoutRequestDTO req) throws Exception{
