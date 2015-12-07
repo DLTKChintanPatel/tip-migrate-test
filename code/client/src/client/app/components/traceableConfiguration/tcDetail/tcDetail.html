@@ -30,17 +30,17 @@
             <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickSave()">Save</button>
         </div>
     </div>
-
+    <hr>
     <div class="row">
         <div class="col-sm-12">
             <div class="row">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <div class="row">
                         <div class="col-sm-12">
                             <form>
                                 <div class="form-group form-group-sm">
                                     <label for="">Upper Level Comments</label>
-                                    <input type="text" class="form-control" id="" placeholder="" ng-model="vm.upperLevelComments">
+                                    <textarea type="text" class="form-control" id="" placeholder="" rows="2" ng-model="vm.upperLevelComments"></textarea>
                                 </div>
                             </form>
                         </div>
@@ -52,10 +52,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-8">
+                <div class="col-sm-7">
                     <div class="row">
-                        <div class="col-sm-6">
-                            <div class="">
+                        <div class="col-sm-7">
+                            <div id="traceabilityFilter">
                                 <label>Traceability Filter</label>
                                 <label class="radio-inline">
                                     <input type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1" ng-model="vm.isMissing"> Missing
@@ -65,7 +65,7 @@
                                 </label>
                             </div>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-sm-5">
                             <div class="well">
                                 <div class="row">
                                     <div class="col-sm-12">
@@ -137,7 +137,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <textarea class="form-control" rows="3" ng-model="vm.blankTextArea"></textarea>
+            <textarea class="form-control" rows="2" ng-model="vm.blankTextArea"></textarea>
         </div>
     </div>
     <div class="row">

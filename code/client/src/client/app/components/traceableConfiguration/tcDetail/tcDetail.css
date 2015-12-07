@@ -1,25 +1,25 @@
-/*.row{
-    border-color:red;
-    border-width:1px;
-    border-style:solid;
-}*/
-
 tcdetail .well {
     margin: 0;
-    padding: 0;
+    padding: 2px;
 }
 
 tcdetail .form-group {
     margin-bottom: 1px;
 }
 
-/*tcdetail #gridContainer {
-    height: 182px;
-    width: 100%;
-}*/
-
 tcdetail .dx-datagrid-rowsview td[role=gridcell].readonly {
     background-color: lightgrey;
     border-bottom: 1px solid lightgrey;
     border-top: 1px solid lightgrey;
+}
+
+tcdetail #traceabilityFilter{
+    margin-top:25px;
+}
+
+tcdetail hr {
+    margin-top: 3px;
+    margin-bottom: 3px;
+    background-color: black;
+    height: 2px;
 }
