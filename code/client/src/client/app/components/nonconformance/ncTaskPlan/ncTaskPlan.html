@@ -1,0 +1,68 @@
+<div class="container">
+    <div class="row">
+        <div class="col-xs-9 h2 margin2">Nonconformance Task Plan</div>
+        <div class="col-xs-3 ">
+            <button class="btn btn-default pull-right" ng-click="vm.navToEditNc()">OK</button>
+        </div>
+    </div>
+    <div class="row">
+        <form class="form-horizontal">
+            <label for="ncNumber" class="col-xs-2 control-label margin2">NC Number</label>
+            <div class="col-xs-1 margin2">
+                <input type="text" class="form-control input-sm" id="ncNumber" placeholder="1235" readonly>
+            </div>
+
+            <label for="ncStatus" class="col-xs-2 control-label">Status</label>
+            <div class="col-xs-2">
+                <input type="text" class="form-control input-sm" id="ncStatus" placeholder="WCL" readonly>
+            </div>
+
+            <label for="ncDisposition" class="col-xs-2 control-label">Disposition</label>
+            <div class="col-xs-1">
+                <input type="text" class="form-control input-sm" id="ncDisposition" placeholder="RWK" readonly>
+            </div>
+            <div class="col-xs-2">
+                <p class="form-control-static">Rework To Specification</p>
+            </div>
+        </form>
+    </div>
+
+    <div class="row">
+        <hr>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12">
+            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-6">
+            <form>
+                <div class="form-group margin2">
+                    <h5 class="margin2"> Disposition Task Instructions</h5>
+                    <textarea class="form-control" rows="3" readonly id="inputDispositionTaskInstructions">Instructions for currently high-lighted row for Task Code T1</textarea>
+                </div>
+            </form>
+        </div>
+        <div class="col-xs-6">
+            <form>
+                <div class="form-group margin2">
+                    <h5 class="margin2">Results</h5>
+                    <textarea class="form-control" rows="3" id="inputResults"></textarea>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-6">
+            <button class="glyphicon glyphicon-paperclip"></button>
+            <button class="glyphicon glyphicon-search"></button>
+        </div>
+        <div class="col-xs-6">
+            <button class="glyphicon glyphicon-paperclip"></button>
+            <button class="glyphicon glyphicon-search"></button>
+        </div>
+    </div>
+</div>
