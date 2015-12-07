@@ -1,7 +1,6 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ *
+ * @author lgh
  */
 package com.tiptech.tipqaweb.service;
 
@@ -9,22 +8,30 @@ import com.tiptech.tipqadatamodel.dao.SupplierAssociatedDocumentsDAO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAssociatedDocumentsResponseDTO;
 import java.util.List;
+import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-/**
- *
- * @author lgh
- */
-
 @Service
 @Scope("singleton")
 public class SupplierAssociatedDocumentsService {
-    @Autowired
-    SupplierAssociatedDocumentsDAO supplierAssociatedDocumentsDAO;
     
-    public List<SupplierAssociatedDocumentsResponseDTO> getSupplierAssociatedDocuments(PortalRequestDTO request) {
-        return supplierAssociatedDocumentsDAO.getSupplierAssociatedDocuments(request);
+    @Autowired
+    private SupplierAssociatedDocumentsDAO supplierAssociatedDocumentsDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
+       
+    public List<SupplierAssociatedDocumentsResponseDTO> getSupplierAssociatedDocuments(PortalRequestDTO request) throws Exception{
+        try {
+            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            List<String> dmTypes = allowDenyMap.get("DMTypesView");
+            
+            return supplierAssociatedDocumentsDAO.getSupplierAssociatedDocuments(request, dmTypes);
+        }
+        catch (Exception e){
+            throw e;
+        }
     }
 }

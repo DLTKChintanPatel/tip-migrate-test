@@ -45,8 +45,8 @@ public class SupplierProcessCapabilityDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         
-        if (aProcessCapabilityRequest.getMBU() != null) {
-            query.setParameter("MBU", aProcessCapabilityRequest.getMBU());
+        if (aProcessCapabilityRequest.getMasterBusinessUnit() != null) {
+            query.setParameter("MBU", aProcessCapabilityRequest.getMasterBusinessUnit());
         } else {
             query.setParameter("MBU", "");
         }

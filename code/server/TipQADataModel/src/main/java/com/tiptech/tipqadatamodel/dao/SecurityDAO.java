@@ -248,4 +248,29 @@ public class SecurityDAO extends BaseDAO {
         userCATypesCloseList.addAll(temp);//Join lists together.
         return userCATypesCloseList;
     }
+    
+    public List getUserDMTypesView (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userDMTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_DENY_DM_TYPE", "ALLOW_VIEW");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "DM_TYPE_HIST", "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_VIEW", "ALLOW_DENY_DM_TYPE");
+        temp.removeAll(userDMTypesViewList);//Remove duplicate entries.
+        userDMTypesViewList.addAll(temp);//Join lists together.
+        return userDMTypesViewList;
+    }
+    
+    public List getUserDMTypesCreate (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userDMTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_DENY_DM_TYPE", "ALLOW_CREATE");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "DM_TYPE_HIST", "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_CREATE", "ALLOW_DENY_DM_TYPE");
+        temp.removeAll(userDMTypesCreateList);//Remove duplicate entries.
+        userDMTypesCreateList.addAll(temp);//Join lists together.
+        return userDMTypesCreateList;
+    }
+    
+    public List getUserDMTypesEdit (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userDMTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_DENY_DM_TYPE", "ALLOW_EDIT");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "DM_TYPE_HIST", "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_EDIT", "ALLOW_DENY_DM_TYPE");
+        temp.removeAll(userDMTypesEditList);//Remove duplicate entries.
+        userDMTypesEditList.addAll(temp);//Join lists together.
+        return userDMTypesEditList;
+    }
+
 }

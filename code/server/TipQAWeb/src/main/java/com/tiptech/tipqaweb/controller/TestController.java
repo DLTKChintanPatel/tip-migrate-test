@@ -2,7 +2,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.CommodityDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingResponseDTO;
-import com.tiptech.tipqadatamodel.dto.NonconformanceResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -11,7 +11,7 @@ import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaweb.service.ItemApprovalService;
 import com.tiptech.tipqaweb.service.ReceivingCommodityService;
 import com.tiptech.tipqaweb.service.ReceivingInspectionService;
-import com.tiptech.tipqaweb.service.ReceivingCorrectiveActionService;
+import com.tiptech.tipqaweb.service.CorrectiveActionService;
 import com.tiptech.tipqaweb.service.ReceivingInspectionListingService;
 import com.tiptech.tipqaweb.service.NonconformanceService;
 import com.tiptech.tipqaweb.service.UserService;
@@ -40,7 +40,7 @@ public class TestController {
     private ReceivingInspectionService receivingInspectionService;
 
     @Autowired
-    private ReceivingCorrectiveActionService receivingCorrectiveActionService;
+    private CorrectiveActionService receivingCorrectiveActionService;
 
     @Autowired
     private NonconformanceService receivingNonconformanceService;
@@ -134,7 +134,7 @@ public class TestController {
         this.receivingInspectionService = receivingInspectionService;
     }
 
-    public void setReceivingCorrectiveActionService(ReceivingCorrectiveActionService receivingCorrectiveActionService) {
+    public void setReceivingCorrectiveActionService(CorrectiveActionService receivingCorrectiveActionService) {
         this.receivingCorrectiveActionService = receivingCorrectiveActionService;
     }
 

@@ -43,8 +43,8 @@ public class SupplierPartDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         
-        if (aSupplierPortalRequest.getMBU() != null) {
-            query.setParameter("MBU", aSupplierPortalRequest.getMBU());
+        if (aSupplierPortalRequest.getMasterBusinessUnit() != null) {
+            query.setParameter("MBU", aSupplierPortalRequest.getMasterBusinessUnit());
         } else {
             query.setParameter("MBU", "");
         }

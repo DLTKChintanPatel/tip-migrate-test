@@ -24,8 +24,6 @@ public class SupplierAssociatedDocumentsResponseDTO {
     private String deptNumber;
     private String docAuthor;
     private String owner;
-    private Date dateModified;
-    private String whoModified;
     private String businessUnit;
 
     public String getSiteCode() {
@@ -114,22 +112,6 @@ public class SupplierAssociatedDocumentsResponseDTO {
 
     public void setOwner(String owner) {
         this.owner = owner;
-    }
-
-    public Date getDateModified() {
-        return dateModified;
-    }
-
-    public void setDateModified(Date dateModified) {
-        this.dateModified = dateModified;
-    }
-
-    public String getWhoModified() {
-        return whoModified;
-    }
-
-    public void setWhoModified(String whoModified) {
-        this.whoModified = whoModified;
     }
 
     public String getBusinessUnit() {
