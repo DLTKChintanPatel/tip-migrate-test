@@ -11,7 +11,7 @@ import java.util.Date;
  *
  * @author avmin
  */
-public class SerialDTO {
+public class SerialDTO extends BaseDTO{
     private String serialNum;
     private String mrpStatus;
     private Date dateTransact;

@@ -1,18 +1,18 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.dto;
 
-import com.tiptech.tipqadatamodel.dto.NonconformanceDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import java.util.List;
 
-public class NonconformanceListResponseDTO {
+public class NonconformanceListResponseDTO extends BaseDTO{
     
-    private List<NonconformanceDTO> nonconformanceList;
+    private List<NonconformanceListDTO> nonconformanceList;
 
-    public List<NonconformanceDTO> getNonconformanceList() {
+    public List<NonconformanceListDTO> getNonconformanceList() {
         return nonconformanceList;
     }
 
-    public void setNonconformanceList(List<NonconformanceDTO> nonconformanceList) {
+    public void setNonconformanceList(List<NonconformanceListDTO> nonconformanceList) {
         this.nonconformanceList = nonconformanceList;
     }
 }

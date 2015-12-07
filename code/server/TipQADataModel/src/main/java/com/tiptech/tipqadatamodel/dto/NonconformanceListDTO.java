@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.Date;
 
-public class NonconformanceDTO {
+public class NonconformanceListDTO {
     
     private String sn;
     private String ncnumber;
@@ -20,7 +20,7 @@ public class NonconformanceDTO {
     private String ncPn;
     private String partDesc;
     
-    public NonconformanceDTO(Object[] queryResponse){
+    public NonconformanceListDTO(Object[] queryResponse){
         this.sn = (String)queryResponse[0];
         this.ncnumber = (String)queryResponse[1];
         this.ncStatus = (String)queryResponse[2];

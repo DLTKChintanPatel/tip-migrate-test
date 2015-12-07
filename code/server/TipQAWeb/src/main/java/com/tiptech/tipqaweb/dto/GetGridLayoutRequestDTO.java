@@ -1,7 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.dto;
 
-public class GetGridLayoutRequestDTO {
+public class GetGridLayoutRequestDTO extends BaseDTO{
     private String loginId;
     private String moduleId;
     private String screenName;

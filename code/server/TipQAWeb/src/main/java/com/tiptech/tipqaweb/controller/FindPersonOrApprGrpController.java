@@ -26,7 +26,9 @@ public class FindPersonOrApprGrpController {
             return response;
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            FindPersonOrApprGrpResponseDTO response = new FindPersonOrApprGrpResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     } 
 }
