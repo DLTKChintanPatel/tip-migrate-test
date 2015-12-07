@@ -5,8 +5,8 @@
 
 class RestServiceProvider {
     constructor() {
-        this.baseUrl = 'localhost:8080/';
-        this.apiPath = 'iframe/';
+        this.baseUrl = '';
+        this.apiPath = '';
     }
 
     setApiPath(value) {
