@@ -132,9 +132,9 @@ class TcDetailController {
                     alignment: "center",
                     caption:'Serial Number',
                     cellTemplate: function (container, options) {
-                        $log.debug("SerialNumber", [container, options]);
+                        //$log.debug("SerialNumber", [container, options]);
                         var data = options.data.SerialNumber;
-                        $log.debug('SerialNumber', data);
+                        //$log.debug('SerialNumber', data);
                         if (data !== null && data !== 0 ) {
                             container[0].innerText = options.displayValue;
                             container.css('background-color', '#01FFFF');
@@ -148,7 +148,7 @@ class TcDetailController {
                     caption:'Lot Code',
                     cellTemplate: function (container, options) {
                         var data = options.data.LotCode;
-                        $log.debug('lotCode', data);
+                        //$log.debug('lotCode', data);
                         if (data !== null && data !== 0 ) {
                             container[0].innerText = options.displayValue;
                             container.css('background-color', '#01FFFF');
@@ -162,7 +162,7 @@ class TcDetailController {
                     caption:'Heat Code',
                     cellTemplate: function (container, options) {
                         var data = options.data.HeatCode;
-                        $log.debug('heatCode', data);
+                        //$log.debug('heatCode', data);
                         if (data !== null && data !== 0 ) {
                             container[0].innerText = options.displayValue;
                             container.css('background-color', '#01FFFF');
