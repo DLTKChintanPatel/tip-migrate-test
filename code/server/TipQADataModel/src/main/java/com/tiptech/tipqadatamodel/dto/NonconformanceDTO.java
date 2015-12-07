@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.Date;
 
@@ -21,17 +22,17 @@ public class NonconformanceDTO {
     
     public NonconformanceDTO(Object[] queryResponse){
         this.sn = (String)queryResponse[0];
-        this.ncnumber = (String)queryResponse[0];
-        this.ncStatus = (String)queryResponse[0];
-        this.operationCode = (String)queryResponse[0];
-        this.stepOrder = (Long)queryResponse[0];
-        this.subStepOrder = (Long)queryResponse[0];
-        this.ncDateCreat = (Timestamp)queryResponse[0];
-        this.ncInspector = (String)queryResponse[0];
-        this.ncDateCls = (Timestamp)queryResponse[0];
-        this.whoModified = (String)queryResponse[0];
-        this.ncPn = (String)queryResponse[0];
-        this.partDesc = (String)queryResponse[0];
+        this.ncnumber = (String)queryResponse[1];
+        this.ncStatus = (String)queryResponse[2];
+        this.operationCode = (String)queryResponse[3];
+        this.stepOrder = ((BigDecimal)queryResponse[4]).longValueExact();
+        this.subStepOrder = ((BigDecimal)queryResponse[5]).longValueExact();
+        this.ncDateCreat = (Timestamp)queryResponse[6];
+        this.ncInspector = (String)queryResponse[7];
+        this.ncDateCls = (Timestamp)queryResponse[8];
+        this.whoModified = (String)queryResponse[9];
+        this.ncPn = (String)queryResponse[10];
+        this.partDesc = (String)queryResponse[11];
     }
 
     public String getSn() {
@@ -74,12 +75,12 @@ public class NonconformanceDTO {
         this.stepOrder = stepOrder;
     }
 
-    public Long getStepOrderSub() {
+    public Long getSubOrderOrder() {
         return subStepOrder;
     }
 
-    public void setStepOrderSub(Long stepOrderSub) {
-        this.subStepOrder = stepOrderSub;
+    public void setSubStepOrder(Long subStepOrder) {
+        this.subStepOrder = subStepOrder;
     }
 
     public Date getNcDateCreat() {

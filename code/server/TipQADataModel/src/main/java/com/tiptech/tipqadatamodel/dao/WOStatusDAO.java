@@ -16,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class WOStatusDAO extends BaseDAO{
     
     public List<WOIPRecordsDTO> getWOIPRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
-        if (businessUnit == null || masterBusinessUnit == null || orderNum == null || serials == null){
+        if (businessUnit == null || masterBusinessUnit == null || orderNum == null){
             return null;//Malformed input.
         }
         //Build the query string:

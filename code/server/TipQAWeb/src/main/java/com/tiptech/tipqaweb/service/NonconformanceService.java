@@ -21,14 +21,9 @@ public class NonconformanceService {
     private UserInfo userInfo;
     
     public List<NonconformanceResponseDTO> getNonconformances(PortalRequestDTO aPortalRequest) throws Exception{
-        try {           
-            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-            List<String> ncTypes = allowDenyMap.get("NCTypesView");
-            
-            return nonconformanceDAO.getNonconformances(aPortalRequest, ncTypes);
-        }
-        catch (Exception e){
-            throw e;
-        }
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> ncTypes = allowDenyMap.get("NCTypesView");
+
+        return nonconformanceDAO.getNonconformances(aPortalRequest, ncTypes);
     }
 }
