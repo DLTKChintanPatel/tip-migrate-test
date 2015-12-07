@@ -12,7 +12,7 @@ import java.util.Date;
  *
  * @author lgh
  */
-public class SupplierAssociatedDocumentsResponseDTO {
+public class SupplierAssociatedDocumentsResponseDTO extends BaseDTO{
     private String siteCode;
     private BigDecimal dmsn;
     private String fileName;

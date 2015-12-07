@@ -31,7 +31,9 @@ public class LoginController {
             return resp;
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            UserLoginResponseDTO response = new UserLoginResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
 
@@ -45,7 +47,9 @@ public class LoginController {
         return resp;
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            UserLoginResponseDTO response = new UserLoginResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
     
@@ -56,7 +60,9 @@ public class LoginController {
             return resp;
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            UserChangePasswordResponseDTO response = new UserChangePasswordResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }    
 }

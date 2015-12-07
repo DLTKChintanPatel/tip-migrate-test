@@ -4,6 +4,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqaweb.dto.InspectionListingResponseDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaweb.service.ReceivingInspectionListingService;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,7 +37,10 @@ public class IPInspectionListingController {
             return response;
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            List<InspectionListingResponseDTO> response = new ArrayList();
+            response.add(new InspectionListingResponseDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
 }

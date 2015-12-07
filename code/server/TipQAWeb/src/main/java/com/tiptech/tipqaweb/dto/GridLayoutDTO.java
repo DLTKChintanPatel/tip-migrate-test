@@ -10,6 +10,8 @@ public class GridLayoutDTO extends BaseDTO{
     private String screenName;
     private Clob LData;
 
+    public GridLayoutDTO(){}
+    
     public GridLayoutDTO(GUserSettings gUserSettings){
         if (gUserSettings != null){
             this.loginId = gUserSettings.getLoginid();

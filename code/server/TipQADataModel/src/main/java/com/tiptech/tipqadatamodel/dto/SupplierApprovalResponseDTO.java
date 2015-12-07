@@ -11,7 +11,7 @@ import java.util.Date;
  *
  * @author lgh
  */
-public class SupplierApprovalResponseDTO {
+public class SupplierApprovalResponseDTO extends BaseDTO{
 
     private String siteCode;
     private String supplierStatus;

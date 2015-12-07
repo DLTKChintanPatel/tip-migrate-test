@@ -30,7 +30,9 @@ public class RecordLockingController {
             return recordLockingResponseDTO;
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
     
@@ -45,7 +47,9 @@ public class RecordLockingController {
             return recordLockingResponseDTO;
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
 }

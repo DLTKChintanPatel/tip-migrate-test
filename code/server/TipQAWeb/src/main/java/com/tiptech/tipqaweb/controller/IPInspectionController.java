@@ -28,7 +28,9 @@ public class IPInspectionController {
             return inspectionResponseDTO;
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            InspectionResponseDTO response = new InspectionResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
 
@@ -39,7 +41,9 @@ public class IPInspectionController {
             return memoResponseDTO;
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            MemoResponseDTO response = new MemoResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
 

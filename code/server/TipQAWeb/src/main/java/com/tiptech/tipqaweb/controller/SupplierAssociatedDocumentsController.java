@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAssociatedDocumentsResponseDTO;
 import com.tiptech.tipqaweb.service.SupplierAssociatedDocumentsService;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,7 +37,10 @@ public class SupplierAssociatedDocumentsController {
             return supplierAssociatedDocumentsService.getSupplierAssociatedDocuments(req);
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            List<SupplierAssociatedDocumentsResponseDTO> response = new ArrayList();
+            response.add(new SupplierAssociatedDocumentsResponseDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
 }

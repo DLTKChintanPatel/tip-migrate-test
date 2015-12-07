@@ -30,7 +30,9 @@ public class MemoController {
             resp = memoService.getMemoText(req, req.getBusinessUnit());
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            MemoResponseDTO response = new MemoResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
         }
         return resp;
     }
@@ -42,7 +44,9 @@ public class MemoController {
             return response;
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            MemoResponseDTO response = new MemoResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
 }

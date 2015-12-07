@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.SupplierProcessCapabilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqaweb.service.SupplierProcessCapabilityService;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,7 +37,10 @@ public class SupplierProcessCapabilityController {
             return processCapabilityService.getProcessCapabilities(req);
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            List<SupplierProcessCapabilityResponseDTO> response = new ArrayList();
+            response.add(new SupplierProcessCapabilityResponseDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
     

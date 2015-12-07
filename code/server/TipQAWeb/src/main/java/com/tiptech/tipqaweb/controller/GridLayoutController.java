@@ -27,7 +27,9 @@ public class GridLayoutController {
             return gridLayoutDTO;
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            GridLayoutDTO response = new GridLayoutDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
     
@@ -38,7 +40,9 @@ public class GridLayoutController {
             return setGridLayoutResponseDTO;
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            SetGridLayoutResponseDTO response = new SetGridLayoutResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
 }

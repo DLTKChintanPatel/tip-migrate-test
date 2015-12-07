@@ -3,6 +3,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPurchaseResponseDTO;
 import com.tiptech.tipqaweb.service.SupplierPurchaseService;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,10 +29,13 @@ public class SupplierPurchaseController {
     @RequestMapping(value = "/SupplierPurchaseOrder", method = RequestMethod.PUT)
     public @ResponseBody List<SupplierPurchaseResponseDTO> getSupplierPurchase(@RequestBody PortalRequestDTO req){
         try {
-        return supplierPurchaseService.getSupplierPurchaseOrder(req);
+            return supplierPurchaseService.getSupplierPurchaseOrder(req);
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            List<SupplierPurchaseResponseDTO> response = new ArrayList();
+            response.add(new SupplierPurchaseResponseDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
 }

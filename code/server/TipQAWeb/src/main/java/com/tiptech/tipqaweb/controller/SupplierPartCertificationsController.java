@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPartCertificationsResponseDTO;
 import com.tiptech.tipqaweb.service.SupplierPartCertificationsService;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,7 +37,10 @@ public class SupplierPartCertificationsController {
             return partCertificationsService.getPartCertifications(req);
         } catch (Exception e) {
             logger.error(e.getMessage());
-            return null;
+            List<SupplierPartCertificationsResponseDTO> response = new ArrayList();
+            response.add(new SupplierPartCertificationsResponseDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception.");
+            return response;
         }
     }
 }
