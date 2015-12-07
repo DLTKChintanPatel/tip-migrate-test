@@ -30,6 +30,7 @@ import com.tiptech.tipqaweb.util.CalculationHelper;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -79,8 +80,8 @@ public class InspectionService {
             ipRecord.setWorkOrder(inspectionResponseDTO.getOrderNum());
             ipRecord.setOperationCode(inspectionResponseDTO.getOperation() == null ? "N/A" : inspectionResponseDTO.getOperation());
             ipRecord.setRStatus("A");
-            
-            inspectionDAO.saveIpRecord(ipRecord);
+            ipRecord.setWhoModified(inspectionResponseDTO.getLoginId());
+            inspectionDAO.saveIpRecord(ipRecord, inspectionResponseDTO.getSerialList(), inspectionResponseDTO.getProcessCodeList());
         } else {
             RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.lockRecord(inspectionListingRequestDTO.getIpsn(), "IP", inspectionListingRequestDTO.getLoginId(), inspectionListingRequestDTO.getBusinessUnit());
             if (recordLockingResponseDTO.isSuccess()) {
@@ -240,6 +241,8 @@ public class InspectionService {
         inspectionResponseDTO.setIsLotControlled("F");
         inspectionResponseDTO.setLotResultMtsn(0L);
 
+        Collections.addAll(inspectionResponseDTO.getSerialList(), inspectionListingRequestDTO.getSerials());
+        Collections.addAll(inspectionResponseDTO.getProcessCodeList(), inspectionListingRequestDTO.getProcessCodes());
         inspectionResponseDTO.setInspBy(inspectionListingRequestDTO.getLoginId());
         inspectionResponseDTO.setStartedBy(inspectionListingRequestDTO.getLoginId());
         inspectionResponseDTO.setWhoModified(inspectionListingRequestDTO.getLoginId());

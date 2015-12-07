@@ -11,8 +11,10 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
+import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
@@ -38,23 +40,51 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class InspectionDAO extends BaseDAO {
 
-    public void saveIpRecord(IpRecord ipRecord) throws IllegalAccessException, InvocationTargetException {
+    public void saveIpRecord(IpRecord ipRecord, List<String> serialList, List<String> processCodeList) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
-        ipRecord.setRevision(ipRecord.getRevision()+1L);
+        ipRecord.setRevision(ipRecord.getRevision() + 1L);
         ipRecord.setDateModified(new Date());
 
-        ZNextId zNextIdIpRecord   = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN", session);
+        ZNextId zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN", session);
         ipRecord.setIpsn(zNextIdIpRecord.getNextId());
 
         IpRecordAudit ipRecordAudit = new IpRecordAudit();
         BeanUtils.copyProperties(ipRecordAudit, ipRecord);
-        
+
         try {
             session.save(ipRecord);
             session.save(ipRecordAudit);
             saveNext(zNextIdIpRecord, session);
+
+            for (String serial : serialList) {
+                IpTransact ipTransact = new IpTransact();
+                ipTransact.setIpsn(ipRecord.getIpsn());
+                ipTransact.setBusinessUnit(ipRecord.getBusinessUnit());
+                ipTransact.setQuantity(new BigDecimal(1L));
+                ipTransact.setSerialNum(serial);
+                ipTransact.setDateTransact(new Date());
+                ipTransact.setUidConfirmed("F");
+                ipTransact.setRStatus("A");
+                ipTransact.setMrpStatus("O");
+                
+                ZNextId ipTransactNext = getNext("IP_TRANSACT", ipRecord.getBusinessUnit(), "IP_TRANSACT_SN", session);
+                ipTransact.setIpTransactSn(ipTransactNext.getNextId());
+                saveNext(ipTransactNext, session);
+                session.save(ipTransact);
+            }
+            
+            for (String processCode: processCodeList) {
+                IpRecordToProc ipRecordToProc = new IpRecordToProc();
+                ipRecordToProc.setIpsn(ipRecord.getIpsn());
+                ipRecordToProc.setProcessCode(processCode);
+                ipRecordToProc.setBusinessUnit(ipRecord.getBusinessUnit());
+                ipRecordToProc.setWhoModified(ipRecord.getWhoModified());
+                ipRecordToProc.setDateModified(new Date());
+                session.save(ipRecordToProc);
+            }
+
             tx.commit();
         } catch (Exception e) {
             tx.rollback();
@@ -775,4 +805,3 @@ public class InspectionDAO extends BaseDAO {
      }
      */
 }
-
