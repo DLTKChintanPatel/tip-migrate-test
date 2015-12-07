@@ -26,11 +26,12 @@ let appModule = angular.module('app', [
     })
     .config((restServiceProvider) => {
         restServiceProvider.setBaseUrl('http://localhost:8080');
-        restServiceProvider.setApiPath('/iframe/');
+        restServiceProvider.setApiPath('/TipQAWeb/');
     })
     .config(['$httpProvider', ConfigureHttpProvider])
 
     .directive('app', AppComponent)
+
     .run(['PrintToConsole', function(PrintToConsole) {
         PrintToConsole.active = true;
     }]);
