@@ -12,7 +12,7 @@ class NccreatesnController {
         {
             SerialNumber: '123045678911243101',
             Selected: true
-        },       
+        },
         {
             SerialNumber: '123045678911243113',
             Selected: true

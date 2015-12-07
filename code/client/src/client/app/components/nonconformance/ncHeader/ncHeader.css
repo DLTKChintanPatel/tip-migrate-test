@@ -1,0 +1,41 @@
+ncHeader .h1, .h2, .h3, h1, h2, h3, .margin2 {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+ncHeader hr {
+  margin-top: 3px;
+  margin-bottom: 3px;
+  background-color: black;
+  height: 2px;
+}
+
+ncHeader .form-height{
+  height: 465px;
+}
+
+ncHeader .smallgroupbox {
+  border: 1px solid black;
+  width: 152px;
+  display:inline-block;
+  height: 37px;
+  border-radius: 5px;
+
+}
+
+ncHeader .modal-body{
+    padding: 5px;
+}
+
+ncHeader .panel-heading {
+    padding: 2px 7px;
+}
+
+ncHeader .panel-body {
+    padding: 5px;
+}
+
+ncHeader #ncworkflow-dialog .form-group{
+  /*padding-bottom:0px;*/
+      margin-bottom: 0px;
+}

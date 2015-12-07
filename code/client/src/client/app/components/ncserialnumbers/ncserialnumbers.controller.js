@@ -39,10 +39,6 @@ class NcserialnumbersController {
 				SerialNumber: '123045678911243110'
 			}
 		];
-
-
-
-
 	}// end of constructor
 	numberOfPages() {
 		$log.debug('number of pages called');

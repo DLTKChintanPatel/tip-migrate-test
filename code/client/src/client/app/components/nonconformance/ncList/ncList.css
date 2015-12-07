@@ -1,0 +1,27 @@
+nclist .h1, .h2, .h3, h1, h2, h3, .margin2 {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+nclist #gridContainer {
+    height: 365px;
+    width: 100%;
+}
+nclist #staticDataHeader .form-control{
+  width:75%
+}
+
+nclist hr {
+  margin-top: 3px;
+  margin-bottom: 3px;
+  background-color: black;
+  height: 2px;
+}
+
+nclist .dx-datagrid-headers .dx-row {
+  background-color: #E7EBF2;
+}
+
+nclist .well{
+  padding:4px;
+}
