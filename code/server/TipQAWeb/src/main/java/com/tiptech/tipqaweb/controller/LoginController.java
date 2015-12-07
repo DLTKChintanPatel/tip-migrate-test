@@ -2,6 +2,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
+import com.tiptech.tipqaweb.dto.UserChangePasswordRequestDTO;
+import com.tiptech.tipqaweb.dto.UserChangePasswordResponseDTO;
 import com.tiptech.tipqaweb.service.UserService;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +27,7 @@ public class LoginController {
         return resp;
     }
 
-    @RequestMapping(value = "/iframe/login", method = RequestMethod.POST)
+    @RequestMapping(value = "/iframe/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogin(HttpServletRequest httpRequest) {
         String loginId = (String)httpRequest.getHeader("ge_sub");
         UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
@@ -33,4 +35,10 @@ public class LoginController {
         UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false);
         return resp;
     }
+    
+    @RequestMapping(value = "/changePassword", method = RequestMethod.PUT)
+    public UserChangePasswordResponseDTO portalLogin(@RequestBody UserChangePasswordRequestDTO userChangePasswordRequestDTO) {
+        UserChangePasswordResponseDTO resp = userService.changepassword(userChangePasswordRequestDTO, true);
+        return resp;
+    }    
 }

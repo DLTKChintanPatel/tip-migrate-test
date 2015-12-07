@@ -33,11 +33,11 @@ public class PortalRequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getMBU() {
+    public String getMasterBusinessUnit() {
         return masterBusinessUnit;
     }
 
-    public void setMBU(String MBU) {
+    public void setMasterBusinessUnit(String MBU) {
         this.masterBusinessUnit = MBU;
     }
 

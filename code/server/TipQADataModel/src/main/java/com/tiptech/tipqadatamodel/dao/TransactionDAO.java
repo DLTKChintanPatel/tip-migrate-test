@@ -1,9 +1,14 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
 import java.math.BigDecimal;
+import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,6 +20,17 @@ public class TransactionDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
 
+     public List<IpTransact> getTransactionList(String businessUnit, long ipsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpTransact.class);
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<IpTransact> ipTransactList = cr.list();
+        return ipTransactList;
+    }
+
+    
     public BigDecimal getIpTransactionTotQty(String workOrder, String businessUnit, String operation, long stepOrder, long stepOrderSub) {
         StringBuilder sb = new StringBuilder(200);
         sb.append("select SUM(QUANTITY)  ");

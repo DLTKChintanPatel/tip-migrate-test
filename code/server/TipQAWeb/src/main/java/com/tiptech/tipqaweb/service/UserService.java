@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
+import com.tiptech.tipqaweb.dto.UserChangePasswordRequestDTO;
+import com.tiptech.tipqaweb.dto.UserChangePasswordResponseDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -72,6 +74,7 @@ public class UserService {
                 userLoginResponseDTO.setMessage("The login, " + loginId + ", is not associated to a Supplier or Customer.");
                 return userLoginResponseDTO;
             }
+            businessUnitDAO.setLoginSuccess(loginId); // need to update table on successful login
         }
         
         userLoginResponseDTO.setIsAuthenticated(true);
@@ -225,8 +228,9 @@ public class UserService {
     private boolean validate(String user, String password, AcIds acIds) {
         boolean isValid = false;
 
-        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
-        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
+//        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
+//        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
+        final String hashedPassword = getHash(user, password);
 
         if (hashedPassword.equals(acIds.getPasswd())) {
             isValid = true;
@@ -234,6 +238,12 @@ public class UserService {
 
         return isValid;
     }
+
+    private String getHash(String user, String password) {
+        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
+        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
+        return hashedPassword;
+    }    
     
     private Map<String, List<String>> getAllowDenyMap(String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
         List userNCTypesView = securityDAO.getUserNCTypesView(businessUnit, businessUnitList, securityGroupList);
@@ -244,6 +254,10 @@ public class UserService {
         List userCATypesCreate = securityDAO.getUserCATypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userCATypesEdit = securityDAO.getUserCATypesEdit(businessUnit, businessUnitList, securityGroupList);
         List userCATypesClose = securityDAO.getUserCATypesClose(businessUnit, businessUnitList, securityGroupList);
+        List userDMTypesView = securityDAO.getUserDMTypesView(businessUnit, businessUnitList, securityGroupList);
+        List userDMTypesCreate = securityDAO.getUserDMTypesCreate(businessUnit, businessUnitList, securityGroupList);
+        List userDMTypesEdit = securityDAO.getUserDMTypesEdit(businessUnit, businessUnitList, securityGroupList);
+
         Map<String, List<String>> allowDenyMap = new HashMap<String, List<String>>();
         allowDenyMap.put("NCTypesView", userNCTypesView);
         allowDenyMap.put("NCTypesCreate", userNCTypesCreate);
@@ -253,6 +267,32 @@ public class UserService {
         allowDenyMap.put("CATypesCreate", userCATypesCreate);
         allowDenyMap.put("CATypesEdit", userCATypesEdit);
         allowDenyMap.put("CATypesClose", userCATypesClose);
+        allowDenyMap.put("DMTypesView", userDMTypesView);
+        allowDenyMap.put("DMTypesCreate", userDMTypesCreate);
+        allowDenyMap.put("DMTypesEdit", userDMTypesEdit);
         return allowDenyMap;
+    }
+    
+    public UserChangePasswordResponseDTO changepassword(UserChangePasswordRequestDTO userLoginRequestDTO, boolean isPortal) {
+        UserChangePasswordResponseDTO userChangePasswordResponseDTO = new UserChangePasswordResponseDTO();
+        final String loginId = userLoginRequestDTO.getLoginId();
+        final String password = userLoginRequestDTO.getPassword();
+        final String newpassword = userLoginRequestDTO.getNewpassword();
+        AcIds acIds = businessUnitDAO.getAcIds(loginId);
+
+        userChangePasswordResponseDTO.setIsSuccess(false);
+        userChangePasswordResponseDTO.setMessage("Update failed");
+        if (!validate(loginId, password, acIds)) {
+            userChangePasswordResponseDTO.setMessage("Invalid LoginID/Password");
+            return userChangePasswordResponseDTO;
+        }
+
+        final String hashedPassword = getHash(loginId, newpassword);
+        final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword);
+        if (result) {
+            userChangePasswordResponseDTO.setIsSuccess(true);
+            userChangePasswordResponseDTO.setMessage("Success");            
+        }
+        return userChangePasswordResponseDTO;
     }
 }

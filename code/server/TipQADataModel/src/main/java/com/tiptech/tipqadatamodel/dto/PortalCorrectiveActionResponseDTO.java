@@ -1,8 +1,8 @@
-package com.tiptech.tipqaweb.dto;
+package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
 
-public class ReceivingCorrectiveActionResponseDTO {
+public class PortalCorrectiveActionResponseDTO {
    
     private String siteCode;
     private String canumber;

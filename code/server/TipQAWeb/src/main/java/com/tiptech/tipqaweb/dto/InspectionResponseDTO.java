@@ -5,10 +5,11 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-public class InspectionResponseDTO {
+public class InspectionResponseDTO extends UserLoginResponseDTO {
 
     // This is populated from the InspectionListingRequestDTO
     private String orderNum;
@@ -28,7 +29,7 @@ public class InspectionResponseDTO {
     private String operation;
     private Integer stepOrder;
     private Integer subStepOrder;
-    private String[] serials;
+    private List<String> serialList;
     private String ipType;
     private Integer lotQty;
     private String location;
@@ -38,7 +39,7 @@ public class InspectionResponseDTO {
     private Integer releaseNum;
     private String warehouse;
     private String programCode;
-    private String[] processCodes;
+    private List<String> processCodeList;
     private List<InspectionCriteriaDTO> specificCriteriaDTOList;
     private String serialNum;
     private String mrpStatus;
@@ -68,9 +69,18 @@ public class InspectionResponseDTO {
     private String copiedOffline;
     private List<GOperationStatus> gOperationStatusList;
 
+    public InspectionResponseDTO() {
+        gOperationStatusList = new ArrayList();
+        serialList = new ArrayList();
+        processCodeList = new ArrayList();
+        specificCriteriaDTOList = new ArrayList();
+    }
+            
     // SEE Defect Code lookup.A list of Defect Codes used to populate the Defect Code cell drop down
     private List<GSkillsToEmp> gSkillsToEmpList;
 
+    
+    
     public String getOrderNum() {
         return orderNum;
     }
@@ -103,12 +113,16 @@ public class InspectionResponseDTO {
         this.subStepOrder = subStepOrder;
     }
 
-    public String[] getSerials() {
-        return serials;
+    public List getSerialList() {
+        return serialList;
     }
 
-    public void setSerials(String[] serials) {
-        this.serials = serials;
+    public void setSerialList(List serialList) {
+        this.serialList = serialList;
+    }
+
+    public List<InspectionCriteriaDTO> getSpecificCriteriaDTOList() {
+        return specificCriteriaDTOList;
     }
 
     public String getIpType() {
@@ -183,16 +197,12 @@ public class InspectionResponseDTO {
         this.programCode = programCode;
     }
 
-    public String[] getProcessCodes() {
-        return processCodes;
+    public List<String> getProcessCodeList() {
+        return processCodeList;
     }
 
-    public void setProcessCodes(String[] processCodes) {
-        this.processCodes = processCodes;
-    }
-
-    public List getSpecificCriteriaDTOList() {
-        return specificCriteriaDTOList;
+    public void setProcessCodeList(List<String> processCodeList) {
+        this.processCodeList = processCodeList;
     }
 
     public void setSpecificCriteriaDTOList(List specificCriteriaDTOList) {

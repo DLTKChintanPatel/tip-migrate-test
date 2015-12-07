@@ -29,5 +29,5 @@ public class IPInspectionController {
         MemoResponseDTO memoResponseDTO = inspectionService.getMemoText(req);
         return memoResponseDTO;
     }
-    
+
 }

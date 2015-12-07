@@ -2,6 +2,9 @@
 package com.tiptech.tipqaweb.dto;
 
 public class InspectionListingRequestDTO extends UserLoginResponseDTO {
+    
+    private long ipRecordPk;
+    private long ipsn;
     private String orderNum;
     private String operation;
     private Integer stepOrder;
@@ -155,4 +158,21 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
     public void setPartGroup(String partGroup) {
         this.partGroup = partGroup;
     }
+
+    public long getIpRecordPk() {
+        return ipRecordPk;
+    }
+
+    public void setIpRecordPk(long ipRecordPk) {
+        this.ipRecordPk = ipRecordPk;
+    }
+
+    public long getIpsn() {
+        return ipsn;
+    }
+
+    public void setIpsn(long ipsn) {
+        this.ipsn = ipsn;
+    }
+    
 }
