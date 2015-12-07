@@ -19,29 +19,47 @@ class TcDetailConfigurationController {
     }
 
     get gridConfiguration(){
-        var columns = [{
-            dataField:'ID',
-            visible:false
-        },{
-            dataField:'Number',
-        },{
-            dataField:'SerialNumber'
-        },{
-            dataField:'LotCode'
-        },{
-            dataField:'HeatCode'
-        },{
-            dataField:'PartNumber'
-        },{
-            caption: 'Ref Designator',
-            dataField:'ReferenceDesignator'
-        },{
-            caption: 'NC Number',
-            dataField:'NonconformanceNumber'
-        },{
-            caption: 'NC Status',
-            dataField:'NonconformanceStatus'
-        }]
+        var columns = [
+            {
+                alignment: "center",
+                dataField:'ID',
+                visible:false
+            },
+            {
+                alignment: "center",
+                dataField:'Number',
+            },
+            {
+                alignment: "center",
+                dataField:'SerialNumber'
+            },
+            {
+                alignment: "center",
+                dataField:'LotCode'
+            },
+            {
+                alignment: "center",
+                dataField:'HeatCode'
+            },
+            {
+                alignment: "center",
+                dataField:'PartNumber'
+            },
+            {
+                alignment: "center",
+                caption: 'Ref Designator',
+                dataField:'ReferenceDesignator'
+            },
+            {
+                alignment: "center",
+                caption: 'NC Number',
+                dataField:'NonconformanceNumber'
+            },
+            {
+                alignment: "center",
+                caption: 'NC Status',
+                dataField:'NonconformanceStatus'
+            }]
         var dataSource = [
             {
                 ID:0,

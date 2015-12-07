@@ -13,7 +13,13 @@ tcdetail .form-group {
     margin-bottom: 1px;
 }
 
-tcdetail #gridContainer {
+/*tcdetail #gridContainer {
     height: 182px;
     width: 100%;
+}*/
+
+tcdetail .dx-datagrid-rowsview td[role=gridcell].readonly {
+    background-color: lightgrey;
+    border-bottom: 1px solid lightgrey;
+    border-top: 1px solid lightgrey;
 }

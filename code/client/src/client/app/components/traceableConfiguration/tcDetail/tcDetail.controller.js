@@ -19,9 +19,6 @@ class TcDetailController {
         this.componentPartNumberFilter = "componentPartNumberFilter";
         this.blankTextArea = "blankTextArea";
 
-        this.gridConfiguration = {
-        };
-
         this.clickViewConfiguration = () => {
             $log.debug("clickViewConfiguration");
             $state.go("app.traceableconfiguration.tcdetailconfiguration");
@@ -82,7 +79,7 @@ class TcDetailController {
         this.clickDeviceApprovalQuestionCancel = () => {
             $log.debug("clickDeviceApprovalQuestionCancel");
             $('#myModal').modal('hide');
-        };        
+        };
         this.clickDeviceApprovalQuestionOk = () => {
             $log.debug("clickDeviceApprovalQuestionOk");
             $('#myModal').on('hidden.bs.modal', function (e) {
@@ -90,7 +87,210 @@ class TcDetailController {
             });
             $('#myModal').modal('hide');
         };
-        
+
+        function RenderGrid(){
+            var serialNumbers = [
+                { key: 0, value: '' },
+                { key: 1, value: 'GE1234' },
+                { key: 2, value: 'GE1235' },
+                { key: 3, value: 'GE1236' }
+            ];
+            var lotCodes = [
+                { key: 0, value: '' },
+                { key: 1, value: 'L1222' },
+                { key: 2, value: 'L12234' }
+            ];
+            var heatCodes = [
+                { key:0, value:''},
+                { key:1, value:'asdf'}
+            ];
+
+            var lookups = {
+                serialNumber: {
+                    dataSource: serialNumbers,
+                    valueExpr: 'key',
+                    displayExpr: 'value'
+                },
+                lotCodes : {
+                    dataSource: lotCodes,
+                    valueExpr: 'key',
+                    displayExpr: 'value'
+                },
+                heatCode:{
+                    dataSource: heatCodes,
+                    valueExpr: 'key',
+                    displayExpr: 'value'}
+            }
+
+            var columns = [
+                {
+                    alignment: "center",
+                    dataField:'ID',
+                    visible:false
+                },
+                {
+                    alignment: "center",
+                    caption:'Serial Number',
+                    cellTemplate: function (container, options) {
+                        $log.debug("SerialNumber", [container, options]);
+                        var data = options.data.SerialNumber;
+                        $log.debug('SerialNumber', data);
+                        if (data !== null && data !== 0 ) {
+                            container[0].innerText = options.displayValue;
+                            container.css('background-color', '#01FFFF');
+                        }
+                    },
+                    dataField:'SerialNumber',
+                    lookup: lookups.serialNumber,
+                },
+                {
+                    alignment: "center",
+                    caption:'Lot Code',
+                    cellTemplate: function (container, options) {
+                        var data = options.data.LotCode;
+                        $log.debug('lotCode', data);
+                        if (data !== null && data !== 0 ) {
+                            container[0].innerText = options.displayValue;
+                            container.css('background-color', '#01FFFF');
+                        }
+                    },
+                    dataField:'LotCode',
+                    lookup: lookups.lotCodes
+                },
+                {
+                    alignment: "center",
+                    caption:'Heat Code',
+                    cellTemplate: function (container, options) {
+                        var data = options.data.HeatCode;
+                        $log.debug('heatCode', data);
+                        if (data !== null && data !== 0 ) {
+                            container[0].innerText = options.displayValue;
+                            container.css('background-color', '#01FFFF');
+                        }
+                    },
+                    dataField:'HeatCode'
+                },
+                {
+                    alignment: "center",
+                    caption:'Quantity',
+                    cssClass: 'readonly',
+                    dataField:'Quantity'
+                },
+                {
+                    alignment: "center",
+                    caption:'Part Number',
+                    dataField:'PartNumber'
+                },
+                {
+                    alignment: "center",
+                    caption:'Description',
+                    cssClass: 'readonly',
+                    dataField:'Description'
+                },
+                {
+                    alignment: "center",
+                    caption:'Ref Designator',
+                    cssClass: 'readonly',
+                    dataField:'ReferenceDesignator'
+                },
+                {
+                    alignment: "center",
+                    caption:'Design Revision',
+                    cssClass: 'readonly',
+                    dataField:'DesignRevision'
+                }
+            ]
+
+            var dataSource = [
+            {
+                ID:0,
+                SerialNumber:1,
+                LotCode:0,
+                HeatCode:0,
+                Quantity:1,
+                PartNumber:"ABC",
+                Description:"Bracket",
+                ReferenceDesignator:"R17",
+                DesignRevision:"B",
+            },
+            {
+                ID:1,
+                SerialNumber:0,
+                LotCode:1,
+                HeatCode:0,
+                Quantity:3,
+                PartNumber:"123",
+                Description:"Clip",
+                ReferenceDesignator:"",
+                DesignRevision:"",
+            },
+            {
+                ID:2,
+                SerialNumber:0,
+                LotCode:2,
+                HeatCode:0,
+                Quantity:3,
+                PartNumber:"456",
+                Description:"Module",
+                ReferenceDesignator:"",
+                DesignRevision:"",
+            },
+            {
+                ID:3,
+                SerialNumber:0,
+                LotCode:0,
+                HeatCode:0,
+                Quantity:1,
+                PartNumber:"TYY77",
+                Description:"Module",
+                ReferenceDesignator:"",
+                DesignRevision:"",
+            },
+            {
+                ID:4,
+                SerialNumber:0,
+                LotCode:0,
+                HeatCode:0,
+                Quantity:1,
+                PartNumber:"TYY77",
+                Description:"Module",
+                ReferenceDesignator:"",
+                DesignRevision:"",
+            },
+            {
+                ID:5,
+                SerialNumber:0,
+                LotCode:0,
+                HeatCode:0,
+                Quantity:1,
+                PartNumber:"TYY77",
+                Description:"Module",
+                ReferenceDesignator:"",
+                DesignRevision:"",
+            },
+            ]
+
+            // Lookup Data for drop downs
+            var serialNumbers = [
+                { key: 1, value: 'GE1234' },
+                { key: 2, value: 'GE1235' },
+                { key: 3, value: 'GE1236' }
+            ];
+
+            let result = {
+                columns:columns,
+                dataSource:dataSource,
+                editing: {
+                    editMode: 'cell',
+                    editEnabled: true
+                },
+                paging:{pageSize:4},
+                rowAlternationEnabled:true,
+                wordWrapEnabled:true
+            };
+            return result;
+        }
+        this.gridConfiguration = RenderGrid();
     }
 }
 
