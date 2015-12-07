@@ -9,3 +9,4 @@ tempFiles
 .tmp
 .idea
 report/
+sh.exe.stackdump
