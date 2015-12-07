@@ -2,8 +2,10 @@
 import $log from 'hlog';
 
 class NcClosureController {
-    constructor() {
+    constructor($log, $state) {
         this.name = 'ncclosure';
+        this.$log = $log;
+        this.$state = $state;
 
         this.ncNumber = 'PD12345';
         this.ncQuantity = 10;
@@ -32,27 +34,25 @@ class NcClosureController {
         this.dispositionInstructions = "Rework / Repair Disposition Instruction Example";
         this.closureComments = "Final Closure Comments";
 
-
-
         this.clickReassign = () => {
             $log.debug("clickReassign");
-            location.href = '#app/ncreassign';
+            $state.go("app.nonconformance.ncreassign");
         };
         this.clickShowHeader = () => {
             $log.debug("clickShowHeader");
-            location.href = '#app/ncshowheader';
+            $state.go("app.nonconformance.ncheader");
         };
         this.clickSave = () => {
             $log.debug("showclickSaveHeader");
-            location.href = '#app/nclisting';
+            $state.go("app.nonconformance.nclist");
         };
         this.clickProcess = () => {
             $log.debug("clickProcess");
-            location.href = '#app/ncselectlogin';
+            $state.go("app.nonconformance.ncsecuritygrouploginid");
         };
         this.clickAllocateDeallocate = () => {
             $log.debug("clickAllocateDeallocate");
-            location.href = '#app/nccreatesn';
+            $state.go("app.nonconformance.ncserialnumbersallocatecreate");
         };
 
         this.clickFirst = () => {
@@ -78,7 +78,7 @@ class NcClosureController {
         };
         this.clickTaskPlan = () => {
             $log.debug("clickCancel");
-            location.href = '#app/nctaskplan';
+            $state.go("app.nonconformance.nctaskplan");
         };
     }
 }

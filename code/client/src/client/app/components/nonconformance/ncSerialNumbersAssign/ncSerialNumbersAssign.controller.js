@@ -2,8 +2,11 @@
 import $log from 'hlog';
 
 class NcSerialNumbersAssignController {
-    constructor() {
+    constructor($log, $state) {
         this.name = 'ncSerialNumbersAssign';
+        this.$log = $log;
+        this.$state = $state;
+
         this.currentPage = 0;
         this.pageSize = 50;
         this.allSelected = false;
@@ -260,7 +263,7 @@ class NcSerialNumbersAssignController {
 
     onclickCancel() {
         $log.info('Create NC Cancel Onclick');
-        location.href = '#app/nclisting';
+        this.$state.go("app.nonconformance.nclist");
     }
 
     onclickCreateNC(selecteditems) {
@@ -271,7 +274,7 @@ class NcSerialNumbersAssignController {
                 this.serialNumberList.splice(i, 1);
             }
         }
-        location.href = '#app/nccreate';
+        this.$state.go("app.nonconformance.nccreate");
     }
 }
 

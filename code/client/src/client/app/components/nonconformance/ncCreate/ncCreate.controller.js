@@ -2,16 +2,16 @@
 import $log from 'hlog';
 
 class NcCreateController {
-    constructor($log) {
-        $log.debug("NavToShowHeader");
-        $log.debug("NccreateController::constructor");
+    constructor($log, $state) {
         this.name = 'nccreate';
+        this.$log = $log;
+        this.$state = $state;
+
         this.ncNumber = 'PD12345';
         this.ncQuantity = 10;
         this.ncStatus = "NEW";
         this.assignedTo = "DP1234";
         this.summary = "W/O: 123456 Operation: IRD Step Order : 20 Part Number: GE 1234";
-        location.href = '#nclisting'
 
         this.letterCurrent = "A";
         this.letterHighest = "B";
@@ -30,27 +30,27 @@ class NcCreateController {
 
     clickReassign() {
         $log.debug("clickReassign");
-        location.href = '#app/ncreassign';
+        this.$state.go("app.nonconformance.ncreassign");
     }
 
     clickShowHeader() {
         $log.debug("clickShowHeader");
-        location.href = '#app/ncshowheader';
+        this.$state.go("app.nonconformance.ncheader");
     }
 
     clickSave() {
         $log.debug("showclickSaveHeader");
-        location.href = '#app/nclisting'
+        this.$state.go("app.nonconformance.nclist");
     }
 
     clickProcess() {
         $log.debug("clickProcess");
-        location.href = '#app/ncselectlogin';
+        this.$state.go("app.nonconformance.ncsecuritygrouploginid");
     }
 
     clickAllocateDeallocate() {
         $log.debug("clickAllocateDeallocate");
-        location.href = '#app/nccreatesn';
+        this.$state.go("app.nonconformance.ncserialnumbersallocatecreate");
     }
 
     clickFirst() {

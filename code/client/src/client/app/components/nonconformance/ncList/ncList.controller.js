@@ -2,8 +2,11 @@
 import $log from 'hlog';
 
 class NcListController {
-    constructor(){
+    constructor($log, $state) {
         this.name = 'ncList';
+        this.$log = $log;
+        this.$state = $state;
+
         this.hidden = true;
 
         this.gridDataSourceConfiguration = {
@@ -167,7 +170,6 @@ class NcListController {
     }
 
     get gridConfiguration() {
-
         var gridColumns = [
                   {
                       alignment: "center",
@@ -208,7 +210,7 @@ class NcListController {
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             onRowClick: function (selecteditems) {
-                location.href = '#app/ncclosure';
+                this.vm.$state.go("app.nonconformance.ncclosure");
             },
             selection: { mode: 'single' },
             stateStoring: {
@@ -233,12 +235,11 @@ class NcListController {
     }// End of Constructor
 
     navToIpInspectionDetail() {
-        location.href = "#app/nctaskplanscreen";
+       this.$state.go("app.nonconformance.nctaskplan");
     }
 
     navToCreateNC() {
-        $log.debug('Nave to Create NC Onclick');
-        location.href = '#app/ncserialcreate';
+        this.$state.go("app.nonconformance.ncserialnumbersallocatecreate");
     }
 }
 

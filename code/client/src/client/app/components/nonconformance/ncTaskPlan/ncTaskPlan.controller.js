@@ -2,8 +2,11 @@
 import $log from 'hlog';
 
 class NcTaskPlanController {
-    constructor() {
+    constructor($log, $state) {
         this.name = 'ncTaskPlan';
+        this.$log = $log;
+        this.$state = $state;
+
         this.gridDataSourceConfiguration = {
             store: [
                 {
@@ -123,7 +126,7 @@ class NcTaskPlanController {
     }
 
     navToEditNc(e) {
-        location.href = "#app/ncclosure";
+        this.$state.go("app.nonconformance.ncclosure");
     }
 
     get gridConfiguration() {
@@ -258,6 +261,5 @@ class NcTaskPlanController {
 
     }
 }
-
 
 export default NcTaskPlanController;

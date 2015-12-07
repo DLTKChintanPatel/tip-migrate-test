@@ -2,14 +2,16 @@
 import $log from 'hlog';
 
 class NcReassignController {
-    constructor(){
+    constructor($log, $state) {
         this.name = 'ncReassign';
+        this.$log = $log;
+        this.$state = $state;
+
         this.searchContent="person";
         this.currentlyAssignedTo="Santa";
 
         this.queryListTabActive=true;
         this.resultListTabActive=false;
-
 
         this.gridDataSourceConfiguration = {
             store: [
@@ -231,7 +233,7 @@ class NcReassignController {
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             onRowClick: function (selecteditems) {
-                location.href = '#';
+                // TODO: go somewhere
             },
             selection: { mode: 'single' },
             stateStoring: {
@@ -285,7 +287,7 @@ class NcReassignController {
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             onRowClick: function (selecteditems) {
-                location.href = '#';
+                // TODO: Go somewhere
             },
             selection: { mode: 'single' },
             stateStoring: {
@@ -315,12 +317,12 @@ class NcReassignController {
 
     onClickQueryCancel(){
         $log.info('onClickQueryCancel()');
-        location.href='#app/ncclosure';
+        this.$state.go("app.nonconformance.ncclosure");
     }
 
     onClickResultListOk() {
         $log.info('onClickResultListOk()');
-        location.href='#app/ncclosure';
+        this.$state.go("app.nonconformance.ncclosure");
     }
 
     onClickResultListCancel(){

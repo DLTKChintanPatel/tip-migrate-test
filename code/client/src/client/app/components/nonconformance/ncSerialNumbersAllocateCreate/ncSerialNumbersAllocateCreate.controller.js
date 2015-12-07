@@ -2,8 +2,11 @@
 import $log from 'hlog';
 
 class NcSerialNumbersAllocateCreateController {
-    constructor(){
+    constructor($log, $state) {
         this.name = 'ncSerialNumbersAllocateCreate';
+        this.$log = $log;
+        this.$state = $state;
+
         this.currentPage = 0;
         this.pageSize = 50;
         this.allSelected = false;
@@ -23,6 +26,7 @@ class NcSerialNumbersAllocateCreateController {
         }];
 
     }// end of constructor
+
     numberOfPages() {
         $log.debug('number of pages called');
         return Math.ceil(this.serialNumberList.length / this.pageSize);
@@ -38,7 +42,7 @@ class NcSerialNumbersAllocateCreateController {
 
     onclickCancel() {
         $log.info('Create SN Cancel Onclick');
-        location.href = '#app/nccreate';
+        this.$state.go("app.nonconformance.nclist");
     }
 
     onclickCreateNC(selecteditems) {
@@ -49,7 +53,7 @@ class NcSerialNumbersAllocateCreateController {
                 this.serialNumberList.splice(i, 1);
             }
         }
-        location.href = '#app/nccreate';
+        this.$state.go("app.nonconformance.nccreate");
     }
 }
 

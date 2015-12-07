@@ -2,8 +2,11 @@
 import $log from 'hlog';
 
 class NcSecurityGroupLoginIdController {
-    constructor() {
+    constructor($log, $state) {
         this.name = 'ncSecurityGroupLoginId';
+        this.$log = $log;
+        this.$state = $state;
+
         this.selectedUserId = '';
         this.gridDataSourceConfiguration = {
             store: [
@@ -89,7 +92,6 @@ class NcSecurityGroupLoginIdController {
     }// End of Constructor
 
     get gridConfiguration() {
-
         var gridColumns = [
             {
                 alignment: "center",
@@ -139,7 +141,7 @@ class NcSecurityGroupLoginIdController {
 
     onclickSelectLogin() {
         $log.info('Assigned User: ' + this.selectedUserId);
-        location.href = '#app/nclisting';
+        this.$state.go("app.nonconformance.nclist");
     }
 
     onRowClick(e) {
