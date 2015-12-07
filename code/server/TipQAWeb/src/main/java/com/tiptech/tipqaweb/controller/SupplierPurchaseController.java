@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPurchaseResponseDTO;
 import com.tiptech.tipqaweb.service.SupplierPurchaseService;
 import java.util.List;
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,11 +19,19 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
 public class SupplierPurchaseController {
+    
+    final static Logger logger = Logger.getLogger(SupplierPurchaseController.class);
+    
     @Autowired
     SupplierPurchaseService supplierPurchaseService;
     
     @RequestMapping(value = "/SupplierPurchaseOrder", method = RequestMethod.PUT)
-    public @ResponseBody List<SupplierPurchaseResponseDTO> getSupplierPurchase(@RequestBody PortalRequestDTO req) throws Exception{
+    public @ResponseBody List<SupplierPurchaseResponseDTO> getSupplierPurchase(@RequestBody PortalRequestDTO req){
+        try {
         return supplierPurchaseService.getSupplierPurchaseOrder(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            return null;
+        }
     }
 }

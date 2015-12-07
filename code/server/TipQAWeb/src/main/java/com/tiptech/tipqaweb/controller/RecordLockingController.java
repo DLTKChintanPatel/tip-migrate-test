@@ -4,6 +4,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqaweb.dto.RecordLockingRequestDTO;
 import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaweb.service.RecordLockingService;
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,26 +14,38 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class RecordLockingController {
     
+    final static Logger logger = Logger.getLogger(RecordLockingController.class);
+    
     @Autowired
     RecordLockingService recordLockingService;
     
     @RequestMapping(value = "/lockRecord", method = RequestMethod.PUT)
-    public RecordLockingResponseDTO lockRecord(@RequestBody RecordLockingRequestDTO req) throws Exception{
-        Long lockSN = req.getLockSN();
-        String moduleCode = req.getModuleCode();
-        String loginId = req.getLoginId();
-        String businessUnit = req.getBusinessUnit();
-        RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit);
-        return recordLockingResponseDTO;
+    public RecordLockingResponseDTO lockRecord(@RequestBody RecordLockingRequestDTO req){
+        try {
+            Long lockSN = req.getLockSN();
+            String moduleCode = req.getModuleCode();
+            String loginId = req.getLoginId();
+            String businessUnit = req.getBusinessUnit();
+            RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit);
+            return recordLockingResponseDTO;
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            return null;
+        }
     }
     
     @RequestMapping(value = "/unLockRecord", method = RequestMethod.PUT)
-    public RecordLockingResponseDTO unLockRecord(@RequestBody RecordLockingRequestDTO req) throws Exception{
-        Long lockSN = req.getLockSN();
-        String moduleCode = req.getModuleCode();
-        String loginId = req.getLoginId();
-        String businessUnit = req.getBusinessUnit();
-        RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.unLockRecord(lockSN, moduleCode, loginId, businessUnit);
-        return recordLockingResponseDTO;
+    public RecordLockingResponseDTO unLockRecord(@RequestBody RecordLockingRequestDTO req){
+        try {
+            Long lockSN = req.getLockSN();
+            String moduleCode = req.getModuleCode();
+            String loginId = req.getLoginId();
+            String businessUnit = req.getBusinessUnit();
+            RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.unLockRecord(lockSN, moduleCode, loginId, businessUnit);
+            return recordLockingResponseDTO;
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            return null;
+        }
     }
 }

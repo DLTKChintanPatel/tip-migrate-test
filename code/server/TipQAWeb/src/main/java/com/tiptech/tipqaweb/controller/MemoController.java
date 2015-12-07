@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqaweb.dto.MemoRequestDTO;
 import com.tiptech.tipqaweb.dto.MemoResponseDTO;
 import com.tiptech.tipqaweb.service.MemoService;
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class MemoController {
 
+    final static Logger logger = Logger.getLogger(MemoController.class);
+    
     @Autowired
     private MemoService memoService;
 
@@ -26,15 +29,20 @@ public class MemoController {
         try {
             resp = memoService.getMemoText(req, req.getBusinessUnit());
         } catch (Exception e) {
-            // TODO: ADD logging here.
-            // TODO: return error message to user.
+            logger.error(e.getMessage());
+            return null;
         }
         return resp;
     }
     
     @RequestMapping(value = "/getMemoHistText", method = RequestMethod.PUT)
-    public @ResponseBody MemoResponseDTO getMemoHistText(@RequestBody MemoRequestDTO request) throws Exception{
-        MemoResponseDTO response = memoService.getMemoHistText(request);
-        return response;
+    public @ResponseBody MemoResponseDTO getMemoHistText(@RequestBody MemoRequestDTO request){
+        try {
+            MemoResponseDTO response = memoService.getMemoHistText(request);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            return null;
+        }
     }
 }

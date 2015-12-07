@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAssociatedDocumentsResponseDTO;
 import com.tiptech.tipqaweb.service.SupplierAssociatedDocumentsService;
 import java.util.List;
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,12 +24,19 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
 public class SupplierAssociatedDocumentsController {
+    
+    final static Logger logger = Logger.getLogger(SupplierAssociatedDocumentsController.class);
+    
     @Autowired
     SupplierAssociatedDocumentsService supplierAssociatedDocumentsService;
     
     @RequestMapping(value = "/SupplierAssociatedDocuments", method = RequestMethod.PUT)
-    public  @ResponseBody List<SupplierAssociatedDocumentsResponseDTO> getSupplierAssociatedDocuments(@RequestBody PortalRequestDTO req) throws Exception {
-        return supplierAssociatedDocumentsService.getSupplierAssociatedDocuments(req);
-        
+    public  @ResponseBody List<SupplierAssociatedDocumentsResponseDTO> getSupplierAssociatedDocuments(@RequestBody PortalRequestDTO req){
+        try {
+            return supplierAssociatedDocumentsService.getSupplierAssociatedDocuments(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            return null;
+        }
     }
 }

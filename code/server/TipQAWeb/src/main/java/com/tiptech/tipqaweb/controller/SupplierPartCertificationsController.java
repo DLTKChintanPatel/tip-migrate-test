@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPartCertificationsResponseDTO;
 import com.tiptech.tipqaweb.service.SupplierPartCertificationsService;
 import java.util.List;
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,11 +24,19 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
 public class SupplierPartCertificationsController {
+    
+    final static Logger logger = Logger.getLogger(SupplierPartCertificationsController.class);
+    
     @Autowired
     private SupplierPartCertificationsService partCertificationsService;
     
     @RequestMapping(value = "/SupplierPartCertifications", method = RequestMethod.PUT)
-    public @ResponseBody List<SupplierPartCertificationsResponseDTO> getSupplierApprovals(@RequestBody PortalRequestDTO req) throws Exception{
-        return partCertificationsService.getPartCertifications(req);
+    public @ResponseBody List<SupplierPartCertificationsResponseDTO> getSupplierApprovals(@RequestBody PortalRequestDTO req){
+        try {
+            return partCertificationsService.getPartCertifications(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            return null;
+        }
     }
 }

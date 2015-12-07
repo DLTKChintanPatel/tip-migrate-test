@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqaweb.service.NonconformanceService;
 import java.util.List;
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,14 +24,22 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
 public class NonconformanceController {
+    
+    final static Logger logger = Logger.getLogger(NonconformanceController.class);
+    
     @Autowired
     private NonconformanceService nonconformanceService;
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new request method for standard nonconformances.
     @RequestMapping(value = "/PortalNonconformances", method = RequestMethod.PUT)
-    public @ResponseBody List<PortalNonconformanceResponseDTO> getPortalNonconformances(@RequestBody PortalRequestDTO req) throws Exception{
-        return nonconformanceService.getPortalNonconformances(req);
+    public @ResponseBody List<PortalNonconformanceResponseDTO> getPortalNonconformances(@RequestBody PortalRequestDTO req){
+        try {
+            return nonconformanceService.getPortalNonconformances(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            return null;
+        }
     }
     
 }

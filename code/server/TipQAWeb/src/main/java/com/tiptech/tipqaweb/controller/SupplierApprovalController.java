@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierApprovalResponseDTO;
 import com.tiptech.tipqaweb.service.SupplierApprovalService;
 import java.util.List;
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,11 +24,19 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
 public class SupplierApprovalController {
+    
+    final static Logger logger = Logger.getLogger(SupplierApprovalController.class);
+    
     @Autowired
     private SupplierApprovalService supplierApprovalService;
     
     @RequestMapping(value = "/SupplierApprovalHistory", method = RequestMethod.PUT)
-    public @ResponseBody List<SupplierApprovalResponseDTO> getSupplierApprovals(@RequestBody PortalRequestDTO req) throws Exception{
-        return supplierApprovalService.getSupplierApprovalHistory(req);
+    public @ResponseBody List<SupplierApprovalResponseDTO> getSupplierApprovals(@RequestBody PortalRequestDTO req){
+        try {
+            return supplierApprovalService.getSupplierApprovalHistory(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            return null;
+        }
     }
 }

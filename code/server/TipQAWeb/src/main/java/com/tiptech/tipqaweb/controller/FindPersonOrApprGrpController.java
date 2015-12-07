@@ -4,6 +4,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqaweb.dto.FindPersonOrApprGrpRequestDTO;
 import com.tiptech.tipqaweb.dto.FindPersonOrApprGrpResponseDTO;
 import com.tiptech.tipqaweb.service.FindPersonOrApprGrpService;
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,13 +13,20 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class FindPersonOrApprGrpController {
-        
+    
+    final static Logger logger = Logger.getLogger(FindPersonOrApprGrpController.class);
+    
     @Autowired
     FindPersonOrApprGrpService findPersonOrApprGrpService;
     
     @RequestMapping(value = "/findPersonOrApprGrp", method = RequestMethod.PUT)
-    public FindPersonOrApprGrpResponseDTO findPersonOrApprGrp(@RequestBody FindPersonOrApprGrpRequestDTO request) throws Exception{
-        FindPersonOrApprGrpResponseDTO response = findPersonOrApprGrpService.findPersonOrApprGrp(request);
-        return response;
+    public FindPersonOrApprGrpResponseDTO findPersonOrApprGrp(@RequestBody FindPersonOrApprGrpRequestDTO request){
+        try{
+            FindPersonOrApprGrpResponseDTO response = findPersonOrApprGrpService.findPersonOrApprGrp(request);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            return null;
+        }
     } 
 }
