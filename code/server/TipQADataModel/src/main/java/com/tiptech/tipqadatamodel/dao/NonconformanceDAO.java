@@ -6,7 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.dto.NonconformanceResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.time.LocalDateTime;
@@ -35,7 +35,8 @@ public class NonconformanceDAO {
     @Autowired
     private SecurityDAO securityDAO;
     
-    public List<NonconformanceResponseDTO> getNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) {
+    //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
+    public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) {
         try {
             //Base query:
             StringBuilder sql = new StringBuilder(2048);
@@ -156,9 +157,9 @@ public class NonconformanceDAO {
             }
             
             List<Nonconform> results = query.list();
-            List<NonconformanceResponseDTO> nonconformances = new ArrayList(results.size());
+            List<PortalNonconformanceResponseDTO> nonconformances = new ArrayList(results.size());
             for (Nonconform nonconformance: results){
-                NonconformanceResponseDTO response = new NonconformanceResponseDTO();
+                PortalNonconformanceResponseDTO response = new PortalNonconformanceResponseDTO();
                 response.setSiteCode(nonconformance.getSiteCode());
                 response.setBusinessUnit(nonconformance.getBusinessUnit());
                 response.setNcNumber(nonconformance.getNcnumber());

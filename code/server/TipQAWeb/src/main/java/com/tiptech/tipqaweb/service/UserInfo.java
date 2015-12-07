@@ -5,7 +5,9 @@
  */
 package com.tiptech.tipqaweb.service;
 
+import java.io.Serializable;
 import java.util.Map;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
 import org.springframework.stereotype.Component;
@@ -17,7 +19,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Scope(value="session", proxyMode=ScopedProxyMode.TARGET_CLASS)
-public class UserInfo {
+public class UserInfo implements Serializable {
     private boolean isAuthenticated;
     private String businessUnit;
     private String masterBusinessUnit;

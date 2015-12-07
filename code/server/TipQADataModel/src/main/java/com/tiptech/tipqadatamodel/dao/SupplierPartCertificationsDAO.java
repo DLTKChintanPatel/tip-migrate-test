@@ -36,8 +36,8 @@ public class SupplierPartCertificationsDAO {
         Criteria cr = session.createCriteria(SrPnCert.class);
         cr.add(Restrictions.eq("supplierNumber", aPartCertificationsRequest.getSupplier()));
         
-        if (aPartCertificationsRequest.getMBU() != null) {
-            String businessUnits[] = {aPartCertificationsRequest.getBusinessUnit(), aPartCertificationsRequest.getMBU()};
+        if (aPartCertificationsRequest.getMasterBusinessUnit() != null) {
+            String businessUnits[] = {aPartCertificationsRequest.getBusinessUnit(), aPartCertificationsRequest.getMasterBusinessUnit()};
             cr.add(Restrictions.in("businessUnit", businessUnits));
         }
         else {
