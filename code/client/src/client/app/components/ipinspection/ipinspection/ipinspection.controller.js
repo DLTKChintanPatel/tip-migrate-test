@@ -4,6 +4,7 @@ import $log from 'hlog';
 
 class IpinspectionController {
     constructor(IpListingService) {
+        // 31156: IP Inspection Listing screen - View Logic
         this.name = 'ipinspection';
         this.hidden = true;
         this.ipservice = IpListingService;
@@ -62,7 +63,7 @@ class IpinspectionController {
             headerFilter: {
                 visible: true
             },
-            rowAlternationEnabled: true,            
+            rowAlternationEnabled: true,
             onRowClick: (e)=> { this.navToIpInspectionDetail(e);},
             selection: { mode: 'single' },
             stateStoring: {
@@ -97,7 +98,7 @@ class IpinspectionController {
           return this.gridConfig;
         });
   }
-  
+
     navToIpInspectionDetail(e) {
         $log.info('navToIpInspectionDetail');
         $log.info(e.data);

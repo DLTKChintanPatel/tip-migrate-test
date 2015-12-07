@@ -3,6 +3,8 @@ import $log from 'hlog';
 
 class TcDeviceApprovalController {
     constructor($log, $state){
+        // 31170: TC Device Approval screen – HTML
+
         this.name = 'tcdeviceapproval';
         this.$log = $log;
         this.$state = $state;

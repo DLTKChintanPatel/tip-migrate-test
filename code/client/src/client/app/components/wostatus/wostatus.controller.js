@@ -2,8 +2,10 @@
 import $log from 'hlog';
 
 class WostatusController {
-	constructor(){
-		this.name = 'wostatus';
+    constructor(){
+        // 31171: WO Status screen – HTML
+
+        this.name = 'wostatus';
         this.toggleButtonText = 'Show Current Operation';
         this.toggleLabelText = 'View all Operations';
         this.viewAll = true;

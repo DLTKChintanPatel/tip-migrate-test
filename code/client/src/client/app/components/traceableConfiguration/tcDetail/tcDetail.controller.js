@@ -3,6 +3,8 @@ import $log from 'hlog';
 
 class TcDetailController {
     constructor($log, $state){
+        // 31166: Traceable Configuration screen – HTML
+
         this.$log = $log;
         this.$state = $state;
         $log.debug("TcDetailController!");
