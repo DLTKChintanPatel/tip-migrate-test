@@ -78,6 +78,7 @@ public class InspectionService {
             BeanUtils.copyProperties(ipRecord, inspectionResponseDTO);
             ipRecord.setWorkOrder(inspectionResponseDTO.getOrderNum());
             ipRecord.setOperationCode(inspectionResponseDTO.getOperation() == null ? "N/A" : inspectionResponseDTO.getOperation());
+            ipRecord.setRStatus("A");
             
             inspectionDAO.saveIpRecord(ipRecord);
         } else {
