@@ -7,9 +7,8 @@ class TcDeviceApprovalController {
         this.$log = $log;
         this.$state = $state;
         this.exceptionTxt = '';
-
     }
-	
+
     onclickOK(){
         $log.info('onclickOK Onclick');
         this.$state.go("app.traceableconfiguration.tcdetail");
@@ -30,6 +29,5 @@ class TcDeviceApprovalController {
         this.exceptionTxt = '';
     }
 }
-
 
 export default TcDeviceApprovalController;

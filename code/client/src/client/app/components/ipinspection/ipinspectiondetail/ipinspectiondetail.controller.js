@@ -320,7 +320,7 @@ class IpinspectiondetailController {
                     editMode: 'cell',
                     editEnabled: true
                 },
-                paging: { pageSize: 8 },
+                paging: { pageSize: 4 },
                 rowAlternationEnabled: true,
                 selection: { mode: 'single' },
                 wordWrapEnabled: true

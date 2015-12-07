@@ -21,3 +21,15 @@ tcdetailconfiguration hr {
     background-color: black;
     height: 2px;
 }
+
+tcdetailconfiguration .redGridRow{
+    background-color:red !important;
+}
+
+tcdetailconfiguration .greenGridRow{
+    background-color:#00CC00 !important;
+}
+
+/*.dx-datagrid .dx-row-alt > td {
+    background-color: rgba(186, 213, 237, 0.2);
+}*/
