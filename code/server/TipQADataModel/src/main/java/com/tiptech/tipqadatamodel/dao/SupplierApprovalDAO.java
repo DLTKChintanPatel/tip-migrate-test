@@ -45,8 +45,8 @@ public class SupplierApprovalDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         
-        if (aSupplierApprovalRequest.getMBU() != null) {
-            query.setParameter("MBU", aSupplierApprovalRequest.getMBU());
+        if (aSupplierApprovalRequest.getMasterBusinessUnit() != null) {
+            query.setParameter("MBU", aSupplierApprovalRequest.getMasterBusinessUnit());
         } else {
             query.setParameter("MBU", "");
         }

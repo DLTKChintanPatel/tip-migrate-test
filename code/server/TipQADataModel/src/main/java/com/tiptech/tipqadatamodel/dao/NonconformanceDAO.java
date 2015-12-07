@@ -6,7 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.dto.NonconformanceResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.time.LocalDateTime;
@@ -35,10 +35,12 @@ public class NonconformanceDAO {
     @Autowired
     private SecurityDAO securityDAO;
     
-    public List<NonconformanceResponseDTO> getNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) throws Exception{
-        //Base query:
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT distinct n.* "
+    //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
+    public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) {
+        try {
+            //Base query:
+            StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT distinct n.* "
 //                    + " n.NC_TYPE, "
 //                    + " n.NC_PN, "
 //                    + " n.NC_DATE_CREAT, "
@@ -49,130 +51,133 @@ public class NonconformanceDAO {
 //                    + " n.BUSINESS_UNIT, "
 //                    + " n.NC_LOCATION, "
 //                    + " n.SITE_CODE "
-        );
-        sql.append(" FROM NONCONFORM n ");
-        sql.append(" LEFT JOIN NC_TYPE_HIST ON n.NC_TYPE = NC_TYPE_HIST.TYPE_CODE ");
-        sql.append(" AND n.NC_TYPE_REV = NC_TYPE_HIST.TYPE_REV  ");
-        sql.append(" AND n.BUSINESS_UNIT = NC_TYPE_HIST.BUSINESS_UNIT ");
-        sql.append(" LEFT JOIN NCLINE_C ON n.NCSN = NCLINE_C.NCSN ");
-        sql.append(" AND n.BUSINESS_UNIT = NCLINE_C.BUSINESS_UNIT ");
-        sql.append(" LEFT JOIN NCLINE_D ON n.NCSN = NCLINE_D.NCSN ");
-        sql.append(" AND n.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT ");
-        sql.append(" WHERE (n.BUSINESS_UNIT = :BUSINESS_UNIT) ");
-
-        //Now we append additional filters based on session information:
-        if (portalRequest.getCustomer() != null) {
-            sql.append(" AND (n.CUSTOMER_NUMBER = :CUST_NUM) ");
-        }
-
-        if (portalRequest.getSupplier() != null) {
-            sql.append(" AND (n.NC_SUPPLIER = :SUPPLIER) ");
-
-
-            if (portalRequest.getActivateSupplierBySiteCode() && portalRequest.getSiteCode() != null) {
-                sql.append(" AND (n.SITE_CODE = :SITE_CODE) ");
+            );
+            sql.append(" FROM NONCONFORM n ");
+            sql.append(" LEFT JOIN NC_TYPE_HIST ON n.NC_TYPE = NC_TYPE_HIST.TYPE_CODE ");
+            sql.append(" AND n.NC_TYPE_REV = NC_TYPE_HIST.TYPE_REV  ");
+            sql.append(" AND n.BUSINESS_UNIT = NC_TYPE_HIST.BUSINESS_UNIT ");
+            sql.append(" LEFT JOIN NCLINE_C ON n.NCSN = NCLINE_C.NCSN ");
+            sql.append(" AND n.BUSINESS_UNIT = NCLINE_C.BUSINESS_UNIT ");
+            sql.append(" LEFT JOIN NCLINE_D ON n.NCSN = NCLINE_D.NCSN ");
+            sql.append(" AND n.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT ");
+            sql.append(" WHERE (n.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+            
+            //Now we append additional filters based on session information:
+            if (portalRequest.getCustomer() != null) {
+                sql.append(" AND (n.CUSTOMER_NUMBER = :CUST_NUM) ");
+            }
+            
+            if (portalRequest.getSupplier() != null) {
+                sql.append(" AND (n.NC_SUPPLIER = :SUPPLIER) ");
+            
+            
+                if (portalRequest.getActivateSupplierBySiteCode() && portalRequest.getSiteCode() != null) {
+                    sql.append(" AND (n.SITE_CODE = :SITE_CODE) ");
+                }
+            
+                sql.append(" AND (n.NC_WHO_RESP = :LOGIN_ID ");
+                sql.append(" OR NC_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE = 'T' ");
+                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' ");
+                sql.append(" AND NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'C' ");
+                sql.append(" AND NCLINE_C.CA_CODE ");
+                sql.append(" IN (SELECT CAUSE_CODE ");
+                sql.append(" FROM G_CAUSE_CODES ");
+                sql.append(" WHERE ALLOW_PORTAL_VIEW = 'T' ");
+                sql.append(" OR CHARGE_V = 'T')) ");
+                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' ");
+                sql.append(" AND NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'D' ");
+                sql.append(" AND NCLINE_D.CAUSE_CODE ");
+                sql.append(" IN (SELECT CAUSE_CODE ");
+                sql.append(" FROM G_CAUSE_CODES ");
+                sql.append(" WHERE ALLOW_PORTAL_VIEW = 'T' ");
+                sql.append(" OR CHARGE_V = 'T')) ");
+                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' ");
+                sql.append(" AND (NCLINE_D.CAUSE_CODE ");
+                sql.append(" IN (Select CAUSE_CODE ");
+                sql.append(" FROM G_CAUSE_CODES ");
+                sql.append(" WHERE ALLOW_PORTAL_VIEW = 'T' ");
+                sql.append(" OR CHARGE_V = 'T')) ");
+                sql.append(" OR (NCLINE_C.CA_CODE ");
+                sql.append(" IN (SELECT CAUSE_CODE ");
+                sql.append(" FROM G_CAUSE_CODES ");
+                sql.append(" WHERE ALLOW_PORTAL_VIEW = 'T' ");
+                sql.append(" OR CHARGE_V = 'T')))) ");
+            }
+            
+            if (allowedTypes != null && !allowedTypes.isEmpty()) {
+                sql.append(" AND (n.NC_TYPE in (:NC_TYPES)) ");
+            } else {
+                sql.append(" AND (n.NC_TYPE = '999') ");
             }
 
-            sql.append(" AND (n.NC_WHO_RESP = :LOGIN_ID ");
-            sql.append(" OR NC_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE = 'T' ");
-            sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' ");
-            sql.append(" AND NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'C' ");
-            sql.append(" AND NCLINE_C.CA_CODE ");
-            sql.append(" IN (SELECT CAUSE_CODE ");
-            sql.append(" FROM G_CAUSE_CODES ");
-            sql.append(" WHERE ALLOW_PORTAL_VIEW = 'T' ");
-            sql.append(" OR CHARGE_V = 'T')) ");
-            sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' ");
-            sql.append(" AND NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'D' ");
-            sql.append(" AND NCLINE_D.CAUSE_CODE ");
-            sql.append(" IN (SELECT CAUSE_CODE ");
-            sql.append(" FROM G_CAUSE_CODES ");
-            sql.append(" WHERE ALLOW_PORTAL_VIEW = 'T' ");
-            sql.append(" OR CHARGE_V = 'T')) ");
-            sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' ");
-            sql.append(" AND (NCLINE_D.CAUSE_CODE ");
-            sql.append(" IN (Select CAUSE_CODE ");
-            sql.append(" FROM G_CAUSE_CODES ");
-            sql.append(" WHERE ALLOW_PORTAL_VIEW = 'T' ");
-            sql.append(" OR CHARGE_V = 'T')) ");
-            sql.append(" OR (NCLINE_C.CA_CODE ");
-            sql.append(" IN (SELECT CAUSE_CODE ");
-            sql.append(" FROM G_CAUSE_CODES ");
-            sql.append(" WHERE ALLOW_PORTAL_VIEW = 'T' ");
-            sql.append(" OR CHARGE_V = 'T')))) ");
-        }
-
-        if (allowedTypes != null && !allowedTypes.isEmpty()) {
-            sql.append(" AND (n.NC_TYPE in (:NC_TYPES)) ");
-        } else {
-            sql.append(" AND (n.NC_TYPE = '999') ");
-        }
-
-        switch (portalRequest.getRecordStatus()) {
-            case Open:
-                sql.append(" AND (NOT(n.NC_STATUS IN ('CLS','VD'))) ");
-                break;
-            case ClosedInLast365:
-                sql.append(" AND (n.NC_STATUS = 'CLS') AND (n.NC_DATE_CLS >= :DATE) ");
-                break;
-            case All:
-                sql.append(" AND (NOT n.NC_STATUS = 'VD') ");
-                break;
-            default://Do nothing.
-        }
-
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-
-        query.addEntity(Nonconform.class);
-
-        //Set up the sql bindings:
-        query.setParameter("BUSINESS_UNIT", portalRequest.getBusinessUnit());
-
-
-        if (portalRequest.getCustomer() != null) {
-            query.setParameter("CUST_NUM", portalRequest.getCustomer());
-        }
-
-        if (portalRequest.getSupplier() != null) {
-            query.setParameter("SUPPLIER", portalRequest.getSupplier());
-            query.setParameter("LOGIN_ID", portalRequest.getLoginId());
-
-            if (portalRequest.getActivateSupplierBySiteCode() && portalRequest.getSiteCode() != null) {
-                query.setParameter("SITE_CODE", portalRequest.getSiteCode());  
+            switch (portalRequest.getRecordStatus()) {
+                case Open:
+                    sql.append(" AND (NOT(n.NC_STATUS IN ('CLS','VD'))) ");
+                    break;
+                case ClosedInLast365:
+                    sql.append(" AND (n.NC_STATUS = 'CLS') AND (n.NC_DATE_CLS >= :DATE) ");
+                    break;
+                case All:
+                    sql.append(" AND (NOT n.NC_STATUS = 'VD') ");
+                    break;
+                default://Do nothing.
             }
+            
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            
+            query.addEntity(Nonconform.class);
+           
+            //Set up the sql bindings:
+            query.setParameter("BUSINESS_UNIT", portalRequest.getBusinessUnit());
+            
+            
+            if (portalRequest.getCustomer() != null) {
+                query.setParameter("CUST_NUM", portalRequest.getCustomer());
+            }
+            
+            if (portalRequest.getSupplier() != null) {
+                query.setParameter("SUPPLIER", portalRequest.getSupplier());
+                query.setParameter("LOGIN_ID", portalRequest.getLoginId());
+            
+                if (portalRequest.getActivateSupplierBySiteCode() && portalRequest.getSiteCode() != null) {
+                    query.setParameter("SITE_CODE", portalRequest.getSiteCode());  
+                }
+            }
+            
+            if (allowedTypes != null && !allowedTypes.isEmpty()) {
+                query.setParameterList("NC_TYPES", allowedTypes);
+            }
+            
+            
+            if (portalRequest.getRecordStatus() == RecordStatus.ClosedInLast365) {
+                Calendar calendar = Calendar.getInstance(); // this would default to now
+                calendar.add(Calendar.DAY_OF_YEAR, -365);
+                query.setParameter("DATE", calendar.getTime());
+            }
+            
+            List<Nonconform> results = query.list();
+            List<PortalNonconformanceResponseDTO> nonconformances = new ArrayList(results.size());
+            for (Nonconform nonconformance: results){
+                PortalNonconformanceResponseDTO response = new PortalNonconformanceResponseDTO();
+                response.setSiteCode(nonconformance.getSiteCode());
+                response.setBusinessUnit(nonconformance.getBusinessUnit());
+                response.setNcNumber(nonconformance.getNcnumber());
+                response.setNcStatus(nonconformance.getNcStatus());
+                response.setNcPn(nonconformance.getNcPn());
+                response.setNcDateCreat(nonconformance.getNcDateCreat());
+                response.setNcDateCls(nonconformance.getNcDateCls());
+                response.setNcSummary(nonconformance.getNcSummary());
+                response.setNcLocation(nonconformance.getNcLocation());
+                response.setNcProgramCode(nonconformance.getNcProgramcode());
+                
+                nonconformances.add(response);                
+            }
+            
+            return nonconformances;
+        } catch (Exception e) {
+            throw e;
         }
-
-        if (allowedTypes != null && !allowedTypes.isEmpty()) {
-            query.setParameterList("NC_TYPES", allowedTypes);
-        }
-
-
-        if (portalRequest.getRecordStatus() == RecordStatus.ClosedInLast365) {
-            Calendar calendar = Calendar.getInstance(); // this would default to now
-            calendar.add(Calendar.DAY_OF_YEAR, -365);
-            query.setParameter("DATE", calendar.getTime());
-        }
-
-        List<Nonconform> results = query.list();
-        List<NonconformanceResponseDTO> nonconformances = new ArrayList(results.size());
-        for (Nonconform nonconformance: results){
-            NonconformanceResponseDTO response = new NonconformanceResponseDTO();
-            response.setSiteCode(nonconformance.getSiteCode());
-            response.setBusinessUnit(nonconformance.getBusinessUnit());
-            response.setNcNumber(nonconformance.getNcnumber());
-            response.setNcStatus(nonconformance.getNcStatus());
-            response.setNcPn(nonconformance.getNcPn());
-            response.setNcDateCreat(nonconformance.getNcDateCreat());
-            response.setNcDateCls(nonconformance.getNcDateCls());
-            response.setNcSummary(nonconformance.getNcSummary());
-            response.setNcLocation(nonconformance.getNcLocation());
-            response.setNcProgramCode(nonconformance.getNcProgramcode());
-
-            nonconformances.add(response);                
-        }
-
-        return nonconformances;
     }
 }
 

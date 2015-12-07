@@ -2,7 +2,7 @@
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
-import com.tiptech.tipqadatamodel.dto.NonconformanceResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import java.util.List;
 import java.util.Map;
@@ -20,10 +20,17 @@ public class NonconformanceService {
     @Autowired
     private UserInfo userInfo;
     
-    public List<NonconformanceResponseDTO> getNonconformances(PortalRequestDTO aPortalRequest) throws Exception{
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> ncTypes = allowDenyMap.get("NCTypesView");
-
-        return nonconformanceDAO.getNonconformances(aPortalRequest, ncTypes);
+    //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
+    // please implement a new service method for standard nonconformances.
+    public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{
+        try {           
+            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            List<String> ncTypes = allowDenyMap.get("NCTypesView");
+            
+            return nonconformanceDAO.getPortalNonconformances(aPortalRequest, ncTypes);
+        }
+        catch (Exception e){
+            throw e;
+        }
     }
 }

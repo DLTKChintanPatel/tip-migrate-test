@@ -254,6 +254,10 @@ public class UserService {
         List userCATypesCreate = securityDAO.getUserCATypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userCATypesEdit = securityDAO.getUserCATypesEdit(businessUnit, businessUnitList, securityGroupList);
         List userCATypesClose = securityDAO.getUserCATypesClose(businessUnit, businessUnitList, securityGroupList);
+        List userDMTypesView = securityDAO.getUserDMTypesView(businessUnit, businessUnitList, securityGroupList);
+        List userDMTypesCreate = securityDAO.getUserDMTypesCreate(businessUnit, businessUnitList, securityGroupList);
+        List userDMTypesEdit = securityDAO.getUserDMTypesEdit(businessUnit, businessUnitList, securityGroupList);
+
         Map<String, List<String>> allowDenyMap = new HashMap<String, List<String>>();
         allowDenyMap.put("NCTypesView", userNCTypesView);
         allowDenyMap.put("NCTypesCreate", userNCTypesCreate);
@@ -263,6 +267,9 @@ public class UserService {
         allowDenyMap.put("CATypesCreate", userCATypesCreate);
         allowDenyMap.put("CATypesEdit", userCATypesEdit);
         allowDenyMap.put("CATypesClose", userCATypesClose);
+        allowDenyMap.put("DMTypesView", userDMTypesView);
+        allowDenyMap.put("DMTypesCreate", userDMTypesCreate);
+        allowDenyMap.put("DMTypesEdit", userDMTypesEdit);
         return allowDenyMap;
     }
     

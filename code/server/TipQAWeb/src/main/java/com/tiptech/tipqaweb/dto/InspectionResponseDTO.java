@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-public class InspectionResponseDTO extends BaseDTO {
+public class InspectionResponseDTO extends UserLoginResponseDTO {
 
     // This is populated from the InspectionListingRequestDTO
     private String orderNum;
@@ -29,7 +29,7 @@ public class InspectionResponseDTO extends BaseDTO {
     private String operation;
     private Integer stepOrder;
     private Integer subStepOrder;
-    private List<SerialDTO> serialList;
+    private List<String> serialList;
     private String ipType;
     private Integer lotQty;
     private String location;
@@ -39,7 +39,7 @@ public class InspectionResponseDTO extends BaseDTO {
     private Integer releaseNum;
     private String warehouse;
     private String programCode;
-    private String[] processCodes;
+    private List<String> processCodeList;
     private List<InspectionCriteriaDTO> specificCriteriaDTOList;
     private String serialNum;
     private String mrpStatus;
@@ -69,12 +69,16 @@ public class InspectionResponseDTO extends BaseDTO {
     private String copiedOffline;
     private List<GOperationStatus> gOperationStatusList;
 
+    public InspectionResponseDTO() {
+        gOperationStatusList = new ArrayList();
+        serialList = new ArrayList();
+        processCodeList = new ArrayList();
+        specificCriteriaDTOList = new ArrayList();
+    }
+            
     // SEE Defect Code lookup.A list of Defect Codes used to populate the Defect Code cell drop down
     private List<GSkillsToEmp> gSkillsToEmpList;
 
-    public InspectionResponseDTO() {
-        serialList = new ArrayList();
-    }
     
     
     public String getOrderNum() {
@@ -193,12 +197,12 @@ public class InspectionResponseDTO extends BaseDTO {
         this.programCode = programCode;
     }
 
-    public String[] getProcessCodes() {
-        return processCodes;
+    public List<String> getProcessCodeList() {
+        return processCodeList;
     }
 
-    public void setProcessCodes(String[] processCodes) {
-        this.processCodes = processCodes;
+    public void setProcessCodeList(List<String> processCodeList) {
+        this.processCodeList = processCodeList;
     }
 
     public void setSpecificCriteriaDTOList(List specificCriteriaDTOList) {
