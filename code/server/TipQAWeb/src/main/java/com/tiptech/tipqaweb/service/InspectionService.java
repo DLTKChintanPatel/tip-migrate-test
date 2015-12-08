@@ -8,8 +8,6 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.IpCriteria;
-import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpResult;
@@ -81,7 +79,18 @@ public class InspectionService {
             ipRecord.setOperationCode(inspectionResponseDTO.getOperation() == null ? "N/A" : inspectionResponseDTO.getOperation());
             ipRecord.setRStatus("A");
             ipRecord.setWhoModified(inspectionResponseDTO.getLoginId());
-            inspectionDAO.saveIpRecord(ipRecord, inspectionResponseDTO.getSerialList(), inspectionResponseDTO.getProcessCodeList());
+             // TODO: RJH - This should all be done in one transaction boundary; however, hibernate is failing to work this way.  This is probably because the relationships in the tables below are not configured in hibernate.
+            inspectionDAO.saveIpRecord(ipRecord);
+            inspectionDAO.saveIpTransact(ipRecord, inspectionResponseDTO.getSerialList());
+            inspectionDAO.saveIpRecordToProc(ipRecord, inspectionResponseDTO.getProcessCodeList());
+            inspectionDAO.saveIpResult(ipRecord, inspectionResponseDTO.getSpecificCriteriaDTOList(), ipRecord.getIpsn());
+            for (InspectionCriteriaDTO dto: inspectionResponseDTO.getSpecificCriteriaDTOList()) {
+                if (!StringUtils.isEmpty(dto.getResult())) {
+                    //memoService.saveMemo("IP", dto.getBusinessUnit(), dto.getResult(), );
+                }
+                
+            }
+            
         } else {
             RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.lockRecord(inspectionListingRequestDTO.getIpsn(), "IP", inspectionListingRequestDTO.getLoginId(), inspectionListingRequestDTO.getBusinessUnit());
             if (recordLockingResponseDTO.isSuccess()) {
