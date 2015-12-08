@@ -1,0 +1,133 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqadatamodel.dto;
+
+import java.math.BigDecimal;
+import java.sql.Timestamp;
+import java.util.Date;
+
+public class NonconformanceListDTO {
+    
+    private String sn;
+    private String ncnumber;
+    private String ncStatus;
+    private String operationCode;
+    private Long stepOrder;
+    private Long subStepOrder;
+    private Date ncDateCreat;
+    private String ncInspector;
+    private Date ncDateCls;
+    private String whoModified;
+    private String ncPn;
+    private String partDesc;
+    
+    public NonconformanceListDTO(Object[] queryResponse){
+        this.sn = (String)queryResponse[0];
+        this.ncnumber = (String)queryResponse[1];
+        this.ncStatus = (String)queryResponse[2];
+        this.operationCode = (String)queryResponse[3];
+        this.stepOrder = ((BigDecimal)queryResponse[4]).longValueExact();
+        this.subStepOrder = ((BigDecimal)queryResponse[5]).longValueExact();
+        this.ncDateCreat = (Timestamp)queryResponse[6];
+        this.ncInspector = (String)queryResponse[7];
+        this.ncDateCls = (Timestamp)queryResponse[8];
+        this.whoModified = (String)queryResponse[9];
+        this.ncPn = (String)queryResponse[10];
+        this.partDesc = (String)queryResponse[11];
+    }
+
+    public String getSn() {
+        return sn;
+    }
+
+    public void setSn(String sn) {
+        this.sn = sn;
+    }
+
+    public String getNcnumber() {
+        return ncnumber;
+    }
+
+    public void setNcnumber(String ncnumber) {
+        this.ncnumber = ncnumber;
+    }
+
+    public String getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getSubOrderOrder() {
+        return subStepOrder;
+    }
+
+    public void setSubStepOrder(Long subStepOrder) {
+        this.subStepOrder = subStepOrder;
+    }
+
+    public Date getNcDateCreat() {
+        return ncDateCreat;
+    }
+
+    public void setNcDateCreat(Date ncDateCreat) {
+        this.ncDateCreat = ncDateCreat;
+    }
+
+    public String getNcInspector() {
+        return ncInspector;
+    }
+
+    public void setNcInspector(String ncInspector) {
+        this.ncInspector = ncInspector;
+    }
+
+    public Date getNcDateCls() {
+        return ncDateCls;
+    }
+
+    public void setNcDateCls(Date ncDateCls) {
+        this.ncDateCls = ncDateCls;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public String getNcPn() {
+        return ncPn;
+    }
+
+    public void setNcPn(String ncPn) {
+        this.ncPn = ncPn;
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
+    }
+}

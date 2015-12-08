@@ -3,7 +3,9 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierCommodityResponseDTO;
 import com.tiptech.tipqaweb.service.SupplierCommodityService;
+import java.util.ArrayList;
 import java.util.List;
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,11 +20,22 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
 public class SupplierCommodityController {
+    
+    final static Logger logger = Logger.getLogger(SupplierCommodityController.class);
+    
     @Autowired
     SupplierCommodityService supplierCommodityService;
     
     @RequestMapping(value = "/SupplierCommodityStatus", method = RequestMethod.PUT)
-    public @ResponseBody List<SupplierCommodityResponseDTO> getSupplierCommodity(@RequestBody PortalRequestDTO req) throws Exception{
-        return supplierCommodityService.getSupplierCommodityStatus(req);
+    public @ResponseBody List<SupplierCommodityResponseDTO> getSupplierCommodity(@RequestBody PortalRequestDTO req){
+        try {
+            return supplierCommodityService.getSupplierCommodityStatus(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            List<SupplierCommodityResponseDTO> response = new ArrayList();
+            response.add(new SupplierCommodityResponseDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
     }
 }

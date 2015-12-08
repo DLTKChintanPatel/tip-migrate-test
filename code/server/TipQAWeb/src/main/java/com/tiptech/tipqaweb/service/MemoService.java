@@ -8,6 +8,7 @@ import java.io.InputStream;
 import java.io.StringWriter;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.io.IOUtils;
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -16,10 +17,13 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class MemoService {
 
+    final static Logger logger = Logger.getLogger(MemoService.class);
+    
     @Autowired
     private MemosDAO memosDAO;
 
     public MemoResponseDTO getMemoText(MemoRequestDTO req, String businessUnit) {
+        logger.debug("Getting memo text.");
         return getMemoText(req, businessUnit, false);
     }
 
