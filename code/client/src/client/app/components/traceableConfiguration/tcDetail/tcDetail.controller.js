@@ -103,10 +103,10 @@ class TcDetailController {
                 { key: 2, value: 'L12234' }
             ];
             var heatCodes = [
-                { key:0, value:''},
-                { key:1, value:'HC0710'},
-                { key:2, value:'HC680'},
-                { key:3, value:'HEATAA'}
+                { key:'', value:''},
+                { key:'HC0710', value:'HC0710'},
+                { key:'HC680', value:'HC680'},
+                { key:'HEATAA', value:'HEATAA'}
             ];
 
             var lookups = {
@@ -214,7 +214,7 @@ class TcDetailController {
                 ID:0,
                 SerialNumber:1,
                 LotCode:0,
-                HeatCode:0,
+                HeatCode:'',
                 Quantity:1,
                 PartNumber:"ABC",
                 Description:"Bracket",
@@ -225,7 +225,7 @@ class TcDetailController {
                 ID:1,
                 SerialNumber:0,
                 LotCode:1,
-                HeatCode:0,
+                HeatCode:'',
                 Quantity:3,
                 PartNumber:"123",
                 Description:"Clip",
@@ -236,7 +236,7 @@ class TcDetailController {
                 ID:2,
                 SerialNumber:0,
                 LotCode:2,
-                HeatCode:0,
+                HeatCode:'',
                 Quantity:3,
                 PartNumber:"456",
                 Description:"Module",
@@ -247,7 +247,7 @@ class TcDetailController {
                 ID:3,
                 SerialNumber:0,
                 LotCode:0,
-                HeatCode:1,
+                HeatCode:'HC0710',
                 Quantity:1,
                 PartNumber:"TYY77",
                 Description:"Module",
@@ -258,7 +258,7 @@ class TcDetailController {
                 ID:4,
                 SerialNumber:0,
                 LotCode:0,
-                HeatCode:0,
+                HeatCode:'',
                 Quantity:1,
                 PartNumber:"TYY77",
                 Description:"Module",
@@ -269,7 +269,7 @@ class TcDetailController {
                 ID:5,
                 SerialNumber:0,
                 LotCode:0,
-                HeatCode:0,
+                HeatCode:'',
                 Quantity:1,
                 PartNumber:"TYY77",
                 Description:"Module",
