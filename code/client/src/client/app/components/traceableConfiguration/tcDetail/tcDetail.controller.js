@@ -110,7 +110,7 @@ class TcDetailController {
             ];
 
             var lookups = {
-                serialNumber: {
+                serialNumbers: {
                     dataSource: serialNumbers,
                     valueExpr: 'key',
                     displayExpr: 'value'
@@ -120,7 +120,7 @@ class TcDetailController {
                     valueExpr: 'key',
                     displayExpr: 'value'
                 },
-                heatCode:{
+                heatCodes:{
                     dataSource: heatCodes,
                     valueExpr: 'key',
                     displayExpr: 'value'}
@@ -145,7 +145,7 @@ class TcDetailController {
                         }
                     },
                     dataField:'SerialNumber',
-                    lookup: lookups.serialNumber,
+                    lookup: lookups.serialNumbers
                 },
                 {
                     alignment: "center",
@@ -165,14 +165,14 @@ class TcDetailController {
                     alignment: "center",
                     caption:'Heat Code',
                     cellTemplate: function (container, options) {
-                        var data = options.data.HeatCode;
-                        //$log.debug('heatCode', data);
-                        if (data !== null && data !== 0 ) {
+                        if(options.displayValue){
+                            var data = options.data.HeatCode;
                             container[0].innerText = options.displayValue;
                             container.css('background-color', '#01FFFF');
                         }
                     },
-                    dataField:'HeatCode'
+                    dataField:'HeatCode',
+                    lookup: lookups.heatCodes
                 },
                 {
                     alignment: "center",
@@ -191,21 +191,21 @@ class TcDetailController {
                     caption:'Description',
                     cssClass: 'readonly',
                     dataField:'Description',
-                    allowEditing: false                    
+                    allowEditing: false
                 },
                 {
                     alignment: "center",
                     caption:'Ref Designator',
                     cssClass: 'readonly',
                     dataField:'ReferenceDesignator',
-                    allowEditing: false                    
+                    allowEditing: false
                 },
                 {
                     alignment: "center",
                     caption:'Design Revision',
                     cssClass: 'readonly',
                     dataField:'DesignRevision',
-                    allowEditing: false                    
+                    allowEditing: false
                 }
             ]
 
@@ -214,7 +214,7 @@ class TcDetailController {
                 ID:0,
                 SerialNumber:1,
                 LotCode:0,
-                HeatCode:'',
+                HeatCode:0,
                 Quantity:1,
                 PartNumber:"ABC",
                 Description:"Bracket",
@@ -225,7 +225,7 @@ class TcDetailController {
                 ID:1,
                 SerialNumber:0,
                 LotCode:1,
-                HeatCode:'',
+                HeatCode:0,
                 Quantity:3,
                 PartNumber:"123",
                 Description:"Clip",
@@ -236,7 +236,7 @@ class TcDetailController {
                 ID:2,
                 SerialNumber:0,
                 LotCode:2,
-                HeatCode:'',
+                HeatCode:0,
                 Quantity:3,
                 PartNumber:"456",
                 Description:"Module",
@@ -247,7 +247,7 @@ class TcDetailController {
                 ID:3,
                 SerialNumber:0,
                 LotCode:0,
-                HeatCode:'',
+                HeatCode:1,
                 Quantity:1,
                 PartNumber:"TYY77",
                 Description:"Module",
@@ -258,7 +258,7 @@ class TcDetailController {
                 ID:4,
                 SerialNumber:0,
                 LotCode:0,
-                HeatCode:'',
+                HeatCode:0,
                 Quantity:1,
                 PartNumber:"TYY77",
                 Description:"Module",
@@ -269,7 +269,7 @@ class TcDetailController {
                 ID:5,
                 SerialNumber:0,
                 LotCode:0,
-                HeatCode:'',
+                HeatCode:0,
                 Quantity:1,
                 PartNumber:"TYY77",
                 Description:"Module",
