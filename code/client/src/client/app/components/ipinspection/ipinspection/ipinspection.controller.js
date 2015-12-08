@@ -88,12 +88,21 @@ class IpinspectionController {
     $log.info('ipservice getData()');
     return this.ipservice.getIpInspectionListing()
         .then(data => {
+          if (data.length == 1){
+            location.href = "#app/ipinspectiondetail/" + e.data.serialNum + "/" + e.data.stepOrder + "/" + e.data.stepOrderSub;          
+          }
+          else if (data.length == 0){
+              //TODO send to Create inspection detail
+              location.href = "#app/ipinspectiondetail/";
+          }
+          else{
           this.gridConfig = this.gridConfiguration;
           this.gridConfig.dataSource = data;
           this.partNumber = data[0].partNumber;
           this.description = data[0].partDesc;
           $log.info('grid config: ' + angular.fromJson(this.gridConfig));
           $log.info('date:' + angular.fromJson(data));
+          }
           return this.gridConfig;
         });
   }

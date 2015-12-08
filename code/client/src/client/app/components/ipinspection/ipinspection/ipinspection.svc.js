@@ -2,7 +2,6 @@
 import $log from 'hlog';
 
 const HTTP = new WeakMap();
-const APIURL = new WeakMap();
 const REST = new WeakMap();
 
 class IpListingService
