@@ -86,7 +86,7 @@ public class InspectionService {
             inspectionDAO.saveIpResult(ipRecord, inspectionResponseDTO.getSpecificCriteriaDTOList(), ipRecord.getIpsn());
             for (InspectionCriteriaDTO dto: inspectionResponseDTO.getSpecificCriteriaDTOList()) {
                 if (!StringUtils.isEmpty(dto.getResult())) {
-                    memoService.saveMemo("IP", dto.getBusinessUnit(), dto.getResult(), );
+                    //memoService.saveMemo("IP", dto.getBusinessUnit(), dto.getResult(), );
                 }
                 
             }

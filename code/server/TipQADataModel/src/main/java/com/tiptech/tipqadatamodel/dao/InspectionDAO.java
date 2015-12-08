@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
+import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
@@ -144,7 +145,7 @@ public class InspectionDAO extends BaseDAO {
                 ipResult.setRevisionDate(null);
                 ipResult.setInstAttachmentGrp(0L);
                 
-                IpResultAudit ipResultAudit = new IpResultAudit ;
+                IpResultAudit ipResultAudit = new IpResultAudit() ;
                 BeanUtils.copyProperties(ipResultAudit, ipResult);
                 session.save(ipResult);
                 session.save(ipResultAudit);
