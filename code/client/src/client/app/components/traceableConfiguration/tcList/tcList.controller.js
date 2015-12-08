@@ -164,11 +164,11 @@ class TcListController {
             },{
                 alignment: "center",
                 dataField: 'ConfigurationComplete',
-                caption: 'Configuration Complete'
+                caption: 'Completed'
             },{
                 alignment: "center",
                 dataField: 'DeviceApproved',
-                caption: 'Device Approved'
+                caption: 'Approved'
             },{
                 alignment: "center",
                 dataField: 'DateApproved',
