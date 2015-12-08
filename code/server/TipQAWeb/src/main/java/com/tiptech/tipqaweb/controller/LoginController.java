@@ -38,20 +38,17 @@ public class LoginController {
     }
 
     @RequestMapping(value = "/iframe/login", method = RequestMethod.PUT)
-    public UserLoginResponseDTO iframeLogin(HttpServletRequest httpRequest) {
+    public UserLoginResponseDTO iframeLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO) {
         try {
-            String loginId = (String)httpRequest.getHeader("ge_sub");
-            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-            userLoginRequestDTO.setLoginId(loginId);
-            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false);
-        return resp;
+            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, true);
+            return resp;
         } catch (Exception e) {
             logger.error(e.getMessage());
             UserLoginResponseDTO response = new UserLoginResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
-    }
+   }
     
     @RequestMapping(value = "/changePassword", method = RequestMethod.PUT)
     public UserChangePasswordResponseDTO portalLogin(@RequestBody UserChangePasswordRequestDTO userChangePasswordRequestDTO) {
