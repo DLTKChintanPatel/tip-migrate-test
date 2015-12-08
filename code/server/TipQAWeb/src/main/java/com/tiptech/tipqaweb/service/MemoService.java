@@ -44,6 +44,10 @@ public class MemoService {
         return memoResponseDTO;
     }
     
+    public void saveMemo(String moduleType, String businessUnit, String text, long mtsn) {
+        memosDAO.updateMemo(moduleType, businessUnit, text, mtsn);
+    }
+    
     public MemoResponseDTO getMemoHistText(MemoRequestDTO request) throws Exception{
         MemoResponseDTO response = new MemoResponseDTO();
         if (request.getMtsn() < 1){

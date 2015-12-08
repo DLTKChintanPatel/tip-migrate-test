@@ -27,11 +27,8 @@ public class LoginController {
         return resp;
     }
 
-    @RequestMapping(value = "/iframe/login", method = RequestMethod.POST)
-    public UserLoginResponseDTO iframeLogin(HttpServletRequest httpRequest) {
-        String loginId = (String)httpRequest.getHeader("ge_sub");
-        UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-        userLoginRequestDTO.setLoginId(loginId);
+    @RequestMapping(value = "/iframe/login", method = RequestMethod.PUT)
+    public UserLoginResponseDTO iframeLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO) {
         UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false);
         return resp;
     }
