@@ -3,7 +3,7 @@ import $log from 'hlog';
 
 class WostatusController {
     constructor(){
-        // 31171: WO Status screen – HTML
+        // 31171: WO Status screen â€“ HTML
 
         this.name = 'wostatus';
         this.toggleButtonText = 'Show Current Operation';
@@ -13,157 +13,146 @@ class WostatusController {
             store: [
                 {
                     SerialNumber: 'GE12446',
-                    SequenceNumber: 11234,
-                    Status: 'C',
                     Operation: 'INSP',
                     StepOrder: 10,
-                    SubStepOrder: 1,
+                    SequenceNumber: 11234,
+                    Status: 'C',
                     DateStarted: '8/15/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
                     CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
+                    LinkedNc: 'NC000001',
+                    NcStatus: 'WCL'
                 },
                 {
                     SerialNumber: 'GE12447',
-                    SequenceNumber: 11234,
-                    Status: 'C',
                     Operation: 'INSP',
                     StepOrder: 10,
-                    SubStepOrder: 1,
+                    SequenceNumber: 11234,
+                    Status: 'C',
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
                     CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
+                    LinkedNc: 'NC000002',
+                    NcStatus: 'WPD'
                 },
                 {
                     SerialNumber: 'GE12448',
-                    SequenceNumber: 11234,
-                    Status: 'C',
                     Operation: 'INSP',
                     StepOrder: 10,
-                    SubStepOrder: 1,
+                    SequenceNumber: 11234,
+                    Status: 'C',
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
                     CompletedBy: 'mjk1234',
-                    PartNumber: '34f778',
-                    Description: 'Some Description'
+                    LinkedNc: 'NC000003',
+                    NcStatus: 'WPD'
                 },
                 {
                     SerialNumber: 'GE12449',
-                    SequenceNumber: 11237,
-                    Status: 'C',
                     Operation: 'INSP',
                     StepOrder: 10,
-                    SubStepOrder: 1,
+                    SequenceNumber: 11237,
+                    Status: 'C',
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
                     CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
+                    LinkedNc: 'NC000004',
+                    NcStatus: 'WPD'
                 },
                 {
                     SerialNumber: 'GE12450',
-                    SequenceNumber: 11237,
-                    Status: 'C',
                     Operation: 'INSP',
                     StepOrder: 20,
-                    SubStepOrder: 1,
+                    SequenceNumber: 11237,
+                    Status: 'C',
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
                     CompletedBy: 'mjk1234',
-                    PartNumber: '24f5',
-                    Description: 'Some Description'
+                    LinkedNc: 'NC000005',
+                    NcStatus: 'WPD'
                 },
                 {
                     SerialNumber: 'GE12451',
-                    SequenceNumber: 11239,
-                    Status: 'C',
                     Operation: 'INSP',
                     StepOrder: 20,
-                    SubStepOrder: 1,
+                    SequenceNumber: 11239,
+                    Status: 'C',
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
                     CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
+                    LinkedNc: 'NC000006',
+                    NcStatus: 'WPD'
                 },
                 {
+                    Operation: 'INSP',
+                    StepOrder: 20,
                     SerialNumber: 'GE12452',
                     SequenceNumber: 11240,
                     Status: 'C',
-                    Operation: 'INSP',
-                    StepOrder: 20,
-                    SubStepOrder: 1,
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
                     CompletedBy: 'mjk1234',
-                    PartNumber: 'ghj5644',
-                    Description: 'Some Description'
+                    LinkedNc: 'NC000007',
+                    NcStatus: 'CLS'
                 },
                 {
                     SerialNumber: 'GE12453',
-                    SequenceNumber: 11240,
-                    Status: 'C',
                     Operation: 'INSP',
                     StepOrder: 20,
-                    SubStepOrder: 1,
+                    SequenceNumber: 11240,
+                    Status: 'C',
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
                     CompletedBy: 'mjk1234',
-                    PartNumber: '6deg',
-                    Description: 'Some Description'
+                    LinkedNc: 'NC000008',
+                    NcStatus: 'CLS'
                 },
                 {
                     SerialNumber: 'GE12454',
-                    SequenceNumber: 11240,
-                    Status: 'C',
                     Operation: 'INSP',
                     StepOrder: 20,
-                    SubStepOrder: 1,
+                    SequenceNumber: 11240,
+                    Status: 'C',
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
                     CompletedBy: 'mjk1234',
-                    PartNumber: '345df',
-                    Description: 'Some Description'
+                    LinkedNc: 'NC000009',
+                    NcStatus: 'WPD'
                 },
                 {
                     SerialNumber: 'GE12455',
-                    SequenceNumber: 11240,
-                    Status: 'C',
                     Operation: 'INSP',
                     StepOrder: 20,
-                    SubStepOrder: 1,
+                    SequenceNumber: 11240,
+                    Status: 'C',
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
                     CompletedBy: 'mjk1234',
-                    PartNumber: '345345d',
-                    Description: 'Some Description'
+                    LinkedNc: 'NC000010',
+                    NcStatus: 'NEW'
                 },
                 {
                     SerialNumber: 'GE12456',
-                    SequenceNumber: 11240,
-                    Status: 'C',
                     Operation: 'INSP',
                     StepOrder: 30,
-                    SubStepOrder: 1,
+                    SequenceNumber: 11240,
+                    Status: 'C',
                     DateStarted: '8/16/2015',
                     StartedBy: 'mjk1234',
                     DateCompleted: '8/16/2015',
                     CompletedBy: 'mjk1234',
-                    PartNumber: '124',
-                    Description: 'Some Description'
+                    LinkedNc: 'NC000011',
+                    NcStatus: 'NEW'
                 }
             ]
         };
@@ -454,47 +443,55 @@ class WostatusController {
      }
 
     get gridConfigurationNonconformance() {
-
-           var gridColumns = [{
-                    alignment: "center",
-                    dataField: 'SerialNumber'
-                },{
-                    alignment: "center",
-                    dataField: 'NCNumber',
-                    caption: 'NC Number'
-                },{
-                    alignment: "center",
-                    dataField: 'Status'
-                },{
-                    alignment: "center",
-                    dataField: 'Operation'
-                },{
-                    alignment: "center",
-                    dataField: 'StepOrder'
-                },{
-                    alignment: "center",
-                    dataField: 'SubStepOrder'
-                },{
-                    alignment: "center",
-                    dataField: 'DateStarted'
-                },{
-                    alignment: "center",
-                    dataField: 'StartedBy'
-                },{
-                    alignment: "center",
-                    dataField: 'DateCompleted'
-                },{
-                    alignment: "center",
-                    dataField: 'CompletedBy'
-                }];
+        var gridColumns = [{
+                alignment: "center",
+                dataField: 'SerialNumber',
+                caption: 'Serial Number'
+            },{
+                alignment: "center",
+                dataField: 'Operation',
+                caption: 'Operation Code'
+            },{
+                alignment: "center",
+                dataField: 'StepOrder',
+                caption: 'Step Order'
+            },{
+                alignment: "center",
+                dataField: 'NCNumber',
+                caption: 'NC Number'
+            },{
+                alignment: "center",
+                dataField: 'Status',
+                caption: 'Status'
+            },{
+                alignment: "center",
+                dataField: 'DateStarted',
+                caption: 'Date Started'
+            },{
+                alignment: "center",
+                dataField: 'StartedBy',
+                caption: 'Author'
+            },{
+                alignment: "center",
+                dataField: 'DateCompleted',
+                caption: 'Date Completed'
+            },{
+                alignment: "center",
+                dataField: 'CompletedBy',
+                caption: 'Completed By'
+            }];
 
             let result = {
+                // allowColumnReordering: true,
+                // allowColumnResizing: true,
                 columns: gridColumns,
                 dataSource: this.gridDataSourceNonconformance,
-                wordWrapEnabled: true,
+                headerFilter: {
+                    visible: true
+                },
                 rowAlternationEnabled: true,
                 onRowClick: function (selecteditems) {
-                    location.href = '#app/ncclosure';
+                    location.href = '#app/nonconformance/ncclosure';
                 },
                 selection: { mode: 'single' },
                 stateStoring: {
@@ -502,16 +499,14 @@ class WostatusController {
                     type: 'localStorage',
                     storageKey: 'wo_noncon'
                 },
-                headerFilter: {
-                    visible: true
-                },
                 paging: {
                     pageSize: 2
                 },
                 pager: {
                     showNavigationButtons: true,
                     allowedPageSizes: [2]
-                }
+                },
+                wordWrapEnabled: true
             };
             return result;
     }
@@ -520,35 +515,49 @@ class WostatusController {
 
         var gridColumns = [
             {
-                alignment: "center",
-                dataField: 'SerialNumber'
+                alignment: 'center',
+                dataField: 'SerialNumber',
+                caption: 'Serial Number'
             },{
-                alignment: "center",
-                dataField: 'SequenceNumber'
+                alignment: 'center',
+                dataField: 'Operation',
+                caption: 'Operation Code'
             },{
-                alignment: "center",
-                dataField: 'Status'
+                alignment: 'center',
+                dataField: 'StepOrder',
+                caption: 'Step Order'
             },{
-                alignment: "center",
-                dataField: 'Operation'
+                alignment: 'center',
+                dataField: 'SequenceNumber',
+                caption: 'Sequence Number'
             },{
-                alignment: "center",
-                dataField: 'StepOrder'
+                alignment: 'center',
+                dataField: 'Status',
+                caption: 'Status'
             },{
-                alignment: "center",
-                dataField: 'SubStepOrder'
+                alignment: 'center',
+                dataField: 'DateStarted',
+                caption: 'Date Started'
             },{
-                alignment: "center",
-                dataField: 'DateStarted'
+                alignment: 'center',
+                dataField: 'StartedBy',
+                caption: 'Started By'
             },{
-                alignment: "center",
-                dataField: 'StartedBy'
+                alignment: 'center',
+                dataField: 'DateCompleted',
+                caption: 'Date Completed'
             },{
-                alignment: "center",
-                dataField: 'DateCompleted'
+                alignment: 'center',
+                dataField: 'CompletedBy',
+                caption: 'Completed By'
             },{
-                alignment: "center",
-                dataField: 'CompletedBy'
+                alignment: 'center',
+                dataField: 'LinkedNc',
+                caption: 'Linked NC'
+            },{
+                alignment: 'center',
+                dataField: 'NcStatus',
+                caption: 'NC Status'
             }
         ];
         let result = {
@@ -575,38 +584,31 @@ class WostatusController {
     }
 
     get gridConfigurationTrace() {
-
         var gridColumns = [
             {
                 alignment: "center",
-                dataField: 'SerialNumber'
+                dataField: 'SerialNumber',
+                caption: 'Serial Number'
             },{
                 alignment: "center",
-                dataField: 'Operation'
+                dataField: 'ConfigurationComplete',
+                caption: 'Completed'
             },{
                 alignment: "center",
-                dataField: 'ConfigurationComplete'
+                dataField: 'DeviceApproved',
+                caption: 'Approved'
             },{
                 alignment: "center",
-                dataField: 'DeviceApproved'
+                dataField: 'Operation',
+                caption: 'Operation State'
             },{
                 alignment: "center",
-                dataField: 'DateStarted'
+                dataField: 'DateApproved',
+                caption: 'Date Revised'
             },{
                 alignment: "center",
-                dataField: 'StartedBy'
-            },{
-                alignment: "center",
-                dataField: 'DateCompleted'
-            },{
-                alignment: "center",
-                dataField: 'CompletedBy'
-            },{
-                alignment: "center",
-                dataField: 'DateApproved'
-            },{
-                alignment: "center",
-                dataField: 'ApprovedBy'
+                dataField: 'ApprovedBy',
+                caption: 'Revised By'
             }
         ];
         let result = {
@@ -619,7 +621,7 @@ class WostatusController {
             },
             rowAlternationEnabled: true,
             onRowClick: function () {
-                location.href = '#app/tcoperationdetail';
+                location.href = '#app/traceableconfiguration/tcdetail';
             },
             selection: { mode: 'single' },
             stateStoring: {

@@ -3,7 +3,7 @@ import $log from 'hlog';
 
 class TcDetailConfigurationController {
     constructor($log, $state){
-        // 31168: View Traceable Configuration screen – HTML
+        // 31168: View Traceable Configuration screen â€“ HTML
 
         this.name = 'tcDetailConfiguration';
         this.$log = $log;
@@ -22,42 +22,43 @@ class TcDetailConfigurationController {
         function RenderGrid(){
             var columns = [
             {
-                alignment: "center",
-                dataField:'ID',
+                alignment: 'center',
+                dataField: 'ID',
                 visible:false
             },
             {
-                alignment: "center",
-                dataField:'Number',
+                alignment: 'center',
+                dataField: 'Number',
+                caption: '#'
             },
             {
-                alignment: "center",
-                dataField:'SerialNumber'
+                alignment: 'center',
+                dataField: 'SerialNumber'
             },
             {
-                alignment: "center",
-                dataField:'LotCode'
+                alignment: 'center',
+                dataField: 'LotCode'
             },
             {
-                alignment: "center",
-                dataField:'HeatCode'
+                alignment: 'center',
+                dataField: 'HeatCode'
             },
             {
-                alignment: "center",
-                dataField:'PartNumber'
+                alignment: 'center',
+                dataField: 'PartNumber'
             },
             {
-                alignment: "center",
-                caption: 'Ref Designator',
-                dataField:'ReferenceDesignator'
+                alignment: 'center',
+                dataField: 'ReferenceDesignator',
+                caption: 'Ref Designator'
             },
             {
-                alignment: "center",
-                caption: 'NC Number',
-                dataField:'NonconformanceNumber'
+                alignment: 'center',
+                dataField: 'NonconformanceNumber',
+                caption: 'NC Number'
             },
             {
-                alignment: "center",
+                alignment: 'center',
                 caption: 'NC Status',
                 cellTemplate: function (container, options) {
                     //$log.debug('NCStatus', [
@@ -179,7 +180,8 @@ class TcDetailConfigurationController {
                 dataSource:dataSource,
                 paging:{pageSize:8},
                 rowAlternationEnabled:true,
-                wordWrapEnabled:true
+                wordWrapEnabled:true,
+                sorting: { mode: 'none' }
             };
 
             return result;

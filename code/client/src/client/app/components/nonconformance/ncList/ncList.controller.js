@@ -172,35 +172,35 @@ class NcListController {
     get gridConfiguration() {
         var gridColumns = [
                   {
-                      alignment: "center",
+                      alignment: 'center',
                       dataField: 'SerialNumber'
                   },{
-                      alignment: "center",
+                      alignment: 'center',
                       dataField: 'NCNumber',
                       caption: 'NC Number'
                   },{
-                      alignment: "center",
+                      alignment: 'center',
                       dataField: 'Status'
                   },{
-                      alignment: "center",
+                      alignment: 'center',
                       dataField: 'Operation'
                   },{
-                      alignment: "center",
+                      alignment: 'center',
                       dataField: 'StepOrder'
                   },{
-                      alignment: "center",
+                      alignment: 'center',
                       dataField: 'SubStepOrder'
                   },{
-                      alignment: "center",
+                      alignment: 'center',
                       dataField: 'DateStarted'
                   },{
-                      alignment: "center",
+                      alignment: 'center',
                       dataField: 'StartedBy'
                   },{
-                      alignment: "center",
+                      alignment: 'center',
                       dataField: 'DateCompleted'
                   },{
-                      alignment: "center",
+                      alignment: 'center',
                       dataField: 'CompletedBy'
                   }
         ];
@@ -213,11 +213,11 @@ class NcListController {
                 this.vm.$state.go("app.nonconformance.ncclosure");
             },
             selection: { mode: 'single' },
-            stateStoring: {
-                enabled: true,
-                type: 'localStorage',
-                storageKey: 'ncListingStorage'
-            },
+            // stateStoring: {
+            //     enabled: true,
+            //     type: 'localStorage',
+            //     storageKey: 'ncListingStorage'
+            // },
             headerFilter: {
                 visible: true
             },

@@ -3,7 +3,7 @@ import $log from 'hlog';
 
 class TcDetailController {
     constructor($log, $state){
-        // 31166: Traceable Configuration screen – HTML
+        // 31166: Traceable Configuration screen â€“ HTML
 
         this.$log = $log;
         this.$state = $state;
@@ -104,7 +104,9 @@ class TcDetailController {
             ];
             var heatCodes = [
                 { key:0, value:''},
-                { key:1, value:'asdf'}
+                { key:1, value:'HC0710'},
+                { key:2, value:'HC680'},
+                { key:3, value:'HEATAA'}
             ];
 
             var lookups = {
@@ -176,7 +178,8 @@ class TcDetailController {
                     alignment: "center",
                     caption:'Quantity',
                     cssClass: 'readonly',
-                    dataField:'Quantity'
+                    dataField:'Quantity',
+                    allowEditing: false
                 },
                 {
                     alignment: "center",
@@ -187,19 +190,22 @@ class TcDetailController {
                     alignment: "center",
                     caption:'Description',
                     cssClass: 'readonly',
-                    dataField:'Description'
+                    dataField:'Description',
+                    allowEditing: false                    
                 },
                 {
                     alignment: "center",
                     caption:'Ref Designator',
                     cssClass: 'readonly',
-                    dataField:'ReferenceDesignator'
+                    dataField:'ReferenceDesignator',
+                    allowEditing: false                    
                 },
                 {
                     alignment: "center",
                     caption:'Design Revision',
                     cssClass: 'readonly',
-                    dataField:'DesignRevision'
+                    dataField:'DesignRevision',
+                    allowEditing: false                    
                 }
             ]
 
@@ -208,7 +214,7 @@ class TcDetailController {
                 ID:0,
                 SerialNumber:1,
                 LotCode:0,
-                HeatCode:0,
+                HeatCode:'',
                 Quantity:1,
                 PartNumber:"ABC",
                 Description:"Bracket",
@@ -219,7 +225,7 @@ class TcDetailController {
                 ID:1,
                 SerialNumber:0,
                 LotCode:1,
-                HeatCode:0,
+                HeatCode:'',
                 Quantity:3,
                 PartNumber:"123",
                 Description:"Clip",
@@ -230,7 +236,7 @@ class TcDetailController {
                 ID:2,
                 SerialNumber:0,
                 LotCode:2,
-                HeatCode:0,
+                HeatCode:'',
                 Quantity:3,
                 PartNumber:"456",
                 Description:"Module",
@@ -241,7 +247,7 @@ class TcDetailController {
                 ID:3,
                 SerialNumber:0,
                 LotCode:0,
-                HeatCode:0,
+                HeatCode:'',
                 Quantity:1,
                 PartNumber:"TYY77",
                 Description:"Module",
@@ -252,7 +258,7 @@ class TcDetailController {
                 ID:4,
                 SerialNumber:0,
                 LotCode:0,
-                HeatCode:0,
+                HeatCode:'',
                 Quantity:1,
                 PartNumber:"TYY77",
                 Description:"Module",
@@ -263,7 +269,7 @@ class TcDetailController {
                 ID:5,
                 SerialNumber:0,
                 LotCode:0,
-                HeatCode:0,
+                HeatCode:'',
                 Quantity:1,
                 PartNumber:"TYY77",
                 Description:"Module",

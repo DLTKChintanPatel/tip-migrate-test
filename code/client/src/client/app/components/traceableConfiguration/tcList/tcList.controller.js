@@ -3,7 +3,7 @@ import $log from 'hlog';
 
 class TcListController {
     constructor($log, $state){
-        // 31167: TC Listing screen – HTML
+        // 31167: TC Listing screen â€“ HTML
 
         this.$log = $log;
         this.$state = $state;
@@ -155,34 +155,28 @@ class TcListController {
         var gridColumns = [
             {
                 alignment: "center",
-                dataField: 'SerialNumber'
+                dataField: 'SerialNumber',
+                caption: 'Serial Number'
             },{
                 alignment: "center",
-                dataField: 'Operation'
+                dataField: 'Operation',
+                caption: 'Operation'
             },{
                 alignment: "center",
-                dataField: 'ConfigurationComplete'
+                dataField: 'ConfigurationComplete',
+                caption: 'Configuration Complete'
             },{
                 alignment: "center",
-                dataField: 'DeviceApproved'
+                dataField: 'DeviceApproved',
+                caption: 'Device Approved'
             },{
                 alignment: "center",
-                dataField: 'DateStarted'
+                dataField: 'DateApproved',
+                caption: 'Date Revised'
             },{
                 alignment: "center",
-                dataField: 'StartedBy'
-            },{
-                alignment: "center",
-                dataField: 'DateCompleted'
-            },{
-                alignment: "center",
-                dataField: 'CompletedBy'
-            },{
-                alignment: "center",
-                dataField: 'DateApproved'
-            },{
-                alignment: "center",
-                dataField: 'ApprovedBy'
+                dataField: 'ApprovedBy',
+                caption: 'Revised By'
             }
         ];
         let result = {
