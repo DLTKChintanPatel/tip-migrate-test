@@ -25,24 +25,34 @@ public class SingleCommonCriteriaLookupDTO extends BaseDTO{
     private Long attachmentGrpViewable;
     
     public SingleCommonCriteriaLookupDTO(Object[] queryResult){
+        if (queryResult == null){
+            this.message = "There is no result that matches the given query.";
+            return;
+        }
         this.critCode = (String)queryResult[0];
-        this.critRev = (Long)queryResult[0];
-        this.critDesc = (String)queryResult[0];
-        this.businessUnit = (String)queryResult[0];
-        this.measurementReq = (String)queryResult[0];
-        this.specMin = (BigDecimal)queryResult[0];
-        this.specMax = (BigDecimal)queryResult[0];
-        this.target = (BigDecimal)queryResult[0];
-        this.planCode = (String)queryResult[0];
-        this.percentQty = (Long)queryResult[0];
-        this.instMtsn = (Long)queryResult[0];
-        this.skillLevel = (String)queryResult[0];
-        this.attachmentGrp = (Long)queryResult[0];
-        this.measurementType = (String)queryResult[0];
-        this.toleranceType = (String)queryResult[0];
-        this.preloadQtyType = (String)queryResult[0];
-        this.numberRowsPerPiece = (Long)queryResult[0];
-        this.attachmentGrpViewable = (Long)queryResult[0];
+        if (queryResult[1] != null)
+            this.critRev = ((BigDecimal)queryResult[1]).longValueExact();
+        this.critDesc = (String)queryResult[2];
+        this.businessUnit = (String)queryResult[3];
+        this.measurementReq = (String)queryResult[4];
+        this.specMin = (BigDecimal)queryResult[5];
+        this.specMax = (BigDecimal)queryResult[6];
+        this.target = (BigDecimal)queryResult[7];
+        this.planCode = (String)queryResult[8];
+        if (queryResult[9] != null)
+            this.percentQty = ((BigDecimal)queryResult[9]).longValueExact();
+        if (queryResult[10] != null)
+            this.instMtsn = ((BigDecimal)queryResult[10]).longValueExact();
+        this.skillLevel = (String)queryResult[11];
+        if (queryResult[12] != null)
+            this.attachmentGrp = ((BigDecimal)queryResult[12]).longValueExact();
+        this.measurementType = (String)queryResult[13];
+        this.toleranceType = (String)queryResult[14];
+        this.preloadQtyType = (String)queryResult[15];
+        if (queryResult[16] != null)
+            this.numberRowsPerPiece = ((BigDecimal)queryResult[16]).longValueExact();
+        if (queryResult[17] != null)
+            this.attachmentGrpViewable = ((BigDecimal)queryResult[17]).longValueExact();
     }
 
     public String getCritCode() {

@@ -27,6 +27,7 @@ public class SingleCommonCriteriaLookupResponseDTO extends BaseDTO{
     public SingleCommonCriteriaLookupResponseDTO(){}
     
     public SingleCommonCriteriaLookupResponseDTO(SingleCommonCriteriaLookupDTO singleCriteria, BigDecimal sampleSizeIn) throws Exception{
+        this.message = singleCriteria.getMessage();
         this.critCode = singleCriteria.getCritCode();
         this.critRev = singleCriteria.getCritRev();
         this.critDesc = singleCriteria.getCritDesc();

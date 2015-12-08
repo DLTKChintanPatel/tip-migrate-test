@@ -25,8 +25,10 @@ public class NonconformanceListDTO {
         this.ncnumber = (String)queryResponse[1];
         this.ncStatus = (String)queryResponse[2];
         this.operationCode = (String)queryResponse[3];
-        this.stepOrder = ((BigDecimal)queryResponse[4]).longValueExact();
-        this.subStepOrder = ((BigDecimal)queryResponse[5]).longValueExact();
+        if (queryResponse[4] != null)
+            this.stepOrder = ((BigDecimal)queryResponse[4]).longValueExact();
+        if (queryResponse[5] != null)
+            this.subStepOrder = ((BigDecimal)queryResponse[5]).longValueExact();
         this.ncDateCreat = (Timestamp)queryResponse[6];
         this.ncInspector = (String)queryResponse[7];
         this.ncDateCls = (Timestamp)queryResponse[8];

@@ -23,7 +23,7 @@ public class CriteriaDAO extends BaseDAO{
         sql.append("SELECT CRIT_CODE, CRIT_DESC \n");
         sql.append("FROM IP_COMM_CRIT \n");
         sql.append("WHERE CRIT_CODE IS NOT NULL \n");
-        sql.append("BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) \n");
+        sql.append("AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) \n");
         sql.append("ORDER BY CRIT_CODE \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
