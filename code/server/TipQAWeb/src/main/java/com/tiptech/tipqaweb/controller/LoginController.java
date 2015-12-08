@@ -40,7 +40,7 @@ public class LoginController {
     @RequestMapping(value = "/iframe/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO) {
         try {
-            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, true);
+            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false);
             return resp;
         } catch (Exception e) {
             logger.error(e.getMessage());
