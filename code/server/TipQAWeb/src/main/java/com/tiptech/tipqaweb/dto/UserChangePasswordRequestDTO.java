@@ -5,7 +5,7 @@ import java.io.Serializable;
  *
  * @author rjw  12/2/15 : Created for Portal System use
  */
-public class UserChangePasswordRequestDTO implements Serializable {
+public class UserChangePasswordRequestDTO extends BaseDTO implements Serializable {
     private String loginId;
     private String password;
     private String newpassword;

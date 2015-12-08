@@ -2,7 +2,7 @@ package com.tiptech.tipqaweb.dto;
 
 import java.util.Date;
 
-public class ReceivingInspectionResponseDTO {
+public class ReceivingInspectionResponseDTO extends BaseDTO{
    
     private String siteCode;
     private String canumber;

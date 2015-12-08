@@ -2,7 +2,7 @@ package com.tiptech.tipqaweb.dto;
 
 import java.io.Serializable;
 
-public class UserLoginRequestDTO implements Serializable {
+public class UserLoginRequestDTO extends BaseDTO implements Serializable {
     private String loginId;
     private String password;
 

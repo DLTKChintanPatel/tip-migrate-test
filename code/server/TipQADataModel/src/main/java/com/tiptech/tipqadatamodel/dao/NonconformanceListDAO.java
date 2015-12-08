@@ -1,7 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.dto.NonconformanceDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.SQLQuery;
@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class NonconformanceListDAO extends BaseDAO{
     
-    public List<NonconformanceDTO> getNonconformanceList(String businessUnit, String masterBusinessUnit, String serials, String orderNum, String operation, String stepOrder, String subStepOrder, String partNum) throws Exception{
+    public List<NonconformanceListDTO> getNonconformanceList(String businessUnit, String masterBusinessUnit, String serials, String orderNum, String operation, String stepOrder, String subStepOrder, String partNum) throws Exception{
         if (businessUnit == null || masterBusinessUnit == null || orderNum == null){
             return null;//Malformed input.
         }
@@ -63,9 +63,9 @@ public class NonconformanceListDAO extends BaseDAO{
             query.setParameter("partNum", partNum);
         }
         List<Object[]> queryResponse = query.list();
-        List<NonconformanceDTO> response = new ArrayList();
+        List<NonconformanceListDTO> response = new ArrayList();
         for (Object[] record : queryResponse){
-            response.add(new NonconformanceDTO(record));
+            response.add(new NonconformanceListDTO(record));
         }
         return response;
     }

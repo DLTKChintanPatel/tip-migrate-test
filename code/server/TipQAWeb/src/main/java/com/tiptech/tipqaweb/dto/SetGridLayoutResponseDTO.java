@@ -1,7 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.dto;
 
-public class SetGridLayoutResponseDTO {
+public class SetGridLayoutResponseDTO extends BaseDTO{
     private boolean success;
 
     public boolean isSuccess() {

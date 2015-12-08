@@ -1272,7 +1272,6 @@ Request:
         }
     }
 }
-
 Response:
 {
     "message": null,
@@ -2279,8 +2278,8 @@ Response:
         "useProjectToProgram": "F",
         "requireStepOrder": "F",
         "requireStepOrderSub": "F",
-        "rnmbrValidate": "M",
-        "rstatus": "A"
+        "rstatus": "A",
+        "rnmbrValidate": "M"
     },
     "ipSetup": {
         "ipSetupPk": 280,
@@ -2309,7 +2308,7 @@ Response:
         "ipScrapDays": 60,
         "ipDfltInspLevel": "II",
         "ipInitAutoLevel": "NORM",
-        "autoSampRunDate": "2015-12-07",
+        "autoSampRunDate": "2015-12-08",
         "z14StopSampling": "T",
         "z14NumStopSamp": 10,
         "z14InitSampLvl": "Z14N",
@@ -3155,6 +3154,9 @@ Response:
         }
     ]
 }
+
+
+
 -------------------------------------------------------
 WO Status
 ------------------
@@ -3993,6 +3995,68 @@ Response:
             "ncPn": "JDJTST01",
             "partDesc": "JDJ Test Part 01",
             "subOrderOrder": 1
+        }
+    ]
+}
+
+-----------------------
+Traceable Configuration List
+------------------
+
+Endpoint: /getTraceableConfigurationList
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/getTraceableConfigurationList
+
+Request:
+{
+    "businessUnit": "DEM",
+    "masterBusinessUnit": "MBU",
+    "orderNum": "W20345-2",
+    "serialsList": [ "20-002", "20-003", "20-001", "20-004" ]
+}
+
+Response:
+{
+    "tclist": [
+        {
+            "ulSerialNumber": "20-001",
+            "ulOperation": "INSP01",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj",
+            "ulPartNumber": "20345-2",
+            "partDesc": "Test Part Serial number unique 2"
+        },
+        {
+            "ulSerialNumber": "20-002",
+            "ulOperation": "INSP01",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj",
+            "ulPartNumber": "20345-2",
+            "partDesc": "Test Part Serial number unique 2"
+        },
+        {
+            "ulSerialNumber": "20-003",
+            "ulOperation": "INSP01",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj",
+            "ulPartNumber": "20345-2",
+            "partDesc": "Test Part Serial number unique 2"
+        },
+        {
+            "ulSerialNumber": "20-004",
+            "ulOperation": "INSP01",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj",
+            "ulPartNumber": "20345-2",
+            "partDesc": "Test Part Serial number unique 2"
         }
     ]
 }
