@@ -10,17 +10,22 @@ import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
+import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -35,19 +40,57 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class InspectionDAO extends BaseDAO {
 
-    public void saveIpRecord(IpRecord ipRecord) {
+    public void saveIpRecord(IpRecord ipRecord, List<String> serialList, List<String> processCodeList) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
-        ZNextId zNextId = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN", session);
-        ipRecord.setIpsn(zNextId.getNextId());
+        ipRecord.setRevision(ipRecord.getRevision() + 1L);
+        ipRecord.setDateModified(new Date());
+
+        ZNextId zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN", session);
+        ipRecord.setIpsn(zNextIdIpRecord.getNextId());
+
+        IpRecordAudit ipRecordAudit = new IpRecordAudit();
+        BeanUtils.copyProperties(ipRecordAudit, ipRecord);
+
         try {
             session.save(ipRecord);
-            saveNext(zNextId, session);
+            session.save(ipRecordAudit);
+            saveNext(zNextIdIpRecord, session);
+
+            for (String serial : serialList) {
+                IpTransact ipTransact = new IpTransact();
+                ipTransact.setIpsn(ipRecord.getIpsn());
+                ipTransact.setBusinessUnit(ipRecord.getBusinessUnit());
+                ipTransact.setQuantity(new BigDecimal(1L));
+                ipTransact.setSerialNum(serial);
+                ipTransact.setDateTransact(new Date());
+                ipTransact.setUidConfirmed("F");
+                ipTransact.setRStatus("A");
+                ipTransact.setMrpStatus("O");
+                
+                ZNextId ipTransactNext = getNext("IP_TRANSACT", ipRecord.getBusinessUnit(), "IP_TRANSACT_SN", session);
+                ipTransact.setIpTransactSn(ipTransactNext.getNextId());
+                saveNext(ipTransactNext, session);
+                session.save(ipTransact);
+            }
+            
+            for (String processCode: processCodeList) {
+                IpRecordToProc ipRecordToProc = new IpRecordToProc();
+                ipRecordToProc.setIpsn(ipRecord.getIpsn());
+                ipRecordToProc.setProcessCode(processCode);
+                ipRecordToProc.setBusinessUnit(ipRecord.getBusinessUnit());
+                ipRecordToProc.setWhoModified(ipRecord.getWhoModified());
+                ipRecordToProc.setDateModified(new Date());
+                session.save(ipRecordToProc);
+            }
+
             tx.commit();
         } catch (Exception e) {
             tx.rollback();
             session.close();
+            System.err.println(e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -748,12 +791,12 @@ public class InspectionDAO extends BaseDAO {
      cr.add(Restrictions.eq("stepOrderSub", new Long(1L)));
      IpRecord ipResultList = (IpRecord) cr.uniqueResult();
      // --------------------------------
-     ZNextId zNextId = getNext("IP_RECORD", "REP", "IPSN", session);
-     ipResultList.setIpsn(zNextId.getNextId());
+     ZNextId zNextIdIpRecord = getNext("IP_RECORD", "REP", "IPSN", session);
+     ipResultList.setIpsn(zNextIdIpRecord.getNextId());
      ipResultList.setLotNumber("test2");
      try {
      session.save(ipResultList);
-     saveNext(zNextId, session);
+     saveNext(zNextIdIpRecord, session);
      tx.commit();
      } catch (Exception e) {
      tx.rollback();

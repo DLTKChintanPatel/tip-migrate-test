@@ -13,7 +13,7 @@ import java.util.Date;
  *
  * @author avmin
  */
-public class ReceivingInspectionDTO implements Serializable {
+public class ReceivingInspectionDTO extends BaseDTO implements Serializable {
 
     private long riRecordPk;
     private String inspOrigin;

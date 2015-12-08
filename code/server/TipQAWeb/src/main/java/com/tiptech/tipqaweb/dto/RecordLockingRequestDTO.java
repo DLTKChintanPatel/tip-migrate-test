@@ -1,7 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.dto;
 
-public class RecordLockingRequestDTO {
+public class RecordLockingRequestDTO extends BaseDTO{
     
     private long lockSN;
     private String moduleCode;

@@ -3,7 +3,7 @@ package com.tiptech.tipqaweb.dto;
 
 import java.util.List;
 
-public class WOStatusRequestDTO {
+public class WOStatusRequestDTO extends BaseDTO{
     
     private String businessUnit;
     private String masterBusinessUnit;

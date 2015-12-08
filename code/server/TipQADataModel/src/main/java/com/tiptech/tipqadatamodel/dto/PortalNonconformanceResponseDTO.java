@@ -3,7 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
 
-public class PortalNonconformanceResponseDTO {
+public class PortalNonconformanceResponseDTO extends BaseDTO{
     private String siteCode;
     private String ncNumber;
     private String businessUnit;

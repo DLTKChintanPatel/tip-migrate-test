@@ -7,7 +7,7 @@ import java.math.BigDecimal;
  *
  * @author Rich Werning
  */
-public class SupplierPurchaseResponseDTO {
+public class SupplierPurchaseResponseDTO extends BaseDTO{
 
     private String siteCode;
     private String poNumber;

@@ -6,7 +6,7 @@ import com.tiptech.tipqadatamodel.dto.WOIPRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WONCRecordsDTO;
 import java.util.List;
 
-public class WOStatusResponseDTO {
+public class WOStatusResponseDTO extends BaseDTO{
     private List<WOIPRecordsDTO> ip;
     private List<WONCRecordsDTO> nc;
     private List<WOTCRecordsDTO> tc;

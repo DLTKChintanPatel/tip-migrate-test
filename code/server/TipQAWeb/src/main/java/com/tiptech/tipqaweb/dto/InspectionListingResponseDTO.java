@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 
-public class InspectionListingResponseDTO {
+public class InspectionListingResponseDTO extends BaseDTO{
     private String serialNum;
     private Long ispn;
     private String ispnStatus;
