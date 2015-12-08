@@ -1272,7 +1272,6 @@ Request:
         }
     }
 }
-
 Response:
 {
     "message": null,
@@ -2279,8 +2278,8 @@ Response:
         "useProjectToProgram": "F",
         "requireStepOrder": "F",
         "requireStepOrderSub": "F",
-        "rnmbrValidate": "M",
-        "rstatus": "A"
+        "rstatus": "A",
+        "rnmbrValidate": "M"
     },
     "ipSetup": {
         "ipSetupPk": 280,
@@ -2309,7 +2308,7 @@ Response:
         "ipScrapDays": 60,
         "ipDfltInspLevel": "II",
         "ipInitAutoLevel": "NORM",
-        "autoSampRunDate": "2015-12-07",
+        "autoSampRunDate": "2015-12-08",
         "z14StopSampling": "T",
         "z14NumStopSamp": 10,
         "z14InitSampLvl": "Z14N",
@@ -3155,6 +3154,9 @@ Response:
         }
     ]
 }
+
+
+
 -------------------------------------------------------
 WO Status
 ------------------
