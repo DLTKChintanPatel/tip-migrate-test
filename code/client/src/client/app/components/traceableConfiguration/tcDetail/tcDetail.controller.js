@@ -103,14 +103,14 @@ class TcDetailController {
                 { key: 2, value: 'L12234' }
             ];
             var heatCodes = [
-                { key:0, value:''},
-                { key:1, value:'HC0710'},
-                { key:2, value:'HC680'},
-                { key:3, value:'HEATAA'}
+                { key:'', value:''},
+                { key:'HC0710', value:'HC0710'},
+                { key:'HC680', value:'HC680'},
+                { key:'HEATAA', value:'HEATAA'}
             ];
 
             var lookups = {
-                serialNumber: {
+                serialNumbers: {
                     dataSource: serialNumbers,
                     valueExpr: 'key',
                     displayExpr: 'value'
@@ -120,7 +120,7 @@ class TcDetailController {
                     valueExpr: 'key',
                     displayExpr: 'value'
                 },
-                heatCode:{
+                heatCodes:{
                     dataSource: heatCodes,
                     valueExpr: 'key',
                     displayExpr: 'value'}
@@ -145,7 +145,7 @@ class TcDetailController {
                         }
                     },
                     dataField:'SerialNumber',
-                    lookup: lookups.serialNumber,
+                    lookup: lookups.serialNumbers
                 },
                 {
                     alignment: "center",
@@ -165,14 +165,14 @@ class TcDetailController {
                     alignment: "center",
                     caption:'Heat Code',
                     cellTemplate: function (container, options) {
-                        var data = options.data.HeatCode;
-                        //$log.debug('heatCode', data);
-                        if (data !== null && data !== 0 ) {
+                        if(options.displayValue){
+                            var data = options.data.HeatCode;
                             container[0].innerText = options.displayValue;
                             container.css('background-color', '#01FFFF');
                         }
                     },
-                    dataField:'HeatCode'
+                    dataField:'HeatCode',
+                    lookup: lookups.heatCodes
                 },
                 {
                     alignment: "center",
@@ -191,21 +191,21 @@ class TcDetailController {
                     caption:'Description',
                     cssClass: 'readonly',
                     dataField:'Description',
-                    allowEditing: false                    
+                    allowEditing: false
                 },
                 {
                     alignment: "center",
                     caption:'Ref Designator',
                     cssClass: 'readonly',
                     dataField:'ReferenceDesignator',
-                    allowEditing: false                    
+                    allowEditing: false
                 },
                 {
                     alignment: "center",
                     caption:'Design Revision',
                     cssClass: 'readonly',
                     dataField:'DesignRevision',
-                    allowEditing: false                    
+                    allowEditing: false
                 }
             ]
 
@@ -247,7 +247,7 @@ class TcDetailController {
                 ID:3,
                 SerialNumber:0,
                 LotCode:0,
-                HeatCode:'',
+                HeatCode:'HC0710',
                 Quantity:1,
                 PartNumber:"TYY77",
                 Description:"Module",
