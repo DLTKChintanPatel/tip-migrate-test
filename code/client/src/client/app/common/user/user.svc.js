@@ -1,6 +1,6 @@
 'use strict';
-
 import $log from 'hlog';
+import User from './user';
 
 const HTTP = new WeakMap();
 const REST = new WeakMap();
@@ -17,11 +17,6 @@ class UserService {
         this.userData = {};
         this.user = {};
     }
-
-    getLoginId(){
-       this.postMessageData.loginId;
-    }
-
 
     getUser(initialData){
         let url = REST.get(this).getUrl()+'iframe/login';
@@ -43,7 +38,7 @@ class UserService {
             }
 
             this.user = angular.merge({},this.postMessageData,this.userData);
-            return this.user;
+            return new User(this.user);
         });
     }
 }

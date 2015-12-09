@@ -1,5 +1,5 @@
 import angular from 'angular';
-import User from './user/user';
+import User from './user/user.component';
 import RestServiceProvider from './config/restServiceProvider';
 import './routerdebug/routerdebug.svc';
 

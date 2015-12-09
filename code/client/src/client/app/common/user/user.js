@@ -1,8 +1,23 @@
 'use strict';
-import angular from 'angular';
-import UserService from './user.svc.js';
 
-export default angular.module('app.user', [])
-	.service('UserService', UserService);
+const USER_DATA = new WeakMap();
+class User {
 
+    constructor(data){
+        USER_DATA.set(this,data);
+    }
 
+    getUserData(){
+        return USER_DATA.get(this);
+    }
+
+    getUserValue(key){
+        return getUserData().key;
+    }
+
+    getLoginId(){
+        return getUserValue('loginId');
+    }
+}
+
+export default User;

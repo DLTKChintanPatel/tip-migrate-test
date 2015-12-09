@@ -29,7 +29,7 @@
             <div class="well well-sm main-nav">
                 <ul class="nav nav-pills">
                     <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a></li>
-                    <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('nonconformance')">Nonconformance</a></li>
+                    <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('nonconformance',nonconformancePostMessage)">Nonconformance</a></li>
                     <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration')">Operational Configuration</a></li>
                     <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('ipinspection',ipInspectionPostMessage)">IP Inspection</a></li>
                     <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a></li>
@@ -60,6 +60,45 @@
             ],
             "IpType": "PR"
         };
+
+        var nonconformancePostMessage = {
+            atRework: "N",
+            loginId: "vps",
+            "businessUnit": "DEM",
+            "orderNum": "123456",
+            "operation": "IRD",
+            "stepOrder": "1",
+            "subStepOrder": "1",
+            "serials": [
+                "GE1234",
+                "GE1235",
+                "GE1236",
+                "GE1237"
+            ],
+            "lotQty": "4",
+            "ncType": "PD",
+            "partNum": "20-8988",
+            "partRev": "A",
+            "inspectionQty": 4,
+            "ncQty": 4,
+            "drawingNum": "A101",
+            "drawingRev": "A1",
+            "supplierPart": "0129",
+            "buyer": "44503218",
+            "summary": "Wrong Color",
+            "customerNum": "464948",
+            "commodity": "CCA",
+            "contract": "111548",
+            "project": "A1215",
+            "priority": "B",
+            "programCode": "PGC01",
+            "planner": "44503219",
+            "location": "CALIF",
+            "partCost": 255,
+            "factory": "FC 1",
+            "workCenter": "WC100"
+        }
+
 
         //listener for postmessage
         if (window.addEventListener){
