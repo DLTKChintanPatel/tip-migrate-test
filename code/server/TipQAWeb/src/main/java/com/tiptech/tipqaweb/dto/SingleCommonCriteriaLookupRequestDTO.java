@@ -1,0 +1,33 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaweb.dto;
+
+public class SingleCommonCriteriaLookupRequestDTO extends BaseDTO{
+    
+    private String businessUnit;
+    private String critCode;
+    private Long lotQty;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getCritCode() {
+        return critCode;
+    }
+
+    public void setCritCode(String critCode) {
+        this.critCode = critCode;
+    }
+
+    public Long getLotQty() {
+        return lotQty;
+    }
+
+    public void setLotQty(Long lotQty) {
+        this.lotQty = lotQty;
+    }
+}
