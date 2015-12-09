@@ -27,7 +27,7 @@ public class IPInspectionController {
             InspectionResponseDTO inspectionResponseDTO = inspectionService.getInspectionDTO(req);
             return inspectionResponseDTO;
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             InspectionResponseDTO response = new InspectionResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
