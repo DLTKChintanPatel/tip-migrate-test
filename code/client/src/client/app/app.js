@@ -4,7 +4,7 @@ import 'kylewelsby/angular-post-message';
 import Common from './common/common';
 import Components from './components/components';
 import AppComponent from './app.component';
-
+import lodash from 'lodash';
 import $log from 'hlog';
 
 let appModule = angular.module('app', [

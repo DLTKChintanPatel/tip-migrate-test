@@ -187,10 +187,10 @@ class NcListController {
                       dataField: 'Status'
                   },{
                       alignment: 'center',
-                      dataField: 'Operation'
+                      dataField: 'StepOrder'
                   },{
                       alignment: 'center',
-                      dataField: 'StepOrder'
+                      dataField: 'Operation'
                   },{
                       alignment: 'center',
                       dataField: 'SubStepOrder'
