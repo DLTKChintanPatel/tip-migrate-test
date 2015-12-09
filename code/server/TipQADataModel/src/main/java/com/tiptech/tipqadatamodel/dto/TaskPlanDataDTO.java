@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.Date;
 
@@ -10,6 +11,7 @@ public class TaskPlanDataDTO extends BaseDTO{
     private String taskDesc;
     private String ncLetter;
     private String taskComplete;
+    private String inspectComplete;
     private String assignTo;
     private Date dateActionDue;
     private Date dateExtended;
@@ -31,21 +33,27 @@ public class TaskPlanDataDTO extends BaseDTO{
         this.taskDesc = (String)queryResult[1];
         this.ncLetter = (String)queryResult[2];
         this.taskComplete = (String)queryResult[3];
-        this.assignTo = (String)queryResult[4];
-        this.dateActionDue = (Timestamp)queryResult[5];
-        this.dateExtended = (Timestamp)queryResult[6];
-        this.dateCompleted = (Timestamp)queryResult[7];
-        this.dateInspected = (Timestamp)queryResult[8];
-        this.inspectedBy = (String)queryResult[9];
-        this.taskPlanMtsn = (Long)queryResult[10];
-        this.attachGrpTaskPlan = (Long)queryResult[11];
-        this.attachGrpResult = (Long)queryResult[12];
-        this.taskSequence = (Long)queryResult[13];
-        this.skillLevel = (String)queryResult[14];
-        this.escsn = (Long)queryResult[15];
-        this.isResultTextRevised = (String)queryResult[16];
-        this.preventPriorTaskEditSeq = (String)queryResult[17];
-        this.taskPlanType = (String)queryResult[18];
+        this.inspectComplete = (String)queryResult[4];
+        this.assignTo = (String)queryResult[5];
+        this.dateActionDue = (Timestamp)queryResult[6];
+        this.dateExtended = (Timestamp)queryResult[7];
+        this.dateCompleted = (Timestamp)queryResult[8];
+        this.dateInspected = (Timestamp)queryResult[9];
+        this.inspectedBy = (String)queryResult[10];
+        if (queryResult[11] != null)
+            this.taskPlanMtsn = ((BigDecimal)queryResult[11]).longValueExact();
+        if (queryResult[12] != null)
+            this.attachGrpTaskPlan = ((BigDecimal)queryResult[12]).longValueExact();
+        if (queryResult[13] != null)
+            this.attachGrpResult = ((BigDecimal)queryResult[13]).longValueExact();
+        if (queryResult[14] != null)
+            this.taskSequence = ((BigDecimal)queryResult[14]).longValueExact();
+        this.skillLevel = (String)queryResult[15];
+        if (queryResult[16] != null)
+            this.escsn = ((BigDecimal)queryResult[16]).longValueExact();
+        this.isResultTextRevised = (String)queryResult[17];
+        this.preventPriorTaskEditSeq = (String)queryResult[18];
+        this.taskPlanType = (String)queryResult[19];
     }
 
     public String getTaskCode() {
@@ -79,7 +87,15 @@ public class TaskPlanDataDTO extends BaseDTO{
     public void setTaskComplete(String taskComplete) {
         this.taskComplete = taskComplete;
     }
+    
+    public String getInspectComplete() {
+        return inspectComplete;
+    }
 
+    public void setInspectComplete(String inspectComplete) {
+        this.inspectComplete = inspectComplete;
+    }
+    
     public String getAssignTo() {
         return assignTo;
     }
@@ -199,4 +215,5 @@ public class TaskPlanDataDTO extends BaseDTO{
     public void setTaskPlanType(String taskPlanType) {
         this.taskPlanType = taskPlanType;
     }
+
 }

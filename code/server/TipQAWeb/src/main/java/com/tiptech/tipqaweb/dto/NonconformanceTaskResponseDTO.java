@@ -6,8 +6,17 @@ import java.util.List;
 
 public class NonconformanceTaskResponseDTO extends BaseDTO{
     
+    private List<String> skillLevels;
     private List<TaskPlanDataDTO> taskPlanData;
 
+    public List<String> getSkillLevels() {
+        return skillLevels;
+    }
+
+    public void setSkillLevels(List<String> skillLevels) {
+        this.skillLevels = skillLevels;
+    }
+    
     public List<TaskPlanDataDTO> getTaskPlanData() {
         return taskPlanData;
     }
@@ -15,4 +24,5 @@ public class NonconformanceTaskResponseDTO extends BaseDTO{
     public void setTaskPlanData(List<TaskPlanDataDTO> taskPlanData) {
         this.taskPlanData = taskPlanData;
     }
+
 }

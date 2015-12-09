@@ -25,7 +25,7 @@ public class NonconformanceTaskController {
             NonconformanceTaskResponseDTO response = nonconformanceTaskService.getNonconformanceTask(request);
             return response;
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             NonconformanceTaskResponseDTO response = new NonconformanceTaskResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;

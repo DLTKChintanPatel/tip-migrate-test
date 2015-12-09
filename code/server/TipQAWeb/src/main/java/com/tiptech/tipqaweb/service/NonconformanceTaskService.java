@@ -25,6 +25,7 @@ public class NonconformanceTaskService {
         if ("".equals(businessUnit)) businessUnit = null;
         if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
         if ("".equals(loginId)) loginId = null;
+        response.setSkillLevels(nonconformanceTaskDAO.getLoginSkillLevels(businessUnit, loginId));
         response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanData(businessUnit, masterBusinessUnit, ncsn));
         return response;
     }
