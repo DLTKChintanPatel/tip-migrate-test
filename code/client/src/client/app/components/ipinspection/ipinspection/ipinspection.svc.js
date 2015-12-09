@@ -2,17 +2,17 @@
 import $log from 'hlog';
 
 const HTTP = new WeakMap();
-const APIURL = new WeakMap();
+const REST = new WeakMap();
 
 class IpListingService
 { //http://localhost:8080/TipQAWeb
-  constructor ($http, baseUrl) {
+  constructor ($http, restService) {
     HTTP.set(this, $http);
-    APIURL.set(this, baseUrl);
+    REST.set(this,restService);
   }
 
   getIpInspectionListing (qryParms) {
-    let url = APIURL.get(this) + '/IPInspectionListing';
+    let url = REST.get(this).getUrl() + '/IPInspectionListing';
     $log.info('getIpInspectionListing(), accessing url: ' + url);
     return HTTP.get(this).put(url,
       {
@@ -36,12 +36,13 @@ class IpListingService
       }).then(result => result.data);
   }
 
-  static dataFactory ($http) {
-    return new IpListingService($http, 'http://localhost:8080/TipQAWeb');
+  static dataFactory ($http,restService) {
+ //   $log.info( common.restService);
+    return new IpListingService($http, restService);
   }
 }
 
-IpListingService.dataFactory.$inject = ['$http'];
+IpListingService.dataFactory.$inject = ['$http', 'restService'];
 
 angular.module('IpListingService', [])
       .factory('IpListingService', IpListingService.dataFactory);
