@@ -29,7 +29,7 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private String operation;
     private Integer stepOrder;
     private Integer subStepOrder;
-    private List<String> serialList;
+    private List<SerialDTO> serialList;
     private String ipType;
     private Integer lotQty;
     private String location;
@@ -113,11 +113,11 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
         this.subStepOrder = subStepOrder;
     }
 
-    public List getSerialList() {
+    public List<SerialDTO> getSerialList() {
         return serialList;
     }
 
-    public void setSerialList(List serialList) {
+    public void setSerialList(List<SerialDTO> serialList) {
         this.serialList = serialList;
     }
 

@@ -77,7 +77,7 @@ public class NonconformanceListDTO {
         this.stepOrder = stepOrder;
     }
 
-    public Long getSubOrderOrder() {
+    public Long getSubStepOrder() {
         return subStepOrder;
     }
 
