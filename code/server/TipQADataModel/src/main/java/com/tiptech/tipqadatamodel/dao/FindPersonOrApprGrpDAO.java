@@ -15,6 +15,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class FindPersonOrApprGrpDAO extends BaseDAO{
 
     public List<FindPersonResponseDTO> getPersons(String businessUnit, String loginId, String firstName, String lastName, String department, String email) throws Exception{
+        if (businessUnit == null){
+            return null;//Malformed input.
+        }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DISTINCT AC.LOGINID, AC.FIRSTNAME, AC.LASTNAME, AC.PHONE, AC.EMAIL, AB.DEPT_NUM \n");
@@ -72,6 +75,9 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
     }
     
     public List<FindApprGrpResponseDTO> getApprovals(String moduleType, String businessUnit, String masterBusinessUnit, String approvalGroup, String description) throws Exception{
+        if (businessUnit == null || masterBusinessUnit == null){
+            return null;//Malformed input.
+        }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         if ("AM".equals(moduleType) || "CA".equals(moduleType) || "CH".equals(moduleType) || "DM".equals(moduleType) || "NC".equals(moduleType) || "SPR".equals(moduleType) || "TM".equals(moduleType)){
