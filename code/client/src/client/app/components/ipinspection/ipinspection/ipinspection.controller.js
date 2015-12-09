@@ -40,19 +40,21 @@ class IpinspectionController {
             },{
                 alignment: "center",
                 dataField: 'dateInsp',
-                caption: 'DateStarted'
+                caption: 'Date Started',
+                dataType: 'date'
             },{
                 alignment: "center",
                 dataField: 'startedBy',
-                caption: 'StartedBy'
+                caption: 'Started By'
             },{
                 alignment: "center",
                 dataField: 'dateCompleted',
-                caption: 'DateCompleted'
+                caption: 'Date Completed',
+                dataType: 'date'
             },{
                 alignment: "center",
                 dataField: 'inspBy',
-                caption: 'CompletedBy'
+                caption: 'Completed By'
             }
         ];
         let result = {
@@ -89,7 +91,7 @@ class IpinspectionController {
     return this.ipservice.getIpInspectionListing()
         .then(data => {
           if (data.length == 1){
-            this.$state.go("app.ipinspectiondetail", { serialNum:data.serialNum,  stepOrder:data.stepOrder,  stepOrderSub:data.stepOrderSub});            
+            this.$state.go("app.ipinspectiondetail", { serialNum:data.serialNum,  stepOrder:data.stepOrder,  stepOrderSub:data.stepOrderSub});
           }
           else if (data.length == 0){
             this.$state.go("app.ipinspectiondetail");
@@ -113,8 +115,8 @@ class IpinspectionController {
             this.$state.go("app.ipinspectiondetail");
         }
         else{
-            $log.info('else e:' + JSON.stringify(e.data));            
-            this.$state.go("app.ipinspectiondetail", { serialNum:e.data.serialNum,  stepOrder:e.data.stepOrder,  stepOrderSub:e.data.stepOrderSub});            
+            $log.info('else e:' + JSON.stringify(e.data));
+            this.$state.go("app.ipinspectiondetail", { serialNum:e.data.serialNum,  stepOrder:e.data.stepOrder,  stepOrderSub:e.data.stepOrderSub});
         }
     }
 }
