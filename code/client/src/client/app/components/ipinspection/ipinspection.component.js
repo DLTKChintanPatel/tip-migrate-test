@@ -2,6 +2,7 @@
  * Created by cmorton on 12/2/15.
  */
 import angular from 'angular';
+
 import Ipinspection from './ipinspection/ipinspection';
 import IpinspectionDetail from './ipinspectiondetail/ipinspectiondetail';
 import IpshowHeader from './ipshowheader/ipshowheader';

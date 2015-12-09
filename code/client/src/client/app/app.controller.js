@@ -1,28 +1,34 @@
 'use strict';
 import $log from 'hlog';
 
+
 class AppController {
 
-    constructor(PrintToConsole, $scope, UserService) {
-        this.debugger = PrintToConsole;
+    constructor($scope, UserService) {
         this.$scope = $scope;
-        this.postData = {};
+
         this.userService = UserService;
 
+        /*
         //bind the service to the incoming message
         this.$scope.$root.$on('$messageIncoming', (event, data) => {
             $log.info('got ', angular.fromJson(data));
 
-            this.postData = data;
+            this.userService.messagePostData = data;
 
-            if (!this.userService.isValid(this.postData.loginId)) {
+            if (!this.userService.isValid()) {
+                $log.info('');
                 location.url = '#/';
+            }else{
+                this.activate();
             }
         });
+        */
+    }
+
+    activate(){
+        $log.info("Activate");
     }
 }
-
-
-
 
 export default AppController;

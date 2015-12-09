@@ -1,6 +1,8 @@
 import angular from 'angular';
 import 'angular-ui-router';
-import 'kylewelsby/angular-post-message';
+import 'gsklee/ngStorage';
+
+
 import Common from './common/common';
 import Components from './components/components';
 import AppComponent from './app.component';
@@ -8,17 +10,28 @@ import AppComponent from './app.component';
 import $log from 'hlog';
 
 let appModule = angular.module('app', [
-	'ui.router','ngPostMessage',
+	'ui.router','ngStorage',
 	Common.name,
 	Components.name
 ])
-    .config(($stateProvider, $urlRouterProvider)=>{
+    .config(($stateProvider, $localStorageProvider)=>{
+
         $stateProvider
             .state('app', {
                 abstract:true,
                 url: '/app',
-                template: '<ui-view/>'
+                template: '<ui-view/>',
+                resolve: {
+                    userService: 'UserService',
+                    user: function(userService, $localStorage){
+                        "use strict";
+                        $log.info("about to call $LocalStorage.initialData");
+                        return userService.getUser($localStorage.initialData);
+                    }
+                }
             });
+
+
     })
     .config(($logProvider) => {
         "use strict";

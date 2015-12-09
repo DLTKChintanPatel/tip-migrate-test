@@ -3,44 +3,47 @@
 import $log from 'hlog';
 
 const HTTP = new WeakMap();
-const Q = new WeakMap();
-const TIMEOUT = new WeakMap();
 const REST = new WeakMap();
+
 
 class UserService {
 
-    constructor($q,$http,$timeout,restService){
+    constructor($http,restService){
         HTTP.set(this,$http);
-        Q.set(this,$q);
-        TIMEOUT.set(this,$timeout);
         REST.set(this,restService);
 
-        this.validLoginId = false;
-        this.loginId = undefined;
+        this.loginId = '';
+        this.postMessageData = {};
+        this.userData = {};
+        this.user = {};
     }
 
-    isValid(aLoginId){
-        $log.info('UserService.isValid(',aLoginId,')');
-
-
-        if(!this.loginId || !angular.equals(aLoginId,this.loginId)){
-            this.validLoginId = this.authenticate(aLoginId);
-        }
-
-        return this.validLoginId;
+    getLoginId(){
+       this.postMessageData.loginId;
     }
 
 
-    authenticate(loginId){
-        let url = REST.get(this).getUrl()+'/login';
+    getUser(initialData){
+        let url = REST.get(this).getUrl()+'iframe/login';
 
-        HTTP.get(this).put(url, {loginId: loginId}).then(result => {
-            let data = result.data;
+        this.postMessageData = angular.fromJson(initialData);
+        $log.info("PostMessageData from $localStorage is: ",this.postMessageData);
 
-            $log.info('authenticate got ',angular.fromJson(data));
+        this.loginId = this.postMessageData.loginId;
+
+        $log.info('UserService.authenticate(',this.loginId,') via url ',url);
 
 
+        return HTTP.get(this).put(url, {loginId: this.loginId}).then(result => {
+            this.userData = result.data;
+            $log.info('Login got ',angular.fromJson(this.userData));
 
+            if(!this.userData.isAuthorized){
+                throw "User is not authorized";
+            }
+
+            this.user = angular.merge({},this.postMessageData,this.userData);
+            return this.user;
         });
     }
 }
