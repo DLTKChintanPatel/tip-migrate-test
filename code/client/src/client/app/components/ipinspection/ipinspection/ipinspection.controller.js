@@ -1,14 +1,13 @@
 'use strict';
-
 import $log from 'hlog';
 
 class IpinspectionController {
-    constructor(IpListingService) {
-        // 31156: IP Inspection Listing screen - View Logic
+
+    constructor(IpListingService, UserService) {
         this.name = 'ipinspection';
         this.hidden = true;
         this.ipservice = IpListingService;
-        this.getGridAndData();
+         this.getGridAndData();
     }
 
     get gridConfiguration() {

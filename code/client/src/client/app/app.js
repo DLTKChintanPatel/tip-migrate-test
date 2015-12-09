@@ -1,6 +1,8 @@
 import angular from 'angular';
 import 'angular-ui-router';
-import 'kylewelsby/angular-post-message';
+import 'gsklee/ngStorage';
+
+
 import Common from './common/common';
 import Components from './components/components';
 import AppComponent from './app.component';
@@ -8,17 +10,27 @@ import lodash from 'lodash';
 import $log from 'hlog';
 
 let appModule = angular.module('app', [
-	'ui.router','ngPostMessage',
+	'ui.router','ngStorage',
 	Common.name,
 	Components.name
 ])
-    .config(($stateProvider, $urlRouterProvider)=>{
+    .config(($stateProvider, $localStorageProvider)=>{
+
         $stateProvider
             .state('app', {
                 abstract:true,
                 url: '/app',
-                template: '<ui-view/>'
+                template: '<ui-view/>',
+                resolve: {
+                    userService: 'UserService',
+                    user: function(userService, $localStorage){
+                        "use strict";
+                        $log.info("about to call $LocalStorage.initialData");
+                        return userService.getUser($localStorage.initialData);
+                    }
+                }
             });
+
     })
     .config(($logProvider) => {
         "use strict";
@@ -32,10 +44,19 @@ let appModule = angular.module('app', [
 
     .directive('app', AppComponent)
 
-    .run(['PrintToConsole', function(PrintToConsole) {
+    .run(
+        ['PrintToConsole', function(PrintToConsole) {
         PrintToConsole.active = true;
-    }]);
+    }])
 
+    .run( ($state,$rootScope) => {
+        "use strict";
+        $rootScope.$on('$stateChangeError',function(event, toState, toParams, fromState, fromParams, error) {
+            event.preventDefault();
+            $state.get('error').error = error;
+            $state.go('error');
+        });
+    });
 
 function ConfigureHttpProvider ($httpProvider) {
     $log.info('Configuring httpProvider');

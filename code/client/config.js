@@ -29,6 +29,7 @@ System.config({
     "core-js": "npm:core-js@1.2.6",
     "css": "github:systemjs/plugin-css@0.1.20",
     "font-awesome": "npm:font-awesome@4.5.0",
+    "gsklee/ngStorage": "github:gsklee/ngStorage@0.3.10",
     "hlog": "github:hiramsoft/es6-logger@0.0.3",
     "jquery": "github:components/jquery@2.1.4",
     "jquery/globalize": "github:jquery/globalize@0.1.1",
