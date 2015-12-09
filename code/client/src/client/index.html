@@ -18,86 +18,125 @@
 
 </head>
 <body>
-<div class="container" id="root">
-    <div class="row">
-        <div class="col-md-12">
-            <img src="images\common\header.png" />
-        </div>
-    </div>
-    <div class="row ">
-        <div class="col-md-12">
-            <div class="well well-sm main-nav">
-                <ul class="nav nav-pills">
-                    <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a></li>
-                    <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('nonconformance')">Nonconformance</a></li>
-                    <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration')">Operational Configuration</a></li>
-                    <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('ipinspection',ipInspectionPostMessage)">IP Inspection</a></li>
-                    <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a></li>
-                    <!--<li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('ncshowheader')">NCshowheader</a></li>-->
-                </ul>
+    <div class="container" id="root">
+        <div class="row">
+            <div class="col-md-12">
+                <img src="images\common\header.png" />
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-12">
-            <!-- source this here so that we at least get loading going prior to them clicking a button..=. this allows the message to make it -->
-            <iframe id="iframe" class="" scrolling="no" seamless src="./index.spa.html"></iframe>
+        <div class="row ">
+            <div class="col-md-12">
+                <div class="well well-sm main-nav">
+                    <ul class="nav nav-pills">
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a></li>
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('nonconformance/nclist', asdf)">Nonconformance</a></li>
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration/tclist')">Operational Configuration</a></li>
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('ipinspection',ipInspectionPostMessage)">IP Inspection</a></li>
+                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a></li>
+                        <!--<li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('ncshowheader')">NCshowheader</a></li>-->
+                    </ul>
+                </div>
+            </div>
         </div>
-    </div>
-    <script>
+        <div class="row">
+            <div class="col-md-12">
+                <!-- source this here so that we at least get loading going prior to them clicking a button..=. this allows the message to make it -->
+                <iframe id="iframe" class="" scrolling="no" seamless src="./index.spa.html"></iframe>
+            </div>
+        </div>
+        <script>
 
-        var ipInspectionPostMessage = {
-            loginId: "vps",
-            BusinessUnit: "DEM",
-            OrderNum: "123456",
-            Operation: "IRD",
-            StepOrder: 1,
-            "Serials": [
-                "GE1234",
-                "GE1235",
-                "GE1236",
-                "GE1237"
-            ],
-            "IpType": "PR"
-        };
+            var ipInspectionPostMessage = {
+                loginId: "vps",
+                BusinessUnit: "DEM",
+                OrderNum: "123456",
+                Operation: "IRD",
+                StepOrder: 1,
+                "Serials": [
+                    "GE1234",
+                    "GE1235",
+                    "GE1236",
+                    "GE1237"
+                ],
+                "IpType": "PR"
+            };
 
-        //listener for postmessage
-        if (window.addEventListener){
-            addEventListener("message", listener, false)
-        } else {
-            attachEvent("onmessage", listener)
-        }
+            var nonconformancePostMessage = {
+                atRework: "N",
+                loginId: "vps",
+                "businessUnit": "DEM",
+                "orderNum": "123456",
+                "operation": "IRD",
+                "stepOrder": "1",
+                "subStepOrder": "1",
+                "serials": [
+                  "GE1234",
+                  "GE1235",
+                  "GE1236",
+                  "GE1237"
+                ],
+                "lotQty": "4",
+                "ncType": "PD",
+                "partNum": "20-8988",
+                "partRev": "A",
+                "inspectionQty": 4,
+                "ncQty": 4,
+                "drawingNum": "A101",
+                "drawingRev": "A1",
+                "supplierPart": "0129",
+                "buyer": "44503218",
+                "summary": "Wrong Color",
+                "customerNum": "464948",
+                "commodity": "CCA",
+                "contract": "111548",
+                "project": "A1215",
+                "priority": "B",
+                "programCode": "PGC01",
+                "planner": "44503219",
+                "location": "CALIF",
+                "partCost": 255,
+                "factory": "FC 1",
+                "workCenter": "WC100"
+            }
 
 
-        var iframe;
-        var win;
-        var urlToNavigateTo;
-
-        window.onload = function () {
-            iframe = document.getElementById("iframe");
-            win = iframe.contentWindow;
-        }
+            //listener for postmessage
+            if (window.addEventListener) {
+                addEventListener("message", listener, false)
+            } else {
+                attachEvent("onmessage", listener)
+            }
 
 
-        function listener(event){
+            var iframe;
+            var win;
+            var urlToNavigateTo;
+
+            window.onload = function () {
+                iframe = document.getElementById("iframe");
+                win = iframe.contentWindow;
+            }
+
+
+            function listener(event) {
                 console.log("Child receviedPost message, navigating to url now");
                 //now url
                 iframe.src = './index.spa.html#/app/' + urlToNavigateTo;
-        }
+            }
 
 
 
-        function setURL(url, data) {
+            function setURL(url, data) {
 
-            console.log("Sending Message");
-            urlToNavigateTo = url;
+                console.log("Sending Message");
+                urlToNavigateTo = url;
 
-            //get our stuff to sessionStorage first
-            //the child will post back to us once it has the data so that we can navigate to the url
-            win.postMessage(JSON.stringify(data), '*');
-        }
-    </script>
-</div>
+                //get our stuff to sessionStorage first
+                //the child will post back to us once it has the data so that we can navigate to the url
+                win.postMessage(JSON.stringify(data), '*');
+            }
+        </script>
+    </div>
 </body>
 
 </html>
