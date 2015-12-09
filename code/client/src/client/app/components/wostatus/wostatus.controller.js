@@ -600,7 +600,7 @@ class WostatusController {
             },{
                 alignment: "center",
                 dataField: 'Operation',
-                caption: 'Operation State'
+                caption: 'Operation'
             },{
                 alignment: "center",
                 dataField: 'DateApproved',
