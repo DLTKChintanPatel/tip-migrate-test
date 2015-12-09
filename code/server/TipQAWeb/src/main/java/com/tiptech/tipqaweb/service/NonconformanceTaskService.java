@@ -2,7 +2,8 @@
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
-import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqaweb.dto.NonconformanceTaskRequestDTO;
+import com.tiptech.tipqaweb.dto.NonconformanceTaskResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -14,6 +15,17 @@ public class NonconformanceTaskService {
     @Autowired
     private NonconformanceTaskDAO nonconformanceTaskDAO;
     
-    @Autowired
-    private UserDAO userDAO;
+    public NonconformanceTaskResponseDTO getNonconformanceTask(NonconformanceTaskRequestDTO request) throws Exception{
+        NonconformanceTaskResponseDTO response = new NonconformanceTaskResponseDTO();
+        String businessUnit = request.getBusinessUnit();
+        String masterBusinessUnit = request.getMasterBusinessUnit();
+        String loginId = request.getLoginId();
+        Long ncsn = request.getNcsn();
+        //DAO expects null, not empty strings.
+        if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
+        if ("".equals(loginId)) loginId = null;
+        response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanData(businessUnit, masterBusinessUnit, ncsn));
+        return response;
+    }
 }
