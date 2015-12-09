@@ -1,5 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
@@ -17,7 +19,6 @@ import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
-import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
@@ -68,7 +69,7 @@ public class InspectionDAO extends BaseDAO {
 
     }
 
-    public void saveIpTransact(IpRecord ipRecord, List<String> serialList) throws IllegalAccessException, InvocationTargetException {
+    public void saveIpTransact(IpRecord ipRecord, List<String> serialList) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         for (String serial : serialList) {
@@ -94,16 +95,16 @@ public class InspectionDAO extends BaseDAO {
                     tx.commit();
                 }
                 session.close();
-            } catch (Exception e) {
+            } catch (IllegalArgumentException e) {
                 tx.rollback();
                 session.close();
-                System.err.println(e.getMessage());
-                e.printStackTrace();
+                Exception exception = new Exception(e);
+                throw exception;
             }
         }
     }
 
-    public void saveIpRecordToProc(IpRecord ipRecord, List<String> processCodeList) throws IllegalAccessException, InvocationTargetException {
+    public void saveIpRecordToProc(IpRecord ipRecord, List<String> processCodeList) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         for (String processCode : processCodeList) {
@@ -120,16 +121,16 @@ public class InspectionDAO extends BaseDAO {
                 session.save(ipRecordToProc);
                 tx.commit();
                 session.close();
-            } catch (Exception e) {
+            } catch (IllegalArgumentException e) {
                 tx.rollback();
                 session.close();
-                System.err.println(e.getMessage());
-                e.printStackTrace();
+                Exception exception = new Exception(e);
+                throw exception;
             }
         }
     }
 
-    public void saveIpResult(IpResult ipResult) throws IllegalAccessException, InvocationTargetException {
+    public void saveIpResult(IpResult ipResult) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -143,16 +144,16 @@ public class InspectionDAO extends BaseDAO {
             session.save(ipResultAudit);
             tx.commit();
             session.close();
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             tx.rollback();
             session.close();
-            System.err.println(e.getMessage());
-            e.printStackTrace();
+            Exception exception = new Exception(e);
+            throw exception;
         }
 
     }
 
-    public void saveIpCriteriaIntfc(IpCriteriaIntfc ipCriteriaIntfc) throws IllegalAccessException, InvocationTargetException {
+    public void saveIpCriteriaIntfc(IpCriteriaIntfc ipCriteriaIntfc) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -162,12 +163,75 @@ public class InspectionDAO extends BaseDAO {
             session.save(ipCriteriaIntfc);
             tx.commit();
             session.close();
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             tx.rollback();
             session.close();
-            System.err.println(e.getMessage());
-            e.printStackTrace();
+            Exception exception = new Exception(e);
+            throw exception;
         }
+    }
+
+    public void saveIpNumResult(IpNumResult ipNumResult) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.save(ipNumResult);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException iae) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(iae);
+            throw exception;
+
+        }
+    }
+
+    public void saveGHostTrans(GHostTrans gHostTrans) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            ZNextId ipTransactNext = getNext("G_HOST_TRANS", gHostTrans.getBusinessUnit(), "NCSN", session);
+            gHostTrans.setNcsn(ipTransactNext.getNextId());
+            saveNext(ipTransactNext, session);
+            session.save(gHostTrans);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+
+    }
+
+    public void saveGHostTransDisp(GHostTransDisp gHostTransDisp) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            ZNextId ipTransactNext = getNext("G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "NCSN", session);
+            gHostTransDisp.setNcsn(ipTransactNext.getNextId());
+            saveNext(ipTransactNext, session);
+            session.save(gHostTransDisp);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+
     }
 
     public IpRecord getInspection(String businessUnit, long ipsn) {
@@ -539,7 +603,7 @@ public class InspectionDAO extends BaseDAO {
         return ipType;
     }
 
-    public IpType getLatestIpTypeRevision(String typeCode, String businessUnit) {
+    public IpType getLatestIpTypeRevision(String typeCode, String businessUnit) throws Exception {
         StringBuilder sql = new StringBuilder(256);
         sql.append(" select * ");
         sql.append(" from IP_TYPE ");
