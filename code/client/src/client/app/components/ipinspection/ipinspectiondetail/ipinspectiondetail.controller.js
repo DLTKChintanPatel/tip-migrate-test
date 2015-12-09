@@ -124,6 +124,7 @@ class IpinspectiondetailController {
         }
         this.standardRemarkGridConfiguration = RenderStandardRemarkGrid();
     }
+    
     NavToShowHeader () {
         $log.debug("NavToShowHeader");
         location.href = '#app/ipshowheader';
@@ -143,10 +144,16 @@ class IpinspectiondetailController {
         $log.info('changeInstructions');
         $log.info(e.data);
         
-        if ('undefined' !== e.data){
-            
-            //TODO Call Memo to get memo.
-            this.Instructions = e.data.instructionsMTSN;
+        if (undefined !== e.data){
+            $log.info('ip memo()');
+            $log.info('e.data')
+            let parms = {serialnum: this.$stateParams.serialnum, steporder: this.$stateParams.steporder, substeporder:this.$stateParams.substeporder};
+
+             return this.ipdetailservice.getIpInspectionMemo(parms)
+            .then(data => {
+                 this.Instructions = data.text;
+                return this.gridConfig;
+            });
         }
         else {
             this.Instructions = '';
@@ -157,8 +164,8 @@ class IpinspectiondetailController {
 
             // Lookup Data for drop downs
             var passFail = [
-                    { key: 1, value: 'Pass' },
-                    { key: 2, value: 'Fail' }
+                    { key: 'Pass', value: 'Pass' },
+                    { key: 'Fail', value: 'Fail' }
             ];
             var defectCode = [
                     { key: 1, value: 'ASSY' },
@@ -317,21 +324,30 @@ class IpinspectiondetailController {
     
     getGridAndData(){
         $log.info('ip details getData()');
-        let parms = {serialnum: this.$stateParams.serialnum, steporder: this.$stateParams.steporder, substeporder:this.$stateParams.substeporder};
-        $log.info('serialnum ' + parms.serialnum);
-        return this.ipdetailservice.getIpInspectionDetails(parms)
-        .then(data => {
-            //Set the Status dropdown items list
-            this.operationStatus = data.gOperationStatusList;
-            $log.debug('JSON data.gOperationStatusList :' + JSON.stringify(data.gOperationStatusList));
-            //Set the list of possible serial numbers on the inpsection.
-            this.serialList = data.serialList;
-            $log.debug('JSON data.serialList :' + JSON.stringify(data.serialList));
-            this.gridConfig = this.RenderTipTech();
-            this.gridConfig.dataSource = data.specificCriteriaDTOList;
-            $log.debug('JSON data.specificCriteriaDTOList :' + JSON.stringify(data.specificCriteriaDTOList));
-            return this.gridConfig;
-        });
+        let parms = {serialnum: this.$stateParams.serialNum, steporder: this.$stateParams.stepOrder, substeporder:this.$stateParams.stepOrderSub};
+        $log.info('Parms ' + JSON.stringify(parms));
+        $log.info('State Parms ' + JSON.stringify(this.$stateParams));
+        //Do we need to check on three parms for this.
+        if (this.$stateParams.serialNum !== undefined){
+            return this.ipdetailservice.getIpInspectionDetails(parms)
+            .then(data => {
+                //Set the Status dropdown items list
+                this.operationStatus = data.gOperationStatusList;
+                $log.debug('JSON data.gOperationStatusList :' + JSON.stringify(data.gOperationStatusList));
+                //Set the list of possible serial numbers on the inpsection.
+                this.serialList = data.serialList;
+                $log.debug('JSON data.serialList :' + JSON.stringify(data.serialList));
+                this.gridConfig = this.RenderTipTech();
+                this.gridConfig.dataSource = data.specificCriteriaDTOList;
+                $log.debug('JSON data.specificCriteriaDTOList :' + JSON.stringify(data.specificCriteriaDTOList));
+                return this.gridConfig;
+            });
+        }
+        //else{
+        //    $log.info('grid and data else ' + JSON.stringify(this.config));
+       //     this.gridConfig = this.RenderTipTech();
+       //     return this.gridConfig;
+       // }
   }
 }
 
