@@ -31,7 +31,6 @@ let appModule = angular.module('app', [
                 }
             });
 
-
     })
     .config(($logProvider) => {
         "use strict";
@@ -45,10 +44,19 @@ let appModule = angular.module('app', [
 
     .directive('app', AppComponent)
 
-    .run(['PrintToConsole', function(PrintToConsole) {
+    .run(
+        ['PrintToConsole', function(PrintToConsole) {
         PrintToConsole.active = true;
-    }]);
+    }])
 
+    .run( ($state,$rootScope) => {
+        "use strict";
+        $rootScope.$on('$stateChangeError',function(event, toState, toParams, fromState, fromParams, error) {
+            event.preventDefault();
+            $state.get('error').error = error;
+            $state.go('error');
+        });
+    });
 
 function ConfigureHttpProvider ($httpProvider) {
     $log.info('Configuring httpProvider');

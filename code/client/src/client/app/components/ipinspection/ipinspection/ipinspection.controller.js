@@ -7,7 +7,7 @@ class IpinspectionController {
         this.name = 'ipinspection';
         this.hidden = true;
         this.ipservice = IpListingService;
-    //    this.getGridAndData();
+         this.getGridAndData();
     }
 
     get gridConfiguration() {
