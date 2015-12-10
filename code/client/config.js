@@ -33,6 +33,8 @@ System.config({
     "hlog": "github:hiramsoft/es6-logger@0.0.3",
     "jquery": "github:components/jquery@2.1.4",
     "jquery/globalize": "github:jquery/globalize@0.1.1",
+    "kylewelsby/angular-post-message": "github:kylewelsby/angular-post-message@1.3.1",
+    "lodash": "npm:lodash@3.10.1",
     "moment": "npm:moment@2.10.6",
     "normalize.css": "github:necolas/normalize.css@3.0.3",
     "text": "github:systemjs/plugin-text@0.0.3",
@@ -118,6 +120,9 @@ System.config({
       "lodash._getnative": "npm:lodash._getnative@3.9.1",
       "lodash.isarguments": "npm:lodash.isarguments@3.0.4",
       "lodash.isarray": "npm:lodash.isarray@3.0.4"
+    },
+    "npm:lodash@3.10.1": {
+      "process": "github:jspm/nodelibs-process@0.1.2"
     },
     "npm:moment@2.10.6": {
       "process": "github:jspm/nodelibs-process@0.1.2"

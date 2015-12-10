@@ -2,8 +2,8 @@
 import $log from 'hlog';
 
 class NonconformanceController {
-    constructor($state){
-        this.$state = $state;;
+    constructor($state) {
+        this.$state = $state;
 
         this.name = 'nonconformance';
 
@@ -14,4 +14,5 @@ class NonconformanceController {
     }
 }
 
+NonconformanceController.$inject = ['$state'];
 export default NonconformanceController;
