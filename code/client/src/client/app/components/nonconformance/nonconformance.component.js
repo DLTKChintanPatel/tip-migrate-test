@@ -7,11 +7,8 @@ import './nonconformance.css!';
 let nonconformanceComponent = function(){
 	return {
 		template,
-		controller,
 		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
+		scope: {}
 	};
 };
 

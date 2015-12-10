@@ -2,15 +2,13 @@
 import $log from 'hlog';
 import User from './user';
 
-const HTTP = new WeakMap();
 const REST = new WeakMap();
 
 
 class UserService {
 
-    constructor($http,restService){
-        HTTP.set(this,$http);
-        REST.set(this,restService);
+    constructor(dataService){
+        REST.set(this,dataService);
 
         this.loginId = '';
         this.postMessageData = {};
@@ -19,17 +17,12 @@ class UserService {
     }
 
     validateUser(initialData){
-        let url = REST.get(this).getUrl()+'iframe/login';
-
         this.postMessageData = angular.fromJson(initialData);
         $log.info("PostMessageData from $localStorage is: ",this.postMessageData);
 
         this.loginId = this.postMessageData.loginId;
 
-        $log.info('UserService.authenticate(',this.loginId,') via url ',url);
-
-
-        return HTTP.get(this).put(url, {loginId: this.loginId}).then(result => {
+        return REST.get(this).getUser(this.loginId).then(result => {
             this.userData = result.data;
             $log.info('Login got ',angular.fromJson(this.userData));
 
@@ -41,4 +34,5 @@ class UserService {
         });
     }
 }
+
 export default UserService;

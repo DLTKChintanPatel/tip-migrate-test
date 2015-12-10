@@ -40,7 +40,9 @@ let nonconformanceModule = angular.module('app.nonconformance', [
 
         $stateProvider
             .state('app.nonconformance', {
-                abstract: true
+                abstract: true,
+                url: '/nonconformance',
+                template: '<nonconformance></nonconformance>'
             });
     })
 .directive('nonconformance', nonconformanceComponent);

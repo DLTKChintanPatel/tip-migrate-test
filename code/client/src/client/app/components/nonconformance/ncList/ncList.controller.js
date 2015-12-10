@@ -3,12 +3,13 @@ import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 
 class NcListController extends NonConformanceController{
-    constructor(userService, $state) {
-        super('ncList',userService,$state);
-        this.hidden = true;
+
+    constructor(dataService, ncListService, $state, $q) {
+        super('ncList',dataService, $state, $q);
+
+        this.ncListService = ncListService;
 
         $log.info("NcListController Constructor");
-
         this.gridDataSourceConfiguration = {
             store: [
                 {
@@ -167,6 +168,8 @@ class NcListController extends NonConformanceController{
                 }
             ]
         };
+
+        this.activate();
     }
 
     get gridConfiguration() {
@@ -183,10 +186,10 @@ class NcListController extends NonConformanceController{
                       dataField: 'Status'
                   },{
                       alignment: 'center',
-                      dataField: 'Operation'
+                      dataField: 'StepOrder'
                   },{
                       alignment: 'center',
-                      dataField: 'StepOrder'
+                      dataField: 'Operation'
                   },{
                       alignment: 'center',
                       dataField: 'SubStepOrder'
@@ -213,11 +216,11 @@ class NcListController extends NonConformanceController{
                 this.vm.$state.go("app.nonconformance.ncclosure");
             },
             selection: { mode: 'single' },
-            // stateStoring: {
-            //     enabled: true,
-            //     type: 'localStorage',
-            //     storageKey: 'ncListingStorage'
-            // },
+            stateStoring: {
+                enabled: true,
+                type: 'localStorage',
+                storageKey: 'ncListingStorage'
+            },
             headerFilter: {
                 visible: true
             },
@@ -232,16 +235,27 @@ class NcListController extends NonConformanceController{
         };
 
         return result;
-    }// End of Constructor
+    }
 
     navToIpInspectionDetail() {
-       this.$state.go("app.nonconformance.nctaskplan");
+        $log.info("navToIpInspectionDetail");
+        this.$state.go("app.nonconformance.nctaskplan");
     }
 
     navToCreateNC() {
+        $log.info("navToCreateNC");
         this.$state.go("app.nonconformance.ncserialnumbersallocatecreate");
+    }
+
+    activate() {
+        var promises = [this.ncListService.getData()];
+        return this.$q
+            .all(promises)
+            .then(function(data) {
+                $log.info(data);
+            });
     }
 }
 
-
+//NcListController.$inject = ['$q', '$state', 'ncListService'];
 export default NcListController;

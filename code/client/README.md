@@ -1,8 +1,12 @@
 # TipTech QA IFrame
+Windows:
+choco install python2
 
 
 
 ```bash
+  npm install -g npm@latest
+  npm install -g jspm
   npm install
   jspm install
 ```

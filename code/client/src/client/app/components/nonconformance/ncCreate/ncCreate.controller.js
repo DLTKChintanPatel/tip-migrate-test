@@ -2,9 +2,8 @@
 import $log from 'hlog';
 
 class NcCreateController {
-    constructor($log, $state) {
+    constructor($state) {
         this.name = 'nccreate';
-        this.$log = $log;
         this.$state = $state;
 
         this.ncNumber = 'PD12345';
@@ -29,56 +28,56 @@ class NcCreateController {
     }
 
     clickReassign() {
-        $log.debug("clickReassign");
+        $log.info("clickReassign");
         this.$state.go("app.nonconformance.ncreassign");
     }
 
     clickShowHeader() {
-        $log.debug("clickShowHeader");
+        $log.info("clickShowHeader");
         this.$state.go("app.nonconformance.ncheader");
     }
 
     clickSave() {
-        $log.debug("showclickSaveHeader");
+        $log.info("showclickSaveHeader");
         this.$state.go("app.nonconformance.nclist");
     }
 
     clickProcess() {
-        $log.debug("clickProcess");
+        $log.info("clickProcess");
         this.$state.go("app.nonconformance.ncsecuritygrouploginid");
     }
 
     clickAllocateDeallocate() {
-        $log.debug("clickAllocateDeallocate");
+        $log.info("clickAllocateDeallocate");
         this.$state.go("app.nonconformance.ncserialnumbersallocatecreate");
     }
 
     clickFirst() {
-        $log.debug("clickFirst");
+        $log.info("clickFirst");
     }
 
     clickPrevious() {
-        $log.debug("clickPrevious");
+        $log.info("clickPrevious");
     }
 
     clickNext() {
-        $log.debug("clickNext");
+        $log.info("clickNext");
     }
 
     clickLast() {
-        $log.debug("clickLast");
+        $log.info("clickLast");
     }
 
     clickAdd() {
-        $log.debug("clickAdd");
+        $log.info("clickAdd");
     }
 
     clickDelete() {
-        $log.debug("clickDelete");
+        $log.info("clickDelete");
     }
 
     clickCancel() {
-        $log.debug("clickCancel");
+        $log.info("clickCancel");
     }
 }
 

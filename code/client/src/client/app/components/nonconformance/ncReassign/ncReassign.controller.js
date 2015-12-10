@@ -5,7 +5,6 @@ import NonConformanceController from '../nonconformance.controller';
 class NcReassignController extends NonConformanceController{
     constructor(userService, $state) {
         super('ncReassign',userService, $state);
-
         this.searchContent="person";
         this.currentlyAssignedTo="Santa";
 

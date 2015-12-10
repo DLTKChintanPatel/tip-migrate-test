@@ -8,18 +8,22 @@ const USER = new WeakMap();
 
 class ComponentController {
 
-    constructor(name, userService, $state){
-        USER.put(this,userServcie.user);
+    constructor(name, dataService, $state, $q){
+        USER.set(this,dataService.user);
+        this.$q = $q;
         this.name = name;
         this.$state = $state;
-
-        this.activate();
     }
 
     getUser(){
         return USER.get(this);
     }
 
+
+
+    //this used to be called from this constructor. but.. since we can't
+    //set stuff in child constructors before super, we have to have each child activate itself..
+    //we could maybe have the router do it?? via onEnter
     activate(){}
 
 }

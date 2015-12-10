@@ -319,7 +319,7 @@ gulp.task('clean-code', function(done) {
  * @return {Stream}
  */
 gulp.task('test', ['vet', 'templatecache'], function(done) {
-    startTests(true /*singleRun*/ , done);
+    //startTests(true /*singleRun*/ , done);
 });
 
 /**

@@ -6,10 +6,10 @@ import $log from 'hlog';
 
 class AppController {
 
-    constructor($scope, UserService) {
+    constructor($scope, userService) {
         this.$scope = $scope;
 
-        this.userService = UserService;
+        this.userService = userService;
 
         /*
         //bind the service to the incoming message

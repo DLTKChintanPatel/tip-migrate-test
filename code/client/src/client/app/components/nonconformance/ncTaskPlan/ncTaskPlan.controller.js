@@ -2,9 +2,8 @@
 import $log from 'hlog';
 
 class NcTaskPlanController {
-    constructor($log, $state) {
+    constructor($state) {
         this.name = 'ncTaskPlan';
-        this.$log = $log;
         this.$state = $state;
 
         this.gridDataSourceConfiguration = {

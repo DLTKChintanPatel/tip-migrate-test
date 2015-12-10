@@ -2,9 +2,10 @@
 import $log from 'hlog';
 
 class IpinspectionController {
-    constructor(IpListingService, $state, UserService) {
+    constructor(IpListingService, $state, dataService) {
         this.$state = $state;
         this.name = 'ipinspection';
+        this.dataService = dataService;
         this.hidden = true;
         this.ipservice = IpListingService;
         this.getGridAndData();
@@ -86,27 +87,27 @@ class IpinspectionController {
         return result;
     }
 
-  getGridAndData(){
-    $log.info('ipservice getData()');
-    return this.ipservice.getIpInspectionListing()
-        .then(data => {
-          if (data.length == 1){
-            this.$state.go("app.ipinspectiondetail", { serialNum:data.serialNum,  stepOrder:data.stepOrder,  stepOrderSub:data.stepOrderSub});
-          }
-          else if (data.length == 0){
-            this.$state.go("app.ipinspectiondetail");
-          }
-          else{
-            this.gridConfig = this.gridConfiguration;
-            this.gridConfig.dataSource = data;
-            this.partNumber = data[0].partNumber;
-            this.description = data[0].partDesc;
-            $log.info('grid config: ' + angular.fromJson(this.gridConfig));
-            $log.info('date:' + angular.fromJson(data));
-          }
-          return this.gridConfig;
-        });
-  }
+    getGridAndData(){
+        $log.info('ipservice getData()');
+        return this.ipservice.getIpInspectionListing()
+            .then(data => {
+                if (data.length == 1){
+                    this.$state.go("app.ipinspectiondetail", { serialNum:data.serialNum,  stepOrder:data.stepOrder,  stepOrderSub:data.stepOrderSub});
+                }
+                else if (data.length == 0){
+                    this.$state.go("app.ipinspectiondetail");
+                }
+                else{
+                    this.gridConfig = this.gridConfiguration;
+                    this.gridConfig.dataSource = data;
+                    this.partNumber = data[0].partNumber;
+                    this.description = data[0].partDesc;
+                    $log.info('grid config: ' + angular.fromJson(this.gridConfig));
+                    $log.info('date:' + angular.fromJson(data));
+                }
+                return this.gridConfig;
+            });
+    }
 
     navToIpInspectionDetail(e) {
         $log.info('navToIpInspectionDetail');
