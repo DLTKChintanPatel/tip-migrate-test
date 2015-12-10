@@ -15,6 +15,7 @@ class IpListingService
     let url = REST.get(this).getUrl() + '/IPInspectionListing';
     $log.info('getIpInspectionListing(), accessing url: ' + url);
     return HTTP.get(this).put(url,
+   /* qryParms*/
       {
         businessUnit: "DEM",
         masterBusinessUnit: "MBU",
@@ -32,7 +33,7 @@ class IpListingService
         releaseNum: null,
         warehouse: null,
         programCode: null,
-        processCodes: null
+        processCodes: null 
       }).then(result => result.data);
   }
 

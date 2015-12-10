@@ -1,7 +1,6 @@
 'use strict';
 import $log from 'hlog';
 
-
 class IpinspectiondetailController {
     constructor($log, IpDetailService, $stateParams) {
         this.name = 'ipinspectiondetail';
@@ -10,6 +9,7 @@ class IpinspectiondetailController {
         this.ipdetailservice = IpDetailService;
         this.operationStatus = [];
         this.$stateParams = $stateParams;
+        $log.info('Detail State Parms ' + JSON.stringify($stateParams));
         this.getGridAndData();
 
         // summary
@@ -324,13 +324,13 @@ class IpinspectiondetailController {
     
     getGridAndData(){
         $log.info('ip details getData()');
-        let parms = {serialnum: this.$stateParams.serialNum, steporder: this.$stateParams.stepOrder, substeporder:this.$stateParams.stepOrderSub};
-        $log.info('Parms ' + JSON.stringify(parms));
-        $log.info('State Parms ' + JSON.stringify(this.$stateParams));
+        $log.info('parms data ' + JSON.stringify(this.$stateParams.data));
+
         //Do we need to check on three parms for this.
-        if (this.$stateParams.serialNum !== undefined){
-            return this.ipdetailservice.getIpInspectionDetails(parms)
+        if (this.$stateParams.data.serialNum !== undefined){
+            return this.ipdetailservice.getIpInspectionDetails(this.$stateParams.data)
             .then(data => {
+                $log.info('JSON data :' + JSON.stringify(data));
                 //Set the Status dropdown items list
                 this.operationStatus = data.gOperationStatusList;
                 $log.debug('JSON data.gOperationStatusList :' + JSON.stringify(data.gOperationStatusList));
