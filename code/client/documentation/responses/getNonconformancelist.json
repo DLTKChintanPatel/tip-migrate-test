@@ -7,13 +7,13 @@
             "ncStatus": "WD",
             "operationCode": "INSP02",
             "stepOrder": 10,
+            "subStepOrder": 1,
             "ncDateCreat": 1412695950000,
             "ncInspector": "jdj",
             "ncDateCls": null,
             "whoModified": "system",
             "ncPn": "JDJTST01",
-            "partDesc": "JDJ Test Part 01",
-            "subOrderOrder": 1
+            "partDesc": "JDJ Test Part 01"
         },
         {
             "sn": "1007-004",
@@ -21,13 +21,13 @@
             "ncStatus": "WD",
             "operationCode": "INSP02",
             "stepOrder": 10,
+            "subStepOrder": 1,
             "ncDateCreat": 1412695950000,
             "ncInspector": "jdj",
             "ncDateCls": null,
             "whoModified": "system",
             "ncPn": "JDJTST01",
-            "partDesc": "JDJ Test Part 01",
-            "subOrderOrder": 1
+            "partDesc": "JDJ Test Part 01"
         },
         {
             "sn": "1007-001",
@@ -35,13 +35,13 @@
             "ncStatus": "WD",
             "operationCode": "INSP02",
             "stepOrder": 10,
+            "subStepOrder": 1,
             "ncDateCreat": 1412695950000,
             "ncInspector": "jdj",
             "ncDateCls": null,
             "whoModified": "system",
             "ncPn": "JDJTST01",
-            "partDesc": "JDJ Test Part 01",
-            "subOrderOrder": 1
+            "partDesc": "JDJ Test Part 01"
         },
         {
             "sn": "1007-002",
@@ -49,13 +49,13 @@
             "ncStatus": "WD",
             "operationCode": "INSP02",
             "stepOrder": 10,
+            "subStepOrder": 1,
             "ncDateCreat": 1412695950000,
             "ncInspector": "jdj",
             "ncDateCls": null,
             "whoModified": "system",
             "ncPn": "JDJTST01",
-            "partDesc": "JDJ Test Part 01",
-            "subOrderOrder": 1
+            "partDesc": "JDJ Test Part 01"
         },
         {
             "sn": "1007-003",
@@ -63,13 +63,13 @@
             "ncStatus": "WD",
             "operationCode": "INSP02",
             "stepOrder": 10,
+            "subStepOrder": 1,
             "ncDateCreat": 1412695950000,
             "ncInspector": "jdj",
             "ncDateCls": null,
             "whoModified": "system",
             "ncPn": "JDJTST01",
-            "partDesc": "JDJ Test Part 01",
-            "subOrderOrder": 1
+            "partDesc": "JDJ Test Part 01"
         }
     ]
 }
