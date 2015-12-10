@@ -2,9 +2,8 @@
 import $log from 'hlog';
 
 class NcListController {
-    constructor($log, $state) {
+    constructor($state) {
         this.name = 'ncList';
-        this.$log = $log;
         this.$state = $state;
 
         this.hidden = true;

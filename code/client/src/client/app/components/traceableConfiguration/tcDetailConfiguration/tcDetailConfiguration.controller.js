@@ -2,11 +2,10 @@
 import $log from 'hlog';
 
 class TcDetailConfigurationController {
-    constructor($log, $state){
+    constructor($state){
         // 31168: View Traceable Configuration screen – HTML
 
         this.name = 'tcDetailConfiguration';
-        this.$log = $log;
         this.$state = $state;
 
         this.serialNumber = "GE12345";
@@ -15,7 +14,7 @@ class TcDetailConfigurationController {
         this.isIncludeNonconformances = true;
         this.excludeNonconformances = false;
         this.clickOk = ()=>{
-            $log.debug("clickOk");
+            $log.info("clickOk");
             $state.go("app.traceableconfiguration.tcdetail");
         }
 
@@ -61,7 +60,7 @@ class TcDetailConfigurationController {
                 alignment: 'center',
                 caption: 'NC Status',
                 cellTemplate: function (container, options) {
-                    //$log.debug('NCStatus', [
+                    //$log.info('NCStatus', [
                     //    {"container":container},
                     //    {"options":options}
                     //]);
