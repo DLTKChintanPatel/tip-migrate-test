@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class NonconformanceTaskController {
     
-    final static Logger logger = Logger.getLogger(FindPersonOrApprGrpController.class);
+    final static Logger logger = Logger.getLogger(NonconformanceTaskController.class);
     
     @Autowired
     NonconformanceTaskService nonconformanceTaskService;

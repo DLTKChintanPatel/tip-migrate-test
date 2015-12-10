@@ -4562,7 +4562,7 @@ Save Nonconformance Task Plan
 
 Endpoint: /saveNonconformanceTask
 
-Example Endpoint URL: /localhost:8080/TipQAWeb/save NonconformanceTask
+Example Endpoint URL: /localhost:8080/TipQAWeb/saveNonconformanceTask
 
 Request:
 {
@@ -4602,4 +4602,94 @@ Response:
     "resultMtsn": 7709,
     "dateCompleted": 1449777775000,
     "dateInspected": null
+}
+
+-----------------------
+Get IP Standard Remarks
+------------------
+
+Endpoint: /getStandardRemarks
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/getStandardRemarks
+
+Request:
+{
+
+    "businessUnit":"DEM",
+
+    "masterBusinessUnit":"MBU"
+
+}
+
+Response:
+{
+    "message": null,
+    "standardRemarks": [
+        {
+            "shortDesc": "Courtesy Copy suggestions",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 202,
+            "attachmentGrp": 26
+        },
+        {
+            "shortDesc": "InuYasha Text",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 149,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "NEW LMH CODE",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 226,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "Proprietary",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 204,
+            "attachmentGrp": 30
+        },
+        {
+            "shortDesc": "QA Cosole Email/Escalation Verification",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 138,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "RTF Standard test",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 198,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "WDR-Standard Test Text",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 155,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "ip result text & remarks",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 108,
+            "attachmentGrp": 6
+        },
+        {
+            "shortDesc": "ip text 2",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 112,
+            "attachmentGrp": 10
+        },
+        {
+            "shortDesc": "test 7.0 standard text",
+            "businessUnit": "DEM",
+            "standardTextMtsn": null,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "test7.0 standard text",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 199,
+            "attachmentGrp": 45
+        }
+    ]
 }
