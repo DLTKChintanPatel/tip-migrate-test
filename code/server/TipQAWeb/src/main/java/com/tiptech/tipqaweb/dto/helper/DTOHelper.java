@@ -29,7 +29,6 @@ public class DTOHelper {
         ipResult.setRevisionDate(inspectionCriteriaDTO.getRevisionDate());
         ipResult.setSampleSize(new BigDecimal(inspectionCriteriaDTO.getSampleSize()));
         ipResult.setSkillLevel(inspectionCriteriaDTO.getSkillLevel());
-
         return ipResult;
     }
 }

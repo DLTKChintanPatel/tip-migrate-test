@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.IpCriteria;
+import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpResult;
@@ -82,12 +84,18 @@ public class InspectionService {
 
         IpType ipType = inspectionDAO.getLatestIpTypeRevision(inspectionListingRequestDTO.getIpType(), inspectionListingRequestDTO.getBusinessUnit());
 
+        List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(inspectionListingRequestDTO.getLoginId(), inspectionListingRequestDTO.getBusinessUnit());
+        inspectionResponseDTO.setgSkillsToEmpList(gSkillsToEmpList);
+        
+        Map<String,String> defectCodeMap = inspectionDAO.getDefectCodeMap(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getMasterBusinessUnit(), ipType.getUseProcessToDefect(), ipType.getUseDefectLocRel());
+        inspectionResponseDTO.setDefectCodeMap(defectCodeMap);
+                
         if (inspectionListingRequestDTO.getIpsn() == 0) {
             inspectionResponseDTO = performInitialSave(inspectionResponseDTO, inspectionListingRequestDTO, ipType);
         } else {
             RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.lockRecord(inspectionListingRequestDTO.getIpsn(), "IP", inspectionListingRequestDTO.getLoginId(), inspectionListingRequestDTO.getBusinessUnit());
             if (recordLockingResponseDTO.isSuccess()) {
-                inspectionResponseDTO = getInspectionRecord(inspectionListingRequestDTO, ipType);
+                inspectionResponseDTO = getInspectionRecord(inspectionResponseDTO, inspectionListingRequestDTO, ipType);
             } else {
                 inspectionResponseDTO.setMessage(recordLockingResponseDTO.getMessage());
             }
@@ -173,15 +181,26 @@ public class InspectionService {
                     ipCriteriaIntfc.setQuantityCount(quantityCount);
                     Instant instant = periodDate.atZone(ZoneId.systemDefault()).toInstant();
                     ipCriteriaIntfc.setDateNextLoad(Date.from(instant));
+
+                    if (isHistorical) {
+                        IpCriteriaHist ipCriteriaHist = new IpCriteriaHist();
+                        BeanUtils.copyProperties(ipCriteriaHist, ipCriteriaIntfc);
+                        inspectionDAO.saveIpCriteriaHist(ipCriteriaHist);
+                    } else {
+                        IpCriteria ipCriteria = new IpCriteria();
+                        BeanUtils.copyProperties(ipCriteria, ipCriteriaIntfc);
+                        inspectionDAO.saveIpCriteria(ipCriteria);
+                    }
+
+                    IpNumResult ipNumResult = new IpNumResult();
+                    BeanUtils.copyProperties(ipNumResult, ipCriteriaIntfc);
+                    ipNumResult.setRStatus("A");
+                    ipNumResult.setAttribute(null);
+                    inspectionDAO.saveIpNumResult(ipNumResult);
                 }
             }
-            inspectionDAO.saveIpCriteriaIntfc(ipCriteriaIntfc);
-            inspectionDAO.saveIpResult(ipResult);
 
-            IpNumResult ipNumResult = new IpNumResult();
-            BeanUtils.copyProperties(ipNumResult, inspectionResponseDTO);
-            ipNumResult.setRStatus("A");
-            inspectionDAO.saveIpNumResult(ipNumResult);
+            inspectionDAO.saveIpResult(ipResult);
 
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(inspectionResponseDTO.getBusinessUnit());
             if ("T".equals(gBusinessUnit.getActivateOutboundIpInspect())
@@ -231,8 +250,7 @@ public class InspectionService {
         return resultMap;
     }
 
-    private InspectionResponseDTO getInspectionRecord(InspectionListingRequestDTO inspectionListingRequestDTO, IpType ipType) throws Exception {
-        InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
+    private InspectionResponseDTO getInspectionRecord(InspectionResponseDTO inspectionResponseDTO, InspectionListingRequestDTO inspectionListingRequestDTO, IpType ipType) throws Exception {
 
         IpRecord ipRecord = inspectionDAO.getInspection(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
         BeanUtils.copyProperties(inspectionResponseDTO, ipRecord);
@@ -356,9 +374,6 @@ public class InspectionService {
         String allowIpUseCriteriaStatus = (String) securityGroupMap.get("securityGroupMap");
         List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatus(inspectionListingRequestDTO.getBusinessUnit(), allowIpUseCriteriaStatus);
         inspectionResponseDTO.setgOperationStatusList(gOperationStatusList);
-
-        List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(inspectionListingRequestDTO.getLoginId(), inspectionListingRequestDTO.getBusinessUnit());
-        inspectionResponseDTO.setgSkillsToEmpList(gSkillsToEmpList);
 
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(inspectionListingRequestDTO.getOrderNum(), inspectionListingRequestDTO.getBusinessUnit());
         BeanUtils.copyProperties(inspectionResponseDTO, gWorkOrders);
@@ -519,8 +534,8 @@ public class InspectionService {
             BeanUtils.copyProperties(inspectionCriteriaDTO, ipCriteriaIntfc);
 
             inspectionCriteriaDTO.setCritSN(ipCriteriaIntfc.getPk());
-
-            inspectionCriteriaDTO.setCritType(criteriaType.getDescr());
+            inspectionCriteriaDTO.setOriginatingBusinessUnit(ipCriteriaIntfc.getBusinessUnit());
+            inspectionCriteriaDTO.setCritType(criteriaType.name());
             inspectionCriteriaDTO.setMeasurementRequired(ipCriteriaIntfc.getMeasurementReq().equals("Y") ? true : false);
 
             inspectionCriteriaDTO.setCritGroupOrder(deriveCritGroupOrder(criteriaType.name(), ipType));

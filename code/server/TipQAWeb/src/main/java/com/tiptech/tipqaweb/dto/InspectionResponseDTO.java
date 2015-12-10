@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 public class InspectionResponseDTO extends UserLoginResponseDTO {
 
@@ -68,6 +69,8 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private String checkedOut;
     private String copiedOffline;
     private List<GOperationStatus> gOperationStatusList;
+    private String attribute;
+    private Map defectCodeMap;
 
     public InspectionResponseDTO() {
         gOperationStatusList = new ArrayList();
@@ -537,4 +540,19 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
         this.copiedOffline = copiedOffline;
     }
 
+    public String getAttribute() {
+        return attribute;
+    }
+
+    public void setAttribute(String attribute) {
+        this.attribute = attribute;
+    }
+
+    public Map getDefectCodeMap() {
+        return defectCodeMap;
+    }
+
+    public void setDefectCodeMap(Map defectCodeMap) {
+        this.defectCodeMap = defectCodeMap;
+    }
 }

@@ -22,6 +22,7 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
     private String[] processCodes;
     private String commRefNum;
     private String partGroup;
+    private String attribute;
     
     public String getOrderNum() {
         return orderNum;
@@ -173,6 +174,14 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
 
     public void setIpsn(long ipsn) {
         this.ipsn = ipsn;
+    }
+
+    public String getAttribute() {
+        return attribute;
+    }
+
+    public void setAttribute(String attribute) {
+        this.attribute = attribute;
     }
     
 }
