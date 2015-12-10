@@ -113,4 +113,12 @@ public interface IpCriteriaIntfc {
 
     public void setInstMtsn(Long instMtsn);
 
+    public String getFrequencyType();
+
+    public void setFrequencyType(String frequencyType);
+
+    public Long getFrequency();
+
+    public void setFrequency(Long frequency);
+
 }

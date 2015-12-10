@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 public class InspectionResponseDTO extends UserLoginResponseDTO {
 
@@ -29,7 +30,7 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private String operation;
     private Integer stepOrder;
     private Integer subStepOrder;
-    private List<String> serialList;
+    private List<SerialDTO> serialList;
     private String ipType;
     private Integer lotQty;
     private String location;
@@ -68,6 +69,8 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private String checkedOut;
     private String copiedOffline;
     private List<GOperationStatus> gOperationStatusList;
+    private String attribute;
+    private Map defectCodeMap;
 
     public InspectionResponseDTO() {
         gOperationStatusList = new ArrayList();
@@ -113,11 +116,11 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
         this.subStepOrder = subStepOrder;
     }
 
-    public List getSerialList() {
+    public List<SerialDTO> getSerialList() {
         return serialList;
     }
 
-    public void setSerialList(List serialList) {
+    public void setSerialList(List<SerialDTO> serialList) {
         this.serialList = serialList;
     }
 
@@ -537,4 +540,19 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
         this.copiedOffline = copiedOffline;
     }
 
+    public String getAttribute() {
+        return attribute;
+    }
+
+    public void setAttribute(String attribute) {
+        this.attribute = attribute;
+    }
+
+    public Map getDefectCodeMap() {
+        return defectCodeMap;
+    }
+
+    public void setDefectCodeMap(Map defectCodeMap) {
+        this.defectCodeMap = defectCodeMap;
+    }
 }
