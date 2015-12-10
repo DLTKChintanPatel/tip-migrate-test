@@ -2,9 +2,8 @@
 import $log from 'hlog';
 
 class NcSerialNumberListController {
-    constructor($log, $state) {
+    constructor($state) {
         this.name = 'ncSerialNumberList';
-        this.$log = $log;
         this.$state = $state;
 
         this.currentPage = 0;
@@ -45,17 +44,17 @@ class NcSerialNumberListController {
     }// end of constructor
 
     numberOfPages() {
-        $log.debug('number of pages called');
+        $log.info('number of pages called');
         return Math.ceil(this.serialNumberList.length / this.pageSize);
     }
 
     onclickShowHeader(selecteditems) {
-        $log.debug('Show Header Onclick');
+        $log.info('Show Header Onclick');
         this.$state.go("app.nonconformance.ncheader");
     }
 
     onclickNonconformance(selecteditems) {
-        $log.debug('nonconformance Onclick');
+        $log.info('nonconformance Onclick');
         this.$state.go("app.nonconformance.nccreate");
     }
 }

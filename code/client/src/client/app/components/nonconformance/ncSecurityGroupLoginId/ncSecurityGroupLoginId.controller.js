@@ -2,9 +2,8 @@
 import $log from 'hlog';
 
 class NcSecurityGroupLoginIdController {
-    constructor($log, $state) {
+    constructor($state) {
         this.name = 'ncSecurityGroupLoginId';
-        this.$log = $log;
         this.$state = $state;
 
         this.selectedUserId = '';

@@ -2,15 +2,13 @@
 import $log from 'hlog';
 
 class TcListController {
-    constructor($log, $state){
+    constructor($state){
         // 31167: TC Listing screen – HTML
-
-        this.$log = $log;
         this.$state = $state;
         this.name = 'tclist';
         this.hidden = true;
 
-        $log.debug(this.name + " constructor");
+        $log.info(this.name + " constructor");
 
         this.gridDataSourceConfiguration = {
             store: [
@@ -151,7 +149,6 @@ class TcListController {
     }
 
     get gridConfiguration() {
-
         var gridColumns = [
             {
                 alignment: "center",
@@ -192,11 +189,11 @@ class TcListController {
                 this.vm.$state.go('app.traceableconfiguration.tcdetail');
             },
             selection: { mode: 'single' },
-            //stateStoring: {
-            //    enabled: true,
-            //    type: 'localStorage',
-            //    storageKey: 'tcListStorage'
-            //},
+            stateStoring: {
+                enabled: true,
+                type: 'localStorage',
+                storageKey: 'tcListStorage'
+            },
             pager: {
                 showPageSizeSelector: true,
                 showNavigationButtons: true,
