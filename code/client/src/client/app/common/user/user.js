@@ -15,9 +15,47 @@ class User {
         return getUserData().key;
     }
 
+
+    /**
+     * BUISNESS AX
+     */
+
     getLoginId(){
-        return getUserValue('loginId');
+        return this.getUserValue('loginId');
     }
+
+    getBusinessUnit(){
+        return this.getUserValue('BusinessUnit');
+    }
+
+    getOperation(){
+        return this.getUserValue('Operation');
+    }
+
+    getOrderNum(){
+        return this.getUserValue('OrderNum');
+    }
+
+    getSerials(){
+        return this.getUserValue('Serials');
+    }
+
+    getStepOrder(){
+        return this.getUserValue('StepOrder');
+    }
+
+    getRestrictCustomer(){
+        return this.getUserValue('restrictCustomer');
+    }
+
+    getRestrictSupplier(){
+        return this.getUserValue('restrictSupplier');
+    }
+
+    getRestrictSupplierSite(){
+        return this.getUserValue('restrictSupplierSite');
+    }
+
 }
 
 export default User;
