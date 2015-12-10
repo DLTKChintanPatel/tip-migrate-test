@@ -8,7 +8,7 @@ import java.io.Serializable;
 public class AttachmentListRequestDTO extends BaseDTO implements Serializable {
     private String moduleType;
     private long attachmentGrp;
-    private String rstatus;
+    private String rStatus;
     private String businessUnit;
 
     public String getModuleType() {
@@ -27,12 +27,12 @@ public class AttachmentListRequestDTO extends BaseDTO implements Serializable {
         this.attachmentGrp = attachmentGrp;
     }
 
-    public String getRstatus() {
-        return rstatus;
+    public String getRStatus() {
+        return rStatus;
     }
 
-    public void setRstatus(String rstatus) {
-        this.rstatus = rstatus;
+    public void setRStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 
     public String getBusinessUnit() {

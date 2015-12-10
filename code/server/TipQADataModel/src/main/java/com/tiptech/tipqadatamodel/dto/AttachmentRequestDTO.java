@@ -7,7 +7,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class AttachmentRequestDTO {
     private String moduleType;
     private long atSn;
-    private String rstatus;
+    private String rStatus;
     private String businessUnit;
 
     public String getModuleType() {
@@ -26,12 +26,12 @@ public class AttachmentRequestDTO {
         this.atSn = atSn;
     }
 
-    public String getRstatus() {
-        return rstatus;
+    public String getRStatus() {
+        return rStatus;
     }
 
-    public void setRstatus(String rstatus) {
-        this.rstatus = rstatus;
+    public void setRstatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 
     public String getBusinessUnit() {

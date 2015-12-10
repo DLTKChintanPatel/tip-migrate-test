@@ -72,7 +72,7 @@ public class AttachmentsDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         query.setParameter("ATTACHMENT_GRP", aRequest.getAttachmentGrp());
-        query.setParameter("R_STATUS", aRequest.getRstatus());
+        query.setParameter("R_STATUS", aRequest.getRStatus());
 
         List<Object[]> resultList = query.list();
         List<AttachmentListResponseDTO> responseList = new ArrayList(resultList.size());
@@ -88,7 +88,6 @@ public class AttachmentsDAO {
             responseDTO.setDmsnBusinessUnit((String)attachment[7]);
             responseDTO.setDocRev((String)attachment[8]);
             responseDTO.setDocViewed((String)attachment[9]);
-            return responseDTO;
             return responseDTO;
         }).forEach((responseDTO) -> {
             responseList.add(responseDTO);
