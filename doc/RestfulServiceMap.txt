@@ -4400,3 +4400,206 @@ Response:
     "attachmentGrpViewable": 118,
     "sampleSize": 5
 }
+
+-----------------------
+Load Nonconformance Task Plan
+------------------
+
+Endpoint: /loadNonconformanceTask
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/loadNonconformanceTask
+
+Request:
+{
+
+    "businessUnit": "DEM",
+
+    "masterBusinessUnit": "MBU",
+
+    "loginId": "kjk",
+
+    "ncsn": 777
+
+}
+
+Response:
+{
+    "message": null,
+    "skillLevels": [
+        "14618",
+        "663SKILLS",
+        "TIPQA",
+        "TQA-AC",
+        "TQA-QACNSL",
+        "TQA-AM",
+        "TQA-CA",
+        "662SP1",
+        "TQA-CH-M",
+        "TQA-CH-S",
+        "TQA-DM",
+        "TQA-GT",
+        "TQA-IP",
+        "TQA-NC",
+        "TQA-PS",
+        "TQA-RI",
+        "FISHING",
+        "TQA-SPC",
+        "TQA-SPR",
+        "TQA-SR",
+        "TQA-TM",
+        "16394",
+        "RI",
+        "TESTER",
+        "664137A",
+        "ASQ - QAE",
+        "TQA-SN"
+    ],
+    "taskPlanData": [
+        {
+            "message": null,
+            "taskCode": "16454",
+            "taskDesc": "Assign Tasks to Individuals",
+            "ncLetter": "A",
+            "taskComplete": "T",
+            "inspectComplete": "T",
+            "assignTo": "help",
+            "dateActionDue": 1225429200000,
+            "dateExtended": 1226037600000,
+            "dateCompleted": 1449777488000,
+            "dateInspected": 1223590136000,
+            "inspectedBy": "mpm",
+            "taskPlanMtsn": 1785,
+            "attachGrpTaskPlan": 0,
+            "attachGrpResult": 0,
+            "taskSequence": 1,
+            "skillLevel": null,
+            "escsn": null,
+            "isResultTextRevised": "T",
+            "preventPriorTaskEditSeq": "N",
+            "taskPlanType": "B",
+            "ncTaskPlanPk": 18,
+            "tpsn": 38,
+            "ncsn": 777
+        },
+        {
+            "message": null,
+            "taskCode": "MBUTASK",
+            "taskDesc": "Master Task Code",
+            "ncLetter": "A",
+            "taskComplete": "T",
+            "inspectComplete": "T",
+            "assignTo": "ISOAUDIT",
+            "dateActionDue": 1225342800000,
+            "dateExtended": 1225429200000,
+            "dateCompleted": 1449777775000,
+            "dateInspected": null,
+            "inspectedBy": "mpm",
+            "taskPlanMtsn": 1787,
+            "attachGrpTaskPlan": 3,
+            "attachGrpResult": 0,
+            "taskSequence": 1,
+            "skillLevel": null,
+            "escsn": null,
+            "isResultTextRevised": "T",
+            "preventPriorTaskEditSeq": "N",
+            "taskPlanType": "B",
+            "ncTaskPlanPk": 20,
+            "tpsn": 40,
+            "ncsn": 777
+        },
+        {
+            "message": null,
+            "taskCode": "TASK",
+            "taskDesc": "This is a task",
+            "ncLetter": "A",
+            "taskComplete": "T",
+            "inspectComplete": "T",
+            "assignTo": "testbu",
+            "dateActionDue": 1225342800000,
+            "dateExtended": null,
+            "dateCompleted": null,
+            "dateInspected": null,
+            "inspectedBy": "help",
+            "taskPlanMtsn": 1786,
+            "attachGrpTaskPlan": 0,
+            "attachGrpResult": 0,
+            "taskSequence": 1,
+            "skillLevel": null,
+            "escsn": null,
+            "isResultTextRevised": "F",
+            "preventPriorTaskEditSeq": "N",
+            "taskPlanType": "B",
+            "ncTaskPlanPk": 19,
+            "tpsn": 39,
+            "ncsn": 777
+        }
+    ],
+    "approvalGroups": [
+        "CUSTOMER",
+        "CUSTOMER",
+        "DESIGN",
+        "ENGINEER",
+        "ESCALATE",
+        "GAF16457",
+        "GAFAP",
+        "GETEST",
+        "ISOAUDIT",
+        "MFG",
+        "PROCURE",
+        "PRODINSP",
+        "QUALITY",
+        "RECINSP",
+        "RECTEST",
+        "TEST",
+        "TOOLING",
+        "kjk"
+    ]
+}
+
+-----------------------
+Save Nonconformance Task Plan
+------------------
+
+Endpoint: /saveNonconformanceTask
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/save NonconformanceTask
+
+Request:
+{
+
+    "tpsn":"40",
+
+    "ncsn":"777",
+
+    "ncTaskPlanPk":"20",
+
+    "businessUnit":"DEM",
+
+    "resultsText":"This is only a test, do not be alarmed.",
+
+    "updateDateCompleted":true,
+
+    "updateDateInspected":false,
+
+    "isResultTextRevised":"T",
+
+    "revision":"47",
+
+    "taskComplete":"T",
+
+    "completedBy":"mpm",
+
+    "inspectComplete":"T",
+
+    "inspectedBy":"mpm"
+
+}
+
+Response: 
+{
+    "message": null,
+    "tpsn": 40,
+    "resultMtsn": 7709,
+    "dateCompleted": 1449777775000,
+    "dateInspected": null
+}
