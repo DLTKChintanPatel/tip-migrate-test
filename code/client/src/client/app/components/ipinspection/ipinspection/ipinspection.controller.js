@@ -2,8 +2,8 @@
 import $log from 'hlog';
 
 class IpinspectionController {
-
-    constructor(IpListingService, UserService) {
+    constructor(IpListingService, $state, UserService) {
+        this.$state = $state;
         this.name = 'ipinspection';
         this.hidden = true;
         this.ipservice = IpListingService;
@@ -40,19 +40,21 @@ class IpinspectionController {
             },{
                 alignment: "center",
                 dataField: 'dateInsp',
-                caption: 'DateStarted'
+                caption: 'Date Started',
+                dataType: 'date'
             },{
                 alignment: "center",
                 dataField: 'startedBy',
-                caption: 'StartedBy'
+                caption: 'Started By'
             },{
                 alignment: "center",
                 dataField: 'dateCompleted',
-                caption: 'DateCompleted'
+                caption: 'Date Completed',
+                dataType: 'date'
             },{
                 alignment: "center",
                 dataField: 'inspBy',
-                caption: 'CompletedBy'
+                caption: 'Completed By'
             }
         ];
         let result = {
@@ -88,21 +90,34 @@ class IpinspectionController {
     $log.info('ipservice getData()');
     return this.ipservice.getIpInspectionListing()
         .then(data => {
-          this.gridConfig = this.gridConfiguration;
-          this.gridConfig.dataSource = data;
-          this.partNumber = data[0].partNumber;
-          this.description = data[0].partDesc;
-          $log.info('grid config: ' + angular.fromJson(this.gridConfig));
-          $log.info('date:' + angular.fromJson(data));
+          if (data.length == 1){
+            this.$state.go("app.ipinspectiondetail", { serialNum:data.serialNum,  stepOrder:data.stepOrder,  stepOrderSub:data.stepOrderSub});
+          }
+          else if (data.length == 0){
+            this.$state.go("app.ipinspectiondetail");
+          }
+          else{
+            this.gridConfig = this.gridConfiguration;
+            this.gridConfig.dataSource = data;
+            this.partNumber = data[0].partNumber;
+            this.description = data[0].partDesc;
+            $log.info('grid config: ' + angular.fromJson(this.gridConfig));
+            $log.info('date:' + angular.fromJson(data));
+          }
           return this.gridConfig;
         });
   }
 
     navToIpInspectionDetail(e) {
         $log.info('navToIpInspectionDetail');
-        $log.info(e.data);
-        location.href = "#app/ipinspectiondetail";
-        //location.href = "#app/ipinspectiondetail/" + e.data.serialNum + "/" + e.data.ispn;
+        $log.info('e ' + e);
+        if (e == undefined){
+            this.$state.go("app.ipinspectiondetail");
+        }
+        else{
+            $log.info('else e:' + JSON.stringify(e.data));
+            this.$state.go("app.ipinspectiondetail", { serialNum:e.data.serialNum,  stepOrder:e.data.stepOrder,  stepOrderSub:e.data.stepOrderSub});
+        }
     }
 }
 

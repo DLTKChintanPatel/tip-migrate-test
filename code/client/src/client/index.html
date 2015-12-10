@@ -13,9 +13,6 @@
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js" integrity="sha512-K1qjQ+NcF2TYO/eI3M6v8EiNYZfA95pQumfvcVrTHtwQVDG+aHRqLi/ETn2uB+1JqwYqVG3LIvdm9lj6imS/pQ=="
             crossorigin="anonymous"></script>
     <link rel="stylesheet" href="styles/shell.css">
-
-
-
 </head>
 <body>
     <div class="container" id="root">
@@ -28,12 +25,24 @@
             <div class="col-md-12">
                 <div class="well well-sm main-nav">
                     <ul class="nav nav-pills">
-                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a></li>
-                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('nonconformance/nclist', asdf)">Nonconformance</a></li>
-                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration/tclist')">Operational Configuration</a></li>
-                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('ipinspection',ipInspectionPostMessage)">IP Inspection</a></li>
-                        <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a></li>
-                        <!--<li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('ncshowheader')">NCshowheader</a></li>-->
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('nonconformance', nonconformancePostMessage)">Nonconformance</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration/tclist')">Operational Configuration</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('ipinspection', ipInspectionPostMessage)">IP Inspection</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a>
+                        </li>
+                        <!--<li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('ncshowheader')">NCshowheader</a>
+                        </li>-->
                     </ul>
                 </div>
             </div>
@@ -70,10 +79,10 @@
                 "stepOrder": "1",
                 "subStepOrder": "1",
                 "serials": [
-                  "GE1234",
-                  "GE1235",
-                  "GE1236",
-                  "GE1237"
+                    "GE1234",
+                    "GE1235",
+                    "GE1236",
+                    "GE1237"
                 ],
                 "lotQty": "4",
                 "ncType": "PD",
@@ -97,16 +106,15 @@
                 "partCost": 255,
                 "factory": "FC 1",
                 "workCenter": "WC100"
-            }
+            };
 
 
             //listener for postmessage
             if (window.addEventListener) {
-                addEventListener("message", listener, false)
+                addEventListener("message", listener, false);
             } else {
-                attachEvent("onmessage", listener)
+                attachEvent("onmessage", listener);
             }
-
 
             var iframe;
             var win;
@@ -115,16 +123,13 @@
             window.onload = function () {
                 iframe = document.getElementById("iframe");
                 win = iframe.contentWindow;
-            }
-
+            };
 
             function listener(event) {
                 console.log("Child receviedPost message, navigating to url now");
                 //now url
-                iframe.src = './index.spa.html#/app/' + urlToNavigateTo;
+                iframe.src = `./index.spa.html#/app/${urlToNavigateTo}`;
             }
-
-
 
             function setURL(url, data) {
 

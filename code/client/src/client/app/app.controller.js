@@ -1,6 +1,8 @@
 'use strict';
 import $log from 'hlog';
 
+//we may still need this stuff in order to handle the close message/etc.
+
 
 class AppController {
 

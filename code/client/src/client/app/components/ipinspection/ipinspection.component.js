@@ -9,6 +9,7 @@ import IpshowHeader from './ipshowheader/ipshowheader';
 import Iptraceability from './iptraceability/iptraceability';
 import IpncCriteriaSelect from './ipnccriteriaselect/ipnccriteriaselect';
 import IpInspectionService from './ipinspection/ipinspection.svc';
+import IpDetailService from './ipinspectiondetail/ipinspectiondetail.svc';
 
 
 export default angular.module('app.ipinspection', [
@@ -17,5 +18,6 @@ export default angular.module('app.ipinspection', [
     IpshowHeader.name,
     Iptraceability.name,
     IpncCriteriaSelect.name,
-    IpInspectionService.name
+    IpInspectionService.name,
+    IpDetailService.name
 ]);
