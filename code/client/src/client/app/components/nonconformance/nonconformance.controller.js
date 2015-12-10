@@ -2,17 +2,17 @@
 import $log from 'hlog';
 
 class NonconformanceController {
-    constructor($state, $log){
-        this.$state = $state;;
-        this.$log = $log;
+    constructor($state) {
+        this.$state = $state;
 
         this.name = 'nonconformance';
 
-        $log.debug(this.name, $state.current);
+        $log.info(this.name, $state.current);
         if($state.current.name === "app.nonconformance"){
             $state.go("app.nonconformance.nclist");
         }
     }
 }
 
+NonconformanceController.$inject = ['$state'];
 export default NonconformanceController;

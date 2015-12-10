@@ -2,29 +2,28 @@
 import $log from 'hlog';
 
 class NcHeaderController {
-    constructor($log, $state) {
+    constructor($state) {
         this.name = 'ncHeader';
-        this.$log = $log;
         this.$state = $state;
     }
 
     onclickReassign(selecteditems) {
-        $log.debug('Reassign Onclick');
+        $log.info('Reassign Onclick');
         this.$state.go("app.nonconformance.ncreassign");
     }
 
     onclickSerialNum(selecteditems) {
-        $log.debug('Serial Number Onclick');
+        $log.info('Serial Number Onclick');
         this.$state.go("app.nonconformance.ncserialnumberlist");
     }
 
     onclickWorkFlow(selecteditems) {
-        $log.debug('Workflow Onclick');
+        $log.info('Workflow Onclick');
         this.$state.go("app.nonconformance.ncworkflow");
     }
 
     onclickNonconformance(selecteditems) {
-        $log.debug('Nonconformance Onclick');
+        $log.info('Nonconformance Onclick');
         this.$state.go("app.nonconformance.nccreate");
     }
 }

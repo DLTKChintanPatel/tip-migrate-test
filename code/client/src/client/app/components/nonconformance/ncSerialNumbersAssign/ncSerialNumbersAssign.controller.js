@@ -2,9 +2,8 @@
 import $log from 'hlog';
 
 class NcSerialNumbersAssignController {
-    constructor($log, $state) {
+    constructor($state) {
         this.name = 'ncSerialNumbersAssign';
-        this.$log = $log;
         this.$state = $state;
 
         this.currentPage = 0;
@@ -249,7 +248,7 @@ class NcSerialNumbersAssignController {
 
     }// end of constructor
     numberOfPages() {
-        $log.debug('number of pages called');
+        $log.info('number of pages called');
         return Math.ceil(this.serialNumberList.length / this.pageSize);
     }
 
