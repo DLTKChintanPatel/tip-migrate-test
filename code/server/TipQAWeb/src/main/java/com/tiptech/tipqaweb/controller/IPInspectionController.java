@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqaweb.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionResponseDTO;
@@ -46,6 +47,16 @@ public class IPInspectionController {
             memoResponseDTO.setMessage("Service failed due to unexpected exception.");
         }
         return memoResponseDTO;
+    }
+    @RequestMapping(value = "/IPInspection/delete", method = RequestMethod.PUT)
+    public DeleteInspectionRowRequestDTO ipInspectionDelete(@RequestBody DeleteInspectionRowRequestDTO req){
+        try {
+            inspectionService.deleteInspectionRow(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            req.setMessage("Service failed due to unexpected exception."); 
+        }
+        return req;
     }
 
 }

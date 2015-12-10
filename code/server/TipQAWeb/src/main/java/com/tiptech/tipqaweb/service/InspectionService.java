@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.enums.CriteriaType;
+import com.tiptech.tipqaweb.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionResponseDTO;
@@ -191,12 +192,14 @@ public class InspectionService {
                         BeanUtils.copyProperties(ipCriteria, ipCriteriaIntfc);
                         inspectionDAO.saveIpCriteria(ipCriteria);
                     }
+                    BeanUtils.copyProperties(dto, ipCriteriaIntfc);
 
                     IpNumResult ipNumResult = new IpNumResult();
                     BeanUtils.copyProperties(ipNumResult, ipCriteriaIntfc);
                     ipNumResult.setRStatus("A");
                     ipNumResult.setAttribute(null);
                     inspectionDAO.saveIpNumResult(ipNumResult);
+                    BeanUtils.copyProperties(dto, ipNumResult);
                 }
             }
 
@@ -345,22 +348,16 @@ public class InspectionService {
             }
 
             // loading existing measurements
-            IpNumResult ipNumResult = inspectionDAO.getIpNumResult(ipResult.getIpsn(), inspectionCriteriaDTO.getBusinessUnit());
+            IpNumResult ipNumResult = inspectionDAO.getIpNumResultByIPSN(ipResult.getIpsn(), inspectionCriteriaDTO.getBusinessUnit());
             if (ipNumResult != null) {
-                inspectionCriteriaDTO.setNumResultSN(ipNumResult.getNumResultSn());
-                inspectionCriteriaDTO.setSerialNumber(ipNumResult.getSerialNum());
-                inspectionCriteriaDTO.setPiece(ipNumResult.getPiece());
-                inspectionCriteriaDTO.setMeasure(ipNumResult.getMeasure());
-                inspectionCriteriaDTO.setAttribute(ipNumResult.getAttribute());
-                inspectionCriteriaDTO.setWhoModified(ipNumResult.getWhoModified());
-                inspectionCriteriaDTO.setDateModified(ipNumResult.getDateModified());
+                BeanUtils.copyProperties(inspectionCriteriaDTO, ipNumResult);;
             }
 
             inspectionCriteriaDTOList.add(inspectionCriteriaDTO);
         }
         return removeDuplicates(inspectionCriteriaDTOList);
     }
-
+    
     private InspectionResponseDTO createInspection(InspectionResponseDTO inspectionResponseDTO, InspectionListingRequestDTO inspectionListingRequestDTO, IpType ipType) throws Exception {
         List<InspectionCriteriaDTO> criteriaDTOList = new ArrayList();
 
@@ -635,5 +632,11 @@ public class InspectionService {
         memoResponseDTO = memoService.getMemoText(inspectionMemoRequestDTO.getMemoRequestDTO(), inspectionMemoRequestDTO.getBusinessUnit(), useHistory);
 
         return memoResponseDTO;
+    } 
+    
+    public void deleteInspectionRow(DeleteInspectionRowRequestDTO dto) throws Exception {
+        inspectionDAO.deleteIpNumResult(dto.getBusinessUnit(), dto.getNumResultSn());
+        inspectionDAO.deleteIpResult(dto.getBusinessUnit(), dto.getIpsn(), dto.getCritCode(), dto.getCritRev(), dto.getCritSn());
     }
+    
 }

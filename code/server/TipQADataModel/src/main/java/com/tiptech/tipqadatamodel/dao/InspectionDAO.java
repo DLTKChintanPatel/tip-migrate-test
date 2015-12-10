@@ -3,7 +3,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
@@ -19,7 +18,6 @@ import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -155,7 +153,68 @@ public class InspectionDAO extends BaseDAO {
             Exception exception = new Exception(e);
             throw exception;
         }
+    }
 
+    public void deleteIpResult(String businessUnit, long ipsn, String critCode, long critRev, long critSn) throws Exception {
+        IpResult ipResult = getIpResult(businessUnit, ipsn, critCode, critRev, critSn);
+        IpResultAudit ipResultAudit = getIpResultAudit(businessUnit, ipsn, critCode, critRev, critSn);
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if (ipResult != null) {
+                session.delete(ipResult);
+            }
+
+            if (ipResultAudit != null) {
+                session.delete(ipResultAudit);
+            }
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+    }
+
+    public IpResult getIpResult(String businessUnit, long ipsn, String critCode, long critRev, long critSn) {
+        List critTypeList = new ArrayList();
+        critTypeList.add("I");
+        critTypeList.add("X");
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpResult.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.eq("critRev", critRev));
+        cr.add(Restrictions.eq("critSn", critSn));
+        cr.add(Restrictions.in("critType", critTypeList));
+
+        IpResult ipResult = (IpResult) cr.uniqueResult();
+        return ipResult;
+    }
+
+    public IpResultAudit getIpResultAudit(String businessUnit, long ipsn, String critCode, long critRev, long critSn) {
+        List critTypeList = new ArrayList();
+        critTypeList.add("I");
+        critTypeList.add("X");
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpResultAudit.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.eq("critRev", critRev));
+        cr.add(Restrictions.eq("critSn", critSn));
+        cr.add(Restrictions.in("critType", critTypeList));
+
+        IpResultAudit ipResultAudit = (IpResultAudit) cr.uniqueResult();
+        return ipResultAudit;
     }
 
     public void saveIpCriteria(IpCriteria ipCriteria) throws Exception {
@@ -213,6 +272,27 @@ public class InspectionDAO extends BaseDAO {
             Exception exception = new Exception(iae);
             throw exception;
 
+        }
+    }
+
+    public void deleteIpNumResult(String businessUnit, long numResultSn) throws Exception {
+        IpNumResult ipNumResult = this.getIpNumResult(numResultSn, businessUnit);
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (ipNumResult != null) {
+                session.delete(ipNumResult);
+            }
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException iae) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(iae);
+            throw exception;
         }
     }
 
@@ -302,15 +382,15 @@ public class InspectionDAO extends BaseDAO {
             sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT)) ");
         }
         sb.append(" ORDER BY DEFECT_CODE ");
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.addEntity(GDefectCodes.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("MBU", masterBusinessUnit);
         List<GDefectCodes> defectCodeList = query.list();
-        
-        for (GDefectCodes gDefectCode: defectCodeList) {
+
+        for (GDefectCodes gDefectCode : defectCodeList) {
             defectCodeMap.put(gDefectCode.getBusinessUnit(), gDefectCode.getDefectCode());
         }
         return defectCodeMap;
@@ -991,11 +1071,22 @@ public class InspectionDAO extends BaseDAO {
         return ipCriteria;
     }
 
-    public IpNumResult getIpNumResult(long ipsn, String businessUnit) {
+    public IpNumResult getIpNumResultByIPSN(long ipsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpNumResult.class
         );
         cr.add(Restrictions.eq("ipsn", ipsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        IpNumResult ipNumResult = (IpNumResult) cr.uniqueResult();
+        return ipNumResult;
+    }
+
+    public IpNumResult getIpNumResult(long numResultSn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpNumResult.class
+        );
+        cr.add(Restrictions.eq("numResultSn", numResultSn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("RStatus", "A"));
         IpNumResult ipNumResult = (IpNumResult) cr.uniqueResult();
