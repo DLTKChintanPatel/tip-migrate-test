@@ -31,7 +31,7 @@ public class SupplierPartController {
         try {
             return supplierPartService.getSupplierPartStatus(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             List<SupplierPartResponseDTO> response = new ArrayList();
             response.add(new SupplierPartResponseDTO());
             response.get(0).setMessage("Service failed due to unexpected exception.");

@@ -38,7 +38,7 @@ public class NonconformanceController {
         try {
             return nonconformanceService.getPortalNonconformances(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             List<PortalNonconformanceResponseDTO> response = new ArrayList();
             response.add(new PortalNonconformanceResponseDTO());
             response.get(0).setMessage("Service failed due to unexpected exception.");
