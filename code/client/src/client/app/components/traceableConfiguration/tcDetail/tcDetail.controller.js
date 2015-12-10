@@ -79,14 +79,14 @@ class TcDetailController {
         };
         this.clickDeviceApprovalQuestionCancel = () => {
             $log.info("clickDeviceApprovalQuestionCancel");
-            $('#myModal').modal('hide');
+            angular.element('#myModal').modal('hide');
         };
         this.clickDeviceApprovalQuestionOk = () => {
             $log.info("clickDeviceApprovalQuestionOk");
-            $('#myModal').on('hidden.bs.modal', function (e) {
+            angular.element('#myModal').on('hidden.bs.modal', function (e) {
                 $state.go("app.traceableconfiguration.tcdeviceapproval");
             });
-            $('#myModal').modal('hide');
+            angular.element('#myModal').modal('hide');
         };
 
         function RenderGrid(){
@@ -123,7 +123,7 @@ class TcDetailController {
                     dataSource: heatCodes,
                     valueExpr: 'key',
                     displayExpr: 'value'}
-            }
+            };
 
             var columns = [
                 {
@@ -206,7 +206,7 @@ class TcDetailController {
                     dataField:'DesignRevision',
                     allowEditing: false
                 }
-            ]
+            ];
 
             var dataSource = [
             {
@@ -218,7 +218,7 @@ class TcDetailController {
                 PartNumber:"ABC",
                 Description:"Bracket",
                 ReferenceDesignator:"R17",
-                DesignRevision:"B",
+                DesignRevision:"B"
             },
             {
                 ID:1,
@@ -229,7 +229,7 @@ class TcDetailController {
                 PartNumber:"123",
                 Description:"Clip",
                 ReferenceDesignator:"",
-                DesignRevision:"",
+                DesignRevision:""
             },
             {
                 ID:2,
@@ -240,7 +240,7 @@ class TcDetailController {
                 PartNumber:"456",
                 Description:"Module",
                 ReferenceDesignator:"",
-                DesignRevision:"",
+                DesignRevision:""
             },
             {
                 ID:3,
@@ -251,7 +251,7 @@ class TcDetailController {
                 PartNumber:"TYY77",
                 Description:"Module",
                 ReferenceDesignator:"",
-                DesignRevision:"",
+                DesignRevision:""
             },
             {
                 ID:4,
@@ -262,7 +262,7 @@ class TcDetailController {
                 PartNumber:"TYY77",
                 Description:"Module",
                 ReferenceDesignator:"",
-                DesignRevision:"",
+                DesignRevision:""
             },
             {
                 ID:5,
@@ -273,16 +273,9 @@ class TcDetailController {
                 PartNumber:"TYY77",
                 Description:"Module",
                 ReferenceDesignator:"",
-                DesignRevision:"",
-            },
-            ]
-
-            // Lookup Data for drop downs
-            var serialNumbers = [
-                { key: 1, value: 'GE1234' },
-                { key: 2, value: 'GE1235' },
-                { key: 3, value: 'GE1236' }
-            ];
+                DesignRevision:""
+            }
+          ];
 
             let result = {
                 columns:columns,

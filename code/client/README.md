@@ -2,7 +2,13 @@
 Windows:
 choco install python2
 
+Install required dependencies
+```bash
+	choco install python2
+	SET PYTHON=C:\tools\pyhton\python.exe
 
+Download and install CL.exe (Visual C++ Compiler)
+https://www.microsoft.com/en-us/download/confirmation.aspx?id=40784
 
 ```bash
   npm install -g npm@latest
