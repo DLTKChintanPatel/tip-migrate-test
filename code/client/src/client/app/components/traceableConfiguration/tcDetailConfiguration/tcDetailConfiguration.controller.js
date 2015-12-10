@@ -17,7 +17,7 @@ class TcDetailConfigurationController {
         this.clickOk = ()=>{
             $log.debug("clickOk");
             $state.go("app.traceableconfiguration.tcdetail");
-        }
+        };
 
         function RenderGrid(){
             var columns = [
@@ -69,27 +69,28 @@ class TcDetailConfigurationController {
                     var tableCell = container[0];
                     tableCell.innerText = data;
 
+                    var cssClass = "";
                     if (data === "NEW" ) {
-                        var cssClass = "redGridRow";
+                        cssClass = "redGridRow";
                         options.row.cells.forEach(function(data){
                             if(data.cellElement){
                                 data.cellElement.addClass(cssClass);
                             }
                         });
-                        $(tableCell).addClass(cssClass);
+                        angular.element(tableCell).addClass(cssClass);
                     }
                     if (data === "CLS" ) {
-                        var cssClass = "greenGridRow";
+                        cssClass = "greenGridRow";
                         options.row.cells.forEach(function(data){
                             if(data.cellElement){
                                 data.cellElement.addClass(cssClass);
                             }
                         });
-                        $(tableCell).addClass(cssClass);
+                        angular.element(tableCell).addClass(cssClass);
                     }
                 },
                 dataField:'NonconformanceStatus'
-            }]
+            }];
 
             var dataSource = [
                 {
@@ -172,7 +173,7 @@ class TcDetailConfigurationController {
                     ReferenceDesignator:"",
                     NonconformanceNumber:"PD1124",
                     NonconformanceStatus:"CLS"
-                },
+                }
             ];
 
             let result = {

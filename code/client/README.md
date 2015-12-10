@@ -1,10 +1,18 @@
 # TipTech QA IFrame
 
+Install required dependencies
+```bash
+	choco install python2
+	SET PYTHON=C:\tools\pyhton\python.exe
 
+Download and install CL.exe (Visual C++ Compiler)
+https://www.microsoft.com/en-us/download/confirmation.aspx?id=40784
 
 ```bash
-  npm install
-  jspm install
+	npm install -g npm@latest
+	npm install -g jspm
+	npm install
+	jspm install
 ```
 
 The above installs npm modules and jspm modules for the framework
