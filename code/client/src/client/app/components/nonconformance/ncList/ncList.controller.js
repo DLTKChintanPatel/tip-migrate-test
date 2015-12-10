@@ -217,11 +217,11 @@ class NcListController {
                 this.vm.$state.go("app.nonconformance.ncclosure");
             },
             selection: { mode: 'single' },
-            // stateStoring: {
-            //     enabled: true,
-            //     type: 'localStorage',
-            //     storageKey: 'ncListingStorage'
-            // },
+            stateStoring: {
+                enabled: true,
+                type: 'localStorage',
+                storageKey: 'ncListingStorage'
+            },
             headerFilter: {
                 visible: true
             },

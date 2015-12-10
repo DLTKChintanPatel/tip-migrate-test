@@ -124,26 +124,26 @@ class IpinspectiondetailController {
         }
         this.standardRemarkGridConfiguration = RenderStandardRemarkGrid();
     }
-    
+
     NavToShowHeader () {
-        $log.debug("NavToShowHeader");
+        $log.info("NavToShowHeader");
         location.href = '#app/ipshowheader';
     };
 
     NavToIpInspection() {
-        $log.debug("NavToIpInspection");
+        $log.info("NavToIpInspection");
         location.href = '#app/ipinspection';
     }
 
     NavToNcCriteriaSelect() {
-        $log.debug("NavToNcCriteriaSelect");
+        $log.info("NavToNcCriteriaSelect");
         location.href = '#app/ipnccriteriaselect';
     }
-    
+
     changeInstructions(e) {
         $log.info('changeInstructions');
         $log.info(e.data);
-        
+
         if (undefined !== e.data){
             $log.info('ip memo()');
             $log.info('e.data')
@@ -230,9 +230,9 @@ class IpinspectiondetailController {
                         format: this.config.columns.format.decimal,
                         width: '57px',
                         cellTemplate: function (container, options) {
-                            $log.debug("container", container);
-                            $log.debug("options", options);
-                            $log.debug("VariableActual", options.data.measure);
+                            $log.info("container", container);
+                            $log.info("options", options);
+                            $log.info("VariableActual", options.data.measure);
                             if (options.data.measure !== null) {
                                 container[0].innerText = options.data.measure;
                                 container.css('background-color', '#01FFFF');
@@ -264,7 +264,7 @@ class IpinspectiondetailController {
                         dataField: 'passQty',
                         width: '57px',
                         cellTemplate: function (container, options) {
-                            $log.debug("options", options);
+                            $log.info("options", options);
                             if (options.data.passQty > 0) {
                                 container[0].innerText = options.data.passQty;
                                 container.css('background-color', '#01FF33');
@@ -276,7 +276,7 @@ class IpinspectiondetailController {
                         dataField: 'failQty',
                         width: '57px',
                         cellTemplate: function (container, options) {
-                            $log.debug("options", options);
+                            $log.info("options", options);
                             if (options.data.failQty > 0) {
                                 container[0].innerText = options.data.failQty;
                                 container.css('background-color', 'red');
@@ -321,7 +321,7 @@ class IpinspectiondetailController {
             };
             return gridConfig;
         }
-    
+
     getGridAndData(){
         $log.info('ip details getData()');
         let parms = {serialnum: this.$stateParams.serialNum, steporder: this.$stateParams.stepOrder, substeporder:this.$stateParams.stepOrderSub};
@@ -333,13 +333,13 @@ class IpinspectiondetailController {
             .then(data => {
                 //Set the Status dropdown items list
                 this.operationStatus = data.gOperationStatusList;
-                $log.debug('JSON data.gOperationStatusList :' + JSON.stringify(data.gOperationStatusList));
+                $log.info('JSON data.gOperationStatusList :' + JSON.stringify(data.gOperationStatusList));
                 //Set the list of possible serial numbers on the inpsection.
                 this.serialList = data.serialList;
-                $log.debug('JSON data.serialList :' + JSON.stringify(data.serialList));
+                $log.info('JSON data.serialList :' + JSON.stringify(data.serialList));
                 this.gridConfig = this.RenderTipTech();
                 this.gridConfig.dataSource = data.specificCriteriaDTOList;
-                $log.debug('JSON data.specificCriteriaDTOList :' + JSON.stringify(data.specificCriteriaDTOList));
+                $log.info('JSON data.specificCriteriaDTOList :' + JSON.stringify(data.specificCriteriaDTOList));
                 return this.gridConfig;
             });
         }

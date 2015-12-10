@@ -2,10 +2,7 @@
 import $log from 'hlog';
 
 class NonconformanceController {
-    constructor($state
-        // , dataService
-        ) {
-        //debugger;
+    constructor($state) {
         this.$state = $state;
 
         this.name = 'nonconformance';
@@ -17,7 +14,5 @@ class NonconformanceController {
     }
 }
 
-NonconformanceController.$inject = ['$state'
-//    , 'DataService'
-];
+NonconformanceController.$inject = ['$state'];
 export default NonconformanceController;

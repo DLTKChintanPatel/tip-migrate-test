@@ -2,9 +2,8 @@
 import $log from 'hlog';
 
 class NcReassignController {
-    constructor($log, $state) {
+    constructor($state) {
         this.name = 'ncReassign';
-        this.$log = $log;
         this.$state = $state;
 
         this.searchContent="person";
