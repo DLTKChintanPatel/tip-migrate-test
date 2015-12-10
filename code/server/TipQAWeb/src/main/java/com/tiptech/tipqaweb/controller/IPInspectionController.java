@@ -23,28 +23,29 @@ public class IPInspectionController {
 
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
     public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req){
+        InspectionResponseDTO inspectionResponseDTO = null;
         try {
-            InspectionResponseDTO inspectionResponseDTO = inspectionService.getInspectionDTO(req);
-            return inspectionResponseDTO;
-        } catch (Exception e) {
-            logger.error(e.getMessage());
-            InspectionResponseDTO response = new InspectionResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            inspectionResponseDTO = inspectionService.getInspectionDTO(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            inspectionResponseDTO = new InspectionResponseDTO();
+            inspectionResponseDTO.setMessage("Service failed due to unexpected exception.");
         }
+        return inspectionResponseDTO;
     }
 
     @RequestMapping(value = "/IPInspection/memotext", method = RequestMethod.PUT)
     public MemoResponseDTO ipInspectionMemoText(@RequestBody InspectionMemoRequestDTO req){
+        MemoResponseDTO memoResponseDTO = null;
         try {
-            MemoResponseDTO memoResponseDTO = inspectionService.getMemoText(req);
-            return memoResponseDTO;
-        } catch (Exception e) {
-            logger.error(e.getMessage());
-            MemoResponseDTO response = new MemoResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            memoResponseDTO = inspectionService.getMemoText(req);
+            
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            memoResponseDTO = new MemoResponseDTO();
+            memoResponseDTO.setMessage("Service failed due to unexpected exception.");
         }
+        return memoResponseDTO;
     }
 
 }

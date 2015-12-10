@@ -24,11 +24,14 @@ public class WOIPRecordsDTO {
     
     public WOIPRecordsDTO(Object[] queryResponse){
         this.serialNum = (String)queryResponse[0];
-        this.ipsn = ((BigDecimal)queryResponse[1]).longValueExact();
+        if (queryResponse[1] != null)
+            this.ipsn = ((BigDecimal)queryResponse[1]).longValueExact();
         this.inspStatus = (String)queryResponse[2];
         this.operationCode = (String)queryResponse[3];
-        this.stepOrder = ((BigDecimal)queryResponse[4]).longValueExact();
-        this.subStepOrder = ((BigDecimal)queryResponse[5]).longValueExact();
+        if (queryResponse[4] != null)
+            this.stepOrder = ((BigDecimal)queryResponse[4]).longValueExact();
+        if (queryResponse[5] != null)
+            this.subStepOrder = ((BigDecimal)queryResponse[5]).longValueExact();
         this.dateInsp = (Timestamp)queryResponse[6];
         this.startedBy = (String)queryResponse[7];
         this.dateCompleted = (Timestamp)queryResponse[8];

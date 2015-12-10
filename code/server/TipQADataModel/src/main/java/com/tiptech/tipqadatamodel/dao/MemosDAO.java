@@ -114,7 +114,9 @@ public class MemosDAO extends BaseDAO {
 
     public long updateMemo(String moduleType, String text, String businessUnit, long mtsn) {
         //First delete the memo, if there is one
-        deleteMemo(moduleType, businessUnit, mtsn);
+        if (mtsn > 0) {
+            deleteMemo(moduleType, businessUnit, mtsn);
+        }
 
         long memoSN = 0;
 

@@ -20,7 +20,8 @@ public class WONCRecordsDTO {
     public WONCRecordsDTO(Object[] queryResponse){
         this.sn = (String)queryResponse[0];
         this.operationCode = (String)queryResponse[1];
-        this.stepOrder = ((BigDecimal)queryResponse[2]).longValueExact();
+        if (queryResponse[2] != null)
+            this.stepOrder = ((BigDecimal)queryResponse[2]).longValueExact();
         this.ncnumber = (String)queryResponse[3];
         this.ncStatus = (String)queryResponse[4];
         this.ncDateCreat = (Timestamp)queryResponse[5];
