@@ -11,7 +11,7 @@ export default angular.module("ConsoleLogger", [])
         }));
         $rootScope.$on('$destroy', $rootScope.$on('$stateChangeError', function (event, toState, toParams, fromState, fromParams, error) {
             if (handler.active) {
-                $log.info("$stateChangeError --- event, toState, toParams, fromState, fromParams, error", arguments);
+                $log.error("$stateChangeError --- event, toState, toParams, fromState, fromParams, error", arguments);
             }
         }));
         $rootScope.$on('$destroy', $rootScope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
@@ -31,7 +31,7 @@ export default angular.module("ConsoleLogger", [])
         }));
         $rootScope.$on('$destroy', $rootScope.$on('$stateNotFound', function (event, unfoundState, fromState, fromParams) {
             if (handler.active) {
-                $log.info("$stateNotFound --- event, unfoundState, fromState, fromParams", arguments);
+                $log.error("$stateNotFound --- event, unfoundState, fromState, fromParams", arguments);
             }
         }));
         return handler;
