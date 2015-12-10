@@ -1,13 +1,13 @@
 'use strict';
 import $log from 'hlog';
+import NonConformanceController from '../nonconformance.controller';
 
-class NcListController {
-    constructor($log, $state) {
-        this.name = 'ncList';
-        this.$log = $log;
-        this.$state = $state;
-
+class NcListController extends NonConformanceController{
+    constructor(userService, $state) {
+        super('ncList',userService,$state);
         this.hidden = true;
+
+        $log.info("NcListController Constructor");
 
         this.gridDataSourceConfiguration = {
             store: [

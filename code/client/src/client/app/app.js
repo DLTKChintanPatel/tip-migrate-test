@@ -16,6 +16,11 @@ let appModule = angular.module('app', [
 ])
     .config(($stateProvider, $localStorageProvider)=>{
 
+        /*
+        Because we are using components , ui-router cannot inject the values into constructors
+        because the constructors are created outside the routers scope. We have to stash the resolved value
+        back into the service because the service will be injectiable via $inject
+         */
         $stateProvider
             .state('app', {
                 abstract:true,
@@ -26,7 +31,8 @@ let appModule = angular.module('app', [
                     user: function(userService, $localStorage){
                         "use strict";
                         $log.info("about to call $LocalStorage.initialData");
-                        return userService.getUser($localStorage.initialData);
+                        userService.user =  userService.validateUser($localStorage.initialData);
+                        return userService.user;
                     }
                 }
             });

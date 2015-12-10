@@ -18,7 +18,7 @@ class UserService {
         this.user = {};
     }
 
-    getUser(initialData){
+    validateUser(initialData){
         let url = REST.get(this).getUrl()+'iframe/login';
 
         this.postMessageData = angular.fromJson(initialData);
@@ -37,8 +37,7 @@ class UserService {
                 throw "User is not authorized";
             }
 
-            this.user = angular.merge({},this.postMessageData,this.userData);
-            return new User(this.user);
+            return new User(angular.merge({},this.postMessageData,this.userData));
         });
     }
 }

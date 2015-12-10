@@ -4,16 +4,23 @@
 'use strict';
 import $log from 'hlog';
 
+const USER = new WeakMap();
+
 class ComponentController {
 
-    constructor(user){
-        USERSERVICE.put(this,userService);
+    constructor(name, userService, $state){
+        USER.put(this,userServcie.user);
+        this.name = name;
+        this.$state = $state;
+
+        this.activate();
     }
 
-    getUserService(){
-        return USERSERVICE.get(this);
+    getUser(){
+        return USER.get(this);
     }
 
+    activate(){}
 
 }
 

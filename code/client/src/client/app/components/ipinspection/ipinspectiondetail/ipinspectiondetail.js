@@ -15,7 +15,6 @@ let ipinspectiondetailModule = angular.module('ipinspectiondetail', [
 
         $stateProvider
             .state('app.ipinspectiondetail', {
-//                url: '/ipinspectiondetail',
                 url: '/ipinspectiondetail?serialNum&stepOrder&subStepOrder',
                 template: '<ipinspectiondetail></ipinspectiondetail>'
             });

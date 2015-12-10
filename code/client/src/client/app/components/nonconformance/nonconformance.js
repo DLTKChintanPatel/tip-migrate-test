@@ -20,7 +20,7 @@ import ncSerialNumbersAssign from './ncSerialNumbersAssign/ncSerialNumbersAssign
 import ncTaskPlan from './ncTaskPlan/ncTaskPlan';
 
 
-let nonconformanceModule = angular.module('nonconformance', [
+let nonconformanceModule = angular.module('app.nonconformance', [
     'ui.router',
     'ui.bootstrap',
     ncClosure.name,
@@ -32,15 +32,15 @@ let nonconformanceModule = angular.module('nonconformance', [
     ncSerialNumberList.name,
     ncSerialNumbersAllocateCreate.name,
     ncSerialNumbersAssign.name,
-    ncTaskPlan.name,
+    ncTaskPlan.name
 ])
+
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.nonconformance', {
-                url: '/nonconformance',
-                template: '<nonconformance></nonconformance>'
+                abstract: true
             });
     })
 .directive('nonconformance', nonconformanceComponent);

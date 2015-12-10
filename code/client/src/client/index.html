@@ -29,7 +29,7 @@
             <div class="well well-sm main-nav">
                 <ul class="nav nav-pills">
                     <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a></li>
-                    <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('nonconformance',nonconformancePostMessage)">Nonconformance</a></li>
+                    <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('nclist',nonconformancePostMessage)">Nonconformance</a></li>
                     <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration')">Operational Configuration</a></li>
                     <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('ipinspection',ipInspectionPostMessage)">IP Inspection</a></li>
                     <li role="presentation"><a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a></li>
@@ -99,14 +99,12 @@
             "workCenter": "WC100"
         }
 
-
         //listener for postmessage
         if (window.addEventListener){
             addEventListener("message", listener, false)
         } else {
             attachEvent("onmessage", listener)
         }
-
 
         var iframe;
         var win;
@@ -117,17 +115,15 @@
             win = iframe.contentWindow;
         }
 
-
         function listener(event){
-                console.log("Child receviedPost message, navigating to url now");
+                var url = './index.spa.html#/app/' + urlToNavigateTo;
+                console.log("Child receviedPost message, navigating to url now ",url);
                 //now url
-                iframe.src = './index.spa.html#/app/' + urlToNavigateTo;
+                iframe.src = url;
         }
 
 
-
         function setURL(url, data) {
-
             console.log("Sending Message");
             urlToNavigateTo = url;
 
