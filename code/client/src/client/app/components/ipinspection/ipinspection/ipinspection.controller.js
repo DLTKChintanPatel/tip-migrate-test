@@ -2,15 +2,14 @@
 import $log from 'hlog';
 
 class IpinspectionController {
-    constructor(IpListingService, $state, UserService) {
-        this.userService = UserService;
+    constructor(IpListingService, $state, dataService) {
         this.$state = $state;
         this.name = 'ipinspection';
+        this.dataService = dataService;
         this.hidden = true;
         this.ipservice = IpListingService;
         this.getGridAndData();
-        $log.info('UserService:' + JSON.stringify(this.userService ));            
-
+        $log.info('Parms for Detail: ' + JSON.stringify(dataService));  
     }
 
     get gridConfiguration() {
@@ -43,19 +42,21 @@ class IpinspectionController {
             },{
                 alignment: "center",
                 dataField: 'dateInsp',
-                caption: 'DateStarted'
+                caption: 'Date Started',
+                dataType: 'date'
             },{
                 alignment: "center",
                 dataField: 'startedBy',
-                caption: 'StartedBy'
+                caption: 'Started By'
             },{
                 alignment: "center",
                 dataField: 'dateCompleted',
-                caption: 'DateCompleted'
+                caption: 'Date Completed',
+                dataType: 'date'
             },{
                 alignment: "center",
                 dataField: 'inspBy',
-                caption: 'CompletedBy'
+                caption: 'Completed By'
             }
         ];
         let result = {
@@ -123,14 +124,14 @@ class IpinspectionController {
     
     setQueryParmsForGrid(data){
         let parms = {};
-        parms.businessUnit = this.userService.userData.businessUnit;
-        parms.masterBusinessUnit = this.userService.userData.masterBusinessUnit;
-        parms.orderNum = this.userService.postMessageData.OrderNum;
-        parms.operation = this.userService.postMessageData.Operation;
-        parms.stepOrder = this.userService.postMessageData.StepOrder;
+        parms.businessUnit = this.dataService.userData.businessUnit;
+        parms.masterBusinessUnit = this.dataService.userData.masterBusinessUnit;
+        parms.orderNum = this.dataService.postMessageData.OrderNum;
+        parms.operation = this.dataService.postMessageData.Operation;
+        parms.stepOrder = this.dataService.postMessageData.StepOrder;
         parms.subStepOrder = null;
-        parms.serials = this.userService.postMessageData.Serials;
-        parms.ipType = this.userService.postMessageData.IpType;
+        parms.serials = this.dataService.postMessageData.Serials;
+        parms.ipType = this.dataService.postMessageData.IpType;
         parms.lotQty = null;
         parms.location = null;
         parms.factory = null;
@@ -147,12 +148,12 @@ class IpinspectionController {
     
       setQueryParms(data){
           let parms = { serialNum:data.serialNum,  stepOrder:data.stepOrder,  stepOrderSub:data.stepOrderSub};
-          parms.businessUnit = this.userService.postMessageData.BusinessUnit;
-          parms.masterBusinessUnit = this.userService.postMessageData.masterBusinessUnit;
-          parms.orderNum = this.userService.postMessageData.OrderNum;
-          parms.operation = this.userService.postMessageData.Operation;
-          parms.ipType = this.userService.postMessageData.IpType;
-          parms.serials = this.userService.postMessageData.Serials;
+          parms.businessUnit = this.dataService.postMessageData.BusinessUnit;
+          parms.masterBusinessUnit = this.dataService.postMessageData.masterBusinessUnit;
+          parms.orderNum = this.dataService.postMessageData.OrderNum;
+          parms.operation = this.dataService.postMessageData.Operation;
+          parms.ipType = this.dataService.postMessageData.IpType;
+          parms.serials = this.dataService.postMessageData.Serials;
          /* parms.lotQty = null;
             parms.location = null;
             parms.factory = null;

@@ -1,18 +1,14 @@
 'use strict';
 import $log from 'hlog';
+import ComponentController from '../components.controller';
 
-class NonconformanceController {
-    constructor($state, $log){
-        this.$state = $state;;
-        this.$log = $log;
+class NonConformanceController extends ComponentController{
 
-        this.name = 'nonconformance';
+    constructor(name, dataService, $state, $q){
+        super(name, dataService, $state, $q);
+        $log.info("NonConformanceController Constructor for[",name,"]");
 
-        $log.debug(this.name, $state.current);
-        if($state.current.name === "app.nonconformance"){
-            $state.go("app.nonconformance.nclist");
-        }
     }
 }
 
-export default NonconformanceController;
+export default NonConformanceController;

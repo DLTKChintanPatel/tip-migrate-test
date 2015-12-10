@@ -2,12 +2,11 @@
 import $log from 'hlog';
 
 class TcDetailController {
-    constructor($log, $state){
+    constructor($state){
         // 31166: Traceable Configuration screen – HTML
 
-        this.$log = $log;
         this.$state = $state;
-        $log.debug("TcDetailController!");
+        $log.info("TcDetailController!");
 
         this.name = 'tcDetail';
         this.serialNumber = "GE12345";
@@ -22,72 +21,72 @@ class TcDetailController {
         this.blankTextArea = "blankTextArea";
 
         this.clickViewConfiguration = () => {
-            $log.debug("clickViewConfiguration");
+            $log.info("clickViewConfiguration");
             $state.go("app.traceableconfiguration.tcdetailconfiguration");
         };
         this.clickFirst = () => {
-            $log.debug("clickFirst");
+            $log.info("clickFirst");
         };
         this.clickPrevious = () => {
-            $log.debug("clickPrevious");
+            $log.info("clickPrevious");
         };
         this.clickNext = () => {
-            $log.debug("clickNext");
+            $log.info("clickNext");
         };
         this.clickLast = () => {
-            $log.debug("clickLast");
+            $log.info("clickLast");
         };
         this.clickSave = () => {
-            $log.debug("clickSave");
+            $log.info("clickSave");
             $state.go("app.traceableconfiguration.tclist");
         };
         this.clickUpperLevelCommentsPaperclip = () => {
-            $log.debug("clickUpperLevelCommentsPaperclip");
+            $log.info("clickUpperLevelCommentsPaperclip");
         };
         this.clickUpperLevelCommentsMagnifier = () => {
-            $log.debug("clickUpperLevelCommentsMagnifier");
+            $log.info("clickUpperLevelCommentsMagnifier");
         };
         this.clickComplete = () => {
-            $log.debug("clickComplete");
+            $log.info("clickComplete");
         };
         this.clickApproval = () => {
-            $log.debug("clickApproval");
+            $log.info("clickApproval");
             $state.go("app.traceableconfiguration.tcdeviceapproval");
         };
         this.clickDrillUp = () => {
-            $log.debug("clickDrillUp");
+            $log.info("clickDrillUp");
         };
         this.clickDrillDown = () => {
-            $log.debug("clickDrillDown");
+            $log.info("clickDrillDown");
         };
         this.clickApplyChanges = () => {
-            $log.debug("clickApplyChanges");
+            $log.info("clickApplyChanges");
         };
         this.clickComponentPlus = () => {
-            $log.debug("clickComponentPlus");
+            $log.info("clickComponentPlus");
         };
         this.clickComponentMinus = () => {
-            $log.debug("clickComponentMinus");
+            $log.info("clickComponentMinus");
         };
         this.clickComponentX = () => {
-            $log.debug("clickComponentX");
+            $log.info("clickComponentX");
         };
         this.clickblankTextAreaPaperClip = () => {
-            $log.debug("clickblankTextAreaPaperClip");
+            $log.info("clickblankTextAreaPaperClip");
         };
         this.clickblankTextAreaMagnifier = () => {
-            $log.debug("clickblankTextAreaMagnifier");
+            $log.info("clickblankTextAreaMagnifier");
         };
         this.clickDeviceApprovalQuestionCancel = () => {
-            $log.debug("clickDeviceApprovalQuestionCancel");
-            $('#myModal').modal('hide');
+            $log.info("clickDeviceApprovalQuestionCancel");
+            angular.element('#myModal').modal('hide');
         };
         this.clickDeviceApprovalQuestionOk = () => {
-            $log.debug("clickDeviceApprovalQuestionOk");
-            $('#myModal').on('hidden.bs.modal', function (e) {
+            $log.info("clickDeviceApprovalQuestionOk");
+            angular.element('#myModal').on('hidden.bs.modal', function (e) {
                 $state.go("app.traceableconfiguration.tcdeviceapproval");
             });
-            $('#myModal').modal('hide');
+            angular.element('#myModal').modal('hide');
         };
 
         function RenderGrid(){
@@ -124,7 +123,7 @@ class TcDetailController {
                     dataSource: heatCodes,
                     valueExpr: 'key',
                     displayExpr: 'value'}
-            }
+            };
 
             var columns = [
                 {
@@ -136,9 +135,9 @@ class TcDetailController {
                     alignment: "center",
                     caption:'Serial Number',
                     cellTemplate: function (container, options) {
-                        //$log.debug("SerialNumber", [container, options]);
+                        //$log.info("SerialNumber", [container, options]);
                         var data = options.data.SerialNumber;
-                        //$log.debug('SerialNumber', data);
+                        //$log.info('SerialNumber', data);
                         if (data !== null && data !== 0 ) {
                             container[0].innerText = options.displayValue;
                             container.css('background-color', '#01FFFF');
@@ -152,7 +151,7 @@ class TcDetailController {
                     caption:'Lot Code',
                     cellTemplate: function (container, options) {
                         var data = options.data.LotCode;
-                        //$log.debug('lotCode', data);
+                        //$log.info('lotCode', data);
                         if (data !== null && data !== 0 ) {
                             container[0].innerText = options.displayValue;
                             container.css('background-color', '#01FFFF');
@@ -207,7 +206,7 @@ class TcDetailController {
                     dataField:'DesignRevision',
                     allowEditing: false
                 }
-            ]
+            ];
 
             var dataSource = [
             {
@@ -219,7 +218,7 @@ class TcDetailController {
                 PartNumber:"ABC",
                 Description:"Bracket",
                 ReferenceDesignator:"R17",
-                DesignRevision:"B",
+                DesignRevision:"B"
             },
             {
                 ID:1,
@@ -230,7 +229,7 @@ class TcDetailController {
                 PartNumber:"123",
                 Description:"Clip",
                 ReferenceDesignator:"",
-                DesignRevision:"",
+                DesignRevision:""
             },
             {
                 ID:2,
@@ -241,7 +240,7 @@ class TcDetailController {
                 PartNumber:"456",
                 Description:"Module",
                 ReferenceDesignator:"",
-                DesignRevision:"",
+                DesignRevision:""
             },
             {
                 ID:3,
@@ -252,7 +251,7 @@ class TcDetailController {
                 PartNumber:"TYY77",
                 Description:"Module",
                 ReferenceDesignator:"",
-                DesignRevision:"",
+                DesignRevision:""
             },
             {
                 ID:4,
@@ -263,7 +262,7 @@ class TcDetailController {
                 PartNumber:"TYY77",
                 Description:"Module",
                 ReferenceDesignator:"",
-                DesignRevision:"",
+                DesignRevision:""
             },
             {
                 ID:5,
@@ -274,16 +273,9 @@ class TcDetailController {
                 PartNumber:"TYY77",
                 Description:"Module",
                 ReferenceDesignator:"",
-                DesignRevision:"",
-            },
-            ]
-
-            // Lookup Data for drop downs
-            var serialNumbers = [
-                { key: 1, value: 'GE1234' },
-                { key: 2, value: 'GE1235' },
-                { key: 3, value: 'GE1236' }
-            ];
+                DesignRevision:""
+            }
+          ];
 
             let result = {
                 columns:columns,

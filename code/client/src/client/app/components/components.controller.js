@@ -4,18 +4,27 @@
 'use strict';
 import $log from 'hlog';
 
+const USER = new WeakMap();
 
-const USERSERVICE = new WeakMap();
 class ComponentController {
 
-    constructor(userService){
-        USERSERVICE.put(this,userService);
+    constructor(name, dataService, $state, $q){
+        USER.set(this,dataService.user);
+        this.$q = $q;
+        this.name = name;
+        this.$state = $state;
     }
 
-    getUserService(){
-        return USERSERVICE.get(this);
+    getUser(){
+        return USER.get(this);
     }
 
+
+
+    //this used to be called from this constructor. but.. since we can't
+    //set stuff in child constructors before super, we have to have each child activate itself..
+    //we could maybe have the router do it?? via onEnter
+    activate(){}
 
 }
 

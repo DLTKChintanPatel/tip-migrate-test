@@ -1,11 +1,13 @@
 import angular from 'angular';
-import User from './user/user';
-import RestServiceProvider from './config/restServiceProvider';
+import RestServiceProvider from './dataservice/restServiceProvider';
+import DataService from './dataservice/dataService';
+import UserService from './user/user.svc';
 import './routerdebug/routerdebug.svc';
 
 
 export default angular.module('app.common', [
-	User.name,
     'ConsoleLogger'
-]).provider('restService', RestServiceProvider);
+]).provider('restService', RestServiceProvider)
+    .service('dataService', DataService)
+    .service('userService', UserService);
 

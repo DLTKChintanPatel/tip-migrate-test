@@ -2,9 +2,8 @@
 import $log from 'hlog';
 
 class NcClosureController {
-    constructor($log, $state) {
+    constructor($state) {
         this.name = 'ncclosure';
-        this.$log = $log;
         this.$state = $state;
 
         this.ncNumber = 'PD12345';
@@ -35,49 +34,49 @@ class NcClosureController {
         this.closureComments = "Final Closure Comments";
 
         this.clickReassign = () => {
-            $log.debug("clickReassign");
+            $log.info("clickReassign");
             $state.go("app.nonconformance.ncreassign");
         };
         this.clickShowHeader = () => {
-            $log.debug("clickShowHeader");
+            $log.info("clickShowHeader");
             $state.go("app.nonconformance.ncheader");
         };
         this.clickSave = () => {
-            $log.debug("showclickSaveHeader");
+            $log.info("showclickSaveHeader");
             $state.go("app.nonconformance.nclist");
         };
         this.clickProcess = () => {
-            $log.debug("clickProcess");
+            $log.info("clickProcess");
             $state.go("app.nonconformance.ncsecuritygrouploginid");
         };
         this.clickAllocateDeallocate = () => {
-            $log.debug("clickAllocateDeallocate");
+            $log.info("clickAllocateDeallocate");
             $state.go("app.nonconformance.ncserialnumbersallocatecreate");
         };
 
         this.clickFirst = () => {
-            $log.debug("clickFirst");
+            $log.info("clickFirst");
         };
         this.clickPrevious = () => {
-            $log.debug("clickPrevious");
+            $log.info("clickPrevious");
         };
         this.clickNext = () => {
-            $log.debug("clickNext");
+            $log.info("clickNext");
         };
         this.clickLast = () => {
-            $log.debug("clickLast");
+            $log.info("clickLast");
         };
         this.clickAdd = () => {
-            $log.debug("clickAdd");
+            $log.info("clickAdd");
         };
         this.clickDelete = () => {
-            $log.debug("clickDelete");
+            $log.info("clickDelete");
         };
         this.clickCancel = () => {
-            $log.debug("clickCancel");
+            $log.info("clickCancel");
         };
         this.clickTaskPlan = () => {
-            $log.debug("clickCancel");
+            $log.info("clickCancel");
             $state.go("app.nonconformance.nctaskplan");
         };
     }

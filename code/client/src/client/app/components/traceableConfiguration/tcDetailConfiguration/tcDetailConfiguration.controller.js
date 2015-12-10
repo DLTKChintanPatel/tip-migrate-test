@@ -2,11 +2,10 @@
 import $log from 'hlog';
 
 class TcDetailConfigurationController {
-    constructor($log, $state){
+    constructor($state){
         // 31168: View Traceable Configuration screen – HTML
 
         this.name = 'tcDetailConfiguration';
-        this.$log = $log;
         this.$state = $state;
 
         this.serialNumber = "GE12345";
@@ -15,9 +14,9 @@ class TcDetailConfigurationController {
         this.isIncludeNonconformances = true;
         this.excludeNonconformances = false;
         this.clickOk = ()=>{
-            $log.debug("clickOk");
+            $log.info("clickOk");
             $state.go("app.traceableconfiguration.tcdetail");
-        }
+        };
 
         function RenderGrid(){
             var columns = [
@@ -61,7 +60,7 @@ class TcDetailConfigurationController {
                 alignment: 'center',
                 caption: 'NC Status',
                 cellTemplate: function (container, options) {
-                    //$log.debug('NCStatus', [
+                    //$log.info('NCStatus', [
                     //    {"container":container},
                     //    {"options":options}
                     //]);
@@ -69,27 +68,28 @@ class TcDetailConfigurationController {
                     var tableCell = container[0];
                     tableCell.innerText = data;
 
+                    var cssClass = "";
                     if (data === "NEW" ) {
-                        var cssClass = "redGridRow";
+                        cssClass = "redGridRow";
                         options.row.cells.forEach(function(data){
                             if(data.cellElement){
                                 data.cellElement.addClass(cssClass);
                             }
                         });
-                        $(tableCell).addClass(cssClass);
+                        angular.element(tableCell).addClass(cssClass);
                     }
                     if (data === "CLS" ) {
-                        var cssClass = "greenGridRow";
+                        cssClass = "greenGridRow";
                         options.row.cells.forEach(function(data){
                             if(data.cellElement){
                                 data.cellElement.addClass(cssClass);
                             }
                         });
-                        $(tableCell).addClass(cssClass);
+                        angular.element(tableCell).addClass(cssClass);
                     }
                 },
                 dataField:'NonconformanceStatus'
-            }]
+            }];
 
             var dataSource = [
                 {
@@ -172,7 +172,7 @@ class TcDetailConfigurationController {
                     ReferenceDesignator:"",
                     NonconformanceNumber:"PD1124",
                     NonconformanceStatus:"CLS"
-                },
+                }
             ];
 
             let result = {

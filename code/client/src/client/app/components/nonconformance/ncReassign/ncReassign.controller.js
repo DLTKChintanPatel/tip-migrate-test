@@ -1,12 +1,10 @@
 'use strict';
 import $log from 'hlog';
+import NonConformanceController from '../nonconformance.controller';
 
-class NcReassignController {
-    constructor($log, $state) {
-        this.name = 'ncReassign';
-        this.$log = $log;
-        this.$state = $state;
-
+class NcReassignController extends NonConformanceController{
+    constructor(userService, $state) {
+        super('ncReassign',userService, $state);
         this.searchContent="person";
         this.currentlyAssignedTo="Santa";
 

@@ -6,12 +6,12 @@ class IpshowheaderController {
 	}
 
     onclickTrace(selecteditems){
-        $log.debug('Traceability Onclick');
+        $log.info('Traceability Onclick');
         location.href = '#app/iptraceability';
     }
 
     onclickIpInsp(selecteditems) {
-        $log.debug('IpInspection Onclick');
+        $log.info('IpInspection Onclick');
         location.href = '#app/ipinspectiondetail';
     }
 }

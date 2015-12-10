@@ -6,7 +6,7 @@ import 'gsklee/ngStorage';
 import Common from './common/common';
 import Components from './components/components';
 import AppComponent from './app.component';
-
+import lodash from 'lodash';
 import $log from 'hlog';
 
 let appModule = angular.module('app', [
@@ -16,17 +16,25 @@ let appModule = angular.module('app', [
 ])
     .config(($stateProvider, $localStorageProvider)=>{
 
+        /*
+        Because we are using components , ui-router cannot inject the values into constructors
+        because the constructors are created outside the routers scope. We have to stash the resolved value
+        back into the service because the service will be injectiable via $inject
+         */
         $stateProvider
             .state('app', {
                 abstract:true,
                 url: '/app',
                 template: '<ui-view/>',
                 resolve: {
-                    userService: 'UserService',
-                    user: function(userService, $localStorage){
+                    userService: 'userService',
+                    dataService: 'dataService',
+                    user: function(userService, dataService, $localStorage){
                         "use strict";
                         $log.info("about to call $LocalStorage.initialData");
-                        return userService.getUser($localStorage.initialData);
+                        userService.user =  userService.validateUser($localStorage.initialData);
+                        dataService.user = userService.user;
+                        return userService.user;
                     }
                 }
             });

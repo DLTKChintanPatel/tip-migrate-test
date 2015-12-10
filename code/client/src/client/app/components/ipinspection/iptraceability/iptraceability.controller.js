@@ -189,17 +189,17 @@ class IptraceabilityController {
 
         }// end of constructor
         numberOfPages() {
-                $log.debug('number of pages called');
+                $log.info('number of pages called');
                 return Math.ceil(this.serialNumberList.length / this.pageSize);
         }
 
         onclickShowHeader(selecteditems) {
-                $log.debug('Show Header Onclick');
+                $log.info('Show Header Onclick');
                 location.href = '#app/ipshowheader';
         }
 
         onclickIpInsp(selecteditems) {
-                $log.debug('Ip Inspection Onclick');
+                $log.info('Ip Inspection Onclick');
                 location.href = '#app/ipinspection';
         }
 }

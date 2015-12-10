@@ -7,11 +7,12 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/bower-devextreme';
+import ncListService from './ncList.service';
 
 let ncListModule = angular.module('ncList', [
-	'ui.router', 'ui.bootstrap'
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
+        'ui.router', 'ui.bootstrap'
+    ])
+    .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
@@ -20,7 +21,8 @@ let ncListModule = angular.module('ncList', [
                 template: '<nclist></nclist>'
             });
     })
-.directive('nclist', ncListComponent);
+    .directive('nclist', ncListComponent)
+    .factory('ncListService', ncListService.factory);
 
 export default ncListModule;
 

@@ -1,13 +1,15 @@
 'use strict';
 import $log from 'hlog';
 
+//we may still need this stuff in order to handle the close message/etc.
+
 
 class AppController {
 
-    constructor($scope, UserService) {
+    constructor($scope, userService) {
         this.$scope = $scope;
 
-        this.userService = UserService;
+        this.userService = userService;
 
         /*
         //bind the service to the incoming message
