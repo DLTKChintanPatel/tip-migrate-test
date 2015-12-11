@@ -20,6 +20,13 @@ class DataService{
         return USER.get(this);
     }
 
+    getNonConformanceReassignPersonOrApprovalGroup(queryData){
+        //url:findPersonOrApprGrp
+        $log.info('DataService::getNonConformanceReassignPersonOrApprovalGroup.. sending: ',queryData);
+        let url = this.API_BASE_URL+'findPersonOrApprGrp';
+        return HTTP.get(this).put(url, queryData);
+    }
+
     getNonconformanceList() {
         $log.info("DataService::getNonconformanceList");
         var result = {

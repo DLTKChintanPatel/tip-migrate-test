@@ -5,16 +5,58 @@ import NonConformanceController from '../nonconformance.controller';
 class NcReassignController extends NonConformanceController{
     constructor(ncReassignService, dataService, $state, $q) {
         super('ncReassign',dataService, $state, $q);
-        this.searchContent="person";
-        this.currentlyAssignedTo=dataService.getUser().getLoginId();
-        this.ncReassignService = ncReassignService;
 
+        //from view
+        this.email = '';
+        this.lastName = '';
+        this.firstName = '';
+        this.department = '';
+        this.inputLoginId = '';
+        this.inputApprovalGroup = '';
+        this.inputApprovalGroupDescription = '';
+        this.searchContent="person";
+        this.currentlyAssignedTo=super.getUser().getLoginId();
+        this.approvalGridConfiguration = {};
+        this.personGridConfiguration = {};
+        this.dataSource = {};
+
+        this.ncReassignService = ncReassignService;
         this.queryListTabActive=true;
         this.resultListTabActive=false;
+
+        this.activate();
     }
+
+    activate(){
+        this.personGridConfiguration = this.ncReassignService.resultGridConfiguration;
+        this.approvalGridConfiguration = this.ncReassignService.approvalGridConfiguration;
+    }
+
+    isPerson(){
+        return angular.equals(this.searchContent,'person');
+    }
+
 
     onClickQueryOk() {
         $log.info('onClickQueryOk()');
+
+        let queryData = {
+            approvalGroup: this.inputApprovalGroup,
+            description: this.inputApprovalGroupDescription,
+            loginId: this.inputLoginId,
+            firstName: this.firstName,
+            lastName: this.lastName,
+            department: this.department,
+            email: this.email,
+            businessUnit: super.getUser().getBusinessUnit(),
+            searchItem: (this.isPerson() ? 0 : 1)
+        };
+
+        this.ncReassignService.getData(queryData).then(result => {
+            $log.info('ncReassign data sourc eresult ',result);
+            this.dataSource = result;
+        })
+        debugger;
         this.resultListTabActive=true;
     }
 
@@ -35,12 +77,12 @@ class NcReassignController extends NonConformanceController{
 
     onClickSearchOnPerson(){
         $log.info('onClickSearchOnPerson()');
-        angular.element('#gridContainer').dxDataGrid(this.gridConfiguration);
+        this.dataSource = {};
     }
 
     onClickSearchOnGroup(){
         $log.info('onClickSearchOnGroup()');
-        angular.element('#gridContainer').dxDataGrid(this.gridConfigApproval);
+        this.dataSource = {};
     }
 
 }

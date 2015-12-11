@@ -1,6 +1,8 @@
 /**
  * Created by cmorton on 12/10/15.
  */
+'use strict';
+import $log from 'hlog';
 
 class NcReassignService {
 
@@ -12,7 +14,10 @@ class NcReassignService {
     get approvalGridConfiguration(){
 
        return  {
-            columns: this.getApprovalGridColumnDefinitions(),
+            bindingOptions:{
+              dataSource : 'dataSource'
+            },
+            columns: this.approvalGridColumnDefinitions,
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             onRowClick: function (selecteditems) {
@@ -61,8 +66,10 @@ class NcReassignService {
 
     get resultGridConfiguration(){
        return {
-
-            columns: this.getResultGridColumnDefinitions(),
+            bindingOptions:{
+                dataSource: 'dataSource'
+            },
+            columns: this.resultGridColumnDefinitions,
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             onRowClick: function (selecteditems) {
@@ -112,199 +119,18 @@ class NcReassignService {
             }
         ];
     }
-/*
-    this.gridDataSourceConfiguration = {
-    store: [
-        {
-            loginId: 'sclause',
-            firstName: 'Santa',
-            lastName: 'Clauze',
-            telephone: '1-800-438-2727',
-            email: 'sclause@northpole.com'
-        },
-        {
-            loginId: 'swhite',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite1',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite2',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite3',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite10',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite4',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite5',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite6',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite7',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite8',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite9',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite6',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite7',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite8',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        },
-        {
-            loginId: 'swhite9',
-            firstName: 'Snow',
-            lastName: 'White',
-            telephone: '1-800-223-2775',
-            email: 'swhite@fairydust.us'
-        }
-    ]
-};
 
-    this.gridDataSourceApproval = {
-    store: [
-        {
-            group: 'sclause',
-            description: 'elves',
-            escalationEmail: 'sclause@northpole.com',
-            busUnit: 'Fridges'
-        },
-        {
-            group: 'sclause2',
-            description: 'MORE elves',
-            escalationEmail: 'sclause@northpole.com',
-            busUnit: 'Fridges'
-        },
-        {
-            group: 'sclause3',
-            description: 'some elves',
-            escalationEmail: 'sclause@northpole.com',
-            busUnit: 'Fridges'                },
-        {
-            group: 'sclause4',
-            description: 'Lotsa elves',
-            escalationEmail: 'sclause@northpole.com',
-            busUnit: 'Fridges'                },
-        {
-            group: 'sclause5',
-            description: 'Other',
-            escalationEmail: 'sclause@northpole.com',
-            busUnit: 'Freezers'
-        },
-        {
-            group: 'The Group',
-            description: 'elves',
-            escalationEmail: 'sclause@northpole.com',
-            busUnit: 'Freezers'
-        },
-        {
-            group: 'The Group2',
-            description: 'elves',
-            escalationEmail: 'sclause@northpole.com',
-            busUnit: 'Washing Machines'
-        },
-        {
-            group: 'sclThe Groupause',
-            description: 'elves',
-            escalationEmail: 'sclause@northpole.com',
-            busUnit: 'Fridges'
-        },
-        {
-            group: 'The Group3',
-            description: 'elves',
-            escalationEmail: 'sclause@northpole.com',
-            busUnit: 'Fridges'
-        },
-        {
-            group: 'The Group4',
-            description: 'elves',
-            escalationEmail: 'sclause@northpole.com',
-            busUnit: 'Fridges'
-        },
-        {
-            group: 'Another Group',
-            description: 'elves',
-            escalationEmail: 'sclause@northpole.com',
-            busUnit: 'Fridges'
-        },
-        {
-            group: 'And Another Group',
-            description: 'elves',
-            escalationEmail: 'sclause@northpole.com',
-            busUnit: 'Fridges'
-        }
-    ]
-};
-    */
+    getData(queryData){
+        return this.dataService.getNonConformanceReassignPersonOrApprovalGroup(queryData).then(result => {
+            let data = result.data;
+            $log.info('Got ',data);
+            if(angular.equals(queryData.searchItem,0)) {
+                return data.findPersonResponse;
+            }else{
+                return data.findApprGroupResponse;
+            }
+        });
+    }
 
     static factory($q, dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
