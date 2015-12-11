@@ -1,13 +1,18 @@
 'use strict';
 import $log from 'hlog';
+import ComponentController from '../../components.controller';
 
-class IpinspectionController {
-    constructor(IpListingService, $state, dataService) {
+class IpinspectionController  extends ComponentController{
+    constructor(IpListingService, $state, dataService, $q) {
+        super( 'ipinspection', dataService, $state, $q);
         this.$state = $state;
-        this.name = 'ipinspection';
-        this.dataService = dataService;
+        $log.info('getUserData: ' + JSON.stringify(dataService));  
         this.hidden = true;
         this.ipservice = IpListingService;
+        this.activate();
+    }
+
+    activate(){
         this.getGridAndData();
     }
 
@@ -87,38 +92,60 @@ class IpinspectionController {
         return result;
     }
 
-    getGridAndData(){
-        $log.info('ipservice getData()');
-        return this.ipservice.getIpInspectionListing()
-            .then(data => {
-                if (data.length == 1){
-                    this.$state.go("app.ipinspectiondetail", { serialNum:data.serialNum,  stepOrder:data.stepOrder,  stepOrderSub:data.stepOrderSub});
-                }
-                else if (data.length == 0){
-                    this.$state.go("app.ipinspectiondetail");
-                }
-                else{
-                    this.gridConfig = this.gridConfiguration;
-                    this.gridConfig.dataSource = data;
-                    this.partNumber = data[0].partNumber;
-                    this.description = data[0].partDesc;
-                    $log.info('grid config: ' + angular.fromJson(this.gridConfig));
-                    $log.info('date:' + angular.fromJson(data));
-                }
-                return this.gridConfig;
-            });
-    }
+  getGridAndData(){
+    $log.info('ipservice getData()');
+    return this.ipservice.getIpInspectionListing(this.setQueryParmsForGrid())
+        .then(data => {
+          if (data.length == 1){
+             $log.info('1 row returned.');
+            this.$state.go("app.ipinspectiondetail", this.setQueryParms(data));            
+          }
+          else if (data.length == 0){
+             $log.info('0 rows returned.');
+            this.$state.go("app.ipinspectiondetail");
+          }
+          else{
+             $log.info('more than 1 row returned.');
+            this.gridConfig = this.gridConfiguration;
+            this.gridConfig.dataSource = data;
+            this.partNumber = data[0].partNumber;
+            this.description = data[0].partDesc;
+          }
+          return this.gridConfig;
+        });
+  }
 
     navToIpInspectionDetail(e) {
         $log.info('navToIpInspectionDetail');
-        $log.info('e ' + e);
         if (e == undefined){
             this.$state.go("app.ipinspectiondetail");
         }
         else{
-            $log.info('else e:' + JSON.stringify(e.data));
-            this.$state.go("app.ipinspectiondetail", { serialNum:e.data.serialNum,  stepOrder:e.data.stepOrder,  stepOrderSub:e.data.stepOrderSub});
+            $log.info('else e:' + JSON.stringify(e.data));            
+            this.$state.go("app.ipinspectiondetail", {data:this.setQueryParms(e.data)});    
+             this.partNumber = e.data.partNumber;
+            this.description = e.data.partDesc;
         }
+    }
+    
+    setQueryParmsForGrid(){
+        let parms = super.getUser().getUserData();
+        // $log.warn('Parms for Grid: ' + JSON.stringify(parms));  
+        return parms;
+    }
+    
+      setQueryParms(data){
+          let parms = super.getUser().getUserData();
+          
+          let serialArr = [];
+             serialArr.push(data.serialNum);
+          parms.serials = serialArr;
+          parms.stepOrder = data.stepOrder;
+          parms.subStepOrder = data.stepOrderSub;
+      
+        $log.info('Parms for Detail: ' + JSON.stringify(parms));  
+
+        return parms;
     }
 }
 
