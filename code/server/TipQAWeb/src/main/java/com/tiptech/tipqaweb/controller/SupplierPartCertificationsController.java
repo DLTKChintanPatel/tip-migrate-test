@@ -36,7 +36,7 @@ public class SupplierPartCertificationsController {
         try {
             return partCertificationsService.getPartCertifications(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             List<SupplierPartCertificationsResponseDTO> response = new ArrayList();
             response.add(new SupplierPartCertificationsResponseDTO());
             response.get(0).setMessage("Service failed due to unexpected exception.");

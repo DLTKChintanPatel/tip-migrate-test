@@ -45,7 +45,7 @@ public class AttachmentController {
         try {
             return attachmentsService.getAttachment(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             AttachmentResponseDTO response = new AttachmentResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;

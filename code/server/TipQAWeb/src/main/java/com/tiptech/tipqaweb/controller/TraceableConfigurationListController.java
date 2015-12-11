@@ -25,7 +25,7 @@ public class TraceableConfigurationListController {
             TraceableConfigurationListResponseDTO response = traceableConfigurationListService.getTraceableConfigurationList(request);
             return response;
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;

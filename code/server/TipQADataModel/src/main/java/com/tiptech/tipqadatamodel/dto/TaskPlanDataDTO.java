@@ -27,6 +27,9 @@ public class TaskPlanDataDTO extends BaseDTO{
     private String isResultTextRevised;
     private String preventPriorTaskEditSeq;
     private String taskPlanType;
+    private Long ncTaskPlanPk;
+    private Long tpsn;
+    private Long ncsn;
     
     public TaskPlanDataDTO(Object[] queryResult){
         this.taskCode = (String)queryResult[0];
@@ -54,6 +57,12 @@ public class TaskPlanDataDTO extends BaseDTO{
         this.isResultTextRevised = (String)queryResult[17];
         this.preventPriorTaskEditSeq = (String)queryResult[18];
         this.taskPlanType = (String)queryResult[19];
+        if (queryResult[20] != null)
+            this.ncTaskPlanPk = ((BigDecimal)queryResult[20]).longValueExact();
+        if (queryResult[21] != null)
+            this.tpsn = ((BigDecimal)queryResult[21]).longValueExact();
+        if (queryResult[22] != null)
+            this.ncsn = ((BigDecimal)queryResult[22]).longValueExact();
     }
 
     public String getTaskCode() {
@@ -214,6 +223,30 @@ public class TaskPlanDataDTO extends BaseDTO{
 
     public void setTaskPlanType(String taskPlanType) {
         this.taskPlanType = taskPlanType;
+    }
+
+    public Long getNcTaskPlanPk() {
+        return ncTaskPlanPk;
+    }
+
+    public void setNcTaskPlanPk(Long ncTaskPlanPk) {
+        this.ncTaskPlanPk = ncTaskPlanPk;
+    }
+
+    public Long getTpsn() {
+        return tpsn;
+    }
+
+    public void setTpsn(Long tpsn) {
+        this.tpsn = tpsn;
+    }
+
+    public Long getNcsn() {
+        return ncsn;
+    }
+
+    public void setNcsn(Long ncsn) {
+        this.ncsn = ncsn;
     }
 
 }

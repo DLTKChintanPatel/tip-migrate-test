@@ -31,7 +31,7 @@ public class SupplierPurchaseController {
         try {
             return supplierPurchaseService.getSupplierPurchaseOrder(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             List<SupplierPurchaseResponseDTO> response = new ArrayList();
             response.add(new SupplierPurchaseResponseDTO());
             response.get(0).setMessage("Service failed due to unexpected exception.");

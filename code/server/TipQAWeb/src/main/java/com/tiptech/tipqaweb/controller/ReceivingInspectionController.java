@@ -30,7 +30,7 @@ public class ReceivingInspectionController {
         try {
             resp = receivingInspectionService.getReceivingInspectionRecords(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             List<ReceivingInspectionDTO> response = new ArrayList();
             response.add(new ReceivingInspectionDTO());
             response.get(0).setMessage("Service failed due to unexpected exception.");

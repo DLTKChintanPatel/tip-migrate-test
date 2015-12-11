@@ -29,7 +29,7 @@ public class MemoController {
         try {
             resp = memoService.getMemoText(req, req.getBusinessUnit());
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             MemoResponseDTO response = new MemoResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;

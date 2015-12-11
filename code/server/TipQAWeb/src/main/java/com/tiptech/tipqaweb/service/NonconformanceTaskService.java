@@ -1,9 +1,12 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.service;
 
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
-import com.tiptech.tipqaweb.dto.NonconformanceTaskRequestDTO;
-import com.tiptech.tipqaweb.dto.NonconformanceTaskResponseDTO;
+import com.tiptech.tipqaweb.dto.NonconformanceTaskLoadRequestDTO;
+import com.tiptech.tipqaweb.dto.NonconformanceTaskLoadResponseDTO;
+import com.tiptech.tipqaweb.dto.NonconformanceTaskSaveRequestDTO;
+import com.tiptech.tipqaweb.dto.NonconformanceTaskSaveResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -15,8 +18,11 @@ public class NonconformanceTaskService {
     @Autowired
     private NonconformanceTaskDAO nonconformanceTaskDAO;
     
-    public NonconformanceTaskResponseDTO getNonconformanceTask(NonconformanceTaskRequestDTO request) throws Exception{
-        NonconformanceTaskResponseDTO response = new NonconformanceTaskResponseDTO();
+    @Autowired
+    private MemosDAO memosDAO;
+    
+    public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(NonconformanceTaskLoadRequestDTO request) throws Exception{
+        NonconformanceTaskLoadResponseDTO response = new NonconformanceTaskLoadResponseDTO();
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String loginId = request.getLoginId();
@@ -27,6 +33,39 @@ public class NonconformanceTaskService {
         if ("".equals(loginId)) loginId = null;
         response.setSkillLevels(nonconformanceTaskDAO.getLoginSkillLevels(businessUnit, loginId));
         response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanData(businessUnit, masterBusinessUnit, ncsn));
+        response.setApprovalGroups(nonconformanceTaskDAO.getUsersApprGrps(businessUnit, loginId));
+        return response;
+    }
+    
+    public NonconformanceTaskSaveResponseDTO saveNonconformanceTask(NonconformanceTaskSaveRequestDTO request){
+        NonconformanceTaskSaveResponseDTO response = new NonconformanceTaskSaveResponseDTO();
+        Long tpsn = request.getTpsn();
+        Long ncsn = request.getNcsn();
+        Long getNcTaskPlanPk = request.getNcTaskPlanPk();
+        String businessUnit = request.getBusinessUnit();
+        String resultsText = request.getResultsText();
+        Boolean updateDateCompleted = request.getUpdateDateCompleted();
+        Boolean updateDateInspected = request.getUpdateDateInspected();
+        String isResultTextRevised = request.getIsResultTextRevised();
+        String revision = request.getRevision();
+        String taskComplete = request.getTaskComplete();
+        String completedBy = request.getCompletedBy();
+        String inspectComplete = request.getInspectComplete();
+        String inspectedBy = request.getInspectedBy();
+        //TODO: check for null/empty values and set to known value.
+        Long resultMtsn = null;
+        int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, revision, taskComplete, completedBy, inspectComplete, inspectedBy, updateDateCompleted, updateDateInspected);
+        if (recordsUpdated < 1){
+            response.setMessage("There was an error updating the task plan records.");
+            return response;
+        }
+        if ("T".equals(isResultTextRevised)){
+            resultMtsn = memosDAO.updateMemo("NC", resultsText, businessUnit, ncsn);
+        }
+        response.setTpsn(tpsn);
+        response.setResultMtsn(resultMtsn);
+        response.setDateCompleted(nonconformanceTaskDAO.getDateCompleted(getNcTaskPlanPk));
+        response.setDateInspected(nonconformanceTaskDAO.getDateInspected(getNcTaskPlanPk));
         return response;
     }
 }

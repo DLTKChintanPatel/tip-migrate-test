@@ -36,7 +36,7 @@ public class SupplierAssociatedDocumentsController {
         try {
             return supplierAssociatedDocumentsService.getSupplierAssociatedDocuments(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             List<SupplierAssociatedDocumentsResponseDTO> response = new ArrayList();
             response.add(new SupplierAssociatedDocumentsResponseDTO());
             response.get(0).setMessage("Service failed due to unexpected exception.");

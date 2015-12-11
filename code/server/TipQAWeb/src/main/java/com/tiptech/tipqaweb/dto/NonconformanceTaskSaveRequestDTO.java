@@ -1,0 +1,124 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaweb.dto;
+
+public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
+    
+    private Long tpsn;
+    private Long ncsn;
+    private Long ncTaskPlanPk;
+    private String businessUnit;
+    private String resultsText;
+    private Boolean updateDateCompleted;
+    private Boolean updateDateInspected;
+    private String isResultTextRevised;
+    private String revision;
+    private String taskComplete;
+    private String completedBy;
+    private String inspectComplete;
+    private String inspectedBy;
+
+    public Long getTpsn() {
+        return tpsn;
+    }
+
+    public void setTpsn(Long tpsn) {
+        this.tpsn = tpsn;
+    }
+    
+    public Long getNcsn() {
+        return ncsn;
+    }
+
+    public void setNcsn(Long ncsn) {
+        this.ncsn = ncsn;
+    }
+
+    public Long getNcTaskPlanPk() {
+        return ncTaskPlanPk;
+    }
+
+    public void setNcTaskPlanPk(Long ncTaskPlanPk) {
+        this.ncTaskPlanPk = ncTaskPlanPk;
+    }
+    
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getResultsText() {
+        return resultsText;
+    }
+
+    public void setResultsText(String resultsText) {
+        this.resultsText = resultsText;
+    }
+    
+    public Boolean getUpdateDateCompleted() {
+        return updateDateCompleted;
+    }
+
+    public void setUpdateDateCompleted(Boolean updateDateCompleted) {
+        this.updateDateCompleted = updateDateCompleted;
+    }
+
+    public Boolean getUpdateDateInspected() {
+        return updateDateInspected;
+    }
+
+    public void setUpdateDateInspected(Boolean updateDateInspected) {
+        this.updateDateInspected = updateDateInspected;
+    }
+
+    public String getIsResultTextRevised() {
+        return isResultTextRevised;
+    }
+
+    public void setIsResultTextRevised(String isResultTextRevised) {
+        this.isResultTextRevised = isResultTextRevised;
+    }
+
+    public String getRevision() {
+        return revision;
+    }
+
+    public void setRevision(String revision) {
+        this.revision = revision;
+    }
+
+    public String getTaskComplete() {
+        return taskComplete;
+    }
+
+    public void setTaskComplete(String taskComplete) {
+        this.taskComplete = taskComplete;
+    }
+
+    public String getCompletedBy() {
+        return completedBy;
+    }
+
+    public void setCompletedBy(String completedBy) {
+        this.completedBy = completedBy;
+    }
+
+    public String getInspectComplete() {
+        return inspectComplete;
+    }
+
+    public void setInspectComplete(String inspectComplete) {
+        this.inspectComplete = inspectComplete;
+    }
+
+    public String getInspectedBy() {
+        return inspectedBy;
+    }
+
+    public void setInspectedBy(String inspectedBy) {
+        this.inspectedBy = inspectedBy;
+    }
+
+}

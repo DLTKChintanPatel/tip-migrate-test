@@ -1,0 +1,34 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaweb.dto.IPStandardRemarkRequestDTO;
+import com.tiptech.tipqaweb.dto.IPStandardRemarkResponseDTO;
+import com.tiptech.tipqaweb.service.IPStandardRemarkService;
+import org.apache.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class IPStandardRemarkController {
+    
+    final static Logger logger = Logger.getLogger(IPStandardRemarkController.class);
+    
+    @Autowired
+    IPStandardRemarkService ipStandardRemarkService;
+    
+    @RequestMapping(value = "/getStandardRemarks", method = RequestMethod.PUT)
+    public IPStandardRemarkResponseDTO findPersonOrApprGrp(@RequestBody IPStandardRemarkRequestDTO request){
+        try{
+            IPStandardRemarkResponseDTO response = ipStandardRemarkService.getStandardRemarks(request);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            IPStandardRemarkResponseDTO response = new IPStandardRemarkResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+}

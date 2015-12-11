@@ -30,7 +30,7 @@ public class CorrectiveActionController {
         try {
             resp = correctiveActionService.getPortalCorrectiveActionRecords(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             return null;
         }
         return resp;

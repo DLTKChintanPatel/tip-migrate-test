@@ -1,11 +1,10 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.dto;
 
-public class NonconformanceTaskRequestDTO {
+public class IPStandardRemarkRequestDTO extends BaseDTO{
+
     private String businessUnit;
     private String masterBusinessUnit;
-    private String loginId;
-    private Long ncsn;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -21,21 +20,5 @@ public class NonconformanceTaskRequestDTO {
 
     public void setMasterBusinessUnit(String masterBusinessUnit) {
         this.masterBusinessUnit = masterBusinessUnit;
-    }
-
-    public String getLoginId() {
-        return loginId;
-    }
-
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
-    }
-
-    public Long getNcsn() {
-        return ncsn;
-    }
-
-    public void setNcsn(Long ncsn) {
-        this.ncsn = ncsn;
     }
 }
