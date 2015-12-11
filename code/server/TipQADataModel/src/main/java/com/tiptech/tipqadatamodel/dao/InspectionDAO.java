@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -37,16 +38,19 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
 public class InspectionDAO extends BaseDAO {
-
+    @Autowired
+    DateUtils dateUtils;
+    
     public void saveIpRecord(IpRecord ipRecord) throws IllegalAccessException, InvocationTargetException {
         ipRecord.setRevision(ipRecord.getRevision() + 1L);
-        ipRecord.setDateModified(new Date());
+        ipRecord.setDateModified(dateUtils.getCurrentDBDate());
 
         Session session = sessionFactory.openSession();
         ZNextId zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN", session);
@@ -85,7 +89,7 @@ public class InspectionDAO extends BaseDAO {
                 ipTransact.setBusinessUnit(ipRecord.getBusinessUnit());
                 ipTransact.setQuantity(new BigDecimal(1L));
                 ipTransact.setSerialNum(serial);
-                ipTransact.setDateTransact(new Date());
+                ipTransact.setDateTransact(dateUtils.getCurrentDBDate());
                 ipTransact.setUidConfirmed("F");
                 ipTransact.setRStatus("A");
                 ipTransact.setMrpStatus("O");
@@ -120,7 +124,7 @@ public class InspectionDAO extends BaseDAO {
                 ipRecordToProc.setProcessCode(processCode);
                 ipRecordToProc.setBusinessUnit(ipRecord.getBusinessUnit());
                 ipRecordToProc.setWhoModified(ipRecord.getWhoModified());
-                ipRecordToProc.setDateModified(new Date());
+                ipRecordToProc.setDateModified(dateUtils.getCurrentDBDate());
                 session.save(ipRecordToProc);
                 tx.commit();
                 session.close();
@@ -340,7 +344,7 @@ public class InspectionDAO extends BaseDAO {
 
     }
 
-    public IpRecord getInspection(String businessUnit, long ipsn) {
+    public IpRecord getIpRecord(String businessUnit, long ipsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpRecord.class);
         cr.add(Restrictions.eq("ipsn", ipsn));
@@ -359,7 +363,7 @@ public class InspectionDAO extends BaseDAO {
 
     }
 
-    public Map<String, String> getDefectCodeMap(String businessUnit, String masterBusinessUnit, String useProcessToDefect, String useDefectLocRel) {
+    public List<GDefectCodes> getDefectCodeList(String businessUnit, String masterBusinessUnit, String useProcessToDefect, String useDefectLocRel) {
         Map<String, String> defectCodeMap = new HashMap();
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT * ");
@@ -390,10 +394,7 @@ public class InspectionDAO extends BaseDAO {
         query.setParameter("MBU", masterBusinessUnit);
         List<GDefectCodes> defectCodeList = query.list();
 
-        for (GDefectCodes gDefectCode : defectCodeList) {
-            defectCodeMap.put(gDefectCode.getBusinessUnit(), gDefectCode.getDefectCode());
-        }
-        return defectCodeMap;
+        return defectCodeList;
     }
 
     public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, Boolean activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {

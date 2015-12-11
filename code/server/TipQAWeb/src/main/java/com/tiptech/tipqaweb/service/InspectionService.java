@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -23,6 +24,8 @@ import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.enums.CriteriaType;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaweb.dto.DefectCodeDTO;
 import com.tiptech.tipqaweb.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionMemoRequestDTO;
@@ -30,6 +33,7 @@ import com.tiptech.tipqaweb.dto.InspectionResponseDTO;
 import com.tiptech.tipqaweb.dto.MemoRequestDTO;
 import com.tiptech.tipqaweb.dto.MemoResponseDTO;
 import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaweb.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.dto.SerialDTO;
 import com.tiptech.tipqaweb.dto.helper.DTOHelper;
 import com.tiptech.tipqaweb.util.CalculationHelper;
@@ -77,10 +81,12 @@ public class InspectionService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
     public InspectionResponseDTO getInspectionDTO(InspectionListingRequestDTO inspectionListingRequestDTO) throws Exception {
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
-
         BeanUtils.copyProperties(inspectionResponseDTO, inspectionListingRequestDTO);
 
         IpType ipType = inspectionDAO.getLatestIpTypeRevision(inspectionListingRequestDTO.getIpType(), inspectionListingRequestDTO.getBusinessUnit());
@@ -88,8 +94,15 @@ public class InspectionService {
         List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(inspectionListingRequestDTO.getLoginId(), inspectionListingRequestDTO.getBusinessUnit());
         inspectionResponseDTO.setgSkillsToEmpList(gSkillsToEmpList);
         
-        Map<String,String> defectCodeMap = inspectionDAO.getDefectCodeMap(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getMasterBusinessUnit(), ipType.getUseProcessToDefect(), ipType.getUseDefectLocRel());
-        inspectionResponseDTO.setDefectCodeMap(defectCodeMap);
+        List<GDefectCodes> gDefectCodeList = inspectionDAO.getDefectCodeList(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getMasterBusinessUnit(), ipType.getUseProcessToDefect(), ipType.getUseDefectLocRel());
+        List<DefectCodeDTO> defectCodeDTOList = new ArrayList(); 
+        for (GDefectCodes dto: gDefectCodeList) {
+            DefectCodeDTO defectCodeDTO  = new DefectCodeDTO();
+            defectCodeDTO.setBusinessUnit(dto.getBusinessUnit());
+            defectCodeDTO.setDefectCode(dto.getDefectCode());
+            defectCodeDTOList.add(defectCodeDTO);
+        }
+        inspectionResponseDTO.setDefectCodeList(defectCodeDTOList);
                 
         if (inspectionListingRequestDTO.getIpsn() == 0) {
             inspectionResponseDTO = performInitialSave(inspectionResponseDTO, inspectionListingRequestDTO, ipType);
@@ -255,7 +268,7 @@ public class InspectionService {
 
     private InspectionResponseDTO getInspectionRecord(InspectionResponseDTO inspectionResponseDTO, InspectionListingRequestDTO inspectionListingRequestDTO, IpType ipType) throws Exception {
 
-        IpRecord ipRecord = inspectionDAO.getInspection(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
+        IpRecord ipRecord = inspectionDAO.getIpRecord(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
         BeanUtils.copyProperties(inspectionResponseDTO, ipRecord);
 
         if (inspectionResponseDTO.getPartGroup() == null || inspectionResponseDTO.getCommRefNum() == null) {
@@ -463,12 +476,12 @@ public class InspectionService {
 
             BigDecimal qtyPlusOne = ipCriteria.getQuantityCount().add(new BigDecimal(1L));
             int qtyPlusOneCompare = qtyPlusOne.compareTo(ipCriteria.getQuantity());
-
-            if (("S".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateNextLoad().after(new Date())))) {
+            Date currentDBDate = dateUtils.getCurrentDBDate();
+            if (("S".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateNextLoad().after(currentDBDate)))) {
                 loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
                 break;
             }
-            if (("E".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateExpires().before(new Date())))) {
+            if (("E".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateExpires().before(currentDBDate)))) {
                 loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
                 break;
             }
@@ -633,6 +646,13 @@ public class InspectionService {
 
         return memoResponseDTO;
     } 
+    
+    public void saveInspectionRow(SaveInspectionRowRequestDTO dto) {
+        IpRecord ipRecord = inspectionDAO.getIpRecord(dto.getBusinessUnit(), dto.getIpsn());
+        if (dto.isIsCompleting() || dto.isIsSaving()) {
+            ipRecord.setDateModified(dateUtils.getCurrentDBDate());
+        }
+    }
     
     public void deleteInspectionRow(DeleteInspectionRowRequestDTO dto) throws Exception {
         inspectionDAO.deleteIpNumResult(dto.getBusinessUnit(), dto.getNumResultSn());

@@ -6,6 +6,7 @@ import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionResponseDTO;
 import com.tiptech.tipqaweb.dto.MemoResponseDTO;
+import com.tiptech.tipqaweb.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.service.InspectionService;
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,10 +49,22 @@ public class IPInspectionController {
         }
         return memoResponseDTO;
     }
+    
     @RequestMapping(value = "/IPInspection/delete", method = RequestMethod.PUT)
     public DeleteInspectionRowRequestDTO ipInspectionDelete(@RequestBody DeleteInspectionRowRequestDTO req){
         try {
             inspectionService.deleteInspectionRow(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            req.setMessage("Service failed due to unexpected exception."); 
+        }
+        return req;
+    }
+
+        @RequestMapping(value = "/IPInspection/save", method = RequestMethod.PUT)
+    public SaveInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveInspectionRowRequestDTO req){
+        try {
+            inspectionService.saveInspectionRow(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             req.setMessage("Service failed due to unexpected exception."); 
