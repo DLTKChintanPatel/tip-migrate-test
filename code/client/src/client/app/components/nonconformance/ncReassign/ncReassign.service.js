@@ -76,6 +76,4 @@ class NcReassignService {
         return new NcReassignService($q, dataService);
     }
 }
-
-//NcReassignService.factory.$inject = ['$q', 'dataService'];
 export default NcReassignService;

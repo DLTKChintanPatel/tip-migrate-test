@@ -17,6 +17,7 @@ class NcReassignController extends NonConformanceController{
         this.searchContent="person";
         this.currentlyAssignedTo=super.getUser().getLoginId();
 
+        this.resultParameters = {};
 
         this.gridConfiguration = {};
         this.queryResultsColumns=[];
@@ -40,8 +41,16 @@ class NcReassignController extends NonConformanceController{
 
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
-            onRowClick: function (selecteditems) {
-            // TODO: go somewhere
+            onRowClick: function (selectedItems) {
+                $log.info('onRowClick', selectedItems);
+                let data = selectedItems.data;
+                if (angular.isDefined(data)) {
+                    this.resultParameters = {
+                        department: data.department,
+                        loginId: data.loginId,
+                        approvalGroup: data.approvalGroup
+                    }
+                }
             },
             selection: { mode: 'single' },
             headerFilter: {
@@ -100,7 +109,7 @@ class NcReassignController extends NonConformanceController{
 
     onClickResultListOk() {
         $log.info('onClickResultListOk()');
-        this.$state.go("app.nonconformance.ncclosure");
+        this.$state.go("app.nonconformance.ncclosure",{data:this.resultParameters});
     }
 
     onClickResultListCancel(){
