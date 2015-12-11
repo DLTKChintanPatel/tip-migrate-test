@@ -60,5 +60,5 @@ class NcListService {
     }
 }
 
-NcListService.factory.$inject = ["$q", "DataService"];
+NcListService.factory.$inject = ["$q", "dataService"];
 export default NcListService;
