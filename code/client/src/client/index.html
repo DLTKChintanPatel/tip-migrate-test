@@ -40,9 +40,11 @@
                         <li role="presentation">
                             <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a>
                         </li>
-                        <!--<li role="presentation">
-                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('ncshowheader')">NCshowheader</a>
-                        </li>-->
+                        <li>
+                            <button type="button" class="btn btn-primary active navbar-btn btn-dummy" data-toggle="button" aria-pressed="true" autocomplete="off" onclick="changeDummy()">
+                                DUMMY LOGIN
+                            </button>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -56,6 +58,13 @@
     </div>
     <script>
 
+
+        var dummy = true;
+
+        function changeDummy(){
+            console.log("Dummy is ",dummy," flipping");
+            dummy = !dummy;
+        }
             var ipInspectionPostMessage = {
                 loginId: "vps",
                 BusinessUnit: "DEM",
@@ -68,7 +77,8 @@
                     "GE1236",
                     "GE1237"
                 ],
-                "IpType": "PR"
+                "IpType": "PR",
+                dummyLogin : dummy
             };
 
             var nonconformancePostMessage = {
@@ -106,7 +116,8 @@
                 location: "CALIF",
                 partCost: 255,
                 factory: "FC 1",
-                workCenter: "WC100"
+                workCenter: "WC100",
+                dummyLogin : dummy
             };
 
 
