@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.service;
 
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.domain.NcType;
@@ -34,6 +35,9 @@ public class NonconformanceService {
     
     @Autowired
     private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private MemosDAO memosDAO;
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -89,18 +93,39 @@ public class NonconformanceService {
                 + "  Part Number: " + aRequest.getPartNumber();
     }
     
-    private List<NcLineDTO> getNcLines(List<DefectDTO> defects, boolean isAutofillSummary) {
+    private List<NcLineDTO> getNcLines(List<DefectDTO> defects, boolean isAutoFillSummary, String aSummary) {
         List<NcLineDTO> nclines = new ArrayList();
         String ncLetter = "";
         
         for (DefectDTO defect: defects) {
             NcLineDTO ncline = new NcLineDTO();
+            String tempDescription = "";
             ncLetter = StringHelper.IncRevLetter(ncLetter);
             
-            if (ncLetter.equals("A") && isAutofillSummary) {
-                //need to create DTOs instead of using hibernate domain objects
+            ncline.setDefectCode(defect.getDefectCode());
+            
+            if (ncLetter.equals("A") && isAutoFillSummary && !aSummary.isEmpty()) {
+                tempDescription = aSummary + "/n/n";  
             }
             
+            if (!defect.getInstructions().isEmpty()) {
+                tempDescription += defect.getInstructions() + "/n/n";
+            }
+            
+            if (!defect.getRemarks().isEmpty()) {
+                tempDescription += defect.getRemarks() + "/n/n";
+            }
+            
+            if (!defect.getMeasurementText().isEmpty()) {
+                tempDescription += defect.getMeasurementText();
+            }
+
+            ncline.setDescription(tempDescription);
+            ncline.setDescriptionMTSN(memosDAO.updateMemo("NC", tempDescription, userInfo.getBusinessUnit(), 0));
+            
+            ncline.setBusinessUnit(userInfo.getBusinessUnit());
+            ncline.setNcLetter(ncLetter);
+            ncline.setDefectQty(defect.getFailQty());
             nclines.add(ncline);
         }
 
