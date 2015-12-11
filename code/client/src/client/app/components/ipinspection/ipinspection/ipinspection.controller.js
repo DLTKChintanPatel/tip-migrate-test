@@ -6,10 +6,10 @@ class IpinspectionController {
         this.$state = $state;
         this.name = 'ipinspection';
         this.dataService = dataService;
+        $log.info('getUserData: ' + JSON.stringify(dataService.getUserData));  
         this.hidden = true;
         this.ipservice = IpListingService;
         this.getGridAndData();
-        $log.info('Parms for Detail: ' + JSON.stringify(dataService));  
     }
 
     get gridConfiguration() {

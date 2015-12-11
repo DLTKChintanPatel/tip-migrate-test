@@ -8,6 +8,7 @@ class IpinspectiondetailController {
         this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
         this.ipdetailservice = IpDetailService;
         this.operationStatus = [];
+        this.defectCode = [];
         this.$stateParams = $stateParams;
         $log.info('Detail State Parms ' + JSON.stringify($stateParams));
         this.getGridAndData();
@@ -167,12 +168,6 @@ class IpinspectiondetailController {
                     { key: 'Pass', value: 'Pass' },
                     { key: 'Fail', value: 'Fail' }
             ];
-            var defectCode = [
-                    { key: 1, value: 'ASSY' },
-                    { key: 2, value: 'DIM' },
-                    { key: 3, value: 'ENG' },
-                    { key: 4, value: 'SU' }
-            ];
 
             // Configuration of the lookup datasource
             var lookups = {
@@ -190,7 +185,7 @@ class IpinspectiondetailController {
                     displayExpr: 'statusCodeDesc'
                 },
                 defectCode: {
-                    dataSource: defectCode,
+                    dataSource: this.defectCode,
                     valueExpr: 'key',
                     displayExpr: 'value'
                 }
@@ -334,6 +329,9 @@ class IpinspectiondetailController {
                 //Set the Status dropdown items list
                 this.operationStatus = data.gOperationStatusList;
                 $log.info('JSON data.gOperationStatusList :' + JSON.stringify(data.gOperationStatusList));
+                //Set the Defect Code dropdown items list
+                this.defectCode = data.defectCodeMap;
+                $log.info('JSON data.defectCodeMap :' + JSON.stringify(data.defectCodeMap));
                 //Set the list of possible serial numbers on the inpsection.
                 this.serialList = data.serialList;
                 $log.info('JSON data.serialList :' + JSON.stringify(data.serialList));
