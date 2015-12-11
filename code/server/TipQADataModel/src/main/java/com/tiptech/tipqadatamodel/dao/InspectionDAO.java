@@ -16,14 +16,13 @@ import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
-import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
-import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
@@ -38,24 +37,24 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
 public class InspectionDAO extends BaseDAO {
-    @Autowired
-    DateUtils dateUtils;
-    
-    public void saveIpRecord(IpRecord ipRecord) throws IllegalAccessException, InvocationTargetException {
+
+    public void saveIpRecord(IpRecord ipRecord) throws IllegalAccessException, InvocationTargetException, SQLException {
+
+        ZNextId zNextIdIpRecord = null;
         ipRecord.setRevision(ipRecord.getRevision() + 1L);
         ipRecord.setDateModified(dateUtils.getCurrentDBDate());
 
         Session session = sessionFactory.openSession();
-        ZNextId zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN", session);
-        ipRecord.setIpsn(zNextIdIpRecord.getNextId());
-
+        if (ipRecord.getIpsn() == 0) {
+            zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN", session);
+            ipRecord.setIpsn(zNextIdIpRecord.getNextId());
+        }
         IpRecordAudit ipRecordAudit = new IpRecordAudit();
         BeanUtils.copyProperties(ipRecordAudit, ipRecord);
 
@@ -64,7 +63,9 @@ public class InspectionDAO extends BaseDAO {
             tx.setTimeout(1000);
             session.save(ipRecord);
             session.save(ipRecordAudit);
-            saveNext(zNextIdIpRecord, session);
+            if (zNextIdIpRecord != null) {
+                saveNext(zNextIdIpRecord, session);
+            }
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -74,41 +75,6 @@ public class InspectionDAO extends BaseDAO {
             e.printStackTrace();
         }
 
-    }
-
-    public void saveIpTransact(IpRecord ipRecord, List<String> serialList) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        for (String serial : serialList) {
-            try {
-                session = sessionFactory.openSession();
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
-                IpTransact ipTransact = new IpTransact();
-                ipTransact.setIpsn(ipRecord.getIpsn());
-                ipTransact.setBusinessUnit(ipRecord.getBusinessUnit());
-                ipTransact.setQuantity(new BigDecimal(1L));
-                ipTransact.setSerialNum(serial);
-                ipTransact.setDateTransact(dateUtils.getCurrentDBDate());
-                ipTransact.setUidConfirmed("F");
-                ipTransact.setRStatus("A");
-                ipTransact.setMrpStatus("O");
-
-                ZNextId ipTransactNext = getNext("IP_TRANSACT", ipRecord.getBusinessUnit(), "IP_TRANSACT_SN", session);
-                ipTransact.setIpTransactSn(ipTransactNext.getNextId());
-                saveNext(ipTransactNext, session);
-                session.save(ipTransact);
-                if (!tx.wasCommitted()) {
-                    tx.commit();
-                }
-                session.close();
-            } catch (IllegalArgumentException e) {
-                tx.rollback();
-                session.close();
-                Exception exception = new Exception(e);
-                throw exception;
-            }
-        }
     }
 
     public void saveIpRecordToProc(IpRecord ipRecord, List<String> processCodeList) throws Exception {
@@ -257,16 +223,19 @@ public class InspectionDAO extends BaseDAO {
         }
     }
 
-    public void saveIpNumResult(IpNumResult ipNumResult) throws Exception {
+    public long saveIpNumResult(IpNumResult ipNumResult) throws Exception {
         Transaction tx = null;
+        ZNextId ipNumResultNext = null;
         Session session = sessionFactory.openSession();
         try {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            ZNextId ipTransactNext = getNext("IP_NUM_RESULT", ipNumResult.getBusinessUnit(), "NUM_RESULT_SN", session);
-            ipNumResult.setNumResultSn(ipTransactNext.getNextId());
-            saveNext(ipTransactNext, session);
+            if (ipNumResult.getNumResultSn() == 0) {
+                ipNumResultNext = getNext("IP_NUM_RESULT", ipNumResult.getBusinessUnit(), "NUM_RESULT_SN", session);
+                ipNumResult.setNumResultSn(ipNumResultNext.getNextId());
+                saveNext(ipNumResultNext, session);
+            }
             session.save(ipNumResult);
             tx.commit();
             session.close();
@@ -277,6 +246,7 @@ public class InspectionDAO extends BaseDAO {
             throw exception;
 
         }
+        return ipNumResult.getNumResultSn();
     }
 
     public void deleteIpNumResult(String businessUnit, long numResultSn) throws Exception {
@@ -302,14 +272,17 @@ public class InspectionDAO extends BaseDAO {
 
     public void saveGHostTrans(GHostTrans gHostTrans) throws Exception {
         Transaction tx = null;
+        ZNextId gHostTransNext = null;
         Session session = sessionFactory.openSession();
         try {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            ZNextId ipTransactNext = getNext("G_HOST_TRANS", gHostTrans.getBusinessUnit(), "NCSN", session);
-            gHostTrans.setNcsn(ipTransactNext.getNextId());
-            saveNext(ipTransactNext, session);
+            if (gHostTrans.getNcsn() == 0) {
+                gHostTransNext = getNext("G_HOST_TRANS", gHostTrans.getBusinessUnit(), "NCSN", session);
+                gHostTrans.setNcsn(gHostTransNext.getNextId());
+                saveNext(gHostTransNext, session);
+            }
             session.save(gHostTrans);
             tx.commit();
             session.close();
@@ -324,14 +297,17 @@ public class InspectionDAO extends BaseDAO {
 
     public void saveGHostTransDisp(GHostTransDisp gHostTransDisp) throws Exception {
         Transaction tx = null;
+        ZNextId gHostTransDispNext = null;
         Session session = sessionFactory.openSession();
         try {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            ZNextId ipTransactNext = getNext("G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "NCSN", session);
-            gHostTransDisp.setNcsn(ipTransactNext.getNextId());
-            saveNext(ipTransactNext, session);
+            if (gHostTransDisp.getNcsn() == 0) {
+                gHostTransDispNext = getNext("G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "NCSN", session);
+                gHostTransDisp.setNcsn(gHostTransDispNext.getNextId());
+                saveNext(gHostTransDispNext, session);
+            }
             session.save(gHostTransDisp);
             tx.commit();
             session.close();

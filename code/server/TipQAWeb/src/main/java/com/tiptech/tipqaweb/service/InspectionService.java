@@ -30,11 +30,13 @@ import com.tiptech.tipqaweb.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionResponseDTO;
+import com.tiptech.tipqaweb.dto.InspectionSaveCritDTO;
 import com.tiptech.tipqaweb.dto.MemoRequestDTO;
 import com.tiptech.tipqaweb.dto.MemoResponseDTO;
 import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaweb.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.dto.SerialDTO;
+import com.tiptech.tipqaweb.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaweb.dto.helper.DTOHelper;
 import com.tiptech.tipqaweb.util.CalculationHelper;
 import java.lang.reflect.InvocationTargetException;
@@ -81,10 +83,10 @@ public class InspectionService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
+
     @Autowired
     private DateUtils dateUtils;
-
+    
     public InspectionResponseDTO getInspectionDTO(InspectionListingRequestDTO inspectionListingRequestDTO) throws Exception {
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
         BeanUtils.copyProperties(inspectionResponseDTO, inspectionListingRequestDTO);
@@ -93,17 +95,17 @@ public class InspectionService {
 
         List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(inspectionListingRequestDTO.getLoginId(), inspectionListingRequestDTO.getBusinessUnit());
         inspectionResponseDTO.setgSkillsToEmpList(gSkillsToEmpList);
-        
+
         List<GDefectCodes> gDefectCodeList = inspectionDAO.getDefectCodeList(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getMasterBusinessUnit(), ipType.getUseProcessToDefect(), ipType.getUseDefectLocRel());
-        List<DefectCodeDTO> defectCodeDTOList = new ArrayList(); 
-        for (GDefectCodes dto: gDefectCodeList) {
-            DefectCodeDTO defectCodeDTO  = new DefectCodeDTO();
+        List<DefectCodeDTO> defectCodeDTOList = new ArrayList();
+        for (GDefectCodes dto : gDefectCodeList) {
+            DefectCodeDTO defectCodeDTO = new DefectCodeDTO();
             defectCodeDTO.setBusinessUnit(dto.getBusinessUnit());
             defectCodeDTO.setDefectCode(dto.getDefectCode());
             defectCodeDTOList.add(defectCodeDTO);
         }
         inspectionResponseDTO.setDefectCodeList(defectCodeDTOList);
-                
+
         if (inspectionListingRequestDTO.getIpsn() == 0) {
             inspectionResponseDTO = performInitialSave(inspectionResponseDTO, inspectionListingRequestDTO, ipType);
         } else {
@@ -121,7 +123,8 @@ public class InspectionService {
         long mtsn = 0L;
         BigDecimal quantityCount = new BigDecimal(0L);
         LocalDateTime periodDate = null;
-        LocalDateTime currentDate = LocalDateTime.now();
+        Date currentDBDate = dateUtils.getCurrentDBDate();
+        LocalDateTime currentDate = LocalDateTime.ofInstant(currentDBDate.toInstant(), ZoneId.systemDefault());
         Boolean isHistorical = null;
 
         inspectionResponseDTO = createInspection(inspectionResponseDTO, inspectionListingRequestDTO, ipType);
@@ -144,7 +147,7 @@ public class InspectionService {
         for (SerialDTO serialDTO : inspectionResponseDTO.getSerialList()) {
             serialStringList.add(serialDTO.getSerialNum());
         }
-        inspectionDAO.saveIpTransact(ipRecord, serialStringList);
+        transactionDAO.saveIpTransact(ipRecord, serialStringList);
         inspectionDAO.saveIpRecordToProc(ipRecord, inspectionResponseDTO.getProcessCodeList());
 
         for (InspectionCriteriaDTO dto : inspectionResponseDTO.getSpecificCriteriaDTOList()) {
@@ -218,38 +221,42 @@ public class InspectionService {
 
             inspectionDAO.saveIpResult(ipResult);
 
-            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(inspectionResponseDTO.getBusinessUnit());
-            if ("T".equals(gBusinessUnit.getActivateOutboundIpInspect())
-                    && ("N".equals(gBusinessUnit.getIpTransType()) || "B".equals(gBusinessUnit.getIpTransType()))) {
-                GHostTrans gHostTrans = new GHostTrans();
-                BeanUtils.copyProperties(gHostTrans, inspectionResponseDTO);
-                gHostTrans.setTranstat("R");
-                gHostTrans.setModuleCode("IP");
-                gHostTrans.setQaOrderNumber(inspectionResponseDTO.getOrderNum());
-                gHostTrans.setQtyAccepted(new BigDecimal(0L));
-                gHostTrans.setQtyRejected(new BigDecimal(0L));
-                gHostTrans.setQtyScrap(new BigDecimal(0L));
-                gHostTrans.setQtyMrb(new BigDecimal(0L));
-                gHostTrans.setInspId(ipRecord.getIpsn());
-                gHostTrans.setInspBy(null);
-                inspectionDAO.saveGHostTrans(gHostTrans);
-
-                for (SerialDTO serialDTO : inspectionResponseDTO.getSerialList()) {
-                    GHostTransDisp gHostTransDisp = new GHostTransDisp();
-                    gHostTransDisp.setTranstat("R");
-                    gHostTransDisp.setModuleCode("IP");
-                    gHostTransDisp.setHostInspId(ipRecord.getIpsn());
-                    gHostTransDisp.setDisposition(serialDTO.getMrpStatus());
-                    gHostTransDisp.setQuantity(new BigDecimal(1L));
-                    gHostTransDisp.setBusinessUnit(inspectionResponseDTO.getBusinessUnit());
-                    gHostTransDisp.setQaOrderNumber(inspectionResponseDTO.getOrderNum());
-                    gHostTransDisp.setSerialNum(serialDTO.getSerialNum());
-                    gHostTransDisp.setHostOrderNumber(ipRecord.getHostOrderNumber());
-                    inspectionDAO.saveGHostTransDisp(gHostTransDisp);
-                }
-            }
+            saveGHostTrans(inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber());
         }
         return inspectionResponseDTO;
+    }
+
+    private void saveGHostTrans(InspectionResponseDTO inspectionResponseDTO, long ipsn, String hostOrderNumber) throws IllegalAccessException, InvocationTargetException, Exception {
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(inspectionResponseDTO.getBusinessUnit());
+        if ("T".equals(gBusinessUnit.getActivateOutboundIpInspect())
+                && ("N".equals(gBusinessUnit.getIpTransType()) || "B".equals(gBusinessUnit.getIpTransType()))) {
+            GHostTrans gHostTrans = new GHostTrans();
+            BeanUtils.copyProperties(gHostTrans, inspectionResponseDTO);
+            gHostTrans.setTranstat("R");
+            gHostTrans.setModuleCode("IP");
+            gHostTrans.setQaOrderNumber(inspectionResponseDTO.getOrderNum());
+            gHostTrans.setQtyAccepted(new BigDecimal(0L));
+            gHostTrans.setQtyRejected(new BigDecimal(0L));
+            gHostTrans.setQtyScrap(new BigDecimal(0L));
+            gHostTrans.setQtyMrb(new BigDecimal(0L));
+            gHostTrans.setInspId(ipsn);
+            gHostTrans.setInspBy(null);
+            inspectionDAO.saveGHostTrans(gHostTrans);
+
+            for (SerialDTO serialDTO : inspectionResponseDTO.getSerialList()) {
+                GHostTransDisp gHostTransDisp = new GHostTransDisp();
+                gHostTransDisp.setTranstat("R");
+                gHostTransDisp.setModuleCode("IP");
+                gHostTransDisp.setHostInspId(ipsn);
+                gHostTransDisp.setDisposition(serialDTO.getMrpStatus());
+                gHostTransDisp.setQuantity(new BigDecimal(1L));
+                gHostTransDisp.setBusinessUnit(inspectionResponseDTO.getBusinessUnit());
+                gHostTransDisp.setQaOrderNumber(inspectionResponseDTO.getOrderNum());
+                gHostTransDisp.setSerialNum(serialDTO.getSerialNum());
+                gHostTransDisp.setHostOrderNumber(hostOrderNumber);
+                inspectionDAO.saveGHostTransDisp(gHostTransDisp);
+            }
+        }
     }
 
     private Map getInitialCriteria(Long critSn, String businessUnit, Long critRev) {
@@ -370,7 +377,7 @@ public class InspectionService {
         }
         return removeDuplicates(inspectionCriteriaDTOList);
     }
-    
+
     private InspectionResponseDTO createInspection(InspectionResponseDTO inspectionResponseDTO, InspectionListingRequestDTO inspectionListingRequestDTO, IpType ipType) throws Exception {
         List<InspectionCriteriaDTO> criteriaDTOList = new ArrayList();
 
@@ -645,12 +652,106 @@ public class InspectionService {
         memoResponseDTO = memoService.getMemoText(inspectionMemoRequestDTO.getMemoRequestDTO(), inspectionMemoRequestDTO.getBusinessUnit(), useHistory);
 
         return memoResponseDTO;
-    } 
-    
-    public void saveInspectionRow(SaveInspectionRowRequestDTO dto) {
-        IpRecord ipRecord = inspectionDAO.getIpRecord(dto.getBusinessUnit(), dto.getIpsn());
-        if (dto.isIsCompleting() || dto.isIsSaving()) {
-            ipRecord.setDateModified(dateUtils.getCurrentDBDate());
+    }
+
+    public void saveInspectionRow(SaveInspectionRowRequestDTO saveInspectionRowRequestDTO) throws IllegalAccessException, InvocationTargetException, Exception {
+        Date currentDBDate = dateUtils.getCurrentDBDate();
+        IpRecord ipRecord = inspectionDAO.getIpRecord(saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getIpsn());
+        if (saveInspectionRowRequestDTO.isIsCompleting() || saveInspectionRowRequestDTO.isIsSaving()) {
+            ipRecord.setDateModified(currentDBDate);
+            ipRecord.setRevision(ipRecord.getRevision() + 1L);
+            ipRecord.setInspStatus(saveInspectionRowRequestDTO.getInspStatus());
+            ipRecord.setQtyAccepted(saveInspectionRowRequestDTO.getQtyAccepted());
+            ipRecord.setQtyRejected(saveInspectionRowRequestDTO.getQtyRejected());
+            ipRecord.setWhoModified(saveInspectionRowRequestDTO.getLoginId());
+            ipRecord.setRevision(saveInspectionRowRequestDTO.getRevision());
+            if (saveInspectionRowRequestDTO.isIsCompleting()) {
+                ipRecord.setDateCompleted(currentDBDate);
+            }
+            inspectionDAO.saveIpRecord(ipRecord);
+        }
+        if (saveInspectionRowRequestDTO.isIsCompleting()) {
+            for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
+                IpTransact ipTransact = transactionDAO.getIpTransact(saveInspectionRowRequestDTO.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn());
+                ipTransact.setDateTransact(currentDBDate);
+                ipTransact.setMrpStatus(serialNumberSaveDTO.getMrpStatus());
+                transactionDAO.saveIpTransact(ipTransact);
+            }
+        }
+        saveGHostTrans(saveInspectionRowRequestDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getWorkOrder(), ipRecord.getDateCompleted());
+        
+        if (saveInspectionRowRequestDTO.isIsCriteriaRowSaving()) {
+            for (InspectionSaveCritDTO inspectionSaveCritDTO: saveInspectionRowRequestDTO.getIpCrit()) {
+                IpResult ipResult = new IpResult();
+                if (inspectionSaveCritDTO.isIsNewCriteriaRow()) {
+                    ipResult.setRevisionDate(null);
+                } else {
+                    ipResult = inspectionDAO.getIpResult(inspectionSaveCritDTO.getBusinessUnit(), ipRecord.getIpsn(), inspectionSaveCritDTO.getCritCode(), inspectionSaveCritDTO.getCritRev(), inspectionSaveCritDTO.getCritSN());
+                    ipResult.setRevisionDate(currentDBDate);
+                }
+                BeanUtils.copyProperties(ipResult, inspectionSaveCritDTO);
+                ipResult.setIpsn(saveInspectionRowRequestDTO.getIpsn());
+                ipResult.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
+                ipResult.setRevision(1L);
+                
+                ipResult.setInstAttachmentGrp(0L);
+                inspectionDAO.saveIpResult(ipResult);
+                
+                if (inspectionSaveCritDTO.isIsTextRevised() && !inspectionSaveCritDTO.isIsBlankInstRevised()) {
+                    long resultMtsn = memoService.saveMemo("IP", saveInspectionRowRequestDTO.getBusinessUnit(), inspectionSaveCritDTO.getResult(), inspectionSaveCritDTO.getResultMTSN());
+                    inspectionSaveCritDTO.setResultMTSN(resultMtsn);
+                } 
+                if (inspectionSaveCritDTO.isIsBlankInstRevised()) {
+                    long resultMtsn = memoService.saveMemo("IP", saveInspectionRowRequestDTO.getBusinessUnit(), inspectionSaveCritDTO.getResult(), 0L);
+                    inspectionSaveCritDTO.setResultMTSN(resultMtsn);
+                }
+                
+                IpNumResult ipNumResult = new IpNumResult();
+                if (inspectionSaveCritDTO.isIsNewMeasurement()) {
+                    ipNumResult.setDateModified(currentDBDate);
+                } else {
+                    ipNumResult = inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSN(), inspectionSaveCritDTO.getBusinessUnit());
+                }
+                BeanUtils.copyProperties(ipNumResult, inspectionSaveCritDTO);
+                ipNumResult.setRStatus("A");
+                ipNumResult.setWhoModified(null); 
+                ipNumResult.setDateModified(null);
+                long numResultSN = inspectionDAO.saveIpNumResult(ipNumResult);
+                inspectionSaveCritDTO.setNumResultSN(numResultSN);
+            }
+        }
+    }
+
+    // TODO: rjh - this should be refactored to reuse the other 'saveGhostTrans'. 
+    private void saveGHostTrans(SaveInspectionRowRequestDTO saveInspectionRowRequestDTO, long ipsn, String hostOrderNumber, String orderNumber, Date dateCompleted) throws IllegalAccessException, InvocationTargetException, Exception {
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
+        if ("T".equals(gBusinessUnit.getActivateOutboundIpInspect())
+                && ("C".equals(gBusinessUnit.getIpTransType()) || "B".equals(gBusinessUnit.getIpTransType()))) {
+            GHostTrans gHostTrans = new GHostTrans();
+            BeanUtils.copyProperties(gHostTrans, saveInspectionRowRequestDTO);
+            gHostTrans.setTranstat("R");
+            gHostTrans.setModuleCode("IP");
+            gHostTrans.setQaOrderNumber(orderNumber);
+            gHostTrans.setQtyScrap(new BigDecimal(0L));
+            gHostTrans.setQtyMrb(new BigDecimal(0L));
+            gHostTrans.setInspId(ipsn);
+            gHostTrans.setInspBy(null);
+            gHostTrans.setDateCompleted(dateCompleted);
+            inspectionDAO.saveGHostTrans(gHostTrans);
+
+            for (SerialNumberSaveDTO serialDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
+                GHostTransDisp gHostTransDisp = new GHostTransDisp();
+                gHostTransDisp.setTranstat("R");
+                gHostTransDisp.setModuleCode("IP");
+                gHostTransDisp.setHostInspId(ipsn);
+                gHostTransDisp.setDisposition(serialDTO.getMrpStatus());
+                gHostTransDisp.setQuantity(new BigDecimal(1L));
+                gHostTransDisp.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
+                gHostTransDisp.setQaOrderNumber(orderNumber);
+                gHostTransDisp.setSerialNum(serialDTO.getSerialNum());
+                gHostTransDisp.setHostOrderNumber(hostOrderNumber);
+                inspectionDAO.saveGHostTransDisp(gHostTransDisp);
+            }
         }
     }
     
@@ -658,5 +759,5 @@ public class InspectionService {
         inspectionDAO.deleteIpNumResult(dto.getBusinessUnit(), dto.getNumResultSn());
         inspectionDAO.deleteIpResult(dto.getBusinessUnit(), dto.getIpsn(), dto.getCritCode(), dto.getCritRev(), dto.getCritSn());
     }
-    
+
 }

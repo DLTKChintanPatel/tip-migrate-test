@@ -1,26 +1,24 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import java.math.BigDecimal;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
-public class TransactionDAO extends BaseDAO{
+public class TransactionDAO extends BaseDAO {
 
-    @Autowired
-    private SessionFactory sessionFactory;
-
-     public List<IpTransact> getTransactionList(String businessUnit, long ipsn) {
+    public List<IpTransact> getTransactionList(String businessUnit, long ipsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpTransact.class);
         cr.add(Restrictions.eq("ipsn", ipsn));
@@ -30,7 +28,6 @@ public class TransactionDAO extends BaseDAO{
         return ipTransactList;
     }
 
-    
     public BigDecimal getIpTransactionTotQty(String workOrder, String businessUnit, String operation, long stepOrder, long stepOrderSub) {
         StringBuilder sb = new StringBuilder(200);
         sb.append("select SUM(QUANTITY)  ");
@@ -85,6 +82,15 @@ public class TransactionDAO extends BaseDAO{
         return dateCodeQty;
     }
 
+    public IpTransact getIpTransact(String businessUnit, long sn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpResult.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ipTransactSn", sn));
+        IpTransact ipTransact = (IpTransact) cr.uniqueResult();
+        return ipTransact;
+    }
+
     public BigDecimal getSnTransHistScrappedSerialNumbers(String workOrder, String businessUnit, String operation) {
         StringBuilder sb = new StringBuilder(200);
         sb.append("select count(distinct SERIALNUM) ");
@@ -107,6 +113,65 @@ public class TransactionDAO extends BaseDAO{
             scrapCount = new BigDecimal(0);
         }
         return scrapCount;
+    }
+
+    public void saveIpTransact(IpRecord ipRecord, List<String> serialList) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        for (String serial : serialList) {
+            try {
+                session = sessionFactory.openSession();
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+                IpTransact ipTransact = new IpTransact();
+                ipTransact.setIpsn(ipRecord.getIpsn());
+                ipTransact.setBusinessUnit(ipRecord.getBusinessUnit());
+                ipTransact.setQuantity(new BigDecimal(1L));
+                ipTransact.setSerialNum(serial);
+                ipTransact.setDateTransact(dateUtils.getCurrentDBDate());
+                ipTransact.setUidConfirmed("F");
+                ipTransact.setRStatus("A");
+                ipTransact.setMrpStatus("O");
+
+                ZNextId ipTransactNext = getNext("IP_TRANSACT", ipRecord.getBusinessUnit(), "IP_TRANSACT_SN", session);
+                ipTransact.setIpTransactSn(ipTransactNext.getNextId());
+                saveNext(ipTransactNext, session);
+                session.save(ipTransact);
+                if (!tx.wasCommitted()) {
+                    tx.commit();
+                }
+                session.close();
+            } catch (IllegalArgumentException e) {
+                tx.rollback();
+                session.close();
+                Exception exception = new Exception(e);
+                throw exception;
+            }
+        }
+    }
+
+    public void saveIpTransact(IpTransact ipTransact) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+
+        try {
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            ZNextId ipTransactNext = getNext("IP_TRANSACT", ipTransact.getBusinessUnit(), "IP_TRANSACT_SN", session);
+            ipTransact.setIpTransactSn(ipTransactNext.getNextId());
+            saveNext(ipTransactNext, session);
+            session.save(ipTransact);
+            if (!tx.wasCommitted()) {
+                tx.commit();
+            }
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
     }
 
 }

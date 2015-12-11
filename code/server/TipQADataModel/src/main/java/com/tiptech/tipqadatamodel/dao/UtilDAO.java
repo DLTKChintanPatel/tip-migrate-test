@@ -1,5 +1,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import java.math.BigDecimal;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.util.Date;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -10,12 +14,15 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class UtilDAO extends BaseDAO {
 
-    public Date getDBCurrentDate() {
+    public Date getDBCurrentDate() throws SQLException {
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" select max(ac_ids_pk), current_date from ac_ids  ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        Date currentDate = (Date)query.uniqueResult();
+        Object[] o  = (Object[])query.uniqueResult();
+        Timestamp ts = (Timestamp)o[1];
+        Date currentDate = new Date(ts.getTime());
         return currentDate;
     }
+    
 }
