@@ -34,7 +34,7 @@ let appModule = angular.module('app', [
     })
     .config(($logProvider) => {
         "use strict";
-        $logProvider.debuEnabled=true;
+        $logProvider.debugEnabled=true;
     })
     .config((restServiceProvider) => {
         restServiceProvider.setBaseUrl('http://localhost:8080');
@@ -46,16 +46,25 @@ let appModule = angular.module('app', [
 
     .run(
         ['PrintToConsole', function(PrintToConsole) {
-        PrintToConsole.active = true;
-    }])
+            PrintToConsole.active = true;
+        }])
 
-    .run( ($state,$rootScope) => {
+    .run( ($state,$rootScope, $stateParams) => {
         "use strict";
         $rootScope.$on('$stateChangeError',function(event, toState, toParams, fromState, fromParams, error) {
             event.preventDefault();
             $state.get('error').error = error;
             $state.go('error');
         });
+
+        // It's very handy to add references to $state and $stateParams to the $rootScope
+        // so that you can access them from any scope within your applications.For example,
+        // <li ng-class="{ active: $state.includes('contacts.list') }"> will set the <li>
+        // to active whenever 'contacts.list' or one of its decendents is active.
+        //https://github.com/angular-ui/ui-router/blob/gh-pages/sample/app/app.js
+        $rootScope.$state = $state;
+        $rootScope.$stateParams = $stateParams;
+
     });
 
 function ConfigureHttpProvider ($httpProvider) {
