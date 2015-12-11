@@ -61,13 +61,15 @@ class NcListController {
                       dataField: 'SubStepOrder'
                   },{
                       alignment: 'center',
-                      dataField: 'DateStarted'
+                      dataField: 'DateStarted',
+                      dataType: 'date'
                   },{
                       alignment: 'center',
                       dataField: 'StartedBy'
                   },{
                       alignment: 'center',
-                      dataField: 'DateCompleted'
+                      dataField: 'DateCompleted',
+                      dataType: 'date'
                   },{
                       alignment: 'center',
                       dataField: 'CompletedBy'
