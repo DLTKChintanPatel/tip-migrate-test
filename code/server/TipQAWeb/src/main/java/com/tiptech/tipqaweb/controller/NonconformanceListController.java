@@ -25,7 +25,7 @@ public class NonconformanceListController {
             NonconformanceListResponseDTO response = nonconformanceListService.getNonconformanceList(request);
             return response;
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;

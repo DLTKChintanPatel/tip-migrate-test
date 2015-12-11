@@ -31,7 +31,7 @@ public class SupplierCommodityController {
         try {
             return supplierCommodityService.getSupplierCommodityStatus(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             List<SupplierCommodityResponseDTO> response = new ArrayList();
             response.add(new SupplierCommodityResponseDTO());
             response.get(0).setMessage("Service failed due to unexpected exception.");

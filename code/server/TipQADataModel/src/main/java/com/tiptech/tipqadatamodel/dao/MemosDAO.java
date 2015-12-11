@@ -79,8 +79,7 @@ public class MemosDAO extends BaseDAO {
 
     public void deleteMemo(String moduleType, String businessUnit, long mtsn) {
         StringBuilder sb = new StringBuilder(200);
-        sb.append("UPDATE :MODULE_TYPE");
-        sb.append("_MEMO_TEXT SET r_status = 'I' ");
+        sb.append("UPDATE ").append(moduleType).append("_MEMO_TEXT SET r_status = 'I' ");
         sb.append("	WHERE (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
         sb.append("	and (mtsn = :MTSN)");
 
@@ -88,7 +87,6 @@ public class MemosDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("MTSN", mtsn);
-        query.setParameter("MODULE_TYPE", moduleType);
 
         query.executeUpdate();
     }
@@ -96,25 +94,22 @@ public class MemosDAO extends BaseDAO {
     private void insertMemo(String moduleType, String businessUnit, String text, long mtsn) {
 
         StringBuilder sb = new StringBuilder(200);
-        sb.append("INSERT INTO :MODULE_TYPE");
-        sb.append("_MEMO_TEXT (mtsn, memo_text, r_status, Business_Unit) ");
-        sb.append("	VALUES (:MTSN, :Txt, 'A', :BUSINESS_UNIT)");
-        sb.append("	and (mtsn = :MTSN)");
-
+        sb.append("INSERT INTO ").append(moduleType).append("_MEMO_TEXT (mtsn, memo_text, r_status, Business_Unit) \n");
+        sb.append("VALUES (:MTSN, :Txt, 'A', :BUSINESS_UNIT) \n");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("MTSN", mtsn);
-        query.setParameter("MODULE_TYPE", moduleType);
         query.setParameter("Txt", text);
-
         query.executeUpdate();
 
     }
 
     public long updateMemo(String moduleType, String text, String businessUnit, long mtsn) {
         //First delete the memo, if there is one
-        deleteMemo(moduleType, businessUnit, mtsn);
+        if (mtsn > 0) {
+            deleteMemo(moduleType, businessUnit, mtsn);
+        }
 
         long memoSN = 0;
 

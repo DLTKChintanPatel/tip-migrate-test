@@ -1272,7 +1272,6 @@ Request:
         }
     }
 }
-
 Response:
 {
     "message": null,
@@ -2279,8 +2278,8 @@ Response:
         "useProjectToProgram": "F",
         "requireStepOrder": "F",
         "requireStepOrderSub": "F",
-        "rnmbrValidate": "M",
-        "rstatus": "A"
+        "rstatus": "A",
+        "rnmbrValidate": "M"
     },
     "ipSetup": {
         "ipSetupPk": 280,
@@ -2309,7 +2308,7 @@ Response:
         "ipScrapDays": 60,
         "ipDfltInspLevel": "II",
         "ipInitAutoLevel": "NORM",
-        "autoSampRunDate": "2015-12-07",
+        "autoSampRunDate": "2015-12-08",
         "z14StopSampling": "T",
         "z14NumStopSamp": 10,
         "z14InitSampLvl": "Z14N",
@@ -3155,6 +3154,9 @@ Response:
         }
     ]
 }
+
+
+
 -------------------------------------------------------
 WO Status
 ------------------
@@ -4055,6 +4057,639 @@ Response:
             "whoModified": "jdj",
             "ulPartNumber": "20345-2",
             "partDesc": "Test Part Serial number unique 2"
+        }
+    ]
+}
+
+-----------------------
+Common Criteria Lookup
+------------------
+
+Endpoint: /commonCriteriaLookup
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/commonCriteriaLookup
+
+Request:
+{
+
+    "businessUnit": "DEM",
+
+    "masterBusinessUnit": "MBU"
+
+}
+
+Response:
+{
+    "message": null,
+    "commonCriteriaList": [
+        {
+            "message": null,
+            "critCode": "AS9102 FORM 1",
+            "critDesc": "AS9102 Data Listing Form 1"
+        },
+        {
+            "message": null,
+            "critCode": "AS9102 FORM 2",
+            "critDesc": "AS9102 Data Listing Form 2"
+        },
+        {
+            "message": null,
+            "critCode": "AS9102 FORM 3",
+            "critDesc": "AS9102 Data Listing Form 3"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON CHAR",
+            "critDesc": "Common Criteria Acct Type Char"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON PROD",
+            "critDesc": "Common Criteria Product (dflt)"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON12",
+            "critDesc": "COMMON12"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON13",
+            "critDesc": "COMMON13"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON14",
+            "critDesc": "COMMON14"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON2",
+            "critDesc": "COMMON2"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON3",
+            "critDesc": "COMMON3"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON4",
+            "critDesc": "COMMON4"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON5",
+            "critDesc": "COMMON5"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON6",
+            "critDesc": "COMMON6"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON7",
+            "critDesc": "COMMON7"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON9",
+            "critDesc": "COMMON9"
+        },
+        {
+            "message": null,
+            "critCode": "CT01",
+            "critDesc": "Conf Coating"
+        },
+        {
+            "message": null,
+            "critCode": "FAI P INSERT",
+            "critDesc": "Partial FAI w/ Inserted Criter"
+        },
+        {
+            "message": null,
+            "critCode": "GAF IP SAMPLE CODE",
+            "critDesc": "Test sampling method"
+        },
+        {
+            "message": null,
+            "critCode": "GAF1",
+            "critDesc": "test for attachments url"
+        },
+        {
+            "message": null,
+            "critCode": "HOLD STATUS",
+            "critDesc": "Part Number Control"
+        },
+        {
+            "message": null,
+            "critCode": "INSERT COMMON",
+            "critDesc": "insert common criteria"
+        },
+        {
+            "message": null,
+            "critCode": "INSERT MINI",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "INSP02",
+            "critDesc": "Common Criteria w/max descript"
+        },
+        {
+            "message": null,
+            "critCode": "LILNELL'S TEST",
+            "critDesc": "MBU CHARACTERISTIC"
+        },
+        {
+            "message": null,
+            "critCode": "MBU CHARACTERISTIC",
+            "critDesc": "MBU CHARACTERISTIC"
+        },
+        {
+            "message": null,
+            "critCode": "MBU COMMON CRITERIA",
+            "critDesc": "CRITERIA 1"
+        },
+        {
+            "message": null,
+            "critCode": "MBU IP COMMON TEST",
+            "critDesc": "MBU IP COMMON TEST"
+        },
+        {
+            "message": null,
+            "critCode": "MBUCOMMONTEST1",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "MONONOKE",
+            "critDesc": "MBU Common Criteria"
+        },
+        {
+            "message": null,
+            "critCode": "NEW 716 TEST",
+            "critDesc": "testing in 716"
+        },
+        {
+            "message": null,
+            "critCode": "OPERATION COMMONRELA",
+            "critDesc": "v7.6 release"
+        },
+        {
+            "message": null,
+            "critCode": "OPERATION TO COMT2",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "PARTGROUPCOMMONRELAT",
+            "critDesc": "v7.6 part group common relatio"
+        },
+        {
+            "message": null,
+            "critCode": "PAUL",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "PAUL TEST 2",
+            "critDesc": "test"
+        },
+        {
+            "message": null,
+            "critCode": "PAULTEST",
+            "critDesc": "Testing"
+        },
+        {
+            "message": null,
+            "critCode": "PAULTEST3",
+            "critDesc": "test"
+        },
+        {
+            "message": null,
+            "critCode": "PROCESSTOCOMMONCRITE",
+            "critDesc": "v7.6 release test"
+        },
+        {
+            "message": null,
+            "critCode": "PULSATE",
+            "critDesc": "Crit of the Shikon Jewel"
+        },
+        {
+            "message": null,
+            "critCode": "RADIATE",
+            "critDesc": "Passive escape of power"
+        },
+        {
+            "message": null,
+            "critCode": "REPORTS",
+            "critDesc": "Report Verification"
+        },
+        {
+            "message": null,
+            "critCode": "SAK1234",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "SD01",
+            "critDesc": "Post Solder Insp"
+        },
+        {
+            "message": null,
+            "critCode": "SD02",
+            "critDesc": "TEST"
+        },
+        {
+            "message": null,
+            "critCode": "SDO4",
+            "critDesc": "TEST3"
+        },
+        {
+            "message": null,
+            "critCode": "SDO5",
+            "critDesc": "TEST4"
+        },
+        {
+            "message": null,
+            "critCode": "SETUP",
+            "critDesc": "AS9102 - 4"
+        },
+        {
+            "message": null,
+            "critCode": "SN COMMON",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "TEST7.0 COMMON",
+            "critDesc": "test 7.0 common"
+        },
+        {
+            "message": null,
+            "critCode": "TESTBKCOMMON",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "UEF",
+            "critDesc": "Update Error Fix Verification"
+        },
+        {
+            "message": null,
+            "critCode": "V7.6COMMONCRITERIA",
+            "critDesc": "testing for v7.6"
+        },
+        {
+            "message": null,
+            "critCode": "VAL",
+            "critDesc": "Valid Paper 2"
+        },
+        {
+            "message": null,
+            "critCode": "VIS",
+            "critDesc": "Visual"
+        },
+        {
+            "message": null,
+            "critCode": "WDR-CC03",
+            "critDesc": "Tst Common Criteria Code"
+        }
+    ]
+}
+
+-----------------------
+Single Common Criteria Lookup
+------------------
+
+Endpoint: /singleCommonCriteriaLookup
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/singleCommonCriteriaLookup
+
+Request:
+{
+
+    "businessUnit": "DEM",
+
+    "critCode": "RADIATE",
+
+    "lotQty": "20"
+
+}
+
+Response:
+{
+    "message": null,
+    "critCode": "RADIATE",
+    "critRev": 35,
+    "critDesc": "Passive escape of power",
+    "businessUnit": "DEM",
+    "measurementRequired": true,
+    "specMin": 6.333333,
+    "specMax": 6.999999,
+    "target": 6.666666,
+    "instructionsMTSN": 566,
+    "skillLevel": null,
+    "attachmentGrp": 0,
+    "measurementType": "V",
+    "toleranceType": "B",
+    "preloadQtyType": "1",
+    "numberRowsPerPiece": null,
+    "attachmentGrpViewable": 118,
+    "sampleSize": 5
+}
+
+-----------------------
+Load Nonconformance Task Plan
+------------------
+
+Endpoint: /loadNonconformanceTask
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/loadNonconformanceTask
+
+Request:
+{
+
+    "businessUnit": "DEM",
+
+    "masterBusinessUnit": "MBU",
+
+    "loginId": "kjk",
+
+    "ncsn": 777
+
+}
+
+Response:
+{
+    "message": null,
+    "skillLevels": [
+        "14618",
+        "663SKILLS",
+        "TIPQA",
+        "TQA-AC",
+        "TQA-QACNSL",
+        "TQA-AM",
+        "TQA-CA",
+        "662SP1",
+        "TQA-CH-M",
+        "TQA-CH-S",
+        "TQA-DM",
+        "TQA-GT",
+        "TQA-IP",
+        "TQA-NC",
+        "TQA-PS",
+        "TQA-RI",
+        "FISHING",
+        "TQA-SPC",
+        "TQA-SPR",
+        "TQA-SR",
+        "TQA-TM",
+        "16394",
+        "RI",
+        "TESTER",
+        "664137A",
+        "ASQ - QAE",
+        "TQA-SN"
+    ],
+    "taskPlanData": [
+        {
+            "message": null,
+            "taskCode": "16454",
+            "taskDesc": "Assign Tasks to Individuals",
+            "ncLetter": "A",
+            "taskComplete": "T",
+            "inspectComplete": "T",
+            "assignTo": "help",
+            "dateActionDue": 1225429200000,
+            "dateExtended": 1226037600000,
+            "dateCompleted": 1449777488000,
+            "dateInspected": 1223590136000,
+            "inspectedBy": "mpm",
+            "taskPlanMtsn": 1785,
+            "attachGrpTaskPlan": 0,
+            "attachGrpResult": 0,
+            "taskSequence": 1,
+            "skillLevel": null,
+            "escsn": null,
+            "isResultTextRevised": "T",
+            "preventPriorTaskEditSeq": "N",
+            "taskPlanType": "B",
+            "ncTaskPlanPk": 18,
+            "tpsn": 38,
+            "ncsn": 777
+        },
+        {
+            "message": null,
+            "taskCode": "MBUTASK",
+            "taskDesc": "Master Task Code",
+            "ncLetter": "A",
+            "taskComplete": "T",
+            "inspectComplete": "T",
+            "assignTo": "ISOAUDIT",
+            "dateActionDue": 1225342800000,
+            "dateExtended": 1225429200000,
+            "dateCompleted": 1449777775000,
+            "dateInspected": null,
+            "inspectedBy": "mpm",
+            "taskPlanMtsn": 1787,
+            "attachGrpTaskPlan": 3,
+            "attachGrpResult": 0,
+            "taskSequence": 1,
+            "skillLevel": null,
+            "escsn": null,
+            "isResultTextRevised": "T",
+            "preventPriorTaskEditSeq": "N",
+            "taskPlanType": "B",
+            "ncTaskPlanPk": 20,
+            "tpsn": 40,
+            "ncsn": 777
+        },
+        {
+            "message": null,
+            "taskCode": "TASK",
+            "taskDesc": "This is a task",
+            "ncLetter": "A",
+            "taskComplete": "T",
+            "inspectComplete": "T",
+            "assignTo": "testbu",
+            "dateActionDue": 1225342800000,
+            "dateExtended": null,
+            "dateCompleted": null,
+            "dateInspected": null,
+            "inspectedBy": "help",
+            "taskPlanMtsn": 1786,
+            "attachGrpTaskPlan": 0,
+            "attachGrpResult": 0,
+            "taskSequence": 1,
+            "skillLevel": null,
+            "escsn": null,
+            "isResultTextRevised": "F",
+            "preventPriorTaskEditSeq": "N",
+            "taskPlanType": "B",
+            "ncTaskPlanPk": 19,
+            "tpsn": 39,
+            "ncsn": 777
+        }
+    ],
+    "approvalGroups": [
+        "CUSTOMER",
+        "CUSTOMER",
+        "DESIGN",
+        "ENGINEER",
+        "ESCALATE",
+        "GAF16457",
+        "GAFAP",
+        "GETEST",
+        "ISOAUDIT",
+        "MFG",
+        "PROCURE",
+        "PRODINSP",
+        "QUALITY",
+        "RECINSP",
+        "RECTEST",
+        "TEST",
+        "TOOLING",
+        "kjk"
+    ]
+}
+
+-----------------------
+Save Nonconformance Task Plan
+------------------
+
+Endpoint: /saveNonconformanceTask
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/saveNonconformanceTask
+
+Request:
+{
+
+    "tpsn":"40",
+
+    "ncsn":"777",
+
+    "ncTaskPlanPk":"20",
+
+    "businessUnit":"DEM",
+
+    "resultsText":"This is only a test, do not be alarmed.",
+
+    "updateDateCompleted":true,
+
+    "updateDateInspected":false,
+
+    "isResultTextRevised":"T",
+
+    "revision":"47",
+
+    "taskComplete":"T",
+
+    "completedBy":"mpm",
+
+    "inspectComplete":"T",
+
+    "inspectedBy":"mpm"
+
+}
+
+Response: 
+{
+    "message": null,
+    "tpsn": 40,
+    "resultMtsn": 7709,
+    "dateCompleted": 1449777775000,
+    "dateInspected": null
+}
+
+-----------------------
+Get IP Standard Remarks
+------------------
+
+Endpoint: /getStandardRemarks
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/getStandardRemarks
+
+Request:
+{
+
+    "businessUnit":"DEM",
+
+    "masterBusinessUnit":"MBU"
+
+}
+
+Response:
+{
+    "message": null,
+    "standardRemarks": [
+        {
+            "shortDesc": "Courtesy Copy suggestions",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 202,
+            "attachmentGrp": 26
+        },
+        {
+            "shortDesc": "InuYasha Text",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 149,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "NEW LMH CODE",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 226,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "Proprietary",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 204,
+            "attachmentGrp": 30
+        },
+        {
+            "shortDesc": "QA Cosole Email/Escalation Verification",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 138,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "RTF Standard test",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 198,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "WDR-Standard Test Text",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 155,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "ip result text & remarks",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 108,
+            "attachmentGrp": 6
+        },
+        {
+            "shortDesc": "ip text 2",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 112,
+            "attachmentGrp": 10
+        },
+        {
+            "shortDesc": "test 7.0 standard text",
+            "businessUnit": "DEM",
+            "standardTextMtsn": null,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "test7.0 standard text",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 199,
+            "attachmentGrp": 45
         }
     ]
 }

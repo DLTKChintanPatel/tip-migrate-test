@@ -587,7 +587,6 @@ public class IpCommCritHist  implements java.io.Serializable, IpCriteriaIntfc{
         return new BigDecimal("0");
     }
 
-    @Override
     public void setQuantityCount(BigDecimal quantityCount) {
         // do nothing
     }
@@ -598,6 +597,23 @@ public class IpCommCritHist  implements java.io.Serializable, IpCriteriaIntfc{
 
     public void setCritCodeOrder(String critCodeOrder) {
         this.critCodeOrder = critCodeOrder;
+    }
+
+    public String getFrequencyType() {
+        return null;
+    }
+
+    public void setFrequencyType(String frequencyType) {
+        // do nothing
+    }
+
+    public Long getFrequency() {
+        return null;
+    }
+
+    @Override
+    public void setFrequency(Long frequency) {
+        // do nothing    
     }
 }
 

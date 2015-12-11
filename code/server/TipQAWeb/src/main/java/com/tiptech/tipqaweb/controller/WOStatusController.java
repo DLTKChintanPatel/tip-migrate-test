@@ -25,7 +25,7 @@ public class WOStatusController {
             WOStatusResponseDTO response = woStatusService.getWOStatus(request);
             return response;
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             WOStatusResponseDTO response = new WOStatusResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;

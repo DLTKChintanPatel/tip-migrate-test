@@ -586,6 +586,26 @@ public class IpCommCrit  implements java.io.Serializable, IpCriteriaIntfc {
         this.critCodeOrder = critCodeOrder;
     }
 
+    @Override
+    public String getFrequencyType() {
+        return null;
+    }
+
+    @Override
+    public void setFrequencyType(String frequencyType) {
+        // do nothing
+    }
+
+    @Override
+    public Long getFrequency() {
+        return null;
+    }
+
+    @Override
+    public void setFrequency(Long frequency) {
+        // do nothing
+    }
+
 }
 
 

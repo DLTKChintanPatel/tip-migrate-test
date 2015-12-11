@@ -36,7 +36,7 @@ public class SupplierApprovalController {
         try {
             return supplierApprovalService.getSupplierApprovalHistory(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             List<SupplierApprovalResponseDTO> response = new ArrayList();
             response.add(new SupplierApprovalResponseDTO());
             response.get(0).setMessage("Service failed due to unexpected exception.");
