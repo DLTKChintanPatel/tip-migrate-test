@@ -6,16 +6,23 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.NonconformHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import java.lang.reflect.InvocationTargetException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,7 +34,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
-public class NonconformanceDAO {
+public class NonconformanceDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -174,6 +181,56 @@ public class NonconformanceDAO {
         }
 
         return nonconformances;
+    }
+    
+    public void saveNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        Boolean isNewRecord = (aNonconformance.getNcsn() == 0);
+        ZNextId zNextIdNonconform = null;
+        
+        if (isNewRecord) {
+            zNextIdNonconform = getNext("NONCONFORM", aNonconformance.getBusinessUnit(), "NCSN", session);
+            aNonconformance.setNcsn(zNextIdNonconform.getNextId());
+            
+            String ncNumber = aNonconformance.getNcType() + getPaddedNcsn(aNonconformance.getNcsn());
+            aNonconformance.setNcnumber(ncNumber);
+        }
+        
+        NonconformHist ncHist = new NonconformHist();
+        BeanUtils.copyProperties(ncHist, aNonconformance);
+        
+        try {
+          session.save(aNonconformance);
+          session.save(ncHist);
+          if (isNewRecord && zNextIdNonconform != null) {
+            saveNext(zNextIdNonconform, session);
+          }
+            
+          tx.commit();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public Nonconform getNonconformance(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Nonconform.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        Nonconform ncRecord = (Nonconform) cr.uniqueResult();
+        return ncRecord;
+    }
+    
+    private String getPaddedNcsn(long aNcsn) {
+        String ncsn = String.valueOf(aNcsn);
+
+        String paddedNcsn = "00000000".substring(ncsn.length()) + ncsn;
+        
+        return paddedNcsn;
     }
 }
 

@@ -1,0 +1,53 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.util;
+
+/**
+ *
+ * @author lgh
+ */
+public class StringHelper {
+    
+    //lgh - 12/9/2015: reimplemented existing Pascal method from uUtilsGlobal. 
+    //TODO Reimplement to be simpler and easier to read (less nested if statements).
+    public static String IncRevLetter(String aLetter) {
+        String tempLetter;
+        
+        if (aLetter.equals("")) {
+            tempLetter = "A";
+        } else {
+            tempLetter = aLetter.toUpperCase();
+            
+            if (tempLetter.length() > 2) {
+                tempLetter = tempLetter.substring(0, 1);
+            }
+            
+            if (aLetter.length() < 2) { //dealing with one character
+                char c1 = tempLetter.charAt(0);
+                if (c1 < 'Z') {
+                    tempLetter = "" + (char) (c1 + 1);
+                } else {
+                    tempLetter = "AA";
+                }
+            } else {
+                char c1 = tempLetter.charAt(0);
+                char c2 = tempLetter.charAt(1);
+                
+                if (c2 < 'Z') {
+                    tempLetter = "" + c1;
+                    tempLetter = tempLetter + (char) (c2 + 1);
+                } else if (c1 < 'Z') {
+                    tempLetter = "" + (char) (c1 + 1);
+                    tempLetter = tempLetter + "A";
+                } else {
+                    tempLetter = "  "; //if this is returned, it must be dealt with at the caller because no more identifiers are allowed
+                }
+            }
+        }
+        
+        return tempLetter;
+    }
+}

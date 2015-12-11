@@ -77,13 +77,10 @@ public class SupplierAssociatedDocumentsDAO {
                       " and ( ( T.ALW_VIEW_SUPERSEDED_DOC <> 'P' ) " +
                       "  or ( D.DOC_SUPERSEDED = 'F' ) ) ";
     
-    
     @Autowired
     private SessionFactory sessionFactory;
     
     public List<SupplierAssociatedDocumentsResponseDTO> getSupplierAssociatedDocuments(PortalRequestDTO portalRequest, List<String> allowedTypes) {
-        
-        
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("select V.SITE_CODE, " + G_DM_VENDOR_REL_SELECT_EXT);
@@ -101,14 +98,16 @@ public class SupplierAssociatedDocumentsDAO {
 
         sql.append(G_DM_VENDOR_REL_WHERE_EXT);
         
+        sql.append(" AND (R.BUSINESS_UNIT in (:BUSINESS_UNIT, :MBU)) ");
+        
         sql.append(" union " +
                       " select null as SITE_CODE, " + G_DM_VENDOR_REL_SELECT_EXT);
         sql.append(" from DM_RELEASED R, " +
                       " DM_DOCUMENT_HIST D, " +
                       " DM_TYPE T ");
         sql.append(" where ( D.ALLOW_VIEW_FROM_PORTAL = 'T' ) ");
+        
         sql.append(G_DM_VENDOR_REL_WHERE_EXT);
-
 
         if (allowedTypes != null && !allowedTypes.isEmpty()) {
             sql.append(" AND (D.DM_TYPE_CODE in (:DM_TYPE_CODES)) ");
@@ -143,7 +142,6 @@ public class SupplierAssociatedDocumentsDAO {
         Calendar calendar = Calendar.getInstance(); // this would default to now
         query.setParameter("NOW", calendar.getTime());
 
-
         List<Object[]> resultList = query.list();
         List<SupplierAssociatedDocumentsResponseDTO> associatedDocuments = new ArrayList(resultList.size());
         for (Object[] results: resultList){
@@ -166,6 +164,5 @@ public class SupplierAssociatedDocumentsDAO {
         }
         
         return associatedDocuments;
-  
     }
 }
