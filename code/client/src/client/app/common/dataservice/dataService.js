@@ -7,7 +7,7 @@ const USER = new WeakMap();
 
 class DataService{
     constructor ($q, $http, restService) {
-        this.API_BASE_URL = API_BASE_URL;
+        this.API_BASE_URL = restService.getUrl();
         Q.set(this,$q);
 
         HTTP.set(this,$http);
@@ -150,7 +150,7 @@ class DataService{
         }
             ]
         };
-    return Q.get(this).when(result);
+        return Q.get(this).when(result);
     }
 
 
