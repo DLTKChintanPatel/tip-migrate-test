@@ -19,8 +19,10 @@ class DataService{
     }
 
     setUser(user){
+        USER.set(this,user);
     }
 
+    getUser(){
         return USER.get(this);
     }
 
