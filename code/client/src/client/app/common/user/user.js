@@ -12,7 +12,7 @@ class User {
     }
 
     getUserValue(key){
-        return getUserData().key;
+        return this.getUserData().key;
     }
 
 
@@ -55,6 +55,15 @@ class User {
     getRestrictSupplierSite(){
         return this.getUserValue('restrictSupplierSite');
     }
+
+    getFirstName(){
+        return this.getUserValue('firstName');
+    }
+
+    getLastName(){
+        return this.getUserValue('lastName');
+    }
+
 
 }
 

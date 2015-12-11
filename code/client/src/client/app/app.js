@@ -28,13 +28,11 @@ let appModule = angular.module('app', [
                 template: '<ui-view/>',
                 resolve: {
                     userService: 'userService',
-                    dataService: 'dataService',
-                    user: function(userService, dataService, $localStorage){
+                    user: function(userService, $localStorage){
                         "use strict";
-                        $log.info("about to call $LocalStorage.initialData");
-                        userService.user =  userService.validateUser($localStorage.initialData);
-                        dataService.user = userService.user;
-                        return userService.user;
+                        $log.info("in /app resolve, valdiating user");
+                        var aUser = userService.validateUser($localStorage.initialData);
+                        return aUser;
                     }
                 }
             });
@@ -74,6 +72,5 @@ function ConfigureHttpProvider ($httpProvider) {
     $httpProvider.defaults.headers.common['Accept'] = 'application/json';
     $httpProvider.defaults.headers.common['Content-Type'] = 'application/json';
 }
-
 
 export default appModule;
