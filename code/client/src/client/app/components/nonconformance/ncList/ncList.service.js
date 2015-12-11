@@ -1,6 +1,6 @@
-﻿'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+﻿"use strict";
+import $log from "hlog";
+import lodash from "lodash";
 
 class NcListService {
 
@@ -14,10 +14,9 @@ class NcListService {
     getData() {
         return this.dataservice.getNonconformanceList()
             .then(function(data) {
-                var message = data.message;
-                var nonconformanceList = data.nonconformanceList;
-
-                var dataMapper = function(obj) {
+                const message = data.message;
+                const nonconformanceList = data.nonconformanceList;
+                const dataMapper = function(obj) {
                     //Column Caption	Data Type	Query mapping
                     //Serial Number	    String	    sn
                     //NC Number	        String	    Ncnumber
@@ -41,16 +40,15 @@ class NcListService {
                         "StartedBy": obj.ncInspector,
                         "DateCompleted": obj.ncDateCls,
                         "CompletedBy": obj.whoModified,
-                        }
-            }
-
-                var result = lodash.map(nonconformanceList, dataMapper);
-        //debugger;
-        $log.info(lodash);
-        return result;
-    });
+                        "PartNumber":obj.ncPn,
+                        "PartDescription":obj.partDesc
+                    };
+                };
+                const result = lodash.map(nonconformanceList, dataMapper);
+                return result;
+            });
     }
-activate() {
+    activate() {
         $log.info("NcListService::activate");
     }
     static factory($q, dataService) {
@@ -59,5 +57,5 @@ activate() {
     }
 }
 
-NcListService.factory.$inject = ['$q','DataService'];
+NcListService.factory.$inject = ["$q", "DataService"];
 export default NcListService;

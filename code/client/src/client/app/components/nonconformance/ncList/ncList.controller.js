@@ -8,171 +8,36 @@ class NcListController {
         this.name = 'ncList';
         this.$q = $q;
         this.$state = $state;
-
+        this.partNumber = null;
+        this.description = null;
         this.hidden = true;
 
-        this.gridDataSourceConfiguration = {
-            store: [
-                {
-                    SerialNumber: 'GE12446',
-                    NCNumber: 'PD00011234',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/15/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12447',
-                    NCNumber: 'PD00011234',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12448',
-                    NCNumber: 'PD00011234',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '34f778',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12449',
-                    NCNumber: 'PD00011234',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12450',
-                    NCNumber: 'PD00011234',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/1/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '24f5',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12451',
-                    NCNumber: 'PD00011239',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/17/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12452',
-                    NCNumber: 'PD00011240',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: 'ghj5644',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12453',
-                    NCNumber: 'PD00011241',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/17/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '6deg',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12454',
-                    NCNumber: 'PD00011241',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/17/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '345df',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12455',
-                    NCNumber: 'PD00011242',
-                    Status: 'WCL',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '',
-                    CompletedBy: '',
-                    PartNumber: '345345d',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12455',
-                    NCNumber: 'PD00011244',
-                    Status: 'WD',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '',
-                    CompletedBy: '',
-                    PartNumber: '124',
-                    Description: 'Some Description'
-                }
-            ]
-        };
-
-        this.activate();
+        this.getGridAndData();
     }
-
+    getGridAndData(){
+        return this.ncListService.getData()
+            .then(data => {
+                if (data.length === 1){
+                    //this.$state.go(
+                    //    "app.nonconformance.",
+                    //    {
+                    //        //serialNum:data.serialNum,
+                    //        //stepOrder:data.stepOrder,
+                    //        //stepOrderSub:data.stepOrderSub
+                    //    });
+                }
+                else if (data.length === 0){
+                    //this.$state.go("app.nonconformance.");
+                }
+                else{
+                    this.gridConfig = this.gridConfiguration;
+                    this.gridConfig.dataSource = data;
+                    this.partNumber = data[0].PartNumber;
+                    this.description = data[0].PartDescription;
+                }
+                return this.gridConfig;
+            });
+    }
     get gridConfiguration() {
         var gridColumns = [
                   {
@@ -209,12 +74,13 @@ class NcListController {
                   }
         ];
         let result = {
-            dataSource: this.gridDataSourceConfiguration,
             columns: gridColumns,
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             onRowClick: function (selecteditems) {
-                this.vm.$state.go("app.nonconformance.ncclosure");
+                this.partNumber = selecteditems.data.PartNumber;
+                this.description = selecteditems.data.PartDescription;
+                //this.vm.$state.go("app.nonconformance.ncclosure");
             },
             selection: { mode: 'single' },
             stateStoring: {
@@ -246,15 +112,6 @@ class NcListController {
     navToCreateNC() {
         $log.info("navToCreateNC");
         this.$state.go("app.nonconformance.ncserialnumbersallocatecreate");
-    }
-
-    activate() {
-        var promises = [this.ncListService.getData()];
-        return this.$q
-            .all(promises)
-            .then(function(data) {
-                $log.info(data);
-            });
     }
 }
 
