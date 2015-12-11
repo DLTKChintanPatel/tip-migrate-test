@@ -6,7 +6,7 @@ class IpinspectionController  extends ComponentController{
     constructor(IpListingService, $state, dataService, $q) {
         super( 'ipinspection', dataService, $state, $q);
         this.$state = $state;
-        $log.info('getUserData: ' + JSON.stringify(dataService));  
+        $log.info('getUserData: ' + JSON.stringify(dataService));
         this.hidden = true;
         this.ipservice = IpListingService;
         this.activate();
@@ -98,7 +98,7 @@ class IpinspectionController  extends ComponentController{
         .then(data => {
           if (data.length == 1){
              $log.info('1 row returned.');
-            this.$state.go("app.ipinspectiondetail", this.setQueryParms(data));            
+            this.$state.go("app.ipinspectiondetail", this.setQueryParms(data));
           }
           else if (data.length == 0){
              $log.info('0 rows returned.');
@@ -121,29 +121,29 @@ class IpinspectionController  extends ComponentController{
             this.$state.go("app.ipinspectiondetail");
         }
         else{
-            $log.info('else e:' + JSON.stringify(e.data));            
-            this.$state.go("app.ipinspectiondetail", {data:this.setQueryParms(e.data)});    
-             this.partNumber = e.data.partNumber;
+            $log.info('else e:' + JSON.stringify(e.data));
+            this.partNumber = e.data.partNumber;
             this.description = e.data.partDesc;
+            this.$state.go("app.ipinspectiondetail", {data:this.setQueryParms(e.data)});
         }
     }
-    
+
     setQueryParmsForGrid(){
         let parms = super.getUser().getUserData();
-        // $log.warn('Parms for Grid: ' + JSON.stringify(parms));  
+        $log.warn('ip inspection Parms for Grid: ' + JSON.stringify(parms));
         return parms;
     }
-    
+
       setQueryParms(data){
           let parms = super.getUser().getUserData();
-          
+
           let serialArr = [];
              serialArr.push(data.serialNum);
           parms.serials = serialArr;
           parms.stepOrder = data.stepOrder;
           parms.subStepOrder = data.stepOrderSub;
-      
-        $log.info('Parms for Detail: ' + JSON.stringify(parms));  
+
+        $log.info('Parms for Detail: ' + JSON.stringify(parms));
 
         return parms;
     }

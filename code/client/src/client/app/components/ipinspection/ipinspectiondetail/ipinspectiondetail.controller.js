@@ -324,7 +324,7 @@ class IpinspectiondetailController {
         $log.info('parms data ' + JSON.stringify(this.$stateParams.data));
 
         //Do we need to check on three parms for this.
-        if (this.$stateParams.data !== undefined && this.$stateParams.data.serials !== undefined){
+        if (angular.isObject(this.$stateParams.data) && angular.isDefined(this.$stateParams.data.serials)){
             return this.ipdetailservice.getIpInspectionDetails(this.$stateParams.data)
             .then(data => {
                 $log.info('JSON data :' + JSON.stringify(data));

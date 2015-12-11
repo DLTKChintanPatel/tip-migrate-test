@@ -18,7 +18,6 @@ class IpListingService
   }
 
   static dataFactory ($http,restService) {
- //   $log.info( common.restService);
     return new IpListingService($http, restService);
   }
 }
