@@ -2,16 +2,33 @@
 import $log from 'hlog';
 
 const HTTP = new WeakMap();
-const REST = new WeakMap();
+const Q = new WeakMap();
+const USER = new WeakMap();
 
 class DataService{
     constructor ($q, $http, restService) {
-        this.$q = $q;
+        this.API_BASE_URL = API_BASE_URL;
+        Q.set(this,$q);
 
         HTTP.set(this,$http);
-        REST.set(this,restService);
+    }
 
-        debugger;
+    /* FOR DUMMY */
+    getHttp(){
+        return HTTP.get(this);
+    }
+
+    setUser(user){
+    }
+
+        return USER.get(this);
+    }
+
+    getNonConformanceReassignPersonOrApprovalGroup(queryData){
+        //url:findPersonOrApprGrp
+        $log.info('DataService::getNonConformanceReassignPersonOrApprovalGroup.. sending: ',queryData);
+        let url = this.API_BASE_URL+'findPersonOrApprGrp';
+        return HTTP.get(this).put(url, queryData);
     }
 
     getNonconformanceList(requestParams) {
@@ -131,12 +148,19 @@ class DataService{
         }
             ]
         };
-        return this.$q.when(result);
+    return Q.get(this).when(result);
     }
+
+
 
     getIPInspectionList() {
         $log.info("DataService::getIPInspectionList");
-        return this.$q.when(72);
+        return Q.get(this).when(72);
+    }
+
+    login(loginId){
+        let url = this.API_BASE_URL+'iframe/login';
+        return HTTP.get(this).put(url, {loginId: loginId});
     }
 
     static factory($q, $http, restService) {

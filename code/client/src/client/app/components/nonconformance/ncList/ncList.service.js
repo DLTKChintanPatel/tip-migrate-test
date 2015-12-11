@@ -11,9 +11,10 @@ class NcListService {
 
         this.activate();
     }
+
     getData() {
         return this.dataservice.getNonconformanceList()
-            .then(function(data) {
+            .then(function (data) {
                 const message = data.message;
                 const nonconformanceList = data.nonconformanceList;
                 const dataMapper = function(obj) {
@@ -48,9 +49,11 @@ class NcListService {
                 return result;
             });
     }
+
     activate() {
         $log.info("NcListService::activate");
     }
+
     static factory($q, dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new NcListService($q, dataService);

@@ -14,10 +14,19 @@
   },
 
   "rules": {
-      "semi": [2, "always"],
+      "semi": [1, "always"],
       "angular/di": [1,"function"],
       "no-unused-vars": 1,
-      "no-mixed-spaces-and-tabs":1
+      "no-undef": 1,
+      "comma-dangle": 1,
+      "no-mixed-spaces-and-tabs":1,
+	"no-redeclare":1,
+	"angular/json-functions":1,
+	"angular/definedundefined":1,
+	"no-extra-semi":1,
+	"angular/no-service-method":1,
+	"angular/on-watch":1
+
   },
 
   "plugins": ["angular","es6-recommended"],

@@ -22,7 +22,6 @@ let ncListModule = angular.module('ncList', [
             });
     })
     .directive('nclist', ncListComponent)
-    //.service('service', ncListComponent.service);
     .factory('ncListService', ncListService.factory);
 
 export default ncListModule;

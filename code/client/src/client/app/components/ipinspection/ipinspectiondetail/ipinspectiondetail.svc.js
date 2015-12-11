@@ -73,23 +73,19 @@ class IpDetailService
   getIpInspectionDetails (qryParms) {
     let url = REST.get(this).getUrl() + '/IPInspection';
     $log.info('getIpInspectionDetails(), accessing url: ' + url);
-    $log.info('serialnum ' + qryParms.serialnum);
-    $log.info('steporder ' + qryParms.steporder);
-    $log.info('substeporder ' + qryParms.substeporder);
+    $log.warn('Parms ' + JSON.stringify(qryParms));
     
     let serialArr = [];
-    serialArr.push(qryParms.serialnum);
+    serialArr.push(qryParms.serialNum);
     
-   $log.info('serialArr ' + serialArr);
- 
-    return HTTP.get(this).put(url,
-    {
+        return HTTP.get(this).put(url, qryParms
+  /*  {
       businessUnit: "DEM",
       masterBusinessUnit: "MBU",
       orderNum: "BOB100",
       operation: "0300",
-      stepOrder: qryParms.steporder,
-      subStepOrder: qryParms.substeporder,
+      stepOrder: qryParms.stepOrder,
+      subStepOrder: qryParms.stepOrderSub,
       serials: serialArr, 
       ipType: "DEFAULT",
       lotQty: 1,
@@ -143,7 +139,7 @@ class IpDetailService
           }
       }
 
-      }).then(result => result.data);
+      }*/).then(result => result.data);
   }
 
   static dataFactory ($http,restService) {

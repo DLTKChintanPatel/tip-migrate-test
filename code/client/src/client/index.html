@@ -32,7 +32,7 @@
                             <a href="#" role="tab" data-toggle="tab" onclick="setURL('nonconformance/nclist', nonconformancePostMessage)">Nonconformance</a>
                         </li>
                         <li role="presentation">
-                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration/tclist')">Operational Configuration</a>
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration/tclist',tcPostMessage)">Operational Configuration</a>
                         </li>
                         <li role="presentation">
                             <a href="#" role="tab" data-toggle="tab" onclick="setURL('ipinspection', ipInspectionPostMessage)">IP Inspection</a>
@@ -40,9 +40,11 @@
                         <li role="presentation">
                             <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a>
                         </li>
-                        <!--<li role="presentation">
-                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('ncshowheader')">NCshowheader</a>
-                        </li>-->
+                        <li>
+                            <button type="button" class="btn btn-primary active navbar-btn btn-dummy" data-toggle="button" aria-pressed="true" autocomplete="off" onclick="changeDummy()">
+                                DUMMY LOGIN
+                            </button>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -53,21 +55,37 @@
                 <iframe id="iframe" class="" scrolling="no" seamless src="./index.spa.html"></iframe>
             </div>
         </div>
-        <script>
+    </div>
+    <script>
 
+
+        var dummy = true;
+
+        function changeDummy(){
+            console.log("Dummy is ",dummy," flipping");
+            dummy = !dummy;
+            console.log("Dummy is now ",dummy);
+        }
             var ipInspectionPostMessage = {
                 loginId: "vps",
-                BusinessUnit: "DEM",
-                OrderNum: "123456",
-                Operation: "IRD",
-                StepOrder: 1,
-                "Serials": [
-                    "GE1234",
-                    "GE1235",
-                    "GE1236",
-                    "GE1237"
-                ],
-                "IpType": "PR"
+                businessUnit: "DEM",
+	            masterBusinessUnit: "MBU",
+                orderNum: "IP WO",
+                operation: "SIMPLE IP",
+                stepOrder: null,
+                subStepOrder: null,
+                serials: ["B15060107", "B15060108", "B15060109", "B15060110"],
+                ipType: "DEFAULT",
+                lotQty: null,
+                location: null,
+                factory: null,
+                workCenter: null,
+                drawingRev: null,
+                releaseNum: null,
+                warehouse: null,
+                programCode: null,
+                processCodes: null,
+                dummyLogin : dummy
             };
 
             var nonconformancePostMessage = {
@@ -108,6 +126,25 @@
                 workCenter: "WC100"
             };
 
+            var tcPostMessage = {
+
+            "businessUnit": "DEM",
+            "orderNum": "123456",
+                loginId: "vps",
+            "serials": [
+
+                "GE1234",
+
+                "GE1235",
+
+                "GE1236",
+
+                "GE1237"
+
+            ]
+
+        }
+
 
             //listener for postmessage
             if (window.addEventListener) {
@@ -126,15 +163,19 @@
             };
 
             function listener(event) {
-                console.log("Child receviedPost message, navigating to url now");
                 //now url
-                iframe.src = `./index.spa.html#/app/${urlToNavigateTo}`;
+                var url = `./index.spa.html#/app/${urlToNavigateTo}`;
+
+                console.log("Child receviedPost message, navigating to url now "+url);
+                iframe.src = url;
             }
 
             function setURL(url, data) {
 
                 console.log("Sending Message");
                 urlToNavigateTo = url;
+
+                data.dummyLogin = dummy;
 
                 //get our stuff to sessionStorage first
                 //the child will post back to us once it has the data so that we can navigate to the url

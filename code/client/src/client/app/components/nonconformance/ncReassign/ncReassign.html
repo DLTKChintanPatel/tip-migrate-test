@@ -35,7 +35,6 @@
                     <div class="row">
                         <div class="col-xs-12">
                             <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
-
                         </div>
                     </div>
                 </uib-tab>
@@ -80,7 +79,7 @@
                         <div class="col-xs-8 col-xs-offset-2" id="searchCriteriaWrapper">
 
                             <!-- person search content -->
-                            <div ng-show="vm.searchContent == 'person'">
+                            <div ng-show="vm.isPerson()">
                                 <div class="panel panel-default">
                                     <div class="panel-body">
                                         <form class="form-horizontal">
@@ -91,7 +90,7 @@
                                                 </label>
 
                                                 <div class="col-xs-9">
-                                                    <input type="text" class="form-control" id="inputLoginId">
+                                                    <input type="text" class="form-control" id="inputLoginId" ng-model="vm.inputLoginId">
                                                 </div>
                                             </div>
                                             <!--Department Number-->
@@ -101,7 +100,7 @@
                                                 </label>
 
                                                 <div class="col-xs-9">
-                                                    <input type="text" class="form-control" id="inputDepartmentNumber">
+                                                    <input type="text" class="form-control" id="inputDepartmentNumber" ng-model="vm.department">
                                                 </div>
                                             </div>
                                             <!--First Name -->
@@ -111,7 +110,7 @@
                                                 </label>
 
                                                 <div class="col-xs-9">
-                                                    <input type="text" class="form-control" id="inputFirstName">
+                                                    <input type="text" class="form-control" id="inputFirstName" ng-model="vm.firstName">
                                                 </div>
                                             </div>
                                             <!--Last Name -->
@@ -121,15 +120,14 @@
                                                 </label>
 
                                                 <div class="col-xs-9">
-                                                    <input type="text" class="form-control" id="inputLastName">
+                                                    <input type="text" class="form-control" id="inputLastName" ng-model="vm.lastName">
                                                 </div>
                                             </div>
                                             <!--Email-->
                                             <div class="form-group">
                                                 <label for="inputEmail" class="col-xs-3 control-label">Email</label>
-
                                                 <div class="col-xs-9">
-                                                    <input type="email" class="form-control" id="inputEmail">
+                                                    <input type="email" class="form-control" id="inputEmail" ng-model="vm.email">
                                                 </div>
                                             </div>
                                         </form>
@@ -137,7 +135,7 @@
                                 </div>
                             </div>
 
-                            <!-- approvalGropu search content -->
+                            <!-- approvalGroup search content -->
                             <div ng-show="vm.searchContent == 'approvalGroup'">
                                 <div class="panel panel-default">
                                     <div class="panel-body">
@@ -149,7 +147,7 @@
                                                 </label>
 
                                                 <div class="col-xs-9">
-                                                    <input type="text" class="form-control" id="inputApprovalGroup">
+                                                    <input type="text" class="form-control" id="inputApprovalGroup" ng-model="inputApprovalGroup">
                                                 </div>
                                             </div>
                                             <!--Department Number-->
@@ -157,7 +155,7 @@
                                                 <label for="inputDescription" class="col-xs-3 control-label">Description</label>
 
                                                 <div class="col-xs-9">
-                                                    <input type="text" class="form-control" id="inputDescription">
+                                                    <input type="text" class="form-control" id="inputDescription" ng-model="inputApprovalGroupDescription">
                                                 </div>
                                             </div>
                                         </form>

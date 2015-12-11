@@ -1,23 +1,84 @@
 'use strict';
+import $log from 'hlog';
+
+/*
+TODO: Figure out a better syncLocal strategy
+
+use a watch or something?
+ */
 
 const USER_DATA = new WeakMap();
 class User {
 
-    constructor(data){
+    constructor(data, $localStorage){
         USER_DATA.set(this,data);
+        this.$localStorage = $localStorage;
+    }
+
+    syncLocal(){
+        $log.error("syncLocal SYNCING");
+        USER_DATA.set(this,angular.merge({}, USER_DATA.get(this), this.$localStorage.initialData));
     }
 
     getUserData(){
+        this.syncLocal();
         return USER_DATA.get(this);
     }
 
     getUserValue(key){
-        return getUserData().key;
+        return this.getUserData()[key];
     }
 
+
+    /**
+     * BUISNESS AX
+     */
+
     getLoginId(){
-        return getUserValue('loginId');
+        return this.getUserValue('loginId');
     }
+
+    getBusinessUnit(){
+        return this.getUserValue('businessUnit');
+    }
+
+    getOperation(){
+        return this.getUserValue('operation');
+    }
+
+    getOrderNum(){
+        return this.getUserValue('orderNum');
+    }
+
+    getSerials(){
+        return this.getUserValue('serials');
+    }
+
+    getStepOrder(){
+        return this.getUserValue('stepOrder');
+    }
+
+    getRestrictCustomer(){
+        return this.getUserValue('restrictCustomer');
+    }
+
+    getRestrictSupplier(){
+        return this.getUserValue('restrictSupplier');
+    }
+
+    getRestrictSupplierSite(){
+        return this.getUserValue('restrictSupplierSite');
+    }
+
+    getFirstName(){
+        return this.getUserValue('firstName');
+    }
+
+    getLastName(){
+        return this.getUserValue('lastName');
+    }
+
+
 }
 
 export default User;

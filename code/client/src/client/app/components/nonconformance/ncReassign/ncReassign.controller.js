@@ -1,245 +1,49 @@
 'use strict';
 import $log from 'hlog';
+import NonConformanceController from '../nonconformance.controller';
 
-class NcReassignController {
-    constructor($state) {
-        this.name = 'ncReassign';
-        this.$state = $state;
+class NcReassignController extends NonConformanceController{
+    constructor(ncReassignService, dataService, $state, $q) {
+        super('ncReassign',dataService, $state, $q);
 
+        //from view
+        this.email = '';
+        this.lastName = '';
+        this.firstName = '';
+        this.department = '';
+        this.inputLoginId = '';
+        this.inputApprovalGroup = '';
+        this.inputApprovalGroupDescription = '';
         this.searchContent="person";
-        this.currentlyAssignedTo="Santa";
+        this.currentlyAssignedTo=super.getUser().getLoginId();
 
+
+        this.gridConfiguration = {};
+        this.queryResultsColumns=[];
+        this.queryResults = [];
+
+
+        this.ncReassignService = ncReassignService;
         this.queryListTabActive=true;
         this.resultListTabActive=false;
 
-        this.gridDataSourceConfiguration = {
-            store: [
-                {
-                    loginId: 'sclause',
-                    firstName: 'Santa',
-                    lastName: 'Clauze',
-                    telephone: '1-800-438-2727',
-                    email: 'sclause@northpole.com'
-                },
-                {
-                    loginId: 'swhite',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite1',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite2',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite3',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite10',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite4',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite5',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite6',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite7',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite8',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite9',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite6',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite7',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite8',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                },
-                {
-                    loginId: 'swhite9',
-                    firstName: 'Snow',
-                    lastName: 'White',
-                    telephone: '1-800-223-2775',
-                    email: 'swhite@fairydust.us'
-                }
-            ]
-        };
-
-        this.gridDataSourceApproval = {
-            store: [
-                {
-                    group: 'sclause',
-                    description: 'elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Fridges'
-                },
-                {
-                    group: 'sclause2',
-                    description: 'MORE elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Fridges'
-                },
-                {
-                    group: 'sclause3',
-                    description: 'some elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Fridges'                },
-                {
-                    group: 'sclause4',
-                    description: 'Lotsa elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Fridges'                },
-                {
-                    group: 'sclause5',
-                    description: 'Other',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Freezers'
-                },
-                {
-                    group: 'The Group',
-                    description: 'elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Freezers'
-                },
-                {
-                    group: 'The Group2',
-                    description: 'elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Washing Machines'
-                },
-                {
-                    group: 'sclThe Groupause',
-                    description: 'elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Fridges'
-                },
-                {
-                    group: 'The Group3',
-                    description: 'elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Fridges'
-                },
-                {
-                    group: 'The Group4',
-                    description: 'elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Fridges'
-                },
-                {
-                    group: 'Another Group',
-                    description: 'elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Fridges'
-                },
-                {
-                    group: 'And Another Group',
-                    description: 'elves',
-                    escalationEmail: 'sclause@northpole.com',
-                    busUnit: 'Fridges'
-                }
-            ]
-        };
+        this.activate();
     }
 
-    get gridConfigApproval() {
+    activate() {
 
-        let gridColumns = [
-            {
-                alignment: "center",
-                dataField: 'group',
-                caption: 'Approval Group'
-            },{
-                alignment: "center",
-                dataField: 'description',
-                caption: 'Description'
-            },{
-                alignment: "center",
-                dataField: 'escalationEmail',
-                caption: 'NC Escalation Email User'
-            },{
-                alignment: "center",
-                dataField: 'busUnit',
-                caption: 'Buisiness Unit'
-            }
-        ];
-        let result = {
-            dataSource: this.gridDataSourceApproval,
-            columns: gridColumns,
+        this.gridConfiguration = {
+            bindingOptions: {
+                dataSource : 'vm.queryResults',
+                columns: 'vm.queryResultsColumns'
+            },
+
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             onRowClick: function (selecteditems) {
-                // TODO: go somewhere
+            // TODO: go somewhere
             },
             selection: { mode: 'single' },
-            stateStoring: {
-                enabled: true,
-                type: 'localStorage',
-                storageKey: 'approvalListStorage'
-            },
             headerFilter: {
                 visible: true
             },
@@ -248,69 +52,44 @@ class NcReassignController {
             },
             pager: {
                 showNavigationButtons: true,
-                allowedPageSizes: [10]
+                    allowedPageSizes: [10]
             }
         };
-
-        return result;
     }
 
-    get gridConfiguration() {
+    isPerson(){
+        return angular.equals(this.searchContent,'person');
+    }
 
-        let gridColumns = [
-            {
-                alignment: "center",
-                dataField: 'loginId',
-                caption: 'Login ID'
-            },{
-                alignment: "center",
-                dataField: 'firstName',
-                caption: 'First Name'
-            },{
-                alignment: "center",
-                dataField: 'lastName',
-                caption: 'Last Name'
-            },{
-                alignment: "center",
-                dataField: 'telephone',
-                caption: 'Telephone'
-            },{
-                alignment: "center",
-                dataField: 'email',
-                caption: 'Email'
-            }
-        ];
-        let result = {
-            dataSource: this.gridDataSourceConfiguration,
-            columns: gridColumns,
-            wordWrapEnabled: true,
-            rowAlternationEnabled: true,
-            onRowClick: function (selecteditems) {
-                // TODO: Go somewhere
-            },
-            selection: { mode: 'single' },
-            stateStoring: {
-                enabled: true,
-                type: 'localStorage',
-                storageKey: 'loginQueryStorage'
-            },
-            headerFilter: {
-                visible: true
-            },
-            paging: {
-                pageSize: 10
-            },
-            pager: {
-                showNavigationButtons: true,
-                allowedPageSizes: [10]
-            }
-        };
-
-        return result;
-    }//end get gridconfiguration
 
     onClickQueryOk() {
         $log.info('onClickQueryOk()');
+
+        let queryData = {
+            approvalGroup: this.inputApprovalGroup,
+            description: this.inputApprovalGroupDescription,
+            loginId: this.inputLoginId,
+            firstName: this.firstName,
+            lastName: this.lastName,
+            department: this.department,
+            email: this.email,
+            businessUnit: super.getUser().getBusinessUnit(),
+            searchItem: (this.isPerson() ? 0 : 1)
+        };
+
+        this.ncReassignService.getData(queryData).then(result => {
+            $log.info('ncReassign data source result ',result);
+
+            if(this.isPerson()){
+                this.queryResultsColumns = this.ncReassignService.resultGridColumnDefinitions;
+            }else{
+                this.queryResultsColumns = this.ncReassignService.approvalGridColumnDefinitions;
+            }
+
+            this.queryResults = result;
+            return this.queryResults;
+        });
+
         this.resultListTabActive=true;
     }
 
@@ -331,12 +110,12 @@ class NcReassignController {
 
     onClickSearchOnPerson(){
         $log.info('onClickSearchOnPerson()');
-        angular.element('#gridContainer').dxDataGrid(this.gridConfiguration);
+        this.dataSource = [];
     }
 
     onClickSearchOnGroup(){
         $log.info('onClickSearchOnGroup()');
-        angular.element('#gridContainer').dxDataGrid(this.gridConfigApproval);
+        this.dataSource = [];
     }
 
 }

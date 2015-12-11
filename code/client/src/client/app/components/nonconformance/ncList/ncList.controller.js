@@ -1,18 +1,22 @@
+
 'use strict';
 import $log from 'hlog';
+import NonConformanceController from '../nonconformance.controller';
 
-class NcListController {
+class NcListController extends NonConformanceController{
 
-    constructor($q, $state, ncListService) {
+    constructor(dataService, ncListService, $state, $q) {
+        super('ncList',dataService, $state, $q);
+
         this.ncListService = ncListService;
-        this.name = 'ncList';
-        this.$q = $q;
-        this.$state = $state;
         this.partNumber = null;
         this.description = null;
-        this.hidden = true;
 
         this.getGridAndData();
+
+        $log.info("NcListController Constructor");
+
+
     }
     getGridAndData(){
         return this.ncListService.getData()
@@ -38,6 +42,7 @@ class NcListController {
                 return this.gridConfig;
             });
     }
+
     get gridConfiguration() {
         var gridColumns = [
                   {
@@ -106,14 +111,12 @@ class NcListController {
         return result;
     }
 
-//nav logic
-//Status = NEW = Launch NC Create Screen - editable based on security
-//Status = WCL = Launch NC Closure Screen – editable based on security
-//Status = CLS = Launch NC Closure Screen - View Only
+    //nav logic
+    //Status = NEW = Launch NC Create Screen - editable based on security
+    //Status = WCL = Launch NC Closure Screen – editable based on security
+    //Status = CLS = Launch NC Closure Screen - View Only
     navigateCreateScreen() {
-
     }
-
     navToIpInspectionDetail() {
         $log.info("navToIpInspectionDetail");
         this.$state.go("app.nonconformance.nctaskplan");
