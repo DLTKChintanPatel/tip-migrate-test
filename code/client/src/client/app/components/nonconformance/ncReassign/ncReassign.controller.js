@@ -16,16 +16,12 @@ class NcReassignController extends NonConformanceController{
         this.inputApprovalGroupDescription = '';
         this.searchContent="person";
         this.currentlyAssignedTo=super.getUser().getLoginId();
-        this.approvalGroupGridConfiguration = {};
-        this.personGridConfiguration = {};
-        this.results = [];
 
-        this.dataSource = {
-            store: {
-                type: 'array',
-                data: this.results
-            }
-        }
+
+        this.gridConfiguration = {};
+        this.queryResultsColumns=[];
+        this.queryResults = [];
+
 
         this.ncReassignService = ncReassignService;
         this.queryListTabActive=true;
@@ -35,8 +31,30 @@ class NcReassignController extends NonConformanceController{
     }
 
     activate() {
-        this.personGridConfiguration = this.ncReassignService.resultGridConfiguration;
-        this.approvalGroupGridConfiguration = this.ncReassignService.approvalGridConfiguration;
+
+        this.gridConfiguration = {
+            bindingOptions: {
+                dataSource : 'vm.queryResults',
+                columns: 'vm.queryResultsColumns'
+            },
+
+            wordWrapEnabled: true,
+            rowAlternationEnabled: true,
+            onRowClick: function (selecteditems) {
+            // TODO: go somewhere
+            },
+            selection: { mode: 'single' },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 10
+            },
+            pager: {
+                showNavigationButtons: true,
+                    allowedPageSizes: [10]
+            }
+        };
     }
 
     isPerson(){
@@ -60,8 +78,16 @@ class NcReassignController extends NonConformanceController{
         };
 
         this.ncReassignService.getData(queryData).then(result => {
-            $log.info('ncReassign data sourc eresult ',result);
-            this.results = result;
+            $log.info('ncReassign data source result ',result);
+
+            if(this.isPerson()){
+                this.queryResultsColumns = this.ncReassignService.resultGridColumnDefinitions;
+            }else{
+                this.queryResultsColumns = this.ncReassignService.approvalGridColumnDefinitions;
+            }
+
+            this.queryResults = result;
+            return this.queryResults;
         });
 
         this.resultListTabActive=true;

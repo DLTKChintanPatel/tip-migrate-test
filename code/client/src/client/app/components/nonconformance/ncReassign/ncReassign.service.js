@@ -11,37 +11,6 @@ class NcReassignService {
         this.dataService = dataService;
     }
 
-    get approvalGridConfiguration(){
-
-       return  {
-            bindingOptions: {
-               dataSource : 'dataSource'
-            },
-            columns: this.approvalGridColumnDefinitions,
-            wordWrapEnabled: true,
-            rowAlternationEnabled: true,
-            onRowClick: function (selecteditems) {
-            // TODO: go somewhere
-            },
-            selection: { mode: 'single' },
-            stateStoring: {
-                enabled: true,
-                    type: 'localStorage',
-                    storageKey: 'approvalListStorage'
-            },
-            headerFilter: {
-                visible: true
-            },
-            paging: {
-                pageSize: 10
-            },
-            pager: {
-                showNavigationButtons: true,
-                    allowedPageSizes: [10]
-            }
-        };
-    }
-
     get approvalGridColumnDefinitions(){
         return [
             {
@@ -62,33 +31,6 @@ class NcReassignService {
                 caption: 'Buisiness Unit'
             }
         ];
-    }
-
-    get resultGridConfiguration(){
-       return {
-            columns: this.resultGridColumnDefinitions,
-            wordWrapEnabled: true,
-            rowAlternationEnabled: true,
-            onRowClick: function (selecteditems) {
-              // TODO: Go somewhere
-            },
-            selection: { mode: 'single' },
-            stateStoring: {
-                enabled: true,
-                    type: 'localStorage',
-                    storageKey: 'loginQueryStorage'
-            },
-            headerFilter: {
-                visible: true
-            },
-            paging: {
-                pageSize: 10
-            },
-            pager: {
-                showNavigationButtons: true,
-                    allowedPageSizes: [10]
-            }
-        };
     }
 
     get resultGridColumnDefinitions(){
