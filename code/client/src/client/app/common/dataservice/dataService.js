@@ -12,6 +12,11 @@ class DataService{
         HTTP.set(this,$http);
     }
 
+    /* FOR DUMMY */
+    getHttp(){
+        return HTTP.get(this);
+    }
+
     setUser(user){
         USER.set(this,user);
     }

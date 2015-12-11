@@ -22,19 +22,41 @@ class UserService {
 
         this.loginId = this.postMessageData.loginId;
 
-        return REST.get(this).login(this.loginId).then(result => {
-            this.userData = result.data;
-            $log.info('Login got ',angular.fromJson(this.userData));
+        /*
+        I know the below is cut and pasted. someone can tweak this. but for future use remove it anywa
+        TODO: remove after dev or incorporate it into a proper $httpBackend
+         */
 
-            if(!this.userData.isAuthenticated){
-                throw "User is not authorized";
-            }
+        if(this.postMessageData.dummyLogin){
+            return REST.get(this).getHttp().get('./user.json').then(result => {
+                this.userData = result.data;
+                $log.info('Login got ', angular.fromJson(this.userData));
 
-            this.user = new User(angular.merge({},this.postMessageData,this.userData));
-            REST.get(this).setUser(this.user);
+                if (!this.userData.isAuthenticated) {
+                    throw "User is not authorized";
+                }
 
-            return this.user;
-        });
+                this.user = new User(angular.merge({}, this.postMessageData, this.userData));
+                REST.get(this).setUser(this.user);
+
+                return this.user;
+            });
+        }else {
+
+            return REST.get(this).login(this.loginId).then(result => {
+                this.userData = result.data;
+                $log.info('Login got ', angular.fromJson(this.userData));
+
+                if (!this.userData.isAuthenticated) {
+                    throw "User is not authorized";
+                }
+
+                this.user = new User(angular.merge({}, this.postMessageData, this.userData));
+                REST.get(this).setUser(this.user);
+
+                return this.user;
+            });
+        }
     }
 }
 
