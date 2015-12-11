@@ -62,7 +62,7 @@ let appModule = angular.module('app', [
             $state.get('error').error = error;
             $state.go('error');
         });
-    });
+    })
 
 function ConfigureHttpProvider ($httpProvider) {
     $log.info('Configuring httpProvider');

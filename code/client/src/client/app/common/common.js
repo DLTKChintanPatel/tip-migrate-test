@@ -3,10 +3,10 @@ import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
 import UserService from './user/user.svc';
 import './routerdebug/routerdebug.svc';
-
+import 'gsklee/ngStorage';
 
 export default angular.module('app.common', [
-    'ConsoleLogger'
+    'ConsoleLogger','ngStorage',
 ]).provider('restService', RestServiceProvider)
     .service('dataService', DataService)
     .service('userService', UserService);

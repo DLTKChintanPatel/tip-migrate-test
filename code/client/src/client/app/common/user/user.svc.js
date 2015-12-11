@@ -4,16 +4,16 @@ import User from './user';
 
 const REST = new WeakMap();
 
-
 class UserService {
 
-    constructor(dataService){
+    constructor(dataService,  $localStorage){
         REST.set(this,dataService);
 
         this.loginId = '';
         this.postMessageData = {};
         this.userData = {};
         this.user = {};
+        this.$localStorage = $localStorage;
     }
 
     validateUser(initialData){
@@ -36,7 +36,7 @@ class UserService {
                     throw "User is not authorized";
                 }
 
-                this.user = new User(angular.merge({}, this.postMessageData, this.userData));
+                this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
                 REST.get(this).setUser(this.user);
 
                 return this.user;
@@ -51,7 +51,7 @@ class UserService {
                     throw "User is not authorized";
                 }
 
-                this.user = new User(angular.merge({}, this.postMessageData, this.userData));
+                this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
                 REST.get(this).setUser(this.user);
 
                 return this.user;

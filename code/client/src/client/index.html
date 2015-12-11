@@ -32,7 +32,7 @@
                             <a href="#" role="tab" data-toggle="tab" onclick="setURL('nonconformance/nclist', nonconformancePostMessage)">Nonconformance</a>
                         </li>
                         <li role="presentation">
-                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration/tclist')">Operational Configuration</a>
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration/tclist',tcPostMessage)">Operational Configuration</a>
                         </li>
                         <li role="presentation">
                             <a href="#" role="tab" data-toggle="tab" onclick="setURL('ipinspection', ipInspectionPostMessage)">IP Inspection</a>
@@ -64,6 +64,7 @@
         function changeDummy(){
             console.log("Dummy is ",dummy," flipping");
             dummy = !dummy;
+            console.log("Dummy is now ",dummy);
         }
             var ipInspectionPostMessage = {
                 loginId: "vps",
@@ -77,8 +78,7 @@
                     "GE1236",
                     "GE1237"
                 ],
-                "IpType": "PR",
-                dummyLogin : dummy
+                "IpType": "PR"
             };
 
             var nonconformancePostMessage = {
@@ -116,9 +116,27 @@
                 location: "CALIF",
                 partCost: 255,
                 factory: "FC 1",
-                workCenter: "WC100",
-                dummyLogin : dummy
+                workCenter: "WC100"
             };
+
+            var tcPostMessage = {
+
+            "businessUnit": "DEM",
+            "orderNum": "123456",
+                loginId: "vps",
+            "serials": [
+
+                "GE1234",
+
+                "GE1235",
+
+                "GE1236",
+
+                "GE1237"
+
+            ]
+
+        }
 
 
             //listener for postmessage
@@ -149,6 +167,8 @@
 
                 console.log("Sending Message");
                 urlToNavigateTo = url;
+
+                data.dummyLogin = dummy;
 
                 //get our stuff to sessionStorage first
                 //the child will post back to us once it has the data so that we can navigate to the url

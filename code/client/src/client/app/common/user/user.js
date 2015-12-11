@@ -1,13 +1,27 @@
 'use strict';
+import $log from 'hlog';
+
+/*
+TODO: Figure out a better syncLocal strategy
+
+use a watch or something?
+ */
 
 const USER_DATA = new WeakMap();
 class User {
 
-    constructor(data){
+    constructor(data, $localStorage){
         USER_DATA.set(this,data);
+        this.$localStorage = $localStorage;
+    }
+
+    syncLocal(){
+        $log.error("syncLocal SYNCING");
+        USER_DATA.set(this,angular.merge({}, USER_DATA.get(this), this.$localStorage.initialData));
     }
 
     getUserData(){
+        this.syncLocal();
         return USER_DATA.get(this);
     }
 

@@ -257,5 +257,4 @@ class NcListController extends NonConformanceController{
     }
 }
 
-//NcListController.$inject = ['$q', '$state', 'ncListService'];
 export default NcListController;

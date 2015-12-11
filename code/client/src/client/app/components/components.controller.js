@@ -13,6 +13,7 @@ class ComponentController {
         this.$q = $q;
         this.name = name;
         this.$state = $state;
+
     }
 
     getUser(){
