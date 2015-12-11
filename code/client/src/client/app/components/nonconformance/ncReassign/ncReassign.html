@@ -34,10 +34,10 @@
                     </div>
                     <div class="row">
                         <div class="col-xs-12">
-                            <div ng-show="!vm.isPerson()" id="gridContainerApprovalGroup" dx-data-grid="{{vm.approvalGroupGridConfiguration}}"></div>
+                            <div ng-show="!vm.isPerson()" id="gridContainerApprovalGroup" dx-data-grid="vm.approvalGroupGridConfiguration"></div>
                         </div>
                         <div class="col-xs-12">
-                            <div ng-show="vm.isPerson()" id="gridContainerPerson"  dx-data-grid="{{vm.personGridConfiguration}}"></div>
+                            <div ng-show="vm.isPerson()" id="gridContainerPerson"  dx-data-grid="vm.personGridConfiguration"></div>
                         </div>
                     </div>
                 </uib-tab>

@@ -18,7 +18,14 @@ class NcReassignController extends NonConformanceController{
         this.currentlyAssignedTo=super.getUser().getLoginId();
         this.approvalGroupGridConfiguration = {};
         this.personGridConfiguration = {};
-        this.dataSource = [];
+        this.results = [];
+
+        this.dataSource = {
+            store: {
+                type: 'array',
+                data: this.results
+            }
+        }
 
         this.ncReassignService = ncReassignService;
         this.queryListTabActive=true;
@@ -27,7 +34,7 @@ class NcReassignController extends NonConformanceController{
         this.activate();
     }
 
-    activate(){
+    activate() {
         this.personGridConfiguration = this.ncReassignService.resultGridConfiguration;
         this.approvalGroupGridConfiguration = this.ncReassignService.approvalGridConfiguration;
     }
@@ -54,10 +61,9 @@ class NcReassignController extends NonConformanceController{
 
         this.ncReassignService.getData(queryData).then(result => {
             $log.info('ncReassign data sourc eresult ',result);
-            this.dataSource = result;
+            this.results = result;
         });
 
-        debugger;
         this.resultListTabActive=true;
     }
 

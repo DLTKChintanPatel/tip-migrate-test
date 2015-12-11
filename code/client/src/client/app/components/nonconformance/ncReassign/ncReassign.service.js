@@ -14,8 +14,8 @@ class NcReassignService {
     get approvalGridConfiguration(){
 
        return  {
-            bindingOptions:{
-              dataSource : 'dataSource'
+            bindingOptions: {
+               dataSource : 'dataSource'
             },
             columns: this.approvalGridColumnDefinitions,
             wordWrapEnabled: true,
@@ -66,9 +66,6 @@ class NcReassignService {
 
     get resultGridConfiguration(){
        return {
-            bindingOptions:{
-                dataSource: 'dataSource'
-            },
             columns: this.resultGridColumnDefinitions,
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
