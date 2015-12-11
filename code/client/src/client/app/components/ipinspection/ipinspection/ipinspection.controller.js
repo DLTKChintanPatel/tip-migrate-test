@@ -6,7 +6,7 @@ class IpinspectionController {
         this.$state = $state;
         this.name = 'ipinspection';
         this.dataService = dataService;
-        $log.info('getUserData: ' + JSON.stringify(dataService.getUserData));  
+        $log.info('getUserData: ' + JSON.stringify(dataService));  
         this.hidden = true;
         this.ipservice = IpListingService;
         this.getGridAndData();
@@ -118,13 +118,15 @@ class IpinspectionController {
         }
         else{
             $log.info('else e:' + JSON.stringify(e.data));            
-            this.$state.go("app.ipinspectiondetail", {data:this.setQueryParms(e.data)});            
+            this.$state.go("app.ipinspectiondetail", {data:this.setQueryParms(e.data)});    
+             this.partNumber = e.data.partNumber;
+            this.description = e.data.partDesc;
         }
     }
     
     setQueryParmsForGrid(data){
         let parms = {};
-        parms.businessUnit = this.dataService.userData.businessUnit;
+  /*      parms.businessUnit = this.dataService.userData.businessUnit;
         parms.masterBusinessUnit = this.dataService.userData.masterBusinessUnit;
         parms.orderNum = this.dataService.postMessageData.OrderNum;
         parms.operation = this.dataService.postMessageData.Operation;
@@ -141,20 +143,20 @@ class IpinspectionController {
         parms.warehouse = null;
         parms.programCode = null;
         parms.processCodes = null;
-       /*   */
+          */
        //  $log.info('Parms for Grid: ' + JSON.stringify(parms));  
         return parms;
     }
     
       setQueryParms(data){
           let parms = { serialNum:data.serialNum,  stepOrder:data.stepOrder,  stepOrderSub:data.stepOrderSub};
-          parms.businessUnit = this.dataService.postMessageData.BusinessUnit;
+      /*    parms.businessUnit = this.dataService.postMessageData.BusinessUnit;
           parms.masterBusinessUnit = this.dataService.postMessageData.masterBusinessUnit;
           parms.orderNum = this.dataService.postMessageData.OrderNum;
           parms.operation = this.dataService.postMessageData.Operation;
           parms.ipType = this.dataService.postMessageData.IpType;
           parms.serials = this.dataService.postMessageData.Serials;
-         /* parms.lotQty = null;
+          parms.lotQty = null;
             parms.location = null;
             parms.factory = null;
             parms.workCenter = null;
