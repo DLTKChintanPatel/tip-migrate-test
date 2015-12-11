@@ -486,27 +486,21 @@ public class InspectionService {
             Date currentDBDate = dateUtils.getCurrentDBDate();
             if (("S".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateNextLoad().after(currentDBDate)))) {
                 loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
-                break;
             }
             if (("E".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateExpires().before(currentDBDate)))) {
                 loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
-                break;
             }
             if (("E".equals(ipCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == 1))) {
                 loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
-                break;
             }
             if (("E".equals(ipCriteria.getPeriodType()) && ("L".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == 1))) {
                 loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
-                break;
             }
-            if (("Q".equals(ipCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == -1))) {
+            if (("Q".equals(ipCriteria.getPeriodType()) && ("P".equals(ipCriteria.getQuantityType())) && (qtyCompare == 1))) {
                 loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, true, ipType, lotQty);
-                break;
             }
-            if (("Q".equals(ipCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == -1))) {
+            if (("Q".equals(ipCriteria.getPeriodType()) && ("L".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == -1))) {
                 loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, true, ipType, lotQty);
-                break;
             }
         }
         return inspectionCriteriaDTOList;
