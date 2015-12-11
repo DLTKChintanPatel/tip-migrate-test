@@ -22,7 +22,7 @@ class UserService {
 
         this.loginId = this.postMessageData.loginId;
 
-        return REST.get(this).getUser(this.loginId).then(result => {
+        return REST.get(this).login(this.loginId).then(result => {
             this.userData = result.data;
             $log.info('Login got ',angular.fromJson(this.userData));
 
@@ -30,7 +30,10 @@ class UserService {
                 throw "User is not authorized";
             }
 
-            return new User(angular.merge({},this.postMessageData,this.userData));
+            this.user = new User(angular.merge({},this.postMessageData,this.userData));
+            REST.get(this).setUser(this.user);
+
+            return this.user;
         });
     }
 }

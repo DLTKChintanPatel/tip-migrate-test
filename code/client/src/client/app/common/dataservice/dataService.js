@@ -16,6 +16,17 @@ class DataService{
         USER.set(this,user);
     }
 
+    getUser(){
+        return USER.get(this);
+    }
+
+    getNonConformanceReassignPersonOrApprovalGroup(queryData){
+        //url:findPersonOrApprGrp
+        $log.info('DataService::getNonConformanceReassignPersonOrApprovalGroup.. sending: ',queryData);
+        let url = this.API_BASE_URL+'findPersonOrApprGrp';
+        return HTTP.get(this).put(url, queryData);
+    }
+
     getNonconformanceList() {
         $log.info("DataService::getNonconformanceList");
         var result = {
@@ -96,12 +107,14 @@ class DataService{
     return Q.get(this).when(result);
     }
 
+
+
     getIPInspectionList() {
         $log.info("DataService::getIPInspectionList");
         return Q.get(this).when(72);
     }
 
-    getUser(loginId){
+    login(loginId){
         let url = this.API_BASE_URL+'iframe/login';
         return HTTP.get(this).put(url, {loginId: loginId});
     }

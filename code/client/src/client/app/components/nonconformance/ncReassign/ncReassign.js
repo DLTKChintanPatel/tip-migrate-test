@@ -3,6 +3,7 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import ncReassignComponent from './ncReassign.component';
+import NcReassignService from './ncReassign.service';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -20,7 +21,8 @@ let ncReassignModule = angular.module('ncReassign', [
                 template: '<ncreassign></ncreassign>'
             });
     })
-.directive('ncreassign', ncReassignComponent);
+.directive('ncreassign', ncReassignComponent)
+    .factory('ncReassignService', NcReassignService.factory);
 
 export default ncReassignModule;
 

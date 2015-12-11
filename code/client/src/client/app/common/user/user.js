@@ -12,7 +12,7 @@ class User {
     }
 
     getUserValue(key){
-        return getUserData().key;
+        return this.getUserData()[key];
     }
 
 
@@ -25,23 +25,23 @@ class User {
     }
 
     getBusinessUnit(){
-        return this.getUserValue('BusinessUnit');
+        return this.getUserValue('businessUnit');
     }
 
     getOperation(){
-        return this.getUserValue('Operation');
+        return this.getUserValue('operation');
     }
 
     getOrderNum(){
-        return this.getUserValue('OrderNum');
+        return this.getUserValue('orderNum');
     }
 
     getSerials(){
-        return this.getUserValue('Serials');
+        return this.getUserValue('serials');
     }
 
     getStepOrder(){
-        return this.getUserValue('StepOrder');
+        return this.getUserValue('stepOrder');
     }
 
     getRestrictCustomer(){
@@ -55,6 +55,15 @@ class User {
     getRestrictSupplierSite(){
         return this.getUserValue('restrictSupplierSite');
     }
+
+    getFirstName(){
+        return this.getUserValue('firstName');
+    }
+
+    getLastName(){
+        return this.getUserValue('lastName');
+    }
+
 
 }
 

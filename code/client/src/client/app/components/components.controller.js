@@ -9,7 +9,7 @@ const USER = new WeakMap();
 class ComponentController {
 
     constructor(name, dataService, $state, $q){
-        USER.set(this,dataService.user);
+        USER.set(this,dataService.getUser());
         this.$q = $q;
         this.name = name;
         this.$state = $state;
