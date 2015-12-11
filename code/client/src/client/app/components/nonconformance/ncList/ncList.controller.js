@@ -106,6 +106,14 @@ class NcListController {
         return result;
     }
 
+//nav logic
+//Status = NEW = Launch NC Create Screen - editable based on security
+//Status = WCL = Launch NC Closure Screen – editable based on security
+//Status = CLS = Launch NC Closure Screen - View Only
+    navigateCreateScreen() {
+
+    }
+
     navToIpInspectionDetail() {
         $log.info("navToIpInspectionDetail");
         this.$state.go("app.nonconformance.nctaskplan");
