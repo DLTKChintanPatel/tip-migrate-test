@@ -12,13 +12,13 @@ class NcListController extends NonConformanceController{
         this.partNumber = null;
         this.description = null;
 
-        this.getGridAndData();
+        this.getGridAndData(super.getUser().getUserData());
 
         $log.info("NcListController Constructor");
     }
 
-    getGridAndData(){
-        return this.ncListService.getData()
+    getGridAndData(user){
+        return this.ncListService.getData(user)
             .then(data => {
                 if (data.length === 1){
                     //this.$state.go(

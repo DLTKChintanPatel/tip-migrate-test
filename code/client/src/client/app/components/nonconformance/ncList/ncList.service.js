@@ -11,10 +11,9 @@ class NcListService {
 
         this.activate();
     }
-
-    getData() {
-        return this.dataservice.getNonconformanceList()
-            .then(function (data) {
+    getData(user) {
+        return this.dataservice.getNonconformanceList(user)
+            .then(function(data) {
                 const message = data.message;
                 const nonconformanceList = data.nonconformanceList;
                 const dataMapper = function(obj) {
@@ -41,19 +40,17 @@ class NcListService {
                         "StartedBy": obj.ncInspector,
                         "DateCompleted": obj.ncDateCls,
                         "CompletedBy": obj.whoModified,
-                        "PartNumber":obj.ncPn,
-                        "PartDescription":obj.partDesc
+                        "PartNumber": obj.ncPn,
+                        "PartDescription": obj.partDesc
                     };
                 };
                 const result = lodash.map(nonconformanceList, dataMapper);
                 return result;
             });
     }
-
     activate() {
         $log.info("NcListService::activate");
     }
-
     static factory($q, dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new NcListService($q, dataService);

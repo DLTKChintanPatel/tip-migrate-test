@@ -33,8 +33,8 @@ class DataService{
         return HTTP.get(this).put(url, queryData);
     }
 
-    getNonconformanceList(requestParams) {
-        $log.info("DataService::getNonconformanceList");
+    getNonconformanceList(user) {
+        $log.info("DataService::getNonconformanceList user", user);
 
         var request = {
             "atRework":"N",

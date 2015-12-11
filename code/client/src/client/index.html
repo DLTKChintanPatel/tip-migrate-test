@@ -32,7 +32,7 @@
                             <a href="#" role="tab" data-toggle="tab" onclick="setURL('nonconformance/nclist', nonconformancePostMessage)">Nonconformance</a>
                         </li>
                         <li role="presentation">
-                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration/tclist',tcPostMessage)">Operational Configuration</a>
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration/tclist', tcPostMessage)">Operational Configuration</a>
                         </li>
                         <li role="presentation">
                             <a href="#" role="tab" data-toggle="tab" onclick="setURL('ipinspection', ipInspectionPostMessage)">IP Inspection</a>
@@ -61,128 +61,118 @@
 
         var dummy = true;
 
-        function changeDummy(){
-            console.log("Dummy is ",dummy," flipping");
+        function changeDummy() {
+            console.log("Dummy is ", dummy, " flipping");
             dummy = !dummy;
-            console.log("Dummy is now ",dummy);
+            console.log("Dummy is now ", dummy);
         }
-            var ipInspectionPostMessage = {
-                loginId: "vps",
-                businessUnit: "DEM",
-	            masterBusinessUnit: "MBU",
-                orderNum: "IP WO",
-                operation: "SIMPLE IP",
-                stepOrder: null,
-                subStepOrder: null,
-                serials: ["B15060107", "B15060108", "B15060109", "B15060110"],
-                ipType: "DEFAULT",
-                lotQty: null,
-                location: null,
-                factory: null,
-                workCenter: null,
-                drawingRev: null,
-                releaseNum: null,
-                warehouse: null,
-                programCode: null,
-                processCodes: null,
-                dummyLogin : dummy
-            };
 
-            var nonconformancePostMessage = {
-                atRework: "N",
-                loginId: "vps",
-                businessUnit: "DEM",
-                orderNum: "123456",
-                operation: "IRD",
-                stepOrder: "1",
-                subStepOrder: "1",
-                serials: [
-                    "GE1234",
-                    "GE1235",
-                    "GE1236",
-                    "GE1237"
-                ],
-                lotQty: "4",
-                ncType: "PD",
-                partNum: "20-8988",
-                partRev: "A",
-                inspectionQty: 4,
-                ncQty: 4,
-                drawingNum: "A101",
-                drawingRev: "A1",
-                supplierPart: "0129",
-                buyer: "44503218",
-                summary: "Wrong Color",
-                customerNum: "464948",
-                commodity: "CCA",
-                contract: "111548",
-                project: "A1215",
-                priority: "B",
-                programCode: "PGC01",
-                planner: "44503219",
-                location: "CALIF",
-                partCost: 255,
-                factory: "FC 1",
-                workCenter: "WC100"
-            };
+        var ipInspectionPostMessage = {
+            loginId: "vps",
+            businessUnit: "DEM",
+            masterBusinessUnit: "MBU",
+            orderNum: "IP WO",
+            operation: "SIMPLE IP",
+            stepOrder: null,
+            subStepOrder: null,
+            serials: ["B15060107", "B15060108", "B15060109", "B15060110"],
+            ipType: "DEFAULT",
+            lotQty: null,
+            location: null,
+            factory: null,
+            workCenter: null,
+            drawingRev: null,
+            releaseNum: null,
+            warehouse: null,
+            programCode: null,
+            processCodes: null,
+            dummyLogin: dummy
+        };
 
-            var tcPostMessage = {
+        var nonconformancePostMessage = {
+            atRework: "N",
+            loginId: "vps",
+            businessUnit: "DEM",
+            orderNum: "123456",
+            operation: "IRD",
+            stepOrder: "1",
+            subStepOrder: "1",
+            serials: [
+                "GE1234",
+                "GE1235",
+                "GE1236",
+                "GE1237"
+            ],
+            lotQty: "4",
+            ncType: "PD",
+            partNum: "20-8988",
+            partRev: "A",
+            inspectionQty: 4,
+            ncQty: 4,
+            drawingNum: "A101",
+            drawingRev: "A1",
+            supplierPart: "0129",
+            buyer: "44503218",
+            summary: "Wrong Color",
+            customerNum: "464948",
+            commodity: "CCA",
+            contract: "111548",
+            project: "A1215",
+            priority: "B",
+            programCode: "PGC01",
+            planner: "44503219",
+            location: "CALIF",
+            partCost: 255,
+            factory: "FC 1",
+            workCenter: "WC100"
+        };
 
+        var tcPostMessage = {
             "businessUnit": "DEM",
             "orderNum": "123456",
-                loginId: "vps",
+            loginId: "vps",
             "serials": [
-
                 "GE1234",
-
                 "GE1235",
-
                 "GE1236",
-
                 "GE1237"
-
             ]
+        };
 
+        //listener for postmessage
+        if (window.addEventListener) {
+            addEventListener("message", listener, false);
+        } else {
+            attachEvent("onmessage", listener);
         }
 
+        var iframe;
+        var win;
+        var urlToNavigateTo;
 
-            //listener for postmessage
-            if (window.addEventListener) {
-                addEventListener("message", listener, false);
-            } else {
-                attachEvent("onmessage", listener);
-            }
+        window.onload = function () {
+            iframe = document.getElementById("iframe");
+            win = iframe.contentWindow;
+        };
 
-            var iframe;
-            var win;
-            var urlToNavigateTo;
+        function listener(event) {
+            //now url
+            const url = `./index.spa.html#/app/${urlToNavigateTo}`;
+            console.log(`Child receviedPost message, navigating to url now ${url}`);
+            iframe.src = url;
+        }
 
-            window.onload = function () {
-                iframe = document.getElementById("iframe");
-                win = iframe.contentWindow;
-            };
+        function setURL(url, data) {
 
-            function listener(event) {
-                //now url
-                var url = `./index.spa.html#/app/${urlToNavigateTo}`;
+            console.log("Sending Message");
+            urlToNavigateTo = url;
 
-                console.log("Child receviedPost message, navigating to url now "+url);
-                iframe.src = url;
-            }
+            data.dummyLogin = dummy;
 
-            function setURL(url, data) {
-
-                console.log("Sending Message");
-                urlToNavigateTo = url;
-
-                data.dummyLogin = dummy;
-
-                //get our stuff to sessionStorage first
-                //the child will post back to us once it has the data so that we can navigate to the url
-                win.postMessage(JSON.stringify(data), '*');
-            }
-        </script>
-    </div>
+            //get our stuff to sessionStorage first
+            //the child will post back to us once it has the data so that we can navigate to the url
+            win.postMessage(JSON.stringify(data), '*');
+        }
+    </script>
 </body>
-
 </html>
