@@ -14,7 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class FindPersonOrApprGrpDAO extends BaseDAO{
 
-    public List<FindPersonResponseDTO> getPersons(String businessUnit, String loginId, String firstName, String lastName, String department, String email) throws Exception{
+    public List<FindPersonResponseDTO> getPersons(String businessUnit, String loginId, String firstName, String lastName, String department, String email, String approvalGroup) throws Exception{
         if (businessUnit == null){
             return null;//Malformed input.
         }
@@ -43,6 +43,9 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         }
         if (email != null){
             sql.append("AND (UPPER(AC.EMAIL) = UPPER(:email)) \n");
+        }
+        if (approvalGroup != null){
+            sql.append("AND AC.LOGINID IN (SELECT DISTINCT LOGINID FROM AC_ID_SECGRP_REL WHERE (BUSINESS_UNIT = :businessUnit) AND LOGINID IN (SELECT LOGINID FROM AC_IDS WHERE R_STATUS = 'A' AND SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM G_SEC_TO_APPR_GRP WHERE APPROVAL_GROUP = :approvalGroup AND BUSINESS_UNIT = :businessUnit)))");
         }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
