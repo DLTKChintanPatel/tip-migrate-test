@@ -67,17 +67,23 @@
         }
             var ipInspectionPostMessage = {
                 loginId: "vps",
-                BusinessUnit: "DEM",
-                OrderNum: "123456",
-                Operation: "IRD",
-                StepOrder: 1,
-                "Serials": [
-                    "GE1234",
-                    "GE1235",
-                    "GE1236",
-                    "GE1237"
-                ],
-                "IpType": "PR",
+                businessUnit: "DEM",
+	            masterBusinessUnit: "MBU",
+                orderNum: "IP WO",
+                operation: "SIMPLE IP",
+                stepOrder: null,
+                subStepOrder: null,
+                serials: ["B15060107", "B15060108", "B15060109", "B15060110"],
+                ipType: "DEFAULT",
+                lotQty: null,
+                location: null,
+                factory: null,
+                workCenter: null,
+                drawingRev: null,
+                releaseNum: null,
+                warehouse: null,
+                programCode: null,
+                processCodes: null,
                 dummyLogin : dummy
             };
 

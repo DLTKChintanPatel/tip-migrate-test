@@ -1,14 +1,18 @@
 'use strict';
 import $log from 'hlog';
+import ComponentController from '../../components.controller';
 
-class IpinspectionController {
-    constructor(IpListingService, $state, dataService) {
+class IpinspectionController  extends ComponentController{
+    constructor(IpListingService, $state, dataService, $q) {
+        super( 'ipinspection', dataService, $state, $q);
         this.$state = $state;
-        this.name = 'ipinspection';
-        this.dataService = dataService;
         $log.info('getUserData: ' + JSON.stringify(dataService));  
         this.hidden = true;
         this.ipservice = IpListingService;
+        this.activate();
+    }
+
+    activate(){
         this.getGridAndData();
     }
 
@@ -124,48 +128,21 @@ class IpinspectionController {
         }
     }
     
-    setQueryParmsForGrid(data){
-        let parms = {};
-  /*      parms.businessUnit = this.dataService.userData.businessUnit;
-        parms.masterBusinessUnit = this.dataService.userData.masterBusinessUnit;
-        parms.orderNum = this.dataService.postMessageData.OrderNum;
-        parms.operation = this.dataService.postMessageData.Operation;
-        parms.stepOrder = this.dataService.postMessageData.StepOrder;
-        parms.subStepOrder = null;
-        parms.serials = this.dataService.postMessageData.Serials;
-        parms.ipType = this.dataService.postMessageData.IpType;
-        parms.lotQty = null;
-        parms.location = null;
-        parms.factory = null;
-        parms.workCenter = null;
-        parms.drawingRev = null;
-        parms.releaseNum = null;
-        parms.warehouse = null;
-        parms.programCode = null;
-        parms.processCodes = null;
-          */
-       //  $log.info('Parms for Grid: ' + JSON.stringify(parms));  
+    setQueryParmsForGrid(){
+        let parms = super.getUser().getUserData();
+        // $log.warn('Parms for Grid: ' + JSON.stringify(parms));  
         return parms;
     }
     
       setQueryParms(data){
-          let parms = { serialNum:data.serialNum,  stepOrder:data.stepOrder,  stepOrderSub:data.stepOrderSub};
-      /*    parms.businessUnit = this.dataService.postMessageData.BusinessUnit;
-          parms.masterBusinessUnit = this.dataService.postMessageData.masterBusinessUnit;
-          parms.orderNum = this.dataService.postMessageData.OrderNum;
-          parms.operation = this.dataService.postMessageData.Operation;
-          parms.ipType = this.dataService.postMessageData.IpType;
-          parms.serials = this.dataService.postMessageData.Serials;
-          parms.lotQty = null;
-            parms.location = null;
-            parms.factory = null;
-            parms.workCenter = null;
-            parms.drawingRev = null;
-            parms.releaseNum = null;
-            parms.warehouse = null;
-            parms.programCode = null;
-            parms.processCodes = null;
-          */
+          let parms = super.getUser().getUserData();
+          
+          let serialArr = [];
+             serialArr.push(data.serialNum);
+          parms.serials = serialArr;
+          parms.stepOrder = data.stepOrder;
+          parms.subStepOrder = data.stepOrderSub;
+      
         $log.info('Parms for Detail: ' + JSON.stringify(parms));  
 
         return parms;
