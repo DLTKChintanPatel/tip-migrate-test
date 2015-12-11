@@ -78,15 +78,21 @@ class IpDetailService
     let serialArr = [];
     serialArr.push(qryParms.serialNum);
     
-        return HTTP.get(this).put(url, qryParms
-  /*  {
+    let myParms = {
+  /*    businessUnit: qryParms.businessUnit,
+      masterBusinessUnit: qryParms.masterBusinessUnit,
+      orderNum: qryParms.orderNum,
+      operation: qryParms.operation,
+      stepOrder: qryParms.stepOrder,
+      subStepOrder: qryParms.stepOrderSub,
+      serials: serialArr,   */
       businessUnit: "DEM",
       masterBusinessUnit: "MBU",
       orderNum: "BOB100",
       operation: "0300",
-      stepOrder: qryParms.stepOrder,
-      subStepOrder: qryParms.stepOrderSub,
-      serials: serialArr, 
+      stepOrder: 1,
+      subStepOrder: 1,
+      serials: ["B15060107", "B15060108", "B15060109", "B15060110"],
       ipType: "DEFAULT",
       lotQty: 1,
       location: null,
@@ -139,7 +145,11 @@ class IpDetailService
           }
       }
 
-      }*/).then(result => result.data);
+      }
+        $log.error('myParms ' + JSON.stringify(myParms));
+
+        return HTTP.get(this).put(url, myParms /*qryParms*/
+   ).then(result => result.data);
   }
 
   static dataFactory ($http,restService) {

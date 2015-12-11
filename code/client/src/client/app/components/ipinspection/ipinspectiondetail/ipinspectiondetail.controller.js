@@ -172,7 +172,9 @@ class IpinspectiondetailController {
             // Configuration of the lookup datasource
             var lookups = {
                 serialNumber: {
-                    dataSource: this.serialList
+                    dataSource: this.serialList,
+                    valueExpr: 'serialNum',
+                    displayExpr: 'serialNum'
                 },
                 passfail: {
                     dataSource: passFail,
@@ -186,8 +188,8 @@ class IpinspectiondetailController {
                 },
                 defectCode: {
                     dataSource: this.defectCode,
-                    valueExpr: 'key',
-                    displayExpr: 'value'
+                    valueExpr: 'businessUnit',
+                    displayExpr: 'defectCode'
                 }
             };
 
@@ -322,7 +324,7 @@ class IpinspectiondetailController {
         $log.info('parms data ' + JSON.stringify(this.$stateParams.data));
 
         //Do we need to check on three parms for this.
-        if (this.$stateParams.data.serialNum !== undefined){
+        if (this.$stateParams.data !== undefined && this.$stateParams.data.serials !== undefined){
             return this.ipdetailservice.getIpInspectionDetails(this.$stateParams.data)
             .then(data => {
                 $log.info('JSON data :' + JSON.stringify(data));
@@ -330,7 +332,7 @@ class IpinspectiondetailController {
                 this.operationStatus = data.gOperationStatusList;
                 $log.info('JSON data.gOperationStatusList :' + JSON.stringify(data.gOperationStatusList));
                 //Set the Defect Code dropdown items list
-                this.defectCode = data.defectCodeMap;
+                this.defectCode = data.defectCodeList;
                 $log.info('JSON data.defectCodeMap :' + JSON.stringify(data.defectCodeMap));
                 //Set the list of possible serial numbers on the inpsection.
                 this.serialList = data.serialList;
