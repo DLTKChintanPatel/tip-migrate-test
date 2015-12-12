@@ -22,13 +22,27 @@ public class VeiwConfigurationService {
     
     public ViewConfigurationResponseDTO viewConfiguration(ViewConfigurationRequestDTO request) throws Exception{
         String businessUnit = request.getBusinessUnit();
+        String partNumber = request.getPartNumber();
+        String serialNumber = request.getSerialNumber();
+        String workOrder = request.getWorkOrder();
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) businessUnit = null;
-        SnSetup snSetup = itemDAO.getSnSetup(null);
+        if ("".equals(partNumber)) partNumber = null;
+        if ("".equals(serialNumber)) serialNumber = null;
+        if ("".equals(workOrder)) workOrder = null;
+        Boolean includeNCs = request.getIncludeNCs();
+        SnSetup snSetup = itemDAO.getSnSetup(businessUnit);
         String snUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
         String substWorkOrder = snSetup.getSubstWorkOrder();
         String showAllNcViewConfig = snSetup.getShowAllNcViewConfig();
-        
-        return null;
+        Boolean showAllNC;
+        if ("T".equals(showAllNcViewConfig)){
+            showAllNC = true;
+        } else {
+            showAllNC = false;
+        }
+        ViewConfigurationResponseDTO response = new ViewConfigurationResponseDTO();
+        response.setViewConfigurationList(viewConfigurationDAO.getViewConfig(businessUnit, partNumber, serialNumber, workOrder, substWorkOrder, snUniqueOrSnPn, showAllNC, includeNCs));
+        return response;
     }
 }
