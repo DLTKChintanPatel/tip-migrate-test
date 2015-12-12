@@ -27,7 +27,7 @@ public class ViewConfigurationDAO extends BaseDAO{
         if (serialNumber == null){//If serial number is blank:
             sql.append("AND ((UL_SERIAL_NUMBER IS NULL) OR (UL_SERIAL_NUMBER = '')) \n");
             if (workOrder == null){//If serial number AND work order are blank:
-                sql.append("AND ((WORK_ORDER IS NULL) OR (WORK_ORDER = '''') OR (WORK_ORDER = :substWorkOrder)) \n");
+                sql.append("AND ((WORK_ORDER IS NULL) OR (WORK_ORDER = '') OR (WORK_ORDER = :substWorkOrder)) \n");
             } else {//If serial number is blank, but work order is not blank:
                 sql.append("AND WORK_ORDER = :workOrder \n");
             }
@@ -51,7 +51,7 @@ public class ViewConfigurationDAO extends BaseDAO{
         }
         query.addEntity(SnUpperLevel.class);
         //Execute query and get response:
-        List<SnUpperLevel> queryResponseList = query.list();     
+        List<SnUpperLevel> queryResponseList = query.list();
         List<ViewConfigurationDTO> viewResponse = new ArrayList();
         for (SnUpperLevel item : queryResponseList){
             viewResponse.addAll(
@@ -109,7 +109,7 @@ public class ViewConfigurationDAO extends BaseDAO{
                     sql.append("AND (N.NC_STATUS <> 'VD') \n");
                     sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
                 }
-            } else {
+            } else if (serialNumber == null && workOrder != null){
                 sql.append("SELECT N.NCSN, N.NCNUMBER, N.NC_STATUS \n");
                 //sql.append("SELECT N.NCSN, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_TYPE, N.NC_TYPE_REV, N.WORK_ORDER, N.NC_DATE_CLS, N.NC_PN, N.NCNUMBER, N.NC_STATUS, N.NC_WHO_RESP, N.BUSINESS_UNIT, 'F' AS NC_OPEN_NOT_UNIQUE \n");
                 sql.append("FROM NONCONFORM N, G_WORK_ORDERS GWO \n");
@@ -199,6 +199,7 @@ public class ViewConfigurationDAO extends BaseDAO{
             response.add(record);
         }
         //Create new query:
+        session = sessionFactory.getCurrentSession();
         sql = new StringBuilder(2048);
         sql.append("SELECT ULSN, UL_REV \n");
         sql.append("FROM SN_UPPER_LEVEL \n");
@@ -235,6 +236,7 @@ public class ViewConfigurationDAO extends BaseDAO{
         long iUlsn = (tmpQueryResult[0] != null) ? ((BigDecimal)tmpQueryResult[0]).longValue() : 0;
         BigDecimal iUlRev = (BigDecimal)tmpQueryResult[1];
         //Create new query:
+        session = sessionFactory.getCurrentSession();
         sql = new StringBuilder(2048);
         sql.append("SELECT SN_LOWER_LEVEL.LLSN, (SELECT DISTINCT SN_UPPER_LEVEL.ULSN AS NEW_ULSN \n");
         sql.append("  FROM SN_UPPER_LEVEL \n");
@@ -252,7 +254,7 @@ public class ViewConfigurationDAO extends BaseDAO{
         query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", serialNumber);
         query.setParameter("iUlsn", iUlsn);
-        query.setParameter("iUlRev", iUlRev);
+        query.setParameter("iUlRev", iUlRev.doubleValue());
         queryResultList = query.list();
         for (Object[] queryResult : queryResultList) {
             long newUlsn = (queryResult[0] != null) ? ((BigDecimal)queryResult[0]).longValue() : ((BigDecimal)queryResult[1]).longValue();
@@ -312,7 +314,7 @@ public class ViewConfigurationDAO extends BaseDAO{
             sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
             sql.append("AND (R_STATUS = 'A') \n");
         } else {
-            sql.append("SELECT IS_CONFIG_COMPLETE, DEVICE_APPROVED \n");
+            sql.append("SELECT IS_CONFIG_COMPLETE \n");
             sql.append("FROM SN_UPPER_LEVEL \n");
             sql.append("WHERE (UL_SERIAL_NUMBER = :ulSerialNumber) \n");
             sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
@@ -344,7 +346,7 @@ public class ViewConfigurationDAO extends BaseDAO{
             sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
             sql.append("AND (R_STATUS = 'A') \n");
         } else {
-            sql.append("SELECT IS_CONFIG_COMPLETE, DEVICE_APPROVED \n");
+            sql.append("SELECT DEVICE_APPROVED \n");
             sql.append("FROM SN_UPPER_LEVEL \n");
             sql.append("WHERE (UL_SERIAL_NUMBER = :ulSerialNumber) \n");
             sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
