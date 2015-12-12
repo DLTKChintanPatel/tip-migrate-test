@@ -76,9 +76,10 @@ public class ViewConfigurationDAO extends BaseDAO{
     
     public List<ViewConfigurationDTO> loadSerialConfigData(Long ulsn, Long parentUlsn, String serialNumber, String partNumber, String upperLotCode, String upperHeatCode, String workOrder, String refDesign, String receiverNumber, String businessUnit, String snOrSnPn, Boolean showAllNC, Boolean includeNC, String substWorkOrder) throws Exception{
         List<ViewConfigurationDTO> response = new ArrayList();
-        Long maxUlsn = getMaxUlsn();
-        String isConfigComplete = getIsConfigComplete(businessUnit, snOrSnPn, partNumber, serialNumber);
-        String deviceApproved = getDeviceApproved(businessUnit, snOrSnPn, partNumber, serialNumber);
+        
+        //String isConfigComplete = getIsConfigComplete(businessUnit, snOrSnPn, partNumber, serialNumber);
+        //String deviceApproved = getDeviceApproved(businessUnit, snOrSnPn, partNumber, serialNumber);
+        
         ViewConfigurationDTO record = new ViewConfigurationDTO();
         record.setUlsn(ulsn);
         record.setLotCode(upperLotCode);
@@ -88,6 +89,88 @@ public class ViewConfigurationDAO extends BaseDAO{
         record.setSerialNumber(serialNumber);
         record.setPartNumber(partNumber);
         response.add(record);
+        
+        //Add nonconformance data to the response:
+        response.addAll(getNonconformanceData(ulsn, businessUnit, serialNumber, partNumber, workOrder, substWorkOrder, upperLotCode, upperHeatCode, receiverNumber, snOrSnPn, includeNC, showAllNC));
+        
+        String iUlsn = getIUlsn(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder);
+        String iUlRev = getIUlRev(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder);
+        
+        //Create new query:
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder();
+        sql = new StringBuilder(2048);
+        sql.append("SELECT SN_LOWER_LEVEL.LLSN, (SELECT DISTINCT SN_UPPER_LEVEL.ULSN AS NEW_ULSN \n");
+        sql.append("  FROM SN_UPPER_LEVEL \n");
+        sql.append("  WHERE (SN_UPPER_LEVEL.R_STATUS = 'A') \n");
+        sql.append("  AND SN_UPPER_LEVEL.UL_PART_NUMBER = SN_LOWER_LEVEL.LL_PART_NUMBER \n");
+        sql.append("  AND SN_UPPER_LEVEL.UL_SERIAL_NUMBER = SN_LOWER_LEVEL.LL_SERIAL_NUMBER \n");
+        sql.append("  AND SN_UPPER_LEVEL.UL_REV = SN_LOWER_LEVEL.UL_REV  \n");
+        sql.append("  AND SN_UPPER_LEVEL.BUSINESS_UNIT = SN_LOWER_LEVEL.BUSINESS_UNIT) AS NEW_ULSN, \n");
+        sql.append("  SN_LOWER_LEVEL.LL_SERIAL_NUMBER, SN_LOWER_LEVEL.LL_PART_NUMBER, SN_LOWER_LEVEL.LOT_CODE, SN_LOWER_LEVEL.HEAT_CODE, SN_LOWER_LEVEL.WORK_ORDER, SN_LOWER_LEVEL.LL_REF_DESIGNATOR, SN_LOWER_LEVEL.RECEIVER_NUMBER \n");
+        sql.append("FROM SN_LOWER_LEVEL \n");
+        sql.append("WHERE (SN_LOWER_LEVEL.LL_ULSN = :iUlsn) \n");
+        sql.append("AND (SN_LOWER_LEVEL.UL_REV = :iUlRev) \n");
+        sql.append("AND (SN_LOWER_LEVEL.BUSINESS_UNIT = :businessUnit) \n");
+        sql.append("ORDER BY SN_LOWER_LEVEL.LL_ORDER \n");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("iUlsn", iUlsn);
+        query.setParameter("iUlRev", iUlRev);
+        List<Object[]> queryResultList = query.list();
+        for (Object[] queryResult : queryResultList) {
+            long newUlsn = (queryResult[1] != null) ? ((BigDecimal)queryResult[1]).longValue() : 0;
+            if (newUlsn == 0){
+                newUlsn = (queryResult[0] != null) ? ((BigDecimal)queryResult[0]).longValue() : 0;
+            }
+            String tmpSerialNumber = (String)queryResult[2];
+            String tmpPartNumber = (String)queryResult[3];
+            String tmpLotCode = (String)queryResult[4];
+            String tmpHeatCode = (String)queryResult[5];
+            String tmpWorkOrder = (String)queryResult[6];
+            String tmpRefDesignator = (String)queryResult[7];
+            String tmpReceiverNumber = (String)queryResult[8];
+            response.addAll(loadSerialConfigData(newUlsn, 
+                                                ulsn, 
+                                                tmpSerialNumber, 
+                                                tmpPartNumber, 
+                                                tmpLotCode, 
+                                                tmpHeatCode, 
+                                                tmpWorkOrder, 
+                                                tmpRefDesignator, 
+                                                tmpReceiverNumber, 
+                                                businessUnit, 
+                                                snOrSnPn, 
+                                                showAllNC, 
+                                                includeNC, 
+                                                substWorkOrder));
+        }
+        long currentLevel = 1;
+        long currentUlsn = response.get(0).getUlsn();
+        for (ViewConfigurationDTO item : response){
+            if (currentUlsn != item.getUlsn()){
+                currentLevel++;
+                currentUlsn = item.getUlsn();
+            }
+            item.setLevelNumber(currentLevel);
+        }
+        return response;
+    }
+    
+    public Long getMaxUlsn() throws Exception{
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT MAX(ULSN) AS MaxULSN \n");
+        sql.append("FROM SN_UPPER_LEVEL \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        return ((BigDecimal)query.uniqueResult()).longValueExact();
+    }
+    
+    private List<ViewConfigurationDTO> getNonconformanceData(Long ulsn, String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder, String upperLotCode, String upperHeatCode, String receiverNumber, String snOrSnPn, Boolean includeNC, Boolean showAllNC) throws Exception{
+        List<ViewConfigurationDTO> response = new ArrayList();
+        Long maxUlsn = getMaxUlsn();
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         if (includeNC){
@@ -187,10 +270,10 @@ public class ViewConfigurationDAO extends BaseDAO{
         }
         List<Object[]> queryResultList = query.list();
         for (Object[] queryResult : queryResultList) {
+            ViewConfigurationDTO record = new ViewConfigurationDTO();
             long ncsn = (queryResult[0] != null) ? ((BigDecimal)queryResult[0]).longValue() : 0;
             String ncnumber = (String)queryResult[1];
             String ncStatus = (String)queryResult[2];
-            record = new ViewConfigurationDTO();
             record.setUlsn(ncsn+maxUlsn);
             record.setParentUlsn(ulsn);
             record.setSerialNumber("NONCONFORM");
@@ -198,81 +281,10 @@ public class ViewConfigurationDAO extends BaseDAO{
             record.setNcStatus(ncStatus);
             response.add(record);
         }
-        String iUlsn = getIUlsn(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder);
-        String iUlRev = getIUlRev(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder);
-        //Create new query:
-        sql = new StringBuilder(2048);
-        sql.append("SELECT SN_LOWER_LEVEL.LLSN, (SELECT DISTINCT SN_UPPER_LEVEL.ULSN AS NEW_ULSN \n");
-        sql.append("  FROM SN_UPPER_LEVEL \n");
-        sql.append("  WHERE (SN_UPPER_LEVEL.R_STATUS = 'A') \n");
-        sql.append("  AND SN_UPPER_LEVEL.UL_PART_NUMBER = SN_LOWER_LEVEL.LL_PART_NUMBER \n");
-        sql.append("  AND SN_UPPER_LEVEL.UL_SERIAL_NUMBER = SN_LOWER_LEVEL.LL_SERIAL_NUMBER \n");
-        sql.append("  AND SN_UPPER_LEVEL.UL_REV = SN_LOWER_LEVEL.UL_REV  \n");
-        sql.append("  AND SN_UPPER_LEVEL.BUSINESS_UNIT = SN_LOWER_LEVEL.BUSINESS_UNIT) AS NEW_ULSN, \n");
-        sql.append("  SN_LOWER_LEVEL.LL_SERIAL_NUMBER, SN_LOWER_LEVEL.LL_PART_NUMBER, SN_LOWER_LEVEL.LOT_CODE, SN_LOWER_LEVEL.HEAT_CODE, SN_LOWER_LEVEL.WORK_ORDER, SN_LOWER_LEVEL.LL_REF_DESIGNATOR, SN_LOWER_LEVEL.RECEIVER_NUMBER \n");
-        sql.append("FROM SN_LOWER_LEVEL \n");
-        sql.append("WHERE (SN_LOWER_LEVEL.LL_ULSN = :iUlsn) \n");
-        sql.append("AND (SN_LOWER_LEVEL.UL_REV = :iUlRev) \n");
-        sql.append("AND (SN_LOWER_LEVEL.BUSINESS_UNIT = :businessUnit) \n");
-        sql.append("ORDER BY SN_LOWER_LEVEL.LL_ORDER \n");
-        query = session.createSQLQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("iUlsn", iUlsn);
-        query.setParameter("iUlRev", iUlRev);
-        queryResultList = query.list();
-        int i = 0;
-        for (Object[] queryResult : queryResultList) {
-            i++;
-            long newUlsn = (queryResult[1] != null) ? ((BigDecimal)queryResult[1]).longValue() : 0;
-            if (newUlsn == 0){
-                newUlsn = (queryResult[0] != null) ? ((BigDecimal)queryResult[0]).longValue() : 0;
-            }
-            String tmpSerialNumber = (String)queryResult[2];
-            String tmpPartNumber = (String)queryResult[3];
-            String tmpLotCode = (String)queryResult[4];
-            String tmpHeatCode = (String)queryResult[5];
-            String tmpWorkOrder = (String)queryResult[6];
-            String tmpRefDesignator = (String)queryResult[7];
-            String tmpReceiverNumber = (String)queryResult[8];
-            response.addAll(loadSerialConfigData(newUlsn, 
-                                                ulsn, 
-                                                tmpSerialNumber, 
-                                                tmpPartNumber, 
-                                                tmpLotCode, 
-                                                tmpHeatCode, 
-                                                tmpWorkOrder, 
-                                                tmpRefDesignator, 
-                                                tmpReceiverNumber, 
-                                                businessUnit, 
-                                                snOrSnPn, 
-                                                showAllNC, 
-                                                includeNC, 
-                                                substWorkOrder));
-        }
-        long currentLevel = 1;
-        long currentUlsn = response.get(0).getUlsn();
-        for (ViewConfigurationDTO item : response){
-            if (currentUlsn != item.getUlsn()){
-                currentLevel++;
-                currentUlsn = item.getUlsn();
-            }
-            item.setLevelNumber(currentLevel);
-        }
         return response;
     }
     
-    private Long getMaxUlsn() throws Exception{
-        //Build the query string:
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT MAX(ULSN) AS MaxULSN \n");
-        sql.append("FROM SN_UPPER_LEVEL \n");
-        //Get current session and create query:
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        return ((BigDecimal)query.uniqueResult()).longValueExact();
-    }
-    
-    private String getIsConfigComplete(String businessUnit, String snOrSnPn, String ulPartNumber, String ulSerialNumber) throws Exception{
+    public String getIsConfigComplete(String businessUnit, String snOrSnPn, String ulPartNumber, String ulSerialNumber) throws Exception{
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         if ("P".equals(snOrSnPn)){
@@ -304,7 +316,7 @@ public class ViewConfigurationDAO extends BaseDAO{
         return (String)query.uniqueResult();
     }
     
-    private String getDeviceApproved(String businessUnit, String snOrSnPn, String ulPartNumber, String ulSerialNumber) throws Exception{
+    public String getDeviceApproved(String businessUnit, String snOrSnPn, String ulPartNumber, String ulSerialNumber) throws Exception{
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         if ("P".equals(snOrSnPn)){
