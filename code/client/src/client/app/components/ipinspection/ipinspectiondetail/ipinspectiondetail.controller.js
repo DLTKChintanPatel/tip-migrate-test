@@ -343,6 +343,11 @@ class IpinspectiondetailController {
                 return this.gridConfig;
             });
         }
+        //else{
+        //    $log.info('grid and data else ' + JSON.stringify(this.config));
+       //     this.gridConfig = this.RenderTipTech();
+       //     return this.gridConfig;
+       // }
   }
 }
 
