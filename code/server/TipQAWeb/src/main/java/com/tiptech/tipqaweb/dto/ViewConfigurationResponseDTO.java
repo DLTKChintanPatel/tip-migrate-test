@@ -4,7 +4,7 @@ package com.tiptech.tipqaweb.dto;
 import com.tiptech.tipqadatamodel.dto.ViewConfigurationDTO;
 import java.util.List;
 
-public class ViewConfigurationResponseDTO {
+public class ViewConfigurationResponseDTO extends BaseDTO{
     
     private List<ViewConfigurationDTO> viewConfigurationList;
 
