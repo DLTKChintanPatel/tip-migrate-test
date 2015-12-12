@@ -751,7 +751,7 @@ public class InspectionDAO extends BaseDAO {
             String operation, String customerNumber, Long stepOrder,
             Long subStepOrder, String partRevision, String hostOrganization,
             String masterBusinessUnit, String loginId, String reqCritApproval,
-            String dfltKeyValue) {
+            String dfltKeyValue) throws Exception {
         if (processCodes == null) {
             processCodes = new String[0];
         }
@@ -786,17 +786,12 @@ public class InspectionDAO extends BaseDAO {
                 subStepOrder, partRevision, hostOrganization,
                 masterBusinessUnit, dfltKeyValue);
 
-        try {
-            specificCriteriaDTOList = query.list();
-        } catch (Exception e) {
-            System.err.println(e.getMessage());
-            e.printStackTrace();
-        }
+        specificCriteriaDTOList = query.list();
         return specificCriteriaDTOList;
     }
 
     private String buildQueryCriteriaForSpecificCriteria(String reqCritApproval, Long stepOrder,
-            Long subStepOrder) {
+            Long stepOrderSub) {
 
         StringBuilder sb = new StringBuilder(1024);
 
@@ -805,19 +800,16 @@ public class InspectionDAO extends BaseDAO {
         sb.append(" and ((OPERATION_CODE = :OPERATION_CODE) or (OPERATION_CODE = :SUB))  ");
         sb.append(" and (PROCESS_CODE in (:PROCESS_CODE, :SUB)) ");
         sb.append(" and ((CUSTOMER_NUMBER = :CUSTOMER_NUMBER) or (CUSTOMER_NUMBER =:SUB))  ");
-
         if (stepOrder == null) {
             sb.append(" and (STEP_ORDER IS NULL) ");
         } else {
-            sb.append(" and (STEP_ORDER = :STEP_ORDER) ");
+            sb.append(" and ((STEP_ORDER IS NULL) or (STEP_ORDER = :STEP_ORDER)) ");
         }
-
-        if (subStepOrder == null) {
+        if (stepOrderSub == null) {
             sb.append(" and (STEP_ORDER_SUB IS NULL) ");
         } else {
-            sb.append(" and (STEP_ORDER_SUB = :STEP_ORDER_SUB)  ");
+            sb.append(" and ((STEP_ORDER_SUB IS NULL) or (STEP_ORDER_SUB = :STEP_ORDER_SUB)) ");
         }
-
         sb.append(" and ((PART_REVISION = '') or (PART_REVISION IS NULL) or (PART_REVISION = :PART_REVISION))  ");
         sb.append(" and ((HOST_ORGANIZATION = '') or (HOST_ORGANIZATION IS NULL) or (HOST_ORGANIZATION = :HOST_ORGANIZATION)) ");
 
@@ -844,23 +836,20 @@ public class InspectionDAO extends BaseDAO {
 
     private SQLQuery bindParametersForSpecificCriteria(SQLQuery query, String[] processCodes,
             String businessUnit, String partNumber, String operation, String customerNumber,
-            Long stepOrder, Long subStepOrder, String partRevision, String hostOrganization,
+            Long stepOrder, Long stepOrderSub, String partRevision, String hostOrganization,
             String masterBusinessUnit, String dfltKeyValue) {
-
+ 
         query.setParameter("PART_NUMBER", partNumber);
         query.setParameter("SUB", dfltKeyValue);
         query.setParameter("OPERATION_CODE", operation);
         query.setParameterList("PROCESS_CODE", processCodes);
         query.setParameter("CUSTOMER_NUMBER", customerNumber);
-
         if (stepOrder != null) {
             query.setParameter("STEP_ORDER", stepOrder);
         }
-
-        if (subStepOrder != null) {
-            query.setParameter("STEP_ORDER_SUB", 1);
+        if (stepOrderSub != null) {
+            query.setParameter("STEP_ORDER_SUB", stepOrderSub);
         }
-
         query.setParameter("PART_REVISION", partRevision);
         query.setParameter("HOST_ORGANIZATION", hostOrganization);
         query.setParameter("BUSINESS_UNIT", businessUnit);

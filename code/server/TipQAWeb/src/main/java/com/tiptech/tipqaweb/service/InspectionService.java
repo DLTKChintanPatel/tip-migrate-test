@@ -476,31 +476,38 @@ public class InspectionService {
     private List<InspectionCriteriaDTO> filterSpecificCriteria(List<IpCriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType) throws Exception {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCriteriaList.size());
         for (IpCriteriaIntfc ipCriteria : ipCriteriaList) {
+            boolean loadThisCrit = true;
+            boolean loadCritHidden = false;
+            
             int qtyCompare = ipCriteria.getQuantity().compareTo(new BigDecimal(0L));
 
             BigDecimal totalQuantity = ipCriteria.getQuantityCount().add(new BigDecimal(lotQty));
             int totalQtyCompare = totalQuantity.compareTo(ipCriteria.getQuantity());
 
-            BigDecimal qtyPlusOne = ipCriteria.getQuantityCount().add(new BigDecimal(1L));
-            int qtyPlusOneCompare = qtyPlusOne.compareTo(ipCriteria.getQuantity());
+            BigDecimal qtyCountPlusOne = ipCriteria.getQuantityCount().add(new BigDecimal(1L));
+            int qtyPlusOneCompare = qtyCountPlusOne.compareTo(ipCriteria.getQuantity());
             Date currentDBDate = dateUtils.getCurrentDBDate();
             if (("S".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateNextLoad().after(currentDBDate)))) {
-                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
+                loadThisCrit = false;
             }
             if (("E".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateExpires().before(currentDBDate)))) {
-                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
+                loadThisCrit = false;
             }
             if (("E".equals(ipCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == 1))) {
-                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
+                loadThisCrit = false;
             }
             if (("E".equals(ipCriteria.getPeriodType()) && ("L".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == 1))) {
-                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, false, ipType, lotQty);
+                loadThisCrit = false;
             }
             if (("Q".equals(ipCriteria.getPeriodType()) && ("P".equals(ipCriteria.getQuantityType())) && (qtyCompare == 1))) {
-                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, true, ipType, lotQty);
+                loadCritHidden = true;
             }
             if (("Q".equals(ipCriteria.getPeriodType()) && ("L".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == -1))) {
-                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, true, ipType, lotQty);
+                loadCritHidden = true;
+            }
+            
+            if (loadThisCrit) {
+                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, loadCritHidden, ipType, lotQty);
             }
         }
         return inspectionCriteriaDTOList;
