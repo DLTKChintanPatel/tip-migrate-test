@@ -6,7 +6,6 @@ class IpinspectionController  extends ComponentController{
     constructor(IpListingService, $state, dataService, $q) {
         super( 'ipinspection', dataService, $state, $q);
         this.$state = $state;
-        $log.info('getUserData: ' + JSON.stringify(dataService));
         this.hidden = true;
         this.ipservice = IpListingService;
         this.activate();

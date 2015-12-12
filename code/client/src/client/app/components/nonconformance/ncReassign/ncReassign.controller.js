@@ -33,43 +33,23 @@ class NcReassignController extends NonConformanceController{
 
     activate() {
 
-        this.gridConfiguration = {
-            bindingOptions: {
-                dataSource : 'vm.queryResults',
-                columns: 'vm.queryResultsColumns'
-            },
-
-            wordWrapEnabled: true,
-            rowAlternationEnabled: true,
-            onRowClick: function (selectedItems) {
-                $log.info('onRowClick', selectedItems);
-                let data = selectedItems.data;
-                if (angular.isDefined(data)) {
-                    this.resultParameters = {
-                        department: data.department,
-                        loginId: data.loginId,
-                        approvalGroup: data.approvalGroup
-                    }
-                }
-            },
-            selection: { mode: 'single' },
-            headerFilter: {
-                visible: true
-            },
-            paging: {
-                pageSize: 10
-            },
-            pager: {
-                showNavigationButtons: true,
-                    allowedPageSizes: [10]
-            }
-        };
     }
 
     isPerson(){
         return angular.equals(this.searchContent,'person');
     }
 
+    onRowClick(selectedItems){
+        $log.info('onRowClick', selectedItems);
+        let data = selectedItems.data;
+        if (angular.isDefined(data)) {
+            this.resultParameters = {
+                department: data.department,
+                loginId: data.loginId,
+                approvalGroup: data.approvalGroup
+            }
+        }
+    }
 
     onClickQueryOk() {
         $log.info('onClickQueryOk()');

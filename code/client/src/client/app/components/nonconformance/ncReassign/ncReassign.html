@@ -34,7 +34,27 @@
                     </div>
                     <div class="row">
                         <div class="col-xs-12">
-                            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+                            <div id="gridContainer" dx-data-grid="{
+                                                    bindingOptions: {
+                                                        dataSource : 'vm.queryResults',
+                                                        columns: 'vm.queryResultsColumns'
+                                                    },
+
+                                                    wordWrapEnabled: true,
+                                                    rowAlternationEnabled: true,
+                                                    onRowClick: 'vm.onRowClick',
+                                                    selection: { mode: 'single' },
+                                                    headerFilter: {
+                                                        visible: true
+                                                    },
+                                                    paging: {
+                                                        pageSize: 10
+                                                    },
+                                                    pager: {
+                                                        showNavigationButtons: true,
+                                                            allowedPageSizes: [10]
+                                                    }
+                         }"></div>
                         </div>
                     </div>
                 </uib-tab>
