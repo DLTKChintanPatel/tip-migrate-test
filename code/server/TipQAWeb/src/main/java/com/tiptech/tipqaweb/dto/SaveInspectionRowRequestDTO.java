@@ -1,0 +1,126 @@
+package com.tiptech.tipqaweb.dto;
+
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+
+public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
+
+    private long ipsn;
+    private boolean isCompleting;
+    private boolean isSaving;
+    private boolean isCriteriaRowSaving;
+    private String inspStatus;
+    private BigDecimal qtyAccepted;
+    private BigDecimal qtyRejected;
+    private String whoModified;
+    private Date dateModified;
+    private long revision;
+    private String hostOrderNumber;
+    private List<InspectionSaveCritDTO> ipCrit;
+    private List<SerialNumberSaveDTO> serialNumbers;
+
+    public long getIpsn() {
+        return ipsn;
+    }
+
+    public void setIpsn(long ipsn) {
+        this.ipsn = ipsn;
+    }
+
+    public boolean isIsCompleting() {
+        return isCompleting;
+    }
+
+    public void setIsCompleting(boolean isCompleting) {
+        this.isCompleting = isCompleting;
+    }
+
+    public boolean isIsSaving() {
+        return isSaving;
+    }
+
+    public void setIsSaving(boolean isSaving) {
+        this.isSaving = isSaving;
+    }
+
+    public boolean isIsCriteriaRowSaving() {
+        return isCriteriaRowSaving;
+    }
+
+    public void setIsCriteriaRowSaving(boolean isCriteriaRowSaving) {
+        this.isCriteriaRowSaving = isCriteriaRowSaving;
+    }
+
+    public String getInspStatus() {
+        return inspStatus;
+    }
+
+    public void setInspStatus(String inspStatus) {
+        this.inspStatus = inspStatus;
+    }
+
+    public BigDecimal getQtyAccepted() {
+        return qtyAccepted;
+    }
+
+    public void setQtyAccepted(BigDecimal qtyAccepted) {
+        this.qtyAccepted = qtyAccepted;
+    }
+
+    public BigDecimal getQtyRejected() {
+        return qtyRejected;
+    }
+
+    public void setQtyRejected(BigDecimal qtyRejected) {
+        this.qtyRejected = qtyRejected;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
+
+    public String getHostOrderNumber() {
+        return hostOrderNumber;
+    }
+
+    public void setHostOrderNumber(String hostOrderNumber) {
+        this.hostOrderNumber = hostOrderNumber;
+    }
+
+    public List<InspectionSaveCritDTO> getIpCrit() {
+        return ipCrit;
+    }
+
+    public void setIpCrit(List<InspectionSaveCritDTO> ipCrit) {
+        this.ipCrit = ipCrit;
+    }
+
+    public List<SerialNumberSaveDTO> getSerialNumbers() {
+        return serialNumbers;
+    }
+
+    public void setSerialNumbers(List<SerialNumberSaveDTO> serialNumbers) {
+        this.serialNumbers = serialNumbers;
+    }
+}

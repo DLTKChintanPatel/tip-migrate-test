@@ -4692,4 +4692,55 @@ Response:
             "attachmentGrp": 45
         }
     ]
+}}
+
+
+-----------------------------
+Delete Inspection Row
+--------------
+Endpoint: /IPInspection/delete
+
+Example Endpoint URL: http://localhost:8080/TipQAWeb/IPInspection/delete
+
+Request:
+{
+    "message": null,
+    "isAuthenticated": true,
+    "businessUnit": "DEM",
+    "masterBusinessUnit": "MBU",
+    "restrictCustomer": null,
+    "restrictSupplier": "222",
+    "restrictSupplierSite": null,
+    "activateSupplierBySiteCode": true,
+    "loginId": "vps",
+    "lastName": "Systems",
+    "firstName": "Portal",
+    "numResultSn":"584",
+    "ipsn": "149",
+    "critCode": "XXXX",
+    "critRev": "2",
+    "critSn": "2"
+}
+
+Response:
+{
+    "message": null,
+    "isAuthenticated": true,
+    "businessUnit": "DEM",
+    "masterBusinessUnit": "MBU",
+    "restrictCustomer": null,
+    "restrictSupplier": "222",
+    "restrictSupplierSite": null,
+    "activateSupplierBySiteCode": true,
+    "loginId": "vps",
+    "lastName": "Systems",
+    "firstName": "Portal",
+    "securityGroupMap": null,
+    "menuAccessMap": null,
+    "allowDenyMap": null,
+    "numResultSn": 584,
+    "ipsn": 149,
+    "critCode": "XXXX",
+    "critRev": 2,
+    "critSn": 2
 }

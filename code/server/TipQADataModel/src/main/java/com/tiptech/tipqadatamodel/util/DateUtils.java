@@ -1,7 +1,10 @@
 package com.tiptech.tipqadatamodel.util;
 
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import java.sql.SQLException;
 import java.util.Calendar;
 import java.util.Date;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
@@ -12,11 +15,18 @@ import org.springframework.stereotype.Component;
 @Component
 @Scope("singleton")
 public class DateUtils {
+    
+    @Autowired
+    UtilDAO utilDAO;
+    
     // rjw 12/4/15 : Create standard date routines to use. For now we're just
     //  using the server date, but this should be changed to use the DB date.
     //  lgh says there is a way to get an offset of db vs server, so we could
     //  cache that and just apply that to the server date without needing to
     //  hit the DB every time.
+    
+    // rjh 12/11/2015 : Added db date method getCurrentDBDate.
+    
     public Date getDateTime() {
         Calendar cal = Calendar.getInstance();
         Date result = cal.getTime();
@@ -41,4 +51,9 @@ public class DateUtils {
         Date result = cal.getTime();
         return result;
     };
+    
+    public Date getCurrentDBDate() throws SQLException {
+        Date currentDBDate = utilDAO.getDBCurrentDate();
+        return currentDBDate;
+    }
 }

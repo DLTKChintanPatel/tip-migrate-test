@@ -40,7 +40,7 @@ public class FindPersonOrApprGrpService {
         if ("".equals(department)) department = null;
         if ("".equals(email)) email = null;
         if (request.getSearchItem() == 0){
-            response.setFindPersonResponse(findPersonOrApprGrpDAO.getPersons(businessUnit, loginId, firstName, lastName, department, email));
+            response.setFindPersonResponse(findPersonOrApprGrpDAO.getPersons(businessUnit, loginId, firstName, lastName, department, email, approvalGroup));
         }
         else if (request.getSearchItem() == 1){
             response.setFindApprGrpResponse(findPersonOrApprGrpDAO.getApprovals(moduleType, businessUnit, masterBusinessUnit, approvalGroup, description));
