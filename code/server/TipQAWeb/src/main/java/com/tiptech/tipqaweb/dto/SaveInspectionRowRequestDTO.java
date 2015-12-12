@@ -123,4 +123,5 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     public void setSerialNumbers(List<SerialNumberSaveDTO> serialNumbers) {
         this.serialNumbers = serialNumbers;
     }
+
 }
