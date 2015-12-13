@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqaweb.util;
+package com.tiptech.tipqadatamodel.util;
 
 /**
  *
@@ -49,5 +49,9 @@ public class StringHelper {
         }
         
         return tempLetter;
+    }
+    
+    public static String booleanToSimpleString(boolean aValue) {
+        return Boolean.toString(aValue).substring(0, 1).toUpperCase();
     }
 }

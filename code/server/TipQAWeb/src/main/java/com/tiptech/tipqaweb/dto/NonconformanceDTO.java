@@ -15,18 +15,18 @@ import java.util.List;
  *
  * @author lgh
  */
-public class NonconformanceResponseDTO extends BaseNonconformanceDTO {
-    private List<NcSerialMasterDTO> serialMaster;
+public class NonconformanceDTO extends BaseNonconformanceDTO {
+    private List<TraceableElementDTO> serialMaster;
     private List<NcLineDTO> ncline;
     private List<NcSerialCreateDTO> serialCreate;
     private NcType ncTypeObject;    
 
 
-    public List<NcSerialMasterDTO> getSerialMaster() {
+    public List<TraceableElementDTO> getSerialMaster() {
         return serialMaster;
     }
 
-    public void setSerialMaster(List<NcSerialMasterDTO> serialMaster) {
+    public void setSerialMaster(List<TraceableElementDTO> serialMaster) {
         this.serialMaster = serialMaster;
     }
 

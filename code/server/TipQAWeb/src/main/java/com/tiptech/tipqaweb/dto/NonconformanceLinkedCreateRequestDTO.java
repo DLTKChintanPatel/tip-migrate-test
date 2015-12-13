@@ -11,10 +11,10 @@ import java.util.List;
  *
  * @author lgh
  */
-public class NonconformanceRequestDTO extends BaseNonconformanceDTO {
+public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO {
     private long parentSN;
     private String loginId;
-    private List<TraceDTO> traceableElements;
+    private List<TraceableElementDTO> traceableElements;
     private List<DefectDTO> defects;    
 
     public long getParentSN() {
@@ -33,11 +33,11 @@ public class NonconformanceRequestDTO extends BaseNonconformanceDTO {
         this.loginId = loginId;
     }
 
-    public List<TraceDTO> getTraceableElements() {
+    public List<TraceableElementDTO> getTraceableElements() {
         return traceableElements;
     }
 
-    public void setTraceableElements(List<TraceDTO> traceableElements) {
+    public void setTraceableElements(List<TraceableElementDTO> traceableElements) {
         this.traceableElements = traceableElements;
     }
 
