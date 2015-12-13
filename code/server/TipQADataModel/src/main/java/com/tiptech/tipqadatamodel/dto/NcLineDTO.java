@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.List;
+
 /**
  *
  * @author lgh
@@ -18,9 +20,10 @@ public class NcLineDTO {
     private long defectQty;
     private long descriptionMTSN;
     private long attachmentGrp;
-    private String dispPN;
-    private String dispPNSN;
+    private String dispPn;
+    private String dispPnSn;
     private String referenceDesignator; 
+    private List<String> serials;
 
     public long getNcsn() {
         return ncsn;
@@ -86,20 +89,20 @@ public class NcLineDTO {
         this.attachmentGrp = attachmentGrp;
     }
 
-    public String getDispPN() {
-        return dispPN;
+    public String getDispPn() {
+        return dispPn;
     }
 
-    public void setDispPN(String dispPN) {
-        this.dispPN = dispPN;
+    public void setDispPn(String dispPn) {
+        this.dispPn = dispPn;
     }
 
-    public String getDispPNSN() {
-        return dispPNSN;
+    public String getDispPnSn() {
+        return dispPnSn;
     }
 
-    public void setDispPNSN(String dispPNSN) {
-        this.dispPNSN = dispPNSN;
+    public void setDispPnSn(String dispPnSn) {
+        this.dispPnSn = dispPnSn;
     }
 
     public String getReferenceDesignator() {
@@ -108,5 +111,13 @@ public class NcLineDTO {
 
     public void setReferenceDesignator(String referenceDesignator) {
         this.referenceDesignator = referenceDesignator;
+    }
+
+    public List<String> getSerials() {
+        return serials;
+    }
+
+    public void setSerials(List<String> serials) {
+        this.serials = serials;
     }
 }

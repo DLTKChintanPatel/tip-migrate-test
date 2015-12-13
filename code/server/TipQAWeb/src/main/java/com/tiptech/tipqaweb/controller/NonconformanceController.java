@@ -7,6 +7,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqaweb.dto.NonconformanceDTO;
+import com.tiptech.tipqaweb.dto.NonconformanceLinkedCreateRequestDTO;
 import com.tiptech.tipqaweb.service.NonconformanceService;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +33,18 @@ public class NonconformanceController {
     @Autowired
     private NonconformanceService nonconformanceService;
     
+    @RequestMapping(value = "/Nonconformances/CreateFromLinked", method = RequestMethod.PUT)
+    public @ResponseBody NonconformanceDTO createNonconformanceFromLinked(@RequestBody NonconformanceLinkedCreateRequestDTO aRequest) {
+        try {
+            return nonconformanceService.createNcFromOtherModule(aRequest);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            NonconformanceDTO response = new NonconformanceDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }        
+    }
+
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new request method for standard nonconformances.
     @RequestMapping(value = "/PortalNonconformances", method = RequestMethod.PUT)

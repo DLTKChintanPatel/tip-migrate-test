@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
+import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
+import com.tiptech.tipqadatamodel.domain.Ncline;
+import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -41,6 +45,9 @@ public class NonconformanceDAO extends BaseDAO {
     
     @Autowired
     private SecurityDAO securityDAO;
+    
+    @Autowired
+    private MemosDAO memosDAO;
     
     //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
     public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) throws Exception {
@@ -199,7 +206,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
         
         NonconformHist ncHist = new NonconformHist();
-        BeanUtils.copyProperties(ncHist, aNonconformance);
+        BeanUtils.copyProperties(aNonconformance, ncHist);
         
         try {
           session.save(aNonconformance);
@@ -209,6 +216,79 @@ public class NonconformanceDAO extends BaseDAO {
           }
             
           tx.commit();
+          session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveNcLine(Ncline anNcline, String lineText, String investigationText) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        NclineHist nclineHist = new NclineHist();
+        BeanUtils.copyProperties(anNcline, nclineHist);
+        
+        try {
+          long tempMtsn;
+          
+          if (anNcline.getNclineMtsn() == null) {
+              tempMtsn = 0;
+          } else {
+              tempMtsn = anNcline.getNclineMtsn();
+          }
+            
+          long mtsn = memosDAO.updateMemo("NC", lineText, anNcline.getBusinessUnit(), tempMtsn);
+          anNcline.setNclineMtsn(mtsn);
+          nclineHist.setNclineMtsn(mtsn); //TODO lgh: check how history memos are handled.
+                   
+          
+          session.save(anNcline);
+          session.save(nclineHist);
+            
+          tx.commit();
+          session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveNcSerialMaster(NcSerialMaster traceableElement) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            ZNextId transactNext = getNext("NC_SERIAL_MASTER", traceableElement.getBusinessUnit(), "NC_TRANSACT_SN", session);
+            traceableElement.setNcTransactSn(transactNext.getNextId());
+            saveNext(transactNext, session);
+            
+            session.save(traceableElement);
+            
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveNcSerialCreate(NcSerialCreate traceableElement) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+          session.save(traceableElement);
+            
+          tx.commit();
+          session.close();
         } catch (Exception e) {
             tx.rollback();
             session.close();
