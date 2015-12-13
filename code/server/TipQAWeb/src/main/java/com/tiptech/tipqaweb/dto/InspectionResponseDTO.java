@@ -70,7 +70,7 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private String copiedOffline;
     private List<GOperationStatus> gOperationStatusList;
     private String attribute;
-    private Map defectCodeMap;
+    private List defectCodeList;
 
     public InspectionResponseDTO() {
         gOperationStatusList = new ArrayList();
@@ -548,11 +548,12 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
         this.attribute = attribute;
     }
 
-    public Map getDefectCodeMap() {
-        return defectCodeMap;
+    public List getDefectCodeList() {
+        return defectCodeList;
     }
 
-    public void setDefectCodeMap(Map defectCodeMap) {
-        this.defectCodeMap = defectCodeMap;
+    public void setDefectCodeList(List defectCodeList) {
+        this.defectCodeList = defectCodeList;
     }
+
 }

@@ -70,6 +70,7 @@ public class GHostTrans  implements java.io.Serializable {
      private String locationDit;
 
     public GHostTrans() {
+        setNcsn(0L);
     }
 
 	

@@ -4692,4 +4692,122 @@ Response:
             "attachmentGrp": 45
         }
     ]
+}}
+
+
+-----------------------------
+Delete Inspection Row
+--------------
+Endpoint: /IPInspection/delete
+
+Example Endpoint URL: http://localhost:8080/TipQAWeb/IPInspection/delete
+
+Request:
+{
+    "message": null,
+    "isAuthenticated": true,
+    "businessUnit": "DEM",
+    "masterBusinessUnit": "MBU",
+    "restrictCustomer": null,
+    "restrictSupplier": "222",
+    "restrictSupplierSite": null,
+    "activateSupplierBySiteCode": true,
+    "loginId": "vps",
+    "lastName": "Systems",
+    "firstName": "Portal",
+    "numResultSn":"584",
+    "ipsn": "149",
+    "critCode": "XXXX",
+    "critRev": "2",
+    "critSn": "2"
+}
+
+Response:
+{
+    "message": null,
+    "isAuthenticated": true,
+    "businessUnit": "DEM",
+    "masterBusinessUnit": "MBU",
+    "restrictCustomer": null,
+    "restrictSupplier": "222",
+    "restrictSupplierSite": null,
+    "activateSupplierBySiteCode": true,
+    "loginId": "vps",
+    "lastName": "Systems",
+    "firstName": "Portal",
+    "securityGroupMap": null,
+    "menuAccessMap": null,
+    "allowDenyMap": null,
+    "numResultSn": 584,
+    "ipsn": 149,
+    "critCode": "XXXX",
+    "critRev": 2,
+    "critSn": 2
+}
+
+
+
+-----------------------------
+View Tracable Configuration
+--------------
+Endpoint: /viewTracableConfiguration
+
+Example Endpoint URL: http://localhost:8080/TipQAWeb/viewTracableConfiguration
+
+Request:
+{
+
+    "businessUnit":"MK1",
+
+    "partNumber":"MK-UPPER",
+
+    "serialNumber":"MK0012",
+
+    "workOrder":"15.10.6.6",
+
+    "includeNCs": true
+
+}
+
+Response:
+{
+    "message": null,
+    "viewConfigurationList": [
+        {
+            "levelNumber": 1,
+            "ulsn": 3323,
+            "parentUlsn": 0,
+            "serialNumber": "MK0012",
+            "partNumber": "MK-UPPER",
+            "lotCode": null,
+            "heatCode": null,
+            "llRefDesignator": "",
+            "ncnumber": null,
+            "ncStatus": null
+        },
+        {
+            "levelNumber": 2,
+            "ulsn": 3386,
+            "parentUlsn": 3323,
+            "serialNumber": "MK0013",
+            "partNumber": "MK-LOWER-1",
+            "lotCode": null,
+            "heatCode": null,
+            "llRefDesignator": null,
+            "ncnumber": null,
+            "ncStatus": null
+        },
+        {
+            "levelNumber": 3,
+            "ulsn": 6663,
+            "parentUlsn": 3386,
+            "serialNumber": "NONCONFORM",
+            "partNumber": null,
+            "lotCode": null,
+            "heatCode": null,
+            "llRefDesignator": null,
+            "ncnumber": "NV00003334",
+            "ncStatus": "CLS"
+        }
+    ]
 }

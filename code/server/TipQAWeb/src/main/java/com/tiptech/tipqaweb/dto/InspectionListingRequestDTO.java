@@ -7,6 +7,7 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
     private long ipsn;
     private String orderNum;
     private String operation;
+    private String partNumber;
     private Integer stepOrder;
     private Integer subStepOrder;
     private String[] serials;
@@ -38,6 +39,14 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
 
     public void setOperation(String operation) {
         this.operation = operation;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
     }
 
     public Integer getStepOrder() {

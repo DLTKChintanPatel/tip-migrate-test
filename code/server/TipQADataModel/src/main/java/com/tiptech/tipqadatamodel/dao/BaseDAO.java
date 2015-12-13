@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
 import java.util.HashSet;
 import java.util.Set;
@@ -16,6 +17,9 @@ public class BaseDAO {
     
     @Autowired
     SessionFactory sessionFactory;
+    
+    @Autowired
+    DateUtils dateUtils;
     
     @Autowired
     private NextIdGeneratorFactory nextIdGeneratorFactory;

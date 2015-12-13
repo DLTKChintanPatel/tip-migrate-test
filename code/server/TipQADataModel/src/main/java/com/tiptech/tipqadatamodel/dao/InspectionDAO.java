@@ -16,13 +16,13 @@ import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
-import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
@@ -35,6 +35,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Disjunction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
@@ -44,67 +45,39 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class InspectionDAO extends BaseDAO {
 
-    public void saveIpRecord(IpRecord ipRecord) throws IllegalAccessException, InvocationTargetException {
+    public void saveIpRecord(IpRecord ipRecord) throws Exception {
+        Transaction tx = null;
+        ZNextId zNextIdIpRecord = null;
         ipRecord.setRevision(ipRecord.getRevision() + 1L);
-        ipRecord.setDateModified(new Date());
+        ipRecord.setDateModified(dateUtils.getCurrentDBDate());
 
         Session session = sessionFactory.openSession();
-        ZNextId zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN", session);
-        ipRecord.setIpsn(zNextIdIpRecord.getNextId());
-
+        if (ipRecord.getIpsn() == 0) {
+            zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN", session);
+            ipRecord.setIpsn(zNextIdIpRecord.getNextId());
+        } else {
+            ipRecord.setRevision(ipRecord.getRevision() + 1);
+        }
         IpRecordAudit ipRecordAudit = new IpRecordAudit();
         BeanUtils.copyProperties(ipRecordAudit, ipRecord);
 
-        Transaction tx = session.beginTransaction();
         try {
+            tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.save(ipRecord);
+            session.saveOrUpdate(ipRecord);
             session.save(ipRecordAudit);
-            saveNext(zNextIdIpRecord, session);
+            if (zNextIdIpRecord != null) {
+                saveNext(zNextIdIpRecord, session);
+            }
             tx.commit();
             session.close();
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             tx.rollback();
             session.close();
-            System.err.println(e.getMessage());
-            e.printStackTrace();
+            Exception exception = new Exception(e);
+            throw exception;
         }
 
-    }
-
-    public void saveIpTransact(IpRecord ipRecord, List<String> serialList) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        for (String serial : serialList) {
-            try {
-                session = sessionFactory.openSession();
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
-                IpTransact ipTransact = new IpTransact();
-                ipTransact.setIpsn(ipRecord.getIpsn());
-                ipTransact.setBusinessUnit(ipRecord.getBusinessUnit());
-                ipTransact.setQuantity(new BigDecimal(1L));
-                ipTransact.setSerialNum(serial);
-                ipTransact.setDateTransact(new Date());
-                ipTransact.setUidConfirmed("F");
-                ipTransact.setRStatus("A");
-                ipTransact.setMrpStatus("O");
-
-                ZNextId ipTransactNext = getNext("IP_TRANSACT", ipRecord.getBusinessUnit(), "IP_TRANSACT_SN", session);
-                ipTransact.setIpTransactSn(ipTransactNext.getNextId());
-                saveNext(ipTransactNext, session);
-                session.save(ipTransact);
-                if (!tx.wasCommitted()) {
-                    tx.commit();
-                }
-                session.close();
-            } catch (IllegalArgumentException e) {
-                tx.rollback();
-                session.close();
-                Exception exception = new Exception(e);
-                throw exception;
-            }
-        }
     }
 
     public void saveIpRecordToProc(IpRecord ipRecord, List<String> processCodeList) throws Exception {
@@ -120,8 +93,8 @@ public class InspectionDAO extends BaseDAO {
                 ipRecordToProc.setProcessCode(processCode);
                 ipRecordToProc.setBusinessUnit(ipRecord.getBusinessUnit());
                 ipRecordToProc.setWhoModified(ipRecord.getWhoModified());
-                ipRecordToProc.setDateModified(new Date());
-                session.save(ipRecordToProc);
+                ipRecordToProc.setDateModified(dateUtils.getCurrentDBDate());
+                session.saveOrUpdate(ipRecordToProc);
                 tx.commit();
                 session.close();
             } catch (IllegalArgumentException e) {
@@ -143,7 +116,7 @@ public class InspectionDAO extends BaseDAO {
 
             IpResultAudit ipResultAudit = new IpResultAudit();
             BeanUtils.copyProperties(ipResultAudit, ipResult);
-            session.save(ipResult);
+            session.saveOrUpdate(ipResult);
             session.save(ipResultAudit);
             tx.commit();
             session.close();
@@ -224,7 +197,7 @@ public class InspectionDAO extends BaseDAO {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.save(ipCriteria);
+            session.saveOrUpdate(ipCriteria);
             tx.commit();
             session.close();
         } catch (IllegalArgumentException e) {
@@ -242,7 +215,7 @@ public class InspectionDAO extends BaseDAO {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.save(ipCriteriaHist);
+            session.saveOrUpdate(ipCriteriaHist);
             tx.commit();
             session.close();
         } catch (IllegalArgumentException e) {
@@ -253,17 +226,20 @@ public class InspectionDAO extends BaseDAO {
         }
     }
 
-    public void saveIpNumResult(IpNumResult ipNumResult) throws Exception {
+    public long saveIpNumResult(IpNumResult ipNumResult) throws Exception {
         Transaction tx = null;
+        ZNextId ipNumResultNext = null;
         Session session = sessionFactory.openSession();
         try {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            ZNextId ipTransactNext = getNext("IP_NUM_RESULT", ipNumResult.getBusinessUnit(), "NUM_RESULT_SN", session);
-            ipNumResult.setNumResultSn(ipTransactNext.getNextId());
-            saveNext(ipTransactNext, session);
-            session.save(ipNumResult);
+            if (ipNumResult.getNumResultSn() == 0) {
+                ipNumResultNext = getNext("IP_NUM_RESULT", ipNumResult.getBusinessUnit(), "NUM_RESULT_SN", session);
+                ipNumResult.setNumResultSn(ipNumResultNext.getNextId());
+                saveNext(ipNumResultNext, session);
+            }
+            session.saveOrUpdate(ipNumResult);
             tx.commit();
             session.close();
         } catch (IllegalArgumentException iae) {
@@ -273,6 +249,7 @@ public class InspectionDAO extends BaseDAO {
             throw exception;
 
         }
+        return ipNumResult.getNumResultSn();
     }
 
     public void deleteIpNumResult(String businessUnit, long numResultSn) throws Exception {
@@ -298,15 +275,18 @@ public class InspectionDAO extends BaseDAO {
 
     public void saveGHostTrans(GHostTrans gHostTrans) throws Exception {
         Transaction tx = null;
+        ZNextId gHostTransNext = null;
         Session session = sessionFactory.openSession();
         try {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            ZNextId ipTransactNext = getNext("G_HOST_TRANS", gHostTrans.getBusinessUnit(), "NCSN", session);
-            gHostTrans.setNcsn(ipTransactNext.getNextId());
-            saveNext(ipTransactNext, session);
-            session.save(gHostTrans);
+            if (gHostTrans.getNcsn() == 0) {
+                gHostTransNext = getNext("G_HOST_TRANS", gHostTrans.getBusinessUnit(), "NCSN", session);
+                gHostTrans.setNcsn(gHostTransNext.getNextId());
+                saveNext(gHostTransNext, session);
+            }
+            session.saveOrUpdate(gHostTrans);
             tx.commit();
             session.close();
         } catch (IllegalArgumentException e) {
@@ -320,15 +300,18 @@ public class InspectionDAO extends BaseDAO {
 
     public void saveGHostTransDisp(GHostTransDisp gHostTransDisp) throws Exception {
         Transaction tx = null;
+        ZNextId gHostTransDispNext = null;
         Session session = sessionFactory.openSession();
         try {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            ZNextId ipTransactNext = getNext("G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "NCSN", session);
-            gHostTransDisp.setNcsn(ipTransactNext.getNextId());
-            saveNext(ipTransactNext, session);
-            session.save(gHostTransDisp);
+            if (gHostTransDisp.getNcsn() == 0) {
+                gHostTransDispNext = getNext("G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "NCSN", session);
+                gHostTransDisp.setNcsn(gHostTransDispNext.getNextId());
+                saveNext(gHostTransDispNext, session);
+            }
+            session.saveOrUpdate(gHostTransDisp);
             tx.commit();
             session.close();
         } catch (IllegalArgumentException e) {
@@ -340,13 +323,29 @@ public class InspectionDAO extends BaseDAO {
 
     }
 
-    public IpRecord getInspection(String businessUnit, long ipsn) {
+    public IpRecord getIpRecord(String businessUnit, long ipsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpRecord.class);
         cr.add(Restrictions.eq("ipsn", ipsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         IpRecord ipRecord = (IpRecord) cr.uniqueResult();
         return ipRecord;
+    }
+
+    public IpRecordAudit getIpRecordAudit(String businessUnit, long ipsn) {
+        IpRecordAudit ipRecordAudit = null;
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpRecordAudit.class);
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.desc("revision"));
+        List<IpRecordAudit> ipRecordAuditList =  cr.list();
+        if (ipRecordAuditList == null) {
+            ipRecordAudit = new IpRecordAudit();
+        } else {
+            ipRecordAudit = ipRecordAuditList.get(0);
+        }
+        return ipRecordAudit;
     }
 
     public List<IpResult> getIpResultList(String businessUnit, long ipsn) {
@@ -359,7 +358,7 @@ public class InspectionDAO extends BaseDAO {
 
     }
 
-    public Map<String, String> getDefectCodeMap(String businessUnit, String masterBusinessUnit, String useProcessToDefect, String useDefectLocRel) {
+    public List<GDefectCodes> getDefectCodeList(String businessUnit, String masterBusinessUnit, String useProcessToDefect, String useDefectLocRel) {
         Map<String, String> defectCodeMap = new HashMap();
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT * ");
@@ -390,10 +389,7 @@ public class InspectionDAO extends BaseDAO {
         query.setParameter("MBU", masterBusinessUnit);
         List<GDefectCodes> defectCodeList = query.list();
 
-        for (GDefectCodes gDefectCode : defectCodeList) {
-            defectCodeMap.put(gDefectCode.getBusinessUnit(), gDefectCode.getDefectCode());
-        }
-        return defectCodeMap;
+        return defectCodeList;
     }
 
     public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, Boolean activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {
@@ -774,7 +770,7 @@ public class InspectionDAO extends BaseDAO {
             String operation, String customerNumber, Long stepOrder,
             Long subStepOrder, String partRevision, String hostOrganization,
             String masterBusinessUnit, String loginId, String reqCritApproval,
-            String dfltKeyValue) {
+            String dfltKeyValue) throws Exception {
         if (processCodes == null) {
             processCodes = new String[0];
         }
@@ -809,17 +805,12 @@ public class InspectionDAO extends BaseDAO {
                 subStepOrder, partRevision, hostOrganization,
                 masterBusinessUnit, dfltKeyValue);
 
-        try {
-            specificCriteriaDTOList = query.list();
-        } catch (Exception e) {
-            System.err.println(e.getMessage());
-            e.printStackTrace();
-        }
+        specificCriteriaDTOList = query.list();
         return specificCriteriaDTOList;
     }
 
     private String buildQueryCriteriaForSpecificCriteria(String reqCritApproval, Long stepOrder,
-            Long subStepOrder) {
+            Long stepOrderSub) {
 
         StringBuilder sb = new StringBuilder(1024);
 
@@ -828,19 +819,16 @@ public class InspectionDAO extends BaseDAO {
         sb.append(" and ((OPERATION_CODE = :OPERATION_CODE) or (OPERATION_CODE = :SUB))  ");
         sb.append(" and (PROCESS_CODE in (:PROCESS_CODE, :SUB)) ");
         sb.append(" and ((CUSTOMER_NUMBER = :CUSTOMER_NUMBER) or (CUSTOMER_NUMBER =:SUB))  ");
-
         if (stepOrder == null) {
             sb.append(" and (STEP_ORDER IS NULL) ");
         } else {
-            sb.append(" and (STEP_ORDER = :STEP_ORDER) ");
+            sb.append(" and ((STEP_ORDER IS NULL) or (STEP_ORDER = :STEP_ORDER)) ");
         }
-
-        if (subStepOrder == null) {
+        if (stepOrderSub == null) {
             sb.append(" and (STEP_ORDER_SUB IS NULL) ");
         } else {
-            sb.append(" and (STEP_ORDER_SUB = :STEP_ORDER_SUB)  ");
+            sb.append(" and ((STEP_ORDER_SUB IS NULL) or (STEP_ORDER_SUB = :STEP_ORDER_SUB)) ");
         }
-
         sb.append(" and ((PART_REVISION = '') or (PART_REVISION IS NULL) or (PART_REVISION = :PART_REVISION))  ");
         sb.append(" and ((HOST_ORGANIZATION = '') or (HOST_ORGANIZATION IS NULL) or (HOST_ORGANIZATION = :HOST_ORGANIZATION)) ");
 
@@ -867,7 +855,7 @@ public class InspectionDAO extends BaseDAO {
 
     private SQLQuery bindParametersForSpecificCriteria(SQLQuery query, String[] processCodes,
             String businessUnit, String partNumber, String operation, String customerNumber,
-            Long stepOrder, Long subStepOrder, String partRevision, String hostOrganization,
+            Long stepOrder, Long stepOrderSub, String partRevision, String hostOrganization,
             String masterBusinessUnit, String dfltKeyValue) {
 
         query.setParameter("PART_NUMBER", partNumber);
@@ -875,15 +863,12 @@ public class InspectionDAO extends BaseDAO {
         query.setParameter("OPERATION_CODE", operation);
         query.setParameterList("PROCESS_CODE", processCodes);
         query.setParameter("CUSTOMER_NUMBER", customerNumber);
-
         if (stepOrder != null) {
             query.setParameter("STEP_ORDER", stepOrder);
         }
-
-        if (subStepOrder != null) {
-            query.setParameter("STEP_ORDER_SUB", 1);
+        if (stepOrderSub != null) {
+            query.setParameter("STEP_ORDER_SUB", stepOrderSub);
         }
-
         query.setParameter("PART_REVISION", partRevision);
         query.setParameter("HOST_ORGANIZATION", hostOrganization);
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -949,6 +934,9 @@ public class InspectionDAO extends BaseDAO {
             case "R":
                 sb.append(" , ip_process_to_crit x ");
                 break;
+            case "O":
+                sb.append(" , ip_operation_to_crit x  ");
+                break;
         }
 
         sb.append(" WHERE (c.crit_code = x.crit_code) ");
@@ -956,18 +944,23 @@ public class InspectionDAO extends BaseDAO {
         switch (criteriaType) {
             case "C":
                 sb.append(" AND (x.comm_ref_num = :COMM_REF_NUM)  ");
-                sb.append(" AND (x.operation_code = :OPERATION_CODE) ");
+                if (processUsesOperationCode) {
+                    sb.append(" AND (x.operation_code = :OPERATION_CODE) ");
+                }
                 break;
             case "P":
                 sb.append(" AND (x.part_group = :PART_GROUP)  ");
-                sb.append(" AND (x.operation_code = :OPERATION_CODE) ");
-                break;
-            case "R":
                 if (processUsesOperationCode) {
                     sb.append(" AND (x.operation_code = :OPERATION_CODE) ");
                 } else {
-                    sb.append(" AND (x.process_code in (:PROCESS_CODE)) ");
+                    sb.append(" AND (x.operation_code IS NULL or x.operation_code = '' ) ");
                 }
+                break;
+            case "R":
+                sb.append(" AND (x.process_code in (:PROCESS_CODE)) ");
+                break;
+            case "O":
+                sb.append(" AND (x.operation_code = :OPERATION_CODE) ");
                 break;
         }
         sb.append(" AND x.BUSINESS_UNIT in (:BUSINESS_UNIT, :MBU) ");
@@ -994,18 +987,21 @@ public class InspectionDAO extends BaseDAO {
         switch (criteriaType) {
             case "C":
                 query.setParameter("COMM_REF_NUM", commRefNum);
-                query.setParameter("OPERATION_CODE", operation);
+                if (processUsesOperationCode) {
+                    query.setParameter("OPERATION_CODE", operation);
+                }
                 break;
             case "P":
                 query.setParameter("PART_GROUP", partGroup);
-                query.setParameter("OPERATION_CODE", operation);
-                break;
-            case "R":
                 if (processUsesOperationCode) {
                     query.setParameter("OPERATION_CODE", operation);
-                } else {
-                    query.setParameter("PROCESS_CODE", processCodes);
                 }
+                break;
+            case "R":
+                query.setParameter("PROCESS_CODE", processCodes);
+                break;
+            case "O":
+                query.setParameter("OPERATION_CODE", operation);
                 break;
         }
         query.setParameter("BUSINESS_UNIT", businessUnit);
