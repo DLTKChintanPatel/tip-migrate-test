@@ -17,8 +17,8 @@ class NcReassignController extends NonConformanceController{
         this.searchContent="person";
         this.currentlyAssignedTo=super.getUser().getLoginId();
 
-        this.resultParameters = {};
 
+        this.resultParameters = {};
         this.gridConfiguration = {};
         this.queryResultsColumns=[];
         this.queryResults = [];
