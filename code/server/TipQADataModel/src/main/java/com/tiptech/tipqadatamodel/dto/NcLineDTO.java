@@ -15,6 +15,8 @@ public class NcLineDTO {
     private long ncsn;
     private String ncLetter;
     private String businessUnit;
+    private String loginId;
+    private long revision;
     private String defectCode;
     private String description;
     private long defectQty;
@@ -23,6 +25,9 @@ public class NcLineDTO {
     private String dispPn;
     private String dispPnSn;
     private String referenceDesignator; 
+    private String defectLocation;
+    private String modLinkFrom;
+    private long modLinkSn;
     private List<String> serials;
 
     public long getNcsn() {
@@ -119,5 +124,45 @@ public class NcLineDTO {
 
     public void setSerials(List<String> serials) {
         this.serials = serials;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
+
+    public String getDefectLocation() {
+        return defectLocation;
+    }
+
+    public void setDefectLocation(String defectLocation) {
+        this.defectLocation = defectLocation;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getModLinkFrom() {
+        return modLinkFrom;
+    }
+
+    public void setModLinkFrom(String modLinkFrom) {
+        this.modLinkFrom = modLinkFrom;
+    }
+
+    public long getModLinkSn() {
+        return modLinkSn;
+    }
+
+    public void setModLinkSn(long modLinkSn) {
+        this.modLinkSn = modLinkSn;
     }
 }

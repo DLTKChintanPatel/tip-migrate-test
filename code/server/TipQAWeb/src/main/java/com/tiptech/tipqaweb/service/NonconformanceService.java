@@ -13,18 +13,22 @@ import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaweb.dto.DefectDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceLinkedCreateRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceDTO;
 import com.tiptech.tipqaweb.dto.TraceableElementDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
+import com.tiptech.tipqaweb.enums.ValidationType;
+import com.tiptech.tipqaweb.util.ResultPair;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.apache.commons.beanutils.BeanUtils;
+import static java.util.Objects.isNull;
+import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -46,7 +50,10 @@ public class NonconformanceService {
     private RecordLockingService recordLockingService;
     
     @Autowired
-    private MemosDAO memosDAO;
+    private ValidationService validationService;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -58,41 +65,107 @@ public class NonconformanceService {
     }
     
     public NonconformanceDTO createNcFromOtherModule(NonconformanceLinkedCreateRequestDTO aRequest) throws Exception {
-        boolean isNew = (aRequest.getNcsn() == 0);
-        
         NonconformanceDTO ncResponse = new NonconformanceDTO();
-        BeanUtils.copyProperties(ncResponse, aRequest);
+        BeanUtils.copyProperties(aRequest, ncResponse);
+        ncResponse.setWhoModified(aRequest.getLoginId());
         
-        NcType ncType = ncTypeDAO.getNcType(aRequest.getNcType(), aRequest.getNcTypeRev(), aRequest.getBusinessUnit());
-        
-        if (isNew) {
-            ncResponse.setNcStatus("NEW");
-            ncResponse.setRevision(0);
+        NcType ncType = setupNcType(ncResponse);
+              
+        ncResponse.setLotControlled(false);
+        ncResponse.setSummary(getNcSummary(aRequest));
+        ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getSummary()));
+        ncResponse.setSerialMaster(aRequest.getTraceableElements());
+        ncResponse.setSerialCreate(getSerialCreateRecords(ncResponse.getNcline(), ncResponse.getSerialMaster())); //TODO lgh: reevaluate
             
-            ncResponse.setSeralized(aRequest.getTraceableElements().size() > 0);
-            if (ncResponse.isSeralized()) {
-                ncResponse.setQtyNc(aRequest.getTraceableElements().size());
-            }
-            
-            ncResponse.setLotControlled(false);
-            ncResponse.setSummary(getNcSummary(aRequest));
-            ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getSummary()));
-            ncResponse.setSerialMaster(aRequest.getTraceableElements());
-            ncResponse.setNcTypeObject(ncType);
-            
-            ncResponse = createNonconformance(ncResponse);
-            
-        } else {
-            //lock and update record?
-        }
-        
+        ncResponse = createNonconformance(ncResponse);
+
         return ncResponse;
     }
-    
+       
     public NonconformanceDTO createNonconformance(NonconformanceDTO aRequest) throws Exception {
+        boolean isNew = (aRequest.getNcsn() == 0);
+        
+        setupNcType(aRequest);
+
+        if (!validateNonconformanceData(aRequest, aRequest.getNcTypeObject())) {
+            return aRequest;
+        }
+        
+        //TODO ?? Populate fields that can get data from other sources, for example work orders
+       
+        if (isNew) {
+            aRequest.setNcStatus("NEW");
+            aRequest.setRevision(0);
+            
+            if (!isNull(aRequest.getSerialCreate())) {
+                aRequest.setSeralized(aRequest.getSerialCreate().size() > 0);
+                if (aRequest.isSeralized()) {
+                    aRequest.setQtyNc(aRequest.getSerialCreate().size());
+                }
+            }
+        }
+
+        Nonconform nonconformance = constructNonconformance(aRequest);
+        
+        nonconformanceDAO.saveNonconformance(nonconformance);
+        
+        aRequest.setNcsn(nonconformance.getNcsn());
+        aRequest.setNcnumber(nonconformance.getNcnumber());
+        
+        saveNcLines(aRequest.getNcline(), aRequest.getNcsn());
+        saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn());
+        
+        return aRequest;
+    }
+    
+    public NonconformanceDTO updateNonconformance(NonconformanceDTO aRequest) throws Exception {
+        if (aRequest.getNcsn() == 0) {
+            return createNonconformance(aRequest);
+        }
+        
+        if (aRequest.getNcTypeObject() == null) {
+            NcType ncType = ncTypeDAO.getNcType(aRequest.getNcType(), aRequest.getNcTypeRev(), aRequest.getBusinessUnit());
+            aRequest.setNcTypeObject(ncType);
+            aRequest.setNcTypeRev(ncType.getTypeRev());
+        }
+
+        if (!validateNonconformanceData(aRequest, aRequest.getNcTypeObject())) {
+            return aRequest;
+        }
+        
+        Nonconform updates = constructNonconformance(aRequest);
+        Nonconform fetched = nonconformanceDAO.getNonconformance(updates.getNcsn(), updates.getBusinessUnit());
+        long revision = fetched.getRevision() + 1; //lgh: trust the database over what was passed in.
+        
+        BeanUtils.copyProperties(updates, fetched, "nonconformPk");
+        
+        fetched.setRevision(revision);
+        aRequest.setRevision(revision);
+        
+        nonconformanceDAO.updateNonconformance(fetched);
+        
+        saveNcLines(aRequest.getNcline(), aRequest.getNcsn());
+        saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn());
+        
+        return aRequest;
+    } 
+    
+    private NcType setupNcType(NonconformanceDTO aRequest) {
+        NcType ncType = aRequest.getNcTypeObject();
+        
+        if (isNull(ncType)) {
+            ncType = ncTypeDAO.getNcType(aRequest.getNcType(), aRequest.getNcTypeRev(), aRequest.getBusinessUnit());
+            aRequest.setNcTypeObject(ncType);
+            aRequest.setNcTypeRev(ncType.getTypeRev());
+        }
+        
+        return ncType;
+    }
+    
+    private Nonconform constructNonconformance(NonconformanceDTO aRequest) throws Exception {
         Nonconform nonconformance = new Nonconform();
         
-        BeanUtils.copyProperties(nonconformance, aRequest); //lgh: first copy the properties that match. Maybe there are even some . . . 
+        BeanUtils.copyProperties(aRequest, nonconformance); //lgh: first copy the properties that match. Maybe there are even some . . . 
         
         //lgh: now set properties that don't match. Why don't they match? Good question.
         nonconformance.setNcPn(aRequest.getPartNumber());
@@ -117,8 +190,11 @@ public class NonconformanceService {
         nonconformance.setNcProject(aRequest.getProject());
         nonconformance.setNcPriority(aRequest.getPriority());
         nonconformance.setNcPnCost(aRequest.getPartCost());
+        nonconformance.setWhoModified(aRequest.getWhoModified());
+        nonconformance.setDateModified(dateUtils.getDateTime());
         
         nonconformance.setRevision(aRequest.getRevision() + 1);
+        aRequest.setRevision(nonconformance.getRevision());
         
         if (aRequest.getModLinkFrom().isEmpty()) {
             nonconformance.setOriginatingWorkOrder(aRequest.getOrderNum());
@@ -143,54 +219,100 @@ public class NonconformanceService {
         nonconformance.setAssocWorkOrderAdded("F");
         nonconformance.setAssocReceiverAdded("F");
         
-        nonconformanceDAO.saveNonconformance(nonconformance);
-        
-        aRequest.setNcsn(nonconformance.getNcsn());
-        aRequest.setNcNumber(nonconformance.getNcnumber());
-        
-        saveNcLines(aRequest.getNcline(), aRequest.getNcsn());
-        saveSerialNumbers(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getNcsn());
-        
-        return aRequest;
+        return nonconformance;
     }
     
-    public NonconformanceDTO updateNonconformance(NonconformanceDTO aRequest) {
+    private boolean validateNonconformanceData(NonconformanceDTO aNonconformance, NcType aType) {
+        ResultPair resultPair;
+        boolean result = true;
+        String tempMessage = "";
         
-        return null;
-    } 
+        //Validate part number
+        ValidationType validation = ValidationType.fromString(aType.getPnValidate());
+        resultPair = validationService.validatePart(aNonconformance.getPartNumber(), aNonconformance.getBusinessUnit(), validation);
+        result = resultPair.isSuccessful && result;
+        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+
+        //Validate factory code
+        validation = ValidationType.fromString(aType.getFactryCdValidate());
+        resultPair = validationService.validateFactory(aNonconformance.getFactory(), aNonconformance.getBusinessUnit(), validation);
+        result = resultPair.isSuccessful && result;
+        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        
+        //TODO the rest of the validations
+
+        
+        if (!result) {
+           tempMessage = "The following validation problems occured: " + System.lineSeparator() + tempMessage;
+           aNonconformance.setMessage(tempMessage);
+        }
+        
+        return result;
+    }
     
-    private void saveSerialNumbers(List<NcLineDTO> nclines, List<TraceableElementDTO> elements, long ncsn) throws Exception {
-    
+    private void saveTraceableElements(List<NcLineDTO> nclines, List<TraceableElementDTO> elements, List<NcSerialCreateDTO> createRecords, long ncsn) throws Exception {
 
         for (TraceableElementDTO element: elements) {
-            NcSerialMaster serialRecord = new NcSerialMaster();
+            boolean isNew = false;
+            NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
+            
+            if (isNull(serialRecord)) {
+                serialRecord = new NcSerialMaster();
+                isNew = true;
+            }
             serialRecord.setBusinessUnit(element.getBusinessUnit());
             serialRecord.setNcsn(ncsn);
             serialRecord.setModLinkFrom(element.getModLinkFrom());
             serialRecord.setModLinkTransactSn(element.getModLinkTransactSn());
             serialRecord.setSn(element.getSerialNumber());
             serialRecord.setQuantity(BigDecimal.valueOf(element.getQuantity()));
-            nonconformanceDAO.saveNcSerialMaster(serialRecord);
+            
+            if (isNew) {
+                nonconformanceDAO.saveNcSerialMaster(serialRecord);
+            } else {
+                nonconformanceDAO.updateNcSerialMaster(serialRecord);
+            }
+            
+            BeanUtils.copyProperties(serialRecord, element);
             element.setTransactSn(serialRecord.getNcTransactSn());
         }
         
-        Map<String, TraceableElementDTO> serials = new HashMap();
+        Map<String, TraceableElementDTO> serialMasters = new HashMap();
+        Map<String, NcSerialCreateDTO> serialCreates = new HashMap();
         
         elements.forEach((element) -> {
-            serials.put(element.getSerialNumber(), element);
+            serialMasters.put(element.getSerialNumber(), element);
+        });
+        
+        createRecords.forEach((record) -> {
+            serialCreates.put(record.getSerialNumber(), record);
         });
         
         for (NcLineDTO ncline: nclines) {
-            for (String sn: ncline.getSerials()) {
-                NcSerialCreate record = new NcSerialCreate();
-                TraceableElementDTO element = serials.get(sn);
+            for (String sn: ncline.getSerials()) {                 
+                boolean isNew = false;
+                TraceableElementDTO element = serialMasters.get(sn);
+                NcSerialCreate record = nonconformanceDAO.getNcSerialCreate(ncsn, ncline.getNcLetter(), element.getTransactSn(), element.getBusinessUnit());
+                
+                if (isNull(record)) {
+                    record = new NcSerialCreate();
+                    isNew = true;
+                }
+
+                NcSerialCreateDTO createDTO = serialCreates.get(sn);
                 record.setBusinessUnit(element.getBusinessUnit());
                 record.setNcsn(ncsn);
                 record.setNcTransactSn(element.getTransactSn());
                 record.setQuantity(BigDecimal.valueOf(element.getQuantity()));
                 record.setNcLetter(ncline.getNcLetter());
                 
-                nonconformanceDAO.saveNcSerialCreate(record);
+                if (isNew) {
+                    nonconformanceDAO.saveNcSerialCreate(record);
+                } else {
+                    nonconformanceDAO.updateNcSerialCreate(record);
+                }
+                
+                BeanUtils.copyProperties(record, createDTO);
             }
         }
     }
@@ -199,10 +321,17 @@ public class NonconformanceService {
         //List<Ncline> lines = new ArrayList();
         
         for (NcLineDTO dto: dtos) {
-            Ncline ncline = new Ncline();
-            BeanUtils.copyProperties(ncline, dto);
+            boolean isNew = false;
+            Ncline ncline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
             
-            if (ncline.getNcsn() == 0) {
+            if (isNull(ncline)) {
+                ncline = new Ncline();
+                isNew = true;
+            }
+            
+            BeanUtils.copyProperties(dto, ncline, "nclinePk");
+            
+            if (isNew) {
                 ncline.setNcsn(aNcsn);
                 dto.setNcsn(aNcsn);
                 
@@ -219,7 +348,17 @@ public class NonconformanceService {
             }
             
             ncline.setLineQty(BigDecimal.valueOf(dto.getDefectQty()));
-            nonconformanceDAO.saveNcLine(ncline, dto.getDescription(), "");
+            ncline.setNdate(dateUtils.getDateTime());
+           
+            if (isNew) {
+                ncline.setRevision(1);
+                nonconformanceDAO.saveNcLine(ncline, dto.getDescription(), "");
+            } else {
+                ncline.setRevision(ncline.getRevision() + 1);
+                nonconformanceDAO.updateNcLine(ncline, dto.getDescription(), "");
+            }
+            
+            BeanUtils.copyProperties(ncline, dto);
             dto.setDescriptionMTSN(ncline.getNclineMtsn());
         }
         
@@ -262,11 +401,15 @@ public class NonconformanceService {
             }
 
             ncline.setDescription(tempDescription);
-            
+            ncline.setLoginId(defect.getLoginId());
             ncline.setBusinessUnit(aBusinessUnit);
             ncline.setNcLetter(ncLetter);
             ncline.setDefectQty(defect.getFailQty());
             ncline.setSerials(defect.getSerials());
+            ncline.setDefectLocation(defect.getDefectLocation());
+            ncline.setModLinkFrom(defect.getModLinkFrom());
+            ncline.setModLinkSn(defect.getModLinkSn());
+            
             nclines.add(ncline);
         }
 
@@ -286,15 +429,18 @@ public class NonconformanceService {
                 NcSerialCreateDTO record = new NcSerialCreateDTO();
                 TraceableElementDTO element = serials.get(sn);
                 record.setBusinessUnit(element.getBusinessUnit());
-                record.setNcTransactSN(element.getTransactSn());
+                record.setSerialNumber(sn);   
                 record.setQuantity(element.getQuantity());
+
+                //lgh: probably don't have these yet, but just in case.
+                record.setNcTransactSn(element.getTransactSn());
                 record.setNcLetter(ncline.getNcLetter());
                 
                 createRecords.add(record);
             });
         });
         
-        return null;
+        return createRecords;
     }
     
 }

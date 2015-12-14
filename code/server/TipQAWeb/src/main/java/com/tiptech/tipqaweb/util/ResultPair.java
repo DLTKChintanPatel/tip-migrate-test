@@ -1,0 +1,21 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.util;
+
+/**
+ *
+ * @author lgh
+ * A simple class to return a boolean result and a message.
+ */
+public class ResultPair {
+    public boolean isSuccessful;
+    public String message;
+    
+    public ResultPair() {
+        isSuccessful = true;
+        message = "";
+    }
+}

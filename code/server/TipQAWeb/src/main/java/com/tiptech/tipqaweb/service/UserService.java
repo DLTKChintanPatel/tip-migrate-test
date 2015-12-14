@@ -30,7 +30,8 @@ import org.springframework.util.StringUtils;
 @Service
 @Scope("singleton")
 public class UserService {
-
+    private Map<String, String> businessUnitToParent;
+    
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
@@ -134,7 +135,27 @@ public class UserService {
         }
         return userLoginResponseDTO;
     }
+   
+    //lgh 12/13/2015: Lookups the parent business unit using a caching mechanism to avoid DB hits.
+    public String getParentBusinessUnit(String aBusinessUnit) {
+        if (businessUnitToParent == null) {
+            businessUnitToParent = new HashMap();
+        }
+        
+        if (businessUnitToParent.containsKey(aBusinessUnit)) {
+            return businessUnitToParent.get(aBusinessUnit);
+        } else {
+            GBusinessUnit record = businessUnitDAO.getGBusinessUnit(aBusinessUnit);
 
+            if (record != null) {
+                businessUnitToParent.put(aBusinessUnit, record.getParentBu());
+                return record.getParentBu();
+            } else {
+                return "";
+            }
+        }
+    }
+    
     // The default menu item access is false ("F").
     // If any of the user's security groups allow the user access to an item then we flag that item as true ("T").
     private Map consolidateSecurityGroups(List<AcSecurityGroup> securityGroups, GBusinessUnit gBusinessUnit) {
