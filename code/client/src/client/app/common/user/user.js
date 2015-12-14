@@ -18,6 +18,9 @@ class User {
     syncLocal(){
         $log.error("syncLocal SYNCING");
         USER_DATA.set(this,angular.merge({}, USER_DATA.get(this), this.$localStorage.initialData));
+
+        //FLUSH
+        this.$localStorage.$reset();
     }
 
     getUserData(){

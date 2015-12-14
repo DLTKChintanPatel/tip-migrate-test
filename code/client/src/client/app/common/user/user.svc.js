@@ -39,6 +39,9 @@ class UserService {
                 this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
                 REST.get(this).setUser(this.user);
 
+                //flush storage
+                this.$localStorage.$reset();
+
                 return this.user;
             });
         }else {
@@ -53,6 +56,9 @@ class UserService {
 
                 this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
                 REST.get(this).setUser(this.user);
+
+                //flush storage
+                this.$localStorage.$reset();
 
                 return this.user;
             });
