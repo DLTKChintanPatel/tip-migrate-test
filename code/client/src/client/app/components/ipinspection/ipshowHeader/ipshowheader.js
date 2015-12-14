@@ -12,6 +12,7 @@ let ipshowheaderModule = angular.module('ipshowheader', [
         $stateProvider
             .state('app.ipshowheader', {
                 url: '/ipshowheader',
+                params: { data: null },
                 template: '<ipshowheader></ipshowheader>'
             });
     })

@@ -17,6 +17,7 @@ class IpinspectiondetailController extends ComponentController {
         this.gridConfiguration = null;
         this.standardRemarkGridConfiguration = null;
         this.specificCriteriaDTOList = null;
+        this.entryStateParameters;
 
         this.activate();
     }
@@ -84,9 +85,9 @@ class IpinspectiondetailController extends ComponentController {
     }
 
 
-    NavToShowHeader() {
+    navToShowHeader() {
         $log.info("NavToShowHeader");
-        location.href = '#app/ipshowheader';
+        this.$state.go('app.ipshowheader',{data:this.entryStateParameters});
     };
 
     NavToIpInspection() {
@@ -185,6 +186,9 @@ class IpinspectiondetailController extends ComponentController {
 
         //Do we need to check on three parms for this.
         if (angular.isObject(this.$stateParams.data) && angular.isDefined(this.$stateParams.data.serials)) {
+            //make sure we have these
+            this.entryStateParameters = this.$stateParams.data;
+
             return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
                 .then(data => {
                     $log.info('JSON data :' + JSON.stringify(data));

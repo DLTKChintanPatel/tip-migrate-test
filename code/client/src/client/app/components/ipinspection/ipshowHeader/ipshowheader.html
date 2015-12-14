@@ -3,11 +3,11 @@
     <div class="form-inline">
       <div class='col-sm-12'>
         <label for="txtInspSeqNum" class='input-sm'>Inspection Sequence Number:</label>
-        <input type="text" class="form-control input-sm " readonly id="txtInspSeqNum">
+        <input type="text" class="form-control input-sm " readonly id="txtInspSeqNum" ng-model="vm.ispn">
         <label for="txtInspStatus" class='input-sm '>Inspection Status:</label>
-        <input type="text" style="width:40px;" class="form-control input-sm " readonly id="txtInspStatus">
+        <input type="text" style="width:40px;" class="form-control input-sm " readonly id="txtInspStatus" ng-model="vm.ispnStatus">
         <label for="txtInspQty" class='input-sm '>Inspection Qty:</label>
-        <input type="text" style="width:65px;" class="form-control input-sm " readonly id="txtInspQty">
+        <input type="text" style="width:65px;" class="form-control input-sm " readonly id="txtInspQty" ng-model="vm.lotQty">
         <button class="btn btn-default" ng-click="vm.onclickTrace()">Serial Numbers</button>
         <button class="btn btn-default" ng-click="vm.onclickIpInsp()">IP Inspection</button>
       </div>
@@ -25,13 +25,13 @@
           <label for="txtPartNum" class='input-sm '>Part Number:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" style="width:300px;" value='abc-123-789-XYZ' readonly class="form-control input-sm" id="txtPartNum">
+          <input type="text" style="width:300px;" readonly class="form-control input-sm" id="txtPartNum" ng-model="vm.partNumber">
         </div>
         <div class='col-sm-2 text-right'>
           <label for="txtWorkOrder" class='input-sm '>Work Order:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" class="form-control input-sm" readonly id="txtWorkOrder">
+          <input type="text" class="form-control input-sm" readonly id="txtWorkOrder" ng-model="vm.workOrder">
         </div>
       </div>
       <div class="row">
@@ -39,13 +39,13 @@
           <label for="txtDescription" class='input-sm '>Description:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" style="width:300px;" class="form-control input-sm" readonly id="txtDescription">
+          <input type="text" style="width:300px;" class="form-control input-sm" readonly id="txtDescription" ng-model="vm.partDesc">
         </div>
         <div class='col-sm-2 text-right'>
           <label for="txtHostOrder" class='input-sm '>Host Order Number:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" class="form-control input-sm" readonly id="txtHostOrder">
+          <input type="text" class="form-control input-sm" readonly id="txtHostOrder" ng-model="vm.hostOrderNumber">
         </div>
       </div>
       <div class="row">
@@ -53,15 +53,15 @@
           <label for="txtStepOrder" class='input-sm '>Step Order:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" style="width:65px;" readonly value='0100' class="form-control input-sm" id="txtStepOrder">
+          <input type="text" style="width:65px;" readonly class="form-control input-sm" id="txtStepOrder" ng-model="vm.stepOrder">
           <label for="txtOperationCode" class='input-sm '>Operation Code:</label>
-          <input type="text" style="width:65px;" readonly value='ASSY' class="form-control input-sm" id="txtOperationCode">
+          <input type="text" style="width:65px;" readonly class="form-control input-sm" id="txtOperationCode" ng-model="vm.operationCode">
         </div>
         <div class='col-sm-2 text-right'>
           <label for="txtDrawingRev" class='input-sm '>Drawing Revision:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtDrawingRev">
+          <input type="text" readonly class="form-control input-sm" id="txtDrawingRev" ng-model="vm.drawingRev">
         </div>
       </div>
       <div class="row">
@@ -69,13 +69,13 @@
           <label for="txtCommodityCode" class='input-sm '>Commodity Code:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtCommodityCode">
+          <input type="text" readonly class="form-control input-sm" id="txtCommodityCode" ng-model="vm.commRefNum">
         </div>
         <div class='col-sm-2 text-right'>
           <label for="txtInspectionStyle" class='input-sm '>Inspection Style:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly value='STANDARD LOT' class="form-control input-sm" id="txtInspectionStyle">
+          <input type="text" readonly class="form-control input-sm" id="txtInspectionStyle" ng-model="vm.inspStatus">
         </div>
       </div>
       <div class="row">
@@ -83,13 +83,13 @@
           <label for="txtPartyCriticality" class='input-sm '>Part Criticality Code:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtPartyCriticality">
+          <input type="text" readonly class="form-control input-sm" id="txtPartyCriticality" ng-model="vm.partCriticalityCode">
         </div>
         <div class='col-sm-2 text-right'>
           <label for="txtInspectionType" class='input-sm '>Inspection Type:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" value='DEFAULT' id="txtInspectionType">
+          <input type="text" readonly class="form-control input-sm" id="txtInspectionType" ng-model="vm.typeCode">
         </div>
       </div>
       <div class="row">
@@ -97,13 +97,13 @@
           <label for="txtLocationCode" class='input-sm '>Location Code:</label>
         </div>
         <div class='col-sm-3'>
-          <input type="text" readonly class="form-control input-sm" id="txtLocationCode">
+          <input type="text" readonly class="form-control input-sm" id="txtLocationCode" ng-model="vm.location">
         </div>
         <div class='col-sm-3 text-right'>
           <label for="txtInspectionStarted" class='input-sm '>Date Inspection Started:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtInspectionStarted">
+          <input type="date" readonly class="form-control input-sm" id="txtInspectionStarted" ng-model="vm.dateInsp">
         </div>
       </div>
       <div class="row">
@@ -111,13 +111,13 @@
           <label for="txtWarehouse" class='input-sm '>Warehouse:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtWarehouse">
+          <input type="text" readonly class="form-control input-sm" id="txtWarehouse" ng-model="vm.warehouse">
         </div>
         <div class='col-sm-2 text-right'>
           <label for="txtStartedBy" class='input-sm '>Started By:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtStartedBy">
+          <input type="text" readonly class="form-control input-sm" id="txtStartedBy" ng-model="vm.startedBy">
         </div>
       </div>
       <div class="row">
@@ -125,13 +125,13 @@
           <label for="txtProgramCode" class='input-sm '>Program Code:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtProgramCode">
+          <input type="text" readonly class="form-control input-sm" id="txtProgramCode" ng-model="vm.programCode">
         </div>
         <div class='col-sm-2 text-right'>
           <label for="txtFactoryCode" class='input-sm '>Factory Code:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtFactoryCode">
+          <input type="text" readonly class="form-control input-sm" id="txtFactoryCode" ng-model="vm.factoryCode">
         </div>
       </div>
       <div class="row">
@@ -139,7 +139,7 @@
           <label></label>
         </div>
         <div class='col-sm-4'>
-          <input type="checkbox" class="form-control input-sm" disabled id="cbxReinspection" title='Reinspection'>
+          <input type="checkbox" class="form-control input-sm" disabled id="cbxReinspection" title='Reinspection' ng-model="vm.reinspect">
           <label for="cbxReinspection">Reinspection</label>
         </div>
       </div>
