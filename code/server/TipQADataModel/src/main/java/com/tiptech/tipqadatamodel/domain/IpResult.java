@@ -101,7 +101,7 @@ public class IpResult  implements java.io.Serializable {
        this.defectCode = defectCode;
        this.childNcsn = childNcsn;
        this.revision = revision;
-       this.isTextRevised = isTextRevised;
+       this.setIsTextRevised(isTextRevised);
        this.originatingBusinessUnit = originatingBusinessUnit;
        this.faiResultTrace = faiResultTrace;
        this.faiComplete = faiComplete;
@@ -323,8 +323,15 @@ public class IpResult  implements java.io.Serializable {
     }
     
     public void setIsTextRevised(String isTextRevised) {
-        this.isTextRevised = isTextRevised;
+        if ("true".equals(isTextRevised)) {
+            this.isTextRevised = "T";
+        } else if ("false".equals(isTextRevised)) {
+            this.isTextRevised = "F";
+        } else {
+            this.isTextRevised = isTextRevised;
+        }
     }
+
     public String getOriginatingBusinessUnit() {
         return this.originatingBusinessUnit;
     }
