@@ -323,6 +323,25 @@ public class InspectionDAO extends BaseDAO {
 
     }
 
+    public GHostTrans getGHostTrans(String businessUnit, long ipsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GHostTrans.class);
+        cr.add(Restrictions.eq("inspId", ipsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GHostTrans gHostTrans = (GHostTrans) cr.uniqueResult();
+        return gHostTrans;
+    }
+
+    public GHostTransDisp getGHostTransDisp(String businessUnit, long transId, String serialNum) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GHostTransDisp.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("transId", transId));
+        cr.add(Restrictions.eq("serialNum", serialNum));
+        GHostTransDisp gHostTransDisp = (GHostTransDisp) cr.uniqueResult();
+        return gHostTransDisp;
+    }
+
     public IpRecord getIpRecord(String businessUnit, long ipsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpRecord.class);
@@ -339,7 +358,7 @@ public class InspectionDAO extends BaseDAO {
         cr.add(Restrictions.eq("ipsn", ipsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.addOrder(Order.desc("revision"));
-        List<IpRecordAudit> ipRecordAuditList =  cr.list();
+        List<IpRecordAudit> ipRecordAuditList = cr.list();
         if (ipRecordAuditList == null) {
             ipRecordAudit = new IpRecordAudit();
         } else {
@@ -946,6 +965,9 @@ public class InspectionDAO extends BaseDAO {
                 sb.append(" AND (x.comm_ref_num = :COMM_REF_NUM)  ");
                 if (processUsesOperationCode) {
                     sb.append(" AND (x.operation_code = :OPERATION_CODE) ");
+                } else {
+                    sb.append(" AND ((x.operation_code IS NULL) or (x.operation_code = '')) ");
+
                 }
                 break;
             case "P":

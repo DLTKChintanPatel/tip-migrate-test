@@ -49,7 +49,7 @@ public class MemoService {
     }
     
     public long saveMemo(String moduleType, String businessUnit, String text, Long mtsn) {
-        mtsn = memosDAO.updateMemo(moduleType, businessUnit, text, mtsn);
+        mtsn = memosDAO.updateMemo(moduleType, text, businessUnit, mtsn);
         return mtsn;
     }
     

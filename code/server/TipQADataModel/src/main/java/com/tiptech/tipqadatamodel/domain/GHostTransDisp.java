@@ -32,6 +32,7 @@ public class GHostTransDisp  implements java.io.Serializable {
      private Long ncsn;
 
     public GHostTransDisp() {
+        setNcsn(0L);
     }
 
 	
