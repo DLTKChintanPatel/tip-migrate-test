@@ -57,6 +57,10 @@ class DataService{
         return this.doPut('IPInspectionListing',this.getUser().getUserData());
     }
 
+    getIpInspectionDetails (qryParms) {
+        return this.doPut('IPInspection',qryParms);
+    }
+
     login(loginId){
         return this.doPut('iframe/login',{loginId:loginId});
     }

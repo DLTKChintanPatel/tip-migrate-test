@@ -2,7 +2,7 @@
 import $log from 'hlog';
 
 class IpListingService
-{ //http://localhost:8080/TipQAWeb
+{
   constructor (dataService) {
       this.dataService = dataService;
   }

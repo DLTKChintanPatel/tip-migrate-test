@@ -8,20 +8,25 @@ class IpinspectiondetailController extends ComponentController {
 
         this.Instructions = "Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.";
         this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
-        this.ipdetailservice = IpDetailService;
+        this.ipDetailService = IpDetailService;
+
         this.operationStatus = [];
         this.defectCode = [];
         this.$stateParams = $stateParams;
+
+        this.gridConfiguration = null;
+        this.standardRemarkGridConfiguration = null;
+        this.specificCriteriaDTOList = null;
 
         this.activate();
     }
 
     activate() {
         this.getGridAndData();
-        this.standardRemarkGridConfiguration = this.RenderStandardRemarkGrid();
+        this.standardRemarkGridConfiguration = this.renderStandardRemarkGrid();
     }
 
-    RenderStandardRemarkGrid() {
+    renderStandardRemarkGrid() {
         var data = [
             {
                 "ID": 1,
@@ -118,7 +123,9 @@ class IpinspectiondetailController extends ComponentController {
         }
     }
 
-    RenderTipTech() {
+    renderTipTech() {
+
+
 
         // Lookup Data for drop downs
         var passFail = [
@@ -150,119 +157,14 @@ class IpinspectiondetailController extends ComponentController {
             }
         };
 
-        var gridColumns = [
-            {
-                alignment: this.config.columns.alignment.center,
-                allowEditing: false,
-                caption: 'Criteria Code',
-                cssClass: 'readonly',
-                dataField: 'critCode',
-                width: '70px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                allowEditing: false,
-                caption: 'Description',
-                cssClass: 'readonly',
-                dataField: 'critDesc',
-                width: '141px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Serial Number',
-                dataField: 'serialNumber',
-                lookup: lookups.serialNumber,
-                width: '143px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Piece',
-                dataField: 'piece',
-                width: '57px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Variable Actual',
-                dataField: 'measure',
-                dataType: this.config.columns.dataType.number,
-                format: this.config.columns.format.decimal,
-                width: '57px',
-                cellTemplate: function (container, options) {
-                    $log.info("container", container);
-                    $log.info("options", options);
-                    $log.info("VariableActual", options.data.measure);
-                    if (options.data.measure !== null) {
-                        container[0].innerText = options.data.measure;
-                        container.css('background-color', '#01FFFF');
-                    }
-                }
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Pass/Fail',
-                dataField: 'attribute',
-                lookup: lookups.passfail,
-                width: '63px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                allowEditing: false,
-                caption: 'Target',
-                cssClass: 'readonly',
-                dataField: 'target',
-                width: '51px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                allowEditing: false,
-                caption: 'Sample Qty',
-                cssClass: 'readonly',
-                dataField: 'sampleSize',
-                width: '57px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Pass Qty',
-                dataField: 'passQty',
-                width: '57px',
-                cellTemplate: function (container, options) {
-                    $log.info("options", options);
-                    if (options.data.passQty > 0) {
-                        container[0].innerText = options.data.passQty;
-                        container.css('background-color', '#01FF33');
-                    }
-                }
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Fail Qty',
-                dataField: 'failQty',
-                width: '57px',
-                cellTemplate: function (container, options) {
-                    $log.info("options", options);
-                    if (options.data.failQty > 0) {
-                        container[0].innerText = options.data.failQty;
-                        container.css('background-color', 'red');
-                    }
-                }
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Status',
-                dataField: 'operationStatus',
-                lookup: lookups.statusCodes,
-                width: '66px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Defect Code',
-                dataField: 'defectCode',
-                lookup: lookups.defectCode,
-                width: '66px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                allowEditing: false,
-                caption: 'Row Order',
-                cssClass: 'readonly',
-                dataField: 'rowOrder',
-                width: '57px'
-            }
-        ];
-
         var gridConfig = {
+            bindingOptions:{
+                dataSource: 'vm.specificCriteriaDTOList'
+            },
             allowColumnReordering: true,
             allowColumnResizing: true,
             columnAutoWidth: true,
-            columns: gridColumns,
+            columns: this.ipDetailService.getIpInspectionDetailsColumns(lookups),
             editing: {
                 editMode: 'cell',
                 editEnabled: true
@@ -283,7 +185,7 @@ class IpinspectiondetailController extends ComponentController {
 
         //Do we need to check on three parms for this.
         if (angular.isObject(this.$stateParams.data) && angular.isDefined(this.$stateParams.data.serials)) {
-            return this.ipdetailservice.getIpInspectionDetails(this.$stateParams.data)
+            return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
                 .then(data => {
                     $log.info('JSON data :' + JSON.stringify(data));
                     //Set the Status dropdown items list
@@ -295,17 +197,14 @@ class IpinspectiondetailController extends ComponentController {
                     //Set the list of possible serial numbers on the inpsection.
                     this.serialList = data.serialList;
                     $log.info('JSON data.serialList :' + JSON.stringify(data.serialList));
-                    this.gridConfig = this.RenderTipTech();
-                    this.gridConfig.dataSource = data.specificCriteriaDTOList;
+
+                    this.gridConfiguration = this.renderTipTech();
+                    this.specificCriteriaDTOList = data.specificCriteriaDTOList;
+
                     $log.info('JSON data.specificCriteriaDTOList :' + JSON.stringify(data.specificCriteriaDTOList));
-                    return this.gridConfig;
+                    return this.gridConfiguration;
                 });
         }
-        //else{
-        //    $log.info('grid and data else ' + JSON.stringify(this.config));
-        //     this.gridConfig = this.RenderTipTech();
-        //     return this.gridConfig;
-        // }
     }
 }
 

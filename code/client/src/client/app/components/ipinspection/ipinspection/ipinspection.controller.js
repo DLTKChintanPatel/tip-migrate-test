@@ -7,6 +7,7 @@ class IpinspectionController extends ComponentController {
         super('ipinspection', dataService, $state, $q);
         this.hidden = true;
         this.ipService = IpListingService;
+
         this.gridConfiguration = null;
         this.results = null;
         this.gridInstance = null;
@@ -64,9 +65,8 @@ class IpinspectionController extends ComponentController {
                     $log.info('selecting row ', this.results[0]);
                     this.gridInstance.selectRows(this.results[0]);
                 } else {
-                    this.navToIpInspectionDetail((this.results.length > 0 ? this.setQueryParms(this.results) : null));
+                    this.navToIpInspectionDetail(this.results);
                 }
-
             });
     }
 
@@ -80,31 +80,16 @@ class IpinspectionController extends ComponentController {
     }
 
     navToIpInspectionDetail(e) {
-        $log.info('navToIpInspectionDetail');
         let parms = {};
-        if (angular.isObject(e) && angular.isObject(e.data)) {
-            $log.info('navToIpInspectionDetail, e.data is ', angular.toJson(e.data));
-            this.partNumber = e.data.partNumber;
-            this.description = e.data.partDesc;
-            parms = this.setQueryParms(e.data);
+        if (angular.isObject(e[0])) {
+            parms = this.setQueryParms(e[0]);
         }
-
+        $log.info('navToIpInspectionDetail,  parms are  ', angular.toJson(parms));
         this.$state.go("app.ipinspectiondetail", {data: parms});
     }
 
     setQueryParms(data) {
-        let parms = super.getUser().getUserData();
-
-        let serialArr = [];
-        serialArr.push(data.serialNum);
-        $log.info('serialArr is ', serialArr, ' parms.serials is ', parms.serials, ' data.serialNum is ', data.serialNum);
-        parms.serials = serialArr;
-        parms.stepOrder = data.stepOrder;
-        parms.subStepOrder = data.stepOrderSub;
-
-        $log.info('Parms for Detail: ' + JSON.stringify(parms));
-
-        return parms;
+        return angular.merge({},super.getUser().getUserData(),data);
     }
 }
 
