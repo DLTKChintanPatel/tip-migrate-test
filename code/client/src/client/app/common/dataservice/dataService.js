@@ -26,11 +26,38 @@ class DataService{
         return USER.get(this);
     }
 
-    getNonConformanceReassignPersonOrApprovalGroup(queryData){
-        //url:findPersonOrApprGrp
-        $log.info('DataService::getNonConformanceReassignPersonOrApprovalGroup.. sending: ',queryData);
-        let url = this.API_BASE_URL+'findPersonOrApprGrp';
+    doPut(api, queryData){
+        let url = this.API_BASE_URL + api;
+        $log.info('DataService::doPut to [',url,'] parms [',queryData,']');
         return HTTP.get(this).put(url, queryData);
+        /*
+        var promise = HTTP.get(this).put(url, queryData).then( result => {
+
+
+            if(!angular.isObject(result) || !angular.isDefined(result.message)
+            || angular.equals(result.message,'Service failed due to unexpected exception.')){
+                throw 'Error executing put '+url+' with parameters '+angular.fromJson(queryData)+', ERROR: ',angular.fromJson(result);
+            }
+
+            //return the result that will get picked up in the callers "then"
+            return result;
+        });
+
+        //return the promise
+        return promise;
+    */
+    }
+
+    getNonConformanceReassignPersonOrApprovalGroup(queryData){
+        return this.doPut('findPersonOrApprGrp', queryData);
+    }
+
+    getIpInspectionListing () {
+        return this.doPut('IPInspectionListing',this.getUser().getUserData());
+    }
+
+    login(loginId){
+        return this.put('iframe/login',{loginId:loginId});
     }
 
     getNonconformanceList(user) {
@@ -151,18 +178,6 @@ class DataService{
             ]
         };
         return Q.get(this).when(result);
-    }
-
-
-
-    getIPInspectionList() {
-        $log.info("DataService::getIPInspectionList");
-        return Q.get(this).when(72);
-    }
-
-    login(loginId){
-        let url = this.API_BASE_URL+'iframe/login';
-        return HTTP.get(this).put(url, {loginId: loginId});
     }
 
     static factory($q, $http, restService) {

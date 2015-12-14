@@ -26,6 +26,7 @@ System.config({
     "babel-runtime": "npm:babel-runtime@5.8.34",
     "bootstrap": "github:twbs/bootstrap@3.3.6",
     "capaj/jspm-hot-reloader": "github:capaj/jspm-hot-reloader@0.3.0",
+    "christopherthielen/ui-router-extras": "github:christopherthielen/ui-router-extras@0.1.0",
     "core-js": "npm:core-js@1.2.6",
     "css": "github:systemjs/plugin-css@0.1.20",
     "font-awesome": "npm:font-awesome@4.5.0",

@@ -6,8 +6,7 @@ import $log from 'hlog';
 
 class NcReassignService {
 
-    constructor($q,dataService) {
-        this.$q = $q;
+    constructor(dataService) {
         this.dataService = dataService;
     }
 
@@ -71,11 +70,9 @@ class NcReassignService {
         });
     }
 
-    static factory($q, dataService) {
+    static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new NcReassignService($q, dataService);
+        return new NcReassignService(dataService);
     }
 }
-
-//NcReassignService.factory.$inject = ['$q', 'dataService'];
 export default NcReassignService;

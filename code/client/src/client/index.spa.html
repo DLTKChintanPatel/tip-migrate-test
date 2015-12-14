@@ -10,6 +10,7 @@
             if(data.command === undefined) {
                 console.log("Storing data into localStorage " + JSON.stringify(event.data));
                 localStorage.setItem('ngStorage-initialData', JSON.stringify(event.data));
+                debugger;
                 parent.postMessage('DataReceived', '*');
             }else{
                 console.log("garbage message");

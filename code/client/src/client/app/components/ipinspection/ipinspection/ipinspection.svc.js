@@ -1,29 +1,70 @@
 'use strict';
 import $log from 'hlog';
 
-const HTTP = new WeakMap();
-const REST = new WeakMap();
-
 class IpListingService
 { //http://localhost:8080/TipQAWeb
-  constructor ($http, restService) {
-    HTTP.set(this, $http);
-    REST.set(this,restService);
+  constructor (dataService) {
+      this.dataService = dataService;
   }
 
-  getIpInspectionListing (qryParms) {
-    let url = REST.get(this).getUrl() + '/IPInspectionListing';
-    $log.info('getIpInspectionListing(), accessing url: ' + url);
-    return HTTP.get(this).put(url, qryParms).then(result => result.data);
+  getIpInspectionListing () {
+    return this.dataService.getIpInspectionListing().then(result => result.data);
   }
 
-  static dataFactory ($http,restService) {
- //   $log.info( common.restService);
-    return new IpListingService($http, restService);
+  getIpInspectionListingColumnDefinitions(){
+      return [
+          {
+              alignment: "center",
+              dataField: 'serialNum',
+              caption: 'Serial Number'
+          },{
+              alignment: "center",
+              dataField: 'ispn',
+              caption: 'SequenceNumber'
+          },{
+              alignment: "center",
+              dataField: 'ispnStatus',
+              caption: 'Status'
+          },{
+              alignment: "center",
+              dataField: 'operationCode',
+              caption: 'Operation'
+          },{
+              alignment: "center",
+              dataField: 'stepOrder',
+              caption: 'StepOrder'
+          },{
+              alignment: "center",
+              dataField: 'stepOrderSub',
+              caption: 'SubStepOrder'
+          },{
+              alignment: "center",
+              dataField: 'dateInsp',
+              caption: 'Date Started',
+              dataType: 'date'
+          },{
+              alignment: "center",
+              dataField: 'startedBy',
+              caption: 'Started By'
+          },{
+              alignment: "center",
+              dataField: 'dateCompleted',
+              caption: 'Date Completed',
+              dataType: 'date'
+          },{
+              alignment: "center",
+              dataField: 'inspBy',
+              caption: 'Completed By'
+          }
+      ];
+  }
+
+  static dataFactory (dataService) {
+    return new IpListingService(dataService);
   }
 }
 
-IpListingService.dataFactory.$inject = ['$http', 'restService'];
+IpListingService.dataFactory.$inject = ['dataService'];
 
 angular.module('IpListingService', [])
       .factory('IpListingService', IpListingService.dataFactory);

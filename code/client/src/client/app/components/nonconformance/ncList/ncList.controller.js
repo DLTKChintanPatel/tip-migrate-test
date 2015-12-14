@@ -1,4 +1,3 @@
-
 'use strict';
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
@@ -12,12 +11,14 @@ class NcListController extends NonConformanceController{
         this.partNumber = null;
         this.description = null;
 
-        this.getGridAndData(super.getUser().getUserData());
+        var postMessage = null;
+        this.getGridAndData(super.getUser(), postMessage);
 
         $log.info("NcListController Constructor");
     }
 
-    getGridAndData(user){
+    getGridAndData(user) {
+        debugger;
         return this.ncListService.getData(user)
             .then(data => {
                 if (data.length === 1){

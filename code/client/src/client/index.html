@@ -1,6 +1,5 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <title>TipTechQA iFrame Wrapper</title>
@@ -32,7 +31,7 @@
                             <a href="#" role="tab" data-toggle="tab" onclick="setURL('nonconformance/nclist', nonconformancePostMessage)">Nonconformance</a>
                         </li>
                         <li role="presentation">
-                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration/tclist', tcPostMessage)">Operational Configuration</a>
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('traceableconfiguration/tclist',tcPostMessage)">Operational Configuration</a>
                         </li>
                         <li role="presentation">
                             <a href="#" role="tab" data-toggle="tab" onclick="setURL('ipinspection', ipInspectionPostMessage)">IP Inspection</a>
@@ -57,7 +56,6 @@
         </div>
     </div>
     <script>
-
 
         var dummy = true;
 
@@ -85,59 +83,48 @@
             releaseNum: null,
             warehouse: null,
             programCode: null,
-            processCodes: null,
-            dummyLogin: dummy
+            processCodes: null
         };
 
         var nonconformancePostMessage = {
             atRework: "N",
-            loginId: "vps",
             businessUnit: "DEM",
-            orderNum: "123456",
-            operation: "IRD",
-            stepOrder: "1",
-            subStepOrder: "1",
-            serials: [
-                "GE1234",
-                "GE1235",
-                "GE1236",
-                "GE1237"
-            ],
-            lotQty: "4",
-            ncType: "PD",
-            partNum: "20-8988",
-            partRev: "A",
-            inspectionQty: 4,
-            ncQty: 4,
-            drawingNum: "A101",
-            drawingRev: "A1",
-            supplierPart: "0129",
             buyer: "44503218",
-            summary: "Wrong Color",
-            customerNum: "464948",
             commodity: "CCA",
             contract: "111548",
-            project: "A1215",
+            customerNum: "464948",
+            drawingNum: "A101",
+            drawingRev: "A1",
+            factory: "FC 1",
+            inspectionQty: 4,
+            location: "CALIF",
+            loginID: "200018544",
+            lotQty: "4",
+            ncQty: 4,
+            ncType: "PD",
+            orderNum: "J100714-01",
+            operation: "INSP02",
+            partCost: 255,
+            partNum: "20-8988",
+            partRev: "A",
+            planner: "44503219",
             priority: "B",
             programCode: "PGC01",
-            planner: "44503219",
-            location: "CALIF",
-            partCost: 255,
-            factory: "FC 1",
+            project: "A1215",
+            serials: ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"],
+            stepOrder: "10",
+            subStepOrder: "1",
+            supplierPart: "0129",
+            summary: "Wrong Color",
             workCenter: "WC100"
-        };
+        }
 
         var tcPostMessage = {
             "businessUnit": "DEM",
             "orderNum": "123456",
             loginId: "vps",
-            "serials": [
-                "GE1234",
-                "GE1235",
-                "GE1236",
-                "GE1237"
-            ]
-        };
+            "serials": ["GE1234", "GE1235", "GE1236", "GE1237"]
+        }
 
         //listener for postmessage
         if (window.addEventListener) {
@@ -157,8 +144,9 @@
 
         function listener(event) {
             //now url
-            const url = `./index.spa.html#/app/${urlToNavigateTo}`;
-            console.log(`Child receviedPost message, navigating to url now ${url}`);
+            var url = `./index.spa.html#/app/${urlToNavigateTo}`;
+
+            console.log("Child receviedPost message, navigating to url now " + url);
             iframe.src = url;
         }
 

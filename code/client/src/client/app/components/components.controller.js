@@ -13,10 +13,85 @@ class ComponentController {
         this.$q = $q;
         this.name = name;
         this.$state = $state;
+
+        // summary
+        // http://js.devexpress.com/Documentation/Guide/UI_Widgets/Data_Grid/Summaries/?version=15_1#Custom_Aggregate_Functions
+
+        // config contains devextreme specific config values from
+        // http://js.devexpress.com/Documentation/ApiReference/UI_Widgets/dxDataGrid/Configuration/?version=15_1
+        this.config = {
+            "columns": {
+                "alignment": {
+                    "right": "right",
+                    "left": "left",
+                    "center": "center",
+                    "undefined": undefined
+                },
+                "dataType": {
+                    "string": "string",
+                    "number": "number",
+                    "date": "date",
+                    "boolean": "boolean"
+                },
+                "format": {
+                    "currency": "currency",
+                    "fixedPoint": "fixedPoint",
+                    "percent": "percent",
+                    "decimal": "decimal",
+                    "exponential": "exponential",
+                    "largeNumber": "largeNumber",
+                    "thousands": "thousands",
+                    "millions": "millions",
+                    "billions": "billions",
+                    "trillions": "trillions",
+                    "longDate": "longDate",
+                    "longTime": "longTime",
+                    "monthAndDay": "monthAndDay",
+                    "monthAndYear": "monthAndYear",
+                    "quarterAndYear": "quarterAndYear",
+                    "shortDate": "shortDate",
+                    "shortTime": "shortTime",
+                    "millisecond": "millisecond",
+                    "day": "day",
+                    "month": "month",
+                    "quarter": "quarter",
+                    "year": "year"
+                }
+            },
+            "summaryType": {
+                "sum": "sum",
+                "min": "min",
+                "max": "max",
+                "avg": "avg",
+                "count": "count",
+                "custom": "custom"
+            }
+        }
+
     }
 
     getUser(){
         return USER.get(this);
+    }
+
+    //TODO: Clean this up..
+    hasMoreThanOneRow(data){
+        let result = false;
+        $log.info('ComponentController::hasMoreThanOneRow() ',data);
+        if(angular.isObject(data)){
+            $log.info("isObject(true)!");
+            if(!angular.isDefined(data.message) || !~data.message.indexOf('error')){
+                $log.info('data.message is not defined or it does not contain the word error');
+                if(data.length > 1){
+                    $log.info('data.length > 1!!');
+                    result = true;
+                }
+            }else{
+                $log.info('data.message isDefined or message has the word error in it');
+                $log.info('MESSAGE> ',data.message);
+            }
+        }
+        return this.$q.when(result);
     }
 
     //this used to be called from this constructor. but.. since we can't
