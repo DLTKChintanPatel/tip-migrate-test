@@ -16,6 +16,8 @@ class UserService {
         this.$localStorage = $localStorage;
     }
 
+
+    //TODO: Wrap this entier thing in a promise so we can reject it to force the router to re-resolve
     validateUser(initialData){
         this.postMessageData = angular.fromJson(initialData);
         $log.info("PostMessageData from $localStorage is: ",this.postMessageData);
@@ -25,6 +27,7 @@ class UserService {
         /*
         I know the below is cut and pasted. someone can tweak this. but for future use remove it anywa
         TODO: remove after dev or incorporate it into a proper $httpBackend
+        TODO: Yes it's horrible. but login method takes 1 parameter, and not a url,  so we get a copy n paste
          */
 
         if(this.postMessageData.dummyLogin){
@@ -38,6 +41,9 @@ class UserService {
 
                 this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
                 REST.get(this).setUser(this.user);
+
+                //flush storage
+                this.$localStorage.$reset();
 
                 return this.user;
             });
@@ -53,6 +59,9 @@ class UserService {
 
                 this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
                 REST.get(this).setUser(this.user);
+
+                //flush storage
+                this.$localStorage.$reset();
 
                 return this.user;
             });

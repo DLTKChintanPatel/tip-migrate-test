@@ -27,8 +27,10 @@ class DataService{
 
     doPut(api, queryData){
         let url = this.API_BASE_URL + api;
-        $log.info('DataService::doPut to [',url,'] parms [',queryData,']');
-        return HTTP.get(this).put(url, queryData);
+        let queryJson = angular.toJson(queryData);
+
+        $log.info('DataService::doPut to [',url,'] parms [',queryJson,']');
+        return HTTP.get(this).put(url, queryJson);
         /*
         var promise = HTTP.get(this).put(url, queryData).then( result => {
 
@@ -56,7 +58,7 @@ class DataService{
     }
 
     login(loginId){
-        return this.put('iframe/login',{loginId:loginId});
+        return this.doPut('iframe/login',{loginId:loginId});
     }
 
     getNonconformanceList() {

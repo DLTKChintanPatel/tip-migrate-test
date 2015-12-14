@@ -87,6 +87,8 @@ class ComponentController {
                 if(data.length > 1){
                     $log.info('data.length > 1!!');
                     result = true;
+                }else{
+                    $log.info('data.length is <= 1!!');
                 }
             }else{
                 $log.info('data.message isDefined or message has the word error in it');
@@ -94,7 +96,7 @@ class ComponentController {
             }
         }
 
-        return this.$q.when(result);
+        return (result);
     }
 
     //this used to be called from this constructor. but.. since we can't

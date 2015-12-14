@@ -31,6 +31,7 @@ let appModule = angular.module('app', [
                     user: function(userService, $localStorage){
                         "use strict";
                         $log.info("in /app resolve, valdiating user");
+                        $localStorage.$sync();
                         var aUser = userService.validateUser($localStorage.initialData);
                         return aUser;
                     }
