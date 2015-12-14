@@ -14,6 +14,61 @@ class ComponentController {
         this.name = name;
         this.$state = $state;
 
+
+        // summary
+        // http://js.devexpress.com/Documentation/Guide/UI_Widgets/Data_Grid/Summaries/?version=15_1#Custom_Aggregate_Functions
+
+        // config contains devextreme specific config values from
+        // http://js.devexpress.com/Documentation/ApiReference/UI_Widgets/dxDataGrid/Configuration/?version=15_1
+        this.config = {
+            "columns": {
+                "alignment": {
+                    "right": "right",
+                    "left": "left",
+                    "center": "center",
+                    "undefined": undefined
+                },
+                "dataType": {
+                    "string": "string",
+                    "number": "number",
+                    "date": "date",
+                    "boolean": "boolean"
+                },
+                "format": {
+                    "currency": "currency",
+                    "fixedPoint": "fixedPoint",
+                    "percent": "percent",
+                    "decimal": "decimal",
+                    "exponential": "exponential",
+                    "largeNumber": "largeNumber",
+                    "thousands": "thousands",
+                    "millions": "millions",
+                    "billions": "billions",
+                    "trillions": "trillions",
+                    "longDate": "longDate",
+                    "longTime": "longTime",
+                    "monthAndDay": "monthAndDay",
+                    "monthAndYear": "monthAndYear",
+                    "quarterAndYear": "quarterAndYear",
+                    "shortDate": "shortDate",
+                    "shortTime": "shortTime",
+                    "millisecond": "millisecond",
+                    "day": "day",
+                    "month": "month",
+                    "quarter": "quarter",
+                    "year": "year"
+                }
+            },
+            "summaryType": {
+                "sum": "sum",
+                "min": "min",
+                "max": "max",
+                "avg": "avg",
+                "count": "count",
+                "custom": "custom"
+            }
+        }
+
     }
 
     getUser(){

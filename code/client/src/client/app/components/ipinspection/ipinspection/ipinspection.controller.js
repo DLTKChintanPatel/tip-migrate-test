@@ -3,7 +3,7 @@ import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class IpinspectionController extends ComponentController {
-    constructor(IpListingService, $state, dataService, $q) {
+    constructor(IpListingService, $state, $stateParams, dataService, $q) {
         super('ipinspection', dataService, $state, $q);
         this.hidden = true;
         this.ipService = IpListingService;
@@ -97,7 +97,8 @@ class IpinspectionController extends ComponentController {
         let parms = super.getUser().getUserData();
 
         let serialArr = [];
-        serialArr.concat(data.serialNum);
+        serialArr.push(data.serialNum);
+        $log.info('serialArr is ',serialArr, ' parms.serials is ',parms.serials, ' data.serialNum is ',data.serialNum);
         parms.serials = serialArr;
         parms.stepOrder = data.stepOrder;
         parms.subStepOrder = data.stepOrderSub;

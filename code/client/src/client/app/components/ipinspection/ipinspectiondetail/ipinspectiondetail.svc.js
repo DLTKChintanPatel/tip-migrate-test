@@ -75,18 +75,17 @@ class IpDetailService
     $log.info('getIpInspectionDetails(), accessing url: ' + url);
     $log.warn('Parms ' + JSON.stringify(qryParms));
 
-    let serialArr = [];
-    serialArr.push(qryParms.serialNum);
-
+      /*
     let myParms = {
-         businessUnit: qryParms.businessUnit,
+        businessUnit: qryParms.businessUnit,
       masterBusinessUnit: qryParms.masterBusinessUnit,
       orderNum: qryParms.orderNum,
       operation: qryParms.operation,
       stepOrder: qryParms.stepOrder,
       subStepOrder: qryParms.stepOrderSub,
-      serials: serialArr,
-      /*
+      serials: qryParms.serials,
+        ipType: qryParms.ipType
+
       businessUnit: "DEM",
       masterBusinessUnit: "MBU",
       orderNum: "BOB100",
@@ -146,11 +145,12 @@ class IpDetailService
           }
       }
 
-        */
+
       }
         $log.error('myParms ' + JSON.stringify(myParms));
+        */
 
-        return HTTP.get(this).put(url, myParms /*qryParms*/
+        return HTTP.get(this).put(url, qryParms/* myParms qryParms*/
    ).then(result => result.data);
   }
 
