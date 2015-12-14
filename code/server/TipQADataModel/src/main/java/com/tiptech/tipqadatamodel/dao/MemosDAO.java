@@ -2,6 +2,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpMemoHist;
 import com.tiptech.tipqadatamodel.domain.IpMemoText;
+import com.tiptech.tipqadatamodel.domain.NcMemoHist;
+import com.tiptech.tipqadatamodel.domain.NcMemoText;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
@@ -31,6 +33,8 @@ public class MemosDAO extends BaseDAO {
     public MemosDAO() {
         memoTextTableMap.put("IP_MEMO_HIST", IpMemoHist.class);
         memoTextTableMap.put("IP_MEMO_TEXT", IpMemoText.class);
+        memoTextTableMap.put("NC_MEMO_TEXT", NcMemoText.class);
+        memoTextTableMap.put("NC_MEMO_HIST", NcMemoHist.class);
     }
 
     private long getMemoSN(String moduleType, String rStatus, String businessUnit) {

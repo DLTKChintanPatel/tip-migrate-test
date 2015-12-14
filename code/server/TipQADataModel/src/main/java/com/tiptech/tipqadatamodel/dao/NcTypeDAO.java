@@ -1,0 +1,61 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.NcTypeHist;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author lgh
+ */
+
+@Repository
+@Transactional
+public class NcTypeDAO {
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    public NcType getNcType(String aTypeCode, long aTypeRev, String aBusinessUnit) {
+        NcType ncType;
+        
+        if (aTypeRev > 0) {
+            NcTypeHist ncTypeHist = getNcTypeHist(aTypeCode, aTypeRev, aBusinessUnit);
+            ncType = new NcType();
+            BeanUtils.copyProperties(ncTypeHist, ncType);
+        } else { //lgh 12/9/2015: get current type from NC_TYPE
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(NcType.class);
+
+            cr.add(Restrictions.eq("typeCode", aTypeCode));
+            cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+            ncType = (NcType) cr.uniqueResult();
+        }
+        
+        return ncType;
+    }
+    
+    private NcTypeHist getNcTypeHist(String aTypeCode, long aTypeRev, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypeHist.class);
+        
+        cr.add(Restrictions.eq("typeCode", aTypeCode));
+        cr.add(Restrictions.eq("typeRev", aTypeRev));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        NcTypeHist ncTypeHist = (NcTypeHist) cr.uniqueResult(); 
+        
+        return ncTypeHist;
+    }
+}
