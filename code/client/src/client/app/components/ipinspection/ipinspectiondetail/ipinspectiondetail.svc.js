@@ -5,7 +5,7 @@ const HTTP = new WeakMap();
 const REST = new WeakMap();
 
 class IpDetailService
-{ 
+{
   constructor ($http, restService) {
     HTTP.set(this, $http);
     REST.set(this,restService);
@@ -14,7 +14,7 @@ class IpDetailService
 
   getIpInspectionMemo (qryParms) {
     let url = REST.get(this).getUrl() + '/IPInspection/memotext';
-    
+
        return HTTP.get(this).put(url,
     {
     businessUnit: "DEM",
@@ -69,23 +69,24 @@ class IpDetailService
       }
     }).then(result => result.data);
   }
-  
+
   getIpInspectionDetails (qryParms) {
     let url = REST.get(this).getUrl() + '/IPInspection';
     $log.info('getIpInspectionDetails(), accessing url: ' + url);
     $log.warn('Parms ' + JSON.stringify(qryParms));
-    
+
     let serialArr = [];
     serialArr.push(qryParms.serialNum);
-    
+
     let myParms = {
-  /*    businessUnit: qryParms.businessUnit,
+         businessUnit: qryParms.businessUnit,
       masterBusinessUnit: qryParms.masterBusinessUnit,
       orderNum: qryParms.orderNum,
       operation: qryParms.operation,
       stepOrder: qryParms.stepOrder,
       subStepOrder: qryParms.stepOrderSub,
-      serials: serialArr,   */
+      serials: serialArr,
+      /*
       businessUnit: "DEM",
       masterBusinessUnit: "MBU",
       orderNum: "BOB100",
@@ -145,6 +146,7 @@ class IpDetailService
           }
       }
 
+        */
       }
         $log.error('myParms ' + JSON.stringify(myParms));
 

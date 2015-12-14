@@ -9,7 +9,7 @@ class IpinspectionController extends ComponentController {
         this.ipService = IpListingService;
         this.gridConfiguration = null;
         this.results = null;
-
+        this.gridInstance=null;
         this.activate();
     }
 
@@ -29,6 +29,10 @@ class IpinspectionController extends ComponentController {
             onRowClick: (e) => {
                 this.navToIpInspectionDetail(e);
             },
+            onInitialized:(e) => {
+                $log.info('Setting gridInstance to ',e.component);
+                this.gridInstance = e.component;
+            },
             selection: {mode: 'single'},
             stateStoring: {
                 enabled: true,
@@ -40,55 +44,60 @@ class IpinspectionController extends ComponentController {
                 showNavigationButtons: true,
                 allowedPageSizes: [5, 10, 20]
             },
+            selectionChanged: (selecteditems) => {
+                var data = selecteditems.selectedRowsData[0];
+                $log.info(selectedItems);
+            },
             paging: {
                 pageSize: 8
             },
             wordWrapEnabled: true
         };
 
-        this.getGridAndData();
+
+        this.getGridAndData()
+            .then(hasMoreThanOne => {
+                if(hasMoreThanOne){
+                    $log.info('IpInspectionController::hasMoreThanOne() ',hasMoreThanOne);
+                    if(hasMoreThanOne){
+                        //selecting row!
+                        //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
+                        $log.info('selecting row ',this.results[0]);
+                        this.gridInstance.selectRows(this.results[0]);
+                    }else{
+                        this.navToIpInspectionDetail((this.results.length > 0 ? this.setQueryParms(this.results) : null));
+                    }
+                }
+            });
     }
 
     getGridAndData() {
         return this.ipService.getIpInspectionListing()
             .then(data => {
                 $log.info("Received: ",data);
-
-                if (data.length == 1 || data.length == 0) {
-                    $log.info('1 row returned.');
-                    this.navToIpInspectionDetail((data.length == 1 ? this.setQueryParms(data) : null));
-                }
-
-                else {
-                    $log.info('more than 1 row returned.');
-
-                    this.results = data;
-
-                    this.partNumber = data[0].partNumber;
-                    this.description = data[0].partDesc;
-                    return this.gridConfiguration;
-                }
+                this.results = data;
+                return(this.hasMoreThanOneRow(data));
             });
     }
 
     navToIpInspectionDetail(e) {
         $log.info('navToIpInspectionDetail');
-        if (!angular.isObject(e)) {
-            this.$state.go("app.ipinspectiondetail");
-        }
-        else {
-            $log.info('else e:' + JSON.stringify(e.data));
+        let parms = {};
+        if (angular.isObject(e) && angular.isObject(e.data)) {
+            $log.info('navToIpInspectionDetail, e.data is ', angular.toJson(e.data));
             this.partNumber = e.data.partNumber;
             this.description = e.data.partDesc;
-            this.$state.go("app.ipinspectiondetail", {data: this.setQueryParms(e.data)});
+            parms = this.setQueryParms(e.data);
         }
+
+        this.$state.go("app.ipinspectiondetail", {data: parms});
     }
 
     setQueryParms(data) {
         let parms = super.getUser().getUserData();
 
         let serialArr = [];
-        serialArr.push(data.serialNum);
+        serialArr.concat(data.serialNum);
         parms.serials = serialArr;
         parms.stepOrder = data.stepOrder;
         parms.subStepOrder = data.stepOrderSub;
