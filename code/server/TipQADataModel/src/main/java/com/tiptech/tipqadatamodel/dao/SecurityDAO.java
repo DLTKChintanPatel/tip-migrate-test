@@ -2,6 +2,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -21,9 +23,16 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class SecurityDAO extends BaseDAO {
 
-    @Autowired
-    private SessionFactory sessionFactory;
-
+    public List<SnPwadmin>  getIpRecord(List securityGroupList, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnPwadmin.class);
+        cr.add(Restrictions.in("securityGroup", securityGroupList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<SnPwadmin>  snPwadminList =  cr.list();
+        return snPwadminList;
+    }
+    
+    
     public List<AcSecurityGroup> getSecurityGroups(String loginId, String businessUnit) {
 
         StringBuilder sb = new StringBuilder(2000);

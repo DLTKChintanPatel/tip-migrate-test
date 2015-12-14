@@ -3,6 +3,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListResponseDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupRequestDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaweb.service.TraceableConfigurationListService;
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +29,19 @@ public class TraceableConfigurationListController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/getTraceableConfigurationSetup", method = RequestMethod.PUT)
+    public TraceableConfigurationSetupResponseDTO getTraceableConfiguration(@RequestBody TraceableConfigurationSetupRequestDTO request) throws Exception{
+        try {
+            TraceableConfigurationSetupResponseDTO response = traceableConfigurationListService.getTraceableConfigurationSetup(request);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            TraceableConfigurationSetupResponseDTO response = new TraceableConfigurationSetupResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
