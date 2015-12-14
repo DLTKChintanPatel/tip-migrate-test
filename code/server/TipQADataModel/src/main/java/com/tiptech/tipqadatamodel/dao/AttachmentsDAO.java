@@ -21,14 +21,6 @@ import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
 import org.hibernate.Query;
-import org.springframework.beans.BeanUtils;
-//import java.io.BufferedReader;
-//import java.sql.Clob;
-//import org.springframework.beans.BeanUtils;
-//import org.hibernate.SessionFactory;
-//import org.springframework.beans.factory.annotation.Autowired;
-//import org.springframework.stereotype.Repository;
-//import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -99,6 +91,7 @@ public class AttachmentsDAO {
         List<AttachmentResponseDTO> responseList = new ArrayList(resultList.size());
         resultList.stream().map((attachment) -> {
             AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
+            responseDTO.setAttachmentGrp(aRequest.getAttachmentGrp());
             responseDTO.setAtSn((BigDecimal) attachment[0]);
             responseDTO.setAtRev((BigDecimal) attachment[1]);
             responseDTO.setFilename((String) attachment[2]);
