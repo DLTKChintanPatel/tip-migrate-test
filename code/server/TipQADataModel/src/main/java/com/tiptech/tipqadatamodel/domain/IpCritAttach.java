@@ -75,6 +75,7 @@ public class IpCritAttach  implements java.io.Serializable {
     public void setAtRev(long atRev) {
         this.atRev = atRev;
     }
+    
     public String getFilename() {
         return this.filename;
     }
