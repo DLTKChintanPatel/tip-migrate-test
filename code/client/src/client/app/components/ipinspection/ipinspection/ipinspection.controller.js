@@ -9,7 +9,7 @@ class IpinspectionController extends ComponentController {
         this.ipService = IpListingService;
         this.gridConfiguration = null;
         this.results = null;
-        this.gridInstance=null;
+        this.gridInstance = null;
         this.activate();
     }
 
@@ -17,7 +17,7 @@ class IpinspectionController extends ComponentController {
 
         this.gridConfiguration = {
             bindingOptions: {
-              dataSource: 'vm.results'
+                dataSource: 'vm.results'
             },
             allowColumnReordering: true,
             allowColumnResizing: true,
@@ -29,8 +29,8 @@ class IpinspectionController extends ComponentController {
             onRowClick: (e) => {
                 this.navToIpInspectionDetail(e);
             },
-            onInitialized:(e) => {
-                $log.info('Setting gridInstance to ',e.component);
+            onInitialized: (e) => {
+                $log.info('Setting gridInstance to ', e.component);
                 this.gridInstance = e.component;
             },
             selection: {mode: 'single'},
@@ -57,26 +57,25 @@ class IpinspectionController extends ComponentController {
 
         this.getGridAndData()
             .then(hasMoreThanOne => {
-                if(hasMoreThanOne){
-                    $log.info('IpInspectionController::hasMoreThanOne() ',hasMoreThanOne);
-                    if(hasMoreThanOne){
-                        //selecting row!
-                        //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
-                        $log.info('selecting row ',this.results[0]);
-                        this.gridInstance.selectRows(this.results[0]);
-                    }else{
-                        this.navToIpInspectionDetail((this.results.length > 0 ? this.setQueryParms(this.results) : null));
-                    }
+                $log.info('IpInspectionController::hasMoreThanOne() ', hasMoreThanOne);
+                if (hasMoreThanOne) {
+                    //selecting row!
+                    //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
+                    $log.info('selecting row ', this.results[0]);
+                    this.gridInstance.selectRows(this.results[0]);
+                } else {
+                    this.navToIpInspectionDetail((this.results.length > 0 ? this.setQueryParms(this.results) : null));
                 }
+
             });
     }
 
     getGridAndData() {
         return this.ipService.getIpInspectionListing()
             .then(data => {
-                $log.info("Received: ",data);
+                $log.info("Received: ", data);
                 this.results = data;
-                return(this.hasMoreThanOneRow(data));
+                return (this.hasMoreThanOneRow(data));
             });
     }
 
@@ -98,7 +97,7 @@ class IpinspectionController extends ComponentController {
 
         let serialArr = [];
         serialArr.push(data.serialNum);
-        $log.info('serialArr is ',serialArr, ' parms.serials is ',parms.serials, ' data.serialNum is ',data.serialNum);
+        $log.info('serialArr is ', serialArr, ' parms.serials is ', parms.serials, ' data.serialNum is ', data.serialNum);
         parms.serials = serialArr;
         parms.stepOrder = data.stepOrder;
         parms.subStepOrder = data.stepOrderSub;
