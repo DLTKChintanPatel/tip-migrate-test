@@ -6,8 +6,8 @@ import './routerdebug/routerdebug.svc';
 import 'gsklee/ngStorage';
 
 export default angular.module('app.common', [
-    'ConsoleLogger','ngStorage',
+    'ConsoleLogger','ngStorage'
 ]).provider('restService', RestServiceProvider)
-    .service('dataService', DataService)
-    .service('userService', UserService);
+    .factory('dataService', DataService.factory)
+    .factory('userService', UserService.factory);
 

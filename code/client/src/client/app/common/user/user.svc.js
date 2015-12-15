@@ -67,6 +67,11 @@ class UserService {
             });
         }
     }
+
+    static factory(dataService, $localStorage) {
+        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
+        return new UserService(dataService,$localStorage);
+    }
 }
 
 export default UserService;

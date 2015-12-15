@@ -58,12 +58,14 @@ let appModule = angular.module('app', [
 
     .run( ($state,$rootScope) => {
         "use strict";
-        $rootScope.$on('$stateChangeError',function(event, toState, toParams, fromState, fromParams, error) {
+        let deRegistrationCallback = $rootScope.$on('$stateChangeError',function(event, toState, toParams, fromState, fromParams, error) {
             event.preventDefault();
             $state.get('error').error = error;
             $state.go('error');
         });
-    })
+
+        $rootScope.$on('$destroy',deRegistrationCallback);
+    });
 
 function ConfigureHttpProvider ($httpProvider) {
     $log.info('Configuring httpProvider');

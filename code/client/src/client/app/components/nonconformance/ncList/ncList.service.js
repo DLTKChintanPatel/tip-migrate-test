@@ -41,9 +41,9 @@ class NcListService {
                         "DateStarted": obj.ncDateCreat,
                         "StartedBy": obj.ncInspector,
                         "DateCompleted": obj.ncDateCls,
-                        "CompletedBy": obj.whoModified,
-                    }
-                }
+                        "CompletedBy": obj.whoModified
+                    };
+                };
 
                 var result = lodash.map(nonconformanceList, dataMapper);
                 //debugger;

@@ -35,7 +35,7 @@ class IpshowheaderController extends ComponentController {
 
 
 
-        this.activate()
+        this.activate();
 	}
 
     activate(){

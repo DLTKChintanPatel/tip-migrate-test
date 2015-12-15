@@ -17,7 +17,7 @@ class IpinspectiondetailController extends ComponentController {
         this.gridConfiguration = null;
         this.standardRemarkGridConfiguration = null;
         this.specificCriteriaDTOList = null;
-        this.entryStateParameters = null;;
+        this.entryStateParameters = null;
         this.data = null;
 
         this.activate();
@@ -89,7 +89,7 @@ class IpinspectiondetailController extends ComponentController {
     navToShowHeader() {
         $log.info("NavToShowHeader");
         this.$state.go('app.ipshowheader',{data:this.entryStateParameters});
-    };
+    }
 
     NavToIpInspection() {
         $log.info("NavToIpInspection");
@@ -105,9 +105,9 @@ class IpinspectiondetailController extends ComponentController {
         $log.info('changeInstructions');
         $log.info(e.data);
 
-        if (undefined !== e.data) {
+        if (angular.isDefined(e) && angular.isObject(e.data)){
             $log.info('ip memo()');
-            $log.info('e.data')
+
             let parms = {
                 serialnum: this.$stateParams.serialnum,
                 steporder: this.$stateParams.steporder,
@@ -200,21 +200,21 @@ class IpinspectiondetailController extends ComponentController {
 
                     this.data = data;
 
-                    $log.info('JSON data :' + JSON.stringify(data));
+                    $log.info('JSON data :' + angular.toJson(data));
                     //Set the Status dropdown items list
                     this.operationStatus = data.gOperationStatusList;
-                    $log.info('JSON data.gOperationStatusList :' + JSON.stringify(data.gOperationStatusList));
+                    $log.info('JSON data.gOperationStatusList :' + angular.toJson(data.gOperationStatusList));
                     //Set the Defect Code dropdown items list
                     this.defectCode = data.defectCodeList;
-                    $log.info('JSON data.defectCodeMap :' + JSON.stringify(data.defectCodeMap));
+                    $log.info('JSON data.defectCodeMap :' + angular.toJson(data.defectCodeMap));
                     //Set the list of possible serial numbers on the inpsection.
                     this.serialList = data.serialList;
-                    $log.info('JSON data.serialList :' + JSON.stringify(data.serialList));
+                    $log.info('JSON data.serialList :' + angular.toJson(data.serialList));
 
                     this.gridConfiguration = this.renderTipTech();
                     this.specificCriteriaDTOList = data.specificCriteriaDTOList;
 
-                    $log.info('JSON data.specificCriteriaDTOList :' + JSON.stringify(data.specificCriteriaDTOList));
+                    $log.info('JSON data.specificCriteriaDTOList :' + angular.toJson(data.specificCriteriaDTOList));
                     return this.gridConfiguration;
                 });
         }

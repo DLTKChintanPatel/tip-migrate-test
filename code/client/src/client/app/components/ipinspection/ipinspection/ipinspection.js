@@ -9,7 +9,7 @@ import * as dx from 'DevExpress/bower-devextreme';
 import ipinspectionComponent from './ipinspection.component';
 
 let ipinspectionModule = angular.module('ipinspection', [
-	'ui.router','dx','ngSanitize','app.common',
+	'ui.router','dx','ngSanitize','app.common'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
