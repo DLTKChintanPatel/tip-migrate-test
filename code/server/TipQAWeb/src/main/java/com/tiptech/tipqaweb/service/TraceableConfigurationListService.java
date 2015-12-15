@@ -2,12 +2,16 @@
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupResponseDTO;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -23,6 +27,9 @@ public class TraceableConfigurationListService {
     @Autowired
     private ItemDAO itemDAO;
     
+    @Autowired
+    SecurityDAO securityDAO;
+            
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(TraceableConfigurationListRequestDTO request) throws Exception{
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
@@ -55,6 +62,35 @@ public class TraceableConfigurationListService {
         SnSetup snSetup = itemDAO.getSnSetup(reqDTO.getBusinessUnit());
         respDTO.setLockULConfgCmnt(snSetup.getLockUlConfgCmnt());
         respDTO.setSubstWorkOrder(snSetup.getSubstWorkOrder());
+        
+        List securityGroupList = new ArrayList(reqDTO.getSecurityGroupMap().values());
+        List<SnPwadmin> snPwadminList = securityDAO.getSnPwadminList(securityGroupList, reqDTO.getBusinessUnit());
+        respDTO.setAllowChangeNontraceFields("F");
+        respDTO.setAllowLowerConfigInsert("F");
+        respDTO.setAllowConfigComplete("F");
+        respDTO.setAllowDeviceApprConfig("F");
+        respDTO.setAllowDevhistPriorConfig("F");
+        
+        for (SnPwadmin snPwadmin: snPwadminList) {
+            if ("T".equals(snPwadmin.getAllowChangeNontraceFields())) {
+                respDTO.setAllowChangeNontraceFields("T");
+            }
+            if ("T".equals(snPwadmin.getAllowLowerConfigInsert())) {
+                respDTO.setAllowLowerConfigInsert("T");
+            }
+            if ("T".equals(snPwadmin.getAllowConfigComplete())) {
+                respDTO.setAllowConfigComplete("T");
+            }
+            if ("T".equals(snPwadmin.getAllowDeviceApprConfig())) {
+                respDTO.setAllowDeviceApprConfig("T");
+            }
+            if ("T".equals(snPwadmin.getAllowDevhistPriorConfig())) {
+                respDTO.setAllowDevhistPriorConfig("T");
+            }
+            if ("T".equals(snPwadmin.getLowerConfigDel())) {
+                respDTO.setLowerConfigDel("T");
+            }
+        }
         
         return respDTO;
     }

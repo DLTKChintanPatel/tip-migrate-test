@@ -151,7 +151,6 @@ public class GBusinessUnit  implements java.io.Serializable {
      private String ncTransType;
      private String oraMaterialLotTransaction;
      private String receiverAsLotCode;
-     private String portalHelpFile;
 
     public GBusinessUnit() {
     }
@@ -402,7 +401,6 @@ public class GBusinessUnit  implements java.io.Serializable {
        this.ncTransType = ncTransType;
        this.oraMaterialLotTransaction = oraMaterialLotTransaction;
        this.receiverAsLotCode = receiverAsLotCode;
-       this.portalHelpFile = portalHelpFile;
     }
    
     public long getGBusinessUnitPk() {
@@ -1385,16 +1383,7 @@ public class GBusinessUnit  implements java.io.Serializable {
     public void setReceiverAsLotCode(String receiverAsLotCode) {
         this.receiverAsLotCode = receiverAsLotCode;
     }
-    public String getPortalHelpFile() {
-        return this.portalHelpFile;
-    }
-    
-    public void setPortalHelpFile(String portalHelpFile) {
-        this.portalHelpFile = portalHelpFile;
-    }
-
-
-
+   
 
 }
 
