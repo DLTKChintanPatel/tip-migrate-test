@@ -17,7 +17,8 @@ class IpinspectiondetailController extends ComponentController {
         this.gridConfiguration = null;
         this.standardRemarkGridConfiguration = null;
         this.specificCriteriaDTOList = null;
-        this.entryStateParameters;
+        this.entryStateParameters = null;;
+        this.data = null;
 
         this.activate();
     }
@@ -181,16 +182,24 @@ class IpinspectiondetailController extends ComponentController {
         return gridConfig;
     }
 
+    isIpClosed(){
+        return angular.isObject(this.data) && angular.equals(this.data.inspStatus,'C');
+    }
+
     getGridAndData() {
         $log.info('ip details getData()');
 
         //Do we need to check on three parms for this.
         if (angular.isObject(this.$stateParams.data) && angular.isDefined(this.$stateParams.data.serials)) {
+
             //make sure we have these
             this.entryStateParameters = this.$stateParams.data;
 
             return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
                 .then(data => {
+
+                    this.data = data;
+
                     $log.info('JSON data :' + JSON.stringify(data));
                     //Set the Status dropdown items list
                     this.operationStatus = data.gOperationStatusList;

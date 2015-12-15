@@ -57,7 +57,7 @@ class IpshowheaderController extends ComponentController {
             this.location = tmpData.location;
             this.warehouse = tmpData.warehouse;
             this.programCode = tmpData.programCode;
-            this.workOrder = tmpData.workOrder;
+            this.workOrder = tmpData.orderNum;
             this.hostOrderNumber = tmpData.hostOrderNumber;
             this.drawingRev = tmpData.drawingRev;
             this.typeCode = tmpData.typeCode;
