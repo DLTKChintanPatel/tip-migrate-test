@@ -7,7 +7,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
-import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.util.Calendar;
 import java.util.List;
 import org.hibernate.SQLQuery;

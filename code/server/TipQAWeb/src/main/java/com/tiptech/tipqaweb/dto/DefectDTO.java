@@ -18,6 +18,9 @@ public class DefectDTO {
     private String defectLocation;
     private String remarks;
     private String measurementText;
+    private String loginId;
+    private String modLinkFrom;
+    private long modLinkSn;
     private List<String> serials;
 
     public String getDefectCode() {
@@ -74,6 +77,30 @@ public class DefectDTO {
 
     public void setSerials(List<String> serials) {
         this.serials = serials;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getModLinkFrom() {
+        return modLinkFrom;
+    }
+
+    public void setModLinkFrom(String modLinkFrom) {
+        this.modLinkFrom = modLinkFrom;
+    }
+
+    public long getModLinkSn() {
+        return modLinkSn;
+    }
+
+    public void setModLinkSn(long modLinkSn) {
+        this.modLinkSn = modLinkSn;
     }
     
     

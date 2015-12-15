@@ -84,7 +84,7 @@ public class TransactionDAO extends BaseDAO {
 
     public IpTransact getIpTransact(String businessUnit, long sn) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpResult.class);
+        Criteria cr = session.createCriteria(IpTransact.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ipTransactSn", sn));
         IpTransact ipTransact = (IpTransact) cr.uniqueResult();
@@ -152,16 +152,19 @@ public class TransactionDAO extends BaseDAO {
 
     public void saveIpTransact(IpTransact ipTransact) throws Exception {
         Transaction tx = null;
+        ZNextId ipTransactNext = null;
         Session session = sessionFactory.openSession();
 
         try {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            ZNextId ipTransactNext = getNext("IP_TRANSACT", ipTransact.getBusinessUnit(), "IP_TRANSACT_SN", session);
-            ipTransact.setIpTransactSn(ipTransactNext.getNextId());
-            saveNext(ipTransactNext, session);
-            session.save(ipTransact);
+            if (ipTransact.getIpTransactSn() == 0)  {
+                ipTransactNext = getNext("IP_TRANSACT", ipTransact.getBusinessUnit(), "IP_TRANSACT_SN", session);
+                ipTransact.setIpTransactSn(ipTransactNext.getNextId());
+                saveNext(ipTransactNext, session);
+            }
+            session.saveOrUpdate(ipTransact);
             if (!tx.wasCommitted()) {
                 tx.commit();
             }

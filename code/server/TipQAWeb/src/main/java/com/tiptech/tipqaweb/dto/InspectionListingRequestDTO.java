@@ -2,7 +2,7 @@
 package com.tiptech.tipqaweb.dto;
 
 public class InspectionListingRequestDTO extends UserLoginResponseDTO {
-    
+
     private long ipRecordPk;
     private long ipsn;
     private String orderNum;
@@ -24,7 +24,7 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
     private String commRefNum;
     private String partGroup;
     private String attribute;
-    
+
     public String getOrderNum() {
         return orderNum;
     }
@@ -82,6 +82,9 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
     }
 
     public Integer getLotQty() {
+        if (lotQty == null) {
+            setLotQty(0);
+        }
         return lotQty;
     }
 
@@ -192,5 +195,5 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
     public void setAttribute(String attribute) {
         this.attribute = attribute;
     }
-    
+
 }

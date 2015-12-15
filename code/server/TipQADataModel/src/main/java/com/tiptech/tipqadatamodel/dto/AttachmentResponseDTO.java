@@ -9,6 +9,7 @@ import java.sql.SQLException;
  * @author rjw
  */
 public class AttachmentResponseDTO extends BaseDTO {
+    private long attachmentGrp;
     private long critAttachPk;
     private long atSn;
     private long atRev;
@@ -23,6 +24,14 @@ public class AttachmentResponseDTO extends BaseDTO {
     private String docRev;
     private String docViewed;
 
+    public long getAttachmentGrp() {
+        return this.attachmentGrp;
+    }
+    
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+    
     public long getCritAttachPk() {
         return critAttachPk;
     }
@@ -84,7 +93,11 @@ public class AttachmentResponseDTO extends BaseDTO {
     }
 
     public void setAttachment(Blob attachment) throws SQLException {
-        this.attachment = attachment.getBytes(1, (int)attachment.length());
+        if (attachment.length() == 0 ) {
+            this.attachment = null;
+        } else  {
+            this.attachment = attachment.getBytes(1, (int)attachment.length());
+        }
     }
     
     public String getBusinessUnit() {

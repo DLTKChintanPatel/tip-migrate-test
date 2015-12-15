@@ -74,7 +74,6 @@ public class IntSpecificCriteria  implements java.io.Serializable {
      private String siteCode;
      private Boolean errorCode;
      private Clob errorMsg;
-     private Boolean minDecimalPrecision;
 
     public IntSpecificCriteria() {
     }
@@ -104,7 +103,7 @@ public class IntSpecificCriteria  implements java.io.Serializable {
         this.toleranceType = toleranceType;
         this.toolNumbersRequired = toolNumbersRequired;
     }
-    public IntSpecificCriteria(long intSpecificCriteriaPk, long intSpecificCriteriaSn, String businessUnit, String critCode, String transType, String RStatus, String appliesToRi, String appliesToIp, String accountability, String allowAttributeSpecs, String appliesToCertify, BigDecimal aql, BigDecimal bilateralTolerance, String classification, String componentPartNumber, String critDesc, Date dateExpires, String defectLocation, Long displayOrder, String engineering, String firstarticle, Long forceCompReplacementCount, Long frequency, String frequencyType, String inspectionLevel, Clob instructionText, String lotByLot, String manufacturer, String measurementReq, String measurementType, Long minimumNumberToolsRequired, BigDecimal negativeTolerance, Long numberRowsPerPiece, String operationCode, String partNumber, String partRevision, Long percentQty, String periodType, String periodicInsp, String planCode, Long poLine, String poNumber, BigDecimal positiveTolerance, String preloadQtyType, String processCode, BigDecimal quantity, String quantityType, String referenceLocation, String rework, String skillLevel, String sourceInsp, BigDecimal specMax, BigDecimal specMin, String supplier, BigDecimal target, String toleranceType, String toolNumbersRequired, String units2, Long stepOrder, String siteCode, Boolean errorCode, Clob errorMsg, Boolean minDecimalPrecision) {
+    public IntSpecificCriteria(long intSpecificCriteriaPk, long intSpecificCriteriaSn, String businessUnit, String critCode, String transType, String RStatus, String appliesToRi, String appliesToIp, String accountability, String allowAttributeSpecs, String appliesToCertify, BigDecimal aql, BigDecimal bilateralTolerance, String classification, String componentPartNumber, String critDesc, Date dateExpires, String defectLocation, Long displayOrder, String engineering, String firstarticle, Long forceCompReplacementCount, Long frequency, String frequencyType, String inspectionLevel, Clob instructionText, String lotByLot, String manufacturer, String measurementReq, String measurementType, Long minimumNumberToolsRequired, BigDecimal negativeTolerance, Long numberRowsPerPiece, String operationCode, String partNumber, String partRevision, Long percentQty, String periodType, String periodicInsp, String planCode, Long poLine, String poNumber, BigDecimal positiveTolerance, String preloadQtyType, String processCode, BigDecimal quantity, String quantityType, String referenceLocation, String rework, String skillLevel, String sourceInsp, BigDecimal specMax, BigDecimal specMin, String supplier, BigDecimal target, String toleranceType, String toolNumbersRequired, String units2, Long stepOrder, String siteCode, Boolean errorCode, Clob errorMsg) {
        this.intSpecificCriteriaPk = intSpecificCriteriaPk;
        this.intSpecificCriteriaSn = intSpecificCriteriaSn;
        this.businessUnit = businessUnit;
@@ -167,7 +166,6 @@ public class IntSpecificCriteria  implements java.io.Serializable {
        this.siteCode = siteCode;
        this.errorCode = errorCode;
        this.errorMsg = errorMsg;
-       this.minDecimalPrecision = minDecimalPrecision;
     }
    
     public long getIntSpecificCriteriaPk() {
@@ -604,16 +602,6 @@ public class IntSpecificCriteria  implements java.io.Serializable {
     public void setErrorMsg(Clob errorMsg) {
         this.errorMsg = errorMsg;
     }
-    public Boolean getMinDecimalPrecision() {
-        return this.minDecimalPrecision;
-    }
-    
-    public void setMinDecimalPrecision(Boolean minDecimalPrecision) {
-        this.minDecimalPrecision = minDecimalPrecision;
-    }
-
-
-
 
 }
 

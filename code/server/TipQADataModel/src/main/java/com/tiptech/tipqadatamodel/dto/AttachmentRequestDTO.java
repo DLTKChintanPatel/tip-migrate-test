@@ -6,9 +6,11 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class AttachmentRequestDTO {
     private String moduleType;
-    private long atSn;
     private String rStatus;
     private String businessUnit;
+    private long atSn;
+    private long atRev;
+    private long attachmentGrp;
 
     public String getModuleType() {
         return moduleType;
@@ -18,19 +20,11 @@ public class AttachmentRequestDTO {
         this.moduleType = moduleType;
     }
 
-    public long getAtSn() {
-        return atSn;
-    }
-
-    public void setAtSn(long atSn) {
-        this.atSn = atSn;
-    }
-
     public String getRStatus() {
         return rStatus;
     }
 
-    public void setRstatus(String rStatus) {
+    public void setRStatus(String rStatus) {
         this.rStatus = rStatus;
     }
 
@@ -42,4 +36,28 @@ public class AttachmentRequestDTO {
         this.businessUnit = businessUnit;
     }
     
+    public long getAtSn() {
+        return atSn;
+    }
+
+    public void setAtSn(long atSn) {
+        this.atSn = atSn;
+    }
+
+    public long getAtRev() {
+        return atRev;
+    }
+
+    public void setAtRev(long atRev) {
+        this.atRev = atRev;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
 }

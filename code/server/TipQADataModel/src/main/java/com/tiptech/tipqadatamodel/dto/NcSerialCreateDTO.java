@@ -13,10 +13,9 @@ public class NcSerialCreateDTO {
     private long ncsn;
     private String ncLetter;
     private String businessUnit;
-    private long ncTransactSN;
+    private long ncTransactSn;
     private long quantity;
-    private String defectLocation;
-    private long revision;    
+    private String serialNumber;
 
     public long getNcsn() {
         return ncsn;
@@ -42,12 +41,12 @@ public class NcSerialCreateDTO {
         this.businessUnit = businessUnit;
     }
 
-    public long getNcTransactSN() {
-        return ncTransactSN;
+    public long getNcTransactSn() {
+        return ncTransactSn;
     }
 
-    public void setNcTransactSN(long ncTransactSN) {
-        this.ncTransactSN = ncTransactSN;
+    public void setNcTransactSn(long ncTransactSN) {
+        this.ncTransactSn = ncTransactSN;
     }
 
     public long getQuantity() {
@@ -58,19 +57,11 @@ public class NcSerialCreateDTO {
         this.quantity = quantity;
     }
 
-    public String getDefectLocation() {
-        return defectLocation;
+    public String getSerialNumber() {
+        return serialNumber;
     }
 
-    public void setDefectLocation(String defectLocation) {
-        this.defectLocation = defectLocation;
-    }
-
-    public long getRevision() {
-        return revision;
-    }
-
-    public void setRevision(long revision) {
-        this.revision = revision;
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
     }
 }

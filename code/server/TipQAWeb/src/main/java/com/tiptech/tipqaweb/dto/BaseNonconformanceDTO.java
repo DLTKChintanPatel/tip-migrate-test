@@ -13,13 +13,14 @@ import java.math.BigDecimal;
  */
 public class BaseNonconformanceDTO extends BaseDTO {
     protected long ncsn;
-    protected String ncNumber;
+    protected String ncnumber;
     protected String businessUnit;
+    private String whoModified;
     protected String ncType;
     protected long ncTypeRev;
     protected String ncStatus;
     protected String modLinkFrom;
-    protected long modLinkSN;
+    protected long modLinkSn;
     protected long revision;
     protected String partNumber;
     protected String partRev;
@@ -58,12 +59,12 @@ public class BaseNonconformanceDTO extends BaseDTO {
         this.ncsn = ncsn;
     }
 
-    public String getNcNumber() {
-        return ncNumber;
+    public String getNcnumber() {
+        return ncnumber;
     }
 
-    public void setNcNumber(String ncNumber) {
-        this.ncNumber = ncNumber;
+    public void setNcnumber(String ncnumber) {
+        this.ncnumber = ncnumber;
     }
 
     public String getBusinessUnit() {
@@ -106,12 +107,12 @@ public class BaseNonconformanceDTO extends BaseDTO {
         this.modLinkFrom = modLinkFrom;
     }
 
-    public long getModLinkSN() {
-        return modLinkSN;
+    public long getModLinkSn() {
+        return modLinkSn;
     }
 
-    public void setModLinkSN(long modLinkSN) {
-        this.modLinkSN = modLinkSN;
+    public void setModLinkSn(long modLinkSn) {
+        this.modLinkSn = modLinkSn;
     }
 
     public long getRevision() {
@@ -344,6 +345,14 @@ public class BaseNonconformanceDTO extends BaseDTO {
 
     public void setLotControlled(boolean lotControlled) {
         this.lotControlled = lotControlled;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
     }
     
 }

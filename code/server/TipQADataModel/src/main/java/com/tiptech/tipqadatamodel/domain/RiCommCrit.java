@@ -59,7 +59,6 @@ public class RiCommCrit  implements java.io.Serializable {
      private Long minimumNumberToolsRequired;
      private String allowAttributeSpecs;
      private String defectLocation;
-     private Boolean minDecimalPrecision;
 
     public RiCommCrit() {
     }
@@ -87,7 +86,7 @@ public class RiCommCrit  implements java.io.Serializable {
         this.toolNumbersRequired = toolNumbersRequired;
         this.allowAttributeSpecs = allowAttributeSpecs;
     }
-    public RiCommCrit(long riCommCritPk, String critCode, Long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String planCode, String units2, String firstarticle, String lotByLot, String classification, String inspectionLevel, String periodicInsp, Long percentQty, String skillLevel, Long instMtsn, String engineering, String appliesToCertify, Long critSn, String sourceInsp, Long spcCritSn, long attachmentGrp, String businessUnit, String approvedBy, Date dateApproved, String critStatus, String accountability, String referenceLocation, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String defectLocation, Boolean minDecimalPrecision) {
+    public RiCommCrit(long riCommCritPk, String critCode, Long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String planCode, String units2, String firstarticle, String lotByLot, String classification, String inspectionLevel, String periodicInsp, Long percentQty, String skillLevel, Long instMtsn, String engineering, String appliesToCertify, Long critSn, String sourceInsp, Long spcCritSn, long attachmentGrp, String businessUnit, String approvedBy, Date dateApproved, String critStatus, String accountability, String referenceLocation, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String defectLocation) {
        this.riCommCritPk = riCommCritPk;
        this.critCode = critCode;
        this.critRev = critRev;
@@ -136,7 +135,6 @@ public class RiCommCrit  implements java.io.Serializable {
        this.minimumNumberToolsRequired = minimumNumberToolsRequired;
        this.allowAttributeSpecs = allowAttributeSpecs;
        this.defectLocation = defectLocation;
-       this.minDecimalPrecision = minDecimalPrecision;
     }
    
     public long getRiCommCritPk() {
@@ -475,15 +473,6 @@ public class RiCommCrit  implements java.io.Serializable {
     public void setDefectLocation(String defectLocation) {
         this.defectLocation = defectLocation;
     }
-    public Boolean getMinDecimalPrecision() {
-        return this.minDecimalPrecision;
-    }
-    
-    public void setMinDecimalPrecision(Boolean minDecimalPrecision) {
-        this.minDecimalPrecision = minDecimalPrecision;
-    }
-
-
 
 
 }

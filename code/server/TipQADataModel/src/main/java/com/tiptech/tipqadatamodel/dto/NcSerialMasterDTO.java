@@ -13,8 +13,8 @@ public class NcSerialMasterDTO {
     private long ncsn;
     private String businessUnit;
     private String sn; //serial number
-    private long ncTransactSN;
-    private long modLinkTransactSN;
+    private long ncTransactSn;
+    private long modLinkTransactSn;
 
     public long getNcsn() {
         return ncsn;
@@ -40,20 +40,20 @@ public class NcSerialMasterDTO {
         this.sn = sn;
     }
 
-    public long getNcTransactSN() {
-        return ncTransactSN;
+    public long getNcTransactSn() {
+        return ncTransactSn;
     }
 
-    public void setNcTransactSN(long ncTransactSN) {
-        this.ncTransactSN = ncTransactSN;
+    public void setNcTransactSn(long ncTransactSn) {
+        this.ncTransactSn = ncTransactSn;
     }
 
-    public long getModLinkTransactSN() {
-        return modLinkTransactSN;
+    public long getModLinkTransactSn() {
+        return modLinkTransactSn;
     }
 
-    public void setModLinkTransactSN(long modLinkTransactSN) {
-        this.modLinkTransactSN = modLinkTransactSN;
+    public void setModLinkTransactSn(long modLinkTransactSn) {
+        this.modLinkTransactSn = modLinkTransactSn;
     }
   
   

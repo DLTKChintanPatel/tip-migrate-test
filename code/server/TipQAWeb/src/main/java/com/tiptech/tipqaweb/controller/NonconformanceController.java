@@ -44,6 +44,30 @@ public class NonconformanceController {
             return response;
         }        
     }
+    
+    @RequestMapping(value = "/Nonconformances/Create", method = RequestMethod.PUT)
+    public @ResponseBody NonconformanceDTO createNonconformance(@RequestBody NonconformanceDTO aRequest) {
+        try {
+            return nonconformanceService.createNonconformance(aRequest);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            NonconformanceDTO response = new NonconformanceDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }        
+    }
+    
+    @RequestMapping(value = "/Nonconformances/Update", method = RequestMethod.PUT)
+    public @ResponseBody NonconformanceDTO updateNnconformance(@RequestBody NonconformanceDTO aRequest) {
+        try {
+            return nonconformanceService.updateNonconformance(aRequest);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            NonconformanceDTO response = new NonconformanceDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }        
+    }
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new request method for standard nonconformances.

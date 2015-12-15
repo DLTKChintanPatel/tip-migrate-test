@@ -1,53 +1,42 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import java.math.BigDecimal;
+import java.sql.Blob;
+import java.sql.SQLException;
 
 /**
  *
  * @author rjw
  */
-public class AttachmentListResponseDTO extends BaseDTO {
-    
-     private long atSn;
-     private long atRev;
-     private String filename;
-     private String storeFile;
-     private String storeDoc;
-     private long dmsn;
-     private String proprietary;
-     private String dmsnBusinessUnit;
-     private String docRev;
-     private String docViewed;
+public class AttachmentUpdateRequestDTO extends AttachmentRequestDTO {
+    private UpdateKind updateKind;
+    private long critAttachPk;
+    private String filename;
+    private String storeFile;
+    private byte[] attachment;
+    private String storeDoc;
+    private Long dmsn;
+    private String proprietary;
+    private String dmsnBusinessUnit;
+    private String docRev;
+    private String docViewed;
 
-    public long getAtSn() {
-        return atSn;
-    }
-
-    public void setAtSn(long atSn) {
-        this.atSn = atSn;
+    public UpdateKind getUpdateKind() {
+        return updateKind;
     }
 
-    public void setAtSn(BigDecimal atSn){
-        this.atSn = atSn.longValue();
+    public void setUpdateKind(UpdateKind updateKind) {
+        this.updateKind = updateKind;
     }
-    
-    public long getAtRev() {
-        return atRev;
-    }
-
-    public void setAtRev(long atRev) {
-        this.atRev = atRev;
+    public long getCritAttachPk() {
+        return critAttachPk;
     }
 
-    public void setAtRev(BigDecimal atRev){
-        this.atRev = atRev.longValue();
+    public void setCritAttachPk(long critAttachPk) {
+        this.critAttachPk = critAttachPk;
     }
-    
+
     public String getFilename() {
         return filename;
     }
@@ -64,6 +53,22 @@ public class AttachmentListResponseDTO extends BaseDTO {
         this.storeFile = storeFile;
     }
 
+    public byte[] getAttachment() {
+        return attachment;
+    }
+
+    public void setAttachment(byte[] attachment) {
+        this.attachment = attachment;
+    }
+
+//    public void setAttachment(Blob attachment) throws SQLException {
+//        if (attachment.length() == 0 ) {
+//            this.attachment = null;
+//        } else  {
+//            this.attachment = attachment.getBytes(1, (int)attachment.length());
+//        }
+//    }
+    
     public String getStoreDoc() {
         return storeDoc;
     }
@@ -80,9 +85,9 @@ public class AttachmentListResponseDTO extends BaseDTO {
         this.dmsn = dmsn;
     }
 
-    public void setDmsn(BigDecimal dmsn){
-        this.dmsn = dmsn.longValue();
-    }
+//    public void setDmsn(BigDecimal dmsn){
+//        this.dmsn = dmsn.longValue();
+//    }
     
     public String getProprietary() {
         return proprietary;
@@ -115,5 +120,5 @@ public class AttachmentListResponseDTO extends BaseDTO {
     public void setDocViewed(String docViewed) {
         this.docViewed = docViewed;
     }
-    
+   
 }

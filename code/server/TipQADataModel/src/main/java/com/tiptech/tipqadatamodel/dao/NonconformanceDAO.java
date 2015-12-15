@@ -20,6 +20,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -190,11 +191,27 @@ public class NonconformanceDAO extends BaseDAO {
         return nonconformances;
     }
     
+    public Nonconform getNonconformance(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Nonconform.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        Nonconform ncRecord = (Nonconform) cr.uniqueResult();
+        return ncRecord;
+    }
+    
     public void saveNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
+        writeNonconformance(aNonconformance, true);
+    }
+    
+    public void updateNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
+        writeNonconformance(aNonconformance, false);
+    }
+    
+    private void writeNonconformance(Nonconform aNonconformance, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
-        Boolean isNewRecord = (aNonconformance.getNcsn() == 0);
         ZNextId zNextIdNonconform = null;
         
         if (isNewRecord) {
@@ -206,69 +223,20 @@ public class NonconformanceDAO extends BaseDAO {
         }
         
         NonconformHist ncHist = new NonconformHist();
-        BeanUtils.copyProperties(aNonconformance, ncHist);
         
         try {
-          session.save(aNonconformance);
-          session.save(ncHist);
-          if (isNewRecord && zNextIdNonconform != null) {
-            saveNext(zNextIdNonconform, session);
-          }
+            if (isNewRecord) {
+                session.save(aNonconformance);
+            } else {
+                session.update(aNonconformance);
+            }
             
-          tx.commit();
-          session.close();
-        } catch (Exception e) {
-            tx.rollback();
-            session.close();
-            throw e;
-        }
-    }
-    
-    public void saveNcLine(Ncline anNcline, String lineText, String investigationText) throws IllegalAccessException, InvocationTargetException {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-        
-        NclineHist nclineHist = new NclineHist();
-        BeanUtils.copyProperties(anNcline, nclineHist);
-        
-        try {
-          long tempMtsn;
+            BeanUtils.copyProperties(aNonconformance, ncHist); //lgh: copying after main table save
+            session.save(ncHist);
           
-          if (anNcline.getNclineMtsn() == null) {
-              tempMtsn = 0;
-          } else {
-              tempMtsn = anNcline.getNclineMtsn();
-          }
-            
-          long mtsn = memosDAO.updateMemo("NC", lineText, anNcline.getBusinessUnit(), tempMtsn);
-          anNcline.setNclineMtsn(mtsn);
-          nclineHist.setNclineMtsn(mtsn); //TODO lgh: check how history memos are handled.
-                   
-          
-          session.save(anNcline);
-          session.save(nclineHist);
-            
-          tx.commit();
-          session.close();
-        } catch (Exception e) {
-            tx.rollback();
-            session.close();
-            throw e;
-        }
-    }
-    
-    public void saveNcSerialMaster(NcSerialMaster traceableElement) throws IllegalAccessException, InvocationTargetException {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-        
-        try {
-            ZNextId transactNext = getNext("NC_SERIAL_MASTER", traceableElement.getBusinessUnit(), "NC_TRANSACT_SN", session);
-            traceableElement.setNcTransactSn(transactNext.getNextId());
-            saveNext(transactNext, session);
-            
-            session.save(traceableElement);
+            if (isNewRecord && !isNull(zNextIdNonconform)) {
+                saveNext(zNextIdNonconform, session);
+            }
             
             tx.commit();
             session.close();
@@ -279,16 +247,55 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
     
-    public void saveNcSerialCreate(NcSerialCreate traceableElement) throws IllegalAccessException, InvocationTargetException {
+    public Ncline getNcline(long ncsn, String aLetter, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Ncline.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", aLetter));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        Ncline nclineRecord = (Ncline) cr.uniqueResult();
+        return nclineRecord;
+    }
+    
+    public void saveNcLine(Ncline anNcline, String lineText, String investigationText) throws IllegalAccessException, InvocationTargetException {
+        writeNcLine(anNcline, lineText, investigationText, true);
+    }
+    
+    public void updateNcLine(Ncline anNcline, String lineText, String investigationText) throws IllegalAccessException, InvocationTargetException {
+        writeNcLine(anNcline, lineText, investigationText, false);
+    }
+ 
+    private void writeNcLine(Ncline anNcline, String lineText, String investigationText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
         
+        NclineHist nclineHist = new NclineHist();
+        
         try {
-          session.save(traceableElement);
+            long tempMtsn;
+
+            if (anNcline.getNclineMtsn() == null) {
+                tempMtsn = 0;
+            } else {
+                tempMtsn = anNcline.getNclineMtsn();
+            }
+            //TODO lgh: check to see if memo text is already the same?
+            long mtsn = memosDAO.updateMemo("NC", lineText, anNcline.getBusinessUnit(), tempMtsn);
+            anNcline.setNclineMtsn(mtsn);
+            nclineHist.setNclineMtsn(mtsn); //TODO lgh: check how history memos are handled.    
             
-          tx.commit();
-          session.close();
+            if (isNewRecord) {
+                session.save(anNcline);
+            } else {
+                session.update(anNcline);
+            }
+            
+            BeanUtils.copyProperties(anNcline, nclineHist);
+            session.save(nclineHist);
+            
+            tx.commit();
+            session.close();
         } catch (Exception e) {
             tx.rollback();
             session.close();
@@ -296,13 +303,86 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
     
-    public Nonconform getNonconformance(long ncsn, String businessUnit) {
+    public NcSerialMaster getNcSerialMaster(long anNcTransactSn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(Nonconform.class);
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        cr.add(Restrictions.eq("ncTransactSn", anNcTransactSn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        NcSerialMaster record = (NcSerialMaster) cr.uniqueResult();
+        return record;
+    }
+    
+    public void saveNcSerialMaster(NcSerialMaster traceableElement) throws IllegalAccessException, InvocationTargetException {
+        writeNcSerialMaster(traceableElement, true);
+    }
+    
+    public void updateNcSerialMaster(NcSerialMaster traceableElement) throws IllegalAccessException, InvocationTargetException {
+        writeNcSerialMaster(traceableElement, false);
+    }
+    
+    private void writeNcSerialMaster(NcSerialMaster traceableElement, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            if (isNewRecord) {
+                ZNextId transactNext = getNext("NC_SERIAL_MASTER", traceableElement.getBusinessUnit(), "NC_TRANSACT_SN", session);
+                traceableElement.setNcTransactSn(transactNext.getNextId());
+                saveNext(transactNext, session);
+                
+                session.save(traceableElement);
+            } else {
+                session.update(traceableElement);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public NcSerialCreate getNcSerialCreate(long ncsn, String aLetter, long anNcTransactSn, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialCreate.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        Nonconform ncRecord = (Nonconform) cr.uniqueResult();
-        return ncRecord;
+        cr.add(Restrictions.eq("ncLetter", aLetter));
+        cr.add(Restrictions.eq("ncTransactSn", anNcTransactSn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        NcSerialCreate record = (NcSerialCreate) cr.uniqueResult();
+        return record;
+    }
+    
+    public void saveNcSerialCreate(NcSerialCreate traceableElement) throws IllegalAccessException, InvocationTargetException {
+        writeNcSerialCreate(traceableElement, true);
+    }
+    
+    public void updateNcSerialCreate(NcSerialCreate traceableElement) throws IllegalAccessException, InvocationTargetException {
+        writeNcSerialCreate(traceableElement, false);
+    }
+    
+    private void writeNcSerialCreate(NcSerialCreate traceableElement, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            if (isNewRecord) {
+                session.save(traceableElement);
+            } else {
+                session.update(traceableElement);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
     }
     
     private String getPaddedNcsn(long aNcsn) {
