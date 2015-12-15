@@ -1,0 +1,88 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaweb.dto;
+
+public class NonconformCloseSaveRequestDTO extends BaseDTO{
+    
+    private long ncLineClsPk;
+    private long ncsn;
+    private String businessUnit;
+    private String closureText;
+    private String isTextRevised; 
+    private String loginId;
+    private long revision;
+    private long closeMtsn;
+    private long attachmentGrp;
+
+    public long getNcLineClsPk() {
+        return ncLineClsPk;
+    }
+
+    public void setNcLineClsPk(long ncLineClsPk) {
+        this.ncLineClsPk = ncLineClsPk;
+    }
+
+    public long getNcsn() {
+        return ncsn;
+    }
+
+    public void setNcsn(long ncsn) {
+        this.ncsn = ncsn;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getClosureText() {
+        return closureText;
+    }
+
+    public void setClosureText(String closureText) {
+        this.closureText = closureText;
+    }
+
+    public String getIsTextRevised() {
+        return isTextRevised;
+    }
+
+    public void setIsTextRevised(String isTextRevised) {
+        this.isTextRevised = isTextRevised;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
+
+    public long getCloseMtsn() {
+        return closeMtsn;
+    }
+
+    public void setCloseMtsn(long closeMtsn) {
+        this.closeMtsn = closeMtsn;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+}
