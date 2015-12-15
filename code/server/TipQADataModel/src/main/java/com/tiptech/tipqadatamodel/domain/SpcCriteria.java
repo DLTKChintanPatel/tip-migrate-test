@@ -43,7 +43,6 @@ public class SpcCriteria  implements java.io.Serializable {
      private String modLinkFrom;
      private long attachmentGrp;
      private String businessUnit;
-     private Boolean minDecimalPrecision;
 
     public SpcCriteria() {
     }
@@ -63,7 +62,7 @@ public class SpcCriteria  implements java.io.Serializable {
         this.attachmentGrp = attachmentGrp;
         this.businessUnit = businessUnit;
     }
-    public SpcCriteria(long spcCriteriaPk, long critSn, String partNumber, String partRevision, String operationCode, String critCode, String critDesc, long critRev, BigDecimal aql, String measurementReq, Date critDate, String whoModified, Long sampleSize, BigDecimal specMin, BigDecimal target, BigDecimal specMax, String units2, Long displayOrder, Long instMtsn, BigDecimal xlcl, BigDecimal xucl, BigDecimal rlcl, BigDecimal rucl, Long numSubgroups, String chartLimitStyle, String chartType, BigDecimal pchartFracDef, String pchartPlotLcl, String chartSubtype, String modLinkFrom, long attachmentGrp, String businessUnit, Boolean minDecimalPrecision) {
+    public SpcCriteria(long spcCriteriaPk, long critSn, String partNumber, String partRevision, String operationCode, String critCode, String critDesc, long critRev, BigDecimal aql, String measurementReq, Date critDate, String whoModified, Long sampleSize, BigDecimal specMin, BigDecimal target, BigDecimal specMax, String units2, Long displayOrder, Long instMtsn, BigDecimal xlcl, BigDecimal xucl, BigDecimal rlcl, BigDecimal rucl, Long numSubgroups, String chartLimitStyle, String chartType, BigDecimal pchartFracDef, String pchartPlotLcl, String chartSubtype, String modLinkFrom, long attachmentGrp, String businessUnit) {
        this.spcCriteriaPk = spcCriteriaPk;
        this.critSn = critSn;
        this.partNumber = partNumber;
@@ -96,7 +95,6 @@ public class SpcCriteria  implements java.io.Serializable {
        this.modLinkFrom = modLinkFrom;
        this.attachmentGrp = attachmentGrp;
        this.businessUnit = businessUnit;
-       this.minDecimalPrecision = minDecimalPrecision;
     }
    
     public long getSpcCriteriaPk() {
@@ -322,13 +320,6 @@ public class SpcCriteria  implements java.io.Serializable {
     
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
-    }
-    public Boolean getMinDecimalPrecision() {
-        return this.minDecimalPrecision;
-    }
-    
-    public void setMinDecimalPrecision(Boolean minDecimalPrecision) {
-        this.minDecimalPrecision = minDecimalPrecision;
     }
 
 

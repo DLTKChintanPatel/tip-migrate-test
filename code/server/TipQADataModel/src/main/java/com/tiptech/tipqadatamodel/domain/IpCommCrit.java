@@ -63,8 +63,6 @@ public class IpCommCrit  implements java.io.Serializable, IpCriteriaIntfc {
      private String completedBy;
      private Date dateCompleted;
      private String prvntIfPriorCritIncmp;
-     private Boolean minDecimalPrecision;
-     
      private String critCodeOrder;
 
     public IpCommCrit() {
@@ -94,7 +92,7 @@ public class IpCommCrit  implements java.io.Serializable, IpCriteriaIntfc {
         this.isReviewTextRevised = isReviewTextRevised;
         this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
     }
-    public IpCommCrit(long ipCommCritPk, String critCode, Long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String planCode, String units2, String firstarticle, String lotByLot, String classification, String inspectionLevel, Long percentQty, Long instMtsn, String skillLevel, String engineering, String rework, Long spcCritSn, long attachmentGrp, String businessUnit, String defectLocation, String referenceLocation, String accountability, String approvedBy, Date dateApproved, String critStatus, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String requireRevision, Long reviewCommentsMtsn, String isReviewTextRevised, String completedBy, Date dateCompleted, String prvntIfPriorCritIncmp, Boolean minDecimalPrecision) {
+    public IpCommCrit(long ipCommCritPk, String critCode, Long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String planCode, String units2, String firstarticle, String lotByLot, String classification, String inspectionLevel, Long percentQty, Long instMtsn, String skillLevel, String engineering, String rework, Long spcCritSn, long attachmentGrp, String businessUnit, String defectLocation, String referenceLocation, String accountability, String approvedBy, Date dateApproved, String critStatus, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String requireRevision, Long reviewCommentsMtsn, String isReviewTextRevised, String completedBy, Date dateCompleted, String prvntIfPriorCritIncmp) {
        this.ipCommCritPk = ipCommCritPk;
        this.critCode = critCode;
        this.critRev = critRev;
@@ -146,7 +144,6 @@ public class IpCommCrit  implements java.io.Serializable, IpCriteriaIntfc {
        this.completedBy = completedBy;
        this.dateCompleted = dateCompleted;
        this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
-       this.minDecimalPrecision = minDecimalPrecision;
     }
    
     public long getIpCommCritPk() {
@@ -505,13 +502,6 @@ public class IpCommCrit  implements java.io.Serializable, IpCriteriaIntfc {
     
     public void setPrvntIfPriorCritIncmp(String prvntIfPriorCritIncmp) {
         this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
-    }
-    public Boolean getMinDecimalPrecision() {
-        return this.minDecimalPrecision;
-    }
-    
-    public void setMinDecimalPrecision(Boolean minDecimalPrecision) {
-        this.minDecimalPrecision = minDecimalPrecision;
     }
 
     public long getPk() {
