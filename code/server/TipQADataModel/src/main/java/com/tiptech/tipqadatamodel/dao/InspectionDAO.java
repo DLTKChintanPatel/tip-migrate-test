@@ -284,6 +284,7 @@ public class InspectionDAO extends BaseDAO {
                 gHostTrans.setNcsn(gHostTransNext.getNextId());
                 saveNext(gHostTransNext, session);
             }
+
             session.saveOrUpdate(gHostTrans);
             tx.commit();
             session.close();
