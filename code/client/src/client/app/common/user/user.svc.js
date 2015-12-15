@@ -27,45 +27,38 @@ class UserService {
         /*
         I know the below is cut and pasted. someone can tweak this. but for future use remove it anywa
         TODO: remove after dev or incorporate it into a proper $httpBackend
-        TODO: Yes it's horrible. but login method takes 1 parameter, and not a url,  so we get a copy n paste
          */
 
         if(this.postMessageData.dummyLogin){
-            return REST.get(this).getHttp().get('./user.json').then(result => {
-                this.userData = result.data;
-                $log.info('Login got ', angular.fromJson(this.userData));
-
-                if (!this.userData.isAuthenticated) {
-                    throw "User is not authorized";
-                }
-
-                this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
-                REST.get(this).setUser(this.user);
-
-                //flush storage
-                this.$localStorage.$reset();
-
-                return this.user;
+            return REST.get(this).getHttp().get('./'+this.loginId+'.user.json').then(result => {
+                return this.processResult(result);
             });
         }else {
-
             return REST.get(this).login(this.loginId).then(result => {
-                this.userData = result.data;
-                $log.info('Login got ', angular.fromJson(this.userData));
-
-                if (!this.userData.isAuthenticated) {
-                    throw "User is not authorized";
-                }
-
-                this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
-                REST.get(this).setUser(this.user);
-
-                //flush storage
-                this.$localStorage.$reset();
-
-                return this.user;
+                return this.processResult(result);
             });
         }
+    }
+
+    processResult(result){
+        this.userData = result.data;
+        $log.info('Login got ', angular.fromJson(this.userData));
+
+        if (!this.userData.isAuthenticated) {
+            throw "User is not authorized";
+        }
+
+        this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
+
+        //TODO: email, 12/15/15 The business unit value from the postMessage takes precedence over the business unit pulled in the login process.   No other values from login should need to replace PostMessage values.
+        //per above
+        this.user.setBusinessUnit(this.postMessageData.businessUnit);
+
+        REST.get(this).setUser(this.user);
+
+        //flush storage
+        this.$localStorage.$reset();
+        return this.user;
     }
 
     static factory(dataService, $localStorage) {
