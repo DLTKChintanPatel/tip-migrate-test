@@ -489,12 +489,14 @@ public class InspectionService {
     private List<InspectionCriteriaDTO> filterSpecificCriteria(List<IpCriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType) throws Exception {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCriteriaList.size());
         for (IpCriteriaIntfc ipCriteria : ipCriteriaList) {
+            
             boolean loadThisCrit = true;
             boolean loadCritHidden = false;
 
             int qtyCompare = ipCriteria.getQuantity().compareTo(new BigDecimal(0L));
 
             BigDecimal totalQuantity = ipCriteria.getQuantityCount().add(new BigDecimal(lotQty));
+            
             int totalQtyCompare = totalQuantity.compareTo(ipCriteria.getQuantity());
 
             BigDecimal qtyCountPlusOne = ipCriteria.getQuantityCount().add(new BigDecimal(1L));

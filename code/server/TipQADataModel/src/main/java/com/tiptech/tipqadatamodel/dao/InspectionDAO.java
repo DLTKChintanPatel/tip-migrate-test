@@ -715,11 +715,12 @@ public class InspectionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
         sb.append(" SELECT * ");
-        sb.append(" FROM IP_SETUP ");
-        sb.append(" WHERE IPSETUP_SN = ");
-        sb.append(" (SELECT MAX(IPSETUP_SN) ");
-        sb.append("  FROM IP_SETUP ");
-        sb.append("  WHERE (BUSINESS_UNIT =:BUSINESS_UNIT)) ");
+        sb.append(" FROM IP_SETUP A");
+        sb.append(" WHERE A.IPSETUP_SN = ");
+        sb.append(" (SELECT MAX(B.IPSETUP_SN) ");
+        sb.append("  FROM IP_SETUP B");
+        sb.append("  WHERE (B.BUSINESS_UNIT =:BUSINESS_UNIT)) ");
+        sb.append(" and a.business_unit = :BUSINESS_UNIT ");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query
                 .addEntity(IpSetup.class
@@ -762,12 +763,14 @@ public class InspectionDAO extends BaseDAO {
     public IpType getLatestIpTypeRevision(String typeCode, String businessUnit) throws Exception {
         StringBuilder sql = new StringBuilder(256);
         sql.append(" select * ");
-        sql.append(" from IP_TYPE ");
+        sql.append(" from IP_TYPE A");
         sql.append(" where TYPE_REV = (select max(TYPE_REV) ");
-        sql.append("                     from IP_TYPE ");
-        sql.append("                    where (TYPE_CODE = :IP_TYPE) ");
-        sql.append("                      and (R_STATUS='A') ");
-        sql.append("                      and (BUSINESS_UNIT = :BUSINESS_UNIT)) ");
+        sql.append("                     from IP_TYPE B");
+        sql.append("                    where (B.TYPE_CODE = :TYPE_CODE) ");
+        sql.append("                      and (B.R_STATUS='A') ");
+        sql.append("                      and (B.BUSINESS_UNIT = :BUSINESS_UNIT)) ");
+        sql.append(" and a.business_unit = :BUSINESS_UNIT ");
+        sql.append(" and a.type_code = :TYPE_CODE ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -777,7 +780,7 @@ public class InspectionDAO extends BaseDAO {
         query.setParameter(
                 "BUSINESS_UNIT", businessUnit);
         query.setParameter(
-                "IP_TYPE", typeCode);
+                "TYPE_CODE", typeCode);
         IpType ipType = (IpType) query.uniqueResult();
         return ipType;
     }
@@ -788,9 +791,6 @@ public class InspectionDAO extends BaseDAO {
             Long subStepOrder, String partRevision, String hostOrganization,
             String masterBusinessUnit, String loginId, String reqCritApproval,
             String dfltKeyValue) throws Exception {
-        if (processCodes == null) {
-            processCodes = new String[0];
-        }
         List<IpCriteriaIntfc> specificCriteriaDTOList = new ArrayList();
         String tableName = new String();
         if ("T".equals(reqCritApproval)) {
@@ -804,7 +804,7 @@ public class InspectionDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(1000);
         sql.append(" select * from ");
         sql.append(tableName);
-        sql.append(buildQueryCriteriaForSpecificCriteria(reqCritApproval, stepOrder,
+        sql.append(buildQueryCriteriaForSpecificCriteria(processCodes, reqCritApproval, stepOrder,
                 subStepOrder));
 
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -826,7 +826,7 @@ public class InspectionDAO extends BaseDAO {
         return specificCriteriaDTOList;
     }
 
-    private String buildQueryCriteriaForSpecificCriteria(String reqCritApproval, Long stepOrder,
+    private String buildQueryCriteriaForSpecificCriteria(String[] processCodes, String reqCritApproval, Long stepOrder,
             Long stepOrderSub) {
 
         StringBuilder sb = new StringBuilder(1024);
@@ -834,7 +834,11 @@ public class InspectionDAO extends BaseDAO {
         sb.append(" where ((PART_NUMBER = :PART_NUMBER) or (PART_NUMBER = :SUB)) ");
 
         sb.append(" and ((OPERATION_CODE = :OPERATION_CODE) or (OPERATION_CODE = :SUB))  ");
-        sb.append(" and (PROCESS_CODE in (:PROCESS_CODE, :SUB)) ");
+        if (processCodes == null) {
+            sb.append(" and (PROCESS_CODE = :SUB) ");
+        } else {
+            sb.append(" and ((PROCESS_CODE in (:PROCESS_CODE)) or (PROCESS_CODE = :SUB)) ");
+        }
         sb.append(" and ((CUSTOMER_NUMBER = :CUSTOMER_NUMBER) or (CUSTOMER_NUMBER =:SUB))  ");
         if (stepOrder == null) {
             sb.append(" and (STEP_ORDER IS NULL) ");
@@ -878,7 +882,9 @@ public class InspectionDAO extends BaseDAO {
         query.setParameter("PART_NUMBER", partNumber);
         query.setParameter("SUB", dfltKeyValue);
         query.setParameter("OPERATION_CODE", operation);
-        query.setParameterList("PROCESS_CODE", processCodes);
+        if (processCodes != null) {
+            query.setParameterList("PROCESS_CODE", processCodes);
+        }
         query.setParameter("CUSTOMER_NUMBER", customerNumber);
         if (stepOrder != null) {
             query.setParameter("STEP_ORDER", stepOrder);
