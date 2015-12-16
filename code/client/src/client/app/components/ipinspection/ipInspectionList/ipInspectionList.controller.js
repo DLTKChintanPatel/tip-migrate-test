@@ -11,6 +11,8 @@ class IpInspectionListController extends IpInspectionController {
         this.gridConfiguration = null;
         this.results = null;
         this.gridInstance = null;
+        this.selectedPartNumber = null;
+        this.selectedDescription = null;
         this.activate();
     }
 
@@ -45,9 +47,11 @@ class IpInspectionListController extends IpInspectionController {
                 showNavigationButtons: true,
                 allowedPageSizes: [5, 10, 20]
             },
-            selectionChanged: (selecteditems) => {
-                var data = selecteditems.selectedRowsData[0];
-                $log.info(selectedItems);
+            onSelectionChanged: (selectedItems) => {
+                $log.info('onSelectionChanged');
+                var data = selectedItems.selectedRowsData[0];
+                this.selectedPartNumber = data.partNumber;
+                this.selectedDescription = data.partDesc;
             },
             paging: {
                 pageSize: 8
