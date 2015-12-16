@@ -1,10 +1,9 @@
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentListResponseDTO;
 import java.sql.SQLException;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,11 +21,16 @@ public class AttachmentsService {
     @Autowired
     private AttachmentsDAO attachmentsDAO;
     
-    public List<AttachmentListResponseDTO> getAttachmentList(AttachmentListRequestDTO aRequest) {
+    public List<AttachmentResponseDTO> getAttachmentList(AttachmentRequestDTO aRequest) throws SQLException {
         return attachmentsDAO.getAttachmentList(aRequest);
     }
 
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
         return attachmentsDAO.getAttachment(aRequest);
     }
+    
+    public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest) throws SQLException {
+        return attachmentsDAO.updateAttachment(aRequest);
+    }
+    
 }

@@ -1,9 +1,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentListResponseDTO;
 import com.tiptech.tipqaweb.service.AttachmentsService;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,13 +27,13 @@ public class AttachmentController {
     AttachmentsService attachmentsService;
 
     @RequestMapping(value = "/getAttachmentList", method = RequestMethod.PUT)
-    public @ResponseBody List<AttachmentListResponseDTO> getAttachmentList(@RequestBody AttachmentListRequestDTO req){
+    public @ResponseBody List<AttachmentResponseDTO> getAttachmentList(@RequestBody AttachmentRequestDTO req){
         try {
             return attachmentsService.getAttachmentList(req);
         } catch (Exception e) {
             logger.error(e.getMessage());
-            List<AttachmentListResponseDTO> response = new ArrayList();
-            response.add(new AttachmentListResponseDTO());
+            List<AttachmentResponseDTO> response = new ArrayList();
+            response.add(new AttachmentResponseDTO());
             response.get(0).setMessage("Service failed due to unexpected exception.");
             return response;
         }
@@ -51,4 +50,17 @@ public class AttachmentController {
             return response;
         }
     }
+    
+    @RequestMapping(value = "/updateAttachment", method = RequestMethod.PUT)
+    public @ResponseBody AttachmentResponseDTO updateAttachment(@RequestBody AttachmentUpdateRequestDTO req){
+        try {
+            return attachmentsService.updateAttachment(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            AttachmentResponseDTO response = new AttachmentResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
 }

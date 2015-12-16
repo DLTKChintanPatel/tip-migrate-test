@@ -52,6 +52,7 @@ public class UserService {
     
     public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal) {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
+        AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
         final String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
@@ -61,9 +62,9 @@ public class UserService {
             return userLoginResponseDTO;
         }
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, acIds.getDfltBusinessUnit());
-        AcIdSupplierRel acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, acIds.getDfltBusinessUnit());
 
         if (isPortal) {
+            acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, acIds.getDfltBusinessUnit());
             if (!validate(loginId, password, acIds)) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or password");

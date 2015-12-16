@@ -82,7 +82,6 @@ public class RiCriteria  implements java.io.Serializable {
      private String customerNumber;
      private String hostOrganization;
      private String defectLocation;
-     private Boolean minDecimalPrecision;
 
     public RiCriteria() {
     }
@@ -113,7 +112,7 @@ public class RiCriteria  implements java.io.Serializable {
         this.toolNumbersRequired = toolNumbersRequired;
         this.allowAttributeSpecs = allowAttributeSpecs;
     }
-    public RiCriteria(long riCriteriaPk, long critSn, String partNumber, String partRevision, String supplier, String manufacturer, String poNumber, Long poLine, String critCode, String critDesc, long critRev, BigDecimal aql, String measurementReq, String planCode, Date critDate, String whoModified, Long sampleSize, BigDecimal specMin, BigDecimal target, BigDecimal specMax, String units2, String firstarticle, String engineering, String lotByLot, String periodicInsp, String classification, String inspectionLevel, Long displayOrder, String skillLevel, Long instMtsn, Long percentQty, String appliesToCertify, String sourceInsp, String RStatus, Long spcCritSn, long attachmentGrp, String businessUnit, String periodType, String frequencyType, Long frequency, String quantityType, BigDecimal quantity, Date dateExpires, Date dateNextLoad, BigDecimal quantityCount, String approvedBy, Date dateApproved, String critStatus, String accountability, String referenceLocation, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String componentPartNumber, String allowAttributeSpecs, String hostMrpType, Date hostLastImportDate, String siteCode, String customerNumber, String hostOrganization, String defectLocation, Boolean minDecimalPrecision) {
+    public RiCriteria(long riCriteriaPk, long critSn, String partNumber, String partRevision, String supplier, String manufacturer, String poNumber, Long poLine, String critCode, String critDesc, long critRev, BigDecimal aql, String measurementReq, String planCode, Date critDate, String whoModified, Long sampleSize, BigDecimal specMin, BigDecimal target, BigDecimal specMax, String units2, String firstarticle, String engineering, String lotByLot, String periodicInsp, String classification, String inspectionLevel, Long displayOrder, String skillLevel, Long instMtsn, Long percentQty, String appliesToCertify, String sourceInsp, String RStatus, Long spcCritSn, long attachmentGrp, String businessUnit, String periodType, String frequencyType, Long frequency, String quantityType, BigDecimal quantity, Date dateExpires, Date dateNextLoad, BigDecimal quantityCount, String approvedBy, Date dateApproved, String critStatus, String accountability, String referenceLocation, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String componentPartNumber, String allowAttributeSpecs, String hostMrpType, Date hostLastImportDate, String siteCode, String customerNumber, String hostOrganization, String defectLocation) {
        this.riCriteriaPk = riCriteriaPk;
        this.critSn = critSn;
        this.partNumber = partNumber;
@@ -185,7 +184,6 @@ public class RiCriteria  implements java.io.Serializable {
        this.customerNumber = customerNumber;
        this.hostOrganization = hostOrganization;
        this.defectLocation = defectLocation;
-       this.minDecimalPrecision = minDecimalPrecision;
     }
    
     public long getRiCriteriaPk() {
@@ -684,13 +682,6 @@ public class RiCriteria  implements java.io.Serializable {
     
     public void setDefectLocation(String defectLocation) {
         this.defectLocation = defectLocation;
-    }
-    public Boolean getMinDecimalPrecision() {
-        return this.minDecimalPrecision;
-    }
-    
-    public void setMinDecimalPrecision(Boolean minDecimalPrecision) {
-        this.minDecimalPrecision = minDecimalPrecision;
     }
 
 
