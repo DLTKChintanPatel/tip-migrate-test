@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaweb.dto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -13,7 +14,7 @@ import java.util.List;
  */
 public class DefectDTO {
     private String defectCode;
-    private long failQty;
+    private BigDecimal failQty;
     private String instructions;
     private String defectLocation;
     private String remarks;
@@ -31,11 +32,11 @@ public class DefectDTO {
         this.defectCode = defectCode;
     }
 
-    public long getFailQty() {
+    public BigDecimal getFailQty() {
         return failQty;
     }
 
-    public void setFailQty(long failQty) {
+    public void setFailQty(BigDecimal failQty) {
         this.failQty = failQty;
     }
 

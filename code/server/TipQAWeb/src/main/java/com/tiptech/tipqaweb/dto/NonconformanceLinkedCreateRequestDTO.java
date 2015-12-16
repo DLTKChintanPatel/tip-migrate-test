@@ -13,7 +13,6 @@ import java.util.List;
  */
 public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO {
     private long parentSN;
-    private String loginId;
     private List<TraceableElementDTO> traceableElements;
     private List<DefectDTO> defects;    
 
@@ -23,14 +22,6 @@ public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO 
 
     public void setParentSN(long parentSN) {
         this.parentSN = parentSN;
-    }
-
-    public String getLoginId() {
-        return loginId;
-    }
-
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
     }
 
     public List<TraceableElementDTO> getTraceableElements() {

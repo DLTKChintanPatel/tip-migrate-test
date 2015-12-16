@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
+
 /**
  *
  * @author lgh
@@ -14,7 +16,7 @@ public class NcSerialCreateDTO {
     private String ncLetter;
     private String businessUnit;
     private long ncTransactSn;
-    private long quantity;
+    private BigDecimal quantity;
     private String serialNumber;
 
     public long getNcsn() {
@@ -49,11 +51,11 @@ public class NcSerialCreateDTO {
         this.ncTransactSn = ncTransactSN;
     }
 
-    public long getQuantity() {
+    public BigDecimal getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(long quantity) {
+    public void setQuantity(BigDecimal quantity) {
         this.quantity = quantity;
     }
 

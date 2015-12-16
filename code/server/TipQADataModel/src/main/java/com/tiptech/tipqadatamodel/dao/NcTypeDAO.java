@@ -23,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
-public class NcTypeDAO {
+public class NcTypeDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -34,7 +34,7 @@ public class NcTypeDAO {
         if (aTypeRev > 0) {
             NcTypeHist ncTypeHist = getNcTypeHist(aTypeCode, aTypeRev, aBusinessUnit);
             ncType = new NcType();
-            BeanUtils.copyProperties(ncTypeHist, ncType);
+            BeanUtils.copyProperties(ncTypeHist, ncType, getNullPropertyNames(ncTypeHist));
         } else { //lgh 12/9/2015: get current type from NC_TYPE
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(NcType.class);

@@ -10,7 +10,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqaweb.enums.ValidationType;
-import com.tiptech.tipqaweb.util.ResultPair;
+import com.tiptech.tipqaweb.util.ResultAndMessage;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -38,8 +38,8 @@ public class ValidationService {
     @Autowired
     private UserService userService;
 
-    public ResultPair validatePart(String aPartNumber, String aBusinessUnit, ValidationType aValidationType) {
-        ResultPair resultPair = new ResultPair();
+    public ResultAndMessage validatePart(String aPartNumber, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
         
         if (aValidationType.equals(ValidationType.Off)) {
             resultPair.isSuccessful = true;
@@ -60,8 +60,8 @@ public class ValidationService {
         return resultPair;
     }
 
-    public ResultPair validateFactory(String aFactory, String aBusinessUnit, ValidationType aValidationType) {
-        ResultPair resultPair = new ResultPair();
+    public ResultAndMessage validateFactory(String aFactory, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
         
         if (aValidationType.equals(ValidationType.Off)) {
             resultPair.isSuccessful = true;
