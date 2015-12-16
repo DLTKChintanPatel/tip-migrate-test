@@ -376,9 +376,9 @@ public class InspectionService {
             }
 
             // loading existing measurements
-            IpNumResult ipNumResult = inspectionDAO.getIpNumResultByIPSN(ipResult.getIpsn(), inspectionCriteriaDTO.getBusinessUnit());
-            if (ipNumResult != null) {
-                BeanUtils.copyProperties(inspectionCriteriaDTO, ipNumResult);;
+            List<IpNumResult> ipNumResults = inspectionDAO.getIpNumResultByIPSN(ipResult.getIpsn(), inspectionCriteriaDTO.getBusinessUnit());
+            if (ipNumResults != null) {
+                BeanUtils.copyProperties(inspectionCriteriaDTO, ipNumResults);;
             }
 
             inspectionCriteriaDTOList.add(inspectionCriteriaDTO);
