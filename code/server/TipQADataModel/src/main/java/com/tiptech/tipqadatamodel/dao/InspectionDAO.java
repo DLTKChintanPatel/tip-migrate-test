@@ -631,6 +631,7 @@ public class InspectionDAO extends BaseDAO {
                 sql.append(serials);
                 sql.append(") ");
             }
+            sql.append("AND IP.BUSINESS_UNIT = :BUSINESS_UNIT ");  //JPC 12/15/15
             sql.append("ORDER BY IP.IPSN");
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
