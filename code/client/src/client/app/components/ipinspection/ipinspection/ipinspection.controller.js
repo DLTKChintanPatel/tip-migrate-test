@@ -28,7 +28,7 @@ class IpinspectionController extends ComponentController {
             },
             rowAlternationEnabled: true,
             onRowClick: (e) => {
-                this.navToIpInspectionDetail(e);
+                this.navToIpInspectionDetail(e.data);
             },
             onInitialized: (e) => {
                 $log.info('Setting gridInstance to ', e.component);
@@ -79,10 +79,10 @@ class IpinspectionController extends ComponentController {
             });
     }
 
-    navToIpInspectionDetail(e) {
+    navToIpInspectionDetail(data) {
         let parms = {};
-        if (angular.isObject(e[0])) {
-            parms = this.setQueryParms(e[0]);
+        if (angular.isObject(data)) {
+            parms = this.setQueryParms(data);
         }
         $log.info('navToIpInspectionDetail,  parms are  ', angular.toJson(parms));
         this.$state.go("app.ipinspectiondetail", {data: parms});

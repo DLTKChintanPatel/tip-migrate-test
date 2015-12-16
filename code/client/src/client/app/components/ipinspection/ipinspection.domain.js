@@ -3,32 +3,111 @@
  */
 'use strict';
 
+const IP = new WeakMap();
 class IpInspectionDomain {
     constructor(data){
-        this.ispn = null;
-        this.ispnStatus = null;
-        this.lotQty = null;
-        this.partNumber = null;
-        this.partDesc = null;
-        this.stepOrder = null;
-        this.operationCode = null;
-        this.commRefNum = null;
-        this.partCriticalityCode = null;
-        this.location = null;
-        this.warehouse = null;
-        this.programCode = null;
-        this.workOrder = null;
-        this.hostOrderNumber = null;
-        this.drawingRev = null;
-        this.typeCode = null;
-        this.dateInsp = null;
-        this.startedBy = null;
-        this.factoryCode = null;
-        this.reinspect = null;
+        IP.set(this,data);
     }
 
-    isClosed(){
-        return angular.isEqual(this.ispnStatus,'C');
+    /* MUST BE JSON/OBJECT */
+    addIpData(ipData){
+        IP.set(this,angular.merge(IP.get(this),ipData));
+    }
+
+    getIpData(){
+        return IP.get(this);
+    }
+
+    get factoryCode(){
+        return this.getIpData()['factoryCode'];
+    }
+
+    get ipsn(){
+        return this.getIpData()['ipsn'];
+    }
+
+    get ipsnStatus(){
+        return this.getIpData()['ipsnStatus'];
+    }
+
+    get lotQty(){
+        return this.getIpData()['lotQty'];
+    }
+
+    get partNumber(){
+        return this.getIpData()['partNumber'];
+    }
+
+    get partDescription(){
+        return this.getIpData()['partDesc'];
+    }
+
+    get stepOrder(){
+        return this.getIpData()['stepOrder'];
+    }
+
+    get operationCode(){
+        return this.getIpData()['operationCode'];
+    }
+
+    get commRefNumber(){
+        return this.getIpData()['commRefNum'];
+    }
+
+    get partCriticalityCode(){
+        return this.getIpData()['partCriticalityCode'];
+    }
+
+    get location(){
+        return this.getIpData()['location'];
+    }
+
+    get warehouse(){
+        return this.getIpData()['warehouse'];
+    }
+
+    get programCode(){
+        return this.getIpData()['programCode'];
+    }
+
+    get workOrder(){
+        return this.getIpData()['workOrder'];
+    }
+
+    get hostOrderNumber(){
+        return this.getIpData()['hostOrderNumber'];
+    }
+
+    get drawingRev(){
+        return this.getIpData()['drawingRev'];
+    }
+
+    get typeCode(){
+        return this.getIpData()['typeCode'];
+    }
+
+    get dateInspected(){
+        return this.getIpData()['dateInsp'];
+    }
+
+    get dateInspectedAsDate(){
+        return new Date(this.dateInspected);
+    }
+
+    get startedBy(){
+        return this.getIpData()['startedBy'];
+    }
+
+    get factoryCode(){
+        return this.getIpData()['factoryCode'];
+    }
+
+    get reinspect(){
+        return this.getIpData()['reinspect'];
+    }
+
+    isIpClosed(){
+        return angular.isEqual(this.ipsnStatus,'C');
     }
 
 

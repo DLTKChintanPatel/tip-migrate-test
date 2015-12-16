@@ -182,15 +182,11 @@ class IpinspectiondetailController extends ComponentController {
         return gridConfig;
     }
 
-    isIpClosed(){
-        return angular.isObject(this.data) && angular.equals(this.data.inspStatus,'C');
-    }
-
     getGridAndData() {
         $log.info('ip details getData()');
 
         //Do we need to check on three parms for this.
-        if (angular.isObject(this.$stateParams.data) && angular.isDefined(this.$stateParams.data.serials)) {
+        if (angular.isObject(this.$stateParams.data)) {
 
             //make sure we have these
             this.entryStateParameters = this.$stateParams.data;
