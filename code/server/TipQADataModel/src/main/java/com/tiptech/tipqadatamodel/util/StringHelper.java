@@ -54,4 +54,5 @@ public class StringHelper {
     public static String booleanToSimpleString(boolean aValue) {
         return Boolean.toString(aValue).substring(0, 1).toUpperCase();
     }
+    
 }
