@@ -109,6 +109,12 @@ public final class PropertyHelper {
                 Object consolidatedValue = newPwAdmin.getPropertyValue(pd.getName());
                 Class consolidatedType = newPwAdmin.getPropertyType(pd.getName());
                 
+                //lgh - 12/16/2015: initializes values, if there is only one object these are the values.
+                if (isNull(consolidatedValue)) {
+                    newPwAdmin.setPropertyValue(pd.getName(), srcValue);
+                    continue;
+                }
+                
                 if (consolidatedType.getSimpleName().equals("String")) {
                     String srcString = (String) srcValue;
                     String consolidatedString = (String) consolidatedValue;

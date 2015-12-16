@@ -47,7 +47,7 @@ public class AttachmentsDAO {
     private long getNextId(String tableName, String businessUnit, String fieldName) {
         NextIdGenerator nidg = idFactory.getNextIdGenerator(tableName, businessUnit, fieldName);
         Session session = sessionFactory.getCurrentSession();
-        return nidg.getNext(session).getNextId();
+        return nidg.getNext(session, 1).getNextId();
     }
 
     private long getNextAttachmentGrp(String tableName, String businessUnit) {
