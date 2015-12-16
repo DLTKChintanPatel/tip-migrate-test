@@ -41,7 +41,7 @@ public class ReceivingInspectionListingService {
                 InspectionListingResponseDTO inspectionListingDTO = new InspectionListingResponseDTO();
                 inspectionListingDTO.setSerialNum((String)inspection[0]);
                 inspectionListingDTO.setIspn((BigDecimal)inspection[1]);
-                inspectionListingDTO.setIspnStatus((String)inspection[2]);
+                inspectionListingDTO.setIpsnStatus((String)inspection[2]);
                 inspectionListingDTO.setOperationCode((String)inspection[3]);
                 inspectionListingDTO.setStepOrder((BigDecimal)inspection[4]);
                 inspectionListingDTO.setStepOrderSub((BigDecimal)inspection[5]);
