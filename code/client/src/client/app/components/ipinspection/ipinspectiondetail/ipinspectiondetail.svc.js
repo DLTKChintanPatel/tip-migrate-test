@@ -167,15 +167,11 @@ class IpDetailService
         ];
     }
 
-  static dataFactory (dataService) {
-    $log.info( 'datafactory');
+  static factory (dataService) {
     return new IpDetailService(dataService);
   }
 }
 
-IpDetailService.dataFactory.$inject = ['dataService'];
-
-angular.module('IpDetailService', [])
-      .factory('IpDetailService', IpDetailService.dataFactory);
+IpDetailService.factory.$inject = ['dataService'];
 
 export default IpDetailService;

@@ -3,12 +3,12 @@ import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class IpinspectiondetailController extends ComponentController {
-    constructor(IpDetailService, $state, $stateParams, dataService, $q) {
+    constructor(ipDetailService, $state, $stateParams, dataService, $q) {
         super('ipinspectiondetail', dataService, $state, $q);
 
         this.Instructions = "Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.";
         this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
-        this.ipDetailService = IpDetailService;
+        this.ipDetailService = ipDetailService;
 
         this.operationStatus = [];
         this.defectCode = [];
@@ -88,17 +88,17 @@ class IpinspectiondetailController extends ComponentController {
 
     navToShowHeader() {
         $log.info("NavToShowHeader");
-        this.$state.go('app.ipshowheader',{data:this.entryStateParameters});
+        this.$state.go('app.ipinspection.ipshowheader',{data:this.entryStateParameters});
     }
 
     NavToIpInspection() {
         $log.info("NavToIpInspection");
-        location.href = '#app/ipinspection';
+        this.$state.go('app.ipinspection.ipinspectionlist');
     }
 
     NavToNcCriteriaSelect() {
         $log.info("NavToNcCriteriaSelect");
-        location.href = '#app/ipnccriteriaselect';
+        this.$state.go('app.ipinspection.ipnccriteriaselect');
     }
 
     changeInstructions(e) {

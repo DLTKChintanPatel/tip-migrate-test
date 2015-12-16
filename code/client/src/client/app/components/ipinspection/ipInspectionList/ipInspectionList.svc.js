@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 
-class IpListingService
+class IpInspectionListService
 {
   constructor (dataService) {
       this.dataService = dataService;
@@ -59,14 +59,10 @@ class IpListingService
       ];
   }
 
-  static dataFactory (dataService) {
-    return new IpListingService(dataService);
+  static factory (dataService) {
+    return new IpInspectionListService(dataService);
   }
 }
 
-IpListingService.dataFactory.$inject = ['dataService'];
-
-angular.module('IpListingService', [])
-      .factory('IpListingService', IpListingService.dataFactory);
-
-export default IpListingService;
+IpInspectionListService.factory.$inject = ['dataService'];
+export default IpInspectionListService;
