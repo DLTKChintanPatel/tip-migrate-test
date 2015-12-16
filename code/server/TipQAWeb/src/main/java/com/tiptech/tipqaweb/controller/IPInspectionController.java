@@ -31,7 +31,12 @@ public class IPInspectionController {
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             inspectionResponseDTO = new InspectionResponseDTO();
-            inspectionResponseDTO.setMessage("Service failed due to unexpected exception.");
+            if (th.getMessage().startsWith("USETHISMESSAGE:")) {
+                String message = th.getMessage().replaceAll("USETHISMESSAGE:", "");
+                inspectionResponseDTO.setMessage(message);
+            } else {
+                inspectionResponseDTO.setMessage("Service failed due to unexpected exception.");
+            }
         }
         return inspectionResponseDTO;
     }

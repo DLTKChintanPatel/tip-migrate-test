@@ -596,8 +596,5 @@
     <property name="receiverAsLotCode" type="string">
       <column length="1" name="RECEIVER_AS_LOT_CODE" not-null="true"/>
     </property>
-    <property name="portalHelpFile" type="string">
-      <column name="PORTAL_HELP_FILE"/>
-    </property>
   </class>
 </hibernate-mapping>

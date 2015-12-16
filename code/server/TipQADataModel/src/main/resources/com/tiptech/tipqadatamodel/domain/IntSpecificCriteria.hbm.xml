@@ -304,8 +304,5 @@
     <property name="errorMsg" type="clob">
       <column name="ERROR_MSG"/>
     </property>
-    <property name="minDecimalPrecision" type="java.lang.Boolean">
-      <column name="MIN_DECIMAL_PRECISION" precision="1" scale="0"/>
-    </property>
   </class>
 </hibernate-mapping>

@@ -4,9 +4,9 @@ import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.util.HashSet;
 import java.util.Set;
-import org.apache.commons.lang.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanWrapper;
@@ -25,8 +25,12 @@ public class BaseDAO {
     private NextIdGeneratorFactory nextIdGeneratorFactory;
     
     public ZNextId getNext(String tableName, String businessUnit, String fieldId, Session session) {
+        return getNext(tableName, businessUnit, fieldId, session, 1);
+    }
+    
+    public ZNextId getNext(String tableName, String businessUnit, String fieldId, Session session, long anIncrement) {
         NextIdGenerator nextIdGenerator = nextIdGeneratorFactory.getNextIdGenerator(tableName, businessUnit, fieldId);
-        ZNextId zNextId = nextIdGenerator.getNext(session);
+        ZNextId zNextId = nextIdGenerator.getNext(session, anIncrement);
         return zNextId;
     }
     
@@ -37,15 +41,6 @@ public class BaseDAO {
     // rjw 12/4/15 : For BeanUtils.copyProperties, when we need to ignore null fields on "from" source (see UserDAO.UpdatePassword)
     //  http://stackoverflow.com/questions/19737626/how-to-ignore-null-values-using-springframework-beanutils-copyproperties-solve
     public static String[] getNullPropertyNames (Object source) {
-        final BeanWrapper src = new BeanWrapperImpl(source);
-        java.beans.PropertyDescriptor[] pds = src.getPropertyDescriptors();
-
-        Set<String> emptyNames = new HashSet<String>();
-        for(java.beans.PropertyDescriptor pd : pds) {
-            Object srcValue = src.getPropertyValue(pd.getName());
-            if (srcValue == null) emptyNames.add(pd.getName());
-        }
-        String[] result = new String[emptyNames.size()];
-        return emptyNames.toArray(result);
-    }    
+        return PropertyHelper.getNullPropertyNames(source);
+    }
 }

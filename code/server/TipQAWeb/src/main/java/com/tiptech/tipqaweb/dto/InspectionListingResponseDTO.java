@@ -7,8 +7,8 @@ import java.util.Date;
 
 public class InspectionListingResponseDTO extends BaseDTO{
     private String serialNum;
-    private Long ispn;
-    private String ispnStatus;
+    private Long ipsn;
+    private String ipsnStatus;
     private String operationCode;
     private Long stepOrder;
     private Long stepOrderSub;
@@ -27,24 +27,24 @@ public class InspectionListingResponseDTO extends BaseDTO{
         this.serialNum = serialNum;
     }
 
-    public Long getIspn() {
-        return ispn;
+    public Long getIpsn() {
+        return ipsn;
     }
 
-    public void setIspn(Long ispn) {
-        this.ispn = ispn;
+    public void setIpsn(Long ipsn) {
+        this.ipsn = ipsn;
     }
     
-    public void setIspn(BigDecimal ispn){
-        this.ispn = ispn.longValue();
+    public void setIspn(BigDecimal ipsn){
+        this.ipsn = ipsn.longValue();
     }
 
-    public String getIspnStatus() {
-        return ispnStatus;
+    public String getIpsnStatus() {
+        return ipsnStatus;
     }
 
-    public void setIspnStatus(String ispnStatus) {
-        this.ispnStatus = ispnStatus;
+    public void setIpsnStatus(String ipsnStatus) {
+        this.ipsnStatus = ipsnStatus;
     }
 
     public String getOperationCode() {

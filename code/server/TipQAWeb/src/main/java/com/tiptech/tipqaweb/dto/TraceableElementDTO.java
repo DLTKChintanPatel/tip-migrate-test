@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaweb.dto;
 
+import java.math.BigDecimal;
+
 /**
  *
  * @author lgh
@@ -17,7 +19,7 @@ public class TraceableElementDTO {
     private String heatCode;
     private String lotCode;
     private String traceCode;
-    private long quantity;
+    private BigDecimal quantity;
     private long modLinkTransactSn;
     private String modLinkFrom;
 
@@ -77,11 +79,11 @@ public class TraceableElementDTO {
         this.traceCode = traceCode;
     }
 
-    public long getQuantity() {
+    public BigDecimal getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(long quantity) {
+    public void setQuantity(BigDecimal quantity) {
         this.quantity = quantity;
     }
 

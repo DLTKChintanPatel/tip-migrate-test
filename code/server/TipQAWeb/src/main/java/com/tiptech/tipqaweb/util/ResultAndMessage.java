@@ -10,11 +10,11 @@ package com.tiptech.tipqaweb.util;
  * @author lgh
  * A simple class to return a boolean result and a message.
  */
-public class ResultPair {
+public class ResultAndMessage {
     public boolean isSuccessful;
     public String message;
     
-    public ResultPair() {
+    public ResultAndMessage() {
         isSuccessful = true;
         message = "";
     }

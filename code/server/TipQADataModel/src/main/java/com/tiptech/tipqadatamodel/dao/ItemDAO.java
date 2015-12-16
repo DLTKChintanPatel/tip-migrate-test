@@ -7,10 +7,12 @@ import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -19,9 +21,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository
 @Transactional
 public class ItemDAO extends BaseDAO {
-
-    @Autowired
-    private SessionFactory sessionFactory;
 
     public List<SnUpperLevel> getItemApprovalResponse(ItemApprovalRequest itemApprovalRequest) {
         Session session = sessionFactory.getCurrentSession();
@@ -36,6 +35,35 @@ public class ItemDAO extends BaseDAO {
         List approvalList = cr.list();
 
         return approvalList;
+    }
+
+    public List<SnUpperLevel> getSnUpperLevelList(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnUpperLevel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ulPartNumber", partNumber));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if (!StringUtils.isEmpty(serialNumber)) {
+            cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
+        } else {
+            if ("T".equals(traceBySerialNumber)) {
+                cr.add(Restrictions.isNull("ulSerialNumber"));
+            } else {
+                if ("F".equals(traceBySerialNumber)) {
+                    if (!StringUtils.isEmpty(workOrder)) {
+                        cr.add(Restrictions.eq("workOrder", workOrder));
+                    } else if (!StringUtils.isEmpty(substWorkOrder)) {
+                        cr.add(Restrictions.eq("workOrder", substWorkOrder));
+                    }
+                }
+            }
+        }
+        cr.addOrder(Order.asc("ulPartNumber"));
+        cr.addOrder(Order.asc("ulSerialNumber"));
+
+        List<SnUpperLevel> snUpperLevelList = cr.list();
+
+        return snUpperLevelList;
     }
 
     public SnSetup getSnSetup(String businessUnit) {
@@ -73,23 +101,22 @@ public class ItemDAO extends BaseDAO {
         GItemMaster gItemMaster = (GItemMaster) query.uniqueResult();
         return gItemMaster;
     }
-    
-   public GItemMaster getItemMaster(String partNumber, String businessUnit, String masterBusinessUnit) {
+
+    public GItemMaster getItemMaster(String partNumber, String businessUnit, String masterBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        
+
         List<String> businessUnitList = new ArrayList();
         businessUnitList.add(businessUnit);
         businessUnitList.add(masterBusinessUnit);
-        
+
         Criteria cr = session.createCriteria(GItemMaster.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("partNumber", partNumber));
         cr.add(Restrictions.eq("RStatus", "A"));
 
-        GItemMaster gItemMaster = (GItemMaster)cr.uniqueResult();
+        GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
         return gItemMaster;
-   }
-           
+    }
 
     public Long getSnUpperLevelSumUlQuantity(String workOrder, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
@@ -105,8 +132,10 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
         Long configCount = (Long) query.uniqueResult();
-        
-        if (configCount == null) configCount = 0L;
+
+        if (configCount == null) {
+            configCount = 0L;
+        }
         return configCount;
     }
 
@@ -159,7 +188,7 @@ public class ItemDAO extends BaseDAO {
         if (deviceApproved.length() > 0) {
             sb.append("and (DEVICE_APPROVED = '" + deviceApproved + "') ");
         }
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);

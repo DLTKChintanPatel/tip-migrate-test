@@ -17,7 +17,7 @@ public class FindPersonOrApprGrpController {
     final static Logger logger = Logger.getLogger(FindPersonOrApprGrpController.class);
     
     @Autowired
-    FindPersonOrApprGrpService findPersonOrApprGrpService;
+    private FindPersonOrApprGrpService findPersonOrApprGrpService;
     
     @RequestMapping(value = "/findPersonOrApprGrp", method = RequestMethod.PUT)
     public FindPersonOrApprGrpResponseDTO findPersonOrApprGrp(@RequestBody FindPersonOrApprGrpRequestDTO request){

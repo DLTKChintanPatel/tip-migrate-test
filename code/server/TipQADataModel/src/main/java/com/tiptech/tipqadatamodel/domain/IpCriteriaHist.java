@@ -84,7 +84,6 @@ public class IpCriteriaHist  implements java.io.Serializable, IpCriteriaIntfc {
      private String customerNumber;
      private String hostOrganization;
      private Long stepOrderSub;
-     private Boolean minDecimalPrecision;
 
     public IpCriteriaHist() {
     }
@@ -117,7 +116,7 @@ public class IpCriteriaHist  implements java.io.Serializable, IpCriteriaIntfc {
         this.isReviewTextRevised = isReviewTextRevised;
         this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
     }
-    public IpCriteriaHist(long ipCriteriaHistPk, long critSn, String operationCode, String partNumber, String partRevision, String critCode, long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String planCode, String units2, String firstarticle, String lotByLot, String classification, String inspectionLevel, String rework, Long displayOrder, Long percentQty, String skillLevel, Long instMtsn, String engineering, Long spcCritSn, long attachmentGrp, String businessUnit, String defectLocation, String processCode, String periodType, String frequencyType, Long frequency, String quantityType, BigDecimal quantity, Date dateExpires, Date dateNextLoad, BigDecimal quantityCount, String referenceLocation, String accountability, String approvedBy, Date dateApproved, String critStatus, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String componentPartNumber, String allowAttributeSpecs, String requireRevision, Long reviewCommentsMtsn, String isReviewTextRevised, String completedBy, Date dateCompleted, Long forceCompReplacementCount, String hostMrpType, Date hostLastImportDate, Long stepOrder, String prvntIfPriorCritIncmp, String customerNumber, String hostOrganization, Long stepOrderSub, Boolean minDecimalPrecision) {
+    public IpCriteriaHist(long ipCriteriaHistPk, long critSn, String operationCode, String partNumber, String partRevision, String critCode, long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String planCode, String units2, String firstarticle, String lotByLot, String classification, String inspectionLevel, String rework, Long displayOrder, Long percentQty, String skillLevel, Long instMtsn, String engineering, Long spcCritSn, long attachmentGrp, String businessUnit, String defectLocation, String processCode, String periodType, String frequencyType, Long frequency, String quantityType, BigDecimal quantity, Date dateExpires, Date dateNextLoad, BigDecimal quantityCount, String referenceLocation, String accountability, String approvedBy, Date dateApproved, String critStatus, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String componentPartNumber, String allowAttributeSpecs, String requireRevision, Long reviewCommentsMtsn, String isReviewTextRevised, String completedBy, Date dateCompleted, Long forceCompReplacementCount, String hostMrpType, Date hostLastImportDate, Long stepOrder, String prvntIfPriorCritIncmp, String customerNumber, String hostOrganization, Long stepOrderSub) {
        this.ipCriteriaHistPk = ipCriteriaHistPk;
        this.critSn = critSn;
        this.operationCode = operationCode;
@@ -191,7 +190,6 @@ public class IpCriteriaHist  implements java.io.Serializable, IpCriteriaIntfc {
        this.customerNumber = customerNumber;
        this.hostOrganization = hostOrganization;
        this.stepOrderSub = stepOrderSub;
-       this.minDecimalPrecision = minDecimalPrecision;
     }
    
     public long getIpCriteriaHistPk() {
@@ -707,13 +705,6 @@ public class IpCriteriaHist  implements java.io.Serializable, IpCriteriaIntfc {
     
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
-    }
-    public Boolean getMinDecimalPrecision() {
-        return this.minDecimalPrecision;
-    }
-    
-    public void setMinDecimalPrecision(Boolean minDecimalPrecision) {
-        this.minDecimalPrecision = minDecimalPrecision;
     }
 
     public long getPk() {

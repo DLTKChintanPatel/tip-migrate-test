@@ -1,10 +1,17 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqaweb.dto.TraceableConfigurationGetRequestDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationGetResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListResponseDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupRequestDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaweb.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
+import com.tiptech.tipqaweb.service.DeviceApprovalService;
+import java.util.List;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
 import com.tiptech.tipqaweb.service.DeviceApprovalService;
 import org.apache.log4j.Logger;
@@ -36,6 +43,32 @@ public class TraceableConfigurationController {
         }
     }
 
+    @RequestMapping(value = "/traceableConfiguration/setup", method = RequestMethod.PUT)
+    public TraceableConfigurationSetupResponseDTO setupTraceableConfiguration(@RequestBody TraceableConfigurationSetupRequestDTO request) throws Exception{
+        try {
+            TraceableConfigurationSetupResponseDTO response = traceableConfigurationListService.getTraceableConfigurationSetup(request);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            TraceableConfigurationSetupResponseDTO response = new TraceableConfigurationSetupResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+/*
+    @RequestMapping(value = "/traceableConfiguration/get", method = RequestMethod.PUT)
+    public List<TraceableConfigurationGetResponseDTO> getTraceableConfiguration(@RequestBody TraceableConfigurationGetRequestDTO request) throws Exception{
+        try {
+            TraceableConfigurationGetResponseDTO response = traceableConfigurationListService.getTraceableConfiguration(request);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            TraceableConfigurationSetupResponseDTO response = new TraceableConfigurationSetupResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+*/   
     @Autowired
     DeviceApprovalService deviceApprovalService;
 
@@ -50,5 +83,4 @@ public class TraceableConfigurationController {
             return response;
         }
     }
-    
 }

@@ -50,5 +50,28 @@ public class StringHelperTest {
         assertEquals("BA", StringHelper.IncRevLetter("AZ"));
         assertEquals("  ", StringHelper.IncRevLetter("ZZ"));  
     }
+
+    /**
+     * Test of booleanToSimpleString method, of class StringHelper.
+     */
+    @Test
+    public void testBooleanToSimpleString() {
+        System.out.println("booleanToSimpleString");
+        assertEquals("T", StringHelper.booleanToSimpleString(true));
+        assertEquals("F", StringHelper.booleanToSimpleString(false));
+    }
+
+    /**
+     * Test of isNullorEmpty method, of class StringHelper.
+     */
+    @Test
+    public void testIsNullorEmpty() {
+        System.out.println("isNullorEmpty");
+        String test = new String();
+        assertEquals(true, StringHelper.isNullorEmpty(null));
+        assertEquals(true, StringHelper.isNullorEmpty(""));
+        assertEquals(true, StringHelper.isNullorEmpty(test));
+        assertEquals(false, StringHelper.isNullorEmpty("A String"));
+    }
     
 }

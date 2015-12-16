@@ -58,7 +58,6 @@ public class GtCalCriteriahst  implements java.io.Serializable {
      private String appliesToPmUses;
      private String appliesToPmIntervals;
      private Long gtCalCriteriaPk;
-     private Boolean minDecimalPrecision;
 
     public GtCalCriteriahst() {
     }
@@ -93,7 +92,7 @@ public class GtCalCriteriahst  implements java.io.Serializable {
         this.appliesToPmUses = appliesToPmUses;
         this.appliesToPmIntervals = appliesToPmIntervals;
     }
-    public GtCalCriteriahst(long gtCalCriteriahstPk, long critSn, String toolNum, String critCode, long critRev, String critDesc, String measurementReq, String alwNumValues, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String newArticle, String calArticle, Long instMtsn, Long critCodeOrder, String skillLevel, String classification, long attachmentGrp, String businessUnit, String passFailRequired, String units2, String appliesToPmNewArticle, String appliesToPmMonthly, String appliesToPmQuarterly, String appliesToPmSemiAnnual, String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String componentPartNumber, String allowAttributeSpecs, String appliesToPmUses, String appliesToPmIntervals, Long gtCalCriteriaPk, Boolean minDecimalPrecision) {
+    public GtCalCriteriahst(long gtCalCriteriahstPk, long critSn, String toolNum, String critCode, long critRev, String critDesc, String measurementReq, String alwNumValues, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String newArticle, String calArticle, Long instMtsn, Long critCodeOrder, String skillLevel, String classification, long attachmentGrp, String businessUnit, String passFailRequired, String units2, String appliesToPmNewArticle, String appliesToPmMonthly, String appliesToPmQuarterly, String appliesToPmSemiAnnual, String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String componentPartNumber, String allowAttributeSpecs, String appliesToPmUses, String appliesToPmIntervals, Long gtCalCriteriaPk) {
        this.gtCalCriteriahstPk = gtCalCriteriahstPk;
        this.critSn = critSn;
        this.toolNum = toolNum;
@@ -141,7 +140,6 @@ public class GtCalCriteriahst  implements java.io.Serializable {
        this.appliesToPmUses = appliesToPmUses;
        this.appliesToPmIntervals = appliesToPmIntervals;
        this.gtCalCriteriaPk = gtCalCriteriaPk;
-       this.minDecimalPrecision = minDecimalPrecision;
     }
    
     public long getGtCalCriteriahstPk() {
@@ -473,15 +471,6 @@ public class GtCalCriteriahst  implements java.io.Serializable {
     public void setGtCalCriteriaPk(Long gtCalCriteriaPk) {
         this.gtCalCriteriaPk = gtCalCriteriaPk;
     }
-    public Boolean getMinDecimalPrecision() {
-        return this.minDecimalPrecision;
-    }
-    
-    public void setMinDecimalPrecision(Boolean minDecimalPrecision) {
-        this.minDecimalPrecision = minDecimalPrecision;
-    }
-
-
 
 
 }

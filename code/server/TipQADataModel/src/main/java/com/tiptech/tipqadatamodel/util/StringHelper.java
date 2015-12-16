@@ -5,11 +5,13 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import org.apache.commons.lang.StringUtils;
+
 /**
  *
  * @author lgh
  */
-public class StringHelper {
+public final class StringHelper {
     
     //lgh - 12/9/2015: reimplemented existing Pascal method from uUtilsGlobal. 
     //TODO Reimplement to be simpler and easier to read (less nested if statements).
@@ -55,4 +57,7 @@ public class StringHelper {
         return Boolean.toString(aValue).substring(0, 1).toUpperCase();
     }
     
+    public static boolean isNullorEmpty(String aValue) {
+        return StringUtils.isEmpty(aValue);
+    }
 }

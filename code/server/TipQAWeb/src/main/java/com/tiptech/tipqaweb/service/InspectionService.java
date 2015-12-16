@@ -401,6 +401,9 @@ public class InspectionService {
         inspectionResponseDTO.setgOperationStatusList(gOperationStatusList);
 
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(inspectionListingRequestDTO.getOrderNum(), inspectionListingRequestDTO.getBusinessUnit());
+        if (gWorkOrders == null) {
+            throw new Exception ("USETHISMESSAGE: This Business Unit and Work Order is invalid " + inspectionListingRequestDTO.getBusinessUnit() + " " +inspectionListingRequestDTO.getOrderNum());
+        }
         BeanUtils.copyProperties(inspectionResponseDTO, gWorkOrders);
         inspectionResponseDTO.setOrderNum(gWorkOrders.getWorkOrder());
         inspectionResponseDTO.setDueDate(gWorkOrders.getSchCompleteDate());
@@ -409,9 +412,12 @@ public class InspectionService {
         inspectionResponseDTO.setCustomerNumber(gWorkOrders.getCustomerId());
 
         GItemMaster gItemMaster = itemDAO.getItemMaster(gWorkOrders.getPartNumber(), inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getMasterBusinessUnit());
-        inspectionResponseDTO.setPartGroup(gItemMaster.getPartGroup());
-        inspectionResponseDTO.setCommRefNum(gItemMaster.getCommRefNum());
-        inspectionResponseDTO.setPartCriticalityCode(gItemMaster.getPartCriticalityCode());
+        if (gItemMaster != null) {
+            inspectionResponseDTO.setPartGroup(gItemMaster.getPartGroup());
+            inspectionResponseDTO.setCommRefNum(gItemMaster.getCommRefNum());
+            inspectionResponseDTO.setPartCriticalityCode(gItemMaster.getPartCriticalityCode());
+        }
+
         inspectionResponseDTO.setInspStatus("S");
         inspectionResponseDTO.setFromHost("F");
         inspectionResponseDTO.setIsSerialized("T");
@@ -426,7 +432,7 @@ public class InspectionService {
             inspectionResponseDTO.getSerialList().add(serialDTO);
         }
 
-        if (inspectionListingRequestDTO.getProcessCodes()!= null ) {
+        if (inspectionListingRequestDTO.getProcessCodes() != null) {
             Collections.addAll(inspectionResponseDTO.getProcessCodeList(), inspectionListingRequestDTO.getProcessCodes());
         }
         inspectionResponseDTO.setInspBy(inspectionListingRequestDTO.getLoginId());
@@ -483,12 +489,14 @@ public class InspectionService {
     private List<InspectionCriteriaDTO> filterSpecificCriteria(List<IpCriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType) throws Exception {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCriteriaList.size());
         for (IpCriteriaIntfc ipCriteria : ipCriteriaList) {
+            
             boolean loadThisCrit = true;
             boolean loadCritHidden = false;
 
             int qtyCompare = ipCriteria.getQuantity().compareTo(new BigDecimal(0L));
 
             BigDecimal totalQuantity = ipCriteria.getQuantityCount().add(new BigDecimal(lotQty));
+            
             int totalQtyCompare = totalQuantity.compareTo(ipCriteria.getQuantity());
 
             BigDecimal qtyCountPlusOne = ipCriteria.getQuantityCount().add(new BigDecimal(1L));
@@ -726,7 +734,7 @@ public class InspectionService {
                     inspectionSaveCritDTO.setResultMTSN(resultMtsn);
                 }
 
-                IpNumResult ipNumResult= inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSN(), inspectionSaveCritDTO.getBusinessUnit());
+                IpNumResult ipNumResult = inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSN(), inspectionSaveCritDTO.getBusinessUnit());
                 if (ipNumResult == null) {
                     ipNumResult = new IpNumResult();
                 }

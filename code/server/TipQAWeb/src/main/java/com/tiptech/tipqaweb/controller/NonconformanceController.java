@@ -8,8 +8,11 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceDTO;
+import com.tiptech.tipqaweb.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceLinkedCreateRequestDTO;
+import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaweb.service.NonconformanceService;
+import com.tiptech.tipqaweb.service.RecordLockingService;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.log4j.Logger;
@@ -32,6 +35,9 @@ public class NonconformanceController {
     
     @Autowired
     private NonconformanceService nonconformanceService;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
     
     @RequestMapping(value = "/Nonconformances/CreateFromLinked", method = RequestMethod.PUT)
     public @ResponseBody NonconformanceDTO createNonconformanceFromLinked(@RequestBody NonconformanceLinkedCreateRequestDTO aRequest) {
@@ -64,6 +70,42 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             NonconformanceDTO response = new NonconformanceDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }        
+    }
+    
+    @RequestMapping(value = "/Nonconformances/Get", method = RequestMethod.PUT)
+    public @ResponseBody NonconformanceDTO getNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
+        try {
+            return nonconformanceService.getNonconformance(aRequest);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            NonconformanceDTO response = new NonconformanceDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }        
+    }
+    
+    @RequestMapping(value = "/Nonconformances/Lock", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockingResponseDTO lockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
+        try {
+                return recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }        
+    }
+    
+    @RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockingResponseDTO unlockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
+        try {
+                return recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }        
