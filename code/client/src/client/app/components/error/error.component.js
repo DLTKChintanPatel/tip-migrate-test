@@ -1,5 +1,4 @@
 'use strict';
-import '/styles/devExTheme.css!';
 import template from './error.html!text';
 import controller from './error.controller';
 import './error.css!';

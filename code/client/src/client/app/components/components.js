@@ -1,10 +1,11 @@
+import '../../styles/devExTheme.css!';
+
 import angular from 'angular';
 import './ipinspection/ipinspection.component';
 import './nonconformance/nonconformance';
 
 import traceableconfiguration from './traceableconfiguration/traceableconfiguration';
 import WoStatus from './wostatus/wostatus';
-import nonconformance from './nonconformance/nonconformance';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';

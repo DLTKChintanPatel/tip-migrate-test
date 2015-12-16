@@ -1,5 +1,5 @@
 'use strict';
-import '/styles/devExTheme.css!';
+
 import template from './ncTaskPlan.html!text';
 import controller from './ncTaskPlan.controller';
 import './ncTaskPlan.css!';

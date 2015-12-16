@@ -1,5 +1,4 @@
 'use strict';
-import '/styles/devExTheme.css!';
 
 import template from './ipshowheader.html!text';
 import controller from './ipshowheader.controller';

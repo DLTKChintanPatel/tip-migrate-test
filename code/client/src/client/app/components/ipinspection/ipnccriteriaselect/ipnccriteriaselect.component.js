@@ -1,5 +1,4 @@
 'use strict';
-import '/styles/devExTheme.css!';
 
 import template from './ipnccriteriaselect.html!text';
 import controller from './ipnccriteriaselect.controller';

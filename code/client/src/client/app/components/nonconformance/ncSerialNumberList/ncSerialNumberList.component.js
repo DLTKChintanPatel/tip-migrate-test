@@ -1,5 +1,5 @@
 'use strict';
-import '/styles/devExTheme.css!';
+
 import template from './ncSerialNumberList.html!text';
 import controller from './ncSerialNumberList.controller';
 import './ncSerialNumberList.css!';
