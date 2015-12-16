@@ -1,23 +1,23 @@
-ipinspection .h1, .h2, .h3, h1, h2, h3, .margin2 {
+ipinspectionlist .h1, .h2, .h3, h1, h2, h3, .margin2 {
     margin-top: 2px;
     margin-bottom: 2px;
 }
 
-ipinspection #gridContainer {
+ipinspectionlist #gridContainer {
     height: 365px;
     width: 100%;
 }
-ipinspection #staticDataHeader .form-control{
+ipinspectionlist #staticDataHeader .form-control{
   width:75%
 }
 
-ipinspection hr {
+ipinspectionlist hr {
   margin-top: 3px;
   margin-bottom: 3px;
   background-color: black;
   height: 2px;
 }
 
-ipinspection .well{
+ipinspectionlist .well{
   padding:4px;
 }

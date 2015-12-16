@@ -70,12 +70,12 @@ class IpshowheaderController extends ComponentController {
 
     onclickTrace(selecteditems){
         $log.info('Traceability Onclick');
-        location.href = '#app/iptraceability';
+        this.$state.go('app.ipinspection.iptraceability');
     }
 
     onclickIpInsp(selecteditems) {
         $log.info('IpInspection Onclick');
-        location.href = '#app/ipinspectiondetail';
+        this.$state.go('app.ipinspection.ipinspectiondetail');
     }
 }
 

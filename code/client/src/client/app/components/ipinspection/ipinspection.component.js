@@ -1,23 +1,19 @@
 /**
  * Created by cmorton on 12/2/15.
  */
-import angular from 'angular';
+'use strict';
 
-import Ipinspection from './ipinspection/ipinspection';
-import IpinspectionDetail from './ipinspectiondetail/ipinspectiondetail';
-import IpshowHeader from './ipshowheader/ipshowheader';
-import Iptraceability from './iptraceability/iptraceability';
-import IpncCriteriaSelect from './ipnccriteriaselect/ipnccriteriaselect';
-import IpInspectionService from './ipinspection/ipinspection.svc';
-import IpDetailService from './ipinspectiondetail/ipinspectiondetail.svc';
+import template from './ipinspection.html!text';
+
+let ipInspectionComponent = function(){
+    return {
+        template,
+        restrict: 'E',
+        scope: {}
+    };
+};
+
+export default ipInspectionComponent;
 
 
-export default angular.module('app.ipinspection', [
-    Ipinspection.name,
-    IpinspectionDetail.name,
-    IpshowHeader.name,
-    Iptraceability.name,
-    IpncCriteriaSelect.name,
-    IpInspectionService.name,
-    IpDetailService.name
-]);
+

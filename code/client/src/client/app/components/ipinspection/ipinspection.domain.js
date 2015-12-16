@@ -5,8 +5,8 @@
 
 const IP = new WeakMap();
 class IpInspectionDomain {
-    constructor(data){
-        IP.set(this,data);
+    constructor(){
+        IP.set(this,{});
     }
 
     /* MUST BE JSON/OBJECT */
@@ -110,7 +110,9 @@ class IpInspectionDomain {
         return angular.isEqual(this.ipsnStatus,'C');
     }
 
-
+    static factory () {
+        return new IpInspectionDomain();
+    }
 }
 
 export default IpInspectionDomain;

@@ -1,12 +1,12 @@
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
+import IpInspectionController from '../ipinspection.controller';
 
-class IpinspectionController extends ComponentController {
-    constructor(IpListingService, $state, $stateParams, dataService, $q) {
-        super('ipinspection', dataService, $state, $q);
+class IpInspectionListController extends IpInspectionController {
+    constructor(ipInspectionListService, $state, $stateParams, dataService, $q, ipInspection) {
+        super('ipinspectionlist', dataService, $state, $q, ipInspection);
         this.hidden = true;
-        this.ipService = IpListingService;
+        this.ipService = ipInspectionListService;
 
         this.gridConfiguration = null;
         this.results = null;
@@ -85,7 +85,7 @@ class IpinspectionController extends ComponentController {
             parms = this.setQueryParms(data);
         }
         $log.info('navToIpInspectionDetail,  parms are  ', angular.toJson(parms));
-        this.$state.go("app.ipinspectiondetail", {data: parms});
+        this.$state.go("app.ipinspection.ipinspectiondetail", {data: parms});
     }
 
     setQueryParms(data) {
@@ -93,4 +93,4 @@ class IpinspectionController extends ComponentController {
     }
 }
 
-export default IpinspectionController;
+export default IpInspectionListController;

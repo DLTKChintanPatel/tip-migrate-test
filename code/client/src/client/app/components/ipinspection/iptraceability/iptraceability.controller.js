@@ -194,13 +194,13 @@ class IptraceabilityController {
         }
 
         onclickShowHeader(selecteditems) {
-                $log.info('Show Header Onclick');
-                location.href = '#app/ipshowheader';
+            $log.info('Show Header Onclick');
+            this.$state.go('app.ipinspection.ipshowheader');
         }
 
         onclickIpInsp(selecteditems) {
-                $log.info('Ip Inspection Onclick');
-                location.href = '#app/ipinspection';
+            $log.info('Ip Inspection Onclick');
+            this.$state.go('app.ipinspection.ipinspectionlist');
         }
 }
 

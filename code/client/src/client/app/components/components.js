@@ -1,7 +1,7 @@
 import '../../styles/devExTheme.css!';
 
 import angular from 'angular';
-import './ipinspection/ipinspection.component';
+import './ipinspection/ipinspection';
 import './nonconformance/nonconformance';
 
 import traceableconfiguration from './traceableconfiguration/traceableconfiguration';
