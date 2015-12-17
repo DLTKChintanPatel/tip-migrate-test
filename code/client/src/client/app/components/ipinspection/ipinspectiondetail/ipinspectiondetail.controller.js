@@ -3,8 +3,8 @@ import $log from 'hlog';
 import IpInspectionController from '../ipinspection.controller';
 
 class IpinspectiondetailController extends IpInspectionController {
-    constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection) {
-        super('ipinspectiondetail', dataService, $state,$stateParams, $q, ipInspection);
+    constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection){
+        super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection);
 
         this.instructions = "";
         this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";

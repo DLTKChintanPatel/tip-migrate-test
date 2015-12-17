@@ -2,16 +2,25 @@
  * Created by cmorton on 12/14/15.
  */
 'use strict';
+import $log from 'hlog';
 
 const IP = new WeakMap();
 class IpInspectionDomain {
     constructor(){
         IP.set(this,{});
+
+        this.dateInspectedAsDate = null;
     }
 
     /* MUST BE JSON/OBJECT */
     addIpData(ipData){
         IP.set(this,angular.merge(IP.get(this),ipData));
+
+        if(this.dateInspected){
+            $log.info('dateINspected set on ipDomain');
+            this.dateInspectedAsDate = new Date(this.dateInspected);
+        }
+
     }
 
     getIpData(){
@@ -71,7 +80,7 @@ class IpInspectionDomain {
     }
 
     get workOrder(){
-        return this.getIpData()['workOrder'];
+        return this.getIpData()['orderNum'];
     }
 
     get hostOrderNumber(){
@@ -88,10 +97,6 @@ class IpInspectionDomain {
 
     get dateInspected(){
         return this.getIpData()['dateInsp'];
-    }
-
-    get dateInspectedAsDate(){
-        return new Date(this.dateInspected);
     }
 
     get startedBy(){

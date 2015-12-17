@@ -45,10 +45,7 @@ class IpDetailService
                 format: 'decimal',
                 width: '57px',
                 cellTemplate: function (container, options) {
-                    $log.info("container", container);
-                    $log.info("options", options);
-                    $log.info("VariableActual", options.data.measure);
-                    if (options.data.measure !== null) {
+                    if (options.data.measure) {
                         container[0].innerText = options.data.measure;
                         container.css('background-color', '#01FFFF');
                     }
@@ -75,9 +72,8 @@ class IpDetailService
                 dataField: 'passQty',
                 width: '57px',
                 cellTemplate: function (container, options) {
-                    $log.info("options", options);
+                    container[0].innerText = options.data.passQty;
                     if (options.data.passQty > 0) {
-                        container[0].innerText = options.data.passQty;
                         container.css('background-color', '#01FF33');
                     }
                 }
@@ -86,9 +82,8 @@ class IpDetailService
                 dataField: 'failQty',
                 width: '57px',
                 cellTemplate: function (container, options) {
-                    $log.info("options", options);
+                    container[0].innerText = options.data.failQty;
                     if (options.data.failQty > 0) {
-                        container[0].innerText = options.data.failQty;
                         container.css('background-color', 'red');
                     }
                 }
