@@ -193,6 +193,8 @@ class IpinspectiondetailController extends IpInspectionController {
 
                     this.data = data;
 
+                    this.ipInspection.addIpData(this.data);
+
                     $log.info('RESPONSE data :' + angular.toJson(data));
                     //Set the Status dropdown items list
                     this.operationStatus = data.gOperationStatusList;
