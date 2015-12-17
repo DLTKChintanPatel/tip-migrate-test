@@ -50,6 +50,7 @@ public class BaseNonconformanceDTO extends BaseDTO {
     protected String workCenter;
     protected boolean lotControlled;
     protected String loginId;
+    private String ncWhoResp;
 
     public long getNcsn() {
         return ncsn;
@@ -353,6 +354,14 @@ public class BaseNonconformanceDTO extends BaseDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public String getNcWhoResp() {
+        return ncWhoResp;
+    }
+
+    public void setNcWhoResp(String ncWhoResp) {
+        this.ncWhoResp = ncWhoResp;
     }
     
 }

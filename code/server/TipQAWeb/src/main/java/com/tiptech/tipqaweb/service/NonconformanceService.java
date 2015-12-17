@@ -134,9 +134,16 @@ public class NonconformanceService {
                     aRequest.setNcQtyNc(BigDecimal.valueOf(aRequest.getSerialCreate().size()));
                 }
             }
+            
         }
 
         Nonconform nonconformance = constructNonconformRecordFromDTO(aRequest);
+        
+        if (isNew) {
+            nonconformance.setNcDateCreat(dateUtils.getDateTime());
+            nonconformance.setNcInspector(aRequest.getLoginId());
+            nonconformance.setOriginatingWorkOrder(aRequest.getWorkOrder());
+        }
         
         nonconformanceDAO.saveNonconformance(nonconformance);
         
@@ -190,6 +197,127 @@ public class NonconformanceService {
         
         return aRequest;
     } 
+    
+    private String getNextStatus(NcType anNcType, String currentStatus) {
+        //TODO get status order from NC_STATUS table, using standard order for now also hard coded, have to check NC_TYPE for allowed next status
+        String result;
+        
+        switch (currentStatus) {
+            case "NEW": 
+                result = "WD";
+                break;
+            case "SPR": ;
+            case "WCA": ;
+            case "WPD": ;
+            case "WD": ;
+            case "WA": ;
+            case "WCL": 
+                result = "CLS";
+                break;
+            default: 
+                result = currentStatus;
+                break;
+        } 
+        
+        return result;
+    }
+    
+    public NonconformanceDTO processToNextStatus(NonconformanceDTO aRequest) throws Exception {
+        NonconformanceDTO responseDTO = new NonconformanceDTO();
+        BeanUtils.copyProperties(aRequest, responseDTO);
+        
+        Nonconform nonconformance = constructNonconformRecordFromDTO(aRequest);
+        
+        String nextStatus = getNextStatus(responseDTO.getNcTypeObject(), responseDTO.getNcStatus());
+        
+        switch (nextStatus) {
+            case "SPR": 
+                nonconformance = processToSPR(nonconformance);
+                break;
+            case "WCA": nonconformance = processToWaitingCorrectiveAction(nonconformance);
+                break;
+            case "WPD": nonconformance = processToWaitingPreDisposition(nonconformance);
+                break;
+            case "WD": nonconformance = processToWaitingDisposition(nonconformance);
+                break;
+            case "WA": nonconformance = processToWaitingApproval(nonconformance);
+                break;
+            case "WCL": nonconformance = processToWaitingClose(nonconformance);
+                break;
+            case "CLS": nonconformance = processToClosed(nonconformance);
+                break;
+            default: 
+                aRequest.setMessage("Could not process to next status!");
+                return aRequest;
+        } 
+
+        nonconformanceDAO.updateNonconformance(nonconformance);
+        
+        BeanUtils.copyProperties(nonconformance, responseDTO);
+        
+        return responseDTO;
+    }
+    
+    private Nonconform processToSPR(Nonconform aNonconformance) throws Exception {       
+        aNonconformance.setNcStatus("SPR");
+        
+        //TODO all other tasks to get to SPR
+        
+        return aNonconformance;
+    }
+    
+    private Nonconform processToWaitingCorrectiveAction(Nonconform aNonconformance) throws Exception {       
+        aNonconformance.setNcStatus("WCA");
+        
+        //TODO all other tasks to get to WCA
+        
+        return aNonconformance;
+    }
+    
+    private Nonconform processToWaitingPreDisposition(Nonconform aNonconformance) throws Exception {
+        aNonconformance.setNcStatus("WPD");
+        
+        //TODO all other tasks to get to WPD
+        
+
+        return aNonconformance;
+    }
+    
+    private Nonconform processToWaitingDisposition(Nonconform aNonconformance) throws Exception {
+        aNonconformance.setNcStatus("WD");
+        
+        //TODO all other tasks to get to WD
+        
+
+        return aNonconformance;
+    }
+    
+    private Nonconform processToWaitingApproval(Nonconform aNonconformance) throws Exception {
+        aNonconformance.setNcStatus("WA");
+        
+        //TODO all other tasks to get to WA
+        
+
+        return aNonconformance;
+    }
+    
+        private Nonconform processToWaitingClose(Nonconform aNonconformance) throws Exception {
+        aNonconformance.setNcStatus("WCL");
+        
+        //TODO all other tasks to get to WCL
+        
+
+        return aNonconformance;
+    }
+    
+    private Nonconform processToClosed(Nonconform aNonconformance) throws Exception {
+        aNonconformance.setNcStatus("CLS");
+        
+        //TODO all other tasks to get to CLS such as updating NCLINE_CLS table
+        
+        return aNonconformance;
+    }
+    
     
     private void doMrbUpdloadCreate(Nonconform aNonconformance) throws Exception {
         doMrbUpload(aNonconformance, "N");  
