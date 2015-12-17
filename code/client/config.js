@@ -13,14 +13,6 @@ System.config({
     "npm:*": "jspm_packages/npm/*"
   },
 
-
-  meta: {
-    "DevExpress": {
-      "format": "global",
-      "exports": "DevExpress"
-    }
-  },
-
   map: {
     "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@0.9.3",
     "DevExpress": "github:DevExpress/bower-devextreme@15.2.4",
