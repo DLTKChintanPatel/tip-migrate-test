@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -15,11 +16,11 @@ public class NcLineDTO {
     private long ncsn;
     private String ncLetter;
     private String businessUnit;
-    private String loginId;
+    private String loginid;
     private long revision;
     private String defectCode;
     private String description;
-    private long defectQty;
+    private BigDecimal defectQty;
     private long descriptionMTSN;
     private long attachmentGrp;
     private String dispPn;
@@ -70,11 +71,11 @@ public class NcLineDTO {
         this.description = description;
     }
 
-    public long getDefectQty() {
+    public BigDecimal getDefectQty() {
         return defectQty;
     }
 
-    public void setDefectQty(long defectQty) {
+    public void setDefectQty(BigDecimal defectQty) {
         this.defectQty = defectQty;
     }
 
@@ -142,12 +143,12 @@ public class NcLineDTO {
         this.defectLocation = defectLocation;
     }
 
-    public String getLoginId() {
-        return loginId;
+    public String getLoginid() {
+        return loginid;
     }
 
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
+    public void setLoginid(String loginid) {
+        this.loginid = loginid;
     }
 
     public String getModLinkFrom() {

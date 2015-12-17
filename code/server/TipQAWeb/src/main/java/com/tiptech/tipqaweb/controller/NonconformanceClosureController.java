@@ -1,0 +1,49 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaweb.dto.NonconformCloseRequestDTO;
+import com.tiptech.tipqaweb.dto.NonconformCloseResponseDTO;
+import com.tiptech.tipqaweb.dto.NonconformCloseSaveRequestDTO;
+import com.tiptech.tipqaweb.dto.NonconformCloseSaveResponseDTO;
+import com.tiptech.tipqaweb.service.NonconformanceClosureService;
+import org.apache.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class NonconformanceClosureController {
+    
+    final static Logger logger = Logger.getLogger(NonconformanceClosureController.class);
+
+    @Autowired
+    private NonconformanceClosureService nonconformanceClosureService;
+
+    @RequestMapping(value = "/getNonconformanceClosureInfo", method = RequestMethod.PUT)
+    public NonconformCloseResponseDTO getNonconformanceClosureInfo(@RequestBody NonconformCloseRequestDTO request){
+        try{
+            NonconformCloseResponseDTO response = nonconformanceClosureService.getNonconformanceClosureInfo(request);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            NonconformCloseResponseDTO response = new NonconformCloseResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+        
+    @RequestMapping(value = "/incrementCloseSave", method = RequestMethod.PUT)
+    public NonconformCloseSaveResponseDTO incrementCloseSave(@RequestBody NonconformCloseSaveRequestDTO request){
+        try{
+            NonconformCloseSaveResponseDTO response = nonconformanceClosureService.incrementCloseSave(request);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            NonconformCloseSaveResponseDTO response = new NonconformCloseSaveResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+}
