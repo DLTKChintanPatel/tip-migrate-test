@@ -83,4 +83,17 @@ public class TraceableConfigurationController {
             return response;
         }
     }
+    
+    @RequestMapping(value = "/approveDeviceApproval", method = RequestMethod.PUT)
+    public @ResponseBody DeviceApprovalResponseDTO approveDeviceApproval(@RequestBody DeviceApprovalRequestDTO req){
+        try {
+            return deviceApprovalService.approveDeviceApproval(req);
+        } catch (Exception e) {
+          logger.error(e.getMessage());
+            DeviceApprovalResponseDTO response = new DeviceApprovalResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
 }
