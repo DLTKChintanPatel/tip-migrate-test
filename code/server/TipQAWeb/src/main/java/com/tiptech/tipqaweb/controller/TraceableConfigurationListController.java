@@ -3,6 +3,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaweb.dto.TraceableConfigurationGetRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationGetResponseDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationHeatCodeRequestDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationHeatCodeResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupRequestDTO;
@@ -49,18 +51,29 @@ public class TraceableConfigurationListController {
             return response;
         }
     }
-/*
+
     @RequestMapping(value = "/traceableConfiguration/get", method = RequestMethod.PUT)
-    public List<TraceableConfigurationGetResponseDTO> getTraceableConfiguration(@RequestBody TraceableConfigurationGetRequestDTO request) throws Exception{
+    public TraceableConfigurationGetResponseDTO getTraceableConfiguration(@RequestBody TraceableConfigurationGetRequestDTO request) throws Exception{
         try {
-            TraceableConfigurationGetResponseDTO response = traceableConfigurationListService.getTraceableConfiguration(request);
-            return response;
+            TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = traceableConfigurationListService.getTraceableConfiguration(request);
+            return traceableConfigurationGetResponseDTO;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            TraceableConfigurationSetupResponseDTO response = new TraceableConfigurationSetupResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = new TraceableConfigurationGetResponseDTO();
+            traceableConfigurationGetResponseDTO.setMessage("Service failed due to unexpected exception.");
+            return traceableConfigurationGetResponseDTO;
         }
     }
-*/    
+@RequestMapping(value = "/traceableConfiguration/getheatcodes", method = RequestMethod.PUT)
+    public TraceableConfigurationHeatCodeResponseDTO getTraceableConfiguration(@RequestBody TraceableConfigurationHeatCodeRequestDTO requestDTO) throws Exception{
+        try {
+            TraceableConfigurationHeatCodeResponseDTO responseDTO = traceableConfigurationListService.getTraceableConfigurationHeatCodes(requestDTO);
+            return responseDTO;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            TraceableConfigurationHeatCodeResponseDTO responseDTO = new TraceableConfigurationHeatCodeResponseDTO();
+            responseDTO.setMessage("Service failed due to unexpected exception.");
+            return responseDTO;
+        }
+    }
 }

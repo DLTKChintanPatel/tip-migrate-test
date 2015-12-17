@@ -5,7 +5,12 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
+import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineHist;
@@ -191,6 +196,15 @@ public class NonconformanceDAO extends BaseDAO {
         return nonconformances;
     }
     
+    public Nonconform getNonconformance(String ncnumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Nonconform.class);
+        cr.add(Restrictions.eq("ncnumber", ncnumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        Nonconform ncRecord = (Nonconform) cr.uniqueResult();
+        return ncRecord;
+    }
+    
     public Nonconform getNonconformance(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Nonconform.class);
@@ -303,6 +317,15 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
     
+    public List<NcSerialMaster> getNcSerialMasters(long ncsn, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        List<NcSerialMaster> result = cr.list();
+        return result;
+    }
+    
     public NcSerialMaster getNcSerialMaster(long anNcTransactSn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
@@ -383,6 +406,207 @@ public class NonconformanceDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+    
+    public NcSerialDisp getNcSerialDisp(long ncsn, String aLetter, long anNcTransactSn, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialDisp.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", aLetter));
+        cr.add(Restrictions.eq("ncTransactSn", anNcTransactSn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        NcSerialDisp record = (NcSerialDisp) cr.uniqueResult();
+        return record;
+    }
+    
+    private long getNcSerialDispCount(long ncsn, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialDisp.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        List<NcSerialDisp> records = cr.list();
+        return records.size();    
+    }
+    
+    public List<NcPwadmin> getNcPwadmins(String aLoginId, String aBusinessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("select * from NC_PWADMIN where BUSINESS_UNIT = :BUSINESS_UNIT and SECURITY_GROUP in ");
+        sql.append(" (select SECURITY_GROUP from AC_ID_SECGRP_REL where LOGINID = :LOGINID and BUSINESS_UNIT = :BUSINESS_UNIT)");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(NcPwadmin.class);
+        
+        query.setParameter("LOGINID", aLoginId);
+        query.setParameter("BUSINESS_UNIT", aBusinessUnit);
+        
+        List<NcPwadmin> pwadmins = query.list();
+        
+        return pwadmins;
+    }
+    
+    
+    public void mrbUpload(Nonconform aNonconformance) throws Exception {
+        if (isNull(aNonconformance.getWorkOrder()) || aNonconformance.getWorkOrder().isEmpty()) {
+            return;
+        }
+
+        updateGHostTrans(aNonconformance);
+        updateGHostTransDisp(aNonconformance); 
+    }
+    
+    private void updateGHostTrans(Nonconform aNonconformance) {
+        String QtySubSelect = "(SELECT SUM(LINE_QTY) as %s FROM NCLINE_D WHERE NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT " +
+            " and exists (select 1 from G_DISP_CODES where NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE and G_DISP_CODES.MRP_DIS_CODE = '%s')), ";
+        
+        GWorkOrderOperationSteps steps = getUploadSteps(aNonconformance);
+        
+        String hostOrg = "";
+        String opControlInspection = "F";
+        String opControlManufacturing = "F";
+        String opControlOsp = "F";
+        
+        if (!isNull(steps)) {
+            if (!isNull(steps.getHostOrganization()) && !steps.getHostOrganization().isEmpty()) {
+                hostOrg = steps.getHostOrganization();
+            }            
+            
+            if (!isNull(steps.getOpControlInspection()) && !steps.getOpControlInspection().isEmpty()) {
+                opControlInspection = steps.getOpControlInspection();
+            }
+            
+            if (!isNull(steps.getOpControlManufacturing()) && !steps.getOpControlManufacturing().isEmpty()) {
+                opControlManufacturing = steps.getOpControlManufacturing();
+            }
+            
+            if (!isNull(steps.getOpControlOsp()) && !steps.getOpControlOsp().isEmpty()) {
+                opControlOsp = steps.getOpControlOsp();
+            }  
+        }
+        
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("INSERT INTO G_HOST_TRANS (MODULE_CODE, ");
+        sql.append(" QA_ORDER_NUMBER, NCSN, NC_SUMMARY, QTY_ACCEPTED, QTY_REJECTED, ");
+        sql.append(" QTY_SCRAP, QTY_MRB, QTY_DESTROYED, DATE_COMPLETED, LOCATION, ");
+        sql.append(" TRANSTAT, TRANS_ID, INSP_BY, BUSINESS_UNIT, PART_NUMBER, PART_REVISION,");
+        sql.append(" OPERATION_CODE, NCNUMBER, NC_REFERENCE_DOC, ");
+        sql.append(" STEP_ORDER, STEP_ORDER_SUB, HOST_ORGANIZATION, ORIG_LOT_QTY, PERSONNEL_ID, ");
+        sql.append(" OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP) ");
+        sql.append(" VALUES (:MODULE_CODE, :QA_ORDER_NUMBER, :NCSN, :NC_SUMMARY, ");
+        sql.append(String.format(QtySubSelect, "QTY_ACCEPTED", "A"));
+        sql.append(String.format(QtySubSelect, "QTY_REJECTED", "R"));
+        sql.append(String.format(QtySubSelect, "QTY_SCRAP", "S"));
+        sql.append(String.format(QtySubSelect, "QTY_MRB", "M"));
+        sql.append(String.format(QtySubSelect, "QTY_DESTROYED", "D"));
+        sql.append(" :DATE_COMPLETED, :LOCATION, :TRANSTAT, :TRANS_ID, :INSP_BY, :BUSINESS_UNIT, ");
+        sql.append(" :PART_NUMBER, :PART_REVISION, :OPERATION_CODE, :NCNUMBER, :NC_REFERENCE_DOC,");
+        sql.append(" :STEP_ORDER, :STEP_ORDER_SUB, :HOST_ORGANIZATION, :ORIG_LOT_QTY, :PERSONNEL_ID, ");
+        sql.append(" :OP_CONTROL_INSPECTION, :OP_CONTROL_MANUFACTURING, :OP_CONTROL_OSP) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(GHostTrans.class);
+        
+        query.setParameter("MODULE_CODE", "NC");
+        query.setParameter("QA_ORDER_NUMBER", aNonconformance.getWorkOrder());
+        query.setParameter("NCSN", aNonconformance.getNcsn());
+        query.setParameter("NC_SUMMARY", aNonconformance.getNcSummary());
+        query.setParameter("DATE_COMPLETED", aNonconformance.getNcDateCls());
+        query.setParameter("LOCATION", aNonconformance.getNcLocation());
+        query.setParameter("TRANSTAT", "R");
+        
+        ZNextId nextId = getNext("G_HOST_TRANS", aNonconformance.getBusinessUnit(), "TRANS_ID", session);
+        query.setParameter("TRANS_ID", nextId);
+        saveNext(nextId, session);
+        
+        query.setParameter("INSP_BY", aNonconformance.getNcInspector());
+        query.setParameter("BUSINESS_UNIT", aNonconformance.getBusinessUnit());
+        query.setParameter("PART_NUMBER", aNonconformance.getNcPn());
+        query.setParameter("PART_REVISION", aNonconformance.getNcPnRev());
+        query.setParameter("OPERATION_CODE", aNonconformance.getOperationCode());
+        query.setParameter("NCNUMBER", aNonconformance.getNcnumber());
+        query.setParameter("NC_REFERENCE_DOC", aNonconformance.getNcReferenceDoc());
+        query.setParameter("STEP_ORDER", aNonconformance.getStepOrder());
+        query.setParameter("STEP_ORDER_SUB", aNonconformance.getStepOrderSub());
+        query.setParameter("HOST_ORGANIZATION", hostOrg);
+        query.setParameter("ORIG_LOT_QTY", aNonconformance.getNcLotQty());
+        query.setParameter("PERSONNEL_ID", aNonconformance.getWhoModified()); //TODO: get personnel id instead
+        query.setParameter("OP_CONTROL_INSPECTION", opControlInspection);
+        query.setParameter("OP_CONTROL_MANUFACTURING", opControlManufacturing);
+        query.setParameter("OP_CONTROL_OSP", opControlOsp);
+        
+        query.executeUpdate();    
+    }
+    
+    private void updateGHostTransDisp(Nonconform aNonconformance) {
+        String TraceableSubSelect = "(select %s from NC_SERIAL_MASTER where NC_SERIAL_MASTER.NC_TRANSACT_SN = NC_SERIAL_DISP.NC_TRANSACT_SN " +
+            " and NC_SERIAL_MASTER.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT), ";
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        long recordCount = getNcSerialDispCount(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+        
+        if (recordCount < 0) {
+            return;
+        }
+        
+        StringBuilder sql = new StringBuilder(2048);
+        
+        ZNextId nextId = getNext("G_HOST_TRANS_DISP", aNonconformance.getBusinessUnit(), "TRANS_ID", session, recordCount);
+        Long firstId = nextId.getNextId() - recordCount;
+        saveNext(nextId, session);
+        
+        sql.append("insert into G_HOST_TRANS_DISP (TRANS_ID, BUSINESS_UNIT, MODULE_CODE, ");
+        sql.append(" QA_ORDER_NUMBER, TRANSTAT, SERIAL_NUM, LOT_CODE, DATE_CODE, DISPOSITION, QUANTITY, ");
+        sql.append(" HOST_INSP_ID, HOST_SERIAL_LOT_SUB_KEY, HOST_TRANS_QTY, NCNUMBER, ARD_NUMBER, SYSTEM_LOT, HOST_ORDER_NUMBER) ");
+        sql.append(" select (").append(firstId.toString()).append(" + ROW_NUMBER() OVER (ORDER BY NC_TRANSACT_SN)) as TRANSACT_SN, BUSINESS_UNIT, 'NC', :QA_ORDER_NUMBER, 'R', ");
+        sql.append(String.format(TraceableSubSelect, "SN"));
+        sql.append(String.format(TraceableSubSelect, "LOT_CODE"));
+        sql.append(String.format(TraceableSubSelect, "DATE_CODE"));
+        sql.append(" (select MRP_DIS_CODE from G_DISP_CODES where DIS_CODE = ");
+        sql.append("  (select DISPOSITION from NCLINE_D where NCLINE_D.NCSN = NC_SERIAL_DISP.NCSN ");
+        sql.append("  and NCLINE_D.NC_LETTER = NC_SERIAL_DISP.NC_LETTER ");
+        sql.append("  and NCLINE_D.LINE_NUMBER = NC_SERIAL_DISP.LINE_NUMBER ");
+        sql.append("  and G_DISP_CODES.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT), ");
+        sql.append("  QUANTITY, NULL, NULL, NULL, :NCNUMBER, NULL , NULL, NULL ");
+        sql.append("  from NC_SERIAL_DISP where NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(GHostTransDisp.class);
+        
+        query.setParameter("NCSN", aNonconformance.getNcsn());
+        query.setParameter("BUSINESS_UNIT", aNonconformance.getBusinessUnit());
+        query.setParameter("QA_ORDER_NUMBER", aNonconformance.getWorkOrder());
+        query.setParameter("NCNUMBER", aNonconformance.getNcnumber());
+        
+        query.executeUpdate();
+    }
+    
+    private GWorkOrderOperationSteps getUploadSteps(Nonconform aNonconformance) {
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("select HOST_ORGANIZATION, OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP ");
+        sql.append(" from G_WORK_ORDER_OPERATION_STEPS ");
+        sql.append(" where WORK_ORDER = :WORK_ORDER ");
+        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append(" and OPERATION_CODE = :OPERATION_CODE ");
+        sql.append(" and STEP_ORDER = :STEP_ORDER ");
+        sql.append(" and STEP_ORDER_SUB = :STEP_ORDER_SUB ");
+        sql.append(" and ROUTE_REV = (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.addEntity(GWorkOrderOperationSteps.class);
+        query.setParameter("WORK_ORDER", aNonconformance.getWorkOrder());
+        query.setParameter("BUSINESS_UNIT", aNonconformance.getBusinessUnit());
+        query.setParameter("OPERATION_CODE", aNonconformance.getOperationCode());
+        query.setParameter("STEP_ORDER", aNonconformance.getStepOrder());
+        query.setParameter("STEP_ORDER_SUB", aNonconformance.getStepOrderSub());
+        
+        return (GWorkOrderOperationSteps) query.uniqueResult();
     }
     
     private String getPaddedNcsn(long aNcsn) {

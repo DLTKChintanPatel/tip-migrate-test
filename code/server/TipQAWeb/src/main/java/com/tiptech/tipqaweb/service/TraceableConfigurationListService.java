@@ -7,16 +7,25 @@ import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.dto.HeatCodeDTO;
+import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqaweb.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationGetRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationGetResponseDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationHeatCodeRequestDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationHeatCodeResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupResponseDTO;
+
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
-import java.util.Arrays;
+
 import java.util.List;
-import org.springframework.beans.BeanUtils;
+import java.util.Map;
+import org.apache.commons.beanutils.BeanUtils;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -73,7 +82,12 @@ public class TraceableConfigurationListService {
         respDTO.setLockULConfgCmnt(snSetup.getLockUlConfgCmnt());
         respDTO.setSubstWorkOrder(snSetup.getSubstWorkOrder());
 
-        List securityGroupList = new ArrayList(reqDTO.getSecurityGroupMap().values());
+        List<Map> securityGroupMapList = new ArrayList(reqDTO.getSecurityGroupMap().values());
+        List<String> securityGroupList = new ArrayList(securityGroupMapList.size());
+        for (Map securityGroupMap: securityGroupMapList) {
+            String securityGroup = (String)securityGroupMap.get("securityGroup");
+            securityGroupList.add(securityGroup);
+        }
         respDTO = setSecurityFlags(securityGroupList, reqDTO, respDTO);
 
         return respDTO;
@@ -109,30 +123,39 @@ public class TraceableConfigurationListService {
         }
         return respDTO;
     }
-/*
-    public List<TraceableConfigurationGetResponseDTO> getTraceableConfiguration(TraceableConfigurationGetRequestDTO requestDTO) {
-        List<SnUpperLevel> snUpperLevelList = itemDAO.getSnUpperLevelList(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder());
-        List<TraceableConfigurationGetResponseDTO> responseDTOList = new ArrayList(snUpperLevelList == null ? 1 : snUpperLevelList.size());
-        if (snUpperLevelList != null && snUpperLevelList.size() > 0) {
-            for (SnUpperLevel snUpperLevel : snUpperLevelList) {
-                TraceableConfigurationGetResponseDTO responseDTO = new TraceableConfigurationGetResponseDTO();
-                BeanUtils.copyProperties(responseDTO, snUpperLevel);
-                responseDTOList.add(responseDTO);
-            }
-        } else {
-            TraceableConfigurationGetResponseDTO responseDTO = new TraceableConfigurationGetResponseDTO();
-            BeanUtils.copyProperties(responseDTO, requestDTO);
-            responseDTOList.add(responseDTO);
-        }
-        
-        responseDTOList = loadLowerLevel(responseDTOList);
 
-        return responseDTOList;
+    public TraceableConfigurationGetResponseDTO getTraceableConfiguration(TraceableConfigurationGetRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException {
+        TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = new TraceableConfigurationGetResponseDTO();
+        BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, requestDTO);
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder());
+
+        if (snUpperLevel == null ) {
+            return traceableConfigurationGetResponseDTO;
+        }
+
+        BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, snUpperLevel);
+        traceableConfigurationGetResponseDTO.setLowerConfigurationList(loadLowerLevel(traceableConfigurationGetResponseDTO));
+                
+        return traceableConfigurationGetResponseDTO;
     }
-    */
-    /*
-    private List<TraceableConfigurationGetResponseDTO> loadLowerLevel(List<TraceableConfigurationGetResponseDTO> responseDTOList) {
-        
+
+    private List<LowerConfigurationDTO>  loadLowerLevel(TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO) throws IllegalAccessException, InvocationTargetException {
+
+        List<LowerLevelResponseDTO> lowerLevelResponseDTOList = itemDAO.getSnLowerLevel(traceableConfigurationGetResponseDTO.getBusinessUnit(), traceableConfigurationGetResponseDTO.getUlsn(), traceableConfigurationGetResponseDTO.getUlRev());
+        List<LowerConfigurationDTO> lowerConfigurationDTOList = new ArrayList(lowerLevelResponseDTOList.size());
+        for (LowerLevelResponseDTO lowerLevelResponseDTO : lowerLevelResponseDTOList) {
+            LowerConfigurationDTO lowerConfigurationDTO = new LowerConfigurationDTO();
+            BeanUtils.copyProperties(lowerConfigurationDTO, lowerLevelResponseDTO);
+            lowerConfigurationDTOList.add(lowerConfigurationDTO);
+        }
+
+        return lowerConfigurationDTOList;
     }
-    */
+    
+    public TraceableConfigurationHeatCodeResponseDTO getTraceableConfigurationHeatCodes(TraceableConfigurationHeatCodeRequestDTO requestDTO){
+        TraceableConfigurationHeatCodeResponseDTO responseDTO = new TraceableConfigurationHeatCodeResponseDTO();
+        List<HeatCodeDTO> heatCodeDTOList= itemDAO.getHeatCodes(requestDTO.getWorkOrder(), requestDTO.getLlPartNumber(), requestDTO.getLlComponentBomConfigID(), requestDTO.getBusinessUnit(), requestDTO.getLlSerialNumber(), requestDTO.getLotCode());
+        responseDTO.setHeatCodeDTOList(heatCodeDTOList);
+        return responseDTO;
+    }
 }

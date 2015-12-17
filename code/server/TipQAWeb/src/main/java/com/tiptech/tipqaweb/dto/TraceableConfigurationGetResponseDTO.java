@@ -4,17 +4,18 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public class TraceableConfigurationGetResponseDTO extends UserLoginResponseDTO {
-      private String ulSerialNumber;
-        private String ulPartNumber;
-        private String ulOperation;
-        private long usln;
-        private BigDecimal ulRev;
-        private String isConfigComplete;
-        private String deviceApproved;
-        private String whoModified;
-        private long ulConfigMTSN;
-        private long attachmentGrp;
-        private List<LowerConfigurationDTO> lowerConfigurationList;
+    
+    private String ulSerialNumber;
+    private String ulPartNumber;
+    private String ulOperation;
+    private long ulsn;
+    private BigDecimal ulRev;
+    private String isConfigComplete;
+    private String deviceApproved;
+    private String whoModified;
+    private long ulConfigMTSN;
+    private long attachmentGrp;
+    private List<LowerConfigurationDTO> lowerConfigurationList;
 
     public String getUlSerialNumber() {
         return ulSerialNumber;
@@ -40,12 +41,12 @@ public class TraceableConfigurationGetResponseDTO extends UserLoginResponseDTO {
         this.ulOperation = ulOperation;
     }
 
-    public long getUsln() {
-        return usln;
+    public long getUlsn() {
+        return ulsn;
     }
 
-    public void setUsln(long usln) {
-        this.usln = usln;
+    public void setUlsn(long ulsn) {
+        this.ulsn = ulsn;
     }
 
     public BigDecimal getUlRev() {
@@ -96,11 +97,12 @@ public class TraceableConfigurationGetResponseDTO extends UserLoginResponseDTO {
         this.attachmentGrp = attachmentGrp;
     }
 
-    public List<LowerConfigurationDTO> getLowerConfiguration() {
+    public List<LowerConfigurationDTO> getLowerConfigurationList() {
         return lowerConfigurationList;
     }
 
-    public void setLowerConfiguration(List<LowerConfigurationDTO> lowerConfiguration) {
-        this.lowerConfigurationList = lowerConfiguration;
+    public void setLowerConfigurationList(List<LowerConfigurationDTO> lowerConfigurationList) {
+        this.lowerConfigurationList = lowerConfigurationList;
     }
+
 }

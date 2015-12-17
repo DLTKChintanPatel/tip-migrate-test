@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
+import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
@@ -152,16 +153,17 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public int updateTaskPlan(Long ncTaskPlanPk, String isResultTextRevised, String revision, String taskComplete, String completedBy, String inspectComplete, String inspectedBy, Boolean updateDateCompleted, Boolean updateDateInspected){
+    public int updateTaskPlan(Long ncTaskPlanPk, String isResultTextRevised, String revision, String taskComplete, String completedBy, String inspectComplete, String inspectedBy, Boolean updateDateCompleted, Boolean updateDateInspected) throws SQLException{
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("UPDATE NC_TASK_PLAN \n");
         sql.append("SET IS_RESULT_TEXT_REVISED='").append(isResultTextRevised).append("', REVISION='").append(revision).append("', TASK_COMPLETE='").append(taskComplete).append("', COMPLETED_BY='").append(completedBy).append("', INSPECT_COMPLETE='").append(inspectComplete).append("', INSPECTED_BY='").append(inspectedBy).append("'");
+        Date date = dateUtils.getCurrentDBDate();
         if (updateDateCompleted){
-            sql.append(", DATE_COMPLETED=sysdate \n");
+            sql.append(", DATE_COMPLETED=").append(date).append(" \n");
         }
         if (updateDateInspected){
-            sql.append(", DATE_INSPECTED=sysdate \n");
+            sql.append(", DATE_INSPECTED=").append(date).append(" \n");
         }
         sql.append("WHERE NC_TASK_PLAN_PK = ").append(ncTaskPlanPk).append(" \n");
         //Get current session and create query:

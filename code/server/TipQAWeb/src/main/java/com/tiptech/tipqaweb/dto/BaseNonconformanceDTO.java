@@ -22,34 +22,35 @@ public class BaseNonconformanceDTO extends BaseDTO {
     protected String modLinkFrom;
     protected long modLinkSn;
     protected long revision;
-    protected String partNumber;
-    protected String partRev;
-    protected String orderNum;
+    protected String ncPn;
+    protected String ncPnRev;
+    protected String workOrder;
     protected String operationCode;
     protected String stepOrder;
     protected String stepOrderSub;
-    protected String drawingRev;
-    protected String drawingNumber;
-    protected long lotQty;
-    protected long qtyInsp;
-    protected long qtyNc;
+    protected String ncDrawRev;
+    protected String ncDrawNum;
+    protected BigDecimal ncLotQty;
+    protected BigDecimal ncQtyInsp;
+    protected BigDecimal ncQtyNc;
     protected boolean seralized;
-    protected String factoryCode;
-    protected String location;
-    protected String programCode;
-    protected String partCriticalityCode;
-    protected String supplierPart;
-    protected String buyer;
-    protected String summary;
-    protected String customerNum;
-    protected String commodity;
-    protected String contract;
-    protected String project;
-    protected String priority;
-    protected BigDecimal partCost;
-    protected String factory;
+    protected String ncFactoryCode;
+    protected String ncLocation;
+    protected String ncProgramcode;
+    protected String ncPartCriticality;
+    protected String ncSupPn;
+    protected String ncBuyer;
+    protected String ncSummary;
+    protected String customerNumber;
+    protected String ncCommodity;
+    protected String ncContract;
+    protected String ncProject;
+    protected String ncPriority;
+    protected BigDecimal ncPnCost;
     protected String workCenter;
     protected boolean lotControlled;
+    protected String loginId;
+    private String ncWhoResp;
 
     public long getNcsn() {
         return ncsn;
@@ -114,7 +115,7 @@ public class BaseNonconformanceDTO extends BaseDTO {
     public void setModLinkSn(long modLinkSn) {
         this.modLinkSn = modLinkSn;
     }
-
+    
     public long getRevision() {
         return revision;
     }
@@ -123,28 +124,28 @@ public class BaseNonconformanceDTO extends BaseDTO {
         this.revision = revision;
     }
 
-    public String getPartNumber() {
-        return partNumber;
+    public String getNcPn() {
+        return ncPn;
     }
 
-    public void setPartNumber(String partNumber) {
-        this.partNumber = partNumber;
+    public void setNcPn(String ncPn) {
+        this.ncPn = ncPn;
     }
 
-    public String getPartRev() {
-        return partRev;
+    public String getNcPnRev() {
+        return ncPnRev;
     }
 
-    public void setPartRev(String partRev) {
-        this.partRev = partRev;
+    public void setNcPnRev(String ncPnRev) {
+        this.ncPnRev = ncPnRev;
     }
 
-    public String getOrderNum() {
-        return orderNum;
+    public String getWorkOrder() {
+        return workOrder;
     }
 
-    public void setOrderNum(String orderNum) {
-        this.orderNum = orderNum;
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
     }
 
     public String getOperationCode() {
@@ -171,44 +172,44 @@ public class BaseNonconformanceDTO extends BaseDTO {
         this.stepOrderSub = stepOrderSub;
     }
 
-    public String getDrawingRev() {
-        return drawingRev;
+    public String getNcDrawRev() {
+        return ncDrawRev;
     }
 
-    public void setDrawingRev(String drawingRev) {
-        this.drawingRev = drawingRev;
+    public void setNcDrawRev(String ncDrawRev) {
+        this.ncDrawRev = ncDrawRev;
     }
 
-    public String getDrawingNumber() {
-        return drawingNumber;
+    public String getNcDrawNum() {
+        return ncDrawNum;
     }
 
-    public void setDrawingNumber(String drawingNumber) {
-        this.drawingNumber = drawingNumber;
+    public void setNcDrawNum(String ncDrawNum) {
+        this.ncDrawNum = ncDrawNum;
     }
 
-    public long getLotQty() {
-        return lotQty;
+    public BigDecimal getNcLotQty() {
+        return ncLotQty;
     }
 
-    public void setLotQty(long lotQty) {
-        this.lotQty = lotQty;
+    public void setNcLotQty(BigDecimal ncLotQty) {
+        this.ncLotQty = ncLotQty;
     }
 
-    public long getQtyInsp() {
-        return qtyInsp;
+    public BigDecimal getNcQtyInsp() {
+        return ncQtyInsp;
     }
 
-    public void setQtyInsp(long qtyInsp) {
-        this.qtyInsp = qtyInsp;
+    public void setNcQtyInsp(BigDecimal ncQtyInsp) {
+        this.ncQtyInsp = ncQtyInsp;
     }
 
-    public long getQtyNc() {
-        return qtyNc;
+    public BigDecimal getNcQtyNc() {
+        return ncQtyNc;
     }
 
-    public void setQtyNc(long qtyNc) {
-        this.qtyNc = qtyNc;
+    public void setNcQtyNc(BigDecimal ncQtyNc) {
+        this.ncQtyNc = ncQtyNc;
     }
 
     public boolean isSeralized() {
@@ -219,116 +220,108 @@ public class BaseNonconformanceDTO extends BaseDTO {
         this.seralized = seralized;
     }
 
-    public String getFactoryCode() {
-        return factoryCode;
+    public String getNcFactoryCode() {
+        return ncFactoryCode;
     }
 
-    public void setFactoryCode(String factoryCode) {
-        this.factoryCode = factoryCode;
+    public void setNcFactoryCode(String ncFactoryCode) {
+        this.ncFactoryCode = ncFactoryCode;
     }
 
-    public String getLocation() {
-        return location;
+    public String getNcLocation() {
+        return ncLocation;
     }
 
-    public void setLocation(String location) {
-        this.location = location;
+    public void setNcLocation(String ncLocation) {
+        this.ncLocation = ncLocation;
     }
 
-    public String getProgramCode() {
-        return programCode;
+    public String getNcProgramcode() {
+        return ncProgramcode;
     }
 
-    public void setProgramCode(String programCode) {
-        this.programCode = programCode;
+    public void setNcProgramcode(String ncProgramcode) {
+        this.ncProgramcode = ncProgramcode;
     }
 
-    public String getPartCriticalityCode() {
-        return partCriticalityCode;
+    public String getNcPartCriticality() {
+        return ncPartCriticality;
     }
 
-    public void setPartCriticalityCode(String partCriticalityCode) {
-        this.partCriticalityCode = partCriticalityCode;
+    public void setNcPartCriticality(String ncPartCriticality) {
+        this.ncPartCriticality = ncPartCriticality;
     }
 
-    public String getSupplierPart() {
-        return supplierPart;
+    public String getNcSupPn() {
+        return ncSupPn;
     }
 
-    public void setSupplierPart(String supplierPart) {
-        this.supplierPart = supplierPart;
+    public void setNcSupPn(String ncSupPn) {
+        this.ncSupPn = ncSupPn;
     }
 
-    public String getBuyer() {
-        return buyer;
+    public String getNcBuyer() {
+        return ncBuyer;
     }
 
-    public void setBuyer(String buyer) {
-        this.buyer = buyer;
+    public void setNcBuyer(String ncBuyer) {
+        this.ncBuyer = ncBuyer;
     }
 
-    public String getSummary() {
-        return summary;
+    public String getNcSummary() {
+        return ncSummary;
     }
 
-    public void setSummary(String summary) {
-        this.summary = summary;
+    public void setNcSummary(String ncSummary) {
+        this.ncSummary = ncSummary;
     }
 
-    public String getCustomerNum() {
-        return customerNum;
+    public String getCustomerNumber() {
+        return customerNumber;
     }
 
-    public void setCustomerNum(String customerNum) {
-        this.customerNum = customerNum;
+    public void setCustomerNumber(String customerNumber) {
+        this.customerNumber = customerNumber;
     }
 
-    public String getCommodity() {
-        return commodity;
+    public String getNcCommodity() {
+        return ncCommodity;
     }
 
-    public void setCommodity(String commodity) {
-        this.commodity = commodity;
+    public void setNcCommodity(String ncCommodity) {
+        this.ncCommodity = ncCommodity;
     }
 
-    public String getContract() {
-        return contract;
+    public String getNcContract() {
+        return ncContract;
     }
 
-    public void setContract(String contract) {
-        this.contract = contract;
+    public void setNcContract(String ncContract) {
+        this.ncContract = ncContract;
     }
 
-    public String getProject() {
-        return project;
+    public String getNcProject() {
+        return ncProject;
     }
 
-    public void setProject(String project) {
-        this.project = project;
+    public void setNcProject(String ncProject) {
+        this.ncProject = ncProject;
     }
 
-    public String getPriority() {
-        return priority;
+    public String getNcPriority() {
+        return ncPriority;
     }
 
-    public void setPriority(String priority) {
-        this.priority = priority;
+    public void setNcPriority(String ncPriority) {
+        this.ncPriority = ncPriority;
     }
 
-    public BigDecimal getPartCost() {
-        return partCost;
+    public BigDecimal getNcPnCost() {
+        return ncPnCost;
     }
 
-    public void setPartCost(BigDecimal partCost) {
-        this.partCost = partCost;
-    }
-
-    public String getFactory() {
-        return factory;
-    }
-
-    public void setFactory(String factory) {
-        this.factory = factory;
+    public void setNcPnCost(BigDecimal ncPnCost) {
+        this.ncPnCost = ncPnCost;
     }
 
     public String getWorkCenter() {
@@ -353,6 +346,22 @@ public class BaseNonconformanceDTO extends BaseDTO {
 
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getNcWhoResp() {
+        return ncWhoResp;
+    }
+
+    public void setNcWhoResp(String ncWhoResp) {
+        this.ncWhoResp = ncWhoResp;
     }
     
 }

@@ -4,7 +4,6 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import java.math.BigDecimal;
 import org.hibernate.Criteria;
 import org.hibernate.LockMode;
-import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
@@ -21,7 +20,7 @@ public class NextIdGenerator {
         this.fieldName = fieldName;
     }
 
-    public synchronized ZNextId getNext(Session session) {
+    public synchronized ZNextId getNext(Session session, long anIncrement) {
         Criteria cr = session.createCriteria(ZNextId.class);
         cr.add(Restrictions.eq("tableName", tableName));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -34,7 +33,7 @@ public class NextIdGenerator {
             zNextId = new ZNextId(maxId.longValue(),tableName, fieldName, 0, businessUnit);
         }
         Long nextId = zNextId.getNextId();
-        zNextId.setNextId(nextId+1);
+        zNextId.setNextId(nextId + anIncrement);
         return zNextId;
     }
 }
