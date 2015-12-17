@@ -374,16 +374,34 @@ public class InspectionService {
                     inspectionCriteriaDTO.setPeriodType(ipCriteria.getPeriodType());
                 }
             }
-
-            // loading existing measurements
-            List<IpNumResult> ipNumResults = inspectionDAO.getIpNumResultByIPSN(ipResult.getIpsn(), inspectionCriteriaDTO.getBusinessUnit());
-            if (ipNumResults != null) {
-                BeanUtils.copyProperties(inspectionCriteriaDTO, ipNumResults);;
-            }
-
             inspectionCriteriaDTOList.add(inspectionCriteriaDTO);
         }
-        return removeDuplicates(inspectionCriteriaDTOList);
+        // remove duplicate entries
+        inspectionCriteriaDTOList = removeDuplicates(inspectionCriteriaDTOList);
+        
+        // Add measurements
+        List<IpNumResult> ipNumResultList = null;
+        if (ipResultList!= null && ipResultList.size() > 0) {
+            IpResult firstIpResult = ipResultList.get(0);
+            ipNumResultList = inspectionDAO.getIpNumResultByIPSN(firstIpResult.getIpsn(), firstIpResult.getBusinessUnit());
+        }
+        List<InspectionCriteriaDTO> criteriaAndMeasurementCombinedList = new ArrayList();
+        for (InspectionCriteriaDTO inspectionCriteriaDTO: inspectionCriteriaDTOList) {
+            boolean measurementWasFound = false;
+            for (IpNumResult ipNumResult : ipNumResultList) {
+                if (inspectionCriteriaDTO.getCritCode().equals(ipNumResult.getCritCode())) {
+                    measurementWasFound = true;
+                    InspectionCriteriaDTO inspectionCriteriaWithMeasurementDTO = new InspectionCriteriaDTO();
+                    BeanUtils.copyProperties(inspectionCriteriaWithMeasurementDTO, inspectionCriteriaDTO);
+                    BeanUtils.copyProperties(inspectionCriteriaWithMeasurementDTO, ipNumResult);
+                    criteriaAndMeasurementCombinedList.add(inspectionCriteriaWithMeasurementDTO);
+                }
+            }
+            if (!measurementWasFound) {
+                criteriaAndMeasurementCombinedList.add(inspectionCriteriaDTO);
+            }
+        }
+        return criteriaAndMeasurementCombinedList;
     }
 
     private InspectionResponseDTO createInspection(InspectionResponseDTO inspectionResponseDTO, InspectionListingRequestDTO inspectionListingRequestDTO, IpType ipType) throws Exception {

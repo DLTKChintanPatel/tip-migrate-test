@@ -15,7 +15,7 @@ public class RecordLockingService {
     private RecordLockingDAO recordLockingDAO;
     
     public RecordLockingResponseDTO lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
-        Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, loginId, businessUnit);
+         Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, loginId, businessUnit);
         RecordLockingResponseDTO recordLockingResponse = new RecordLockingResponseDTO();
         if (lockedResponse == null){
             recordLockingDAO.lockRecord(lockSN, moduleCode, loginId, businessUnit);
@@ -25,7 +25,7 @@ public class RecordLockingService {
         }
         else {
             StringBuilder response = new StringBuilder();
-            response.append(lockedResponse[0]).append(": ").append(lockedResponse[2]).append(" on ").append(lockedResponse[1]);
+            response.append(lockedResponse[0]).append(": ").append(lockedResponse[2]).append(" locked on ").append(lockedResponse[1]);
             recordLockingResponse.setSuccess(false);
             recordLockingResponse.setMessage(response.toString());//Temporary.
             return recordLockingResponse;
