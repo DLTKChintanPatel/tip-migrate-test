@@ -1095,15 +1095,16 @@ public class InspectionDAO extends BaseDAO {
         return ipCriteria;
     }
 
-    public IpNumResult getIpNumResultByIPSN(long ipsn, String businessUnit) {
+    public List<IpNumResult> getIpNumResultByIPSN(long ipsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpNumResult.class
         );
         cr.add(Restrictions.eq("ipsn", ipsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("RStatus", "A"));
-        IpNumResult ipNumResult = (IpNumResult) cr.uniqueResult();
-        return ipNumResult;
+        //IpNumResult ipNumResult = (IpNumResult) cr.uniqueResult();
+        //return ipNumResult;
+        return cr.list();
     }
 
     public IpNumResult getIpNumResult(long numResultSn, String businessUnit) {

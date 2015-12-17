@@ -1,9 +1,13 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.dto.FindPersonResponseDTO;
+import com.tiptech.tipqadatamodel.dto.HeatCodeDTO;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
+import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,10 +15,8 @@ import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,7 +39,7 @@ public class ItemDAO extends BaseDAO {
         return approvalList;
     }
 
-    public List<SnUpperLevel> getSnUpperLevelList(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder) {
+    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -61,9 +63,36 @@ public class ItemDAO extends BaseDAO {
         cr.addOrder(Order.asc("ulPartNumber"));
         cr.addOrder(Order.asc("ulSerialNumber"));
 
-        List<SnUpperLevel> snUpperLevelList = cr.list();
+        SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
+        return snUpperLevel;
+    }
 
-        return snUpperLevelList;
+    public List<LowerLevelResponseDTO> getSnLowerLevel(String businessUnit, Long ulsn, BigDecimal ulRev) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append(" SELECT SN_LOWER_LEVEL.*, G_ITEM_MASTER.PART_DESC ");
+        sb.append(" FROM SN_LOWER_LEVEL  ");
+        sb.append(" LEFT JOIN G_ITEM_MASTER ");
+        sb.append("        ON (SN_LOWER_LEVEL.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)  ");
+        sb.append("        AND (SN_LOWER_LEVEL.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT)   ");
+        sb.append(" WHERE SN_LOWER_LEVEL.LL_ULSN = :usln  ");
+        sb.append("   AND SN_LOWER_LEVEL.UL_REV = :ulRev ");
+        sb.append("   AND SN_LOWER_LEVEL.BUSINESS_UNIT = :businesUnit ");
+        sb.append(" ORDER BY SN_LOWER_LEVEL.LL_ORDER DESC ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("LL_ULSN", ulsn);
+        query.setParameter("UL_REV", ulRev);
+
+        //Execute query and get lowerLevelResponseDTO:
+        List<Object[]> queryResponseList = query.list();
+        List<LowerLevelResponseDTO> lowerLevelResponseDTO = new ArrayList();
+        //Convert query lowerLevelResponseDTO to return type:
+        for (Object[] queryResponse : queryResponseList) {
+            lowerLevelResponseDTO.add(new LowerLevelResponseDTO(queryResponse));
+        }
+        return lowerLevelResponseDTO;
     }
 
     public SnSetup getSnSetup(String businessUnit) {
@@ -198,5 +227,29 @@ public class ItemDAO extends BaseDAO {
         BigDecimal configCount = (BigDecimal) query.uniqueResult();
 
         return configCount;
+    }
+
+    public List<HeatCodeDTO> getHeatCodes(String workOrder, String llPartNumber, String llComponentBomConfigID, String businessUnit, String serialNumber, String lotCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("component", llPartNumber));
+        // ------------------------------------------------------
+        // TODO: RJH - We should add this back once the schema for test_77 is updated.
+        
+        // cr.add(Restrictions.eq("lLComponentBomConfigId", llComponentBomConfigID));
+        // ------------------------------------------------------
+        cr.add(Restrictions.ne("heatCode", ""));
+        cr.add(Restrictions.isNotNull("heatCode"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+       
+        if (!StringUtils.isEmpty(serialNumber)) {
+            cr.add(Restrictions.eq("serialNumber", serialNumber));
+        }
+        if (!StringUtils.isEmpty(lotCode)) {
+            cr.add(Restrictions.eq("batchLotCode", lotCode));
+        }
+        List<HeatCodeDTO> heatCodeDTOList = cr.list(); 
+        return heatCodeDTOList;
     }
 }
