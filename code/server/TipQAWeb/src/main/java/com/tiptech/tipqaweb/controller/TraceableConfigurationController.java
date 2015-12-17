@@ -82,7 +82,7 @@ public class TraceableConfigurationController {
             return responseDTO;
         }
     }
-*/    
+   
     @Autowired
     DeviceApprovalService deviceApprovalService;
 
