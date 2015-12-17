@@ -46,6 +46,10 @@ public class NonconformCloseResponseDTO extends BaseDTO{
     private List<NCLetterDTO> ncLineLetters;
     private NCTypeDTO ncType;
     private List<String> serialNumbers;
+    private String allowEditKeyTaskData;
+    private String allowDocumentCreation;
+    private String alwReassign;
+    private String allowProcWcl;
 
     public String getNcnumber() {
         return ncnumber;
@@ -341,6 +345,38 @@ public class NonconformCloseResponseDTO extends BaseDTO{
 
     public void setSerialNumbers(List<String> serialNumbers) {
         this.serialNumbers = serialNumbers;
+    }
+
+    public String getAllowEditKeyTaskData() {
+        return allowEditKeyTaskData;
+    }
+
+    public void setAllowEditKeyTaskData(String allowEditKeyTaskData) {
+        this.allowEditKeyTaskData = allowEditKeyTaskData;
+    }
+
+    public String getAllowDocumentCreation() {
+        return allowDocumentCreation;
+    }
+
+    public void setAllowDocumentCreation(String allowDocumentCreation) {
+        this.allowDocumentCreation = allowDocumentCreation;
+    }
+
+    public String getAlwReassign() {
+        return alwReassign;
+    }
+
+    public void setAlwReassign(String alwReassign) {
+        this.alwReassign = alwReassign;
+    }
+
+    public String getAllowProcWcl() {
+        return allowProcWcl;
+    }
+
+    public void setAllowProcWcl(String allowProcWcl) {
+        this.allowProcWcl = allowProcWcl;
     }
 
 }

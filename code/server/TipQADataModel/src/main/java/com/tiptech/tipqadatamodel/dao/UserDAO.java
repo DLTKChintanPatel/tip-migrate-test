@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.util.List;
 import java.util.Date;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
@@ -55,7 +56,7 @@ public class UserDAO extends BaseDAO {
         finally {
             return result;
         }
-        
+
         
 // rjw 12/4/15 : First pass, the more straight forward approach. This works but is more verbose       
 //        StringBuilder sb = new StringBuilder(200);
@@ -81,5 +82,27 @@ public class UserDAO extends BaseDAO {
 //        query.setParameter("loginid", loginid);
 //        int rowCount=query.executeUpdate();
 //        return rowCount;
+    }
+        
+    public String getDeptForUser(String businessUnit, String loginId){
+        if (businessUnit == null || loginId == null){
+            return null;//Malformed input.
+        }
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT AC_IDS_BUM.DEPT_NUM \n");
+        sql.append("FROM AC_IDS, AC_IDS_BUM \n");
+        sql.append("WHERE AC_IDS.LOGINID = :loginId \n");
+        sql.append("AND AC_IDS.LOGINID = AC_IDS_BUM.LOGINID \n");
+        sql.append("AND AC_IDS_BUM.BUSINESS_UNIT = :businessUnit \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("loginId", loginId);
+        query.setParameter("businessUnit", businessUnit);
+        //Execute query and return result:
+        String response = (String)query.uniqueResult();
+        return response;
     }
 }

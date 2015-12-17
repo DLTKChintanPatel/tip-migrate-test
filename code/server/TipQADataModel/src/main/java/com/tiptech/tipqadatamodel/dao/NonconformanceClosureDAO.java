@@ -1,9 +1,11 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -122,6 +124,37 @@ public class NonconformanceClosureDAO extends BaseDAO{
         return highestLetter+highestNumber;
     }
     
+    public NcPwadmin getPWAdminSecurity(String businessUnit, List<String> securityGroupsList) throws Exception{
+        if (businessUnit == null || securityGroupsList == null){
+            return null;//Malformed input.
+        }
+        String securityGroups = "";    
+        for (int i=0; i<securityGroupsList.size(); i++){
+            if (i<securityGroupsList.size()-1){
+                securityGroups = securityGroups+"'"+securityGroupsList.get(i)+"', ";
+            } else {
+                securityGroups = securityGroups+"'"+securityGroupsList.get(i)+"'";
+            }
+        }
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT * \n");
+        //sql.append("SELECT ALLOW_EDIT_KEY_TASK_DATA, ALLOW_DOCUMENT_CREATION, ALW_REASSIGN, ALLOW_PROC_WCL \n");
+        sql.append("FROM NC_PWADMIN \n");
+        sql.append("WHERE (SECURITY_GROUP IN (").append(securityGroups).append(")) and (BUSINESS_UNIT = :businessUnit) \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add class and parameters in:
+        query.addEntity(NcPwadmin.class);
+        query.setParameter("businessUnit", businessUnit);
+        //Execute query:
+        List<NcPwadmin> ncPwadminList = query.list();
+        //Consolidate results:
+        NcPwadmin consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(ncPwadminList, NcPwadmin.class);
+        return consolidatedAdmin;
+    }
+    
     public List<NcSerialMaster> getNcSerialMasters(long ncsn, String aBusinessUnit) throws Exception{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
@@ -152,5 +185,9 @@ public class NonconformanceClosureDAO extends BaseDAO{
         //Execute query and get response:
         int result = query.executeUpdate();
         return result > 0;
+    }
+    
+    public Boolean updateNonconform(){
+        return false;
     }
 }
