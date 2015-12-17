@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceClosureDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -14,6 +15,8 @@ import com.tiptech.tipqaweb.dto.NonconformCloseRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseResponseDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseSaveRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseSaveResponseDTO;
+import com.tiptech.tipqaweb.dto.NonconformProcessToCloseRequestDTO;
+import com.tiptech.tipqaweb.dto.NonconformProcessToCloseResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -67,6 +70,11 @@ public class NonconformanceClosureService {
             serialNumbers.add(ncSerialMaster.getSn());
         }
         response.setSerialNumbers(serialNumbers);
+        NcPwadmin pwAdminSecurity = nonconformanceClosureDAO.getPWAdminSecurity(businessUnit, request.getSecurityGroups());
+        response.setAllowEditKeyTaskData(pwAdminSecurity.getAllowEditKeyTaskData());
+        response.setAllowDocumentCreation(pwAdminSecurity.getAllowDocumentCreation());
+        response.setAlwReassign(pwAdminSecurity.getAlwReassign());
+        response.setAllowProcWcl(pwAdminSecurity.getAllowProcWcl());
         return response;
     }
     
@@ -95,6 +103,10 @@ public class NonconformanceClosureService {
             response.setMessage("Memo failed to update.");
         }
         return response;
+    }
+    
+    public NonconformProcessToCloseResponseDTO processToClose(NonconformProcessToCloseRequestDTO request){
+        return null;
     }
     
     private void pushHeaderInfoToResponse(Nonconform nonconform, NonconformCloseResponseDTO response) throws Exception{

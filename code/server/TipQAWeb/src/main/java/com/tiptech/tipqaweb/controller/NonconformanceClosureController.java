@@ -5,6 +5,8 @@ import com.tiptech.tipqaweb.dto.NonconformCloseRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseResponseDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseSaveRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseSaveResponseDTO;
+import com.tiptech.tipqaweb.dto.NonconformProcessToCloseRequestDTO;
+import com.tiptech.tipqaweb.dto.NonconformProcessToCloseResponseDTO;
 import com.tiptech.tipqaweb.service.NonconformanceClosureService;
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,6 +44,19 @@ public class NonconformanceClosureController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             NonconformCloseSaveResponseDTO response = new NonconformCloseSaveResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/processToClose", method = RequestMethod.PUT)
+    public NonconformProcessToCloseResponseDTO processToClose(@RequestBody NonconformProcessToCloseRequestDTO request){
+        try{
+            NonconformProcessToCloseResponseDTO response = nonconformanceClosureService.processToClose(request);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            NonconformProcessToCloseResponseDTO response = new NonconformProcessToCloseResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
