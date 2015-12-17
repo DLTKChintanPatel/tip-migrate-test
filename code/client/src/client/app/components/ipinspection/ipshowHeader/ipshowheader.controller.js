@@ -1,9 +1,9 @@
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
+import IpInspectionController from '../ipinspection.controller';
 
-class IpshowheaderController extends ComponentController {
-    constructor($state, $stateParams, dataService, $q) {
+class IpshowheaderController extends IpInspectionController {
+    constructor($stateParams, dataService, $state, $q, ipInspection){
         super('ipshowheader', dataService, $state, $q);
 
         //TODO move this to the componentcontroller
@@ -70,12 +70,12 @@ class IpshowheaderController extends ComponentController {
 
     onclickTrace(selecteditems){
         $log.info('Traceability Onclick');
-        this.$state.go('app.ipinspection.iptraceability');
+        this.$state.go('app.ipinspection.iptraceability',{data:this.$stateParams.data});
     }
 
     onclickIpInsp(selecteditems) {
         $log.info('IpInspection Onclick');
-        this.$state.go('app.ipinspection.ipinspectiondetail');
+        this.$state.go('app.ipinspection.ipinspectiondetail',{data:this.$stateParams.data});
     }
 }
 

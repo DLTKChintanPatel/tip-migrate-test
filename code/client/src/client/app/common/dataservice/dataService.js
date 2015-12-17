@@ -61,6 +61,10 @@ class DataService{
         return this.doPut('IPInspection',qryParms);
     }
 
+    getIpInspectionDetailsMemo(qryParms){
+        return this.doPut('IPInspection/memotext',qryParms);
+    }
+
     login(loginId){
         return this.doPut('iframe/login',{loginId:loginId});
     }

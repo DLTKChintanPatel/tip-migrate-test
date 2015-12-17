@@ -7,63 +7,8 @@ class IpDetailService
       this.dataService = dataService;
   }
 
-
   getIpInspectionMemo (qryParms) {
-    let url = REST.get(this).getUrl() + '/IPInspection/memotext';
-
-       return HTTP.get(this).put(url,
-    {
-    businessUnit: "DEM",
-    masterBusinessUnit: "MBU",
-    restrictCustomer: "N/A",
-    restrictSupplier: "222",
-    restrictSupplierSite: null,
-    loginId: "vps",
-    lastName: "Systems",
-    firstName: "Portal",
-    critType: "X",
-    critSN: "64",
-    critRev: "7",
-    critCode: "16967-3",
-    memoRequestDTO: {
-                    moduleType: "IP",
-                    rStatus: "A",
-                    mtsn: "28"
-    },
-     securityGroupMap: {
-          80: {
-              acSecurityGroupPk: 80,
-              securityGroup: "SUPPLIER",
-              securityDesc: null,
-              businessUnit: "DEM",
-              itarAllowFindPartForm: "T",
-              itarAllowFindProcessForm: "T",
-              allowDashboardConfig: "F",
-              allowProprietaryAttachments: "F",
-              allowDenyCaType: "F",
-              allowDenyChType: "F",
-              allowDenyDmType: "F",
-              allowDenyNcType: "F",
-              allowDenyAmType: "F",
-              allowDenySprType: "F",
-              allowEnterpriseIdChange: "F",
-              allowToReprintSerialnum: "F",
-              enablePartControl: "F",
-              allowPartHoldRelease: "F",
-              allowCombAccessToTooltypes: "F",
-              allowWoCloseVerification: "T",
-              allowAmUseCriteriaStatus: "F",
-              allowGtUseCriteriaStatus: "F",
-              allowIpUseCriteriaStatus: "F",
-              allowRiUseCriteriaStatus: "F",
-              allowViewArchive: "T",
-              allowQueryLbuCodeMaint: "F",
-              allowModifyAltOperation: "T",
-              limitUserToCurrOp: "T",
-              rstatus: "A"
-          }
-      }
-    }).then(result => result.data);
+      return this.dataService.getIpInspectionDetailsMemo(qryParms).then(result => result.data);
   }
 
   getIpInspectionDetails (qryParms) {

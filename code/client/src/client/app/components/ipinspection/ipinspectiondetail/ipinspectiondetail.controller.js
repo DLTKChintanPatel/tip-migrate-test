@@ -1,18 +1,17 @@
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
+import IpInspectionController from '../ipinspection.controller';
 
-class IpinspectiondetailController extends ComponentController {
-    constructor(ipDetailService, $state, $stateParams, dataService, $q) {
-        super('ipinspectiondetail', dataService, $state, $q);
+class IpinspectiondetailController extends IpInspectionController {
+    constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection) {
+        super('ipinspectiondetail', dataService, $state,$stateParams, $q, ipInspection);
 
-        this.Instructions = "Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.";
+        this.instructions = "";
         this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
         this.ipDetailService = ipDetailService;
 
         this.operationStatus = [];
         this.defectCode = [];
-        this.$stateParams = $stateParams;
 
         this.gridConfiguration = null;
         this.standardRemarkGridConfiguration = null;
@@ -93,7 +92,7 @@ class IpinspectiondetailController extends ComponentController {
 
     NavToIpInspection() {
         $log.info("NavToIpInspection");
-        this.$state.go('app.ipinspection.ipinspectionlist');
+        this.$state.go('app.ipinspection.ipinspectionlist',{data:this.entryStateParameters});
     }
 
     NavToNcCriteriaSelect() {
@@ -103,31 +102,29 @@ class IpinspectiondetailController extends ComponentController {
 
     changeInstructions(e) {
         $log.info('changeInstructions');
-        $log.info(e.data);
+        $log.info(angular.toJson(e.data));
 
         if (angular.isDefined(e) && angular.isObject(e.data)){
             $log.info('ip memo()');
 
             let parms = {
-                serialnum: this.$stateParams.serialnum,
-                steporder: this.$stateParams.steporder,
-                substeporder: this.$stateParams.substeporder
+                serialNum: e.data.serialNumber,
+                stepOrder: this.$stateParams.data.stepOrder,
+                stepOrderSub: this.$stateParams.data.stepOrderSub
             };
 
-            return this.ipdetailservice.getIpInspectionMemo(parms)
+            return this.ipDetailService.getIpInspectionMemo(parms)
                 .then(data => {
-                    this.Instructions = data.text;
-                    return this.gridConfig;
+                    this.instructions = data.text;
+                    return this.instructions;
                 });
         }
         else {
-            this.Instructions = '';
+            this.instructions = '';
         }
     }
 
     renderTipTech() {
-
-
 
         // Lookup Data for drop downs
         var passFail = [
@@ -196,7 +193,7 @@ class IpinspectiondetailController extends ComponentController {
 
                     this.data = data;
 
-                    $log.info('JSON data :' + angular.toJson(data));
+                    $log.info('RESPONSE data :' + angular.toJson(data));
                     //Set the Status dropdown items list
                     this.operationStatus = data.gOperationStatusList;
                     $log.info('JSON data.gOperationStatusList :' + angular.toJson(data.gOperationStatusList));

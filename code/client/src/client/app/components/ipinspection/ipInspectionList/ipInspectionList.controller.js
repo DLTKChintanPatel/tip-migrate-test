@@ -4,7 +4,7 @@ import IpInspectionController from '../ipinspection.controller';
 
 class IpInspectionListController extends IpInspectionController {
     constructor(ipInspectionListService, $state, $stateParams, dataService, $q, ipInspection) {
-        super('ipinspectionlist', dataService, $state, $q, ipInspection);
+        super('ipinspectionlist', dataService, $state,$stateParams, $q, ipInspection);
         this.hidden = true;
         this.ipService = ipInspectionListService;
 
@@ -88,7 +88,7 @@ class IpInspectionListController extends IpInspectionController {
         if (angular.isObject(data)) {
             parms = this.setQueryParms(data);
         }
-        $log.info('navToIpInspectionDetail,  parms are  ', angular.toJson(parms));
+        $log.info('navToIpInspectionDetail');
         this.$state.go("app.ipinspection.ipinspectiondetail", {data: parms});
     }
 
