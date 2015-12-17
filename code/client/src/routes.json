@@ -1,0 +1,8 @@
+[
+    {
+        "stateName": "app",
+        "urlPrefix": "/app",
+        "type": "load",
+        "src": "client/app/app"
+    }
+]
