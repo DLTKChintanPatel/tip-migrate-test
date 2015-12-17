@@ -11,8 +11,7 @@ import org.apache.commons.lang.StringUtils;
  *
  * @author lgh
  */
-public final class StringHelper {
-    
+public final class StringHelper {   
     //lgh - 12/9/2015: reimplemented existing Pascal method from uUtilsGlobal. 
     //TODO Reimplement to be simpler and easier to read (less nested if statements).
     public static String IncRevLetter(String aLetter) {
@@ -60,4 +59,5 @@ public final class StringHelper {
     public static boolean isNullorEmpty(String aValue) {
         return StringUtils.isEmpty(aValue);
     }
+        
 }
