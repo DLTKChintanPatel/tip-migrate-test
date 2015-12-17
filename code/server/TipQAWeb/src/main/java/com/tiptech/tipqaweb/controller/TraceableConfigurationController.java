@@ -26,14 +26,14 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class TraceableConfigurationController {
-    
+
     final static Logger logger = Logger.getLogger(TraceableConfigurationController.class);
-    
-    @Autowired 
+
+    @Autowired
     TraceableConfigurationListService traceableConfigurationListService;
-    
+
     @RequestMapping(value = "/getTraceableConfigurationList", method = RequestMethod.PUT)
-    public TraceableConfigurationListResponseDTO getTraceableConfigurationList(@RequestBody TraceableConfigurationListRequestDTO request) throws Exception{
+    public TraceableConfigurationListResponseDTO getTraceableConfigurationList(@RequestBody TraceableConfigurationListRequestDTO request) throws Exception {
         try {
             TraceableConfigurationListResponseDTO response = traceableConfigurationListService.getTraceableConfigurationList(request);
             return response;
@@ -46,7 +46,7 @@ public class TraceableConfigurationController {
     }
 
     @RequestMapping(value = "/traceableConfiguration/setup", method = RequestMethod.PUT)
-    public TraceableConfigurationSetupResponseDTO setupTraceableConfiguration(@RequestBody TraceableConfigurationSetupRequestDTO request) throws Exception{
+    public TraceableConfigurationSetupResponseDTO setupTraceableConfiguration(@RequestBody TraceableConfigurationSetupRequestDTO request) throws Exception {
         try {
             TraceableConfigurationSetupResponseDTO response = traceableConfigurationListService.getTraceableConfigurationSetup(request);
             return response;
@@ -59,7 +59,7 @@ public class TraceableConfigurationController {
     }
 
     @RequestMapping(value = "/traceableConfiguration/get", method = RequestMethod.PUT)
-    public TraceableConfigurationGetResponseDTO getTraceableConfiguration(@RequestBody TraceableConfigurationGetRequestDTO request) throws Exception{
+    public TraceableConfigurationGetResponseDTO getTraceableConfiguration(@RequestBody TraceableConfigurationGetRequestDTO request) throws Exception {
         try {
             TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = traceableConfigurationListService.getTraceableConfiguration(request);
             return traceableConfigurationGetResponseDTO;
@@ -70,8 +70,9 @@ public class TraceableConfigurationController {
             return traceableConfigurationGetResponseDTO;
         }
     }
-@RequestMapping(value = "/traceableConfiguration/getheatcodes", method = RequestMethod.PUT)
-    public TraceableConfigurationHeatCodeResponseDTO getTraceableConfiguration(@RequestBody TraceableConfigurationHeatCodeRequestDTO requestDTO) throws Exception{
+
+    @RequestMapping(value = "/traceableConfiguration/getheatcodes", method = RequestMethod.PUT)
+    public TraceableConfigurationHeatCodeResponseDTO getTraceableConfiguration(@RequestBody TraceableConfigurationHeatCodeRequestDTO requestDTO) throws Exception {
         try {
             TraceableConfigurationHeatCodeResponseDTO responseDTO = traceableConfigurationListService.getTraceableConfigurationHeatCodes(requestDTO);
             return responseDTO;
@@ -82,32 +83,34 @@ public class TraceableConfigurationController {
             return responseDTO;
         }
     }
-*/    
+
     @Autowired
     DeviceApprovalService deviceApprovalService;
 
     @RequestMapping(value = "/checkDeviceApproval", method = RequestMethod.PUT)
-    public @ResponseBody DeviceApprovalResponseDTO getDeviceApproval(@RequestBody DeviceApprovalRequestDTO req){
+    public @ResponseBody
+    DeviceApprovalResponseDTO getDeviceApproval(@RequestBody DeviceApprovalRequestDTO req) {
         try {
             return deviceApprovalService.getDeviceApproval(req);
         } catch (Exception e) {
-          logger.error(e.getMessage());
+            logger.error(e.getMessage());
             DeviceApprovalResponseDTO response = new DeviceApprovalResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
     }
-    
+
     @RequestMapping(value = "/approveDeviceApproval", method = RequestMethod.PUT)
-    public @ResponseBody DeviceApprovalResponseDTO approveDeviceApproval(@RequestBody DeviceApprovalRequestDTO req){
+    public @ResponseBody
+    DeviceApprovalResponseDTO approveDeviceApproval(@RequestBody DeviceApprovalRequestDTO req) {
         try {
             return deviceApprovalService.approveDeviceApproval(req);
         } catch (Exception e) {
-          logger.error(e.getMessage());
+            logger.error(e.getMessage());
             DeviceApprovalResponseDTO response = new DeviceApprovalResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
     }
-    
+
 }
