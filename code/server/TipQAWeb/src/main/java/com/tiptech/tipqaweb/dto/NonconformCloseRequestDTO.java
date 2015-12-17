@@ -4,14 +4,15 @@ package com.tiptech.tipqaweb.dto;
 public class NonconformCloseRequestDTO {
     private String ncNumber;
     private String businessUnit;
+    private String masterBusinessUnit;
     private String loginId;
     private Long ncsn;
 
-    public String getNCNumber() {
+    public String getNcNumber() {
         return ncNumber;
     }
 
-    public void setNCNumber(String ncNumber) {
+    public void setNcNumber(String ncNumber) {
         this.ncNumber = ncNumber;
     }
 
@@ -23,6 +24,14 @@ public class NonconformCloseRequestDTO {
         this.businessUnit = businessUnit;
     }
 
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
+    }
+    
     public String getLoginId() {
         return loginId;
     }
@@ -38,4 +47,5 @@ public class NonconformCloseRequestDTO {
     public void setNcsn(Long ncsn) {
         this.ncsn = ncsn;
     }
+
 }

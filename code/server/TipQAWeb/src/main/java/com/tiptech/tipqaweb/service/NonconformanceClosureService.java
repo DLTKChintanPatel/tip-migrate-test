@@ -39,22 +39,26 @@ public class NonconformanceClosureService {
     
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
         String businessUnit = request.getBusinessUnit();
+        String masterBusinessUnit = request.getMasterBusinessUnit();
         String loginId = request.getLoginId();
-        String ncNumber = request.getNCNumber();
+        String ncNumber = request.getNcNumber();
         Long ncsn = request.getNcsn();
         //DAO expects null, not empty strings:
         if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
         if ("".equals(loginId)) loginId = null;
         if ("".equals(ncNumber)) ncNumber = null;
         NonconformCloseResponseDTO response = new NonconformCloseResponseDTO();
         Nonconform nonconform = nonconformanceClosureDAO.getNonconformanceInfo(businessUnit, ncNumber);
-        List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnit, businessUnit, ncNumber);
+        if (ncsn == null) ncsn = nonconform.getNcsn();
+        pushHeaderInfoToResponse(nonconform, response);
+        List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnit, masterBusinessUnit, ncsn);
         for (NCLetterDTO ncLetter : ncLetters){
-            nonconformanceClosureDAO.populateNCLetterSerials(businessUnit, ncNumber, ncLetter);
+            nonconformanceClosureDAO.populateNCLetterSerials(businessUnit, ncsn, ncLetter);
         }
         response.setNcLineLetters(ncLetters);
         response.setHighestLetter(nonconformanceClosureDAO.getHighestLetter(ncLetters));
-        NcType ncType = ncTypeDAO.getNcType(ncNumber,ncsn,businessUnit);
+        NcType ncType = ncTypeDAO.getNcType(ncNumber,0,businessUnit);
         response.setNcType(new NCTypeDTO(ncType));
         response.setSecApprGroups(nonconformanceTaskDAO.getUsersApprGrps(businessUnit, loginId));
         List<NcSerialMaster> ncSerialMasters = nonconformanceClosureDAO.getNcSerialMasters(ncsn, businessUnit);

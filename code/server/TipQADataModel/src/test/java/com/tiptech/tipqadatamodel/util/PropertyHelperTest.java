@@ -81,6 +81,8 @@ public class PropertyHelperTest {
         
         List<NcPwadmin> pwAdmins = new ArrayList();
         pwAdmins.add(pwAdmin1);
+        pwAdmin1.setAllowCopyNc("F");
+        
         pwAdmins.add(pwAdmin2);
         pwAdmins.add(pwAdmin3);
               
@@ -92,7 +94,8 @@ public class PropertyHelperTest {
         pwAdmin2.setAllowTaskPlanWoSkill("2");
         pwAdmin3.setAllowTaskPlanWoSkill("1");
         
-        NcPwadmin result = (NcPwadmin) PropertyHelper.consolidateSecurityProperties(pwAdmins, NcPwadmin.class);
+        NcPwadmin result = PropertyHelper.consolidateSecurityProperties(pwAdmins, NcPwadmin.class);
+        assertEquals("F", result.getAllowCopyNc()); //lgh - 12/16/2015: checks for default value
         assertEquals("T", result.getAllowCompleteBesidesAssign());
         assertEquals("2", result.getAllowTaskPlanWoSkill());
 
