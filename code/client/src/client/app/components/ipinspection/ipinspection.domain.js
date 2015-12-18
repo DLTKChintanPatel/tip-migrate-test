@@ -21,6 +21,7 @@ class IpInspectionDomain {
             this.dateInspectedAsDate = new Date(this.dateInspected);
         }
 
+        this.dumpToLog();
     }
 
     getIpData(){
@@ -37,6 +38,10 @@ class IpInspectionDomain {
 
     get ipsnStatus(){
         return this.getIpData()['ipsnStatus'];
+    }
+
+    get inspStatus(){
+        return this.getIpData()['inspStatus'];
     }
 
     get lotQty(){
@@ -115,6 +120,11 @@ class IpInspectionDomain {
         return angular.isEqual(this.ipsnStatus,'C');
     }
 
+    dumpToLog(){
+        angular.forEach(this.getIpData(), (value,key) => {
+            $log.info('ipDomain [',key,'] [',value,']');
+        });
+    }
     static factory () {
         return new IpInspectionDomain();
     }

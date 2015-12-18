@@ -5,7 +5,7 @@ import IpInspectionController from '../ipinspection.controller';
 
 class IptraceabilityController extends IpInspectionController {
         constructor(dataService, $state,$stateParams, $q, ipInspection) {
-            super('iptraceabilitycontroller', dataService, $state, $stateParams,$q, ipInspection);
+            super('iptraceabilitycontroller', dataService, $state, $stateParams,$q, ipInspection,false);
 
                 this.name = 'iptraceability';
                 this.currentPage = 0;

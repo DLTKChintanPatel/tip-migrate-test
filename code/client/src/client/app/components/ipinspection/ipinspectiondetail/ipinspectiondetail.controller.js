@@ -4,7 +4,7 @@ import IpInspectionController from '../ipinspection.controller';
 
 class IpinspectiondetailController extends IpInspectionController {
     constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection){
-        super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection);
+        super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection,true);
 
         this.instructions = "";
         this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
@@ -193,23 +193,24 @@ class IpinspectiondetailController extends IpInspectionController {
 
                     this.data = data;
 
+                    //add to ipDataObject
                     this.ipInspection.addIpData(this.data);
 
-                    $log.info('RESPONSE data :' + angular.toJson(data));
-                    //Set the Status dropdown items list
-                    this.operationStatus = data.gOperationStatusList;
-                    $log.info('JSON data.gOperationStatusList :' + angular.toJson(data.gOperationStatusList));
-                    //Set the Defect Code dropdown items list
-                    this.defectCode = data.defectCodeList;
-                    $log.info('JSON data.defectCodeMap :' + angular.toJson(data.defectCodeMap));
                     //Set the list of possible serial numbers on the inpsection.
                     this.serialList = data.serialList;
-                    $log.info('JSON data.serialList :' + angular.toJson(data.serialList));
 
-                    this.gridConfiguration = this.renderTipTech();
+                    //Set the Status dropdown items list
+                    this.operationStatus = data.gOperationStatusList;
+
+                    //Set the Defect Code dropdown items list
+                    this.defectCode = data.defectCodeList;
+
                     this.specificCriteriaDTOList = data.specificCriteriaDTOList;
 
-                    $log.info('JSON data.specificCriteriaDTOList :' + angular.toJson(data.specificCriteriaDTOList));
+                    //load grid
+                    this.gridConfiguration = this.renderTipTech();
+
+
                     return this.gridConfiguration;
                 });
         }

@@ -4,9 +4,7 @@ import IpInspectionController from '../ipinspection.controller';
 
 class IpshowheaderController extends IpInspectionController {
     constructor(dataService, $state, $stateParams, $q, ipInspection){
-        super('ipshowheader', dataService, $state, $stateParams, $q, ipInspection);
-
-        $log.info(angular.toJson(this.ipInspection.getIpData()));
+        super('ipshowheader', dataService, $state, $stateParams, $q, ipInspection, false);
 	}
 
     onclickTrace(selecteditems){
