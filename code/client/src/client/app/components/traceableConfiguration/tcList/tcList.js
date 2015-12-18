@@ -10,7 +10,7 @@ import * as dx from 'DevExpress';
 import TCListService from './tcList.svc';
 
 let tcListModule = angular.module('tcList', [
-	'ui.router', 'ui.bootstrap', TCListService
+	'ui.router', 'ui.bootstrap', TCListService.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
