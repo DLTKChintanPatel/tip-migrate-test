@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -71,6 +72,8 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private List<GOperationStatus> gOperationStatusList;
     private String attribute;
     private List defectCodeList;
+    private BigDecimal qtyMrb;
+    private BigDecimal qtyAccepted;
 
     public InspectionResponseDTO() {
         gOperationStatusList = new ArrayList();
@@ -554,6 +557,22 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
 
     public void setDefectCodeList(List defectCodeList) {
         this.defectCodeList = defectCodeList;
+    }
+
+    public BigDecimal getQtyMrb() {
+        return qtyMrb;
+    }
+
+    public void setQtyMrb(BigDecimal qtyMrb) {
+        this.qtyMrb = qtyMrb;
+    }
+
+    public BigDecimal getQtyAccepted() {
+        return qtyAccepted;
+    }
+
+    public void setQtyAccepted(BigDecimal qtyAccepted) {
+        this.qtyAccepted = qtyAccepted;
     }
 
 }

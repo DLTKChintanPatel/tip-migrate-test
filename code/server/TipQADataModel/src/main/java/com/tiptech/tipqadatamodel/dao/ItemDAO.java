@@ -263,7 +263,6 @@ public class ItemDAO extends BaseDAO {
         
         // cr.add(Restrictions.eq("lLComponentBomConfigId", llComponentBomConfigID));
         // ------------------------------------------------------
-        cr.add(Restrictions.ne("heatCode", ""));
         cr.add(Restrictions.isNotNull("heatCode"));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
        

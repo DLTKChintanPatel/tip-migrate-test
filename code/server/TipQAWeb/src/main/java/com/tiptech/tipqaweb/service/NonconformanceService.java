@@ -2,9 +2,13 @@
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
+import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
@@ -23,8 +27,13 @@ import com.tiptech.tipqaweb.dto.NonconformanceDTO;
 import com.tiptech.tipqaweb.dto.TraceableElementDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
+import com.tiptech.tipqaweb.dto.DefectCodeResponseDTO;
+import com.tiptech.tipqaweb.dto.DefectLocationResponseDTO;
+import com.tiptech.tipqaweb.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaweb.dto.SimpleCodeRequestDTO;
+import com.tiptech.tipqaweb.enums.NonconformanceStatus;
 import com.tiptech.tipqaweb.enums.ValidationType;
 import com.tiptech.tipqaweb.util.ResultAndMessage;
 import java.math.BigDecimal;
@@ -54,6 +63,9 @@ public class NonconformanceService {
     private UserInfo userInfo;
     
     @Autowired
+    private UserService userService;
+    
+    @Autowired
     private RecordLockingService recordLockingService;
     
     @Autowired
@@ -64,6 +76,12 @@ public class NonconformanceService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    DefectCodesDAO defectCodesDAO;
+    
+    @Autowired
+    DefectLocationDAO defectLocationDAO;
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -143,6 +161,8 @@ public class NonconformanceService {
             nonconformance.setNcDateCreat(dateUtils.getDateTime());
             nonconformance.setNcInspector(aRequest.getLoginId());
             nonconformance.setOriginatingWorkOrder(aRequest.getWorkOrder());
+            nonconformance.setTypeSrClass(aRequest.getNcTypeObject().getTypeSrClass());
+            nonconformance.setCheckedStatus("O"); //lgh - 12/17/2015: This is being defaulted to O in udmNcProcess in Delphi. Not sure where and if it is ever changed.
         }
         
         nonconformanceDAO.saveNonconformance(nonconformance);
@@ -177,19 +197,10 @@ public class NonconformanceService {
         }
         
         Nonconform updates = constructNonconformRecordFromDTO(aRequest);
-        Nonconform fetched = nonconformanceDAO.getNonconformance(updates.getNcsn(), updates.getBusinessUnit());
-        updates.setRevision(fetched.getRevision()); //lgh: trust the database over what was passed in. Set before we compare values.
+        long revision = updateNonconformance(updates, PropertyHelper.getAllPropertyNames(aRequest));
         
-        if (PropertyHelper.isModified(fetched, updates, true, PropertyHelper.getAllPropertyNames(aRequest))) {
-            long revision = fetched.getRevision() + 1; //lgh: trust the database over what was passed in.
-            updates.setNonconformPk(fetched.getNonconformPk());
-            
-            BeanUtils.copyProperties(updates, fetched, PropertyHelper.getNullPropertyNames(updates));
-
-            fetched.setRevision(revision);
+        if (revision > -1) {
             aRequest.setRevision(revision);
-
-            nonconformanceDAO.updateNonconformance(fetched);
         }
         
         saveNcLines(aRequest.getNcline(), aRequest.getNcsn());
@@ -198,28 +209,70 @@ public class NonconformanceService {
         return aRequest;
     } 
     
-    private String getNextStatus(NcType anNcType, String currentStatus) {
-        //TODO get status order from NC_STATUS table, using standard order for now also hard coded, have to check NC_TYPE for allowed next status
-        String result;
+    private long updateNonconformance(Nonconform updates, String... updateProperties) throws Exception {
+        long revision = -1;
         
-        switch (currentStatus) {
-            case "NEW": 
-                result = "WD";
-                break;
-            case "SPR": ;
-            case "WCA": ;
-            case "WPD": ;
-            case "WD": ;
-            case "WA": ;
-            case "WCL": 
-                result = "CLS";
-                break;
-            default: 
-                result = currentStatus;
-                break;
-        } 
+        Nonconform fetched = nonconformanceDAO.getNonconformance(updates.getNcsn(), updates.getBusinessUnit());
+        updates.setRevision(fetched.getRevision()); //lgh: trust the database over what was passed in. Set before we compare values.
+        
+        if (PropertyHelper.isModified(fetched, updates, true, updateProperties)) {
+            revision = fetched.getRevision() + 1; //lgh: trust the database over what was passed in.
+            updates.setNonconformPk(fetched.getNonconformPk());
+            
+            BeanUtils.copyProperties(updates, fetched, PropertyHelper.getNullPropertyNames(updates));
+
+            fetched.setRevision(revision);
+
+            nonconformanceDAO.updateNonconformance(fetched);
+        }
+        
+        return revision;
+    }
+    
+    private NonconformanceStatus getNextConfiguredStatus(NcType anNcType, NonconformanceStatus currentStatus) {
+        //TODO get status order from NC_STATUS table. Using standard order for now. Also hard coded, have to check NC_TYPE for allowed next status.
+        NonconformanceStatus result = currentStatus;
+        boolean isStatusFound = false;
+        
+        while (!isStatusFound) {
+            result = result.getNext();
+            isStatusFound = statusIsConfigured(anNcType, result);
+        }
         
         return result;
+    }
+    
+    private Boolean statusIsConfigured(NcType anNcType, NonconformanceStatus aStatus) {
+        Boolean isStatusFound;    
+        
+        switch (aStatus) {
+            case SPR:
+                isStatusFound = "T".equals(anNcType.getActivateSpr());
+                break;
+            case WCA: 
+                isStatusFound = "T".equals(anNcType.getActivateNca());
+                break;
+            case WPD:
+                isStatusFound = "T".equals(anNcType.getActivatePre());
+                break;
+            case WD:
+                isStatusFound = "T".equals(anNcType.getActivateDis());
+                break;
+            case WA: 
+                isStatusFound = "T".equals(anNcType.getActivateApp());
+                break;
+            case WCL: 
+                isStatusFound = "T".equals(anNcType.getActivateCls()); //??
+                break;
+            case CLS: 
+                isStatusFound = "T".equals(anNcType.getActivateCls()); //??
+                break;
+            default: 
+                isStatusFound = false;
+                break;
+        }
+        
+        return isStatusFound;
     }
     
     public NonconformanceDTO processToNextStatus(NonconformanceDTO aRequest) throws Exception {
@@ -228,32 +281,47 @@ public class NonconformanceService {
         
         Nonconform nonconformance = constructNonconformRecordFromDTO(aRequest);
         
-        String nextStatus = getNextStatus(responseDTO.getNcTypeObject(), responseDTO.getNcStatus());
+        NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformance.getNcStatus().toUpperCase());
+        NonconformanceStatus finalStatus = getNextConfiguredStatus(responseDTO.getNcTypeObject(), originalStatus);
+        NonconformanceStatus tempStatus = originalStatus.getNext();
         
-        switch (nextStatus) {
-            case "SPR": 
-                nonconformance = processToSPR(nonconformance);
-                break;
-            case "WCA": nonconformance = processToWaitingCorrectiveAction(nonconformance);
-                break;
-            case "WPD": nonconformance = processToWaitingPreDisposition(nonconformance);
-                break;
-            case "WD": nonconformance = processToWaitingDisposition(nonconformance);
-                break;
-            case "WA": nonconformance = processToWaitingApproval(nonconformance);
-                break;
-            case "WCL": nonconformance = processToWaitingClose(nonconformance);
-                break;
-            case "CLS": nonconformance = processToClosed(nonconformance);
-                break;
-            default: 
-                aRequest.setMessage("Could not process to next status!");
-                return aRequest;
-        } 
+        do {
+            switch (tempStatus) {
+                case SPR: 
+                    nonconformance = processToSPR(nonconformance);
+                    break;
+                case WCA: 
+                    nonconformance = processToWaitingCorrectiveAction(nonconformance);
+                    break;
+                case WPD: 
+                    nonconformance = processToWaitingPreDisposition(nonconformance);
+                    break;
+                case WD: 
+                    nonconformance = processToWaitingDisposition(nonconformance);
+                    break;
+                case WA: 
+                    nonconformance = processToWaitingApproval(nonconformance);
+                    break;
+                case WCL: 
+                    nonconformance = processToWaitingClose(nonconformance);
+                    break;
+                case CLS: 
+                    nonconformance = processToClosed(nonconformance);
+                    break;
+                default: 
+                    aRequest.setMessage("Could not process to next status!");
+                    return aRequest;
+            }
+            
+            tempStatus = tempStatus.getNext();
+        } while (!tempStatus.equals(finalStatus));
 
-        nonconformanceDAO.updateNonconformance(nonconformance);
         
-        BeanUtils.copyProperties(nonconformance, responseDTO);
+        if (updateNonconformance(nonconformance, PropertyHelper.getAllPropertyNames(aRequest)) > -1) {
+            BeanUtils.copyProperties(nonconformance, responseDTO);
+        } else {
+            responseDTO.setMessage("Could not update to next status.");
+        }
         
         return responseDTO;
     }
@@ -268,6 +336,7 @@ public class NonconformanceService {
     
     private Nonconform processToWaitingCorrectiveAction(Nonconform aNonconformance) throws Exception {       
         aNonconformance.setNcStatus("WCA");
+        aNonconformance.setNcDateCca(dateUtils.getDateTime());
         
         //TODO all other tasks to get to WCA
         
@@ -276,9 +345,9 @@ public class NonconformanceService {
     
     private Nonconform processToWaitingPreDisposition(Nonconform aNonconformance) throws Exception {
         aNonconformance.setNcStatus("WPD");
+        aNonconformance.setNcDatePre(dateUtils.getDateTime());
         
         //TODO all other tasks to get to WPD
-        
 
         return aNonconformance;
     }
@@ -638,6 +707,42 @@ public class NonconformanceService {
         });
         
         return createRecords;
+    }
+
+    public NcType getNcType(NcTypeRequestDTO aRequest) {
+        return ncTypeDAO.getNcType(aRequest.getTypeCode(), aRequest.getTypeRev(), aRequest.getBusinessUnit());
+    }
+
+    public List<DefectCodeResponseDTO> getNcDefectCodes(SimpleCodeRequestDTO aRequest) {
+       List<DefectCodeResponseDTO> response = new ArrayList();
+       
+       String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
+       
+       List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodes("NC", aRequest.getBusinessUnit(), parentBusinessUnit);
+       
+       for (GDefectCodes defectCode: defectCodes) {
+           DefectCodeResponseDTO dto = new DefectCodeResponseDTO();
+           BeanUtils.copyProperties(defectCode, dto, PropertyHelper.getNullPropertyNames(defectCode));
+           response.add(dto);
+       }
+             
+       return response;
+    }
+
+    public List<DefectLocationResponseDTO> getNcDefectLocations(SimpleCodeRequestDTO aRequest) {
+        List<DefectLocationResponseDTO> response = new ArrayList();
+        
+        String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
+        
+        List<GDefectLocation> defectLocations = defectLocationDAO.getDefectLocations("NC", aRequest.getBusinessUnit(), parentBusinessUnit);
+               
+        for (GDefectLocation defectLocation: defectLocations) {
+           DefectLocationResponseDTO dto = new DefectLocationResponseDTO();
+           BeanUtils.copyProperties(defectLocation, dto, PropertyHelper.getNullPropertyNames(defectLocation));
+           response.add(dto);
+       }
+        
+        return response;
     }
     
 }

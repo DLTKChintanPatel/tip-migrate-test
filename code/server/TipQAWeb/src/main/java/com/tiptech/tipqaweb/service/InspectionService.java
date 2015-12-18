@@ -285,7 +285,7 @@ public class InspectionService {
 
         IpRecord ipRecord = inspectionDAO.getIpRecord(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
         BeanUtils.copyProperties(inspectionResponseDTO, ipRecord);
-
+        
         if (inspectionResponseDTO.getPartGroup() == null || inspectionResponseDTO.getCommRefNum() == null) {
             GItemMaster gItemMaster = itemDAO.getItemMaster(inspectionResponseDTO.getPartNumber(), inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getMasterBusinessUnit());
             if (StringUtils.isEmpty(inspectionResponseDTO.getPartGroup())) {
@@ -295,6 +295,7 @@ public class InspectionService {
                 inspectionResponseDTO.setCommRefNum(gItemMaster.getCommRefNum());
             }
         }
+        
         // loading serial numbers
         List<IpTransact> ipTransactionList = transactionDAO.getTransactionList(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
         for (IpTransact ipTransact : ipTransactionList) {

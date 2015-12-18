@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TipTechQA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+
+        function listener(event){
+            var data = JSON.parse(event.data);
+            if(data.command === undefined) {
+                console.log("Storing data into localStorage " + JSON.stringify(event.data));
+                localStorage.setItem('ngStorage-initialData', JSON.stringify(event.data));
+                parent.postMessage('DataReceived', '*');
+            }else{
+                console.log("garbage message");
+                return;
+            }
+        }
+
+        if (window.addEventListener){
+            addEventListener("message", listener, false)
+        } else {
+            attachEvent("onmessage", listener)
+        }
+
+    </script>
+
+</head>
+<body>
+  <div id="app-container" class="well well-xsm">
+    <app></app>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

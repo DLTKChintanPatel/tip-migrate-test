@@ -2,10 +2,193 @@
 <html lang="en">
 
 <head>
-   
+    <meta charset="UTF-8">
+    <title>TipTechQA iFrame Wrapper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css"
+          integrity="sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ=="
+          crossorigin="anonymous">
+    <!-- Latest compiled and minified JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"
+            integrity="sha512-K1qjQ+NcF2TYO/eI3M6v8EiNYZfA95pQumfvcVrTHtwQVDG+aHRqLi/ETn2uB+1JqwYqVG3LIvdm9lj6imS/pQ=="
+            crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="styles/shell.css">
 </head>
 <body>
-    asdf 
+<div class="container" id="root">
+    <div class="row">
+        <div class="col-md-12">
+            <img src="images\common\header.png"/>
+        </div>
+    </div>
+    <div class="row ">
+        <div class="col-md-12">
+            <div class="well well-sm main-nav">
+                <ul class="nav nav-pills">
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab"
+                           onclick="setURL('nonconformance/nclist', nonconformancePostMessage)">Nonconformance</a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab"
+                           onclick="setURL('traceableconfiguration/tclist',tcPostMessage)">Operational Configuration</a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab"
+                           onclick="setURL('ipinspection/ipinspectionlist', ipInspectionPostMessage)">IP Inspection</a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a>
+                    </li>
+                    <li>
+                        <button type="button" class="btn btn-primary active navbar-btn btn-dummy" data-toggle="button"
+                                aria-pressed="true" autocomplete="off" onclick="changeDummy()">
+                            DUMMY LOGIN
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <!-- source this here so that we at least get loading going prior to them clicking a button..=. this allows the message to make it -->
+            <iframe id="iframe" class="" scrolling="no" seamless src="./index.spa.html"></iframe>
+        </div>
+    </div>
+</div>
+<script>
+
+
+    var dummy = true;
+
+    function changeDummy() {
+        console.log("Dummy is ", dummy, " flipping");
+        dummy = !dummy;
+        console.log("Dummy is now ", dummy);
+    }
+
+
+    var ipInspectionPostMessage = {
+        loginId: "jpc",
+        businessUnit: "ORA",
+        orderNum: "JMW121515-1",
+        operation: "INSP",
+        stepOrder: 20,
+        subStepOrder: 1,
+        serials: ["MK00005","MK00006","MK00007"],
+        ipType: "DEFAULT",
+        lotQty: null,
+        location: null,
+        factory: null,
+        workCenter: null,
+        drawingRev: null,
+        releaseNum: null,
+        warehouse: null,
+        programCode: null,
+        processCodes: null
+    };
+
+    var nonconformancePostMessage = {
+        atRework: "N",
+        loginId: "vps",
+        businessUnit: "DEM",
+        orderNum: "123456",
+        operation: "IRD",
+        stepOrder: "1",
+        subStepOrder: "1",
+        serials: [
+            "GE1234",
+            "GE1235",
+            "GE1236",
+            "GE1237"
+        ],
+        lotQty: "4",
+        ncType: "PD",
+        partNum: "20-8988",
+        partRev: "A",
+        inspectionQty: 4,
+        ncQty: 4,
+        drawingNum: "A101",
+        drawingRev: "A1",
+        supplierPart: "0129",
+        buyer: "44503218",
+        summary: "Wrong Color",
+        customerNum: "464948",
+        commodity: "CCA",
+        contract: "111548",
+        project: "A1215",
+        priority: "B",
+        programCode: "PGC01",
+        planner: "44503219",
+        location: "CALIF",
+        partCost: 255,
+        factory: "FC 1",
+        workCenter: "WC100"
+    };
+
+    var tcPostMessage = {
+
+        "businessUnit": "DEM",
+        "orderNum": "123456",
+        loginId: "vps",
+        "serials": [
+
+            "GE1234",
+
+            "GE1235",
+
+            "GE1236",
+
+            "GE1237"
+
+        ]
+
+    }
+
+
+    //listener for postmessage
+    if (window.addEventListener) {
+        addEventListener("message", listener, false);
+    } else {
+        attachEvent("onmessage", listener);
+    }
+
+    var iframe;
+    var win;
+    var urlToNavigateTo;
+
+    window.onload = function () {
+        iframe = document.getElementById("iframe");
+        win = iframe.contentWindow;
+    };
+
+    function listener(event) {
+        //now url
+        var url = `./index.spa.html#/app/${urlToNavigateTo}`;
+
+        console.log("Child receviedPost message, navigating to url now " + url);
+        iframe.src = url;
+    }
+
+    function setURL(url, data) {
+
+        console.log("Sending Message");
+        urlToNavigateTo = url;
+
+        data.dummyLogin = dummy;
+
+        //get our stuff to sessionStorage first
+        //the child will post back to us once it has the data so that we can navigate to the url
+        win.postMessage(JSON.stringify(data), '*');
+    }
+</script>
+</div>
 </body>
 
 </html>
