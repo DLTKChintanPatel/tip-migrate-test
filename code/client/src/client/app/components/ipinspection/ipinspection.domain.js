@@ -137,7 +137,7 @@ class IpInspectionDomain {
         angular.forEach(this.getIpData(), (value,key) => {
             $log.info('ipDomain [',key,'] [',value,']');
         });
-        */  
+        */
         $log.info('ipDomain ',this.getIpData());
     }
     static factory () {
