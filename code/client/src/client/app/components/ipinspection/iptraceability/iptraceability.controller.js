@@ -7,18 +7,16 @@ class IptraceabilityController extends IpInspectionController {
         constructor(dataService, $state,$stateParams, $q, ipInspection) {
             super('iptraceabilitycontroller', dataService, $state, $stateParams,$q, ipInspection,false);
 
-                this.name = 'iptraceability';
                 this.currentPage = 0;
                 this.pageSize = 50;
 
-                this.serialNumberList = [];
-
+                this.serialList = this.ipInspection.serialList;
         }// end of constructor
 
 
         numberOfPages() {
                 $log.info('number of pages called');
-                return Math.ceil(this.serialNumberList.length / this.pageSize);
+                return Math.ceil(this.serialList.length / this.pageSize);
         }
 
         onclickShowHeader(selecteditems) {
