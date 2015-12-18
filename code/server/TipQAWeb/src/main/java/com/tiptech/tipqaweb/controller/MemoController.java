@@ -23,16 +23,14 @@ public class MemoController {
     public MemoController() {
     }
 
-    @RequestMapping(value = "/memo", method = RequestMethod.GET)
+    @RequestMapping(value = "/memo", method = RequestMethod.PUT)
     public @ResponseBody MemoResponseDTO receivingCorrectiveAction(@RequestBody MemoRequestDTO req) {
-        MemoResponseDTO resp = null;
+        MemoResponseDTO resp = new MemoResponseDTO();
         try {
             resp = memoService.getMemoText(req, req.getBusinessUnit());
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            MemoResponseDTO response = new MemoResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            resp.setMessage("Service failed due to unexpected exception.");
         }
         return resp;
     }
