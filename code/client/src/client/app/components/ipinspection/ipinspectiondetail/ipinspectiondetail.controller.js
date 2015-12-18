@@ -1,99 +1,54 @@
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
+import IpInspectionController from '../ipinspection.controller';
 
-class IpinspectiondetailController extends ComponentController {
-    constructor(ipDetailService, $state, $stateParams, dataService, $q) {
-        super('ipinspectiondetail', dataService, $state, $q);
+class IpinspectiondetailController extends IpInspectionController {
+    constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection) {
+        super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true);
 
-        this.Instructions = "Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.";
-        this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
+        this.instructions = "";
+
         this.ipDetailService = ipDetailService;
 
         this.operationStatus = [];
         this.defectCode = [];
-        this.$stateParams = $stateParams;
 
         this.gridConfiguration = null;
-        this.standardRemarkGridConfiguration = null;
+
         this.specificCriteriaDTOList = null;
         this.entryStateParameters = null;
         this.data = null;
+
+        //standard remarks
+        this.standardRemarkData = null;
+        this.standardRemark = null;
+        this.standardRemarkGridConfiguration = null;
+        this.standardRemarkModalValue = null;
 
         this.activate();
     }
 
     activate() {
-        this.getGridAndData();
-        this.standardRemarkGridConfiguration = this.renderStandardRemarkGrid();
+
+        //Do we need to check on three parms for this.
+        if (angular.isObject(this.$stateParams.data)) {
+            //make sure we have these
+            this.entryStateParameters = this.$stateParams.data;
+            //these are called in parrallel
+
+            this.getGridAndData();
+            this.getStandardRemarkGridAndData();
+        }
     }
-
-    renderStandardRemarkGrid() {
-        var data = [
-            {
-                "ID": 1,
-                "Description": "Example Standard Remark 1",
-                "BusinessUnit": "PRD"
-            },
-            {
-                "ID": 2,
-                "Description": "Example Standard Remark 2",
-                "BusinessUnit": "PRD"
-            },
-            {
-                "ID": 3,
-                "Description": "Example Standard Remark 3",
-                "BusinessUnit": "PRD"
-            },
-            {
-                "ID": 4,
-                "Description": "Example Standard Remark 4",
-                "BusinessUnit": "PRD"
-            }
-        ];
-
-        var gridColumns = [
-            {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Description',
-                // cssClass: 'readonly',
-                dataField: 'Description'
-            }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Business Unit',
-                // cssClass: 'readonly',
-                dataField: 'BusinessUnit'
-            }
-        ];
-
-        var gridConfig = {
-            dataSource: data,
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            columnAutoWidth: true,
-            editing: {
-                editMode: 'cell',
-                editEnabled: true
-            },
-            paging: {pageSize: 3},
-            wordWrapEnabled: true,
-            selection: {mode: 'single'},
-            columns: gridColumns
-        };
-        return gridConfig;
-    }
-
 
     navToShowHeader() {
         $log.info("NavToShowHeader");
-        this.$state.go('app.ipinspection.ipshowheader',{data:this.entryStateParameters});
+        this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
     }
 
     NavToIpInspection() {
         $log.info("NavToIpInspection");
-        this.$state.go('app.ipinspection.ipinspectionlist');
+        this.$state.go('app.ipinspection.ipinspectionlist', {data: this.entryStateParameters});
     }
 
     NavToNcCriteriaSelect() {
@@ -103,31 +58,72 @@ class IpinspectiondetailController extends ComponentController {
 
     changeInstructions(e) {
         $log.info('changeInstructions');
-        $log.info(e.data);
+        $log.info(angular.toJson(e.data));
 
-        if (angular.isDefined(e) && angular.isObject(e.data)){
+        if (angular.isDefined(e) && angular.isObject(e.data)) {
             $log.info('ip memo()');
 
             let parms = {
-                serialnum: this.$stateParams.serialnum,
-                steporder: this.$stateParams.steporder,
-                substeporder: this.$stateParams.substeporder
+                serialNum: e.data.serialNumber,
+                stepOrder: this.$stateParams.data.stepOrder,
+                stepOrderSub: this.$stateParams.data.stepOrderSub
             };
 
-            return this.ipdetailservice.getIpInspectionMemo(parms)
+            return this.ipDetailService.getIpInspectionMemo(parms)
                 .then(data => {
-                    this.Instructions = data.text;
-                    return this.gridConfig;
+                    this.instructions = data.text;
+                    return this.instructions;
                 });
         }
         else {
-            this.Instructions = '';
+            this.instructions = '';
         }
     }
 
+    getIpStandardRemarkMemo(selectedRowData) {
+        $log.info('IpInspectionDetailController::getIpStandardRemarkMemo()', angular.toJson(selectedRowData));
+
+        this.ipDetailService.getIpStandardRemarkMemo(selectedRowData)
+        .then(data => {
+           this.standardRemarkModalValue = (data.text ? '\n'+ data.text : '');
+        });
+    }
+
+    appendStandardRemarkModalValue(){
+        this.standardRemark = (this.standardRemark ? this.standardRemark : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
+    }
+
+    clearStandardRemarkModalValue(){
+        this.standardRemarkModalValue=null;
+    }
+
+    renderStandardRemarkGrid() {
+
+        var gridConfig = {
+            bindingOptions: {
+                dataSource: 'vm.standardRemarkData'
+            },
+            columns: this.ipDetailService.getIpStandardRemarkColumns(),
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            editing: {
+                editMode: 'cell',
+                editEnabled: false
+            },
+            paging: {pageSize: 3},
+            wordWrapEnabled: true,
+            selection: {mode: 'single'},
+            onSelectionChanged: (e) => {
+                if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                    this.getIpStandardRemarkMemo(e.selectedRowsData[0]);
+                }
+            }
+        };
+        return gridConfig;
+    }
+
     renderTipTech() {
-
-
 
         // Lookup Data for drop downs
         var passFail = [
@@ -160,7 +156,7 @@ class IpinspectiondetailController extends ComponentController {
         };
 
         var gridConfig = {
-            bindingOptions:{
+            bindingOptions: {
                 dataSource: 'vm.specificCriteriaDTOList'
             },
             allowColumnReordering: true,
@@ -185,36 +181,50 @@ class IpinspectiondetailController extends ComponentController {
     getGridAndData() {
         $log.info('ip details getData()');
 
-        //Do we need to check on three parms for this.
-        if (angular.isObject(this.$stateParams.data)) {
 
-            //make sure we have these
-            this.entryStateParameters = this.$stateParams.data;
+        return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
+            .then(data => {
 
-            return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
-                .then(data => {
+                this.data = data;
 
-                    this.data = data;
+                //add to ipDataObject
+                this.ipInspection.addIpData(this.data);
 
-                    $log.info('JSON data :' + angular.toJson(data));
-                    //Set the Status dropdown items list
-                    this.operationStatus = data.gOperationStatusList;
-                    $log.info('JSON data.gOperationStatusList :' + angular.toJson(data.gOperationStatusList));
-                    //Set the Defect Code dropdown items list
-                    this.defectCode = data.defectCodeList;
-                    $log.info('JSON data.defectCodeMap :' + angular.toJson(data.defectCodeMap));
-                    //Set the list of possible serial numbers on the inpsection.
-                    this.serialList = data.serialList;
-                    $log.info('JSON data.serialList :' + angular.toJson(data.serialList));
+                //Set the list of possible serial numbers on the inpsection.
+                this.serialList = data.serialList;
 
-                    this.gridConfiguration = this.renderTipTech();
-                    this.specificCriteriaDTOList = data.specificCriteriaDTOList;
+                //Set the Status dropdown items list
+                this.operationStatus = data.gOperationStatusList;
 
-                    $log.info('JSON data.specificCriteriaDTOList :' + angular.toJson(data.specificCriteriaDTOList));
-                    return this.gridConfiguration;
-                });
-        }
+                //Set the Defect Code dropdown items list
+                this.defectCode = data.defectCodeList;
+
+                this.specificCriteriaDTOList = data.specificCriteriaDTOList;
+
+                //load grid
+                this.gridConfiguration = this.renderTipTech();
+
+
+                return this.gridConfiguration;
+            });
+
     }
+
+    getStandardRemarkGridAndData(){
+        $log.info('IpInspectionDetailController::getStandardRemarkGridAndData()');
+
+        return this.ipDetailService.getStandardRemarkData()
+        .then( data => {
+            $log.info('IpInspectionDetailController::getStandardRemarkGridAndData()).then(data => ',angular.toJson(data));
+            if(angular.isObject(data.standardRemarks)) {
+                this.standardRemarkData = data.standardRemarks;
+                this.standardRemarkGridConfiguration = this.renderStandardRemarkGrid();
+            }
+            return this.standardRemarkGridConfiguration;
+
+        });
+    }
+
 }
 
 

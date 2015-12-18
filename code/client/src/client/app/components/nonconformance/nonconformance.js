@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/bower-devextreme';
+import * as dx from 'DevExpress';
 
 
 import nonconformanceComponent from './nonconformance.component';

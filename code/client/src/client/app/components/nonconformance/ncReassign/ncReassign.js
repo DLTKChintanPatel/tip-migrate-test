@@ -7,7 +7,7 @@ import NcReassignService from './ncReassign.service';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/bower-devextreme';
+import * as dx from 'DevExpress';
 
 let ncReassignModule = angular.module('ncReassign', [
 	'ui.router', 'ui.bootstrap'

@@ -15,7 +15,7 @@ System.config({
 
   map: {
     "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@0.9.3",
-    "DevExpress/bower-devextreme": "github:DevExpress/bower-devextreme@15.2.3",
+    "DevExpress": "github:DevExpress/bower-devextreme@15.2.4",
     "angular": "github:angular/bower-angular@1.4.8",
     "angular-animate": "github:angular/bower-angular-animate@1.4.8",
     "angular-mocks": "npm:angular-mocks@1.4.8",
@@ -25,7 +25,7 @@ System.config({
     "babel": "npm:babel-core@5.8.34",
     "babel-runtime": "npm:babel-runtime@5.8.34",
     "bootstrap": "github:twbs/bootstrap@3.3.6",
-    "capaj/jspm-hot-reloader": "github:capaj/jspm-hot-reloader@0.3.0",
+    "capaj/jspm-hot-reloader": "github:capaj/systemjs-hot-reloader@0.3.0",
     "christopherthielen/ui-router-extras": "github:christopherthielen/ui-router-extras@0.1.0",
     "clean-css": "npm:clean-css@3.4.8",
     "core-js": "npm:core-js@1.2.6",
@@ -45,7 +45,7 @@ System.config({
       "css": "github:systemjs/plugin-css@0.1.20",
       "jquery": "github:components/jquery@2.1.4"
     },
-    "github:DevExpress/bower-devextreme@15.2.3": {
+    "github:DevExpress/bower-devextreme@15.2.4": {
       "globalize": "github:jquery/globalize@0.1.1",
       "jquery": "github:components/jquery@2.1.4"
     },
@@ -58,7 +58,7 @@ System.config({
     "github:angular/bower-angular-sanitize@1.4.8": {
       "angular": "github:angular/bower-angular@1.4.8"
     },
-    "github:capaj/jspm-hot-reloader@0.3.0": {
+    "github:capaj/systemjs-hot-reloader@0.3.0": {
       "lodash.clonedeep": "npm:lodash.clonedeep@3.0.2",
       "socket.io-client": "github:socketio/socket.io-client@1.3.7",
       "weakee": "npm:weakee@0.9.1"

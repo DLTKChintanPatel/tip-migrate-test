@@ -3,8 +3,8 @@ import $log from 'hlog';
 import IpInspectionController from '../ipinspection.controller';
 
 class IpInspectionListController extends IpInspectionController {
-    constructor(ipInspectionListService, $state, $stateParams, dataService, $q, ipInspection) {
-        super('ipinspectionlist', dataService, $state, $q, ipInspection);
+    constructor(ipInspectionListService, dataService, $state, $stateParams, $q, ipInspection) {
+        super('ipinspectionlist', dataService, $state, $stateParams, $q, ipInspection,true);
         this.hidden = true;
         this.ipService = ipInspectionListService;
 
@@ -63,14 +63,20 @@ class IpInspectionListController extends IpInspectionController {
         this.getGridAndData()
             .then(hasMoreThanOne => {
                 $log.info('IpInspectionController::hasMoreThanOne() ', hasMoreThanOne);
+                let dataToAddToDomain = {};
                 if (hasMoreThanOne) {
                     //selecting row!
                     //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
                     $log.info('selecting row ', this.results[0]);
                     this.gridInstance.selectRows(this.results[0]);
+                    dataToAddToDomain=this.results[0];
                 } else {
+                    dataToAddToDomain=this.results;
                     this.navToIpInspectionDetail(this.results);
                 }
+
+                //add the ipdata
+                this.ipInspection.addIpData(dataToAddToDomain);
             });
     }
 
@@ -88,7 +94,7 @@ class IpInspectionListController extends IpInspectionController {
         if (angular.isObject(data)) {
             parms = this.setQueryParms(data);
         }
-        $log.info('navToIpInspectionDetail,  parms are  ', angular.toJson(parms));
+        $log.info('navToIpInspectionDetail');
         this.$state.go("app.ipinspection.ipinspectiondetail", {data: parms});
     }
 

@@ -61,6 +61,25 @@ class DataService{
         return this.doPut('IPInspection',qryParms);
     }
 
+    getIpInspectionDetailsMemo(qryParms){
+        return this.doPut('IPInspection/memotext',qryParms);
+    }
+
+    getIpStandardRemarkData(){
+        let params = {
+            businessUnit : this.getUser().getUserData()['businessUnit'],
+            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit']
+        }
+
+        return this.doPut('getStandardRemarks',params);
+    }
+
+    getIpStandardRemarkMemo(qryParms){
+        qryParms['businessUnit']=this.getUser().getUserData()['businessUnit'];
+
+        return this.doPut('memo',qryParms);
+    }
+
     login(loginId){
         return this.doPut('iframe/login',{loginId:loginId});
     }
