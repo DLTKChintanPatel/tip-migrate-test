@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -172,7 +173,8 @@ public class NonconformanceClosureDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(2048);
         sql.append("UPDATE NCLINE_CLS \n");
         sql.append("SET CLOSE_MTSN = :closeMtsn, IS_TEXT_REVISED = :isTextRevised, REVISION = :revision, LOGINID = :loginId, ATTACHMENT_GRP = :attachmentGrp \n");
-        sql.append("WHERE NC_LINE_CLS_PK = :ncLineClsPk \n");
+        sql.append("WHERE NCLINE_CLS_PK = :ncLineClsPk \n");
+        //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
@@ -187,7 +189,122 @@ public class NonconformanceClosureDAO extends BaseDAO{
         return result > 0;
     }
     
-    public Boolean updateNonconform(){
-        return false;
+    public Boolean isTaskPlanComplete(String businessUnit, String masterBusinessUnit, Long ncsn) throws Exception{
+        if (businessUnit == null || masterBusinessUnit == null || ncsn == null){
+            return false;//Malformed input.
+        }
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT 1 \n");
+        sql.append("FROM NC_TASK_PLAN, NC_TASK_CODE \n");
+        sql.append("WHERE NC_TASK_PLAN.TASK_CODE = NC_TASK_CODE.TASK_CODE \n");
+        sql.append("AND NC_TASK_PLAN.BUSINESS_UNIT = NC_TASK_CODE.BUSINESS_UNIT \n");
+        sql.append("AND (((NC_TASK_PLAN.TASK_COMPLETE = 'F') \n");
+        sql.append("  AND ((NC_TASK_CODE.TASK_PLAN_TYPE = 'T') \n");
+        sql.append("    OR (NC_TASK_CODE.TASK_PLAN_TYPE = 'B'))) \n");
+        sql.append("  OR ((NC_TASK_PLAN.INSPECT_COMPLETE = 'F') \n");
+        sql.append("    AND ((NC_TASK_CODE.TASK_PLAN_TYPE = 'I') \n");
+        sql.append("    OR (NC_TASK_CODE.TASK_PLAN_TYPE = 'B')))) \n");
+        sql.append("AND NC_TASK_PLAN.NCSN IN ( \n");
+        sql.append("  SELECT NCSN \n");
+        sql.append("  FROM NCLINE_D \n");
+        sql.append("  WHERE NCSN = NC_TASK_PLAN.NCSN \n");
+        sql.append("  AND NC_LETTER = NC_TASK_PLAN.NC_LETTER \n");
+        sql.append("  AND LINE_NUMBER = NC_TASK_PLAN.LINE_NUMBER \n");
+        sql.append("  AND BUSINESS_UNIT = NC_TASK_PLAN.BUSINESS_UNIT) \n");
+        sql.append("AND NC_TASK_PLAN.NCSN = :ncsn \n");
+        sql.append("AND NC_TASK_PLAN.BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit) \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        return (query.uniqueResult() == null);
+    }
+    
+    public List<String[]> getAffectedNCSerials(String businessUnit, String masterBusinessUnit, Long ncsn){
+        if (businessUnit == null || masterBusinessUnit == null || ncsn == null){
+            return null;//Malformed input.
+        }
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT G_DISP_CODES.MRP_DIS_CODE, NC_SERIAL_MASTER.SN \n");
+        sql.append("FROM NCLINE_D \n");
+        sql.append("  LEFT JOIN G_DISP_CODES ON (NCLINE_D.DISPOSITION=G_DISP_CODES.DIS_CODE) \n");
+        sql.append("  AND (G_DISP_CODES.BUSINESS_UNIT IN (:businesUnit, :masterBusinessUnit)), NC_SERIAL_CLS, NC_SERIAL_MASTER \n");
+        sql.append("WHERE (NCLINE_D.NCSN = :ncsn) \n");
+        sql.append("AND (G_DISP_CODES.R_STATUS = 'A') \n");
+        sql.append("AND ((NCLINE_D.NCSN = NC_SERIAL_CLS.NCSN) \n");
+        sql.append("  AND (NCLINE_D.NC_LETTER = NC_SERIAL_CLS.NC_LETTER) \n");
+        sql.append("  AND (NCLINE_D.LINE_NUMBER = NC_SERIAL_CLS.LINE_NUMBER)) \n");
+        sql.append("AND ((NC_SERIAL_MASTER.NC_TRANSACT_SN = NC_SERIAL_CLS.NC_TRANSACT_SN) \n");
+        sql.append("  AND (NC_SERIAL_MASTER.BUSINESS_UNIT = NC_SERIAL_CLS.BUSINESS_UNIT)) \n");
+        sql.append("AND (NC_SERIAL_MASTER.MOD_LINK_TRANSACT_SN > 0) \n");
+        sql.append("AND (NCLINE_D.BUSINESS_UNIT = NC_SERIAL_CLS.BUSINESS_UNIT) \n");
+        sql.append("AND (NCLINE_D.BUSINESS_UNIT = :businesUnit) \n");
+        sql.append("ORDER BY NC_SERIAL_MASTER.SN \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        List<String[]> queryResponse = query.list();
+        return queryResponse;
+    }
+    
+    public Nonconform getNonconformToUpdate(String businessUnit, Long ncsn){
+        if (businessUnit == null || ncsn == null){
+            return null;
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Nonconform.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        Nonconform response = (Nonconform)cr.uniqueResult();
+        return response;
+    }
+    
+    public List<String> lookupIPTypeParameters(String businessUnit, Long ipsn){
+        if (businessUnit == null || ipsn == null){
+            return null;//Malformed input.
+        }
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT CREATE_SN_TRANS_RECORD, CREATE_TRACEABLE_TRANS_RECORD, CREATE_WORKORDER_TRANS_RECORD \n");
+        sql.append("FROM IP_TYPE \n");
+        sql.append("WHERE TYPE_CODE = ( \n");
+        sql.append("  SELECT TYPE_CODE \n");
+        sql.append("  FROM IP_RECORD \n");
+        sql.append("  WHERE IPSN = :ipsn \n");
+        sql.append("  AND BUSINESS_UNIT = :businessUnit) \n");
+        sql.append("AND TYPE_REV = ( \n");
+        sql.append("  SELECT TYPE_REV \n");
+        sql.append("  FROM IP_RECORD \n");
+        sql.append("  WHERE IPSN = :ipsn \n");
+        sql.append("  AND BUSINESS_UNIT = :businessUnit) \n");
+        sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("ipsn", ipsn);
+        query.setParameter("businessUnit", businessUnit);
+        //Execute query and get response:
+        List<String> queryResponse = (List)query.uniqueResult();
+        return queryResponse;
+    }
+    
+    public IpTransact getIpTransactBySN(String businessUnit, Long ipsn, String serialNum){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpTransact.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        cr.add(Restrictions.eq("serialNum", serialNum));
+        IpTransact response = (IpTransact)cr.uniqueResult();
+        return response;
     }
 }

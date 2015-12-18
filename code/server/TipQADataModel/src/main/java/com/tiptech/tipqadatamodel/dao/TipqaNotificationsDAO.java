@@ -6,7 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
-public class tipqaNotificationsDAO {
+public class TipqaNotificationsDAO {
     
     public void recordSubscriptionEmailInfo(){}//Stub to be implemented later.
 }

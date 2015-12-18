@@ -36,10 +36,10 @@ public class NonconformanceClosureController {
         }
     }
         
-    @RequestMapping(value = "/incrementCloseSave", method = RequestMethod.PUT)
-    public NonconformCloseSaveResponseDTO incrementCloseSave(@RequestBody NonconformCloseSaveRequestDTO request){
+    @RequestMapping(value = "/nonconformanceClosureSave", method = RequestMethod.PUT)
+    public NonconformCloseSaveResponseDTO nonconformanceClosureSave(@RequestBody NonconformCloseSaveRequestDTO request){
         try{
-            NonconformCloseSaveResponseDTO response = nonconformanceClosureService.incrementCloseSave(request);
+            NonconformCloseSaveResponseDTO response = nonconformanceClosureService.nonconformanceClosureSave(request);
             return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

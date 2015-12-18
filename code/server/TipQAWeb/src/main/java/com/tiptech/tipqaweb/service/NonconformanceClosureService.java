@@ -1,10 +1,15 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.service;
 
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceClosureDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.dao.TipqaNotificationsDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcType;
@@ -17,6 +22,7 @@ import com.tiptech.tipqaweb.dto.NonconformCloseSaveRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseSaveResponseDTO;
 import com.tiptech.tipqaweb.dto.NonconformProcessToCloseRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformProcessToCloseResponseDTO;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +34,14 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class NonconformanceClosureService {
     
+    //Services
+    @Autowired
+    private NonconformanceService nonconformanceService;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
+    
+    //DAOs
     @Autowired
     private NonconformanceClosureDAO nonconformanceClosureDAO;
     
@@ -35,10 +49,22 @@ public class NonconformanceClosureService {
     private NcTypeDAO ncTypeDAO;
     
     @Autowired
-    NonconformanceTaskDAO nonconformanceTaskDAO;
+    private NonconformanceTaskDAO nonconformanceTaskDAO;
     
     @Autowired
-    MemosDAO memosDAO;
+    private MemosDAO memosDAO;
+    
+    @Autowired
+    private TipqaNotificationsDAO tipquaNotificationsDAO;
+    
+    @Autowired
+    private UserDAO userDAO;
+    
+    @Autowired
+    private InspectionDAO inspectionDAO;
+    
+    @Autowired
+    private UtilDAO utilDAO;
     
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
         String businessUnit = request.getBusinessUnit();
@@ -78,7 +104,7 @@ public class NonconformanceClosureService {
         return response;
     }
     
-    public NonconformCloseSaveResponseDTO incrementCloseSave(NonconformCloseSaveRequestDTO request) throws Exception{
+    public NonconformCloseSaveResponseDTO nonconformanceClosureSave(NonconformCloseSaveRequestDTO request) throws Exception{
         long ncLineClsPk = request.getNcLineClsPk();
         long ncsn = request.getNcsn();
         String businessUnit = request.getBusinessUnit();
@@ -105,9 +131,86 @@ public class NonconformanceClosureService {
         return response;
     }
     
-    public NonconformProcessToCloseResponseDTO processToClose(NonconformProcessToCloseRequestDTO request){
+    public NonconformProcessToCloseResponseDTO processToClose(NonconformProcessToCloseRequestDTO request) throws Exception{
+        NonconformProcessToCloseResponseDTO response = new NonconformProcessToCloseResponseDTO();
+        Long ncLineClsPk = request.getNcLineClsPk();
+        Long ncsn = request.getNcsn();
+        String businessUnit = request.getBusinessUnit();
+        String masterBusinessUnit = request.getMasterBusinessUnit();
+        String closureText = request.getClosureText();
+        String isTextRevised = request.getIsTextRevised(); 
+        String loginId = request.getLoginId();
+        Long revision = request.getRevision();
+        Long closeMtsn = request.getCloseMtsn();
+        Long attachmentGrp = request.getAttachmentGrp();
+        String ncStatus = request.getNcStatus();
+        String notifyAuthorWhenCls = request.getNotifyAuthorWhenCls();
+        String ncWhoResp = request.getNcWhoResp();
+        String ncInspector = request.getNcInspector();
+        //If task plan is not complete, we can not continue.
+        if (!nonconformanceClosureDAO.isTaskPlanComplete(businessUnit, masterBusinessUnit, ncsn)){
+            response.setSuccess("F");
+            response.setErrorMessage("TaskPlan");
+            return response;
+        }
+        //Future functionality for email update:
+        if ("T".equals(notifyAuthorWhenCls)){
+            tipquaNotificationsDAO.recordSubscriptionEmailInfo();//Stub for future implementation.
+        }
+        //Should never be null, malformed input if null.
+        if (ncWhoResp == null){
+            response.setSuccess("F");
+            response.setErrorMessage("ncWhoResp is blank.");
+            return response;
+        }
+        //Get and update nonconform table row:
+        Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
+        nonconformToUpdate.setNcStatus("CLS");
+        nonconformToUpdate.setNcDeptResp(userDAO.getDeptForUser(businessUnit, loginId));
+        nonconformanceService.doMrbUploadClose(nonconformToUpdate);
+        if (nonconformToUpdate.getModLinkSn() > 0 && "F".equals(nonconformToUpdate.getModLinkBroken())){
+            if ("IP".equals(nonconformToUpdate.getModLinkFrom())){
+                List<String> ipTypeParameters = nonconformanceClosureDAO.lookupIPTypeParameters(businessUnit, nonconformToUpdate.getModLinkSn());
+                //Lock the record:
+                recordLockingService.lockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
+                IpRecord ipInspection = inspectionDAO.getIpRecord(businessUnit, nonconformToUpdate.getModLinkSn());
+                if ("T".equals(ipInspection.getIsSerialized())){
+                    if ("T".equals(ipTypeParameters.get(0))){//Index 0 of list corresponds to createSnTransRecord.
+                        WriteSnTestInspectRecord();
+                    }
+                    List<String[]> affectedSerials = nonconformanceClosureDAO.getAffectedNCSerials(businessUnit, masterBusinessUnit, ncsn);
+                    long scrap = 0, accept = 0, mrb = 0;
+                    for (String[] affectedSerial : affectedSerials){
+                        if (affectedSerial[0] == null || "".equals(affectedSerial[0])){//Error, method failed, clean up:
+                            //Record must be unlocked.
+                            recordLockingService.unLockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
+                            response.setSuccess("F");
+                            response.setErrorMessage("Missing MRP Disposition on serial number {"+affectedSerial[1]+"}");
+                            return response;
+                        }
+                        if ("S".equals(affectedSerial[0]) || "R".equals(affectedSerial[0])){
+                            scrap++;
+                        }
+                        if ("A".equals(affectedSerial[0])){
+                            accept++;
+                        }
+                    }
+                    mrb = scrap+accept;
+                    //Update the previously aquired IP Inspection:
+                    ipInspection.setQtyAccepted(ipInspection.getQtyAccepted().add(new BigDecimal(accept)));//Update accepted qty.
+                    ipInspection.setQtyScrap(ipInspection.getQtyScrap().add(new BigDecimal(scrap)));//Update scrap qty.
+                    ipInspection.setQtyMrb(ipInspection.getQtyMrb().add(new BigDecimal(mrb)));//Update mrb qty.
+                    ipInspection.setRevision(ipInspection.getRevision()+1);//Increment revision.
+                    ipInspection.setWhoModified(loginId);
+                    ipInspection.setDateModified(utilDAO.getDBCurrentDate());
+                    
+                }
+            }
+        }
         return null;
     }
+    
+    public void WriteSnTestInspectRecord(){}//Stub to be implemented later.
     
     private void pushHeaderInfoToResponse(Nonconform nonconform, NonconformCloseResponseDTO response) throws Exception{
         response.setNcnumber(nonconform.getNcnumber());

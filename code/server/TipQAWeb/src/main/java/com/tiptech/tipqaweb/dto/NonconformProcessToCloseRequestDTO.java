@@ -3,30 +3,35 @@ package com.tiptech.tipqaweb.dto;
 
 public class NonconformProcessToCloseRequestDTO extends BaseDTO{
     
-    private long ncLineClsPk;
-    private long ncsn;
+    private Long ncLineClsPk;
+    private Long ncsn;
     private String businessUnit;
+    private String masterBusinessUnit;
     private String closureText;
     private String isTextRevised; 
     private String loginId;
-    private long revision;
-    private long closeMtsn;
-    private long attachmentGrp;
-    private String ncStatus;   
+    private Long revision;
+    private Long closeMtsn;
+    private Long attachmentGrp;
+    private String ncStatus;
+    private String notifyAuthorWhenCls;
+    private String ncWhoResp;
+    private String ncInspector;
 
-    public long getNcLineClsPk() {
+
+    public Long getNcLineClsPk() {
         return ncLineClsPk;
     }
 
-    public void setNcLineClsPk(long ncLineClsPk) {
+    public void setNcLineClsPk(Long ncLineClsPk) {
         this.ncLineClsPk = ncLineClsPk;
     }
 
-    public long getNcsn() {
+    public Long getNcsn() {
         return ncsn;
     }
 
-    public void setNcsn(long ncsn) {
+    public void setNcsn(Long ncsn) {
         this.ncsn = ncsn;
     }
 
@@ -36,6 +41,14 @@ public class NonconformProcessToCloseRequestDTO extends BaseDTO{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+    
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
     }
 
     public String getClosureText() {
@@ -62,27 +75,27 @@ public class NonconformProcessToCloseRequestDTO extends BaseDTO{
         this.loginId = loginId;
     }
 
-    public long getRevision() {
+    public Long getRevision() {
         return revision;
     }
 
-    public void setRevision(long revision) {
+    public void setRevision(Long revision) {
         this.revision = revision;
     }
 
-    public long getCloseMtsn() {
+    public Long getCloseMtsn() {
         return closeMtsn;
     }
 
-    public void setCloseMtsn(long closeMtsn) {
+    public void setCloseMtsn(Long closeMtsn) {
         this.closeMtsn = closeMtsn;
     }
 
-    public long getAttachmentGrp() {
+    public Long getAttachmentGrp() {
         return attachmentGrp;
     }
 
-    public void setAttachmentGrp(long attachmentGrp) {
+    public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
 
@@ -93,4 +106,29 @@ public class NonconformProcessToCloseRequestDTO extends BaseDTO{
     public void setNcStatus(String ncStatus) {
         this.ncStatus = ncStatus;
     }
+
+    public String getNotifyAuthorWhenCls() {
+        return notifyAuthorWhenCls;
+    }
+
+    public void setNotifyAuthorWhenCls(String notifyAuthorWhenCls) {
+        this.notifyAuthorWhenCls = notifyAuthorWhenCls;
+    }
+
+    public String getNcWhoResp() {
+        return ncWhoResp;
+    }
+
+    public void setNcWhoResp(String ncWhoResp) {
+        this.ncWhoResp = ncWhoResp;
+    }
+
+    public String getNcInspector() {
+        return ncInspector;
+    }
+
+    public void setNcInspector(String ncInspector) {
+        this.ncInspector = ncInspector;
+    }
+
 }

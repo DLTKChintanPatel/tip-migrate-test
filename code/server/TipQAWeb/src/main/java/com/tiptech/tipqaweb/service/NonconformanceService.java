@@ -319,15 +319,15 @@ public class NonconformanceService {
     }
     
     
-    private void doMrbUpdloadCreate(Nonconform aNonconformance) throws Exception {
+    public void doMrbUpdloadCreate(Nonconform aNonconformance) throws Exception {
         doMrbUpload(aNonconformance, "N");  
     }
     
-    private void doMrbUploadClose(Nonconform aNonconformance) throws Exception {
+    public void doMrbUploadClose(Nonconform aNonconformance) throws Exception {
         doMrbUpload(aNonconformance, "C"); 
     }
     
-    private void doMrbUpload(Nonconform aNonconformance, String outboundType) throws Exception {
+    public void doMrbUpload(Nonconform aNonconformance, String outboundType) throws Exception {
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(aNonconformance.getBusinessUnit());
         
         if (isNull(gBusinessUnit)) {
