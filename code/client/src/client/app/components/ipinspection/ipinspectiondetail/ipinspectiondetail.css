@@ -13,7 +13,10 @@ ipinspectiondetail #gridContainer {
     margin-top: 2px;
     height: 198px;
     width: 100%;
-    /*border: 1px solid dimgray;*/
+}
+
+ipinspectiondetail #standardRemark textarea{
+    resize:none
 }
 
 ipinspectiondetail .btn-wordwrap {
@@ -26,15 +29,6 @@ ipinspectiondetail .dx-datagrid-rowsview td[role=gridcell].readonly {
     border-top: 1px solid lightgrey;
 }
 
-ipinspectiondetail .dx-pager {
-    /*padding-top:2px;*/
-    /*padding-bottom:3px;*/
-}
-
-/*ipinspectiondetail .dx-pager .dx-pages .dx-page{
-    padding:0px;
-}*/
-
 ipinspectiondetail .dx-selection td[role=gridcell].readonly {
     color: #ffffff;
     background-color: #305496;
@@ -43,14 +37,6 @@ ipinspectiondetail .dx-selection td[role=gridcell].readonly {
 ipinspectiondetail #resultRemarksContainer {
     padding-right: 0px;
 }
-
-/*ipinspectiondetail .dx-datagrid-rowsview{
-    height:124px;
-}
-
-ipinspectiondetail .dx-datagrid-pager{
-    margin-top:-45px;
-}*/
 
 ipinspectiondetail .criteriaFilterRow {
     margin-top: -35px;
