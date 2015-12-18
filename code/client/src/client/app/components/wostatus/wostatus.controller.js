@@ -2,14 +2,17 @@
 import $log from 'hlog';
 
 class WostatusController {
-    constructor(){
+    constructor($log, WOStatusService, $stateParams){
         // 31171: WO Status screen – HTML
-
+        $log.info('WOStatusService',WOStatusService);
+        this.$stateParams = $stateParams;
         this.name = 'wostatus';
+        this.wostatusservice = WOStatusService;
         this.toggleButtonText = 'Show Current Operation';
         this.toggleLabelText = 'View all Operations';
         this.viewAll = true;
-        this.gridDataSourceInspections = {
+        this.getWOStatus();
+        /*this.gridDataSourceInspections = {
             store: [
                 {
                     SerialNumber: 'GE12446',
@@ -156,6 +159,7 @@ class WostatusController {
                 }
             ]
         };
+        
         this.gridDataSourceTrace = {
             store: [
                 {
@@ -439,7 +443,8 @@ class WostatusController {
                         PartNumber: '124',
                         Description: 'Some Description'
                     }]
-               };
+               }
+               */
      }
 
     get gridConfigurationNonconformance() {
@@ -516,15 +521,15 @@ class WostatusController {
         var gridColumns = [
             {
                 alignment: 'center',
-                dataField: 'SerialNumber',
+                dataField: 'serialNum',
                 caption: 'Serial Number'
             },{
                 alignment: 'center',
-                dataField: 'Operation',
+                dataField: 'operationCode',
                 caption: 'Operation Code'
             },{
                 alignment: 'center',
-                dataField: 'StepOrder',
+                dataField: 'stepOrder',
                 caption: 'Step Order'
             },{
                 alignment: 'center',
@@ -532,7 +537,7 @@ class WostatusController {
                 caption: 'Sequence Number'
             },{
                 alignment: 'center',
-                dataField: 'Status',
+                dataField: 'ncStatus',
                 caption: 'Status'
             },{
                 alignment: 'center',
@@ -540,11 +545,11 @@ class WostatusController {
                 caption: 'Date Started'
             },{
                 alignment: 'center',
-                dataField: 'StartedBy',
+                dataField: 'startedBy',
                 caption: 'Started By'
             },{
                 alignment: 'center',
-                dataField: 'DateCompleted',
+                dataField: 'dateCompleted',
                 caption: 'Date Completed'
             },{
                 alignment: 'center',
@@ -552,11 +557,11 @@ class WostatusController {
                 caption: 'Completed By'
             },{
                 alignment: 'center',
-                dataField: 'LinkedNc',
+                dataField: 'ncNumber',
                 caption: 'Linked NC'
             },{
                 alignment: 'center',
-                dataField: 'NcStatus',
+                dataField: 'ncStatus',
                 caption: 'NC Status'
             }
         ];
@@ -652,6 +657,16 @@ class WostatusController {
             this.toggleLabelText = 'Viewing all Operations';
          }
          this.viewAll = !this.viewAll;
+     }
+     getWOStatus(){
+         return this.wostatusservice.getWOStatus().then(data => {
+             this.gridDataSourceInspections = {store: data.ip};
+             this.gridDataSourceNonconformance = {store: data.nc};
+             this.gridDataSourceTrace = {store: data.tc};
+             this.gridIpInspectConfig = this.gridConfigurationInspections;
+             this.gridNonconformanceConfig = this.gridConfigurationNonconformance;
+             this.gridSourceTraceConfig = this.gridConfigurationTrace;
+         });
      }
 }
 

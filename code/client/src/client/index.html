@@ -43,7 +43,7 @@
                            onclick="setURL('ipinspection/ipinspectionlist', ipInspectionPostMessage)">IP Inspection</a>
                     </li>
                     <li role="presentation">
-                        <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a>
+                        <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus', 'woPostMessage')">WO Status</a>
                     </li>
                     <li>
                         <button type="button" class="btn btn-primary active navbar-btn btn-dummy" data-toggle="button"
@@ -149,8 +149,25 @@
 
         ]
 
-    }
+    };
 
+var woPostMessage = {
+			businessUnit: "DEM",
+      		masterBusinessUnit: "MBU",
+      		orderNum: "IP WO",
+      		operation: "SIMPLE IP",
+      		stepOrder: 20,
+      		subStepOrder: 1,
+      		serials:[     
+				'B15060107',
+				'B15060108',
+				'B15060109',
+				'B15060110' 
+			  ],
+			ncType:'PD',
+      		ipType: "DEFAULT",
+			partNum: 'SN',
+		};
 
     //listener for postmessage
     if (window.addEventListener) {
