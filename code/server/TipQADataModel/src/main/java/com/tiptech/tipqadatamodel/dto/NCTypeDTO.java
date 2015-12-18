@@ -10,10 +10,12 @@ public class NCTypeDTO {
     private String notifyAuthorWhenCls;
 
     public NCTypeDTO(NcType ncType){
-        this.mustEnterClosureComment = ncType.getMustEnterClosureComment();
-        this.autoCloseAfterTaskPlan = ncType.getAutoCloseAfterTaskPlan();
-        this.restrictCls = ncType.getRestrictCls();
-        this.notifyAuthorWhenCls = ncType.getNotifyAuthorWhenCls();
+        if (ncType != null){
+            this.mustEnterClosureComment = ncType.getMustEnterClosureComment();
+            this.autoCloseAfterTaskPlan = ncType.getAutoCloseAfterTaskPlan();
+            this.restrictCls = ncType.getRestrictCls();
+            this.notifyAuthorWhenCls = ncType.getNotifyAuthorWhenCls();
+        }
     }
     
     public String getMustEnterClosureComment() {

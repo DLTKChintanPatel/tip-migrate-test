@@ -37,7 +37,7 @@ public class NonconformanceTaskService {
         return response;
     }
     
-    public NonconformanceTaskSaveResponseDTO saveNonconformanceTask(NonconformanceTaskSaveRequestDTO request){
+    public NonconformanceTaskSaveResponseDTO saveNonconformanceTask(NonconformanceTaskSaveRequestDTO request) throws Exception{
         NonconformanceTaskSaveResponseDTO response = new NonconformanceTaskSaveResponseDTO();
         Long tpsn = request.getTpsn();
         Long ncsn = request.getNcsn();
