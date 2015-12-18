@@ -3,8 +3,8 @@ import $log from 'hlog';
 import IpInspectionController from '../ipinspection.controller';
 
 class IpinspectiondetailController extends IpInspectionController {
-    constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection){
-        super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection,true);
+    constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection) {
+        super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true);
 
         this.instructions = "";
         this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
@@ -23,8 +23,16 @@ class IpinspectiondetailController extends IpInspectionController {
     }
 
     activate() {
-        this.getGridAndData();
-        this.standardRemarkGridConfiguration = this.renderStandardRemarkGrid();
+
+        //Do we need to check on three parms for this.
+        if (angular.isObject(this.$stateParams.data)) {
+            //make sure we have these
+            this.entryStateParameters = this.$stateParams.data;
+
+            this.getGridAndData();
+            
+            this.standardRemarkGridConfiguration = this.renderStandardRemarkGrid();
+        }
     }
 
     renderStandardRemarkGrid() {
@@ -87,12 +95,12 @@ class IpinspectiondetailController extends IpInspectionController {
 
     navToShowHeader() {
         $log.info("NavToShowHeader");
-        this.$state.go('app.ipinspection.ipshowheader',{data:this.entryStateParameters});
+        this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
     }
 
     NavToIpInspection() {
         $log.info("NavToIpInspection");
-        this.$state.go('app.ipinspection.ipinspectionlist',{data:this.entryStateParameters});
+        this.$state.go('app.ipinspection.ipinspectionlist', {data: this.entryStateParameters});
     }
 
     NavToNcCriteriaSelect() {
@@ -104,7 +112,7 @@ class IpinspectiondetailController extends IpInspectionController {
         $log.info('changeInstructions');
         $log.info(angular.toJson(e.data));
 
-        if (angular.isDefined(e) && angular.isObject(e.data)){
+        if (angular.isDefined(e) && angular.isObject(e.data)) {
             $log.info('ip memo()');
 
             let parms = {
@@ -157,7 +165,7 @@ class IpinspectiondetailController extends IpInspectionController {
         };
 
         var gridConfig = {
-            bindingOptions:{
+            bindingOptions: {
                 dataSource: 'vm.specificCriteriaDTOList'
             },
             allowColumnReordering: true,
@@ -182,39 +190,35 @@ class IpinspectiondetailController extends IpInspectionController {
     getGridAndData() {
         $log.info('ip details getData()');
 
-        //Do we need to check on three parms for this.
-        if (angular.isObject(this.$stateParams.data)) {
 
-            //make sure we have these
-            this.entryStateParameters = this.$stateParams.data;
+        return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
+            .then(data => {
 
-            return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
-                .then(data => {
+                this.data = data;
 
-                    this.data = data;
+                //add to ipDataObject
+                this.ipInspection.addIpData(this.data);
 
-                    //add to ipDataObject
-                    this.ipInspection.addIpData(this.data);
+                //Set the list of possible serial numbers on the inpsection.
+                this.serialList = data.serialList;
 
-                    //Set the list of possible serial numbers on the inpsection.
-                    this.serialList = data.serialList;
+                //Set the Status dropdown items list
+                this.operationStatus = data.gOperationStatusList;
 
-                    //Set the Status dropdown items list
-                    this.operationStatus = data.gOperationStatusList;
+                //Set the Defect Code dropdown items list
+                this.defectCode = data.defectCodeList;
 
-                    //Set the Defect Code dropdown items list
-                    this.defectCode = data.defectCodeList;
+                this.specificCriteriaDTOList = data.specificCriteriaDTOList;
 
-                    this.specificCriteriaDTOList = data.specificCriteriaDTOList;
-
-                    //load grid
-                    this.gridConfiguration = this.renderTipTech();
+                //load grid
+                this.gridConfiguration = this.renderTipTech();
 
 
-                    return this.gridConfiguration;
-                });
-        }
+                return this.gridConfiguration;
+            });
+
     }
+
 }
 
 

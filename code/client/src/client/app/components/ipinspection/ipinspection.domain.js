@@ -116,6 +116,18 @@ class IpInspectionDomain {
         return this.getIpData()['reinspect'];
     }
 
+    get qtyMrb(){
+        return this.getIpData()['qtyMrb'];
+    }
+
+    get qtyAccepted(){
+        return this.getIpData()['qtyAccepted'];
+    }
+
+    get openQty(){
+        return this.lotQty - (this.qtyAccepted + this.qtyMrb);
+    }
+
     isIpClosed(){
         return angular.isEqual(this.ipsnStatus,'C');
     }
