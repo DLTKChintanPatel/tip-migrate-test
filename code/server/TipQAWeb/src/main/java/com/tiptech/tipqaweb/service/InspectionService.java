@@ -295,6 +295,16 @@ public class InspectionService {
                 inspectionResponseDTO.setCommRefNum(gItemMaster.getCommRefNum());
             }
         }
+        
+        GHostTrans gHostTrans = inspectionDAO.getGHostTrans(ipRecord.getBusinessUnit(), ipRecord.getIpsn());
+        if (gHostTrans == null) {
+            inspectionResponseDTO.setQtyAccepted(new BigDecimal(0L));
+            inspectionResponseDTO.setQtyMrb(new BigDecimal(0L));
+        } else {
+            inspectionResponseDTO.setQtyAccepted(gHostTrans.getQtyAccepted());
+            inspectionResponseDTO.setQtyMrb(gHostTrans.getQtyMrb());
+        }
+        
         // loading serial numbers
         List<IpTransact> ipTransactionList = transactionDAO.getTransactionList(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
         for (IpTransact ipTransact : ipTransactionList) {
