@@ -6,10 +6,11 @@ import tcListComponent from './tcList.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/bower-devextreme';
+import * as dx from 'DevExpress';
 import TCListService from './tcList.svc';
+
 let tcListModule = angular.module('tcList', [
-	'ui.router', 'ui.bootstrap', TCListService.name
+	'ui.router', 'ui.bootstrap', TCListService
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
