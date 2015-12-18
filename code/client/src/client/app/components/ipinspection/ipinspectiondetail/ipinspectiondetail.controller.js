@@ -7,17 +7,22 @@ class IpinspectiondetailController extends IpInspectionController {
         super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true);
 
         this.instructions = "";
-        this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
+
         this.ipDetailService = ipDetailService;
 
         this.operationStatus = [];
         this.defectCode = [];
 
         this.gridConfiguration = null;
-        this.standardRemarkGridConfiguration = null;
+
         this.specificCriteriaDTOList = null;
         this.entryStateParameters = null;
         this.data = null;
+
+        //standard remarks
+        this.standardRemarkData = null;
+        this.standardRemark = null;
+        this.standardRemarkGridConfiguration = null;
 
         this.activate();
     }
@@ -28,70 +33,12 @@ class IpinspectiondetailController extends IpInspectionController {
         if (angular.isObject(this.$stateParams.data)) {
             //make sure we have these
             this.entryStateParameters = this.$stateParams.data;
+            //these are called in parrallel
 
             this.getGridAndData();
-            
-            this.standardRemarkGridConfiguration = this.renderStandardRemarkGrid();
+            this.getStandardRemarkGridAndData();
         }
     }
-
-    renderStandardRemarkGrid() {
-        var data = [
-            {
-                "ID": 1,
-                "Description": "Example Standard Remark 1",
-                "BusinessUnit": "PRD"
-            },
-            {
-                "ID": 2,
-                "Description": "Example Standard Remark 2",
-                "BusinessUnit": "PRD"
-            },
-            {
-                "ID": 3,
-                "Description": "Example Standard Remark 3",
-                "BusinessUnit": "PRD"
-            },
-            {
-                "ID": 4,
-                "Description": "Example Standard Remark 4",
-                "BusinessUnit": "PRD"
-            }
-        ];
-
-        var gridColumns = [
-            {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Description',
-                // cssClass: 'readonly',
-                dataField: 'Description'
-            }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Business Unit',
-                // cssClass: 'readonly',
-                dataField: 'BusinessUnit'
-            }
-        ];
-
-        var gridConfig = {
-            dataSource: data,
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            columnAutoWidth: true,
-            editing: {
-                editMode: 'cell',
-                editEnabled: true
-            },
-            paging: {pageSize: 3},
-            wordWrapEnabled: true,
-            selection: {mode: 'single'},
-            columns: gridColumns
-        };
-        return gridConfig;
-    }
-
 
     navToShowHeader() {
         $log.info("NavToShowHeader");
@@ -130,6 +77,41 @@ class IpinspectiondetailController extends IpInspectionController {
         else {
             this.instructions = '';
         }
+    }
+
+    getIpStandardRemarkMemo(selectedRowData) {
+        $log.info('IpInspectionDetailController::getIpStandardRemarkMemo()', angular.toJson(selectedRowData));
+
+        this.ipDetailService.getIpStandardRemarkMemo(selectedRowData)
+        .then(data => {
+           this.standardRemark = (this.standardRemark ? this.standardRemark : '') + (data.text ? '\n'+ data.text : '');
+        });
+    }
+
+    renderStandardRemarkGrid() {
+
+        var gridConfig = {
+            bindingOptions: {
+                dataSource: 'vm.standardRemarkData'
+            },
+            columns: this.ipDetailService.getIpStandardRemarkColumns(),
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            editing: {
+                editMode: 'cell',
+                editEnabled: false
+            },
+            paging: {pageSize: 3},
+            wordWrapEnabled: true,
+            selection: {mode: 'single'},
+            onSelectionChanged: (e) => {
+                if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                    this.getIpStandardRemarkMemo(e.selectedRowsData[0]);
+                }
+            }
+        };
+        return gridConfig;
     }
 
     renderTipTech() {
@@ -217,6 +199,21 @@ class IpinspectiondetailController extends IpInspectionController {
                 return this.gridConfiguration;
             });
 
+    }
+
+    getStandardRemarkGridAndData(){
+        $log.info('IpInspectionDetailController::getStandardRemarkGridAndData()');
+
+        return this.ipDetailService.getStandardRemarkData()
+        .then( data => {
+            $log.info('IpInspectionDetailController::getStandardRemarkGridAndData()).then(data => ',angular.toJson(data));
+            if(angular.isObject(data.standardRemarks)) {
+                this.standardRemarkData = data.standardRemarks;
+                this.standardRemarkGridConfiguration = this.renderStandardRemarkGrid();
+            }
+            return this.standardRemarkGridConfiguration;
+
+        });
     }
 
 }

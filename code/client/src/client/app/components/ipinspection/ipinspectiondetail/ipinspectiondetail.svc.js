@@ -1,21 +1,51 @@
 'use strict';
 import $log from 'hlog';
 
-class IpDetailService
-{
-  constructor (dataService) {
-      this.dataService = dataService;
-  }
+class IpDetailService {
+    constructor(dataService) {
+        this.dataService = dataService;
+    }
 
-  getIpInspectionMemo (qryParms) {
-      return this.dataService.getIpInspectionDetailsMemo(qryParms).then(result => result.data);
-  }
+    getIpInspectionMemo(qryParms) {
+        return this.dataService.getIpInspectionDetailsMemo(qryParms).then(result => result.data);
+    }
 
-  getIpInspectionDetails (qryParms) {
-      return this.dataService.getIpInspectionDetails(qryParms).then(result => result.data);
-  }
+    getIpInspectionDetails(qryParms) {
+        return this.dataService.getIpInspectionDetails(qryParms).then(result => result.data);
+    }
 
-    getIpInspectionDetailsColumns(lookups){
+    getStandardRemarkData(){
+        return this.dataService.getIpStandardRemarkData().then(result => result.data);
+    }
+
+    getIpStandardRemarkMemo(qryParms){
+
+        let parms = {
+            rStatus: 'A',
+            mtsn: qryParms.standardTextMtsn,
+            moduleType: 'G'
+        }
+
+        return this.dataService.getIpStandardRemarkMemo(parms).then(result => result.data);
+    }
+
+    getIpStandardRemarkColumns(){
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Description',
+                dataField: 'shortDesc'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Business Unit',
+                dataField: 'businessUnit'
+            }
+        ];
+    }
+
+    getIpInspectionDetailsColumns(lookups) {
         return [
             {
                 allowEditing: false,
@@ -107,9 +137,9 @@ class IpDetailService
         ];
     }
 
-  static factory (dataService) {
-    return new IpDetailService(dataService);
-  }
+    static factory(dataService) {
+        return new IpDetailService(dataService);
+    }
 }
 
 IpDetailService.factory.$inject = ['dataService'];
