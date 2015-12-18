@@ -75,6 +75,8 @@ class DataService{
     }
 
     getIpStandardRemarkMemo(qryParms){
+        qryParms['businessUnit']=this.getUser().getUserData()['businessUnit'];
+
         return this.doPut('memo',qryParms);
     }
 
