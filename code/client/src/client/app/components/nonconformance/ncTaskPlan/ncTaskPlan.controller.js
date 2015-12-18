@@ -2,11 +2,16 @@
 import $log from 'hlog';
 
 class NcTaskPlanController {
-    constructor($state) {
+    constructor($log, NCTaskPlanService, $stateParams, $state) {
         this.name = 'ncTaskPlan';
+        this.$log = $log;
         this.$state = $state;
-
+        this.$stateParams = $stateParams;
+        this.nctaskplanservice = NCTaskPlanService; 
+        this.getNCTaskPlan();
+        /*
         this.gridDataSourceConfiguration = {
+           
             store: [
                 {
                     taskCode: 'T1',
@@ -122,6 +127,7 @@ class NcTaskPlanController {
                 }
             ]
         };
+        */
     }
 
     navToEditNc(e) {
@@ -164,12 +170,14 @@ class NcTaskPlanController {
                 alignment: "center",
                 dataField: 'taskComplete',
                 caption: 'Task Complete',
+                allowEditing: this.$stateParams.ncStatus === 'WCL' && this.$stateParams.allowEditKeyTaskData === 'T',
                 width: 65,
                 dataType: 'boolean'
             }, {
                 alignment: "center",
                 dataField: 'inspectionComplete',
                 caption: 'Inspection Complete',
+                allowEditing: this.$stateParams.ncStatus === 'WCL' && this.$stateParams.allowEditKeyTaskData === 'T',
                 width: 68,
                 dataType: 'boolean'
             }, {
@@ -237,6 +245,9 @@ class NcTaskPlanController {
     }
 
     onCellClick(clickedCell){
+        if(this.$stateParams.ncStatus === 'WCL' && this.$stateParams.allowEditKeyTaskData === 'T'){
+            return;
+        }
         let column = clickedCell.column;
         let dataField = column.dataField;
         let data = clickedCell.data;
@@ -258,6 +269,12 @@ class NcTaskPlanController {
             $log.info('Not processing cellclick for dataField: ',dataField);
         }
 
+    }
+    getNCTaskPlan(){
+        this.nctaskplanservice.getNonconformanceTask().then(data=> {
+        this.gridDataSourceConfiguration = data.taskPlanData;
+        this.ncGridConfiguration = this.gridConfiguration;
+        });
     }
 }
 

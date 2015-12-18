@@ -77,7 +77,7 @@ class NcClosureController {
         };
         this.clickTaskPlan = () => {
             $log.info("clickCancel");
-            $state.go("app.nonconformance.nctaskplan");
+            $state.go("app.nonconformance.nctaskplan", {ncStatus: this.ncStatus, allowEditKeyTaskData: 'T'});
         };
     }
 }

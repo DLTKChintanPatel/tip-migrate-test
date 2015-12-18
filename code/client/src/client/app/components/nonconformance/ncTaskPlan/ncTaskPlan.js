@@ -7,9 +7,9 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/bower-devextreme';
-
+import NCTaskPlanService from './ncTaskPlan.svc'
 let ncTaskPlanModule = angular.module('ncTaskPlan', [
-	'ui.router', 'ui.bootstrap'
+	'ui.router', 'ui.bootstrap', NCTaskPlanService.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -17,7 +17,11 @@ let ncTaskPlanModule = angular.module('ncTaskPlan', [
         $stateProvider
             .state('app.nonconformance.nctaskplan', {
                 url: '/nctaskplan',
-                template: '<nctaskplan></nctaskplan>'
+                template: '<nctaskplan></nctaskplan>',
+                params: {
+                ncStatus: 'WCL', 
+                allowEditKeyTaskData: 'T'
+  }
             });
     })
 .directive('nctaskplan', ncTaskPlanComponent);
