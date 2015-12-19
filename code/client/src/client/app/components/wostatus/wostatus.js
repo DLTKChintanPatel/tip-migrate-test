@@ -6,11 +6,10 @@ import wostatusComponent from './wostatus.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/bower-devextreme';
-import WOStatusService from './wostatus.svc';
+import * as dx from 'DevExpress';
 
 let wostatusModule = angular.module('wostatus', [
-	'ui.router', 'ui.bootstrap', WOStatusService.name
+	'ui.router', 'ui.bootstrap'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
