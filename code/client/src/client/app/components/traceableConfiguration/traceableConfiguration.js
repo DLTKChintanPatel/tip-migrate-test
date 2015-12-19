@@ -6,7 +6,7 @@ import traceableConfigurationComponent from './traceableConfiguration.component'
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/bower-devextreme';
+import * as dx from 'DevExpress';
 
 import tcList from './tcList/tcList';
 import tcDetail from './tcDetail/tcDetail';

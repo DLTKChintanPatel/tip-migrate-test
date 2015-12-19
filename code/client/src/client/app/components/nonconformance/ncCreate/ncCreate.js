@@ -6,7 +6,7 @@ import ncCreateComponent from './ncCreate.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/bower-devextreme';
+import * as dx from 'DevExpress';
 
 let ncCreateModule = angular.module('ncCreate', [
 	'ui.router', 'ui.bootstrap'

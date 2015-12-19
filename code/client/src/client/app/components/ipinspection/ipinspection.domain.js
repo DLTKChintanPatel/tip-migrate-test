@@ -2,16 +2,26 @@
  * Created by cmorton on 12/14/15.
  */
 'use strict';
+import $log from 'hlog';
 
 const IP = new WeakMap();
 class IpInspectionDomain {
     constructor(){
         IP.set(this,{});
+
+        this.dateInspectedAsDate = null;
     }
 
     /* MUST BE JSON/OBJECT */
     addIpData(ipData){
         IP.set(this,angular.merge(IP.get(this),ipData));
+
+        if(this.dateInspected){
+            $log.info('dateINspected set on ipDomain');
+            this.dateInspectedAsDate = new Date(this.dateInspected);
+        }
+
+        this.dumpToLog();
     }
 
     getIpData(){
@@ -28,6 +38,10 @@ class IpInspectionDomain {
 
     get ipsnStatus(){
         return this.getIpData()['ipsnStatus'];
+    }
+
+    get inspStatus(){
+        return this.getIpData()['inspStatus'];
     }
 
     get lotQty(){
@@ -71,7 +85,7 @@ class IpInspectionDomain {
     }
 
     get workOrder(){
-        return this.getIpData()['workOrder'];
+        return this.getIpData()['orderNum'];
     }
 
     get hostOrderNumber(){
@@ -90,10 +104,6 @@ class IpInspectionDomain {
         return this.getIpData()['dateInsp'];
     }
 
-    get dateInspectedAsDate(){
-        return new Date(this.dateInspected);
-    }
-
     get startedBy(){
         return this.getIpData()['startedBy'];
     }
@@ -106,10 +116,34 @@ class IpInspectionDomain {
         return this.getIpData()['reinspect'];
     }
 
+    get qtyMrb(){
+        return this.getIpData()['qtyMrb'];
+    }
+
+    get qtyAccepted(){
+        return this.getIpData()['qtyAccepted'];
+    }
+
+    get openQty(){
+        return this.lotQty - (this.qtyAccepted + this.qtyMrb);
+    }
+
+    get serialList(){
+        return this.getIpData()['serialList'];
+    }
+
     isIpClosed(){
         return angular.isEqual(this.ipsnStatus,'C');
     }
 
+    dumpToLog(){
+        /*
+        angular.forEach(this.getIpData(), (value,key) => {
+            $log.info('ipDomain [',key,'] [',value,']');
+        });
+        */
+        $log.info('ipDomain ',IP.get(this));
+    }
     static factory () {
         return new IpInspectionDomain();
     }

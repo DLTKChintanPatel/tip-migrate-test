@@ -1,76 +1,51 @@
 'use strict';
 import $log from 'hlog';
 
-class IpDetailService
-{
-  constructor (dataService) {
-      this.dataService = dataService;
-  }
+class IpDetailService {
+    constructor(dataService) {
+        this.dataService = dataService;
+    }
 
+    getIpInspectionMemo(qryParms) {
+        return this.dataService.getIpInspectionDetailsMemo(qryParms).then(result => result.data);
+    }
 
-  getIpInspectionMemo (qryParms) {
-    let url = REST.get(this).getUrl() + '/IPInspection/memotext';
+    getIpInspectionDetails(qryParms) {
+        return this.dataService.getIpInspectionDetails(qryParms).then(result => result.data);
+    }
 
-       return HTTP.get(this).put(url,
-    {
-    businessUnit: "DEM",
-    masterBusinessUnit: "MBU",
-    restrictCustomer: "N/A",
-    restrictSupplier: "222",
-    restrictSupplierSite: null,
-    loginId: "vps",
-    lastName: "Systems",
-    firstName: "Portal",
-    critType: "X",
-    critSN: "64",
-    critRev: "7",
-    critCode: "16967-3",
-    memoRequestDTO: {
-                    moduleType: "IP",
-                    rStatus: "A",
-                    mtsn: "28"
-    },
-     securityGroupMap: {
-          80: {
-              acSecurityGroupPk: 80,
-              securityGroup: "SUPPLIER",
-              securityDesc: null,
-              businessUnit: "DEM",
-              itarAllowFindPartForm: "T",
-              itarAllowFindProcessForm: "T",
-              allowDashboardConfig: "F",
-              allowProprietaryAttachments: "F",
-              allowDenyCaType: "F",
-              allowDenyChType: "F",
-              allowDenyDmType: "F",
-              allowDenyNcType: "F",
-              allowDenyAmType: "F",
-              allowDenySprType: "F",
-              allowEnterpriseIdChange: "F",
-              allowToReprintSerialnum: "F",
-              enablePartControl: "F",
-              allowPartHoldRelease: "F",
-              allowCombAccessToTooltypes: "F",
-              allowWoCloseVerification: "T",
-              allowAmUseCriteriaStatus: "F",
-              allowGtUseCriteriaStatus: "F",
-              allowIpUseCriteriaStatus: "F",
-              allowRiUseCriteriaStatus: "F",
-              allowViewArchive: "T",
-              allowQueryLbuCodeMaint: "F",
-              allowModifyAltOperation: "T",
-              limitUserToCurrOp: "T",
-              rstatus: "A"
-          }
-      }
-    }).then(result => result.data);
-  }
+    getStandardRemarkData(){
+        return this.dataService.getIpStandardRemarkData().then(result => result.data);
+    }
 
-  getIpInspectionDetails (qryParms) {
-      return this.dataService.getIpInspectionDetails(qryParms).then(result => result.data);
-  }
+    getIpStandardRemarkMemo(qryParms){
 
-    getIpInspectionDetailsColumns(lookups){
+        let parms = {
+            rStatus: 'A',
+            mtsn: qryParms.standardTextMtsn,
+            moduleType: 'G'
+        }
+
+        return this.dataService.getIpStandardRemarkMemo(parms).then(result => result.data);
+    }
+
+    getIpStandardRemarkColumns(){
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Description',
+                dataField: 'shortDesc'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Business Unit',
+                dataField: 'businessUnit'
+            }
+        ];
+    }
+
+    getIpInspectionDetailsColumns(lookups) {
         return [
             {
                 allowEditing: false,
@@ -100,10 +75,7 @@ class IpDetailService
                 format: 'decimal',
                 width: '57px',
                 cellTemplate: function (container, options) {
-                    $log.info("container", container);
-                    $log.info("options", options);
-                    $log.info("VariableActual", options.data.measure);
-                    if (options.data.measure !== null) {
+                    if (options.data.measure) {
                         container[0].innerText = options.data.measure;
                         container.css('background-color', '#01FFFF');
                     }
@@ -130,9 +102,8 @@ class IpDetailService
                 dataField: 'passQty',
                 width: '57px',
                 cellTemplate: function (container, options) {
-                    $log.info("options", options);
+                    container[0].innerText = options.data.passQty;
                     if (options.data.passQty > 0) {
-                        container[0].innerText = options.data.passQty;
                         container.css('background-color', '#01FF33');
                     }
                 }
@@ -141,9 +112,8 @@ class IpDetailService
                 dataField: 'failQty',
                 width: '57px',
                 cellTemplate: function (container, options) {
-                    $log.info("options", options);
+                    container[0].innerText = options.data.failQty;
                     if (options.data.failQty > 0) {
-                        container[0].innerText = options.data.failQty;
                         container.css('background-color', 'red');
                     }
                 }
@@ -167,9 +137,9 @@ class IpDetailService
         ];
     }
 
-  static factory (dataService) {
-    return new IpDetailService(dataService);
-  }
+    static factory(dataService) {
+        return new IpDetailService(dataService);
+    }
 }
 
 IpDetailService.factory.$inject = ['dataService'];
