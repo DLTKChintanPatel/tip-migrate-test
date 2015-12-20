@@ -1,11 +1,16 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.dto.DeviceApprovalCorrectDTO;
+import com.tiptech.tipqadatamodel.dto.DeviceApprovalIpRecordDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalNonconformDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeviceApprovalRiRecordDTO;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -16,7 +21,9 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.transform.Transformers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -277,28 +284,275 @@ public class DeviceApprovalDAO {
                 }                
             }
             if (isException) {
-                response = (String)o[1] + (String)o[2];
+                response = " Disposition Code: " + (String)o[0] + " Description : " + (String)o[1];
             }
         }
         return response;
     }
+
+    public List<DeviceApprovalCorrectDTO> getCorrectInfo(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder(200);
+        String response = ""; 
+        sb.append("select c.canumber, c.ca_status, c.ca_who_resp, c.business_unit ");
+        sb.append("from correct c, ncline nc ");
+        sb.append("where nc.ncsn = :NCSN and nc.business_unit = :BUSINESS_UNIT ");
+        sb.append("and c.canumber = nc.canumber ");
+        sb.append("and c.business_unit = nc.business_unit ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        List<Object[]> resultList = query.list();
+        List<DeviceApprovalCorrectDTO> responseList = new ArrayList(resultList.size());
+        resultList.stream().map((correct) -> {
+            DeviceApprovalCorrectDTO responseDTO = new DeviceApprovalCorrectDTO();
+            responseDTO.setCanumber((String) correct[0]);
+            responseDTO.setCaStatus((String) correct[1]);
+            responseDTO.setCaWhoResp((String) correct[2]);
+            responseDTO.setBusinessUnit((String) correct[3]);
+            return responseDTO;
+        }).forEach((responseDTO) -> {
+            responseList.add(responseDTO);
+        });
+        return responseList;
+    }   
+
+    public List<DeviceApprovalRiRecordDTO> getReceiverInfo(SnUpperLevel snUpperLevel, boolean snUniquePartSerial) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("select ri.RISN, ri.RECEIVER_NUM, ");
+        sb.append("ri.QTY_ACCEPTED, ri.QTY_REJECTED, ri.DATE_COMPLETED, ");
+        sb.append("ri.INSP_BY, ri.DATE_INSP, ri.PART_NUMBER, rs.ACTION ");
+        sb.append("from RI_RECORD RI, RI_TRANSACT rs ");
+        sb.append("where (ri.RECEIVER_NUM = rs.RECEIVER_NUM) ");
+        sb.append("and (ri.BUSINESS_UNIT = rs.BUSINESS_UNIT) ");
+        sb.append("and (ri.R_STATUS = 'A') and (rs.R_STATUS = 'A') ");
+        sb.append("and (ri.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        if (!nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
+            sb.append("and (rs.BEGINNING_SN = :BEGINNING_SN) ");
+        }        
+        if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
+            sb.append("and (rs.LOT_CODE = :LOT_CODE) ");
+        }        
+        if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
+            sb.append("and (rs.HEAT_CODE = :HEAT_CODE) ");
+        }        
+        if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
+            sb.append("and (rs.DATE_CODE = :DATE_CODE) ");
+        }
+        if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
+            sb.append("and (rs.TRACE_CODE = :TRACE_CODE) ");
+        }
+        if (snUniquePartSerial) {
+            sb.append("and (rs.PART_NUMBER = :PART_NUMBER) ");
+        }
+        sb.append("ORDER BY ri.DATE_INSP desc");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
+        if (!nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
+            query.setParameter("BEGINNING_SN", snUpperLevel.getUlSerialNumber());
+        }        
+        if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
+            query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());
+        }        
+        if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
+            query.setParameter("HEAT_CODE", snUpperLevel.getUlHeatCode());
+        }        
+        if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
+            query.setParameter("DATE_CODE", snUpperLevel.getUlDateCode());
+        }
+        if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
+            query.setParameter("TRACE_CODE", snUpperLevel.getUlTraceCode());
+        }
+        if (snUniquePartSerial) {
+            query.setParameter("PART_NUMBER", snUpperLevel.getUlPartNumber());
+        }
+                
+        // I expect unique results for serialized inspection. Not sure how
+        // this will be implemented for non-serialized.
+        List<Object[]> resultList = query.list();
+        List<DeviceApprovalRiRecordDTO> responseList = new ArrayList(resultList.size());
+        resultList.stream().map((receiver) -> {
+            DeviceApprovalRiRecordDTO responseDTO = new DeviceApprovalRiRecordDTO();
+            responseDTO.setRisn((BigDecimal) receiver[0]);
+            responseDTO.setReceiverNum((String) receiver[1]);
+            responseDTO.setQtyAccepted((BigDecimal) receiver[2]);
+            responseDTO.setQtyRejected((BigDecimal) receiver[3]);
+            responseDTO.setDateCompleted((Date) receiver[4]);
+            responseDTO.setInspBy((String) receiver[5]);
+            responseDTO.setDateInsp((Date) receiver[6]);
+            responseDTO.setPartNumber((String) receiver[7]);
+            responseDTO.setAction((String) receiver[8]);
+            return responseDTO;
+        }).forEach((responseDTO) -> {
+            responseList.add(responseDTO);
+        });
+        
+        return responseList;
+    }   
+
+    public List<DeviceApprovalIpRecordDTO> getInspectionInfo(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, boolean useDeviceHistoryOnly) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("SELECT IP.IPSN, IP.PART_NUMBER, ");
+        sb.append("IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, ");
+        sb.append("IP.DATE_COMPLETED, IP.INSP_BY, IT.MRP_STATUS ");
+        sb.append("FROM IP_TRANSACT IT, IP_RECORD IP ");
+        sb.append("WHERE (it.SERIAL_NUM = :SERIAL_NUM) AND (it.IPSN = ip.IPSN) ");
+        sb.append("and (it.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        sb.append("and (it.R_STATUS = 'A')");
+        sb.append("and (ip.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+
+        if (useDeviceHistoryOnly) {
+            sb.append("and (ip.operation_code in (select OPERATION_CODE from G_OPERATION g ");
+            sb.append("where g.business_unit = ip.business_unit and USE_AS_DEVHIST_REC = 'T')) ");
+        }
+        if (snUniquePartSerial) {
+            sb.append("and (ip.PART_NUMBER = :PART_NUMBER) ");
+        }
+
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
+        query.setParameter("SERIAL_NUM", snUpperLevel.getUlSerialNumber());
+        if (snUniquePartSerial) {
+            query.setParameter("PART_NUMBER", snUpperLevel.getUlPartNumber());
+        }
+                
+        List<Object[]> resultList = query.list();
+        List<DeviceApprovalIpRecordDTO> responseList = new ArrayList(resultList.size());
+        resultList.stream().map((inspection) -> {
+            DeviceApprovalIpRecordDTO responseDTO = new DeviceApprovalIpRecordDTO();
+            responseDTO.setIpsn((BigDecimal) inspection[0]);
+            responseDTO.setPartNumber((String) inspection[1]);
+            responseDTO.setOperationCode((String) inspection[2]);
+            if (inspection[3] != null) {
+                responseDTO.setStepOrder((BigDecimal) inspection[3]);
+            }
+            if (inspection[4] != null) {
+                responseDTO.setStepOrderSub((BigDecimal) inspection[4]);
+            }
+            responseDTO.setDateCompleted((Date) inspection[5]);
+            responseDTO.setInspBy((String) inspection[6]);
+            responseDTO.setMrpStatus((String) inspection[7]);
+            return responseDTO;
+        }).forEach((responseDTO) -> {
+            responseList.add(responseDTO);
+        });
+        
+        return responseList;
+    }   
+
+    public List<SnTransHist> getSnTransHists(SnUpperLevel snUpperLevel, boolean snUniquePartSerial,
+            boolean useDeviceHistoryOnly, boolean removeFailChainChildRecs) {
+        
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("SELECT * ");
+        sb.append("from SN_TRANS_HIST SN  ");
+        sb.append("where (SERIALNUM = :SERIALNUM) ");
+        sb.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+        sb.append("and R_STATUS = 'A' ");
+        if (removeFailChainChildRecs) {
+           sb.append("AND ((FAILURE_PARENT IS NULL) or (FAILURE_PARENT = 0)) ");
+        }
+        if (snUniquePartSerial) {
+           sb.append("AND (PART_NUMBER = :PART_NUMBER) ");
+        }        
+        if (useDeviceHistoryOnly) {
+           sb.append("AND (SN.OPERATION IN (SELECT OPERATION_CODE FROM G_OPERATION ");
+           sb.append("     WHERE USE_AS_DEVHIST_REC = 'T' ");
+           sb.append("     AND BUSINESS_UNIT = SN.BUSINESS_UNIT)) ");
+        }
+        sb.append("order by STEP_ORDER asc, STEP_ORDER_SUB asc, opdatetime desc");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(SnTransHist.class);
+        query.setParameter("SERIALNUM", snUpperLevel.getUlSerialNumber());
+        query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
+        if (snUniquePartSerial) {
+           query.setParameter("PART_NUMBER", snUpperLevel.getUlPartNumber());
+        }        
+        
+        List<SnTransHist> snTransHistList = query.list();
+        return snTransHistList;        
+    }
     
+    public List<GWorkOrderOperationSteps> getWorkOrderOperationSteps (SnUpperLevel snUpperLevel, 
+            boolean useAltOpDeviceApproval, boolean useDeviceHistoryOnly) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder(200);
+        SQLQuery queryWO = null;
+        String workOrder = "";
+        BigDecimal routeRev = BigDecimal.ZERO;
+        Boolean hasRouting = false;
+        List<GWorkOrderOperationSteps> responseList = new ArrayList(0);
+        
+        sb.append("select WORK_ORDER, ROUTE_REV ");        
+        sb.append("from G_WORK_ORDERS GWO  ");
+        if (!nullOrEmpty(snUpperLevel.getWorkOrder())) {
+            sb.append("where (WORK_ORDER = :WORK_ORDER)  ");
+            sb.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+            queryWO = session.createSQLQuery(sb.toString());
+            queryWO.setParameter("WORK_ORDER", snUpperLevel.getWorkOrder());
+            queryWO.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());            
+        } else {
+            if (!nullOrEmpty(snUpperLevel.getUlSerialNumber()) && !nullOrEmpty(snUpperLevel.getUlPartNumber())) {                       
+                sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+                sb.append("and (work_order in (select work_order ");
+                sb.append(" from G_SERIAL_ASSIGN ");
+                sb.append(" where SERIALNUM = :SERIALNUM ");
+                sb.append(" and PART_NUMBER = :PART_NUMBER ");
+                sb.append(" and BUSINESS_UNIT = gwo.BUSINESS_UNIT)) ");
+                queryWO = session.createSQLQuery(sb.toString());
+                queryWO.setParameter("SERIALNUM", snUpperLevel.getUlSerialNumber());
+                queryWO.setParameter("PART_NUMBER", snUpperLevel.getUlPartNumber());
+                queryWO.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
+            }
+        }
+        
+        if (queryWO != null) {
+            List<Object[]> resultList = queryWO.list();
+            if (!resultList.isEmpty()) {
+                Object[] obj = resultList.get(0);                
+                workOrder = (String) obj[0];
+                routeRev = (BigDecimal) obj[1];
+                hasRouting = (routeRev.intValue() > 0);
+            }           
+
+            if (hasRouting) {
+                sb.setLength(0);
+                sb.append("SELECT * ");
+                sb.append("from g_work_order_operation_steps gwo ");
+                sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT) ");
+                if (useAltOpDeviceApproval) {
+                    sb.append("and (ALT_OPERATION = 'N')  ");
+                }
+                sb.append("and R_STATUS = 'A' ");
+                sb.append("and STEP_SN in (  ");
+                sb.append("  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS  ");
+                sb.append("  where WORK_ORDER = :WORK_ORDER ");
+                sb.append("  and BUSINESS_UNIT = :BUSINESS_UNIT2 ");
+                sb.append("  and ROUTE_REV <= :ROUTE_REV ");
+                sb.append("  group by STEP_ORDER, STEP_ORDER_SUB) ");
+                if (useDeviceHistoryOnly) {
+                   sb.append("and operation_code in (select OPERATION_CODE from g_operation ");
+                   sb.append("     WHERE USE_AS_DEVHIST_REC = 'T' ");
+                   sb.append("     AND BUSINESS_UNIT = gwo.BUSINESS_UNIT)) ");
+                }
+                sb.append("order by STEP_ORDER, STEP_ORDER_SUB ");
+
+                SQLQuery query = session.createSQLQuery(sb.toString());
+                query.addEntity(GWorkOrderOperationSteps.class);
+                query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
+                query.setParameter("WORK_ORDER", workOrder);
+                query.setParameter("BUSINESS_UNIT2", snUpperLevel.getBusinessUnit());
+                query.setParameter("ROUTE_REV", routeRev);
+
+                responseList = query.list();        
+            }
+        }
+        return responseList;
+    }
 }    
-//    private String getPartDesc(String partNumber, String businessUnit, String masterBu) {
-//        StringBuilder sb = new StringBuilder(200);
-//        String response = "";
-//        sb.append("SELECT part_desc from G_ITEM_MASTER ");
-//        sb.append("where (PART_NUMBER = :PART_NUMBER)  ");
-//        sb.append("and (BUSINESS_UNIT in (:BUSINESS_UNIT, :MASTER_BU) ");
-//        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sb.toString());        
-//        query.setParameter("PART_NUMBER", partNumber);
-//        query.setParameter("BUSINESS_UNIT", businessUnit);
-//        query.setParameter("MASTER_BU", masterBu);
-//        Object[] o  = (Object[])query.uniqueResult();
-//        if (o != null) {
-//             response = (String)o[1];
-//        }
-//        return response;
-//    }
-    
