@@ -13,6 +13,7 @@ class NcListService {
     }
 
     getData() {
+        debugger;
         return this.dataservice.getNonconformanceList()
             .then(function (data) {
                 var message = data.message;
@@ -30,7 +31,6 @@ class NcListService {
                     //Started By	    String	ncInspector
                     //Date Completed	Date without timestamp	ncDateCls
                     //Completed By	    String	whoModified
-
 
                     return {
                         "SerialNumber": obj.sn,

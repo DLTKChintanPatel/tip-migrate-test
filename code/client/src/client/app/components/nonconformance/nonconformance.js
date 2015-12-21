@@ -19,24 +19,23 @@ import ncSerialNumberList from './ncSerialNumberList/ncSerialNumberList';
 import ncSerialNumbersAllocateCreate from './ncSerialNumbersAllocateCreate/ncSerialNumbersAllocateCreate';
 import ncSerialNumbersAssign from './ncSerialNumbersAssign/ncSerialNumbersAssign';
 import ncTaskPlan from './ncTaskPlan/ncTaskPlan';
-
+import domain from './nonconformance.domain';
 
 let nonconformanceModule = angular.module('app.nonconformance', [
-    'ui.router',
-    'ui.bootstrap',
-    ncClosure.name,
-    ncCreate.name,
-    ncHeader.name,
-    ncList.name,
-    ncReassign.name,
-    ncSecurityGroupLoginId.name,
-    ncSerialNumberList.name,
-    ncSerialNumbersAllocateCreate.name,
-    ncSerialNumbersAssign.name,
-    ncTaskPlan.name
+        'ui.router',
+        'ui.bootstrap',
+        ncClosure.name,
+        ncCreate.name,
+        ncHeader.name,
+        ncList.name,
+        ncReassign.name,
+        ncSecurityGroupLoginId.name,
+        ncSerialNumberList.name,
+        ncSerialNumbersAllocateCreate.name,
+        ncSerialNumbersAssign.name,
+        ncTaskPlan.name
 ])
-
-    .config(($stateProvider, $urlRouterProvider)=>{
+    .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
@@ -46,6 +45,6 @@ let nonconformanceModule = angular.module('app.nonconformance', [
                 template: '<nonconformance></nonconformance>'
             });
     })
-.directive('nonconformance', nonconformanceComponent);
-
+    .directive('nonconformance', nonconformanceComponent)
+    .factory('domain', domain.factory);
 export default nonconformanceModule;

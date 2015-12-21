@@ -3,8 +3,9 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class NonConformanceController extends ComponentController{
-    constructor(name, dataService, $state, $q) {
+    constructor(name, dataService, $state, $q, domain) {
         super(name, dataService, $state, $q);
+        this.domainNonconformance = domain;
         $log.info("NonConformanceController Constructor for[",name,"]");
     }
 }

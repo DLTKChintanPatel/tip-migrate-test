@@ -4,112 +4,164 @@ import NonConformanceController from '../nonconformance.controller';
 
 class NcListController extends NonConformanceController{
 
-    constructor(dataService, ncListService, $state, $q) {
-        super('ncList',dataService, $state, $q);
+    constructor(dataService, ncListService, $state, $q, domain) {
+        super('ncList',dataService, $state, $q, domain);
 
         this.ncListService = ncListService;
-        this.partNumber = null;
-        this.description = null;
 
-        var postMessage = null;
-        this.getGridAndData(super.getUser(), postMessage);
+        //var postMessage = null;
+        //this.getGridAndData(super.getUser(), postMessage);
 
-        $log.info("NcListController Constructor");
-    }
+        //$log.info("NcListController Constructor");
 
-    getGridAndData(user) {
+        this.gridConfiguration = null;
+        this.results = null;
+        this.gridInstance = null;
+        this.selectedPartNumber = null;
+        this.selectedDescription = null;
+        this.activate();
+
+        //$log('domain', this.domainNonconformance);
         debugger;
-        return this.ncListService.getData(user)
-            .then(data => {
-                if (data.length === 1){
-                    //this.$state.go(
-                    //    "app.nonconformance.",
-                    //    {
-                    //        //serialNum:data.serialNum,
-                    //        //stepOrder:data.stepOrder,
-                    //        //stepOrderSub:data.stepOrderSub
-                    //    });
-                }
-                else if (data.length === 0){
-                    //this.$state.go("app.nonconformance.");
-                }
-                else{
-                    this.gridConfig = this.gridConfiguration;
-                    this.gridConfig.dataSource = data;
-                    this.partNumber = data[0].PartNumber;
-                    this.description = data[0].PartDescription;
-                }
-                return this.gridConfig;
-            });
     }
 
-    get gridConfiguration() {
-        var gridColumns = [
-                  {
-                      alignment: 'center',
-                      dataField: 'SerialNumber'
-                  },{
-                      alignment: 'center',
-                      dataField: 'NCNumber',
-                      caption: 'NC Number'
-                  },{
-                      alignment: 'center',
-                      dataField: 'Status'
-                  },{
-                      alignment: 'center',
-                      dataField: 'StepOrder'
-                  },{
-                      alignment: 'center',
-                      dataField: 'Operation'
-                  },{
-                      alignment: 'center',
-                      dataField: 'SubStepOrder'
-                  },{
-                      alignment: 'center',
-                      dataField: 'DateStarted',
-                      dataType: 'date'
-                  },{
-                      alignment: 'center',
-                      dataField: 'StartedBy'
-                  },{
-                      alignment: 'center',
-                      dataField: 'DateCompleted',
-                      dataType: 'date'
-                  },{
-                      alignment: 'center',
-                      dataField: 'CompletedBy'
-                  }
-        ];
+    activate() {
         let result = {
-            columns: gridColumns,
-            wordWrapEnabled: true,
-            rowAlternationEnabled: true,
-            onRowClick: function (selecteditems) {
-                this.partNumber = selecteditems.data.PartNumber;
-                this.description = selecteditems.data.PartDescription;
-                //this.vm.$state.go("app.nonconformance.ncclosure");
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            bindingOptions: {
+                dataSource:'vm.results'
             },
+            columns: [
+                {
+                    alignment: 'center',
+                    dataField: 'SerialNumber'
+                },{
+                    alignment: 'center',
+                    dataField: 'NCNumber',
+                    caption: 'NC Number'
+                },{
+                    alignment: 'center',
+                    dataField: 'Status'
+                },{
+                    alignment: 'center',
+                    dataField: 'StepOrder'
+                },{
+                    alignment: 'center',
+                    dataField: 'Operation'
+                },{
+                    alignment: 'center',
+                    dataField: 'SubStepOrder'
+                },{
+                    alignment: 'center',
+                    dataField: 'DateStarted',
+                    dataType: 'date'
+                },{
+                    alignment: 'center',
+                    dataField: 'StartedBy'
+                },{
+                    alignment: 'center',
+                    dataField: 'DateCompleted',
+                    dataType: 'date'
+                },{
+                    alignment: 'center',
+                    dataField: 'CompletedBy'
+                }
+            ],
+            headerFilter: {
+                visible: true
+            },
+            onInitialized: (e) => {
+                $log.info('Setting gridInstance to ', e.component);
+                this.gridInstance = e.component;
+            },
+            onRowClick: function (selecteditems) {
+                //this.partNumber = selecteditems.data.PartNumber;
+                //this.description = selecteditems.data.PartDescription;
+                //this.vm.$state.go("app.nonconformance.ncclosure");
+                this.NavToNcCriteriaSelect(e.data);
+            },
+            onSelectionChanged: (selectedItems) => {
+                $log.info('onSelectionChanged');
+                var data = selectedItems.selectedRowsData[0];
+                this.selectedPartNumber = data.partNumber;
+                this.selectedDescription = data.partDesc;
+            },
+            pager: {
+                showPageSizeSelector: true,
+                showNavigationButtons: true,
+                allowedPageSizes: [5, 10, 20]
+            },
+            paging: {
+                pageSize: 10
+            },
+            rowAlternationEnabled: true,
             selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
                 storageKey: 'ncListingStorage'
             },
-            headerFilter: {
-                visible: true
-            },
-            paging: {
-                pageSize: 10
-            },
-            pager: {
-                showPageSizeSelector: true,
-                showNavigationButtons: true,
-                allowedPageSizes: [5, 10, 20]
-            }
+            wordWrapEnabled: true
         };
 
-        return result;
+        this.gridConfiguration = result;
+
+        this.getGridAndData()
+            .then(hasMoreThanOne => {
+                $log.info('ncListController::hasMoreThanOne() ', hasMoreThanOne);
+                let dataToAddToDomain = {};
+                debugger;
+                if (hasMoreThanOne) {
+                    //selecting row!
+                    //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
+                    $log.info('selecting row ', this.results[0]);
+                    this.gridInstance.selectRows(this.results[0]);
+                    dataToAddToDomain=this.results[0];
+                } else {
+                    dataToAddToDomain=this.results;
+                    //this.navToIpInspectionDetail(this.results);
+                }
+
+                //add the ipdata
+                //this.ipInspection.addIpData(dataToAddToDomain);
+            });
     }
+    getGridAndData() {
+        return this.ncListService.getData()
+            .then(data => {
+                //$log.info('nclist service data: ', data);
+                this.result = data;
+                debugger;
+                return (this.hasMoreThanOneRow(data));
+            });
+    }
+
+    //getGridAndData() {
+    //    debugger;
+    //    return this.ncListService.getData(user)
+    //        .then(data => {
+    //            if (data.length === 1){
+    //                //this.$state.go(
+    //                //    "app.nonconformance.",
+    //                //    {
+    //                //        //serialNum:data.serialNum,
+    //                //        //stepOrder:data.stepOrder,
+    //                //        //stepOrderSub:data.stepOrderSub
+    //                //    });
+    //            }
+    //            else if (data.length === 0){
+    //                //this.$state.go("app.nonconformance.");
+    //            }
+    //            else{
+    //                this.gridConfig = this.gridConfiguration;
+    //                this.gridConfig.dataSource = data;
+    //                this.partNumber = data[0].PartNumber;
+    //                this.description = data[0].PartDescription;
+    //            }
+    //            return this.gridConfig;
+    //        });
+    //}
 
     //nav logic
     //Status = NEW = Launch NC Create Screen - editable based on security
