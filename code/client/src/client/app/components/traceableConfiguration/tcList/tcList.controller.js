@@ -155,27 +155,27 @@ class TcListController {
         var gridColumns = [
             {
                 alignment: "center",
-                dataField: 'SerialNumber',
+                dataField: 'ulSerialNumber',
                 caption: 'Serial Number'
             },{
                 alignment: "center",
-                dataField: 'Operation',
+                dataField: 'ulOperation',
                 caption: 'Operation'
             },{
                 alignment: "center",
-                dataField: 'ConfigurationComplete',
+                dataField: 'isConfigComplete',
                 caption: 'Completed'
             },{
                 alignment: "center",
-                dataField: 'DeviceApproved',
+                dataField: 'deviceApproved',
                 caption: 'Approved'
             },{
                 alignment: "center",
-                dataField: 'DateApproved',
+                dataField: 'dateModified',
                 caption: 'Date Revised'
             },{
                 alignment: "center",
-                dataField: 'ApprovedBy',
+                dataField: 'whoModified',
                 caption: 'Revised By'
             }
         ];

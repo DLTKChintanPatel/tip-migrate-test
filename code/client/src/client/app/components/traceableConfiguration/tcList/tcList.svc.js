@@ -14,16 +14,20 @@ class TCListService
 	getTCList(){
 		let url = REST.get(this).getUrl() + '/getTraceableConfigurationList';
 		return HTTP.get(this).put(url,
-			{
-			  "businessUnit": "DEM",
-			  "orderNum": "123456",
-			  "serials": [
-			    "GE1234",
-			    "GE1235",
-			    "GE1236",
-			    "GE1237"
-			  ]
-			}
+		{
+		    "businessUnit": "ORA",
+		    "masterBusinessUnit": "MBU",
+		    "orderNum": "JMW121815-1",
+		    "loginId": "jpc",
+		    "serialsList": [
+		        "MK90001",
+		        "MK90002",
+		        "MK90003",
+		        "MK90004",
+		        "MK90005",
+		        "MK90006"
+		    ]
+		} 
 		).then(result => result.data);
 	}
 	
