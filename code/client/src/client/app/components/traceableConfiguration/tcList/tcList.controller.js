@@ -8,8 +8,8 @@ class TcListController {
         this.tclistservice = TCListService;
         this.name = 'tclist';
         this.hidden = true;
-        TcListController.prototype.description = "";
-        TcListController.prototype.partNumber = "";
+        TcListController.prototype.partDesc = "";
+        TcListController.prototype.ulPartNumber = "";
         this.getTCList();
         $log.info(this.name + " constructor");
 /*        this.gridDataSourceConfiguration = {
@@ -204,8 +204,8 @@ class TcListController {
             selection: { mode: 'single' },
             onSelectionChanged: function(selectedItems){
                 var data = selectedItems.selectedRowsData[0];
-                TcListController.prototype.description = data.Description;
-                TcListController.prototype.partNumber = data.SerialNumber;
+                TcListController.prototype.partDesc = data.partDesc;
+                TcListController.prototype.ulPartNumber = data.ulPartNumber;
             },
             stateStoring: {
                 enabled: true,
