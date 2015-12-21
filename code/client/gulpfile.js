@@ -10,6 +10,7 @@ var path = require('path');
 var jspm = require('jspm');
 var rimraf      = require('rimraf');
 var gutil   = require('gulp-util');
+var Builder = require('systemjs-builder');
 
 var _ = require('lodash');
 
@@ -759,6 +760,29 @@ gulp.task('component', function(){
         .pipe(gulp.dest(destPath));
 });
 
-
+gulp.task('sfx', function(){
+    var baseUrl = '/'
+    var pathToConfigFile = './config.js';
+    
+     var builder = new Builder(baseUrl, pathToConfigFile);
+         
+    builder
+        .buildStatic('src/client/bootstrap.js', 'dist/app.js')
+        .then(function(data){
+            //log(data);
+        })
+        .catch(function(error){
+            log(error);
+        });
+    // var dist = path.join(paths.dist + 'app.js');
+    // rimraf.sync(path.join(paths.dist, '*'));
+    // log(dist);
+    // var options = {
+    //     globalDeps:{
+    //         DevExpress:'DevExpress'
+    //     }
+    // };
+    // return jspm.bundleSFX("./src/client/bootstrap.js", dist, options)
+});
 
 module.exports = gulp;
