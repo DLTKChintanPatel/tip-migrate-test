@@ -4,7 +4,7 @@
         <div class="col-sm-3">
             <h5 class="pull-left">Inspection Status</h5>
             <div class="dropdown pull-left">
-                <button id="dLabel" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn">
+                <button id="dLabel" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn" ng-disabled="vm.isIpClosed">
                     Started
                     <span class="caret"></span>
                 </button>
@@ -14,25 +14,25 @@
                             <div class="form-group form-group-sm">
                                 <label class="col-sm-6 control-label" for="ISDropDown_InspectionStatus">Inspection Status</label>
                                 <div class="col-sm-6">
-                                    <input class="form-control" type="text" id="ISDropDown_InspectionStatus" placeholder="Inspection Status">
+                                    <input class="form-control" type="text" id="ISDropDown_InspectionStatus" placeholder="Inspection Status" ng-model="vm.ipInspection.inspStatus" readonly>
                                 </div>
                             </div>
                             <div class="form-group form-group-sm">
                                 <label class="col-sm-6 control-label" for="ISDropDown_OpenQuantity">Open Qty</label>
                                 <div class="col-sm-6">
-                                    <input class="form-control" type="text" id="ISDropDown_OpenQuantity" placeholder="Open Qty">
+                                    <input class="form-control" type="text" id="ISDropDown_OpenQuantity" placeholder="Open Qty" ng-model="vm.ipInspection.openQty" readonly>
                                 </div>
                             </div>
                             <div class="form-group form-group-sm">
                                 <label class="col-sm-6 control-label" for="ISDropDown_AcceptQuantity">Accept Qty</label>
                                 <div class="col-sm-6">
-                                    <input class="form-control" type="text" id="ISDropDown_AcceptQuantity" placeholder="Accept Qty">
+                                    <input class="form-control" type="text" id="ISDropDown_AcceptQuantity" placeholder="Accept Qty" ng-model="vm.ipInspection.qtyAccepted" readonly>
                                 </div>
                             </div>
                             <div class="form-group form-group-sm">
                                 <label class="col-sm-6 control-label" for="ISDropDown_NCRQuantity">NCR Qty</label>
                                 <div class="col-sm-6">
-                                    <input class="form-control" type="text" id="ISDropDown_NCRQuantity" placeholder="NCR Qty">
+                                    <input class="form-control" type="text" id="ISDropDown_NCRQuantity" placeholder="NCR Qty" ng-model="vm.ipInspection.qtyMrb" readonly>
                                 </div>
                             </div>
                         </form>
@@ -41,7 +41,7 @@
             </div>
         </div>
         <div class="col-sm-7">
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToShowHeader()">Show Header</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.navToShowHeader()">Show Header</button>
             <button class="btn btn-default btn-sm" type="submit">IP Configuration</button>
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows">Manage Rows</button>
 
@@ -67,7 +67,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <textarea class="form-control form-control-static" rows="3" readonly ng-model="vm.Instructions"></textarea>
+                    <textarea class="form-control form-control-static" rows="3" readonly ng-model="vm.instructions"></textarea>
                 </div>
             </div>
             <div class="row">
@@ -83,7 +83,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-9" id="resultRemarksContainer">
-                    <textarea class="form-control" rows="3">Inspector Records failure remarks. Will auto flow to Nonconformance</textarea>
+                    <textarea class="form-control" rows="3" ng-model="vm.standardRemark"></textarea>
                 </div>
                 <div class="col-sm-3">
                     <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark"> Standard Remark</button>
@@ -100,7 +100,7 @@
     <!--grid container-->
     <div class="row">
         <div class="col-sm-12">
-            <div id="gridContainer" dx-data-grid="vm.gridConfig"></div>
+            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
         </div>
     </div>
     <!--radio button filters-->
@@ -232,7 +232,7 @@
 </div>
 
 <!-- Standard Remark Modal -->
-<div class="modal " id="standardRemark" tabindex="-1" role="dialog">
+<div class="modal" id="standardRemark" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -255,7 +255,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <textarea class="form-control form-control-static" rows="4" readonly ng-model="vm.StandardRemark"></textarea>
+                        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardRemarkModalValue"></textarea>
                     </div>
                 </div>
                 <div class="row">
@@ -267,8 +267,8 @@
 
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                <button type="button" class="btn" data-dismiss="modal" ng-click="vm.clearStandardRemarkModalValue()">Cancel</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.appendStandardRemarkModalValue()">OK</button>
             </div>
         </div>
     </div>

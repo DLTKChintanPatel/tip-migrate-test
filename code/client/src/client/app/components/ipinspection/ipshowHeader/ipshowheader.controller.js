@@ -1,18 +1,20 @@
 'use strict';
 import $log from 'hlog';
-class IpshowheaderController {
-	constructor() {
-		this.name = 'ipshowheader';
+import IpInspectionController from '../ipinspection.controller';
+
+class IpshowheaderController extends IpInspectionController {
+    constructor(dataService, $state, $stateParams, $q, ipInspection){
+        super('ipshowheader', dataService, $state, $stateParams, $q, ipInspection, false);
 	}
 
     onclickTrace(selecteditems){
         $log.info('Traceability Onclick');
-        location.href = '#app/iptraceability';
+        this.$state.go('app.ipinspection.iptraceability',{data:this.$stateParams.data});
     }
 
     onclickIpInsp(selecteditems) {
         $log.info('IpInspection Onclick');
-        location.href = '#app/ipinspectiondetail';
+        this.$state.go('app.ipinspection.ipinspectiondetail',{data:this.$stateParams.data});
     }
 }
 

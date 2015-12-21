@@ -1,168 +1,147 @@
 'use strict';
 import $log from 'hlog';
 
-const HTTP = new WeakMap();
-const REST = new WeakMap();
+class IpDetailService {
+    constructor(dataService) {
+        this.dataService = dataService;
+    }
 
-class IpDetailService
-{
-  constructor ($http, restService) {
-    HTTP.set(this, $http);
-    REST.set(this,restService);
-  }
+    getIpInspectionMemo(qryParms) {
+        return this.dataService.getIpInspectionDetailsMemo(qryParms).then(result => result.data);
+    }
 
+    getIpInspectionDetails(qryParms) {
+        return this.dataService.getIpInspectionDetails(qryParms).then(result => result.data);
+    }
 
-  getIpInspectionMemo (qryParms) {
-    let url = REST.get(this).getUrl() + '/IPInspection/memotext';
+    getStandardRemarkData(){
+        return this.dataService.getIpStandardRemarkData().then(result => result.data);
+    }
 
-       return HTTP.get(this).put(url,
-    {
-    businessUnit: "DEM",
-    masterBusinessUnit: "MBU",
-    restrictCustomer: "N/A",
-    restrictSupplier: "222",
-    restrictSupplierSite: null,
-    loginId: "vps",
-    lastName: "Systems",
-    firstName: "Portal",
-    critType: "X",
-    critSN: "64",
-    critRev: "7",
-    critCode: "16967-3",
-    memoRequestDTO: {
-                    moduleType: "IP",
-                    rStatus: "A",
-                    mtsn: "28"
-    },
-     securityGroupMap: {
-          80: {
-              acSecurityGroupPk: 80,
-              securityGroup: "SUPPLIER",
-              securityDesc: null,
-              businessUnit: "DEM",
-              itarAllowFindPartForm: "T",
-              itarAllowFindProcessForm: "T",
-              allowDashboardConfig: "F",
-              allowProprietaryAttachments: "F",
-              allowDenyCaType: "F",
-              allowDenyChType: "F",
-              allowDenyDmType: "F",
-              allowDenyNcType: "F",
-              allowDenyAmType: "F",
-              allowDenySprType: "F",
-              allowEnterpriseIdChange: "F",
-              allowToReprintSerialnum: "F",
-              enablePartControl: "F",
-              allowPartHoldRelease: "F",
-              allowCombAccessToTooltypes: "F",
-              allowWoCloseVerification: "T",
-              allowAmUseCriteriaStatus: "F",
-              allowGtUseCriteriaStatus: "F",
-              allowIpUseCriteriaStatus: "F",
-              allowRiUseCriteriaStatus: "F",
-              allowViewArchive: "T",
-              allowQueryLbuCodeMaint: "F",
-              allowModifyAltOperation: "T",
-              limitUserToCurrOp: "T",
-              rstatus: "A"
-          }
-      }
-    }).then(result => result.data);
-  }
+    getIpStandardRemarkMemo(qryParms){
 
-  getIpInspectionDetails (qryParms) {
-    let url = REST.get(this).getUrl() + '/IPInspection';
-    $log.info('getIpInspectionDetails(), accessing url: ' + url);
-    $log.warn('Parms ' + JSON.stringify(qryParms));
+        let parms = {
+            rStatus: 'A',
+            mtsn: qryParms.standardTextMtsn,
+            moduleType: 'G'
+        }
 
-      /*
-    let myParms = {
-        businessUnit: qryParms.businessUnit,
-      masterBusinessUnit: qryParms.masterBusinessUnit,
-      orderNum: qryParms.orderNum,
-      operation: qryParms.operation,
-      stepOrder: qryParms.stepOrder,
-      subStepOrder: qryParms.stepOrderSub,
-      serials: qryParms.serials,
-        ipType: qryParms.ipType
+        return this.dataService.getIpStandardRemarkMemo(parms).then(result => result.data);
+    }
 
-      businessUnit: "DEM",
-      masterBusinessUnit: "MBU",
-      orderNum: "BOB100",
-      operation: "0300",
-      stepOrder: 1,
-      subStepOrder: 1,
-      serials: ["B15060107", "B15060108", "B15060109", "B15060110"],
-      ipType: "DEFAULT",
-      lotQty: 1,
-      location: null,
-      factory: null,
-      workCenter: null,
-      drawingRev: null,
-      releaseNum: null,
-      warehouse: null,
-      programCode: null,
-      processCodes: ["CLEAN","EXTERNAL"],
-      partGroup: null,
-      commRefNum: "4GL",
-      restrictCustomer: "N/A",
-      restrictSupplier: "222",
-      restrictSupplierSite: null,
-      loginId: "vps",
-      lastName: "Systems",
-      firstName: "Portal",
-      securityGroupMap: {
-          80: {
-              acSecurityGroupPk: 80,
-              securityGroup: "SUPPLIER",
-              securityDesc: null,
-              businessUnit: "DEM",
-              itarAllowFindPartForm: "T",
-              itarAllowFindProcessForm: "T",
-              allowDashboardConfig: "F",
-              allowProprietaryAttachments: "F",
-              allowDenyCaType: "F",
-              allowDenyChType: "F",
-              allowDenyDmType: "F",
-              allowDenyNcType: "F",
-              allowDenyAmType: "F",
-              allowDenySprType: "F",
-              allowEnterpriseIdChange: "F",
-              allowToReprintSerialnum: "F",
-              enablePartControl: "F",
-              allowPartHoldRelease: "F",
-              allowCombAccessToTooltypes: "F",
-              allowWoCloseVerification: "T",
-              allowAmUseCriteriaStatus: "F",
-              allowGtUseCriteriaStatus: "F",
-              allowIpUseCriteriaStatus: "F",
-              allowRiUseCriteriaStatus: "F",
-              allowViewArchive: "T",
-              allowQueryLbuCodeMaint: "F",
-              allowModifyAltOperation: "T",
-              limitUserToCurrOp: "T",
-              rstatus: "A"
-          }
-      }
+    getIpStandardRemarkColumns(){
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Description',
+                dataField: 'shortDesc'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Business Unit',
+                dataField: 'businessUnit'
+            }
+        ];
+    }
 
+    getIpInspectionDetailsColumns(lookups) {
+        return [
+            {
+                allowEditing: false,
+                caption: 'Criteria Code',
+                cssClass: 'readonly',
+                dataField: 'critCode',
+                width: '70px'
+            }, {
+                allowEditing: false,
+                caption: 'Description',
+                cssClass: 'readonly',
+                dataField: 'critDesc',
+                width: '141px'
+            }, {
+                caption: 'Serial Number',
+                dataField: 'serialNumber',
+                lookup: lookups.serialNumber,
+                width: '143px'
+            }, {
+                caption: 'Piece',
+                dataField: 'piece',
+                width: '57px'
+            }, {
+                caption: 'Variable Actual',
+                dataField: 'measure',
+                dataType: 'number',
+                format: 'decimal',
+                width: '57px',
+                cellTemplate: function (container, options) {
+                    if (options.data.measure) {
+                        container[0].innerText = options.data.measure;
+                        container.css('background-color', '#01FFFF');
+                    }
+                }
+            }, {
+                caption: 'Pass/Fail',
+                dataField: 'attribute',
+                lookup: lookups.passfail,
+                width: '63px'
+            }, {
+                allowEditing: false,
+                caption: 'Target',
+                cssClass: 'readonly',
+                dataField: 'target',
+                width: '51px'
+            }, {
+                allowEditing: false,
+                caption: 'Sample Qty',
+                cssClass: 'readonly',
+                dataField: 'sampleSize',
+                width: '57px'
+            }, {
+                caption: 'Pass Qty',
+                dataField: 'passQty',
+                width: '57px',
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.passQty;
+                    if (options.data.passQty > 0) {
+                        container.css('background-color', '#01FF33');
+                    }
+                }
+            }, {
+                caption: 'Fail Qty',
+                dataField: 'failQty',
+                width: '57px',
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.failQty;
+                    if (options.data.failQty > 0) {
+                        container.css('background-color', 'red');
+                    }
+                }
+            }, {
+                caption: 'Status',
+                dataField: 'operationStatus',
+                lookup: lookups.statusCodes,
+                width: '66px'
+            }, {
+                caption: 'Defect Code',
+                dataField: 'defectCode',
+                lookup: lookups.defectCode,
+                width: '66px'
+            }, {
+                allowEditing: false,
+                caption: 'Row Order',
+                cssClass: 'readonly',
+                dataField: 'rowOrder',
+                width: '57px'
+            }
+        ];
+    }
 
-      }
-        $log.error('myParms ' + JSON.stringify(myParms));
-        */
-
-        return HTTP.get(this).put(url, qryParms/* myParms qryParms*/
-   ).then(result => result.data);
-  }
-
-  static dataFactory ($http,restService) {
-    $log.info( 'datafactory');
-    return new IpDetailService($http, restService);
-  }
+    static factory(dataService) {
+        return new IpDetailService(dataService);
+    }
 }
 
-IpDetailService.dataFactory.$inject = ['$http', 'restService'];
-
-angular.module('IpDetailService', [])
-      .factory('IpDetailService', IpDetailService.dataFactory);
+IpDetailService.factory.$inject = ['dataService'];
 
 export default IpDetailService;

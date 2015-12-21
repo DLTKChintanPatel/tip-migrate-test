@@ -18,6 +18,9 @@ class User {
     syncLocal(){
         $log.error("syncLocal SYNCING");
         USER_DATA.set(this,angular.merge({}, USER_DATA.get(this), this.$localStorage.initialData));
+
+        //FLUSH
+        this.$localStorage.$reset();
     }
 
     getUserData(){
@@ -29,10 +32,17 @@ class User {
         return this.getUserData()[key];
     }
 
-
-    /**
+     /**
      * BUISNESS AX
      */
+
+     setBusinessUnit(businessUnit){
+         let currentBu = this.getBusinessUnit();
+         if(!angular.equals(currentBu,businessUnit)) {
+             $log.info('CURRENT BU = ',currentBu,' setting to ',businessUnit);
+             USER_DATA.get(this)['businessUnit'] = businessUnit;
+         }
+     }
 
     getLoginId(){
         return this.getUserValue('loginId');

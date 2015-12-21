@@ -1,5 +1,5 @@
 'use strict';
-import '/styles/devExTheme.css!';
+
 import template from './ncCreate.html!text';
 import controller from './ncCreate.controller';
 import './ncCreate.css!';

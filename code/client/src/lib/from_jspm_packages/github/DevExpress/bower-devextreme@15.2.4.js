@@ -1,0 +1,1 @@
+module.exports = require("github:DevExpress/bower-devextreme@15.2.4/js/dx.all.debug.js");

@@ -1,5 +1,4 @@
 'use strict';
-import '/styles/devExTheme.css!';
 
 import template from './iptraceability.html!text';
 import controller from './iptraceability.controller';

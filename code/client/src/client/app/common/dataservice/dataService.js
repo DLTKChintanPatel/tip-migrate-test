@@ -28,8 +28,10 @@ class DataService{
 
     doPut(api, queryData){
         let url = this.API_BASE_URL + api;
-        $log.info('DataService::doPut to [',url,'] parms [',queryData,']');
-        return HTTP.get(this).put(url, queryData);
+        let queryJson = angular.toJson(queryData);
+
+        $log.info('DataService::doPut to [',url,'] parms [',queryJson,']');
+        return HTTP.get(this).put(url, queryJson);
         /*
         var promise = HTTP.get(this).put(url, queryData).then( result => {
 
@@ -56,8 +58,31 @@ class DataService{
         return this.doPut('IPInspectionListing',this.getUser().getUserData());
     }
 
+    getIpInspectionDetails (qryParms) {
+        return this.doPut('IPInspection',qryParms);
+    }
+
+    getIpInspectionDetailsMemo(qryParms){
+        return this.doPut('IPInspection/memotext',qryParms);
+    }
+
+    getIpStandardRemarkData(){
+        let params = {
+            businessUnit : this.getUser().getUserData()['businessUnit'],
+            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit']
+        }
+
+        return this.doPut('getStandardRemarks',params);
+    }
+
+    getIpStandardRemarkMemo(qryParms){
+        qryParms['businessUnit']=this.getUser().getUserData()['businessUnit'];
+
+        return this.doPut('memo',qryParms);
+    }
+
     login(loginId){
-        return this.put('iframe/login',{loginId:loginId});
+        return this.doPut('iframe/login',{loginId:loginId});
     }
 
     getNonconformanceList(user) {

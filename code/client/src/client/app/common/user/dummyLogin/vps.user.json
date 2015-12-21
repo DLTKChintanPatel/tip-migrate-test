@@ -1,7 +1,7 @@
 {
     "message": null,
     "isAuthenticated": true,
-    "businessUnit": "DEM",
+    "businessUnit": "MK1",
     "masterBusinessUnit": "MBU",
     "restrictCustomer": null,
     "restrictSupplier": "222",

@@ -2,7 +2,6 @@ import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
 
-
 import Common from './common/common';
 import Components from './components/components';
 import AppComponent from './app.component';
@@ -31,6 +30,7 @@ let appModule = angular.module('app', [
                     user: function(userService, $localStorage){
                         "use strict";
                         $log.info("in /app resolve, valdiating user");
+                        $localStorage.$sync();
                         var aUser = userService.validateUser($localStorage.initialData);
                         return aUser;
                     }
@@ -40,7 +40,7 @@ let appModule = angular.module('app', [
     })
     .config(($logProvider) => {
         "use strict";
-        $logProvider.debugEnabled=true;
+        $logProvider.debuEnabled=true;
     })
     .config((restServiceProvider) => {
         restServiceProvider.setBaseUrl('http://localhost:8080');
@@ -52,26 +52,19 @@ let appModule = angular.module('app', [
 
     .run(
         ['PrintToConsole', function(PrintToConsole) {
-            PrintToConsole.active = true;
-        }])
+        PrintToConsole.active = true;
+    }])
 
-    .run( ($state,$rootScope, $stateParams) => {
+    .run( ($state,$rootScope) => {
         "use strict";
-        $rootScope.$on('$stateChangeError',function(event, toState, toParams, fromState, fromParams, error) {
+        let deRegistrationCallback = $rootScope.$on('$stateChangeError',function(event, toState, toParams, fromState, fromParams, error) {
             event.preventDefault();
             $state.get('error').error = error;
             $state.go('error');
         });
 
-        // It's very handy to add references to $state and $stateParams to the $rootScope
-        // so that you can access them from any scope within your applications.For example,
-        // <li ng-class="{ active: $state.includes('contacts.list') }"> will set the <li>
-        // to active whenever 'contacts.list' or one of its decendents is active.
-        //https://github.com/angular-ui/ui-router/blob/gh-pages/sample/app/app.js
-        $rootScope.$state = $state;
-        $rootScope.$stateParams = $stateParams;
-
-    })
+        $rootScope.$on('$destroy',deRegistrationCallback);
+    });
 
 function ConfigureHttpProvider ($httpProvider) {
     $log.info('Configuring httpProvider');

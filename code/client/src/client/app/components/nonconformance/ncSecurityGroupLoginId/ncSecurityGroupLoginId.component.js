@@ -1,5 +1,5 @@
 'use strict';
-import '/styles/devExTheme.css!';
+
 import template from './ncSecurityGroupLoginId.html!text';
 import controller from './ncSecurityGroupLoginId.controller';
 import './ncSecurityGroupLoginId.css!';

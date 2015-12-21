@@ -49,7 +49,7 @@ class NcReassignController extends NonConformanceController{
                         department: data.department,
                         loginId: data.loginId,
                         approvalGroup: data.approvalGroup
-                    }
+                    };
                 }
             },
             selection: { mode: 'single' },

@@ -1,6 +1,4 @@
 'use strict';
-import '/styles/devExTheme.css!';
-
 import template from './ipinspectiondetail.html!text';
 import controller from './ipinspectiondetail.controller';
 import './ipinspectiondetail.css!';

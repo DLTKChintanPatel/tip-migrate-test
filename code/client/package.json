@@ -9,14 +9,14 @@
     "test": "gulp test"
   },
   "dependencies": {
-    "body-parser": "^1.14.1",
+    "body-parser": "^1.14.2",
     "express": "^4.13.3",
     "morgan": "^1.6.1",
     "serve-favicon": "^2.3.0"
   },
   "devDependencies": {
     "bardjs": "^0.1.8",
-    "browser-sync": "^2.10.0",
+    "browser-sync": "^2.10.1",
     "chai": "^3.4.1",
     "chai-as-promised": "^5.1.0",
     "chalk": "^1.1.1",
@@ -62,6 +62,7 @@
     "gulp-uglify": "^1.5.1",
     "gulp-useref": "^3.0.3",
     "gulp-util": "^3.0.7",
+    "jspm": "^0.16.18",
     "karma": "^0.13.15",
     "karma-chai": "^0.1.0",
     "karma-chai-sinon": "^0.1.5",
@@ -86,13 +87,14 @@
     "rimraf": "^2.4.4",
     "sinon": "^1.17.2",
     "sinon-chai": "^2.8.0",
-    "wiredep": "^3.0.0-beta",
+    "systemjs-builder": "^0.14.14",
+    "wiredep": "^3.0.0",
     "yargs": "^3.31.0"
   },
   "jspm": {
     "dependencies": {
       "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@^0.9.3",
-      "DevExpress/bower-devextreme": "github:DevExpress/bower-devextreme@^15.2.3",
+      "DevExpress": "github:DevExpress/bower-devextreme@^15.2.4",
       "angular": "github:angular/bower-angular@^1.4.8",
       "angular-animate": "github:angular/bower-angular-animate@^1.4.8",
       "angular-mocks": "npm:angular-mocks@^1.4.8",
@@ -118,6 +120,7 @@
     "devDependencies": {
       "babel": "npm:babel-core@^5.8.30",
       "babel-runtime": "npm:babel-runtime@^5.8.29",
+      "clean-css": "npm:clean-css@^3.4.8",
       "core-js": "npm:core-js@^1.2.3"
     },
     "overrides": {
@@ -131,7 +134,7 @@
           "exports": "Globalize"
         }
       },
-      "github:DevExpress/bower-devextreme@15.2.3": {
+      "github:DevExpress/bower-devextreme@15.2.4": {
         "dependencies": {
           "jquery": "github:components/jquery",
           "globalize": "github:jquery/globalize@0.1.1"
@@ -141,7 +144,8 @@
           "deps": [
             "jquery",
             "globalize"
-          ]
+          ],
+          "exports": "DevExpress"
         }
       }
     }

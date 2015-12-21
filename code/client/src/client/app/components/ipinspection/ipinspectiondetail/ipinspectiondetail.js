@@ -2,10 +2,11 @@
 import angular from 'angular';
 import 'angular-ui-router';
 import ipinspectiondetailComponent from './ipinspectiondetail.component';
+import ipInspectionDetailService from './ipinspectiondetail.svc';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/bower-devextreme';
+import * as dx from 'DevExpress';
 
 let ipinspectiondetailModule = angular.module('ipinspectiondetail', [
 	'ui.router'
@@ -14,12 +15,13 @@ let ipinspectiondetailModule = angular.module('ipinspectiondetail', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.ipinspectiondetail', {
+            .state('app.ipinspection.ipinspectiondetail', {
                 url: '/ipinspectiondetail',
                 params: { data: null },
                 template: '<ipinspectiondetail></ipinspectiondetail>'
             });
     })
-.directive('ipinspectiondetail', ipinspectiondetailComponent);
+    .directive('ipinspectiondetail', ipinspectiondetailComponent)
+    .factory('ipDetailService',ipInspectionDetailService.factory);
 
 export default ipinspectiondetailModule;

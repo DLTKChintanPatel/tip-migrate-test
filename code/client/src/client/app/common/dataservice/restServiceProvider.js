@@ -1,7 +1,7 @@
 /**
  * Created by cmorton on 12/4/15.
  */
-'use strict'
+'use strict';
 
 class RestServiceProvider {
     constructor() {

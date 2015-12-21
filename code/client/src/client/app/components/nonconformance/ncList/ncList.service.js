@@ -1,6 +1,6 @@
-﻿"use strict";
-import $log from "hlog";
-import lodash from "lodash";
+﻿'use strict';
+import $log from 'hlog';
+import lodash from 'lodash';
 
 class NcListService {
 
@@ -11,12 +11,14 @@ class NcListService {
 
         this.activate();
     }
-    getData(user) {
-        return this.dataservice.getNonconformanceList(user)
-            .then(function(data) {
-                const message = data.message;
-                const nonconformanceList = data.nonconformanceList;
-                const dataMapper = function(obj) {
+
+    getData() {
+        return this.dataservice.getNonconformanceList()
+            .then(function (data) {
+                var message = data.message;
+                var nonconformanceList = data.nonconformanceList;
+
+                var dataMapper = function (obj) {
                     //Column Caption	Data Type	Query mapping
                     //Serial Number	    String	    sn
                     //NC Number	        String	    Ncnumber
@@ -39,23 +41,26 @@ class NcListService {
                         "DateStarted": obj.ncDateCreat,
                         "StartedBy": obj.ncInspector,
                         "DateCompleted": obj.ncDateCls,
-                        "CompletedBy": obj.whoModified,
-                        "PartNumber": obj.ncPn,
-                        "PartDescription": obj.partDesc
+                        "CompletedBy": obj.whoModified
                     };
                 };
-                const result = lodash.map(nonconformanceList, dataMapper);
+
+                var result = lodash.map(nonconformanceList, dataMapper);
+                //debugger;
+                $log.info(lodash);
                 return result;
             });
     }
+
     activate() {
         $log.info("NcListService::activate");
     }
+
     static factory($q, dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new NcListService($q, dataService);
     }
 }
 
-NcListService.factory.$inject = ["$q", "dataService"];
+NcListService.factory.$inject = ['$q', 'dataService'];
 export default NcListService;

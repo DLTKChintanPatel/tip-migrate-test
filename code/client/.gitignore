@@ -10,3 +10,5 @@ tempFiles
 .idea
 report/
 sh.exe.stackdump
+build/
+dist/

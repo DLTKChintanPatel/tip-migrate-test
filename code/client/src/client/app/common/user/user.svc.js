@@ -16,6 +16,8 @@ class UserService {
         this.$localStorage = $localStorage;
     }
 
+
+    //TODO: Wrap this entier thing in a promise so we can reject it to force the router to re-resolve
     validateUser(initialData){
         this.postMessageData = angular.fromJson(initialData);
         $log.info("PostMessageData from $localStorage is: ",this.postMessageData);
@@ -28,35 +30,40 @@ class UserService {
          */
 
         if(this.postMessageData.dummyLogin){
-            return REST.get(this).getHttp().get('./user.json').then(result => {
-                this.userData = result.data;
-                $log.info('Login got ', angular.fromJson(this.userData));
-
-                if (!this.userData.isAuthenticated) {
-                    throw "User is not authorized";
-                }
-
-                this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
-                REST.get(this).setUser(this.user);
-
-                return this.user;
+            return REST.get(this).getHttp().get('./'+this.loginId+'.user.json').then(result => {
+                return this.processResult(result);
             });
         }else {
-
             return REST.get(this).login(this.loginId).then(result => {
-                this.userData = result.data;
-                $log.info('Login got ', angular.fromJson(this.userData));
-
-                if (!this.userData.isAuthenticated) {
-                    throw "User is not authorized";
-                }
-
-                this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
-                REST.get(this).setUser(this.user);
-
-                return this.user;
+                return this.processResult(result);
             });
         }
+    }
+
+    processResult(result){
+        this.userData = result.data;
+        $log.info('Login got ', angular.fromJson(this.userData));
+
+        if (!this.userData.isAuthenticated) {
+            throw "User is not authorized";
+        }
+
+        this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
+
+        //TODO: email, 12/15/15 The business unit value from the postMessage takes precedence over the business unit pulled in the login process.   No other values from login should need to replace PostMessage values.
+        //per above
+        this.user.setBusinessUnit(this.postMessageData.businessUnit);
+
+        REST.get(this).setUser(this.user);
+
+        //flush storage
+        this.$localStorage.$reset();
+        return this.user;
+    }
+
+    static factory(dataService, $localStorage) {
+        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
+        return new UserService(dataService,$localStorage);
     }
 }
 

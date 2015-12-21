@@ -439,7 +439,7 @@ class WostatusController {
                         PartNumber: '124',
                         Description: 'Some Description'
                     }]
-               }
+               };
      }
 
     get gridConfigurationNonconformance() {

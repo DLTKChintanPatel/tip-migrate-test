@@ -1,5 +1,5 @@
 'use strict';
-import '/styles/devExTheme.css!';
+
 import template from './tcDetailConfiguration.html!text';
 import controller from './tcDetailConfiguration.controller';
 import './tcDetailConfiguration.css!';

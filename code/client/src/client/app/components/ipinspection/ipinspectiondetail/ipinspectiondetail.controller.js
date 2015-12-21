@@ -1,124 +1,129 @@
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
+import IpInspectionController from '../ipinspection.controller';
 
-class IpinspectiondetailController extends ComponentController {
-    constructor(IpDetailService, $state, $stateParams, dataService, $q) {
-        super('ipinspectiondetail', dataService, $state, $q);
+class IpinspectiondetailController extends IpInspectionController {
+    constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection) {
+        super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true);
 
-        this.Instructions = "Instructions will be presented to the user at a Criteria Level, including any attachments and Visible Image Presentation.";
-        this.StandardRemark = "Example of Standard Remark / Attachment that will auto populate the Result Remarks text box if selected";
-        this.ipdetailservice = IpDetailService;
+        this.instructions = "";
+
+        this.ipDetailService = ipDetailService;
+
         this.operationStatus = [];
         this.defectCode = [];
-        this.$stateParams = $stateParams;
+
+        this.gridConfiguration = null;
+
+        this.specificCriteriaDTOList = null;
+        this.entryStateParameters = null;
+        this.data = null;
+
+        //standard remarks
+        this.standardRemarkData = null;
+        this.standardRemark = null;
+        this.standardRemarkGridConfiguration = null;
+        this.standardRemarkModalValue = null;
 
         this.activate();
     }
 
     activate() {
-        this.getGridAndData();
-        this.standardRemarkGridConfiguration = this.RenderStandardRemarkGrid();
+
+        //Do we need to check on three parms for this.
+        if (angular.isObject(this.$stateParams.data)) {
+            //make sure we have these
+            this.entryStateParameters = this.$stateParams.data;
+            //these are called in parrallel
+
+            this.getGridAndData();
+            this.getStandardRemarkGridAndData();
+        }
     }
 
-    RenderStandardRemarkGrid() {
-        var data = [
-            {
-                "ID": 1,
-                "Description": "Example Standard Remark 1",
-                "BusinessUnit": "PRD"
-            },
-            {
-                "ID": 2,
-                "Description": "Example Standard Remark 2",
-                "BusinessUnit": "PRD"
-            },
-            {
-                "ID": 3,
-                "Description": "Example Standard Remark 3",
-                "BusinessUnit": "PRD"
-            },
-            {
-                "ID": 4,
-                "Description": "Example Standard Remark 4",
-                "BusinessUnit": "PRD"
-            }
-        ];
+    navToShowHeader() {
+        $log.info("NavToShowHeader");
+        this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
+    }
 
-        var gridColumns = [
-            {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Description',
-                // cssClass: 'readonly',
-                dataField: 'Description'
-            }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Business Unit',
-                // cssClass: 'readonly',
-                dataField: 'BusinessUnit'
-            }
-        ];
+    NavToIpInspection() {
+        $log.info("NavToIpInspection");
+        this.$state.go('app.ipinspection.ipinspectionlist', {data: this.entryStateParameters});
+    }
+
+    NavToNcCriteriaSelect() {
+        $log.info("NavToNcCriteriaSelect");
+        this.$state.go('app.ipinspection.ipnccriteriaselect');
+    }
+
+    changeInstructions(e) {
+        $log.info('changeInstructions');
+        $log.info(angular.toJson(e.data));
+
+        if (angular.isDefined(e) && angular.isObject(e.data)) {
+            $log.info('ip memo()');
+
+            let parms = {
+                serialNum: e.data.serialNumber,
+                stepOrder: this.$stateParams.data.stepOrder,
+                stepOrderSub: this.$stateParams.data.stepOrderSub
+            };
+
+            return this.ipDetailService.getIpInspectionMemo(parms)
+                .then(data => {
+                    this.instructions = data.text;
+                    return this.instructions;
+                });
+        }
+        else {
+            this.instructions = '';
+        }
+    }
+
+    getIpStandardRemarkMemo(selectedRowData) {
+        $log.info('IpInspectionDetailController::getIpStandardRemarkMemo()', angular.toJson(selectedRowData));
+
+        this.ipDetailService.getIpStandardRemarkMemo(selectedRowData)
+        .then(data => {
+           this.standardRemarkModalValue = (data.text ? '\n'+ data.text : '');
+        });
+    }
+
+    appendStandardRemarkModalValue(){
+        this.standardRemark = (this.standardRemark ? this.standardRemark : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
+    }
+
+    clearStandardRemarkModalValue(){
+        this.standardRemarkModalValue=null;
+    }
+
+    renderStandardRemarkGrid() {
 
         var gridConfig = {
-            dataSource: data,
+            bindingOptions: {
+                dataSource: 'vm.standardRemarkData'
+            },
+            columns: this.ipDetailService.getIpStandardRemarkColumns(),
             allowColumnReordering: true,
             allowColumnResizing: true,
             columnAutoWidth: true,
             editing: {
                 editMode: 'cell',
-                editEnabled: true
+                editEnabled: false
             },
             paging: {pageSize: 3},
             wordWrapEnabled: true,
             selection: {mode: 'single'},
-            columns: gridColumns
+            onSelectionChanged: (e) => {
+                if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                    this.getIpStandardRemarkMemo(e.selectedRowsData[0]);
+                }
+            }
         };
         return gridConfig;
     }
 
-
-    NavToShowHeader() {
-        $log.info("NavToShowHeader");
-        location.href = '#app/ipshowheader';
-    };
-
-    NavToIpInspection() {
-        $log.info("NavToIpInspection");
-        location.href = '#app/ipinspection';
-    }
-
-    NavToNcCriteriaSelect() {
-        $log.info("NavToNcCriteriaSelect");
-        location.href = '#app/ipnccriteriaselect';
-    }
-
-    changeInstructions(e) {
-        $log.info('changeInstructions');
-        $log.info(e.data);
-
-        if (undefined !== e.data) {
-            $log.info('ip memo()');
-            $log.info('e.data')
-            let parms = {
-                serialnum: this.$stateParams.serialnum,
-                steporder: this.$stateParams.steporder,
-                substeporder: this.$stateParams.substeporder
-            };
-
-            return this.ipdetailservice.getIpInspectionMemo(parms)
-                .then(data => {
-                    this.Instructions = data.text;
-                    return this.gridConfig;
-                });
-        }
-        else {
-            this.Instructions = '';
-        }
-    }
-
-    RenderTipTech() {
+    renderTipTech() {
 
         // Lookup Data for drop downs
         var passFail = [
@@ -150,119 +155,14 @@ class IpinspectiondetailController extends ComponentController {
             }
         };
 
-        var gridColumns = [
-            {
-                alignment: this.config.columns.alignment.center,
-                allowEditing: false,
-                caption: 'Criteria Code',
-                cssClass: 'readonly',
-                dataField: 'critCode',
-                width: '70px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                allowEditing: false,
-                caption: 'Description',
-                cssClass: 'readonly',
-                dataField: 'critDesc',
-                width: '141px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Serial Number',
-                dataField: 'serialNumber',
-                lookup: lookups.serialNumber,
-                width: '143px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Piece',
-                dataField: 'piece',
-                width: '57px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Variable Actual',
-                dataField: 'measure',
-                dataType: this.config.columns.dataType.number,
-                format: this.config.columns.format.decimal,
-                width: '57px',
-                cellTemplate: function (container, options) {
-                    $log.info("container", container);
-                    $log.info("options", options);
-                    $log.info("VariableActual", options.data.measure);
-                    if (options.data.measure !== null) {
-                        container[0].innerText = options.data.measure;
-                        container.css('background-color', '#01FFFF');
-                    }
-                }
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Pass/Fail',
-                dataField: 'attribute',
-                lookup: lookups.passfail,
-                width: '63px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                allowEditing: false,
-                caption: 'Target',
-                cssClass: 'readonly',
-                dataField: 'target',
-                width: '51px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                allowEditing: false,
-                caption: 'Sample Qty',
-                cssClass: 'readonly',
-                dataField: 'sampleSize',
-                width: '57px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Pass Qty',
-                dataField: 'passQty',
-                width: '57px',
-                cellTemplate: function (container, options) {
-                    $log.info("options", options);
-                    if (options.data.passQty > 0) {
-                        container[0].innerText = options.data.passQty;
-                        container.css('background-color', '#01FF33');
-                    }
-                }
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Fail Qty',
-                dataField: 'failQty',
-                width: '57px',
-                cellTemplate: function (container, options) {
-                    $log.info("options", options);
-                    if (options.data.failQty > 0) {
-                        container[0].innerText = options.data.failQty;
-                        container.css('background-color', 'red');
-                    }
-                }
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Status',
-                dataField: 'operationStatus',
-                lookup: lookups.statusCodes,
-                width: '66px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                caption: 'Defect Code',
-                dataField: 'defectCode',
-                lookup: lookups.defectCode,
-                width: '66px'
-            }, {
-                alignment: this.config.columns.alignment.center,
-                allowEditing: false,
-                caption: 'Row Order',
-                cssClass: 'readonly',
-                dataField: 'rowOrder',
-                width: '57px'
-            }
-        ];
-
         var gridConfig = {
+            bindingOptions: {
+                dataSource: 'vm.specificCriteriaDTOList'
+            },
             allowColumnReordering: true,
             allowColumnResizing: true,
             columnAutoWidth: true,
-            columns: gridColumns,
+            columns: this.ipDetailService.getIpInspectionDetailsColumns(lookups),
             editing: {
                 editMode: 'cell',
                 editEnabled: true
@@ -281,32 +181,50 @@ class IpinspectiondetailController extends ComponentController {
     getGridAndData() {
         $log.info('ip details getData()');
 
-        //Do we need to check on three parms for this.
-        if (angular.isObject(this.$stateParams.data) && angular.isDefined(this.$stateParams.data.serials)) {
-            return this.ipdetailservice.getIpInspectionDetails(this.$stateParams.data)
-                .then(data => {
-                    $log.info('JSON data :' + JSON.stringify(data));
-                    //Set the Status dropdown items list
-                    this.operationStatus = data.gOperationStatusList;
-                    $log.info('JSON data.gOperationStatusList :' + JSON.stringify(data.gOperationStatusList));
-                    //Set the Defect Code dropdown items list
-                    this.defectCode = data.defectCodeList;
-                    $log.info('JSON data.defectCodeMap :' + JSON.stringify(data.defectCodeMap));
-                    //Set the list of possible serial numbers on the inpsection.
-                    this.serialList = data.serialList;
-                    $log.info('JSON data.serialList :' + JSON.stringify(data.serialList));
-                    this.gridConfig = this.RenderTipTech();
-                    this.gridConfig.dataSource = data.specificCriteriaDTOList;
-                    $log.info('JSON data.specificCriteriaDTOList :' + JSON.stringify(data.specificCriteriaDTOList));
-                    return this.gridConfig;
-                });
-        }
-        //else{
-        //    $log.info('grid and data else ' + JSON.stringify(this.config));
-        //     this.gridConfig = this.RenderTipTech();
-        //     return this.gridConfig;
-        // }
+
+        return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
+            .then(data => {
+
+                this.data = data;
+
+                //add to ipDataObject
+                this.ipInspection.addIpData(this.data);
+
+                //Set the list of possible serial numbers on the inpsection.
+                this.serialList = data.serialList;
+
+                //Set the Status dropdown items list
+                this.operationStatus = data.gOperationStatusList;
+
+                //Set the Defect Code dropdown items list
+                this.defectCode = data.defectCodeList;
+
+                this.specificCriteriaDTOList = data.specificCriteriaDTOList;
+
+                //load grid
+                this.gridConfiguration = this.renderTipTech();
+
+
+                return this.gridConfiguration;
+            });
+
     }
+
+    getStandardRemarkGridAndData(){
+        $log.info('IpInspectionDetailController::getStandardRemarkGridAndData()');
+
+        return this.ipDetailService.getStandardRemarkData()
+        .then( data => {
+            $log.info('IpInspectionDetailController::getStandardRemarkGridAndData()).then(data => ',angular.toJson(data));
+            if(angular.isObject(data.standardRemarks)) {
+                this.standardRemarkData = data.standardRemarks;
+                this.standardRemarkGridConfiguration = this.renderStandardRemarkGrid();
+            }
+            return this.standardRemarkGridConfiguration;
+
+        });
+    }
+
 }
 
 
