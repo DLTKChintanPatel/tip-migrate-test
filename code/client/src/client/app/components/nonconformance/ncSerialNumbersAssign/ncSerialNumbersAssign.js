@@ -6,7 +6,7 @@ import ncSerialNumbersAssignComponent from './ncSerialNumbersAssign.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/bower-devextreme';
+import * as dx from 'DevExpress';
 
 let ncSerialNumbersAssignModule = angular.module('ncSerialNumbersAssign', [
 	'ui.router', 'ui.bootstrap'
