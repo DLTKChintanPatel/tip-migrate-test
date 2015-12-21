@@ -11,3 +11,4 @@ tempFiles
 report/
 sh.exe.stackdump
 build/
+dist/
