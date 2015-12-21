@@ -6,9 +6,14 @@ class NcTaskPlanController {
         this.name = 'ncTaskPlan';
         this.$log = $log;
         this.$state = $state;
-        this.$stateParams = $stateParams;
-        this.nctaskplanservice = NCTaskPlanService; 
+        NcTaskPlanController.prototype.$stateParams = $stateParams;
+        NcTaskPlanController.prototype.nctaskplanservice = NCTaskPlanService; 
         this.getNCTaskPlan();
+        this.ncStatus = this.$stateParams.ncStatus;
+        this.ncNumber = this.$stateParams.ncNumber;
+        NcTaskPlanController.prototype.dispositionCode = this.$stateParams.dispositionCode;
+        NcTaskPlanController.prototype.dispositionCauseDescription = this.$stateParams.dispositionCauseDescription; 
+        NcTaskPlanController.prototype.ResultsReadOnly = true;
         /*
         this.gridDataSourceConfiguration = {
            
@@ -170,14 +175,14 @@ class NcTaskPlanController {
                 alignment: "center",
                 dataField: 'taskComplete',
                 caption: 'Task Complete',
-                allowEditing: this.$stateParams.ncStatus === 'WCL' && this.$stateParams.allowEditKeyTaskData === 'T',
+                allowEditing: NcTaskPlanController.prototype.$stateParams.ncStatus === 'WCL' && NcTaskPlanController.prototype.$stateParams.allowEditKeyTaskData === 'T',
                 width: 65,
                 dataType: 'boolean'
             }, {
                 alignment: "center",
                 dataField: 'inspectionComplete',
                 caption: 'Inspection Complete',
-                allowEditing: this.$stateParams.ncStatus === 'WCL' && this.$stateParams.allowEditKeyTaskData === 'T',
+                allowEditing: NcTaskPlanController.prototype.$stateParams.ncStatus === 'WCL' && NcTaskPlanController.prototype.$stateParams.allowEditKeyTaskData === 'T',
                 width: 68,
                 dataType: 'boolean'
             }, {
@@ -239,13 +244,32 @@ class NcTaskPlanController {
             rowAlternationEnabled: true,
             selection: {mode: 'single'},
             wordWrapEnabled: true,
-            onCellClick: this.onCellClick
+            onCellClick: this.onCellClick,
+            onRowClick: function (e) {
+                var component = e.component, prevClickTime = component.lastClickTime;
+                component.lastClickTime = new Date();
+                var data = e.key;
+                NcTaskPlanController.prototype.dispositionCode = data.disposition;
+                NcTaskPlanController.prototype.dispositionCauseDescription = data.disLongDesc;
+                NcTaskPlanController.prototype.ResultsReadOnly = data.taskComplete === 'T' || data.inspectComplete === 'T';
+                NcTaskPlanController.prototype.nctaskplanservice.getMemoText(data.taskPlanMtsn).then(data=>{
+                    NcTaskPlanController.prototype.memoText = data.text;
+                    });
+                if (prevClickTime && (component.lastClickTime - prevClickTime < 300)) {
+                    //Double click code
+                    console.log('double click');
+                }
+                else {
+                    //Single click code
+                    console.log('single click');
+                }
+            }
         };
         return result;
     }
 
     onCellClick(clickedCell){
-        if(this.$stateParams.ncStatus === 'WCL' && this.$stateParams.allowEditKeyTaskData === 'T'){
+        if(NcTaskPlanController.prototype.$stateParams.ncStatus === 'WCL' && NcTaskPlanController.prototype.$stateParams.allowEditKeyTaskData === 'T' ){
             return;
         }
         let column = clickedCell.column;
@@ -255,16 +279,20 @@ class NcTaskPlanController {
         $log.info('clickedCell.. dataField ',dataField,' data ',angular.toJson(data));
 
         if (angular.equals(dataField,'inspectionComplete')){
-            let value = clickedCell.data.inspectionComplete;
-            clickedCell.data.inspectionComplete = !value;
-
-            if(value) {
-                clickedCell.data.dateInspected = new Date();
-            }else{
-                clickedCell.data.dateInspected = '';
+            if(data.TaskPlanType === 'I' || data.TaskPlanType === 'B'){
+                let value = clickedCell.data.inspectionComplete;
+                clickedCell.data.inspectionComplete = !value;
+            
+                if(value) {
+                    clickedCell.data.dateInspected = new Date();
+                }else{
+                    clickedCell.data.dateInspected = '';
+                }
             }
         }else if (angular.equals(dataField,'taskComplete')) {
-            $log.info("row click for task complete");
+            if(data.TaskPlanType === 'T' || data.TaskPlanType === 'B'){
+                $log.info("row click for task complete");
+            }
         }else{
             $log.info('Not processing cellclick for dataField: ',dataField);
         }

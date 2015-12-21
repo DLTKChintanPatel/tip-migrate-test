@@ -9,20 +9,20 @@
         <form class="form-horizontal">
             <label for="ncNumber" class="col-xs-2 control-label margin2">NC Number</label>
             <div class="col-xs-1 margin2">
-                <input type="text" class="form-control input-sm" id="ncNumber" placeholder="1235" readonly>
+                <input type="text" class="form-control input-sm" id="ncNumber" ng-model="vm.ncNumber" readonly>
             </div>
 
             <label for="ncStatus" class="col-xs-2 control-label">Status</label>
             <div class="col-xs-2">
-                <input type="text" class="form-control input-sm" id="ncStatus" placeholder="WCL" readonly>
+                <input type="text" class="form-control input-sm" id="ncStatus" ng-model="vm.ncStatus" readonly>
             </div>
 
             <label for="ncDisposition" class="col-xs-2 control-label">Disposition</label>
             <div class="col-xs-1">
-                <input type="text" class="form-control input-sm" id="ncDisposition" placeholder="RWK" readonly>
+                <input type="text" class="form-control input-sm" id="ncDisposition" ng-model="vm.dispositionCode" readonly>
             </div>
             <div class="col-xs-2">
-                <p class="form-control-static">Rework To Specification</p>
+                <p class="form-control-static">{{vm.dispositionCauseDescription}}</p>
             </div>
         </form>
     </div>
@@ -42,7 +42,7 @@
             <form>
                 <div class="form-group margin2">
                     <h5 class="margin2"> Disposition Task Instructions</h5>
-                    <textarea class="form-control" rows="3" readonly id="inputDispositionTaskInstructions">Instructions for currently high-lighted row for Task Code T1</textarea>
+                    <textarea class="form-control" rows="3" readonly id="inputDispositionTaskInstructions">{{vm.memoText}}</textarea>
                 </div>
             </form>
         </div>
@@ -50,7 +50,7 @@
             <form>
                 <div class="form-group margin2">
                     <h5 class="margin2">Results</h5>
-                    <textarea class="form-control" rows="3" id="inputResults"></textarea>
+                    <textarea class="form-control" ng-readonly="vm.ResultsReadOnly" rows="3" id="inputResults"></textarea>
                 </div>
             </form>
         </div>
