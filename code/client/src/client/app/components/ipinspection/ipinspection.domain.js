@@ -128,14 +128,21 @@ class IpInspectionDomain {
         return this.lotQty - (this.qtyAccepted + this.qtyMrb);
     }
 
+    get serialList(){
+        return this.getIpData()['serialList'];
+    }
+
     isIpClosed(){
         return angular.isEqual(this.ipsnStatus,'C');
     }
 
     dumpToLog(){
+        /*
         angular.forEach(this.getIpData(), (value,key) => {
             $log.info('ipDomain [',key,'] [',value,']');
         });
+        */
+        $log.info('ipDomain ',IP.get(this));
     }
     static factory () {
         return new IpInspectionDomain();

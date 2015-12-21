@@ -23,6 +23,7 @@ class IpinspectiondetailController extends IpInspectionController {
         this.standardRemarkData = null;
         this.standardRemark = null;
         this.standardRemarkGridConfiguration = null;
+        this.standardRemarkModalValue = null;
 
         this.activate();
     }
@@ -84,8 +85,16 @@ class IpinspectiondetailController extends IpInspectionController {
 
         this.ipDetailService.getIpStandardRemarkMemo(selectedRowData)
         .then(data => {
-           this.standardRemark = (this.standardRemark ? this.standardRemark : '') + (data.text ? '\n'+ data.text : '');
+           this.standardRemarkModalValue = (data.text ? '\n'+ data.text : '');
         });
+    }
+
+    appendStandardRemarkModalValue(){
+        this.standardRemark = (this.standardRemark ? this.standardRemark : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
+    }
+
+    clearStandardRemarkModalValue(){
+        this.standardRemarkModalValue=null;
     }
 
     renderStandardRemarkGrid() {
