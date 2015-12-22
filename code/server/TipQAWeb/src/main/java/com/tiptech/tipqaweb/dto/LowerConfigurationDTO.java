@@ -1,11 +1,13 @@
 package com.tiptech.tipqaweb.dto;
 
+import java.math.BigDecimal;
+
 public class LowerConfigurationDTO {
 
     private String llSerialNumber;
     private String lotCode;
     private String heatCode;
-    private String llQuantity;
+    private BigDecimal llQuantity;
     private String llPartNumber;
     private String llPartDesc;
     private String llRefDesignator;
@@ -40,11 +42,11 @@ public class LowerConfigurationDTO {
         this.heatCode = heatCode;
     }
 
-    public String getLlQuantity() {
+    public BigDecimal getLlQuantity() {
         return llQuantity;
     }
 
-    public void setLlQuantity(String llQuantity) {
+    public void setLlQuantity(BigDecimal llQuantity) {
         this.llQuantity = llQuantity;
     }
 

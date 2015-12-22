@@ -4,8 +4,6 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
-import com.tiptech.tipqadatamodel.dto.FindPersonResponseDTO;
-import com.tiptech.tipqadatamodel.dto.HeatCodeDTO;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import java.math.BigDecimal;
@@ -253,26 +251,23 @@ public class ItemDAO extends BaseDAO {
         return configCount;
     }
 
-    public List<HeatCodeDTO> getHeatCodes(String workOrder, String llPartNumber, String llComponentBomConfigID, String businessUnit, String serialNumber, String lotCode) {
+    public List<GWorkOrdersPickList> getPickListValues(String workOrder, String llPartNumber, String llComponentBomConfigID, String businessUnit, String masterBusinessUnit) {
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(businessUnit);
+        businessUnitList.add(masterBusinessUnit);
+
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("component", llPartNumber));
-        // ------------------------------------------------------
-        // TODO: RJH - We should add this back once the schema for test_77 is updated.
-        
-        // cr.add(Restrictions.eq("lLComponentBomConfigId", llComponentBomConfigID));
-        // ------------------------------------------------------
-        cr.add(Restrictions.isNotNull("heatCode"));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-       
-        if (!StringUtils.isEmpty(serialNumber)) {
-            cr.add(Restrictions.eq("serialNumber", serialNumber));
+        if (llComponentBomConfigID == null) {
+            cr.add(Restrictions.isNull("lLComponentBomConfigId"));
+        } else {
+            cr.add(Restrictions.eq("lLComponentBomConfigId", llComponentBomConfigID));
         }
-        if (!StringUtils.isEmpty(lotCode)) {
-            cr.add(Restrictions.eq("batchLotCode", lotCode));
-        }
-        List<HeatCodeDTO> heatCodeDTOList = cr.list(); 
-        return heatCodeDTOList;
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GWorkOrdersPickList> gWorkOrdersPickListList = cr.list(); 
+        return gWorkOrdersPickListList;
     }
 }
