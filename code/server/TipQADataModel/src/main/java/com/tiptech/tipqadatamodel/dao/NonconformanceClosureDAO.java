@@ -1,6 +1,8 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
@@ -9,9 +11,11 @@ import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -233,7 +237,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         sql.append("SELECT G_DISP_CODES.MRP_DIS_CODE, NC_SERIAL_MASTER.SN \n");
         sql.append("FROM NCLINE_D \n");
         sql.append("  LEFT JOIN G_DISP_CODES ON (NCLINE_D.DISPOSITION=G_DISP_CODES.DIS_CODE) \n");
-        sql.append("  AND (G_DISP_CODES.BUSINESS_UNIT IN (:businesUnit, :masterBusinessUnit)), NC_SERIAL_CLS, NC_SERIAL_MASTER \n");
+        sql.append("  AND (G_DISP_CODES.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)), NC_SERIAL_CLS, NC_SERIAL_MASTER \n");
         sql.append("WHERE (NCLINE_D.NCSN = :ncsn) \n");
         sql.append("AND (G_DISP_CODES.R_STATUS = 'A') \n");
         sql.append("AND ((NCLINE_D.NCSN = NC_SERIAL_CLS.NCSN) \n");
@@ -243,7 +247,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         sql.append("  AND (NC_SERIAL_MASTER.BUSINESS_UNIT = NC_SERIAL_CLS.BUSINESS_UNIT)) \n");
         sql.append("AND (NC_SERIAL_MASTER.MOD_LINK_TRANSACT_SN > 0) \n");
         sql.append("AND (NCLINE_D.BUSINESS_UNIT = NC_SERIAL_CLS.BUSINESS_UNIT) \n");
-        sql.append("AND (NCLINE_D.BUSINESS_UNIT = :businesUnit) \n");
+        sql.append("AND (NCLINE_D.BUSINESS_UNIT = :businessUnit) \n");
         sql.append("ORDER BY NC_SERIAL_MASTER.SN \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -252,8 +256,16 @@ public class NonconformanceClosureDAO extends BaseDAO{
         query.setParameter("ncsn", ncsn);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("masterBusinessUnit", masterBusinessUnit);
-        List<String[]> queryResponse = query.list();
-        return queryResponse;
+        List queryResponse = query.list();
+        List<String[]> queryResponseStr = new ArrayList();
+        for (Object objArray : queryResponse){
+            String[] str = new String[((Object[])objArray).length];
+            for (int i=0; i<((Object[])objArray).length; i++){
+                str[i] = (String)((Object[])objArray)[i];
+            }
+            queryResponseStr.add(str);
+        }
+        return queryResponseStr;
     }
     
     public Nonconform getNonconformToUpdate(String businessUnit, Long ncsn){
@@ -268,7 +280,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         return response;
     }
     
-    public List<String> lookupIPTypeParameters(String businessUnit, Long ipsn){
+    public String[] lookupIPTypeParameters(String businessUnit, Long ipsn){
         if (businessUnit == null || ipsn == null){
             return null;//Malformed input.
         }
@@ -294,11 +306,15 @@ public class NonconformanceClosureDAO extends BaseDAO{
         query.setParameter("ipsn", ipsn);
         query.setParameter("businessUnit", businessUnit);
         //Execute query and get response:
-        List<String> queryResponse = (List)query.uniqueResult();
-        return queryResponse;
+        Object[] queryResponse = (Object[])query.uniqueResult();
+        String[] queryResponseStrings = new String[queryResponse.length];
+        for (int i=0; i<queryResponse.length; i++){
+            queryResponseStrings[i] = (String)queryResponse[i];
+        }
+        return queryResponseStrings;
     }
     
-    public IpTransact getIpTransactBySN(String businessUnit, Long ipsn, String serialNum){
+    public IpTransact getIpTransactBySN(String businessUnit, Long ipsn, String serialNum) throws Exception{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpTransact.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -307,4 +323,40 @@ public class NonconformanceClosureDAO extends BaseDAO{
         IpTransact response = (IpTransact)cr.uniqueResult();
         return response;
     }
+    
+    public IpRecordAudit queryRecordAudit(String businessUnit, Long ipsn, Long revision){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpRecordAudit.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        cr.add(Restrictions.eq("revision", revision));
+        IpRecordAudit response = (IpRecordAudit)cr.uniqueResult();
+        return response;
+    }
+    
+    public void updateRecordAudit(IpRecord ipInspection) throws Exception{
+        IpRecordAudit audit = new IpRecordAudit();
+        BeanUtils.copyProperties(audit, ipInspection);
+        commitChanges(audit);
+    }
+    
+    public Boolean commitChanges(Object objectToUpdate) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(objectToUpdate);
+            tx.commit();
+            session.close();
+            return true;
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+    }
+    
+
 }
