@@ -167,15 +167,15 @@ public class NonconformanceClosureService {
         Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
         nonconformToUpdate.setNcStatus("CLS");
         nonconformToUpdate.setNcDeptResp(userDAO.getDeptForUser(businessUnit, loginId));
-        nonconformanceService.doMrbUploadClose(nonconformToUpdate);
-        if (nonconformToUpdate.getModLinkSn() > 0 && "F".equals(nonconformToUpdate.getModLinkBroken())){
+        //nonconformanceService.doMrbUploadClose(nonconformToUpdate);
+        if (nonconformToUpdate.getModLinkSn() != null && nonconformToUpdate.getModLinkSn() > 0 && "F".equals(nonconformToUpdate.getModLinkBroken())){
             if ("IP".equals(nonconformToUpdate.getModLinkFrom())){
-                List<String> ipTypeParameters = nonconformanceClosureDAO.lookupIPTypeParameters(businessUnit, nonconformToUpdate.getModLinkSn());
+                String[] ipTypeParameters = nonconformanceClosureDAO.lookupIPTypeParameters(businessUnit, nonconformToUpdate.getModLinkSn());
                 //Lock the record:
                 recordLockingService.lockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
                 IpRecord ipInspection = inspectionDAO.getIpRecord(businessUnit, nonconformToUpdate.getModLinkSn());
                 if ("T".equals(ipInspection.getIsSerialized())){
-                    if ("T".equals(ipTypeParameters.get(0))){//Index 0 of list corresponds to createSnTransRecord.
+                    if ("T".equals(ipTypeParameters[0])){//Index 0 of list corresponds to createSnTransRecord.
                         WriteSnTestInspectRecord();
                     }
                     List<String[]> affectedSerials = nonconformanceClosureDAO.getAffectedNCSerials(businessUnit, masterBusinessUnit, ncsn);
@@ -203,14 +203,25 @@ public class NonconformanceClosureService {
                     ipInspection.setRevision(ipInspection.getRevision()+1);//Increment revision.
                     ipInspection.setWhoModified(loginId);
                     ipInspection.setDateModified(utilDAO.getDBCurrentDate());
-                    
                 }
-            }
+                //Commit any changed to ipInspection.
+                nonconformanceClosureDAO.commitChanges(ipInspection);
+                if (nonconformanceClosureDAO.queryRecordAudit(businessUnit, ncsn, revision) == null){
+                    nonconformanceClosureDAO.updateRecordAudit(ipInspection);
+                }
+                recordLockingService.unLockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
+                recordAgingInfo();//Unimplemented stub.
+            }       
         }
-        return null;
+        nonconformToUpdate.setLastEscLoginid("");
+        nonconformToUpdate.setEscsn(null);
+        nonconformanceClosureDAO.commitChanges(nonconformToUpdate);
+        response.setSuccess("T");
+        return response;
     }
     
     public void WriteSnTestInspectRecord(){}//Stub to be implemented later.
+    public void recordAgingInfo(){}//Stub to be implemented later.
     
     private void pushHeaderInfoToResponse(Nonconform nonconform, NonconformCloseResponseDTO response) throws Exception{
         response.setNcnumber(nonconform.getNcnumber());

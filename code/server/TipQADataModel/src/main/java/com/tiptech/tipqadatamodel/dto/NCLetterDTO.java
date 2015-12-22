@@ -32,6 +32,10 @@ public class NCLetterDTO {
     private Long ncLineClsPk;
     private Long lineNumber;
     private List<String> serialNumbers;
+    private Long nclineMtsn;//Added NCLetter query update.
+    private Long nclineAttachmentGrp;//Added NCLetter query update.
+    private Long nclinedAttachmentGroup;//Added NCLetter query update.
+    private String childStatus;//Added NCLetter query update.
 
     public NCLetterDTO(Object[] queryResult){
         this.ncLetter = (String)queryResult[0];
@@ -71,6 +75,13 @@ public class NCLetterDTO {
         if (queryResult[24] != null)
             this.lineNumber = ((BigDecimal)queryResult[24]).longValue();
         this.serialNumbers = null;//Is filled in later.
+        if (queryResult[25] != null)
+            this.nclineMtsn = ((BigDecimal)queryResult[25]).longValue();//Added NCLetter query update.
+        if (queryResult[26] != null)
+            this.nclineAttachmentGrp = ((BigDecimal)queryResult[26]).longValue();//Added NCLetter query update.
+        if (queryResult[27] != null)
+            this.nclinedAttachmentGroup = ((BigDecimal)queryResult[27]).longValue();//Added NCLetter query update.
+        this.childStatus = (String)queryResult[28];//Added NCLetter query update.
     }
     
     public String getNcLetter() {
@@ -279,6 +290,38 @@ public class NCLetterDTO {
 
     public void setSerialNumbers(List<String> serialNumbers) {
         this.serialNumbers = serialNumbers;
+    }
+
+    public Long getNclineMtsn() {
+        return nclineMtsn;
+    }
+
+    public void setNclineMtsn(Long nclineMtsn) {
+        this.nclineMtsn = nclineMtsn;
+    }
+
+    public Long getNclineAttachmentGrp() {
+        return nclineAttachmentGrp;
+    }
+
+    public void setNclineAttachmentGrp(Long nclineAttachmentGrp) {
+        this.nclineAttachmentGrp = nclineAttachmentGrp;
+    }
+
+    public Long getNclinedAttachmentGroup() {
+        return nclinedAttachmentGroup;
+    }
+
+    public void setNclinedAttachmentGroup(Long nclinedAttachmentGroup) {
+        this.nclinedAttachmentGroup = nclinedAttachmentGroup;
+    }
+
+    public String getChildStatus() {
+        return childStatus;
+    }
+
+    public void setChildStatus(String childStatus) {
+        this.childStatus = childStatus;
     }
 
 }

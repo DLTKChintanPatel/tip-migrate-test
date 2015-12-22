@@ -4820,3 +4820,28 @@ Response:
         }
     ]
 }
+
+------------------------------
+Nonconoformance Closure Info
+---
+
+Endpoint: /getNonconformanceClosureInfo
+
+Example Endpoint URL: http://localhost:8080/TipQAWeb/getNonconformanceClosureInfo
+
+Request:
+{
+
+    "ncNumber":"JO00012688",
+
+    "businessUnit":"DEM",
+
+    "masterBusinessUnit":"MBU",
+
+    "loginId":"jpc",
+
+    "ncsn":"",
+
+    "securityGroups":["SUPERUSER"]
+
+}
