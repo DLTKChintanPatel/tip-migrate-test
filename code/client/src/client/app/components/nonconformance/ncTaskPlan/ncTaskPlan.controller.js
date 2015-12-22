@@ -209,7 +209,7 @@ class NcTaskPlanController {
                 caption: 'Date Extended'
             }, {
                 alignment: "center",
-                dataField: 'dateCompletedBy',
+                dataField: 'dateCompleted',
                 caption: 'Date Completed',
                 allowEditing: false,
                 cssClass: 'readonly',
@@ -289,7 +289,15 @@ class NcTaskPlanController {
         }else if (angular.equals(dataField,'taskComplete')) {
             if(data.taskPlanType === 'T' || data.taskPlanType === 'B'){
                 if(data.skillLevel == null || NcTaskPlanController.prototype.skillLevels.indexOf(data.skillLevel) != -1){
+                    debugger;
                     clickedCell.data.taskComplete = !clickedCell.data.taskComplete;
+                    if(clickedCell.data.taskComplete) {
+                        clickedCell.data.dateCompleted = new Date();
+                        clickedCell.data.completedBy = NcTaskPlanController.prototype.$state.$current.locals.globals.userService.loginId;
+                    }else{
+                        clickedCell.data.dateCompleted = '';
+                        clickedCell.data.completedBy = '';
+                    }
                 }
                 else{
                     window.alert("This " + data.skillLevel + " is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.");
