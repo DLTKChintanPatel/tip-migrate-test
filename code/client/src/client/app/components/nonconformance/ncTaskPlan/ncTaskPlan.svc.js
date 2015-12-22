@@ -10,15 +10,15 @@ class NCTaskPlanService
 		HTTP.set(this, $http);
 		REST.set(this, restService);
 	}
-	getMemoText(mtsn){
+	getMemoText(data){
 		let url = REST.get(this).getUrl() + '/memo';
 		return HTTP.get(this).put(url,
 		{
-    		businessUnit: "DEM",
-    		mtsn:mtsn,
-    		masterBusinessUnit: "MBU",
-			moduleType: 'NC',
-			rStatus: 'A'
+    		businessUnit: data.businessUnit,
+    		mtsn: data.mtsn,
+    		masterBusinessUnit: data.masterBusinessUnit,
+			moduleType: data.moduleType,
+			rStatus: data.rStatus
 			
 		}
 		).then(result => {return result.data;});

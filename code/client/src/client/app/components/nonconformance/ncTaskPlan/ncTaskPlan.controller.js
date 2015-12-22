@@ -175,14 +175,16 @@ class NcTaskPlanController {
                 alignment: "center",
                 dataField: 'taskComplete',
                 caption: 'Task Complete',
-                allowEditing: NcTaskPlanController.prototype.$stateParams.ncStatus === 'WCL' && NcTaskPlanController.prototype.$stateParams.allowEditKeyTaskData === 'T',
+                allowEditing: false,
+                cssClass: (NcTaskPlanController.prototype.$stateParams.ncStatus === 'WCL' && NcTaskPlanController.prototype.$stateParams.allowEditKeyTaskData === 'T') ? '' : 'readonly',
                 width: 65,
                 dataType: 'boolean'
             }, {
                 alignment: "center",
                 dataField: 'inspectComplete',
                 caption: 'Inspection Complete',
-                allowEditing: NcTaskPlanController.prototype.$stateParams.ncStatus === 'WCL' && NcTaskPlanController.prototype.$stateParams.allowEditKeyTaskData === 'T',
+                allowEditing: false,
+                cssClass: (NcTaskPlanController.prototype.$stateParams.ncStatus === 'WCL' && NcTaskPlanController.prototype.$stateParams.allowEditKeyTaskData === 'T') ? '' : 'readonly',
                 width: 68,
                 dataType: 'boolean'
             }, {
@@ -246,30 +248,20 @@ class NcTaskPlanController {
             wordWrapEnabled: true,
             onCellClick: this.onCellClick,
             onRowClick: function (e) {
-                var component = e.component, prevClickTime = component.lastClickTime;
-                component.lastClickTime = new Date();
                 var data = e.key;
                 NcTaskPlanController.prototype.dispositionCode = data.disposition;
                 NcTaskPlanController.prototype.dispositionCauseDescription = data.disLongDesc;
                 NcTaskPlanController.prototype.resultsReadOnly = data.taskComplete === 'T' || data.inspectComplete === 'T';
-                NcTaskPlanController.prototype.ncTaskPlanService.getMemoText(data.taskPlanMtsn).then(data=>{
+                NcTaskPlanController.prototype.ncTaskPlanService.getMemoText({businessUnit:'DEM', masterBusinessUnit:'MBU', mtsn:data.taskPlanMtsn, moduleType: 'NC', rStatus: 'A'}).then(data=>{
                     NcTaskPlanController.prototype.memoText = data.text;
                     });
-                if (prevClickTime && (component.lastClickTime - prevClickTime < 300)) {
-                    //Double click code
-                    console.log('double click');
-                }
-                else {
-                    //Single click code
-                    console.log('single click');
-                }
             }
         };
         return result;
     }
 
     onCellClick(clickedCell){
-        if(NcTaskPlanController.prototype.$stateParams.ncStatus === 'WCL' && NcTaskPlanController.prototype.$stateParams.allowEditKeyTaskData === 'T' ){
+        if(NcTaskPlanController.prototype.$stateParams.ncStatus !== 'WCL' || NcTaskPlanController.prototype.$stateParams.allowEditKeyTaskData !== 'T' ){
             return;
         }
         let column = clickedCell.column;
@@ -278,12 +270,11 @@ class NcTaskPlanController {
 
         $log.info('clickedCell.. dataField ',dataField,' data ',angular.toJson(data));
 
-        if (angular.equals(dataField,'inspectionComplete')){
+        if (angular.equals(dataField,'inspectComplete')){
             if(data.taskPlanType === 'I' || data.taskPlanType === 'B'){
-                if(data.skillLevel != null && NcTaskPlanController.prototype.skillLevels.indexOf(data.skillLevel) != -1){
-                    let value = clickedCell.data.inspectionComplete;
-                    clickedCell.data.inspectionComplete = !value;
-                    if(value) {
+                if(data.skillLevel == null || NcTaskPlanController.prototype.skillLevels.indexOf(data.skillLevel) != -1){
+                    clickedCell.data.inspectComplete = !clickedCell.data.inspectComplete;
+                    if(clickedCell.data.inspectComplete) {
                         clickedCell.data.dateInspected = new Date();
                         clickedCell.data.inspectedBy = NcTaskPlanController.prototype.$state.$current.locals.globals.userService.loginId;
                     }else{
@@ -291,11 +282,17 @@ class NcTaskPlanController {
                         clickedCell.data.inspectedBy = '';
                     }
                 }
+                else{
+                    window.alert("You do not have the proper skill level to make changes to this cell");
+                }
             }
         }else if (angular.equals(dataField,'taskComplete')) {
             if(data.taskPlanType === 'T' || data.taskPlanType === 'B'){
-                if(data.skillLevel != null && NcTaskPlanController.prototype.skillLevels.indexOf(data.skillLevel) != -1){
-                    $log.info("row click for task complete");
+                if(data.skillLevel == null || NcTaskPlanController.prototype.skillLevels.indexOf(data.skillLevel) != -1){
+                    clickedCell.data.taskComplete = !clickedCell.data.taskComplete;
+                }
+                else{
+                    window.alert("You do not have the proper skill level to make changes to this cell");
                 }
             }
         }else{
