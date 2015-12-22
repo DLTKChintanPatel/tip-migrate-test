@@ -80,9 +80,11 @@ class ComponentController {
         let result = false;
         $log.info('ComponentController::hasMoreThanOneRow() ',data);
 
+        //angular.isArray(value)
+
         if(angular.isObject(data)){
             $log.info("isObject(true)!");
-            if(angular.isUndefined(data.message) || !~data.message.indexOf('error')){
+            if(angular.isUndefined(data.message) || data.message == null || !~data.message.indexOf('error')){
                 $log.info('data.message is not defined or it does not contain the word error');
                 if(data.length > 1){
                     $log.info('data.length > 1!!');

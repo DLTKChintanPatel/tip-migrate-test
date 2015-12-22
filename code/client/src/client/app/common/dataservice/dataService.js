@@ -32,7 +32,7 @@ class DataService{
 
         $log.info('DataService::doPut to: ', url);
         $log.info('DataService::doPut parms: ', queryData);
-        
+
         return HTTP.get(this).put(url, queryJson);
         /*
         var promise = HTTP.get(this).put(url, queryData).then( result => {
@@ -88,9 +88,19 @@ class DataService{
     }
 
     getNonconformanceList() {
-
-        var result = this.doPut('getNonconformanceList',this.getUser().getUserData());
-        return result;
+        var userData = this.getUser().getUserData();
+        var request = {
+            "businessUnit": userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "partNum": userData.partNum,
+            "orderNum": userData.orderNum,
+            "operation": userData.operation,
+            "serialsList": userData.serials,
+            "stepOrder": userData.stepOrder,
+            "subStepOrder": userData.subStepOrder
+        };
+        // do more error checking
+        return this.doPut('getNonconformanceList', request);
     }
 
     static factory($q, $http, restService) {

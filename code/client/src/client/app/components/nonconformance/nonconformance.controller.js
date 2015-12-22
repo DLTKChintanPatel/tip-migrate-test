@@ -7,6 +7,11 @@ class NonConformanceController extends ComponentController{
         super(name, dataService, $state, $q);
         this.domainNonconformance = domain;
         $log.info("NonConformanceController Constructor for[",name,"]");
+
+        // TODO
+        //if(doSync) {
+        //    this.ipInspection.addIpData(dataService.getUser().getUserData());
+        //}
     }
 }
 

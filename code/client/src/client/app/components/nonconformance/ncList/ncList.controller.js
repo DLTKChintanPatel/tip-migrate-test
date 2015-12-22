@@ -5,163 +5,130 @@ import NonConformanceController from '../nonconformance.controller';
 class NcListController extends NonConformanceController{
 
     constructor(dataService, ncListService, $state, $q, domain) {
-        super('ncList',dataService, $state, $q, domain);
-
+        super('ncList', dataService, $state, $q, domain);
         this.ncListService = ncListService;
 
-        //var postMessage = null;
-        //this.getGridAndData(super.getUser(), postMessage);
-
-        //$log.info("NcListController Constructor");
-
-        this.gridConfiguration = null;
         this.results = null;
         this.gridInstance = null;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
-        this.activate();
+        this.gridConfig = null;
 
-        //$log('domain', this.domainNonconformance);
-        debugger;
+        this.activate();
     }
 
     activate() {
-        let result = {
+
+        this.gridConfig = {
+            bindingOptions: {
+                dataSource: 'vm.results'
+            },
             allowColumnReordering: true,
             allowColumnResizing: true,
-            bindingOptions: {
-                dataSource:'vm.results'
-            },
             columns: [
                 {
                     alignment: 'center',
-                    dataField: 'SerialNumber'
+                    dataField: 'sn',
+                    caption: 'Serial Number'
                 },{
                     alignment: 'center',
-                    dataField: 'NCNumber',
+                    dataField: 'ncnumber',
                     caption: 'NC Number'
                 },{
                     alignment: 'center',
-                    dataField: 'Status'
+                    dataField: 'stepOrder',
+                    caption: 'Step Order'
                 },{
                     alignment: 'center',
-                    dataField: 'StepOrder'
+                    dataField: 'operationCode',
+                    caption:'Operation'
                 },{
                     alignment: 'center',
-                    dataField: 'Operation'
+                    dataField: 'subStepOrder',
+                    caption:'Sub Step Order'
                 },{
                     alignment: 'center',
-                    dataField: 'SubStepOrder'
+                    dataField: 'ncDateCreat',
+                    dataType: 'date',
+                    caption: 'Date Started'
                 },{
                     alignment: 'center',
-                    dataField: 'DateStarted',
-                    dataType: 'date'
+                    dataField: 'ncInspector',
+                    caption: 'Started By'
                 },{
                     alignment: 'center',
-                    dataField: 'StartedBy'
+                    dataField: 'ncDateCls',
+                    dataType: 'date',
+                    caption:'Date Completed'
                 },{
                     alignment: 'center',
-                    dataField: 'DateCompleted',
-                    dataType: 'date'
-                },{
-                    alignment: 'center',
-                    dataField: 'CompletedBy'
+                    dataField: 'whoModified',
+                    caption: 'Completed By'
                 }
             ],
             headerFilter: {
                 visible: true
             },
+            rowAlternationEnabled: true,
+            onRowClick: (e) => {
+                // this.navToIpInspectionDetail(e.data);
+            },
             onInitialized: (e) => {
                 $log.info('Setting gridInstance to ', e.component);
                 this.gridInstance = e.component;
             },
-            onRowClick: function (selecteditems) {
-                //this.partNumber = selecteditems.data.PartNumber;
-                //this.description = selecteditems.data.PartDescription;
-                //this.vm.$state.go("app.nonconformance.ncclosure");
-                this.NavToNcCriteriaSelect(e.data);
-            },
-            onSelectionChanged: (selectedItems) => {
-                $log.info('onSelectionChanged');
-                var data = selectedItems.selectedRowsData[0];
-                this.selectedPartNumber = data.partNumber;
-                this.selectedDescription = data.partDesc;
+            selection: {mode: 'single'},
+            stateStoring: {
+                enabled: true,
+                type: 'localStorage',
+                storageKey: 'ncListingStorage'
             },
             pager: {
                 showPageSizeSelector: true,
                 showNavigationButtons: true,
                 allowedPageSizes: [5, 10, 20]
             },
-            paging: {
-                pageSize: 10
+            onSelectionChanged: (selectedItems) => {
+                var data = selectedItems.selectedRowsData[0];
+                this.selectedPartNumber = data.ncPn;
+                this.selectedDescription = data.partDesc;
             },
-            rowAlternationEnabled: true,
-            selection: { mode: 'single' },
-            stateStoring: {
-                enabled: true,
-                type: 'localStorage',
-                storageKey: 'ncListingStorage'
+            paging: {
+                pageSize: 8
             },
             wordWrapEnabled: true
         };
 
-        this.gridConfiguration = result;
-
         this.getGridAndData()
             .then(hasMoreThanOne => {
                 $log.info('ncListController::hasMoreThanOne() ', hasMoreThanOne);
-                let dataToAddToDomain = {};
-                debugger;
-                if (hasMoreThanOne) {
-                    //selecting row!
-                    //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
-                    $log.info('selecting row ', this.results[0]);
-                    this.gridInstance.selectRows(this.results[0]);
-                    dataToAddToDomain=this.results[0];
-                } else {
-                    dataToAddToDomain=this.results;
-                    //this.navToIpInspectionDetail(this.results);
-                }
+                //let dataToAddToDomain = {};
+                //if (hasMoreThanOne) {
+                //    //selecting row!
+                //    //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
+                //    $log.info('selecting row ', this.results[0]);
+                //    this.gridInstance.selectRows(this.results[0]);
+                //    dataToAddToDomain=this.results[0];
+                //} else {
+                //    dataToAddToDomain=this.results;
+                //    //this.navToIpInspectionDetail(this.results);
+                //}
 
                 //add the ipdata
                 //this.ipInspection.addIpData(dataToAddToDomain);
             });
+
     }
+
     getGridAndData() {
         return this.ncListService.getData()
             .then(data => {
-                //$log.info('nclist service data: ', data);
-                this.result = data;
-                debugger;
+                $log.info("Received: ", data);
+                this.results = data.nonconformanceList;
+                $log.info("RESULTS: ", this.results);
                 return (this.hasMoreThanOneRow(data));
             });
     }
-
-    //getGridAndData() {
-    //    debugger;
-    //    return this.ncListService.getData(user)
-    //        .then(data => {
-    //            if (data.length === 1){
-    //                //this.$state.go(
-    //                //    "app.nonconformance.",
-    //                //    {
-    //                //        //serialNum:data.serialNum,
-    //                //        //stepOrder:data.stepOrder,
-    //                //        //stepOrderSub:data.stepOrderSub
-    //                //    });
-    //            }
-    //            else if (data.length === 0){
-    //                //this.$state.go("app.nonconformance.");
-    //            }
-    //            else{
-    //                this.gridConfig = this.gridConfiguration;
-    //                this.gridConfig.dataSource = data;
-    //                this.partNumber = data[0].PartNumber;
-    //                this.description = data[0].PartDescription;
-    //            }
-    //            return this.gridConfig;
-    //        });
-    //}
 
     //nav logic
     //Status = NEW = Launch NC Create Screen - editable based on security
