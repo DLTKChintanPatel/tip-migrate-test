@@ -13,7 +13,7 @@ class NcListController extends NonConformanceController{
         this.selectedPartNumber = null;
         this.selectedDescription = null;
         this.gridConfig = null;
-
+        this.flag = false;
         this.activate();
     }
 
@@ -34,6 +34,10 @@ class NcListController extends NonConformanceController{
                     alignment: 'center',
                     dataField: 'ncnumber',
                     caption: 'NC Number'
+                },{
+                    alignment: 'center',
+                    dataField: 'ncStatus',
+                    caption: 'Status'
                 },{
                     alignment: 'center',
                     dataField: 'stepOrder',
@@ -76,13 +80,14 @@ class NcListController extends NonConformanceController{
             onInitialized: (e) => {
                 $log.info('Setting gridInstance to ', e.component);
                 this.gridInstance = e.component;
+                this.gridInstance.clearSelection();
             },
             selection: {mode: 'single'},
-            stateStoring: {
-                enabled: true,
-                type: 'localStorage',
-                storageKey: 'ncListingStorage'
-            },
+            //stateStoring: {
+            //    enabled: true,
+            //    type: 'localStorage',
+            //    storageKey: 'ncListingStorage'
+            //},
             pager: {
                 showPageSizeSelector: true,
                 showNavigationButtons: true,
@@ -92,6 +97,8 @@ class NcListController extends NonConformanceController{
                 var data = selectedItems.selectedRowsData[0];
                 this.selectedPartNumber = data.ncPn;
                 this.selectedDescription = data.partDesc;
+                //debugger;
+                this.navToIpInspectionDetail(selectedItems);
             },
             paging: {
                 pageSize: 8
