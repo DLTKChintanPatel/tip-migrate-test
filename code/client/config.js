@@ -15,7 +15,7 @@ System.config({
 
   map: {
     "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@0.9.3",
-    "DevExpress": "github:DevExpress/bower-devextreme@15.2.4",
+    "DevExpress": "github:allensanborn/bower-devextreme@15.2.5",
     "angular": "github:angular/bower-angular@1.4.8",
     "angular-animate": "github:angular/bower-angular-animate@1.4.8",
     "angular-mocks": "npm:angular-mocks@1.4.8",
@@ -45,7 +45,7 @@ System.config({
       "css": "github:systemjs/plugin-css@0.1.20",
       "jquery": "github:components/jquery@2.1.4"
     },
-    "github:DevExpress/bower-devextreme@15.2.4": {
+    "github:allensanborn/bower-devextreme@15.2.5": {
       "globalize": "github:jquery/globalize@0.1.1",
       "jquery": "github:components/jquery@2.1.4"
     },
