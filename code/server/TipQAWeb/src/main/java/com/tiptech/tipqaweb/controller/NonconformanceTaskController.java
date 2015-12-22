@@ -6,7 +6,8 @@ import com.tiptech.tipqaweb.dto.NonconformanceTaskLoadResponseDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceTaskSaveRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceTaskSaveResponseDTO;
 import com.tiptech.tipqaweb.service.NonconformanceTaskService;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class NonconformanceTaskController {
     
-    final static Logger logger = Logger.getLogger(NonconformanceTaskController.class);
+    final static Logger logger = LogManager.getLogger(NonconformanceTaskController.class);
     
     @Autowired
     NonconformanceTaskService nonconformanceTaskService;

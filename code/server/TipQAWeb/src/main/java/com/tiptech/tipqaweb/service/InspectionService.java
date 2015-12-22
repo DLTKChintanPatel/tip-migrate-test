@@ -363,7 +363,7 @@ public class InspectionService {
                 inspectionCriteriaDTO.setSpecMin(ipCriteria.getSpecMin());
                 inspectionCriteriaDTO.setTarget(ipCriteria.getTarget());
                 inspectionCriteriaDTO.setSpecMax(ipCriteria.getSpecMax());
-                inspectionCriteriaDTO.setMeasurementRequired(ipCriteria.getMeasurementReq() == "T" ? true : false);
+                inspectionCriteriaDTO.setMeasurementRequired(ipCriteria.getMeasurementReq().equals("T") ? true : false);
                 inspectionCriteriaDTO.setToleranceType(ipCriteria.getToleranceType());
                 inspectionCriteriaDTO.setMeasurementType(ipCriteria.getMeasurementType());
                 inspectionCriteriaDTO.setPreloadQtyType(ipCriteria.getPreloadQtyType());

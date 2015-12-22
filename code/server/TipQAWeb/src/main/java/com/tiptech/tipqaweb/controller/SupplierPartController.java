@@ -5,7 +5,8 @@ import com.tiptech.tipqadatamodel.dto.SupplierPartResponseDTO;
 import com.tiptech.tipqaweb.service.SupplierPartService;
 import java.util.ArrayList;
 import java.util.List;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,7 +22,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Controller
 public class SupplierPartController {
     
-    final static Logger logger = Logger.getLogger(SupplierPartController.class);
+    final static Logger logger = LogManager.getLogger(SupplierPartController.class);
     
     @Autowired
     SupplierPartService supplierPartService;

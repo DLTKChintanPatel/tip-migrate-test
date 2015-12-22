@@ -5,8 +5,8 @@ import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaweb.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaweb.dto.UserChangePasswordResponseDTO;
 import com.tiptech.tipqaweb.service.UserService;
-import javax.servlet.http.HttpServletRequest;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class LoginController {
 
-    final static Logger logger = Logger.getLogger(LoginController.class);
+    final static Logger logger = LogManager.getLogger(LoginController.class);
     
     @Autowired
     private UserService userService;

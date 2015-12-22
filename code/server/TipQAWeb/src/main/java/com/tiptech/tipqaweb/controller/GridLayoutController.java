@@ -5,7 +5,8 @@ import com.tiptech.tipqaweb.dto.GetGridLayoutRequestDTO;
 import com.tiptech.tipqaweb.dto.GridLayoutDTO;
 import com.tiptech.tipqaweb.dto.SetGridLayoutResponseDTO;
 import com.tiptech.tipqaweb.service.GridLayoutService;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class GridLayoutController {
 
-    final static Logger logger = Logger.getLogger(GridLayoutController.class);
+    final static Logger logger = LogManager.getLogger(GridLayoutController.class);
     
     @Autowired
     private GridLayoutService gridLayoutService;
