@@ -2,11 +2,13 @@
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import ncListComponent from './ncList.component';
 import 'angular-sanitize';
+
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+
+import ncListComponent from './ncList.component';
 import ncListService from './ncList.service';
 
 let ncListModule = angular.module('ncList', [
