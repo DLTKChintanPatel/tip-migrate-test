@@ -59,10 +59,6 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/get", method = RequestMethod.PUT)
     public TraceableConfigurationGetResponseDTO getTraceableConfiguration(@RequestBody TraceableConfigurationGetRequestDTO request) throws Exception {
         try {
-            logger.info("/traceableConfiguration/get");
-            logger.warn("/traceableConfiguration/get");
-            logger.error("/traceableConfiguration/get");
-            
             TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = traceableConfigurationListService.getTraceableConfiguration(request);
             return traceableConfigurationGetResponseDTO;
         } catch (Exception e) {
