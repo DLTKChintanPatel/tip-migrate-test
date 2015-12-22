@@ -4,7 +4,8 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqaweb.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqaweb.service.NonconformanceListService;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class NonconformanceListController {
     
-    final static Logger logger = Logger.getLogger(NonconformanceListController.class);
+    final static Logger logger = LogManager.getLogger(NonconformanceListController.class);
     
     @Autowired
     private NonconformanceListService nonconformanceListService;

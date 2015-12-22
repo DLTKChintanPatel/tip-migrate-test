@@ -13,7 +13,8 @@ import com.tiptech.tipqaweb.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
 import com.tiptech.tipqaweb.service.DeviceApprovalService;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class TraceableConfigurationController {
 
-    final static Logger logger = Logger.getLogger(TraceableConfigurationController.class);
+    final static Logger logger = LogManager.getLogger(TraceableConfigurationController.class);
 
     @Autowired
     TraceableConfigurationListService traceableConfigurationListService;

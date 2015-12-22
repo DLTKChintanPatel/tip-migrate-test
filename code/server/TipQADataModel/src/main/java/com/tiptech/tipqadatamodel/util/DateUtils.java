@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import java.sql.SQLException;
+import java.text.DateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,5 +56,9 @@ public class DateUtils {
     public Date getCurrentDBDate() throws SQLException {
         Date currentDBDate = utilDAO.getDBCurrentDate();
         return currentDBDate;
+    }
+    
+    public static String formatDateTime(Date dateOrNull) {
+       return (dateOrNull == null ? null: DateFormat.getDateTimeInstance().format(dateOrNull)); 
     }
 }

@@ -65,5 +65,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrdersPickList.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GMemoText.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnTransHist.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

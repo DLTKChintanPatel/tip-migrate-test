@@ -19,8 +19,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
-import java.util.logging.Logger;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.security.authentication.encoding.ShaPasswordEncoder;
@@ -50,7 +50,7 @@ public class UserService {
     }
     
     
-    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal) {
+    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal) throws Exception {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
         final String loginId = userLoginRequestDTO.getLoginId();
@@ -132,7 +132,7 @@ public class UserService {
         try {
             BeanUtils.copyProperties(userInfo, userLoginResponseDTO);
         } catch (IllegalAccessException | InvocationTargetException ex) {
-            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
+            throw new Exception (ex.getMessage());
         }
         return userLoginResponseDTO;
     }
