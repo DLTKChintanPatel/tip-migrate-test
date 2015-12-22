@@ -283,7 +283,7 @@ class NcTaskPlanController {
                     }
                 }
                 else{
-                    window.alert("You do not have the proper skill level to make changes to this cell");
+                    window.alert("This " + data.skillLevel + " is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.");
                 }
             }
         }else if (angular.equals(dataField,'taskComplete')) {
@@ -292,7 +292,7 @@ class NcTaskPlanController {
                     clickedCell.data.taskComplete = !clickedCell.data.taskComplete;
                 }
                 else{
-                    window.alert("You do not have the proper skill level to make changes to this cell");
+                    window.alert("This " + data.skillLevel + " is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.");
                 }
             }
         }else{
