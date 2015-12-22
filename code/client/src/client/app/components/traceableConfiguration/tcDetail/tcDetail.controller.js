@@ -1,8 +1,10 @@
 'use strict';
 import $log from 'hlog';
 
-class TcDetailController {
-    constructor($state){
+class TcDetailController extends IpInspectionController {
+    constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection) {
+        super('tcDetail', dataService, $state, $stateParams, $q, ipInspection, true);
+        {
         // 31166: Traceable Configuration screen – HTML
 
         this.$state = $state;
