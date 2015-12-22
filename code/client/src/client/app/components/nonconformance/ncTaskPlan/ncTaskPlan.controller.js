@@ -5,15 +5,15 @@ class NcTaskPlanController {
     constructor($log, NCTaskPlanService, $stateParams, $state) {
         this.name = 'ncTaskPlan';
         this.$log = $log;
-        this.$state = $state;
+        NcTaskPlanController.prototype.$state = $state;
         NcTaskPlanController.prototype.$stateParams = $stateParams;
-        NcTaskPlanController.prototype.nctaskplanservice = NCTaskPlanService; 
-        this.getNCTaskPlan();
         this.ncStatus = this.$stateParams.ncStatus;
         this.ncNumber = this.$stateParams.ncNumber;
-        NcTaskPlanController.prototype.dispositionCode = this.$stateParams.dispositionCode;
-        NcTaskPlanController.prototype.dispositionCauseDescription = this.$stateParams.dispositionCauseDescription; 
-        NcTaskPlanController.prototype.ResultsReadOnly = true;
+        NcTaskPlanController.prototype.skillLevels = null;
+        NcTaskPlanController.prototype.dispositionCauseDescription = 'Rework to Description'; 
+        NcTaskPlanController.prototype.resultsReadOnly = true;
+        NcTaskPlanController.prototype.ncTaskPlanService = NCTaskPlanService; 
+        this.getNCTaskPlan();
         /*
         this.gridDataSourceConfiguration = {
            
@@ -180,7 +180,7 @@ class NcTaskPlanController {
                 dataType: 'boolean'
             }, {
                 alignment: "center",
-                dataField: 'inspectionComplete',
+                dataField: 'inspectComplete',
                 caption: 'Inspection Complete',
                 allowEditing: NcTaskPlanController.prototype.$stateParams.ncStatus === 'WCL' && NcTaskPlanController.prototype.$stateParams.allowEditKeyTaskData === 'T',
                 width: 68,
@@ -251,8 +251,8 @@ class NcTaskPlanController {
                 var data = e.key;
                 NcTaskPlanController.prototype.dispositionCode = data.disposition;
                 NcTaskPlanController.prototype.dispositionCauseDescription = data.disLongDesc;
-                NcTaskPlanController.prototype.ResultsReadOnly = data.taskComplete === 'T' || data.inspectComplete === 'T';
-                NcTaskPlanController.prototype.nctaskplanservice.getMemoText(data.taskPlanMtsn).then(data=>{
+                NcTaskPlanController.prototype.resultsReadOnly = data.taskComplete === 'T' || data.inspectComplete === 'T';
+                NcTaskPlanController.prototype.ncTaskPlanService.getMemoText(data.taskPlanMtsn).then(data=>{
                     NcTaskPlanController.prototype.memoText = data.text;
                     });
                 if (prevClickTime && (component.lastClickTime - prevClickTime < 300)) {
@@ -279,19 +279,24 @@ class NcTaskPlanController {
         $log.info('clickedCell.. dataField ',dataField,' data ',angular.toJson(data));
 
         if (angular.equals(dataField,'inspectionComplete')){
-            if(data.TaskPlanType === 'I' || data.TaskPlanType === 'B'){
-                let value = clickedCell.data.inspectionComplete;
-                clickedCell.data.inspectionComplete = !value;
-            
-                if(value) {
-                    clickedCell.data.dateInspected = new Date();
-                }else{
-                    clickedCell.data.dateInspected = '';
+            if(data.taskPlanType === 'I' || data.taskPlanType === 'B'){
+                if(data.skillLevel != null && NcTaskPlanController.prototype.skillLevels.indexOf(data.skillLevel) != -1){
+                    let value = clickedCell.data.inspectionComplete;
+                    clickedCell.data.inspectionComplete = !value;
+                    if(value) {
+                        clickedCell.data.dateInspected = new Date();
+                        clickedCell.data.inspectedBy = NcTaskPlanController.prototype.$state.$current.locals.globals.userService.loginId;
+                    }else{
+                        clickedCell.data.dateInspected = '';
+                        clickedCell.data.inspectedBy = '';
+                    }
                 }
             }
         }else if (angular.equals(dataField,'taskComplete')) {
-            if(data.TaskPlanType === 'T' || data.TaskPlanType === 'B'){
-                $log.info("row click for task complete");
+            if(data.taskPlanType === 'T' || data.taskPlanType === 'B'){
+                if(data.skillLevel != null && NcTaskPlanController.prototype.skillLevels.indexOf(data.skillLevel) != -1){
+                    $log.info("row click for task complete");
+                }
             }
         }else{
             $log.info('Not processing cellclick for dataField: ',dataField);
@@ -299,7 +304,8 @@ class NcTaskPlanController {
 
     }
     getNCTaskPlan(){
-        this.nctaskplanservice.getNonconformanceTask().then(data=> {
+        NcTaskPlanController.prototype.ncTaskPlanService.getNonconformanceTask().then(data=> {
+        NcTaskPlanController.prototype.skillLevels = data.skillLevels;
         this.gridDataSourceConfiguration = data.taskPlanData;
         this.ncGridConfiguration = this.gridConfiguration;
         });

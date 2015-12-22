@@ -21,8 +21,6 @@ let ncTaskPlanModule = angular.module('ncTaskPlan', [
                 params: {
                     ncNumber: '1235',
                     ncStatus: 'WCL', 
-                    dispositionCode: 'RWK',
-                    dispositionCauseDescription: 'Rework to Description',
                     allowEditKeyTaskData: 'T'
                 }
             });

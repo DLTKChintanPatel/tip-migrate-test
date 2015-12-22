@@ -26,11 +26,21 @@ class NCTaskPlanService
 	getNonconformanceTask(){
 		let url = REST.get(this).getUrl() + '/loadNonconformanceTask';
 		return HTTP.get(this).put(url,
-		{
-    		businessUnit: "DEM",
-    		ncsn:12225,
-    		masterBusinessUnit: "MBU"
-		}
+			{
+			    "businessUnit": "DEM",
+			    "masterBusinessUnit": "MBU",
+			    "ncsn":12225,
+			    "orderNum": "JMW121815-1",
+			    "loginId": "jpc",
+			    "serialsList": [
+			        "MK90001",
+			        "MK90002",
+			        "MK90003",
+			        "MK90004",
+			        "MK90005",
+			        "MK90006"
+			    ]
+			} 
 		).then(result => result.data);
 	}
 	
