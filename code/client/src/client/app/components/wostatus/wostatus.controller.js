@@ -11,7 +11,7 @@ class WostatusController {
         this.toggleButtonText = 'Show Current Operation';
         this.toggleLabelText = 'View all Operations';
         this.viewAll = true;
-        this.getWOStatus();
+        this.getWOStatus('SIMPLE IP');
         /*this.gridDataSourceInspections = {
             store: [
                 {
@@ -651,21 +651,24 @@ class WostatusController {
          if (this.viewAll){
             this.toggleButtonText = 'Show All Operations';
             this.toggleLabelText = 'Viewing Current Operations';
+            this.getWOStatus('SIMPLE IP');
          }
          else{
             this.toggleButtonText = 'Show Current Operation';
             this.toggleLabelText = 'Viewing all Operations';
+            this.getWOStatus('');
          }
          this.viewAll = !this.viewAll;
      }
-     getWOStatus(){
-         return this.wostatusservice.getWOStatus().then(data => {
+     getWOStatus(operation){
+         return this.wostatusservice.getWOStatus(operation).then(data => {
              this.gridDataSourceInspections = {store: data.ip};
              this.gridDataSourceNonconformance = {store: data.nc};
              this.gridDataSourceTrace = {store: data.tc};
              this.gridIpInspectConfig = this.gridConfigurationInspections;
              this.gridNonconformanceConfig = this.gridConfigurationNonconformance;
              this.gridSourceTraceConfig = this.gridConfigurationTrace;
+            $("#gridContainerInsp").dxDataGrid("instance").refresh();             
          });
      }
 }

@@ -11,14 +11,14 @@ class WOStatusService
 		REST.set(this, restService);
 	}
 	
-	getWOStatus(){
+	getWOStatus(operation){
 		let url = REST.get(this).getUrl() + '/getWOStatus';
 		return HTTP.get(this).put(url,
 		{
 			businessUnit: "DEM",
       		masterBusinessUnit: "MBU",
       		orderNum: "IP WO",
-      		operation: "SIMPLE IP",
+      		operation: operation,
       		stepOrder: 20,
       		subStepOrder: 1,
       		serials:[     
