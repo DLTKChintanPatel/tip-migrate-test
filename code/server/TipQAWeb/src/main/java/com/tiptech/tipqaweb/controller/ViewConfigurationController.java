@@ -4,7 +4,8 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqaweb.dto.ViewConfigurationRequestDTO;
 import com.tiptech.tipqaweb.dto.ViewConfigurationResponseDTO;
 import com.tiptech.tipqaweb.service.VeiwConfigurationService;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class ViewConfigurationController {
     
-    final static Logger logger = Logger.getLogger(FindPersonOrApprGrpController.class);
+    final static Logger logger = LogManager.getLogger(FindPersonOrApprGrpController.class);
     
     @Autowired
     VeiwConfigurationService viewConfigurationService;

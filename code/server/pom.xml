@@ -68,6 +68,7 @@
             <artifactId>spring-security-config</artifactId>
             <version>${spring-security-web-version}</version>
         </dependency>
+        <!--
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
@@ -83,17 +84,29 @@
             <artifactId>slf4j-log4j12</artifactId>
             <version>${jcl.slf4j.version}</version>
         </dependency>
+        -->
         <dependency>
-                <groupId>org.apache.logging.log4j</groupId>
-                <artifactId>log4j-core</artifactId>
-                <version>2.4.1</version>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>2.5</version>
         </dependency>
         <dependency>
-            <groupId>org.apache.tomcat.maven</groupId>
-            <artifactId>tomcat7-maven-plugin</artifactId>
-            <version>${apache.tomcat.maven.deploy.version}</version>
-            <scope>provided</scope>
-        </dependency>  
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>2.5</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-web</artifactId>
+            <version>2.5</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-pmd-plugin</artifactId>
+            <version>3.6</version>
+            <type>maven-plugin</type>
+        </dependency> 
     </dependencies>   
     <modules>
         <module>TipQAWeb</module>

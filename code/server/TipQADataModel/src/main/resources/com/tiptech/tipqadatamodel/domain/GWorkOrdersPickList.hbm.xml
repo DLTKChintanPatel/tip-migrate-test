@@ -125,5 +125,9 @@
         <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
       </column>
     </property>
+        <property name="lLComponentBomConfigId" type="string">
+      <column length="20" name="LL_COMPONENT_BOM_CONFIG_ID"/>
+    </property>
+
   </class>
 </hibernate-mapping>

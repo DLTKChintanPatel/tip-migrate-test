@@ -5,7 +5,8 @@ import com.tiptech.tipqadatamodel.dto.PortalCorrectiveActionResponseDTO;
 import com.tiptech.tipqaweb.service.CorrectiveActionService;
 import java.util.ArrayList;
 import java.util.List;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,7 +17,7 @@ import org.springframework.stereotype.Controller;
 @Controller
 public class CorrectiveActionController {
 
-    final static Logger logger = Logger.getLogger(CorrectiveActionController.class);
+    final static Logger logger = LogManager.getLogger(CorrectiveActionController.class);
     
     @Autowired
     private CorrectiveActionService correctiveActionService;

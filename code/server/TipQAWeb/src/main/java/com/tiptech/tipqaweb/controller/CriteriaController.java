@@ -6,7 +6,8 @@ import com.tiptech.tipqaweb.dto.CommonCriteriaLookupResponseDTO;
 import com.tiptech.tipqaweb.dto.SingleCommonCriteriaLookupRequestDTO;
 import com.tiptech.tipqaweb.dto.SingleCommonCriteriaLookupResponseDTO;
 import com.tiptech.tipqaweb.service.CriteriaService;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class CriteriaController {
     
-    final static Logger logger = Logger.getLogger(CriteriaController.class);
+    final static Logger logger = LogManager.getLogger(CriteriaController.class);
     
     @Autowired
     private CriteriaService criteriaService;

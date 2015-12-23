@@ -12,8 +12,12 @@ import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaweb.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
+import com.tiptech.tipqaweb.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaweb.service.DeviceApprovalService;
-import org.apache.log4j.Logger;
+import com.tiptech.tipqaweb.service.ValidationService;
+import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,10 +28,16 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class TraceableConfigurationController {
 
-    final static Logger logger = Logger.getLogger(TraceableConfigurationController.class);
+    final static Logger logger = LogManager.getLogger(TraceableConfigurationController.class);
 
     @Autowired
     TraceableConfigurationListService traceableConfigurationListService;
+
+    @Autowired
+    DeviceApprovalService deviceApprovalService;
+    
+    @Autowired
+    ValidationService validationService;
 
     @RequestMapping(value = "/getTraceableConfigurationList", method = RequestMethod.PUT)
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(@RequestBody TraceableConfigurationListRequestDTO request) throws Exception {
@@ -68,10 +78,12 @@ public class TraceableConfigurationController {
         }
     }
 
-    @RequestMapping(value = "/traceableConfiguration/getheatcodes", method = RequestMethod.PUT)
-    public TraceableConfigurationHeatCodeResponseDTO getTraceableConfiguration(@RequestBody TraceableConfigurationHeatCodeRequestDTO requestDTO) throws Exception {
+    @RequestMapping(value = "/traceableConfiguration/getPickListValues", method = RequestMethod.PUT)
+    public TraceableConfigurationHeatCodeResponseDTO getPickListValues(@RequestBody TraceableConfigurationHeatCodeRequestDTO requestDTO) throws Exception {
         try {
-            TraceableConfigurationHeatCodeResponseDTO responseDTO = traceableConfigurationListService.getTraceableConfigurationHeatCodes(requestDTO);
+            TraceableConfigurationHeatCodeResponseDTO responseDTO = new TraceableConfigurationHeatCodeResponseDTO();
+            responseDTO = traceableConfigurationListService.getPickListValues(requestDTO);
+            BeanUtils.copyProperties(responseDTO, requestDTO);
             return responseDTO;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -81,8 +93,18 @@ public class TraceableConfigurationController {
         }
     }
 
-    @Autowired
-    DeviceApprovalService deviceApprovalService;
+    @RequestMapping(value = "/traceableConfiguration/validatePartNumber", method = RequestMethod.PUT)
+    public PartNumberValidationResponseDTO validatePartNumber(@RequestBody TraceableConfigurationHeatCodeRequestDTO requestDTO) throws Exception {
+        try {
+            PartNumberValidationResponseDTO responseDTO = validationService.validatePartNumber(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+            return responseDTO;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            PartNumberValidationResponseDTO responseDTO = new PartNumberValidationResponseDTO();
+            responseDTO.setMessage("Service failed due to unexpected exception.");
+            return responseDTO;
+        }
+    }
 
     @RequestMapping(value = "/checkDeviceApproval", method = RequestMethod.PUT)
     public @ResponseBody

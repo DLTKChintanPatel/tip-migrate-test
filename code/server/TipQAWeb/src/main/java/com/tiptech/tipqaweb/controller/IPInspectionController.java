@@ -8,7 +8,8 @@ import com.tiptech.tipqaweb.dto.InspectionResponseDTO;
 import com.tiptech.tipqaweb.dto.MemoResponseDTO;
 import com.tiptech.tipqaweb.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.service.InspectionService;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class IPInspectionController {
 
-    final static Logger logger = Logger.getLogger(IPInspectionController.class);
+    final static Logger logger = LogManager.getLogger(IPInspectionController.class);
     
     @Autowired
     InspectionService inspectionService;

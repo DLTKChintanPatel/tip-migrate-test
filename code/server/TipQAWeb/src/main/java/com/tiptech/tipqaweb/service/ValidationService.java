@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqaweb.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaweb.enums.ValidationType;
 import com.tiptech.tipqaweb.util.ResultAndMessage;
 import static java.util.Objects.isNull;
@@ -58,6 +59,22 @@ public class ValidationService {
         }
         
         return resultPair;
+    }
+
+    public PartNumberValidationResponseDTO validatePartNumber(String partNumber, String businessUnit, String masterBusinessUnit) {
+        PartNumberValidationResponseDTO partNumberValidationResponseDTO = new PartNumberValidationResponseDTO();
+        GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnit, masterBusinessUnit);
+        if (gItemMaster == null) {
+            partNumberValidationResponseDTO.setIsValid(false);
+            partNumberValidationResponseDTO.setBusinesUnit(businessUnit);
+        } else {
+            partNumberValidationResponseDTO.setIsValid(true);
+            partNumberValidationResponseDTO.setBusinesUnit(businessUnit);
+            partNumberValidationResponseDTO.setTraceBySerialNumber(gItemMaster.getTraceBySerialNumber());
+            partNumberValidationResponseDTO.setTraceByHeatCode(gItemMaster.getTraceByHeatCode());
+            partNumberValidationResponseDTO.setTraceByLotCode(gItemMaster.getTraceByLotCode());
+        }
+        return partNumberValidationResponseDTO;
     }
 
     public ResultAndMessage validateFactory(String aFactory, String aBusinessUnit, ValidationType aValidationType) {
