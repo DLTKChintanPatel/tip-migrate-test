@@ -59,5 +59,12 @@ public final class StringHelper {
     public static boolean isNullorEmpty(String aValue) {
         return StringUtils.isEmpty(aValue);
     }
-        
+
+    public static String denull(String s) {
+        if (s == null) {
+            return "";
+        } else {
+            return s;
+        }
+    }    
 }

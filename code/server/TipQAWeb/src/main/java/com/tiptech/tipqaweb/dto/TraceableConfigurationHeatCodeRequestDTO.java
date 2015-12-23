@@ -4,10 +4,8 @@ package com.tiptech.tipqaweb.dto;
 public class TraceableConfigurationHeatCodeRequestDTO extends UserLoginResponseDTO {
 
     private String workOrder;
-    private String llPartNumber;
-    private String llSerialNumber;
-    private String lotCode;
-    private String llComponentBomConfigID;
+    private String partNumber;
+    private String componentBomConfigID;
 
     public String getWorkOrder() {
         return workOrder;
@@ -17,36 +15,19 @@ public class TraceableConfigurationHeatCodeRequestDTO extends UserLoginResponseD
         this.workOrder = workOrder;
     }
 
-    public String getLlPartNumber() {
-        return llPartNumber;
+    public String getPartNumber() {
+        return partNumber;
     }
 
-    public void setLlPartNumber(String llPartNumber) {
-        this.llPartNumber = llPartNumber;
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
     }
 
-    public String getLlSerialNumber() {
-        return llSerialNumber;
+    public String getComponentBomConfigID() {
+        return componentBomConfigID;
     }
 
-    public void setLlSerialNumber(String llSerialNumber) {
-        this.llSerialNumber = llSerialNumber;
+    public void setComponentBomConfigID(String componentBomConfigID) {
+        this.componentBomConfigID = componentBomConfigID;
     }
-
-    public String getLotCode() {
-        return lotCode;
-    }
-
-    public void setLotCode(String lotCode) {
-        this.lotCode = lotCode;
-    }
-
-    public String getLlComponentBomConfigID() {
-        return llComponentBomConfigID;
-    }
-
-    public void setLlComponentBomConfigID(String llComponentBomConfigID) {
-        this.llComponentBomConfigID = llComponentBomConfigID;
-    }
-
 }

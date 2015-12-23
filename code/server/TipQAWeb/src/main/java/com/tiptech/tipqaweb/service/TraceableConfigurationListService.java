@@ -4,6 +4,8 @@ package com.tiptech.tipqaweb.service;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
@@ -152,10 +154,14 @@ public class TraceableConfigurationListService {
         return lowerConfigurationDTOList;
     }
     
-    public TraceableConfigurationHeatCodeResponseDTO getTraceableConfigurationHeatCodes(TraceableConfigurationHeatCodeRequestDTO requestDTO){
+    public TraceableConfigurationHeatCodeResponseDTO getPickListValues(TraceableConfigurationHeatCodeRequestDTO requestDTO){
         TraceableConfigurationHeatCodeResponseDTO responseDTO = new TraceableConfigurationHeatCodeResponseDTO();
-        List<HeatCodeDTO> heatCodeDTOList= itemDAO.getHeatCodes(requestDTO.getWorkOrder(), requestDTO.getLlPartNumber(), requestDTO.getLlComponentBomConfigID(), requestDTO.getBusinessUnit(), requestDTO.getLlSerialNumber(), requestDTO.getLotCode());
-        responseDTO.setHeatCodeDTOList(heatCodeDTOList);
+        List<GWorkOrdersPickList> gWorkOrdersPickListList = itemDAO.getPickListValues(requestDTO.getWorkOrder(), requestDTO.getPartNumber(), requestDTO.getComponentBomConfigID(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+        for (GWorkOrdersPickList gWorkOrdersPickList: gWorkOrdersPickListList) {
+            responseDTO.getSerialNumberList().add(gWorkOrdersPickList.getSerialNumber());
+            responseDTO.getLotCodeList().add(gWorkOrdersPickList.getBatchLotCode());
+            responseDTO.getHeatCodeList().add(gWorkOrdersPickList.getHeatCode());
+        }
         return responseDTO;
     }
 }

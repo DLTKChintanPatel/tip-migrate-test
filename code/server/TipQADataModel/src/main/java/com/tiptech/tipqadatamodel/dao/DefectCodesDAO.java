@@ -45,5 +45,22 @@ public class DefectCodesDAO {
         return (List<GDefectCodes>) cr.list();
     }
    
+    public GDefectCodes getDefectCode(String moduleType, String defectCode, String businessUnit, String masterBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(businessUnit);
+        businessUnitList.add(masterBusinessUnit);
+
+        Criteria cr = session.createCriteria(GDefectCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("operationCode", defectCode));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if ("NC".equals(moduleType)) {
+            cr.add(Restrictions.eq("appliesToNc", "T"));
+        }
+        
+        return (GDefectCodes) cr.uniqueResult();
+    }
     
 }
