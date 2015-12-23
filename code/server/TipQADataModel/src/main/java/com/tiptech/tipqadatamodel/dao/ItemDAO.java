@@ -2,17 +2,22 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
@@ -61,6 +66,16 @@ public class ItemDAO extends BaseDAO {
         cr.addOrder(Order.asc("ulPartNumber"));
         cr.addOrder(Order.asc("ulSerialNumber"));
 
+        SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
+        return snUpperLevel;
+    }
+
+    public SnUpperLevel getSnUpperLevel(String businessUnit, Long ulsn, BigDecimal ulRev) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnUpperLevel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ulsn", ulsn));
+        cr.add(Restrictions.eq("ulRev", ulRev));
         SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
         return snUpperLevel;
     }
@@ -285,7 +300,7 @@ public class ItemDAO extends BaseDAO {
         if (StringUtils.isNotBlank(partNumber)) {
             sb.append(" AND (L.LL_PART_NUMBER = :llPartNumber) ");
         }
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.addEntity(SnUpperLevel.class);
@@ -321,5 +336,29 @@ public class ItemDAO extends BaseDAO {
 
         return dupCount;
     }
+    public void saveSnUpperLevel(SnUpperLevel snUpperLevel) throws Exception {
+        Transaction tx = null;
+        ZNextId zNextIdSnUpperLevel = null;
 
+        Session session = sessionFactory.openSession();
+        if (snUpperLevel.getUlsn()== 0) {
+            zNextIdSnUpperLevel = getNext("SN_UPPER_LEVEL", snUpperLevel.getBusinessUnit(), "ULSN", session);
+            snUpperLevel.setUlsn(zNextIdSnUpperLevel.getNextId());
+        }
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(snUpperLevel);
+            if (zNextIdSnUpperLevel != null) {
+                saveNext(zNextIdSnUpperLevel, session);
+            }
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+    }
 }

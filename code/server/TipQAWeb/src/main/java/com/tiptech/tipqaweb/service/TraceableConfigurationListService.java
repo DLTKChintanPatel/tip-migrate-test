@@ -1,14 +1,18 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.service;
 
+import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaweb.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationApplyChangesResponseDTO;
@@ -22,7 +26,11 @@ import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupResponseDTO;
 
 import java.lang.reflect.InvocationTargetException;
+import java.math.BigDecimal;
+import java.math.MathContext;
+import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 
 import java.util.List;
 import java.util.Map;
@@ -43,7 +51,16 @@ public class TraceableConfigurationListService {
     private ItemDAO itemDAO;
 
     @Autowired
-    SecurityDAO securityDAO;
+    private SecurityDAO securityDAO;
+
+    @Autowired
+    private DeviceApprovalDAO deviceApprovalDAO;
+
+    @Autowired
+    private MemosDAO memosDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(TraceableConfigurationListRequestDTO request) throws Exception {
         String businessUnit = request.getBusinessUnit();
@@ -165,9 +182,48 @@ public class TraceableConfigurationListService {
         return responseDTO;
     }
 
-    public TraceableConfigurationApplyChangesResponseDTO configurationApplyChanges(TraceableConfigurationApplyChangesRequestDTO requestDTO) {
+    public TraceableConfigurationApplyChangesResponseDTO configurationApplyChanges(TraceableConfigurationApplyChangesRequestDTO requestDTO) throws SQLException, Exception {
         TraceableConfigurationApplyChangesResponseDTO traceableConfigurationApplyChangesResponseDTO = new TraceableConfigurationApplyChangesResponseDTO();
+        SnUpperLevel oldSnUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getUsln(), requestDTO.getUlRev());
+        oldSnUpperLevel.setRStatus(("I"));
+        itemDAO.saveSnUpperLevel(oldSnUpperLevel);
         
+        SnUpperLevel newSnUpperLevel = new SnUpperLevel();
+        BeanUtils.copyProperties(newSnUpperLevel, oldSnUpperLevel);
+        BeanUtils.copyProperties(newSnUpperLevel, requestDTO);
+        newSnUpperLevel.setRStatus(("A"));
+        if (requestDTO.isCompletingConfig()) {
+            newSnUpperLevel.setIsConfigComplete("T");
+            newSnUpperLevel.setUlRev(newSnUpperLevel.getUlRev().add(new BigDecimal("1.0")));
+        } else {
+            newSnUpperLevel.setIsConfigComplete("F");
+            newSnUpperLevel.setUlRev(newSnUpperLevel.getUlRev().add(new BigDecimal("0.0001")));
+        }
+        newSnUpperLevel.setWhoModified(requestDTO.getLoginId());
+        newSnUpperLevel.setDateConfirmed(dateUtils.getCurrentDBDate());
+        itemDAO.saveSnUpperLevel(newSnUpperLevel);
+ 
+        if ("Y".equals(requestDTO.getIsTextRevised())) {
+            memosDAO.updateMemo("SN", requestDTO.getConfigText(), requestDTO.getBusinessUnit(), requestDTO.getUsln());
+        }
+        
+        for (LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationDTOList()) {
+            if (lowerConfigurationDTO.isIsDeleted()) {
+                memosDAO.deleteMemo("SN", requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn());
+            }
+            
+            
+            
+            lowerConfigurationDTO.setIsModified(true);
+            lowerConfigurationDTO.setUlRev(newSnUpperLevel.getUlRev());
+            if (lowerConfigurationDTO.getLlUlsn() == 0) {
+                lowerConfigurationDTO.setLlUlsn(newSnUpperLevel.getUlsn());
+            }
+        }
+       
+        
+        
+
         return traceableConfigurationApplyChangesResponseDTO;
     }
 }
