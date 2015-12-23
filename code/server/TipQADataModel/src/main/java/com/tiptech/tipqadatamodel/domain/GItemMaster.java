@@ -97,6 +97,7 @@ public class GItemMaster  implements java.io.Serializable {
      private Long routeNumber;
      private Long routingSequenceId;
      private String allowSnSpecialChars;
+     private BigDecimal allowDupLLForQty;
 
     public GItemMaster() {
     }
@@ -844,8 +845,13 @@ public class GItemMaster  implements java.io.Serializable {
         this.allowSnSpecialChars = allowSnSpecialChars;
     }
 
+    public BigDecimal getAllowDupLLForQty() {
+        return allowDupLLForQty;
+    }
 
-
+    public void setAllowDupLLForQty(BigDecimal allowDupLLForQty) {
+        this.allowDupLLForQty = allowDupLLForQty;
+    }
 
 }
 

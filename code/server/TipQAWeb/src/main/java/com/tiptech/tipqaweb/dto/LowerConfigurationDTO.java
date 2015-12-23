@@ -17,6 +17,15 @@ public class LowerConfigurationDTO {
     private String traceBySerialNumber;
     private String traceByLotCode;
     private String traceByHeatCode;
+    private long llUlsn;
+    private long llsn;
+    private BigDecimal ulRev;
+    private String llcustText;
+    private boolean isTextRevised;
+    private String llComponentBomConfigID;
+    private boolean isDeleted;
+    private boolean isModified;
+    private boolean isInserted;
 
     public String getLlSerialNumber() {
         return llSerialNumber;
@@ -120,6 +129,78 @@ public class LowerConfigurationDTO {
 
     public void setTraceByHeatCode(String traceByHeatCode) {
         this.traceByHeatCode = traceByHeatCode;
+    }
+
+    public long getLlUlsn() {
+        return llUlsn;
+    }
+
+    public void setLlUlsn(long llUlsn) {
+        this.llUlsn = llUlsn;
+    }
+
+    public long getLlsn() {
+        return llsn;
+    }
+
+    public void setLlsn(long llsn) {
+        this.llsn = llsn;
+    }
+
+    public BigDecimal getUlRev() {
+        return ulRev;
+    }
+
+    public void setUlRev(BigDecimal ulRev) {
+        this.ulRev = ulRev;
+    }
+
+    public String getLlcustText() {
+        return llcustText;
+    }
+
+    public void setLlcustText(String llcustText) {
+        this.llcustText = llcustText;
+    }
+
+    public boolean isIsTextRevised() {
+        return isTextRevised;
+    }
+
+    public void setIsTextRevised(boolean isTextRevised) {
+        this.isTextRevised = isTextRevised;
+    }
+
+    public String getLlComponentBomConfigID() {
+        return llComponentBomConfigID;
+    }
+
+    public void setLlComponentBomConfigID(String llComponentBomConfigID) {
+        this.llComponentBomConfigID = llComponentBomConfigID;
+    }
+
+    public boolean isIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(boolean isDeleted) {
+        this.isDeleted = isDeleted;
+    }
+
+    public boolean isIsModified() {
+        return isModified;
+    }
+
+    public void setIsModified(boolean isModified) {
+        this.isModified = isModified;
+    }
+
+    public boolean isIsInserted() {
+        return isInserted;
+    }
+
+    public void setIsInserted(boolean isInserted) {
+        this.isInserted = isInserted;
     }
 
 }

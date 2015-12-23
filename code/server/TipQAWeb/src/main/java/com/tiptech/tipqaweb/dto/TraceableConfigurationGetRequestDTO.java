@@ -2,12 +2,20 @@ package com.tiptech.tipqaweb.dto;
 
 public class TraceableConfigurationGetRequestDTO extends UserLoginResponseDTO {
 
+    private long ulsn;
     private String serialNumber;
     private String partNumber;
     private String workOrder;
-    private String businesUnit;
     private String substWorkOrder;
     private String traceBySerialNumber;
+
+    public long getUlsn() {
+        return ulsn;
+    }
+
+    public void setUlsn(long ulsn) {
+        this.ulsn = ulsn;
+    }
 
     public String getSerialNumber() {
         return serialNumber;
@@ -31,14 +39,6 @@ public class TraceableConfigurationGetRequestDTO extends UserLoginResponseDTO {
 
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
-    }
-
-    public String getBusinesUnit() {
-        return businesUnit;
-    }
-
-    public void setBusinesUnit(String businesUnit) {
-        this.businesUnit = businesUnit;
     }
 
     public String getSubstWorkOrder() {
