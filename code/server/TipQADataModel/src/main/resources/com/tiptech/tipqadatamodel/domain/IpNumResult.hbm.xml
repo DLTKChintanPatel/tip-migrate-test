@@ -82,5 +82,9 @@
     <property name="findingCode" type="string">
       <column length="20" name="FINDING_CODE"/>
     </property>
+    <!-- These last fields were added for issue 31427 -->
+    <property name="displayNumber" type="java.lang.Long">
+      <column name="DISPLAY_NUMBER" precision="10" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

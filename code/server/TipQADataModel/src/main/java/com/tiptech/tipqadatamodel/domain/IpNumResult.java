@@ -28,7 +28,8 @@ public class IpNumResult  implements java.io.Serializable {
      private Date dateModified;
      private String actionCode;
      private String findingCode;
-
+     private Long displayNumber;//Added for issue 31427.
+     
     public IpNumResult() {
     }
 
@@ -40,7 +41,7 @@ public class IpNumResult  implements java.io.Serializable {
         this.businessUnit = businessUnit;
         this.measurementType = measurementType;
     }
-    public IpNumResult(long ipNumResultPk, Long ipsn, long numResultSn, String critCode, BigDecimal measure, String RStatus, String critType, Long critSn, String businessUnit, String serialNum, String piece, String attribute, String measurementType, String whoModified, Date dateModified, String actionCode, String findingCode) {
+    public IpNumResult(long ipNumResultPk, Long ipsn, long numResultSn, String critCode, BigDecimal measure, String RStatus, String critType, Long critSn, String businessUnit, String serialNum, String piece, String attribute, String measurementType, String whoModified, Date dateModified, String actionCode, String findingCode, Long displayNumber) {
        this.ipNumResultPk = ipNumResultPk;
        this.ipsn = ipsn;
        this.numResultSn = numResultSn;
@@ -58,6 +59,7 @@ public class IpNumResult  implements java.io.Serializable {
        this.dateModified = dateModified;
        this.actionCode = actionCode;
        this.findingCode = findingCode;
+       this.displayNumber = displayNumber;
     }
    
     public long getIpNumResultPk() {
@@ -178,6 +180,14 @@ public class IpNumResult  implements java.io.Serializable {
     
     public void setFindingCode(String findingCode) {
         this.findingCode = findingCode;
+    }
+
+    public Long getDisplayNumber() {
+        return displayNumber;
+    }
+
+    public void setDisplayNumber(Long displayNumber) {
+        this.displayNumber = displayNumber;
     }
 
 

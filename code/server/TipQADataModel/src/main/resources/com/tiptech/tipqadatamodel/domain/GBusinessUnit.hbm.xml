@@ -596,5 +596,9 @@
     <property name="receiverAsLotCode" type="string">
       <column length="1" name="RECEIVER_AS_LOT_CODE" not-null="true"/>
     </property>
+    <!-- These last fields were added for issue 31427 -->
+    <property name="referentialTraceability" type="string">
+      <column length="1" name="REFERENTIAL_TRACEABILITY" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>
