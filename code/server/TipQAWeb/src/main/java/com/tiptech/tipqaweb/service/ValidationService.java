@@ -50,14 +50,11 @@ public class ValidationService {
     private FactoryDAO factoryDAO;
 
     @Autowired
-    private ItemDAO itemDAO;  
-    @Autowired
-    private OperationDAO operationDAO;    
+    private OperationDAO operationDAO;
     @Autowired
     private WorkOrderDAO workOrderDAO;
     @Autowired
     private UserService userService;
-    
 
     private boolean commonValidate(String value, ValidationType aValidationType) {
         if (aValidationType.equals(ValidationType.Off)) {
@@ -70,7 +67,7 @@ public class ValidationService {
             }
         }
     }
-    
+
     public ResultAndMessage validatePart(String aPartNumber, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
@@ -81,16 +78,16 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aPartRecord) && aPartNumber.equals(aPartRecord.getPartNumber()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "part number", aPartNumber);
-            }            
+            }
             if (aValidationType.equals(ValidationType.NullAllow) && (isNull(aPartNumber) || aPartNumber.isEmpty())) {
                 resultPair.isSuccessful = true;
             } else {
-                GItemMaster aPartRecord = itemDAO.getItemMaster(aPartNumber, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+                aPartRecord = itemDAO.getItemMaster(aPartNumber, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
 
                 resultPair.isSuccessful = (!isNull(aPartRecord) && aPartNumber.equals(aPartRecord.getPartNumber()));
             }
         }
-        
+
         return resultPair;
     }
 
@@ -104,10 +101,10 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aFactoryRecord) && aFactory.equals(aFactoryRecord.getFactoryCode()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "factory code", aFactory);
-            }            
+            }
         }
 
-        return resultPair;    
+        return resultPair;
     }
 
     public PartNumberValidationResponseDTO validatePartNumber(String partNumber, String businessUnit, String masterBusinessUnit) {
@@ -132,58 +129,53 @@ public class ValidationService {
         if (commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            if (aValidationType.equals(ValidationType.NullAllow) && (isNull(aFactory) || aFactory.isEmpty())) {
+            if (aValidationType.equals(ValidationType.NullAllow)) {
                 resultPair.isSuccessful = true;
             } else {
-                GFactoryCode aFactoryRecord = factoryDAO.getFactory(aFactory, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
-
-                resultPair.isSuccessful = (!isNull(aFactoryRecord) && aFactory.equals(aFactoryRecord.getFactoryCode()));
+                GWorkOrders aRecord = workOrderDAO.getGWorkOrder(value, aBusinessUnit);
+                resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getWorkOrder()));
+                if (!resultPair.isSuccessful) {
+                    resultPair.message = constructFailMessage(aValidationType, "work order", value);
+                }
             }
-            GWorkOrders aRecord = workOrderDAO.getGWorkOrder(value, aBusinessUnit);
-            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getWorkOrder()));
-            if (!resultPair.isSuccessful) {
-                resultPair.message = constructFailMessage(aValidationType, "work order", value);
-            }            
         }
-        
+
         return resultPair;
     }
 
     public ResultAndMessage validateOperation(String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        
+
         if (commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GOperation aRecord = operationDAO.getOperation(value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));            
+            GOperation aRecord = operationDAO.getOperation(value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getOperationCode()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "operation code", value);
-            }            
+            }
         }
 
         return resultPair;
-        
-        return resultPair;
-    }
 
+    }
 
     public ResultAndMessage validateDefectCode(String moduleType, String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        
+
         if (commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GDefectCodes aRecord = defectCodesDAO.getDefectCode(moduleType, value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));            
+            GDefectCodes aRecord = defectCodesDAO.getDefectCode(moduleType, value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getDefectCode()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "defect code", value);
-            }            
+            }
         }
-        
+
         return resultPair;
     }
-    
+
     private String constructFailMessage(ValidationType aValidationType, String aField, String aValue) {
         String result;
 
