@@ -20,14 +20,6 @@ public class AttachmentRequestDTO {
         this.moduleType = moduleType;
     }
 
-    public String getRStatus() {
-        return rStatus;
-    }
-
-    public void setRStatus(String rStatus) {
-        this.rStatus = rStatus;
-    }
-
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -58,6 +50,14 @@ public class AttachmentRequestDTO {
 
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 
 }
