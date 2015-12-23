@@ -85,7 +85,7 @@ public class AttachmentsDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         query.setParameter("ATTACHMENT_GRP", aRequest.getAttachmentGrp());
-        query.setParameter("R_STATUS", aRequest.getRStatus());
+        query.setParameter("R_STATUS", aRequest.getrStatus());
 
         List<Object[]> resultList = query.list();
         List<AttachmentResponseDTO> responseList = new ArrayList(resultList.size());
