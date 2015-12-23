@@ -45,7 +45,7 @@ public class DefectCodesDAO {
         return (List<GDefectCodes>) cr.list();
     }
    
-    public GDefectCodes getDefectCode(String moduleType, String defectCode, String businessUnit, String masterBusinessUnit) {
+    public GDefectCodes getDefectCode(String moduleType, String defectCode, String businessUnit, String masterBusinessUnit) { 
         Session session = sessionFactory.getCurrentSession();
 
         List<String> businessUnitList = new ArrayList();

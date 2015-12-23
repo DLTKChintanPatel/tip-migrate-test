@@ -15,6 +15,7 @@ import java.util.Set;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.BeanWrapper;
 import org.springframework.beans.BeanWrapperImpl;
+import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -157,6 +158,14 @@ public final class PropertyHelper {
         }
         String[] result = new String[emptyNames.size()];
         return emptyNames.toArray(result);
+    }
+
+    public static void copyProperties(Object source, Object target) {
+        copyProperties(source, target, null);
+    }
+    
+    public static void copyProperties(Object source, Object target, String[] ignoreProperties) {
+        BeanUtils.copyProperties(source, target, ignoreProperties);
     }
     
 }

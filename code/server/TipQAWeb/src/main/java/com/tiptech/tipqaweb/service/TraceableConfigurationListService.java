@@ -4,18 +4,18 @@ package com.tiptech.tipqaweb.service;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
-import com.tiptech.tipqadatamodel.dto.HeatCodeDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqaweb.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationApplyChangesRequestDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationApplyChangesResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationGetRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationGetResponseDTO;
-import com.tiptech.tipqaweb.dto.TraceableConfigurationHeatCodeRequestDTO;
-import com.tiptech.tipqaweb.dto.TraceableConfigurationHeatCodeResponseDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationPickListRequestDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationPickListResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupRequestDTO;
@@ -86,8 +86,8 @@ public class TraceableConfigurationListService {
 
         List<Map> securityGroupMapList = new ArrayList(reqDTO.getSecurityGroupMap().values());
         List<String> securityGroupList = new ArrayList(securityGroupMapList.size());
-        for (Map securityGroupMap: securityGroupMapList) {
-            String securityGroup = (String)securityGroupMap.get("securityGroup");
+        for (Map securityGroupMap : securityGroupMapList) {
+            String securityGroup = (String) securityGroupMap.get("securityGroup");
             securityGroupList.add(securityGroup);
         }
         respDTO = setSecurityFlags(securityGroupList, reqDTO, respDTO);
@@ -131,17 +131,17 @@ public class TraceableConfigurationListService {
         BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, requestDTO);
         SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder());
 
-        if (snUpperLevel == null ) {
+        if (snUpperLevel == null) {
             return traceableConfigurationGetResponseDTO;
         }
 
         BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, snUpperLevel);
         traceableConfigurationGetResponseDTO.setLowerConfigurationList(loadLowerLevel(traceableConfigurationGetResponseDTO));
-                
+
         return traceableConfigurationGetResponseDTO;
     }
 
-    private List<LowerConfigurationDTO>  loadLowerLevel(TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO) throws IllegalAccessException, InvocationTargetException {
+    private List<LowerConfigurationDTO> loadLowerLevel(TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO) throws IllegalAccessException, InvocationTargetException {
 
         List<LowerLevelResponseDTO> lowerLevelResponseDTOList = itemDAO.getSnLowerLevel(traceableConfigurationGetResponseDTO.getBusinessUnit(), traceableConfigurationGetResponseDTO.getUlsn(), traceableConfigurationGetResponseDTO.getUlRev());
         List<LowerConfigurationDTO> lowerConfigurationDTOList = new ArrayList(lowerLevelResponseDTOList.size());
@@ -153,15 +153,21 @@ public class TraceableConfigurationListService {
 
         return lowerConfigurationDTOList;
     }
-    
-    public TraceableConfigurationHeatCodeResponseDTO getPickListValues(TraceableConfigurationHeatCodeRequestDTO requestDTO){
-        TraceableConfigurationHeatCodeResponseDTO responseDTO = new TraceableConfigurationHeatCodeResponseDTO();
+
+    public TraceableConfigurationPickListResponseDTO getPickListValues(TraceableConfigurationPickListRequestDTO requestDTO) {
+        TraceableConfigurationPickListResponseDTO responseDTO = new TraceableConfigurationPickListResponseDTO();
         List<GWorkOrdersPickList> gWorkOrdersPickListList = itemDAO.getPickListValues(requestDTO.getWorkOrder(), requestDTO.getPartNumber(), requestDTO.getComponentBomConfigID(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
-        for (GWorkOrdersPickList gWorkOrdersPickList: gWorkOrdersPickListList) {
+        for (GWorkOrdersPickList gWorkOrdersPickList : gWorkOrdersPickListList) {
             responseDTO.getSerialNumberList().add(gWorkOrdersPickList.getSerialNumber());
             responseDTO.getLotCodeList().add(gWorkOrdersPickList.getBatchLotCode());
             responseDTO.getHeatCodeList().add(gWorkOrdersPickList.getHeatCode());
         }
         return responseDTO;
+    }
+
+    public TraceableConfigurationApplyChangesResponseDTO configurationApplyChanges(TraceableConfigurationApplyChangesRequestDTO requestDTO) {
+        TraceableConfigurationApplyChangesResponseDTO traceableConfigurationApplyChangesResponseDTO = new TraceableConfigurationApplyChangesResponseDTO();
+        
+        return traceableConfigurationApplyChangesResponseDTO;
     }
 }

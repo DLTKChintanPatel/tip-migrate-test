@@ -4,13 +4,13 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.util.List;
 import java.util.Date;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -49,7 +49,7 @@ public class UserDAO extends BaseDAO {
             session.update(acIds);
             // Insert Audit trail record
             AcIdsAudit acIdsAudit = new AcIdsAudit();
-            BeanUtils.copyProperties(acIds, acIdsAudit, getNullPropertyNames(acIds));
+            PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
             session.save(acIdsAudit);
             result = true;
         }

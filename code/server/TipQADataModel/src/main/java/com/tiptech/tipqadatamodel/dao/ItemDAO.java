@@ -22,7 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class ItemDAO extends BaseDAO {
 
-    public List<SnUpperLevel> getItemApprovalResponse(ItemApprovalRequest itemApprovalRequest) {
+    public List<SnUpperLevel> getSnUpperLevelList(ItemApprovalRequest itemApprovalRequest) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", itemApprovalRequest.getBusinessUnit()));
@@ -267,7 +267,59 @@ public class ItemDAO extends BaseDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
-        List<GWorkOrdersPickList> gWorkOrdersPickListList = cr.list(); 
+        List<GWorkOrdersPickList> gWorkOrdersPickListList = cr.list();
         return gWorkOrdersPickListList;
     }
+
+    public List<SnUpperLevel> getLevels(String businessUnit, String serialNumber, Long ulsn, String partNumber) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append(" SELECT * ");
+        sb.append(" FROM SN_UPPER_LEVEL U, SN_LOWER_LEVEL L ");
+        sb.append(" WHERE (L.LL_SERIAL_NUMBER = :llSerialNumber) ");
+        sb.append("   AND (U.ULSN = L.LL_ULSN) ");
+        sb.append("   AND (U.UL_REV = L.UL_REV) ");
+        sb.append("   AND (U.BUSINESS_UNIT = L.BUSINESS_UNIT) ");
+        sb.append("   AND (U.ULSN <> :ulsn) ");
+        sb.append("   AND (U.BUSINESS_UNIT = :businessUnit) ");
+        sb.append("   AND (U.R_STATUS = 'A') ");
+        if (StringUtils.isNotBlank(partNumber)) {
+            sb.append(" AND (L.LL_PART_NUMBER = :llPartNumber) ");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(SnUpperLevel.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("llSerialNumber", serialNumber);
+        query.setParameter("ulsn", ulsn);
+        if (StringUtils.isNotBlank(partNumber)) {
+            query.setParameter("llPartNumber", partNumber);
+        }
+
+        List<SnUpperLevel> snUpperLevelList = query.list();
+        return snUpperLevelList;
+    }
+
+    public BigDecimal getUlLlDupCount(String serialNumber, String businessUnit, String partNumber) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT COUNT(*) AS QTY ");
+        sb.append(" WHERE (LL_SERIAL_NUMBER = :llSerialNumber) ");
+        sb.append(" FROM SN_UPPER_LEVEL U, SN_LOWER_LEVEL L  ");
+        sb.append("  AND (U.ULSN = L.LL_ULSN)  ");
+        sb.append("  AND (U.UL_REV = L.UL_REV)  ");
+        sb.append("  AND (U.BUSINESS_UNIT = L.BUSINESS_UNIT)  ");
+        sb.append("  AND (U.BUSINESS_UNIT = :businessUnit)  ");
+        sb.append("  AND (U.R_STATUS = ''A'')  ");
+        sb.append("  AND (LL_PART_NUMBER = :llPartNumber) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("llSerialNumber", serialNumber);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("llPartNumber", partNumber);
+        BigDecimal dupCount = (BigDecimal) query.uniqueResult();
+
+        return dupCount;
+    }
+
 }
