@@ -511,5 +511,24 @@
     <property name="partExtendedCost" type="big_decimal">
       <column name="PART_EXTENDED_COST" precision="15" scale="4"/>
     </property>
+    <!-- These last fields were added for issue 31427 -->
+    <property name="holdOperationCode" type="string">
+      <column length="15" name="HOLD_OPERATION_CODE"/>
+    </property>
+    <property name="holdStepOrderSub" type="java.lang.Long">
+      <column name="HOLD_STEP_ORDER_SUB" precision="10" scale="0"/>
+    </property>
+    <property name="holdStepOrderSub" type="java.lang.Long">
+      <column name="HOLD_STEP_ORDER_SUB" precision="10" scale="0"/>
+    </property>
+    <property name="reworkOperationCode" type="string">
+      <column length="15" name="REWORK_OPERATION_CODE"/>
+    </property>
+    <property name="reworkStepOrderSub" type="java.lang.Long">
+      <column name="HOLD_STEP_ORDER_SUB" precision="10" scale="0"/>
+    </property>
+    <property name="reworkStepOrderSub" type="java.lang.Long">
+      <column name="REWORK_STEP_ORDER_SUB" precision="10" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

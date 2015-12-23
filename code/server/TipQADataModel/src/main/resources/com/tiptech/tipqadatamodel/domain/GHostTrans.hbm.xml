@@ -260,5 +260,15 @@
     <property name="locationDit" type="string">
       <column length="60" name="LOCATION_DIT"/>
     </property>
+    <!-- These last three fields were added for issues 31427 & 31046 -->
+    <property name="gHostTransPk" type="java.lang.Long">
+      <column name="G_HOST_TRANS_PK" precision="10" scale="0"/>
+    </property>
+    <property name="holdStatus" type="string">
+      <column length="1" name="HOLD_STATUS"/>
+    </property>
+    <property name="dateModified" type="date">
+      <column length="7" name="DATE_MODIFIED"/>
+    </property>
   </class>
 </hibernate-mapping>
