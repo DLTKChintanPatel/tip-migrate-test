@@ -13,7 +13,8 @@ public class ViewConfigurationDTO {
     private String llRefDesignator;
     private String ncnumber;
     private String ncStatus;
-
+    private String isConfigComplete;
+    
     public Long getLevelNumber() {
         return levelNumber;
     }
@@ -92,5 +93,13 @@ public class ViewConfigurationDTO {
 
     public void setNcStatus(String ncStatus) {
         this.ncStatus = ncStatus;
+    }
+
+    public String getIsConfigComplete() {
+        return isConfigComplete;
+    }
+
+    public void setIsConfigComplete(String isConfigComplete) {
+        this.isConfigComplete = isConfigComplete;
     }
 }
