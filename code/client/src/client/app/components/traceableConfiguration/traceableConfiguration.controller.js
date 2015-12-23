@@ -3,16 +3,11 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class TraceableConfigurationController extends ComponentController{
-    constructor(name, dataService, $state, $stateParams, $q, ipInspection, doSync){
+   // constructor(dataService, $state, $stateParams, $q, name='MainTrace'){
+      constructor (name, dataService, $state, $stateParams, $q, traceConfig){
         super(name, dataService, $state, $q);
-        this.ipInspection = ipInspection;
+        this.traceConfig = traceConfig;
         this.$stateParams = $stateParams;
-        this.$state = $state;
-
-        $log.info(this.name, $state.current);
-        if($state.current.name === "app.traceableconfiguration"){
-            $state.go("app.traceableconfiguration.tclist");
-        }
     }
 }
 

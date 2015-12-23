@@ -1,17 +1,56 @@
-'use strict'
+'use strict';
 import $log from 'hlog';
-
-const HTTP = new WeakMap();
-const REST = new WeakMap();
 
 class TCListService
 {
-	constructor($http, restService){
-		HTTP.set(this, $http);
-		REST.set(this, restService);
-	}
+  constructor (dataService) {
+      this.dataService = dataService;
+  }
+
+  getTCList () {
+    return this.dataService.getTcListing().then(result => result.data);
+  }
+
+  getTcListingColumnDefinitions(){
+      return [
+            {
+                alignment: "center",
+                dataField: 'ulSerialNumber',
+                caption: 'Serial Number'
+            },{
+                alignment: "center",
+                dataField: 'ulOperation',
+                caption: 'Operation'
+            },{
+                alignment: "center",
+                dataField: 'isConfigComplete',
+                caption: 'Completed'
+            },{
+                alignment: "center",
+                dataField: 'deviceApproved',
+                caption: 'Approved'
+            },{
+                alignment: "center",
+                dataField: 'dateModified',
+                caption: 'Date Revised'
+            },{
+                alignment: "center",
+                dataField: 'whoModified',
+                caption: 'Revised By'
+            }
+      ];
+  }
+
+  static factory (dataService) {
+    return new TCListService(dataService);
+  }
+}
+
+TCListService.factory.$inject = ['dataService'];
+export default TCListService;
+
 	
-	getTCList(){
+	/*getTCList(){
 		let url = REST.get(this).getUrl() + '/getTraceableConfigurationList';
 		return HTTP.get(this).put(url,
 		{
@@ -29,16 +68,5 @@ class TCListService
 		    ]
 		} 
 		).then(result => result.data);
-	}
-	
-	static dataFactory ($http,restService) {
-    $log.info( 'datafactory');
-    return new TCListService($http, restService);
-  }
-}
-TCListService.dataFactory.$inject = ['$http', 'restService'];
-
-angular.module('TCListService', [])
-		.factory('TCListService', TCListService.dataFactory);
-		
-export default TCListService;
+	}*/
+			

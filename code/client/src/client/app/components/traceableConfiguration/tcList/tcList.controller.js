@@ -1,212 +1,43 @@
 'use strict';
 import $log from 'hlog';
+import TraceableConfigurationController from '../traceableConfiguration.controller';
 
-class TcListController {
-    constructor($state, TCListService){
-        // 31167: TC Listing screen – HTML
-        this.$state = $state;
-        this.tclistservice = TCListService;
-        this.name = 'tclist';
+class TcListController extends TraceableConfigurationController {
+    constructor(tcListService, dataService, $state, $stateParams, $q, traceConfig) {
+        super('tcList', dataService, $state, $stateParams, $q, traceConfig);
         this.hidden = true;
-        TcListController.prototype.partDesc = "";
-        TcListController.prototype.ulPartNumber = "";
-        this.getTCList();
-        $log.info(this.name + " constructor");
-/*        this.gridDataSourceConfiguration = {
-            store: [
-                {
-                    SerialNumber: 'GE12446',
-                    Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12447',
-                    Operation: 'ASBLT',
-                    ConfigurationComplete: true,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12448',
-                    Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: true,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12449',
-                    Operation: 'ASBLT',
-                    ConfigurationComplete: true,
-                    DeviceApproved: true,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12450',
-                    Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12451',
-                    Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12452',
-                    Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12453',
-                    Operation: 'ASBLT',
-                    ConfigurationComplete: true,
-                    DeviceApproved: true,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12454',
-                    Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: true,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12455',
-                    Operation: 'ASBLT',
-                    ConfigurationComplete: true,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12456',
-                    Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                }
-            ]
-        };
-        */
+        this.tcListService = tcListService;
+
+        $log.info('tcList controller', $state.current);
+        this.gridConfiguration = null;
+        this.results = null;
+        this.gridInstance = null;
+        this.selectedPartNumber = null;
+        this.selectedDescription = null;
+        this.activate();
     }
 
-    get gridConfiguration() {
-        var gridColumns = [
-            {
-                alignment: "center",
-                dataField: 'ulSerialNumber',
-                caption: 'Serial Number'
-            },{
-                alignment: "center",
-                dataField: 'ulOperation',
-                caption: 'Operation'
-            },{
-                alignment: "center",
-                dataField: 'isConfigComplete',
-                caption: 'Completed'
-            },{
-                alignment: "center",
-                dataField: 'deviceApproved',
-                caption: 'Approved'
-            },{
-                alignment: "center",
-                dataField: 'dateModified',
-                caption: 'Date Revised'
-            },{
-                alignment: "center",
-                dataField: 'whoModified',
-                caption: 'Revised By'
-            }
-        ];
-        let result = {
+    activate() {
+
+        this.gridConfiguration = {
+            bindingOptions: {
+                dataSource: 'vm.results.tclist'
+            },
             allowColumnReordering: true,
             allowColumnResizing: true,
-            columns: gridColumns,
-            dataSource: this.gridDataSourceConfiguration,
+            columns: this.tcListService.getTcListingColumnDefinitions(),
             headerFilter: {
                 visible: true
             },
             rowAlternationEnabled: true,
-            onRowClick: function (e) {
-                var component = e.component, prevClickTime = component.lastClickTime;
-                component.lastClickTime = new Date();
-                if (prevClickTime && (component.lastClickTime - prevClickTime < 300)) {
-                    //Double click code
-                    console.log('double click');
-                    this.vm.$state.go('app.traceableconfiguration.tcdetail');
-                }
-                else {
-                    //Single click code
-                    console.log('single click');
-                }
+            onRowClick: (e) => {
+                this.navToTcDetail(e.data);
             },
-            selection: { mode: 'single' },
-            onSelectionChanged: function(selectedItems){
-                var data = selectedItems.selectedRowsData[0];
-                TcListController.prototype.partDesc = data.partDesc;
-                TcListController.prototype.ulPartNumber = data.ulPartNumber;
+            onInitialized: (e) => {
+                $log.info('Setting gridInstance to ', e.component);
+                this.gridInstance = e.component;
             },
+            selection: {mode: 'single'},
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
@@ -217,31 +48,62 @@ class TcListController {
                 showNavigationButtons: true,
                 allowedPageSizes: [5, 10, 20]
             },
+            onSelectionChanged: (selectedItems) => {
+                $log.info('onSelectionChanged');
+                var data = selectedItems.selectedRowsData[0];
+                this.selectedPartNumber = data.partNumber;
+                this.selectedDescription = data.partDesc;
+            },
             paging: {
-                pageSize: 10
+                pageSize: 8
             },
             wordWrapEnabled: true
         };
 
-        return result;
+
+        this.getGridAndData()
+            .then(hasMoreThanOne => {
+                $log.info('TcListController::hasMoreThanOne() ', hasMoreThanOne);
+                let dataToAddToDomain = {};
+                if (hasMoreThanOne) {
+                    //selecting row!
+                    //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
+                    $log.info('selecting row ', this.results.tclist[0]);
+                    this.gridInstance.selectRows(this.results.tclist[0]);
+                    dataToAddToDomain=this.results.tclist;
+                } else {
+                    dataToAddToDomain=this.results.tclist;
+                    this.navToTcDetail(this.results.tclist);
+                }
+
+                //add the ipdata
+                this.traceConfig.addTcData(dataToAddToDomain);
+                $log.info('tc traceConfig in list', this.traceConfig.getTcData());
+
+            });
     }
-    
-    getTCList(){
-        return this.tclistservice.getTCList().then(data => {
-            if(!data.tclist){
-                this.gridDataSourceConfiguration = {};
-            }
-            else if(data.tclist.length == 1){
-                this.$state.go('app.traceableconfiguration.tcdetail');
-                return;
-            }
-            else{
-                this.gridDataSourceConfiguration = {store: data.tclist};
-            }
-            this.tcListConfig = this.gridConfiguration;
-        });
+
+    getGridAndData() {
+        return this.tcListService.getTCList()
+            .then(data => {
+                $log.info("Received: ", data);
+                this.results = data;
+                return (this.hasMoreThanOneRow(data.tclist));
+            });
     }
-    
+
+    navToTcDetail(data) {
+        let parms = {};
+        if (angular.isObject(data)) {
+            parms = this.setQueryParms(data);
+        }
+        $log.info('navToTcDetail');
+        this.$state.go("app.traceableconfiguration.tcdetail", {data: parms});
+    }
+
+    setQueryParms(data) {
+        return angular.merge({},super.getUser().getUserData(),data);
+    }
 }
 
 export default TcListController;

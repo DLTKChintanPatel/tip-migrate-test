@@ -51,6 +51,10 @@ class DataService{
     */
     }
 
+    getMemo(qryParms){
+        return this.doPut('memo',qryParms);
+    }
+
     getNonConformanceReassignPersonOrApprovalGroup(queryData){
         return this.doPut('findPersonOrApprGrp', queryData);
     }
@@ -59,8 +63,16 @@ class DataService{
         return this.doPut('IPInspectionListing',this.getUser().getUserData());
     }
 
+    getTcListing () {
+        return this.doPut('getTraceableConfigurationList',this.getUser().getUserData());
+    }
+
     getIpInspectionDetails (qryParms) {
         return this.doPut('IPInspection',qryParms);
+    }
+
+    getTcDetail (qryParms) {
+        return this.doPut('traceableConfiguration/get',qryParms);
     }
 
     getIpInspectionDetailsMemo(qryParms){
