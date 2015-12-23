@@ -211,11 +211,10 @@ public class ValidationService {
             ulLlDupCheckResponseDTO.setUlRev(snUpperLevel.getUlRev());
 
             GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
-            if (gItemMaster != null && gItemMaster.getAllowDupLLForQty() != null && (gItemMaster.getAllowDupLLForQty().compareTo(new BigDecimal(0L)) > 0)) {
+            if (gItemMaster != null && gItemMaster.getAllowDupLlForQty() != null && (gItemMaster.getAllowDupLlForQty() > 0)) {
                 BigDecimal dupCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber());
                 if (dupCount != null) {
-                    compareDups = dupCount.compareTo(gItemMaster.getAllowDupLLForQty());
-                    if (compareDups < 0) {
+                    if (dupCount.longValue() < gItemMaster.getAllowDupLlForQty()) {
                         ulLlDupCheckResponseDTO.setResult(true);
                     } else {
                         ulLlDupCheckResponseDTO.setResult(false);

@@ -515,8 +515,8 @@
     <property name="holdOperationCode" type="string">
       <column length="15" name="HOLD_OPERATION_CODE"/>
     </property>
-    <property name="holdStepOrderSub" type="java.lang.Long">
-      <column name="HOLD_STEP_ORDER_SUB" precision="10" scale="0"/>
+    <property name="holdStepOrder" type="java.lang.Long">
+      <column name="HOLD_STEP_ORDER" precision="10" scale="0"/>
     </property>
     <property name="holdStepOrderSub" type="java.lang.Long">
       <column name="HOLD_STEP_ORDER_SUB" precision="10" scale="0"/>
@@ -524,8 +524,8 @@
     <property name="reworkOperationCode" type="string">
       <column length="15" name="REWORK_OPERATION_CODE"/>
     </property>
-    <property name="reworkStepOrderSub" type="java.lang.Long">
-      <column name="HOLD_STEP_ORDER_SUB" precision="10" scale="0"/>
+    <property name="reworkStepOrder" type="java.lang.Long">
+      <column name="REWORK_STEP_ORDER" precision="10" scale="0"/>
     </property>
     <property name="reworkStepOrderSub" type="java.lang.Long">
       <column name="REWORK_STEP_ORDER_SUB" precision="10" scale="0"/>
