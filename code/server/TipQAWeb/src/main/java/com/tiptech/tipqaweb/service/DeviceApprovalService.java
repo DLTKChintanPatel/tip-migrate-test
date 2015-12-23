@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRiRecordDTO;
 import static com.tiptech.tipqadatamodel.util.DateUtils.formatDateTime;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -47,11 +48,7 @@ public class DeviceApprovalService {
     }
     
     private static String denull(String s) {
-        if (s == null) {
-            return "";
-        } else {
-            return s;
-        }
+        return StringHelper.denull(s);
     }
    
     private static String getIndent(int rowLevel) {
