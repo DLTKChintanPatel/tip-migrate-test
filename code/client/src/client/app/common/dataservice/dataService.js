@@ -9,6 +9,7 @@ class DataService{
     constructor ($q, $http, restService) {
         this.API_BASE_URL = restService.getUrl();
         Q.set(this,$q);
+
         HTTP.set(this,$http);
     }
 
@@ -31,7 +32,7 @@ class DataService{
 
         $log.info('DataService::doPut to: ', url);
         $log.info('DataService::doPut parms: ', queryData);
-        
+
         return HTTP.get(this).put(url, queryJson);
         /*
         var promise = HTTP.get(this).put(url, queryData).then( result => {
@@ -99,83 +100,19 @@ class DataService{
     }
 
     getNonconformanceList() {
-        $log.info("DataService::getNonconformanceList");
-        var result = {
-            "message": null,
-            "nonconformanceList": [
-              {
-                  "sn": "1007-005",
-                  "ncnumber": "JO00012550",
-                  "ncStatus": "WD",
-                  "operationCode": "INSP02",
-                  "stepOrder": 10,
-                  "ncDateCreat": 1412695950000,
-                  "ncInspector": "jdj",
-                  "ncDateCls": null,
-                  "whoModified": "system",
-                  "ncPn": "JDJTST01",
-                  "partDesc": "JDJ Test Part 01",
-                  "subOrderOrder": 1
-              },
-              {
-                  "sn": "1007-004",
-                  "ncnumber": "JO00012550",
-                  "ncStatus": "WD",
-                  "operationCode": "INSP02",
-                  "stepOrder": 10,
-                  "ncDateCreat": 1412695950000,
-                  "ncInspector": "jdj",
-                  "ncDateCls": null,
-                  "whoModified": "system",
-                  "ncPn": "JDJTST01",
-                  "partDesc": "JDJ Test Part 01",
-                  "subOrderOrder": 1
-              },
-              {
-                  "sn": "1007-001",
-                  "ncnumber": "JO00012550",
-                  "ncStatus": "WD",
-                  "operationCode": "INSP02",
-                  "stepOrder": 10,
-                  "ncDateCreat": 1412695950000,
-                  "ncInspector": "jdj",
-                  "ncDateCls": null,
-                  "whoModified": "system",
-                  "ncPn": "JDJTST01",
-                  "partDesc": "JDJ Test Part 01",
-                  "subOrderOrder": 1
-              },
-              {
-                  "sn": "1007-002",
-                  "ncnumber": "JO00012550",
-                  "ncStatus": "WD",
-                  "operationCode": "INSP02",
-                  "stepOrder": 10,
-                  "ncDateCreat": 1412695950000,
-                  "ncInspector": "jdj",
-                  "ncDateCls": null,
-                  "whoModified": "system",
-                  "ncPn": "JDJTST01",
-                  "partDesc": "JDJ Test Part 01",
-                  "subOrderOrder": 1
-              },
-              {
-                  "sn": "1007-003",
-                  "ncnumber": "JO00012550",
-                  "ncStatus": "WD",
-                  "operationCode": "INSP02",
-                  "stepOrder": 10,
-                  "ncDateCreat": 1412695950000,
-                  "ncInspector": "jdj",
-                  "ncDateCls": null,
-                  "whoModified": "system",
-                  "ncPn": "JDJTST01",
-                  "partDesc": "JDJ Test Part 01",
-                  "subOrderOrder": 1
-              }
-            ]
+        var userData = this.getUser().getUserData();
+        var request = {
+            "businessUnit": userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "partNum": userData.partNum,
+            "orderNum": userData.orderNum,
+            "operation": userData.operation,
+            "serialsList": userData.serials,
+            "stepOrder": userData.stepOrder,
+            "subStepOrder": userData.subStepOrder
         };
-    return Q.get(this).when(result);
+        // do more error checking
+        return this.doPut('getNonconformanceList', request);
     }
 
     static factory($q, $http, restService) {
