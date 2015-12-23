@@ -29,7 +29,7 @@ class WOStatusService
 			  ],
 			ncType:'PD',
       		ipType: "DEFAULT",
-			partNum: 'SN',
+			partNum: 'SN'
 		}
 		).then(result => result.data);
 	}
