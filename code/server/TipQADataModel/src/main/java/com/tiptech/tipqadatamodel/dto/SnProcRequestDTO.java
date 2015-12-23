@@ -30,6 +30,7 @@ public class SnProcRequestDTO extends BaseDTO {
     private long ncQtyNc;
     private String defectCode;
     private long defectQty;
+    private String defectNum;
     private String whoModified;
     private String workCenter;
     private String componentPart;
@@ -218,6 +219,14 @@ public class SnProcRequestDTO extends BaseDTO {
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
+    }
+
+    public String getDefectNum() {
+        return defectNum;
+    }
+
+    public void setDefectNum(String defectNum) {
+        this.defectNum = defectNum;
     }
 
     

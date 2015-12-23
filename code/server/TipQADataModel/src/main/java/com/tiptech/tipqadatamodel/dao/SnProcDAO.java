@@ -120,7 +120,7 @@ public class SnProcDAO extends BaseDAO {
             snTransCurr.setRevision(snTransCurr.getRevision() + 1);
         }
         SnTransHist snTransHist = new SnTransHist();
-        BeanUtils.copyProperties(snTransHist, snTransCurr);
+//        BeanUtils.copyProperties(snTransHist, snTransCurr);
 
         try {
             tx = session.beginTransaction();
@@ -140,7 +140,7 @@ public class SnProcDAO extends BaseDAO {
         }
     }
 
-    public List<GWorkOrderOperationSteps> getNextOperation(SnProcRequestDTO aRequest, String overrideWorkOrder) {
+    public List<GWorkOrderOperationSteps> getNextOperations(SnProcRequestDTO aRequest, String overrideWorkOrder) {
         String workOrder;
         
         if (StringHelper.isNullorEmpty(overrideWorkOrder)) {
@@ -152,19 +152,20 @@ public class SnProcDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(300);
         sb.append("select * from G_WORK_ORDER_OPERATION_STEPS ");
         sb.append(" where STEP_SN in (");
-        sb.append("   select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS ");
+        sb.append("   select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos ");
         sb.append("     where (WORK_ORDER = :WORK_ORDER1) ");
         sb.append("     and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', ''))) ");
         sb.append("	and (BUSINESS_UNIT = :BUSINESS_UNIT1') ");
         sb.append("	and (ROUTE_REV <= (select ROUTE_REV from G_WORK_ORDERS "); 
-        sb.append("	  where (WORK_ORDER = :WORK_ORDER2 and BUSINESS_UNIT = :BUSINESS_UNIT2)))");
-
+        sb.append("	  where (WORK_ORDER = gwos.WORK_ORDER and BUSINESS_UNIT = gwos.BUSINESS_UNIT))) ");
+        sb.append("     group by GROUP_ID) ");
+        sb.append("and (BUSINESS_UNIT = :BUSINESS_UNIT2') and (R_STATUS = 'A')");
+        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.addEntity(GWorkOrderOperationSteps.class);
         
         query.setParameter("WORK_ORDER1", workOrder);
-        query.setParameter("WORK_ORDER2", workOrder);
         query.setParameter("BUSINESS_UNIT1", aRequest.getBusinessUnit());
         query.setParameter("BUSINESS_UNIT2", aRequest.getBusinessUnit());
         List<GWorkOrderOperationSteps> operationSteps = query.list();

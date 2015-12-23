@@ -5,14 +5,16 @@
  */
 package com.tiptech.tipqaweb.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-//import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaweb.dto.BaseDTO;
 import com.tiptech.tipqaweb.enums.ValidationType;
 import com.tiptech.tipqaweb.util.ResultAndMessage;
@@ -31,15 +33,20 @@ import org.springframework.beans.factory.annotation.Autowired;
 public class SnProcService {
     @Autowired
     private SnProcDAO snProcDAO;
-
+    @Autowired
+    private OperationDAO operationDAO;
     @Autowired
     private ValidationService validationService;
+    @Autowired
+    private UserService userService;
        
     private SnSetup snSetup;
     private Boolean inspectionOperation;
     private GBusinessUnit gBusinessUnit;
     private Boolean activateOutSnAssignments;
     private Boolean activateOutboundTestInsp;
+    long nextOpStepOrder = 0L;
+    long nextOpStepOrderSub = 0L;
 
     public BaseDTO executeSnProc(SnProcRequestDTO aRequest) throws SQLException {        
         BaseDTO responseDTO = new BaseDTO();
@@ -125,35 +132,98 @@ public class SnProcService {
         }
     }
 
-    private boolean processSerialNumber(SnProcRequestDTO aRequest) throws Exception{
-        String nextOp = "";
-        String lastOpPassFail;
-        
-
+    private boolean processSerialNumber(SnProcRequestDTO aRequest) throws Exception{        
         SnTransCurr snTransCurr = snProcDAO.getSnTransCurr(aRequest, StringHelper.denull(snSetup.getDfltReAsgnOpcde()));
         if (snTransCurr == null) {
-            snTransCurr = new SnTransCurr();                
+            snTransCurr = new SnTransCurr();
+            PropertyHelper.copyProperties(aRequest, snTransCurr);
         }
 
-        if (Objects.equals("0", aRequest.getDefectCode())) {
-            lastOpPassFail = "P";
-        } else {
-            lastOpPassFail = "F";
-        }
-        
-        if (Objects.equals("T", snSetup.getUpdtNxtRtedOpcd())) {
-            if (Objects.equals(snSetup.getDfltStockOpCode(), aRequest.getOperationCode())) {
-                nextOp = "IN STOCK";
-            } else {
-                List<GWorkOrderOperationSteps> operationSteps = snProcDAO.getNextOperation(aRequest, snTransCurr.getWorkOrder());
-            }
-        }
+        String nextOp = getNextOperation(aRequest, snTransCurr.getWorkOrder());        
         
         snProcDAO.saveSnTransCurr(snTransCurr);
         return true;
     }
     
- 
+    private String getNextOperation(SnProcRequestDTO aRequest, String overrideWorkOrder) {
+        List<GWorkOrderOperationSteps> operationSteps = null;
+        GWorkOrderOperationSteps woOperationStep = null;
+        String result  = "";        
+        nextOpStepOrder = 0L;
+        nextOpStepOrderSub = 0L;
+        
+        if (Objects.equals("T", snSetup.getUpdtNxtRtedOpcd())) {
+            if (Objects.equals(snSetup.getDfltStockOpCode(), aRequest.getOperationCode())) {
+                result = "IN STOCK";
+            } else {
+                operationSteps = snProcDAO.getNextOperations(aRequest, overrideWorkOrder);
+                if (operationSteps.isEmpty()) {
+                    result = "NOWO FOUND";
+                } else {
+                    woOperationStep = operationSteps.get(0);
+                    if (StringHelper.isNullorEmpty(woOperationStep.getOperationCode())) {
+                        result = "NOOP FOUND";
+                    }
+                }
+            }
+            
+            if (result.isEmpty() && (operationSteps != null) && (woOperationStep != null)) {
+                Boolean checkOperation = (!Objects.equals("0", aRequest.getDefectNum()));
+        
+                // Look for condition where the last operation was Assign, but Assign is not
+                // the first sn_routing record.  This will happen where the administrator
+                // has not explicitly put the "assign" code at the beginning of the routing
+                // sequence.  In this case we want to just use the first
+                // routing record in the sequence without advancing.                
+                Boolean useFirstRecord = 
+                        ((Objects.equals(aRequest.getOperationCode(), snSetup.getDfltLabelOpCode()) &&
+                        !Objects.equals(woOperationStep.getOperationCode(), snSetup.getDfltLabelOpCode())) ||
+                        (Objects.equals(aRequest.getOperationCode(), snSetup.getDfltReAsgnOpcde()) &&
+                        !Objects.equals(woOperationStep.getOperationCode(), snSetup.getDfltReAsgnOpcde())));
+                
+                if (useFirstRecord) {
+                    nextOpStepOrder = woOperationStep.getStepOrder();
+                    nextOpStepOrderSub = woOperationStep.getStepOrderSub();
+                } else {
+                    Boolean getNext = false;
+                    result = "NOOP FOUND";
+                    search: 
+                        for (GWorkOrderOperationSteps nextOperationStep : operationSteps) {
+                            if (getNext) {
+                                result = nextOperationStep.getOperationCode();
+                                nextOpStepOrder = nextOperationStep.getStepOrder();
+                                nextOpStepOrderSub = nextOperationStep.getStepOrderSub();
+                                break search;                                
+                            } else {
+                                // Advance through the routing operation looking for the current operation
+                                getNext = Objects.equals(aRequest.getOperationCode(), nextOperationStep.getOperationCode()) &&
+                                        Objects.equals(aRequest.getStepOrder(), nextOperationStep.getStepOrder()) &&
+                                        Objects.equals(aRequest.getStepOrderSub(), nextOperationStep.getStepOrderSub());
+
+                                // We've found the last operation. If the "check pass fail"
+                                // is on for the last operation and the last operation failed then return
+                                // the last operation as the next one: keep the part at this operation.
+                                if (getNext && checkOperation) {
+                                    GOperation operation = operationDAO.getOperation(
+                                            nextOperationStep.getOperationCode(), 
+                                            aRequest.getBusinessUnit(), 
+                                            userService.getParentBusinessUnit(aRequest.getBusinessUnit()));
+                                    
+                                    if (Objects.equals("T", operation.getPassFail())) {
+                                        result = aRequest.getOperationCode();
+                                        nextOpStepOrder = aRequest.getStepOrder();
+                                        nextOpStepOrderSub = aRequest.getStepOrderSub();
+                                        break search;
+                                    }
+                                }                                    
+                            }
+                        }
+                }
+            }
+        }
+        
+        return result;
+    }
 
     
 //    private Boolean historySn(SerialNumberDTO serialNumberDTO) {
