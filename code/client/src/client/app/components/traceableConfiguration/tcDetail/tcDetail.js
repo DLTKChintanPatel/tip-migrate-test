@@ -3,6 +3,7 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import tcDetailComponent from './tcDetail.component';
+import tcDetailService from './tcDetail.svc';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -17,9 +18,12 @@ let tcDetailModule = angular.module('tcDetail', [
         $stateProvider
             .state('app.traceableconfiguration.tcdetail', {
                 url: '/tcdetail',
+                params: { data: null },
                 template: '<tcdetail></tcdetail>'
             });
     })
-.directive('tcdetail', tcDetailComponent);
+.directive('tcdetail', tcDetailComponent)
+.factory('tcDetailService',tcDetailService.factory);
+
 
 export default tcDetailModule;

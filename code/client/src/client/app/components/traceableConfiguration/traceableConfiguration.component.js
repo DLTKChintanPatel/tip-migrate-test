@@ -1,16 +1,11 @@
 'use strict';
 import template from './traceableConfiguration.html!text';
-import controller from './traceableConfiguration.controller';
-import './traceableConfiguration.css!';
 
 let traceableConfigurationComponent = function(){
 	return {
 		template,
-		controller,
 		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
+		scope: {}
 	};
 };
 

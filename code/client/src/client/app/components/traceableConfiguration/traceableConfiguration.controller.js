@@ -1,15 +1,13 @@
 'use strict';
 import $log from 'hlog';
+import ComponentController from '../components.controller';
 
-class TraceableConfigurationController {
-    constructor($state){
-        this.$state = $state;
-        this.name = 'traceableConfiguration';
-
-        $log.info(this.name, $state.current);
-        if($state.current.name === "app.traceableconfiguration"){
-            $state.go("app.traceableconfiguration.tclist");
-        }
+class TraceableConfigurationController extends ComponentController{
+   // constructor(dataService, $state, $stateParams, $q, name='MainTrace'){
+      constructor (name, dataService, $state, $stateParams, $q, traceConfig){
+        super(name, dataService, $state, $q);
+        this.traceConfig = traceConfig;
+        this.$stateParams = $stateParams;
     }
 }
 
