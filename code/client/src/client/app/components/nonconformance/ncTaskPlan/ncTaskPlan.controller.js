@@ -5,134 +5,16 @@ class NcTaskPlanController {
     constructor($log, NCTaskPlanService, $stateParams, $state) {
         this.name = 'ncTaskPlan';
         this.$log = $log;
-        NcTaskPlanController.prototype.$state = $state;
-        NcTaskPlanController.prototype.$stateParams = $stateParams;
+        this.$state = $state;
+        this.$stateParams = $stateParams;
         this.ncStatus = this.$stateParams.ncStatus;
         this.ncNumber = this.$stateParams.ncNumber;
-        NcTaskPlanController.prototype.skillLevels = null;
-        NcTaskPlanController.prototype.dispositionCauseDescription = 'Rework to Description'; 
-        NcTaskPlanController.prototype.resultsReadOnly = true;
-        NcTaskPlanController.prototype.ncTaskPlanService = NCTaskPlanService; 
+        this.skillLevels = null;
+        this.dispositionCauseDescription = 'Rework to Description'; 
+        this.resultsReadOnly = true;
+        this.ncTaskPlanService = NCTaskPlanService; 
+        
         this.getNCTaskPlan();
-        /*
-        this.gridDataSourceConfiguration = {
-           
-            store: [
-                {
-                    taskCode: 'T1',
-                    description: 'First Task',
-                    taskSequence: 1,
-                    ncLetter: 'A',
-                    taskComplete: true,
-                    inspectionComplete: true,
-                    assignedTo: 'Santa',
-                    dateActionDue: '11/23/2015',
-                    dateExtended: '',
-                    completedBy: 'mjk1234',
-                    dateInspected: '11/21/2015',
-                    inspectedBy: 'Santa'
-                },
-                {
-                    taskCode: 'T2',
-                    description: 'Second Task',
-                    taskSequence: 2,
-                    ncLetter: 'A',
-                    taskComplete: true,
-                    inspectionComplete: false,
-                    assignedTo: 'Santa',
-                    dateActionDue: '11/23/2015',
-                    dateExtended: '',
-                    completedBy: 'mjk1234',
-                    dateInspected: '',
-                    inspectedBy: 'Santa'
-                },
-                {
-                    taskCode: 'T3',
-                    description: 'Third Task',
-                    taskSequence: 1,
-                    ncLetter: 'A',
-                    taskComplete: false,
-                    inspectionComplete: false,
-                    assignedTo: 'Santa',
-                    dateActionDue: '11/23/2015',
-                    dateExtended: '',
-                    completedBy: 'mjk1234',
-                    dateInspected: '',
-                    inspectedBy: 'Santa'
-                },
-                {
-                    taskCode: 'T4',
-                    description: 'Fourth Task',
-                    taskSequence: 1,
-                    ncLetter: 'B',
-                    taskComplete: false,
-                    inspectionComplete: false,
-                    assignedTo: 'Santa',
-                    dateActionDue: '11/23/2015',
-                    dateExtended: '',
-                    completedBy: 'mjk1234',
-                    dateInspected: '',
-                    inspectedBy: 'Santa'
-                },
-                {
-                    taskCode: 'T5',
-                    description: 'Fifth Task',
-                    taskSequence: 1,
-                    ncLetter: 'B',
-                    taskComplete: false,
-                    inspectionComplete: false,
-                    assignedTo: 'Santa',
-                    dateActionDue: '11/23/2015',
-                    dateExtended: '',
-                    completedBy: 'mjk1234',
-                    dateInspected: '',
-                    inspectedBy: 'Santa'
-                },
-                {
-                    taskCode: 'T6',
-                    description: 'Sixth Task',
-                    taskSequence: 9,
-                    ncLetter: 'C',
-                    taskComplete: false,
-                    inspectionComplete: false,
-                    assignedTo: 'Santa',
-                    dateActionDue: '11/23/2015',
-                    dateExtended: '',
-                    completedBy: 'mjk1234',
-                    dateInspected: '',
-                    inspectedBy: 'Santa'
-                },
-                {
-                    taskCode: 'T7',
-                    description: 'Seventh Task',
-                    taskSequence: 5,
-                    ncLetter: 'F',
-                    taskComplete: false,
-                    inspectionComplete: false,
-                    assignedTo: 'Santa',
-                    dateActionDue: '11/23/2015',
-                    dateExtended: '',
-                    completedBy: 'mjk1234',
-                    dateInspected: '',
-                    inspectedBy: 'Santa'
-                },
-                {
-                    taskCode: 'T8',
-                    description: 'Eigth Task',
-                    taskSequence: 1,
-                    ncLetter: 'P',
-                    taskComplete: false,
-                    inspectionComplete: false,
-                    assignedTo: 'Santa',
-                    dateActionDue: '11/23/2015',
-                    dateExtended: '',
-                    completedBy: 'mjk1234',
-                    dateInspected: '',
-                    inspectedBy: 'Santa'
-                }
-            ]
-        };
-        */
     }
 
     navToEditNc(e) {
@@ -140,6 +22,7 @@ class NcTaskPlanController {
     }
 
     get gridConfiguration() {
+        
         var gridColumns = [
             {
                 alignment: "center",
@@ -173,18 +56,18 @@ class NcTaskPlanController {
                 dataType: 'string'
             }, {
                 alignment: "center",
-                dataField: 'taskComplete',
+                dataField: 'taskCompleteBool',
                 caption: 'Task Complete',
                 allowEditing: false,
-                cssClass: (NcTaskPlanController.prototype.$stateParams.ncStatus === 'WCL' && NcTaskPlanController.prototype.$stateParams.allowEditKeyTaskData === 'T') ? '' : 'readonly',
+                cssClass: (this.$stateParams.ncStatus === 'WCL' && this.$stateParams.allowEditKeyTaskData === 'T') ? '' : 'readonly',
                 width: 65,
                 dataType: 'boolean'
             }, {
                 alignment: "center",
-                dataField: 'inspectComplete',
+                dataField: 'inspectCompleteBool',
                 caption: 'Inspection Complete',
                 allowEditing: false,
-                cssClass: (NcTaskPlanController.prototype.$stateParams.ncStatus === 'WCL' && NcTaskPlanController.prototype.$stateParams.allowEditKeyTaskData === 'T') ? '' : 'readonly',
+                cssClass: (this.$stateParams.ncStatus === 'WCL' && this.$stateParams.allowEditKeyTaskData === 'T') ? '' : 'readonly',
                 width: 68,
                 dataType: 'boolean'
             }, {
@@ -245,15 +128,22 @@ class NcTaskPlanController {
             paging: {pageSize: 5},
             rowAlternationEnabled: true,
             selection: {mode: 'single'},
+            onSelectionChanged: function(e){
+                //If navigating from one selection to another, send modifications from previously selected row to the database.
+                if(e.currentDeselectedRowKeys.length > 0){
+                    this.vm.setNCTaskPlan(e.currentDeselectedRowKeys[0]);
+                }
+            },
             wordWrapEnabled: true,
             onCellClick: this.onCellClick,
             onRowClick: function (e) {
+                //Dealing with bug where editing a cell on cell click will cause e.key == null.
                 var data = e.key;
-                NcTaskPlanController.prototype.dispositionCode = data.disposition;
-                NcTaskPlanController.prototype.dispositionCauseDescription = data.disLongDesc;
-                NcTaskPlanController.prototype.resultsReadOnly = data.taskComplete === 'T' || data.inspectComplete === 'T';
-                NcTaskPlanController.prototype.ncTaskPlanService.getMemoText({businessUnit:'DEM', masterBusinessUnit:'MBU', mtsn:data.taskPlanMtsn, moduleType: 'NC', rStatus: 'A'}).then(data=>{
-                    NcTaskPlanController.prototype.memoText = data.text;
+                this.vm.dispositionCode = data.disposition;
+                this.vm.dispositionCauseDescription = data.disLongDesc;
+                this.vm.resultsReadOnly = data.taskCompleteBool === true || data.inspectCompleteBool === true;
+                this.vm.ncTaskPlanService.getMemoText({businessUnit:'DEM', masterBusinessUnit:'MBU', mtsn:5693, moduleType: 'NC', rStatus: 'A'}).then(data=>{
+                    this.vm.memoText = data.text;
                     });
             }
         };
@@ -261,7 +151,11 @@ class NcTaskPlanController {
     }
 
     onCellClick(clickedCell){
-        if(NcTaskPlanController.prototype.$stateParams.ncStatus !== 'WCL' || NcTaskPlanController.prototype.$stateParams.allowEditKeyTaskData !== 'T' ){
+        //Set the selected row to the row of the clicked cell. Not doing this automatically for some reason.
+        $('#gridContainer').dxDataGrid('instance').selectRowsByIndexes(clickedCell.row.dataIndex);
+        
+        //checking if the checkboxes are editable. Setting this in grid configuration was causing checkboxes to be modified when they shouldn't be.
+        if(this.vm.$stateParams.ncStatus !== 'WCL' || this.vm.$stateParams.allowEditKeyTaskData !== 'T' ){
             return;
         }
         let column = clickedCell.column;
@@ -269,52 +163,93 @@ class NcTaskPlanController {
         let data = clickedCell.data;
 
         $log.info('clickedCell.. dataField ',dataField,' data ',angular.toJson(data));
-
-        if (angular.equals(dataField,'inspectComplete')){
+        
+        /************************************************************************
+         Checking multiple conditions before allowing checkboxes to be toggled.
+         ************************************************************************/
+        if (angular.equals(dataField,'inspectCompleteBool')){
             if(data.taskPlanType === 'I' || data.taskPlanType === 'B'){
-                if(data.skillLevel == null || NcTaskPlanController.prototype.skillLevels.indexOf(data.skillLevel) != -1){
-                    clickedCell.data.inspectComplete = !clickedCell.data.inspectComplete;
-                    if(clickedCell.data.inspectComplete) {
+                
+                if(data.skillLevel == null || this.vm.skillLevels.indexOf(data.skillLevel) != -1){
+                    clickedCell.data.inspectCompleteBool = !clickedCell.data.inspectCompleteBool;
+                    
+                    if(clickedCell.data.inspectCompleteBool) {
                         clickedCell.data.dateInspected = new Date();
-                        clickedCell.data.inspectedBy = NcTaskPlanController.prototype.$state.$current.locals.globals.userService.loginId;
-                    }else{
+                        clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.loginId;
+                    }
+                    else{
                         clickedCell.data.dateInspected = '';
                         clickedCell.data.inspectedBy = '';
-                    }
+                    } 
+                    //Would make more of a mess to check if original state equals current state, so if this cell is ever modified, update.
+                    clickedCell.data.updateDateInspected = true;
                 }
                 else{
                     window.alert("This " + data.skillLevel + " is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.");
                 }
             }
-        }else if (angular.equals(dataField,'taskComplete')) {
+        }
+        else if (angular.equals(dataField,'taskCompleteBool')) {
             if(data.taskPlanType === 'T' || data.taskPlanType === 'B'){
-                if(data.skillLevel == null || NcTaskPlanController.prototype.skillLevels.indexOf(data.skillLevel) != -1){
-                    debugger;
-                    clickedCell.data.taskComplete = !clickedCell.data.taskComplete;
-                    if(clickedCell.data.taskComplete) {
+                
+                if(data.skillLevel == null || this.vm.skillLevels.indexOf(data.skillLevel) != -1){
+                    clickedCell.data.taskCompleteBool = !clickedCell.data.taskCompleteBool;
+                    if(clickedCell.data.taskCompleteBool) {
                         clickedCell.data.dateCompleted = new Date();
-                        clickedCell.data.completedBy = NcTaskPlanController.prototype.$state.$current.locals.globals.userService.loginId;
-                    }else{
+                        
+                        clickedCell.data.completedBy = this.vm.$state.$current.locals.globals.userService.loginId;
+                    }
+                    else{
                         clickedCell.data.dateCompleted = '';
                         clickedCell.data.completedBy = '';
                     }
+                    //Would make more of a mess to check if original state equals current state, so if this cell is ever modified, update.
+                    clickedCell.data.updateDateCompleted = true;
                 }
                 else{
                     window.alert("This " + data.skillLevel + " is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.");
                 }
             }
-        }else{
+        }
+        else{
             $log.info('Not processing cellclick for dataField: ',dataField);
         }
 
     }
+    
     getNCTaskPlan(){
-        NcTaskPlanController.prototype.ncTaskPlanService.getNonconformanceTask().then(data=> {
-        NcTaskPlanController.prototype.skillLevels = data.skillLevels;
+        
+        this.ncTaskPlanService.getNonconformanceTask().then(data=> {
+        this.skillLevels = data.skillLevels;
+
+        for(let i = 0; i < data.taskPlanData.length; i++){
+            //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+            data.taskPlanData[i].taskCompleteBool = (data.taskPlanData[i].taskComplete === 'T' ? true : false);
+            data.taskPlanData[i].inspectCompleteBool = (data.taskPlanData[i].inspectComplete === 'T' ? true : false);
+        }
+
         this.gridDataSourceConfiguration = data.taskPlanData;
         this.ncGridConfiguration = this.gridConfiguration;
         });
     }
-}
+    
+    setNCTaskPlan(data){
+        
+        data.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
+        data.updateDateInspected = (data.updateDateInspected) ? true : false;
+        data.updateDateCompleted = (data.updateDateCompleted) ? true : false;
 
+        //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+        data.taskComplete = (data.taskCompleteBool === true ? 'T' : 'F');
+        data.inspectComplete = (data.inspectCompleteBool === true ? 'T' : 'F');
+        
+        data.resultsText = (this.memoText == null ? '' : this.memoText);
+        data.resultsText = (this.memoText == null ? '' : this.memoText);
+        data.resultsText = (this.memoText == null ? '' : this.memoText);
+        
+        this.ncTaskPlanService.setNonconformanceTask(data).then(data=> {
+            return;
+       });    
+    }
+}
 export default NcTaskPlanController;

@@ -18,8 +18,7 @@ class NCTaskPlanService
     		mtsn: data.mtsn,
     		masterBusinessUnit: data.masterBusinessUnit,
 			moduleType: data.moduleType,
-			rStatus: data.rStatus
-			
+			rStatus: data.rStatus			
 		}
 		).then(result => {return result.data;});
 	}
@@ -44,6 +43,11 @@ class NCTaskPlanService
 		).then(result => result.data);
 	}
 	
+	setNonconformanceTask(data){
+		
+		let url = REST.get(this).getUrl() + '/saveNonconformanceTask';
+		return HTTP.get(this).put(url,data).then(result => result.data);
+	}
 	static dataFactory ($http,restService) {
     $log.info( 'datafactory');
     return new NCTaskPlanService($http, restService);
