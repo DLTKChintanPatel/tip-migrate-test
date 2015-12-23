@@ -32,9 +32,10 @@ public class SnProcRequestDTO extends BaseDTO {
     private long defectQty;
     private String whoModified;
     private String workCenter;
+    private String componentPart;
+    private String serialnum;
+    private String partNumber;    
             
-    private List<SerialNumberDTO> serialNumberList;
-
     public String getLoginId() {
         return loginId;
     }
@@ -65,14 +66,6 @@ public class SnProcRequestDTO extends BaseDTO {
 
     public void setTransactionType(String transactionType) {
         this.transactionType = transactionType;
-    }
-
-    public List<SerialNumberDTO> getSerialNumberList() {
-        return serialNumberList;
-    }
-
-    public void setSerialNumberList(List<SerialNumberDTO> serialNumberList) {
-        this.serialNumberList = serialNumberList;
     }
 
     public long getStepOrder() {
@@ -202,5 +195,30 @@ public class SnProcRequestDTO extends BaseDTO {
     public void setWorkCenter(String workCenter) {
         this.workCenter = workCenter;
     }
+
+    public String getComponentPart() {
+        return componentPart;
+    }
+
+    public void setComponentPart(String componentPart) {
+        this.componentPart = componentPart;
+    }
+
+    public String getSerialnum() {
+        return serialnum;
+    }
+
+    public void setSerialnum(String serialnum) {
+        this.serialnum = serialnum;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
     
 }

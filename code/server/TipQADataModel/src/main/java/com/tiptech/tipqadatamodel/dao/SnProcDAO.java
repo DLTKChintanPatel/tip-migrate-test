@@ -6,13 +6,14 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.SerialNumberDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.List;
 import java.util.Objects;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -60,12 +61,17 @@ public class SnProcDAO extends BaseDAO {
         return Objects.equals(gOperation.getOpControlInspection(), "T");        
     }
     
-    public SnTransCurr getSnTransCurr(SnProcRequestDTO aRequest, SerialNumberDTO serialNumberDTO) {
+    public SnTransCurr getSnTransCurr(SnProcRequestDTO aRequest, String dfltReAsgnOpcde) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnTransCurr.class);
 
-        if (!StringHelper.isNullorEmpty(serialNumberDTO.getSerialnum())) {
-            cr.add(Restrictions.eq("serialnum", serialNumberDTO.getSerialnum()));
+        if (!StringHelper.isNullorEmpty(aRequest.getSerialnum())) {
+            cr.add(Restrictions.eq("serialnum", aRequest.getSerialnum()));
+            if (Objects.equals(dfltReAsgnOpcde, aRequest.getOperationCode())) {
+                cr.add(Restrictions.eq("partNumber", aRequest.getComponentPart()));            
+            } else {
+                cr.add(Restrictions.eq("partNumber", aRequest.getPartNumber()));
+            }
         } else {
             if (!StringHelper.isNullorEmpty(aRequest.getWorkOrder())) {
                 cr.add(Restrictions.eq("workOrder", aRequest.getWorkOrder()));
@@ -93,9 +99,8 @@ public class SnProcDAO extends BaseDAO {
                 }
             }
             cr.add(Restrictions.or(Restrictions.isNull("serialnum"), Restrictions.eq("serialnum", "")));
-            
+            cr.add(Restrictions.eq("partNumber", aRequest.getPartNumber()));            
         }        
-        cr.add(Restrictions.eq("partNumber", serialNumberDTO.getPartNumber()));
         cr.add(Restrictions.eq("businessUnit", aRequest.getBusinessUnit()));
         return (SnTransCurr) cr.uniqueResult();        
     }
@@ -133,6 +138,37 @@ public class SnProcDAO extends BaseDAO {
             Exception exception = new Exception(e);
             throw exception;
         }
+    }
+
+    public List<GWorkOrderOperationSteps> getNextOperation(SnProcRequestDTO aRequest, String overrideWorkOrder) {
+        String workOrder;
+        
+        if (StringHelper.isNullorEmpty(overrideWorkOrder)) {
+            workOrder = aRequest.getWorkOrder();
+        } else {
+            workOrder = overrideWorkOrder;
+        }
+
+        StringBuilder sb = new StringBuilder(300);
+        sb.append("select * from G_WORK_ORDER_OPERATION_STEPS ");
+        sb.append(" where STEP_SN in (");
+        sb.append("   select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS ");
+        sb.append("     where (WORK_ORDER = :WORK_ORDER1) ");
+        sb.append("     and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', ''))) ");
+        sb.append("	and (BUSINESS_UNIT = :BUSINESS_UNIT1') ");
+        sb.append("	and (ROUTE_REV <= (select ROUTE_REV from G_WORK_ORDERS "); 
+        sb.append("	  where (WORK_ORDER = :WORK_ORDER2 and BUSINESS_UNIT = :BUSINESS_UNIT2)))");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(GWorkOrderOperationSteps.class);
+        
+        query.setParameter("WORK_ORDER1", workOrder);
+        query.setParameter("WORK_ORDER2", workOrder);
+        query.setParameter("BUSINESS_UNIT1", aRequest.getBusinessUnit());
+        query.setParameter("BUSINESS_UNIT2", aRequest.getBusinessUnit());
+        List<GWorkOrderOperationSteps> operationSteps = query.list();
+        return operationSteps;           
     }
     
 }
