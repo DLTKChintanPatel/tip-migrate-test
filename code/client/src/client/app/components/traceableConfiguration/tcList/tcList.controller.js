@@ -2,15 +2,17 @@
 import $log from 'hlog';
 
 class TcListController {
-    constructor($state){
+    constructor($state, TCListService){
         // 31167: TC Listing screen – HTML
         this.$state = $state;
+        this.tclistservice = TCListService;
         this.name = 'tclist';
         this.hidden = true;
-
+        TcListController.prototype.partDesc = "";
+        TcListController.prototype.ulPartNumber = "";
+        this.getTCList();
         $log.info(this.name + " constructor");
-
-        this.gridDataSourceConfiguration = {
+/*        this.gridDataSourceConfiguration = {
             store: [
                 {
                     SerialNumber: 'GE12446',
@@ -146,33 +148,34 @@ class TcListController {
                 }
             ]
         };
+        */
     }
 
     get gridConfiguration() {
         var gridColumns = [
             {
                 alignment: "center",
-                dataField: 'SerialNumber',
+                dataField: 'ulSerialNumber',
                 caption: 'Serial Number'
             },{
                 alignment: "center",
-                dataField: 'Operation',
+                dataField: 'ulOperation',
                 caption: 'Operation'
             },{
                 alignment: "center",
-                dataField: 'ConfigurationComplete',
+                dataField: 'isConfigComplete',
                 caption: 'Completed'
             },{
                 alignment: "center",
-                dataField: 'DeviceApproved',
+                dataField: 'deviceApproved',
                 caption: 'Approved'
             },{
                 alignment: "center",
-                dataField: 'DateApproved',
+                dataField: 'dateModified',
                 caption: 'Date Revised'
             },{
                 alignment: "center",
-                dataField: 'ApprovedBy',
+                dataField: 'whoModified',
                 caption: 'Revised By'
             }
         ];
@@ -185,10 +188,25 @@ class TcListController {
                 visible: true
             },
             rowAlternationEnabled: true,
-            onRowClick: function () {
-                this.vm.$state.go('app.traceableconfiguration.tcdetail');
+            onRowClick: function (e) {
+                var component = e.component, prevClickTime = component.lastClickTime;
+                component.lastClickTime = new Date();
+                if (prevClickTime && (component.lastClickTime - prevClickTime < 300)) {
+                    //Double click code
+                    console.log('double click');
+                    this.vm.$state.go('app.traceableconfiguration.tcdetail');
+                }
+                else {
+                    //Single click code
+                    console.log('single click');
+                }
             },
             selection: { mode: 'single' },
+            onSelectionChanged: function(selectedItems){
+                var data = selectedItems.selectedRowsData[0];
+                TcListController.prototype.partDesc = data.partDesc;
+                TcListController.prototype.ulPartNumber = data.ulPartNumber;
+            },
             stateStoring: {
                 enabled: true,
                 type: 'localStorage',
@@ -207,6 +225,23 @@ class TcListController {
 
         return result;
     }
+    
+    getTCList(){
+        return this.tclistservice.getTCList().then(data => {
+            if(!data.tclist){
+                this.gridDataSourceConfiguration = {};
+            }
+            else if(data.tclist.length == 1){
+                this.$state.go('app.traceableconfiguration.tcdetail');
+                return;
+            }
+            else{
+                this.gridDataSourceConfiguration = {store: data.tclist};
+            }
+            this.tcListConfig = this.gridConfiguration;
+        });
+    }
+    
 }
 
 export default TcListController;

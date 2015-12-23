@@ -4,6 +4,7 @@ import IpInspectionController from '../ipinspection.controller';
 
 class IpInspectionListController extends IpInspectionController {
     constructor(ipInspectionListService, dataService, $state, $stateParams, $q, ipInspection) {
+        //debugger;
         super('ipinspectionlist', dataService, $state, $stateParams, $q, ipInspection,true);
         this.hidden = true;
         this.ipService = ipInspectionListService;

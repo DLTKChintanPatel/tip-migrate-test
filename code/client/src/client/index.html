@@ -17,190 +17,176 @@
     <link rel="stylesheet" href="styles/shell.css">
 </head>
 <body>
-<div class="container" id="root">
-    <div class="row">
-        <div class="col-md-12">
-            <img src="images\common\header.png"/>
+    <div class="container" id="root">
+        <div class="row">
+            <div class="col-md-12">
+                <img src="images\common\header.png" />
+            </div>
         </div>
-    </div>
-    <div class="row ">
-        <div class="col-md-12">
-            <div class="well well-sm main-nav">
-                <ul class="nav nav-pills">
-                    <li role="presentation">
-                        <a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a>
-                    </li>
-                    <li role="presentation">
-                        <a href="#" role="tab" data-toggle="tab"
-                           onclick="setURL('nonconformance/nclist', nonconformancePostMessage)">Nonconformance</a>
-                    </li>
-                    <li role="presentation">
-                        <a href="#" role="tab" data-toggle="tab"
-                           onclick="setURL('traceableconfiguration/tclist',tcPostMessage)">Operational Configuration</a>
-                    </li>
-                    <li role="presentation">
-                        <a href="#" role="tab" data-toggle="tab"
-                           onclick="setURL('ipinspection/ipinspectionlist', ipInspectionPostMessage)">IP Inspection</a>
-                    </li>
-                    <li role="presentation">
-                        <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus', 'woPostMessage')">WO Status</a>
-                    </li>
-                    <li>
-                        <button type="button" class="btn btn-primary active navbar-btn btn-dummy" data-toggle="button"
-                                aria-pressed="true" autocomplete="off" onclick="changeDummy()">
-                            DUMMY LOGIN
-                        </button>
-                    </li>
-                </ul>
+        <div class="row ">
+            <div class="col-md-12">
+                <div class="well well-sm main-nav">
+                    <ul class="nav nav-pills">
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab"
+                               onclick="setURL('nonconformance/nclist', nonconformancePostMessage)">Nonconformance</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab"
+                               onclick="setURL('traceableconfiguration/tclist',tcPostMessage)">Operational Configuration</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab"
+                               onclick="setURL('ipinspection/ipinspectionlist', ipInspectionPostMessage)">IP Inspection</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a>
+                        </li>
+                        <li>
+                            <button type="button" class="btn btn-primary active navbar-btn btn-dummy" data-toggle="button"
+                                    aria-pressed="true" autocomplete="off" onclick="changeDummy()">
+                                DUMMY LOGIN
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <!-- source this here so that we at least get loading going prior to them clicking a button..=. this allows the message to make it -->
+                <iframe id="iframe" class="" scrolling="no" seamless src="./index.spa.html"></iframe>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-12">
-            <!-- source this here so that we at least get loading going prior to them clicking a button..=. this allows the message to make it -->
-            <iframe id="iframe" class="" scrolling="no" seamless src="./index.spa.html"></iframe>
-        </div>
+    <script>
+
+
+        var dummy = true;
+
+        function changeDummy() {
+            console.log("Dummy is ", dummy, " flipping");
+            dummy = !dummy;
+            console.log("Dummy is now ", dummy);
+        }
+
+
+        var ipInspectionPostMessage = {
+            loginId: "jpc",
+            businessUnit: "ORA",
+            orderNum: "JMW121515-1",
+            operation: "INSP",
+            stepOrder: 20,
+            subStepOrder: 1,
+            serials: ["MK00005", "MK00006", "MK00007"],
+            ipType: "DEFAULT",
+            lotQty: null,
+            location: null,
+            factory: null,
+            workCenter: null,
+            drawingRev: null,
+            releaseNum: null,
+            warehouse: null,
+            programCode: null,
+            processCodes: null
+        };
+
+        var nonconformancePostMessage = {
+            atRework: "N",
+            businessUnit: "DEM",
+            buyer: "44503218",
+            commodity: "CCA",
+            contract: "111548",
+            customerNum: "464948",
+            drawingNum: "A101",
+            drawingRev: "A1",
+            factory: "FC 1",
+            inspectionQty: 4,
+            location: "CALIF",
+            loginId: "jpc",
+            lotQty: "4",
+            ncQty: 4,
+            ncType: "PD",
+            //operation: "IRD",
+            operation: "INSP02",
+            //orderNum: "123456",
+            orderNum: "J100714-01",
+            partCost: 255,
+            //partNum: "20-8988",
+            partNum: "JDJTST01",
+            partRev: "A",
+            planner: "44503219",
+            priority: "B",
+            programCode: "PGC01",
+            project: "A1215",
+            serials: [ "1007-001", "1007-002", "1007-003", "1007-004", "1007-005" ],
+            stepOrder: "10",
+            subStepOrder: "1",
+            summary: "Wrong Color",
+            supplierPart: "0129",
+            workCenter: "WC100"
+        };
+
+        var tcPostMessage = {
+
+            "businessUnit": "DEM",
+            "orderNum": "123456",
+            loginId: "vps",
+            "serials": [
+
+                "GE1234",
+
+                "GE1235",
+
+                "GE1236",
+
+                "GE1237"
+
+            ]
+
+        }
+
+
+        //listener for postmessage
+        if (window.addEventListener) {
+            addEventListener("message", listener, false);
+        } else {
+            attachEvent("onmessage", listener);
+        }
+
+        var iframe;
+        var win;
+        var urlToNavigateTo;
+
+        window.onload = function () {
+            iframe = document.getElementById("iframe");
+            win = iframe.contentWindow;
+        };
+
+        function listener(event) {
+            //now url
+            var url = `./index.spa.html#/app/${urlToNavigateTo}`;
+
+            console.log("Child receviedPost message, navigating to url now " + url);
+            iframe.src = url;
+        }
+
+        function setURL(url, data) {
+
+            console.log("Sending Message");
+            urlToNavigateTo = url;
+
+            data.dummyLogin = dummy;
+
+            //get our stuff to sessionStorage first
+            //the child will post back to us once it has the data so that we can navigate to the url
+            win.postMessage(JSON.stringify(data), '*');
+        }
+    </script>
     </div>
-</div>
-<script>
-
-
-    var dummy = true;
-
-    function changeDummy() {
-        console.log("Dummy is ", dummy, " flipping");
-        dummy = !dummy;
-        console.log("Dummy is now ", dummy);
-    }
-
-
-    var ipInspectionPostMessage = {
-        loginId: "jpc",
-        businessUnit: "ORA",
-        orderNum: "JMW121515-1",
-        operation: "INSP",
-        stepOrder: 20,
-        subStepOrder: 1,
-        serials: ["MK00005","MK00006","MK00007"],
-        ipType: "DEFAULT",
-        lotQty: null,
-        location: null,
-        factory: null,
-        workCenter: null,
-        drawingRev: null,
-        releaseNum: null,
-        warehouse: null,
-        programCode: null,
-        processCodes: null
-    };
-
-    var nonconformancePostMessage = {
-        atRework: "N",
-        loginId: "vps",
-        businessUnit: "DEM",
-        orderNum: "123456",
-        operation: "IRD",
-        stepOrder: "1",
-        subStepOrder: "1",
-        serials: [
-            "GE1234",
-            "GE1235",
-            "GE1236",
-            "GE1237"
-        ],
-        lotQty: "4",
-        ncType: "PD",
-        partNum: "20-8988",
-        partRev: "A",
-        inspectionQty: 4,
-        ncQty: 4,
-        drawingNum: "A101",
-        drawingRev: "A1",
-        supplierPart: "0129",
-        buyer: "44503218",
-        summary: "Wrong Color",
-        customerNum: "464948",
-        commodity: "CCA",
-        contract: "111548",
-        project: "A1215",
-        priority: "B",
-        programCode: "PGC01",
-        planner: "44503219",
-        location: "CALIF",
-        partCost: 255,
-        factory: "FC 1",
-        workCenter: "WC100"
-    };
-
-    var tcPostMessage = {
-    "businessUnit": "ORA",
-    "orderNum": "JMW121815-1",
-    loginId: "jpc",
-    "serialsList": [
-        "MK90001",
-        "MK90002",
-        "MK90003",
-        "MK90004",
-        "MK90005",
-        "MK90006"
-    ]
-};
-
-var woPostMessage = {
-			businessUnit: "DEM",
-      		masterBusinessUnit: "MBU",
-      		orderNum: "IP WO",
-      		operation: "SIMPLE IP",
-      		stepOrder: 20,
-      		subStepOrder: 1,
-      		serials:[     
-				'B15060107',
-				'B15060108',
-				'B15060109',
-				'B15060110' 
-			  ],
-			ncType:'PD',
-      		ipType: "DEFAULT",
-			partNum: 'SN',
-		};
-
-    //listener for postmessage
-    if (window.addEventListener) {
-        addEventListener("message", listener, false);
-    } else {
-        attachEvent("onmessage", listener);
-    }
-
-    var iframe;
-    var win;
-    var urlToNavigateTo;
-
-    window.onload = function () {
-        iframe = document.getElementById("iframe");
-        win = iframe.contentWindow;
-    };
-
-    function listener(event) {
-        //now url
-        var url = `./index.spa.html#/app/${urlToNavigateTo}`;
-
-        console.log("Child receviedPost message, navigating to url now " + url);
-        iframe.src = url;
-    }
-
-    function setURL(url, data) {
-
-        console.log("Sending Message");
-        urlToNavigateTo = url;
-
-        data.dummyLogin = dummy;
-
-        //get our stuff to sessionStorage first
-        //the child will post back to us once it has the data so that we can navigate to the url
-        win.postMessage(JSON.stringify(data), '*');
-    }
-</script>
-</div>
 </body>
 
 </html>

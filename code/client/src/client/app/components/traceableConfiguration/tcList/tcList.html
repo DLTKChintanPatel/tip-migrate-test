@@ -9,11 +9,11 @@
         <div class="form-inline" id="staticDataHeader">
             <div class='col-sm-6'>
                 <label for="txtPartNumber">Part Number:</label>
-                <input type="text" class="form-control" readonly id="txtPartNumber" value="1234">
+                <input type="text" class="form-control" readonly id="txtPartNumber" ng-model="vm.ulPartNumber">
             </div>
             <div class='col-sm-6'>
                 <label for="txtDescription">Description:</label>
-                <input type="text" class="form-control" readonly id="txtDescription" value="Description of part">
+                <input type="text" class="form-control" readonly id="txtDescription" ng-model="vm.partDesc">
             </div>
         </div>
     </div>
@@ -24,7 +24,7 @@
     </div>
     <div class="row">
         <div class='col-sm-12'>
-            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+            <div id="gridContainer" dx-data-grid="vm.tcListConfig"></div>
         </div>
     </div>
 </div>
