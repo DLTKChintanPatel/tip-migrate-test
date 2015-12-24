@@ -371,5 +371,12 @@
     <property name="allowSnSpecialChars" type="string">
       <column length="1" name="ALLOW_SN_SPECIAL_CHARS" not-null="true"/>
     </property>
+    <!-- These last fields were added for issue 31427 -->
+    <property name="allowDupLlForAQty" type="string">
+      <column length="1" name="ALLOW_DUP_LL_FOR_A_QTY"/>
+    </property>
+    <property name="allowDupLlForQty" type="java.lang.Long">
+      <column name="ALLOW_DUP_LL_FOR_QTY" precision="10" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

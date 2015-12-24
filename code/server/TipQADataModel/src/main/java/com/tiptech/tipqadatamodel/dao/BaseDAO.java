@@ -38,9 +38,4 @@ public class BaseDAO {
         session.saveOrUpdate(zNextId);
     }
 
-    // rjw 12/4/15 : For BeanUtils.copyProperties, when we need to ignore null fields on "from" source (see UserDAO.UpdatePassword)
-    //  http://stackoverflow.com/questions/19737626/how-to-ignore-null-values-using-springframework-beanutils-copyproperties-solve
-    public static String[] getNullPropertyNames (Object source) {
-        return PropertyHelper.getNullPropertyNames(source);
-    }
 }

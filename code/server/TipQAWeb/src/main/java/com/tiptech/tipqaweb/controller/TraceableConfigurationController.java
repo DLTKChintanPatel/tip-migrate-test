@@ -3,8 +3,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaweb.dto.TraceableConfigurationGetRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationGetResponseDTO;
-import com.tiptech.tipqaweb.dto.TraceableConfigurationHeatCodeRequestDTO;
-import com.tiptech.tipqaweb.dto.TraceableConfigurationHeatCodeResponseDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationPickListRequestDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationPickListResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationListResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupRequestDTO;
@@ -13,6 +13,9 @@ import com.tiptech.tipqaweb.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
 import com.tiptech.tipqaweb.dto.PartNumberValidationResponseDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationApplyChangesRequestDTO;
+import com.tiptech.tipqaweb.dto.TraceableConfigurationApplyChangesResponseDTO;
+import com.tiptech.tipqaweb.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqaweb.service.DeviceApprovalService;
 import com.tiptech.tipqaweb.service.ValidationService;
 import org.apache.commons.beanutils.BeanUtils;
@@ -79,22 +82,21 @@ public class TraceableConfigurationController {
     }
 
     @RequestMapping(value = "/traceableConfiguration/getPickListValues", method = RequestMethod.PUT)
-    public TraceableConfigurationHeatCodeResponseDTO getPickListValues(@RequestBody TraceableConfigurationHeatCodeRequestDTO requestDTO) throws Exception {
+    public TraceableConfigurationPickListResponseDTO getPickListValues(@RequestBody TraceableConfigurationPickListRequestDTO requestDTO) throws Exception {
         try {
-            TraceableConfigurationHeatCodeResponseDTO responseDTO = new TraceableConfigurationHeatCodeResponseDTO();
-            responseDTO = traceableConfigurationListService.getPickListValues(requestDTO);
+            TraceableConfigurationPickListResponseDTO responseDTO =  traceableConfigurationListService.getPickListValues(requestDTO);
             BeanUtils.copyProperties(responseDTO, requestDTO);
             return responseDTO;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            TraceableConfigurationHeatCodeResponseDTO responseDTO = new TraceableConfigurationHeatCodeResponseDTO();
+            TraceableConfigurationPickListResponseDTO responseDTO = new TraceableConfigurationPickListResponseDTO();
             responseDTO.setMessage("Service failed due to unexpected exception.");
             return responseDTO;
         }
     }
 
     @RequestMapping(value = "/traceableConfiguration/validatePartNumber", method = RequestMethod.PUT)
-    public PartNumberValidationResponseDTO validatePartNumber(@RequestBody TraceableConfigurationHeatCodeRequestDTO requestDTO) throws Exception {
+    public PartNumberValidationResponseDTO validatePartNumber(@RequestBody TraceableConfigurationPickListRequestDTO requestDTO) throws Exception {
         try {
             PartNumberValidationResponseDTO responseDTO = validationService.validatePartNumber(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
             return responseDTO;
@@ -106,6 +108,34 @@ public class TraceableConfigurationController {
         }
     }
 
+    @RequestMapping(value = "/traceableConfiguration/checkDupSNPNinLL", method = RequestMethod.PUT)
+    public UlLlDupCheckResponseDTO checkDupSNPNinLL(@RequestBody TraceableConfigurationGetRequestDTO requestDTO) throws Exception {
+        try {
+            UlLlDupCheckResponseDTO responseDTO = validationService.upperLevelLowerLevelDupCheck(requestDTO);
+            return responseDTO;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            UlLlDupCheckResponseDTO responseDTO = new UlLlDupCheckResponseDTO();
+            responseDTO.setMessage("Service failed due to unexpected exception.");
+            return responseDTO;
+        }
+    }
+
+
+    @RequestMapping(value = "/traceableConfiguration/configurationApplyChanges", method = RequestMethod.PUT)
+    public TraceableConfigurationApplyChangesResponseDTO configurationApplyChanges(@RequestBody TraceableConfigurationApplyChangesRequestDTO requestDTO) throws Exception {
+        try {
+            TraceableConfigurationApplyChangesResponseDTO responseDTO = traceableConfigurationListService.configurationApplyChanges(requestDTO);
+            return responseDTO;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            TraceableConfigurationApplyChangesResponseDTO responseDTO = new TraceableConfigurationApplyChangesResponseDTO();
+            responseDTO.setMessage("Service failed due to unexpected exception.");
+            return responseDTO;
+        }
+    }
+
+    
     @RequestMapping(value = "/checkDeviceApproval", method = RequestMethod.PUT)
     public @ResponseBody
     DeviceApprovalResponseDTO getDeviceApproval(@RequestBody DeviceApprovalRequestDTO req) {

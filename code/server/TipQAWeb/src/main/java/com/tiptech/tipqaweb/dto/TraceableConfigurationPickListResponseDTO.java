@@ -4,13 +4,13 @@ package com.tiptech.tipqaweb.dto;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TraceableConfigurationHeatCodeResponseDTO extends UserLoginResponseDTO {
+public class TraceableConfigurationPickListResponseDTO extends UserLoginResponseDTO {
 
     private List<String> heatCodeList;
     private List<String> serialNumberList;
     private List<String> lotCodeList;
 
-    public TraceableConfigurationHeatCodeResponseDTO() {
+    public TraceableConfigurationPickListResponseDTO() {
         heatCodeList = new ArrayList();
         serialNumberList = new ArrayList();
         lotCodeList = new ArrayList();

@@ -66,7 +66,10 @@ public class GHostTrans implements java.io.Serializable {
     private String paymentDisp;
     private String locationScrap;
     private String locationDit;
-
+    private Long gHostTransPk;//Added in issue 31046.
+    private String holdStatus;//Added in issue 31427.
+    private Date dateModified;//Added in issue 31427.
+    
     public GHostTrans() {
         setNcsn(0L);
     }
@@ -82,7 +85,7 @@ public class GHostTrans implements java.io.Serializable {
         this.opControlOsp = opControlOsp;
     }
 
-    public GHostTrans(long GHostTransPk, String moduleCode, String qaOrderNumber, String hostOrderNumber, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyScrap, BigDecimal qtyMrb, Date dateCompleted, String location, Date shelfLifeExpire, String transtat, long transId, Long inspId, String inspBy, String businessUnit, Long ncsn, String partRevision, String hostOrganization, String errorMsg, Long hostPoKey, Long lineNumber, String useInvtAbbrv, String personnelId, String locationAccept, String locationMrb, String locationReject, String reasonCdReject, String reasonCdScrap, String warehouse, BigDecimal qtyDestroyed, String ardNumber, Long hostInspId, BigDecimal origLotQty, String operationCode, Long stepOrder, String autoReceivedMethod, String ncSummary, String partNumber, String ncnumber, BigDecimal hostQtyAccepted, BigDecimal hostQtyRejected, BigDecimal hostQtyScrap, BigDecimal hostQtyMrb, BigDecimal hostQtyDestroyed, String costpointQcInspectId, Long stepOrderSub, String ncReferenceDoc, String inventoryUom, Long receiptLine, String operationStatus, String opControlInspection, String opControlManufacturing, String opControlOsp, String paymentDisp, String locationScrap, String locationDit) {
+    public GHostTrans(long GHostTransPk, String moduleCode, String qaOrderNumber, String hostOrderNumber, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyScrap, BigDecimal qtyMrb, Date dateCompleted, String location, Date shelfLifeExpire, String transtat, long transId, Long inspId, String inspBy, String businessUnit, Long ncsn, String partRevision, String hostOrganization, String errorMsg, Long hostPoKey, Long lineNumber, String useInvtAbbrv, String personnelId, String locationAccept, String locationMrb, String locationReject, String reasonCdReject, String reasonCdScrap, String warehouse, BigDecimal qtyDestroyed, String ardNumber, Long hostInspId, BigDecimal origLotQty, String operationCode, Long stepOrder, String autoReceivedMethod, String ncSummary, String partNumber, String ncnumber, BigDecimal hostQtyAccepted, BigDecimal hostQtyRejected, BigDecimal hostQtyScrap, BigDecimal hostQtyMrb, BigDecimal hostQtyDestroyed, String costpointQcInspectId, Long stepOrderSub, String ncReferenceDoc, String inventoryUom, Long receiptLine, String operationStatus, String opControlInspection, String opControlManufacturing, String opControlOsp, String paymentDisp, String locationScrap, String locationDit, Long gHostTransPk, String holdStatus, Date dateModified) {
         this.GHostTransPk = GHostTransPk;
         this.moduleCode = moduleCode;
         this.qaOrderNumber = qaOrderNumber;
@@ -140,6 +143,9 @@ public class GHostTrans implements java.io.Serializable {
         this.paymentDisp = paymentDisp;
         this.locationScrap = locationScrap;
         this.locationDit = locationDit;
+        this.gHostTransPk = gHostTransPk;
+        this.holdStatus = holdStatus;
+        this.dateModified = dateModified;
     }
 
     public long getGHostTransPk() {
@@ -605,6 +611,30 @@ public class GHostTrans implements java.io.Serializable {
 
     public void setLocationDit(String locationDit) {
         this.locationDit = locationDit;
+    }
+
+    public Long getgHostTransPk() {
+        return gHostTransPk;
+    }
+
+    public void setgHostTransPk(Long gHostTransPk) {
+        this.gHostTransPk = gHostTransPk;
+    }
+
+    public String getHoldStatus() {
+        return holdStatus;
+    }
+
+    public void setHoldStatus(String holdStatus) {
+        this.holdStatus = holdStatus;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
     }
 
 }
