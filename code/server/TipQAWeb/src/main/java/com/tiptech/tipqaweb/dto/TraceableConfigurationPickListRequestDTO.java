@@ -1,7 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.dto;
 
-public class TraceableConfigurationHeatCodeRequestDTO extends UserLoginResponseDTO {
+public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseDTO {
 
     private String workOrder;
     private String partNumber;

@@ -5,9 +5,7 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalResponse;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -21,7 +19,7 @@ public class ItemApprovalService {
     private ItemDAO itemApprovalDAO;
 
     public List<ItemApprovalResponse> getItemApprovals(ItemApprovalRequest itemApprovalRequest) {
-        List<SnUpperLevel> snUpperLevelList = itemApprovalDAO.getItemApprovalResponse(itemApprovalRequest);
+        List<SnUpperLevel> snUpperLevelList = itemApprovalDAO.getSnUpperLevelList(itemApprovalRequest);
         List<String> serials = new ArrayList(snUpperLevelList.size());
         
         //Add serial numbers that are Device Approved to resultMap

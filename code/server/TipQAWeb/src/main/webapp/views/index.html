@@ -44,13 +44,7 @@
                     </li>
                     <li role="presentation">
                         <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a>
-                    </li>
-                    <li>
-                        <button type="button" class="btn btn-primary active navbar-btn btn-dummy" data-toggle="button"
-                                aria-pressed="true" autocomplete="off" onclick="changeDummy()">
-                            DUMMY LOGIN
-                        </button>
-                    </li>
+                    </li>                    
                 </ul>
             </div>
         </div>
@@ -58,32 +52,30 @@
     <div class="row">
         <div class="col-md-12">
             <!-- source this here so that we at least get loading going prior to them clicking a button..=. this allows the message to make it -->
-            <iframe id="iframe" class="" scrolling="no" seamless src="./index.spa.html"></iframe>
+            <iframe id="iframe" class="" scrolling="no" seamless src="http://localhost:8080/TipQAWeb/views/index.spa.html"></iframe>
         </div>
     </div>
 </div>
 <script>
-
-
-    var dummy = true;
-
-    function changeDummy() {
-        console.log("Dummy is ", dummy, " flipping");
-        dummy = !dummy;
-        console.log("Dummy is now ", dummy);
-    }
-
-
     var ipInspectionPostMessage = {
-        loginId: "jpc",
+        loginId: "jmw",
         businessUnit: "ORA",
-        orderNum: "JMW121515-1",
+        masterBusinessUnit: "MBU",
+        orderNum: "JMW121815-1",
         operation: "INSP",
-        stepOrder: 20,
-        subStepOrder: 1,
-        serials: ["MK00005","MK00006","MK00007"],
+        stepOrder: "20",
+        subStepOrder: "1",
+        serials: [
+		"MK90001",
+		"MK90002",
+		"MK90003",
+		"MK90004",
+		"MK90005",
+		"MK90006",
+		"MK90007"
+		],
         ipType: "DEFAULT",
-        lotQty: null,
+        lotQty: "7",
         location: null,
         factory: null,
         workCenter: null,
@@ -93,44 +85,42 @@
         programCode: null,
         processCodes: null
     };
-
     var nonconformancePostMessage = {
         atRework: "N",
-        loginId: "vps",
-        businessUnit: "DEM",
-        orderNum: "123456",
-        operation: "IRD",
-        stepOrder: "1",
+        loginId: "jmw",
+        businessUnit: "ORA",
+        orderNum: "JMW121515-2",
+        operation: "2022",
+        stepOrder: "20",
         subStepOrder: "1",
         serials: [
-            "GE1234",
-            "GE1235",
-            "GE1236",
-            "GE1237"
-        ],
-        lotQty: "4",
+            "MK00018",
+            "MK00019",
+            "MK00020"
+                 ],
+        lotQty: "3",
         ncType: "PD",
-        partNum: "20-8988",
+        partNum: "MK15000-111548",
         partRev: "A",
-        inspectionQty: 4,
-        ncQty: 4,
-        drawingNum: "A101",
-        drawingRev: "A1",
-        supplierPart: "0129",
-        buyer: "44503218",
-        summary: "Wrong Color",
-        customerNum: "464948",
-        commodity: "CCA",
-        contract: "111548",
-        project: "A1215",
-        priority: "B",
-        programCode: "PGC01",
-        planner: "44503219",
-        location: "CALIF",
-        partCost: 255,
-        factory: "FC 1",
-        workCenter: "WC100"
-    };
+        inspectionQty: 3,
+        ncQty: 3,
+        drawingNum: null,
+        drawingRev: null,
+        supplierPart: null,
+        buyer: null,
+        summary: "test",
+        customerNum: null,
+        commodity: null,
+        contract: null,
+        project: null,
+        priority: null,
+        programCode: null,
+        planner: null,
+        location: null,
+        partCost: null,
+        factory: null,
+        workCenter: null,
+		};
 
     var tcPostMessage = {
 
@@ -169,8 +159,8 @@
     };
 
     function listener(event) {
-        //now url
-        var url = `./index.spa.html#/app/${urlToNavigateTo}`;
+        //now url            
+        var url = 'http://localhost:8080/TipQAWeb/views/index.spa.html#/app/' + urlToNavigateTo;
 
         console.log("Child receviedPost message, navigating to url now " + url);
         iframe.src = url;
@@ -180,8 +170,6 @@
 
         console.log("Sending Message");
         urlToNavigateTo = url;
-
-        data.dummyLogin = dummy;
 
         //get our stuff to sessionStorage first
         //the child will post back to us once it has the data so that we can navigate to the url

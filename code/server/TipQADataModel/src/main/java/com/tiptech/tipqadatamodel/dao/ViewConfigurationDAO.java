@@ -87,10 +87,13 @@ public class ViewConfigurationDAO extends BaseDAO{
         record.setParentUlsn(parentUlsn);
         record.setSerialNumber(serialNumber);
         record.setPartNumber(partNumber);
+        record.setIsConfigComplete(getIsConfigComplete(businessUnit, snOrSnPn, partNumber, serialNumber));
         response.add(record);
         
-        //Add nonconformance data to the response:
-        response.addAll(getNonconformanceData(ulsn, businessUnit, serialNumber, partNumber, workOrder, substWorkOrder, upperLotCode, upperHeatCode, receiverNumber, snOrSnPn, includeNC, showAllNC));
+        if (includeNC){//If request is to include NC data:
+            //Add nonconformance data to the response.
+            response.addAll(getNonconformanceData(ulsn, businessUnit, serialNumber, partNumber, workOrder, substWorkOrder, upperLotCode, upperHeatCode, receiverNumber, snOrSnPn, includeNC, showAllNC));
+        }
         
         String iUlsn = getIUlsn(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder);
         String iUlRev = getIUlRev(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder);
@@ -278,6 +281,7 @@ public class ViewConfigurationDAO extends BaseDAO{
             record.setSerialNumber("NONCONFORM");
             record.setNcnumber(ncnumber);
             record.setNcStatus(ncStatus);
+            record.setIsConfigComplete(getIsConfigComplete(businessUnit, snOrSnPn, partNumber, serialNumber));
             response.add(record);
         }
         return response;

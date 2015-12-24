@@ -97,6 +97,8 @@ public class GItemMaster  implements java.io.Serializable {
      private Long routeNumber;
      private Long routingSequenceId;
      private String allowSnSpecialChars;
+     private String allowDupLlForAQty;//Added for issue 31427.
+     private Long allowDupLlForQty;//Added for issue 31427.
 
     public GItemMaster() {
     }
@@ -152,7 +154,7 @@ public class GItemMaster  implements java.io.Serializable {
         this.allowQtyGreaterThanOne = allowQtyGreaterThanOne;
         this.allowSnSpecialChars = allowSnSpecialChars;
     }
-    public GItemMaster(long GItemMasterPk, String partNumber, String partDesc, String commRefNum, String partDesc2, BigDecimal partStdCost, String classCode, String invCode, String partBuyer, String partPlanner, String RStatus, String prodGroup, String routeCodeSn, Long shelfLife, String patternNumber, String tariffCode, String partGroup, String primaryLocation, String factoryCode, String partRevision, String businessUnit, String traceBySerialNumber, String traceByLotCode, String traceByDateCode, String traceByReceiverNumber, String whoModified, Date dateModified, String unitOfMeasure, String modelNumber, String itemMake, String itemBuy, String inspRequired, String riPlanningRequired, String designAuthority, String appliesToFracas, String traceByHeatCode, String traceByTraceCode, String autoGenSerialNumber, String startingSerialNumber, String lastSerialNumberUsed, String serialNumberUniqueness, String partFamily, String partCriticalityCode, String itemCfeGfe, String proprietary, boolean classKDefectLimit, String countryCode, String traceByUid, String drawingNumber, String traceByWorkOrder, String configurationRequired, boolean excessiveReworkLimit, boolean excessiveDeliddingLimit, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String endingSerialNumber, String shelfLifeTimeSensitive, Long lifeCycleDuration, String timeControlledItem, String softwareRequired, String hazmatControlled, String msdsNumber, String nationalStockNumber, String partIsOnHold, String itemType, String softwareType, String hostMrpType, String hostOrganization, Date hostLastImportDate, String lineReplaceableUnit, String mslLevel, String productSubgroup, String released, String cotsItem, String promptCustSnInfo, String manageByAssetNumber, String customerReportable, String externallyManaged, String allowQtyGreaterThanOne, Long routeNumber, Long routingSequenceId, String allowSnSpecialChars) {
+    public GItemMaster(long GItemMasterPk, String partNumber, String partDesc, String commRefNum, String partDesc2, BigDecimal partStdCost, String classCode, String invCode, String partBuyer, String partPlanner, String RStatus, String prodGroup, String routeCodeSn, Long shelfLife, String patternNumber, String tariffCode, String partGroup, String primaryLocation, String factoryCode, String partRevision, String businessUnit, String traceBySerialNumber, String traceByLotCode, String traceByDateCode, String traceByReceiverNumber, String whoModified, Date dateModified, String unitOfMeasure, String modelNumber, String itemMake, String itemBuy, String inspRequired, String riPlanningRequired, String designAuthority, String appliesToFracas, String traceByHeatCode, String traceByTraceCode, String autoGenSerialNumber, String startingSerialNumber, String lastSerialNumberUsed, String serialNumberUniqueness, String partFamily, String partCriticalityCode, String itemCfeGfe, String proprietary, boolean classKDefectLimit, String countryCode, String traceByUid, String drawingNumber, String traceByWorkOrder, String configurationRequired, boolean excessiveReworkLimit, boolean excessiveDeliddingLimit, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String endingSerialNumber, String shelfLifeTimeSensitive, Long lifeCycleDuration, String timeControlledItem, String softwareRequired, String hazmatControlled, String msdsNumber, String nationalStockNumber, String partIsOnHold, String itemType, String softwareType, String hostMrpType, String hostOrganization, Date hostLastImportDate, String lineReplaceableUnit, String mslLevel, String productSubgroup, String released, String cotsItem, String promptCustSnInfo, String manageByAssetNumber, String customerReportable, String externallyManaged, String allowQtyGreaterThanOne, Long routeNumber, Long routingSequenceId, String allowSnSpecialChars, String allowDupLlForAQty, Long allowDupLlForQty) {
        this.GItemMasterPk = GItemMasterPk;
        this.partNumber = partNumber;
        this.partDesc = partDesc;
@@ -239,6 +241,8 @@ public class GItemMaster  implements java.io.Serializable {
        this.routeNumber = routeNumber;
        this.routingSequenceId = routingSequenceId;
        this.allowSnSpecialChars = allowSnSpecialChars;
+       this.allowDupLlForAQty = allowDupLlForAQty;
+       this.allowDupLlForQty = allowDupLlForQty;
     }
    
     public long getGItemMasterPk() {
@@ -842,6 +846,22 @@ public class GItemMaster  implements java.io.Serializable {
     
     public void setAllowSnSpecialChars(String allowSnSpecialChars) {
         this.allowSnSpecialChars = allowSnSpecialChars;
+    }
+
+    public String getAllowDupLlForAQty() {
+        return allowDupLlForAQty;
+    }
+
+    public void setAllowDupLlForAQty(String allowDupLlForAQty) {
+        this.allowDupLlForAQty = allowDupLlForAQty;
+    }
+
+    public Long getAllowDupLlForQty() {
+        return allowDupLlForQty;
+    }
+
+    public void setAllowDupLlForQty(Long allowDupLlForQty) {
+        this.allowDupLlForQty = allowDupLlForQty;
     }
 
 

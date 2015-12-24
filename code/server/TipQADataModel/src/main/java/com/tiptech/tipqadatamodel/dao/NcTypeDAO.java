@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -34,7 +35,7 @@ public class NcTypeDAO extends BaseDAO {
         if (aTypeRev > 0) {
             NcTypeHist ncTypeHist = getNcTypeHist(aTypeCode, aTypeRev, aBusinessUnit);
             ncType = new NcType();
-            BeanUtils.copyProperties(ncTypeHist, ncType, getNullPropertyNames(ncTypeHist));
+            BeanUtils.copyProperties(ncTypeHist, ncType, PropertyHelper.getNullPropertyNames(ncTypeHist));
         } else { //lgh 12/9/2015: get current type from NC_TYPE
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(NcType.class);
