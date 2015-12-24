@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.IpGrpToAttach;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
@@ -184,9 +185,17 @@ public class AttachmentsDAO {
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         query.setParameter("ATTACHMENT_GRP", aRequest.getAttachmentGrp());
         query.setParameter("R_STATUS", "A");
-        int rowCount = query.executeUpdate();
+        
+        boolean canContinue;
+        
+        if (aRequest.getAttachmentGrp() != 0) {
+            int rowCount = query.executeUpdate();
+            canContinue = (rowCount != 0);
+        } else {
+            canContinue = (aRequest.getUpdateKind() == UpdateKind.Insert);
+        }
 
-        if (rowCount != 0) {
+        if (canContinue) {
             switch (aRequest.getUpdateKind()) {
                 case Update:
                     responseDTO = modifyAttachment(aRequest, critTableName, attachGrp);
