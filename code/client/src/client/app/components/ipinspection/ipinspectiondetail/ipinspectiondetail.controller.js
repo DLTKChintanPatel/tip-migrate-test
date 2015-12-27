@@ -9,14 +9,14 @@ class IpinspectiondetailController extends IpInspectionController {
         this.instructions = "";
         
         this.instructionAttachSettings = {
-                    isViewOnly: false,
+                    isViewOnly: true,
                     moduleType: "IP",
-                    canInsertAttachment: true,
-                    maxAttachmentSize: 5,
-                    allowProprietary: true,
-                    canShowProprietary: true,
-                    businessUnit: "ORA",
-                    attachmentGrp: 1
+                    canInsertAttachment: false,
+                    maxAttachmentSize: 0,
+                    allowProprietary: false,
+                    canShowProprietary: false,
+                    businessUnit: "",
+                    attachmentGrp: 0
         };
         
        this.instructionParentGrp = 0;
@@ -24,12 +24,23 @@ class IpinspectiondetailController extends IpInspectionController {
        this.remarkAttachSettings = {
                     isViewOnly: false,
                     moduleType: "IP",
-                    canInsertAttachment: true,
-                    maxAttachmentSize: 5,
-                    allowProprietary: true,
-                    canShowProprietary: true,
-                    businessUnit: "ORA",
-                    attachmentGrp: 2
+                    canInsertAttachment: false,
+                    maxAttachmentSize: 0,
+                    allowProprietary: false,
+                    canShowProprietary: false,
+                    businessUnit: "",
+                    attachmentGrp: 0
+        };
+        
+        this.standardRemarkAttachSettings = {
+                    isViewOnly: true,
+                    moduleType: "G",
+                    canInsertAttachment: false,
+                    maxAttachmentSize: 0,
+                    allowProprietary: false,
+                    canShowProprietary: false,
+                    businessUnit: "",
+                    attachmentGrp: 0
         };
 
         this.ipDetailService = ipDetailService;
@@ -57,6 +68,17 @@ class IpinspectiondetailController extends IpInspectionController {
     }
 
 
+    setupAttachBars(settings) {
+        //settings.isViewOnly = false;
+        //settings.moduleType = "IP";
+        settings.canInsertAttachment = false; // GBusinessUnit.attachmentInsert
+        settings.maxAttachmentSize = 0; //GSetup.maxAttachmentSize
+        settings.allowProprietary = false; //securityGroup
+        settings.canShowProprietary = false; //GBusinessUnit.proprietaryAttachments
+        settings.businessUnit = this.entryStateParameters.businessUnit;
+        //settings.attachmentGrp = 0;       
+    }
+
     activate() {
 
         //Do we need to check on three parms for this.
@@ -64,7 +86,9 @@ class IpinspectiondetailController extends IpInspectionController {
             //make sure we have these
             this.entryStateParameters = this.$stateParams.data;
             //these are called in parrallel
-
+            this.setupAttachBars(this.instructionAttachSettings);
+            this.setupAttachBars(this.remarkAttachSettings);
+            this.setupAttachBars(this.standardRemarkAttachSettings);
             this.getGridAndData();
             this.getStandardRemarkGridAndData();
         }
@@ -91,7 +115,10 @@ class IpinspectiondetailController extends IpInspectionController {
 
         if (angular.isDefined(e) && angular.isObject(e.data)) {
             $log.info('ip memo()');
-
+            
+            this.instructionAttachSettings.attachmentGrp = e.data.attachmentGrp ? e.data.attachmentGrp : 0;
+            this.remarkAttachSettings.attachmentGrp = e.data.resultAttachmentGrp ? e.data.resultAttachmentGrp : 0;    
+            
             let parms = {
                 serialNum: e.data.serialNumber,
                 stepOrder: this.$stateParams.data.stepOrder,
@@ -107,6 +134,7 @@ class IpinspectiondetailController extends IpInspectionController {
         else {
             this.instructions = '';
         }
+    
     }
 
     getIpStandardRemarkMemo(selectedRowData) {
@@ -116,10 +144,14 @@ class IpinspectiondetailController extends IpInspectionController {
         .then(data => {
            this.standardRemarkModalValue = (data.text ? '\n'+ data.text : '');
         });
+        
+        this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp ? selectedRowData.attachmentGrp : 0;
     }
 
     appendStandardRemarkModalValue(){
         this.standardRemark = (this.standardRemark ? this.standardRemark : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
+    
+        //TODO lgh: have to append attachments or replace?
     }
 
     clearStandardRemarkModalValue(){
