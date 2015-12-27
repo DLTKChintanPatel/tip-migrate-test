@@ -196,8 +196,11 @@ class IpinspectiondetailController extends IpInspectionController {
                 editMode: 'cell',
                 editEnabled: true
             },
-            paging: {pageSize: 4},
+            paging: {pageSize: 3},
             rowAlternationEnabled: true,
+            onContentReady: (e) => {
+               e.component.selectRowsByIndexes(0);
+            },
             onRowClick: (e)=> {
                 this.changeInstructions(e);
             },

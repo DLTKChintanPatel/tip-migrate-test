@@ -35,13 +35,13 @@ class IpInspectionListController extends IpInspectionController {
             },
             onContentReady: (e) => {
                e.component.selectRowsByIndexes(0);
-               var selectedRowKey = e.component.getKeyByRowIndex(0);
                
+               var selectedRowKey = e.component.getKeyByRowIndex(0);
                $log.info('Selected row keys are : ', selectedRowKey);
                //e.component.getSelectedRowKeys();
                //e.component.getSelectedRowsData();
-               this.selectedPartNumber = this.getKeysFromSelectedRow(selectedRowKey, 'partNumber');
-               this.selectedDescription = this.getKeysFromSelectedRow(selectedRowKey, 'partDesc');
+               //this.selectedPartNumber = this.getKeysFromSelectedRow(selectedRowKey, 'partNumber');
+               //this.selectedDescription = this.getKeysFromSelectedRow(selectedRowKey, 'partDesc');
             },
             onInitialized: (e) => {
                 $log.info('Setting gridInstance to ', e.component);
@@ -105,6 +105,10 @@ class IpInspectionListController extends IpInspectionController {
         let parms = {};
         if (angular.isObject(data)) {
             parms = this.setQueryParms(data);
+        } else {
+            //parms = this.setQueryParms(this.results[0]);
+            //TODO : Sent the serial numbers that do not have inspection
+            parms = super.getUser().getUserData();
         }
         $log.info('navToIpInspectionDetail');
         this.$state.go("app.ipinspection.ipinspectiondetail", {data: parms});
