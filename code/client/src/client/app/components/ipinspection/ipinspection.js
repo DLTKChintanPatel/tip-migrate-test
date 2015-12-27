@@ -22,7 +22,7 @@ let ipInspectionModule = angular.module('app.ipinspection',[
     'attachmentBar',
     'ui.router',
     'ui.bootstrap',
-        IpInspectionList.name,
+    IpInspectionList.name,
     IpinspectionDetail.name,
     IpshowHeader.name,
     Iptraceability.name,
