@@ -72,6 +72,8 @@ public class GHostTrans implements java.io.Serializable {
     
     public GHostTrans() {
         setNcsn(0L);
+        this.opControlInspection = "F";
+        
     }
 
     public GHostTrans(long GHostTransPk, String moduleCode, String qaOrderNumber, long transId, String businessUnit, String opControlInspection, String opControlManufacturing, String opControlOsp) {
