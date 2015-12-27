@@ -36,6 +36,10 @@ class NcListController extends NonConformanceController{
                     caption: 'NC Number'
                 },{
                     alignment: 'center',
+                    dataField: 'ncStatus',
+                    caption: 'Status'
+                },{
+                    alignment: 'center',
                     dataField: 'stepOrder',
                     caption: 'Step Order'
                 },{
@@ -71,8 +75,25 @@ class NcListController extends NonConformanceController{
             },
             rowAlternationEnabled: true,
             onRowClick: (e) => {
+                //nav logic
+                //Status = NEW = Launch NC Create Screen 
+                //Status = WCL = Launch NC Closure Screen 
+                //Status = CLS = Launch NC Closure Screen                     
                 // this.navToIpInspectionDetail(e.data);
+                if(e.data.ncStatus == 'CLS' || e.data.ncStatus == 'WCL') {
+                    this.navToCloseNC(e.data)
+                } else {
+                    this.navToNCCreateScreen(e.data)
+                }                    
             },
+            onContentReady: (e) => {
+               e.component.selectRowsByIndexes(0);
+               var selectedRowKey = e.component.getKeyByRowIndex(0);
+               
+               $log.info('Selected row keys are : ', selectedRowKey);
+               this.selectedPartNumber = this.getKeysFromSelectedRow(selectedRowKey, 'partNumber');
+               this.selectedDescription = this.getKeysFromSelectedRow(selectedRowKey, 'partDesc');
+            },            
             onInitialized: (e) => {
                 $log.info('Setting gridInstance to ', e.component);
                 this.gridInstance = e.component;
@@ -132,21 +153,63 @@ class NcListController extends NonConformanceController{
 
     //nav logic
     //Status = NEW = Launch NC Create Screen - editable based on security
-    //Status = WCL = Launch NC Closure Screen – editable based on security
+    //Status = WCL = Launch NC Closure Screen ï¿½ editable based on security
     //Status = CLS = Launch NC Closure Screen - View Only
 
-    navigateCreateScreen() {
-    }
+    // navigateCreateScreen() {
+    // }
 
-    navToIpInspectionDetail() {
-        $log.info("navToIpInspectionDetail");
-        this.$state.go("app.nonconformance.nctaskplan");
+    // navToIpInspectionDetail() {
+    //     $log.info("navToIpInspectionDetail");
+    //     this.$state.go("app.nonconformance.nctaskplan");
+    // }
+    
+    setQueryParams(data) {
+        return angular.merge({},super.getUser().getUserData(),data);
     }
-
-    navToCreateNC() {
+    
+    navToNCCreateScreen(data){
+        let params = {};
+        if(angular.isObject(data)) {
+            params = this.setQueryParams(data);
+        }
+        $log.info("navToNCCreateScreen");
+        this.$state.go("app.nonconformance.nccreate", {data: params});        
+    }
+    
+    navToCreateNC(data) {
+        let params = {};
+        if(angular.isObject(data)) {
+            params = this.setQueryParams(data);
+        }
         $log.info("navToCreateNC");
-        this.$state.go("app.nonconformance.ncserialnumbersallocatecreate");
+        this.$state.go("app.nonconformance.ncserialnumbersallocatecreate", {data: params});
     }
+    
+    navToCloseNC(data) {
+        $log.info("navToCloseNC");
+        this.$state.go("app.nonconformance.ncclosure");        
+    }
+    
+    getKeysFromSelectedRow(data, key) {
+        var values = [];
+        var keys = key.split(',');
+        for (var k in keys) {
+            var kv = keys[k];
+            var found = false;
+            for (var prop in data) {
+                if (prop == kv) {
+                    found = true;
+                    values.push(data[prop]);
+                    break;
+                }
+            }
+            if (!found) {
+                values.push(undefined);
+            }
+        }
+        return values;
+    }    
 }
 
 NcListController.$inject = ['dataService', 'ncListService', '$state', '$q'];
