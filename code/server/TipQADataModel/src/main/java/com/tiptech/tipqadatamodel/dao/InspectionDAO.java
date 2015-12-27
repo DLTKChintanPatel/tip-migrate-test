@@ -279,9 +279,9 @@ public class InspectionDAO extends BaseDAO {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            if (gHostTrans.getNcsn() == 0) {
-                gHostTransNext = getNext("G_HOST_TRANS", gHostTrans.getBusinessUnit(), "NCSN", session);
-                gHostTrans.setNcsn(gHostTransNext.getNextId());
+            if (gHostTrans.getTransId() == 0) {
+                gHostTransNext = getNext("G_HOST_TRANS", gHostTrans.getBusinessUnit(), "TRANS_ID", session);
+                gHostTrans.setTransId(gHostTransNext.getNextId());
                 saveNext(gHostTransNext, session);
             }
 
