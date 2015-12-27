@@ -7,6 +7,30 @@ class IpinspectiondetailController extends IpInspectionController {
         super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true);
 
         this.instructions = "";
+        
+        this.instructionAttachSettings = {
+                    isViewOnly: false,
+                    moduleType: "IP",
+                    canInsertAttachment: true,
+                    maxAttachmentSize: 5,
+                    allowProprietary: true,
+                    canShowProprietary: true,
+                    businessUnit: "ORA",
+                    attachmentGrp: 1
+        };
+        
+       this.instructionParentGrp = 0;
+        
+       this.remarkAttachSettings = {
+                    isViewOnly: false,
+                    moduleType: "IP",
+                    canInsertAttachment: true,
+                    maxAttachmentSize: 5,
+                    allowProprietary: true,
+                    canShowProprietary: true,
+                    businessUnit: "ORA",
+                    attachmentGrp: 2
+        };
 
         this.ipDetailService = ipDetailService;
 
@@ -27,6 +51,11 @@ class IpinspectiondetailController extends IpInspectionController {
 
         this.activate();
     }
+    
+    saveInstructionAttachments(attachmentGrp) {
+        this.instructionParentGrp = attachmentGrp;    
+    }
+
 
     activate() {
 

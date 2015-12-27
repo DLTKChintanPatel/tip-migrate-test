@@ -8,8 +8,10 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 
+import attachmentBarModule from '../../attachmentBar/attachmentBar';
+
 let ipinspectiondetailModule = angular.module('ipinspectiondetail', [
-	'ui.router'
+	'ui.router', 'attachmentBar'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

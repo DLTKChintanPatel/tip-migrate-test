@@ -9,8 +9,8 @@ let ipinspectiondetailComponent = function(){
 		controller,
 		restrict: 'E',
 		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
+		scope: false,
+		bindToController: false
 	};
 };
 
