@@ -33,6 +33,16 @@ class IpInspectionListController extends IpInspectionController {
             onRowClick: (e) => {
                 this.navToIpInspectionDetail(e.data);
             },
+            onContentReady: (e) => {
+               e.component.selectRowsByIndexes(0);
+               var selectedRowKey = e.component.getKeyByRowIndex(0);
+               
+               $log.info('Selected row keys are : ', selectedRowKey);
+               //e.component.getSelectedRowKeys();
+               //e.component.getSelectedRowsData();
+               this.selectedPartNumber = this.getKeysFromSelectedRow(selectedRowKey, 'partNumber');
+               this.selectedDescription = this.getKeysFromSelectedRow(selectedRowKey, 'partDesc');
+            },
             onInitialized: (e) => {
                 $log.info('Setting gridInstance to ', e.component);
                 this.gridInstance = e.component;
@@ -43,19 +53,20 @@ class IpInspectionListController extends IpInspectionController {
                 type: 'localStorage',
                 storageKey: 'ipInspectionStorage'
             },
+            paging: {
+                pageSize: 8
+            },
             pager: {
                 showPageSizeSelector: true,
                 showNavigationButtons: true,
-                allowedPageSizes: [5, 10, 20]
+                allowedPageSizes: [8],
+                showInfo: true
             },
             onSelectionChanged: (selectedItems) => {
                 $log.info('onSelectionChanged');
                 var data = selectedItems.selectedRowsData[0];
                 this.selectedPartNumber = data.partNumber;
                 this.selectedDescription = data.partDesc;
-            },
-            paging: {
-                pageSize: 8
             },
             wordWrapEnabled: true
         };
@@ -102,6 +113,28 @@ class IpInspectionListController extends IpInspectionController {
     setQueryParms(data) {
         return angular.merge({},super.getUser().getUserData(),data);
     }
+    
+    getKeysFromSelectedRow(data, key) {
+        var values = [];
+        var keys = key.split(',');
+        for (var k in keys) {
+            var kv = keys[k];
+            var found = false;
+            for (var prop in data) {
+                if (prop == kv) {
+                    found = true;
+                    values.push(data[prop]);
+                    break;
+                }
+            }
+            if (!found) {
+                values.push(undefined);
+            }
+        }
+        return values;
+    }
+    
+    
 }
 
 export default IpInspectionListController;

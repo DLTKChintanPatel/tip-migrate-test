@@ -19,11 +19,11 @@ class IpInspectionListService
               caption: 'Serial Number'
           },{
               alignment: "center",
-              dataField: 'ispn',
+              dataField: 'ipsn',
               caption: 'SequenceNumber'
           },{
               alignment: "center",
-              dataField: 'ispnStatus',
+              dataField: 'ipsnStatus',
               caption: 'Status'
           },{
               alignment: "center",
@@ -54,7 +54,7 @@ class IpInspectionListService
           },{
               alignment: "center",
               dataField: 'inspBy',
-              caption: 'Completed By'
+              caption: 'Inspected By'
           }
       ];
   }
