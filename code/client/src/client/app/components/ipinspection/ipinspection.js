@@ -19,7 +19,7 @@ import attachmentBarModule from '../attachmentBar/attachmentBar';
 
 
 let ipInspectionModule = angular.module('app.ipinspection',[
-    //'attachmentBar',
+    'attachmentBar',
     'ui.router',
     'ui.bootstrap',
         IpInspectionList.name,

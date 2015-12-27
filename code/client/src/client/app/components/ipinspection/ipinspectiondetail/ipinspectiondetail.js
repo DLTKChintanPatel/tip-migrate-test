@@ -11,7 +11,7 @@ import * as dx from 'DevExpress';
 import attachmentBarModule from '../../attachmentBar/attachmentBar';
 
 let ipinspectiondetailModule = angular.module('ipinspectiondetail', [
-	//'attachmentBar', 
+	'attachmentBar', 
     'ui.router'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
