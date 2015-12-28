@@ -7,6 +7,14 @@ import com.tiptech.tipqaweb.dto.MemoResponseDTO;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
+import java.io.Writer;
+import java.sql.Clob;
+import java.sql.SQLException;
+import javax.swing.JEditorPane;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.Document;
+import javax.swing.text.EditorKit;
+import javax.swing.text.rtf.RTFEditorKit;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
@@ -41,14 +49,27 @@ public class MemoService {
         }
 
         if (memoTextIntfc != null && memoTextIntfc.getMemoText() != null) {
+            
             InputStream in  = null;
             try {
-
+                /**
+                 * Changing the code below to convert RTF to plain text.
+                 * This change is required till the RTF display is fixed.
+                 * TODO !!! : Remove the RTF Editor Kit usage as soon as
+                 * we have a way to display the RTF text.
+                 * Do check out the rtfToHtml method below - it does spit out html
+                 * code.
+                 */
                 in = memoTextIntfc.getMemoText().getAsciiStream();
-                StringWriter w = new StringWriter();
-                IOUtils.copy(in, w);
-                String clobAsString = w.toString();
-                memoResponseDTO.setText(w.toString());
+                //StringWriter w = new StringWriter();
+                //IOUtils.copy(in, w);
+                //memoResponseDTO.setText(w.toString());
+                RTFEditorKit rtfParser = new RTFEditorKit();
+                Document document = rtfParser.createDefaultDocument();
+                rtfParser.read(in, document, 0);
+                String text = document.getText(0, document.getLength());
+                memoResponseDTO.setText(text);
+                //
             } catch (Exception e) {
                 // add error handling
                 logger.error(e.getMessage(), e);
@@ -63,6 +84,38 @@ public class MemoService {
             }
         }
         return memoResponseDTO;
+    }
+    
+    private static String rtfToHtml(Clob rtfText) {
+        String htmlString = null;
+        
+        InputStream in = null;
+        try {
+            JEditorPane p = new JEditorPane();
+            p.setContentType("text/rtf");
+            EditorKit kitRtf = p.getEditorKitForContentType("text/rtf");
+            in = rtfText.getAsciiStream();
+            kitRtf.read(in, p.getDocument(), 0);
+            kitRtf = null;
+            
+            EditorKit kitHtml = p.getEditorKitForContentType("text/html");
+            Writer writer = new StringWriter();
+            kitHtml.write(writer, p.getDocument(), 0, p.getDocument().getLength());
+            
+            htmlString = writer.toString();
+        } catch (SQLException | IOException | BadLocationException e) {
+            logger.error(e.getMessage(), e);
+        } finally {
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (IOException ex) {
+                    logger.error(ex);
+                }
+            }
+        }
+        return htmlString;
+
     }
 
     public long saveMemo(String moduleType, String businessUnit, String text, Long mtsn) {
