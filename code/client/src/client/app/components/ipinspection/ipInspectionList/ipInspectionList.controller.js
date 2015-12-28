@@ -21,7 +21,7 @@ class IpInspectionListController extends IpInspectionController {
 
         this.gridConfiguration = {
             bindingOptions: {
-                dataSource: 'vm.results'
+                dataSource: 'vm.results.ipList'
             },
             allowColumnReordering: true,
             allowColumnResizing: true,
@@ -79,12 +79,12 @@ class IpInspectionListController extends IpInspectionController {
                 if (hasMoreThanOne) {
                     //selecting row!
                     //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
-                    $log.info('selecting row ', this.results[0]);
-                    this.gridInstance.selectRows(this.results[0]);
-                    dataToAddToDomain=this.results[0];
+                    $log.info('selecting row ', this.results.ipList[0]);
+                    this.gridInstance.selectRows(this.results.ipList[0]);
+                    dataToAddToDomain=this.results.ipList;
                 } else {
-                    dataToAddToDomain=this.results;
-                    this.navToIpInspectionDetail(this.results);
+                    dataToAddToDomain=this.results.ipList;
+                    this.navToIpInspectionDetail(this.results.ipList);
                 }
 
                 //add the ipdata
@@ -97,7 +97,7 @@ class IpInspectionListController extends IpInspectionController {
             .then(data => {
                 $log.info("Received: ", data);
                 this.results = data;
-                return (this.hasMoreThanOneRow(data));
+                return (this.hasMoreThanOneRow(data.ipList));
             });
     }
 
@@ -108,7 +108,7 @@ class IpInspectionListController extends IpInspectionController {
         } else {
             //parms = this.setQueryParms(this.results[0]);
             //TODO : Sent the serial numbers that do not have inspection
-            parms = super.getUser().getUserData();
+            parms = this.setQueryParms(this.results.availableSerials);
         }
         $log.info('navToIpInspectionDetail');
         this.$state.go("app.ipinspection.ipinspectiondetail", {data: parms});
