@@ -3,7 +3,7 @@
 'use strict';
 import angular from 'angular';
 import 'angular-mocks';
-import TcListModule from './tcList'
+import TcListModule from './tcList';
 import TcListController from './tcList.controller';
 import TcListComponent from './tcList.component';
 import TcListTemplate from './tcList.html!text';

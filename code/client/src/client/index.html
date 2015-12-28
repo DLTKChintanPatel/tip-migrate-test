@@ -43,7 +43,7 @@
                                onclick="setURL('ipinspection/ipinspectionlist', ipInspectionPostMessage)">IP Inspection</a>
                         </li>
                         <li role="presentation">
-                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a>
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus', woPostMessage)">WO Status</a>
                         </li>
                         <li>
                             <button type="button" class="btn btn-primary active navbar-btn btn-dummy" data-toggle="button"
@@ -130,23 +130,31 @@
             workCenter: "WC100"
         };
 
-        var tcPostMessage = {
+         var tcPostMessage = {
 
-            "businessUnit": "DEM",
-            "orderNum": "123456",
-            loginId: "vps",
-            "serials": [
+        "businessUnit": "DEM",
+        "masterBusinessUnit": "MBU",
+        "orderNum": "W20345-2",
+        "serialsList": [ "20-002", "20-003", "20-001", "20-004" ],
+        loginId: "vps"
+    }
 
-                "GE1234",
-
-                "GE1235",
-
-                "GE1236",
-
-                "GE1237"
-
-            ]
-
+        var woPostMessage = {
+			businessUnit: "DEM",
+      		masterBusinessUnit: "MBU",
+      		orderNum: "IP WO",
+      		operation: "SIMPLE IP",
+      		stepOrder: 20,
+      		subStepOrder: 1,
+      		serials:[     
+				'B15060107',
+				'B15060108',
+				'B15060109',
+				'B15060110' 
+			  ],
+			ncType:'PD',
+      		ipType: "DEFAULT",
+			partNum: 'SN'
         }
 
 

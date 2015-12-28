@@ -67,13 +67,12 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <textarea class="form-control form-control-static" rows="3" readonly ng-model="vm.instructions"></textarea>
+                    <textarea class="form-control form-control-static textarea-smaller" rows="3" readonly ng-model="vm.instructions"></textarea>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <button class="glyphicon glyphicon-paperclip"></button>
-                    <button class="glyphicon glyphicon-search"></button>
+                    <attachmentbar settings="vm.instructionAttachSettings" save-parent="vm.saveInstructionAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
             <div class="row">
@@ -83,7 +82,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-9" id="resultRemarksContainer">
-                    <textarea class="form-control" rows="3" ng-model="vm.standardRemark"></textarea>
+                    <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.standardRemark"></textarea>
                 </div>
                 <div class="col-sm-3">
                     <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark"> Standard Remark</button>
@@ -91,9 +90,8 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <button class="glyphicon glyphicon-paperclip"></button>
-                    <button class="glyphicon glyphicon-search"></button>
-                </div>
+                    <attachmentbar settings="vm.remarkAttachSettings" save-parent="vm.saveStandardRemark(attachmentGrp)"></attachmentbar>
+                </div>           
             </div>
         </div>
     </div>
@@ -106,8 +104,8 @@
     <!--radio button filters-->
     <div class="row ">
         <div class="col-sm-12">
-            <form class="criteriaFilterRow">
-                Criteria Filter
+            <form class="criteriaFilterRow padLeft">
+                <div>Criteria Filter:</div>
                 <label class="radio-inline">
                     <input type="radio" name="inlineRadioOptions" id="Incomplete" value="Incomplete"> Incomplete
                 </label>
@@ -260,8 +258,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <button class="glyphicon glyphicon-paperclip"></button>
-                        <button class="glyphicon glyphicon-search"></button>
+                        <attachmentbar settings="vm.standardRemarkAttachSettings" save-parent="vm.saveStandardRemark(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
 

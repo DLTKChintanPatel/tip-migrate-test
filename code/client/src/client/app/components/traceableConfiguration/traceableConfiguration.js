@@ -12,8 +12,9 @@ import tcList from './tcList/tcList';
 import tcDetail from './tcDetail/tcDetail';
 import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
 import tcDeviceApproval from './tcDeviceApproval/tcDeviceApproval';
+import traceableConfigurationDomain from './traceableConfiguration.domain';
 
-let traceableConfigurationModule = angular.module('app.traceableConfiguration', [
+let traceableConfigurationModule = angular.module('app.traceableconfiguration', [
     'ui.router',
     'ui.bootstrap',
     tcList.name,
@@ -26,10 +27,12 @@ let traceableConfigurationModule = angular.module('app.traceableConfiguration', 
 
         $stateProvider
             .state('app.traceableconfiguration', {
+                abstract: true,
                 url: '/traceableconfiguration',
                 template: '<traceableconfiguration></traceableconfiguration>'
             });
     })
-.directive('traceableconfiguration', traceableConfigurationComponent);
+.directive('traceableconfiguration', traceableConfigurationComponent)
+.factory('traceConfig', traceableConfigurationDomain.factory);
 
 export default traceableConfigurationModule;

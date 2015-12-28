@@ -15,8 +15,11 @@ import Iptraceability from './iptraceability/iptraceability';
 import IpncCriteriaSelect from './ipnccriteriaselect/ipnccriteriaselect';
 import IpInspectionDomain from './ipinspection.domain';
 
+import attachmentBarModule from '../attachmentBar/attachmentBar';
+
 
 let ipInspectionModule = angular.module('app.ipinspection',[
+    'attachmentBar',
     'ui.router',
     'ui.bootstrap',
     IpInspectionList.name,
