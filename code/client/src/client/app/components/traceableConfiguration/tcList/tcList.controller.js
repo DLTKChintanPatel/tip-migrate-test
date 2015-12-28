@@ -70,14 +70,14 @@ class TcListController extends TraceableConfigurationController {
                     //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
                     $log.info('selecting row ', this.results.tclist[0]);
                     this.gridInstance.selectRows(this.results.tclist[0]);
-                    dataToAddToDomain=this.results.tclist;
-                } else {
-                    dataToAddToDomain=this.results.tclist;
-                    this.navToTcDetail(this.results.tclist);
+                } 
+                else {
+                    this.navToTcDetail(this.results.tclist[0]);
                 }
+                    dataToAddToDomain=this.results.tclist;
 
                 //add the ipdata
-                this.traceConfig.addTcData(dataToAddToDomain);
+                this.traceConfig.addTcData(this.results);
                 $log.info('tc traceConfig in list', this.traceConfig.getTcData());
 
             });
@@ -94,10 +94,10 @@ class TcListController extends TraceableConfigurationController {
 
     navToTcDetail(data) {
         let parms = {};
+        $log.info('navToTcDetail', data);
         if (angular.isObject(data)) {
             parms = this.setQueryParms(data);
         }
-        $log.info('navToTcDetail');
         this.$state.go("app.traceableconfiguration.tcdetail", {data: parms});
     }
 
