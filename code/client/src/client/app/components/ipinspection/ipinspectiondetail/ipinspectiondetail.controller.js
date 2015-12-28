@@ -233,6 +233,9 @@ class IpinspectiondetailController extends IpInspectionController {
             onContentReady: (e) => {
                e.component.selectRowsByIndexes(0);
             },
+            onSelectionChanged: (e) => {
+                this.changeInstructions(e);
+             },
             onRowClick: (e)=> {
                 this.changeInstructions(e);
             },
