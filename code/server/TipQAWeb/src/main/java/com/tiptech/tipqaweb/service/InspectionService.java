@@ -39,6 +39,8 @@ import com.tiptech.tipqaweb.dto.SerialDTO;
 import com.tiptech.tipqaweb.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaweb.dto.helper.DTOHelper;
 import com.tiptech.tipqaweb.util.CalculationHelper;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -87,6 +89,8 @@ public class InspectionService {
     @Autowired
     private DateUtils dateUtils;
 
+    final static Logger logger = LogManager.getLogger(MemoService.class);
+    
     public InspectionResponseDTO getInspectionDTO(InspectionListingRequestDTO inspectionListingRequestDTO) throws Exception {
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
         BeanUtils.copyProperties(inspectionResponseDTO, inspectionListingRequestDTO);
