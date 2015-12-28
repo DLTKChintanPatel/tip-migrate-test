@@ -41,24 +41,18 @@ public class MemoService {
 
         MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(businessUnit, req.getModuleType(), req.getrStatus(), req.getMtsn(), useHistory);
         MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
-        try {
-            BeanUtils.copyProperties(memoResponseDTO, memoTextIntfc);
-        } catch (Exception e) {
-            // Add error handling
-            logger.error(e.getMessage(), e);
-        }
+        
 
         if (memoTextIntfc != null && memoTextIntfc.getMemoText() != null) {
-            
-            InputStream in  = null;
+            InputStream in = null;
             try {
+                BeanUtils.copyProperties(memoResponseDTO, memoTextIntfc);
                 /**
-                 * Changing the code below to convert RTF to plain text.
-                 * This change is required till the RTF display is fixed.
-                 * TODO !!! : Remove the RTF Editor Kit usage as soon as
-                 * we have a way to display the RTF text.
-                 * Do check out the rtfToHtml method below - it does spit out html
-                 * code.
+                 * Changing the code below to convert RTF to plain text. This
+                 * change is required till the RTF display is fixed. TODO !!! :
+                 * Remove the RTF Editor Kit usage as soon as we have a way to
+                 * display the RTF text. Do check out the rtfToHtml method below
+                 * - it does spit out html code.
                  */
                 in = memoTextIntfc.getMemoText().getAsciiStream();
                 //StringWriter w = new StringWriter();
@@ -74,7 +68,7 @@ public class MemoService {
                 // add error handling
                 logger.error(e.getMessage(), e);
             } finally {
-                if(in != null) {
+                if (in != null) {
                     try {
                         in.close();
                     } catch (IOException ex) {
