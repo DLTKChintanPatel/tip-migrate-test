@@ -33,6 +33,9 @@ class TcListController extends TraceableConfigurationController {
             onRowClick: (e) => {
                 this.navToTcDetail(e.data);
             },
+            onContentReady: (e) => {
+               e.component.selectRowsByIndexes(0);
+            },
             onInitialized: (e) => {
                 $log.info('Setting gridInstance to ', e.component);
                 this.gridInstance = e.component;
@@ -51,7 +54,7 @@ class TcListController extends TraceableConfigurationController {
             onSelectionChanged: (selectedItems) => {
                 $log.info('onSelectionChanged');
                 var data = selectedItems.selectedRowsData[0];
-                this.selectedPartNumber = data.partNumber;
+                this.selectedPartNumber = data.ulPartNumber;
                 this.selectedDescription = data.partDesc;
             },
             paging: {
