@@ -76,6 +76,10 @@ class DataService{
         return this.doPut('traceableConfiguration/get',qryParms);
     }
 
+    getTcDetailDropdowns (qryParms) {
+        return this.doPut('traceableConfiguration/getPickListValues',qryParms);
+    }
+
     getIpInspectionDetailsMemo(qryParms){
         return this.doPut('IPInspection/memotext',qryParms);
     }
