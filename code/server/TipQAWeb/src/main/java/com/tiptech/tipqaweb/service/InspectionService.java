@@ -635,19 +635,25 @@ public class InspectionService {
     }
 
     private Long deriveCritGroupOrder(String criteriaType, IpType ipType) {
-        String criteriaGroupOrder = new String();
+        Long result = null;
         switch (criteriaType) {
             case "P":
-                return ipType.getPgrpGrpOrd();
+                result = ipType.getPgrpGrpOrd();
+                 break;
             case "C":
-                return ipType.getCommGrpOrd();
+                result = ipType.getCommGrpOrd();
+                 break;
             case "R":
-                return ipType.getProcessGrpOrd();
+                result = ipType.getProcessGrpOrd();
+                 break;
             case "O":
-                return ipType.getOperationGrpOrd();
+                result = ipType.getOperationGrpOrd();
+                 break;
             default:
-                return null;
+                //TODO - throw illegal argument exception
+                break;
         }
+        return result;
     }
 
     private List<InspectionCriteriaDTO> removeDuplicates(List<InspectionCriteriaDTO> duplicateList) {
@@ -769,6 +775,11 @@ public class InspectionService {
                 long numResultSN = inspectionDAO.saveIpNumResult(ipNumResult);
                 inspectionSaveCritDTO.setNumResultSN(numResultSN);
             }
+        }
+        logger.info("Attempting to release the record lock in IP");
+        RecordLockingResponseDTO recordUnlockDTO = recordLockingService.unLockRecord(saveInspectionRowRequestDTO.getIpsn(), "IP", saveInspectionRowRequestDTO.getLoginId(), saveInspectionRowRequestDTO.getBusinessUnit());
+        if(!recordUnlockDTO.isSuccess()) {
+            throw new Exception(recordUnlockDTO.getMessage());
         }
     }
 

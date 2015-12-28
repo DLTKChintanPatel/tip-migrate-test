@@ -35,11 +35,10 @@ public class RecordLockingService {
     public RecordLockingResponseDTO unLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
         boolean success = recordLockingDAO.deleteLockRecord(lockSN, moduleCode, loginId, businessUnit);
         RecordLockingResponseDTO recordLockingResponse = new RecordLockingResponseDTO();
+        recordLockingResponse.setSuccess(success);
         if (success){
-            recordLockingResponse.setSuccess(success);
             recordLockingResponse.setMessage("Lock has been removed");
         } else {
-            recordLockingResponse.setSuccess(success);
             recordLockingResponse.setMessage("Lock failed to be removed");
         }
         return recordLockingResponse;
