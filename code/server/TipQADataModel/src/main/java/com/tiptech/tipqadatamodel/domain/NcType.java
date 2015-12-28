@@ -357,6 +357,8 @@ public class NcType  implements java.io.Serializable {
      private String editInvestOnDispTab;
      private String editLocationCodeWoReverse;
      private String enableApprovalRelation;
+     private String enableNcHold;
+     private String activateOutboundWorkflow;
 
     public NcType() {
     }
@@ -3411,9 +3413,21 @@ public class NcType  implements java.io.Serializable {
         this.enableApprovalRelation = enableApprovalRelation;
     }
 
+    public String getEnableNcHold() {
+        return this.enableNcHold;
+    }
+    
+    public void setEnableNcHold(String enableNcHold) {
+        this.enableNcHold = enableNcHold;
+    }
 
-
-
+    public String getActivateOutboundWorkflow() {
+        return this.activateOutboundWorkflow;
+    }
+    
+    public void setActivateOutboundWorkflow(String activateOutboundWorkflow) {
+        this.activateOutboundWorkflow = activateOutboundWorkflow;
+    }
 }
 
 

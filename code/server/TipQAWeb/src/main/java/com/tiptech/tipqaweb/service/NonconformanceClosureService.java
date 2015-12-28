@@ -87,7 +87,7 @@ public class NonconformanceClosureService {
         }
         response.setNcLineLetters(ncLetters);
         response.setHighestLetter(nonconformanceClosureDAO.getHighestLetter(ncLetters));
-        NcType ncType = ncTypeDAO.getNcType(ncNumber,0,businessUnit);
+        NcType ncType = ncTypeDAO.getNcType(nonconform.getNcType(), nonconform.getNcTypeRev(), businessUnit); 
         response.setNcType(new NCTypeDTO(ncType));
         response.setSecApprGroups(nonconformanceTaskDAO.getUsersApprGrps(businessUnit, loginId));
         List<NcSerialMaster> ncSerialMasters = nonconformanceClosureDAO.getNcSerialMasters(ncsn, businessUnit);
@@ -167,7 +167,9 @@ public class NonconformanceClosureService {
         Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
         nonconformToUpdate.setNcStatus("CLS");
         nonconformToUpdate.setNcDeptResp(userDAO.getDeptForUser(businessUnit, loginId));
-        //nonconformanceService.doMrbUploadClose(nonconformToUpdate);
+        
+        nonconformanceService.doMrbUploadClose(nonconformToUpdate);
+        
         if (nonconformToUpdate.getModLinkSn() != null && nonconformToUpdate.getModLinkSn() > 0 && "F".equals(nonconformToUpdate.getModLinkBroken())){
             if ("IP".equals(nonconformToUpdate.getModLinkFrom())){
                 String[] ipTypeParameters = nonconformanceClosureDAO.lookupIPTypeParameters(businessUnit, nonconformToUpdate.getModLinkSn());

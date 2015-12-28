@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -378,6 +379,15 @@ public class NonconformanceDAO extends BaseDAO {
         NcSerialCreate record = (NcSerialCreate) cr.uniqueResult();
         return record;
     }
+    //JPC 12/27/15 
+    public long getNcSerialCreateCount(long ncsn, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialCreate.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        List<NcSerialCreate> record = cr.list();
+        return record.size();
+    }
     
     public void saveNcSerialCreate(NcSerialCreate traceableElement) throws IllegalAccessException, InvocationTargetException {
         writeNcSerialCreate(traceableElement, true);
@@ -447,16 +457,16 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     
-    public void mrbUpload(Nonconform aNonconformance) throws Exception {
+    public void mrbUpload(Nonconform aNonconformance, String holdStatus) throws Exception {
         if (isNull(aNonconformance.getWorkOrder()) || aNonconformance.getWorkOrder().isEmpty()) {
             return;
         }
 
-        updateGHostTrans(aNonconformance);
-        updateGHostTransDisp(aNonconformance); 
+        long transId = updateGHostTrans(aNonconformance, holdStatus);
+        updateGHostTransDisp(aNonconformance, transId); 
     }
     
-    private void updateGHostTrans(Nonconform aNonconformance) {
+    private long updateGHostTrans(Nonconform aNonconformance, String holdStatus) throws SQLException {
         String QtySubSelect = "(SELECT SUM(LINE_QTY) as %s FROM NCLINE_D WHERE NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT " +
             " and exists (select 1 from G_DISP_CODES where NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE and G_DISP_CODES.MRP_DIS_CODE = '%s')), ";
         
@@ -485,15 +495,15 @@ public class NonconformanceDAO extends BaseDAO {
             }  
         }
         
-        StringBuilder sql = new StringBuilder(2048);
-        
+        StringBuilder sql = new StringBuilder(2048);              
         sql.append("INSERT INTO G_HOST_TRANS (MODULE_CODE, ");
         sql.append(" QA_ORDER_NUMBER, NCSN, NC_SUMMARY, QTY_ACCEPTED, QTY_REJECTED, ");
         sql.append(" QTY_SCRAP, QTY_MRB, QTY_DESTROYED, DATE_COMPLETED, LOCATION, ");
         sql.append(" TRANSTAT, TRANS_ID, INSP_BY, BUSINESS_UNIT, PART_NUMBER, PART_REVISION,");
         sql.append(" OPERATION_CODE, NCNUMBER, NC_REFERENCE_DOC, ");
         sql.append(" STEP_ORDER, STEP_ORDER_SUB, HOST_ORGANIZATION, ORIG_LOT_QTY, PERSONNEL_ID, ");
-        sql.append(" OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP) ");
+        sql.append(" OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP, ");
+        sql.append(" HOLD_STATUS, DATE_MODIFIED)");
         sql.append(" VALUES (:MODULE_CODE, :QA_ORDER_NUMBER, :NCSN, :NC_SUMMARY, ");
         sql.append(String.format(QtySubSelect, "QTY_ACCEPTED", "A"));
         sql.append(String.format(QtySubSelect, "QTY_REJECTED", "R"));
@@ -503,7 +513,8 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" :DATE_COMPLETED, :LOCATION, :TRANSTAT, :TRANS_ID, :INSP_BY, :BUSINESS_UNIT, ");
         sql.append(" :PART_NUMBER, :PART_REVISION, :OPERATION_CODE, :NCNUMBER, :NC_REFERENCE_DOC,");
         sql.append(" :STEP_ORDER, :STEP_ORDER_SUB, :HOST_ORGANIZATION, :ORIG_LOT_QTY, :PERSONNEL_ID, ");
-        sql.append(" :OP_CONTROL_INSPECTION, :OP_CONTROL_MANUFACTURING, :OP_CONTROL_OSP) ");
+        sql.append(" :OP_CONTROL_INSPECTION, :OP_CONTROL_MANUFACTURING, :OP_CONTROL_OSP, ");
+        sql.append(" :HOLD_STATUS, :DATE_MODIFIED)");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -525,32 +536,62 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", aNonconformance.getBusinessUnit());
         query.setParameter("PART_NUMBER", aNonconformance.getNcPn());
         query.setParameter("PART_REVISION", aNonconformance.getNcPnRev());
-        query.setParameter("OPERATION_CODE", aNonconformance.getOperationCode());
         query.setParameter("NCNUMBER", aNonconformance.getNcnumber());
         query.setParameter("NC_REFERENCE_DOC", aNonconformance.getNcReferenceDoc());
-        query.setParameter("STEP_ORDER", aNonconformance.getStepOrder());
-        query.setParameter("STEP_ORDER_SUB", aNonconformance.getStepOrderSub());
+        
+        //JPC 12/27/15 Populate the rotuing data fields based on the NC Status    
+        if(aNonconformance.getNcStatus().equals("WD")){
+            query.setParameter("OPERATION_CODE", aNonconformance.getHoldOperationCode());
+            query.setParameter("STEP_ORDER", aNonconformance.getHoldStepOrder());
+            query.setParameter("STEP_ORDER_SUB", aNonconformance.getHoldStepOrderSub());            
+        } else {
+            query.setParameter("OPERATION_CODE", aNonconformance.getOperationCode());
+            query.setParameter("STEP_ORDER", aNonconformance.getStepOrder());
+            query.setParameter("STEP_ORDER_SUB", aNonconformance.getStepOrderSub());
+        }
         query.setParameter("HOST_ORGANIZATION", hostOrg);
         query.setParameter("ORIG_LOT_QTY", aNonconformance.getNcLotQty());
         query.setParameter("PERSONNEL_ID", aNonconformance.getWhoModified()); //TODO: get personnel id instead
         query.setParameter("OP_CONTROL_INSPECTION", opControlInspection);
         query.setParameter("OP_CONTROL_MANUFACTURING", opControlManufacturing);
         query.setParameter("OP_CONTROL_OSP", opControlOsp);
-        
+        query.setParameter("HOLD_STATUS", holdStatus);  //JPC 12/27/15
+        query.setParameter("DATE_MODIFIED", dateUtils.getCurrentDBDate());  //JPC 12/27/15
+       
         query.executeUpdate();    
+        
+        return nextId.getNextId();  //JPC 12/27/15  used to find the PK in updateGHostTransDisp
     }
     
-    private void updateGHostTransDisp(Nonconform aNonconformance) {
-        String TraceableSubSelect = "(select %s from NC_SERIAL_MASTER where NC_SERIAL_MASTER.NC_TRANSACT_SN = NC_SERIAL_DISP.NC_TRANSACT_SN " +
-            " and NC_SERIAL_MASTER.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT), ";
-        
+    private void updateGHostTransDisp(Nonconform aNonconformance, long transId) throws SQLException {
+                
         Session session = sessionFactory.getCurrentSession();
         
-        long recordCount = getNcSerialDispCount(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+        long recordCount;
+        String TraceableSubSelect;
         
+        //JPC 12/27/15 Get the current status of the NC and use that to determine what table to query for serials
+        if((!aNonconformance.getNcStatus().equalsIgnoreCase("CLS")) && (!aNonconformance.getNcStatus().equalsIgnoreCase("WCL"))) {
+            recordCount = getNcSerialCreateCount(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+            TraceableSubSelect = "(select %s from NC_SERIAL_MASTER where NC_SERIAL_MASTER.NC_TRANSACT_SN = NC_SERIAL_CREATE.NC_TRANSACT_SN " +
+                " and NC_SERIAL_MASTER.BUSINESS_UNIT = NC_SERIAL_CREATE.BUSINESS_UNIT), ";
+        } else {
+            recordCount = getNcSerialDispCount(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());        
+            TraceableSubSelect = "(select %s from NC_SERIAL_MASTER where NC_SERIAL_MASTER.NC_TRANSACT_SN = NC_SERIAL_DISP.NC_TRANSACT_SN " +
+                " and NC_SERIAL_MASTER.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT), ";
+        }
+                
         if (recordCount < 0) {
             return;
         }
+        
+        //Get gHostTransPK, from transId and businessUnit
+        //TODO: refactor this to utility or MRB/ghosttrans DAO. 
+        Criteria cr = session.createCriteria(GHostTrans.class);
+        cr.add(Restrictions.eq("transId", transId));
+        cr.add(Restrictions.eq("businessUnit", aNonconformance.getBusinessUnit()));
+        GHostTrans gHostTrans = (GHostTrans) cr.uniqueResult();
+        long gHostTransPk = gHostTrans.getGHostTransPk();
         
         StringBuilder sql = new StringBuilder(2048);
         
@@ -560,7 +601,8 @@ public class NonconformanceDAO extends BaseDAO {
         
         sql.append("insert into G_HOST_TRANS_DISP (TRANS_ID, BUSINESS_UNIT, MODULE_CODE, ");
         sql.append(" QA_ORDER_NUMBER, TRANSTAT, SERIAL_NUM, LOT_CODE, DATE_CODE, DISPOSITION, QUANTITY, ");
-        sql.append(" HOST_INSP_ID, HOST_SERIAL_LOT_SUB_KEY, HOST_TRANS_QTY, NCNUMBER, ARD_NUMBER, SYSTEM_LOT, HOST_ORDER_NUMBER) ");
+        sql.append(" HOST_INSP_ID, HOST_SERIAL_LOT_SUB_KEY, HOST_TRANS_QTY, NCNUMBER, ARD_NUMBER, SYSTEM_LOT, HOST_ORDER_NUMBER ");
+        sql.append(" DATE_MODIFIED, G_HOST_TRANS_PK) ");
         sql.append(" select (").append(firstId.toString()).append(" + ROW_NUMBER() OVER (ORDER BY NC_TRANSACT_SN)) as TRANSACT_SN, BUSINESS_UNIT, 'NC', :QA_ORDER_NUMBER, 'R', ");
         sql.append(String.format(TraceableSubSelect, "SN"));
         sql.append(String.format(TraceableSubSelect, "LOT_CODE"));
@@ -570,7 +612,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("  and NCLINE_D.NC_LETTER = NC_SERIAL_DISP.NC_LETTER ");
         sql.append("  and NCLINE_D.LINE_NUMBER = NC_SERIAL_DISP.LINE_NUMBER ");
         sql.append("  and G_DISP_CODES.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT), ");
-        sql.append("  QUANTITY, NULL, NULL, NULL, :NCNUMBER, NULL , NULL, NULL ");
+        sql.append("  QUANTITY, NULL, NULL, NULL, :NCNUMBER, NULL , NULL, NULL, :DATE_MODIFIED, :G_HOST_TRANS_PK ");
         sql.append("  from NC_SERIAL_DISP where NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT");
         
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -580,6 +622,8 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", aNonconformance.getBusinessUnit());
         query.setParameter("QA_ORDER_NUMBER", aNonconformance.getWorkOrder());
         query.setParameter("NCNUMBER", aNonconformance.getNcnumber());
+        query.setParameter("DATE_MODIFIED", dateUtils.getCurrentDBDate());  //JPC 12/27/15
+        query.setParameter("G_HOST_TRANS_PK", gHostTransPk);  //JPC 12/27/15
         
         query.executeUpdate();
     }

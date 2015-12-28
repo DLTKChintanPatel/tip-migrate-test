@@ -1,129 +1,27 @@
-//Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.dto;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 
 public class InspectionListingResponseDTO extends BaseDTO{
-    private String serialNum;
-    private Long ipsn;
-    private String ipsnStatus;
-    private String operationCode;
-    private Long stepOrder;
-    private Long stepOrderSub;
-    private Date dateInsp;
-    private String startedBy;
-    private Date dateCompleted;
-    private String inspBy;
-    private String partNumber;
-    private String partDesc;
+    private List<IPInspectionListDTO> IpList;
+    private List<String> availableSerials; 
 
-    public String getSerialNum() {
-        return serialNum;
+    public List<IPInspectionListDTO> getIpList() {
+        return IpList;
     }
 
-    public void setSerialNum(String serialNum) {
-        this.serialNum = serialNum;
-    }
-
-    public Long getIpsn() {
-        return ipsn;
-    }
-
-    public void setIpsn(Long ipsn) {
-        this.ipsn = ipsn;
+    public void setIpList(List<IPInspectionListDTO> IpList) {
+        this.IpList = IpList;
+    }   
+    
+    public List<String> getAvailableSerials(){
+        return availableSerials;
     }
     
-    public void setIspn(BigDecimal ipsn){
-        this.ipsn = ipsn.longValue();
-    }
-
-    public String getIpsnStatus() {
-        return ipsnStatus;
-    }
-
-    public void setIpsnStatus(String ipsnStatus) {
-        this.ipsnStatus = ipsnStatus;
-    }
-
-    public String getOperationCode() {
-        return operationCode;
-    }
-
-    public void setOperationCode(String operationCode) {
-        this.operationCode = operationCode;
-    }
-
-    public Long getStepOrder() {
-        return stepOrder;
-    }
-
-    public void setStepOrder(Long stepOrder) {
-        this.stepOrder = stepOrder;
-    }
-    
-    public void setStepOrder(BigDecimal stepOrder){
-        this.stepOrder = stepOrder.longValue();
-    }
-
-    public Long getStepOrderSub() {
-        return stepOrderSub;
-    }
-
-    public void setStepOrderSub(Long stepOrderSub) {
-        this.stepOrderSub = stepOrderSub;
-    }
-    
-    public void setStepOrderSub(BigDecimal stepOrderSub){
-        this.stepOrderSub = stepOrderSub.longValue();
-    }
-
-    public Date getDateInsp() {
-        return dateInsp;
-    }
-
-    public void setDateInsp(Date dateInsp) {
-        this.dateInsp = dateInsp;
-    }
-
-    public String getStartedBy() {
-        return startedBy;
-    }
-
-    public void setStartedBy(String startedBy) {
-        this.startedBy = startedBy;
-    }
-
-    public Date getDateCompleted() {
-        return dateCompleted;
-    }
-
-    public void setDateCompleted(Date dateCompleted) {
-        this.dateCompleted = dateCompleted;
-    }
-
-    public String getInspBy() {
-        return inspBy;
-    }
-
-    public void setInspBy(String inspBy) {
-        this.inspBy = inspBy;
-    }
-
-    public String getPartNumber() {
-        return partNumber;
-    }
-
-    public void setPartNumber(String partNumber) {
-        this.partNumber = partNumber;
-    }
-
-    public String getPartDesc() {
-        return partDesc;
-    }
-
-    public void setPartDesc(String partDesc) {
-        this.partDesc = partDesc;
+    public void setAvailableSerials(List<String> availableSerials) {
+        this.availableSerials = availableSerials;
     }
 }

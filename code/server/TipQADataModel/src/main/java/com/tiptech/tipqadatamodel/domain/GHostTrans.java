@@ -66,7 +66,6 @@ public class GHostTrans implements java.io.Serializable {
     private String paymentDisp;
     private String locationScrap;
     private String locationDit;
-    private Long gHostTransPk;//Added in issue 31046.
     private String holdStatus;//Added in issue 31427.
     private Date dateModified;//Added in issue 31427.
     
@@ -145,7 +144,6 @@ public class GHostTrans implements java.io.Serializable {
         this.paymentDisp = paymentDisp;
         this.locationScrap = locationScrap;
         this.locationDit = locationDit;
-        this.gHostTransPk = gHostTransPk;
         this.holdStatus = holdStatus;
         this.dateModified = dateModified;
     }
@@ -613,14 +611,6 @@ public class GHostTrans implements java.io.Serializable {
 
     public void setLocationDit(String locationDit) {
         this.locationDit = locationDit;
-    }
-
-    public Long getgHostTransPk() {
-        return gHostTransPk;
-    }
-
-    public void setgHostTransPk(Long gHostTransPk) {
-        this.gHostTransPk = gHostTransPk;
     }
 
     public String getHoldStatus() {

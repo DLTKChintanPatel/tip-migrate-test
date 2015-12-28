@@ -1918,5 +1918,11 @@
     <property name="enableApprovalRelation" type="string">
       <column length="1" name="ENABLE_APPROVAL_RELATION" not-null="true"/>
     </property>
+    <property name="enableNcHold" type="string">
+      <column length="1" name="ENABLE_NC_HOLD" not-null="true"/>
+    </property>
+    <property name="activateOutboundWorkflow" type="string">
+      <column length="1" name="ACTIVATE_OUTBOUND_WORKFLOW" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>

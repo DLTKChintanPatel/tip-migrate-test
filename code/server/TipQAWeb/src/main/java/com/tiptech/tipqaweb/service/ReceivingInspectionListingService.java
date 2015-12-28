@@ -2,10 +2,13 @@
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqaweb.dto.IPInspectionListDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.LinkedList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -17,7 +20,7 @@ public class ReceivingInspectionListingService {
     @Autowired
     private InspectionDAO inspectionDAO;
     
-    public List<InspectionListingResponseDTO> getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String[] serials) throws Exception{
+    public InspectionListingResponseDTO getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String[] serials) throws Exception{
         try{
             StringBuilder serialsStr = new StringBuilder();
             if (serials != null && serials.length > 0){
@@ -32,28 +35,40 @@ public class ReceivingInspectionListingService {
                     }
                 }
             }
+
+            List<String> availableSerials = new LinkedList<String>(Arrays.asList(serials));  //JPC 12/27/15 List of all serials from Host. 
+            List<String> usedSerials = new ArrayList();
+
             if ("".compareTo(operation)==0){
                 operation = null;
             }
             List<Object[]> receivingInspectionListings = inspectionDAO.getReceivingInspectionListingRecords(businessUnit, masterBusinessUnit, OrderNum, operation, stepOrder, subStepOrder, ipType, serialsStr.toString());
-            List<InspectionListingResponseDTO> dtoList = new ArrayList(receivingInspectionListings.size());
+            List<IPInspectionListDTO> ipList = new ArrayList(receivingInspectionListings.size());
             for (Object[] inspection: receivingInspectionListings){
-                InspectionListingResponseDTO inspectionListingDTO = new InspectionListingResponseDTO();
-                inspectionListingDTO.setSerialNum((String)inspection[0]);
-                inspectionListingDTO.setIspn((BigDecimal)inspection[1]);
-                inspectionListingDTO.setIpsnStatus((String)inspection[2]);
-                inspectionListingDTO.setOperationCode((String)inspection[3]);
-                inspectionListingDTO.setStepOrder((BigDecimal)inspection[4]);
-                inspectionListingDTO.setStepOrderSub((BigDecimal)inspection[5]);
-                inspectionListingDTO.setDateInsp((Date)inspection[6]);
-                inspectionListingDTO.setStartedBy((String)inspection[7]);
-                inspectionListingDTO.setDateCompleted((Date)inspection[8]);
-                inspectionListingDTO.setInspBy((String)inspection[9]);
-                inspectionListingDTO.setPartNumber((String)inspection[10]);
-                inspectionListingDTO.setPartDesc((String)inspection[11]);
-                dtoList.add(inspectionListingDTO);
+                IPInspectionListDTO ipInspectionListDTO = new IPInspectionListDTO();
+                ipInspectionListDTO.setSerialNum((String)inspection[0]);
+                ipInspectionListDTO.setIspn((BigDecimal)inspection[1]);
+                ipInspectionListDTO.setIpsnStatus((String)inspection[2]);
+                ipInspectionListDTO.setOperationCode((String)inspection[3]);
+                ipInspectionListDTO.setStepOrder((BigDecimal)inspection[4]);
+                ipInspectionListDTO.setStepOrderSub((BigDecimal)inspection[5]);
+                ipInspectionListDTO.setDateInsp((Date)inspection[6]);
+                ipInspectionListDTO.setStartedBy((String)inspection[7]);
+                ipInspectionListDTO.setDateCompleted((Date)inspection[8]);
+                ipInspectionListDTO.setInspBy((String)inspection[9]);
+                ipInspectionListDTO.setPartNumber((String)inspection[10]);
+                ipInspectionListDTO.setPartDesc((String)inspection[11]);
+                ipList.add(ipInspectionListDTO);
+                
+                usedSerials.add((String)inspection[0]);  //Collect serials from inspections. 
             }
-            return dtoList;
+            
+            availableSerials.removeAll(usedSerials);  //Remove all serial numbers used in inspections. 
+            InspectionListingResponseDTO response = new InspectionListingResponseDTO();
+            response.setIpList(ipList);
+            response.setAvailableSerials(availableSerials);
+            
+            return response;
         }
         catch (Exception e){
             throw e;

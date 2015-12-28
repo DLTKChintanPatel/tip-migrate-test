@@ -94,5 +94,17 @@
     <property name="ncsn" type="java.lang.Long">
       <column name="NCSN" precision="10" scale="0"/>
     </property>
+    <property name="dateModified" type="date">
+      <column length="7" name="DATE_MODIFIED"/>
+    </property>    
+    <property name="gHostTransPk" type="java.lang.Long">
+      <column name="G_HOST_TRANS_PK" precision="10" scale="0"/>
+    </property>
+    <property name="heatCode" type="string">
+      <column length="20" name="HEAT_CODE"/>
+    </property>
+    <property name="inspId" type="java.lang.Long">
+      <column name="INSP_ID" precision="10" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

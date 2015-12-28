@@ -317,7 +317,8 @@ public class NonconformanceService {
         } while (!tempStatus.equals(finalStatus));
 
         
-        if (updateNonconformance(nonconformance, PropertyHelper.getAllPropertyNames(aRequest)) > -1) {
+        if (updateNonconformance(nonconformance, PropertyHelper.getAllPropertyNames(aRequest)) > -1) {           
+            doMrbUploadHold(nonconformance);   //JPC 12/27/15
             BeanUtils.copyProperties(nonconformance, responseDTO);
         } else {
             responseDTO.setMessage("Could not update to next status.");
@@ -389,14 +390,14 @@ public class NonconformanceService {
     
     
     public void doMrbUpdloadCreate(Nonconform aNonconformance) throws Exception {
-        doMrbUpload(aNonconformance, "N");  
+        doMrbUpload(aNonconformance, "N", "F");  
     }
     
     public void doMrbUploadClose(Nonconform aNonconformance) throws Exception {
-        doMrbUpload(aNonconformance, "C"); 
+        doMrbUpload(aNonconformance, "C", "C"); 
     }
     
-    public void doMrbUpload(Nonconform aNonconformance, String outboundType) throws Exception {
+    public void doMrbUpload(Nonconform aNonconformance, String outboundType, String holdStatus) throws Exception {
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(aNonconformance.getBusinessUnit());
         
         if (isNull(gBusinessUnit)) {
@@ -407,10 +408,23 @@ public class NonconformanceService {
         String outboundNcType = gBusinessUnit.getNcTransType();
         
         if (outboundActivated && (outboundNcType.equals(outboundType) || outboundNcType.equals("B"))) { //lgh 12/15/2015: "B" indicates both at create and close.
-            nonconformanceDAO.mrbUpload(aNonconformance);  
+            nonconformanceDAO.mrbUpload(aNonconformance, holdStatus);  
         }       
     }
-    
+
+    //Place the Hold At ("H") when processing from "NEW" to next status "WD". 
+    public void doMrbUploadHold(Nonconform aNonconformance) throws Exception {
+        NcType ncType = ncTypeDAO.getNcType(aNonconformance.getNcType(), aNonconformance.getNcTypeRev(), aNonconformance.getBusinessUnit());
+
+        if (isNull(ncType)) {
+            return;
+        }
+        
+        if (ncType.getEnableNcHold().equals("T")){
+            nonconformanceDAO.mrbUpload(aNonconformance, "H");  
+        }
+    }
+
     private NcType setupNcType(NonconformanceDTO aRequest) {
         NcType ncType = aRequest.getNcTypeObject();
         
