@@ -10,10 +10,13 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import base64js from 'npm:base64-js@0.0.8/lib/b64.js';
+import RestServiceProvider from '..\..\..\common\dataservice\restServiceProvider';
 
 let attachmentBarModule = angular.module('attachmentBar', ['ui.router', 'ui.bootstrap']);
     
-attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $filter, $uibModal, $timeout) {
+attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $filter, $uibModal, $timeout, restService) {
+    var API_BASE_URL = restService.getUrl();
+    
     $scope.attachments = [];
     
     $scope.hasAttachments = false;
@@ -235,8 +238,9 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         attachmentUploadDTO.docViewed = "F"
         
         var jsonData = JSON.stringify(attachmentUploadDTO);
+        var url = API_BASE_URL + "/updateAttachment"; //"http://localhost:8080/TipQAWeb/updateAttachment"
         
-        $http.put("http://localhost:8080/TipQAWeb/updateAttachment", jsonData)
+        $http.put(url, jsonData)
         .then(function(response) {                   
             if (response.data.attachmentGrp != null && response.data.attachmentGrp > 0) {
                 $scope.attachments = $filter('filter')($scope.attachments, 
@@ -267,8 +271,9 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         attachmentUploadDTO.moduleType = $scope.settings.moduleType;
         $scope.closeMaintenanceMenu();
         var jsonData = JSON.stringify(attachmentUploadDTO);
+        var url = API_BASE_URL + "/updateAttachment"; //"http://localhost:8080/TipQAWeb/updateAttachment"
             
-        $http.put("http://localhost:8080/TipQAWeb/updateAttachment", jsonData)
+        $http.put(url, jsonData)
         .then(function(response) {                   
             $scope.attachments = $filter('filter')($scope.attachments, 
                 {filename: '!' + attachmentUploadDTO.filename});  
@@ -281,10 +286,12 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         }, function(response) {});
     };
     
-    $scope.downloadFile = function(aFile) {           
+    $scope.downloadFile = function(aFile) {
+        var url = API_BASE_URL + "/downloadAttachment"; //"http://localhost:8080/TipQAWeb/downloadAttachment"
+                   
         var form = document.createElement("form");
         form.method = "POST";
-        form.action = "http://localhost:8080/TipQAWeb/downloadAttachment";
+        form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
 
         var hiddenField = document.createElement("input");
@@ -326,8 +333,9 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         request.atSn = 0;
         request.atRev = 0;
         var jsonData = JSON.stringify(request);
+        var url = API_BASE_URL + "/getAttachmentList"; //"http://localhost:8080/TipQAWeb/getAttachmentList"
         
-        $http.put("http://localhost:8080/TipQAWeb/getAttachmentList", jsonData)
+        $http.put(url, jsonData)
         .then(function(response) {                   
             $scope.attachments = response.data;  
             // $scope.response = response.data;

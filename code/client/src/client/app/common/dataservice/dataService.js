@@ -95,8 +95,8 @@ class DataService{
         return this.doPut('memo',qryParms);
     }
 
-    login(loginId){
-        return this.doPut('iframe/login',{loginId:loginId});
+    login(loginId, businessUnit){
+        return this.doPut('iframe/login',{"loginId": loginId, "businessUnit": businessUnit});
     }
 
     getNonconformanceList() {

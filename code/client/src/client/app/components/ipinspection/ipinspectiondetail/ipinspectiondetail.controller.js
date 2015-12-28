@@ -71,10 +71,10 @@ class IpinspectiondetailController extends IpInspectionController {
     setupAttachBars(settings) {
         //settings.isViewOnly = false;
         //settings.moduleType = "IP";
-        settings.canInsertAttachment = false; // GBusinessUnit.attachmentInsert
-        settings.maxAttachmentSize = 0; //GSetup.maxAttachmentSize
-        settings.allowProprietary = false; //securityGroup
-        settings.canShowProprietary = false; //GBusinessUnit.proprietaryAttachments
+        settings.canInsertAttachment = (this.entryStateParameters.businessUnitObj.attachmentInsert == "T");
+        settings.maxAttachmentSize = this.entryStateParameters.setupObj.maxAttachmentSize;
+        settings.allowProprietary = (this.entryStateParameters.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
+        settings.canShowProprietary = (this.entryStateParameters.businessUnitObj.proprietaryAttachments == "T"); 
         settings.businessUnit = this.entryStateParameters.businessUnit;
         //settings.attachmentGrp = 0;       
     }
@@ -86,9 +86,11 @@ class IpinspectiondetailController extends IpInspectionController {
             //make sure we have these
             this.entryStateParameters = this.$stateParams.data;
             //these are called in parrallel
+            
             this.setupAttachBars(this.instructionAttachSettings);
             this.setupAttachBars(this.remarkAttachSettings);
             this.setupAttachBars(this.standardRemarkAttachSettings);
+            
             this.getGridAndData();
             this.getStandardRemarkGridAndData();
         }
