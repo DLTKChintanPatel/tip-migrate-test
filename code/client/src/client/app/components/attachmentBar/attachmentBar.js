@@ -10,7 +10,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import base64js from 'npm:base64-js@0.0.8/lib/b64.js';
-import RestServiceProvider from '..\..\..\common\dataservice\restServiceProvider';
+import RestServiceProvider from '../../common/dataservice/restServiceProvider';
 
 let attachmentBarModule = angular.module('attachmentBar', ['ui.router', 'ui.bootstrap']);
     
@@ -238,7 +238,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         attachmentUploadDTO.docViewed = "F"
         
         var jsonData = JSON.stringify(attachmentUploadDTO);
-        var url = API_BASE_URL + "/updateAttachment"; //"http://localhost:8080/TipQAWeb/updateAttachment"
+        var url = API_BASE_URL + "updateAttachment"; //"http://localhost:8080/TipQAWeb/updateAttachment"
         
         $http.put(url, jsonData)
         .then(function(response) {                   
@@ -271,7 +271,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         attachmentUploadDTO.moduleType = $scope.settings.moduleType;
         $scope.closeMaintenanceMenu();
         var jsonData = JSON.stringify(attachmentUploadDTO);
-        var url = API_BASE_URL + "/updateAttachment"; //"http://localhost:8080/TipQAWeb/updateAttachment"
+        var url = API_BASE_URL + "updateAttachment"; //"http://localhost:8080/TipQAWeb/updateAttachment"
             
         $http.put(url, jsonData)
         .then(function(response) {                   
@@ -287,7 +287,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
     };
     
     $scope.downloadFile = function(aFile) {
-        var url = API_BASE_URL + "/downloadAttachment"; //"http://localhost:8080/TipQAWeb/downloadAttachment"
+        var url = API_BASE_URL + "downloadAttachment"; //"http://localhost:8080/TipQAWeb/downloadAttachment"
                    
         var form = document.createElement("form");
         form.method = "POST";
@@ -333,7 +333,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         request.atSn = 0;
         request.atRev = 0;
         var jsonData = JSON.stringify(request);
-        var url = API_BASE_URL + "/getAttachmentList"; //"http://localhost:8080/TipQAWeb/getAttachmentList"
+        var url = API_BASE_URL + "getAttachmentList"; //"http://localhost:8080/TipQAWeb/getAttachmentList"
         
         $http.put(url, jsonData)
         .then(function(response) {                   
