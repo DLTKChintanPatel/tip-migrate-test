@@ -16,10 +16,12 @@ import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -1116,6 +1118,18 @@ public class InspectionDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         IpNumResult ipNumResult = (IpNumResult) cr.uniqueResult();
         return ipNumResult;
+    }
+    
+    public List<IpTransact> getIpTransactsByMRP(long ipsn, String businessUnit, String mrpStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpTransact.class);
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if (!StringHelper.isNullorEmpty(mrpStatus)) {
+            cr.add(Restrictions.eq("mrpStatus", mrpStatus));            
+        }
+        List<IpTransact> ipTransacts = cr.list();
+        return ipTransacts;        
     }
 
     /*

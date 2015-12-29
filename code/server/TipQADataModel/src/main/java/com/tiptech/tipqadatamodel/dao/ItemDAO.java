@@ -361,4 +361,16 @@ public class ItemDAO extends BaseDAO {
             throw exception;
         }
     }
+
+   public Boolean isPhantomPart(String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("SELECT ITEM_TYPE FROM G_ITEM_MASTER ");
+        sql.append("where PART_NUMBER = :PART_NUMBER and BUSINESS_UNIT = :BUSINESS_UNIT ");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("PART_NUMBER", partNumber);
+        query.setParameter("BUSINESS_UNIT", businessUnit);        
+        Object[] o  = (Object[])query.uniqueResult();        
+        return ((o != null) && ("P".equals((String) o[1])));
+    }    
 }

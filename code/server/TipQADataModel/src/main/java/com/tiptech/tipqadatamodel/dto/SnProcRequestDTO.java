@@ -13,36 +13,43 @@ import java.util.List;
  * @author rjw
  */
 public class SnProcRequestDTO extends BaseDTO {
-    private String loginId;
+    private String operator;
     private String businessUnit;
     private String operationCode;
     private String transactionType;
-    private long StepOrder;
-    private long StepOrderSub;
+    private Long stepOrder;
+    private Long stepOrderSub;
     private String workOrder;
     private String lotCode;
     private String heatCode;
     private String dateCode;
     private String traceCode;
-    private long OpCodeRevision;
-    private long ncsn;
+    private Long OpCodeRevision;
+    private Long ncsn;
+    private String ncnumber;
     private String ncLetter;
-    private long ncQtyNc;
+    private Long ncQtyNc;
     private String defectCode;
-    private long defectQty;
-    private String defectNum;
+    private Long defectQty;
+//    private String defectNum;
     private String whoModified;
     private String workCenter;
     private String componentPart;
     private String serialnum;
-    private String partNumber;    
+    private String partNumber;
+    private String partRevision;
+    private String fromHost;
+    private String reworkStep;
+    private Boolean reinspect;
+    private Boolean accepted;
+    private Long dateCodeQuantity;
             
-    public String getLoginId() {
-        return loginId;
+    public String getOperator() {
+        return operator;
     }
 
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
+    public void setOperator(String operator) {
+        this.operator = operator;
     }
 
     public String getBusinessUnit() {
@@ -69,28 +76,28 @@ public class SnProcRequestDTO extends BaseDTO {
         this.transactionType = transactionType;
     }
 
-    public long getStepOrder() {
-        return StepOrder;
+    public Long getStepOrder() {
+        return stepOrder;
     }
 
-    public void setStepOrder(long StepOrder) {
-        this.StepOrder = StepOrder;
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
     }
 
-    public void setStepOrder(BigDecimal StepOrder) {
-        this.StepOrder = StepOrder.longValue();
+    public void setStepOrder(BigDecimal stepOrder) {
+        this.stepOrder = stepOrder.longValue();
     }
 
-    public long getStepOrderSub() {
-        return StepOrderSub;
+    public Long getStepOrderSub() {
+        return stepOrderSub;
     }
 
-    public void setStepOrderSub(long StepOrderSub) {
-        this.StepOrderSub = StepOrderSub;
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
     }
 
-    public void setStepOrderSub(BigDecimal StepOrderSub) {
-        this.StepOrderSub = StepOrderSub.longValue();
+    public void setStepOrderSub(BigDecimal stepOrderSub) {
+        this.stepOrderSub = stepOrderSub.longValue();
     }
 
     public String getWorkOrder() {
@@ -133,19 +140,19 @@ public class SnProcRequestDTO extends BaseDTO {
         this.traceCode = traceCode;
     }
 
-    public long getOpCodeRevision() {
+    public Long getOpCodeRevision() {
         return OpCodeRevision;
     }
 
-    public void setOpCodeRevision(long OpCodeRevision) {
+    public void setOpCodeRevision(Long OpCodeRevision) {
         this.OpCodeRevision = OpCodeRevision;
     }
 
-    public long getNcsn() {
+    public Long getNcsn() {
         return ncsn;
     }
 
-    public void setNcsn(long ncsn) {
+    public void setNcsn(Long ncsn) {
         this.ncsn = ncsn;
     }
 
@@ -157,12 +164,16 @@ public class SnProcRequestDTO extends BaseDTO {
         this.ncLetter = ncLetter;
     }
 
-    public long getNcQtyNc() {
+    public Long getNcQtyNc() {
         return ncQtyNc;
     }
 
-    public void setNcQtyNc(long ncQtyNc) {
+    public void setNcQtyNc(Long ncQtyNc) {
         this.ncQtyNc = ncQtyNc;
+    }
+
+    public void setNcQtyNc(BigDecimal ncQtyNc) {
+        this.ncQtyNc = ncQtyNc.longValue();
     }
 
     public String getDefectCode() {
@@ -173,11 +184,11 @@ public class SnProcRequestDTO extends BaseDTO {
         this.defectCode = defectCode;
     }
 
-    public long getDefectQty() {
+    public Long getDefectQty() {
         return defectQty;
     }
 
-    public void setDefectQty(long defectQty) {
+    public void setDefectQty(Long defectQty) {
         this.defectQty = defectQty;
     }
 
@@ -221,13 +232,71 @@ public class SnProcRequestDTO extends BaseDTO {
         this.partNumber = partNumber;
     }
 
-    public String getDefectNum() {
-        return defectNum;
+//    public String getDefectNum() {
+//        return defectNum;
+//    }
+//
+//    public void setDefectNum(String defectNum) {
+//        this.defectNum = defectNum;
+//    }
+
+    public String getNcnumber() {
+        return ncnumber;
     }
 
-    public void setDefectNum(String defectNum) {
-        this.defectNum = defectNum;
+    public void setNcnumber(String ncnumber) {
+        this.ncnumber = ncnumber;
     }
 
-    
+    public String getFromHost() {
+        return fromHost;
+    }
+
+    public void setFromHost(String fromHost) {
+        this.fromHost = fromHost;
+    }
+
+    public String getReworkStep() {
+        return reworkStep;
+    }
+
+    public void setReworkStep(String reworkStep) {
+        this.reworkStep = reworkStep;
+    }
+
+    public Boolean getReinspect() {
+        return reinspect;
+    }
+
+    public void setReinspect(Boolean reinspect) {
+        this.reinspect = reinspect;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+
+    public Boolean getAccepted() {
+        return accepted;
+    }
+
+    public void setAccepted(Boolean accepted) {
+        this.accepted = accepted;
+    }
+
+    public Long getDateCodeQuantity() {
+        return dateCodeQuantity;
+    }
+
+    public void setDateCodeQuantity(Long dateCodeQuantity) {
+        this.dateCodeQuantity = dateCodeQuantity;
+    }
+
+    public void setDateCodeQuantity(BigDecimal dateCodeQuantity) {
+        this.dateCodeQuantity = dateCodeQuantity.longValue();
+    }    
 }

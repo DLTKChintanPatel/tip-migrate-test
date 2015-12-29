@@ -1,18 +1,18 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.tiptech.tipqaweb.service;
+
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaweb.dto.BaseDTO;
@@ -23,30 +23,39 @@ import java.util.List;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.apache.commons.beanutils.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author rjw
  */
+@Service
+@Scope("singleton")
 public class SnProcService {
     @Autowired
     private SnProcDAO snProcDAO;
+    @Autowired
+    private ItemDAO itemDAO;
     @Autowired
     private OperationDAO operationDAO;
     @Autowired
     private ValidationService validationService;
     @Autowired
     private UserService userService;
+    @Autowired
+    DateUtils dateUtils;
+    @Autowired
+    BusinessUnitDAO businessUnitDAO;
        
     private SnSetup snSetup;
-    private Boolean inspectionOperation;
-    private GBusinessUnit gBusinessUnit;
-    private Boolean activateOutSnAssignments;
+    private Boolean inspectionOperation;    
     private Boolean activateOutboundTestInsp;
+    private GBusinessUnit gBusinessUnit;
     long nextOpStepOrder = 0L;
     long nextOpStepOrderSub = 0L;
+    private Boolean activateOutSnAssignments;
 
     public BaseDTO executeSnProc(SnProcRequestDTO aRequest) throws SQLException {        
         BaseDTO responseDTO = new BaseDTO();
@@ -64,22 +73,28 @@ public class SnProcService {
                 responseDTO.setMessage(aRequest.getMessage());                
                 return responseDTO;
             }
-        } catch (Exception ex) {
+        } catch (Throwable ex) {
+            ex.printStackTrace();
+            responseDTO.setMessage(ex.toString());
             Logger.getLogger(SnProcService.class.getName()).log(Level.SEVERE, null, ex);
         }
                 
-        //TODO: rjw - Fill out responseDTO
-        responseDTO.setMessage("*** TODO: executeSnProc response ***");
         return responseDTO;        
     }
     
     private void initializeSetup(SnProcRequestDTO aRequest){
         snSetup = snProcDAO.getSnSetup(aRequest.getBusinessUnit());
-        BusinessUnitDAO businessUnitDAO = new BusinessUnitDAO();
         gBusinessUnit = businessUnitDAO.getGBusinessUnit(aRequest.getBusinessUnit());
-        activateOutSnAssignments = Objects.equals(gBusinessUnit.getActivateOutSnAssignments(), "T");
-        activateOutboundTestInsp = Objects.equals(gBusinessUnit.getActivateOutboundIpInspect(), "T");
-        inspectionOperation = snProcDAO.getInspectionOperation(aRequest);
+        activateOutSnAssignments = "T".equals(gBusinessUnit.getActivateOutSnAssignments());
+        activateOutboundTestInsp = "T".equals(gBusinessUnit.getActivateOutboundIpInspect());
+
+        GOperation gOperation = snProcDAO.getOperationCode(aRequest.getOperationCode(), aRequest.getBusinessUnit());
+        inspectionOperation = gOperation != null && Objects.equals(gOperation.getOpControlInspection(), "T");
+        if ((gOperation != null) && (gOperation.getRevision() > 0)) {
+            aRequest.setOpCodeRevision(gOperation.getRevision());
+        } else {
+            aRequest.setOpCodeRevision(1L);
+        }
     }
 
     private Boolean validateSnProcData (SnProcRequestDTO aRequest) {
@@ -89,7 +104,7 @@ public class SnProcService {
         ValidationType validation;
 
         //Validate Work Order
-        if (Objects.equals("V", snSetup.getWoValidate()) && (
+        if ("V".equals(snSetup.getWoValidate()) && (
                 Objects.equals(snSetup.getDfltLabelOpCode(), aRequest.getOperationCode())
                 || Objects.equals(snSetup.getDfltReAsgnOpcde(), aRequest.getOperationCode()))) {
             
@@ -127,48 +142,118 @@ public class SnProcService {
     }
         
     private void insertOutBoundSnHeader(SnProcRequestDTO aRequest){
-        if (activateOutboundTestInsp && inspectionOperation && Objects.equals(aRequest.getTransactionType(), "SNTI")) {
+        if (activateOutboundTestInsp && inspectionOperation && "SNTI".equals(aRequest.getTransactionType())) {
             //TODO: rjw - Fill out stub method for SNTI headers, uUtilsSnProc.OutBoundSNHeader
         }
     }
 
     private boolean processSerialNumber(SnProcRequestDTO aRequest) throws Exception{        
+        String result;
+//        String nextOp;
+        Long assetId = 0L;
         SnTransCurr snTransCurr = snProcDAO.getSnTransCurr(aRequest, StringHelper.denull(snSetup.getDfltReAsgnOpcde()));
         if (snTransCurr == null) {
             snTransCurr = new SnTransCurr();
             PropertyHelper.copyProperties(aRequest, snTransCurr);
         }
 
-        String nextOp = getNextOperation(aRequest, snTransCurr.getWorkOrder());        
+        OperationStepDTO nextOp = getNextOperation(aRequest, snTransCurr.getWorkOrder());
+        if (Objects.equals(aRequest.getOperationCode(), snSetup.getDfltLabelOpCode())) {
+            result = validateSNPNAssign(aRequest);
+            if (!result.isEmpty()) {
+                aRequest.setMessage(result);
+                return false;
+            }
+            
+            if (snProcDAO.isAssetManaged(aRequest)) {
+                assetId = snProcDAO.getAssetId(aRequest);
+                if (assetId == 0) {
+                    aRequest.setMessage("Warning: Unable to generate a random Asset Number due to "
+                            + "the upper and lower limits being too restrictive. " 
+                            + " Please adjust your limits in the Business Unit Maintenance Screen."
+                            + " Serial Number: " + aRequest.getSerialnum()
+                            + " Part Number: " + aRequest.getPartNumber()
+                            + " Business Unit: " + aRequest.getBusinessUnit()
+                            + aRequest.getMessage());
+                    return false;
+                }
+            }
+            
+            long revision = snProcDAO.getMaxRev(aRequest);
+            GSerialAssign serialAssign = snProcDAO.getGSerialAssign(aRequest);
+            if (serialAssign == null) {
+                serialAssign = new GSerialAssign();
+                PropertyHelper.copyProperties(aRequest, serialAssign, PropertyHelper.getNullPropertyNames(aRequest));
+            }
+            serialAssign.setRevision(revision);
+            serialAssign.setWhoModified("system");
+            serialAssign.setDateModified(dateUtils.getCurrentDBDate());
+            serialAssign.setLabelPrinted("F");
+            serialAssign.setOperator(aRequest.getOperator());
+            serialAssign.setAssetNumber(assetId);
+            serialAssign.setLastOperation(aRequest.getOperationCode());
+            
+            try {
+                snProcDAO.saveGSerialAssign(serialAssign);
+            } catch (Throwable e) {
+                e.printStackTrace();
+                Exception exception = new Exception(e);
+                throw exception;
+            }
+        }
+
+        snTransCurr.setLastOperation(aRequest.getOperationCode());
+        snTransCurr.setNextOperation(nextOp.getOperationCode());
+        snTransCurr.setNextOperationStepOrder(nextOp.getStepOrder());
+        snTransCurr.setNextOperationStepOrderSub(nextOp.getStepOrderSub());
+        if (Objects.equals(true, aRequest.getAccepted())) {
+            snTransCurr.setAccepted("T");
+        } else {
+            snTransCurr.setAccepted("F");
+        }
+        if ("0".equals(aRequest.getDefectCode())) {
+            snTransCurr.setPassFail("P");
+        } else {
+            snTransCurr.setPassFail("F");
+        }
+        snTransCurr.setLineQty(aRequest.getNcQtyNc());
         
-        snProcDAO.saveSnTransCurr(snTransCurr);
+        try {
+            snProcDAO.saveSnTransCurr(snTransCurr, aRequest);
+        } catch (Throwable e) {
+            e.printStackTrace();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+            
         return true;
     }
     
-    private String getNextOperation(SnProcRequestDTO aRequest, String overrideWorkOrder) {
-        List<GWorkOrderOperationSteps> operationSteps = null;
-        GWorkOrderOperationSteps woOperationStep = null;
-        String result  = "";        
-        nextOpStepOrder = 0L;
-        nextOpStepOrderSub = 0L;
+    private OperationStepDTO getNextOperation(SnProcRequestDTO aRequest, String overrideWorkOrder) {
+        List<OperationStepDTO> operationSteps = null;
+        OperationStepDTO woOperationStep = null;
+        OperationStepDTO result = new OperationStepDTO();
         
-        if (Objects.equals("T", snSetup.getUpdtNxtRtedOpcd())) {
+//        nextOpStepOrder = 0L;
+//        nextOpStepOrderSub = 0L;
+        
+        if ("T".equals(snSetup.getUpdtNxtRtedOpcd())) {
             if (Objects.equals(snSetup.getDfltStockOpCode(), aRequest.getOperationCode())) {
-                result = "IN STOCK";
+                result.setOperationCode("IN STOCK");
             } else {
                 operationSteps = snProcDAO.getNextOperations(aRequest, overrideWorkOrder);
                 if (operationSteps.isEmpty()) {
-                    result = "NOWO FOUND";
+                    result.setOperationCode("NOWO FOUND");
                 } else {
                     woOperationStep = operationSteps.get(0);
                     if (StringHelper.isNullorEmpty(woOperationStep.getOperationCode())) {
-                        result = "NOOP FOUND";
+                        result.setOperationCode("NOOP FOUND");
                     }
                 }
             }
             
-            if (result.isEmpty() && (operationSteps != null) && (woOperationStep != null)) {
-                Boolean checkOperation = (!Objects.equals("0", aRequest.getDefectNum()));
+            if (result.getOperationCode() == null && (operationSteps != null) && (woOperationStep != null)) {
+                Boolean checkOperation = (!"0".equals(aRequest.getDefectCode()));
         
                 // Look for condition where the last operation was Assign, but Assign is not
                 // the first sn_routing record.  This will happen where the administrator
@@ -182,17 +267,21 @@ public class SnProcService {
                         !Objects.equals(woOperationStep.getOperationCode(), snSetup.getDfltReAsgnOpcde())));
                 
                 if (useFirstRecord) {
-                    nextOpStepOrder = woOperationStep.getStepOrder();
-                    nextOpStepOrderSub = woOperationStep.getStepOrderSub();
+                    result = woOperationStep;
+//                    result.setStepSn(woOperationStep.getStepSn());
+//                    result.setOperationCode(woOperationStep.getOperationCode());
+//                    result.setStepOrder(woOperationStep.getStepOrder());
+//                    result.setStepOrderSub(woOperationStep.getStepOrderSub());
                 } else {
                     Boolean getNext = false;
-                    result = "NOOP FOUND";
+                    result.setOperationCode("NOOP FOUND");
                     search: 
-                        for (GWorkOrderOperationSteps nextOperationStep : operationSteps) {
+                        for (OperationStepDTO nextOperationStep : operationSteps) {
                             if (getNext) {
-                                result = nextOperationStep.getOperationCode();
-                                nextOpStepOrder = nextOperationStep.getStepOrder();
-                                nextOpStepOrderSub = nextOperationStep.getStepOrderSub();
+                                result = woOperationStep;
+//                                result = nextOperationStep.getOperationCode();
+//                                nextOpStepOrder = nextOperationStep.getStepOrder();
+//                                nextOpStepOrderSub = nextOperationStep.getStepOrderSub();
                                 break search;                                
                             } else {
                                 // Advance through the routing operation looking for the current operation
@@ -209,10 +298,11 @@ public class SnProcService {
                                             aRequest.getBusinessUnit(), 
                                             userService.getParentBusinessUnit(aRequest.getBusinessUnit()));
                                     
-                                    if (Objects.equals("T", operation.getPassFail())) {
-                                        result = aRequest.getOperationCode();
-                                        nextOpStepOrder = aRequest.getStepOrder();
-                                        nextOpStepOrderSub = aRequest.getStepOrderSub();
+                                    if ("T".equals(operation.getPassFail())) {
+                                        result = woOperationStep;
+//                                        result = aRequest.getOperationCode();
+//                                        nextOpStepOrder = aRequest.getStepOrder();
+//                                        nextOpStepOrderSub = aRequest.getStepOrderSub();
                                         break search;
                                     }
                                 }                                    
@@ -225,8 +315,35 @@ public class SnProcService {
         return result;
     }
 
-    
-//    private Boolean historySn(SerialNumberDTO serialNumberDTO) {
-//        return true;
-//    }
+    private String validateSNPNAssign(SnProcRequestDTO aRequest) {
+        String result = "";
+        Boolean gSerialAssignExists = snProcDAO.gSerialAssignExists(aRequest.getSerialnum(), 
+                aRequest.getPartNumber(), aRequest.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
+        
+        if (!gSerialAssignExists && Objects.equals(aRequest.getOperationCode(), snSetup.getDfltReAsgnOpcde())) {
+            result = " Warning: Serial Number : " + aRequest.getSerialnum() 
+                    + " Part Number :" + aRequest.getPartNumber() 
+                    +  " Not found in G_SERIAL_ASSIGN, Cannot Reassign it.";
+        } 
+        if (gSerialAssignExists && Objects.equals(aRequest.getOperationCode(), snSetup.getDfltLabelOpCode())) {
+            result = " Warning: Serial Number : " + aRequest.getSerialnum() 
+                    + " Part Number :" + aRequest.getPartNumber() 
+                    +  " is found in G_SERIAL_ASSIGN, Cannot Assign it.";
+        }
+        
+        if (result.isEmpty() && "T".equals(snSetup.getSnGtrThanWoQty())) {
+            Boolean isPhantomPart = itemDAO.isPhantomPart(aRequest.getPartNumber(), aRequest.getBusinessUnit());
+        
+            if (isPhantomPart) {
+                if (snProcDAO.assignQtyExceedOrderQty(aRequest, snSetup.getDfltUnAsgnOpcde())) {
+                    result = "Warning: You cannot assign more Serial Numbers than the Work Order has Ordered. " +
+                            " Serial Number: " + aRequest.getSerialnum() + 
+                            ", Part Number: " + aRequest.getPartNumber() +
+                            ", Work Order: " + aRequest.getWorkOrder();
+                }
+            }
+        }
+        
+        return result;
+    }
 }
