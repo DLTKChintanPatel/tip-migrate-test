@@ -20,23 +20,11 @@ class TcDetailController extends TraceableConfigurationController {
         this.isMissing = true;
         this.isAllRows = false;
         this.componentPartNumberFilter = "componentPartNumberFilter";
-        this.blankTextArea = "blankTextArea";
+        this.lowerLevelMemo = "";
 
         this.clickViewConfiguration = () => {
             $log.info("clickViewConfiguration");
             $state.go("app.traceableconfiguration.tcdetailconfiguration");
-        };
-        this.clickFirst = () => {
-            $log.info("clickFirst");
-        };
-        this.clickPrevious = () => {
-            $log.info("clickPrevious");
-        };
-        this.clickNext = () => {
-            $log.info("clickNext");
-        };
-        this.clickLast = () => {
-            $log.info("clickLast");
         };
         this.clickSave = () => {
             $log.info("clickSave");
@@ -93,6 +81,41 @@ class TcDetailController extends TraceableConfigurationController {
 
         this.activate();
     }
+    
+    clickFirst(){
+            $log.info("clickFirst");
+            let data = this.traceConfig.getTcData().tclist;
+            let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
+            if (curIndex != 0){
+                this.getGridAndData(data[0]); 
+            }
+    };
+    clickPrevious(){
+            $log.info("clickPrevious");
+            let data = this.traceConfig.getTcData().tclist;
+            let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
+            let newIndex = curIndex-1;
+            if (newIndex >= 0){
+                this.getGridAndData(data[newIndex]); 
+            }
+    };
+    clickNext(){
+            $log.info("clickNext");
+            let data = this.traceConfig.getTcData().tclist;
+            let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
+            let newIndex = curIndex+1;
+            if (newIndex < data.length){
+                this.getGridAndData(data[newIndex]); 
+            }
+    };
+    clickLast(){
+            $log.info("clickLast");
+            let data = this.traceConfig.getTcData().tclist;
+            let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
+            if (curIndex != data.length-1){
+                this.getGridAndData(data[data.length-1]); 
+            }
+    };
 
      RenderGrid(){
             var serialNumbers = [
@@ -150,12 +173,12 @@ class TcDetailController extends TraceableConfigurationController {
             //make sure we have these
             this.entryStateParameters = this.$stateParams.data;
             //these are called in parrallel
-            this.getGridAndData();
+            this.getGridAndData(this.$stateParams.data);
         }
     }
     
-        getUpperLevelComments(mtsnValue) {
-        $log.info('getUpperLevelComments');
+    getLevelComments(mtsnValue) {
+        $log.info('getLevelComments');
         $log.info(angular.toJson(mtsnValue));
 
         if (angular.isDefined(mtsnValue) && mtsnValue > 0) {
@@ -167,10 +190,10 @@ class TcDetailController extends TraceableConfigurationController {
                 mtsn: mtsnValue
             };
 
-            return this.tcDetailService.getTcUpperLevelMemo(parms)
+            return this.tcDetailService.getTcMemo(parms)
                 .then(data => {
-                    this.upperLevelComments = data.text;
-                    return this.upperLevelComments;
+                   let comments = data.text;
+                    return comments;
                 });
         }
         else {
@@ -178,16 +201,34 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
     
-      getGridAndData() {
-        $log.info('tc details getData()', this.$stateParams.data);
+      getGridAndData(queryData) {
+        $log.info('tc details getData()', queryData);
 
-        return this.tcDetailService.getTcDetail(this.$stateParams.data)
+        return this.tcDetailService.getTcDetail(queryData)
             .then(data => {
 
                 this.data = data;
+                
+                data.lowerConfigurationList.forEach(function(element) {
+                     element.serialNumberList = [];
+                     element.lotCodeList = [];
+                     element.heatCodeList = [];
+                     element.workOrder = queryData.orderNum;
+                     element.businesUnit = queryData.businessUnit;
+                     $log.warn('Full Element', element);
+                     
+                    this.tcDetailService.getTcDropdownListsByRow(element)
+                    .then(rtn => {
+                        element.serialNumberList = (angular.isObject(rtn.serialNumberList) && rtn.serialNumberList.length>0) ? rtn.serialNumberList : [element.llSerialNumber];
+                        element.lotCodeList = (angular.isObject(rtn.lotCodeList) && rtn.lotCodeList.length>0) ? rtn.lotCodeList : [element.lotCode];
+                        element.heatCodeList = (angular.isObject(rtn.heatCodeList) && rtn.heatCodeList.length>0) ? rtn.heatCodeList : [element.heatCode];
+                        $log.warn('getTcDropdownListsByRow()', element);
+                    });
+                }, this);/**/
 
                 //add to ipDataObject
                 this.traceConfig.addTcData(this.data);
+                
                 this.serialNumber = data.ulSerialNumber;
                 this.operation = data.ulOperation;
                 this.partNumber = data.ulPartNumber;
@@ -196,14 +237,15 @@ class TcDetailController extends TraceableConfigurationController {
 
                 //Set the Defect Code dropdown items list
        //         this.defectCode = data.defectCodeList;
+                
 
                 this.lowerConfigurationList = data.lowerConfigurationList;
                 $log.info('lowerConfigurationList', this.lowerConfigurationList);
 
                 //load grid
                 this.gridConfiguration = this.RenderGrid();
-                this.getUpperLevelComments(data.ulConfigMTSN);
-
+                this.upperLevelComments = this.getLevelComments(data.ulConfigMTSN);
+                
                 return this.gridConfiguration;
             });
     }

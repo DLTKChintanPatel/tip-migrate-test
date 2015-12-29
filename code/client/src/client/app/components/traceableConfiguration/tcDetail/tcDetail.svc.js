@@ -7,8 +7,7 @@ class TcDetailService
       this.dataService = dataService;
   }
 
- getTcUpperLevelMemo(qryParms) {
-     
+ getTcMemo(qryParms) {
         return this.dataService.getIpInspectionDetailsMemo(qryParms).then(result => result.data);
  }
     
@@ -22,86 +21,85 @@ class TcDetailService
    return this.dataService.getTcDetail(queryData).then(result => result.data);
   }
 
+  getTcDropdownListsByRow(qryParms){
+      $log.info('getTcDropdownListsByRow()', qryParms);
+        return this.dataService.getTcDetailDropdowns(qryParms).then(result => result.data);      
+  }
+
    getTcDetailsColumns(lookups) {
         return [
-                {
-                    alignment: "center",
-                    dataField:'ID',
-                    visible:false
-                },
                 {
                     alignment: "center",
                     caption:'Serial Number',
                     cellTemplate: function (container, options) {
                         //$log.info("SerialNumber", [container, options]);
-                        var data = options.data.SerialNumber;
-                        //$log.info('SerialNumber', data);
-                        if (data !== null && data !== 0 ) {
+                        var data = options.data.traceBySerialNumber;
+                        $log.info('SerialNumber', options.data);
+                        if (data == 'T' ) {
                             container[0].innerText = options.displayValue;
                             container.css('background-color', '#01FFFF');
                         }
                     },
-                    dataField:'SerialNumber',
+                    dataField:'llSerialNumber',
                     lookup: lookups.serialNumbers
                 },
                 {
                     alignment: "center",
                     caption:'Lot Code',
                     cellTemplate: function (container, options) {
-                        var data = options.data.LotCode;
-                        //$log.info('lotCode', data);
-                        if (data !== null && data !== 0 ) {
+                        var data = options.data.traceByLotCode ;
+                        if (data == 'T') {
                             container[0].innerText = options.displayValue;
                             container.css('background-color', '#01FFFF');
                         }
                     },
-                    dataField:'LotCode',
-                    lookup: lookups.lotCodes
+                    dataField:'lotCode',
+                    lookup: lookups.lotCode
                 },
                 {
                     alignment: "center",
                     caption:'Heat Code',
                     cellTemplate: function (container, options) {
-                        if(options.displayValue){
-                            var data = options.data.HeatCode;
+                            var data = options.data.traceByHeatCode;
+                        if(data == 'T'){
                             container[0].innerText = options.displayValue;
                             container.css('background-color', '#01FFFF');
                         }
                     },
-                    dataField:'HeatCode',
+                    dataField:'heatCode',
                     lookup: lookups.heatCodes
                 },
                 {
                     alignment: "center",
                     caption:'Quantity',
                     cssClass: 'readonly',
-                    dataField:'Quantity',
+                    dataField:'llQuantity',
                     allowEditing: false
                 },
                 {
                     alignment: "center",
                     caption:'Part Number',
-                    dataField:'PartNumber'
+                    dataField:'llPartNumber'
                 },
                 {
                     alignment: "center",
                     caption:'Description',
                     cssClass: 'readonly',
-                    dataField:'Description',
+                    dataField:'llPartDesc',
                     allowEditing: false
                 },
                 {
                     alignment: "center",
                     caption:'Ref Designator',
                     cssClass: 'readonly',
-                    dataField:'ReferenceDesignator',
+                    dataField:'llRefDesignator',
                     allowEditing: false
                 },
                 {
                     alignment: "center",
                     caption:'Design Revision',
                     cssClass: 'readonly',
-                    dataField:'DesignRevision',
+                    dataField:'llDesignRevision',
                     allowEditing: false
                 }
             ];
