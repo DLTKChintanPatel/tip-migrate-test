@@ -19,16 +19,21 @@ class NcListController extends NonConformanceController{
 
         this.navigateBasedOnStatus = (data) => {
             var status = data.ncStatus.toLowerCase();
-            if (status === "new") {
-                this.navigateToCreate(data);
+
+            switch (status) {
+                case "new":
+                    this.navigateToCreate(data);
+                    break;
+                case "wcl":
+                    this.navigateToClosure(data);
+                    break;
+                case "cls":
+                    this.navigateToClosure(data);
+                    break;
+                default:
+                    $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
+                    break;
             }
-            if (status === "wcl") {
-                this.navigateToClosure(data);
-            }
-            if (status === "cls") {
-                this.navigateToClosure(data);
-            }
-            $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
         }
         this.activate();
     }
@@ -161,26 +166,34 @@ class NcListController extends NonConformanceController{
                 }
                 $log.info("RESULTS: ", this.results);
 
-                var serialnumbersHost = this.dataservice.getUser().getSerials();
+                var serialnumbersHost = lodash.uniq(this.dataservice.getUser().getSerials());
 
                 // set button
                 //7. If all serial numbers from the host are allocated on the Nonconformances listed then disable the NC Create button.
                 // All serial numbers are allocated and no more NCs can be created.
-                var serialnumbersCopy = lodash.slice(serialnumbersHost, 0, serialnumbersHost.length);
-
+                var serialnumbersFromServer = [];
                 lodash.forEach(data.nonconformanceList, function(row) {
-                    var serialnumber = row.sn;
-                    lodash.remove(serialnumbersCopy, function() {
-                        return lodash.includes(serialnumbersCopy, serialnumber);
-                    });
+                    serialnumbersFromServer.push(row.sn);
                 });
+                serialnumbersFromServer = lodash.uniq(serialnumbersFromServer);
 
-                var allSerialNumbersAreAllocated = serialnumbersCopy.length === 0;
-                if (allSerialNumbersAreAllocated) {
-                    $log.info("All Serial Numbers are allocated so create nc is not allowed");
-                }
+                // that is inclusive of all serial numbers passed in from the host then,
+                var unallocatedSerialNumbers = lodash.xor(serialnumbersFromServer, serialnumbersHost);
+                $log.info("unallocatedSerialNumbers", unallocatedSerialNumbers);
+                var serialNumbersAreAllAllocated = unallocatedSerialNumbers.length === 0;
 
-                if (dataservice.getUser().getAtRework().toLowerCase() === "y" || allSerialNumbersAreAllocated) {
+                if (serialNumbersAreAllAllocated) { $log.info("All Serial Numbers are allocated so create nc is NOT allowed"); }
+                else{ $log.info("Not all Serial Numbers are allocated so create nc is allowed"); }
+                if (atRework === "y") { $log.info("atRework is 'y' so create nc is not allowed"); }
+                // Rework Operation.  Y
+                //      Indicates nonconformance is being launched from the rework 0997 Operation
+                //      The Operation code is ignored
+                //      Create NC Button is disabled
+                //      display NCs from any Operation at a status of WCL.
+                // Rework Operation.  N
+                //      Not a rework.  Normal display or create functionality.
+
+                if (atRework === "y" || serialNumbersAreAllAllocated) {
                     // button is disabled
                     this.isDisabledCreateNonconformance = true;
                 } else {
@@ -200,37 +213,27 @@ class NcListController extends NonConformanceController{
                 });
                 var uniqueNcNumbers = lodash.uniq(ncnumbers).length;
 
-                // If there is only 1 unique NC Number record returned from the server
                 if (uniqueNcNumbers === 1) {
-                    // that is inclusive of all serial numbers passed in from the host then,
-                    var resultSerialNumbers = [];
-                    lodash.forEach(data.nonconformanceList, function(row) {
-                        resultSerialNumbers.push(row.sn);
-                    });
-
-                    serialnumbersCopy = lodash.slice(serialnumbersHost, 0, serialnumbersHost.length);
-
-                    // that is inclusive of all serial numbers passed in from the host then,
-                    var serialNumbersAreInclusive = lodash.xor(lodash.uniq(resultSerialNumbers), serialnumbersCopy).length === 0;
-                    if (serialNumbersAreInclusive) {
+                    $log.info("If there is only 1 unique NC Number record returned from the server");
+                    $log.info("that is inclusive of all serial numbers passed in from the host then");
+                    if (serialNumbersAreAllAllocated) {
                         if (data.nonconformanceList[0].ncStatus.toLowerCase() === "new") {
-                            // if the NC Status is “NEW”,  navigate to the NC Create screen,
+                            $log.info("if the NC Status is “NEW”,  navigate to the NC Create screen");
                             this.navigateToCreate(data.nonconformanceList);
                         } else {
-                            // else navigate to “NC Closure” screen.
+                            $log.info("navigate to “NC Closure” screen.");
                             this.navigateToClosure(data.nonconformanceList);
                         }
                     } else {
-                        // 4. If there is only one unique NC Number but does not include all serial numbers passed in from the host,
-                        //    then populate the grid and auto select (highlight) the first row.
+                        $log.info("If there is only one unique NC Number but does not include all serial numbers passed in from the host then populate the grid and auto select (highlight) the first row.");
                     }
 
                 } else {
-                    // If there are more than 1 unique NC Number records returned from the server, populate the grid and auto select (highlight) the first row.
+                    $log.info("If there are more than 1 unique NC Number records returned from the server, populate the grid and auto select (highlight) the first row.");
                 }
 
-                // If no rows are returned from the server query then the system creates a new NC record.
                 if (data.nonconformanceList.length === 0) {
+                    $log.info("If no rows are returned from the server query then the system creates a new NC record.");
                     this.navigateToCreate(null);
                 }
             });

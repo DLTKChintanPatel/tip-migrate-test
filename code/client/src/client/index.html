@@ -16,7 +16,7 @@
             crossorigin="anonymous"></script>
     <link rel="stylesheet" href="styles/shell.css">
     <script>
-        var dummy = true;
+        var dummy = false;
 
         function changeDummy() {
             console.log("Dummy is ", dummy, " flipping");
@@ -46,36 +46,81 @@
 
         var nonconformancePostMessage = {
             atRework: "N",
-            businessUnit: "DEM",
-            buyer: "44503218",
-            commodity: "CCA",
-            contract: "111548",
-            customerNum: "464948",
-            drawingNum: "A101",
-            drawingRev: "A1",
-            factory: "FC 1",
-            inspectionQty: 4,
-            location: "CALIF",
-            loginId: "jpc",
-            lotQty: "4",
-            ncQty: 4,
-            ncType: "PD",
-            operation: "INSP02",
-            orderNum: "J100714-01",
-            partCost: 255,
-            partNum: "JDJTST01",
-            partRev: "A",
-            planner: "44503219",
-            priority: "B",
-            programCode: "PGC01",
-            project: "A1215",
-            serials: ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"],
-            stepOrder: "10",
+            loginId: "jmw",
+            businessUnit: "ORA",
+            orderNum: "JMW122715-10",
+            operation: "INSP",
+            stepOrder: "20",
             subStepOrder: "1",
-            summary: "Wrong Color",
-            supplierPart: "0129",
-            workCenter: "WC100"
+            serials: [
+                "MK90114",
+                "MK90115",
+                "MK90116",
+                "MK90117",
+                "MK90118",
+                "MK90119",
+                "MK90120",
+                "MK90121",
+                "MK90122",
+                "MK90123"
+            ],
+            lotQty: null,
+            ncType: null,
+            partNum: null,
+            partRev: null,
+            inspectionQty: null,
+            ncQty: null,
+            drawingNum: null,
+            drawingRev: null,
+            supplierPart: null,
+            buyer: null,
+            summary: null,
+            customerNum: null,
+            commodity: null,
+            contract: null,
+            project: null,
+            priority: null,
+            programCode: null,
+            planner: null,
+            location: null,
+            partCost: null,
+            factory: null,
+            workCenter: null,
         };
+
+
+        //var nonconformancePostMessage = {
+        //    atRework: "N",
+        //    businessUnit: "DEM",
+        //    buyer: "44503218",
+        //    commodity: "CCA",
+        //    contract: "111548",
+        //    customerNum: "464948",
+        //    drawingNum: "A101",
+        //    drawingRev: "A1",
+        //    factory: "FC 1",
+        //    inspectionQty: 4,
+        //    location: "CALIF",
+        //    loginId: "jpc",
+        //    lotQty: "4",
+        //    ncQty: 4,
+        //    ncType: "PD",
+        //    operation: "INSP02",
+        //    orderNum: "J100714-01",
+        //    partCost: 255,
+        //    partNum: "JDJTST01",
+        //    partRev: "A",
+        //    planner: "44503219",
+        //    priority: "B",
+        //    programCode: "PGC01",
+        //    project: "A1215",
+        //    serials: ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"],
+        //    stepOrder: "10",
+        //    subStepOrder: "1",
+        //    summary: "Wrong Color",
+        //    supplierPart: "0129",
+        //    workCenter: "WC100"
+        //};
 
         var tcPostMessage = {
             "businessUnit": "DEM",
