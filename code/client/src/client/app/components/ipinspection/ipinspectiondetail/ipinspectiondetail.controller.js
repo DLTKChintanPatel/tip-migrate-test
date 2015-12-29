@@ -167,12 +167,17 @@ class IpinspectiondetailController extends IpInspectionController {
     
     navToShowHeader() {
         $log.info("NavToShowHeader");
-        this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
+		this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
+        //this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(this.entryStateParameters)});
+    }
+
+    setQueryParms(qryParms) {
+        return angular.merge({},this.ipInspection,qryParms);
     }
 
     NavToIpInspection() {
         $log.info("NavToIpInspection");
-        this.$state.go('app.ipinspection.ipinspectionlist', {data: this.entryStateParameters});
+        this.$state.go('app.ipinspection.ipinspectiondetail',{data:this.entryStateParameters});
     }
 
     NavToNcCriteriaSelect() {
