@@ -123,6 +123,10 @@ class DataService{
         return this.doPut('getAttachment', attachmentRequest);    
     }
 
+    saveInspection(saveRequest) {
+        return this.doPut('IPInspection/save', saveRequest);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

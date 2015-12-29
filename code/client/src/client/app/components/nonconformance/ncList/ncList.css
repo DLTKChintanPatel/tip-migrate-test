@@ -25,3 +25,7 @@ nclist .dx-datagrid-headers .dx-row {
 nclist .well{
   padding:4px;
 }
+
+nclist td .ncnumber {
+    margin-right: 10px;
+}
