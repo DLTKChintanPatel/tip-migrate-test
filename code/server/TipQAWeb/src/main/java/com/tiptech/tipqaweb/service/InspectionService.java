@@ -223,11 +223,11 @@ public class InspectionService {
                     BeanUtils.copyProperties(dto, ipNumResult);
                 }
             }
-
             inspectionDAO.saveIpResult(ipResult);
-
-            saveGHostTrans(inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber());
         }
+        
+        saveGHostTrans(inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber());
+        
         return inspectionResponseDTO;
     }
 
@@ -250,8 +250,12 @@ public class InspectionService {
             gHostTrans.setQtyMrb(new BigDecimal(0L));
             gHostTrans.setInspId(ipsn);
             gHostTrans.setInspBy(null);
+            gHostTrans.setDateModified(dateUtils.getCurrentSQLDate());
             inspectionDAO.saveGHostTrans(gHostTrans);
-
+            
+            long thepk = gHostTrans.getGHostTransPk();  // GHostTransPk
+            logger.info(thepk);
+            
             for (SerialDTO serialDTO : inspectionResponseDTO.getSerialList()) {
                 GHostTransDisp gHostTransDisp = null;
                 gHostTransDisp = inspectionDAO.getGHostTransDisp(gHostTrans.getBusinessUnit(), gHostTrans.getTransId(), serialDTO.getSerialNum());
@@ -260,13 +264,15 @@ public class InspectionService {
                 }
                 gHostTransDisp.setTranstat("R");
                 gHostTransDisp.setModuleCode("IP");
-                gHostTransDisp.setHostInspId(ipsn);
+                gHostTransDisp.setinspId(ipsn);
                 gHostTransDisp.setDisposition(serialDTO.getMrpStatus());
                 gHostTransDisp.setQuantity(new BigDecimal(1L));
                 gHostTransDisp.setBusinessUnit(inspectionResponseDTO.getBusinessUnit());
                 gHostTransDisp.setQaOrderNumber(inspectionResponseDTO.getOrderNum());
                 gHostTransDisp.setSerialNum(serialDTO.getSerialNum());
                 gHostTransDisp.setHostOrderNumber(hostOrderNumber);
+                gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
+                gHostTransDisp.setgHostTransPk(thepk);
                 inspectionDAO.saveGHostTransDisp(gHostTransDisp);
             }
         }

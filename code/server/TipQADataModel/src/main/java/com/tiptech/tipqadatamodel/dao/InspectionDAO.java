@@ -320,9 +320,9 @@ public class InspectionDAO extends BaseDAO {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            if (gHostTransDisp.getNcsn() == 0) {
-                gHostTransDispNext = getNext("G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "NCSN", session);
-                gHostTransDisp.setNcsn(gHostTransDispNext.getNextId());
+            if (gHostTransDisp.getTransId() == 0) {
+                gHostTransDispNext = getNext("G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "TRANS_ID", session);
+                gHostTransDisp.setTransId(gHostTransDispNext.getNextId());
                 saveNext(gHostTransDispNext, session);
             }
             session.saveOrUpdate(gHostTransDisp);
@@ -351,7 +351,7 @@ public class InspectionDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GHostTransDisp.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("transId", transId));
-        cr.add(Restrictions.eq("serialNum", serialNum));
+        //cr.add(Restrictions.eq("serialNum", serialNum));  //Not needed. 
         GHostTransDisp gHostTransDisp = (GHostTransDisp) cr.uniqueResult();
         return gHostTransDisp;
     }

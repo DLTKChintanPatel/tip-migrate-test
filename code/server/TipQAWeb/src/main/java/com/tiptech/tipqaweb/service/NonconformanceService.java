@@ -466,7 +466,11 @@ public class NonconformanceService {
             nonconformance.setOriginatingWorkOrder(aRequest.getWorkOrder());
         }
         
-        BigDecimal cost = aRequest.getNcPnCost().multiply(aRequest.getNcQtyNc());
+        BigDecimal cost = BigDecimal.valueOf(0);
+        
+        if(aRequest.getNcPnCost() != null && aRequest.getNcQtyNc() != null) {
+            cost = aRequest.getNcPnCost().multiply(aRequest.getNcQtyNc());
+        }
         nonconformance.setPartExtendedCost(cost);
         
         nonconformance.setNcLotControlled(booleanToSimpleString(aRequest.isLotControlled()));
