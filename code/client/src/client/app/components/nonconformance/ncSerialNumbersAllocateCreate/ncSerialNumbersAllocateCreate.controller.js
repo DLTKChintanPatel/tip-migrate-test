@@ -52,7 +52,7 @@ class NcSerialNumbersAllocateCreateController {
                 this.serialNumberList.splice(i, 1);
             }
         }
-        this.$state.go("app.nonconformance.nccreate");
+        this.$state.go("app.nonconformance.nccreate",{serialNumbers:this.serialNumberList});
     }
 }
 

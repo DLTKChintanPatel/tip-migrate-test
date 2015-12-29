@@ -2,9 +2,10 @@
 import $log from 'hlog';
 
 class NcHeaderController {
-    constructor($state) {
+    constructor($state, $stateParams) {
         this.name = 'ncHeader';
         this.$state = $state;
+        this.$stateParams = $stateParams;
     }
 
     onclickReassign(selecteditems) {
@@ -14,7 +15,7 @@ class NcHeaderController {
 
     onclickSerialNum(selecteditems) {
         $log.info('Serial Number Onclick');
-        this.$state.go("app.nonconformance.ncserialnumberlist");
+        this.$state.go("app.nonconformance.ncserialnumberlist", {ncCreateObj: this.$stateParams.ncCreateObj});
     }
 
     onclickWorkFlow(selecteditems) {
@@ -24,7 +25,7 @@ class NcHeaderController {
 
     onclickNonconformance(selecteditems) {
         $log.info('Nonconformance Onclick');
-        this.$state.go("app.nonconformance.nccreate");
+        this.$state.go("app.nonconformance.nccreate", {ncCreateObj: this.$stateParams.ncCreateObj});
     }
 }
 

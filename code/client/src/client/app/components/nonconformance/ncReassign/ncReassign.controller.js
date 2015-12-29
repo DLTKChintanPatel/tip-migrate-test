@@ -3,9 +3,9 @@ import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 
 class NcReassignController extends NonConformanceController{
-    constructor(ncReassignService, dataService, $state, $q) {
+    constructor(ncReassignService, dataService, $state, $q, $stateParams) {
         super('ncReassign',dataService, $state, $q);
-
+        this.$stateParams = $stateParams;
         //from view
         this.email = '';
         this.lastName = '';
@@ -45,7 +45,7 @@ class NcReassignController extends NonConformanceController{
                 $log.info('onRowClick', selectedItems);
                 let data = selectedItems.data;
                 if (angular.isDefined(data)) {
-                    this.resultParameters = {
+                    this.vm.resultParameters = {
                         department: data.department,
                         loginId: data.loginId,
                         approvalGroup: data.approvalGroup
@@ -109,6 +109,11 @@ class NcReassignController extends NonConformanceController{
 
     onClickResultListOk() {
         $log.info('onClickResultListOk()');
+        if(this.$state.previousState.name === "app.nonconformance.nccreate"){
+            this.$stateParams.ncCreateObj.ncData.assignedTo = this.resultParameters.loginId;
+            this.$state.go(this.$state.previousState.name,{ncCreateObj: this.$stateParams.ncCreateObj});
+            return;
+        }
         this.$state.go("app.nonconformance.ncclosure",{data:this.resultParameters});
     }
 

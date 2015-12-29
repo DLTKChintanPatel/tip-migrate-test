@@ -7,9 +7,10 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import NCCreateService from './ncCreate.svc'
 
 let ncCreateModule = angular.module('ncCreate', [
-	'ui.router', 'ui.bootstrap'
+	'ui.router', 'ui.bootstrap', NCCreateService.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -17,7 +18,12 @@ let ncCreateModule = angular.module('ncCreate', [
         $stateProvider
             .state('app.nonconformance.nccreate', {
                 url: '/nccreate',
-                template: '<nccreate></nccreate>'
+                template: '<nccreate></nccreate>',
+                params: {
+                    ncCreateObj : null,
+                    ncList: null,
+                    serialNumbers: []
+                }
             });
     })
 .directive('nccreate', ncCreateComponent);

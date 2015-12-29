@@ -7,9 +7,9 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-
+import NCSecurityGroupLoginIdService from './ncSecurityGroupLoginId.svc'
 let ncSecurityGroupLoginIdModule = angular.module('ncSecurityGroupLoginId', [
-	'ui.router', 'ui.bootstrap'
+	'ui.router', 'ui.bootstrap', NCSecurityGroupLoginIdService.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -17,7 +17,10 @@ let ncSecurityGroupLoginIdModule = angular.module('ncSecurityGroupLoginId', [
         $stateProvider
             .state('app.nonconformance.ncsecuritygrouploginid', {
                 url: '/ncsecuritygrouploginid',
-                template: '<ncsecuritygrouploginid></ncsecuritygrouploginid>'
+                template: '<ncsecuritygrouploginid></ncsecuritygrouploginid>',
+                params:{
+                    ncData: null
+                }
             });
     })
 .directive('ncsecuritygrouploginid', ncSecurityGroupLoginIdComponent);

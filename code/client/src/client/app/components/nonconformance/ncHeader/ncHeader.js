@@ -17,7 +17,10 @@ let ncHeaderModule = angular.module('ncHeader', [
         $stateProvider
             .state('app.nonconformance.ncheader', {
                 url: '/ncheader',
-                template: '<ncheader></ncheader>'
+                template: '<ncheader></ncheader>',
+                params: {
+                    ncCreateObj : null
+                }
             });
     })
 .directive('ncheader', ncHeaderComponent);

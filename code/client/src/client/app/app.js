@@ -64,6 +64,10 @@ let appModule = angular.module('app', [
             $state.go('error');
         });
 
+        $rootScope.$on('$stateChangeSuccess',function(event, toState, toParams, fromState, fromParams, error) {
+            event.preventDefault();
+            $state.previousState = fromState;
+        });
         $rootScope.$on('$destroy',deRegistrationCallback);
     });
 

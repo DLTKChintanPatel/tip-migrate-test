@@ -17,7 +17,8 @@ let ncSerialNumberListModule = angular.module('ncSerialNumberList', [
         $stateProvider
             .state('app.nonconformance.ncserialnumberlist', {
                 url: '/ncserialnumberlist',
-                template: '<ncserialnumberlist></ncserialnumberlist>'
+                template: '<ncserialnumberlist></ncserialnumberlist>',
+                params: {ncCreateObj : null}
             });
     })
 .directive('ncserialnumberlist', ncSerialNumberListComponent);
