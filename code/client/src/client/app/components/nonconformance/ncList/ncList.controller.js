@@ -4,7 +4,6 @@ import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
 
 class NcListController extends NonConformanceController{
-
     constructor(dataservice, ncListService, $state, $q, domain) {
         super('ncList', dataservice, $state, $q, domain);
         this.ncListService = ncListService;
@@ -29,6 +28,7 @@ class NcListController extends NonConformanceController{
             if (status === "cls") {
                 this.navigateToClosure(data);
             }
+            $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
         }
         this.activate();
     }
@@ -40,6 +40,9 @@ class NcListController extends NonConformanceController{
             },
             allowColumnReordering: true,
             allowColumnResizing: true,
+            //cellClick: (e) => {
+            //    debugger;
+            //},
             columns: [
                 {
                     alignment: 'center',
@@ -49,6 +52,14 @@ class NcListController extends NonConformanceController{
                     alignment: 'center',
                     dataField: 'ncnumber',
                     caption: 'NC Number'
+                    //,
+                    //cellTemplate: function (container, options) {
+                    //    var text = options.displayValue;
+                    //    container[0].innerHTML = "<span class='ncnumber'>"
+                    //        + text
+                    //        + "</span><button type='button' class='btn btn-default btn-xs'><span class='glyphicon glyphicon-search' aria-hidden='true'></span></button>";
+                    //},
+                    //width:125
                 },{
                     alignment: 'center',
                     dataField: 'ncStatus',
@@ -98,11 +109,11 @@ class NcListController extends NonConformanceController{
                 this.gridInstance.clearSelection();
             },
             selection: {mode: 'single'},
-            //stateStoring: {
-            //    enabled: true,
-            //    type: 'localStorage',
-            //    storageKey: 'ncListingStorage'
-            //},
+            stateStoring: {
+                enabled: true,
+                type: 'localStorage',
+                storageKey: 'ncListingStorage'
+            },
             pager: {
                 showPageSizeSelector: true,
                 showNavigationButtons: true,
@@ -110,7 +121,7 @@ class NcListController extends NonConformanceController{
             },
             onSelectionChanged: (selectedItems) => {
                 var data = selectedItems.selectedRowsData[0];
-                if (!data.ncPn) {
+                if (data.ncPn) {
                     this.selectedPartNumber = data.ncPn;
                 } else {
                     // The Part number that will populate the identification screen on the Nonconformance.
