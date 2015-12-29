@@ -43,6 +43,7 @@ class UserService {
     processResult(result){
         this.userData = result.data;
         $log.info('Login got ', angular.fromJson(this.userData));
+       // $log.info('Login got ', JSON.stringify(this.userData));
 
         if (!this.userData.isAuthenticated) {
             throw "User is not authorized";

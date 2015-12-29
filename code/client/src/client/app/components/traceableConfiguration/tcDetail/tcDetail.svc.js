@@ -8,7 +8,8 @@ class TcDetailService
   }
 
  getTcMemo(qryParms) {
-        return this.dataService.getIpInspectionDetailsMemo(qryParms).then(result => result.data);
+        $log.info('getTcMemo()', qryParms);
+        return this.dataService.getMemo(qryParms).then(result => result.data);
  }
     
   getTcDetail (data) {
@@ -26,7 +27,41 @@ class TcDetailService
         return this.dataService.getTcDetailDropdowns(qryParms).then(result => result.data);      
   }
 
-   getTcDetailsColumns(lookups) {
+  getTcNewDataRowObjDefaults(){
+      
+  /*    "llUlsn": 125,
+      "llsn": 1461,
+      "ulRev": 1.004,
+      "llcustText": null,
+      "isTextRevised": false, */
+      let rtn = {};
+      rtn.llSerialNumber = '';
+      rtn.lotCode = '';
+      rtn.heatCode = '';
+      rtn.llQuantity = 1;
+      rtn.llPartNumber = '';
+      rtn.llPartDesc = null;
+      rtn.llRefDesignator = null;
+      rtn.llDesignRevision = null;
+      rtn.whoModified = dataService.getUser().getLoginId();
+      rtn.llCustMtsn = 0;
+      rtn.attachmentGrp = 0;
+      rtn.traceBySerialNumber = 'F';
+      rtn.traceByLotCode = 'F';
+      rtn.traceByHeatCode = 'F';  
+      rtn.llComponentBomConfigID = 0;
+      rtn.isInserted = true;
+      rtn.isDeleted = false;
+      rtn.isModified = false;
+      
+      element.serialNumberList = [''];
+      element.lotCodeList = [''];
+      element.heatCodeList = [''];
+      
+      return rtn;
+  }
+
+   getTcDetailsColumns() {
         return [
                 {
                     alignment: "center",
@@ -36,12 +71,11 @@ class TcDetailService
                         var data = options.data.traceBySerialNumber;
                         $log.info('SerialNumber', options.data);
                         if (data == 'T' ) {
-                            container[0].innerText = options.displayValue;
                             container.css('background-color', '#01FFFF');
                         }
+                        container[0].innerText = options.displayValue;
                     },
-                    dataField:'llSerialNumber',
-                    lookup: lookups.serialNumbers
+                    dataField:'llSerialNumber'
                 },
                 {
                     alignment: "center",
@@ -49,25 +83,31 @@ class TcDetailService
                     cellTemplate: function (container, options) {
                         var data = options.data.traceByLotCode ;
                         if (data == 'T') {
-                            container[0].innerText = options.displayValue;
                             container.css('background-color', '#01FFFF');
                         }
+                        container[0].innerText = options.displayValue;
                     },
-                    dataField:'lotCode',
-                    lookup: lookups.lotCode
+                    dataField:'lotCode'
                 },
                 {
                     alignment: "center",
                     caption:'Heat Code',
                     cellTemplate: function (container, options) {
-                            var data = options.data.traceByHeatCode;
+                        var data = options.data.traceByHeatCode;
                         if(data == 'T'){
-                            container[0].innerText = options.displayValue;
                             container.css('background-color', '#01FFFF');
                         }
+                        container[0].innerText = options.displayValue;
                     },
-                    dataField:'heatCode',
-                    lookup: lookups.heatCodes
+                    dataField:'heatCode'
+                },
+                {
+                    alignment: "center",
+                    caption:'Missing',
+                    cssClass: 'readonly',
+                    dataField:'missingCol',
+                    allowEditing: false,
+                    visible: false
                 },
                 {
                     alignment: "center",

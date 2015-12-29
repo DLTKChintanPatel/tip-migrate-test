@@ -44,7 +44,7 @@ class User {
          }
      }
 
-    getLoginId(){
+        getLoginId(){
         return this.getUserValue('loginId');
     }
 
