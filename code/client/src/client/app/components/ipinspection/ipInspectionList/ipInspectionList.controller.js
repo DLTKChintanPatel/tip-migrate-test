@@ -7,6 +7,7 @@ class IpInspectionListController extends IpInspectionController {
         //debugger;
         super('ipinspectionlist', dataService, $state, $stateParams, $q, ipInspection,true);
         this.hidden = true;
+        this.allSerialsHaveInspections = true;
         this.ipService = ipInspectionListService;
 
         this.gridConfiguration = null;
@@ -86,7 +87,6 @@ class IpInspectionListController extends IpInspectionController {
                     dataToAddToDomain=this.results.ipList;
                     this.navToIpInspectionDetail(this.results.ipList);
                 }
-
                 //add the ipdata
                 this.ipInspection.addIpData(dataToAddToDomain);
             });
@@ -97,6 +97,13 @@ class IpInspectionListController extends IpInspectionController {
             .then(data => {
                 $log.info("Received: ", data);
                 this.results = data;
+                this.allSerialsHaveInspections = true;
+                if (angular.isObject(this.results.availableSerials)) {
+                    if (this.results.availableSerials.length > 0) {
+                        this.allSerialsHaveInspections = false;
+                    }
+                }
+                
                 return (this.hasMoreThanOneRow(data.ipList));
             });
     }
@@ -106,6 +113,9 @@ class IpInspectionListController extends IpInspectionController {
         if (angular.isObject(data)) {
             parms = this.setQueryParms(data);
         } else {
+            if(this.allSerialsHaveInspections) {
+                return;
+            }
             //parms = this.setQueryParms(this.results[0]);
             //TODO : Sent the serial numbers that do not have inspection
             parms = this.setQueryParms(this.results.availableSerials);

@@ -12,7 +12,6 @@ class TraceableConfigurationDomain {
         this.dateInspectedAsDate = null;
     }
 
-    /* MUST BE JSON/OBJECT */
     addTcData(tcData){
         TC.set(this,angular.merge(TC.get(this),tcData));
 
