@@ -211,7 +211,8 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
                                 
             return;   
         } else {
-            $scope.canDoUpload = true;    
+            attachmentUploadDTO.proprietary = "F";
+            $scope.$apply(() => {$scope.canDoUpload = true;});    
         };
     };
     
@@ -347,8 +348,6 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
     
     function link(scope, element, attrs, attachCtrl) {
         attachCtrl.getFiles(scope.settings);   
-        
-        scope.doSaveParent = scope.saveParent;
         
         scope.$watchCollection(function(scope) {return scope.settings},
             function(newValue, oldValue) {

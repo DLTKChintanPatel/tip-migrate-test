@@ -48,7 +48,7 @@
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria">Insert Criteria</button>
         </div>
         <div class="col-sm-2">
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToIpInspection()">Save</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveRecord()">Save</button>
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToNcCriteriaSelect()">Complete</button>
         </div>
     </div>
@@ -90,7 +90,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultRemarks(attachmentGrp)"></attachmentbar>
+                    <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
                 </div>           
             </div>
         </div>
@@ -102,6 +102,7 @@
         </div>
     </div>
     <!--radio button filters-->
+<!-- rjw: This div causes the grid nav buttons to not function   
     <div class="row ">
         <div class="col-sm-12">
             <form class="criteriaFilterRow padLeft">
@@ -115,6 +116,7 @@
             </form>
         </div>
     </div>
+-->    
 </div>
 <!-- end of container-->
 
