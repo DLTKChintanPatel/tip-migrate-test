@@ -1,5 +1,9 @@
 package com.tiptech.tipqaweb.dto;
 
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GSetup;
+import java.util.List;
 import java.util.Map;
 import org.springframework.util.StringUtils;
 
@@ -15,11 +19,15 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String loginId;
     private String lastName;
     private String firstName;
-    private Map securityGroupMap;
+    private Map securityGroupMap; //deprecated
     private Map menuAccessMap;
     private Map allowDenyMap;
+    private List securityGroups;
+    private AcSecurityGroup consolidatedSecurityGroup;
+    private BusinessUnitDTO businessUnitObj;
+    private GSetup setupObj;
     
-
+    
     public UserLoginResponseDTO() {
         setIsAuthenticated(false);
     }
@@ -90,10 +98,12 @@ public class UserLoginResponseDTO extends BaseDTO {
         this.loginId = loginId;
     }
     
+    @Deprecated
     public Map getSecurityGroupMap() {
         return securityGroupMap;
     }
 
+    @Deprecated
     public void setSecurityGroupMap(Map securityGroupMap) {
         this.securityGroupMap = securityGroupMap;
     }
@@ -144,6 +154,38 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setActivateSupplierBySiteCode(boolean activateSupplierBySiteCode) {
         this.activateSupplierBySiteCode = activateSupplierBySiteCode;
+    }
+
+    public List getSecurityGroups() {
+        return securityGroups;
+    }
+
+    public void setSecurityGroups(List securityGroups) {
+        this.securityGroups = securityGroups;
+    }
+
+    public AcSecurityGroup getConsolidatedSecurityGroup() {
+        return consolidatedSecurityGroup;
+    }
+
+    public void setConsolidatedSecurityGroup(AcSecurityGroup consolidatedSecurityGroup) {
+        this.consolidatedSecurityGroup = consolidatedSecurityGroup;
+    }
+
+    public BusinessUnitDTO getBusinessUnitObj() {
+        return businessUnitObj;
+    }
+
+    public void setBusinessUnitObj(BusinessUnitDTO businessUnitObj) {
+        this.businessUnitObj = businessUnitObj;
+    }
+
+    public GSetup getSetupObj() {
+        return setupObj;
+    }
+
+    public void setSetupObj(GSetup setupObj) {
+        this.setupObj = setupObj;
     }
     
 }

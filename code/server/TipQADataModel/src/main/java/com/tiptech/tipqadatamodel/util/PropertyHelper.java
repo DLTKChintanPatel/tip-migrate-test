@@ -137,6 +137,10 @@ public final class PropertyHelper {
                         if ("T".equals(srcValue) && (!"T".equals(consolidatedValue))) {
                             newPwAdmin.setPropertyValue(pd.getName(), srcValue);
                         }
+                        
+                        if ("A".equals(srcValue) && (!"A".equals(consolidatedValue))) {
+                            newPwAdmin.setPropertyValue(pd.getName(), srcValue);
+                        }
                     }
                 } 
             }

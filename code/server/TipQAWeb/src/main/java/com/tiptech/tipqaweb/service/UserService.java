@@ -1,6 +1,7 @@
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -9,6 +10,9 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaweb.dto.BusinessUnitDTO;
 import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaweb.dto.UserChangePasswordRequestDTO;
@@ -18,6 +22,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.logging.Level;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
@@ -34,6 +39,9 @@ public class UserService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private GSetupDAO gSetupDAO;
 
     @Autowired
     private SecurityDAO securityDAO;
@@ -49,22 +57,34 @@ public class UserService {
         return gSkillsToEmpList;
     }
     
-    
     public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal) throws Exception {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
         final String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
+        String businessUnitName = userLoginRequestDTO.getBusinessUnit();
+        
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
         if (acIds == null ) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("Invalid login id");  
             return userLoginResponseDTO;
         }
-        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, acIds.getDfltBusinessUnit());
+        
+        if (StringHelper.isNullorEmpty(businessUnitName)) {
+            businessUnitName = acIds.getDfltBusinessUnit();
+        }
+        
+        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
+        
+        if (Objects.isNull(acIdsBum)) {
+            userLoginResponseDTO.setLoginId(loginId);
+            userLoginResponseDTO.setMessage("User does not have access to business unit, " + businessUnitName + ".");
+            return userLoginResponseDTO;
+        }
 
         if (isPortal) {
-            acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, acIds.getDfltBusinessUnit());
+            acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
             if (!validate(loginId, password, acIds)) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or password");
@@ -83,15 +103,29 @@ public class UserService {
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
 
-        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(acIds.getDfltBusinessUnit());
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnitName);
+        
+        
+        BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
+        PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
+        
+        userLoginResponseDTO.setBusinessUnitObj(businessUnitDTO);
+        
         List<GBusinessUnit> childBusinessUnits = businessUnitDAO.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
-        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(loginId, acIds.getDfltBusinessUnit());
-        Map consolidatedSecurityGroupMap = consolidateSecurityGroups(securityGroups, gBusinessUnit);
+        
+        userLoginResponseDTO.setSetupObj(gSetupDAO.getGSetup());
+        
+        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(loginId, businessUnitName);
+        
+        userLoginResponseDTO.setConsolidatedSecurityGroup(PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroup.class));
+        
+        //Map consolidatedSecurityGroupMap = consolidateSecurityGroups(securityGroups, gBusinessUnit);
 
         List securityGroupList = new ArrayList();
         for (AcSecurityGroup acSecurityGroup : securityGroups) {
             securityGroupList.add(acSecurityGroup.getSecurityGroup());
         }
+        userLoginResponseDTO.setSecurityGroups(securityGroupList);
         
         //This is a list of business units for use with getAllowTypes() & getDenyTypes().
         List businessUnitList = new ArrayList();
@@ -105,7 +139,7 @@ public class UserService {
             businessUnitList.add(gBusinessUnit.getParentBu());
         }
         
-        Map menuAccessMap = securityDAO.getMenuAccess(securityGroupList, acIds.getDfltBusinessUnit());
+        Map menuAccessMap = securityDAO.getMenuAccess(securityGroupList, businessUnitName);
 
         //---------------------------------------
         // These are needed for the ReceivingCorrectiveActionService.
@@ -121,7 +155,7 @@ public class UserService {
 
         // ---------------------------------------
         // Adding menu security
-        userLoginResponseDTO.setSecurityGroupMap(consolidatedSecurityGroupMap);
+        //userLoginResponseDTO.setSecurityGroupMap(consolidatedSecurityGroupMap);
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
 
         // ---------------------------------------

@@ -162,7 +162,7 @@ public class InspectionService {
             ipResult.setRevision(1);
             ipResult.setLoginId(dto.getLoginID());
             ipResult.setRevisionDate(null);
-            ipResult.setInstAttachmentGrp(0L);
+            ipResult.setInstAttachmentGrp(dto.getAttachmentGrp());
 
             if (("S".equals(ipResult.getCritType()) || "H".equals(ipResult.getCritType())) && (!"N".equals(dto.getPeriodType()))) {
                 Map criteriaMap = getInitialCriteria(ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev());
@@ -330,6 +330,8 @@ public class InspectionService {
             inspectionCriteriaDTO.setLoginID(ipResult.getLoginId());
             inspectionCriteriaDTO.setCritGroupOrder(ipType.getSpecGrpOrd());
             inspectionCriteriaDTO.setCritSN(ipResult.getCritSn());
+            
+            inspectionCriteriaDTO.setAttachmentGrp(ipResult.getInstAttachmentGrp());
 
             // get Memo Text
             MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
@@ -418,8 +420,10 @@ public class InspectionService {
         inspectionResponseDTO.setIpTypeObj(ipType);
         inspectionResponseDTO.setTypeRev(ipType.getTypeRev());
 
-        Map securityGroupMap = inspectionListingRequestDTO.getSecurityGroupMap();
-        String allowIpUseCriteriaStatus = (String) securityGroupMap.get("securityGroupMap");
+//        Map securityGroupMap = inspectionListingRequestDTO.getSecurityGroupMap();
+        
+        String allowIpUseCriteriaStatus = inspectionListingRequestDTO.getConsolidatedSecurityGroup().getAllowIpUseCriteriaStatus(); 
+//(String) securityGroupMap.get("securityGroupMap");
         List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatus(inspectionListingRequestDTO.getBusinessUnit(), allowIpUseCriteriaStatus);
         inspectionResponseDTO.setgOperationStatusList(gOperationStatusList);
 
@@ -780,7 +784,7 @@ public class InspectionService {
                 inspectionSaveCritDTO.setNumResultSN(numResultSN);
             }
         }
-        logger.info("Attempting to release the record lock in IP");
+        //logger.info("Attempting to release the record lock in IP");
         RecordLockingResponseDTO recordUnlockDTO = recordLockingService.unLockRecord(saveInspectionRowRequestDTO.getIpsn(), "IP", saveInspectionRowRequestDTO.getLoginId(), saveInspectionRowRequestDTO.getBusinessUnit());
         if(!recordUnlockDTO.isSuccess()) {
             throw new Exception(recordUnlockDTO.getMessage());

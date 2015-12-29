@@ -101,13 +101,13 @@ public class TraceableConfigurationListService {
         respDTO.setLockULConfgCmnt(snSetup.getLockUlConfgCmnt());
         respDTO.setSubstWorkOrder(snSetup.getSubstWorkOrder());
 
-        List<Map> securityGroupMapList = new ArrayList(reqDTO.getSecurityGroupMap().values());
-        List<String> securityGroupList = new ArrayList(securityGroupMapList.size());
-        for (Map securityGroupMap : securityGroupMapList) {
-            String securityGroup = (String) securityGroupMap.get("securityGroup");
-            securityGroupList.add(securityGroup);
-        }
-        respDTO = setSecurityFlags(securityGroupList, reqDTO, respDTO);
+//        List<Map> securityGroupMapList = new ArrayList(reqDTO.getSecurityGroupMap().values());
+//        List<String> securityGroupList = new ArrayList(securityGroupMapList.size());
+//        for (Map securityGroupMap : securityGroupMapList) {
+//            String securityGroup = (String) securityGroupMap.get("securityGroup");
+//            securityGroupList.add(securityGroup);
+//        }
+        respDTO = setSecurityFlags(reqDTO.getSecurityGroups(), reqDTO, respDTO);
 
         return respDTO;
     }

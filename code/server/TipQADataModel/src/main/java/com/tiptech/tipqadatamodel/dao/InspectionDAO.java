@@ -733,13 +733,13 @@ public class InspectionDAO extends BaseDAO {
         return ipSetup;
     }
 
-    public List<GOperationStatus> getGOperationStatus(String businessUnit, String securityGroupMap) {
+    public List<GOperationStatus> getGOperationStatus(String businessUnit, String allowIpUseCriteriaStatus) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GOperationStatus.class
         );
         cr.add(Restrictions.eq("businessUnit", businessUnit));
 
-        if ("T".equals(securityGroupMap)) {
+        if ("T".equals(allowIpUseCriteriaStatus)) {
             cr.add(Restrictions.eq("excludeCriteriaReportsIp", "F"));
             cr.add(Restrictions.eq("suppressCriteriaMeasureIp", "F"));
         }

@@ -14,6 +14,7 @@ public class InspectionMemoRequestDTO  extends UserLoginResponseDTO{
     private long critSN;
     private String critCode;
     private long critRev;
+    private String businessUnit;
     
     private MemoRequestDTO memoRequestDTO;
 
@@ -55,6 +56,14 @@ public class InspectionMemoRequestDTO  extends UserLoginResponseDTO{
 
     public void setMemoRequestDTO(MemoRequestDTO memoRequestDTO) {
         this.memoRequestDTO = memoRequestDTO;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
 }
