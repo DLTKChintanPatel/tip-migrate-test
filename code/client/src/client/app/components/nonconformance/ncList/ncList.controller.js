@@ -144,14 +144,19 @@ class NcListController extends NonConformanceController {
         this.getGridAndData();
     }
     getGridAndData() {
-        const dataservice = this.dataservice;
         return this.ncListService.getData()
             .then(data => {
                 $log.info('Received: ', data);
-                var ds = this.dataservice;
+                // filter out all status that aren't new, wcl or cls
+                $log.info("data.nonconformanceList length before filtering", data.nonconformanceList.length);
+                data.nonconformanceList = lodash.remove(data.nonconformanceList, function(row) {
+                    var status = row.ncStatus.toLowerCase();
+                    return status === 'cls' || status === 'new' || status === 'wcl';
+                });
+                $log.info("data.nonconformanceList length after filtering", data.nonconformanceList.length);
 
                 // filter the results from the server based on ncstatus
-                var atRework = ds.getUser().getAtRework().toLowerCase();
+                var atRework = this.dataservice.getUser().getAtRework().toLowerCase();
                 if (atRework === 'y') {
                     // display NCs from any Operation at a status of WCL
                     this.results = lodash.filter(data.nonconformanceList, function(row) {
