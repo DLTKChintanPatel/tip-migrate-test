@@ -118,7 +118,10 @@ class IpInspectionListController extends IpInspectionController {
             }
             //parms = this.setQueryParms(this.results[0]);
             //TODO : Sent the serial numbers that do not have inspection
+            
             parms = this.setQueryParms(this.results.availableSerials);
+            //parms = super.getUser().getUserData();
+            parms['serials'] = this.results.availableSerials;
         }
         $log.info('navToIpInspectionDetail');
         this.$state.go("app.ipinspection.ipinspectiondetail", {data: parms});

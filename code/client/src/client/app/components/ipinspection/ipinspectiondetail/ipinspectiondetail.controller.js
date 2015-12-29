@@ -2,11 +2,14 @@
 import $log from 'hlog';
 import IpInspectionController from '../ipinspection.controller';
 
+const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+
 class IpinspectiondetailController extends IpInspectionController {
     constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection) {
         super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true);
 
         this.instructions = "";
+        this.inpsectionImage = TRANSPARENT_IMAGE;
         
         this.instructionAttachSettings = {
                     isViewOnly: true,
@@ -18,10 +21,10 @@ class IpinspectiondetailController extends IpInspectionController {
                     businessUnit: "",
                     attachmentGrp: 0
         };
-        
-       this.instructionParentGrp = 0;
-        
-       this.remarkAttachSettings = {
+       
+       this.resultRemarks = "";
+       this.initialRemarks = ""; 
+       this.resultAttachSettings = {
                     isViewOnly: false,
                     moduleType: "IP",
                     canInsertAttachment: false,
@@ -44,6 +47,7 @@ class IpinspectiondetailController extends IpInspectionController {
         };
 
         this.ipDetailService = ipDetailService;
+        this.dataService = dataService;
 
         this.operationStatus = [];
         this.defectCode = [];
@@ -53,28 +57,55 @@ class IpinspectiondetailController extends IpInspectionController {
         this.specificCriteriaDTOList = null;
         this.entryStateParameters = null;
         this.data = null;
+        this.ipInspection = ipInspection;
+        
+        this.changedRow = null;
+        this.rowDelta = {};
+        this.isRowUpdated = false;
 
         //standard remarks
         this.standardRemarkData = null;
         this.standardRemark = null;
         this.standardRemarkGridConfiguration = null;
         this.standardRemarkModalValue = null;
+        
+        this.saveInspectionRowRequestDTO = {
+                ipsn: 0,
+                businessUnit: "",
+                isCompleting: false,
+                isSaving: false,
+                isCriteriaRowSaving: false,
+                inspStatus: "S",
+                qtyAccepted: 0,
+                qtyRejected: 0,
+                whoModified: "",
+                dateModified: 0,
+                revision: 0,
+                hostOrderNumber: 0,
+                ipCrit: [],
+                serialNumbers: []
+        };
 
         this.activate();
     }
     
-    saveInstructionAttachments(attachmentGrp) {
-        this.instructionParentGrp = attachmentGrp;    
+    saveResultAttachments(attachmentGrp) {
+        $log.info('saveResultAttachments');
+        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let updatedRow = rows[0];
+        
+        updatedRow.resultAttachmentGrp = attachmentGrp;
+        
+        this.saveRow(updatedRow);    
     }
-
 
     setupAttachBars(settings) {
         //settings.isViewOnly = false;
         //settings.moduleType = "IP";
-        settings.canInsertAttachment = false; // GBusinessUnit.attachmentInsert
-        settings.maxAttachmentSize = 0; //GSetup.maxAttachmentSize
-        settings.allowProprietary = false; //securityGroup
-        settings.canShowProprietary = false; //GBusinessUnit.proprietaryAttachments
+        settings.canInsertAttachment = (this.entryStateParameters.businessUnitObj.attachmentInsert == "T");
+        settings.maxAttachmentSize = this.entryStateParameters.setupObj.maxAttachmentSize;
+        settings.allowProprietary = (this.entryStateParameters.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
+        settings.canShowProprietary = (this.entryStateParameters.businessUnitObj.proprietaryAttachments == "T"); 
         settings.businessUnit = this.entryStateParameters.businessUnit;
         //settings.attachmentGrp = 0;       
     }
@@ -86,14 +117,54 @@ class IpinspectiondetailController extends IpInspectionController {
             //make sure we have these
             this.entryStateParameters = this.$stateParams.data;
             //these are called in parrallel
+            
             this.setupAttachBars(this.instructionAttachSettings);
-            this.setupAttachBars(this.remarkAttachSettings);
+            this.setupAttachBars(this.resultAttachSettings);
             this.setupAttachBars(this.standardRemarkAttachSettings);
+            
             this.getGridAndData();
             this.getStandardRemarkGridAndData();
         }
     }
 
+    saveRecord() {
+        $log.info('saveRecord');
+        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+
+        this.saveInspectionRowRequestDTO.isSaving = true;
+        
+        this.saveRow(rows[0]);
+       
+        this.NavToIpInspection();    
+    }
+    
+    saveRow(rowData) {
+        $log.info('saveRow');
+        let saveChecks = { 
+            isNewCriteriaRow: false,
+            isNewMeasurement: false,
+            isTextRevised: false,
+            isBlankInstRevised: false
+        }
+        
+        if (this.initialRemarks != this.resultRemarks) {
+            saveChecks.isTextRevised = true;
+            rowData.result = this.resultRemarks;     
+        }
+        
+        this.saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+        
+        angular.merge(rowData, saveChecks);
+        this.saveInspectionRowRequestDTO.ipCrit.push(rowData);
+        
+        $log.info(angular.toJson(this.saveInspectionRowRequestDTO));
+        $log.info(angular.toJson(this.rowDelta)); //could be useful
+        
+        this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO);
+        this.changedRow = null; 
+        this.isRowUpdated = false;   
+    }
+    
     navToShowHeader() {
         $log.info("NavToShowHeader");
         this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
@@ -109,32 +180,68 @@ class IpinspectiondetailController extends IpInspectionController {
         this.$state.go('app.ipinspection.ipnccriteriaselect');
     }
 
-    changeInstructions(e) {
-        $log.info('changeInstructions');
-        $log.info(angular.toJson(e.data));
+    changeRow(rowData) {       
+        $log.info('changeRow');
+        $log.info(angular.toJson(rowData));
 
-        if (angular.isDefined(e) && angular.isObject(e.data)) {
-            $log.info('ip memo()');
+        if (angular.isObject(rowData)) {
             
-            this.instructionAttachSettings.attachmentGrp = e.data.attachmentGrp ? e.data.attachmentGrp : 0;
-            this.remarkAttachSettings.attachmentGrp = e.data.resultAttachmentGrp ? e.data.resultAttachmentGrp : 0;    
+            if (this.changedRow != null && this.isRowUpdated) {
+                this.saveRow(this.changedRow);    
+            }
             
-            let parms = {
-                serialNum: e.data.serialNumber,
-                stepOrder: this.$stateParams.data.stepOrder,
-                stepOrderSub: this.$stateParams.data.stepOrderSub
+            this.changedRow = rowData;
+            
+            this.instructionAttachSettings.attachmentGrp = rowData.attachmentGrp ? rowData.attachmentGrp : 0;
+            this.resultAttachSettings.attachmentGrp = rowData.resultAttachmentGrp ? rowData.resultAttachmentGrp : 0;
+            var attachmentGrpViewable = rowData.attachmentGrpViewable ? rowData.attachmentGrpViewable : 0;
+            
+            if (attachmentGrpViewable > 0) {
+                var attachRequest = {
+                    moduleType: "IP",
+                    businessUnit: rowData.businessUnit,
+                    attachmentGrp: attachmentGrpViewable,
+                    atSn: 0,
+                    atRev: 0,
+                    rStatus: "A"     
+                };
+                
+                this.dataService.getAdhocAttachment(attachRequest).then(repsonse => {
+                    $log.info(angular.toJson(repsonse));
+                    this.inpsectionImage = repsonse.data.attachment;
+                }); 
+            } else {
+                this.inpsectionImage = TRANSPARENT_IMAGE;
+            }
+            
+            let instructionParams = {
+                critType: rowData.critType,
+                critSN: rowData.critSN,
+                critCode: rowData.critCode,
+                critRev: rowData.critRev,
+                businessUnit: rowData.businessUnit,
+                memoRequestDTO: {
+                    rStatus: 'A',
+                    mtsn: rowData.instructionsMTSN,
+                    moduleType: 'IP'}
             };
-
-            return this.ipDetailService.getIpInspectionMemo(parms)
-                .then(data => {
-                    this.instructions = data.text;
-                    return this.instructions;
-                });
+            
+           if (instructionParams.memoRequestDTO.mtsn != null) {
+                this.ipDetailService.getIpInspectionMemo(instructionParams)
+                    .then(data => {
+                        $log.info(angular.toJson(data));
+                        this.instructions = data.text;
+                    });
+            } else {
+                this.instructions = '';    
+            }
+                
+            this.resultRemarks = rowData.result;
+            this.initialRemarks = this.resultRemarks;         
         }
         else {
             this.instructions = '';
         }
-    
     }
 
     getIpStandardRemarkMemo(selectedRowData) {
@@ -184,7 +291,7 @@ class IpinspectiondetailController extends IpInspectionController {
         return gridConfig;
     }
 
-    renderTipTech() {
+    populateRows() {
 
         // Lookup Data for drop downs
         var passFail = [
@@ -231,13 +338,22 @@ class IpinspectiondetailController extends IpInspectionController {
             paging: {pageSize: 3},
             rowAlternationEnabled: true,
             onContentReady: (e) => {
-               e.component.selectRowsByIndexes(0);
+                var pageIndex = e.component.pageIndex() + 1;
+                var pageSize = e.component.pageSize();
+                var selectedRowKeys = e.component.getSelectedRowKeys();
+                if (selectedRowKeys == undefined || selectedRowKeys.length == 0) {
+                    e.component.selectRowsByIndexes(0);
+                }
             },
             onSelectionChanged: (e) => {
-                this.changeInstructions(e);
+                this.changeRow(e.selectedRowsData[0]);
              },
-            onRowClick: (e)=> {
-                this.changeInstructions(e);
+            onRowClick: (e) => {
+                //this.changeRow(e.data);
+            },
+            onRowUpdated: (e) => {
+                this.isRowUpdated = true;
+                angular.merge(this.rowDelta, e.data);
             },
             selection: {mode: 'single'},
             wordWrapEnabled: true
@@ -251,7 +367,11 @@ class IpinspectiondetailController extends IpInspectionController {
 
         return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
             .then(data => {
-
+                
+                this.saveInspectionRowRequestDTO.ipsn = data.ipsn;
+                this.saveInspectionRowRequestDTO.whoModified = data.loginId;
+                this.saveInspectionRowRequestDTO.businessUnit = data.businessUnit;
+                
                 this.data = data;
 
                 //add to ipDataObject
@@ -269,8 +389,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 this.specificCriteriaDTOList = data.specificCriteriaDTOList;
 
                 //load grid
-                this.gridConfiguration = this.renderTipTech();
-
+                this.gridConfiguration = this.populateRows();
 
                 return this.gridConfiguration;
             });

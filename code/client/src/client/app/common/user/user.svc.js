@@ -23,6 +23,7 @@ class UserService {
         $log.info("PostMessageData from $localStorage is: ",this.postMessageData);
 
         this.loginId = this.postMessageData.loginId;
+        this.businessUnit = this.postMessageData.businessUnit; 
 
         /*
         I know the below is cut and pasted. someone can tweak this. but for future use remove it anywa
@@ -34,7 +35,7 @@ class UserService {
                 return this.processResult(result);
             });
         }else {
-            return REST.get(this).login(this.loginId).then(result => {
+            return REST.get(this).login(this.loginId, this.businessUnit).then(result => {
                 return this.processResult(result);
             });
         }

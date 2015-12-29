@@ -99,8 +99,8 @@ class DataService{
         return this.doPut('memo',qryParms);
     }
 
-    login(loginId){
-        return this.doPut('iframe/login',{loginId:loginId});
+    login(loginId, businessUnit){
+        return this.doPut('iframe/login',{"loginId": loginId, "businessUnit": businessUnit});
     }
 
     getNonconformanceList() {
@@ -117,6 +117,14 @@ class DataService{
         };
         // do more error checking
         return this.doPut('getNonconformanceList', request);
+    }
+    
+    getAdhocAttachment(attachmentRequest) {
+        return this.doPut('getAttachment', attachmentRequest);    
+    }
+
+    saveInspection(saveRequest) {
+        return this.doPut('IPInspection/save', saveRequest);
     }
 
     static factory($q, $http, restService) {
