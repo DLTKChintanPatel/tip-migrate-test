@@ -4,26 +4,14 @@ import $log from 'hlog';
 class NcSerialNumbersAllocateCreateController {
     constructor($state) {
         this.name = 'ncSerialNumbersAllocateCreate';
+        debugger;
         this.$state = $state;
 
         this.currentPage = 0;
         this.pageSize = 50;
         this.allSelected = false;
 
-        this.serialNumberList = [
-            {
-                SerialNumber: '123045678911243101',
-                Selected: true
-            },
-            {
-                SerialNumber: '123045678911243113',
-                Selected: true
-            },
-            {
-                SerialNumber: '123045678911243114',
-                Selected: true
-            }
-        ];
+        this.serialNumberList = [];
 
     } // end of constructor
     numberOfPages() {
@@ -39,7 +27,7 @@ class NcSerialNumbersAllocateCreateController {
     }
     onclickCancel() {
         $log.info('Create SN Cancel Onclick');
-        this.$state.go('app.nonconformance.nclist');
+        this.navigateToList(null);
     }
     onclickCreateNC(selecteditems) {
         $log.info('Create SN Cancel Onclick');
@@ -49,7 +37,7 @@ class NcSerialNumbersAllocateCreateController {
                 this.serialNumberList.splice(i, 1);
             }
         }
-        this.$state.go('app.nonconformance.nccreate');
+        this.navigateToCreate(null);
     }
 }
 
