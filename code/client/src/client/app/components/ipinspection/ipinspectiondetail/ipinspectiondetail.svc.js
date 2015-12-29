@@ -6,6 +6,10 @@ class IpDetailService {
         this.dataService = dataService;
     }
 
+    saveInspection(saveRequest) {
+        return this.dataService.saveInspection(saveRequest).then(result => result.data);   
+    }
+    
     getIpInspectionMemo(qryParms) {
         return this.dataService.getIpInspectionDetailsMemo(qryParms).then(result => result.data);
     }
