@@ -52,6 +52,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.apache.commons.beanutils.BeanUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -334,11 +335,16 @@ public class InspectionService {
             inspectionCriteriaDTO.setAttachmentGrp(ipResult.getInstAttachmentGrp());
 
             // get Memo Text
-            MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
-            memoRequestDTO.setModuleType("IP");
-            memoRequestDTO.setrStatus("A");
-            memoRequestDTO.setMtsn(inspectionCriteriaDTO.getCritSN());
-            inspectionCriteriaDTO.setResult(memoService.getMemoText(memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), true).getText());
+            if (!Objects.isNull(inspectionCriteriaDTO.getResultMTSN()) && inspectionCriteriaDTO.getResultMTSN() != 0) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
+                memoRequestDTO.setModuleType("IP");
+                memoRequestDTO.setrStatus("A");
+
+                memoRequestDTO.setMtsn(inspectionCriteriaDTO.getResultMTSN());
+                inspectionCriteriaDTO.setResult(memoService.getMemoText(memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), true).getText());
+            } else {
+                inspectionCriteriaDTO.setResult("");
+            }
 
             // load existing ip criteria
             if ("X".equals(ipResult.getCritType())) {
@@ -754,8 +760,8 @@ public class InspectionService {
                 ipResult.setOriginatingBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
                 ipResult.setRevision(1L);
                 ipResult.setIntCritType("N");
-                ipResult.setInstAttachmentGrp(0L);
-                ipResult.setInstAttachmentGrp(0L);
+                //ipResult.setInstAttachmentGrp(0L);
+                //ipResult.setResultAttachmentGrp(0L);
                 inspectionDAO.saveIpResult(ipResult);
 
                 if (inspectionSaveCritDTO.isIsTextRevised() && !inspectionSaveCritDTO.isIsBlankInstRevised()) {
@@ -767,21 +773,21 @@ public class InspectionService {
                     inspectionSaveCritDTO.setResultMTSN(resultMtsn);
                 }
 
-                IpNumResult ipNumResult = inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSN(), inspectionSaveCritDTO.getBusinessUnit());
+                IpNumResult ipNumResult = inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSn(), inspectionSaveCritDTO.getBusinessUnit());
                 if (ipNumResult == null) {
                     ipNumResult = new IpNumResult();
                 }
                 if (inspectionSaveCritDTO.isIsNewMeasurement()) {
                     ipNumResult.setDateModified(currentDBDate);
                 } else {
-                    ipNumResult = inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSN(), inspectionSaveCritDTO.getBusinessUnit());
+                    ipNumResult = inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSn(), inspectionSaveCritDTO.getBusinessUnit());
                 }
                 BeanUtils.copyProperties(ipNumResult, inspectionSaveCritDTO);
                 ipNumResult.setRStatus("A");
                 ipNumResult.setWhoModified(null);
                 ipNumResult.setDateModified(null);
-                long numResultSN = inspectionDAO.saveIpNumResult(ipNumResult);
-                inspectionSaveCritDTO.setNumResultSN(numResultSN);
+                long numResultSn = inspectionDAO.saveIpNumResult(ipNumResult);
+                inspectionSaveCritDTO.setNumResultSn(numResultSn);
             }
         }
         if (saveInspectionRowRequestDTO.isIsCompleting() || saveInspectionRowRequestDTO.isIsSaving()) {

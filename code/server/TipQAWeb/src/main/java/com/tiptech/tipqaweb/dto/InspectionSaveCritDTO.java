@@ -34,7 +34,7 @@ public class InspectionSaveCritDTO implements java.io.Serializable {
     private String internalCritType;
     private long resultAttachmentGrp;
     private long rowOrder;
-    private long numResultSN;
+    private long numResultSn;
     private String serialNumber;
     private String piece;
     private BigDecimal measure;
@@ -274,12 +274,12 @@ public class InspectionSaveCritDTO implements java.io.Serializable {
         this.rowOrder = rowOrder;
     }
 
-    public long getNumResultSN() {
-        return numResultSN;
+    public long getNumResultSn() {
+        return numResultSn;
     }
 
-    public void setNumResultSN(long numResultSN) {
-        this.numResultSN = numResultSN;
+    public void setNumResultSn(long numResultSn) {
+        this.numResultSn = numResultSn;
     }
 
     public String getSerialNumber() {

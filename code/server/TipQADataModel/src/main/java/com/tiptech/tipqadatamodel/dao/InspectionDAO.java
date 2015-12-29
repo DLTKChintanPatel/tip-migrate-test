@@ -27,6 +27,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -127,8 +128,12 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public void deleteIpResult(String businessUnit, long ipsn, String critCode, long critRev, long critSn) throws Exception {
-        IpResult ipResult = getIpResult(businessUnit, ipsn, critCode, critRev, critSn);
-        IpResultAudit ipResultAudit = getIpResultAudit(businessUnit, ipsn, critCode, critRev, critSn);
+        List critTypeList = new ArrayList();
+        critTypeList.add("I");
+        critTypeList.add("X");
+        
+        IpResult ipResult = getIpResult(businessUnit, ipsn, critCode, critRev, critSn, critTypeList);
+        IpResultAudit ipResultAudit = getIpResultAudit(businessUnit, ipsn, critCode, critRev, critSn, critTypeList);
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -155,9 +160,10 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public IpResult getIpResult(String businessUnit, long ipsn, String critCode, long critRev, long critSn) {
-        List critTypeList = new ArrayList();
-        critTypeList.add("I");
-        critTypeList.add("X");
+        return getIpResult(businessUnit, ipsn, critCode, critRev, critSn, null);
+    }
+    
+    public IpResult getIpResult(String businessUnit, long ipsn, String critCode, long critRev, long critSn, List<String> critTypes) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpResult.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -165,16 +171,20 @@ public class InspectionDAO extends BaseDAO {
         cr.add(Restrictions.eq("critCode", critCode));
         cr.add(Restrictions.eq("critRev", critRev));
         cr.add(Restrictions.eq("critSn", critSn));
-        cr.add(Restrictions.in("critType", critTypeList));
+        
+        if (Objects.nonNull(critTypes)) {
+            cr.add(Restrictions.in("critType", critTypes));
+        }
 
         IpResult ipResult = (IpResult) cr.uniqueResult();
         return ipResult;
     }
 
     public IpResultAudit getIpResultAudit(String businessUnit, long ipsn, String critCode, long critRev, long critSn) {
-        List critTypeList = new ArrayList();
-        critTypeList.add("I");
-        critTypeList.add("X");
+        return getIpResultAudit(businessUnit, ipsn, critCode, critRev, critSn, null);
+    }
+    
+    public IpResultAudit getIpResultAudit(String businessUnit, long ipsn, String critCode, long critRev, long critSn, List<String> critTypes) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpResultAudit.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -182,7 +192,10 @@ public class InspectionDAO extends BaseDAO {
         cr.add(Restrictions.eq("critCode", critCode));
         cr.add(Restrictions.eq("critRev", critRev));
         cr.add(Restrictions.eq("critSn", critSn));
-        cr.add(Restrictions.in("critType", critTypeList));
+        
+        if (Objects.nonNull(critTypes)) {
+            cr.add(Restrictions.in("critType", critTypes));
+        }
 
         IpResultAudit ipResultAudit = (IpResultAudit) cr.uniqueResult();
         return ipResultAudit;

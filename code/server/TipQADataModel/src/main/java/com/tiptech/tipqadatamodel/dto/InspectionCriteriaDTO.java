@@ -27,7 +27,7 @@ public class InspectionCriteriaDTO {
     private BigDecimal target;
     private BigDecimal measure;
     private String attribute;
-    private Long numResultSN;
+    private Long numResultSn;
     private String serialNumber;
     private String piece;
     private Long passQty;
@@ -229,12 +229,12 @@ public class InspectionCriteriaDTO {
         this.attribute = attribute;
     }
 
-    public Long getNumResultSN() {
-        return numResultSN;
+    public Long getNumResultSn() {
+        return numResultSn;
     }
 
-    public void setNumResultSN(Long numResultSN) {
-        this.numResultSN = numResultSN;
+    public void setNumResultSn(Long numResultSn) {
+        this.numResultSn = numResultSn;
     }
 
     public String getSerialNumber() {
