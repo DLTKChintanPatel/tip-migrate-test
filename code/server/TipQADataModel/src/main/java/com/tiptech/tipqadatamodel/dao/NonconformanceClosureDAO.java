@@ -357,6 +357,5 @@ public class NonconformanceClosureDAO extends BaseDAO{
             throw exception;
         }
     }
-    
 
 }

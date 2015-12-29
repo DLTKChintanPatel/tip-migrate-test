@@ -10,12 +10,15 @@ import com.tiptech.tipqadatamodel.dao.TipqaNotificationsDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.dto.NCTypeDTO;
+import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
+import com.tiptech.tipqaweb.dto.BaseDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseResponseDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseSaveRequestDTO;
@@ -65,6 +68,9 @@ public class NonconformanceClosureService {
     
     @Autowired
     private UtilDAO utilDAO;
+    
+    @Autowired
+    private SnProcService snProcService;
     
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
         String businessUnit = request.getBusinessUnit();
@@ -171,15 +177,14 @@ public class NonconformanceClosureService {
         nonconformanceService.doMrbUploadClose(nonconformToUpdate);
         
         if (nonconformToUpdate.getModLinkSn() != null && nonconformToUpdate.getModLinkSn() > 0 && "F".equals(nonconformToUpdate.getModLinkBroken())){
+            //TODO: rjw - Only did IP for the GE iFrame, need to implement the 
+            //  close functionality for RI also.
             if ("IP".equals(nonconformToUpdate.getModLinkFrom())){
                 String[] ipTypeParameters = nonconformanceClosureDAO.lookupIPTypeParameters(businessUnit, nonconformToUpdate.getModLinkSn());
                 //Lock the record:
                 recordLockingService.lockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
                 IpRecord ipInspection = inspectionDAO.getIpRecord(businessUnit, nonconformToUpdate.getModLinkSn());
                 if ("T".equals(ipInspection.getIsSerialized())){
-                    if ("T".equals(ipTypeParameters[0])){//Index 0 of list corresponds to createSnTransRecord.
-                        WriteSnTestInspectRecord();
-                    }
                     List<String[]> affectedSerials = nonconformanceClosureDAO.getAffectedNCSerials(businessUnit, masterBusinessUnit, ncsn);
                     long scrap = 0, accept = 0, mrb = 0;
                     for (String[] affectedSerial : affectedSerials){
@@ -196,7 +201,18 @@ public class NonconformanceClosureService {
                         if ("A".equals(affectedSerial[0])){
                             accept++;
                         }
+                        if ("T".equals(ipTypeParameters[0])){//Index 0 of list corresponds to createSnTransRecord.
+                            BaseDTO snResponse = WriteSnTestInspectRecord(nonconformToUpdate, ipInspection, masterBusinessUnit,
+                                    affectedSerial[0].toString(), affectedSerial[1].toString());
+                            if (snResponse != null && snResponse.getMessage() != null) {                               
+                                response.setSuccess("F");
+                                response.setErrorMessage("WriteSnTestInspectRecord failed: " + snResponse.getMessage());
+                                return response;
+                            }
+                        }
+
                     }
+                    //TODO: rjw - we still need to fill in "writeSnTestInspect" records for onserialized & LotControlled
                     mrb = scrap+accept;
                     //Update the previously aquired IP Inspection:
                     ipInspection.setQtyAccepted(ipInspection.getQtyAccepted().add(new BigDecimal(accept)));//Update accepted qty.
@@ -222,7 +238,65 @@ public class NonconformanceClosureService {
         return response;
     }
     
-    public void WriteSnTestInspectRecord(){}//Stub to be implemented later.
+    public BaseDTO WriteSnTestInspectRecord(Nonconform nonconform, IpRecord ipRecord, String masterBusinessUnit, String dispCode, String serialNum)  throws Exception {
+        BaseDTO response = null;
+        String businessUnit = nonconform.getBusinessUnit();
+        long ncsn = nonconform.getNcsn();
+        
+        SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
+        snProcRequestDTO.setSerialnum(serialNum);
+        snProcRequestDTO.setBusinessUnit(businessUnit);
+        snProcRequestDTO.setPartNumber(nonconform.getNcPn());
+//        snProcRequestDTO.setPartRevision(nonconform.getNcPnRev());
+        snProcRequestDTO.setWorkOrder(ipRecord.getWorkOrder());
+        snProcRequestDTO.setOperationCode(ipRecord.getOperationCode());
+        snProcRequestDTO.setWorkCenter(ipRecord.getWorkCenter());
+        snProcRequestDTO.setReinspect("T".equals(ipRecord.getReinspect()));
+        snProcRequestDTO.setStepOrder(ipRecord.getStepOrder());
+        snProcRequestDTO.setStepOrderSub(ipRecord.getStepOrderSub());
+        if ("A".equals(dispCode)) {
+            snProcRequestDTO.setAccepted(Boolean.TRUE);
+        } else {
+            snProcRequestDTO.setAccepted(Boolean.FALSE);
+        }        
+        
+        //TODO: rjw - need to implement things like TGTMasterToolUsage, TFlowSpc,
+        //  and the MRBUploads.
+        List<IpTransact> ipTransacts = inspectionDAO.getIpTransactsByMRP(ipRecord.getIpsn(), ipRecord.getBusinessUnit(), "N");                
+
+        for (IpTransact ipTransact: ipTransacts) {
+            snProcRequestDTO.setHeatCode(ipTransact.getHeatCode());
+            snProcRequestDTO.setDateCode(ipTransact.getDateCode());
+            snProcRequestDTO.setLotCode(ipTransact.getLotCode());
+            snProcRequestDTO.setNcQtyNc(ipTransact.getQuantity());
+            snProcRequestDTO.setDateCodeQuantity(ipTransact.getQuantity());
+            snProcRequestDTO.setOperator(ipTransact.getWhoResp());
+            snProcRequestDTO.setOperationCode(ipRecord.getOperationCode());
+            
+            if ("N".equals(ipTransact.getMrpStatus())) {
+                List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnit, masterBusinessUnit, ncsn);
+                for (NCLetterDTO ncLetter : ncLetters){
+                    snProcRequestDTO.setNcnumber(nonconform.getNcnumber());
+                    snProcRequestDTO.setNcsn(ncsn);
+                    snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
+                    snProcRequestDTO.setDefectCode(dispCode);
+                    response = snProcService.executeSnProc(snProcRequestDTO);
+                }
+            } else {
+                if ("S".equals(ipTransact.getMrpStatus())) {
+                    snProcRequestDTO.setDefectCode("IPSCRAP");
+                } else {
+                    snProcRequestDTO.setDefectCode("0");
+                }
+                response = snProcService.executeSnProc(snProcRequestDTO);
+            }
+        }
+        if (response == null) {
+            response = new BaseDTO();
+        }
+        return response;
+    }
+    
     public void recordAgingInfo(){}//Stub to be implemented later.
     
     private void pushHeaderInfoToResponse(Nonconform nonconform, NonconformCloseResponseDTO response) throws Exception{
