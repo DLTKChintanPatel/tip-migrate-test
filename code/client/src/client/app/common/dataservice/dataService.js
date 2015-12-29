@@ -114,6 +114,10 @@ class DataService{
         // do more error checking
         return this.doPut('getNonconformanceList', request);
     }
+    
+    getAdhocAttachment(attachmentRequest) {
+        return this.doPut('getAttachment', attachmentRequest);    
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

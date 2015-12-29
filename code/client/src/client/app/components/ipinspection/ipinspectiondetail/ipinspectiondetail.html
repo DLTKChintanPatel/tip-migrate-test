@@ -56,7 +56,7 @@
     <div class="row">
         <!-- left column-->
         <div class="col-sm-6">
-            <img src="images/ipinspection/u1629.png" id="ip-inspection-image" />
+            <img ng-src="data:image/*;base64,{{vm.inpsectionImage}}" id="ip-inspection-image" />
         </div>
         <!-- right column-->
         <div class="col-sm-6">
@@ -82,7 +82,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-9" id="resultRemarksContainer">
-                    <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.standardRemark"></textarea>
+                    <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks"></textarea>
                 </div>
                 <div class="col-sm-3">
                     <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark"> Standard Remark</button>
@@ -90,7 +90,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <attachmentbar settings="vm.remarkAttachSettings" save-parent="vm.saveStandardRemark(attachmentGrp)"></attachmentbar>
+                    <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultRemarks(attachmentGrp)"></attachmentbar>
                 </div>           
             </div>
         </div>
