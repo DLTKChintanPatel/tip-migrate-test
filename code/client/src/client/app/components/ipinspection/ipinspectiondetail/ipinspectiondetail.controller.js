@@ -134,6 +134,8 @@ class IpinspectiondetailController extends IpInspectionController {
         this.saveInspectionRowRequestDTO.isSaving = true;
         
         this.saveRow(rows[0]);
+        
+        this.saveInspectionRowRequestDTO.isSaving = false;
        
         this.NavToIpInspection();    
     }
@@ -162,7 +164,8 @@ class IpinspectiondetailController extends IpInspectionController {
         
         this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO);
         this.changedRow = null; 
-        this.isRowUpdated = false;   
+        this.isRowUpdated = false; 
+        this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
     }
     
     navToShowHeader() {
