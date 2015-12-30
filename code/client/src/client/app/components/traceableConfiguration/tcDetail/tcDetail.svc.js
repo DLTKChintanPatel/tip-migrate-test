@@ -43,7 +43,7 @@ class TcDetailService
       rtn.llPartDesc = null;
       rtn.llRefDesignator = null;
       rtn.llDesignRevision = null;
-      rtn.whoModified = dataService.getUser().getLoginId();
+      rtn.whoModified = this.dataService.getUser().getLoginId();
       rtn.llCustMtsn = 0;
       rtn.attachmentGrp = 0;
       rtn.traceBySerialNumber = 'F';
@@ -54,9 +54,9 @@ class TcDetailService
       rtn.isDeleted = false;
       rtn.isModified = false;
       
-      element.serialNumberList = [''];
-      element.lotCodeList = [''];
-      element.heatCodeList = [''];
+     // rtn.serialNumberList = [''];
+      rtn.lotCodeList = [''];
+      rtn.heatCodeList = [''];
       
       return rtn;
   }

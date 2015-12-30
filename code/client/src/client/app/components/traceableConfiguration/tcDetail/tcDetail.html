@@ -98,14 +98,13 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <label for="">Component Part Number</label>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-4">
             <form>
                 <div class="form-group form-group-sm">
-                    <input type="text" class="form-control" id="compFilter" ng-change="vm.onChange()" placeholder="" ng-model="vm.componentPartNumberFilter">
+                    <input type="text" class="form-control" id="compFilter" ng-change="vm.onChange()" placeholder="Filter by part number." ng-model="vm.componentPartNumberFilter">
                 </div>
             </form>
         </div>
@@ -123,10 +122,6 @@
                 <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickComponentMinus()">
                     <span class='glyphicon glyphicon-minus'></span>
                 </button>
-                <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickComponentX()">
-                    <span class='glyphicon glyphicon-remove'></span>
-                </button>
-
             </div>
         </div>
     </div>

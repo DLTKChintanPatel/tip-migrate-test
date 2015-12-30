@@ -40,21 +40,9 @@ class TcDetailController extends TraceableConfigurationController {
         this.clickApproval = () => {
             $log.info("clickApproval");
             $state.go("app.traceableconfiguration.tcdeviceapproval");
-        };
-        this.clickDrillUp = () => {
-            $log.info("clickDrillUp");
-        };
-        this.clickDrillDown = () => {
-            $log.info("clickDrillDown");
-        };
+        };       
         this.clickApplyChanges = () => {
             $log.info("clickApplyChanges");
-        };
-        this.clickComponentMinus = () => {
-            $log.info("clickComponentMinus");
-        };
-        this.clickComponentX = () => {
-            $log.info("clickComponentX");
         };
         this.clickblankTextAreaPaperClip = () => {
             $log.info("clickblankTextAreaPaperClip");
@@ -77,12 +65,46 @@ class TcDetailController extends TraceableConfigurationController {
         this.activate();
     }
     
+    clickDrillUp(){
+            $log.info("clickDrillUp");
+    };
+    clickDrillDown(){
+            $log.info("clickDrillDown");
+            let dataGrid = $('#gridContainer').dxDataGrid('instance');
+            let queryData = dataGrid.getSelectedRowsData();
+            //finish converting the data to make the call.
+            this.getGridAndData(queryData);
+    };
+        
     clickComponentPlus(){
             $log.info("clickComponentPlus");
                 var dataGrid = $('#gridContainer').dxDataGrid('instance');
-                let defData = this.tcDetailService.getTcNewDataRowObjDefaults();
-             //   dataGrid.insertRow();
+                dataGrid.insertRow();
+            this.jumpToPage = true;
     };
+    clickComponentMinus(){
+            $log.info("clickComponentMinus");
+            let dataGrid = $('#gridContainer').dxDataGrid('instance');
+            let indices = dataGrid.getSelectedRowKeys().map(function(key){
+                return dataGrid.getRowIndexByKey(key);
+            });
+            dataGrid.deleteRow(indices[0]);
+     };
+     onGridContentReady(){
+        $log.info("onGridContentReady");
+        if (this.jumpToPage) {
+            let dataGrid = $('#gridContainer').dxDataGrid('instance');
+            this.jumpToPage = false;
+            let totalCount = dataGrid.totalCount() +1;
+            let pageSize = dataGrid.pageSize();
+            let pageCount = Math.floor(totalCount / pageSize);
+            $log.info("onGridContentReady:pageCount", Math.floor(totalCount / pageSize));
+            if (pageCount && totalCount % pageSize) {
+                dataGrid.pageIndex(pageCount);
+            }
+        }
+     }
+
     traceToggle(e){
             $log.info("traceToggle Filter:e", e);
             if (e == 'Missing'){
@@ -131,54 +153,77 @@ class TcDetailController extends TraceableConfigurationController {
             }
     };
 
+    setDropdowns(e){
+        { 
+            $log.info('onEditorPreparing', e);
+            if (angular.isObject(e.row.data.serialNumberList)){
+                if (e.parentType === 'dataRow' && e.dataField === "llSerialNumber") {
+                    e.editorElement.dxSelectBox({ 
+                        dataSource: e.row.data.serialNumberList, 
+                        value: e.value,
+                        onValueChanged: function(ea) { e.setValue(ea.value); }
+                    });
+                    e.cancel = true;
+                    $log.info('onEditorPreparing:Serial', e.row.data.serialNumberList);
+                }
+                if (e.parentType === 'dataRow' && e.dataField === "lotCode") {
+                    e.editorElement.dxSelectBox({ 
+                        dataSource: e.row.data.lotCodeList, 
+                        value: e.value,
+                        onValueChanged: function(ea) { e.setValue(ea.value); }
+                    });
+                    e.cancel = true;
+                    $log.info('onEditorPreparing:LotCode', e.row.data.lotCodeList);
+                }
+                if (e.parentType === 'dataRow' && e.dataField === "heatCode") {
+                    e.editorElement.dxSelectBox({ 
+                        dataSource: e.row.data.heatCodeList, 
+                        value: e.value,
+                        onValueChanged: function(ea) { e.setValue(ea.value); }
+                    });
+                    e.cancel = true;
+                    $log.info('onEditorPreparing:HeatCode', e.row.data.heatCodeList);
+                }
+            }
+        }
+    }
+    setNewRowValues(e){
+        e.data = this.tcDetailService.getTcNewDataRowObjDefaults();
+    }
+    
      RenderGrid(){
          
             let result = {
                 columns:this.tcDetailService.getTcDetailsColumns(),
-                dataSource: this.lowerConfigurationList,
+                dataSource:this.lowerConfigurationList,
+             /* dataSource: new DevExpress.data.ArrayStore({ 
+                    data:this.lowerConfigurationList,
+                    key:"addedKey"
+                    }),*/
                 editing: {
                     editMode: 'cell',
                     editEnabled: true
                 },
                 selection: {mode: 'single'},
                 onSelectionChanged: (selectedItems) => {
-                    $log.info('onSelectionChanged');
+                    $log.info('onSelectionChanged', selectedItems);
                     var data = selectedItems.selectedRowsData[0];
-                    this.lowerLevelMemo = this.getLevelComments(data.llCustMtsn);
+                    if (angular.isObject(data)){
+                        this.lowerLevelMemo = this.getLevelComments(data.llCustMtsn);
+                    }
                 },
-                onEditorPreparing: function(e) { 
-                    $log.info('onEditorPreparing');
-                    if (e.parentType === 'dataRow' && e.dataField === "llSerialNumber") {
-                        e.editorElement.dxSelectBox({ 
-                            dataSource: e.row.data.serialNumberList, 
-                            value: e.value,
-                            onValueChanged: function(ea) { e.setValue(ea.value); }
-                        });
-                        e.cancel = true;
-                        $log.info('onEditorPreparing:Serial', e.row.data.serialNumberList);
-                    }
-                    if (e.parentType === 'dataRow' && e.dataField === "lotCode") {
-                        e.editorElement.dxSelectBox({ 
-                            dataSource: e.row.data.lotCodeList, 
-                            value: e.value,
-                            onValueChanged: function(ea) { e.setValue(ea.value); }
-                        });
-                        e.cancel = true;
-                        $log.info('onEditorPreparing:LotCode', e.row.data.lotCodeList);
-                    }
-                    if (e.parentType === 'dataRow' && e.dataField === "heatCode") {
-                        e.editorElement.dxSelectBox({ 
-                            dataSource: e.row.data.heatCodeList, 
-                            value: e.value,
-                            onValueChanged: function(ea) { e.setValue(ea.value); }
-                        });
-                        e.cancel = true;
-                        $log.info('onEditorPreparing:HeatCode', e.row.data.heatCodeList);
-                    }
+                onEditorPreparing: (e) => {
+                    this.setDropdowns(e);
+                },
+                onInitNewRow: (e) => {
+                    this.setNewRowValues(e);
                 },
                 paging:{pageSize:4},
                 rowAlternationEnabled:true,
-                wordWrapEnabled:true
+                wordWrapEnabled:true,
+                onContentReady: ()=> {
+                     this.onGridContentReady()
+                }
             };
             return result;
         }
@@ -224,8 +269,9 @@ class TcDetailController extends TraceableConfigurationController {
             .then(data => {
 
                 this.data = data;
-                
+                //TODO add check to make sure data comes back
                 data.lowerConfigurationList.forEach(function(element) {
+                    
                      element.serialNumberList = [element.llSerialNumber || ''];
                      element.lotCodeList = [element.lotCode || ''];
                      element.heatCodeList = [element.heatCode || ''];
