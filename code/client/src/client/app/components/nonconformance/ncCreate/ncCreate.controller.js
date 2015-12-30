@@ -2,8 +2,9 @@
 import $log from 'hlog';
 
 class NcCreateController {
-    constructor($state) {
-        this.name = 'nccreate';
+    constructor($state, $stateParams) {
+        $log.info('$stateParams', $stateParams);
+        this.name = 'NcCreateController';
         this.$state = $state;
 
         this.ncNumber = 'PD12345';
