@@ -776,7 +776,7 @@ public class InspectionService {
                 inspectionSaveCritDTO.setNumResultSN(numResultSN);
             }
         }
-        logger.info("Attempting to release the record lock in IP");
+        //logger.info("Attempting to release the record lock in IP");
         RecordLockingResponseDTO recordUnlockDTO = recordLockingService.unLockRecord(saveInspectionRowRequestDTO.getIpsn(), "IP", saveInspectionRowRequestDTO.getLoginId(), saveInspectionRowRequestDTO.getBusinessUnit());
         if(!recordUnlockDTO.isSuccess()) {
             throw new Exception(recordUnlockDTO.getMessage());

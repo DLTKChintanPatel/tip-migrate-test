@@ -4845,3 +4845,252 @@ Request:
     "securityGroups":["SUPERUSER"]
 
 }
+
+------------------------------
+Configuration Apply Changes
+----------------------
+
+Endpoint: /configurationApplyChanges
+
+Example Endpoint URL: http://localhost:8080/TipQAWeb/traceableConfiguration/configurationApplyChanges
+
+Request
+{
+
+    "ulSerialNumber": "YY1003",
+
+    "ulPartNumber": "WEB_TEST_2",
+
+    "ulOperation": "ASBLT",
+
+    "ulsn": 282,
+
+    "ulRev": 2.002,
+
+    "whoModified": "jmw",
+
+    "ulConfigMTSN": 0,
+
+    "configText": "Testing!!!",
+
+    "isTextRevised" : true,
+
+    "attachmentGrp": 2,
+
+    "isAttachmentRevised" : "T",
+
+    "businessUnit" : "ORA",
+
+    "completingConfig": true,
+
+    "loginId" : "mpm",
+
+    "lowerConfigurationList": [
+
+    {
+
+      "llSerialNumber": "TT1001",
+
+      "lotCode": null,
+
+      "heatCode": null,
+
+      "llQuantity": 1,
+
+      "llPartNumber": "WEB_TEST_LEVEL_2C",
+
+      "llPartDesc": null,
+
+      "llRefDesignator": null,
+
+      "llDesignRevision": "A",
+
+      "llCustMtsn": 0,
+
+      "attachmentGrp": 0,
+
+      "traceBySerialNumber": "T",
+
+      "traceByLotCode": "F",
+
+      "traceByHeatCode": "F",
+
+      "llUlsn": 282,
+
+      "llsn": 5452,
+
+      "ulRev": 1.002,
+
+      "llcustText": null,
+
+      "isTextRevised": false,
+
+      "llComponentBomConfigID": null,
+
+      "isDeleted": false,
+
+      "isModified": true,
+
+      "isInserted": false
+
+    },
+
+    {
+
+      "llSerialNumber": null,
+
+
+      "lotCode": "TST1234",
+
+      "heatCode": null,
+
+      "llQuantity": 1,
+
+      "llPartNumber": "WEB_TEST_LEVEL_2B",
+
+      "llPartDesc": null,
+
+      "llRefDesignator": null,
+
+      "llDesignRevision": "A",
+
+      "llCustMtsn": 0,
+
+      "attachmentGrp": 0,
+
+      "traceBySerialNumber": "F",
+
+      "traceByLotCode": "T",
+
+      "traceByHeatCode": "F",
+
+      "llUlsn": 282,
+
+      "llsn": 5451,
+
+      "ulRev": 1.002,
+
+      "llcustText": null,
+
+      "isTextRevised": false,
+
+      "llComponentBomConfigID": null,
+
+      "isDeleted": false,
+
+      "isModified": false,
+
+      "isInserted": true
+    },
+
+    {
+
+      "llSerialNumber": "MMW5002",
+
+      "lotCode": null,
+
+      "heatCode": null,
+
+      "llQuantity": 1,
+
+      "llPartNumber": "WEB_TEST_LEVEL_2A",
+
+      "llPartDesc": null,
+
+      "llRefDesignator": null,
+
+      "llDesignRevision": "A",
+
+      "llCustMtsn": 0,
+
+      "attachmentGrp": 0,
+
+      "traceBySerialNumber": "T",
+
+      "traceByLotCode": "F",
+
+      "traceByHeatCode": "F",
+
+      "llUlsn": 282,
+
+      "llsn": 5450,
+
+      "ulRev": 1.002,
+
+      "llcustText": null,
+
+      "isTextRevised": false,
+
+      "llComponentBomConfigID": null,
+
+      "isDeleted": true,
+
+      "isModified": false,
+
+      "isInserted": false
+
+    }
+
+  ]
+
+}
+
+Response:
+{
+    "message": null,
+    "success": "T",
+    "errorMessage": null,
+    "ulRev": 2.002,
+    "ulConfigMTSN": 5,
+    "whoModified": "mpm",
+    "lowerConfigurationDTOList": [
+        {
+            "llSerialNumber": "TT1001",
+            "lotCode": null,
+            "heatCode": null,
+            "llQuantity": 1,
+            "llPartNumber": "WEB_TEST_LEVEL_2C",
+            "llPartDesc": null,
+            "llRefDesignator": null,
+            "llDesignRevision": "A",
+            "llCustMtsn": 0,
+            "attachmentGrp": 0,
+            "traceBySerialNumber": "T",
+            "traceByLotCode": "F",
+            "traceByHeatCode": "F",
+            "llUlsn": 282,
+            "llsn": 5452,
+            "ulRev": 1.002,
+            "llcustText": null,
+            "isTextRevised": false,
+            "llComponentBomConfigID": null,
+            "isDeleted": false,
+            "isModified": false,
+            "isInserted": false
+        },
+        {
+            "llSerialNumber": null,
+            "lotCode": "TST1234",
+            "heatCode": null,
+            "llQuantity": 1,
+            "llPartNumber": "WEB_TEST_LEVEL_2B",
+            "llPartDesc": null,
+            "llRefDesignator": null,
+            "llDesignRevision": "A",
+            "llCustMtsn": 0,
+            "attachmentGrp": 0,
+            "traceBySerialNumber": "F",
+            "traceByLotCode": "T",
+            "traceByHeatCode": "F",
+            "llUlsn": 282,
+            "llsn": 5860,
+            "ulRev": 1.002,
+            "llcustText": null,
+            "isTextRevised": false,
+            "llComponentBomConfigID": null,
+            "isDeleted": false,
+            "isModified": false,
+            "isInserted": false
+        }
+    ]
+}

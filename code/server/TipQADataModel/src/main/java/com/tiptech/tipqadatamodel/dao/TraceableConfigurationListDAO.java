@@ -1,11 +1,16 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,4 +47,47 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         return response;
     }
+    
+    public void saveOrUpdateSnLowerLevel(SnLowerLevel snLowerLevel)throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(snLowerLevel);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+    }
+    
+    public SnLowerLevel getSnLowerLevel(String businessUnit, long llsn){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnLowerLevel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("llsn", llsn));
+        SnLowerLevel snLowerLevel = (SnLowerLevel)cr.uniqueResult();
+        return snLowerLevel;
+    }
+    
+    public long getLlsn(String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        ZNextId zNextIdLlsn;
+        zNextIdLlsn = getNext("SN_LOWER_LEVEL", businessUnit, "LLSN", session);
+        long llsn = zNextIdLlsn.getNextId();
+        return llsn;
+    }
+    
+    public long getComponentId(String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        ZNextId zNextIdComponentId;
+        zNextIdComponentId= getNext("SN_LOWER_LEVEL", businessUnit, "COMPONENT_ID", session);
+        long componentId = zNextIdComponentId.getNextId();
+        return componentId;
+    }
+    
 }

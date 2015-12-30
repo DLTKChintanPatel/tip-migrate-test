@@ -12,7 +12,7 @@ public class LowerConfigurationDTO {
     private String llPartDesc;
     private String llRefDesignator;
     private String llDesignRevision;
-    private long llCustMtsn;
+    private Long llCustMtsn;
     private long attachmentGrp;
     private String traceBySerialNumber;
     private String traceByLotCode;
@@ -91,11 +91,11 @@ public class LowerConfigurationDTO {
         this.llDesignRevision = llDesignRevision;
     }
 
-    public long getLlCustMtsn() {
+    public Long getLlCustMtsn() {
         return llCustMtsn;
     }
 
-    public void setLlCustMtsn(long llCustMtsn) {
+    public void setLlCustMtsn(Long llCustMtsn) {
         this.llCustMtsn = llCustMtsn;
     }
 

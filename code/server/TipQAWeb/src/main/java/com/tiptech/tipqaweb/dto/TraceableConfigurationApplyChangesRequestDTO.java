@@ -8,18 +8,18 @@ public class TraceableConfigurationApplyChangesRequestDTO extends BaseDTO {
     private String ulSerialNumber;
     private String ulPartNumber;
     private String ulOperation;
-    private long usln;
+    private long ulsn;
     private BigDecimal ulRev;
     private String whoModified;
     private long ulConfigMTSN;
-    private String ConfigText;
-    private String isTextRevised;
+    private String configText;
+    private boolean isTextRevised;
     private long attachmentGrp;
     private String isAttachmentRevised;
     private String businessUnit;
     private boolean completingConfig;
     private String loginId;
-    private List<LowerConfigurationDTO> LowerConfigurationDTOList;
+    private List<LowerConfigurationDTO> lowerConfigurationList;
 
     public String getUlSerialNumber() {
         return ulSerialNumber;
@@ -45,12 +45,12 @@ public class TraceableConfigurationApplyChangesRequestDTO extends BaseDTO {
         this.ulOperation = ulOperation;
     }
 
-    public long getUsln() {
-        return usln;
+    public long getUlsn() {
+        return ulsn;
     }
 
     public void setUsln(long usln) {
-        this.usln = usln;
+        this.ulsn = usln;
     }
 
     public BigDecimal getUlRev() {
@@ -78,18 +78,18 @@ public class TraceableConfigurationApplyChangesRequestDTO extends BaseDTO {
     }
 
     public String getConfigText() {
-        return ConfigText;
+        return configText;
     }
 
-    public void setConfigText(String ConfigText) {
-        this.ConfigText = ConfigText;
+    public void setConfigText(String configText) {
+        this.configText = configText;
     }
 
-    public String getIsTextRevised() {
+    public boolean getIsTextRevised() {
         return isTextRevised;
     }
 
-    public void setIsTextRevised(String isTextRevised) {
+    public void setIsTextRevised(boolean isTextRevised) {
         this.isTextRevised = isTextRevised;
     }
 
@@ -133,12 +133,12 @@ public class TraceableConfigurationApplyChangesRequestDTO extends BaseDTO {
         this.loginId = loginId;
     }
 
-    public List<LowerConfigurationDTO> getLowerConfigurationDTOList() {
-        return LowerConfigurationDTOList;
+    public List<LowerConfigurationDTO> getLowerConfigurationList() {
+        return lowerConfigurationList;
     }
 
-    public void setLowerConfigurationDTOList(List<LowerConfigurationDTO> LowerConfigurationDTOList) {
-        this.LowerConfigurationDTOList = LowerConfigurationDTOList;
+    public void setLowerConfigurationList(List<LowerConfigurationDTO> lowerConfigurationDTOList) {
+        this.lowerConfigurationList = lowerConfigurationDTOList;
     }
 
 }
