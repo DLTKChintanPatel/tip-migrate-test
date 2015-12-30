@@ -70,7 +70,6 @@ public class GHostTrans implements java.io.Serializable {
     private Date dateModified;//Added in issue 31427.
     
     public GHostTrans() {
-        setNcsn(0L);
         this.opControlInspection = "F";
         
     }

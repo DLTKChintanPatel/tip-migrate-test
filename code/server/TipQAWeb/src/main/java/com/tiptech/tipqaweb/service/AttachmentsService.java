@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.sql.SQLException;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +27,27 @@ public class AttachmentsService {
     }
 
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
+        
+        //lgh: kind of a way to get one attachment in an adhoc manner. implemented for the ip result image that displays inline.
+        if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
+            List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
+            
+            if (responses != null) {
+                AttachmentResponseDTO attachmentDTO = responses.get(0);
+                AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+                
+                tempRequest.setAtSn(attachmentDTO.getAtSn());
+                tempRequest.setAtRev(attachmentDTO.getAtRev());
+                tempRequest.setAttachmentGrp(attachmentDTO.getAttachmentGrp());
+                tempRequest.setBusinessUnit(attachmentDTO.getBusinessUnit());
+                
+                tempRequest.setModuleType(aRequest.getModuleType());
+                tempRequest.setrStatus(aRequest.getrStatus());
+                
+                return attachmentsDAO.getAttachment(tempRequest);
+            } 
+        }
+        
         return attachmentsDAO.getAttachment(aRequest);
     }
     

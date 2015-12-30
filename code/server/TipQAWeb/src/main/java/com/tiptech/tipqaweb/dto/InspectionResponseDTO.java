@@ -14,6 +14,7 @@ import java.util.Map;
 public class InspectionResponseDTO extends UserLoginResponseDTO {
 
     // This is populated from the InspectionListingRequestDTO
+    private long ipsn;
     private String orderNum;
     private String partNumber;
     private String partRevision;
@@ -573,6 +574,14 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
 
     public void setQtyAccepted(BigDecimal qtyAccepted) {
         this.qtyAccepted = qtyAccepted;
+    }
+
+    public long getIpsn() {
+        return ipsn;
+    }
+
+    public void setIpsn(long ipsn) {
+        this.ipsn = ipsn;
     }
 
 }

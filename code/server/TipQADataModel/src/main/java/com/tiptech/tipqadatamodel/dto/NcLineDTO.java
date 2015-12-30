@@ -21,7 +21,7 @@ public class NcLineDTO {
     private String defectCode;
     private String description;
     private BigDecimal defectQty;
-    private long descriptionMTSN;
+    private long descriptionMtsn;
     private long attachmentGrp;
     private String dispPn;
     private String dispPnSn;
@@ -79,12 +79,12 @@ public class NcLineDTO {
         this.defectQty = defectQty;
     }
 
-    public long getDescriptionMTSN() {
-        return descriptionMTSN;
+    public long getDescriptionMtsn() {
+        return descriptionMtsn;
     }
 
-    public void setDescriptionMTSN(long descriptionMTSN) {
-        this.descriptionMTSN = descriptionMTSN;
+    public void setDescriptionMtsn(long descriptionMtsn) {
+        this.descriptionMtsn = descriptionMtsn;
     }
 
     public long getAttachmentGrp() {

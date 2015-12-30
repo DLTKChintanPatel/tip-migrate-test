@@ -57,6 +57,11 @@ public class DateUtils {
         Date currentDBDate = utilDAO.getDBCurrentDate();
         return currentDBDate;
     }
+
+    public java.sql.Date getCurrentSQLDate() throws SQLException {
+        java.sql.Date currentDBDate = new java.sql.Date(utilDAO.getDBCurrentDate().getTime());
+        return currentDBDate;
+    }
     
     public static String formatDateTime(Date dateOrNull) {
        return (dateOrNull == null ? null: DateFormat.getDateTimeInstance().format(dateOrNull)); 

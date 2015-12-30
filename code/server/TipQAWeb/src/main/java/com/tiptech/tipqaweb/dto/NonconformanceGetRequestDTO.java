@@ -11,6 +11,7 @@ package com.tiptech.tipqaweb.dto;
  */
 public class NonconformanceGetRequestDTO extends BaseDTO {
     private long ncsn;
+    private String ncnumber; 
     private String loginId;
     private String businessUnit;
 
@@ -37,4 +38,13 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     public void setNcsn(long ncsn) {
         this.ncsn = ncsn;
     }
+    
+    public String getncnumber() {
+        return ncnumber;
+    }
+
+    public void setncnumber(String ncnumber) {
+        this.ncnumber = ncnumber;
+    }
+
 }
