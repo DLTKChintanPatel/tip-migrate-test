@@ -29,6 +29,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
 import com.tiptech.tipqaweb.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaweb.dto.DefectLocationResponseDTO;
+import com.tiptech.tipqaweb.dto.MemoRequestDTO;
+import com.tiptech.tipqaweb.dto.MemoResponseDTO;
 import com.tiptech.tipqaweb.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
@@ -83,6 +85,9 @@ public class NonconformanceService {
     @Autowired
     DefectLocationDAO defectLocationDAO;
     
+    @Autowired
+    MemoService memoService;
+    
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
     public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{          
@@ -96,7 +101,18 @@ public class NonconformanceService {
         NonconformanceDTO ncResponse = new NonconformanceDTO();
 //        Nonconform nonconformance = nonconformanceDAO.getNonconformance(aRequest.getNcsn(), aRequest.getBusinessUnit());
         Nonconform nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
-        BeanUtils.copyProperties(nonconformance, ncResponse, PropertyHelper.getNullPropertyNames(nonconformance));
+        PropertyHelper.copyProperties(nonconformance, ncResponse, PropertyHelper.getNullPropertyNames(nonconformance));
+        
+        List<NcLineDTO> nclines = getNclineDTOs(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        List<TraceableElementDTO> traceableElements = getTraceableElements(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        List<NcSerialCreateDTO> serialCreates = getSerialCreates(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        
+        syncSerials(nclines, traceableElements, serialCreates);
+        
+        ncResponse.setNcline(nclines);
+        ncResponse.setSerialMaster(traceableElements);
+        ncResponse.setSerialCreate(serialCreates);
+
         ncResponse.setLoginId(aRequest.getLoginId());
         ncResponse.setSeralized(nonconformance.getNcSerials().equals("T"));
         ncResponse.setLotControlled(nonconformance.getNcLotControlled().equals("T"));
@@ -111,6 +127,79 @@ public class NonconformanceService {
         }
         
         return ncResponse;
+    }
+    
+    private List<TraceableElementDTO> getTraceableElements(long ncsn, String businessUnit) {
+        List<NcSerialMaster> ncSerialMasters = nonconformanceDAO.getNcSerialMasters(ncsn, businessUnit);
+        List<TraceableElementDTO> traceableElements = new ArrayList();
+        
+        for (NcSerialMaster master : ncSerialMasters) {
+            TraceableElementDTO element = new TraceableElementDTO();
+            PropertyHelper.copyProperties(master, element, PropertyHelper.getNullPropertyNames(master));
+            element.setSerialNumber(master.getSn());
+            element.setTransactSn(master.getNcTransactSn());
+
+            traceableElements.add(element);
+        }
+        
+        return traceableElements;
+    }
+    
+    private List<NcSerialCreateDTO> getSerialCreates(long ncsn, String businessUnit) {
+        List<NcSerialCreate> ncSerialCreates = nonconformanceDAO.getNcSerialCreates(ncsn, businessUnit);
+        List<NcSerialCreateDTO> traceableElements = new ArrayList();
+        
+        for (NcSerialCreate master : ncSerialCreates) {
+            NcSerialCreateDTO element = new NcSerialCreateDTO();
+            PropertyHelper.copyProperties(master, element, PropertyHelper.getNullPropertyNames(master));
+            
+            traceableElements.add(element);
+        }
+        
+        return traceableElements;
+    }
+    
+    private List<NcLineDTO> getNclineDTOs(long ncsn, String businessUnit) {
+        List<NcLineDTO> ncLineDTOs = new ArrayList();
+        
+        List<Ncline> nclineRecords = nonconformanceDAO.getNclines(ncsn, businessUnit);
+                
+        for (Ncline ncline : nclineRecords) {
+            NcLineDTO dto = new NcLineDTO();
+            PropertyHelper.copyProperties(ncline, dto, PropertyHelper.getNullPropertyNames(ncline));
+            
+            MemoRequestDTO memoReq = new MemoRequestDTO();
+            memoReq.setModuleType("NC");
+            memoReq.setMtsn(dto.getDescriptionMtsn());
+            memoReq.setrStatus("A");
+            MemoResponseDTO memo = memoService.getMemoText(memoReq, dto.getBusinessUnit());
+            
+            dto.setDescription(memo.getText());
+            
+            ncLineDTOs.add(dto);
+        } 
+        
+        return ncLineDTOs;  
+    }
+    
+    private void syncSerials(List<NcLineDTO> lines, List<TraceableElementDTO> traceableElements, List<NcSerialCreateDTO> serialCreates) {
+        Map<Long, String> transactToSerial = new HashMap();
+        Map<String, NcLineDTO> letterToLine = new HashMap(); 
+        
+        traceableElements.forEach((element) -> {
+            transactToSerial.put(element.getTransactSn(), element.getSerialNumber());
+        });
+        
+        lines.forEach((line) -> {
+            line.setSerials(new ArrayList());
+            letterToLine.put(line.getNcLetter(), line);
+        });
+        
+        serialCreates.forEach((record) -> {
+            record.setSerialNumber(transactToSerial.get(record.getNcTransactSn()));
+            NcLineDTO line = letterToLine.get(record.getNcLetter());
+            line.getSerials().add(record.getSerialNumber());
+        });
     }
     
     public NonconformanceDTO createNcFromOtherModule(NonconformanceLinkedCreateRequestDTO aRequest) throws Exception {
@@ -644,7 +733,6 @@ public class NonconformanceService {
             }
             
             BeanUtils.copyProperties(ncline, dto, PropertyHelper.getNullPropertyNames(ncline));
-            dto.setDescriptionMTSN(ncline.getNclineMtsn());
         }
         
         return dtos;
