@@ -286,7 +286,7 @@ public class InspectionDAO extends BaseDAO {
         }
     }
 
-    public void saveGHostTrans(GHostTrans gHostTrans) throws Exception {
+    public long saveGHostTrans(GHostTrans gHostTrans) throws Exception {
         Transaction tx = null;
         ZNextId gHostTransNext = null;
         Session session = sessionFactory.openSession();
@@ -309,7 +309,13 @@ public class InspectionDAO extends BaseDAO {
             Exception exception = new Exception(e);
             throw exception;
         }
-
+        //Get gHostTransPK, from transId and businessUnit.  Used for populating child traceable records in GHostTransDisp. 
+        session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GHostTrans.class);
+        cr.add(Restrictions.eq("transId", gHostTrans.getTransId()));
+        cr.add(Restrictions.eq("businessUnit", gHostTrans.getBusinessUnit()));
+        gHostTrans = (GHostTrans) cr.uniqueResult();        
+        return gHostTrans.getGHostTransPk();
     }
 
     public void saveGHostTransDisp(GHostTransDisp gHostTransDisp) throws Exception {

@@ -54,6 +54,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import org.apache.commons.beanutils.BeanUtils;
+import org.hibernate.Criteria;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -251,10 +253,7 @@ public class InspectionService {
             gHostTrans.setInspId(ipsn);
             gHostTrans.setInspBy(null);
             gHostTrans.setDateModified(dateUtils.getCurrentSQLDate());
-            inspectionDAO.saveGHostTrans(gHostTrans);
-            
-            long thepk = gHostTrans.getGHostTransPk();  // GHostTransPk
-            logger.info(thepk);
+            long gHostTransPk = inspectionDAO.saveGHostTrans(gHostTrans);
             
             for (SerialDTO serialDTO : inspectionResponseDTO.getSerialList()) {
                 GHostTransDisp gHostTransDisp = null;
@@ -272,7 +271,7 @@ public class InspectionService {
                 gHostTransDisp.setSerialNum(serialDTO.getSerialNum());
                 gHostTransDisp.setHostOrderNumber(hostOrderNumber);
                 gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
-                gHostTransDisp.setgHostTransPk(thepk);
+                gHostTransDisp.setgHostTransPk(gHostTransPk);
                 inspectionDAO.saveGHostTransDisp(gHostTransDisp);
             }
         }
@@ -455,6 +454,7 @@ public class InspectionService {
             inspectionResponseDTO.setPartGroup(gItemMaster.getPartGroup());
             inspectionResponseDTO.setCommRefNum(gItemMaster.getCommRefNum());
             inspectionResponseDTO.setPartCriticalityCode(gItemMaster.getPartCriticalityCode());
+            //todo: set part description
         }
 
         inspectionResponseDTO.setInspStatus("S");
