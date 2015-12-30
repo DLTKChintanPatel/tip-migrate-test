@@ -23,3 +23,7 @@ tcdetail hr {
     background-color: black;
     height: 2px;
 }
+
+tcdetail .dx-pager{
+  padding: 1px;
+}
