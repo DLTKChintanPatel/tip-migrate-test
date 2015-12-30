@@ -15,6 +15,193 @@
             integrity="sha512-K1qjQ+NcF2TYO/eI3M6v8EiNYZfA95pQumfvcVrTHtwQVDG+aHRqLi/ETn2uB+1JqwYqVG3LIvdm9lj6imS/pQ=="
             crossorigin="anonymous"></script>
     <link rel="stylesheet" href="styles/shell.css">
+    <script>
+        var dummy = false;
+
+        function changeDummy() {
+            console.log("Dummy is ", dummy, " flipping");
+            dummy = !dummy;
+            console.log("Dummy is now ", dummy);
+        }
+
+        var ipInspectionPostMessage = {
+            loginId: "jpc",
+            businessUnit: "ORA",
+            orderNum: "JMW121515-1",
+            operation: "INSP",
+            stepOrder: 20,
+            subStepOrder: 1,
+            serials: ["MK00005", "MK00006", "MK00007"],
+            ipType: "DEFAULT",
+            lotQty: null,
+            location: null,
+            factory: null,
+            workCenter: null,
+            drawingRev: null,
+            releaseNum: null,
+            warehouse: null,
+            programCode: null,
+            processCodes: null
+        };
+
+        var nonconformancePostMessage = {
+            atRework: "N",
+            loginId: "jmw",
+            businessUnit: "ORA",
+            orderNum: "JMW122715-10",
+            operation: "INSP",
+            stepOrder: "20",
+            subStepOrder: "1",
+            serials: [
+                "MK90114",
+                "MK90115",
+                "MK90116",
+                "MK90117",
+                "MK90118",
+                "MK90119",
+                "MK90120",
+                "MK90121",
+                "MK90122",
+                "MK90123"
+            ],
+            lotQty: null,
+            ncType: null,
+            partNum: null,
+            partRev: null,
+            inspectionQty: null,
+            ncQty: null,
+            drawingNum: null,
+            drawingRev: null,
+            supplierPart: null,
+            buyer: null,
+            summary: null,
+            customerNum: null,
+            commodity: null,
+            contract: null,
+            project: null,
+            priority: null,
+            programCode: null,
+            planner: null,
+            location: null,
+            partCost: null,
+            factory: null,
+            workCenter: null,
+        };
+
+
+        //var nonconformancePostMessage = {
+        //    atRework: "N",
+        //    businessUnit: "DEM",
+        //    buyer: "44503218",
+        //    commodity: "CCA",
+        //    contract: "111548",
+        //    customerNum: "464948",
+        //    drawingNum: "A101",
+        //    drawingRev: "A1",
+        //    factory: "FC 1",
+        //    inspectionQty: 4,
+        //    location: "CALIF",
+        //    loginId: "jpc",
+        //    lotQty: "4",
+        //    ncQty: 4,
+        //    ncType: "PD",
+        //    operation: "INSP02",
+        //    orderNum: "J100714-01",
+        //    partCost: 255,
+        //    partNum: "JDJTST01",
+        //    partRev: "A",
+        //    planner: "44503219",
+        //    priority: "B",
+        //    programCode: "PGC01",
+        //    project: "A1215",
+        //    serials: ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"],
+        //    stepOrder: "10",
+        //    subStepOrder: "1",
+        //    summary: "Wrong Color",
+        //    supplierPart: "0129",
+        //    workCenter: "WC100"
+        //};
+
+        var tcPostMessage = {
+            "businessUnit": "DEM",
+            "masterBusinessUnit": "MBU",
+            "orderNum": "W20345-2",
+            "serialsList": ["20-002", "20-003", "20-001", "20-004"],
+            loginId: "vps"
+        }
+        var tcPostMessage = {
+            "businessUnit": "ORA",
+            "masterBusinessUnit": "MBU",
+            "orderNum": "JMW121615-4",
+            "serialsList": ["YY1001", "20-002", "20-003", "20-001", "20-004"],
+            loginId: "jmw",
+            dummy: false
+        }
+        var tcPostMessage = {
+
+            "businessUnit": "ORA",
+            "masterBusinessUnit": "MBU",
+            "orderNum": "12.29.15",
+            "serialsList": ["MK-UP-0119", "20-002", "20-004"],
+            loginId: "jmw",
+            dummy: false
+        }
+
+        var woPostMessage = {
+            businessUnit: "DEM",
+            masterBusinessUnit: "MBU",
+            orderNum: "IP WO",
+            operation: "SIMPLE IP",
+            stepOrder: 20,
+            subStepOrder: 1,
+            serials: [
+            'B15060107',
+            'B15060108',
+            'B15060109',
+            'B15060110'
+            ],
+            ncType: 'PD',
+            ipType: "DEFAULT",
+            partNum: 'SN'
+        }
+
+
+        //listener for postmessage
+        if (window.addEventListener) {
+            addEventListener("message", listener, false);
+        } else {
+            attachEvent("onmessage", listener);
+        }
+
+        var iframe;
+        var win;
+        var urlToNavigateTo;
+
+        window.onload = function () {
+            iframe = document.getElementById("iframe");
+            win = iframe.contentWindow;
+        };
+
+        function listener(event) {
+            //now url
+            var url = `./index.spa.html#/app/${urlToNavigateTo}`;
+
+            console.log("Child receviedPost message, navigating to url now " + url);
+            iframe.src = url;
+        }
+
+        function setURL(url, data) {
+
+            console.log("Sending Message");
+            urlToNavigateTo = url;
+
+            data.dummyLogin = dummy;
+
+            //get our stuff to sessionStorage first
+            //the child will post back to us once it has the data so that we can navigate to the url
+            win.postMessage(JSON.stringify(data), '*');
+        }
+    </script>
 </head>
 <body>
     <div class="container" id="root">
@@ -62,155 +249,5 @@
             </div>
         </div>
     </div>
-    <script>
-
-
-        var dummy = true;
-
-        function changeDummy() {
-            console.log("Dummy is ", dummy, " flipping");
-            dummy = !dummy;
-            console.log("Dummy is now ", dummy);
-        }
-
-
-        var ipInspectionPostMessage = {
-            loginId: "jpc",
-            businessUnit: "ORA",
-            orderNum: "JMW121515-1",
-            operation: "INSP",
-            stepOrder: 20,
-            subStepOrder: 1,
-            serials: ["MK00005", "MK00006", "MK00007"],
-            ipType: "DEFAULT",
-            lotQty: null,
-            location: null,
-            factory: null,
-            workCenter: null,
-            drawingRev: null,
-            releaseNum: null,
-            warehouse: null,
-            programCode: null,
-            processCodes: null
-        };
-
-        var nonconformancePostMessage = {
-            atRework: "N",
-            businessUnit: "DEM",
-            buyer: "44503218",
-            commodity: "CCA",
-            contract: "111548",
-            customerNum: "464948",
-            drawingNum: "A101",
-            drawingRev: "A1",
-            factory: "FC 1",
-            inspectionQty: 4,
-            location: "CALIF",
-            loginId: "jpc",
-            lotQty: "4",
-            ncQty: 4,
-            ncType: "PD",
-            //operation: "IRD",
-            operation: "INSP02",
-            //orderNum: "123456",
-            orderNum: "J100714-01",
-            partCost: 255,
-            //partNum: "20-8988",
-            partNum: "JDJTST01",
-            partRev: "A",
-            planner: "44503219",
-            priority: "B",
-            programCode: "PGC01",
-            project: "A1215",
-            serials: [ "1007-001", "1007-002", "1007-003", "1007-004", "1007-005" ],
-            stepOrder: "10",
-            subStepOrder: "1",
-            summary: "Wrong Color",
-            supplierPart: "0129",
-            workCenter: "WC100"
-        };
-        
-       var tcPostMessage =   {
-        "businessUnit": "DEM",
-        "masterBusinessUnit": "MBU",
-        "orderNum": "W20345-2",
-        "serialsList": [ "20-002", "20-003", "20-001", "20-004" ],
-        loginId: "vps"
-    }
-         var tcPostMessage = {
-        "businessUnit": "ORA",
-        "masterBusinessUnit": "MBU",
-        "orderNum": "JMW121615-4",
-        "serialsList": [  "YY1001", "20-002", "20-003", "20-001", "20-004" ],
-        loginId: "jmw",
-        dummy: false
-        }
-       var tcPostMessage = {
-
-        "businessUnit": "ORA",
-        "masterBusinessUnit": "MBU",
-        "orderNum": "15.12.18.10",
-        "serialsList": [  "MK-UP-0001", "20-002", "20-004" ],
-        loginId: "jmw",
-        dummy: false
-       }
-       
-        var woPostMessage = {
-			businessUnit: "DEM",
-      		masterBusinessUnit: "MBU",
-      		orderNum: "IP WO",
-      		operation: "SIMPLE IP",
-      		stepOrder: 20,
-      		subStepOrder: 1,
-      		serials:[     
-				'B15060107',
-				'B15060108',
-				'B15060109',
-				'B15060110' 
-			  ],
-			ncType:'PD',
-      		ipType: "DEFAULT",
-			partNum: 'SN'
-        }
-
-
-        //listener for postmessage
-        if (window.addEventListener) {
-            addEventListener("message", listener, false);
-        } else {
-            attachEvent("onmessage", listener);
-        }
-
-        var iframe;
-        var win;
-        var urlToNavigateTo;
-
-        window.onload = function () {
-            iframe = document.getElementById("iframe");
-            win = iframe.contentWindow;
-        };
-
-        function listener(event) {
-            //now url
-            var url = `./index.spa.html#/app/${urlToNavigateTo}`;
-
-            console.log("Child receviedPost message, navigating to url now " + url);
-            iframe.src = url;
-        }
-
-        function setURL(url, data) {
-
-            console.log("Sending Message");
-            urlToNavigateTo = url;
-
-            data.dummyLogin = dummy;
-
-            //get our stuff to sessionStorage first
-            //the child will post back to us once it has the data so that we can navigate to the url
-            win.postMessage(JSON.stringify(data), '*');
-        }
-    </script>
-    </div>
 </body>
-
 </html>
