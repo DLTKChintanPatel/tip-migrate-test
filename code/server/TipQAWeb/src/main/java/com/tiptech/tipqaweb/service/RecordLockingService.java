@@ -17,8 +17,10 @@ public class RecordLockingService {
     public RecordLockingResponseDTO lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
          Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, loginId, businessUnit);
         RecordLockingResponseDTO recordLockingResponse = new RecordLockingResponseDTO();
-        if (lockedResponse == null){
-            recordLockingDAO.lockRecord(lockSN, moduleCode, loginId, businessUnit);
+        if (lockedResponse == null || loginId.equals(lockedResponse[0])){
+            if (lockedResponse == null) {
+                recordLockingDAO.lockRecord(lockSN, moduleCode, loginId, businessUnit);
+            }
             recordLockingResponse.setSuccess(true);
             recordLockingResponse.setMessage("The record has been locked successfully.");
             return recordLockingResponse;
