@@ -58,10 +58,10 @@
                             <div id="traceabilityFilter">
                                 <label>Traceability Filter</label>
                                 <label class="radio-inline">
-                                    <input type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1" ng-model="vm.isMissing"> Missing
+                                    <input type="radio" name="inlineRadioOptions" id="missing" value="Missing" ng-click="vm.traceToggle('Missing')" > Missing
                                 </label>
                                 <label class="radio-inline">
-                                    <input type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2" ng-model="isAllRows"> All Rows
+                                    <input type="radio" name="inlineRadioOptions" id="allRows" value="AllRows" ng-click="vm.traceToggle('All')" checked> All Rows
                                 </label>
                             </div>
                         </div>
@@ -105,7 +105,7 @@
         <div class="col-sm-4">
             <form>
                 <div class="form-group form-group-sm">
-                    <input type="text" class="form-control" id="" placeholder="" ng-model="vm.componentPartNumberFilter">
+                    <input type="text" class="form-control" id="compFilter" ng-change="vm.onChange()" placeholder="" ng-model="vm.componentPartNumberFilter">
                 </div>
             </form>
         </div>

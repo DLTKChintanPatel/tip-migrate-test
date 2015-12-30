@@ -4,10 +4,10 @@ import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
 
 class NcListController extends NonConformanceController {
-    constructor(dataservice, ncListService, $state, $q, domain) {
-        super('ncList', dataservice, $state, $q, domain);
+    constructor(dataService, ncListService, $state, $q, domain) {
+        super('ncList', dataService, $state, $q, domain);
         this.ncListService = ncListService;
-        this.dataservice = dataservice;
+        this.dataservice = dataService;
 
         this.results = null;
         this.gridInstance = null;
@@ -124,16 +124,18 @@ class NcListController extends NonConformanceController {
                 allowedPageSizes: [5, 10, 20]
             },
             onSelectionChanged: (selectedItems) => {
-                var data = selectedItems.selectedRowsData[0];
-                if (data.ncPn) {
-                    this.selectedPartNumber = data.ncPn;
-                } else {
-                    // The Part number that will populate the identification screen on the Nonconformance.
-                    // Part Number is a table driven field in TIPQA™ and could have alidation parameters
-                    // set to require a valid entry. If the value is not passed the Part Number on the TIPQA™ Work Order will be used
-                    this.selectedPartNumber = this.vm.dataservice.getUser().getOrderNum();
-                }
-                this.selectedDescription = data.partDesc;
+                // currently the rowclick is doing nav
+
+                //var data = selectedItems.selectedRowsData[0];
+                //if (data.ncPn) {
+                //    this.selectedPartNumber = data.ncPn;
+                //} else {
+                //    // The Part number that will populate the identification screen on the Nonconformance.
+                //    // Part Number is a table driven field in TIPQA™ and could have alidation parameters
+                //    // set to require a valid entry. If the value is not passed the Part Number on the TIPQA™ Work Order will be used
+                //    this.selectedPartNumber = this.vm.dataservice.getUser().getOrderNum();
+                //}
+                //this.selectedDescription = data.partDesc;
             },
             paging: {
                 pageSize: 8
@@ -144,14 +146,19 @@ class NcListController extends NonConformanceController {
         this.getGridAndData();
     }
     getGridAndData() {
-        const dataservice = this.dataservice;
         return this.ncListService.getData()
             .then(data => {
                 $log.info('Received: ', data);
-                var ds = this.dataservice;
+                // filter out all status that aren't new, wcl or cls
+                $log.info("data.nonconformanceList length before filtering", data.nonconformanceList.length);
+                data.nonconformanceList = lodash.remove(data.nonconformanceList, function(row) {
+                    var status = row.ncStatus.toLowerCase();
+                    return status === 'cls' || status === 'new' || status === 'wcl';
+                });
+                $log.info("data.nonconformanceList length after filtering", data.nonconformanceList.length);
 
                 // filter the results from the server based on ncstatus
-                var atRework = ds.getUser().getAtRework().toLowerCase();
+                var atRework = this.dataservice.getUser().getAtRework().toLowerCase();
                 if (atRework === 'y') {
                     // display NCs from any Operation at a status of WCL
                     this.results = lodash.filter(data.nonconformanceList, function(row) {
@@ -250,5 +257,4 @@ class NcListController extends NonConformanceController {
     }
 }
 
-NcListController.$inject = ['dataService', 'ncListService', '$state', '$q'];
 export default NcListController;
