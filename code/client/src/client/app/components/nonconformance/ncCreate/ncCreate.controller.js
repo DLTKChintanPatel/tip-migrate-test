@@ -214,7 +214,7 @@ class NcCreateController {
                 this.ncRequestDTO = {
                     "businessUnit" : this.businessUnit,
                     "loginId" : this.$state.$current.locals.globals.user.getLoginId(),
-                    "ncsn" : this.ncList[0].sn.split("-")[0]
+                    "ncnumber" : this.ncData.ncnumber
                 }
                 this.getNCData();
             }
@@ -249,12 +249,12 @@ class NcCreateController {
         else{
             this.saveExistingNCData();
         }
+        this.unlockNC();
         this.$state.go("app.nonconformance.nclist");
     }
 
     clickProcess() {
         $log.info("clickProcess");
-        
         this.$state.go("app.nonconformance.ncsecuritygrouploginid", {ncData : this.ncData});
     }
 
@@ -342,6 +342,14 @@ class NcCreateController {
         });
     }
     
+    unlockNC(){
+        this.ncRequestDTO = {
+            "businessUnit" : this.businessUnit,
+            "loginId" : this.$state.$current.locals.globals.user.getLoginId(),
+            "ncsn" : this.ncData.sn.split("-")[0]
+        }
+        this.ncCreateService.unlock(this.ncRequestDTO);
+    }
     getLetterFromNumber(){
         var firstLetter = "";
         var secondLetter = "";
@@ -353,6 +361,9 @@ class NcCreateController {
         }
         secondLetter = String.fromCharCode((this.currentNumber % 26) + 65);
         return firstLetter + secondLetter;
+    }
+    getNumberFromLetter(){
+        
     }
 }
     

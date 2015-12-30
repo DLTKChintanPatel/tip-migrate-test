@@ -15,6 +15,11 @@ class NCSecurityGroupLoginIdService
 		let url = REST.get(this).getUrl() + '/Nonconformances/ProcessToNextStatus';
 		return HTTP.get(this).put(url, data).then(result => result.data);
 	}
+    static dataFactory ($http,restService) {
+    $log.info( 'datafactory');
+    return new NCSecurityGroupLoginIdService($http, restService);
+  }
+
 }
 NCSecurityGroupLoginIdService.dataFactory.$inject = ['$http', 'restService'];
 
