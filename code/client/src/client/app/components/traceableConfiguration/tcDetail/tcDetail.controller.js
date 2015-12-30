@@ -1,40 +1,28 @@
 'use strict';
 import $log from 'hlog';
+import TraceableConfigurationController from '../traceableConfiguration.controller';
 
-class TcDetailController {
-    constructor($state){
+class TcDetailController extends TraceableConfigurationController {
+    constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig) {
+        super('tcDetail', dataService, $state, $stateParams, $q, traceConfig);
         // 31166: Traceable Configuration screen – HTML
 
         this.$state = $state;
         $log.info("TcDetailController!");
+        this.tcDetailService = tcDetailService;
 
-        this.name = 'tcDetail';
-        this.serialNumber = "GE12345";
-        this.operation = "ASBLT";
-        this.partNumber = "UWA12345-001";
-        this.upperLevelComments = "upperLevelComments";
-        this.isMissing = true;
-        this.isAllRows = false;
+        this.serialNumber = "";
+        this.operation = "";
+        this.partNumber = "";
         this.isComplete = true;
         this.isDeviceApproval = true;
-        this.componentPartNumberFilter = "componentPartNumberFilter";
-        this.blankTextArea = "blankTextArea";
+        this.upperLevelComments = "";
+        this.componentPartNumberFilter = "";
+        this.lowerLevelMemo = "";
 
         this.clickViewConfiguration = () => {
             $log.info("clickViewConfiguration");
             $state.go("app.traceableconfiguration.tcdetailconfiguration");
-        };
-        this.clickFirst = () => {
-            $log.info("clickFirst");
-        };
-        this.clickPrevious = () => {
-            $log.info("clickPrevious");
-        };
-        this.clickNext = () => {
-            $log.info("clickNext");
-        };
-        this.clickLast = () => {
-            $log.info("clickLast");
         };
         this.clickSave = () => {
             $log.info("clickSave");
@@ -62,9 +50,6 @@ class TcDetailController {
         this.clickApplyChanges = () => {
             $log.info("clickApplyChanges");
         };
-        this.clickComponentPlus = () => {
-            $log.info("clickComponentPlus");
-        };
         this.clickComponentMinus = () => {
             $log.info("clickComponentMinus");
         };
@@ -89,200 +74,107 @@ class TcDetailController {
             angular.element('#myModal').modal('hide');
         };
 
-        function RenderGrid(){
-            var serialNumbers = [
-                { key: 0, value: '' },
-                { key: 1, value: 'GE1234' },
-                { key: 2, value: 'GE1235' },
-                { key: 3, value: 'GE1236' }
-            ];
-            var lotCodes = [
-                { key: 0, value: '' },
-                { key: 1, value: 'L1222' },
-                { key: 2, value: 'L12234' }
-            ];
-            var heatCodes = [
-                { key:'', value:''},
-                { key:'HC0710', value:'HC0710'},
-                { key:'HC680', value:'HC680'},
-                { key:'HEATAA', value:'HEATAA'}
-            ];
-
-            var lookups = {
-                serialNumbers: {
-                    dataSource: serialNumbers,
-                    valueExpr: 'key',
-                    displayExpr: 'value'
-                },
-                lotCodes : {
-                    dataSource: lotCodes,
-                    valueExpr: 'key',
-                    displayExpr: 'value'
-                },
-                heatCodes:{
-                    dataSource: heatCodes,
-                    valueExpr: 'key',
-                    displayExpr: 'value'}
-            };
-
-            var columns = [
-                {
-                    alignment: "center",
-                    dataField:'ID',
-                    visible:false
-                },
-                {
-                    alignment: "center",
-                    caption:'Serial Number',
-                    cellTemplate: function (container, options) {
-                        //$log.info("SerialNumber", [container, options]);
-                        var data = options.data.SerialNumber;
-                        //$log.info('SerialNumber', data);
-                        if (data !== null && data !== 0 ) {
-                            container[0].innerText = options.displayValue;
-                            container.css('background-color', '#01FFFF');
-                        }
-                    },
-                    dataField:'SerialNumber',
-                    lookup: lookups.serialNumbers
-                },
-                {
-                    alignment: "center",
-                    caption:'Lot Code',
-                    cellTemplate: function (container, options) {
-                        var data = options.data.LotCode;
-                        //$log.info('lotCode', data);
-                        if (data !== null && data !== 0 ) {
-                            container[0].innerText = options.displayValue;
-                            container.css('background-color', '#01FFFF');
-                        }
-                    },
-                    dataField:'LotCode',
-                    lookup: lookups.lotCodes
-                },
-                {
-                    alignment: "center",
-                    caption:'Heat Code',
-                    cellTemplate: function (container, options) {
-                        if(options.displayValue){
-                            var data = options.data.HeatCode;
-                            container[0].innerText = options.displayValue;
-                            container.css('background-color', '#01FFFF');
-                        }
-                    },
-                    dataField:'HeatCode',
-                    lookup: lookups.heatCodes
-                },
-                {
-                    alignment: "center",
-                    caption:'Quantity',
-                    cssClass: 'readonly',
-                    dataField:'Quantity',
-                    allowEditing: false
-                },
-                {
-                    alignment: "center",
-                    caption:'Part Number',
-                    dataField:'PartNumber'
-                },
-                {
-                    alignment: "center",
-                    caption:'Description',
-                    cssClass: 'readonly',
-                    dataField:'Description',
-                    allowEditing: false
-                },
-                {
-                    alignment: "center",
-                    caption:'Ref Designator',
-                    cssClass: 'readonly',
-                    dataField:'ReferenceDesignator',
-                    allowEditing: false
-                },
-                {
-                    alignment: "center",
-                    caption:'Design Revision',
-                    cssClass: 'readonly',
-                    dataField:'DesignRevision',
-                    allowEditing: false
-                }
-            ];
-
-            var dataSource = [
-            {
-                ID:0,
-                SerialNumber:1,
-                LotCode:0,
-                HeatCode:'',
-                Quantity:1,
-                PartNumber:"ABC",
-                Description:"Bracket",
-                ReferenceDesignator:"R17",
-                DesignRevision:"B"
-            },
-            {
-                ID:1,
-                SerialNumber:0,
-                LotCode:1,
-                HeatCode:'',
-                Quantity:3,
-                PartNumber:"123",
-                Description:"Clip",
-                ReferenceDesignator:"",
-                DesignRevision:""
-            },
-            {
-                ID:2,
-                SerialNumber:0,
-                LotCode:2,
-                HeatCode:'',
-                Quantity:3,
-                PartNumber:"456",
-                Description:"Module",
-                ReferenceDesignator:"",
-                DesignRevision:""
-            },
-            {
-                ID:3,
-                SerialNumber:0,
-                LotCode:0,
-                HeatCode:'HC0710',
-                Quantity:1,
-                PartNumber:"TYY77",
-                Description:"Module",
-                ReferenceDesignator:"",
-                DesignRevision:""
-            },
-            {
-                ID:4,
-                SerialNumber:0,
-                LotCode:0,
-                HeatCode:'',
-                Quantity:1,
-                PartNumber:"TYY77",
-                Description:"Module",
-                ReferenceDesignator:"",
-                DesignRevision:""
-            },
-            {
-                ID:5,
-                SerialNumber:0,
-                LotCode:0,
-                HeatCode:'',
-                Quantity:1,
-                PartNumber:"TYY77",
-                Description:"Module",
-                ReferenceDesignator:"",
-                DesignRevision:""
+        this.activate();
+    }
+    
+    clickComponentPlus(){
+            $log.info("clickComponentPlus");
+                var dataGrid = $('#gridContainer').dxDataGrid('instance');
+                let defData = this.tcDetailService.getTcNewDataRowObjDefaults();
+             //   dataGrid.insertRow();
+    };
+    traceToggle(e){
+            $log.info("traceToggle Filter:e", e);
+            if (e == 'Missing'){
+              $("#gridContainer").dxDataGrid('instance').filter(["Missing", "=", true]);
             }
-          ];
+            else{
+              $("#gridContainer").dxDataGrid('instance').filter(["Part Number", "startswith", this.componentPartNumberFilter]);                
+            }
+    }
+    onChange(){
+            $log.info("onChange Filter");
+              $("#gridContainer").dxDataGrid('instance').filter(["Part Number", "startswith", this.componentPartNumberFilter]);
+    }
+    clickFirst(){
+            $log.info("clickFirst");
+            let data = this.traceConfig.getTcData().tclist;
+            let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
+            if (curIndex != 0){
+                this.getGridAndData(data[0]); 
+            }
+    };
+    clickPrevious(){
+            $log.info("clickPrevious");
+            let data = this.traceConfig.getTcData().tclist;
+            let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
+            let newIndex = curIndex-1;
+            if (newIndex >= 0){
+                this.getGridAndData(data[newIndex]); 
+            }
+    };
+    clickNext(){
+            $log.info("clickNext");
+            let data = this.traceConfig.getTcData().tclist;
+            let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
+            let newIndex = curIndex+1;
+            if (newIndex < data.length){
+                this.getGridAndData(data[newIndex]); 
+            }
+    };
+    clickLast(){
+            $log.info("clickLast");
+            let data = this.traceConfig.getTcData().tclist;
+            let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
+            if (curIndex != data.length-1){
+                this.getGridAndData(data[data.length-1]); 
+            }
+    };
 
+     RenderGrid(){
+         
             let result = {
-                columns:columns,
-                dataSource:dataSource,
+                columns:this.tcDetailService.getTcDetailsColumns(),
+                dataSource: this.lowerConfigurationList,
                 editing: {
                     editMode: 'cell',
                     editEnabled: true
+                },
+                selection: {mode: 'single'},
+                onSelectionChanged: (selectedItems) => {
+                    $log.info('onSelectionChanged');
+                    var data = selectedItems.selectedRowsData[0];
+                    this.lowerLevelMemo = this.getLevelComments(data.llCustMtsn);
+                },
+                onEditorPreparing: function(e) { 
+                    $log.info('onEditorPreparing');
+                    if (e.parentType === 'dataRow' && e.dataField === "llSerialNumber") {
+                        e.editorElement.dxSelectBox({ 
+                            dataSource: e.row.data.serialNumberList, 
+                            value: e.value,
+                            onValueChanged: function(ea) { e.setValue(ea.value); }
+                        });
+                        e.cancel = true;
+                        $log.info('onEditorPreparing:Serial', e.row.data.serialNumberList);
+                    }
+                    if (e.parentType === 'dataRow' && e.dataField === "lotCode") {
+                        e.editorElement.dxSelectBox({ 
+                            dataSource: e.row.data.lotCodeList, 
+                            value: e.value,
+                            onValueChanged: function(ea) { e.setValue(ea.value); }
+                        });
+                        e.cancel = true;
+                        $log.info('onEditorPreparing:LotCode', e.row.data.lotCodeList);
+                    }
+                    if (e.parentType === 'dataRow' && e.dataField === "heatCode") {
+                        e.editorElement.dxSelectBox({ 
+                            dataSource: e.row.data.heatCodeList, 
+                            value: e.value,
+                            onValueChanged: function(ea) { e.setValue(ea.value); }
+                        });
+                        e.cancel = true;
+                        $log.info('onEditorPreparing:HeatCode', e.row.data.heatCodeList);
+                    }
                 },
                 paging:{pageSize:4},
                 rowAlternationEnabled:true,
@@ -290,9 +182,98 @@ class TcDetailController {
             };
             return result;
         }
-        this.gridConfiguration = RenderGrid();
+        
+   activate() {
+        //Do we need to check on three parms for this.
+        if (angular.isObject(this.$stateParams.data)) {
+            //make sure we have these
+            this.entryStateParameters = this.$stateParams.data;
+            //these are called in parrallel
+            this.getGridAndData(this.$stateParams.data);
+        }
+    }
+    
+    getLevelComments(mtsnValue) {
+        $log.info('getLevelComments');
+        $log.info(angular.toJson(mtsnValue));
+
+        if (angular.isDefined(mtsnValue) && mtsnValue > 0) {
+            $log.info('ip memo()');
+
+            let parms = {
+                moduleType: "SN",
+                rStatus: "A",
+                mtsn: mtsnValue
+            };
+
+            return this.tcDetailService.getTcMemo(parms)
+                .then(data => {
+                   let comments = data.text;
+                    return comments;
+                });
+        }
+        else {
+            return "";
+        }
+    }
+    
+      getGridAndData(queryData) {
+        $log.info('tc details getData()', queryData);
+
+        return this.tcDetailService.getTcDetail(queryData)
+            .then(data => {
+
+                this.data = data;
+                
+                data.lowerConfigurationList.forEach(function(element) {
+                     element.serialNumberList = [element.llSerialNumber || ''];
+                     element.lotCodeList = [element.lotCode || ''];
+                     element.heatCodeList = [element.heatCode || ''];
+                     element.workOrder = queryData.orderNum;
+                     element.businesUnit = queryData.businessUnit;
+                     element.missingCol = (element.traceBySerialNumber == 'T' && element.llSerialNumber === null) ||
+                                            ((element.traceByLotCode === "T") && element.lotCode === null ) ||
+                                            (element.traceByHeatCode == 'T' && element.heatCode === null);
+                                     
+                     if (!angular.isObject(element.llComponentBomConfigID)){
+                         element.llComponentBomConfigID = 0;
+                     }
+                     else{                         
+                        this.tcDetailService.getTcDropdownListsByRow(element)
+                        .then(rtn => {
+                            element.serialNumberList = (angular.isObject(rtn.serialNumberList) && rtn.serialNumberList.length>0) ? rtn.serialNumberList : [element.llSerialNumber || ''];
+                            element.lotCodeList = (angular.isObject(rtn.lotCodeList) && rtn.lotCodeList.length>0) ? rtn.lotCodeList : [element.lotCode || ''];
+                            element.heatCodeList = (angular.isObject(rtn.heatCodeList) && rtn.heatCodeList.length>0) ? rtn.heatCodeList : [element.heatCode || ''];
+                            $log.warn('getTcDropdownListsByRow():serialNumberList', rtn.serialNumberList);
+                            $log.warn('getTcDropdownListsByRow():lotCodeList', rtn.lotCodeList);
+                            $log.warn('getTcDropdownListsByRow():heatCodeList', rtn.heatCodeList);
+                        });
+                    }
+                }, this);/**/
+
+                //add to ipDataObject
+                this.traceConfig.addTcData(this.data);
+                
+                this.serialNumber = data.ulSerialNumber;
+                this.operation = data.ulOperation;
+                this.partNumber = data.ulPartNumber;
+                this.isComplete = data.isConfigComplete;
+                this.isDeviceApproval = data.deviceApproved;
+
+                //Set the Defect Code dropdown items list
+       //         this.defectCode = data.defectCodeList;
+                
+
+                this.lowerConfigurationList = data.lowerConfigurationList;
+                $log.info('lowerConfigurationList', this.lowerConfigurationList);
+
+                //load grid
+                this.gridConfiguration = this.RenderGrid();
+                this.upperLevelComments = this.getLevelComments(data.ulConfigMTSN);
+                
+                return this.gridConfiguration;
+            });
     }
 }
-
 
 export default TcDetailController;

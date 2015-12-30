@@ -50,3 +50,11 @@ ipinspectiondetail .dropdown-menu {
     min-width: 300px;
     padding: 10px;
 }
+
+ipinspectiondetail .padLeft {
+    padding-left: 5px;
+}
+
+ipinspectiondetail .textarea-smaller {
+    height: 70px;
+}

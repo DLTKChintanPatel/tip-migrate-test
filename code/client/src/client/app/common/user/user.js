@@ -16,7 +16,7 @@ class User {
     }
 
     syncLocal(){
-        $log.error("syncLocal SYNCING");
+        $log.info("syncLocal SYNCING");
         USER_DATA.set(this,angular.merge({}, USER_DATA.get(this), this.$localStorage.initialData));
 
         //FLUSH
@@ -32,19 +32,28 @@ class User {
         return this.getUserData()[key];
     }
 
-     /**
-     * BUISNESS AX
-     */
+    /**
+    * BUISNESS AX
+    */
 
-     setBusinessUnit(businessUnit){
-         let currentBu = this.getBusinessUnit();
-         if(!angular.equals(currentBu,businessUnit)) {
-             $log.info('CURRENT BU = ',currentBu,' setting to ',businessUnit);
-             USER_DATA.get(this)['businessUnit'] = businessUnit;
-         }
-     }
+    setBusinessUnit(businessUnit){
+        let currentBu = this.getBusinessUnit();
+        if(!angular.equals(currentBu,businessUnit)) {
+            $log.info('CURRENT BU = ',currentBu,' setting to ',businessUnit);
+            USER_DATA.get(this)['businessUnit'] = businessUnit;
+        }
+    }
 
-    getLoginId(){
+    getAtRework() {
+        var key = 'atRework';
+        if (this.getUserData().hasOwnProperty(key)) {
+            return this.getUserValue(key);
+        } else {
+            throw "Attempting to access " + key + " which does not exist";
+        }
+    }
+
+        getLoginId(){
         return this.getUserValue('loginId');
     }
 
@@ -87,8 +96,6 @@ class User {
     getLastName(){
         return this.getUserValue('lastName');
     }
-
-
 }
 
 export default User;

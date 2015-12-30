@@ -10,8 +10,7 @@
     "loginId": "vps",
     "lastName": "Systems",
     "firstName": "Portal",
-    "securityGroupMap": {
-        "80": {
+    "consolidatedSecurityGroup": {
             "acSecurityGroupPk": 80,
             "securityGroup": "SUPPLIER",
             "securityDesc": null,
@@ -41,7 +40,6 @@
             "allowModifyAltOperation": "T",
             "limitUserToCurrOp": "T",
             "rstatus": "A"
-        }
     },
     "menuAccessMap": {
         "frmNcProcess": {

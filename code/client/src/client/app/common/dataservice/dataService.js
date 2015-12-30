@@ -9,6 +9,7 @@ class DataService{
     constructor ($q, $http, restService) {
         this.API_BASE_URL = restService.getUrl();
         Q.set(this,$q);
+
         HTTP.set(this,$http);
     }
 
@@ -29,7 +30,9 @@ class DataService{
         let url = this.API_BASE_URL + api;
         let queryJson = angular.toJson(queryData);
 
-        $log.info('DataService::doPut to [',url,'] parms [',queryJson,']');
+        $log.info('DataService::doPut to: ', url);
+        $log.info('DataService::doPut parms: ', queryData);
+
         return HTTP.get(this).put(url, queryJson);
         /*
         var promise = HTTP.get(this).put(url, queryData).then( result => {
@@ -49,6 +52,10 @@ class DataService{
     */
     }
 
+    getMemo(qryParms){
+        return this.doPut('memo',qryParms);
+    }
+
     getNonConformanceReassignPersonOrApprovalGroup(queryData){
         return this.doPut('findPersonOrApprGrp', queryData);
     }
@@ -57,8 +64,20 @@ class DataService{
         return this.doPut('IPInspectionListing',this.getUser().getUserData());
     }
 
+    getTcListing () {
+        return this.doPut('getTraceableConfigurationList',this.getUser().getUserData());
+    }
+
     getIpInspectionDetails (qryParms) {
         return this.doPut('IPInspection',qryParms);
+    }
+
+    getTcDetail (qryParms) {
+        return this.doPut('traceableConfiguration/get',qryParms);
+    }
+
+    getTcDetailDropdowns (qryParms) {
+        return this.doPut('traceableConfiguration/getPickListValues',qryParms);
     }
 
     getIpInspectionDetailsMemo(qryParms){
@@ -80,88 +99,32 @@ class DataService{
         return this.doPut('memo',qryParms);
     }
 
-    login(loginId){
-        return this.doPut('iframe/login',{loginId:loginId});
+    login(loginId, businessUnit){
+        return this.doPut('iframe/login',{"loginId": loginId, "businessUnit": businessUnit});
     }
 
     getNonconformanceList() {
-        $log.info("DataService::getNonconformanceList");
-        var result = {
-            "message": null,
-            "nonconformanceList": [
-              {
-                  "sn": "1007-005",
-                  "ncnumber": "JO00012550",
-                  "ncStatus": "WD",
-                  "operationCode": "INSP02",
-                  "stepOrder": 10,
-                  "ncDateCreat": 1412695950000,
-                  "ncInspector": "jdj",
-                  "ncDateCls": null,
-                  "whoModified": "system",
-                  "ncPn": "JDJTST01",
-                  "partDesc": "JDJ Test Part 01",
-                  "subOrderOrder": 1
-              },
-              {
-                  "sn": "1007-004",
-                  "ncnumber": "JO00012550",
-                  "ncStatus": "WD",
-                  "operationCode": "INSP02",
-                  "stepOrder": 10,
-                  "ncDateCreat": 1412695950000,
-                  "ncInspector": "jdj",
-                  "ncDateCls": null,
-                  "whoModified": "system",
-                  "ncPn": "JDJTST01",
-                  "partDesc": "JDJ Test Part 01",
-                  "subOrderOrder": 1
-              },
-              {
-                  "sn": "1007-001",
-                  "ncnumber": "JO00012550",
-                  "ncStatus": "WD",
-                  "operationCode": "INSP02",
-                  "stepOrder": 10,
-                  "ncDateCreat": 1412695950000,
-                  "ncInspector": "jdj",
-                  "ncDateCls": null,
-                  "whoModified": "system",
-                  "ncPn": "JDJTST01",
-                  "partDesc": "JDJ Test Part 01",
-                  "subOrderOrder": 1
-              },
-              {
-                  "sn": "1007-002",
-                  "ncnumber": "JO00012550",
-                  "ncStatus": "WD",
-                  "operationCode": "INSP02",
-                  "stepOrder": 10,
-                  "ncDateCreat": 1412695950000,
-                  "ncInspector": "jdj",
-                  "ncDateCls": null,
-                  "whoModified": "system",
-                  "ncPn": "JDJTST01",
-                  "partDesc": "JDJ Test Part 01",
-                  "subOrderOrder": 1
-              },
-              {
-                  "sn": "1007-003",
-                  "ncnumber": "JO00012550",
-                  "ncStatus": "WD",
-                  "operationCode": "INSP02",
-                  "stepOrder": 10,
-                  "ncDateCreat": 1412695950000,
-                  "ncInspector": "jdj",
-                  "ncDateCls": null,
-                  "whoModified": "system",
-                  "ncPn": "JDJTST01",
-                  "partDesc": "JDJ Test Part 01",
-                  "subOrderOrder": 1
-              }
-            ]
+        var userData = this.getUser().getUserData();
+        var request = {
+            "businessUnit": userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "partNum": userData.partNum,
+            "orderNum": userData.orderNum,
+            "operation": userData.operation,
+            "serialsList": userData.serials,
+            "stepOrder": userData.stepOrder,
+            "subStepOrder": userData.subStepOrder
         };
-    return Q.get(this).when(result);
+        // do more error checking
+        return this.doPut('getNonconformanceList', request);
+    }
+    
+    getAdhocAttachment(attachmentRequest) {
+        return this.doPut('getAttachment', attachmentRequest);    
+    }
+
+    saveInspection(saveRequest) {
+        return this.doPut('IPInspection/save', saveRequest);
     }
 
     static factory($q, $http, restService) {

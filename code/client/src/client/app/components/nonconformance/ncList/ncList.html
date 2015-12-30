@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-xs-9 h2 margin2">Nonconformance Status</div>
         <div class="col-xs-3">
-            <div id="createNC" class="btn btn-default" ng-click="vm.navToCreateNC()">Create NC</div>
+            <div id="createNC" class="btn btn-default" ng-click="vm.clickCreateNonconformance()" ng-disabled="vm.isDisabledCreateNonconformance">Create NC</div>
         </div>
     </div>
     <div class="row">
@@ -14,11 +14,11 @@
         <div class="form-inline">
             <div class='col-xs-6'>
                 <label for="txtPartNumber">Part Number:</label>
-                <input type="text" class="form-control" readonly id="txtPartNumber">
+                <input type="text" class="form-control" readonly id="txtPartNumber" ng-model="vm.selectedPartNumber">
             </div>
             <div class='col-xs-6'>
                 <label for="txtDescription">Description:</label>
-                <input type="text" class="form-control" readonly id="txtDescription">
+                <input type="text" class="form-control" readonly id="txtDescription" ng-model="vm.selectedDescription">
             </div>
         </div>
     </div>
@@ -29,7 +29,7 @@
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+            <div id="gridContainer" dx-data-grid="vm.gridConfig"></div>
         </div>
     </div>
 </div>

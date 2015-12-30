@@ -1,219 +1,116 @@
 'use strict';
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
+import lodash from 'lodash';
 
-class NcListController extends NonConformanceController{
-
-    constructor(dataService, ncListService, $state, $q) {
-        super('ncList',dataService, $state, $q);
-
+class NcListController extends NonConformanceController {
+    constructor(dataService, ncListService, $state, $q, domain) {
+        super('ncList', dataService, $state, $q, domain);
         this.ncListService = ncListService;
+        this.dataservice = dataService;
 
-        $log.info("NcListController Constructor");
-        this.gridDataSourceConfiguration = {
-            store: [
-                {
-                    SerialNumber: 'GE12446',
-                    NCNumber: 'PD00011234',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/15/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12447',
-                    NCNumber: 'PD00011234',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12448',
-                    NCNumber: 'PD00011234',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '34f778',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12449',
-                    NCNumber: 'PD00011234',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12450',
-                    NCNumber: 'PD00011234',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/1/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '24f5',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12451',
-                    NCNumber: 'PD00011239',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/17/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '1234',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12452',
-                    NCNumber: 'PD00011240',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: 'ghj5644',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12453',
-                    NCNumber: 'PD00011241',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/17/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '6deg',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12454',
-                    NCNumber: 'PD00011241',
-                    Status: 'CLS',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/17/2015',
-                    CompletedBy: 'mjk1234',
-                    PartNumber: '345df',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12455',
-                    NCNumber: 'PD00011242',
-                    Status: 'WCL',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '',
-                    CompletedBy: '',
-                    PartNumber: '345345d',
-                    Description: 'Some Description'
-                },
-                {
-                    SerialNumber: 'GE12455',
-                    NCNumber: 'PD00011244',
-                    Status: 'WD',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SubStepOrder: 1,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '',
-                    CompletedBy: '',
-                    PartNumber: '124',
-                    Description: 'Some Description'
-                }
-            ]
+        this.results = null;
+        this.gridInstance = null;
+        this.selectedPartNumber = null;
+        this.selectedDescription = null;
+        this.gridConfig = null;
+        this.flag = false;
+        this.isDisabledCreateNonconformance = true;
+
+        this.navigateBasedOnStatus = (data) => {
+            var status = data.ncStatus.toLowerCase();
+
+            switch (status) {
+            case 'new':
+                this.navigateToCreate(data);
+                break;
+            case 'wcl':
+                this.navigateToClosure(data);
+                break;
+            case 'cls':
+                this.navigateToClosure(data);
+                break;
+            default:
+                $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
+                break;
+            }
         };
-
         this.activate();
     }
-
-    get gridConfiguration() {
-        var gridColumns = [
-                  {
-                      alignment: 'center',
-                      dataField: 'SerialNumber'
-                  },{
-                      alignment: 'center',
-                      dataField: 'NCNumber',
-                      caption: 'NC Number'
-                  },{
-                      alignment: 'center',
-                      dataField: 'Status'
-                  },{
-                      alignment: 'center',
-                      dataField: 'StepOrder'
-                  },{
-                      alignment: 'center',
-                      dataField: 'Operation'
-                  },{
-                      alignment: 'center',
-                      dataField: 'SubStepOrder'
-                  },{
-                      alignment: 'center',
-                      dataField: 'DateStarted'
-                  },{
-                      alignment: 'center',
-                      dataField: 'StartedBy'
-                  },{
-                      alignment: 'center',
-                      dataField: 'DateCompleted'
-                  },{
-                      alignment: 'center',
-                      dataField: 'CompletedBy'
-                  }
-        ];
-        let result = {
-            dataSource: this.gridDataSourceConfiguration,
-            columns: gridColumns,
-            wordWrapEnabled: true,
+    activate() {
+        this.gridConfig = {
+            bindingOptions: {
+                dataSource: 'vm.results'
+            },
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            //cellClick: (e) => {
+            //    debugger;
+            //},
+            columns: [
+                {
+                    alignment: 'center',
+                    dataField: 'sn',
+                    caption: 'Serial Number'
+                }, {
+                    alignment: 'center',
+                    dataField: 'ncnumber',
+                    caption: 'NC Number'
+                    //,
+                    //cellTemplate: function (container, options) {
+                    //    var text = options.displayValue;
+                    //    container[0].innerHTML = "<span class='ncnumber'>"
+                    //        + text
+                    //        + "</span><button type='button' class='btn btn-default btn-xs'><span class='glyphicon glyphicon-search' aria-hidden='true'></span></button>";
+                    //},
+                    //width:125
+                }, {
+                    alignment: 'center',
+                    dataField: 'ncStatus',
+                    caption: 'Status'
+                }, {
+                    alignment: 'center',
+                    dataField: 'stepOrder',
+                    caption: 'Step Order'
+                }, {
+                    alignment: 'center',
+                    dataField: 'operationCode',
+                    caption: 'Operation'
+                }, {
+                    alignment: 'center',
+                    dataField: 'subStepOrder',
+                    caption: 'Sub Step Order'
+                }, {
+                    alignment: 'center',
+                    dataField: 'ncDateCreat',
+                    dataType: 'date',
+                    caption: 'Date Started'
+                }, {
+                    alignment: 'center',
+                    dataField: 'ncInspector',
+                    caption: 'Started By'
+                }, {
+                    alignment: 'center',
+                    dataField: 'ncDateCls',
+                    dataType: 'date',
+                    caption: 'Date Completed'
+                }, {
+                    alignment: 'center',
+                    dataField: 'whoModified',
+                    caption: 'Completed By'
+                }
+            ],
+            headerFilter: {
+                visible: true
+            },
             rowAlternationEnabled: true,
-            onRowClick: function (selecteditems) {
-                this.vm.$state.go("app.nonconformance.ncclosure");
+            onRowClick: (e) => {
+                this.navigateBasedOnStatus(e.data);
+            },
+            onInitialized: (e) => {
+                $log.info('Setting gridInstance to ', e.component);
+                this.gridInstance = e.component;
+                this.gridInstance.clearSelection();
             },
             selection: { mode: 'single' },
             stateStoring: {
@@ -221,39 +118,142 @@ class NcListController extends NonConformanceController{
                 type: 'localStorage',
                 storageKey: 'ncListingStorage'
             },
-            headerFilter: {
-                visible: true
-            },
-            paging: {
-                pageSize: 10
-            },
             pager: {
                 showPageSizeSelector: true,
                 showNavigationButtons: true,
                 allowedPageSizes: [5, 10, 20]
-            }
+            },
+            onSelectionChanged: (selectedItems) => {
+                // currently the rowclick is doing nav
+
+                //var data = selectedItems.selectedRowsData[0];
+                //if (data.ncPn) {
+                //    this.selectedPartNumber = data.ncPn;
+                //} else {
+                //    // The Part number that will populate the identification screen on the Nonconformance.
+                //    // Part Number is a table driven field in TIPQA™ and could have alidation parameters
+                //    // set to require a valid entry. If the value is not passed the Part Number on the TIPQA™ Work Order will be used
+                //    this.selectedPartNumber = this.vm.dataservice.getUser().getOrderNum();
+                //}
+                //this.selectedDescription = data.partDesc;
+            },
+            paging: {
+                pageSize: 8
+            },
+            wordWrapEnabled: true
         };
 
-        return result;
+        this.getGridAndData();
     }
+    getGridAndData() {
+        return this.ncListService.getData()
+            .then(data => {
+                $log.info('Received: ', data);
+                // filter out all status that aren't new, wcl or cls
+                $log.info("data.nonconformanceList length before filtering", data.nonconformanceList.length);
+                data.nonconformanceList = lodash.remove(data.nonconformanceList, function(row) {
+                    var status = row.ncStatus.toLowerCase();
+                    return status === 'cls' || status === 'new' || status === 'wcl';
+                });
+                $log.info("data.nonconformanceList length after filtering", data.nonconformanceList.length);
 
-    navToIpInspectionDetail() {
-        $log.info("navToIpInspectionDetail");
-        this.$state.go("app.nonconformance.nctaskplan");
-    }
+                // filter the results from the server based on ncstatus
+                var atRework = this.dataservice.getUser().getAtRework().toLowerCase();
+                if (atRework === 'y') {
+                    // display NCs from any Operation at a status of WCL
+                    this.results = lodash.filter(data.nonconformanceList, function(row) {
+                        return row.ncStatus.toLowerCase() === 'wcl';
+                    });
+                }
+                if (atRework === 'n') {
+                    // Normal display or create functionality.
+                    this.results = data.nonconformanceList;
+                }
+                $log.info('RESULTS: ', this.results);
 
-    navToCreateNC() {
-        $log.info("navToCreateNC");
-        this.$state.go("app.nonconformance.ncserialnumbersallocatecreate");
-    }
+                var serialnumbersHost = lodash.uniq(this.dataservice.getUser().getSerials());
 
-    activate() {
-        var promises = [this.ncListService.getData()];
-        return this.$q
-            .all(promises)
-            .then(function(data) {
-                $log.info(data);
+                // set button
+                //7. If all serial numbers from the host are allocated on the Nonconformances listed then disable the NC Create button.
+                // All serial numbers are allocated and no more NCs can be created.
+                var serialnumbersFromServer = [];
+                lodash.forEach(data.nonconformanceList, function(row) {
+                    serialnumbersFromServer.push(row.sn);
+                });
+                serialnumbersFromServer = lodash.uniq(serialnumbersFromServer);
+
+                // that is inclusive of all serial numbers passed in from the host then,
+                var unallocatedSerialNumbers = lodash.xor(serialnumbersFromServer, serialnumbersHost);
+                $log.info('unallocatedSerialNumbers', unallocatedSerialNumbers);
+                var serialNumbersAreAllAllocated = unallocatedSerialNumbers.length === 0;
+
+                if (serialNumbersAreAllAllocated) {
+                    $log.info('All Serial Numbers are allocated so create nc is NOT allowed');
+                } else {
+                    $log.info('Not all Serial Numbers are allocated so create nc is allowed');
+                }
+                if (atRework === 'y') {
+                    $log.info("atRework is 'y' so create nc is not allowed");
+                }
+                // Rework Operation.  Y
+                //      Indicates nonconformance is being launched from the rework 0997 Operation
+                //      The Operation code is ignored
+                //      Create NC Button is disabled
+                //      display NCs from any Operation at a status of WCL.
+                // Rework Operation.  N
+                //      Not a rework.  Normal display or create functionality.
+
+                if (atRework === 'y' || serialNumbersAreAllAllocated) {
+                    // button is disabled
+                    this.isDisabledCreateNonconformance = true;
+                } else {
+                    // button is enabled
+                    this.isDisabledCreateNonconformance = false;
+                }
+
+
+                // 8.
+                // If there is only 1 unique NC Number record returned from the server
+                //      that is inclusive of all serial numbers passed in from the host then,
+                // if the NC Status is "NEW",  navigate to the NC Create screen,
+                // else navigate to "NC Closure" screen.
+                var ncnumbers = [];
+                lodash.forEach(data.nonconformanceList, function(row) {
+                    ncnumbers.push(row.ncnumber);
+                });
+                var uniqueNcNumbers = lodash.uniq(ncnumbers).length;
+
+                if (uniqueNcNumbers === 1) {
+                    $log.info('If there is only 1 unique NC Number record returned from the server');
+                    $log.info('that is inclusive of all serial numbers passed in from the host then');
+                    if (serialNumbersAreAllAllocated) {
+                        if (data.nonconformanceList[0].ncStatus.toLowerCase() === 'new') {
+                            $log.info('if the NC Status is "NEW",  navigate to the NC Create screen');
+                            this.navigateToCreate(data.nonconformanceList);
+                        } else {
+                            $log.info('navigate to "NC Closure" screen.');
+                            this.navigateToClosure(data.nonconformanceList);
+                        }
+                    } else {
+                        $log.info('If there is only one unique NC Number but does not include all serial numbers passed in from the host then populate the grid and auto select (highlight) the first row.');
+                    }
+                } else {
+                    $log.info('If there are more than 1 unique NC Number records returned from the server, populate the grid and auto select (highlight) the first row.');
+                }
+
+                if (data.nonconformanceList.length === 0) {
+                    $log.info('If no rows are returned from the server query then the system creates a new NC record.');
+                    this.navigateToCreate(null);
+                }
             });
+    }
+    clickCreateNonconformance() {
+        if (this.isDisabledCreateNonconformance) {
+            $log.info('isDisabledCreateNonconformance');
+        } else {
+            $log.info('isDisabledCreateNonconformance');
+            this.navigateToSerialNumbersAssign(null);
+        }
     }
 }
 

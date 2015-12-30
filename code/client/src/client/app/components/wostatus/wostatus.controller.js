@@ -2,444 +2,16 @@
 import $log from 'hlog';
 
 class WostatusController {
-    constructor(){
+    constructor($log, WOStatusService, $stateParams){
         // 31171: WO Status screen – HTML
-
+        $log.info('WOStatusService',WOStatusService);
+        this.$stateParams = $stateParams;
         this.name = 'wostatus';
+        this.wostatusservice = WOStatusService;
         this.toggleButtonText = 'Show Current Operation';
         this.toggleLabelText = 'View all Operations';
         this.viewAll = true;
-        this.gridDataSourceInspections = {
-            store: [
-                {
-                    SerialNumber: 'GE12446',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SequenceNumber: 11234,
-                    Status: 'C',
-                    DateStarted: '8/15/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    LinkedNc: 'NC000001',
-                    NcStatus: 'WCL'
-                },
-                {
-                    SerialNumber: 'GE12447',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SequenceNumber: 11234,
-                    Status: 'C',
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    LinkedNc: 'NC000002',
-                    NcStatus: 'WPD'
-                },
-                {
-                    SerialNumber: 'GE12448',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SequenceNumber: 11234,
-                    Status: 'C',
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    LinkedNc: 'NC000003',
-                    NcStatus: 'WPD'
-                },
-                {
-                    SerialNumber: 'GE12449',
-                    Operation: 'INSP',
-                    StepOrder: 10,
-                    SequenceNumber: 11237,
-                    Status: 'C',
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    LinkedNc: 'NC000004',
-                    NcStatus: 'WPD'
-                },
-                {
-                    SerialNumber: 'GE12450',
-                    Operation: 'INSP',
-                    StepOrder: 20,
-                    SequenceNumber: 11237,
-                    Status: 'C',
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    LinkedNc: 'NC000005',
-                    NcStatus: 'WPD'
-                },
-                {
-                    SerialNumber: 'GE12451',
-                    Operation: 'INSP',
-                    StepOrder: 20,
-                    SequenceNumber: 11239,
-                    Status: 'C',
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    LinkedNc: 'NC000006',
-                    NcStatus: 'WPD'
-                },
-                {
-                    Operation: 'INSP',
-                    StepOrder: 20,
-                    SerialNumber: 'GE12452',
-                    SequenceNumber: 11240,
-                    Status: 'C',
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    LinkedNc: 'NC000007',
-                    NcStatus: 'CLS'
-                },
-                {
-                    SerialNumber: 'GE12453',
-                    Operation: 'INSP',
-                    StepOrder: 20,
-                    SequenceNumber: 11240,
-                    Status: 'C',
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    LinkedNc: 'NC000008',
-                    NcStatus: 'CLS'
-                },
-                {
-                    SerialNumber: 'GE12454',
-                    Operation: 'INSP',
-                    StepOrder: 20,
-                    SequenceNumber: 11240,
-                    Status: 'C',
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    LinkedNc: 'NC000009',
-                    NcStatus: 'WPD'
-                },
-                {
-                    SerialNumber: 'GE12455',
-                    Operation: 'INSP',
-                    StepOrder: 20,
-                    SequenceNumber: 11240,
-                    Status: 'C',
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    LinkedNc: 'NC000010',
-                    NcStatus: 'NEW'
-                },
-                {
-                    SerialNumber: 'GE12456',
-                    Operation: 'INSP',
-                    StepOrder: 30,
-                    SequenceNumber: 11240,
-                    Status: 'C',
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    LinkedNc: 'NC000011',
-                    NcStatus: 'NEW'
-                }
-            ]
-        };
-        this.gridDataSourceTrace = {
-            store: [
-                {
-                    SerialNumber: 'GE12446',
-					Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12447',
-					Operation: 'ASBLT',
-                    ConfigurationComplete: true,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12448',
-					Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: true,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12449',
-					Operation: 'ASBLT',
-                    ConfigurationComplete: true,
-                    DeviceApproved: true,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12450',
-					Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12451',
-					Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12452',
-					Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12453',
-					Operation: 'ASBLT',
-                    ConfigurationComplete: true,
-                    DeviceApproved: true,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12454',
-					Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: true,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12455',
-					Operation: 'ASBLT',
-                    ConfigurationComplete: true,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-                },
-                {
-                    SerialNumber: 'GE12456',
-                    Operation: 'ASBLT',
-                    ConfigurationComplete: false,
-                    DeviceApproved: false,
-                    DateStarted: '8/16/2015',
-                    StartedBy: 'mjk1234',
-                    DateCompleted: '8/16/2015',
-                    CompletedBy: 'mjk1234',
-                    DateApproved: '8/16/2015',
-                    ApprovedBy: 'mjk1234'
-				}
-            ]
-        };
-
-        this.gridDataSourceNonconformance = {
-            store: [
-                    {
-                        SerialNumber: 'GE12446',
-                        NCNumber: 'PD00011234',
-                        Status: 'CLS',
-                        Operation: 'INSP',
-                        StepOrder: 10,
-                        SubStepOrder: 1,
-                        DateStarted: '8/15/2015',
-                        StartedBy: 'mjk1234',
-                        DateCompleted: '8/16/2015',
-                        CompletedBy: 'mjk1234',
-                        PartNumber: '1234',
-                        Description: 'Some Description'
-                    },{
-                        SerialNumber: 'GE12447',
-                        NCNumber: 'PD00011234',
-                        Status: 'CLS',
-                        Operation: 'INSP',
-                        StepOrder: 10,
-                        SubStepOrder: 1,
-                        DateStarted: '8/16/2015',
-                        StartedBy: 'mjk1234',
-                        DateCompleted: '8/16/2015',
-                        CompletedBy: 'mjk1234',
-                        PartNumber: '1234',
-                        Description: 'Some Description'
-                    },{
-                        SerialNumber: 'GE12448',
-                        NCNumber: 'PD00011234',
-                        Status: 'CLS',
-                        Operation: 'INSP',
-                        StepOrder: 10,
-                        SubStepOrder: 1,
-                        DateStarted: '8/16/2015',
-                        StartedBy: 'mjk1234',
-                        DateCompleted: '8/16/2015',
-                        CompletedBy: 'mjk1234',
-                        PartNumber: '34f778',
-                        Description: 'Some Description'
-                    },{
-                        SerialNumber: 'GE12449',
-                        NCNumber: 'PD00011234',
-                        Status: 'CLS',
-                        Operation: 'INSP',
-                        StepOrder: 10,
-                        SubStepOrder: 1,
-                        DateStarted: '8/16/2015',
-                        StartedBy: 'mjk1234',
-                        DateCompleted: '8/16/2015',
-                        CompletedBy: 'mjk1234',
-                        PartNumber: '1234',
-                        Description: 'Some Description'
-                    },{
-                        SerialNumber: 'GE12450',
-                        NCNumber: 'PD00011234',
-                        Status: 'CLS',
-                        Operation: 'INSP',
-                        StepOrder: 10,
-                        SubStepOrder: 1,
-                        DateStarted: '8/16/2015',
-                        StartedBy: 'mjk1234',
-                        DateCompleted: '8/1/2015',
-                        CompletedBy: 'mjk1234',
-                        PartNumber: '24f5',
-                        Description: 'Some Description'
-                    },{
-                        SerialNumber: 'GE12451',
-                        NCNumber: 'PD00011239',
-                        Status: 'CLS',
-                        Operation: 'INSP',
-                        StepOrder: 10,
-                        SubStepOrder: 1,
-                        DateStarted: '8/16/2015',
-                        StartedBy: 'mjk1234',
-                        DateCompleted: '8/17/2015',
-                        CompletedBy: 'mjk1234',
-                        PartNumber: '1234',
-                        Description: 'Some Description'
-                    },{
-                        SerialNumber: 'GE12452',
-                        NCNumber: 'PD00011240',
-                        Status: 'CLS',
-                        Operation: 'INSP',
-                        StepOrder: 10,
-                        SubStepOrder: 1,
-                        DateStarted: '8/16/2015',
-                        StartedBy: 'mjk1234',
-                        DateCompleted: '8/16/2015',
-                        CompletedBy: 'mjk1234',
-                        PartNumber: 'ghj5644',
-                        Description: 'Some Description'
-                    },{
-                        SerialNumber: 'GE12453',
-                        NCNumber: 'PD00011241',
-                        Status: 'CLS',
-                        Operation: 'INSP',
-                        StepOrder: 10,
-                        SubStepOrder: 1,
-                        DateStarted: '8/16/2015',
-                        StartedBy: 'mjk1234',
-                        DateCompleted: '8/17/2015',
-                        CompletedBy: 'mjk1234',
-                        PartNumber: '6deg',
-                        Description: 'Some Description'
-                    },{
-                        SerialNumber: 'GE12454',
-                        NCNumber: 'PD00011241',
-                        Status: 'CLS',
-                        Operation: 'INSP',
-                        StepOrder: 10,
-                        SubStepOrder: 1,
-                        DateStarted: '8/16/2015',
-                        StartedBy: 'mjk1234',
-                        DateCompleted: '8/17/2015',
-                        CompletedBy: 'mjk1234',
-                        PartNumber: '345df',
-                        Description: 'Some Description'
-                    },{
-                        SerialNumber: 'GE12455',
-                        NCNumber: 'PD00011242',
-                        Status: 'WCL',
-                        Operation: 'INSP',
-                        StepOrder: 10,
-                        SubStepOrder: 1,
-                        DateStarted: '8/16/2015',
-                        StartedBy: 'mjk1234',
-                        DateCompleted: '',
-                        CompletedBy: '',
-                        PartNumber: '345345d',
-                        Description: 'Some Description'
-                    },{
-                        SerialNumber: 'GE12455',
-                        NCNumber: 'PD00011244',
-                        Status: 'WD',
-                        Operation: 'INSP',
-                        StepOrder: 10,
-                        SubStepOrder: 1,
-                        DateStarted: '8/16/2015',
-                        StartedBy: 'mjk1234',
-                        DateCompleted: '',
-                        CompletedBy: '',
-                        PartNumber: '124',
-                        Description: 'Some Description'
-                    }]
-               };
+        this.getWOStatus('NonExistingOperation');
      }
 
     get gridConfigurationNonconformance() {
@@ -516,15 +88,15 @@ class WostatusController {
         var gridColumns = [
             {
                 alignment: 'center',
-                dataField: 'SerialNumber',
+                dataField: 'serialNum',
                 caption: 'Serial Number'
             },{
                 alignment: 'center',
-                dataField: 'Operation',
+                dataField: 'operationCode',
                 caption: 'Operation Code'
             },{
                 alignment: 'center',
-                dataField: 'StepOrder',
+                dataField: 'stepOrder',
                 caption: 'Step Order'
             },{
                 alignment: 'center',
@@ -532,7 +104,7 @@ class WostatusController {
                 caption: 'Sequence Number'
             },{
                 alignment: 'center',
-                dataField: 'Status',
+                dataField: 'ncStatus',
                 caption: 'Status'
             },{
                 alignment: 'center',
@@ -540,11 +112,11 @@ class WostatusController {
                 caption: 'Date Started'
             },{
                 alignment: 'center',
-                dataField: 'StartedBy',
+                dataField: 'startedBy',
                 caption: 'Started By'
             },{
                 alignment: 'center',
-                dataField: 'DateCompleted',
+                dataField: 'dateCompleted',
                 caption: 'Date Completed'
             },{
                 alignment: 'center',
@@ -552,11 +124,11 @@ class WostatusController {
                 caption: 'Completed By'
             },{
                 alignment: 'center',
-                dataField: 'LinkedNc',
+                dataField: 'ncNumber',
                 caption: 'Linked NC'
             },{
                 alignment: 'center',
-                dataField: 'NcStatus',
+                dataField: 'ncStatus',
                 caption: 'NC Status'
             }
         ];
@@ -646,12 +218,25 @@ class WostatusController {
          if (this.viewAll){
             this.toggleButtonText = 'Show All Operations';
             this.toggleLabelText = 'Viewing Current Operations';
+            this.getWOStatus('SIMPLE IP');
          }
          else{
             this.toggleButtonText = 'Show Current Operation';
             this.toggleLabelText = 'Viewing all Operations';
+            this.getWOStatus('SIMPLE IP');
          }
          this.viewAll = !this.viewAll;
+     }
+     getWOStatus(operation){
+         return this.wostatusservice.getWOStatus(operation).then(data => {
+             this.gridDataSourceInspections = {store: data.ip};
+             this.gridDataSourceNonconformance = {store: data.nc};
+             this.gridDataSourceTrace = {store: data.tc};
+             this.gridIpInspectConfig = this.gridConfigurationInspections;
+             this.gridNonconformanceConfig = this.gridConfigurationNonconformance;
+             this.gridSourceTraceConfig = this.gridConfigurationTrace;
+            $("#gridContainerInsp").dxDataGrid("instance").refresh();             
+         });
      }
 }
 

@@ -16,8 +16,9 @@ let ncCreateModule = angular.module('ncCreate', [
 
         $stateProvider
             .state('app.nonconformance.nccreate', {
-                url: '/nccreate',
-                template: '<nccreate></nccreate>'
+                params: { data: null },
+                template: '<nccreate></nccreate>',
+                url: '/nccreate'
             });
     })
 .directive('nccreate', ncCreateComponent);

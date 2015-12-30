@@ -1,0 +1,154 @@
+'use strict';
+import $log from 'hlog';
+
+class TcDetailService
+{
+  constructor (dataService) {
+      this.dataService = dataService;
+  }
+
+ getTcMemo(qryParms) {
+        $log.info('getTcMemo()', qryParms);
+        return this.dataService.getMemo(qryParms).then(result => result.data);
+ }
+    
+  getTcDetail (data) {
+      let queryData = this.dataService.getUser().getUserData();
+      queryData.serialNumber = data.ulSerialNumber;
+      queryData.partNumber = data.ulPartNumber;
+      queryData.workOrder = data.orderNum;
+      queryData.traceBySerialNumber = 'F';
+        $log.info('getTcDetail()', queryData);
+   return this.dataService.getTcDetail(queryData).then(result => result.data);
+  }
+
+  getTcDropdownListsByRow(qryParms){
+      $log.info('getTcDropdownListsByRow()', qryParms);
+        return this.dataService.getTcDetailDropdowns(qryParms).then(result => result.data);      
+  }
+
+  getTcNewDataRowObjDefaults(){
+      
+  /*    "llUlsn": 125,
+      "llsn": 1461,
+      "ulRev": 1.004,
+      "llcustText": null,
+      "isTextRevised": false, */
+      let rtn = {};
+      rtn.llSerialNumber = '';
+      rtn.lotCode = '';
+      rtn.heatCode = '';
+      rtn.llQuantity = 1;
+      rtn.llPartNumber = '';
+      rtn.llPartDesc = null;
+      rtn.llRefDesignator = null;
+      rtn.llDesignRevision = null;
+      rtn.whoModified = dataService.getUser().getLoginId();
+      rtn.llCustMtsn = 0;
+      rtn.attachmentGrp = 0;
+      rtn.traceBySerialNumber = 'F';
+      rtn.traceByLotCode = 'F';
+      rtn.traceByHeatCode = 'F';  
+      rtn.llComponentBomConfigID = 0;
+      rtn.isInserted = true;
+      rtn.isDeleted = false;
+      rtn.isModified = false;
+      
+      element.serialNumberList = [''];
+      element.lotCodeList = [''];
+      element.heatCodeList = [''];
+      
+      return rtn;
+  }
+
+   getTcDetailsColumns() {
+        return [
+                {
+                    alignment: "center",
+                    caption:'Serial Number',
+                    cellTemplate: function (container, options) {
+                        //$log.info("SerialNumber", [container, options]);
+                        var data = options.data.traceBySerialNumber;
+                        $log.info('SerialNumber', options.data);
+                        if (data == 'T' ) {
+                            container.css('background-color', '#01FFFF');
+                        }
+                        container[0].innerText = options.displayValue;
+                    },
+                    dataField:'llSerialNumber'
+                },
+                {
+                    alignment: "center",
+                    caption:'Lot Code',
+                    cellTemplate: function (container, options) {
+                        var data = options.data.traceByLotCode ;
+                        if (data == 'T') {
+                            container.css('background-color', '#01FFFF');
+                        }
+                        container[0].innerText = options.displayValue;
+                    },
+                    dataField:'lotCode'
+                },
+                {
+                    alignment: "center",
+                    caption:'Heat Code',
+                    cellTemplate: function (container, options) {
+                        var data = options.data.traceByHeatCode;
+                        if(data == 'T'){
+                            container.css('background-color', '#01FFFF');
+                        }
+                        container[0].innerText = options.displayValue;
+                    },
+                    dataField:'heatCode'
+                },
+                {
+                    alignment: "center",
+                    caption:'Missing',
+                    cssClass: 'readonly',
+                    dataField:'missingCol',
+                    allowEditing: false,
+                    visible: false
+                },
+                {
+                    alignment: "center",
+                    caption:'Quantity',
+                    cssClass: 'readonly',
+                    dataField:'llQuantity',
+                    allowEditing: false
+                },
+                {
+                    alignment: "center",
+                    caption:'Part Number',
+                    dataField:'llPartNumber'
+                },
+                {
+                    alignment: "center",
+                    caption:'Description',
+                    cssClass: 'readonly',
+                    dataField:'llPartDesc',
+                    allowEditing: false
+                },
+                {
+                    alignment: "center",
+                    caption:'Ref Designator',
+                    cssClass: 'readonly',
+                    dataField:'llRefDesignator',
+                    allowEditing: false
+                },
+                {
+                    alignment: "center",
+                    caption:'Design Revision',
+                    cssClass: 'readonly',
+                    dataField:'llDesignRevision',
+                    allowEditing: false
+                }
+            ];
+    }
+    
+  static factory (dataService) {
+    return new TcDetailService(dataService);
+  }
+}
+
+TcDetailService.factory.$inject = ['dataService'];
+export default TcDetailService;

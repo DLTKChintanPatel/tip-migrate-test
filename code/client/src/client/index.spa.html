@@ -1,11 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>TipTechQA</title>
+  <title>TipTechQS</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>
-
         function listener(event){
             var data = JSON.parse(event.data);
             if(data.command === undefined) {
@@ -18,12 +17,11 @@
             }
         }
 
-        if (window.addEventListener){
-            addEventListener("message", listener, false)
+        if (window.addEventListener) {
+            addEventListener("message", listener, false);
         } else {
-            attachEvent("onmessage", listener)
+            attachEvent("onmessage", listener);
         }
-
     </script>
 
 </head>

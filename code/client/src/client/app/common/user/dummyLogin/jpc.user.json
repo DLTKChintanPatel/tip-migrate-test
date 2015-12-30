@@ -10,8 +10,7 @@
     "loginId": "jpc",
     "lastName": "Chojnacki",
     "firstName": "Jeff",
-    "securityGroupMap": {
-    "71": {
+    "consolidatedSecurityGroup": {
         "acSecurityGroupPk": 71,
             "securityGroup": "SUPERUSER",
             "securityDesc": null,
@@ -41,7 +40,6 @@
             "allowModifyAltOperation": "T",
             "limitUserToCurrOp": "T",
             "rstatus": "A"
-    }
 },
     "menuAccessMap": {
     "frmNcProcess": {

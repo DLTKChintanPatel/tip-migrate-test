@@ -1,0 +1,10 @@
+﻿{
+    "businessUnit": "DEM",
+    "masterBusinessUnit": "MBU",
+    "orderNum": "J100714-01",
+    "operation": "INSP02",
+    "partNum": "JDJTST01",
+    "serialsList": [ "1007-001", "1007-002", "1007-003", "1007-004", "1007-005" ],
+    "stepOrder": "10",
+    "subStepOrder": "1"
+}
