@@ -11,7 +11,7 @@ class NcCreateController {
             this.fromNCList = this.$state.previousState.name === "app.nonconformance.nclist",
             this.fromNCSerial = this.$state.previousState.name === "app.nonconformance.ncserialnumbersallocatecreate",
             this.fromIP = this.$state.previousState.name === "app.nonconformance.nclist",
-            this.ncList = $stateParams.ncList;
+            this.ncParam = $stateParams.ncParam;
             this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
             this.currentNumber = 0;
             this.currentLetter = this.getLetterFromNumber();
@@ -43,13 +43,6 @@ class NcCreateController {
                         {
                             "businessUnit": "T91",
                             "serialNumber": "A1",
-                            "quantity": 1,
-                            "modLinkFrom": "IP",
-                            "modLinkTransactSn": 1
-                        },
-                        {
-                            "businessUnit": "T91",
-                            "serialNumber": "A2",
                             "quantity": 1,
                             "modLinkFrom": "IP",
                             "modLinkTransactSn": 1
@@ -124,18 +117,6 @@ class NcCreateController {
                             "quantity":1,
                             "modLinkTransactSn":1,
                             "modLinkFrom":"IP"
-                        },
-                        {
-                            "businessUnit":"T91",
-                            "transactSn":2,
-                            "serialNumber":"A2",
-                            "dateCode":null,
-                            "heatCode":null,
-                            "lotCode":null,
-                            "traceCode":null,
-                            "quantity":1,
-                            "modLinkTransactSn":1,
-                            "modLinkFrom":"IP"
                         }
                         */
                     ],
@@ -158,7 +139,7 @@ class NcCreateController {
                             "defectLocation": "Hell",
                             "modLinkFrom": "IP",
                             "modLinkSN": 1,
-                            "serials":["A1","A2"]
+                            "serials":["A1"]
                         }
                         */
                     ],
@@ -171,20 +152,11 @@ class NcCreateController {
                             "ncTransactSN":1,
                             "quantity":1,
                             "serialNumber":"A1"
-                        },
-                        {
-                            "ncsn":1,
-                            "ncLetter":"A",
-                            "businessUnit":"T91",
-                            "ncTransactSN":2,
-                            "quantity":1,
-                            "serialNumber":"A2"
                         }
                         */
                     ]
                     
                 };
-            this.assignedTo = this.ncData.loginId;                           
             if(!this.fromNCList){
                 this.ncData.ncnumber = "PD-NEW";
                 this.ncData.ncQtyNc = this.$stateParams.serialNumbers.length;
@@ -211,12 +183,12 @@ class NcCreateController {
                 }
             }
             else{
-                this.ncRequestDTO = {
+                this.getNCData({
                     "businessUnit" : this.businessUnit,
                     "loginId" : this.$state.$current.locals.globals.user.getLoginId(),
-                    "ncnumber" : this.ncData.ncnumber
-                }
-                this.getNCData();
+                    "ncnumber" : this.ncParam.ncnumber
+                });
+                this.assignedTo = this.ncData.loginId;                                           
             }
         }
         else{
@@ -318,8 +290,8 @@ class NcCreateController {
         $log.info("clickCancel");
     }
     
-    getNCData(){
-        return this.ncCreateService.getNonConformances(this.ncRequestDTO).then(data => {
+    getNCData(data){
+        return this.ncCreateService.getNonConformances(data).then(data => {
                 this.ncData = data;
         });
     }
