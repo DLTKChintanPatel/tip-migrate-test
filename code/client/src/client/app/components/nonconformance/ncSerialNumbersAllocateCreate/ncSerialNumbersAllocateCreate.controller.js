@@ -37,7 +37,7 @@ class NcSerialNumbersAllocateCreateController {
                 this.serialNumberList.splice(i, 1);
             }
         }
-        this.navigateToCreate(null);
+        this.navigateToCreate(ncCreateObj, ncList, serialNumbers);
     }
 }
 
