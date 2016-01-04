@@ -19,6 +19,9 @@ class TcDetailController extends TraceableConfigurationController {
         this.upperLevelComments = "";
         this.componentPartNumberFilter = "";
         this.lowerLevelMemo = "";
+        this.dupMessage = "";
+        this.rowDelta = {};
+        this.curEditRow = {};
 
         this.clickViewConfiguration = () => {
             $log.info("clickViewConfiguration");
@@ -41,9 +44,6 @@ class TcDetailController extends TraceableConfigurationController {
             $log.info("clickApproval");
             $state.go("app.traceableconfiguration.tcdeviceapproval");
         };       
-        this.clickApplyChanges = () => {
-            $log.info("clickApplyChanges");
-        };
         this.clickblankTextAreaPaperClip = () => {
             $log.info("clickblankTextAreaPaperClip");
         };
@@ -65,6 +65,10 @@ class TcDetailController extends TraceableConfigurationController {
         this.activate();
     }
     
+    clickApplyChanges(){
+        $log.info("clickApplyChanges");
+        //TODO work in progress.
+    };
     clickDrillUp(){
             $log.info("clickDrillUp");
     };
@@ -155,6 +159,20 @@ class TcDetailController extends TraceableConfigurationController {
                 this.getGridAndData(data[data.length-1]); 
             }
     };
+    clickValidDup(){
+        $log.info('clickValidDup');
+        angular.element('#validDup').modal('hide');  
+        
+        this.curEditRow.isModified = 'T';
+        angular.merge(this.rowDelta, this.curEditRow);
+     
+    }
+    clickNotValidDup(){
+        $log.info('clickNotValidDup');
+        angular.element('#validDup').modal('hide');
+        
+        $("#gridContainer").dxDataGrid('instance').selectRows(this.curEditRow, false);                
+    }
 
     setDropdowns(e){
         { 
@@ -194,23 +212,25 @@ class TcDetailController extends TraceableConfigurationController {
         e.data = this.tcDetailService.getTcNewDataRowObjDefaults();
     }
     checkDoubles(e){
-//        this.isRowUpdated = true;
-//        angular.merge(this.rowDelta, e.data);
         $log.info("checkDoubles", e);
         let qryParms = {};
+        //TODO put the variable back in for the hardcoded number.
         qryParms.ulsn = 285;// e.key.llUlsn,
         qryParms.partNumber = e.key.llPartNumber,
         qryParms.serialNumber = e.key.llSerialNumber,
         qryParms.businessUnit = e.key.businesUnit
-                $log.info("checkDoubles:qryParms", qryParms);
+        $log.info("checkDoubles:qryParms", qryParms);
         let rtn = this.tcDetailService.checkTcLlDups(qryParms)
             .then( data => {
                 $log.info("checkDoubles:data", data);
                 if (data.result)
                 {
-                    let resp = confirm("This serial number / part number already exists in the configuration identified by: \nSerial number: " +
-                    e.key.llSerialNumber + "\nPart number: " + e.key.llPartNumber + "\nRevision: " + data.ulRev  +"/n/n Do you wish to continue?")
-                }                
+                    this.dupMessage = "This serial number / part number already exists in the configuration identified by: <br>Serial number: " +
+                    e.key.llSerialNumber + "<br>Part number: " + e.key.llPartNumber + "<br>Revision: " + data.ulRev  +"<br><br> Do you wish to continue?";
+                    
+                    this.curEditRow = e.key;
+                    angular.element('#validDup').modal('show');
+                } 
             });
     }
     

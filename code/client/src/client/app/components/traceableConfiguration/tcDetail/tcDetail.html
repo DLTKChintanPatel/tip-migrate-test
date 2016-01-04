@@ -158,4 +158,19 @@
     </div>
 </div>
 
+<!-- Modal -->
+<div class="modal fade" id="validDup" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.dupMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.clickValidDup()">Yes</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickNotValidDup()">No</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
