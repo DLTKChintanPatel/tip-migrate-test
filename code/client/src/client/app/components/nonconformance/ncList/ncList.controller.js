@@ -211,7 +211,6 @@ class NcListController extends NonConformanceController {
                     this.isDisabledCreateNonconformance = false;
                 }
 
-
                 // 8.
                 // If there is only 1 unique NC Number record returned from the server
                 //      that is inclusive of all serial numbers passed in from the host then,
@@ -229,10 +228,10 @@ class NcListController extends NonConformanceController {
                     if (serialNumbersAreAllAllocated) {
                         if (data.nonconformanceList[0].ncStatus.toLowerCase() === 'new') {
                             $log.info('if the NC Status is "NEW",  navigate to the NC Create screen');
-                            this.navigateToCreate(data.nonconformanceList);
+                            this.navigateToCreate(data.nonconformanceList[0]);
                         } else {
                             $log.info('navigate to "NC Closure" screen.');
-                            this.navigateToClosure(data.nonconformanceList);
+                            this.navigateToClosure(data.nonconformanceList[0]);
                         }
                     } else {
                         $log.info('If there is only one unique NC Number but does not include all serial numbers passed in from the host then populate the grid and auto select (highlight) the first row.');
