@@ -16,7 +16,7 @@ let ncCreateModule = angular.module('ncCreate', [
 
         $stateProvider
             .state('app.nonconformance.nccreate', {
-                params: { data: null },
+                params: { data: null, ncList: null, ncSerial:null },
                 template: '<nccreate></nccreate>',
                 url: '/nccreate'
             });
