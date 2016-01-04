@@ -16,7 +16,7 @@ public interface IpCriteriaIntfc {
     public String getCritCode();
 
     public void setCritCode(String critCode);
-
+        
     public Long getCritRev();
 
     public void setCritRev(Long critRev);
@@ -24,6 +24,10 @@ public interface IpCriteriaIntfc {
     public String getCritDesc();
 
     public void setCritDesc(String critDesc);
+    
+    public Long getDisplayOrder();  //Populated by specific criteria. 
+    
+    public void setDisplayOrder(Long displayOrder);
 
     public String getMeasurementReq();
 
@@ -122,3 +126,4 @@ public interface IpCriteriaIntfc {
     public void setFrequency(Long frequency);
 
 }
+

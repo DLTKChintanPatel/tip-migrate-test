@@ -17,9 +17,11 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private long ipsn;
     private String orderNum;
     private String partNumber;
+    private String partDesc;
     private String partRevision;
     private Date dueDate;
     private Date orderDate;
+    private Date dateInsp; 
     private String project;
     private String contract;
     private String partPlanner;
@@ -33,7 +35,10 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private Integer stepOrder;
     private Integer subStepOrder;
     private List<SerialDTO> serialList;
-    private String ipType;
+    private String ipType;    //Inspection Type, ex. "L"
+    private IpType ipTypeObj;
+    private String typeCode;  //IP Type Code. ex. "DEFAULT"
+    private Long typeRev;     //IP Type Rev. 
     private Integer lotQty;
     private String location;
     private String factory;
@@ -48,7 +53,6 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private String mrpStatus;
     private Date dateTransact;
     private long ipTransactSn;
-    private IpType ipTypeObj;
     private IpSetup ipSetup;
     private String partGroup;
     private String commRefNum;
@@ -59,7 +63,6 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private String serializedFrmHst;
     private String isLotControlled;
     private Long lotResultMtsn;
-    private Long typeRev;
     private String inspBy;
     private String startedBy;
     private String whoModified;
@@ -140,6 +143,14 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
         this.ipType = ipType;
     }
 
+    public String getTypeCode() {
+        return typeCode;
+    }
+
+    public void setTypeCode(String typeCode) {
+        this.typeCode = typeCode;
+    }
+    
     public Integer getLotQty() {
         return lotQty;
     }
@@ -232,6 +243,14 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
         this.mrpStatus = mrpStatus;
     }
 
+    public Date getDateInsp() {
+        return dateInsp;
+    }
+
+    public void setDateInsp(Date dateInsp) {
+        this.dateInsp = dateInsp;
+    }
+
     public Date getDateTransact() {
         return dateTransact;
     }
@@ -294,6 +313,14 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
 
     public void setPartRevision(String partRevision) {
         this.partRevision = partRevision;
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
     }
 
     public Date getDueDate() {

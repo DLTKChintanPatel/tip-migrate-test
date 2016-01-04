@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
+import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
@@ -56,9 +57,9 @@ public class InspectionDAO extends BaseDAO {
         if (ipRecord.getIpsn() == 0) {
             zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN", session);
             ipRecord.setIpsn(zNextIdIpRecord.getNextId());
-        } else {
-            ipRecord.setRevision(ipRecord.getRevision() + 1);
-        }
+        } //else {
+//            ipRecord.setRevision(ipRecord.getRevision() + 1);
+//        }
         IpRecordAudit ipRecordAudit = new IpRecordAudit();
         BeanUtils.copyProperties(ipRecordAudit, ipRecord);
 
@@ -771,13 +772,13 @@ public class InspectionDAO extends BaseDAO {
         return gOperationStatusList;
     }
 
-    public IpType getIpType(String typeCode, String businessUnit) {
+    public IpType getIpType(String typeCode, long typeRev, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpType.class
-        );
+        Criteria cr = session.createCriteria(IpType.class);
         cr.add(Restrictions.eq("typeCode", typeCode));
+        cr.add(Restrictions.eq("typeRev", typeRev));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        //cr.add(Restrictions.eq("RStatus", "A"));  //Using rev to look up older type revisions, so r_status is not valid. 
 
         IpType ipType = (IpType) cr.uniqueResult();
         return ipType;
@@ -923,7 +924,7 @@ public class InspectionDAO extends BaseDAO {
         return query;
     }
 
-    public List<IpCriteriaIntfc> getCommonCriteria(String[] processCodes, String businessUnit, String operation,
+    public List<IpCommCritIntfc> getCommonCriteria(String[] processCodes, String businessUnit, String operation,
             String masterBusinessUnit, String reqCritApproval, String criteriaType,
             String commRefNum, String partGroup) {
 
@@ -933,11 +934,11 @@ public class InspectionDAO extends BaseDAO {
 
     }
 
-    public List<IpCriteriaIntfc> getCommonCriteria(String[] processCodes, String businessUnit, String operation,
+    public List<IpCommCritIntfc> getCommonCriteria(String[] processCodes, String businessUnit, String operation,
             String masterBusinessUnit, String reqCritApproval, String criteriaType,
             String commRefNum, String partGroup, boolean processUsesOperationCode) {
 
-        List<IpCriteriaIntfc> commonCriteriaList = new ArrayList();
+        List<IpCommCritIntfc> commonCriteriaList = new ArrayList();
         String tableName = new String();
         if ("T".equals(reqCritApproval)) {
             tableName = " IP_COMM_CRIT_HIST ";
@@ -1072,26 +1073,27 @@ public class InspectionDAO extends BaseDAO {
         return criteriaList;
     }
 
-    public IpCriteriaIntfc getCriteria(String critCode, Long critRev, String businessUnit) {
+    public IpCommCritIntfc getCriteria(String critCode, Long critRev, String businessUnit) {
         return getCriteria(critCode, critRev, businessUnit, false);
     }
 
-    public IpCriteriaIntfc getCriteria(String critCode, Long critRev, String businessUnit, boolean useHistory) {
+    
+    public IpCommCritIntfc getCriteria(String critCode, Long critRev, String businessUnit, boolean useHistory) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = null;
 
         if (useHistory) {
-            cr = session.createCriteria(IpCriteriaHist.class
+            cr = session.createCriteria(IpCommCritHist.class
             );
         } else {
-            cr = session.createCriteria(IpCriteria.class
+            cr = session.createCriteria(IpCommCrit.class
             );
         }
         cr.add(Restrictions.eq("critCode", critCode));
         cr.add(Restrictions.eq("critRev", critRev));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        IpCriteria ipCriteria = (IpCriteria) cr.uniqueResult();
-        return ipCriteria;
+        IpCommCrit ipCommCrit = (IpCommCrit) cr.uniqueResult();
+        return ipCommCrit;
     }
 
     public IpCriteriaIntfc getCriteria(long critSn, Long critRev, String businessUnit) {
