@@ -84,6 +84,10 @@ class DataService{
         return this.doPut('IPInspection/memotext',qryParms);
     }
 
+    checkTcLlDups(qryParms){
+        return this.doPut('traceableConfiguration/checkDupSNPNinLL',qryParms);
+    }
+
     getIpStandardRemarkData(){
         let params = {
             businessUnit : this.getUser().getUserData()['businessUnit'],

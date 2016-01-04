@@ -27,6 +27,11 @@ class TcDetailService
         return this.dataService.getTcDetailDropdowns(qryParms).then(result => result.data);      
   }
 
+  checkTcLlDups(qryParms){
+      $log.info('checkTcLlDups()', qryParms);
+        return this.dataService.checkTcLlDups(qryParms).then(result => result.data);            
+  }
+
   getTcNewDataRowObjDefaults(){
       
   /*    "llUlsn": 125,
@@ -55,8 +60,8 @@ class TcDetailService
       rtn.isModified = false;
       
      // rtn.serialNumberList = [''];
-      rtn.lotCodeList = [''];
-      rtn.heatCodeList = [''];
+     // rtn.lotCodeList = [''];
+     // rtn.heatCodeList = [''];
       
       return rtn;
   }

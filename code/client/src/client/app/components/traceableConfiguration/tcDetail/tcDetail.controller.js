@@ -72,7 +72,10 @@ class TcDetailController extends TraceableConfigurationController {
             $log.info("clickDrillDown");
             let dataGrid = $('#gridContainer').dxDataGrid('instance');
             let queryData = dataGrid.getSelectedRowsData();
-            //finish converting the data to make the call.
+            $log.info("clickDrillDown:queryData", queryData);
+             queryData.ulSerialNumber = queryData.llSerialNumber;
+             queryData.ulPartNumber = queryData.llPartNumber;
+             queryData.orderNum = queryData.workOrder;
             this.getGridAndData(queryData);
     };
         
@@ -190,6 +193,26 @@ class TcDetailController extends TraceableConfigurationController {
     setNewRowValues(e){
         e.data = this.tcDetailService.getTcNewDataRowObjDefaults();
     }
+    checkDoubles(e){
+//        this.isRowUpdated = true;
+//        angular.merge(this.rowDelta, e.data);
+        $log.info("checkDoubles", e);
+        let qryParms = {};
+        qryParms.ulsn = 285;// e.key.llUlsn,
+        qryParms.partNumber = e.key.llPartNumber,
+        qryParms.serialNumber = e.key.llSerialNumber,
+        qryParms.businessUnit = e.key.businesUnit
+                $log.info("checkDoubles:qryParms", qryParms);
+        let rtn = this.tcDetailService.checkTcLlDups(qryParms)
+            .then( data => {
+                $log.info("checkDoubles:data", data);
+                if (data.result)
+                {
+                    let resp = confirm("This serial number / part number already exists in the configuration identified by: \nSerial number: " +
+                    e.key.llSerialNumber + "\nPart number: " + e.key.llPartNumber + "\nRevision: " + data.ulRev  +"/n/n Do you wish to continue?")
+                }                
+            });
+    }
     
      RenderGrid(){
          
@@ -221,6 +244,9 @@ class TcDetailController extends TraceableConfigurationController {
                 paging:{pageSize:4},
                 rowAlternationEnabled:true,
                 wordWrapEnabled:true,
+                onRowUpdated: (e) => {
+                    this.checkDoubles(e);
+                }, 
                 onContentReady: ()=> {
                      this.onGridContentReady()
                 }
@@ -269,54 +295,53 @@ class TcDetailController extends TraceableConfigurationController {
             .then(data => {
 
                 this.data = data;
-                //TODO add check to make sure data comes back
-                data.lowerConfigurationList.forEach(function(element) {
-                    
-                     element.serialNumberList = [element.llSerialNumber || ''];
-                     element.lotCodeList = [element.lotCode || ''];
-                     element.heatCodeList = [element.heatCode || ''];
-                     element.workOrder = queryData.orderNum;
-                     element.businesUnit = queryData.businessUnit;
-                     element.missingCol = (element.traceBySerialNumber == 'T' && element.llSerialNumber === null) ||
-                                            ((element.traceByLotCode === "T") && element.lotCode === null ) ||
+                $log.info('tc tcDetailService.getTcDetail', data);
+                if (angular.isObject(data.lowerConfigurationList)){
+                    //TODO add check to make sure data comes back
+                    data.lowerConfigurationList.forEach(function(element) {
+                        
+                        element.serialNumberList = [element.llSerialNumber || ''];
+                        element.lotCodeList = [element.lotCode || ''];
+                        element.heatCodeList = [element.heatCode || ''];
+                        element.workOrder = queryData.orderNum;
+                        element.businesUnit = queryData.businessUnit;
+                        element.missingCol = (element.traceBySerialNumber == 'T' && element.llSerialNumber === null) ||
+                                            (element.traceByLotCode === "T" && element.lotCode === null ) ||
                                             (element.traceByHeatCode == 'T' && element.heatCode === null);
-                                     
-                     if (!angular.isObject(element.llComponentBomConfigID)){
-                         element.llComponentBomConfigID = 0;
-                     }
-                     else{                         
-                        this.tcDetailService.getTcDropdownListsByRow(element)
-                        .then(rtn => {
-                            element.serialNumberList = (angular.isObject(rtn.serialNumberList) && rtn.serialNumberList.length>0) ? rtn.serialNumberList : [element.llSerialNumber || ''];
-                            element.lotCodeList = (angular.isObject(rtn.lotCodeList) && rtn.lotCodeList.length>0) ? rtn.lotCodeList : [element.lotCode || ''];
-                            element.heatCodeList = (angular.isObject(rtn.heatCodeList) && rtn.heatCodeList.length>0) ? rtn.heatCodeList : [element.heatCode || ''];
-                            $log.warn('getTcDropdownListsByRow():serialNumberList', rtn.serialNumberList);
-                            $log.warn('getTcDropdownListsByRow():lotCodeList', rtn.lotCodeList);
-                            $log.warn('getTcDropdownListsByRow():heatCodeList', rtn.heatCodeList);
-                        });
-                    }
-                }, this);/**/
+                                        
+                        if (!angular.isObject(element.llComponentBomConfigID)){
+                            element.llComponentBomConfigID = 0;
+                        }
+                        else{                         
+                            this.tcDetailService.getTcDropdownListsByRow(element)
+                            .then(rtn => {
+                                element.serialNumberList = (angular.isObject(rtn.serialNumberList) && rtn.serialNumberList.length>0) ? rtn.serialNumberList : [element.llSerialNumber || ''];
+                                element.lotCodeList = (angular.isObject(rtn.lotCodeList) && rtn.lotCodeList.length>0) ? rtn.lotCodeList : [element.lotCode || ''];
+                                element.heatCodeList = (angular.isObject(rtn.heatCodeList) && rtn.heatCodeList.length>0) ? rtn.heatCodeList : [element.heatCode || ''];
+                                $log.warn('getTcDropdownListsByRow():serialNumberList', rtn.serialNumberList);
+                                $log.warn('getTcDropdownListsByRow():lotCodeList', rtn.lotCodeList);
+                                $log.warn('getTcDropdownListsByRow():heatCodeList', rtn.heatCodeList);
+                            });
+                        }
+                    }, this);/**/
+    
+                    //add to ipDataObject
+                    this.traceConfig.addTcData(this.data);
+                    
+                    this.serialNumber = data.ulSerialNumber;
+                    this.operation = data.ulOperation;
+                    this.partNumber = data.ulPartNumber;
+                    this.isComplete = data.isConfigComplete;
+                    this.isDeviceApproval = data.deviceApproved;
+    
+                    this.lowerConfigurationList = data.lowerConfigurationList;
+                    $log.info('lowerConfigurationList', this.lowerConfigurationList);
+    
+                    //load grid
+                    this.gridConfiguration = this.RenderGrid();
+                    this.upperLevelComments = this.getLevelComments(data.ulConfigMTSN);
+                }
 
-                //add to ipDataObject
-                this.traceConfig.addTcData(this.data);
-                
-                this.serialNumber = data.ulSerialNumber;
-                this.operation = data.ulOperation;
-                this.partNumber = data.ulPartNumber;
-                this.isComplete = data.isConfigComplete;
-                this.isDeviceApproval = data.deviceApproved;
-
-                //Set the Defect Code dropdown items list
-       //         this.defectCode = data.defectCodeList;
-                
-
-                this.lowerConfigurationList = data.lowerConfigurationList;
-                $log.info('lowerConfigurationList', this.lowerConfigurationList);
-
-                //load grid
-                this.gridConfiguration = this.RenderGrid();
-                this.upperLevelComments = this.getLevelComments(data.ulConfigMTSN);
-                
                 return this.gridConfiguration;
             });
     }
