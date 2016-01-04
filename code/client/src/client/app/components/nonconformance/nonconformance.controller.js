@@ -10,43 +10,43 @@ class NonConformanceController extends ComponentController{
 
         this.navigateToClosure=(data) => {
             $log.info("navigateToClosure", data);
-            this.$state.go("app.nonconformance.ncclosure");
+            this.$state.go("app.nonconformance.ncclosure", data);
         }
         this.navigateToCreate=(data) => {
             $log.info("navigateToCreate", data);
-            this.$state.go("app.nonconformance.nccreate", {ncList:data});
+            this.$state.go("app.nonconformance.nccreate", data);
         }
         this.navigateToHeader=(data) => {
             $log.info("navigateToHeader", data);
-            this.$state.go("app.nonconformance.ncheader");
+            this.$state.go("app.nonconformance.ncheader", data);
         }
         this.navigateToList=(data) => {
             $log.info("navigateToList", data);
-            this.$state.go("app.nonconformance.nclist");
+            this.$state.go("app.nonconformance.nclist", data);
         }
         this.navigateToReassign=(data) => {
             $log.info("navigateToReassign", data);
-            this.$state.go("app.nonconformance.ncreassign");
+            this.$state.go("app.nonconformance.ncreassign", data);
         }
         this.navigateToSecurityGroupLoginId=(data) => {
             $log.info("navigateToSecurityGroupLoginId", data);
-            this.$state.go("app.nonconformance.ncsecuritygrouploginid");
+            this.$state.go("app.nonconformance.ncsecuritygrouploginid", data);
         }
         this.navigateToSerialNumberList=(data) => {
             $log.info("navigateToSerialNumberList", data);
-            this.$state.go("app.nonconformance.ncserialnumberlist");
+            this.$state.go("app.nonconformance.ncserialnumberlist", data);
         }
         this.navigateToSerialNumbersAllocateCreate=(data) => {
             $log.info("navigateToSerialNumbersAllocateCreate", data);
-            this.$state.go("app.nonconformance.ncserialnumbersallocatecreate");
+            this.$state.go("app.nonconformance.ncserialnumbersallocatecreate", data);
         }
         this.navigateToSerialNumbersAssign=(data) => {
             $log.info("navigateToSerialNumbersAssign", data);
-            this.$state.go("app.nonconformance.ncserialnumbersassign");
+            this.$state.go("app.nonconformance.ncserialnumbersassign", data);
         }
         this.navigateToTaskPlan=(data) => {
             $log.info("navigateToTaskPlan", data);
-            this.$state.go("app.nonconformance.nctaskplan");
+            this.$state.go("app.nonconformance.nctaskplan", data);
         }
     }
 }
