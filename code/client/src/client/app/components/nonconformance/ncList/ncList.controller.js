@@ -19,16 +19,16 @@ class NcListController extends NonConformanceController {
 
         this.navigateBasedOnStatus = (data) => {
             var status = data.ncStatus.toLowerCase();
-
+            var parameter = {ncList: data}
             switch (status) {
-            case 'new':
-                this.navigateToCreate(data);
+                case 'new':
+                this.navigateToCreate(null, data, null);
                 break;
             case 'wcl':
-                this.navigateToClosure(data);
+                this.navigateToClosure(parameter);
                 break;
             case 'cls':
-                this.navigateToClosure(data);
+                this.navigateToClosure(parameter);
                 break;
             default:
                 $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
@@ -104,6 +104,11 @@ class NcListController extends NonConformanceController {
                 visible: true
             },
             rowAlternationEnabled: true,
+            onContentReady: (e) => {
+                e.component.selectRowsByIndexes(0);
+                var selectedRowKey = e.component.getKeyByRowIndex(0);
+                $log.info('Selected row keys are : ', selectedRowKey);
+            },
             onRowClick: (e) => {
                 this.navigateBasedOnStatus(e.data);
             },
@@ -211,7 +216,6 @@ class NcListController extends NonConformanceController {
                     this.isDisabledCreateNonconformance = false;
                 }
 
-
                 // 8.
                 // If there is only 1 unique NC Number record returned from the server
                 //      that is inclusive of all serial numbers passed in from the host then,
@@ -229,10 +233,12 @@ class NcListController extends NonConformanceController {
                     if (serialNumbersAreAllAllocated) {
                         if (data.nonconformanceList[0].ncStatus.toLowerCase() === 'new') {
                             $log.info('if the NC Status is "NEW",  navigate to the NC Create screen');
-                            this.navigateToCreate(data.nonconformanceList);
+                            var ncList = data.nonconformanceList[0];
+                            this.navigateToCreate(null, ncList, null);
                         } else {
                             $log.info('navigate to "NC Closure" screen.');
-                            this.navigateToClosure(data.nonconformanceList);
+                            debugger;
+                            this.navigateToClosure(data.nonconformanceList[0]);
                         }
                     } else {
                         $log.info('If there is only one unique NC Number but does not include all serial numbers passed in from the host then populate the grid and auto select (highlight) the first row.');
@@ -243,7 +249,7 @@ class NcListController extends NonConformanceController {
 
                 if (data.nonconformanceList.length === 0) {
                     $log.info('If no rows are returned from the server query then the system creates a new NC record.');
-                    this.navigateToCreate(null);
+                    this.navigateToCreate(null, null, null);
                 }
             });
     }
