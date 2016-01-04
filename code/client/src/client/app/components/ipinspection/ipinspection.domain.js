@@ -28,16 +28,8 @@ class IpInspectionDomain {
         return IP.get(this);
     }
 
-    get factoryCode(){
-        return this.getIpData()['factoryCode'];
-    }
-
     get ipsn(){
         return this.getIpData()['ipsn'];
-    }
-
-    get ipsnStatus(){
-        return this.getIpData()['ipsnStatus'];
     }
 
     get inspStatus(){
@@ -61,7 +53,7 @@ class IpInspectionDomain {
     }
 
     get operationCode(){
-        return this.getIpData()['operationCode'];
+        return this.getIpData()['operation'];
     }
 
     get commRefNumber(){
@@ -131,9 +123,14 @@ class IpInspectionDomain {
     get serialList(){
         return this.getIpData()['serialList'];
     }
+    
+    get ipType(){
+        return this.getIpData()['ipType'];
+    }
 
     isIpClosed(){
-        return angular.isEqual(this.ipsnStatus,'C');
+        return this.inspStatus == 'C';
+        //return angular.Equals(this.inspStatus,'C');
     }
 
     dumpToLog(){
@@ -144,6 +141,12 @@ class IpInspectionDomain {
         */
         $log.info('ipDomain ',IP.get(this));
     }
+    
+    clearIPdata(){
+        IP.set(this,{});  
+        $log.info('Clearing IP Domain data.');
+    }
+    
     static factory () {
         return new IpInspectionDomain();
     }

@@ -1,11 +1,10 @@
 'use strict';
 import $log from 'hlog';
-
 import IpInspectionController from '../ipinspection.controller';
 
 class IptraceabilityController extends IpInspectionController {
         constructor(dataService, $state,$stateParams, $q, ipInspection) {
-            super('iptraceabilitycontroller', dataService, $state, $stateParams,$q, ipInspection,false);
+            super('iptraceabilitycontroller', dataService, $state, $stateParams,$q, ipInspection, false);
 
                 this.currentPage = 0;
                 this.pageSize = 50;
@@ -21,12 +20,12 @@ class IptraceabilityController extends IpInspectionController {
 
         onclickShowHeader(selecteditems) {
             $log.info('Show Header Onclick');
-            this.$state.go('app.ipinspection.ipshowheader');
+            this.$state.go('app.ipinspection.ipshowheader',{data:this.$stateParams.data});
         }
 
         onclickIpInsp(selecteditems) {
             $log.info('Ip Inspection Onclick');
-            this.$state.go('app.ipinspection.ipinspectionlist');
+            this.$state.go('app.ipinspection.ipinspectiondetail',{data:this.$stateParams.data});
         }
 }
 
