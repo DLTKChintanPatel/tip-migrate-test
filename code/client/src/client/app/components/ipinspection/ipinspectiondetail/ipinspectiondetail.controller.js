@@ -134,8 +134,10 @@ class IpinspectiondetailController extends IpInspectionController {
         this.saveInspectionRowRequestDTO.isSaving = true;
 
         this.saveRow(rows[0]);
-
-        this.NavToIpInspection();
+        
+        this.saveInspectionRowRequestDTO.isSaving = false;
+       
+        this.NavToIpInspection();    
     }
 
     saveRow(rowData) {
@@ -161,18 +163,26 @@ class IpinspectiondetailController extends IpInspectionController {
         $log.info('this.rowDelta', this.rowDelta); //could be useful
 
         this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO);
-        this.changedRow = null;
-        this.isRowUpdated = false;
+        this.changedRow = null; 
+        this.isRowUpdated = false; 
+        this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
     }
 
     navToShowHeader() {
         $log.info("NavToShowHeader");
-        this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
+//		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
+        //this.entryStateParameters.ipsn = this.ipInspection.ipsn;  
+		this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
+        //this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(this.entryStateParameters)});
+    }
+
+    setQueryParms(qryParms) {
+        return angular.merge({},this.ipInspection,qryParms);
     }
 
     NavToIpInspection() {
         $log.info("NavToIpInspection");
-        this.$state.go('app.ipinspection.ipinspectionlist', {data: this.entryStateParameters});
+        this.$state.go('app.ipinspection.ipinspectiondetail',{data:this.entryStateParameters});
     }
 
     NavToNcCriteriaSelect() {
@@ -291,12 +301,12 @@ class IpinspectiondetailController extends IpInspectionController {
         return gridConfig;
     }
 
-    populateRows() {
+    populateRows(readOnly) {
 
         // Lookup Data for drop downs
         var passFail = [
-            {key: 'Pass', value: 'Pass'},
-            {key: 'Fail', value: 'Fail'}
+            {key: 'PASS', value: 'Pass'},  //Key must match database value, so must be uppercase PASS/FAIL.
+            {key: 'FAIL', value: 'Fail'}
         ];
 
         // Configuration of the lookup datasource
@@ -314,11 +324,11 @@ class IpinspectiondetailController extends IpInspectionController {
             statusCodes: {
                 dataSource: this.operationStatus,
                 valueExpr: 'statusCode',
-                displayExpr: 'statusCodeDesc'
+                displayExpr: 'statusCode'   //desc
             },
             defectCode: {
                 dataSource: this.defectCode,
-                valueExpr: 'businessUnit',
+                valueExpr: 'defectCode',
                 displayExpr: 'defectCode'
             }
         };
@@ -329,13 +339,13 @@ class IpinspectiondetailController extends IpInspectionController {
             },
             allowColumnReordering: true,
             allowColumnResizing: true,
-            columnAutoWidth: true,
+            columnAutoWidth: false,
             columns: this.ipDetailService.getIpInspectionDetailsColumns(lookups),
             editing: {
                 editMode: 'cell',
-                editEnabled: true
+                editEnabled: !readOnly
             },
-            paging: {pageSize: 3},
+            paging: {pageSize: 4},
             rowAlternationEnabled: true,
             onContentReady: (e) => {
                 var pageIndex = e.component.pageIndex() + 1;
@@ -356,7 +366,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 angular.merge(this.rowDelta, e.data);
             },
             selection: {mode: 'single'},
-            wordWrapEnabled: true
+            wordWrapEnabled: false
         };
         return gridConfig;
     }
@@ -374,6 +384,8 @@ class IpinspectiondetailController extends IpInspectionController {
 
                 this.data = data;
 
+                //Clear out any data (like serialList) from a previous IP.  
+                this.ipInspection.clearIPdata();
                 //add to ipDataObject
                 this.ipInspection.addIpData(this.data);
 
@@ -387,9 +399,16 @@ class IpinspectiondetailController extends IpInspectionController {
                 this.defectCode = data.defectCodeList;
 
                 this.specificCriteriaDTOList = data.specificCriteriaDTOList;
+                
+                //If the inspection was created update the state data. 
+                if (this.entryStateParameters.ipsn == 0) {
+                    this.entryStateParameters.data.ipsn = data.ipsn
+                }
+                
+                this.resultAttachSettings.isViewOnly = this.ipInspection.isIpClosed();
 
                 //load grid
-                this.gridConfiguration = this.populateRows();
+                this.gridConfiguration = this.populateRows(this.ipInspection.isIpClosed());
 
                 return this.gridConfiguration;
             });

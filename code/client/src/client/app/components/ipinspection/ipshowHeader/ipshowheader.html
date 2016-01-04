@@ -5,7 +5,7 @@
         <label for="txtInspSeqNum" class='input-sm'>Inspection Sequence Number:</label>
         <input type="text" class="form-control input-sm " readonly id="txtInspSeqNum" ng-model="vm.ipInspection.ipsn">
         <label for="txtInspStatus" class='input-sm '>Inspection Status:</label>
-        <input type="text" style="width:40px;" class="form-control input-sm " readonly id="txtInspStatus" ng-model="vm.ipInspection.ipsnStatus">
+        <input type="text" style="width:40px;" class="form-control input-sm " readonly id="txtInspStatus" ng-model="vm.ipInspection.inspStatus">
         <label for="txtInspQty" class='input-sm '>Inspection Qty:</label>
         <input type="text" style="width:65px;" class="form-control input-sm " readonly id="txtInspQty" ng-model="vm.ipInspection.lotQty">
         <button class="btn btn-default" ng-click="vm.onclickTrace()">Serial Numbers</button>
@@ -69,13 +69,13 @@
           <label for="txtCommodityCode" class='input-sm '>Commodity Code:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtCommodityCode" ng-model="vm.ipInspection.commRefNum">
+          <input type="text" readonly class="form-control input-sm" id="txtCommodityCode" ng-model="vm.ipInspection.commRefNumber">
         </div>
         <div class='col-sm-2 text-right'>
           <label for="txtInspectionStyle" class='input-sm '>Inspection Style:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtInspectionStyle" ng-model="vm.ipInspection.inspStatus">
+          <input type="text" readonly class="form-control input-sm" id="txtInspectionStyle" ng-model="vm.ipInspection.ipType">
         </div>
       </div>
       <div class="row">
@@ -89,7 +89,7 @@
           <label for="txtInspectionType" class='input-sm '>Inspection Type:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtInspectionType" ng-model="vm.ipInspection.operationCode">
+          <input type="text" readonly class="form-control input-sm" id="txtInspectionType" ng-model="vm.ipInspection.typeCode">
         </div>
       </div>
       <div class="row">
