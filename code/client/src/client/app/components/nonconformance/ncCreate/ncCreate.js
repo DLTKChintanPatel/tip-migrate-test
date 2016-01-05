@@ -22,7 +22,7 @@ let ncCreateModule = angular.module('ncCreate', [
                 params: {
                     ncCreateObj : null,
                     ncParam: null, //This is not a NonConformanceDTO. Instead, this is an NC parameter used to pull or create a new Nonconformance.
-                    serialNumbers: []
+                    ncSerial: []
                 }
             });
     })

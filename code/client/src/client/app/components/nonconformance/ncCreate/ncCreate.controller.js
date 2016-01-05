@@ -12,7 +12,7 @@ class NcCreateController {
             this.ncData = {}
 
             this.ncParam = $stateParams.ncParam;
-            this.serialNumbers = $stateParams.serialNumbers;
+            this.ncSerial = $stateParams.ncSerial;
             this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
 
             this.fromNCList = this.$state.previousState.name === "app.nonconformance.nclist";
@@ -109,14 +109,14 @@ class NcCreateController {
 */                         
             if(!this.fromNCList){
                 this.ncData.ncnumber = "PD-NEW";
-                this.ncData.ncQtyNc = this.$stateParams.serialNumbers.length;
+                this.ncData.ncQtyNc = this.$stateParams.ncSerial.length;
                 this.ncData.ncStatus = "NEW";
                 this.ncData.loginId = this.$state.$current.locals.globals.user.getLoginId();                
                 if(this.fromIP){                    
                 }
                 else if(this.fromNCSerial){
                     let x = 1;
-                    for(var num in $stateParams.serialNumbers){
+                    for(var num in $stateParams.ncSerial){
                         this.ncData.serialMaster.push({
                             "businessUnit":this.businessUnit,
                             "transactSn": x,
