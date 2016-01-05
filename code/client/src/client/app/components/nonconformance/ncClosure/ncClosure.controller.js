@@ -38,19 +38,6 @@ class NcClosureController extends NonConformanceController {
         this.dispositionInstructions = null;
         this.closureComments = null;
 
-        //ncDateCls: 1451411350000
-        //ncDateCreat: 1451411243000
-        //ncInspector: "jmw"
-        //ncPn: "MK15000-1"
-        //ncStatus: "CLS"
-        //ncnumber: "PD00000076"
-        //operationCode: "INSP"
-        //partDesc: "MK15000-1 Description"
-        //sn: "MK90122"
-        //stepOrder: 20
-        //subStepOrder: 1
-        //whoModified: "jmw"
-
         //var request = {
         //    "ncNumber":"PD00000076",
         //    "businessUnit":"ORA",
@@ -150,39 +137,49 @@ class NcClosureController extends NonConformanceController {
         //    "allowProcWcl": "T"
         //}
 
-        //dataService.getNonconformanceClosureInfo(ncList)
-        var crap = { ncnumber: 'deleteme' };
-
-        dataService.getNonconformanceClosureInfo(crap)
+        dataService.getNonconformanceClosureInfo(ncList)
             .then(response => {
-                $log.info(response);
-                debugger;
-                this.ncNumber = response.ncnumber;
-                //this.ncQuantity = null;
-                //this.ncStatus = null;
-                //this.assignedTo = null;
-                //this.letterCurrent = null;
-                //this.letterHighest = null;
-                //this.lhQuantity = null;
-                //this.defectQuantity = null;
-                //this.defectCode = null;
-                //this.defectCodeDescription = null;
-                //this.defectLocation = null;
-                //this.ncDescription = null;
-                //this.componentPart = null;
-                //this.componentSerialNumber = null;
-                //this.referenceDesignator = null;
-                //this.ncChild = null;
-                //this.status = null;
-                //this.physicalQuantity = null;
-                //this.costOfQuality = null;
-                //this.dispositionCode = null;
-                //this.dispositionCauseDescription = null;
-                //this.causeCode = null;
-                //this.causeDescription = null;
-                //this.physicalQuantity = null;
-                //this.dispositionInstructions = null;
-                //this.closureComments = null;
+                $log.info('getNonconformanceClosureInfo response', response);
+                var data = response.data;
+                var lineLetter = response.data.ncLineLetters[0];
+                //Closure Comments Attach Bar - editable - NCLetter.attachmentGrp
+                //Disposition Attach Bar - view only - NCLetter.nclinedAttachmentGroup
+                //Nonconformance Description Attach Bar - standard - view only - NCLetter.nclineAttachmentGrp
+
+                this.assignedTo = data.ncWhoResp || 'null';
+                this.causeCode = lineLetter.causeCode || 'null';
+                this.causeDescription = lineLetter.causeLongDesc || 'null';
+
+                //Closure Comments - Text - memo (text area) is lazy loaded with a server side call to getMemoText().  Pass in to the method the rStatus = 'A', mtsn = NCLetter.closeMtsn and 'NC' for the moduleType.
+                this.closureComments = null;
+
+                this.componentPart = data.dispPn || 'null';
+                this.componentSerialNumber = data.dispPnSn || 'null';
+                this.costOfQuality = data.costOfQuality || 'null';
+                this.defectCode = lineLetter.defectCode || 'null';
+                this.defectCodeDescription = lineLetter.defLongDesc || 'null';
+                this.defectLocation = lineLetter.defectLocation || 'null';
+                this.defectQuantity = lineLetter.defectQty || 'null';
+                this.dispositionCauseDescription = lineLetter.disLongDesc || 'null';
+                this.dispositionCode = lineLetter.disposition || 'null';
+
+                //Disposition Instructions - Text - memo (text area) is lazy loaded with a server side call to getMemoText().  Pass in to the method the rStatus = 'A', mtsn = NCLetter.dispMtsn and 'NC' for the moduleType.
+                this.dispositionInstructions = null;
+
+                this.letterCurrent = lineLetter.ncLetter || 'null';
+                this.letterHighest = lineLetter.highestLetter || 'null';
+                this.lhQuantity = lineLetter.lineQty || 'null';
+                this.ncChild = lineLetter.childDocNcsn || 'null';
+
+                //Nonconformance Description - text - memo (text area) is lazy loaded with a server side call to getMemoText().  Pass in to the method the rStatus = 'A', mtsn = NCLetter.nclineMtsn and 'NC' for the moduleType.
+                this.ncDescription = null;
+
+                this.ncNumber = data.ncnumber || 'null';
+                this.ncQuantity = data.ncLotQty || 'null';
+                this.ncStatus = data.ncStatus || 'null';
+                this.physicalQuantity = lineLetter.physicalQty || 'null';
+                this.referenceDesignator = lineLetter.referenceDesignator || 'null';
+                this.status = lineLetter.childStatus || 'null';
             });
 
         //This screen is launched only from the Nonconformance Status Listing screen (issue 31165) when the user clicks on a row with an NC Status = ‘WCL’ or ‘CLS’.
@@ -217,50 +214,50 @@ class NcClosureController extends NonConformanceController {
         //If success = 'T' then, Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
 
         this.clickReassign = () => {
-            $log.info("clickReassign");
-            $state.go("app.nonconformance.ncreassign");
+            $log.info('clickReassign');
+            $state.go('app.nonconformance.ncreassign');
         };
         this.clickShowHeader = () => {
-            $log.info("clickShowHeader");
-            $state.go("app.nonconformance.ncheader");
+            $log.info('clickShowHeader');
+            $state.go('app.nonconformance.ncheader');
         };
         this.clickSave = () => {
-            $log.info("showclickSaveHeader");
-            $state.go("app.nonconformance.nclist");
+            $log.info('showclickSaveHeader');
+            $state.go('app.nonconformance.nclist');
         };
         this.clickProcess = () => {
-            $log.info("clickProcess");
-            $state.go("app.nonconformance.ncsecuritygrouploginid");
+            $log.info('clickProcess');
+            $state.go('app.nonconformance.ncsecuritygrouploginid');
         };
         this.clickAllocateDeallocate = () => {
-            $log.info("clickAllocateDeallocate");
-            $state.go("app.nonconformance.ncserialnumbersallocatecreate");
+            $log.info('clickAllocateDeallocate');
+            $state.go('app.nonconformance.ncserialnumbersallocatecreate');
         };
 
         this.clickFirst = () => {
-            $log.info("clickFirst");
+            $log.info('clickFirst');
         };
         this.clickPrevious = () => {
-            $log.info("clickPrevious");
+            $log.info('clickPrevious');
         };
         this.clickNext = () => {
-            $log.info("clickNext");
+            $log.info('clickNext');
         };
         this.clickLast = () => {
-            $log.info("clickLast");
+            $log.info('clickLast');
         };
         this.clickAdd = () => {
-            $log.info("clickAdd");
+            $log.info('clickAdd');
         };
         this.clickDelete = () => {
-            $log.info("clickDelete");
+            $log.info('clickDelete');
         };
         this.clickCancel = () => {
-            $log.info("clickCancel");
+            $log.info('clickCancel');
         };
         this.clickTaskPlan = () => {
-            $log.info("clickCancel");
-            $state.go("app.nonconformance.nctaskplan", {ncNumber: this.ncNumber, ncStatus: this.ncStatus, allowEditKeyTaskData: 'T'});
+            $log.info('clickCancel');
+            $state.go('app.nonconformance.nctaskplan', { ncNumber: this.ncNumber, ncStatus: this.ncStatus, allowEditKeyTaskData: 'T' });
         };
     }
 }

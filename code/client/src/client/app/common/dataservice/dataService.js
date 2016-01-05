@@ -131,7 +131,7 @@ class DataService{
             "masterBusinessUnit":userData.masterBusinessUnit,
             "ncNumber":ncList.ncnumber,
             "ncsn":null,
-            "securityGroups":[userData.securityGroupsArray]
+            "securityGroups":userData.securityGroups
         }
         if (request.businessUnit && request.loginId && request.masterBusinessUnit && request.ncNumber && request.securityGroups) {
             return this.doPut('getNonconformanceClosureInfo', request);
