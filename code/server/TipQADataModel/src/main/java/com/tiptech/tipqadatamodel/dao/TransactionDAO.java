@@ -120,7 +120,6 @@ public class TransactionDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         for (String serial : serialList) {
             try {
-                session = sessionFactory.openSession();
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
                 IpTransact ipTransact = new IpTransact();
@@ -156,7 +155,6 @@ public class TransactionDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
 
         try {
-            session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (ipTransact.getIpTransactSn() == 0)  {

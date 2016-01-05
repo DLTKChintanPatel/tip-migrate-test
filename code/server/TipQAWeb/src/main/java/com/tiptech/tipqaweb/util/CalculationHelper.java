@@ -12,7 +12,7 @@ public class CalculationHelper {
         if ("F".equals(sampleMethod)) {
             result = new BigDecimal(qtyOrPercent);
         } else {
-            result = new BigDecimal(qtyOrPercent/100);
+            result = new BigDecimal((qtyOrPercent/100) * lotQty);
         }
         return result;
     }

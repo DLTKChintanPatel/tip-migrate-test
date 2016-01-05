@@ -87,7 +87,6 @@ public class InspectionDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         for (String processCode : processCodeList) {
             try {
-                session = sessionFactory.openSession();
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
                 IpRecordToProc ipRecordToProc = new IpRecordToProc();
@@ -112,7 +111,6 @@ public class InspectionDAO extends BaseDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -141,7 +139,6 @@ public class InspectionDAO extends BaseDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -208,7 +205,6 @@ public class InspectionDAO extends BaseDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(ipCriteria);
@@ -226,7 +222,6 @@ public class InspectionDAO extends BaseDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(ipCriteriaHist);
@@ -245,7 +240,6 @@ public class InspectionDAO extends BaseDAO {
         ZNextId ipNumResultNext = null;
         Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (ipNumResult.getNumResultSn() == 0) {
@@ -271,7 +265,6 @@ public class InspectionDAO extends BaseDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (ipNumResult != null) {
@@ -292,7 +285,6 @@ public class InspectionDAO extends BaseDAO {
         ZNextId gHostTransNext = null;
         Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (gHostTrans.getTransId() == 0) {
@@ -324,7 +316,6 @@ public class InspectionDAO extends BaseDAO {
         ZNextId gHostTransDispNext = null;
         Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (gHostTransDisp.getTransId() == 0) {

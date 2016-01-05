@@ -351,7 +351,7 @@ public class InspectionService {
 
         // load existing ip criteria
         List<IpResult> ipResultList = inspectionDAO.getIpResultList(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
-        inspectionResponseDTO.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipType, inspectionListingRequestDTO.getLotQty()));
+        inspectionResponseDTO.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipType, inspectionResponseDTO.getLotQty()));
 
         return inspectionResponseDTO;
     }
@@ -411,8 +411,9 @@ public class InspectionService {
                     inspectionCriteriaDTO.setPreloadQtyType(ipCriteria.getPreloadQtyType());
                     inspectionCriteriaDTO.setNumberRowsPerPiece(ipCriteria.getNumberRowsPerPiece());
                     inspectionCriteriaDTO.setAttachmentGrpViewable(ipCriteria.getAttachmentGrpViewable());
-                    BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), new Long(lotQty.longValue()));
-                    inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
+                    //Use sample size from ip_result, don't recalculate.
+                    //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), new Long(lotQty.longValue()));
+                    //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
                     if ("S".equals(ipResult.getCritType())) {
                         inspectionCriteriaDTO.setPeriodType(ipCriteria.getPeriodType());
                     }
@@ -435,8 +436,9 @@ public class InspectionService {
                     inspectionCriteriaDTO.setPreloadQtyType(ipCommCrit.getPreloadQtyType());
                     inspectionCriteriaDTO.setNumberRowsPerPiece(ipCommCrit.getNumberRowsPerPiece());
                     inspectionCriteriaDTO.setAttachmentGrpViewable(ipCommCrit.getAttachmentGrpViewable());
-                    BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCommCrit.getPlanCode(), ipCommCrit.getPercentQty(), new Long(lotQty.longValue()));
-                    inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
+                    //Use sample size from ip_result, don't recalculate.
+                    //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCommCrit.getPlanCode(), ipCommCrit.getPercentQty(), new Long(lotQty.longValue()));
+                    //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
                     }
             }
 
