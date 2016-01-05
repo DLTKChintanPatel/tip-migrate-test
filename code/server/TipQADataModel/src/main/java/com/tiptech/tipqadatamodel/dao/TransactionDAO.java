@@ -117,9 +117,10 @@ public class TransactionDAO extends BaseDAO {
 
     public void saveIpTransact(IpRecord ipRecord, List<String> serialList) throws Exception {
         Transaction tx = null;
-        Session session = sessionFactory.openSession();
+        Session session = null;
         for (String serial : serialList) {
             try {
+                session = sessionFactory.openSession();
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
                 IpTransact ipTransact = new IpTransact();
