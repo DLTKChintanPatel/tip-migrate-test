@@ -158,6 +158,22 @@ public class TraceableConfigurationListService {
         return traceableConfigurationGetResponseDTO;
     }
 
+    public TraceableConfigurationGetResponseDTO drillUp(TraceableConfigurationGetRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException {
+        TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = new TraceableConfigurationGetResponseDTO();
+        BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, requestDTO);
+        //SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder());
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevelDrillUp(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder());
+        
+        if (snUpperLevel == null) {
+            return traceableConfigurationGetResponseDTO;
+        }
+
+        BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, snUpperLevel);
+        traceableConfigurationGetResponseDTO.setLowerConfigurationList(loadLowerLevel(traceableConfigurationGetResponseDTO));
+
+        return traceableConfigurationGetResponseDTO;
+    }
+    
     private List<LowerConfigurationDTO> loadLowerLevel(TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO) throws IllegalAccessException, InvocationTargetException {
 
         List<LowerLevelResponseDTO> lowerLevelResponseDTOList = itemDAO.getSnLowerLevel(traceableConfigurationGetResponseDTO.getBusinessUnit(), traceableConfigurationGetResponseDTO.getUlsn(), traceableConfigurationGetResponseDTO.getUlRev());

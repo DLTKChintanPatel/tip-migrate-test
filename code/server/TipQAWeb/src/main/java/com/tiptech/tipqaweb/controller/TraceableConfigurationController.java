@@ -81,6 +81,19 @@ public class TraceableConfigurationController {
         }
     }
 
+    @RequestMapping(value = "/traceableConfiguration/drillUp", method = RequestMethod.PUT)
+    public TraceableConfigurationGetResponseDTO drillUp(@RequestBody TraceableConfigurationGetRequestDTO request) throws Exception {
+        try {
+            TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = traceableConfigurationListService.drillUp(request);
+            return traceableConfigurationGetResponseDTO;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = new TraceableConfigurationGetResponseDTO();
+            traceableConfigurationGetResponseDTO.setMessage("Service failed due to unexpected exception.");
+            return traceableConfigurationGetResponseDTO;
+        }
+    }
+    
     @RequestMapping(value = "/traceableConfiguration/getPickListValues", method = RequestMethod.PUT)
     public TraceableConfigurationPickListResponseDTO getPickListValues(@RequestBody TraceableConfigurationPickListRequestDTO requestDTO) throws Exception {
         try {

@@ -69,7 +69,55 @@ public class ItemDAO extends BaseDAO {
         SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
         return snUpperLevel;
     }
+    
+    public SnUpperLevel getSnUpperLevelDrillUp(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder) {
+        StringBuilder sb = new StringBuilder(2048);
+//        sb.append("SELECT SN_UPPER_LEVEL.ULSN, SN_UPPER_LEVEL.UL_REV, SN_UPPER_LEVEL.UL_SERIAL_NUMBER, SN_UPPER_LEVEL.UL_PART_NUMBER, ");
+//        sb.append(" SN_UPPER_LEVEL.UL_OPERATION, SN_UPPER_LEVEL.IS_CONFIG_COMPLETE, SN_UPPER_LEVEL.DEVICE_APPROVED, SN_UPPER_LEVEL.WHO_MODIFIED, ");
+//        sb.append(" SN_UPPER_LEVEL.UL_CONFIG_MTSN, SN_UPPER_LEVEL.ATTACHMENT_GRP ");
+        sb.append("SELECT SN_UPPER_LEVEL.* ");
+        sb.append(" FROM SN_UPPER_LEVEL, SN_LOWER_LEVEL ");
+        sb.append(" WHERE (SN_UPPER_LEVEL.BUSINESS_UNIT =:BUSINESS_UNIT) ");
+        sb.append(" AND (SN_UPPER_LEVEL.R_STATUS = 'A') ");
+        sb.append(" AND (SN_UPPER_LEVEL.ULSN = SN_LOWER_LEVEL.LL_ULSN) ");
+        sb.append(" AND (SN_UPPER_LEVEL.UL_REV = SN_LOWER_LEVEL.UL_REV) ");
+        sb.append(" AND (SN_UPPER_LEVEL.BUSINESS_UNIT = SN_LOWER_LEVEL.BUSINESS_UNIT) ");
+        sb.append(" AND (SN_LOWER_LEVEL.LL_PART_NUMBER = :PART_NUMBER) ");
+        
+        boolean snAdded = false;
+        boolean workOrderAdded = false;
+        
+        if (!StringUtils.isEmpty(serialNumber)) {
+            sb.append(" AND (SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :SERIAL_NUMBER) ");
+            snAdded = true;
+        } else {
+            if ("F".equals(traceBySerialNumber)) {
+                sb.append(" AND (UL_SERIAL_NUMBER IS NULL) ");                
+            } 
+            if ("T".equals(traceBySerialNumber) && !substWorkOrder.equals(workOrder)) {
+                sb.append(" AND (SN_LOWER_LEVEL.WORK_ORDER = :WORK_ORDER) ");
+                workOrderAdded = true; 
+            }
+        } 
+        sb.append("ORDER BY UL_PART_NUMBER, UL_SERIAL_NUMBER");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(SnUpperLevel.class);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("PART_NUMBER", partNumber);
+        if(snAdded){
+            query.setParameter("SERIAL_NUMBER", serialNumber);
+        }
+        if(workOrderAdded){
+            query.setParameter("WORK_ORDER", workOrder);
+        }
 
+        SnUpperLevel snUpperLevel = (SnUpperLevel) query.uniqueResult();
+       
+        return snUpperLevel;
+    }
+    
     public SnUpperLevel getSnUpperLevel(String businessUnit, Long ulsn, BigDecimal ulRev) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
