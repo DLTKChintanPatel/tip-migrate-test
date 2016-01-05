@@ -199,7 +199,6 @@ class NcCreateController {
         }
         this.process(this.ncData);
         this.getNCType().then(data =>{
-            debugger;
             this.$state.go("app.nonconformance.ncsecuritygrouploginid", {ncType : data});
         });
     }
@@ -271,7 +270,7 @@ class NcCreateController {
             "modLinkSN": 0,             "referenceDesignator":"",
             "serials":[]
         };
-        this.ncData.ncLine.push(this.ncLineItem);
+        this.ncData.ncline.push(jQuery.extend(true,{},this.ncLineItem));
         this.letterHighest = this.ncLineItem.ncLetter;
     }
 
@@ -402,10 +401,10 @@ class NcCreateController {
     }
     
     getNCLine(currentLetter){
-        if(this.ncData.ncLine && this.ncData.ncLine.length > 0){
-            for(var i = 0; i < this.ncData.ncLine.length; i++){
-                if(this.ncData.ncLine[i].ncLetter === currentLetter){
-                    return this.ncData.ncLine[i];
+        if(this.ncData.ncline && this.ncData.ncline.length > 0){
+            for(var i = 0; i < this.ncData.ncline.length; i++){
+                if(this.ncData.ncline[i].ncLetter === currentLetter){
+                    return jQuery.extend(true,{},this.ncData.ncline[i]);
                 }
             }
         }
@@ -413,9 +412,9 @@ class NcCreateController {
     }
     
     getNCLineIndex(currentLetter){
-        if(this.ncData.ncLine && this.ncData.ncLine.length > 0){
-            for(var i = 0; i < this.ncData.ncLine.length; i++){
-                if(this.ncData.ncLine[i].ncLetter === currentLetter){
+        if(this.ncData.ncline && this.ncData.ncline.length > 0){
+            for(var i = 0; i < this.ncData.ncline.length; i++){
+                if(this.ncData.ncline[i].ncLetter === currentLetter){
                     return i;
                 }
             }
@@ -423,14 +422,14 @@ class NcCreateController {
         return -1; //Line doesn't exist
     }
     getHighestNCLine(){
-        if(this.ncData.ncLine && this.ncData.ncLine.length > 0){
+        if(this.ncData.ncline && this.ncData.ncline.length > 0){
             let largestNCLineIndex = 0;
-            for(var i = 0; i < this.ncData.ncLine.length; i++){
-                if(this.getNumberFromLetter(this.ncData.ncLine[i].ncLetter) > this.getNumberFromLetter(this.ncData.ncLine[largestNCLineIndex].ncLetter)){
+            for(var i = 0; i < this.ncData.ncline.length; i++){
+                if(this.getNumberFromLetter(this.ncData.ncline[i].ncLetter) > this.getNumberFromLetter(this.ncData.ncline[largestNCLineIndex].ncLetter)){
                     largestNCLineIndex = i;
                 }
             }
-            return this.ncData.ncLine[largestNCLineIndex];
+            return jQuery.extend(true,{},this.ncData.ncline[largestNCLineIndex]);
         }
         return {};
     }
@@ -440,8 +439,12 @@ class NcCreateController {
         if(index != -1){
             ncLineItem.defectCode = this.defectCode.defectCodes;
             ncLineItem.defectLocation = this.defectLocation.defectLocation;
-            this.ncData.ncLine[index] = ncLineItem;            
+            this.ncData.ncline[index] = jQuery.extend(true,{},ncLineItem);            
         }        
+    }
+    
+    breakpoint(){
+        debugger;
     }
     
     getNCType(){
@@ -453,6 +456,7 @@ class NcCreateController {
                 'businessUnit': 'DEM'
             });
     }
+    
     objectIsEmpty(obj){
         return Object.keys(obj).length <= 0;
     }
