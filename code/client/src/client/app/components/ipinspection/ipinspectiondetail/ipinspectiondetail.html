@@ -4,8 +4,8 @@
         <div class="col-sm-3">
             <h5 class="pull-left">Inspection Status</h5>
             <div class="dropdown pull-left">
-                <button id="dLabel" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn" ng-disabled="vm.isIpClosed">
-                    Started
+                <button id="dLabel" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn">
+                    {{vm.ipInspection.inspStatus}}
                     <span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="dLabel">
@@ -43,13 +43,13 @@
         <div class="col-sm-7">
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.navToShowHeader()">Show Header</button>
             <button class="btn btn-default btn-sm" type="submit">IP Configuration</button>
-            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows">Manage Rows</button>
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows" ng-disabled="vm.ipInspection.isIpClosed()">Manage Rows</button>
 
-            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria">Insert Criteria</button>
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" ng-disabled="vm.ipInspection.isIpClosed()">Insert Criteria</button>
         </div>
         <div class="col-sm-2">
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveRecord()">Save</button>
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToNcCriteriaSelect()">Complete</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveRecord()" ng-disabled="vm.ipInspection.isIpClosed()">Save</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToNcCriteriaSelect()" ng-disabled="vm.ipInspection.isIpClosed()">Complete</button>
         </div>
     </div>
     <!--image and text boxes-->
@@ -82,15 +82,15 @@
             </div>
             <div class="row">
                 <div class="col-sm-9" id="resultRemarksContainer">
-                    <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks"></textarea>
+                    <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks" ng-disabled="vm.ipInspection.isIpClosed()"></textarea>
                 </div>
                 <div class="col-sm-3">
-                    <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark"> Standard Remark</button>
+                    <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark" ng-disabled="vm.ipInspection.isIpClosed()"> Standard Remark</button>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
+                    <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.ipInspection.isIpClosed()"></attachmentbar>
                 </div>           
             </div>
         </div>
