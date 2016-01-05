@@ -1,37 +1,220 @@
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 
-class NcClosureController {
-    constructor($state) {
-        this.name = 'ncclosure';
-        this.$state = $state;
+import NonConformanceController from '../nonconformance.controller';
 
-        this.ncNumber = 'PD12345';
-        this.ncQuantity = 10;
-        this.ncStatus = "WCL";
-        this.assignedTo = "DP1234";
-        this.letterCurrent = "A";
-        this.letterHighest = "B";
-        this.lhQuantity = "1";
-        this.defectQuantity = "1";
-        this.defectCode = "DAM1";
-        this.defectCodeDescription = "DAMAGE";
-        this.defectLocation = "ASSEMBLY";
-        this.ncDescription = "Blueprint specified characteristic is over high limit";
-        this.componentPart = "";
-        this.componentSerialNumber = "";
-        this.referenceDesignator = "";
-        this.ncChild = "";
-        this.status = "";
-        this.physicalQuantity = "1";
-        this.costOfQuality = "0";
-        this.dispositionCode = "RWK";
-        this.dispositionCauseDescription = "Rework to Description";
-        this.causeCode = "WRK_IN";
-        this.causeDescription = "Work Instructions";
-        this.physicalQuantity = "1";
-        this.dispositionInstructions = "Rework / Repair Disposition Instruction Example";
-        this.closureComments = "Final Closure Comments";
+class NcClosureController extends NonConformanceController {
+    constructor(dataService, $state, $q, domain) {
+        super('ncclosure', dataService, $state, $q, domain);
+        const ncList = $state.params && $state.params.data && $state.params.data.ncList || null;
+
+        const user = dataService.getUser();
+
+        this.ncNumber = null;
+        this.ncQuantity = null;
+        this.ncStatus = null;
+        this.assignedTo = null;
+        this.letterCurrent = null;
+        this.letterHighest = null;
+        this.lhQuantity = null;
+        this.defectQuantity = null;
+        this.defectCode = null;
+        this.defectCodeDescription = null;
+        this.defectLocation = null;
+        this.ncDescription = null;
+        this.componentPart = null;
+        this.componentSerialNumber = null;
+        this.referenceDesignator = null;
+        this.ncChild = null;
+        this.status = null;
+        this.physicalQuantity = null;
+        this.costOfQuality = null;
+        this.dispositionCode = null;
+        this.dispositionCauseDescription = null;
+        this.causeCode = null;
+        this.causeDescription = null;
+        this.physicalQuantity = null;
+        this.dispositionInstructions = null;
+        this.closureComments = null;
+
+        //ncDateCls: 1451411350000
+        //ncDateCreat: 1451411243000
+        //ncInspector: "jmw"
+        //ncPn: "MK15000-1"
+        //ncStatus: "CLS"
+        //ncnumber: "PD00000076"
+        //operationCode: "INSP"
+        //partDesc: "MK15000-1 Description"
+        //sn: "MK90122"
+        //stepOrder: 20
+        //subStepOrder: 1
+        //whoModified: "jmw"
+
+        //var request = {
+        //    "ncNumber":"PD00000076",
+        //    "businessUnit":"ORA",
+        //    "masterBusinessUnit":"MBU",
+        //    "loginId":"jmw",
+        //    "ncsn":null,
+        //    "securityGroups":["SUPERUSER"]
+        //}
+
+        //var response = {
+        //    "message": null,
+        //    "ncnumber": "PD00000076",
+        //    "nonconformPk": 5567,
+        //    "ncsn": 76,
+        //    "ncPn": "MK15000-1",
+        //    "ncStatus": "CLS",
+        //    "ncWhoResp": "jmw",
+        //    "ncSummary": "Test Closed NC",
+        //    "ncInspector": "jmw",
+        //    "ncQtyNc": 1,
+        //    "ncLotQty": 10,
+        //    "ncQtyInsp": 1,
+        //    "operationCode": "INSP",
+        //    "stepOrder": 20,
+        //    "stepOrderSub": 1,
+        //    "ncCommodity": "MISC.MISC",
+        //    "ncPartCriticality": "MBU PARTCRITCDE",
+        //    "ncLocation": null,
+        //    "workOrder": "JMW122715-10",
+        //    "ncFactoryCode": "MBUFACTORY",
+        //    "ncProgramcode": null,
+        //    "highestLetter": "A1",
+        //    "businessUnit": "ORA",
+        //    "whoModified": "jmw",
+        //    "dateModified": "2015-12-29",
+        //    "nextEscDate": null,
+        //    "lastEscLoginid": null,
+        //    "revision": 6,
+        //    "taskPlanComplete": "F",
+        //    "ncLotControlled": "F",
+        //    "escsn": 1,
+        //    "ncDeptResp": null,
+        //    "modLinkFrom": null,
+        //    "modLInkSN": null,
+        //    "secApprGroups": [
+        //      "QE",
+        //      "jmw"
+        //    ],
+        //    "ncLineLetters": [
+        //      {
+        //          "ncLetter": "A",
+        //          "lineQty": 1,
+        //          "defectQty": 1,
+        //          "defectCode": "MBU",
+        //          "defLongDesc": "MBU Defect",
+        //          "processCode": null,
+        //          "processDesc": null,
+        //          "defectLocation": "MASTER DEFFECT LOCATION",
+        //          "dispPn": null,
+        //          "dispPnSn": null,
+        //          "referenceDesignator": null,
+        //          "childDocNcsn": null,
+        //          "lineQty1": 1,
+        //          "costOfQuality": null,
+        //          "disposition": "ACC",
+        //          "disLongDesc": "Always accept - MBU",
+        //          "causeCode": "MWI",
+        //          "causeLongDesc": "MWI test mbu bu",
+        //          "detailTaskPlanReq": "F",
+        //          "physicalQty": 1,
+        //          "dispMtsn": 190,
+        //          "closeMtsn": 191,
+        //          "attachmentGrp": 0,
+        //          "ncLineClsPk": 3173,
+        //          "lineNumber": 1,
+        //          "serialNumbers": [
+        //            "MK90122"
+        //          ],
+        //          "nclineMtsn": 189,
+        //          "nclineAttachmentGrp": 0,
+        //          "nclinedAttachmentGroup": 0,
+        //          "childStatus": null
+        //      }
+        //    ],
+        //    "ncType": {
+        //        "mustEnterClosureComment": "N",
+        //        "autoCloseAfterTaskPlan": "T",
+        //        "restrictCls": "F",
+        //        "notifyAuthorWhenCls": "T"
+        //    },
+        //    "serialNumbers": [
+        //      "MK90122"
+        //    ],
+        //    "allowEditKeyTaskData": "T",
+        //    "allowDocumentCreation": "T",
+        //    "alwReassign": "T",
+        //    "allowProcWcl": "T"
+        //}
+
+        //dataService.getNonconformanceClosureInfo(ncList)
+        var crap = { ncnumber: 'deleteme' };
+
+        dataService.getNonconformanceClosureInfo(crap)
+            .then(response => {
+                $log.info(response);
+                debugger;
+                this.ncNumber = response.ncnumber;
+                //this.ncQuantity = null;
+                //this.ncStatus = null;
+                //this.assignedTo = null;
+                //this.letterCurrent = null;
+                //this.letterHighest = null;
+                //this.lhQuantity = null;
+                //this.defectQuantity = null;
+                //this.defectCode = null;
+                //this.defectCodeDescription = null;
+                //this.defectLocation = null;
+                //this.ncDescription = null;
+                //this.componentPart = null;
+                //this.componentSerialNumber = null;
+                //this.referenceDesignator = null;
+                //this.ncChild = null;
+                //this.status = null;
+                //this.physicalQuantity = null;
+                //this.costOfQuality = null;
+                //this.dispositionCode = null;
+                //this.dispositionCauseDescription = null;
+                //this.causeCode = null;
+                //this.causeDescription = null;
+                //this.physicalQuantity = null;
+                //this.dispositionInstructions = null;
+                //this.closureComments = null;
+            });
+
+        //This screen is launched only from the Nonconformance Status Listing screen (issue 31165) when the user clicks on a row with an NC Status = ‘WCL’ or ‘CLS’.
+        //The listing screen passes over the ncNumber and businessUnit of the selected row.
+        //Using that data and the loginId & security groups from the current logged in user,
+        //call the getNonconformanceClosureInfo server service and use the NonconformCloseResponseDTO to populate the screen .
+
+        //Next Lock nonconformance record with the 'Nonconformances/Lock' server method.
+        //Get the ncsn value from NonconformCloseResponseDTO response and loginId and businessUnit from the current logged in user.
+        //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
+        //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
+        //The Closure Comments text area is editable if ncStatus = 'WCL' and NcTypeRec.restrictCls = 'F' and the ncWhoResp value is in the secApprGroups list.
+        //The "Reassign" button is enabled if the same conditions are met and if alwReassign = 'T'.
+        //The "Process" button is enabled if the same conditions are met and if allowProcWcl = 'T'.
+        //When the user clicks the Task Plan button, completes the Tasks and navigates back to this screen, the Task Plan screen returns a value indicating if the Tasks were completed (e.x. taskPlanComplete = true).
+        //If the task are completed and autoCloseAfterTaskPlan = 'T' then process the noconformance to close by executing the actions when the user presses the "Process" button.
+        //When the user presses the "Reassign" button they are navigated to the reassign screen.
+        //Store a copy of the ncWhoResp value.
+        //Reassign returns a loginId and a department string value.
+        //If these values are not blank then set ncWhoResp = loginId and ncDeptResp = department.
+        //If the loginId <> the copy of ncWhoResp value then set lastEscLoginid blank and set escsn = 0.
+        //When the user presses the "Save" button or navigates to another NC Letter using the navigation arrows, any pending changes to the Closure Comments text area need to be saved and the Nonconformance unlocked.
+        //Call the NonconformanceCloseSave server method.
+        //Update the revision field with the revision response value and update the Closure Comments text area using the closeMtsn return value.
+        //Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
+
+        //If the web page receives a message via PostMessage() saying “iframe_close”  then the inspection state will be saved just as if the user pressed the "save" button.
+        //In this in case the host system is closing the iframe suddenly for some reason.
+        //When the user presses the "Process" button, call the ProcessToClose server method.
+        //If the response success value is "F" then display the errorMessage value.
+        //Do not navigate to the Nonconformance Status screen.
+        //If success = 'T' then, Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
 
         this.clickReassign = () => {
             $log.info("clickReassign");
@@ -81,6 +264,5 @@ class NcClosureController {
         };
     }
 }
-
 
 export default NcClosureController;

@@ -237,8 +237,8 @@ class NcListController extends NonConformanceController {
                             this.navigateToCreate(null, ncList, null);
                         } else {
                             $log.info('navigate to "NC Closure" screen.');
-                            debugger;
-                            this.navigateToClosure(data.nonconformanceList[0]);
+                            var parameter = {ncList: data.nonconformanceList[0]}
+                            this.navigateToClosure(parameter);
                         }
                     } else {
                         $log.info('If there is only one unique NC Number but does not include all serial numbers passed in from the host then populate the grid and auto select (highlight) the first row.');

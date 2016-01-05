@@ -4,7 +4,6 @@ import $log from 'hlog';
 class NcSerialNumbersAllocateCreateController {
     constructor($state) {
         this.name = 'ncSerialNumbersAllocateCreate';
-        debugger;
         this.$state = $state;
 
         this.currentPage = 0;

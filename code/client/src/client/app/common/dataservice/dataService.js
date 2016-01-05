@@ -122,9 +122,27 @@ class DataService{
         // do more error checking
         return this.doPut('getNonconformanceList', request);
     }
-    
+
+    getNonconformanceClosureInfo(ncList) {
+        var userData = this.getUser().getUserData();
+        var request = {
+            "businessUnit":userData.businessUnit,
+            "loginId":userData.loginId,
+            "masterBusinessUnit":userData.masterBusinessUnit,
+            "ncNumber":ncList.ncnumber,
+            "ncsn":null,
+            "securityGroups":[userData.securityGroupsArray]
+        }
+        if (request.businessUnit && request.loginId && request.masterBusinessUnit && request.ncNumber && request.securityGroups) {
+            return this.doPut('getNonconformanceClosureInfo', request);
+        }else {
+            $log.error("missing parameter in getNonconformanceClosureInfo", request);
+            throw "missing parameter in getNonconformanceClosureInfo";
+        }
+    }
+
     getAdhocAttachment(attachmentRequest) {
-        return this.doPut('getAttachment', attachmentRequest);    
+        return this.doPut('getAttachment', attachmentRequest);
     }
 
     saveInspection(saveRequest) {
