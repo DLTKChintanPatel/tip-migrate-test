@@ -1,69 +1,69 @@
-.centerText{
+attachmentbar .centerText{
    text-align: center;
 }
 
-.disabled {
+attachmentbar .disabled {
 	color: lightgray;
 }
 
-.enabled {
+attachmentbar .enabled {
 	color: steelblue;
 }
 
-.light {
+attachmentbar .light {
 	color: gray;
 }
 
-table {
+attachmentbar table {
     border-collapse: collapse;
 }
 
-td + td,
-th + th  {
+attachmentbar td + td,
+attachmentbar th + th  {
     border-left: 1px solid steelblue;
 }
 
-tr + tr { 
+attachmentbar tr + tr { 
     border-top: 1px solid steelblue; 
 }
 
-.smallPadding {
+attachmentbar .smallPadding {
    padding: 5px; 
 }
 
-.smallText {
+attachmentbar .smallText {
     font-size: 9pt;  
 }
 
-.mediumText {
+attachmentbar .mediumText {
     font-size: 10pt;  
 }
 
-.largeText {
+attachmentbar .largeText {
     font-size: 11pt;  
 }
 
-.padLeft {
+attachmentbar .padLeft {
     padding-left: 5px;
 }
 
-.noOutline {
+attachmentbar .noOutline {
     background:none!important;
     border:none; 
     padding-top: 0px;
 }
 
-.hidden {
+attachmentbar .hidden {
     display: none;
 }
 
-.well-sm {
+attachmentbar .well-sm {
     padding: 0px;
     margin-bottom: 0px;
     margin-top: 0px;
 }
 
-.noMargin {
+attachmentbar .noMargin {
     padding-top: 0px;
     margin-top: -10px;
     margin-left: 2px;
