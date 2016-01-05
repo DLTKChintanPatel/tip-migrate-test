@@ -32,9 +32,34 @@ class NCCreateService
 	
     unlock(data){
 		let url = REST.get(this).getUrl() + '/Nonconformances/Unlock';
-        $log.info(JSON.stringify(data));
 		return HTTP.get(this).put(url,data).then(result => result.data);
     }
+
+    lock(data){
+		let url = REST.get(this).getUrl() + '/Nonconformances/Lock';
+		return HTTP.get(this).put(url,data).then(result => result.data);
+    }
+    
+    getNCType(data){
+		let url = REST.get(this).getUrl() + '/Nonconformances/NcType';
+		return HTTP.get(this).put(url,data).then(result => result.data);        
+    }
+    
+    getDefectCodes(data){
+		let url = REST.get(this).getUrl() + '/Nonconformances/DefectCodes';
+		return HTTP.get(this).put(url,data).then(result => result.data);        
+    }
+    
+    getDefectLocations(data){
+		let url = REST.get(this).getUrl() + '/Nonconformances/DefectLocations';
+		return HTTP.get(this).put(url,data).then(result => result.data);        
+    }
+    
+	process(data){
+		let url = REST.get(this).getUrl() + '/Nonconformances/ProcessToNextStatus';
+		return HTTP.get(this).put(url, data).then(result => result.data);
+	}
+
     static dataFactory ($http,restService) {
     $log.info( 'datafactory');
     return new NCCreateService($http, restService);

@@ -14,7 +14,7 @@ class NonConformanceController extends ComponentController{
         }
         this.navigateToCreate=(data) => {
             $log.info("navigateToCreate", data);
-            this.$state.go("app.nonconformance.nccreate", {ncList:data});
+            this.$state.go("app.nonconformance.nccreate", {ncParam:data});
         }
         this.navigateToHeader=(data) => {
             $log.info("navigateToHeader", data);
