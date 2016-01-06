@@ -41,7 +41,10 @@
 		"MK90007",
 		"MK90008",
 		"MK90009",
-		"MK90010"
+		"MK90010",
+		"MK90011",
+		"MK90012",
+		"MK90013"		
 		],
         ipType: "DEFAULT",
         lotQty: null,
@@ -212,6 +215,10 @@
             //the child will post back to us once it has the data so that we can navigate to the url
             win.postMessage(JSON.stringify(data), '*');
         }
+        
+        function sendIframeClose(){
+            win.postMessage('iframe_close', '*');
+        }
     </script>
 </head>
 <body>
@@ -248,6 +255,9 @@
                                     aria-pressed="true" autocomplete="off" onclick="changeDummy()">
                                 DUMMY LOGIN
                             </button>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab" onclick="sendIframeClose()">Iframe Close</a>
                         </li>
                     </ul>
                 </div>
