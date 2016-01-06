@@ -185,6 +185,7 @@ class DataService{
     //@RequestMapping(value = "/Nonconformances/Get", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO getNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceGet() {
+        throw "notimplemented";
         var request = this.nonconformanceGetRequestDTO();
 
         return this.doPut('Nonconformances/Get', request);
@@ -193,6 +194,7 @@ class DataService{
     //@RequestMapping(value = "/Nonconformances/Lock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO lockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceLock() {
+        throw "notimplemented";
         var request = this.nonconformanceGetRequestDTO();
 
         return this.doPut('Nonconformances/Lock', request);
