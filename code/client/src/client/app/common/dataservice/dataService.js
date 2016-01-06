@@ -72,8 +72,14 @@ class DataService{
         return this.doPut('IPInspection',qryParms);
     }
 
+    getTcSetup (qryParms) {
+        return this.doPut('traceableConfiguration/setup',qryParms);
+    }
     getTcDetail (qryParms) {
         return this.doPut('traceableConfiguration/get',qryParms);
+    }
+    getDrillUpDetails (qryParms) {
+        return this.doPut('traceableConfiguration/drillUp',qryParms);
     }
 
     getTcDetailDropdowns (qryParms) {

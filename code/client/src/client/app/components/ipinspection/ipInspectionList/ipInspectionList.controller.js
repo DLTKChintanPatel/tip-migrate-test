@@ -49,20 +49,20 @@ class IpInspectionListController extends IpInspectionController {
                 this.gridInstance = e.component;
             },
             selection: {mode: 'single'},
-            stateStoring: {
-                enabled: true,
-                type: 'localStorage',
-                storageKey: 'ipInspectionStorage'
-            },
+            // stateStoring: {
+            //     enabled: true,
+            //     type: 'localStorage',
+            //     storageKey: 'ipInspectionStorage'
+            // },
             paging: {
                 pageSize: 8
             },
-            pager: {
-                showPageSizeSelector: true,
-                showNavigationButtons: true,
-                allowedPageSizes: [8],
-                showInfo: true
-            },
+            // pager: {
+            //     showPageSizeSelector: true,
+            //     showNavigationButtons: true,
+            //     allowedPageSizes: [8],
+            //     showInfo: true
+            // },
             onSelectionChanged: (selectedItems) => {
                 $log.info('onSelectionChanged');
                 var data = selectedItems.selectedRowsData[0];

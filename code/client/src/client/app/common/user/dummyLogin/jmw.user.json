@@ -1,5 +1,6 @@
 {
 	"message": null,
+    "securityGroups":["SUPERUSER","ADMIN"],
 	"isAuthenticated": true,
 	"businessUnit": "ORA",
 	"masterBusinessUnit": "MBU",

@@ -5,7 +5,7 @@ import IpInspectionController from '../ipinspection.controller';
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 class IpinspectiondetailController extends IpInspectionController {
-    constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection) {
+    constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection, $scope) {
         super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true);
 
         this.instructions = "";
@@ -85,7 +85,37 @@ class IpinspectiondetailController extends IpInspectionController {
                 ipCrit: [],
                 serialNumbers: []
         };
+        
+        // doesn't work.  $rootScope.$on('message', this.listener);
 
+        $scope.$on('$stateChangeStart', function( event ){
+            $log.info("CAPTURED StateChange.")
+            removeEventListener("message", $scope.ipListener);
+            // var answer = confirm("Are you sure you want to leave this page?");
+            // if (!answer) {
+            //     event.preventDefault();
+            // }           
+        });
+
+        this.testMessage = 'MESSAGE for Listener.';
+        
+        $scope.saveRecord = this.saveRecord;
+        //$scope.stateparamdata = this.$stateParams.data;
+        
+        $scope.ipListener = function(event){
+            if (event.data == 'iframe_close') {
+                () => {$log.info(this.testMessage)};
+                $scope.saveRecord();
+                removeEventListener("message", $scope.ipListener);
+            }        
+        }
+        
+        if (window.addEventListener) {
+            addEventListener("message", $scope.ipListener, false);
+        } else {
+            attachEvent("onmessage", $scope.ipListener);
+        }
+        
         this.activate();
     }
 
@@ -182,7 +212,8 @@ class IpinspectiondetailController extends IpInspectionController {
 
     NavToIpInspection() {
         $log.info("NavToIpInspection");
-        this.$state.go('app.ipinspection.ipinspectiondetail',{data:this.entryStateParameters});
+//        this.$state.go('app.ipinspection.ipinspectiondetail',{data:this.entryStateParameters});
+        this.$state.go('app.ipinspection.ipinspectionlist',{data:this.entryStateParameters});
     }
 
     NavToNcCriteriaSelect() {
@@ -429,7 +460,6 @@ class IpinspectiondetailController extends IpInspectionController {
 
         });
     }
-
 }
 
 
