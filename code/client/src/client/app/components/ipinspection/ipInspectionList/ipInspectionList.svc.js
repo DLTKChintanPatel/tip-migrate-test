@@ -20,7 +20,7 @@ class IpInspectionListService
           },{
               alignment: "center",
               dataField: 'ipsn',
-              caption: 'SequenceNumber'
+              caption: 'Sequence Number'
           },{
               alignment: "center",
               dataField: 'ipsnStatus',
@@ -32,11 +32,11 @@ class IpInspectionListService
           },{
               alignment: "center",
               dataField: 'stepOrder',
-              caption: 'StepOrder'
+              caption: 'Step Order'
           },{
               alignment: "center",
               dataField: 'stepOrderSub',
-              caption: 'SubStepOrder'
+              caption: 'Sub Step Order'
           },{
               alignment: "center",
               dataField: 'dateInsp',
