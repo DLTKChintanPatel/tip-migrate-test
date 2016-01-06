@@ -40,7 +40,7 @@
                             <form>
                                 <div class="form-group form-group-sm">
                                     <label for="">Upper Level Comments</label>
-                                    <textarea type="text" class="form-control" id="" placeholder="" rows="2" ng-model="vm.upperLevelComments"></textarea>
+                                    <textarea type="text" class="form-control" id="" placeholder="" rows="2" ng-change="vm.onUlCommentsChange()" ng-model="vm.upperLevelComments"></textarea>
                                 </div>
                             </form>
                         </div>
@@ -69,13 +69,13 @@
                             <div class="well">
                                 <div class="row">
                                     <div class="col-sm-12">
-                                        <div class="checkbox-inline disabled">
+                                        <div class="checkbox-inline readonly">
                                             <label>
                                                 <input type="checkbox" value="" disabled ng-model="vm.isComplete">
                                                 Complete
                                             </label>
                                         </div>
-                                        <div class="checkbox-inline disabled">
+                                        <div class="checkbox-inline readonly">
                                             <label>
                                                 <input type="checkbox" value="" disabled ng-model="vm.isDeviceApproval">
                                                 Device Approval
@@ -85,7 +85,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-12">
-                                        <button type="button" class="btn btn-default btn-sm" data-toggle="modal" data-target="#myModal" ng-click="vm.clickComplete()">Complete</button>
+                                        <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.completable" data-toggle="modal" data-target="#myModal" ng-click="vm.clickComplete()">Complete</button>
                                         <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickApproval()">Approval</button>
                                     </div>
                                 </div>
