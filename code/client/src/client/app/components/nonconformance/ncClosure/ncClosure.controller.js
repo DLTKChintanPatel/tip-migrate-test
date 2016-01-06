@@ -137,8 +137,13 @@ class NcClosureController extends NonConformanceController {
         //    "allowProcWcl": "T"
         //}
 
-        dataService.getNonconformanceClosureInfo(ncList)
+        dataService.nonconformanceClosureGet(ncList)
             .then(response => {
+                //This screen is launched only from the Nonconformance Status Listing screen (issue 31165) when the user clicks on a row with an NC Status = ‘WCL’ or ‘CLS’.
+                //The listing screen passes over the ncNumber and businessUnit of the selected row.
+                //Using that data and the loginId & security groups from the current logged in user,
+                //call the getNonconformanceClosureInfo server service and use the NonconformCloseResponseDTO to populate the screen .
+
                 $log.info('getNonconformanceClosureInfo response', response);
                 var data = response.data;
                 var lineLetter = response.data.ncLineLetters[0];
@@ -180,16 +185,22 @@ class NcClosureController extends NonConformanceController {
                 this.physicalQuantity = lineLetter.physicalQty || 'null';
                 this.referenceDesignator = lineLetter.referenceDesignator || 'null';
                 this.status = lineLetter.childStatus || 'null';
+                return response;
+            }).then(response => {
+                $log.info("response", response);
+                debugger;
+//NonconformanceGetRequestDTO
+//private long ncsn;
+//private String ncnumber;
+//private String loginId;
+//private String businessUnit;
             });
 
-        //This screen is launched only from the Nonconformance Status Listing screen (issue 31165) when the user clicks on a row with an NC Status = ‘WCL’ or ‘CLS’.
-        //The listing screen passes over the ncNumber and businessUnit of the selected row.
-        //Using that data and the loginId & security groups from the current logged in user,
-        //call the getNonconformanceClosureInfo server service and use the NonconformCloseResponseDTO to populate the screen .
 
         //Next Lock nonconformance record with the 'Nonconformances/Lock' server method.
         //Get the ncsn value from NonconformCloseResponseDTO response and loginId and businessUnit from the current logged in user.
         //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
+
         //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
         //The Closure Comments text area is editable if ncStatus = 'WCL' and NcTypeRec.restrictCls = 'F' and the ncWhoResp value is in the secApprGroups list.
         //The "Reassign" button is enabled if the same conditions are met and if alwReassign = 'T'.
