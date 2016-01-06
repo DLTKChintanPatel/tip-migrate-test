@@ -16,7 +16,7 @@ class NcCreateController {
             this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
 
             this.fromNCList = this.$state.previousState.name === "app.nonconformance.nclist";
-            this.fromNCSerial = this.$state.previousState.name === "app.nonconformance.ncserialnumbersallocatecreate";
+            this.fromNCSerial = this.$state.previousState.name === "app.nonconformance.ncserialnumbersassign";
             this.fromIP = this.$state.previousState.name === "app.nonconformance.nclist";
             this.currentNumber = -1;
             this.letterHighest = "";
@@ -109,29 +109,44 @@ class NcCreateController {
 */                         
             if(!this.fromNCList){
                 this.ncData.ncnumber = "PD-NEW";
-                this.ncData.ncQtyNc = this.$stateParams.ncSerial.length;
+                this.ncData.ncQtyNc = this.ncSerial.length;
                 this.ncData.ncStatus = "NEW";
                 this.ncData.loginId = this.$state.$current.locals.globals.user.getLoginId();                
-                if(this.fromIP){                    
-                }
-                else if(this.fromNCSerial){
-                    let x = 1;
-                    for(var num in $stateParams.ncSerial){
-                        this.ncData.serialMaster.push({
-                            "businessUnit":this.businessUnit,
-                            "transactSn": x,
-                            "serialNumber":num,
-                            "dateCode":null,
-                            "heatCode":null,
-                            "lotCode":null,
-                            "traceCode":null,
-                            "quantity":1,
-                            "modLinkTransactSn":null,
-                            "modLinkFrom":null
-                        });
-                        x++;
-                    }
-                }
+                this.ncData.businessUnit = this.businessUnit;
+                this.ncData.ncType = "PD";
+                this.ncData.ncTypeRev = 0;
+                this.ncData.ncline = [];
+                this.ncData.serialCreate = [];
+                this.getNCType(            
+                    {
+                        'typeCode': 'PD',
+                        'typeRev': '0',
+                        'loginId': this.ncData.loginId,
+                        'businessUnit': this.ncData.businessUnit
+                    }).then(data =>{
+                        this.ncData.ncTypeObject = data;
+                        if(this.fromIP){                    
+                            this.createNCDataFromLinked(this.ncData);
+                        }
+                        else if(this.fromNCSerial){
+                            this.ncData.serialMaster = [];
+                            for(let i = 0; i < this.ncSerial.length; i++){
+                                this.ncData.serialMaster.push({
+                                    "businessUnit":this.ncData.businessUnit,
+                                    "transactSn": i+1,
+                                    "serialNumber":this.ncSerial[i].SerialNumber,
+                                    "dateCode":null,
+                                    "heatCode":null,
+                                    "lotCode":null,
+                                    "traceCode":null,
+                                    "quantity":1,
+                                    "modLinkTransactSn":null,
+                                    "modLinkFrom":null
+                                });
+                            }
+                            this.createNCData(this.ncData);
+                        }                        
+                    });
                 this.getDefectCodes().then(data =>{
                     this.defectCodes = data;
                     if(data && data.length > 0){
@@ -143,7 +158,7 @@ class NcCreateController {
                     if(data && data.length > 0){
                         this.defectLocation = data[0];
                     }
-                });
+                });                
             }
             else{
                 this.lockNC().then(data =>{
@@ -177,18 +192,9 @@ class NcCreateController {
 
     clickSave() {
         $log.info("showclickSaveHeader");
-        if(this.ncStatus === "NEW"){
-            if(this.fromIP){
-                this.createNCDataFromLinked(this.ncData);
-            }
-            else{
-                this.createNCData(this.ncData);
-            }
-        }
-        else{
-            this.saveExistingNCData();
-        }
-        this.unlockNC();
+        this.saveExistingNCData().then(data =>{
+            this.unlockNC();
+        });
         this.$state.go("app.nonconformance.nclist");
     }
 
@@ -198,14 +204,15 @@ class NcCreateController {
             this.ncData.ncStatus = "WD";
         }
         this.process(this.ncData);
-        this.getNCType().then(data =>{
-            this.$state.go("app.nonconformance.ncsecuritygrouploginid", {ncType : data});
-        });
+        this.$state.go("app.nonconformance.ncsecuritygrouploginid", {ncType : this.ncData.ncTypeObject});
     }
 
     clickAllocateDeallocate() {
+        if(this.currentNumber < 0){
+            return;
+        }
         $log.info("clickAllocateDeallocate");
-        this.$state.go("app.nonconformance.ncserialnumbersallocatecreate");
+        this.$state.go("app.nonconformance.ncserialnumbersallocatecreate",{ncCreateObj: this});
     }
 
     clickFirst() {
@@ -277,16 +284,14 @@ class NcCreateController {
     clickDelete() {
         $log.info("clickDelete");
         this.clickLast();
-        this.currentNumber--;
         if(this.currentNumber == -1){
-            this.ncLineItem = {};
-            this.letterHighest = "";
             return;
         }
-        this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
+        this.currentNumber--;
         let index = this.getNCLineIndex(this.getHighestNCLine().ncLetter);
-        this.ncData.ncline.splice(index,1);
-        this.letterHighest = this.getHighestNCLine().ncLetter;
+        this.ncData.ncline.splice(index,1);                
+        this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
+        this.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : "";
     }
 
     clickCancel() {
@@ -304,18 +309,40 @@ class NcCreateController {
                 if(!this.objectIsEmpty(this.ncLineItem)){
                     this.currentNumber = 0;
                     this.letterHighest = this.getHighestNCLine().ncLetter;
-                }
-                else{
                     this.getDefectCodes().then(data =>{
                         this.defectCodes = data;
-                        if(data && data.length > 0){
-                            this.defectCode = data[0];
+                        if(this.defectCodes && this.defectCodes.length > 0){
+                            let i = 0, found = false;                            
+                            if(this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)){
+                                while(i < this.defectCodes.length && !found){
+                                    if(this.defectCodes[i].defectCodes == this.ncLineItem.defectCode){
+                                        found = true;
+                                        this.defectCode = this.defectCodes[i];                                        
+                                    }
+                                    i++;
+                                }
+                                if(!found){
+//                                    this.defectCode = this.defectCodes[0];
+                                }
+                            }
                         }
                     });
                     this.getDefectLocations().then(data =>{
                         this.defectLocations = data;
-                        if(data && data.length > 0){
-                            this.defectLocation = data[0];
+                        if(this.defectLocations && this.defectLocations.length > 0){
+                            let i = 0, found = false;
+                            if(this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)){
+                                while(i < this.defectLocations.length && !found){
+                                    if(this.defectLocations[i].defectLocation == this.ncLineItem.defectLocation){
+                                        found = true;
+                                        this.defectLocation = this.defectLocations[i];
+                                    }
+                                    i++;
+                                }
+                            }
+                            if(!found){
+//                                this.defectLocation = this.defectLocations[0];                                
+                            }
                         }
                     });
                 }
@@ -379,6 +406,9 @@ class NcCreateController {
     }
     
     getLetterFromNumber(currentNumber){
+        if(currentNumber < 0){
+            return "";
+        }
         var firstLetter = "";
         var secondLetter = "";
         if(currentNumber / 26 < 1){
@@ -401,10 +431,12 @@ class NcCreateController {
     }
     
     getNCLine(currentLetter){
-        if(this.ncData.ncline && this.ncData.ncline.length > 0){
-            for(var i = 0; i < this.ncData.ncline.length; i++){
-                if(this.ncData.ncline[i].ncLetter === currentLetter){
-                    return jQuery.extend(true,{},this.ncData.ncline[i]);
+        if(currentLetter != ""){        
+            if(this.ncData.ncline && this.ncData.ncline.length > 0){
+                for(var i = 0; i < this.ncData.ncline.length; i++){
+                    if(this.ncData.ncline[i].ncLetter === currentLetter){
+                        return jQuery.extend(true,{},this.ncData.ncline[i]);
+                    }
                 }
             }
         }
@@ -421,6 +453,7 @@ class NcCreateController {
         } 
         return -1; //Line doesn't exist
     }
+    
     getHighestNCLine(){
         if(this.ncData.ncline && this.ncData.ncline.length > 0){
             let largestNCLineIndex = 0;
@@ -447,14 +480,8 @@ class NcCreateController {
         debugger;
     }
     
-    getNCType(){
-        this.ncCreateService.getNCType(
-            {
-                'typeCode': 'PD',
-                'typeRev': '0',
-                'loginId': 'lgh',
-                'businessUnit': 'DEM'
-            });
+    getNCType(data){
+        return this.ncCreateService.getNCType(data);
     }
     
     objectIsEmpty(obj){

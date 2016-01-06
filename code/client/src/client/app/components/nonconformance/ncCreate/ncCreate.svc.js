@@ -41,7 +41,7 @@ class NCCreateService
     }
     
     getNCType(data){
-		let url = REST.get(this).getUrl() + '/Nonconformances/NcType';
+		let url = REST.get(this).getUrl() + '/Nonconformances/getNcType';
 		return HTTP.get(this).put(url,data).then(result => result.data);        
     }
     
