@@ -272,7 +272,7 @@ class NcClosureController extends NonConformanceController {
 
         //When the user clicks the Task Plan button, completes the Tasks and navigates back to this screen, the Task Plan screen returns a value indicating if the Tasks were completed (e.x. taskPlanComplete = true).
         //If the task are completed and autoCloseAfterTaskPlan = 'T' then process the noconformance to close by executing the actions when the user presses the "Process" button.
-        //When the user presses the "Reassign" button they are navigated to the reassign screen.
+
         //Store a copy of the ncWhoResp value.
         //Reassign returns a loginId and a department string value.
         //If these values are not blank then set ncWhoResp = loginId and ncDeptResp = department.
@@ -284,13 +284,15 @@ class NcClosureController extends NonConformanceController {
 
         //If the web page receives a message via PostMessage() saying “iframe_close”  then the inspection state will be saved just as if the user pressed the "save" button.
         //In this in case the host system is closing the iframe suddenly for some reason.
+
         //When the user presses the "Process" button, call the ProcessToClose server method.
-        //If the response success value is "F" then display the errorMessage value.
-        //Do not navigate to the Nonconformance Status screen.
-        //If success = 'T' then, Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
+        //  If the response success value is "F" then display the errorMessage value.
+        //      Do not navigate to the Nonconformance Status screen.
+        //  If success = 'T' then, Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
 
         this.clickReassign = () => {
             $log.info('clickReassign');
+            //When the user presses the "Reassign" button they are navigated to the reassign screen.
             this.navigateToReassign(null);
         };
         this.clickShowHeader = () => {
