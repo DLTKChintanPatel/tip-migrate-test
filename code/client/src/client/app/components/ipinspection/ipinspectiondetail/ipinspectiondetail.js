@@ -22,7 +22,10 @@ let ipinspectiondetailModule = angular.module('ipinspectiondetail', [
                 url: '/ipinspectiondetail',
                 params: { data: null },
                 template: '<ipinspectiondetail></ipinspectiondetail>'
-            });
+                //  ,onExit: function() {
+                //      ipinspectiondetailComponent.controller.getTest();  //Can't call Controller methods from here. Can use a service.  Better to use $scope.$on in controller().
+                //      }
+                })
     })
     .directive('ipinspectiondetail', ipinspectiondetailComponent)
     .factory('ipDetailService',ipInspectionDetailService.factory);
