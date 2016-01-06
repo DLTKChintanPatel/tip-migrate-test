@@ -193,9 +193,12 @@ public class TraceableConfigurationListService {
         TraceableConfigurationPickListResponseDTO responseDTO = new TraceableConfigurationPickListResponseDTO();
         List<GWorkOrdersPickList> gWorkOrdersPickListList = itemDAO.getPickListValues(requestDTO.getWorkOrder(), requestDTO.getPartNumber(), requestDTO.getComponentBomConfigID(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
         for (GWorkOrdersPickList gWorkOrdersPickList : gWorkOrdersPickListList) {
-            responseDTO.getSerialNumberList().add(gWorkOrdersPickList.getSerialNumber());
-            responseDTO.getLotCodeList().add(gWorkOrdersPickList.getBatchLotCode());
-            responseDTO.getHeatCodeList().add(gWorkOrdersPickList.getHeatCode());
+            if(gWorkOrdersPickList.getSerialNumber() != null) 
+                responseDTO.getSerialNumberList().add(gWorkOrdersPickList.getSerialNumber());
+            if(gWorkOrdersPickList.getBatchLotCode() != null)
+                responseDTO.getLotCodeList().add(gWorkOrdersPickList.getBatchLotCode());
+            if(gWorkOrdersPickList.getHeatCode() != null)
+                responseDTO.getHeatCodeList().add(gWorkOrdersPickList.getHeatCode());
         }
         return responseDTO;
     }
