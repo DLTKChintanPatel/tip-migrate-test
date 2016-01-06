@@ -50,16 +50,12 @@ public class InspectionDAO extends BaseDAO {
     public void saveIpRecord(IpRecord ipRecord) throws Exception {
         Transaction tx = null;
         ZNextId zNextIdIpRecord = null;
-        ipRecord.setRevision(ipRecord.getRevision() + 1L);
-        ipRecord.setDateModified(dateUtils.getCurrentDBDate());
 
         Session session = sessionFactory.openSession();
         if (ipRecord.getIpsn() == 0) {
             zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN", session);
             ipRecord.setIpsn(zNextIdIpRecord.getNextId());
-        } //else {
-//            ipRecord.setRevision(ipRecord.getRevision() + 1);
-//        }
+        } 
         IpRecordAudit ipRecordAudit = new IpRecordAudit();
         BeanUtils.copyProperties(ipRecordAudit, ipRecord);
 
@@ -262,21 +258,21 @@ public class InspectionDAO extends BaseDAO {
 
     public void deleteIpNumResult(String businessUnit, long numResultSn) throws Exception {
         IpNumResult ipNumResult = this.getIpNumResult(numResultSn, businessUnit);
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            if (ipNumResult != null) {
+        if (ipNumResult != null) {
+            Transaction tx = null;
+            Session session = sessionFactory.openSession();
+            try {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
                 session.delete(ipNumResult);
+                tx.commit();
+                session.close();
+            } catch (IllegalArgumentException iae) {
+                tx.rollback();
+                session.close();
+                Exception exception = new Exception(iae);
+                throw exception;
             }
-            tx.commit();
-            session.close();
-        } catch (IllegalArgumentException iae) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception(iae);
-            throw exception;
         }
     }
 
@@ -1111,8 +1107,7 @@ public class InspectionDAO extends BaseDAO {
 
     public List<IpNumResult> getIpNumResultByIPSN(long ipsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpNumResult.class
-        );
+        Criteria cr = session.createCriteria(IpNumResult.class);
         cr.add(Restrictions.eq("ipsn", ipsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("RStatus", "A"));
@@ -1123,8 +1118,7 @@ public class InspectionDAO extends BaseDAO {
 
     public IpNumResult getIpNumResult(long numResultSn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpNumResult.class
-        );
+        Criteria cr = session.createCriteria(IpNumResult.class);
         cr.add(Restrictions.eq("numResultSn", numResultSn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("RStatus", "A"));

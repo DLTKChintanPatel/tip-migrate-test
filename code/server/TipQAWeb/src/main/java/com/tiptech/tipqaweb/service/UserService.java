@@ -110,9 +110,7 @@ public class UserService {
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
         
         userLoginResponseDTO.setBusinessUnitObj(businessUnitDTO);
-        
-        List<GBusinessUnit> childBusinessUnits = businessUnitDAO.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
-        
+               
         userLoginResponseDTO.setSetupObj(gSetupDAO.getGSetup());
         
         List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(loginId, businessUnitName);
@@ -129,14 +127,19 @@ public class UserService {
         
         //This is a list of business units for use with getAllowTypes() & getDenyTypes().
         List businessUnitList = new ArrayList();
-        if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu())==0){
-        //If logged in as a master business unit, BU and MBU will be the same, and we need a list of all child business units.
-            for (GBusinessUnit businessUnit : childBusinessUnits){
-                businessUnitList.add(businessUnit.getBusinessUnit());
-            }  
-        } else {//Otherwise, we only need the BU and parent BU.
-            businessUnitList.add(gBusinessUnit.getBusinessUnit());
-            businessUnitList.add(gBusinessUnit.getParentBu());
+        if(gBusinessUnit.getParentBu() != null){
+            if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu())==0){
+                //If logged in as a master business unit, BU and MBU will be the same, and we need a list of all child business units.
+                List<GBusinessUnit> childBusinessUnits = businessUnitDAO.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
+                for (GBusinessUnit businessUnit : childBusinessUnits){
+                    businessUnitList.add(businessUnit.getBusinessUnit());
+                }  
+            } else {//Otherwise, we only need the BU and parent BU.
+                businessUnitList.add(gBusinessUnit.getBusinessUnit());
+                businessUnitList.add(gBusinessUnit.getParentBu());
+            }
+        } else {
+            businessUnitList.add(gBusinessUnit.getBusinessUnit());            
         }
         
         Map menuAccessMap = securityDAO.getMenuAccess(securityGroupList, businessUnitName);

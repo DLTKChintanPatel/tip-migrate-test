@@ -60,8 +60,10 @@ public class RecordLockingDAO extends BaseDAO{
         query.setParameter("MODULE_CODE", moduleCode);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("LOGINID", loginId);
-        int updated = query.executeUpdate();
-        if (updated == 1) return true;
-        else return false;
+        //int updated = 
+        query.executeUpdate();
+        return true;  
+        //if (updated == 1) return true;
+        //else return false;
     }
 }

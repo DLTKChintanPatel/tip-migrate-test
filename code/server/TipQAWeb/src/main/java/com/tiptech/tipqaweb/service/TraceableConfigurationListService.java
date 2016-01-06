@@ -107,7 +107,9 @@ public class TraceableConfigurationListService {
 //            String securityGroup = (String) securityGroupMap.get("securityGroup");
 //            securityGroupList.add(securityGroup);
 //        }
-        respDTO = setSecurityFlags(reqDTO.getSecurityGroups(), reqDTO, respDTO);
+        if(reqDTO.getSecurityGroups() != null){
+            respDTO = setSecurityFlags(reqDTO.getSecurityGroups(), reqDTO, respDTO);
+        }
 
         return respDTO;
     }
