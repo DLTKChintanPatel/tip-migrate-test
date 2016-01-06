@@ -37,6 +37,7 @@ class NcClosureController extends NonConformanceController {
         this.physicalQuantity = null;
         this.dispositionInstructions = null;
         this.closureComments = null;
+        this.isClosureCommentsReadonly = true;
 
         //var request = {
         //    "ncNumber":"PD00000076",
@@ -137,6 +138,11 @@ class NcClosureController extends NonConformanceController {
         //    "allowProcWcl": "T"
         //}
 
+        this.isProcessButtonDisabled = false;
+        this.isTaskPlanHidden = false;
+        this.isReassignDisabled = false;
+        this.isProcessDisabled = false;
+
         dataService.nonconformanceClosureGet(ncList)
             .then(response => {
                 //This screen is launched only from the Nonconformance Status Listing screen (issue 31165) when the user clicks on a row with an NC Status = ‘WCL’ or ‘CLS’.
@@ -168,7 +174,9 @@ class NcClosureController extends NonConformanceController {
                 this.dispositionCauseDescription = lineLetter.disLongDesc || 'null';
                 this.dispositionCode = lineLetter.disposition || 'null';
 
-                //Disposition Instructions - Text - memo (text area) is lazy loaded with a server side call to getMemoText().  Pass in to the method the rStatus = 'A', mtsn = NCLetter.dispMtsn and 'NC' for the moduleType.
+                //Disposition Instructions - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
+                //  Pass in to the method the rStatus = 'A', mtsn = NCLetter.dispMtsn and 'NC' for the moduleType.
+                // TODO
                 this.dispositionInstructions = null;
 
                 this.letterCurrent = lineLetter.ncLetter || 'null';
@@ -176,7 +184,9 @@ class NcClosureController extends NonConformanceController {
                 this.lhQuantity = lineLetter.lineQty || 'null';
                 this.ncChild = lineLetter.childDocNcsn || 'null';
 
-                //Nonconformance Description - text - memo (text area) is lazy loaded with a server side call to getMemoText().  Pass in to the method the rStatus = 'A', mtsn = NCLetter.nclineMtsn and 'NC' for the moduleType.
+                //Nonconformance Description - text - memo (text area) is lazy loaded with a server side call to getMemoText().
+                //  Pass in to the method the rStatus = 'A', mtsn = NCLetter.nclineMtsn and 'NC' for the moduleType.
+                // TODO
                 this.ncDescription = null;
 
                 this.ncNumber = data.ncnumber || 'null';
@@ -185,26 +195,81 @@ class NcClosureController extends NonConformanceController {
                 this.physicalQuantity = lineLetter.physicalQty || 'null';
                 this.referenceDesignator = lineLetter.referenceDesignator || 'null';
                 this.status = lineLetter.childStatus || 'null';
+
+                //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
+                if (data.ncStatus.toLowerCase() === "cls") {
+                    $log.info("If the Nonconformance is already closed, ncStatus = 'CLS' then disable the 'Process' button.");
+                    this.isProcessButtonDisabled = true;
+                } else {
+                    $log.info("The Nonconformance is not closed so the 'Process' button is enabled.");
+                    this.isProcessButtonDisabled = false;
+                }
+
+                //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
+                if (data.ncLineLetters[0].detailTaskPlanReq.toLowerCase() === 'f' || data.ncStatus.toLowerCase() === "cls") {
+                    $log.info("Hide the 'Task Plan' button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'", [data.ncLineLetters[0].detailTaskPlanReq.toLowerCase(), data.ncStatus]);
+                    this.isTaskPlanHidden = true;
+                }else {
+                    this.isTaskPlanHidden = false;
+                }
+
+                //The Closure Comments text area is editable
+                //  if ncStatus = 'WCL' and NcTypeRec.restrictCls = 'F' and the ncWhoResp value is in the secApprGroups list.
+                if (data.ncStatus.toLowerCase() === "wcl"
+                    && data.ncType.restrictCls.toLowerCase() === 'f'
+                    && lodash.includes(data.secApprGroups, data.ncWhoResp)) {
+                    $log.info("The Closure Comments text area is NOT editable");
+                    this.isClosureCommentsReadonly = true;
+                } else {
+                    $log.info("The Closure Comments text area is editable");
+                    this.isClosureCommentsReadonly = false;
+                }
+
+                //The "Reassign" button is enabled if the same conditions are met and if alwReassign = 'T'.
+                if (data.ncStatus.toLowerCase() === "wcl"
+                    && data.ncType.restrictCls.toLowerCase() === 'f'
+                    && lodash.includes(data.secApprGroups, data.ncWhoResp)
+                    && data.alwReassign.toLowerCase() === 't') {
+                    $log.info("The Reassign button is enabled");
+                    this.isReassignDisabled = false;
+                } else {
+                    $log.info("The Reassign button is NOT enabled");
+                    this.isReassignDisabled = true;
+                }
+
+                //The "Process" button is enabled if the same conditions are met and if allowProcWcl = 'T'.
+                if (data.ncStatus.toLowerCase() === "wcl"
+                    && data.ncType.restrictCls.toLowerCase() === 'f'
+                    && lodash.includes(data.secApprGroups, data.ncWhoResp)
+                    && data.allowProcWcl.toLowerCase() === 't') {
+                    $log.info("The Process button is enabled");
+                    this.isProcessDisabled = false;
+                } else {
+                    $log.info("The Process button is NOT enabled");
+                    this.isProcessDisabled = true;
+                }
+
                 return response;
             }).then(response => {
-                $log.info("response", response);
-                debugger;
-//NonconformanceGetRequestDTO
-//private long ncsn;
-//private String ncnumber;
-//private String loginId;
-//private String businessUnit;
+                var loginId = dataService.getUser().getLoginId();
+                var data = response.data;
+                //Next Lock nonconformance record with the 'Nonconformances/Lock' server method.
+                //Get the ncsn value from NonconformCloseResponseDTO response and loginId and businessUnit from the current logged in user.
+
+                // nonconformanceLock(attachmentGrp, businessUnit, loginId, message, ncsn, ncnumber) {
+                dataService.nonconformanceLock(null, data.businessUnit, loginId, data.message, data.ncsn, data.ncnumber)
+                    .then(lockResponse => {
+                        $log.info("nonconformanceLock", lockResponse);
+                        if (lockResponse.data.message === "The record has been locked successfully.") {
+                            $log.info("nonconformanceLock success", lockResponse);
+                        } else {
+                            $log.error("nonconformanceLock success", lockResponse);
+                        }
+
+                        return lockResponse;
+                    });
             });
 
-
-        //Next Lock nonconformance record with the 'Nonconformances/Lock' server method.
-        //Get the ncsn value from NonconformCloseResponseDTO response and loginId and businessUnit from the current logged in user.
-        //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
-
-        //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
-        //The Closure Comments text area is editable if ncStatus = 'WCL' and NcTypeRec.restrictCls = 'F' and the ncWhoResp value is in the secApprGroups list.
-        //The "Reassign" button is enabled if the same conditions are met and if alwReassign = 'T'.
-        //The "Process" button is enabled if the same conditions are met and if allowProcWcl = 'T'.
         //When the user clicks the Task Plan button, completes the Tasks and navigates back to this screen, the Task Plan screen returns a value indicating if the Tasks were completed (e.x. taskPlanComplete = true).
         //If the task are completed and autoCloseAfterTaskPlan = 'T' then process the noconformance to close by executing the actions when the user presses the "Process" button.
         //When the user presses the "Reassign" button they are navigated to the reassign screen.
@@ -226,7 +291,7 @@ class NcClosureController extends NonConformanceController {
 
         this.clickReassign = () => {
             $log.info('clickReassign');
-            $state.go('app.nonconformance.ncreassign');
+            this.navigateToReassign(null);
         };
         this.clickShowHeader = () => {
             $log.info('clickShowHeader');

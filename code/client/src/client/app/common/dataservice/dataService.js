@@ -193,20 +193,32 @@ class DataService{
 
     //@RequestMapping(value = "/Nonconformances/Lock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO lockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
-    nonconformanceLock() {
-        throw "notimplemented";
+    nonconformanceLock(attachmentGrp, businessUnit, loginId, message, ncsn, ncnumber) {
         var request = this.nonconformanceGetRequestDTO();
+
+        request.attachmentGrp = attachmentGrp;
+        request.businessUnit = businessUnit;
+        request.loginId = loginId;
+        request.message = message;
+        request.ncsn = ncsn;
+        request.ncnumber = ncnumber;
 
         return this.doPut('Nonconformances/Lock', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO unlockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
-    nonconformanceUnlock() {
-        throw "notimplemented";
-        var request = this.dto();
+    nonconformanceUnlock(attachmentGrp, businessUnit, loginId, message, ncsn, ncnumber) {
+        var request = this.nonconformanceGetRequestDTO();
 
-        return this.doPut('url', request);
+        request.attachmentGrp = attachmentGrp;
+        request.businessUnit = businessUnit;
+        request.loginId = loginId;
+        request.message = message;
+        request.ncsn = ncsn;
+        request.ncnumber = ncnumber;
+
+        return this.doPut('Nonconformances/Unlock', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/ProcessToNextStatus", method = RequestMethod.PUT)
