@@ -22,7 +22,7 @@ public class LowerConfigurationDTO {
     private BigDecimal ulRev;
     private String llcustText;
     private boolean isTextRevised;
-    private String llComponentBomConfigID;
+    private String llComponentBomConfigId;
     private boolean isDeleted;
     private boolean isModified;
     private boolean isInserted;
@@ -171,12 +171,12 @@ public class LowerConfigurationDTO {
         this.isTextRevised = isTextRevised;
     }
 
-    public String getLlComponentBomConfigID() {
-        return llComponentBomConfigID;
+    public String getLlComponentBomConfigId() {
+        return llComponentBomConfigId;
     }
 
-    public void setLlComponentBomConfigID(String llComponentBomConfigID) {
-        this.llComponentBomConfigID = llComponentBomConfigID;
+    public void setLlComponentBomConfigId(String llComponentBomConfigId) {
+        this.llComponentBomConfigId = llComponentBomConfigId;
     }
 
     public boolean isIsDeleted() {
