@@ -2,85 +2,492 @@
 import $log from 'hlog';
 
 class NcCreateController {
-    constructor($state, $stateParams) {
-        $log.info('$stateParams', $stateParams);
-        this.name = 'NcCreateController';
-        this.$state = $state;
+    constructor($state, $stateParams, NCCreateService) {
+        if($stateParams.ncCreateObj == null){
+            this.name = 'nccreate';
+            this.$state = $state;
+            this.$stateParams = $stateParams;
+            this.ncCreateService = NCCreateService;
+            
+            this.ncData = {}
 
-        this.ncNumber = 'PD12345';
-        this.ncQuantity = 10;
-        this.ncStatus = "NEW";
-        this.assignedTo = "DP1234";
-        this.summary = "W/O: 123456 Operation: IRD Step Order : 20 Part Number: GE 1234";
+            this.ncParam = $stateParams.ncParam;
+            this.ncSerial = $stateParams.ncSerial;
+            this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
 
-        this.letterCurrent = "A";
-        this.letterHighest = "B";
-        this.quantity = 3;
-        this.defectQuantity = 3;
-        this.defectCodes = [];
-        this.defectCode = "DAM1";
-        this.defectCodeDescription = "Damaged section 1";
-        this.defectLocations = [];
-        this.defectLocation = "ASSEMBLY";
-        this.ncDescription = "Example of a Nonconformance Description";
-        this.componentPart = "";
-        this.componentSerialNumber = "";
-        this.referenceDesignator = "";
+            this.fromNCList = this.$state.previousState.name === "app.nonconformance.nclist";
+            this.fromNCSerial = this.$state.previousState.name === "app.nonconformance.ncserialnumbersassign";
+            this.fromIP = this.$state.previousState.name === "app.nonconformance.nclist";
+            this.currentNumber = -1;
+            this.letterHighest = "";
+            this.defectCode = {};
+            this.defectLocation = {};
+            //Initial test data
+/*
+            this.ncData = this.fromIP ? {
+                    "businessUnit":             "T91", "ncType": "PD",
+                    "ncTypeRev": 0,             "ncStatus": "NEW",
+                    "ncFactoryCode": "FACT",    "modLinkFrom": "IP",
+                    "modLinkSN": 1,             "partNumber": "XA1000",
+                    "partRev": "A",             "orderNum": "158150",
+                    "lotQty": 2,                "qtyInsp": 2,
+                    "ncQtyNc": 2,               "stepOrder": 30,
+                    "stepOrderSub": 1,          "serialized": true,
+                    "lotControlled": true,      "ncPnCost": 123,
+                    "loginId": "lgh",           "ncWhoResp": "lgh",
+                    "traceableElements": [
+/*
+                        {
+                            "businessUnit": "T91", "serialNumber": "A1",
+                            "quantity": 1,          "modLinkFrom": "IP",
+                            "modLinkTransactSn": 1
+                        }
+*
+                    ],
+                    "defects": [
+/*                        
+                        {
+                            "defectLocation": "FUA314",                         "failQty": 1,
+                            "measurementText": "This is about measurements",    "remarks": "This is a remark!",
+                            "instructions": "This is an instruction.",          "serials": ["A1", "A2"]
+                        }
+*
+                    ]
+                }
+                :
+                {
+                    "message":null,         "ncsn":1,                   "ncnumber":"PD00000001",    
+                    "businessUnit":"T91",   "ncType":"PD",              "ncTypeRev":3,
+                    "ncStatus":"NEW",       "modLinkFrom":"IP",         "modLinkSn":1,
+                    "revision":1,           "ncPn":"XA1000",            "ncPnRev":"A",
+                    "workOrder":"158150",   "operationCode":null,       "stepOrder":null,
+                    "stepOrderSub":null,    "ncDrawRev":null,           "ncDrawNum":null,
+                    "ncLotQty":2,           "ncQtyInsp":2,              "ncQtyNc":2,
+                    "seralized":true,       "ncFactoryCode":"FACT",     "ncLocation":null,
+                    "ncProgramcode":null,   "ncPartCriticality":null,   "ncSupPn":null,             
+                    "ncBuyer":null,         "ncSummary":null,           "customerNumber":null,
+                    "ncCommodity":null,     "ncContract":null,          "ncProject":null,
+                    "ncPriority":null,      "ncPnCost":null,            "workCenter":null,
+                    "lotControlled":false,  "whoModified":"lgh",        "loginId": "lgh",
+                    "ncWhoResp": "lgh",
+                    "serialMaster":[
+/*                        
+                        {
+                            "businessUnit":"T91",   "transactSn":1,
+                            "serialNumber":"A1",    "dateCode":null,
+                            "heatCode":null,        "lotCode":null,
+                            "traceCode":null,       "quantity":1,
+                            "modLinkTransactSn":1,  "modLinkFrom":"IP"
+                        }
+*
+                    ],
+                    "ncline":[
+/*
+                        {
+                            "ncsn":1,                   "ncLetter":"A",
+                            "businessUnit":"T91",       "revision":1,
+                            "defectCode":"hi",          "description":"This is an instruction.\r\n\r\nThis is a remark!\r\n\r\nThis is about measurements?",
+                            "loginid": "lgh",           "defectQty":1,
+                            "descriptionMtsn":9,        "attachmentGrp":0,
+                            "dispPn":null,              "dispPnSn":null,
+                            "defectLocation": "Hell",   "modLinkFrom": "IP",
+                            "modLinkSN": 1,             "referenceDesignator":"updateRef",
+                            "serials":["A1"]
+                        }
+*
+                    ],
+                    "serialCreate":[
+/*
+                        {
+                            "ncsn":1,               "ncLetter":"A",
+                            "businessUnit":"T91",   "ncTransactSN":1,
+                            "quantity":1,           "serialNumber":"A1"
+                        }
+*
+                    ]                    
+                };                       
+*/                         
+            if(!this.fromNCList){
+                this.ncData.ncnumber = "PD-NEW";
+                this.ncData.ncQtyNc = this.ncSerial.length;
+                this.ncData.ncStatus = "NEW";
+                this.ncData.loginId = this.$state.$current.locals.globals.user.getLoginId();                
+                this.ncData.businessUnit = this.businessUnit;
+                this.ncData.ncType = "PD";
+                this.ncData.ncTypeRev = 0;
+                this.ncData.ncline = [];
+                this.ncData.serialCreate = [];
+                this.getNCType(            
+                    {
+                        'typeCode': 'PD',
+                        'typeRev': '0',
+                        'loginId': this.ncData.loginId,
+                        'businessUnit': this.ncData.businessUnit
+                    }).then(data =>{
+                        this.ncData.ncTypeObject = data;
+                        if(this.fromIP){                    
+                            this.createNCDataFromLinked(this.ncData);
+                        }
+                        else if(this.fromNCSerial){
+                            this.ncData.serialMaster = [];
+                            for(let i = 0; i < this.ncSerial.length; i++){
+                                this.ncData.serialMaster.push({
+                                    "businessUnit":this.ncData.businessUnit,
+                                    "transactSn": i+1,
+                                    "serialNumber":this.ncSerial[i].SerialNumber,
+                                    "dateCode":null,
+                                    "heatCode":null,
+                                    "lotCode":null,
+                                    "traceCode":null,
+                                    "quantity":1,
+                                    "modLinkTransactSn":null,
+                                    "modLinkFrom":null
+                                });
+                            }
+                            this.createNCData(this.ncData);
+                        }                        
+                    });
+                this.getDefectCodes().then(data =>{
+                    this.defectCodes = data;
+                    if(data && data.length > 0){
+                        this.defectCode = data[0];
+                    }
+                    });
+                this.getDefectLocations().then(data =>{
+                    this.defectLocations = data;
+                    if(data && data.length > 0){
+                        this.defectLocation = data[0];
+                    }
+                });                
+            }
+            else{
+                this.lockNC().then(data =>{
+                    if(data.success){
+                        this.getNCData({
+                            "businessUnit" : "DEM",//this.businessUnit,
+                            "loginId" : this.$state.$current.locals.globals.user.getLoginId(),
+                            "ncsn" : 1007,
+                            "ncnumber" : "SE00001008"//this.ncParam.ncnumber
+                        });
+                    }
+                });
+            }
+        }
+        else{
+            for(var obj in $stateParams.ncCreateObj){
+                this[obj] = $stateParams.ncCreateObj[obj];
+            }
+        }
     }
 
     clickReassign() {
         $log.info("clickReassign");
-        this.$state.go("app.nonconformance.ncreassign");
+        this.$state.go("app.nonconformance.ncreassign", {ncCreateObj: this});
     }
 
     clickShowHeader() {
         $log.info("clickShowHeader");
-        this.$state.go("app.nonconformance.ncheader");
+        this.$state.go("app.nonconformance.ncheader", {ncCreateObj: this});
     }
 
     clickSave() {
         $log.info("showclickSaveHeader");
+        this.saveExistingNCData().then(data =>{
+            this.unlockNC();
+        });
         this.$state.go("app.nonconformance.nclist");
     }
 
     clickProcess() {
         $log.info("clickProcess");
-        this.$state.go("app.nonconformance.ncsecuritygrouploginid");
+        if(this.ncData.ncStatus === "NEW"){
+            this.ncData.ncStatus = "WD";
+        }
+        this.process(this.ncData);
+        this.$state.go("app.nonconformance.ncsecuritygrouploginid", {ncType : this.ncData.ncTypeObject});
     }
 
     clickAllocateDeallocate() {
+        if(this.currentNumber < 0){
+            return;
+        }
         $log.info("clickAllocateDeallocate");
-        this.$state.go("app.nonconformance.ncserialnumbersallocatecreate");
+        this.$state.go("app.nonconformance.ncserialnumbersallocatecreate",{ncCreateObj: this});
     }
 
     clickFirst() {
+        if(this.currentNumber <= 0){
+            return;
+        }
+        this.writeToExistingLineItem(this.ncLineItem);
+        this.currentNumber = 0
+        this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         $log.info("clickFirst");
     }
 
     clickPrevious() {
+        if(this.currentNumber <= 0){
+            return;
+        }
+        this.currentNumber--;
+        this.writeToExistingLineItem(this.ncLineItem);
+        this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         $log.info("clickPrevious");
     }
 
-    clickNext() {
+    clickNext() {        
+        if(this.currentNumber < 0 || this.currentNumber >= 701 || this.currentNumber >= this.getNumberFromLetter(this.letterHighest)){
+            return;
+        }        
+        this.writeToExistingLineItem(this.ncLineItem);
+        this.currentNumber++;
+        this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         $log.info("clickNext");
     }
 
     clickLast() {
+        if(this.currentNumber < 0 || this.currentNumber == 701 || this.currentNumber == this.getNumberFromLetter(this.letterHighest)){
+            return;
+        }        
+        this.writeToExistingLineItem(this.ncLineItem);        
+        this.currentNumber = this.getNumberFromLetter(this.letterHighest);
+        this.ncLineItem = this.getNCLine(this.letterHighest)
         $log.info("clickLast");
     }
 
     clickAdd() {
         $log.info("clickAdd");
+        if(this.letterHighest === "ZZ"){
+            window.alert("You have already created the maximum number of NCLines. Please delete one and try again.")
+            return;
+        }
+        if(this.currentNumber >= 0){
+            this.writeToExistingLineItem(this.ncLineItem);
+        }
+        this.currentNumber = this.currentNumber != -1 ? this.getNumberFromLetter(this.letterHighest) + 1 : 0;
+        this.ncLineItem = 
+        {
+            "ncsn":0,                   "ncLetter": this.getLetterFromNumber(this.currentNumber),
+            "revision":0,               "businessUnit":this.businessUnit,
+            "defectCode":"",            "loginid": this.ncData.loginId,
+            "defectQty":0,              "description":"This is an instruction.\r\n\r\nThis is a remark!\r\n\r\nThis is about measurements?",
+            "descriptionMtsn":0,        "attachmentGrp":0,
+            "dispPn":null,              "dispPnSn":null,
+            "modLinkFrom": "",          "defectLocation": "",
+            "modLinkSN": 0,             "referenceDesignator":"",
+            "serials":[]
+        };
+        this.ncData.ncline.push(jQuery.extend(true,{},this.ncLineItem));
+        this.letterHighest = this.ncLineItem.ncLetter;
     }
 
     clickDelete() {
         $log.info("clickDelete");
+        this.clickLast();
+        if(this.currentNumber == -1){
+            return;
+        }
+        this.currentNumber--;
+        let index = this.getNCLineIndex(this.getHighestNCLine().ncLetter);
+        this.ncData.ncline.splice(index,1);                
+        this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
+        this.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : "";
     }
 
     clickCancel() {
         $log.info("clickCancel");
+        if(this.currentNumber == -1) {
+            return;
+        }
+        this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
+    }
+    
+    getNCData(data){
+        return this.ncCreateService.getNonConformances(data).then(data => {                
+                this.ncData = data;
+                this.ncLineItem = this.getNCLine("A");
+                if(!this.objectIsEmpty(this.ncLineItem)){
+                    this.currentNumber = 0;
+                    this.letterHighest = this.getHighestNCLine().ncLetter;
+                    this.getDefectCodes().then(data =>{
+                        this.defectCodes = data;
+                        if(this.defectCodes && this.defectCodes.length > 0){
+                            let i = 0, found = false;                            
+                            if(this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)){
+                                while(i < this.defectCodes.length && !found){
+                                    if(this.defectCodes[i].defectCodes == this.ncLineItem.defectCode){
+                                        found = true;
+                                        this.defectCode = this.defectCodes[i];                                        
+                                    }
+                                    i++;
+                                }
+                                if(!found){
+//                                    this.defectCode = this.defectCodes[0];
+                                }
+                            }
+                        }
+                    });
+                    this.getDefectLocations().then(data =>{
+                        this.defectLocations = data;
+                        if(this.defectLocations && this.defectLocations.length > 0){
+                            let i = 0, found = false;
+                            if(this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)){
+                                while(i < this.defectLocations.length && !found){
+                                    if(this.defectLocations[i].defectLocation == this.ncLineItem.defectLocation){
+                                        found = true;
+                                        this.defectLocation = this.defectLocations[i];
+                                    }
+                                    i++;
+                                }
+                            }
+                            if(!found){
+//                                this.defectLocation = this.defectLocations[0];                                
+                            }
+                        }
+                    });
+                }
+        });
+    }
+    
+    createNCData(data){
+        return this.ncCreateService.saveNewNonConformance(data).then(data => {
+                this.ncData = data;
+        });
+    }
+
+    createNCDataFromLinked(data){
+        return this.ncCreateService.saveNewNonConformanceFromLinked(data).then(data => {
+                this.ncData = data;
+        });
+    }
+    
+    saveExistingNCData(){
+        return this.ncCreateService.saveExistingNonConformance(this.ncData).then(data =>{
+            this.ncData = data;
+        });
+    }
+    
+    unlockNC(){
+        let ncRequestDTO = {
+            "businessUnit" : this.businessUnit,
+            "loginId" : this.ncData.loginId,
+            "ncnumber" : this.ncData.ncnumber
+        }
+        this.ncCreateService.unlock(ncRequestDTO);
+    }
+
+    lockNC(){
+        let ncRequestDTO = {
+            "businessUnit" : this.businessUnit,
+            "loginId" : this.ncData.loginId,
+            "ncnumber" : this.ncData.ncnumber
+        }
+        return this.ncCreateService.lock(ncRequestDTO);
+    }
+    
+    process(data){
+        this.ncCreateService.process(data);
+    }
+    
+    getDefectCodes(){
+        let ncRequestDTO = {
+            "businessUnit" : this.businessUnit,
+            "loginId" : this.ncData.loginId
+        }
+        return this.ncCreateService.getDefectCodes(ncRequestDTO);
+    }
+    
+    getDefectLocations(){
+        let ncRequestDTO = {
+            "businessUnit" : this.businessUnit,
+            "loginId" : this.ncData.loginId
+        }
+        return this.ncCreateService.getDefectLocations(ncRequestDTO);
+    }
+    
+    getLetterFromNumber(currentNumber){
+        if(currentNumber < 0){
+            return "";
+        }
+        var firstLetter = "";
+        var secondLetter = "";
+        if(currentNumber / 26 < 1){
+            firstLetter = "";
+        }
+        else{
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+    
+    getNumberFromLetter(letter){
+        if(letter.length > 1){
+            return (letter.charCodeAt(0)-64)*26 + letter.charCodeAt(1)-65;
+        }
+        else{
+            return letter.charCodeAt(0)-65;
+        }
+    }
+    
+    getNCLine(currentLetter){
+        if(currentLetter != ""){        
+            if(this.ncData.ncline && this.ncData.ncline.length > 0){
+                for(var i = 0; i < this.ncData.ncline.length; i++){
+                    if(this.ncData.ncline[i].ncLetter === currentLetter){
+                        return jQuery.extend(true,{},this.ncData.ncline[i]);
+                    }
+                }
+            }
+        }
+        return {};
+    }
+    
+    getNCLineIndex(currentLetter){
+        if(this.ncData.ncline && this.ncData.ncline.length > 0){
+            for(var i = 0; i < this.ncData.ncline.length; i++){
+                if(this.ncData.ncline[i].ncLetter === currentLetter){
+                    return i;
+                }
+            }
+        } 
+        return -1; //Line doesn't exist
+    }
+    
+    getHighestNCLine(){
+        if(this.ncData.ncline && this.ncData.ncline.length > 0){
+            let largestNCLineIndex = 0;
+            for(var i = 0; i < this.ncData.ncline.length; i++){
+                if(this.getNumberFromLetter(this.ncData.ncline[i].ncLetter) > this.getNumberFromLetter(this.ncData.ncline[largestNCLineIndex].ncLetter)){
+                    largestNCLineIndex = i;
+                }
+            }
+            return jQuery.extend(true,{},this.ncData.ncline[largestNCLineIndex]);
+        }
+        return {};
+    }
+    
+    writeToExistingLineItem(ncLineItem){
+        let index = this.getNCLineIndex(ncLineItem.ncLetter);
+        if(index != -1){
+            ncLineItem.defectCode = this.defectCode.defectCodes;
+            ncLineItem.defectLocation = this.defectLocation.defectLocation;
+            this.ncData.ncline[index] = jQuery.extend(true,{},ncLineItem);            
+        }        
+    }
+    
+    breakpoint(){
+        debugger;
+    }
+    
+    getNCType(data){
+        return this.ncCreateService.getNCType(data);
+    }
+    
+    objectIsEmpty(obj){
+        return Object.keys(obj).length <= 0;
     }
 }
-
+    
 
 export default NcCreateController;

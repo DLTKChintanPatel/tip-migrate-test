@@ -12,7 +12,17 @@ class TcDetailService
         return this.dataService.getMemo(qryParms).then(result => result.data);
  }
     
-  getTcDetail (data) {
+  getDrillUpDetails (queryData) {
+        $log.info('getDrillUpDetails()', queryData);
+   return this.dataService.getDrillUpDetails(queryData).then(result => result.data);
+  }
+
+  getTcSetup (queryData) {
+        $log.info('getTcSetup()', queryData);
+   return this.dataService.getTcSetup(queryData).then(result => result.data);
+  }
+  
+   getTcDetail (data) {
       let queryData = this.dataService.getUser().getUserData();
       queryData.serialNumber = data.ulSerialNumber;
       queryData.partNumber = data.ulPartNumber;
@@ -58,10 +68,6 @@ class TcDetailService
       rtn.isInserted = true;
       rtn.isDeleted = false;
       rtn.isModified = false;
-      
-     // rtn.serialNumberList = [''];
-     // rtn.lotCodeList = [''];
-     // rtn.heatCodeList = [''];
       
       return rtn;
   }

@@ -18,7 +18,10 @@ let ncReassignModule = angular.module('ncReassign', [
         $stateProvider
             .state('app.nonconformance.ncreassign', {
                 url: '/ncreassign',
-                template: '<ncreassign></ncreassign>'
+                template: '<ncreassign></ncreassign>',
+                params: {
+                    ncCreateObj : null
+                }
             });
     })
 .directive('ncreassign', ncReassignComponent)

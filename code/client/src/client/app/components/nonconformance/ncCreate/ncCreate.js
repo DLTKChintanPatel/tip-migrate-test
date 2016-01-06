@@ -7,18 +7,23 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import NCCreateService from './ncCreate.svc'
 
 let ncCreateModule = angular.module('ncCreate', [
-	'ui.router', 'ui.bootstrap'
+	'ui.router', 'ui.bootstrap', NCCreateService.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.nonconformance.nccreate', {
-                params: { data: null, ncList: null, ncSerial:null },
+                url: '/nccreate',
                 template: '<nccreate></nccreate>',
-                url: '/nccreate'
+                params: {
+                    ncCreateObj : null,
+                    ncParam: null, //This is not a NonConformanceDTO. Instead, this is an NC parameter used to pull or create a new Nonconformance.
+                    ncSerial: []
+                }
             });
     })
 .directive('nccreate', ncCreateComponent);
