@@ -36,7 +36,7 @@ public class RecordLockingDAO extends BaseDAO{
     public int lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append("INSERT INTO G_LOCK_FILE (LOCK_SN, LOCK_BY, LOCK_DATE, MODULE_CODE, BUSINESS_UNIT, RECORD_LOCKED, LOCKED_FOR_OFFLINE) \n");
-        sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', CURRENT_TIMESTAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'F')");
+        sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', CURRENT_TIMESTAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T')");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
