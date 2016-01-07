@@ -67,7 +67,7 @@ public class UserService {
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
         if (acIds == null ) {
             userLoginResponseDTO.setLoginId(loginId);
-            userLoginResponseDTO.setMessage("Invalid login id");  
+            userLoginResponseDTO.setMessage("Invalid login id or password");  
             return userLoginResponseDTO;
         }
         
