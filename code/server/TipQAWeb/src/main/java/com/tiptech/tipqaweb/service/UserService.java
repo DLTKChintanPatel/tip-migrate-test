@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -108,10 +109,14 @@ public class UserService {
         
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
-        
+        // rjw: copyProperties doesn't seem to be copying blob.. not sure why
+        businessUnitDTO.setReportHeaderImage(gBusinessUnit.getReportHeaderImage());        
         userLoginResponseDTO.setBusinessUnitObj(businessUnitDTO);
-               
-        userLoginResponseDTO.setSetupObj(gSetupDAO.getGSetup());
+        
+        GSetup gSetup = gSetupDAO.getGSetup();
+        // rjw: don't pass the serial num back to client, security issue
+        gSetup.setSerialNum("");
+        userLoginResponseDTO.setSetupObj(gSetup);
         
         List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(loginId, businessUnitName);
         
