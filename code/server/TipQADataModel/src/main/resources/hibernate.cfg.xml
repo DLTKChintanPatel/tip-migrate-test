@@ -71,5 +71,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnTransHistAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GSerialAssign.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GSetup.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRate.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
