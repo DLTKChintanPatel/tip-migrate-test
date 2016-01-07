@@ -260,7 +260,7 @@ class NcClosureController extends NonConformanceController {
                 dataService.nonconformanceLock(null, data.businessUnit, loginId, data.message, data.ncsn, data.ncnumber)
                     .then(lockResponse => {
                         $log.info("nonconformanceLock", lockResponse);
-                        if (lockResponse.data.message === "The record has been locked successfully.") {
+                        if (lockResponse.data.success) {
                             $log.info("nonconformanceLock success", lockResponse);
                         } else {
                             $log.error("nonconformanceLock success", lockResponse);
@@ -285,10 +285,7 @@ class NcClosureController extends NonConformanceController {
         //If the web page receives a message via PostMessage() saying “iframe_close”  then the inspection state will be saved just as if the user pressed the "save" button.
         //In this in case the host system is closing the iframe suddenly for some reason.
 
-        //When the user presses the "Process" button, call the ProcessToClose server method.
-        //  If the response success value is "F" then display the errorMessage value.
-        //      Do not navigate to the Nonconformance Status screen.
-        //  If success = 'T' then, Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
+
 
         this.clickReassign = () => {
             $log.info('clickReassign');
@@ -305,7 +302,15 @@ class NcClosureController extends NonConformanceController {
         };
         this.clickProcess = () => {
             $log.info('clickProcess');
-            $state.go('app.nonconformance.ncsecuritygrouploginid');
+            //When the user presses the "Process" button, call the ProcessToClose server method.
+            //  If the response success value is "F" then display the errorMessage value.
+            //      Do not navigate to the Nonconformance Status screen.
+            //  If success = 'T' then,
+            //      Unlock the nonconformance before
+            //      navigating back to the Nonconformance Status list screen.
+
+
+            //$state.go('app.nonconformance.ncsecuritygrouploginid');
         };
         this.clickAllocateDeallocate = () => {
             $log.info('clickAllocateDeallocate');
