@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -23,6 +24,9 @@ public class BaseDAO {
     
     @Autowired
     private NextIdGeneratorFactory nextIdGeneratorFactory;
+    
+    @Autowired
+    ConnectionStats connectionStats;
     
     public ZNextId getNext(String tableName, String businessUnit, String fieldId, Session session) {
         return getNext(tableName, businessUnit, fieldId, session, 1);

@@ -42,9 +42,10 @@ public class ReceivingInspectionListingService {
             }
             List<String> usedSerials = new ArrayList();
 
-            if ("".compareTo(operation)==0){
-                operation = null;
-            }
+            if (operation != null)
+                if ("".compareTo(operation)==0){
+                    operation = null;
+                }
             List<Object[]> receivingInspectionListings = inspectionDAO.getReceivingInspectionListingRecords(businessUnit, masterBusinessUnit, OrderNum, operation, stepOrder, subStepOrder, ipType, serialsStr.toString());
             List<IPInspectionListDTO> ipList = new ArrayList(receivingInspectionListings.size());
             for (Object[] inspection: receivingInspectionListings){
