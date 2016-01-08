@@ -229,8 +229,30 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             }, this);
             
+            if (!angular.isObject(dup)){
+                let baseData = this.traceConfig.getTcData();
+                var saveObj = {};
+                saveObj.message = null;
+                saveObj.ulSerialNumber = baseData.ulSerialNumber;//"MK-UP-0119";
+                saveObj.ulPartNumber = baseData.ulPartNumber;//"MK-UPPER-1";
+                saveObj.ulOperation = baseData.ulOperation;//"ASBLT";
+                saveObj.ulsn = baseData.ulsn;//286;
+                saveObj.ulRev = baseData.ulRev;//3.003;
+                saveObj.whoModified = baseData.loginId;//"jmw";
+                saveObj.ulConfigMTSN =  baseData.ulConfigMTSN;//0;
+                saveObj.configText =  this.upperLevelComments = "";
+                saveObj.isTextRevised = this.isUlTextRevised ? "T" : "F";
+                saveObj.attachmentGrp = baseData.attachmentGrp;// 0;
+                saveObj.isAttachmentRevised =  this.isUlAttachmentRevised ? "T" : "F";
+                saveObj.businessUnit = baseData.businessUnit;//"ORA";
+                saveObj.completingConfig =  "F";
+                saveObj.loginId = baseData.loginId;//"jmw";
+                saveObj.lowerConfigurationList = this.store._array;
+                $log.info('clickApplyChanges:Save Parms',  saveObj);
+                let rtn = this.tcDetailService.applyChangesToTcConfiguration(saveObj);
+                $log.info('clickApplyChanges:rtn',  rtn);
+            }           
         }
-        //TODO work in progress.
     };
 
     matchSnPartNumFromLlToUl(){
