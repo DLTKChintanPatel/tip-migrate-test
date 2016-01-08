@@ -216,12 +216,44 @@ class TcDetailController extends TraceableConfigurationController {
         }
         if (cont){
             let e = {};
+            let cont = true;
+            let dup = null;
             this.store._array.forEach(function(element) {
                 e.key = element.id;
-                let rtn = this.checkDoubles(e);
+                if (cont){
+                    cont = this.checkDoubles(e);                    
+                    if (!cont)
+                    {
+                        dup = element;
+                    }
+                }
             }, this);
+            
+            if (!angular.isObject(dup)){
+                let baseData = this.traceConfig.getTcData();
+                var saveObj = {};
+                saveObj.message = null;
+                saveObj.ulSerialNumber = baseData.ulSerialNumber;//"MK-UP-0119";
+                saveObj.ulPartNumber = baseData.ulPartNumber;//"MK-UPPER-1";
+                saveObj.ulOperation = baseData.ulOperation;//"ASBLT";
+                saveObj.ulsn = baseData.ulsn;//286;
+                saveObj.ulRev = baseData.ulRev;//3.003;
+                saveObj.whoModified = baseData.loginId;//"jmw";
+                saveObj.ulConfigMTSN =  baseData.ulConfigMTSN;//0;
+                saveObj.configText =  this.upperLevelComments = "";
+                saveObj.isTextRevised = this.isUlTextRevised;
+                saveObj.attachmentGrp = baseData.attachmentGrp;// 0;
+                saveObj.isAttachmentRevised =  this.isUlAttachmentRevised ? "T" : "F";
+                saveObj.businessUnit = baseData.businessUnit;//"ORA";
+                saveObj.completingConfig =  false;
+                saveObj.loginId = baseData.loginId;//"jmw";
+                saveObj.lowerConfigurationList = this.store._array;
+                $log.info('clickApplyChanges:Save Parms',  saveObj);
+                var rtn = {};
+                rtn = this.tcDetailService.applyChangesToTcConfiguration(saveObj).then(result =>  result);
+                $log.info('clickApplyChanges:rtn',  rtn);
+            }           
         }
-        //TODO work in progress.
     };
 
     matchSnPartNumFromLlToUl(){
@@ -285,17 +317,17 @@ class TcDetailController extends TraceableConfigurationController {
         $log.info("setNewRowValues");
         e.data = this.tcDetailService.getTcNewDataRowObjDefaults(this.traceConfig.getTcData());
         e.data.id = this.nextId++;
-        $log.info("setNewRowValues:e.data", e.data);
     }
     checkDoubles(e){
-        $log.info("checkDoubles", e.key);
+        $log.info("checkDoubles", e);
         var data = {};
         $("#gridContainer").dxDataGrid('instance').byKey(e.key).then(result => {data = result;});
         let qryParms = {};
         qryParms.ulsn = data.llUlsn,
         qryParms.partNumber = data.llPartNumber,
         qryParms.serialNumber = data.llSerialNumber,
-        qryParms.businessUnit = data.businesUnit
+        // spelling issues, 2 different spellings require this 
+        qryParms.businessUnit = data.businessUnit || data.businesUnit
         $log.info("checkDoubles:qryParms", qryParms);
         let rtn = this.tcDetailService.checkTcLlDups(qryParms)
             .then( data => {
@@ -307,7 +339,9 @@ class TcDetailController extends TraceableConfigurationController {
                     this.curEditRow = e.key;
                     angular.element('#validDup').modal('show');
                 } 
+                return !data.result;
             });
+         return rtn;
     }
     
      RenderGrid(){
@@ -316,7 +350,6 @@ class TcDetailController extends TraceableConfigurationController {
                         data:this.lowerConfigurationList,
                         key:"id"
                     });
-                   // $log.warn('current store ', this.store);
                     
             let result = {
                 onInitialized: (e) => {
@@ -367,10 +400,10 @@ class TcDetailController extends TraceableConfigurationController {
             this.tcDetailService.getTcSetup(this.$stateParams.data)
                 .then(data => {
                     this.substWorkOrder = data.substWorkOrder;
-                    $log.warn('getTcSetup Save', data);
-                    this.traceConfig.addTcData(data);
+                    $log.warn('getTcSetup Save Testing this one!', data);
+                    this.traceConfig.addTcData(data.substWorkOrder);
                 });
-            this.getGridAndData(this.$stateParams.data);
+            this.getGridAndData(this.$stateParams.data);            
         }
     }
     
@@ -411,7 +444,6 @@ class TcDetailController extends TraceableConfigurationController {
         this.data = data;
         $log.info('tc tcDetailService.getTcDetail', data);
         if (angular.isObject(data.lowerConfigurationList)){
-            //TODO add check to make sure data comes back
             data.lowerConfigurationList.forEach(function(element) {
                 
                 element.id = this.nextId++;

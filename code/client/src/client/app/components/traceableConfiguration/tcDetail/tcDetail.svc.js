@@ -6,6 +6,11 @@ class TcDetailService
   constructor (dataService) {
       this.dataService = dataService;
   }
+  
+ applyChangesToTcConfiguration(qryParms) {
+        $log.info('applyChangesToTcConfiguration()', qryParms);
+        return this.dataService.applyChangesToTcConfiguration(qryParms).then(result => result.data);
+ }
 
  getTcMemo(qryParms) {
         $log.info('getTcMemo()', qryParms);
