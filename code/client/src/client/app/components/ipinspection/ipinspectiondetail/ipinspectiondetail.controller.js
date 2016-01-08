@@ -67,7 +67,7 @@ class IpinspectiondetailController extends IpInspectionController {
 
         //standard remarks
         this.standardRemarkData = null;
-        this.standardRemark = null;
+        //this.standardRemark = null;
         this.standardRemarkGridConfiguration = null;
         this.standardRemarkModalValue = null;
 
@@ -299,7 +299,8 @@ class IpinspectiondetailController extends IpInspectionController {
     }
 
     appendStandardRemarkModalValue(){
-        this.standardRemark = (this.standardRemark ? this.standardRemark : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
+        //this.standardRemark = (this.standardRemark ? this.standardRemark : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
+        this.resultRemarks = (this.resultRemarks ? this.resultRemarks : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
 
         //TODO lgh: have to append attachments or replace?
     }

@@ -46,11 +46,11 @@ class TcListController extends TraceableConfigurationController {
                 type: 'localStorage',
                 storageKey: 'tcListStorage'
             },
-            pager: {
-                showPageSizeSelector: true,
-                showNavigationButtons: true,
-                allowedPageSizes: [5, 10, 20]
-            },
+            // pager: {
+            //     showPageSizeSelector: true,
+            //     showNavigationButtons: true,
+            //     allowedPageSizes: [5, 10, 20]
+            // },
             onSelectionChanged: (selectedItems) => {
                 $log.info('onSelectionChanged');
                 var data = selectedItems.selectedRowsData[0];
