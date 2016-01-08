@@ -241,15 +241,16 @@ class TcDetailController extends TraceableConfigurationController {
                 saveObj.whoModified = baseData.loginId;//"jmw";
                 saveObj.ulConfigMTSN =  baseData.ulConfigMTSN;//0;
                 saveObj.configText =  this.upperLevelComments = "";
-                saveObj.isTextRevised = this.isUlTextRevised ? "T" : "F";
+                saveObj.isTextRevised = this.isUlTextRevised;
                 saveObj.attachmentGrp = baseData.attachmentGrp;// 0;
                 saveObj.isAttachmentRevised =  this.isUlAttachmentRevised ? "T" : "F";
                 saveObj.businessUnit = baseData.businessUnit;//"ORA";
-                saveObj.completingConfig =  "F";
+                saveObj.completingConfig =  false;
                 saveObj.loginId = baseData.loginId;//"jmw";
                 saveObj.lowerConfigurationList = this.store._array;
                 $log.info('clickApplyChanges:Save Parms',  saveObj);
-                let rtn = this.tcDetailService.applyChangesToTcConfiguration(saveObj);
+                var rtn = {};
+                rtn = this.tcDetailService.applyChangesToTcConfiguration(saveObj).then(result =>  result);
                 $log.info('clickApplyChanges:rtn',  rtn);
             }           
         }
