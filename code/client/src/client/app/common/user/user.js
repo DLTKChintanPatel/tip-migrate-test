@@ -17,10 +17,18 @@ class User {
 
     syncLocal(){
         $log.info("syncLocal SYNCING");
-        USER_DATA.set(this,angular.merge({}, USER_DATA.get(this), this.$localStorage.initialData));
-
-        //FLUSH
-        this.$localStorage.$reset();
+      
+        this.$localStorage.$sync();
+        let initialData = angular.fromJson(this.$localStorage.initialData);
+        if(initialData){
+            let usr = USER_DATA.get(this);
+            usr.serials = initialData.serials;
+            USER_DATA.set(this, angular.merge({}, usr, initialData));
+            
+            $log.info(USER_DATA.get(this));
+            //FLUSH
+            this.$localStorage.$reset();
+        }
     }
 
     getUserData(){

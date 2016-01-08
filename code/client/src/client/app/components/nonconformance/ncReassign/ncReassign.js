@@ -18,7 +18,11 @@ let ncReassignModule = angular.module('ncReassign', [
         $stateProvider
             .state('app.nonconformance.ncreassign', {
                 url: '/ncreassign',
-                template: '<ncreassign></ncreassign>'
+                template: '<ncreassign></ncreassign>',
+                params: {
+                    ncCreateObj : null /*This parameter is used to pass the current state of the ncCreate controller. 
+                                        The original intent was to save the current state of ncCreate screen across multiple screens within the create workflow. */
+                }
             });
     })
 .directive('ncreassign', ncReassignComponent)

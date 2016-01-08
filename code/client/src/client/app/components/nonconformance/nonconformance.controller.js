@@ -13,7 +13,7 @@ class NonConformanceController extends ComponentController{
             this.$state.go("app.nonconformance.ncclosure", data);
         }
         this.navigateToCreate=(ncCreateObj, ncList, ncSerial) => {
-            var params = {ncCreateObj : ncCreateObj, ncList: ncList, ncSerial: ncSerial}
+            var params = {ncCreateObj : ncCreateObj, ncParam: ncList, ncSerial: ncSerial}
             $log.info("navigateToCreate", [ncCreateObj, ncList, ncSerial]);
             this.$state.go("app.nonconformance.nccreate", params);
         }

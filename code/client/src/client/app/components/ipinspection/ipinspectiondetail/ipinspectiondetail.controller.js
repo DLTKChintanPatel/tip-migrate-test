@@ -52,8 +52,10 @@ class IpinspectiondetailController extends IpInspectionController {
         this.operationStatus = [];
         this.defectCode = [];
 
-        this.gridConfiguration = null;
-
+        this.gridCols = null;
+        this.gridCanEdit = null;
+        this.gridConfiguration = this.setGridConifg();
+        
         this.specificCriteriaDTOList = null;
         this.entryStateParameters = null;
         this.data = null;
@@ -99,13 +101,13 @@ class IpinspectiondetailController extends IpInspectionController {
 
         this.testMessage = 'MESSAGE for Listener.';
         
-        $scope.saveRecord = this.saveRecord;
+  ///      $scope.saveRecord = this.saveRecord;
         //$scope.stateparamdata = this.$stateParams.data;
         
         $scope.ipListener = function(event){
             if (event.data == 'iframe_close') {
                 () => {$log.info(this.testMessage)};
-                $scope.saveRecord();
+        //        $scope.saveRecord();
                 removeEventListener("message", $scope.ipListener);
             }        
         }
@@ -317,8 +319,8 @@ class IpinspectiondetailController extends IpInspectionController {
             allowColumnResizing: true,
             columnAutoWidth: true,
             editing: {
-                editMode: 'cell',
-                editEnabled: false
+                mode: 'cell',
+                allowUpdating: false
             },
             paging: {pageSize: 3},
             wordWrapEnabled: true,
@@ -332,50 +334,17 @@ class IpinspectiondetailController extends IpInspectionController {
         return gridConfig;
     }
 
-    populateRows(readOnly) {
-
-        // Lookup Data for drop downs
-        var passFail = [
-            {key: 'PASS', value: 'Pass'},  //Key must match database value, so must be uppercase PASS/FAIL.
-            {key: 'FAIL', value: 'Fail'}
-        ];
-
-        // Configuration of the lookup datasource
-        var lookups = {
-            serialNumber: {
-                dataSource: this.serialList,
-                valueExpr: 'serialNum',
-                displayExpr: 'serialNum'
-            },
-            passfail: {
-                dataSource: passFail,
-                valueExpr: 'key',
-                displayExpr: 'value'
-            },
-            statusCodes: {
-                dataSource: this.operationStatus,
-                valueExpr: 'statusCode',
-                displayExpr: 'statusCode'   //desc
-            },
-            defectCode: {
-                dataSource: this.defectCode,
-                valueExpr: 'defectCode',
-                displayExpr: 'defectCode'
-            }
-        };
-
+    setGridConifg() {
         var gridConfig = {
             bindingOptions: {
-                dataSource: 'vm.specificCriteriaDTOList'
+                dataSource: 'vm.specificCriteriaDTOList',
+                'editing.allowUpdating': 'vm.gridCanEdit',
+                columns: 'vm.gridCols'
             },
-            allowColumnReordering: true,
             allowColumnResizing: true,
+            allowColumnReordering: true,
             columnAutoWidth: false,
-            columns: this.ipDetailService.getIpInspectionDetailsColumns(lookups),
-            editing: {
-                editMode: 'cell',
-                editEnabled: !readOnly
-            },
+            editing: {mode: 'cell'},
             paging: {pageSize: 4},
             rowAlternationEnabled: true,
             onContentReady: (e) => {
@@ -400,6 +369,39 @@ class IpinspectiondetailController extends IpInspectionController {
             wordWrapEnabled: false
         };
         return gridConfig;
+    }
+    
+    setGridColumns(){
+        // Lookup Data for drop downs
+        var passFail = [
+            {key: 'PASS', value: 'Pass'},  //Key must match database value, so must be uppercase PASS/FAIL.
+            {key: 'FAIL', value: 'Fail'}
+        ];
+        
+        // Configuration of the lookup datasource
+        var lookups = {
+            serialNumber: {
+                dataSource: this.serialList,
+                valueExpr: 'serialNum',
+                displayExpr: 'serialNum'
+            },
+            passfail: {
+                dataSource: passFail,
+                valueExpr: 'key',
+                displayExpr: 'value'
+            },
+            statusCodes: {
+                dataSource: this.operationStatus,
+                valueExpr: 'statusCode',
+                displayExpr: 'statusCode'   //desc
+            },
+            defectCode: {
+                dataSource: this.defectCode,
+                valueExpr: 'defectCode',
+                displayExpr: 'defectCode'
+            }
+        };
+        return this.ipDetailService.getIpInspectionDetailsColumns(lookups);        
     }
 
     getGridAndData() {
@@ -438,10 +440,10 @@ class IpinspectiondetailController extends IpInspectionController {
                 
                 this.resultAttachSettings.isViewOnly = this.ipInspection.isIpClosed();
 
-                //load grid
-                this.gridConfiguration = this.populateRows(this.ipInspection.isIpClosed());
-
-                return this.gridConfiguration;
+                //Update grid configuration now that the inspection is loaded. 
+                this.gridCanEdit = !this.ipInspection.isIpClosed();
+                this.gridCols = this.setGridColumns();                
+                //return this.gridConfiguration;
             });
 
     }

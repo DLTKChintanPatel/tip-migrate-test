@@ -181,7 +181,7 @@ class IpnccriteriaselectController {
 
     onclickCreateNC() {
         $log.info('Create NC Onclick');
-        this.$state.go('app.nonconformance.nclisting');
+        this.$state.go('app.nonconformance.nclist');
     }
 }
 

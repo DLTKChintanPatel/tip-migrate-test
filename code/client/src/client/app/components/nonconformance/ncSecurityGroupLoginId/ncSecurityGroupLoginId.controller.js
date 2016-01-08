@@ -2,10 +2,11 @@
 import $log from 'hlog';
 
 class NcSecurityGroupLoginIdController {
-    constructor($state) {
+    constructor($state, NCSecurityGroupLoginIdService, $stateParams) {
         this.name = 'ncSecurityGroupLoginId';
         this.$state = $state;
-
+        this.ncData = $stateParams.ncData;
+        this.ncSecurityGroupLoginIdService = NCSecurityGroupLoginIdService;
         this.selectedUserId = '';
         this.gridDataSourceConfiguration = {
             store: [
@@ -140,6 +141,10 @@ class NcSecurityGroupLoginIdController {
 
     onclickSelectLogin() {
         $log.info('Assigned User: ' + this.selectedUserId);
+        if(this.$stateParams.ncData != null){
+            this.ncData.loginId = this.selectedUserId;
+            this.ncSecurityGroupLoginIdService.process(this.ncData);
+        }
         this.$state.go("app.nonconformance.nclist");
     }
 
