@@ -20,7 +20,8 @@ let ncReassignModule = angular.module('ncReassign', [
                 url: '/ncreassign',
                 template: '<ncreassign></ncreassign>',
                 params: {
-                    ncCreateObj : null
+                    ncCreateObj : null /*This parameter is used to pass the current state of the ncCreate controller. 
+                                        The original intent was to save the current state of ncCreate screen across multiple screens within the create workflow. */
                 }
             });
     })

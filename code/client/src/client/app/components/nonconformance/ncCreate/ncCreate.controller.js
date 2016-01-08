@@ -352,12 +352,14 @@ class NcCreateController {
     createNCData(data){
         return this.ncCreateService.saveNewNonConformance(data).then(data => {
                 this.ncData = data;
+                this.lockNC();
         });
     }
 
     createNCDataFromLinked(data){
         return this.ncCreateService.saveNewNonConformanceFromLinked(data).then(data => {
                 this.ncData = data;
+                this.lockNC();                
         });
     }
     
@@ -373,7 +375,7 @@ class NcCreateController {
             "loginId" : this.ncData.loginId,
             "ncnumber" : this.ncData.ncnumber
         }
-        this.ncCreateService.unlock(ncRequestDTO);
+        //this.ncCreateService.unlock(ncRequestDTO);
     }
 
     lockNC(){
@@ -382,7 +384,7 @@ class NcCreateController {
             "loginId" : this.ncData.loginId,
             "ncnumber" : this.ncData.ncnumber
         }
-        return this.ncCreateService.lock(ncRequestDTO);
+        //return this.ncCreateService.lock(ncRequestDTO);
     }
     
     process(data){
