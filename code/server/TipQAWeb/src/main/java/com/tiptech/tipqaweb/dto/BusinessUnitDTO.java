@@ -6,6 +6,7 @@
 package com.tiptech.tipqaweb.dto;
 
 import java.sql.Blob;
+import java.sql.SQLException;
 import java.util.Date;
 
 /**
@@ -88,7 +89,7 @@ public class BusinessUnitDTO {
      private boolean dfltItemMasterDefectLimit;
      private String attachmentObtainTemplate;
      private String allowAttachLinkTemplate;
-     //private Blob reportHeaderImage; //need to handle as byte[]?
+     private byte[] reportHeaderImage;
      private String reportImageFilename;
      private String printReportImage;
      private String generateUidSnAssign;
@@ -755,6 +756,22 @@ public class BusinessUnitDTO {
         this.allowAttachLinkTemplate = allowAttachLinkTemplate;
     }
 
+    public byte[] getReportHeaderImage() {
+        return reportHeaderImage;
+    }
+
+    public void setReportHeaderImage(byte[] reportHeaderImage) {
+        this.reportHeaderImage = reportHeaderImage;
+    }
+
+    public void setReportHeaderImage(Blob reportHeaderImage) throws SQLException {
+        if (reportHeaderImage.length() == 0 ) {
+            this.reportHeaderImage = null;
+        } else  {
+            this.reportHeaderImage = reportHeaderImage.getBytes(1, (int)reportHeaderImage.length());
+        }
+    }
+	
     public String getReportImageFilename() {
         return reportImageFilename;
     }
