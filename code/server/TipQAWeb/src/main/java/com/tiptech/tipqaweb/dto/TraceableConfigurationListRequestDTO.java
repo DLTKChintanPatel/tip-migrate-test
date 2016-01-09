@@ -8,7 +8,7 @@ public class TraceableConfigurationListRequestDTO extends BaseDTO{
     private String businessUnit;
     private String masterBusinessUnit;
     private String orderNum;
-    private List<String> serialsList;
+    private List<String> serials;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -34,11 +34,11 @@ public class TraceableConfigurationListRequestDTO extends BaseDTO{
         this.orderNum = orderNum;
     }
 
-    public List<String> getSerialsList() {
-        return serialsList;
+    public List<String> getSerials() {
+        return serials;
     }
 
-    public void setSerialsList(List<String> serialsList) {
-        this.serialsList = serialsList;
+    public void setSerials(List<String> serials) {
+        this.serials = serials;
     }
 }
