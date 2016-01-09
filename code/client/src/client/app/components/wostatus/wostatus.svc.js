@@ -11,33 +11,34 @@ class WOStatusService
 		REST.set(this, restService);
 	}
 	
-	getWOStatus(operation){
+	getWOStatus(queryData){
 		let url = REST.get(this).getUrl() + '/getWOStatus';
 		return HTTP.get(this).put(url,
-		{
-			businessUnit: "DEM",
-      		masterBusinessUnit: "MBU",
-      		orderNum: "IP WO",
-      		operation: operation,
-      		stepOrder: 20,
-      		subStepOrder: 1,
-      		serials:[     
-				'B15060107',
-				'B15060108',
-				'B15060109',
-				'B15060110' 
-			  ],
-			ncType:'PD',
-      		ipType: "DEFAULT",
-			partNum: 'SN'
-		}
+            queryData
+		// {
+		// 	businessUnit: "DEM",
+      	// 	masterBusinessUnit: "MBU",
+      	// 	orderNum: "IP WO",
+      	// 	operation: operation,
+      	// 	stepOrder: 20,
+      	// 	subStepOrder: 1,
+      	// 	serials:[     
+		// 		'B15060107',
+		// 		'B15060108',
+		// 		'B15060109',
+		// 		'B15060110' 
+		// 	  ],
+		// 	ncType:'PD',
+      	// 	ipType: "DEFAULT",
+		// 	partNum: 'SN'
+		// }
 		).then(result => result.data);
 	}
 	
 	static dataFactory ($http,restService) {
-    $log.info( 'datafactory');
-    return new WOStatusService($http, restService);
-  }
+        $log.info( 'datafactory');
+        return new WOStatusService($http, restService);
+    }
 }
 WOStatusService.dataFactory.$inject = ['$http', 'restService'];
 
