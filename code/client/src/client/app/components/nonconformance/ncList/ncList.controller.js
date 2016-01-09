@@ -136,8 +136,8 @@ class NcListController extends NonConformanceController {
                 //    this.selectedPartNumber = data.ncPn;
                 //} else {
                 //    // The Part number that will populate the identification screen on the Nonconformance.
-                //    // Part Number is a table driven field in TIPQA™ and could have alidation parameters
-                //    // set to require a valid entry. If the value is not passed the Part Number on the TIPQA™ Work Order will be used
+                //    // Part Number is a table driven field in TIPQAï¿½ and could have alidation parameters
+                //    // set to require a valid entry. If the value is not passed the Part Number on the TIPQAï¿½ Work Order will be used
                 //    this.selectedPartNumber = this.vm.dataservice.getUser().getOrderNum();
                 //}
                 //this.selectedDescription = data.partDesc;
@@ -155,7 +155,11 @@ class NcListController extends NonConformanceController {
             .then(data => {
                 $log.info('Received: ', data);
                 // filter out all status that aren't new, wcl or cls
-                $log.info("data.nonconformanceList length before filtering", data.nonconformanceList.length);
+                if(data.nonconformanceList){
+                    $log.info("data.nonconformanceList length before filtering", data.nonconformanceList.length);
+                } else {
+                    $log.info("data.nonconformanceList is null");                    
+                }
                 data.nonconformanceList = lodash.remove(data.nonconformanceList, function(row) {
                     var status = row.ncStatus.toLowerCase();
                     return status === 'cls' || status === 'new' || status === 'wcl';
@@ -249,7 +253,8 @@ class NcListController extends NonConformanceController {
 
                 if (data.nonconformanceList.length === 0) {
                     $log.info('If no rows are returned from the server query then the system creates a new NC record.');
-                    this.navigateToCreate(null, null, null);
+                    //this.navigateToCreate(null, null, null);
+                    this.navigateToSerialNumbersAssign(null);  //User picks serial numbers. 
                 }
             });
     }
