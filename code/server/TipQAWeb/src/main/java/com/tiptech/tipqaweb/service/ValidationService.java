@@ -197,8 +197,11 @@ public class ValidationService {
     public UlLlDupCheckResponseDTO upperLevelLowerLevelDupCheck(TraceableConfigurationGetRequestDTO requestDTO) {
         UlLlDupCheckResponseDTO ulLlDupCheckResponseDTO = new UlLlDupCheckResponseDTO();
         BeanUtils.copyProperties(ulLlDupCheckResponseDTO, requestDTO);
-        int compareDups = 0;
-
+        BigDecimal duplicateCount = BigDecimal.ZERO;
+        ulLlDupCheckResponseDTO.setAllowDupLlForAQty("F");
+        ulLlDupCheckResponseDTO.setAllowDupLlForQty(0L);
+        ulLlDupCheckResponseDTO.setDuplicateCount(duplicateCount.longValue());
+        
         List<SnUpperLevel> snUpperLevelList = itemDAO.getLevels(requestDTO.getBusinessUnit(), requestDTO.getSerialNumber(), requestDTO.getUlsn(), requestDTO.getPartNumber());
         if (snUpperLevelList.isEmpty()) {
             ulLlDupCheckResponseDTO.setResult(false);
@@ -210,15 +213,19 @@ public class ValidationService {
             ulLlDupCheckResponseDTO.setUlSerialNumber(snUpperLevel.getUlSerialNumber());
             ulLlDupCheckResponseDTO.setUlRev(snUpperLevel.getUlRev());
 
-            GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+            GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
             if (gItemMaster != null && gItemMaster.getAllowDupLlForQty() != null && (gItemMaster.getAllowDupLlForQty() > 0)) {
-                BigDecimal dupCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber());
-                if (dupCount != null) {
-                    if (dupCount.longValue() < gItemMaster.getAllowDupLlForQty()) {
+                ulLlDupCheckResponseDTO.setAllowDupLlForAQty("T");
+                ulLlDupCheckResponseDTO.setAllowDupLlForQty(gItemMaster.getAllowDupLlForQty());           
+                
+                duplicateCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber());
+                if (duplicateCount != null) {
+                    if (duplicateCount.longValue() < gItemMaster.getAllowDupLlForQty()) {
                         ulLlDupCheckResponseDTO.setResult(true);
                     } else {
                         ulLlDupCheckResponseDTO.setResult(false);
                     }
+                    ulLlDupCheckResponseDTO.setDuplicateCount(duplicateCount.longValue());
                 }
             }
         }

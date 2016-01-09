@@ -105,12 +105,13 @@ public class UserService {
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
 
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnitName);
-        
-        
+                
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
         // rjw: copyProperties doesn't seem to be copying blob.. not sure why
-        businessUnitDTO.setReportHeaderImage(gBusinessUnit.getReportHeaderImage());        
+        if (isPortal) { //JPC only load for portal at this point.  please don't load this for iFrame. 
+            businessUnitDTO.setReportHeaderImage(gBusinessUnit.getReportHeaderImage());        
+        }
         userLoginResponseDTO.setBusinessUnitObj(businessUnitDTO);
         
         GSetup gSetup = gSetupDAO.getGSetup();

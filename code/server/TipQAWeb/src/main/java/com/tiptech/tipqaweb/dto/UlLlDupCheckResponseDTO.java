@@ -8,6 +8,9 @@ public class UlLlDupCheckResponseDTO extends BaseDTO {
     private String ulSerialNumber;
     private String ulPartNumber;
     private BigDecimal ulRev;
+    private String allowDupLlForAQty;
+    private long allowDupLlForQty;
+    private long duplicateCount;
 
     public boolean isResult() {
         return result;
@@ -41,4 +44,27 @@ public class UlLlDupCheckResponseDTO extends BaseDTO {
         this.ulRev = ulRev;
     }
     
+    public String getAllowDupLlForAQty() {
+        return allowDupLlForAQty;
+    }
+
+    public void setAllowDupLlForAQty(String allowDupLlForAQty) {
+        this.allowDupLlForAQty = allowDupLlForAQty;
+    }
+
+    public long getAllowDupLlForQty() {
+        return allowDupLlForQty;
+    }
+
+    public void setAllowDupLlForQty(long allowDupLlForQty) {
+        this.allowDupLlForQty = allowDupLlForQty;
+    }
+
+    public long getDuplicateCount() {
+        return duplicateCount;
+    }
+
+    public void setDuplicateCount(long duplicateCount) {
+        this.duplicateCount = duplicateCount;
+    }
 }

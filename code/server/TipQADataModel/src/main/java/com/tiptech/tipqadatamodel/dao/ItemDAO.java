@@ -366,13 +366,13 @@ public class ItemDAO extends BaseDAO {
     public BigDecimal getUlLlDupCount(String serialNumber, String businessUnit, String partNumber) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT COUNT(*) AS QTY ");
-        sb.append(" WHERE (LL_SERIAL_NUMBER = :llSerialNumber) ");
         sb.append(" FROM SN_UPPER_LEVEL U, SN_LOWER_LEVEL L  ");
+        sb.append(" WHERE (LL_SERIAL_NUMBER = :llSerialNumber) ");
         sb.append("  AND (U.ULSN = L.LL_ULSN)  ");
         sb.append("  AND (U.UL_REV = L.UL_REV)  ");
         sb.append("  AND (U.BUSINESS_UNIT = L.BUSINESS_UNIT)  ");
         sb.append("  AND (U.BUSINESS_UNIT = :businessUnit)  ");
-        sb.append("  AND (U.R_STATUS = ''A'')  ");
+        sb.append("  AND (U.R_STATUS = 'A')  ");
         sb.append("  AND (LL_PART_NUMBER = :llPartNumber) ");
 
         Session session = sessionFactory.getCurrentSession();
