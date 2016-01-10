@@ -17,7 +17,8 @@ let errorModule = angular.module('error', [
         $stateProvider
             .state('error', {
                 url: '/error',
-                template: '<error></error>'
+                template: '<error></error>',
+                params: {data: null}
             });
     })
 .directive('error', errorComponent);
