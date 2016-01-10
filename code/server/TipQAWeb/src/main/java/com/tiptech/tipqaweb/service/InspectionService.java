@@ -257,44 +257,28 @@ public class InspectionService {
             one serial number and the ipType value require_serial_measurements is set to 'T' then auto fill the serial number column with the Serial Number   */
             long numRows = 1;
             long sampleSize = dto.getSampleSize() == 0 ? 1 :dto.getSampleSize();
+            IpNumResult ipNumResult = null;            
             switch (dto.getPreloadQtyType()){
                 case "1": 
-                    numRows = 1;
+                    critList.add(AppendMeasurement(dto, ipNumResult, inspectionResponseDTO, inspectionListingRequestDTO, 1, displayNum++));
                     break;
                 case "M":
                     numRows = sampleSize; 
+                    for(int i = 1; i <= numRows; i++){
+                        critList.add(AppendMeasurement(dto, ipNumResult, inspectionResponseDTO, inspectionListingRequestDTO, i, displayNum++));
+                    }
                     break;
                 case "S":
-                    long numPerPiece = dto.getNumberRowsPerPiece() == 0 ? 1 : dto.getNumberRowsPerPiece();
-                    numRows = sampleSize * numPerPiece; 
+                    numRows = dto.getNumberRowsPerPiece() == 0 ? 1 : dto.getNumberRowsPerPiece();
+                    for(int i = 1; i <= sampleSize; i++){
+                        for(int j = 1; j <= numRows; j++){
+                            critList.add(AppendMeasurement(dto, ipNumResult, inspectionResponseDTO, inspectionListingRequestDTO, i, displayNum++));
+                        }
+                    }
                     break;
                 default:
                     break;
             }
-                       
-            IpNumResult ipNumResult = null;            
-            for(int i = 1; i <= numRows; i++){
-                ipNumResult = new IpNumResult();
-                ipNumResult.setIpsn(inspectionResponseDTO.getIpsn());
-                ipNumResult.setCritCode(dto.getCritCode());
-                ipNumResult.setRStatus("A");
-                ipNumResult.setCritType(dto.getCritType());
-                ipNumResult.setCritSn(dto.getCritSN());
-                ipNumResult.setBusinessUnit(dto.getBusinessUnit());
-                ipNumResult.setPiece(String.format("%03d", i)); //DupeString('0', 3 - Length(IntToStr(i))) + IntToStr(i);
-                ipNumResult.setMeasurementType(dto.getMeasurementType());
-                ipNumResult.setDisplayNumber(displayNum++);
-                if(inspectionListingRequestDTO.getSerials().length == 1){
-                    ipNumResult.setSerialNum(inspectionListingRequestDTO.getSerials()[0]);
-                }
-                inspectionDAO.saveIpNumResult(ipNumResult);
-                
-                InspectionCriteriaDTO c = new InspectionCriteriaDTO();
-                BeanUtils.copyProperties(c, dto);
-                BeanUtils.copyProperties(c, ipNumResult);
-                c.setRowOrder(ipNumResult.getDisplayNumber());
-                critList.add(c);
-            }            
         }
         inspectionResponseDTO.setSpecificCriteriaDTOList(critList);
         
@@ -303,6 +287,29 @@ public class InspectionService {
         return inspectionResponseDTO;
     }
 
+    private InspectionCriteriaDTO AppendMeasurement(InspectionCriteriaDTO dto, IpNumResult ipNumResult, InspectionResponseDTO inspectionResponseDTO, InspectionListingRequestDTO inspectionListingRequestDTO, int piece, long displayNum) throws Exception {
+        ipNumResult = new IpNumResult();
+        ipNumResult.setIpsn(inspectionResponseDTO.getIpsn());
+        ipNumResult.setCritCode(dto.getCritCode());
+        ipNumResult.setRStatus("A");
+        ipNumResult.setCritType(dto.getCritType());
+        ipNumResult.setCritSn(dto.getCritSN());
+        ipNumResult.setBusinessUnit(dto.getBusinessUnit());
+        ipNumResult.setPiece(String.format("%03d", piece));
+        ipNumResult.setMeasurementType(dto.getMeasurementType());
+        ipNumResult.setDisplayNumber(displayNum);
+        if(inspectionListingRequestDTO.getSerials().length == 1){
+            ipNumResult.setSerialNum(inspectionListingRequestDTO.getSerials()[0]);
+        }
+        inspectionDAO.saveIpNumResult(ipNumResult);
+
+        InspectionCriteriaDTO c = new InspectionCriteriaDTO();
+        BeanUtils.copyProperties(c, dto);
+        BeanUtils.copyProperties(c, ipNumResult);
+        c.setRowOrder(ipNumResult.getDisplayNumber());
+        return c;
+    }
+    
     private void saveGHostTrans(InspectionResponseDTO inspectionResponseDTO, long ipsn, String hostOrderNumber) throws IllegalAccessException, InvocationTargetException, Exception {
         GHostTrans gHostTrans = null;
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(inspectionResponseDTO.getBusinessUnit());
