@@ -4,13 +4,18 @@ import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
 
 class NcSerialNumbersAssignController extends NonConformanceController {
-    constructor(dataService, $state, $q, domain) {
+    constructor(dataService, $state, $stateParams, $q, domain ) {
         super('ncSerialNumbersAssign', dataService, $state, $q, domain);
 
         this.currentPage = 0;
         this.pageSize = 50;
         this.allSelected = false;
-        const serialNumbers = dataService.getUser().getUserData().serials;
+        var serialNumbers = null; 
+        if (angular.isObject($stateParams.data)) {
+            serialNumbers = $stateParams.data;
+        } else {
+            serialNumbers = dataService.getUser().getUserData().serials;
+        }
         this.serialNumberList = lodash.map(serialNumbers, function(serialNumber) {
             return { SerialNumber: serialNumber, Selected: false };
         });

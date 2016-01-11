@@ -16,6 +16,7 @@ class NcListController extends NonConformanceController {
         this.gridConfig = null;
         this.flag = false;
         this.isDisabledCreateNonconformance = true;
+        this.unallocatedSerialNumbers = null; 
 
         this.navigateBasedOnStatus = (data) => {
             var status = data.ncStatus.toLowerCase();
@@ -115,7 +116,7 @@ class NcListController extends NonConformanceController {
             onInitialized: (e) => {
                 $log.info('Setting gridInstance to ', e.component);
                 this.gridInstance = e.component;
-                this.gridInstance.clearSelection();
+                //this.gridInstance.clearSelection();
             },
             selection: { mode: 'single' },
             stateStoring: {
@@ -123,28 +124,19 @@ class NcListController extends NonConformanceController {
                 type: 'localStorage',
                 storageKey: 'ncListingStorage'
             },
-            pager: {
-                showPageSizeSelector: true,
-                showNavigationButtons: true,
-                allowedPageSizes: [5, 10, 20]
-            },
-            onSelectionChanged: (selectedItems) => {
-                // currently the rowclick is doing nav
-
-                //var data = selectedItems.selectedRowsData[0];
-                //if (data.ncPn) {
-                //    this.selectedPartNumber = data.ncPn;
-                //} else {
-                //    // The Part number that will populate the identification screen on the Nonconformance.
-                //    // Part Number is a table driven field in TIPQA� and could have alidation parameters
-                //    // set to require a valid entry. If the value is not passed the Part Number on the TIPQA� Work Order will be used
-                //    this.selectedPartNumber = this.vm.dataservice.getUser().getOrderNum();
-                //}
-                //this.selectedDescription = data.partDesc;
-            },
             paging: {
                 pageSize: 8
             },
+            // pager: {
+            //     showPageSizeSelector: true,
+            //     showNavigationButtons: true,
+            //     allowedPageSizes: [5, 10, 20]
+            // },
+            onSelectionChanged: (selectedItems) => {
+                // currently the rowclick is doing nav
+                var data = selectedItems.selectedRowsData[0];
+                this.selectedPartNumber = data.ncPn;
+                this.selectedDescription = data.partDesc;            },
             wordWrapEnabled: true
         };
 
@@ -192,9 +184,9 @@ class NcListController extends NonConformanceController {
                 serialnumbersFromServer = lodash.uniq(serialnumbersFromServer);
 
                 // that is inclusive of all serial numbers passed in from the host then,
-                var unallocatedSerialNumbers = lodash.xor(serialnumbersFromServer, serialnumbersHost);
-                $log.info('unallocatedSerialNumbers', unallocatedSerialNumbers);
-                var serialNumbersAreAllAllocated = unallocatedSerialNumbers.length === 0;
+                this.unallocatedSerialNumbers = lodash.xor(serialnumbersFromServer, serialnumbersHost);
+                $log.info('unallocatedSerialNumbers', this.unallocatedSerialNumbers);
+                var serialNumbersAreAllAllocated = this.unallocatedSerialNumbers.length === 0;
 
                 if (serialNumbersAreAllAllocated) {
                     $log.info('All Serial Numbers are allocated so create nc is NOT allowed');
@@ -254,7 +246,7 @@ class NcListController extends NonConformanceController {
                 if (data.nonconformanceList.length === 0) {
                     $log.info('If no rows are returned from the server query then the system creates a new NC record.');
                     //this.navigateToCreate(null, null, null);
-                    this.navigateToSerialNumbersAssign(null);  //User picks serial numbers. 
+                    this.navigateToSerialNumbersAssign(serialnumbersHost);  //User picks serial numbers. 
                 }
             });
     }
@@ -262,8 +254,8 @@ class NcListController extends NonConformanceController {
         if (this.isDisabledCreateNonconformance) {
             $log.info('isDisabledCreateNonconformance');
         } else {
-            $log.info('isDisabledCreateNonconformance');
-            this.navigateToSerialNumbersAssign(null);
+            $log.info('not isDisabledCreateNonconformance');
+            this.navigateToSerialNumbersAssign(this.unallocatedSerialNumbers);
         }
     }
 }
