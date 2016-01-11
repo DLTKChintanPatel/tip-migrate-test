@@ -177,6 +177,7 @@ class NcCreateController {
             for(var obj in $stateParams.ncCreateObj){
                 this[obj] = $stateParams.ncCreateObj[obj];
             }
+            this.ncCreateService = NCCreateService;            
         }
     }
 
@@ -192,7 +193,7 @@ class NcCreateController {
 
     clickSave() {
         $log.info("showclickSaveHeader");
-        this.saveExistingNCData().then(data =>{
+        this.saveExistingNCData(this.ncData).then(data =>{
             this.unlockNC();
         });
         this.$state.go("app.nonconformance.nclist");
@@ -363,8 +364,8 @@ class NcCreateController {
         });
     }
     
-    saveExistingNCData(){
-        return this.ncCreateService.saveExistingNonConformance(this.ncData).then(data =>{
+    saveExistingNCData(data){
+        return this.ncCreateService.saveExistingNonConformance(data).then(data =>{
             this.ncData = data;
         });
     }
@@ -375,7 +376,7 @@ class NcCreateController {
             "loginId" : this.ncData.loginId,
             "ncnumber" : this.ncData.ncnumber
         }
-        //this.ncCreateService.unlock(ncRequestDTO);
+        this.ncCreateService.unlock(ncRequestDTO);
     }
 
     lockNC(){
@@ -384,7 +385,7 @@ class NcCreateController {
             "loginId" : this.ncData.loginId,
             "ncnumber" : this.ncData.ncnumber
         }
-        //return this.ncCreateService.lock(ncRequestDTO);
+        return this.ncCreateService.lock(ncRequestDTO);
     }
     
     process(data){
