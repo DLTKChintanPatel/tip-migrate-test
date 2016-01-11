@@ -58,8 +58,7 @@ class TcDetailService
       $log.info('getTcNewDataRowObjDefaults()', data);
   /*  "llsn": 1461,
       "ulRev": 1.004,
-      "llcustText": null,
-      "isTextRevised": false, */
+*/
       let rtn = {};
       rtn.llUlsn = data.ulsn;
       rtn.businessUnit = data.businessUnit;
@@ -78,6 +77,8 @@ class TcDetailService
       rtn.traceByLotCode = 'F';
       rtn.traceByHeatCode = 'F';  
       rtn.llComponentBomConfigId = 0;
+      rtn.llcustText = "";
+      rtn.isTextRevised = false;
       rtn.isInserted = true;
       rtn.isDeleted = false;
       rtn.isModified = false;
