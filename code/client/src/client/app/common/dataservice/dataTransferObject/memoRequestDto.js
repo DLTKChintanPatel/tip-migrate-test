@@ -10,3 +10,5 @@ class MemoRequestDto extends UserLoginResponseDto {
         this.mtsn = null;
     }
 }
+
+export default MemoRequestDto;

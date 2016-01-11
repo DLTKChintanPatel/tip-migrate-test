@@ -5,3 +5,5 @@ class BaseDto {
         this.message = null;
     }
 }
+
+export default BaseDto;

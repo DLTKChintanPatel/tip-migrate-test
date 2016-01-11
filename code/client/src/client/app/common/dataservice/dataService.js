@@ -4,7 +4,11 @@ import $log from 'hlog';
 const HTTP = new WeakMap();
 const Q = new WeakMap();
 const USER = new WeakMap();
-import MemoRequestDto from './dataTransferObject/memoRequestDto'
+import MemoRequestDto from './dataTransferObject/memoRequestDto';
+import BaseDto from './dataTransferObject/baseDto'
+import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
+
+
 
 class DataService{
     constructor ($q, $http, restService) {
@@ -13,8 +17,6 @@ class DataService{
 
         HTTP.set(this,$http);
     }
-
-
 
     /* FOR DUMMY */
     getHttp(){
@@ -55,38 +57,6 @@ class DataService{
     */
     }
 
-
-    nonconformanceGetRequestDTO() {
-        var obj = {}
-
-        //obj.attachmentGrp = null;
-
-
-        obj.activateSupplierBySiteCode = null;  // boolean activateSupplierBySiteCode
-        obj.allowDenyMap = null;                // Map allowDenyMap
-        obj.businessUnit = null;                // String businessUnit
-        obj.businessUnitObj = null;             // BusinessUnitDTO businessUnitObj
-        obj.consolidatedSecurityGroup = null;   // AcSecurityGroup consolidatedSecurityGroup
-        obj.firstName = null;                   // String firstName
-        obj.isAuthenticated = null;             // boolean isAuthenticated
-        obj.lastName = null;                    // String lastName
-        obj.loginId = null;                     // String loginId
-        obj.masterBusinessUnit = null;          // String masterBusinessUnit
-        obj.menuAccessMap = null;               // Map menuAccessMap
-        obj.message = null;                     // String message
-        obj.moduleType = null;                  // String moduleType
-        obj.mtsn = null;                        // long mtsn
-        obj.restrictCustomer = null;            // String restrictCustomer
-        obj.restrictSupplier = null;            // String restrictSupplier
-        obj.restrictSupplierSite = null;        // String restrictSupplierSite
-        obj.rStatus = null;                     // String rStatus
-        obj.securityGroupMap = null;            // Map securityGroupMap //deprecated
-        obj.securityGroups = null;              // List securityGroups
-        obj.setupObj = null;                    // GSetup setupObj
-
-        return obj;
-    }
-
     //    @RequestMapping(value = "/memo", method = RequestMethod.PUT)
     //public @ResponseBody MemoResponseDTO receivingCorrectiveAction(@RequestBody MemoRequestDTO req) {
     getMemo(memoRequestDto){
@@ -112,9 +82,11 @@ class DataService{
     getTcSetup (qryParms) {
         return this.doPut('traceableConfiguration/setup',qryParms);
     }
+
     getTcDetail (qryParms) {
         return this.doPut('traceableConfiguration/get',qryParms);
     }
+
     getDrillUpDetails (qryParms) {
         return this.doPut('traceableConfiguration/drillUp',qryParms);
     }
@@ -306,7 +278,7 @@ class DataService{
     //public NonconformanceListResponseDTO getNonconformanceList(@RequestBody NonconformanceListRequestDTO request) {
     nonconformanceListGet() {
         var userData = this.getUser().getUserData();
-        var request = this.nonconformanceListRequestDTO();
+        var request = new NonconformanceListRequestDto();
 
         request.businessUnit = userData.businessUnit;
         request.businessUnit = userData.businessUnit;
@@ -346,128 +318,115 @@ class DataService{
     // Stop NonconformanceTaskController
 
     // Start nonconformance DTOs
-    nonconformanceDTO() {
-        var obj = {}
+    //nonconformanceDTO() {
+    //    var obj = {}
 
-        obj.businessUnit = null;
-        obj.customerNumber = null;
-        obj.loginId = null;
-        obj.lotControlled = null;
-        obj.message = null;
-        obj.modLinkFrom = null;
-        obj.modLinkSn = null;
-        obj.ncBuyer = null;
-        obj.ncCommodity = null;
-        obj.ncContract = null;
-        obj.ncDrawNum = null;
-        obj.ncDrawRev = null;
-        obj.ncFactoryCode = null;
-        obj.ncline = [];    //private List<NcLineDTO> ncline;
-        obj.ncLocation = null;
-        obj.ncLotQty = null;
-        obj.ncnumber = null;
-        obj.ncPartCriticality = null;
-        obj.ncPn = null;
-        obj.ncPnCost = null;
-        obj.ncPnRev = null;
-        obj.ncPriority = null;
-        obj.ncProgramcode = null;
-        obj.ncProject = null;
-        obj.ncPwadminObject = null; //private NcPwadmin ncPwadminObject;
-        obj.ncQtyInsp = null;
-        obj.ncQtyNc = null;
-        obj.ncsn = null;
-        obj.ncStatus = null;
-        obj.ncSummary = null;
-        obj.ncSupPn = null;
-        obj.ncType = null;
-        obj.ncTypeObject = null;    //private NcType ncTypeObject;
-        obj.ncTypeRev = null;
-        obj.ncWhoResp = null;
-        obj.operationCode = null;
-        obj.revision = null;
-        obj.seralized = null;
-        obj.serialCreate = [];  //private List<NcSerialCreateDTO> serialCreate;
-        obj.serialMaster = [];  //private List<TraceableElementDTO> serialMaster;
-        obj.stepOrder = null;
-        obj.stepOrderSub = null;
-        obj.whoModified = null;
-        obj.workCenter = null;
-        obj.workOrder = null;
+    //    obj.businessUnit = null;
+    //    obj.customerNumber = null;
+    //    obj.loginId = null;
+    //    obj.lotControlled = null;
+    //    obj.message = null;
+    //    obj.modLinkFrom = null;
+    //    obj.modLinkSn = null;
+    //    obj.ncBuyer = null;
+    //    obj.ncCommodity = null;
+    //    obj.ncContract = null;
+    //    obj.ncDrawNum = null;
+    //    obj.ncDrawRev = null;
+    //    obj.ncFactoryCode = null;
+    //    obj.ncline = [];    //private List<NcLineDTO> ncline;
+    //    obj.ncLocation = null;
+    //    obj.ncLotQty = null;
+    //    obj.ncnumber = null;
+    //    obj.ncPartCriticality = null;
+    //    obj.ncPn = null;
+    //    obj.ncPnCost = null;
+    //    obj.ncPnRev = null;
+    //    obj.ncPriority = null;
+    //    obj.ncProgramcode = null;
+    //    obj.ncProject = null;
+    //    obj.ncPwadminObject = null; //private NcPwadmin ncPwadminObject;
+    //    obj.ncQtyInsp = null;
+    //    obj.ncQtyNc = null;
+    //    obj.ncsn = null;
+    //    obj.ncStatus = null;
+    //    obj.ncSummary = null;
+    //    obj.ncSupPn = null;
+    //    obj.ncType = null;
+    //    obj.ncTypeObject = null;    //private NcType ncTypeObject;
+    //    obj.ncTypeRev = null;
+    //    obj.ncWhoResp = null;
+    //    obj.operationCode = null;
+    //    obj.revision = null;
+    //    obj.seralized = null;
+    //    obj.serialCreate = [];  //private List<NcSerialCreateDTO> serialCreate;
+    //    obj.serialMaster = [];  //private List<TraceableElementDTO> serialMaster;
+    //    obj.stepOrder = null;
+    //    obj.stepOrderSub = null;
+    //    obj.whoModified = null;
+    //    obj.workCenter = null;
+    //    obj.workOrder = null;
 
 
-        return obj;
-    }
+    //    return obj;
+    //}
 
-    nonconformanceGetRequestDTO() {
-        var obj = {}
+    //nonconformanceGetRequestDTO() {
+    //    var obj = {}
 
-        obj.attachmentGrp = null;
-        obj.businessUnit = null;
-        obj.loginId = null;
-        obj.message = null;
-        obj.ncsn = null;
-        obj.ncnumber = null;
+    //    obj.attachmentGrp = null;
+    //    obj.businessUnit = null;
+    //    obj.loginId = null;
+    //    obj.message = null;
+    //    obj.ncsn = null;
+    //    obj.ncnumber = null;
 
-        return obj;
-    }
+    //    return obj;
+    //}
 
-    nonconformanceListRequestDTO() {
-        var obj = {}
-        obj.businessUnit = null;
-        obj.masterBusinessUnit = null;
-        obj.orderNum = null;
-        obj.operation = null;
-        obj.stepOrder = null;
-        obj.subStepOrder = null;
-        obj.partNum = null;
-        obj.serialsList = [];
-        return obj;
-    }
+    //nonconformCloseRequestDTO() {
+    //    var obj = {}
+    //    obj.businessUnit = null;
+    //    obj.loginId = null;
+    //    obj.masterBusinessUnit = null;
+    //    obj.ncNumber = null;
+    //    obj.ncsn = null;
+    //    obj.securityGroups = [];
+    //    return obj;
+    //}
 
-    nonconformCloseRequestDTO() {
-        var obj = {}
-        obj.businessUnit = null;
-        obj.loginId = null;
-        obj.masterBusinessUnit = null;
-        obj.ncNumber = null;
-        obj.ncsn = null;
-        obj.securityGroups = [];
-        return obj;
-    }
+    //nonconformCloseSaveRequestDTO() {
+    //    var obj = {}
+    //    obj.attachmentGrp = null;
+    //    obj.businessUnit = null;
+    //    obj.closureText = null;
+    //    obj.isTextRevised = null;
+    //    obj.loginId = null;
+    //    obj.message = null;
+    //    obj.ncLineClsPk = null;
+    //    obj.ncsn = null;
+    //    return obj;
+    //}
 
-    nonconformCloseSaveRequestDTO() {
-        var obj = {}
-        obj.attachmentGrp = null;
-        obj.businessUnit = null;
-        obj.closureText = null;
-        obj.isTextRevised = null;
-        obj.loginId = null;
-        obj.message = null;
-        obj.ncLineClsPk = null;
-        obj.ncsn = null;
-        return obj;
-    }
-
-    nonconformProcessToCloseRequestDTO() {
-        var obj = {}
-        obj.attachmentGrp = null;
-        obj.businessUnit = null;
-        obj.closeMtsn = null;
-        obj.closureText = null;
-        obj.isTextRevised = null;
-        obj.loginId = null;
-        obj.masterBusinessUnit = null;
-        obj.message = null;
-        obj.ncInspector = null;
-        obj.ncLineClsPk = null;
-        obj.ncsn = null;
-        obj.ncStatus = null;
-        obj.ncWhoResp = null;
-        obj.notifyAuthorWhenCls = null;
-        obj.revision = null;
-        return obj;
-    }
+    //nonconformProcessToCloseRequestDTO() {
+    //    var obj = {}
+    //    obj.attachmentGrp = null;
+    //    obj.businessUnit = null;
+    //    obj.closeMtsn = null;
+    //    obj.closureText = null;
+    //    obj.isTextRevised = null;
+    //    obj.loginId = null;
+    //    obj.masterBusinessUnit = null;
+    //    obj.message = null;
+    //    obj.ncInspector = null;
+    //    obj.ncLineClsPk = null;
+    //    obj.ncsn = null;
+    //    obj.ncStatus = null;
+    //    obj.ncWhoResp = null;
+    //    obj.notifyAuthorWhenCls = null;
+    //    obj.revision = null;
+    //    return obj;
+    //}
 
     // Stop nonconformance
 
@@ -478,6 +437,7 @@ class DataService{
     saveInspection(saveRequest) {
         return this.doPut('IPInspection/save', saveRequest);
     }
+
     applyChangesToTcConfiguration (saveRequest) {
         return this.doPut('traceableConfiguration/configurationApplyChanges', saveRequest);
     }

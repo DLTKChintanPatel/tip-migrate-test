@@ -26,3 +26,5 @@ class UserLoginResponseDto extends BaseDto{
         this.setupObj = new GSetup();
     }
 }
+
+export default UserLoginResponseDto;

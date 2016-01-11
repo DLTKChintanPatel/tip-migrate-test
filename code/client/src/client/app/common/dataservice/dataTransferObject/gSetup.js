@@ -49,3 +49,5 @@ class GSetup {
         this.usePwTimeout = null;
     }
 }
+
+export default GSetup;

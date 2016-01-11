@@ -144,3 +144,4 @@ class BusinessUnitDto {
         this.webHelpRootDir = null;
     }
 }
+ export default BusinessUnitDto;

@@ -33,3 +33,5 @@ class AcSecurityGroup {
         this.securityGroup = null;
     }
 }
+
+export default AcSecurityGroup;
