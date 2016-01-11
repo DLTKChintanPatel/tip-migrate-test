@@ -132,7 +132,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <textarea class="form-control" rows="2" ng-model="vm.lowerLevelMemo"></textarea>
+            <textarea class="form-control" rows="2"  ng-disabled="!vm.lowerLevelCommentsEditable"  ng-model="vm.lowerLevelMemo" ng-change="vm.onLlCommentsChange()"></textarea>
         </div>
     </div>
     <div class="row">
