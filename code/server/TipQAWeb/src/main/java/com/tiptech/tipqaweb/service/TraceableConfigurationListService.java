@@ -66,7 +66,7 @@ public class TraceableConfigurationListService {
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String orderNum = request.getOrderNum();
-        List<String> serialsList = request.getSerialsList();
+        List<String> serialsList = request.getSerials();
         //DAO expects null, not empty parameters.
         if ("".equals(businessUnit)) {
             businessUnit = null;
