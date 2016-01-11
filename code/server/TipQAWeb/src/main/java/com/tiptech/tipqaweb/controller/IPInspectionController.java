@@ -30,6 +30,7 @@ public class IPInspectionController {
         try {
             inspectionResponseDTO = inspectionService.getInspectionDTO(req);
         } catch (Throwable th) {
+            th.printStackTrace();
             logger.error("Exception Occured : " + th.getMessage(), th);
             inspectionResponseDTO = new InspectionResponseDTO();
             if (th.getMessage() != null && th.getMessage().startsWith("USETHISMESSAGE:")) {

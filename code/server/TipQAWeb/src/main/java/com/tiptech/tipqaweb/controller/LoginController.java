@@ -43,6 +43,7 @@ public class LoginController {
             UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false);
             return resp;
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
             UserLoginResponseDTO response = new UserLoginResponseDTO();
             response.setMessage("Service failed due to unexpected exception: " + e.getMessage());
