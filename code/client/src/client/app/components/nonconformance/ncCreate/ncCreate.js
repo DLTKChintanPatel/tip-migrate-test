@@ -20,8 +20,9 @@ let ncCreateModule = angular.module('ncCreate', [
                 url: '/nccreate',
                 template: '<nccreate></nccreate>',
                 params: {
-                    ncCreateObj : null,
-                    ncParam: null, //This is not a NonConformanceDTO. Instead, this is an NC parameter used to pull or create a new Nonconformance.
+                    ncCreateObj : null, /*This parameter is used to pass the current state of the ncCreate controller. 
+                                        The original intent was to save the current state of ncCreate screen across multiple screens within the create workflow. */
+                    ncParam: null,      /*This parameter is intended to be used to pull or create a new Nonconformance.*/
                     ncSerial: []
                 }
             });

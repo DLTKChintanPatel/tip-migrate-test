@@ -478,6 +478,10 @@ class DataService{
     saveInspection(saveRequest) {
         return this.doPut('IPInspection/save', saveRequest);
     }
+    applyChangesToTcConfiguration (saveRequest) {
+        return this.doPut('traceableConfiguration/configurationApplyChanges', saveRequest);
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

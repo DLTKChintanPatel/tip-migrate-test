@@ -1,8 +1,12 @@
 'use strict';
 import $log from 'hlog';
+import ComponentController from '../components.controller';
 
-class WostatusController {
-    constructor($log, WOStatusService, $stateParams){
+class WostatusController extends ComponentController {
+    constructor (dataService, $state, $stateParams, $q, WOStatusService){
+        super('wostatus', dataService, $state, $q);
+    
+    // constructor($log, WOStatusService, $stateParams){
         // 31171: WO Status screen – HTML
         $log.info('WOStatusService',WOStatusService);
         this.$stateParams = $stateParams;
@@ -11,74 +15,83 @@ class WostatusController {
         this.toggleButtonText = 'Show Current Operation';
         this.toggleLabelText = 'View all Operations';
         this.viewAll = true;
-        this.getWOStatus('NonExistingOperation');
+        this.gridIpInspectConfig = this.gridConfigurationInspections;
+        this.gridNonconformanceConfig = this.gridConfigurationNonconformance;
+        this.gridSourceTraceConfig = this.gridConfigurationTrace;
+        
+        this.getWOStatus(this.getUser().getUserData());
      }
 
     get gridConfigurationNonconformance() {
         var gridColumns = [{
                 alignment: "center",
-                dataField: 'SerialNumber',
+                dataField: 'sn',
                 caption: 'Serial Number'
             },{
                 alignment: "center",
-                dataField: 'Operation',
+                dataField: 'operationCode',
                 caption: 'Operation Code'
             },{
                 alignment: "center",
-                dataField: 'StepOrder',
+                dataField: 'stepOrder',
                 caption: 'Step Order'
             },{
                 alignment: "center",
-                dataField: 'NCNumber',
+                dataField: 'ncnumber',
                 caption: 'NC Number'
             },{
                 alignment: "center",
-                dataField: 'Status',
+                dataField: 'ncStatus',
                 caption: 'Status'
             },{
                 alignment: "center",
-                dataField: 'DateStarted',
-                caption: 'Date Started'
+                dataField: 'ncDateCreat',
+                caption: 'Date Started',
+                dataType: 'date'
             },{
                 alignment: "center",
-                dataField: 'StartedBy',
+                dataField: 'ncInspector',
                 caption: 'Author'
             },{
                 alignment: "center",
-                dataField: 'DateCompleted',
-                caption: 'Date Completed'
+                dataField: 'ncDateCls',
+                caption: 'Date Completed',
+                dataType: 'date'
             },{
                 alignment: "center",
-                dataField: 'CompletedBy',
+                dataField: 'whoModified',
                 caption: 'Completed By'
             }];
 
             let result = {
-                // allowColumnReordering: true,
-                // allowColumnResizing: true,
+                bindingOptions: {
+                    dataSource: 'vm.gridDataSourceNonconformance' 
+                },
+                allowColumnReordering: true,
+                allowColumnResizing: true,
                 columns: gridColumns,
-                dataSource: this.gridDataSourceNonconformance,
+                //dataSource: this.gridDataSourceNonconformance,
                 headerFilter: {
                     visible: true
                 },
                 rowAlternationEnabled: true,
                 onRowClick: function (selecteditems) {
-                    location.href = '#app/nonconformance/ncclosure';
+               //     location.href = '#app/nonconformance/ncclosure';
                 },
                 selection: { mode: 'single' },
-                stateStoring: {
-                    enabled: true,
-                    type: 'localStorage',
-                    storageKey: 'wo_noncon'
+                // stateStoring: {
+                //     enabled: true,
+                //     type: 'localStorage',
+                //     storageKey: 'wo_noncon'
+                // },
+                pager: {
+                    showNavigationButtons: false,
+                    allowedPageSizes: [2]
                 },
                 paging: {
                     pageSize: 2
                 },
-                pager: {
-                    showNavigationButtons: true,
-                    allowedPageSizes: [2]
-                },
-                wordWrapEnabled: true
+                wordWrapEnabled: false
             };
             return result;
     }
@@ -100,16 +113,17 @@ class WostatusController {
                 caption: 'Step Order'
             },{
                 alignment: 'center',
-                dataField: 'SequenceNumber',
+                dataField: 'ipsn',
                 caption: 'Sequence Number'
             },{
                 alignment: 'center',
-                dataField: 'ncStatus',
+                dataField: 'inspStatus',
                 caption: 'Status'
             },{
                 alignment: 'center',
                 dataField: 'DateStarted',
-                caption: 'Date Started'
+                caption: 'Date Started',
+                dataType: 'date'
             },{
                 alignment: 'center',
                 dataField: 'startedBy',
@@ -117,7 +131,8 @@ class WostatusController {
             },{
                 alignment: 'center',
                 dataField: 'dateCompleted',
-                caption: 'Date Completed'
+                caption: 'Date Completed',
+                dataType: 'date'
             },{
                 alignment: 'center',
                 dataField: 'CompletedBy',
@@ -133,23 +148,26 @@ class WostatusController {
             }
         ];
         let result = {
+            bindingOptions: {
+                dataSource: 'vm.gridDataSourceInspections' 
+            },            
             allowColumnReordering: true,
             allowColumnResizing: true,
             columns: gridColumns,
-            dataSource: this.gridDataSourceInspections,
+            //dataSource: this.gridDataSourceInspections,
             headerFilter: { visible: true },
             rowAlternationEnabled: true,
             onRowClick: function () {
-                location.href = '#app/ipinspectiondetail';
+           //     location.href = '#app/ipinspectiondetail';
             },
             selection: { mode: 'single' },
-            stateStoring: { enabled: true,
-                            type: 'localStorage',
-                            storageKey: 'wo_insp' },
+            // stateStoring: { enabled: true,
+            //                 type: 'localStorage',
+            //                 storageKey: 'wo_insp' },
             paging: { pageSize: 2 },
-            pager: { showNavigationButtons: true,
+            pager: { showNavigationButtons: false,
                      allowedPageSizes: [2] },
-            wordWrapEnabled: true
+            wordWrapEnabled: false
         };
 
         return result;
@@ -159,56 +177,60 @@ class WostatusController {
         var gridColumns = [
             {
                 alignment: "center",
-                dataField: 'SerialNumber',
+                dataField: 'ulSerialNumber',
                 caption: 'Serial Number'
             },{
                 alignment: "center",
-                dataField: 'ConfigurationComplete',
+                dataField: 'isConfigComplete',
                 caption: 'Completed'
             },{
                 alignment: "center",
-                dataField: 'DeviceApproved',
+                dataField: 'deviceApproved',
                 caption: 'Approved'
             },{
                 alignment: "center",
-                dataField: 'Operation',
+                dataField: 'ulOperation',
                 caption: 'Operation'
             },{
                 alignment: "center",
-                dataField: 'DateApproved',
-                caption: 'Date Revised'
+                dataField: 'dateModified',
+                caption: 'Date Revised',
+                dataType: 'date'
             },{
                 alignment: "center",
-                dataField: 'ApprovedBy',
+                dataField: 'whoModified',
                 caption: 'Revised By'
             }
         ];
         let result = {
+            bindingOptions: {
+                dataSource: 'vm.gridDataSourceTrace' 
+            }, 
             allowColumnReordering: true,
             allowColumnResizing: true,
             columns: gridColumns,
-            dataSource: this.gridDataSourceTrace,
+            //dataSource: this.gridDataSourceTrace,
             headerFilter: {
                 visible: true
             },
             rowAlternationEnabled: true,
             onRowClick: function () {
-                location.href = '#app/traceableconfiguration/tcdetail';
+           //     location.href = '#app/traceableconfiguration/tcdetail';
             },
             selection: { mode: 'single' },
-            stateStoring: {
-                enabled: true,
-                type: 'localStorage',
-                storageKey: 'wo_trace'
-            },
+            // stateStoring: {
+            //     enabled: true,
+            //     type: 'localStorage',
+            //     storageKey: 'wo_trace'
+            // },
             pager: {
-                showNavigationButtons: true,
+                showNavigationButtons: false,
                 allowedPageSizes: [2]
             },
             paging: {
                 pageSize: 2
             },
-            wordWrapEnabled: true
+            wordWrapEnabled: false
         };
 
         return result;
@@ -218,23 +240,20 @@ class WostatusController {
          if (this.viewAll){
             this.toggleButtonText = 'Show All Operations';
             this.toggleLabelText = 'Viewing Current Operations';
-            this.getWOStatus('SIMPLE IP');
+            this.getWOStatus(this.getUser().getUserData());
          }
          else{
             this.toggleButtonText = 'Show Current Operation';
             this.toggleLabelText = 'Viewing all Operations';
-            this.getWOStatus('SIMPLE IP');
+            this.getWOStatus(this.getUser().getUserData());
          }
          this.viewAll = !this.viewAll;
      }
-     getWOStatus(operation){
-         return this.wostatusservice.getWOStatus(operation).then(data => {
-             this.gridDataSourceInspections = {store: data.ip};
-             this.gridDataSourceNonconformance = {store: data.nc};
-             this.gridDataSourceTrace = {store: data.tc};
-             this.gridIpInspectConfig = this.gridConfigurationInspections;
-             this.gridNonconformanceConfig = this.gridConfigurationNonconformance;
-             this.gridSourceTraceConfig = this.gridConfigurationTrace;
+     getWOStatus(queryData){
+         return this.wostatusservice.getWOStatus(queryData).then(data => {
+            this.gridDataSourceInspections = {store: data.ip};
+            this.gridDataSourceNonconformance = {store: data.nc};
+            this.gridDataSourceTrace = {store: data.tc};
             $("#gridContainerInsp").dxDataGrid("instance").refresh();             
          });
      }

@@ -18,7 +18,10 @@ let ncSerialNumberListModule = angular.module('ncSerialNumberList', [
             .state('app.nonconformance.ncserialnumberlist', {
                 url: '/ncserialnumberlist',
                 template: '<ncserialnumberlist></ncserialnumberlist>',
-                params: {ncCreateObj : null}
+                params: {
+                    ncCreateObj : null /*This parameter is used to pass the current state of the ncCreate controller. 
+                                        The original intent was to save the current state of ncCreate screen across multiple screens within the create workflow. */
+                }
             });
     })
 .directive('ncserialnumberlist', ncSerialNumberListComponent);
