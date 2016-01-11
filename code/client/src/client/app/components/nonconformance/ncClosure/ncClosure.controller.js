@@ -4,6 +4,9 @@ import lodash from 'lodash';
 
 import NonConformanceController from '../nonconformance.controller';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
+import NonconformanceDto from '../../../common/dataservice/dataTransferObject/nonconformanceDto'
+import NonconformCloseRequestDto from '../../../common/dataservice/dataTransferObject/nonconformCloseRequestDto'
+
 
 class NcClosureController extends NonConformanceController {
     constructor(dataService, $state, $q, domain) {
@@ -148,7 +151,7 @@ class NcClosureController extends NonConformanceController {
         this.isReassignDisabled = false;
         this.isProcessDisabled = false;
 
-        var nonconformCloseRequestDto = dataService.nonconformCloseRequestDTO();
+        var nonconformCloseRequestDto = new NonconformCloseRequestDto();
         var userData = this.getUser().getUserData();
         nonconformCloseRequestDto.businessUnit = userData.businessUnit;
         nonconformCloseRequestDto.loginId = userData.loginId;
@@ -196,24 +199,9 @@ class NcClosureController extends NonConformanceController {
                 this.physicalQuantity = lineLetter.physicalQty || 'null';
                 this.referenceDesignator = lineLetter.referenceDesignator || 'null';
                 this.status = lineLetter.childStatus || 'null';
-
-                //Closure Comments - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
-                //Pass in to the method the rStatus = 'A', mtsn = NCLetter.closeMtsn and 'NC' for the moduleType.
                 this.closureComments = null;
-                var closureCommentsMemoRequest = new dataService.memoRequestDTO
-                dataService.getMemo();
-                //Disposition Instructions - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
-                //Pass in to the method the rStatus = 'A', mtsn = NCLetter.dispMtsn and 'NC' for the moduleType.
-                // TODO
                 this.dispositionInstructions = null;
-
-                //Nonconformance Description - text - memo (text area) is lazy loaded with a server side call to getMemoText().
-                //Pass in to the method the rStatus = 'A', mtsn = NCLetter.nclineMtsn and 'NC' for the moduleType.
-                // TODO
                 this.ncDescription = null;
-
-
-
 
                 //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
                 if (data.ncStatus.toLowerCase() === "cls") {
@@ -269,20 +257,61 @@ class NcClosureController extends NonConformanceController {
                 }
 
                 return response;
-            }).then(response => {
+            }).then(response=>{
+                //Closure Comments - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
+                //Pass in to the method the rStatus = 'A', mtsn = NCLetter.closeMtsn and 'NC' for the moduleType.
+                let closureCommentsMemoRequest = new MemoRequestDto();
+                closureCommentsMemoRequest.rStatus = 'A';
+                closureCommentsMemoRequest.mtsn = this.nonconformanceDTO.data.ncLineLetters[0].closeMtsn;
+                closureCommentsMemoRequest.moduleType = 'NC';
+
+                dataService.getMemo(closureCommentsMemoRequest)
+                    .then(result=>{
+                        this.closureComments = result.data.text;
+                        $log.info("closureCommentsMemo", [closureCommentsMemoRequest, result]);
+                    });
+
+                //Disposition Instructions - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
+                //Pass in to the method the rStatus = 'A', mtsn = NCLetter.dispMtsn and 'NC' for the moduleType.
+                let dispositionInstructionsMemoRequest = new MemoRequestDto();
+                dispositionInstructionsMemoRequest.rStatus = 'A';
+                dispositionInstructionsMemoRequest.mtsn = this.nonconformanceDTO.data.ncLineLetters[0].dispMtsn;
+                dispositionInstructionsMemoRequest.moduleType = 'NC';
+
+                dataService.getMemo(dispositionInstructionsMemoRequest)
+                    .then(result=>{
+                        this.dispositionInstructions = result.data.text;
+                        $log.info("dispositionInstructionsMemo", [dispositionInstructionsMemoRequest, result]);
+                    });
+
+                //Nonconformance Description - text - memo (text area) is lazy loaded with a server side call to getMemoText().
+                //Pass in to the method the rStatus = 'A', mtsn = NCLetter.nclineMtsn and 'NC' for the moduleType.
+                let nonconformanceDescriptionMemoRequest = new MemoRequestDto();
+                nonconformanceDescriptionMemoRequest.rStatus = 'A';
+                nonconformanceDescriptionMemoRequest.mtsn = this.nonconformanceDTO.data.ncLineLetters[0].nclineMtsn;
+                nonconformanceDescriptionMemoRequest.moduleType = 'NC';
+
+                dataService.getMemo(nonconformanceDescriptionMemoRequest)
+                    .then(result=>{
+                        this.ncDescription = result.data.text;
+                        $log.info("nonconformanceDescriptionMemo", [nonconformanceDescriptionMemoRequest, result]);
+                    });
+            })
+            .then(response => {
                 var loginId = dataService.getUser().getLoginId();
-                var data = response.data;
+                var data = this.nonconformanceDTO.data;
                 //Next Lock nonconformance record with the 'Nonconformances/Lock' server method.
                 //Get the ncsn value from NonconformCloseResponseDTO response and loginId and businessUnit from the current logged in user.
 
                 // nonconformanceLock(attachmentGrp, businessUnit, loginId, message, ncsn, ncnumber) {
-                dataService.nonconformanceLock(null, data.businessUnit, loginId, data.message, data.ncsn, data.ncnumber)
+                return dataService.nonconformanceLock(null, data.businessUnit, loginId, data.message, data.ncsn, data.ncnumber)
                     .then(lockResponse => {
                         $log.info("nonconformanceLock", lockResponse);
                         if (lockResponse.data.success) {
                             $log.info("nonconformanceLock success", lockResponse);
                         } else {
-                            $log.error("nonconformanceLock success", lockResponse);
+                            // TODO not sure what to do if we are unable to obtain a lock
+                            $log.error("nonconformanceLock error", lockResponse);
                         }
 
                         return lockResponse;

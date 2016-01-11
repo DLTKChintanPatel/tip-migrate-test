@@ -7,7 +7,7 @@ const USER = new WeakMap();
 import MemoRequestDto from './dataTransferObject/memoRequestDto';
 import BaseDto from './dataTransferObject/baseDto'
 import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
-
+import NonconformanceGetRequestDTO from './dataTransferObject/nonconformanceGetRequestDTO';
 
 
 class DataService{
@@ -197,7 +197,7 @@ class DataService{
     //@RequestMapping(value = "/Nonconformances/Lock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO lockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceLock(attachmentGrp, businessUnit, loginId, message, ncsn, ncnumber) {
-        var request = this.nonconformanceGetRequestDTO();
+        var request = new NonconformanceGetRequestDTO();
 
         request.attachmentGrp = attachmentGrp;
         request.businessUnit = businessUnit;
@@ -212,7 +212,7 @@ class DataService{
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO unlockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceUnlock(attachmentGrp, businessUnit, loginId, message, ncsn, ncnumber) {
-        var request = this.nonconformanceGetRequestDTO();
+        var request = new NonconformanceGetRequestDTO();
 
         request.attachmentGrp = attachmentGrp;
         request.businessUnit = businessUnit;
