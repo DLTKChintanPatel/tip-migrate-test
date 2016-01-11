@@ -60,7 +60,8 @@ public class AttachmentController {
     }
     
     @RequestMapping(value="/downloadAttachment", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadAttachment(@RequestParam String moduleType, @RequestParam long atSn, @RequestParam long atRev, @RequestParam String businessUnit) {
+    public ResponseEntity<byte[]> downloadAttachment(@RequestParam String moduleType, @RequestParam long atSn, 
+                @RequestParam long atRev, @RequestParam String businessUnit) {
         try {
             AttachmentRequestDTO req = new AttachmentRequestDTO();
             req.setModuleType(moduleType);
