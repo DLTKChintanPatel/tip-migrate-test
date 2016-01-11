@@ -366,6 +366,9 @@ class IpinspectiondetailController extends IpInspectionController {
                 this.isRowUpdated = true;
                 angular.merge(this.rowDelta, e.data);
             },
+            onEditorPreparing: (e) =>{
+                $("#gridContainer").dxDataGrid('instance').selectRows(e.row.key, false); 
+            },
             selection: {mode: 'single'},
             wordWrapEnabled: false
         };
