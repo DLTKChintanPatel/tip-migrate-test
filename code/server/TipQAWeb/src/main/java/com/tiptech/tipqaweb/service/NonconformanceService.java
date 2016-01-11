@@ -6,9 +6,11 @@ import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
@@ -87,6 +89,9 @@ public class NonconformanceService {
     
     @Autowired
     MemoService memoService;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;    
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -205,12 +210,13 @@ public class NonconformanceService {
     public NonconformanceDTO createNcFromOtherModule(NonconformanceLinkedCreateRequestDTO aRequest) throws Exception {
         NonconformanceDTO ncResponse = new NonconformanceDTO();
         BeanUtils.copyProperties(aRequest, ncResponse, PropertyHelper.getNullPropertyNames(aRequest));
-        ncResponse.setWhoModified(aRequest.getLoginId());
-        
+
+        //JPC todo: Refactor all this into createNonconformance so the ncLine can be created after the lookup of work order to get part number and order qty. 
+        // this method calls createNonconformance with a param saying created from other module or have it just check the ModLinkFrom. 
         NcType ncType = setupNcType(ncResponse);
-              
+             
         ncResponse.setLotControlled(false);
-        ncResponse.setNcSummary(getNcSummary(aRequest));
+        ncResponse.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));
         ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getNcSummary()));
         ncResponse.setSerialMaster(aRequest.getTraceableElements());
         ncResponse.setSerialCreate(getSerialCreateRecords(ncResponse.getNcline(), ncResponse.getSerialMaster())); //TODO lgh: reevaluate
@@ -223,6 +229,8 @@ public class NonconformanceService {
     public NonconformanceDTO createNonconformance(NonconformanceDTO aRequest) throws Exception {
         boolean isNew = (aRequest.getNcsn() == 0);
         
+        aRequest.setWhoModified(aRequest.getLoginId());
+
         setupNcType(aRequest);
         setupNcPwadmin(aRequest);
 
@@ -236,13 +244,28 @@ public class NonconformanceService {
             aRequest.setNcStatus("NEW");
             aRequest.setRevision(0);
             
+            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
+            if (gWorkOrders == null) {
+                throw new Exception("Error: This Work Order is invalid: " + aRequest.getWorkOrder());
+            }
+            if(aRequest.getNcLotQty()== null){
+                aRequest.setNcLotQty(gWorkOrders.getOrderQty());                
+            }
+            if(StringHelper.isNullorEmpty(aRequest.getNcPn())){
+                aRequest.setNcPn(gWorkOrders.getPartNumber());                
+                aRequest.setNcPnRev(gWorkOrders.getPartRevision());                                
+            }
+            
+            if(StringHelper.isNullorEmpty(aRequest.getNcSummary())){
+                aRequest.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));
+            }
+
             if (!isNull(aRequest.getSerialCreate())) {
                 aRequest.setSeralized(aRequest.getSerialCreate().size() > 0);
                 if (aRequest.isSeralized()) {
                     aRequest.setNcQtyNc(BigDecimal.valueOf(aRequest.getSerialCreate().size()));
                 }
-            }
-            
+            }            
         }
 
         Nonconform nonconformance = constructNonconformRecordFromDTO(aRequest);
@@ -548,7 +571,8 @@ public class NonconformanceService {
         nonconformance.setNcSerials(booleanToSimpleString(aRequest.isSeralized()));
   
         nonconformance.setDateModified(dateUtils.getDateTime());
-        
+        nonconformance.setStepOrder(Long.parseLong(aRequest.getStepOrder()));  //String to long. 
+        nonconformance.setStepOrderSub(Long.parseLong(aRequest.getStepOrderSub()));
         nonconformance.setRevision(aRequest.getRevision() + 1);
         aRequest.setRevision(nonconformance.getRevision());
         
@@ -738,11 +762,11 @@ public class NonconformanceService {
         return dtos;
     }
     
-    private String getNcSummary(NonconformanceLinkedCreateRequestDTO aRequest) {
-        return "W/O: " + aRequest.getWorkOrder() 
-                + "  Operation: " + aRequest.getOperationCode() 
-                + "  Step Order: " + aRequest.getStepOrder() 
-                + "  Part Number: " + aRequest.getNcPn();
+    private String getNcSummary(String workOrder, String operationCode, String stepOrder, String partNumber) {
+        return "W/O: " + workOrder
+                + "  Operation: " + operationCode 
+                + "  Step Order: " + stepOrder 
+                + "  Part Number: " + partNumber;
     }
     
     private List<NcLineDTO> getNcLines(List<DefectDTO> defects, String aBusinessUnit, boolean isAutoFillSummary, String aSummary) {
