@@ -3,6 +3,12 @@ import $log from 'hlog';
 
 class NcCreateController {
     constructor($state, $stateParams, NCCreateService) {
+        if(window.addEventListener){
+            window.addEventListener("message",this.recieveMessage, false);
+        }    
+        else{
+            attachEvent("onmessage", this.recieveMessage);
+        }
         if($stateParams.ncCreateObj == null){
             this.name = 'nccreate';
             this.$state = $state;
@@ -143,7 +149,7 @@ class NcCreateController {
                 this.ncData.ncPriority = this.hostData.priority;
                 this.ncData.ncPnCost = this.hostData.partCost;
                 this.ncData.workCenter = this.hostData.workCenter;
-                this.ncData.loginId = this.hostData.loginId;  //this.$state.$current.locals.globals.user.getLoginId();                
+                this.ncData.loginId = this.hostData.loginId; 
                 this.ncData.ncWhoResp = this.hostData.loginId;
                 this.ncData.seralized = this.ncSerial.length > 0;
                 this.ncData.ncline = [];
@@ -216,10 +222,10 @@ class NcCreateController {
                 this.lockNC().then(data =>{
                     if(data.success){
                         this.getNCData({
-                            "businessUnit" : "DEM",//this.businessUnit,
-                            "loginId" : this.$state.$current.locals.globals.user.getLoginId(),
+                            "businessUnit" : this.businessUnit,
+                            "loginId" : this.hostData.loginId,
                             "ncsn" : 1007,
-                            "ncnumber" : "SE00001008"//this.ncParam.ncnumber
+                            "ncnumber" : this.ncParam.ncnumber
                         });
                     }
                 });
@@ -542,7 +548,12 @@ class NcCreateController {
     objectIsEmpty(obj){
         return Object.keys(obj).length <= 0;
     }
-}
     
+    recieveMessage(event){
+        if(event.data === 'iframe_close'){
+            this.clickSave();
+        }
+    }
+}
 
 export default NcCreateController;

@@ -27,7 +27,7 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
     }
     onclickCancel() {
         $log.info('Cancel Onclick');
-        this.navigateToList(null);
+        this.navigateToCreate(this.ncCreateObj, null, this.ncCreateObj.ncSerial);
     }
     onclickCreateNC(selecteditems) {
         $log.info('Create SN Onclick');
