@@ -60,8 +60,8 @@ let appModule = angular.module('app', [
         "use strict";
         let deRegistrationCallback = $rootScope.$on('$stateChangeError',function(event, toState, toParams, fromState, fromParams, error) {
             event.preventDefault();
-            $state.get('error').error = error;
-            $state.go('error');
+            //$state.get('error').error = error;
+            $state.go('error', {data: error});
         });
 
         $rootScope.$on('$stateChangeSuccess',function(event, toState, toParams, fromState, fromParams, error) {
