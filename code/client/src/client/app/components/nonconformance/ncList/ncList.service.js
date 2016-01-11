@@ -10,7 +10,7 @@ class NcListService {
     }
 
     getData() {
-        return this.dataservice.getNonconformanceList().then(result => result.data);
+        return this.dataservice.nonconformanceListGet().then(result => result.data);
     }
 
     static factory(dataService) {

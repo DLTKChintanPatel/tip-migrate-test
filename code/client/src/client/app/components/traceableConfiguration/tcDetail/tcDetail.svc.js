@@ -6,6 +6,11 @@ class TcDetailService
   constructor (dataService) {
       this.dataService = dataService;
   }
+  
+ applyChangesToTcConfiguration(qryParms) {
+        $log.info('applyChangesToTcConfiguration()', qryParms);
+        return this.dataService.applyChangesToTcConfiguration(qryParms).then(result => result.data);
+ }
 
  getTcMemo(qryParms) {
         $log.info('getTcMemo()', qryParms);
@@ -28,13 +33,19 @@ class TcDetailService
       queryData.partNumber = data.ulPartNumber;
       queryData.workOrder = data.orderNum;
       queryData.traceBySerialNumber = 'F';
-        $log.info('getTcDetail()', queryData);
+      $log.info('getTcDetail()', queryData);
    return this.dataService.getTcDetail(queryData).then(result => result.data);
   }
 
   getTcDropdownListsByRow(qryParms){
-      $log.info('getTcDropdownListsByRow()', qryParms);
-        return this.dataService.getTcDetailDropdowns(qryParms).then(result => result.data);      
+       let newQry = {};
+        newQry.componentBomConfigID = qryParms.llComponentBomConfigId;
+        newQry.partNumber = qryParms.llPartNumber;
+        newQry.workOrder = qryParms.workOrder;
+        newQry.businessUnit = qryParms.businesUnit;
+        $log.info('getTcDropdownListsByRow:newQry', newQry);
+
+        return this.dataService.getTcDetailDropdowns(newQry).then(result => result.data);      
   }
 
   checkTcLlDups(qryParms){
@@ -42,14 +53,16 @@ class TcDetailService
         return this.dataService.checkTcLlDups(qryParms).then(result => result.data);            
   }
 
-  getTcNewDataRowObjDefaults(){
+  getTcNewDataRowObjDefaults(data){
       
-  /*    "llUlsn": 125,
-      "llsn": 1461,
+      $log.info('getTcNewDataRowObjDefaults()', data);
+  /*  "llsn": 1461,
       "ulRev": 1.004,
       "llcustText": null,
       "isTextRevised": false, */
       let rtn = {};
+      rtn.llUlsn = data.ulsn;
+      rtn.businessUnit = data.businessUnit;
       rtn.llSerialNumber = '';
       rtn.lotCode = '';
       rtn.heatCode = '';
@@ -64,7 +77,7 @@ class TcDetailService
       rtn.traceBySerialNumber = 'F';
       rtn.traceByLotCode = 'F';
       rtn.traceByHeatCode = 'F';  
-      rtn.llComponentBomConfigID = 0;
+      rtn.llComponentBomConfigId = 0;
       rtn.isInserted = true;
       rtn.isDeleted = false;
       rtn.isModified = false;

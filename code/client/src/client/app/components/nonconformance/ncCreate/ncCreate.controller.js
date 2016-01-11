@@ -14,6 +14,8 @@ class NcCreateController {
             this.ncParam = $stateParams.ncParam;
             this.ncSerial = $stateParams.ncSerial;
             this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
+            this.hostData = this.$state.$current.locals.globals.userService.postMessageData;
+            $log.info("PostMessageData" + this.hostData);
 
             this.fromNCList = this.$state.previousState.name === "app.nonconformance.nclist";
             this.fromNCSerial = this.$state.previousState.name === "app.nonconformance.ncserialnumbersassign";
@@ -108,45 +110,95 @@ class NcCreateController {
                 };                       
 */                         
             if(!this.fromNCList){
+                //Only some fields need to be filled in.  The server create method populates many. 
                 this.ncData.ncnumber = "PD-NEW";
-                this.ncData.ncQtyNc = this.ncSerial.length;
-                this.ncData.ncStatus = "NEW";
-                this.ncData.loginId = this.$state.$current.locals.globals.user.getLoginId();                
                 this.ncData.businessUnit = this.businessUnit;
-                this.ncData.ncType = "PD";
+                this.ncData.ncType = this.hostData.ncType;
                 this.ncData.ncTypeRev = 0;
+                this.ncData.workOrder = this.hostData.orderNum;
+                this.ncData.operationCode = this.hostData.operation;
+                this.ncData.stepOrder = this.hostData.stepOrder;
+                this.ncData.stepOrderSub = this.hostData.subStepOrder;
+                this.ncData.ncDrawRev = this.hostData.drawingRev;
+                this.ncData.ncDrawNum = this.hostData.drawingNum;
+                this.ncData.ncLotQty = this.hostData.lotQty;
+                this.ncData.ncQtyInsp = this.hostData.inspectionQty;
+                if(!this.ncData.ncQtyInsp) {
+                    this.ncData.ncQtyInsp = this.hostData.serials.length;
+                }
+                this.ncData.ncQtyNc = this.hostData.ncQty;
+                if(!this.ncData.ncQtyNc) {
+                    this.ncData.ncQtyNc = this.ncSerial.length;
+                }                
+                this.ncData.ncFactoryCode = this.hostData.factory;
+                this.ncData.ncLocation = this.hostData.location;
+                this.ncData.ncProgramcode = this.hostData.programCode;
+                this.ncData.ncSupPn = this.hostData.supplierPart;
+                this.ncData.ncBuyer = this.hostData.buyer;
+                this.ncData.ncSummary = this.hostData.summary;
+                this.ncData.customerNumber = this.hostData.customerNum;
+                this.ncData.ncCommodity = this.hostData.commodity;
+                this.ncData.ncContract = this.hostData.contract;
+                this.ncData.ncProject = this.hostData.project;
+                this.ncData.ncPriority = this.hostData.priority;
+                this.ncData.ncPnCost = this.hostData.partCost;
+                this.ncData.workCenter = this.hostData.workCenter;
+                this.ncData.loginId = this.hostData.loginId;  //this.$state.$current.locals.globals.user.getLoginId();                
+                this.ncData.ncWhoResp = this.hostData.loginId;
+                this.ncData.seralized = this.ncSerial.length > 0;
                 this.ncData.ncline = [];
                 this.ncData.serialCreate = [];
-                this.getNCType(            
-                    {
-                        'typeCode': 'PD',
-                        'typeRev': '0',
-                        'loginId': this.ncData.loginId,
-                        'businessUnit': this.ncData.businessUnit
-                    }).then(data =>{
-                        this.ncData.ncTypeObject = data;
-                        if(this.fromIP){                    
-                            this.createNCDataFromLinked(this.ncData);
-                        }
-                        else if(this.fromNCSerial){
-                            this.ncData.serialMaster = [];
-                            for(let i = 0; i < this.ncSerial.length; i++){
-                                this.ncData.serialMaster.push({
-                                    "businessUnit":this.ncData.businessUnit,
-                                    "transactSn": i+1,
-                                    "serialNumber":this.ncSerial[i].SerialNumber,
-                                    "dateCode":null,
-                                    "heatCode":null,
-                                    "lotCode":null,
-                                    "traceCode":null,
-                                    "quantity":1,
-                                    "modLinkTransactSn":null,
-                                    "modLinkFrom":null
-                                });
-                            }
-                            this.createNCData(this.ncData);
-                        }                        
-                    });
+                if(this.fromIP){                    
+                    this.createNCDataFromLinked(this.ncData);
+                }
+                else if(this.fromNCSerial){
+                    this.ncData.serialMaster = [];
+                    for(let i = 0; i < this.ncSerial.length; i++){
+                        this.ncData.serialMaster.push({
+                            "businessUnit":this.ncData.businessUnit,
+                            "transactSn": i+1,
+                            "serialNumber":this.ncSerial[i].SerialNumber,
+                            "dateCode":null,
+                            "heatCode":null,
+                            "lotCode":null,
+                            "traceCode":null,
+                            "quantity":1,
+                            "modLinkTransactSn":null,
+                            "modLinkFrom":null
+                        });
+                    }
+                    this.createNCData(this.ncData);
+                }                        
+                // this.getNCType(    //Server fetches latest nc type data.         
+                //     {
+                //         'typeCode': 'PD',
+                //         'typeRev': '0',
+                //         'loginId': this.ncData.loginId,
+                //         'businessUnit': this.ncData.businessUnit
+                //     }).then(data =>{
+                //         this.ncData.ncTypeObject = data;
+                //         if(this.fromIP){                    
+                //             this.createNCDataFromLinked(this.ncData);
+                //         }
+                //         else if(this.fromNCSerial){
+                //             this.ncData.serialMaster = [];
+                //             for(let i = 0; i < this.ncSerial.length; i++){
+                //                 this.ncData.serialMaster.push({
+                //                     "businessUnit":this.ncData.businessUnit,
+                //                     "transactSn": i+1,
+                //                     "serialNumber":this.ncSerial[i].SerialNumber,
+                //                     "dateCode":null,
+                //                     "heatCode":null,
+                //                     "lotCode":null,
+                //                     "traceCode":null,
+                //                     "quantity":1,
+                //                     "modLinkTransactSn":null,
+                //                     "modLinkFrom":null
+                //                 });
+                //             }
+                //             this.createNCData(this.ncData);
+                //         }                        
+                //     });
                 this.getDefectCodes().then(data =>{
                     this.defectCodes = data;
                     if(data && data.length > 0){
@@ -271,7 +323,7 @@ class NcCreateController {
             "ncsn":0,                   "ncLetter": this.getLetterFromNumber(this.currentNumber),
             "revision":0,               "businessUnit":this.businessUnit,
             "defectCode":"",            "loginid": this.ncData.loginId,
-            "defectQty":0,              "description":"This is an instruction.\r\n\r\nThis is a remark!\r\n\r\nThis is about measurements?",
+            "defectQty":0,              "description":"",
             "descriptionMtsn":0,        "attachmentGrp":0,
             "dispPn":null,              "dispPnSn":null,
             "modLinkFrom": "",          "defectLocation": "",

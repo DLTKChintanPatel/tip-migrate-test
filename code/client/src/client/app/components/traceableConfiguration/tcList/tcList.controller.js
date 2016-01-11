@@ -46,11 +46,11 @@ class TcListController extends TraceableConfigurationController {
                 type: 'localStorage',
                 storageKey: 'tcListStorage'
             },
-            pager: {
-                showPageSizeSelector: true,
-                showNavigationButtons: true,
-                allowedPageSizes: [5, 10, 20]
-            },
+            // pager: {
+            //     showPageSizeSelector: true,
+            //     showNavigationButtons: true,
+            //     allowedPageSizes: [5, 10, 20]
+            // },
             onSelectionChanged: (selectedItems) => {
                 $log.info('onSelectionChanged');
                 var data = selectedItems.selectedRowsData[0];
@@ -68,21 +68,24 @@ class TcListController extends TraceableConfigurationController {
             .then(hasMoreThanOne => {
                 $log.info('TcListController::hasMoreThanOne() ', hasMoreThanOne);
                 let dataToAddToDomain = {};
-                if (hasMoreThanOne) {
-                    //selecting row!
-                    //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
-                    $log.info('selecting row ', this.results.tclist[0]);
-                    this.gridInstance.selectRows(this.results.tclist[0]);
-                } 
-                else {
-                    this.navToTcDetail(this.results.tclist[0]);
-                }
-                    dataToAddToDomain=this.results.tclist;
+                dataToAddToDomain=this.results.tclist;
 
                 //add the ipdata
                 this.traceConfig.addTcData(this.results);
                 $log.info('tc traceConfig in list', this.traceConfig.getTcData());
-
+                
+                if(this.results.tclist){
+                    if (hasMoreThanOne) {
+                        //selecting row!
+                        //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
+                        $log.info('selecting row ', this.results.tclist[0]);
+                        this.gridInstance.selectRows(this.results.tclist[0]);
+                    } 
+                    else {
+                        $log.info('only one row, navigate to detail screen.');
+                        this.navToTcDetail(this.results.tclist[0]);
+                    }
+                }
             });
     }
 

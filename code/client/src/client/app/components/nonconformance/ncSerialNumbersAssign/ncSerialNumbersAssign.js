@@ -17,7 +17,10 @@ let ncSerialNumbersAssignModule = angular.module('ncSerialNumbersAssign', [
         $stateProvider
             .state('app.nonconformance.ncserialnumbersassign', {
                 url: '/ncserialnumbersassign',
-                template: '<ncserialnumbersassign></ncserialnumbersassign>'
+                template: '<ncserialnumbersassign></ncserialnumbersassign>',
+                params: { 
+                    data :null 
+                }
             });
     })
 .directive('ncserialnumbersassign', ncSerialNumbersAssignComponent);
