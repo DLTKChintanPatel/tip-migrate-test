@@ -3,11 +3,16 @@ import $log from 'hlog';
 import lodash from 'lodash';
 
 import NonConformanceController from '../nonconformance.controller';
+import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
 
 class NcClosureController extends NonConformanceController {
     constructor(dataService, $state, $q, domain) {
         super('ncclosure', dataService, $state, $q, domain);
         const ncList = $state.params && $state.params.data && $state.params.data.ncList || null;
+        if (!ncList) {
+            throw "ncList is missing from the state params";
+        }
+        this.nonconformanceDTO = null;
 
         const user = dataService.getUser();
 
@@ -49,93 +54,93 @@ class NcClosureController extends NonConformanceController {
         //}
 
         //var response = {
-        //    "message": null,
-        //    "ncnumber": "PD00000076",
-        //    "nonconformPk": 5567,
-        //    "ncsn": 76,
-        //    "ncPn": "MK15000-1",
-        //    "ncStatus": "CLS",
-        //    "ncWhoResp": "jmw",
-        //    "ncSummary": "Test Closed NC",
-        //    "ncInspector": "jmw",
-        //    "ncQtyNc": 1,
-        //    "ncLotQty": 10,
-        //    "ncQtyInsp": 1,
-        //    "operationCode": "INSP",
-        //    "stepOrder": 20,
-        //    "stepOrderSub": 1,
-        //    "ncCommodity": "MISC.MISC",
-        //    "ncPartCriticality": "MBU PARTCRITCDE",
-        //    "ncLocation": null,
-        //    "workOrder": "JMW122715-10",
-        //    "ncFactoryCode": "MBUFACTORY",
-        //    "ncProgramcode": null,
-        //    "highestLetter": "A1",
+        //    "allowDocumentCreation": "T",
+        //    "allowEditKeyTaskData": "T",
+        //    "allowProcWcl": "T"
+        //    "alwReassign": "T",
         //    "businessUnit": "ORA",
-        //    "whoModified": "jmw",
         //    "dateModified": "2015-12-29",
-        //    "nextEscDate": null,
-        //    "lastEscLoginid": null,
-        //    "revision": 6,
-        //    "taskPlanComplete": "F",
-        //    "ncLotControlled": "F",
         //    "escsn": 1,
-        //    "ncDeptResp": null,
+        //    "highestLetter": "A1",
+        //    "lastEscLoginid": null,
+        //    "message": null,
         //    "modLinkFrom": null,
         //    "modLInkSN": null,
+        //    "ncCommodity": "MISC.MISC",
+        //    "ncDeptResp": null,
+        //    "ncFactoryCode": "MBUFACTORY",
+        //    "ncInspector": "jmw",
+        //    "ncLocation": null,
+        //    "ncLotControlled": "F",
+        //    "ncLotQty": 10,
+        //    "ncnumber": "PD00000076",
+        //    "ncPartCriticality": "MBU PARTCRITCDE",
+        //    "ncPn": "MK15000-1",
+        //    "ncProgramcode": null,
+        //    "ncQtyInsp": 1,
+        //    "ncQtyNc": 1,
+        //    "ncsn": 76,
+        //    "ncStatus": "CLS",
+        //    "ncSummary": "Test Closed NC",
+        //    "ncWhoResp": "jmw",
+        //    "nextEscDate": null,
+        //    "nonconformPk": 5567,
+        //    "operationCode": "INSP",
+        //    "revision": 6,
+        //    "stepOrder": 20,
+        //    "stepOrderSub": 1,
+        //    "taskPlanComplete": "F",
+        //    "whoModified": "jmw",
+        //    "workOrder": "JMW122715-10",
         //    "secApprGroups": [
         //      "QE",
         //      "jmw"
         //    ],
         //    "ncLineLetters": [
         //      {
-        //          "ncLetter": "A",
-        //          "lineQty": 1,
-        //          "defectQty": 1,
-        //          "defectCode": "MBU",
-        //          "defLongDesc": "MBU Defect",
-        //          "processCode": null,
-        //          "processDesc": null,
-        //          "defectLocation": "MASTER DEFFECT LOCATION",
-        //          "dispPn": null,
-        //          "dispPnSn": null,
-        //          "referenceDesignator": null,
-        //          "childDocNcsn": null,
-        //          "lineQty1": 1,
-        //          "costOfQuality": null,
-        //          "disposition": "ACC",
-        //          "disLongDesc": "Always accept - MBU",
+        //          "attachmentGrp": 0,
         //          "causeCode": "MWI",
         //          "causeLongDesc": "MWI test mbu bu",
-        //          "detailTaskPlanReq": "F",
-        //          "physicalQty": 1,
-        //          "dispMtsn": 190,
+        //          "childDocNcsn": null,
+        //          "childStatus": null
         //          "closeMtsn": 191,
-        //          "attachmentGrp": 0,
-        //          "ncLineClsPk": 3173,
+        //          "costOfQuality": null,
+        //          "defectCode": "MBU",
+        //          "defectLocation": "MASTER DEFFECT LOCATION",
+        //          "defectQty": 1,
+        //          "defLongDesc": "MBU Defect",
+        //          "detailTaskPlanReq": "F",
+        //          "disLongDesc": "Always accept - MBU",
+        //          "dispMtsn": 190,
+        //          "disposition": "ACC",
+        //          "dispPn": null,
+        //          "dispPnSn": null,
         //          "lineNumber": 1,
+        //          "lineQty": 1,
+        //          "lineQty1": 1,
+        //          "ncLetter": "A",
+        //          "nclineAttachmentGrp": 0,
+        //          "ncLineClsPk": 3173,
+        //          "nclinedAttachmentGroup": 0,
+        //          "nclineMtsn": 189,
+        //          "physicalQty": 1,
+        //          "processCode": null,
+        //          "processDesc": null,
+        //          "referenceDesignator": null,
         //          "serialNumbers": [
         //            "MK90122"
         //          ],
-        //          "nclineMtsn": 189,
-        //          "nclineAttachmentGrp": 0,
-        //          "nclinedAttachmentGroup": 0,
-        //          "childStatus": null
         //      }
         //    ],
         //    "ncType": {
-        //        "mustEnterClosureComment": "N",
         //        "autoCloseAfterTaskPlan": "T",
-        //        "restrictCls": "F",
+        //        "mustEnterClosureComment": "N",
         //        "notifyAuthorWhenCls": "T"
+        //        "restrictCls": "F",
         //    },
         //    "serialNumbers": [
         //      "MK90122"
         //    ],
-        //    "allowEditKeyTaskData": "T",
-        //    "allowDocumentCreation": "T",
-        //    "alwReassign": "T",
-        //    "allowProcWcl": "T"
         //}
 
         this.isProcessButtonDisabled = false;
@@ -143,12 +148,23 @@ class NcClosureController extends NonConformanceController {
         this.isReassignDisabled = false;
         this.isProcessDisabled = false;
 
-        dataService.nonconformanceClosureGet(ncList)
+        var nonconformCloseRequestDto = dataService.nonconformCloseRequestDTO();
+        var userData = this.getUser().getUserData();
+        nonconformCloseRequestDto.businessUnit = userData.businessUnit;
+        nonconformCloseRequestDto.loginId = userData.loginId;
+        nonconformCloseRequestDto.masterBusinessUnit = userData.masterBusinessUnit;
+        nonconformCloseRequestDto.ncNumber = ncList.ncnumber;
+        nonconformCloseRequestDto.ncsn = null;
+        nonconformCloseRequestDto.securityGroups = userData.securityGroups;
+
+
+        dataService.nonconformanceClosureGet(nonconformCloseRequestDto)
             .then(response => {
                 //This screen is launched only from the Nonconformance Status Listing screen (issue 31165) when the user clicks on a row with an NC Status = ‘WCL’ or ‘CLS’.
                 //The listing screen passes over the ncNumber and businessUnit of the selected row.
                 //Using that data and the loginId & security groups from the current logged in user,
                 //call the getNonconformanceClosureInfo server service and use the NonconformCloseResponseDTO to populate the screen .
+                this.nonconformanceDTO = response;
 
                 $log.info('getNonconformanceClosureInfo response', response);
                 var data = response.data;
@@ -161,9 +177,6 @@ class NcClosureController extends NonConformanceController {
                 this.causeCode = lineLetter.causeCode || 'null';
                 this.causeDescription = lineLetter.causeLongDesc || 'null';
 
-                //Closure Comments - Text - memo (text area) is lazy loaded with a server side call to getMemoText().  Pass in to the method the rStatus = 'A', mtsn = NCLetter.closeMtsn and 'NC' for the moduleType.
-                this.closureComments = null;
-
                 this.componentPart = data.dispPn || 'null';
                 this.componentSerialNumber = data.dispPnSn || 'null';
                 this.costOfQuality = data.costOfQuality || 'null';
@@ -173,28 +186,34 @@ class NcClosureController extends NonConformanceController {
                 this.defectQuantity = lineLetter.defectQty || 'null';
                 this.dispositionCauseDescription = lineLetter.disLongDesc || 'null';
                 this.dispositionCode = lineLetter.disposition || 'null';
-
-                //Disposition Instructions - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
-                //  Pass in to the method the rStatus = 'A', mtsn = NCLetter.dispMtsn and 'NC' for the moduleType.
-                // TODO
-                this.dispositionInstructions = null;
-
                 this.letterCurrent = lineLetter.ncLetter || 'null';
                 this.letterHighest = lineLetter.highestLetter || 'null';
                 this.lhQuantity = lineLetter.lineQty || 'null';
                 this.ncChild = lineLetter.childDocNcsn || 'null';
-
-                //Nonconformance Description - text - memo (text area) is lazy loaded with a server side call to getMemoText().
-                //  Pass in to the method the rStatus = 'A', mtsn = NCLetter.nclineMtsn and 'NC' for the moduleType.
-                // TODO
-                this.ncDescription = null;
-
                 this.ncNumber = data.ncnumber || 'null';
                 this.ncQuantity = data.ncLotQty || 'null';
                 this.ncStatus = data.ncStatus || 'null';
                 this.physicalQuantity = lineLetter.physicalQty || 'null';
                 this.referenceDesignator = lineLetter.referenceDesignator || 'null';
                 this.status = lineLetter.childStatus || 'null';
+
+                //Closure Comments - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
+                //Pass in to the method the rStatus = 'A', mtsn = NCLetter.closeMtsn and 'NC' for the moduleType.
+                this.closureComments = null;
+                var closureCommentsMemoRequest = new dataService.memoRequestDTO
+                dataService.getMemo();
+                //Disposition Instructions - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
+                //Pass in to the method the rStatus = 'A', mtsn = NCLetter.dispMtsn and 'NC' for the moduleType.
+                // TODO
+                this.dispositionInstructions = null;
+
+                //Nonconformance Description - text - memo (text area) is lazy loaded with a server side call to getMemoText().
+                //Pass in to the method the rStatus = 'A', mtsn = NCLetter.nclineMtsn and 'NC' for the moduleType.
+                // TODO
+                this.ncDescription = null;
+
+
+
 
                 //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
                 if (data.ncStatus.toLowerCase() === "cls") {
@@ -308,6 +327,26 @@ class NcClosureController extends NonConformanceController {
             //  If success = 'T' then,
             //      Unlock the nonconformance before
             //      navigating back to the Nonconformance Status list screen.
+            //this.dataService.NonconformanceClosureProcessToClose
+
+            var request = dataService.nonconformProcessToCloseRequestDTO();
+            var userData = null;
+
+            request.attachmentGrp = this.nonconformanceDTO.ncLineLetters[0].attachmentGrp;
+            request.closeMtsn = this.nonconformanceDTO.ncLineLetters[0].closeMtsn;
+            request.ncLineClsPk = this.nonconformanceDTO.ncLineLetters[0].ncLineClsPk;
+            request.ncsn = this.nonconformanceDTO.ncsn;
+            request.revision = this.nonconformanceDTO.revision;
+            request.businessUnit = userData.businessUnit;
+            request.closureText = null; // TODO
+            request.isTextRevised = null; // TODO get memo
+            request.loginId = userData.loginId;
+            request.masterBusinessUnit = userData.masterBusinessUnit;
+            request.message = this.nonconformanceDTO.message;
+            request.ncInspector = this.nonconformanceDTO.ncInspector;
+            request.ncStatus = this.nonconformanceDTO.ncStatus;
+            request.ncWhoResp = this.nonconformanceDTO.ncWhoResp;
+            request.notifyAuthorWhenCls = this.nonconformanceDTO.ncType.notifyAuthorWhenCls;
 
 
             //$state.go('app.nonconformance.ncsecuritygrouploginid');
