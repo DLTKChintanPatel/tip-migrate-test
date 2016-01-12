@@ -3,12 +3,6 @@ import $log from 'hlog';
 
 class NcCreateController {
     constructor($state, $stateParams, NCCreateService) {
-        if(window.addEventListener){
-            window.addEventListener("message",this.recieveMessage, false);
-        }    
-        else{
-            attachEvent("onmessage", this.recieveMessage);
-        }
         if($stateParams.ncCreateObj == null){
             this.name = 'nccreate';
             this.$state = $state;
@@ -236,6 +230,18 @@ class NcCreateController {
                 this[obj] = $stateParams.ncCreateObj[obj];
             }
             this.ncCreateService = NCCreateService;            
+        }
+        var NCCreateObject = this;
+        this.closeEvent = function(event){
+            if(event.data === 'iframe_close'){
+                NCCreateObject.clickSave();
+            }
+        }
+        if(window.addEventListener){
+            window.addEventListener("message",this.closeEvent, false);
+        }    
+        else{
+            attachEvent("onmessage", this.closeEvent);
         }
     }
 
@@ -548,12 +554,7 @@ class NcCreateController {
     objectIsEmpty(obj){
         return Object.keys(obj).length <= 0;
     }
-    
-    recieveMessage(event){
-        if(event.data === 'iframe_close'){
-            this.clickSave();
-        }
-    }
+
 }
 
 export default NcCreateController;
