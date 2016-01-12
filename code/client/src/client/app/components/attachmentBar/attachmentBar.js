@@ -239,7 +239,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         attachmentUploadDTO.docViewed = "F"
         
         var jsonData = JSON.stringify(attachmentUploadDTO);
-        var url = API_BASE_URL + "updateAttachment"; //"http://localhost:8080/TipQAWeb/updateAttachment"
+        var url = API_BASE_URL + "updateAttachment"; 
         
         $http.put(url, jsonData)
         .then(function(response) {                   
@@ -272,7 +272,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         attachmentUploadDTO.moduleType = $scope.settings.moduleType;
         $scope.closeMaintenanceMenu();
         var jsonData = JSON.stringify(attachmentUploadDTO);
-        var url = API_BASE_URL + "updateAttachment"; //"http://localhost:8080/TipQAWeb/updateAttachment"
+        var url = API_BASE_URL + "updateAttachment"; 
             
         $http.put(url, jsonData)
         .then(function(response) {                   
@@ -288,7 +288,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
     };
     
     $scope.downloadFile = function(aFile) {
-        var url = API_BASE_URL + "downloadAttachment"; //"http://localhost:8080/TipQAWeb/downloadAttachment"
+        var url = API_BASE_URL + "downloadAttachment"; 
                    
         var form = document.createElement("form");
         form.method = "POST";
@@ -334,7 +334,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         request.atSn = 0;
         request.atRev = 0;
         var jsonData = JSON.stringify(request);
-        var url = API_BASE_URL + "getAttachmentList"; //"http://localhost:8080/TipQAWeb/getAttachmentList"
+        var url = API_BASE_URL + "getAttachmentList"; 
         
         $http.put(url, jsonData)
         .then(function(response) {                   
