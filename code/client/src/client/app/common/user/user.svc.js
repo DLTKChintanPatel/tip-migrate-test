@@ -52,14 +52,15 @@ class UserService {
 
         this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
 
+        //flush storage
+        this.$localStorage.$reset();
+
         //TODO: email, 12/15/15 The business unit value from the postMessage takes precedence over the business unit pulled in the login process.   No other values from login should need to replace PostMessage values.
         //per above
         this.user.setBusinessUnit(this.postMessageData.businessUnit);
 
         REST.get(this).setUser(this.user);
 
-        //flush storage
-        this.$localStorage.$reset();
         return this.user;
     }
 
