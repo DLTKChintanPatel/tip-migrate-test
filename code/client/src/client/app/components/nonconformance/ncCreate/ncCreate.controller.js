@@ -143,7 +143,7 @@ class NcCreateController {
                 this.ncData.ncPriority = this.hostData.priority;
                 this.ncData.ncPnCost = this.hostData.partCost;
                 this.ncData.workCenter = this.hostData.workCenter;
-                this.ncData.loginId = this.hostData.loginId;  //this.$state.$current.locals.globals.user.getLoginId();                
+                this.ncData.loginId = this.hostData.loginId; 
                 this.ncData.ncWhoResp = this.hostData.loginId;
                 this.ncData.seralized = this.ncSerial.length > 0;
                 this.ncData.ncline = [];
@@ -216,10 +216,10 @@ class NcCreateController {
                 this.lockNC().then(data =>{
                     if(data.success){
                         this.getNCData({
-                            "businessUnit" : "DEM",//this.businessUnit,
-                            "loginId" : this.$state.$current.locals.globals.user.getLoginId(),
+                            "businessUnit" : this.businessUnit,
+                            "loginId" : this.hostData.loginId,
                             "ncsn" : 1007,
-                            "ncnumber" : "SE00001008"//this.ncParam.ncnumber
+                            "ncnumber" : this.ncParam.ncnumber
                         });
                     }
                 });
@@ -229,6 +229,19 @@ class NcCreateController {
             for(var obj in $stateParams.ncCreateObj){
                 this[obj] = $stateParams.ncCreateObj[obj];
             }
+            this.ncCreateService = NCCreateService;            
+        }
+        var NCCreateObject = this;
+        this.closeEvent = function(event){
+            if(event.data === 'iframe_close'){
+                NCCreateObject.clickSave();
+            }
+        }
+        if(window.addEventListener){
+            window.addEventListener("message",this.closeEvent, false);
+        }    
+        else{
+            attachEvent("onmessage", this.closeEvent);
         }
     }
 
@@ -244,7 +257,7 @@ class NcCreateController {
 
     clickSave() {
         $log.info("showclickSaveHeader");
-        this.saveExistingNCData().then(data =>{
+        this.saveExistingNCData(this.ncData).then(data =>{
             this.unlockNC();
         });
         this.$state.go("app.nonconformance.nclist");
@@ -415,8 +428,8 @@ class NcCreateController {
         });
     }
     
-    saveExistingNCData(){
-        return this.ncCreateService.saveExistingNonConformance(this.ncData).then(data =>{
+    saveExistingNCData(data){
+        return this.ncCreateService.saveExistingNonConformance(data).then(data =>{
             this.ncData = data;
         });
     }
@@ -427,7 +440,7 @@ class NcCreateController {
             "loginId" : this.ncData.loginId,
             "ncnumber" : this.ncData.ncnumber
         }
-        //this.ncCreateService.unlock(ncRequestDTO);
+        this.ncCreateService.unlock(ncRequestDTO);
     }
 
     lockNC(){
@@ -436,7 +449,7 @@ class NcCreateController {
             "loginId" : this.ncData.loginId,
             "ncnumber" : this.ncData.ncnumber
         }
-        //return this.ncCreateService.lock(ncRequestDTO);
+        return this.ncCreateService.lock(ncRequestDTO);
     }
     
     process(data){
@@ -541,7 +554,7 @@ class NcCreateController {
     objectIsEmpty(obj){
         return Object.keys(obj).length <= 0;
     }
+
 }
-    
 
 export default NcCreateController;
