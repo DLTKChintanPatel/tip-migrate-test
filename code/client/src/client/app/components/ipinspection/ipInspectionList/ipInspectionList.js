@@ -21,7 +21,7 @@ let ipInspectionListModule = angular.module('ipinspectionlist', [
                 template: '<ipinspectionlist></ipinspectionlist>'
             });
     })
-.directive('ipinspectionlist', ipInspectionListComponent)
+    .directive('ipinspectionlist', ipInspectionListComponent)
     .factory('ipInspectionListService', ipInspectionListService.factory);
 
 export default ipInspectionListModule;

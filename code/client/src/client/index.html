@@ -25,39 +25,108 @@
         }
 
         var ipInspectionPostMessage = {
-        loginId: "jmw",
-        businessUnit: "ORA",
-        orderNum: "JMW121815-1",
-        operation: "INSP",
-        stepOrder: "20",
-        subStepOrder: "1",
-        serials: [
-		"MK90001",
-		"MK90002",
-		"MK90003",
-		"MK90004",
-		"MK90005",
-		"MK90006",
-		"MK90007",
-		"MK90008",
-		"MK90009",
-		"MK90010",
-		"MK90011",
-		"MK90012",
-		"MK90013"		
-		],
-        ipType: "DEFAULT",
-        lotQty: null,
-        location: null,
-        factory: null,
-        workCenter: null,
-        drawingRev: null,
-        releaseNum: null,
-        warehouse: null,
-        programCode: null,
-        processCodes: null
+            loginId: "jmw",
+            businessUnit: "ORA",
+            orderNum: "JMW121815-1",
+            operation: "INSP",
+            stepOrder: "20",
+            subStepOrder: "1",
+            serials: [
+            "MK90001",
+            "MK90002",
+            "MK90003",
+            "MK90004",
+            "MK90005",
+            "MK90006",
+            "MK90007",
+            "MK90008",
+            "MK90009",
+            "MK90010",
+            "MK90011",
+            "MK90012",
+            "MK90013"
+            ],
+            ipType: "DEFAULT",
+            lotQty: null,
+            location: null,
+            factory: null,
+            workCenter: null,
+            drawingRev: null,
+            releaseNum: null,
+            warehouse: null,
+            programCode: null,
+            processCodes: null
         };
 
+        var nonconformancePostMessage = {
+            atRework: "N",
+            businessUnit: "ORA",
+            buyer: null,
+            commodity: null,
+            contract: null,
+            customerNum: null,
+            drawingNum: null,
+            drawingRev: null,
+            factory: null,
+            inspectionQty: null,
+            location: null,
+            loginId: "jmw",
+            lotQty: null,
+            ncQty: null,
+            ncType: 'PD',
+            operation: "INSP",
+            orderNum: "JMW011116-1",
+            partCost: null,
+            partNum: null,
+            partRev: null,
+            planner: null,
+            priority: null,
+            programCode: null,
+            project: null,
+            serials: [ "MK90209", "MK90210", "MK90211", "MK90212", "MK90213", "MK90214", "MK90215", "MK90216", "MK90217", "MK90218"],
+            stepOrder: "20",
+            subStepOrder: "1",
+            summary: null,
+            supplierPart: null,
+            workCenter: null,
+        };
+
+        /*
+        var nonconformancePostMessage = {
+            atRework: "N",
+            businessUnit: "DEM",
+            buyer: "44503218",
+            commodity: "CCA",
+            contract: "111548",
+            customerNum: "464948",
+            drawingNum: "A101",
+            drawingRev: "A1",
+            factory: "FC 1",
+            inspectionQty: 4,
+            location: "CALIF",
+            loginId: "jpc",
+            lotQty: "4",
+            ncQty: 4,
+            ncType: "PD",
+            operation: "INSP02",
+            orderNum: "J100714-01",
+            partCost: 255,
+            partNum: "JDJTST01",
+            partRev: "A",
+            planner: "44503219",
+            priority: "B",
+            programCode: "PGC01",
+            project: "A1215",
+            serials: ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"],
+            stepOrder: "10",
+            subStepOrder: "1",
+            summary: "Wrong Color",
+            supplierPart: "0129",
+            workCenter: "WC100"
+        };
+        */
+
+        /*
         var nonconformancePostMessage = {
             atRework: "N",
             loginId: "jmw",
@@ -101,40 +170,42 @@
             factory: null,
             workCenter: null,
         };
+        */
 
-
-        //var nonconformancePostMessage = {
-        //    atRework: "N",
-        //    businessUnit: "DEM",
-        //    buyer: "44503218",
-        //    commodity: "CCA",
-        //    contract: "111548",
-        //    customerNum: "464948",
-        //    drawingNum: "A101",
-        //    drawingRev: "A1",
-        //    factory: "FC 1",
-        //    inspectionQty: 4,
-        //    location: "CALIF",
-        //    loginId: "jpc",
-        //    lotQty: "4",
-        //    ncQty: 4,
-        //    ncType: "PD",
-        //    operation: "INSP02",
-        //    orderNum: "J100714-01",
-        //    partCost: 255,
-        //    partNum: "JDJTST01",
-        //    partRev: "A",
-        //    planner: "44503219",
-        //    priority: "B",
-        //    programCode: "PGC01",
-        //    project: "A1215",
-        //    serials: ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"],
-        //    stepOrder: "10",
-        //    subStepOrder: "1",
-        //    summary: "Wrong Color",
-        //    supplierPart: "0129",
-        //    workCenter: "WC100"
-        //};
+        /*
+        var nonconformancePostMessage = {
+            atRework: "N",
+            businessUnit: "DEM",
+            buyer: "44503218",
+            commodity: "CCA",
+            contract: "111548",
+            customerNum: "464948",
+            drawingNum: "A101",
+            drawingRev: "A1",
+            factory: "FC 1",
+            inspectionQty: 4,
+            location: "CALIF",
+            loginId: "jpc",
+            lotQty: "4",
+            ncQty: 4,
+            ncType: "PD",
+            operation: "INSP02",
+            orderNum: "J100714-01",
+            partCost: 255,
+            partNum: "JDJTST01",
+            partRev: "A",
+            planner: "44503219",
+            priority: "B",
+            programCode: "PGC01",
+            project: "A1215",
+            serials: ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"],
+            stepOrder: "10",
+            subStepOrder: "1",
+            summary: "Wrong Color",
+            supplierPart: "0129",
+            workCenter: "WC100"
+        };
+        */
 
         var tcPostMessage = {
             "businessUnit": "DEM",
@@ -150,11 +221,11 @@
             "serials": ["YY1001", "20-002", "20-003", "20-001", "20-004"],
             loginId: "jmw",
         }
-        var tcPostMessage = {
+        var tcPostMessage2 = {
 
-            "businessUnit": "ORA",            
+            "businessUnit": "ORA",
             "orderNum": "JMW121815-1",
-            "serials":[
+            "serials": [
 			"MK90001",
 			"MK90002",
 			"MK90003",
@@ -188,8 +259,8 @@
 			"MK90010",
 			"MK90011",
 			"MK90012",
-			"MK90013"		
-			],
+			"MK90013"
+            ],
             ncType: "PD",
             ipType: "DEFAULT"
         }
@@ -230,8 +301,8 @@
             //the child will post back to us once it has the data so that we can navigate to the url
             win.postMessage(JSON.stringify(data), '*');
         }
-        
-        function sendIframeClose(){
+
+        function sendIframeClose() {
             win.postMessage('iframe_close', '*');
         }
     </script>
