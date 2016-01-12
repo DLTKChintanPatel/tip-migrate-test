@@ -6,7 +6,8 @@ class TcDetailController extends TraceableConfigurationController {
     constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig) {
         super('tcDetail', dataService, $state, $stateParams, $q, traceConfig);
         // 31166: Traceable Configuration screen – HTML
-
+        
+        this.$q = $q;
         this.$state = $state;
         $log.info("TcDetailController!");
         this.tcDetailService = tcDetailService;
@@ -31,6 +32,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.upperLevelComments = "";
         this.warningMessage = "";
         this.successCheck = "F";
+        this.lowerLevelCommentsEditable = false;
          
         this.clickViewConfiguration = () => {
             $log.info("clickViewConfiguration");
@@ -77,16 +79,16 @@ class TcDetailController extends TraceableConfigurationController {
     clickDrillUp(){
         $log.info("clickDrillUp",this.$stateParams.data);
         let queryData = {};
-        queryData.serialNumber = "MK1001";
+      /*  queryData.serialNumber = "MK1001";
         queryData.partNumber = "WEB_TEST_LEVEL_2C";
         queryData.workOrder = "JMW121615-2";
         queryData.businessUnit = "ORA";
-        queryData.substWorkOrder = "N/A";
-      /*  queryData.serialNumber = this.serialNumber;
+        queryData.substWorkOrder = "N/A";*/
+        queryData.serialNumber = this.serialNumber;
         queryData.partNumber = this.partNumber;
         queryData.workOrder = this.$stateParams.data.orderNum;
         queryData.businessUnit = this.$stateParams.data.businessUnit;
-        queryData.substWorkOrder = this.substWorkOrder;*/
+        queryData.substWorkOrder = this.substWorkOrder;
         queryData.traceBySerialNumber = "F";
         $log.info("clickDrillUp:parms", queryData);
 
@@ -110,6 +112,7 @@ class TcDetailController extends TraceableConfigurationController {
     clickComponentPlus(){
             $log.info("clickComponentPlus");
             $('#gridContainer').dxDataGrid('instance').insertRow();
+            this.lowerLevelMemo = "";
             this.jumpToPage = true;
     };
     clickComponentMinus(){
@@ -131,7 +134,6 @@ class TcDetailController extends TraceableConfigurationController {
             let totalCount = dataGrid.totalCount() +1;
             let pageSize = dataGrid.pageSize();
             let pageCount = Math.floor(totalCount / pageSize);
-            $log.info("onGridContentReady:pageCount", Math.floor(totalCount / pageSize));
             if (pageCount && totalCount % pageSize) {
                 dataGrid.pageIndex(pageCount);
             }
@@ -151,6 +153,15 @@ class TcDetailController extends TraceableConfigurationController {
         //Set the isTextReviced = true;
         this.isUlTextRevised = true;
     }
+    onLlCommentsChange(){
+        $log.info("onLlCommentsChange");
+         var data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
+        //TODO finish!
+        $log.info("onLlCommentsChange:data", data);
+        data.llcustText = this.lowerLevelMemo;
+        data.isTextRevised = true;
+        // and set the value for the row.
+    }    
     onChange(){
             $log.info("onChange Filter");
               $("#gridContainer").dxDataGrid('instance').filter(["Part Number", "startswith", this.componentPartNumberFilter]);
@@ -210,7 +221,11 @@ class TcDetailController extends TraceableConfigurationController {
 
     clickApplyChanges(){
         $log.info("clickApplyChanges");
-        let cont = true;
+       this.validateAndSave();
+    };
+    
+    validateAndSave(){
+         let cont = true;
         if (this.isUlTextRevised || this.isUlAttachmentRevised){
             cont = this.matchSnPartNumFromLlToUl();
         }
@@ -249,13 +264,17 @@ class TcDetailController extends TraceableConfigurationController {
                 saveObj.loginId = baseData.loginId;//"jmw";
                 saveObj.lowerConfigurationList = this.store._array;
                 $log.info('clickApplyChanges:Save Parms',  saveObj);
-                var rtn = {};
-                rtn = this.tcDetailService.applyChangesToTcConfiguration(saveObj).then(result =>  result);
-                $log.info('clickApplyChanges:rtn',  rtn);
+                this.tcDetailService.applyChangesToTcConfiguration(saveObj)
+                    .then(result => { 
+                        $log.info('clickApplyChanges:returned result',  result);
+                        let queryData = {};
+                        queryData.businessUnit = this.$stateParams.data.businessUnit;
+                        queryData.substWorkOrder = this.substWorkOrder;
+                        this.setDataElements(result, queryData);
+                        });
             }           
         }
-    };
-
+    }
     matchSnPartNumFromLlToUl(){
          $log.info('matchSnPartNumFromLlToUl',  this.store);
          let found = false;
@@ -276,42 +295,41 @@ class TcDetailController extends TraceableConfigurationController {
     }
  
     setDropdowns(e){
-        { 
-            $log.info('onEditorPreparing', e);
-            if (angular.isObject(e.row.data.serialNumberList)){
-                if (e.parentType === 'dataRow' && e.dataField === "llSerialNumber") {
-                    e.editorElement.dxSelectBox({ 
-                        dataSource: e.row.data.serialNumberList, 
-                        value: e.value,
-                        onValueChanged: function(ea) { e.setValue(ea.value); }
-                    });
-                    e.cancel = true;
-                    $log.info('onEditorPreparing:Serial', e.row.data.serialNumberList);
-                }
-                if (e.parentType === 'dataRow' && e.dataField === "lotCode") {
-                    e.editorElement.dxSelectBox({ 
-                        dataSource: e.row.data.lotCodeList, 
-                        value: e.value,
-                        onValueChanged: function(ea) { e.setValue(ea.value); }
-                    });
-                    e.cancel = true;
-                    $log.info('onEditorPreparing:LotCode', e.row.data.lotCodeList);
-                }
-                if (e.parentType === 'dataRow' && e.dataField === "heatCode") {
-                    e.editorElement.dxSelectBox({ 
-                        dataSource: e.row.data.heatCodeList, 
-                        value: e.value,
-                        onValueChanged: function(ea) { e.setValue(ea.value); }
-                    });
-                    e.cancel = true;
-                    $log.info('onEditorPreparing:HeatCode', e.row.data.heatCodeList);
-                }
-                if (e.parentType === 'dataRow' && e.dataField === "llPartNumber") {
-                    e.editorOptions.placeholder = e.row.data.llPartNumber;
-                    e.cancel = true;
-                }
+        $log.info('onEditorPreparing', e);
+        if (angular.isObject(e.row.data.serialNumberList)){
+            if (e.parentType === 'dataRow' && e.dataField === "llSerialNumber") {
+                e.editorElement.dxSelectBox({ 
+                    dataSource: e.row.data.serialNumberList, 
+                    value: e.value,
+                    onValueChanged: function(ea) { e.setValue(ea.value); }
+                });
+                e.cancel = true;
+                $log.info('onEditorPreparing:Serial', e.row.data.serialNumberList);
+            }
+            if (e.parentType === 'dataRow' && e.dataField === "lotCode") {
+                e.editorElement.dxSelectBox({ 
+                    dataSource: e.row.data.lotCodeList, 
+                    value: e.value,
+                    onValueChanged: function(ea) { e.setValue(ea.value); }
+                });
+                e.cancel = true;
+                $log.info('onEditorPreparing:LotCode', e.row.data.lotCodeList);
+            }
+            if (e.parentType === 'dataRow' && e.dataField === "heatCode") {
+                e.editorElement.dxSelectBox({ 
+                    dataSource: e.row.data.heatCodeList, 
+                    value: e.value,
+                    onValueChanged: function(ea) { e.setValue(ea.value); }
+                });
+                e.cancel = true;
+                $log.info('onEditorPreparing:HeatCode', e.row.data.heatCodeList);
+            }
+            if (e.parentType === 'dataRow' && e.dataField === "llPartNumber") {
+                e.editorOptions.placeholder = e.row.data.llPartNumber;
+                e.cancel = true;
             }
         }
+        $("#gridContainer").dxDataGrid('instance').selectRows(e.row.key, false);                
     }
     setNewRowValues(e){
         $log.info("setNewRowValues");
@@ -369,7 +387,23 @@ class TcDetailController extends TraceableConfigurationController {
                     $log.info('onSelectionChanged', selectedItems);
                     var data = selectedItems.selectedRowsData[0];
                     if (angular.isObject(data)){
-                        this.lowerLevelMemo = this.getLevelComments(data.llCustMtsn);
+                        this.lowerLevelCommentsEditable = true;
+                         $log.info('onSelectionChanged:data', data);
+                        if (data.llcustText != null){
+                            this.lowerLevelMemo = data.llcustText;
+                            $log.info('onSelectionChanged:Already retrieved', data.llcustText);
+                        }
+                        else{
+                            $log.info('onSelectionChanged:getLevelComments');
+                            this.getLevelComments(data.llCustMtsn)
+                                .then(results => {
+                                    this.lowerLevelMemo = results;          
+                                    data.llcustText = this.lowerLevelMemo;
+                                });
+                        }
+                    }
+                    else{
+                        this.lowerLevelCommentsEditable = false;                        
                     }
                 },
                 onEditorPreparing: (e) => {
@@ -408,26 +442,29 @@ class TcDetailController extends TraceableConfigurationController {
     }
     
     getLevelComments(mtsnValue) {
-        $log.info('getLevelComments');
-        $log.info(angular.toJson(mtsnValue));
-
+        $log.info('getLevelComments', mtsnValue);
         if (angular.isDefined(mtsnValue) && mtsnValue > 0) {
-            $log.info('ip memo()');
-
+            $log.info('ip memo()', mtsnValue);
             let parms = {
                 moduleType: "SN",
                 rStatus: "A",
                 mtsn: mtsnValue
             };
-
             return this.tcDetailService.getTcMemo(parms)
                 .then(data => {
-                   let comments = data.text;
+        $log.info('getLevelComments:data', data);
+                    let comments = data.text;
                     return comments;
                 });
         }
         else {
-            return "";
+            //Needs to return a promise so it matches the if statement return.
+            var d = this.$q.defer();
+            d.promise.then((text) => {
+                return text;
+            });
+            d.resolve("");
+            return d.promise;
         }
     }
 
@@ -487,8 +524,13 @@ class TcDetailController extends TraceableConfigurationController {
 
             //load grid
             this.gridConfiguration = this.RenderGrid();
-            this.upperLevelComments = this.getLevelComments(data.ulConfigMTSN);
-            $('#gridContainer').dxDataGrid('instance').option('datasource', this.store);
+            //This is a hack.
+            $('#gridContainer').dxDataGrid('instance').option('dataSource', this.store);
+
+            this.getLevelComments(data.ulConfigMTSN) 
+                .then(results => {
+                    this.upperLevelComments = results;
+                });;
 
         }
         return this.gridConfiguration;
