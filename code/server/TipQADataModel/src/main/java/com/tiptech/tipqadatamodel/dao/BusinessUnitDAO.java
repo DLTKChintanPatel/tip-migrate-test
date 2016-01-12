@@ -41,6 +41,15 @@ public class BusinessUnitDAO extends BaseDAO {
         return acIds;
 
     }
+    
+    public AcIds getLoginAlias(String alias) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIds.class);
+        cr.add(Restrictions.eq("loginidAlias", alias));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        AcIds acIds = (AcIds) cr.uniqueResult();
+        return acIds;        
+    }
 
     public GBusinessUnit getGBusinessUnit(String businessUnit) {
 

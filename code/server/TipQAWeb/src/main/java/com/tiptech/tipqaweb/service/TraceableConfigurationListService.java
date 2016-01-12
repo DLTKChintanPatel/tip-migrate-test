@@ -218,6 +218,13 @@ public class TraceableConfigurationListService {
         BeanUtils.copyProperties(newSnUpperLevel, oldSnUpperLevel);
         BeanUtils.copyProperties(newSnUpperLevel, requestDTO);
         newSnUpperLevel.setRStatus(("A"));
+
+        if (requestDTO.getIsTextRevised()) {
+            long mtsn = memosDAO.updateMemo("SN", requestDTO.getConfigText(), requestDTO.getBusinessUnit(), requestDTO.getUlConfigMTSN());
+            response.setUlConfigMTSN(mtsn);
+            newSnUpperLevel.setUlConfigMtsn(mtsn);
+        }        
+        
         if (requestDTO.isCompletingConfig()) {
             newSnUpperLevel.setIsConfigComplete("T");
             //newSnUpperLevel.setUlRev(newSnUpperLevel.getUlRev().add(new BigDecimal("1.0")));
@@ -229,9 +236,7 @@ public class TraceableConfigurationListService {
         newSnUpperLevel.setDateConfirmed(dateUtils.getCurrentDBDate());
         itemDAO.saveSnUpperLevel(newSnUpperLevel);
  
-        if (requestDTO.getIsTextRevised()) {
-            memosDAO.updateMemo("SN", requestDTO.getConfigText(), requestDTO.getBusinessUnit(), requestDTO.getUlsn());
-        }
+
         List<LowerConfigurationDTO> responseConfigList = new ArrayList();
         for (LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
             LowerConfigurationDTO responseConfig = new LowerConfigurationDTO();

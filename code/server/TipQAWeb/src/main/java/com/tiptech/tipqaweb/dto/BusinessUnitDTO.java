@@ -765,13 +765,13 @@ public class BusinessUnitDTO {
 //    }
 
     public void setReportHeaderImage(Blob reportHeaderImage) throws SQLException {
-        if (reportHeaderImage != null){            
+        /*if (reportHeaderImage != null){            
             if (reportHeaderImage.length() == 0 ) {
                 this.reportHeaderImage = null;
             } else  {
                 this.reportHeaderImage = reportHeaderImage.getBytes(1, (int)reportHeaderImage.length());
             }
-        }
+        }*/
     }
 	
     public String getReportImageFilename() {

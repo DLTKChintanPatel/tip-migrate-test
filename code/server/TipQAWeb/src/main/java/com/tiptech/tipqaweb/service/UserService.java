@@ -61,16 +61,21 @@ public class UserService {
     public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal) throws Exception {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
-        final String loginId = userLoginRequestDTO.getLoginId();
+        String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
+        
+        AcIds loginAlias = businessUnitDAO.getLoginAlias(loginId);
+        if (loginAlias != null){
+            loginId = loginAlias.getLoginid();
+        }
         
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
         if (acIds == null ) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("Invalid login id or password");  
             return userLoginResponseDTO;
-        }
+        }        
         
         if (StringHelper.isNullorEmpty(businessUnitName)) {
             businessUnitName = acIds.getDfltBusinessUnit();
@@ -155,8 +160,10 @@ public class UserService {
         userLoginResponseDTO.setBusinessUnit(gBusinessUnit.getBusinessUnit());
         userLoginResponseDTO.setMasterBusinessUnit(gBusinessUnit.getParentBu());
         userLoginResponseDTO.setRestrictCustomer(acIdsBum.getRestrictCustomer());
-        userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
-        userLoginResponseDTO.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
+        if(acIdSupplierRel != null) {
+            userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
+            userLoginResponseDTO.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
+        }
         userLoginResponseDTO.setLoginId(loginId);
         
         // Need to be able to check for site code enabled
