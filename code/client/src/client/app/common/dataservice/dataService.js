@@ -5,10 +5,9 @@ const HTTP = new WeakMap();
 const Q = new WeakMap();
 const USER = new WeakMap();
 import MemoRequestDto from './dataTransferObject/memoRequestDto';
-import BaseDto from './dataTransferObject/baseDto'
 import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
-import NonconformanceGetRequestDTO from './dataTransferObject/nonconformanceGetRequestDTO';
-
+import NonconformanceGetRequestDto from './dataTransferObject/nonconformanceGetRequestDto';
+import NonconformProcessToCloseRequestDto from './dataTransferObject/nonconformProcessToCloseRequestDto';
 
 class DataService{
     constructor ($q, $http, restService) {
@@ -149,8 +148,8 @@ class DataService{
 
     //@RequestMapping(value = "/processToClose", method = RequestMethod.PUT)
     //public NonconformProcessToCloseResponseDTO processToClose(@RequestBody NonconformProcessToCloseRequestDTO request){
-    NonconformanceClosureProcessToClose(nonconformanceDTO) {
-        var request = this.nonconformProcessToCloseRequestDTO();
+    NonconformanceClosureProcessToClose(nonconformProcessToCloseRequestDto) {
+        var request = new NonconformProcessToCloseRequestDto();
 
         return this.doPut('processToClose', request);
     }
@@ -189,7 +188,7 @@ class DataService{
     //public @ResponseBody NonconformanceDTO getNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceGet() {
         throw "notimplemented";
-        var request = this.nonconformanceGetRequestDTO();
+        //var request =
 
         return this.doPut('Nonconformances/Get', request);
     }
@@ -197,7 +196,7 @@ class DataService{
     //@RequestMapping(value = "/Nonconformances/Lock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO lockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceLock(attachmentGrp, businessUnit, loginId, message, ncsn, ncnumber) {
-        var request = new NonconformanceGetRequestDTO();
+        var request = new NonconformanceGetRequestDto();
 
         request.attachmentGrp = attachmentGrp;
         request.businessUnit = businessUnit;
@@ -212,7 +211,7 @@ class DataService{
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO unlockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceUnlock(attachmentGrp, businessUnit, loginId, message, ncsn, ncnumber) {
-        var request = new NonconformanceGetRequestDTO();
+        var request = new NonconformanceGetRequestDto();
 
         request.attachmentGrp = attachmentGrp;
         request.businessUnit = businessUnit;
@@ -316,117 +315,6 @@ class DataService{
     }
 
     // Stop NonconformanceTaskController
-
-    // Start nonconformance DTOs
-    //nonconformanceDTO() {
-    //    var obj = {}
-
-    //    obj.businessUnit = null;
-    //    obj.customerNumber = null;
-    //    obj.loginId = null;
-    //    obj.lotControlled = null;
-    //    obj.message = null;
-    //    obj.modLinkFrom = null;
-    //    obj.modLinkSn = null;
-    //    obj.ncBuyer = null;
-    //    obj.ncCommodity = null;
-    //    obj.ncContract = null;
-    //    obj.ncDrawNum = null;
-    //    obj.ncDrawRev = null;
-    //    obj.ncFactoryCode = null;
-    //    obj.ncline = [];    //private List<NcLineDTO> ncline;
-    //    obj.ncLocation = null;
-    //    obj.ncLotQty = null;
-    //    obj.ncnumber = null;
-    //    obj.ncPartCriticality = null;
-    //    obj.ncPn = null;
-    //    obj.ncPnCost = null;
-    //    obj.ncPnRev = null;
-    //    obj.ncPriority = null;
-    //    obj.ncProgramcode = null;
-    //    obj.ncProject = null;
-    //    obj.ncPwadminObject = null; //private NcPwadmin ncPwadminObject;
-    //    obj.ncQtyInsp = null;
-    //    obj.ncQtyNc = null;
-    //    obj.ncsn = null;
-    //    obj.ncStatus = null;
-    //    obj.ncSummary = null;
-    //    obj.ncSupPn = null;
-    //    obj.ncType = null;
-    //    obj.ncTypeObject = null;    //private NcType ncTypeObject;
-    //    obj.ncTypeRev = null;
-    //    obj.ncWhoResp = null;
-    //    obj.operationCode = null;
-    //    obj.revision = null;
-    //    obj.seralized = null;
-    //    obj.serialCreate = [];  //private List<NcSerialCreateDTO> serialCreate;
-    //    obj.serialMaster = [];  //private List<TraceableElementDTO> serialMaster;
-    //    obj.stepOrder = null;
-    //    obj.stepOrderSub = null;
-    //    obj.whoModified = null;
-    //    obj.workCenter = null;
-    //    obj.workOrder = null;
-
-
-    //    return obj;
-    //}
-
-    //nonconformanceGetRequestDTO() {
-    //    var obj = {}
-
-    //    obj.attachmentGrp = null;
-    //    obj.businessUnit = null;
-    //    obj.loginId = null;
-    //    obj.message = null;
-    //    obj.ncsn = null;
-    //    obj.ncnumber = null;
-
-    //    return obj;
-    //}
-
-    //nonconformCloseRequestDTO() {
-    //    var obj = {}
-    //    obj.businessUnit = null;
-    //    obj.loginId = null;
-    //    obj.masterBusinessUnit = null;
-    //    obj.ncNumber = null;
-    //    obj.ncsn = null;
-    //    obj.securityGroups = [];
-    //    return obj;
-    //}
-
-    //nonconformCloseSaveRequestDTO() {
-    //    var obj = {}
-    //    obj.attachmentGrp = null;
-    //    obj.businessUnit = null;
-    //    obj.closureText = null;
-    //    obj.isTextRevised = null;
-    //    obj.loginId = null;
-    //    obj.message = null;
-    //    obj.ncLineClsPk = null;
-    //    obj.ncsn = null;
-    //    return obj;
-    //}
-
-    //nonconformProcessToCloseRequestDTO() {
-    //    var obj = {}
-    //    obj.attachmentGrp = null;
-    //    obj.businessUnit = null;
-    //    obj.closeMtsn = null;
-    //    obj.closureText = null;
-    //    obj.isTextRevised = null;
-    //    obj.loginId = null;
-    //    obj.masterBusinessUnit = null;
-    //    obj.message = null;
-    //    obj.ncInspector = null;
-    //    obj.ncLineClsPk = null;
-    //    obj.ncsn = null;
-    //    obj.ncStatus = null;
-    //    obj.ncWhoResp = null;
-    //    obj.notifyAuthorWhenCls = null;
-    //    obj.revision = null;
-    //    return obj;
-    //}
 
     // Stop nonconformance
 

@@ -11,16 +11,19 @@ import NonconformProcessToCloseRequestDto from '../../../common/dataservice/data
 class NcClosureController extends NonConformanceController {
     constructor(dataService, $state, $q) {
         super('ncclosure', dataService, $state, $q);
-        this.ncList =  $state.params && $state.params.ncList || null;
+        this.ncList = $state.params && $state.params.ncList || null;
         if (!this.ncList) {
-            throw "ncList is missing from the state params";
+            throw 'ncList is missing from the state params';
         }
 
         $log.info('ncList StateParam', this.ncList);
 
         this.nonconformanceDTO = null;
+        this.currentLineLetter = null;
+        this.currentLineLetterIndex = null;
 
-        const user = dataService.getUser();
+        this.user = dataService.getUser();
+        this.userData = this.user.getUserData();
 
         this.ncNumber = null;
         this.ncQuantity = null;
@@ -155,13 +158,13 @@ class NcClosureController extends NonConformanceController {
         this.isProcessDisabled = false;
 
         var nonconformCloseRequestDto = new NonconformCloseRequestDto();
-        var userData = this.getUser().getUserData();
-        nonconformCloseRequestDto.businessUnit = userData.businessUnit;
-        nonconformCloseRequestDto.loginId = userData.loginId;
-        nonconformCloseRequestDto.masterBusinessUnit = userData.masterBusinessUnit;
+
+        nonconformCloseRequestDto.businessUnit = this.userData.businessUnit;
+        nonconformCloseRequestDto.loginId = this.userData.loginId;
+        nonconformCloseRequestDto.masterBusinessUnit = this.userData.masterBusinessUnit;
         nonconformCloseRequestDto.ncNumber = this.ncList.ncnumber;
         nonconformCloseRequestDto.ncsn = null;
-        nonconformCloseRequestDto.securityGroups = userData.securityGroups;
+        nonconformCloseRequestDto.securityGroups = this.userData.securityGroups;
 
 
         dataService.nonconformanceClosureGet(nonconformCloseRequestDto)
@@ -174,40 +177,20 @@ class NcClosureController extends NonConformanceController {
 
                 $log.info('getNonconformanceClosureInfo response', response);
                 var data = response.data;
-                var lineLetter = response.data.ncLineLetters[0];
                 //Closure Comments Attach Bar - editable - NCLetter.attachmentGrp
                 //Disposition Attach Bar - view only - NCLetter.nclinedAttachmentGroup
                 //Nonconformance Description Attach Bar - standard - view only - NCLetter.nclineAttachmentGrp
 
-                this.assignedTo = data.ncWhoResp || 'null';
-                this.causeCode = lineLetter.causeCode || 'null';
-                this.causeDescription = lineLetter.causeLongDesc || 'null';
+                this.updateLineLetter(this.nonconformanceDTO.data.ncLineLetters[0]);
 
-                this.componentPart = lineLetter.dispPn || 'null';
-                this.componentSerialNumber = lineLetter.dispPnSn || 'null';
-                this.costOfQuality = lineLetter.costOfQuality || 'null';
-                this.defectCode = lineLetter.defectCode || 'null';
-                this.defectCodeDescription = lineLetter.defLongDesc || 'null';
-                this.defectLocation = lineLetter.defectLocation || 'null';
-                this.defectQuantity = lineLetter.defectQty || 'null';
-                this.dispositionCauseDescription = lineLetter.disLongDesc || 'null';
-                this.dispositionCode = lineLetter.disposition || 'null';
-                this.letterCurrent = lineLetter.ncLetter || 'null';
+                this.assignedTo = data.ncWhoResp || 'null';
                 this.letterHighest = data.highestLetter || 'null';
-                this.lhQuantity = lineLetter.lineQty || 'null';
-                this.ncChild = lineLetter.childDocNcsn || 'null';
                 this.ncNumber = data.ncnumber || 'null';
                 this.ncQuantity = data.ncLotQty || 'null';
                 this.ncStatus = data.ncStatus || 'null';
-                this.physicalQuantity = lineLetter.physicalQty || 'null';
-                this.referenceDesignator = lineLetter.referenceDesignator || 'null';
-                this.status = lineLetter.childStatus || 'null';
-                this.closureComments = null;
-                this.dispositionInstructions = null;
-                this.ncDescription = null;
 
                 //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
-                if (data.ncStatus.toLowerCase() === "cls") {
+                if (data.ncStatus.toLowerCase() === 'cls') {
                     $log.info("If the Nonconformance is already closed, ncStatus = 'CLS' then disable the 'Process' button.");
                     this.isProcessButtonDisabled = true;
                 } else {
@@ -215,93 +198,48 @@ class NcClosureController extends NonConformanceController {
                     this.isProcessButtonDisabled = false;
                 }
 
-                //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
-                if (data.ncLineLetters[0].detailTaskPlanReq.toLowerCase() === 'f' || data.ncStatus.toLowerCase() === "cls") {
-                    $log.info("Hide the 'Task Plan' button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'", [data.ncLineLetters[0].detailTaskPlanReq.toLowerCase(), data.ncStatus]);
-                    this.isTaskPlanHidden = true;
-                }else {
-                    this.isTaskPlanHidden = false;
-                }
-
                 //The Closure Comments text area is editable
                 //  if ncStatus = 'WCL' and NcTypeRec.restrictCls = 'F' and the ncWhoResp value is in the secApprGroups list.
-                if (data.ncStatus.toLowerCase() === "wcl"
+                if (data.ncStatus.toLowerCase() === 'wcl'
                     && data.ncType.restrictCls.toLowerCase() === 'f'
                     && lodash.includes(data.secApprGroups, data.ncWhoResp)) {
-                    $log.info("The Closure Comments text area is NOT editable");
+                    $log.info('The Closure Comments text area is NOT editable');
                     this.isClosureCommentsReadonly = true;
                 } else {
-                    $log.info("The Closure Comments text area is editable");
+                    $log.info('The Closure Comments text area is editable');
                     this.isClosureCommentsReadonly = false;
                 }
 
                 //The "Reassign" button is enabled if the same conditions are met and if alwReassign = 'T'.
-                if (data.ncStatus.toLowerCase() === "wcl"
+                if (data.ncStatus.toLowerCase() === 'wcl'
                     && data.ncType.restrictCls.toLowerCase() === 'f'
                     && lodash.includes(data.secApprGroups, data.ncWhoResp)
                     && data.alwReassign.toLowerCase() === 't') {
-                    $log.info("The Reassign button is enabled");
+                    $log.info('The Reassign button is enabled');
                     this.isReassignDisabled = false;
                 } else {
-                    $log.info("The Reassign button is NOT enabled");
+                    $log.info('The Reassign button is NOT enabled');
                     this.isReassignDisabled = true;
                 }
 
                 //The "Process" button is enabled if the same conditions are met and if allowProcWcl = 'T'.
-                if (data.ncStatus.toLowerCase() === "wcl"
+                if (data.ncStatus.toLowerCase() === 'wcl'
                     && data.ncType.restrictCls.toLowerCase() === 'f'
                     && lodash.includes(data.secApprGroups, data.ncWhoResp)
                     && data.allowProcWcl.toLowerCase() === 't') {
-                    $log.info("The Process button is enabled");
+                    $log.info('The Process button is enabled');
                     this.isProcessDisabled = false;
                 } else {
-                    $log.info("The Process button is NOT enabled");
+                    $log.info('The Process button is NOT enabled');
                     this.isProcessDisabled = true;
                 }
 
                 return response;
-            }).then(response=>{
-                //Closure Comments - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
-                //Pass in to the method the rStatus = 'A', mtsn = NCLetter.closeMtsn and 'NC' for the moduleType.
-                let closureCommentsMemoRequest = new MemoRequestDto();
-                closureCommentsMemoRequest.rStatus = 'A';
-                closureCommentsMemoRequest.mtsn = this.nonconformanceDTO.data.ncLineLetters[0].closeMtsn;
-                closureCommentsMemoRequest.moduleType = 'NC';
-
-                dataService.getMemo(closureCommentsMemoRequest)
-                    .then(result=>{
-                        this.closureComments = result.data.text;
-                        $log.info("closureCommentsMemo", [closureCommentsMemoRequest, result]);
-                    });
-
-                //Disposition Instructions - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
-                //Pass in to the method the rStatus = 'A', mtsn = NCLetter.dispMtsn and 'NC' for the moduleType.
-                let dispositionInstructionsMemoRequest = new MemoRequestDto();
-                dispositionInstructionsMemoRequest.rStatus = 'A';
-                dispositionInstructionsMemoRequest.mtsn = this.nonconformanceDTO.data.ncLineLetters[0].dispMtsn;
-                dispositionInstructionsMemoRequest.moduleType = 'NC';
-
-                dataService.getMemo(dispositionInstructionsMemoRequest)
-                    .then(result=>{
-                        this.dispositionInstructions = result.data.text;
-                        $log.info("dispositionInstructionsMemo", [dispositionInstructionsMemoRequest, result]);
-                    });
-
-                //Nonconformance Description - text - memo (text area) is lazy loaded with a server side call to getMemoText().
-                //Pass in to the method the rStatus = 'A', mtsn = NCLetter.nclineMtsn and 'NC' for the moduleType.
-                let nonconformanceDescriptionMemoRequest = new MemoRequestDto();
-                nonconformanceDescriptionMemoRequest.rStatus = 'A';
-                nonconformanceDescriptionMemoRequest.mtsn = this.nonconformanceDTO.data.ncLineLetters[0].nclineMtsn;
-                nonconformanceDescriptionMemoRequest.moduleType = 'NC';
-
-                dataService.getMemo(nonconformanceDescriptionMemoRequest)
-                    .then(result=>{
-                        this.ncDescription = result.data.text;
-                        $log.info("nonconformanceDescriptionMemo", [nonconformanceDescriptionMemoRequest, result]);
-                    });
+            }).then(response => {
+                this.updateMemoFields();
             })
             .then(response => {
-                var loginId = dataService.getUser().getLoginId();
+                var loginId = this.user.getLoginId();
                 var data = this.nonconformanceDTO.data;
                 //Next Lock nonconformance record with the 'Nonconformances/Lock' server method.
                 //Get the ncsn value from NonconformCloseResponseDTO response and loginId and businessUnit from the current logged in user.
@@ -309,17 +247,18 @@ class NcClosureController extends NonConformanceController {
                 // nonconformanceLock(attachmentGrp, businessUnit, loginId, message, ncsn, ncnumber) {
                 return dataService.nonconformanceLock(null, data.businessUnit, loginId, data.message, data.ncsn, data.ncnumber)
                     .then(lockResponse => {
-                        $log.info("nonconformanceLock", lockResponse);
+                        $log.info('nonconformanceLock', lockResponse);
                         if (lockResponse.data.success) {
-                            $log.info("nonconformanceLock success", lockResponse);
+                            $log.info('nonconformanceLock success', lockResponse);
                         } else {
                             // TODO not sure what to do if we are unable to obtain a lock
-                            $log.error("nonconformanceLock error", lockResponse);
+                            $log.error('nonconformanceLock error', lockResponse);
                         }
 
                         return lockResponse;
                     });
             });
+
 
         //When the user clicks the Task Plan button, completes the Tasks and navigates back to this screen, the Task Plan screen returns a value indicating if the Tasks were completed (e.x. taskPlanComplete = true).
         //If the task are completed and autoCloseAfterTaskPlan = 'T' then process the noconformance to close by executing the actions when the user presses the "Process" button.
@@ -364,53 +303,136 @@ class NcClosureController extends NonConformanceController {
             //this.dataService.NonconformanceClosureProcessToClose
 
             var request = new NonconformProcessToCloseRequestDto();
-            var userData = null;
 
-            request.attachmentGrp = this.nonconformanceDTO.ncLineLetters[0].attachmentGrp;
-            request.closeMtsn = this.nonconformanceDTO.ncLineLetters[0].closeMtsn;
-            request.ncLineClsPk = this.nonconformanceDTO.ncLineLetters[0].ncLineClsPk;
-            request.ncsn = this.nonconformanceDTO.ncsn;
-            request.revision = this.nonconformanceDTO.revision;
-            request.businessUnit = userData.businessUnit;
+            request.attachmentGrp = this.nonconformanceDTO.data.ncLineLetters[0].attachmentGrp;
+            request.closeMtsn = this.nonconformanceDTO.data.ncLineLetters[0].closeMtsn;
+            request.ncLineClsPk = this.nonconformanceDTO.data.ncLineLetters[0].ncLineClsPk;
+            request.ncsn = this.nonconformanceDTO.data.ncsn;
+            request.revision = this.nonconformanceDTO.data.revision;
+            request.businessUnit = this.userData.businessUnit;
             request.closureText = null; // TODO
             request.isTextRevised = null; // TODO get memo
-            request.loginId = userData.loginId;
-            request.masterBusinessUnit = userData.masterBusinessUnit;
-            request.message = this.nonconformanceDTO.message;
-            request.ncInspector = this.nonconformanceDTO.ncInspector;
-            request.ncStatus = this.nonconformanceDTO.ncStatus;
-            request.ncWhoResp = this.nonconformanceDTO.ncWhoResp;
-            request.notifyAuthorWhenCls = this.nonconformanceDTO.ncType.notifyAuthorWhenCls;
+            request.loginId = this.userData.loginId;
+            request.masterBusinessUnit = this.userData.data.masterBusinessUnit;
+            request.message = this.nonconformanceDTO.data.message;
+            request.ncInspector = this.nonconformanceDTO.data.ncInspector;
+            request.ncStatus = this.nonconformanceDTO.data.ncStatus;
+            request.ncWhoResp = this.nonconformanceDTO.data.ncWhoResp;
+            request.notifyAuthorWhenCls = this.nonconformanceDTO.data.ncType.notifyAuthorWhenCls;
         };
+
         this.clickAllocateDeallocate = () => {
             $log.info('clickAllocateDeallocate');
             this.navigateToSerialNumbersAllocateCreate();
         };
 
         this.clickFirst = () => {
-            $log.info('clickFirst');
+            $log.info('clickFirst', this.nonconformanceDTO);
+            this.updateLineLetter(0);
         };
+
         this.clickPrevious = () => {
             $log.info('clickPrevious');
         };
+
         this.clickNext = () => {
             $log.info('clickNext');
         };
+
         this.clickLast = () => {
             $log.info('clickLast');
         };
+
         this.clickAdd = () => {
             $log.info('clickAdd');
         };
+
         this.clickDelete = () => {
             $log.info('clickDelete');
         };
+
         this.clickCancel = () => {
             $log.info('clickCancel');
         };
+
         this.clickTaskPlan = () => {
             $log.info('clickTaskPlan');
             this.navigateToTaskPlan(this.ncList, 'T');
+        };
+
+        this.updateLineLetter = (index) => {
+            // todo add some error checking
+            this.currentLineLetter = this.nonconformanceDTO.data.ncLineLetters[index];
+
+            this.causeCode = this.currentLineLetter.causeCode || 'null';
+            this.causeDescription = this.currentLineLetter.causeLongDesc || 'null';
+            this.componentPart = this.currentLineLetter.dispPn || 'null';
+            this.componentSerialNumber = this.currentLineLetter.dispPnSn || 'null';
+            this.costOfQuality = this.currentLineLetter.costOfQuality || 'null';
+            this.defectCode = this.currentLineLetter.defectCode || 'null';
+            this.defectCodeDescription = this.currentLineLetter.defLongDesc || 'null';
+            this.defectLocation = this.currentLineLetter.defectLocation || 'null';
+            this.defectQuantity = this.currentLineLetter.defectQty || 'null';
+            this.dispositionCauseDescription = this.currentLineLetter.disLongDesc || 'null';
+            this.dispositionCode = this.currentLineLetter.disposition || 'null';
+            this.letterCurrent = this.currentLineLetter.ncLetter || 'null';
+            this.lhQuantity = this.currentLineLetter.lineQty || 'null';
+            this.ncChild = this.currentLineLetter.childDocNcsn || 'null';
+            this.physicalQuantity = this.currentLineLetter.physicalQty || 'null';
+            this.referenceDesignator = this.currentLineLetter.referenceDesignator || 'null';
+            this.status = this.currentLineLetter.childStatus || 'null';
+
+            //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
+            // TODO this needs to be updated when the nc line letter changes
+            if (this.currentLineLetter.detailTaskPlanReq.toLowerCase() === 'f' || this.nonconformanceDTO.data.ncStatus.toLowerCase() === 'cls') {
+                $log.info("Hide the 'Task Plan' button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'", [this.currentLineLetter.detailTaskPlanReq.toLowerCase(), this.nonconformanceDTO.data.ncStatus]);
+                this.isTaskPlanHidden = true;
+            } else {
+                this.isTaskPlanHidden = false;
+            }
+
+            this.updateMemoFields();
+        };
+        this.updateMemoFields = () => {
+            // TODO: these need to be updated when the line letters change
+            //Closure Comments - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
+            //Pass in to the method the rStatus = 'A', mtsn = NCLetter.closeMtsn and 'NC' for the moduleType.
+            const closureCommentsMemoRequest = new MemoRequestDto();
+            closureCommentsMemoRequest.rStatus = 'A';
+            closureCommentsMemoRequest.mtsn = this.currentLineLetter.closeMtsn;
+            closureCommentsMemoRequest.moduleType = 'NC';
+
+            dataService.getMemo(closureCommentsMemoRequest)
+                .then(result => {
+                    this.closureComments = result.data.text || 'null';
+                    $log.warn('closureCommentsMemo', [closureCommentsMemoRequest, result]);
+                });
+
+            //Disposition Instructions - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
+            //Pass in to the method the rStatus = 'A', mtsn = NCLetter.dispMtsn and 'NC' for the moduleType.
+            const dispositionInstructionsMemoRequest = new MemoRequestDto();
+            dispositionInstructionsMemoRequest.rStatus = 'A';
+            dispositionInstructionsMemoRequest.mtsn = this.currentLineLetter.dispMtsn;
+            dispositionInstructionsMemoRequest.moduleType = 'NC';
+
+            dataService.getMemo(dispositionInstructionsMemoRequest)
+                .then(result => {
+                    this.dispositionInstructions = result.data.text || 'null';
+                    $log.warn('dispositionInstructionsMemo', [dispositionInstructionsMemoRequest, result]);
+                });
+
+            //Nonconformance Description - text - memo (text area) is lazy loaded with a server side call to getMemoText().
+            //Pass in to the method the rStatus = 'A', mtsn = NCLetter.nclineMtsn and 'NC' for the moduleType.
+            const nonconformanceDescriptionMemoRequest = new MemoRequestDto();
+            nonconformanceDescriptionMemoRequest.rStatus = 'A';
+            nonconformanceDescriptionMemoRequest.mtsn = this.currentLineLetter.nclineMtsn;
+            nonconformanceDescriptionMemoRequest.moduleType = 'NC';
+
+            dataService.getMemo(nonconformanceDescriptionMemoRequest)
+                .then(result => {
+                    this.ncDescription = result.data.text || 'null';
+                    $log.warn('nonconformanceDescriptionMemo', [nonconformanceDescriptionMemoRequest, result]);
+                });
         };
     }
 }
