@@ -5,8 +5,9 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
-import org.apache.commons.dbcp2.BasicDataSource;
-import org.springframework.beans.factory.annotation.Autowired;
+//JPC 1/11/16 no longer using dbcp, using Tomcat's JDBC JNDI provider. 
+//import org.apache.commons.dbcp2.BasicDataSource;
+//import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -16,10 +17,10 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class ConnectionStats {
     
-    @Autowired
-    BasicDataSource dataSource;
+//    @Autowired
+//    BasicDataSource dataSource;
     
     public int getOpenConnections(){
-        return dataSource.getMaxTotal() - dataSource.getNumActive();
+        return 0;  //dataSource.getMaxTotal() - dataSource.getNumActive();
     }
 }

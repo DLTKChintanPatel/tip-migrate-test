@@ -42,7 +42,7 @@ public class LoginController {
         try {
             UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false);
             return resp;
-        } catch (Exception e) {
+        } catch (Throwable e) {
             e.printStackTrace();
             logger.error(e.getMessage(), e);
             UserLoginResponseDTO response = new UserLoginResponseDTO();

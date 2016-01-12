@@ -93,7 +93,7 @@ public class InspectionService {
     @Autowired
     private DateUtils dateUtils;
 
-    final static Logger logger = LogManager.getLogger(MemoService.class);
+    final static Logger logger = LogManager.getLogger(InspectionService.class);
 
     public InspectionResponseDTO getInspectionDTO(InspectionListingRequestDTO inspectionListingRequestDTO) throws Exception {
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
