@@ -6,15 +6,18 @@ import NonConformanceController from '../nonconformance.controller';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
 import NonconformanceDto from '../../../common/dataservice/dataTransferObject/nonconformanceDto'
 import NonconformCloseRequestDto from '../../../common/dataservice/dataTransferObject/nonconformCloseRequestDto'
-
+import NonconformProcessToCloseRequestDto from '../../../common/dataservice/dataTransferObject/NonconformProcessToCloseRequestDto';
 
 class NcClosureController extends NonConformanceController {
-    constructor(dataService, $state, $q, domain) {
-        super('ncclosure', dataService, $state, $q, domain);
-        const ncList = $state.params && $state.params.data && $state.params.data.ncList || null;
-        if (!ncList) {
+    constructor(dataService, $state, $q) {
+        super('ncclosure', dataService, $state, $q);
+        this.ncList =  $state.params && $state.params.ncList || null;
+        if (!this.ncList) {
             throw "ncList is missing from the state params";
         }
+
+        $log.info('ncList StateParam', this.ncList);
+
         this.nonconformanceDTO = null;
 
         const user = dataService.getUser();
@@ -156,7 +159,7 @@ class NcClosureController extends NonConformanceController {
         nonconformCloseRequestDto.businessUnit = userData.businessUnit;
         nonconformCloseRequestDto.loginId = userData.loginId;
         nonconformCloseRequestDto.masterBusinessUnit = userData.masterBusinessUnit;
-        nonconformCloseRequestDto.ncNumber = ncList.ncnumber;
+        nonconformCloseRequestDto.ncNumber = this.ncList.ncnumber;
         nonconformCloseRequestDto.ncsn = null;
         nonconformCloseRequestDto.securityGroups = userData.securityGroups;
 
@@ -180,9 +183,9 @@ class NcClosureController extends NonConformanceController {
                 this.causeCode = lineLetter.causeCode || 'null';
                 this.causeDescription = lineLetter.causeLongDesc || 'null';
 
-                this.componentPart = data.dispPn || 'null';
-                this.componentSerialNumber = data.dispPnSn || 'null';
-                this.costOfQuality = data.costOfQuality || 'null';
+                this.componentPart = lineLetter.dispPn || 'null';
+                this.componentSerialNumber = lineLetter.dispPnSn || 'null';
+                this.costOfQuality = lineLetter.costOfQuality || 'null';
                 this.defectCode = lineLetter.defectCode || 'null';
                 this.defectCodeDescription = lineLetter.defLongDesc || 'null';
                 this.defectLocation = lineLetter.defectLocation || 'null';
@@ -190,7 +193,7 @@ class NcClosureController extends NonConformanceController {
                 this.dispositionCauseDescription = lineLetter.disLongDesc || 'null';
                 this.dispositionCode = lineLetter.disposition || 'null';
                 this.letterCurrent = lineLetter.ncLetter || 'null';
-                this.letterHighest = lineLetter.highestLetter || 'null';
+                this.letterHighest = data.highestLetter || 'null';
                 this.lhQuantity = lineLetter.lineQty || 'null';
                 this.ncChild = lineLetter.childDocNcsn || 'null';
                 this.ncNumber = data.ncnumber || 'null';
@@ -327,27 +330,29 @@ class NcClosureController extends NonConformanceController {
         //If the loginId <> the copy of ncWhoResp value then set lastEscLoginid blank and set escsn = 0.
         //When the user presses the "Save" button or navigates to another NC Letter using the navigation arrows, any pending changes to the Closure Comments text area need to be saved and the Nonconformance unlocked.
         //Call the NonconformanceCloseSave server method.
+
         //Update the revision field with the revision response value and update the Closure Comments text area using the closeMtsn return value.
         //Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
 
         //If the web page receives a message via PostMessage() saying “iframe_close”  then the inspection state will be saved just as if the user pressed the "save" button.
         //In this in case the host system is closing the iframe suddenly for some reason.
 
-
-
         this.clickReassign = () => {
             $log.info('clickReassign');
             //When the user presses the "Reassign" button they are navigated to the reassign screen.
             this.navigateToReassign(null);
         };
+
         this.clickShowHeader = () => {
             $log.info('clickShowHeader');
-            $state.go('app.nonconformance.ncheader');
+            this.navToShowHeader();
         };
+
         this.clickSave = () => {
             $log.info('showclickSaveHeader');
-            $state.go('app.nonconformance.nclist');
+            this.navigateToList();
         };
+
         this.clickProcess = () => {
             $log.info('clickProcess');
             //When the user presses the "Process" button, call the ProcessToClose server method.
@@ -358,7 +363,7 @@ class NcClosureController extends NonConformanceController {
             //      navigating back to the Nonconformance Status list screen.
             //this.dataService.NonconformanceClosureProcessToClose
 
-            var request = dataService.nonconformProcessToCloseRequestDTO();
+            var request = new NonconformProcessToCloseRequestDto();
             var userData = null;
 
             request.attachmentGrp = this.nonconformanceDTO.ncLineLetters[0].attachmentGrp;
@@ -376,13 +381,10 @@ class NcClosureController extends NonConformanceController {
             request.ncStatus = this.nonconformanceDTO.ncStatus;
             request.ncWhoResp = this.nonconformanceDTO.ncWhoResp;
             request.notifyAuthorWhenCls = this.nonconformanceDTO.ncType.notifyAuthorWhenCls;
-
-
-            //$state.go('app.nonconformance.ncsecuritygrouploginid');
         };
         this.clickAllocateDeallocate = () => {
             $log.info('clickAllocateDeallocate');
-            $state.go('app.nonconformance.ncserialnumbersallocatecreate');
+            this.navigateToSerialNumbersAllocateCreate();
         };
 
         this.clickFirst = () => {
@@ -407,8 +409,8 @@ class NcClosureController extends NonConformanceController {
             $log.info('clickCancel');
         };
         this.clickTaskPlan = () => {
-            $log.info('clickCancel');
-            $state.go('app.nonconformance.nctaskplan', { ncNumber: this.ncNumber, ncStatus: this.ncStatus, allowEditKeyTaskData: 'T' });
+            $log.info('clickTaskPlan');
+            this.navigateToTaskPlan(this.ncList, 'T');
         };
     }
 }

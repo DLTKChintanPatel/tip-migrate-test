@@ -3,14 +3,14 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class NonConformanceController extends ComponentController{
-    constructor(name, dataService, $state, $q, domain) {
+    constructor(name, dataService, $state, $q) {
         super(name, dataService, $state, $q);
-        this.domainNonconformance = domain;
+
         $log.info("NonConformanceController Constructor for[",name,"]");
 
-        this.navigateToClosure=(data) => {
-            $log.info("navigateToClosure", data );
-            this.$state.go("app.nonconformance.ncclosure", { data: data });
+        this.navigateToClosure=(ncList) => {
+            $log.info("navigateToClosure", ncList );
+            this.$state.go("app.nonconformance.ncclosure", { ncList: ncList });
         }
         this.navigateToCreate=(ncCreateObj, ncList, ncSerial) => {
             var params = {ncCreateObj : ncCreateObj, ncParam: ncList, ncSerial: ncSerial}
@@ -45,9 +45,10 @@ class NonConformanceController extends ComponentController{
             $log.info("navigateToSerialNumbersAssign", data );
             this.$state.go("app.nonconformance.ncserialnumbersassign", { data: data });
         }
-        this.navigateToTaskPlan=(data) => {
-            $log.info("navigateToTaskPlan", data );
-            this.$state.go("app.nonconformance.nctaskplan", { data: data });
+        this.navigateToTaskPlan=(ncList, allowEditKeyTaskData) => {
+            var param = { ncList:ncList, allowEditKeyTaskData: allowEditKeyTaskData};
+            $log.info("navigateToTaskPlan", param );
+            this.$state.go("app.nonconformance.nctaskplan", param);
         }
     }
 }
