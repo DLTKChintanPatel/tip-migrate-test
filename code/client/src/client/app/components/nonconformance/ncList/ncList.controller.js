@@ -16,24 +16,23 @@ class NcListController extends NonConformanceController {
         this.gridConfig = null;
         this.flag = false;
         this.isDisabledCreateNonconformance = true;
-        this.unallocatedSerialNumbers = null; 
+        this.unallocatedSerialNumbers = null;
 
-        this.navigateBasedOnStatus = (data) => {
-            var status = data.ncStatus.toLowerCase();
-            var parameter = {ncList: data}
+        this.navigateBasedOnStatus = (ncList) => {
+            var status = ncList.ncStatus.toLowerCase();
             switch (status) {
                 case 'new':
-                this.navigateToCreate(null, data, null);
-                break;
-            case 'wcl':
-                this.navigateToClosure(parameter);
-                break;
-            case 'cls':
-                this.navigateToClosure(parameter);
-                break;
-            default:
-                $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
-                break;
+                    this.navigateToCreate(null, ncList, null);
+                    break;
+                case 'wcl':
+                    this.navigateToClosure(ncList);
+                    break;
+                case 'cls':
+                    this.navigateToClosure(ncList);
+                    break;
+                default:
+                    $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
+                    break;
             }
         };
         this.activate();
@@ -136,7 +135,8 @@ class NcListController extends NonConformanceController {
                 // currently the rowclick is doing nav
                 var data = selectedItems.selectedRowsData[0];
                 this.selectedPartNumber = data.ncPn;
-                this.selectedDescription = data.partDesc;            },
+                this.selectedDescription = data.partDesc;
+            },
             wordWrapEnabled: true
         };
 
@@ -147,16 +147,16 @@ class NcListController extends NonConformanceController {
             .then(data => {
                 $log.info('Received: ', data);
                 // filter out all status that aren't new, wcl or cls
-                if(data.nonconformanceList){
-                    $log.info("data.nonconformanceList length before filtering", data.nonconformanceList.length);
+                if (data.nonconformanceList) {
+                    $log.info('data.nonconformanceList length before filtering', data.nonconformanceList.length);
                 } else {
-                    $log.info("data.nonconformanceList is null");                    
+                    $log.info('data.nonconformanceList is null');
                 }
                 data.nonconformanceList = lodash.remove(data.nonconformanceList, function(row) {
-                    var status = row.ncStatus.toLowerCase();
+                    const status = row.ncStatus.toLowerCase();
                     return status === 'cls' || status === 'new' || status === 'wcl';
                 });
-                $log.info("data.nonconformanceList length after filtering", data.nonconformanceList.length);
+                $log.info('data.nonconformanceList length after filtering', data.nonconformanceList.length);
 
                 // filter the results from the server based on ncstatus
                 var atRework = this.dataservice.getUser().getAtRework().toLowerCase();
@@ -233,8 +233,7 @@ class NcListController extends NonConformanceController {
                             this.navigateToCreate(null, ncList, null);
                         } else {
                             $log.info('navigate to "NC Closure" screen.');
-                            var parameter = {ncList: data.nonconformanceList[0]}
-                            this.navigateToClosure(parameter);
+                            this.navigateToClosure(data.nonconformanceList[0]);
                         }
                     } else {
                         $log.info('If there is only one unique NC Number but does not include all serial numbers passed in from the host then populate the grid and auto select (highlight) the first row.');
@@ -246,7 +245,7 @@ class NcListController extends NonConformanceController {
                 if (data.nonconformanceList.length === 0) {
                     $log.info('If no rows are returned from the server query then the system creates a new NC record.');
                     //this.navigateToCreate(null, null, null);
-                    this.navigateToSerialNumbersAssign(serialnumbersHost);  //User picks serial numbers. 
+                    this.navigateToSerialNumbersAssign(serialnumbersHost); //User picks serial numbers.
                 }
             });
     }

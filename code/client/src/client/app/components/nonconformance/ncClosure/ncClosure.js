@@ -18,7 +18,7 @@ let ncClosureModule = angular.module('ncClosure', [
         $stateProvider
             .state('app.nonconformance.ncclosure', {
                 url: '/ncclosure',
-                params: { data: null },
+                params: { ncList: null },
                 template: '<ncclosure></ncclosure>'
             });
     })
