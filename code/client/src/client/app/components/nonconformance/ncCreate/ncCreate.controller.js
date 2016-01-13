@@ -291,6 +291,9 @@ class NcCreateController {
 
     clickSave() {
         $log.info("showclickSaveHeader");
+        if(this.currentNumber >= 0){
+            this.writeToExistingLineItem(this.ncLineItem);
+        }
         this.saveExistingNCData(this.ncData).then(data =>{
             this.unlockNC({
                 "businessUnit" : this.businessUnit,
@@ -314,6 +317,7 @@ class NcCreateController {
         if(this.currentNumber < 0){
             return;
         }
+        this.writeToExistingLineItem(this.ncLineItem)
         $log.info("clickAllocateDeallocate");
         this.$state.go("app.nonconformance.ncserialnumbersallocatecreate",{ncCreateObj: this});
     }
@@ -413,6 +417,26 @@ class NcCreateController {
         return this.ncCreateService.getNonConformances(data).then(data => {                
                 this.ncData = data;
                 this.ncLineItem = this.getNCLine("A");
+                let qty = 0;
+                for(let i = 0; i < this.ncData.serialCreate.length; i++){
+                    if(this.ncData.serialCreate[i].ncLetter == this.getLetterFromNumber(this.currentNumber)){
+                        qty++;
+                    }
+                }
+                this.quantity = qty;
+                
+                if(this.ncData.serialMaster && this.ncData.serialCreate){
+                    for(let i = 0; i < this.ncData.serialMaster.length; i++){
+                        let found = false;
+                        for(let x = 0; x < this.ncData.serialCreate.length && !found; x++){
+                            if(this.ncData.serialMaster[i].serialNumber === this.ncData.serialCreate[x].serialNumber){
+                                found = true;
+                            }
+                        }
+                        this.ncSerial.push({"Selected": found, "SerialNumber": this.ncData.serialMaster[i].serialNumber})
+                    }
+                }
+                
                 if(!this.objectIsEmpty(this.ncLineItem)){
                     this.currentNumber = 0;
                     this.letterHighest = this.getHighestNCLine().ncLetter;
@@ -604,13 +628,7 @@ class NcCreateController {
     }
     
     updateNCValues(){
-        let qty = 0;
-        for(let i = 0; i < this.ncData.serialCreate.length; i++){
-            if(this.ncData.serialCreate[i].ncLetter == this.getLetterFromNumber(this.currentNumber)){
-                qty++;
-            }
-        }
-        this.quantity = qty;
+        this.quantity = this.getNCLine(this.getLetterFromNumber(this.currentNumber)).serials.length;
         if(this.defectCodes && this.defectCodes.length){
             for(let i = 0; i < this.defectCodes.length; i++){
                 if(this.defectCodes[i].defectCodes == this.ncLineItem.defectCode){
