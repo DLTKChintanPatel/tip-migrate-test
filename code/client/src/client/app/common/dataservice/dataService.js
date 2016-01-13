@@ -4,10 +4,8 @@ import $log from 'hlog';
 const HTTP = new WeakMap();
 const Q = new WeakMap();
 const USER = new WeakMap();
-import MemoRequestDto from './dataTransferObject/memoRequestDto';
+
 import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
-import NonconformanceGetRequestDto from './dataTransferObject/nonconformanceGetRequestDto';
-import NonconformProcessToCloseRequestDto from './dataTransferObject/nonconformProcessToCloseRequestDto';
 
 class DataService{
     constructor ($q, $http, restService) {
@@ -147,18 +145,14 @@ class DataService{
 
     //@RequestMapping(value = "/nonconformanceClosureSave", method = RequestMethod.PUT)
     //public NonconformCloseSaveResponseDTO nonconformanceClosureSave(@RequestBody NonconformCloseSaveRequestDTO request){
-    nonconformanceClosureSave() {
-        var request = nonconformCloseSaveRequestDTO();
-
-        return this.doPut('processToClose', request);
+    nonconformanceClosureSave(nonconformCloseSaveRequestDto) {
+        return this.doPut('processToClose', nonconformCloseSaveRequestDto);
     }
 
     //@RequestMapping(value = "/processToClose", method = RequestMethod.PUT)
     //public NonconformProcessToCloseResponseDTO processToClose(@RequestBody NonconformProcessToCloseRequestDTO request){
     NonconformanceClosureProcessToClose(nonconformProcessToCloseRequestDto) {
-        var request = new NonconformProcessToCloseRequestDto();
-
-        return this.doPut('processToClose', request);
+        return this.doPut('processToClose', nonconformProcessToCloseRequestDto);
     }
 
     // Stop NonconformanceClosureController
@@ -202,32 +196,14 @@ class DataService{
 
     //@RequestMapping(value = "/Nonconformances/Lock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO lockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
-    nonconformanceLock(attachmentGrp, businessUnit, loginId, message, ncsn, ncnumber) {
-        var request = new NonconformanceGetRequestDto();
-
-        request.attachmentGrp = attachmentGrp;
-        request.businessUnit = businessUnit;
-        request.loginId = loginId;
-        request.message = message;
-        request.ncsn = ncsn;
-        request.ncnumber = ncnumber;
-
-        return this.doPut('Nonconformances/Lock', request);
+    nonconformanceLock(nonconformanceGetRequestDto) {
+        return this.doPut('Nonconformances/Lock', nonconformanceGetRequestDto);
     }
 
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO unlockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
-    nonconformanceUnlock(attachmentGrp, businessUnit, loginId, message, ncsn, ncnumber) {
-        var request = new NonconformanceGetRequestDto();
-
-        request.attachmentGrp = attachmentGrp;
-        request.businessUnit = businessUnit;
-        request.loginId = loginId;
-        request.message = message;
-        request.ncsn = ncsn;
-        request.ncnumber = ncnumber;
-
-        return this.doPut('Nonconformances/Unlock', request);
+    nonconformanceUnlock(nonconformanceGetRequestDto) {
+        return this.doPut('Nonconformances/Unlock', nonconformanceGetRequestDto);
     }
 
 
