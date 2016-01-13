@@ -4,7 +4,7 @@ import $log from 'hlog';
 class ErrorController {
 	constructor($stateParams){
 		this.name = 'error';
-        this.error = $stateParams.data.statusText;
+        this.error = $stateParams.data;
 	}
 }
 

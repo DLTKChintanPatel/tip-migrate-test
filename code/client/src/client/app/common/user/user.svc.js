@@ -47,7 +47,7 @@ class UserService {
        // $log.info('Login got ', JSON.stringify(this.userData));
 
         if (!this.userData.isAuthenticated) {
-            throw "User is not authorized";
+            throw this.userData.message;
         }
 
         this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
