@@ -310,7 +310,7 @@ class NcClosureController extends NonConformanceController {
             } else {
                 this.updateLineLetter(this.lineLetters.length - 1);
             }
-        };d
+        };
 
         this.clickAdd = () => {
             $log.info('clickAdd');
