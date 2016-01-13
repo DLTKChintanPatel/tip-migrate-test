@@ -39,6 +39,15 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
                         if(this.ncCreateObj.ncData.serialCreate[x].ncLetter == this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber)){
                             if(this.ncCreateObj.ncData.serialCreate[x].serialNumber == this.serialNumberList[i].SerialNumber){
                                 this.ncCreateObj.ncData.serialCreate.splice(x,1);
+                                let index = this.ncCreateObj.getNCLineIndex(this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber));
+                                if(index >= 0){
+                                    for(let y = this.ncCreateObj.ncData.ncline[index].serials.length-1; y >= 0; y--){
+                                        if(this.ncCreateObj.ncData.ncline[index].serials[y] === this.serialNumberList[i].SerialNumber){
+                                            this.ncCreateObj.ncData.ncline[index].serials.splice(y,1);
+                                            this.ncCreateObj.ncLineItem.serials.splice(y,1);
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -68,7 +77,11 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
                         "ncTransactSN":transactSN,  "businessUnit": this.ncCreateObj.ncData.businessUnit,
                         "quantity":1,               "serialNumber": this.serialNumberList[i].SerialNumber
                     });
-
+                    let index = this.ncCreateObj.getNCLineIndex(this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber));
+                    if(index >= 0){
+                        this.ncCreateObj.ncData.ncline[index].serials.push(this.serialNumberList[i].SerialNumber);
+                        this.ncCreateObj.ncLineItem.serials.push(this.serialNumberList[i].SerialNumber);
+                    }
                 }
             }
         }

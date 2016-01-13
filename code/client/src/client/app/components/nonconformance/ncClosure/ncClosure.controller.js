@@ -7,6 +7,7 @@ import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoR
 import NonconformanceDto from '../../../common/dataservice/dataTransferObject/nonconformanceDto'
 import NonconformCloseRequestDto from '../../../common/dataservice/dataTransferObject/nonconformCloseRequestDto'
 import NonconformProcessToCloseRequestDto from '../../../common/dataservice/dataTransferObject/NonconformProcessToCloseRequestDto';
+import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/NonconformanceGetRequestDto';
 
 class NcClosureController extends NonConformanceController {
     constructor(dataService, $state, $q) {
@@ -51,7 +52,9 @@ class NcClosureController extends NonConformanceController {
         this.causeDescription = null;
         this.physicalQuantity = null;
         this.dispositionInstructions = null;
+
         this.closureComments = null;
+        this.originalClosureComments = null;
         this.isClosureCommentsReadonly = true;
 
         this.isProcessButtonDisabled = false;
@@ -145,13 +148,19 @@ class NcClosureController extends NonConformanceController {
                 this.updateMemoFields();
             })
             .then(response => {
-                var loginId = this.user.getLoginId();
-                var data = this.nonconformanceDTO.data;
+                //var loginId = this.user.getLoginId();
+                //var data = this.nonconformanceDTO.data;
                 //Next Lock nonconformance record with the 'Nonconformances/Lock' server method.
                 //Get the ncsn value from NonconformCloseResponseDTO response and loginId and businessUnit from the current logged in user.
 
-                // nonconformanceLock(attachmentGrp, businessUnit, loginId, message, ncsn, ncnumber) {
-                return dataService.nonconformanceLock(null, data.businessUnit, loginId, data.message, data.ncsn, data.ncnumber)
+                var request = new NonconformanceGetRequestDto();
+
+                request.ncsn = null;
+                request.ncnumber= this.ncList.ncnumber;
+                request.loginId = this.userData.loginId;
+                request.businessUnit = this.userData.businessUnit;
+
+                return dataService.nonconformanceLock(request)
                     .then(lockResponse => {
                         $log.info('nonconformanceLock', lockResponse);
                         if (lockResponse.data.success) {
@@ -198,39 +207,74 @@ class NcClosureController extends NonConformanceController {
             this.navigateToList();
         };
 
-        this.clickProcess = () => {
-            $log.info('clickProcess');
-            //When the user presses the "Process" button, call the ProcessToClose server method.
-            //  If the response success value is "F" then display the errorMessage value.
-            //      Do not navigate to the Nonconformance Status screen.
-            //  If success = 'T' then,
-            //      Unlock the nonconformance before
-            //      navigating back to the Nonconformance Status list screen.
-            //this.dataService.NonconformanceClosureProcessToClose
+        this.processNonconformance = () => {
+            //  When the user presses the "Process" button,
+            //  call the ProcessToClose server method.
 
             var request = new NonconformProcessToCloseRequestDto();
 
-            request.attachmentGrp = this.nonconformanceDTO.data.ncLineLetters[0].attachmentGrp;
-            request.closeMtsn = this.nonconformanceDTO.data.ncLineLetters[0].closeMtsn;
-            request.ncLineClsPk = this.nonconformanceDTO.data.ncLineLetters[0].ncLineClsPk;
+            request.attachmentGrp = this.currentLineLetter.attachmentGrp;
+            request.closeMtsn = this.currentLineLetter.closeMtsn;
+            request.ncLineClsPk = this.currentLineLetter.ncLineClsPk;
             request.ncsn = this.nonconformanceDTO.data.ncsn;
             request.revision = this.nonconformanceDTO.data.revision;
             request.businessUnit = this.userData.businessUnit;
-            request.closureText = null; // TODO
-            request.isTextRevised = null; // TODO get memo
+            request.closureText = this.closureComments === 'null'? '' : this.closureComments;
+            request.isTextRevised = (this.closureComments !== this.originalClosureComments);
             request.loginId = this.userData.loginId;
-            request.masterBusinessUnit = this.userData.data.masterBusinessUnit;
+            request.masterBusinessUnit = this.userData.masterBusinessUnit;
             request.message = this.nonconformanceDTO.data.message;
             request.ncInspector = this.nonconformanceDTO.data.ncInspector;
             request.ncStatus = this.nonconformanceDTO.data.ncStatus;
             request.ncWhoResp = this.nonconformanceDTO.data.ncWhoResp;
             request.notifyAuthorWhenCls = this.nonconformanceDTO.data.ncType.notifyAuthorWhenCls;
+            $log.info('processNonconformance request', request);
+
+            return dataService.NonconformanceClosureProcessToClose(request);
         };
 
-        this.clickAllocateDeallocate = () => {
-            $log.info('clickAllocateDeallocate');
-            this.navigateToSerialNumbersAllocateCreate();
-        };
+        this.clickProcess = () => {
+            $log.info('clickProcess');
+            this.processNonconformance().then(response => {
+                $log.info('NonconformanceClosureProcessToClose response: ', response);
+
+                if (response.data.success && response.data.success.toLowerCase() === 't') {
+                    var request = new NonconformanceGetRequestDto();
+
+                    request.ncsn = null;
+                    request.ncnumber= this.ncList.ncnumber;
+                    request.loginId = this.userData.loginId;
+                    request.businessUnit = this.userData.businessUnit;
+                    $log.info("nonconformanceUnlock request", request);
+
+                    //      If success = 'T' then, Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
+                    dataService.nonconformanceUnlock(request).then(response => {
+                        if (response.data.success) {
+                            this.navigateToList();
+                        } else {
+                            var message = "Failed to unlock nonconformance.";
+                            $log.error(message, response);
+                            throw message;
+                        }
+                    });
+                } else {
+                    //      If the response success value is "F" then display the errorMessage value.
+                    //          Do not navigate to the Nonconformance Status screen.
+                    var message = '';
+                    if (response.data.errorMessage) {
+                        message = response.data.errorMessage;
+                    }else {
+                        message = response.data.message;
+                    }
+                    window.alert("Error Message from server: " + message);
+                }
+            });
+    };
+
+    this.clickAllocateDeallocate = () => {
+        $log.info('clickAllocateDeallocate');
+        this.navigateToSerialNumbersAllocateCreate();
+    };
 
         this.clickFirst = () => {
             $log.info('clickFirst');
@@ -332,7 +376,7 @@ class NcClosureController extends NonConformanceController {
 
             dataService.getMemo(closureCommentsMemoRequest)
                 .then(result => {
-                    this.closureComments = result.data.text || 'null';
+                    this.closureComments = this.originalClosureComments = result.data.text || 'null';
                     $log.info('closureCommentsMemo', [closureCommentsMemoRequest, result]);
                 });
 
