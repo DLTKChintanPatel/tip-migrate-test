@@ -21,6 +21,7 @@ class NcClosureController extends NonConformanceController {
         this.nonconformanceDTO = null;
         this.currentLineLetter = null;
         this.currentLineLetterIndex = null;
+        this.lineLetters = [];
 
         this.user = dataService.getUser();
         this.userData = this.user.getUserData();
@@ -53,105 +54,6 @@ class NcClosureController extends NonConformanceController {
         this.closureComments = null;
         this.isClosureCommentsReadonly = true;
 
-        //var request = {
-        //    "ncNumber":"PD00000076",
-        //    "businessUnit":"ORA",
-        //    "masterBusinessUnit":"MBU",
-        //    "loginId":"jmw",
-        //    "ncsn":null,
-        //    "securityGroups":["SUPERUSER"]
-        //}
-
-        //var response = {
-        //    "allowDocumentCreation": "T",
-        //    "allowEditKeyTaskData": "T",
-        //    "allowProcWcl": "T"
-        //    "alwReassign": "T",
-        //    "businessUnit": "ORA",
-        //    "dateModified": "2015-12-29",
-        //    "escsn": 1,
-        //    "highestLetter": "A1",
-        //    "lastEscLoginid": null,
-        //    "message": null,
-        //    "modLinkFrom": null,
-        //    "modLInkSN": null,
-        //    "ncCommodity": "MISC.MISC",
-        //    "ncDeptResp": null,
-        //    "ncFactoryCode": "MBUFACTORY",
-        //    "ncInspector": "jmw",
-        //    "ncLocation": null,
-        //    "ncLotControlled": "F",
-        //    "ncLotQty": 10,
-        //    "ncnumber": "PD00000076",
-        //    "ncPartCriticality": "MBU PARTCRITCDE",
-        //    "ncPn": "MK15000-1",
-        //    "ncProgramcode": null,
-        //    "ncQtyInsp": 1,
-        //    "ncQtyNc": 1,
-        //    "ncsn": 76,
-        //    "ncStatus": "CLS",
-        //    "ncSummary": "Test Closed NC",
-        //    "ncWhoResp": "jmw",
-        //    "nextEscDate": null,
-        //    "nonconformPk": 5567,
-        //    "operationCode": "INSP",
-        //    "revision": 6,
-        //    "stepOrder": 20,
-        //    "stepOrderSub": 1,
-        //    "taskPlanComplete": "F",
-        //    "whoModified": "jmw",
-        //    "workOrder": "JMW122715-10",
-        //    "secApprGroups": [
-        //      "QE",
-        //      "jmw"
-        //    ],
-        //    "ncLineLetters": [
-        //      {
-        //          "attachmentGrp": 0,
-        //          "causeCode": "MWI",
-        //          "causeLongDesc": "MWI test mbu bu",
-        //          "childDocNcsn": null,
-        //          "childStatus": null
-        //          "closeMtsn": 191,
-        //          "costOfQuality": null,
-        //          "defectCode": "MBU",
-        //          "defectLocation": "MASTER DEFFECT LOCATION",
-        //          "defectQty": 1,
-        //          "defLongDesc": "MBU Defect",
-        //          "detailTaskPlanReq": "F",
-        //          "disLongDesc": "Always accept - MBU",
-        //          "dispMtsn": 190,
-        //          "disposition": "ACC",
-        //          "dispPn": null,
-        //          "dispPnSn": null,
-        //          "lineNumber": 1,
-        //          "lineQty": 1,
-        //          "lineQty1": 1,
-        //          "ncLetter": "A",
-        //          "nclineAttachmentGrp": 0,
-        //          "ncLineClsPk": 3173,
-        //          "nclinedAttachmentGroup": 0,
-        //          "nclineMtsn": 189,
-        //          "physicalQty": 1,
-        //          "processCode": null,
-        //          "processDesc": null,
-        //          "referenceDesignator": null,
-        //          "serialNumbers": [
-        //            "MK90122"
-        //          ],
-        //      }
-        //    ],
-        //    "ncType": {
-        //        "autoCloseAfterTaskPlan": "T",
-        //        "mustEnterClosureComment": "N",
-        //        "notifyAuthorWhenCls": "T"
-        //        "restrictCls": "F",
-        //    },
-        //    "serialNumbers": [
-        //      "MK90122"
-        //    ],
-        //}
-
         this.isProcessButtonDisabled = false;
         this.isTaskPlanHidden = false;
         this.isReassignDisabled = false;
@@ -181,7 +83,11 @@ class NcClosureController extends NonConformanceController {
                 //Disposition Attach Bar - view only - NCLetter.nclinedAttachmentGroup
                 //Nonconformance Description Attach Bar - standard - view only - NCLetter.nclineAttachmentGrp
 
-                this.updateLineLetter(this.nonconformanceDTO.data.ncLineLetters[0]);
+                if (this.nonconformanceDTO.data.ncLineLetters.length > 0) {
+                    this.lineLetters = this.nonconformanceDTO.data.ncLineLetters;
+                    this.currentLineLetterIndex = 0;
+                    this.updateLineLetter(0);
+                }
 
                 this.assignedTo = data.ncWhoResp || 'null';
                 this.letterHighest = data.highestLetter || 'null';
@@ -333,14 +239,25 @@ class NcClosureController extends NonConformanceController {
 
         this.clickPrevious = () => {
             $log.info('clickPrevious');
+            if (this.currentLineLetterIndex > 0) {
+                this.updateLineLetter(this.currentLineLetterIndex - 1);
+            } else {
+                // noop. the button should probably be disabled
+            }
         };
 
         this.clickNext = () => {
             $log.info('clickNext');
+            if (this.currentLineLetterIndex < this.lineLetters.length - 1) {
+                this.updateLineLetter(this.currentLineLetterIndex + 1);
+            } else {
+                // noop. the button should probably be disabled
+            }
         };
 
         this.clickLast = () => {
             $log.info('clickLast');
+            this.updateLineLetter(this.lineLetters.length - 1);
         };
 
         this.clickAdd = () => {
@@ -363,6 +280,9 @@ class NcClosureController extends NonConformanceController {
         this.updateLineLetter = (index) => {
             // todo add some error checking
             this.currentLineLetter = this.nonconformanceDTO.data.ncLineLetters[index];
+            this.currentLineLetterIndex = index;
+
+            $log.info('currentLineLetter and currentLineLetterIndex', [this.currentLineLetter, this.currentLineLetterIndex]);
 
             this.causeCode = this.currentLineLetter.causeCode || 'null';
             this.causeDescription = this.currentLineLetter.causeLongDesc || 'null';
@@ -405,7 +325,7 @@ class NcClosureController extends NonConformanceController {
             dataService.getMemo(closureCommentsMemoRequest)
                 .then(result => {
                     this.closureComments = result.data.text || 'null';
-                    $log.warn('closureCommentsMemo', [closureCommentsMemoRequest, result]);
+                    $log.info('closureCommentsMemo', [closureCommentsMemoRequest, result]);
                 });
 
             //Disposition Instructions - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
@@ -418,7 +338,7 @@ class NcClosureController extends NonConformanceController {
             dataService.getMemo(dispositionInstructionsMemoRequest)
                 .then(result => {
                     this.dispositionInstructions = result.data.text || 'null';
-                    $log.warn('dispositionInstructionsMemo', [dispositionInstructionsMemoRequest, result]);
+                    $log.info('dispositionInstructionsMemo', [dispositionInstructionsMemoRequest, result]);
                 });
 
             //Nonconformance Description - text - memo (text area) is lazy loaded with a server side call to getMemoText().
@@ -431,7 +351,7 @@ class NcClosureController extends NonConformanceController {
             dataService.getMemo(nonconformanceDescriptionMemoRequest)
                 .then(result => {
                     this.ncDescription = result.data.text || 'null';
-                    $log.warn('nonconformanceDescriptionMemo', [nonconformanceDescriptionMemoRequest, result]);
+                    $log.info('nonconformanceDescriptionMemo', [nonconformanceDescriptionMemoRequest, result]);
                 });
         };
     }

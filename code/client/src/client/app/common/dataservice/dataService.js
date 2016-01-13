@@ -34,8 +34,7 @@ class DataService{
         let url = this.API_BASE_URL + api;
         let queryJson = angular.toJson(queryData);
 
-        $log.info('DataService::doPut to: ', url);
-        $log.info('DataService::doPut parms: ', queryData);
+        $log.info('DataService::doPut Url and parameters: ', [url, queryData]);
 
         return HTTP.get(this).put(url, queryJson);
         /*
