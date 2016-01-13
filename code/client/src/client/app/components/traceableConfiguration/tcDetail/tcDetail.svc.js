@@ -48,9 +48,19 @@ class TcDetailService
         return this.dataService.getTcDetailDropdowns(newQry).then(result => result.data);      
   }
 
+  getViewConfiguation(qryParms){
+      $log.info('getViewConfiguation()', qryParms);
+        return this.dataService.getViewConfiguation(qryParms).then(result => result.data);            
+  }
+
   checkTcLlDups(qryParms){
       $log.info('checkTcLlDups()', qryParms);
         return this.dataService.checkTcLlDups(qryParms).then(result => result.data);            
+  }
+
+  checkPartNumber(qryParms){
+      $log.info('checkPartNumber()', qryParms);
+        return this.dataService.checkPartNumber(qryParms).then(result => result.data);            
   }
 
   getTcNewDataRowObjDefaults(data){

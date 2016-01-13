@@ -95,12 +95,20 @@ class DataService{
         return this.doPut('traceableConfiguration/getPickListValues',qryParms);
     }
 
+    getViewConfiguation (qryParms) {
+        return this.doPut('viewTracableConfiguration',qryParms);
+    }
+
     getIpInspectionDetailsMemo(qryParms){
         return this.doPut('IPInspection/memotext',qryParms);
     }
 
     checkTcLlDups(qryParms){
         return this.doPut('traceableConfiguration/checkDupSNPNinLL',qryParms);
+    }
+
+    checkPartNumber (qryParms) {
+        return this.doPut('traceableConfiguration/validatePartNumber ',qryParms);
     }
 
     getIpStandardRemarkData(){
