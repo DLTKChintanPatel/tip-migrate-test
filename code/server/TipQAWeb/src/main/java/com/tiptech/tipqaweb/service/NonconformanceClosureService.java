@@ -156,7 +156,7 @@ public class NonconformanceClosureService {
         //If task plan is not complete, we can not continue.
         if (!nonconformanceClosureDAO.isTaskPlanComplete(businessUnit, masterBusinessUnit, ncsn)){
             response.setSuccess("F");
-            response.setErrorMessage("TaskPlan");
+            response.setErrorMessage("TaskPlan is not complete");
             return response;
         }
         //Future functionality for email update:
