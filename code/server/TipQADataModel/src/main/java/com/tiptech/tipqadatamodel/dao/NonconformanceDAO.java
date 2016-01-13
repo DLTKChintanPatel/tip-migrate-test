@@ -669,7 +669,7 @@ public class NonconformanceDAO extends BaseDAO {
             sql.append("  (select DISPOSITION from NCLINE_D where NCLINE_D.NCSN = NC_SERIAL_DISP.NCSN ");
             sql.append("  and NCLINE_D.NC_LETTER = NC_SERIAL_DISP.NC_LETTER ");
             sql.append("  and NCLINE_D.LINE_NUMBER = NC_SERIAL_DISP.LINE_NUMBER) ");
-            sql.append("  and G_DISP_CODES.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT), ");
+            sql.append("  and G_DISP_CODES.BUSINESS_UNIT in (NC_SERIAL_DISP.BUSINESS_UNIT, :MBU), ");
         } else {
             sql.append(" '',");
         }
@@ -681,6 +681,9 @@ public class NonconformanceDAO extends BaseDAO {
         
         query.setParameter("NCSN", aNonconformance.getNcsn());
         query.setParameter("BUSINESS_UNIT", aNonconformance.getBusinessUnit());
+        if(fromTable.equalsIgnoreCase("NC_SERIAL_DISP")){
+            query.setParameter("MBU", "MBU" );  //wip. 
+        }
         query.setParameter("QA_ORDER_NUMBER", aNonconformance.getWorkOrder());
         query.setParameter("NCNUMBER", aNonconformance.getNcnumber());
         query.setParameter("DATE_MODIFIED", dateUtils.getCurrentSQLDate());  //JPC 12/27/15
@@ -692,7 +695,7 @@ public class NonconformanceDAO extends BaseDAO {
     private GWorkOrderOperationSteps getUploadSteps(Nonconform aNonconformance) {
         StringBuilder sql = new StringBuilder(2048);
         
-        sql.append("select HOST_ORGANIZATION, OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP ");
+        sql.append("select * ");  //HOST_ORGANIZATION, OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP
         sql.append(" from G_WORK_ORDER_OPERATION_STEPS ");
         sql.append(" where WORK_ORDER = :WORK_ORDER ");
         sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
@@ -704,8 +707,8 @@ public class NonconformanceDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
-        Long stepOrder = aNonconformance.getStepOrder() == null ? 0 : new Long(aNonconformance.getStepOrder());
-        Long subStepOrder = aNonconformance.getStepOrderSub() == null ? 1 : new Long(aNonconformance.getStepOrderSub());
+        Long stepOrder = aNonconformance.getStepOrder() == null ? 0 : aNonconformance.getStepOrder();
+        Long subStepOrder = aNonconformance.getStepOrderSub() == null ? 1 :aNonconformance.getStepOrderSub();
         
         query.addEntity(GWorkOrderOperationSteps.class);
         query.setParameter("WORK_ORDER", aNonconformance.getWorkOrder());
