@@ -86,7 +86,7 @@
                                 <div class="row">
                                     <div class="col-sm-12">
                                         <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.completable" data-toggle="modal" data-target="#myModal" ng-click="vm.clickComplete()">Complete</button>
-                                        <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickApproval()">Approval</button>
+                                        <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.approvalAllowed" ng-click="vm.clickApproval()">Approval</button>
                                     </div>
                                 </div>
                             </div>
@@ -116,10 +116,10 @@
         <div class="col-sm-4">
             <div class="well">
                 <span>Component: Add/Remove</span>
-                <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickComponentPlus()">
+                <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.allowInsertNewRows" ng-click="vm.clickComponentPlus()">
                     <span class='glyphicon glyphicon-plus'></span>
                 </button>
-                <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickComponentMinus()">
+                <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.allowDeleteRows" ng-click="vm.clickComponentMinus()">
                     <span class='glyphicon glyphicon-minus'></span>
                 </button>
             </div>
