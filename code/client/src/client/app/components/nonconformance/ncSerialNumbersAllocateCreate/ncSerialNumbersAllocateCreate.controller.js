@@ -72,6 +72,7 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
                 }
             }
         }
+        this.ncCreateObj.updateNCValues();
         this.navigateToCreate(this.ncCreateObj, null, this.ncCreateObj.ncSerial);
     }
     
