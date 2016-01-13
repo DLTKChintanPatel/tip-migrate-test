@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.beanutils.BeanUtils;
@@ -199,7 +200,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT 1 \n");
+        sql.append("SELECT COUNT(*) \n");
         sql.append("FROM NC_TASK_PLAN, NC_TASK_CODE \n");
         sql.append("WHERE NC_TASK_PLAN.TASK_CODE = NC_TASK_CODE.TASK_CODE \n");
         sql.append("AND NC_TASK_PLAN.BUSINESS_UNIT = NC_TASK_CODE.BUSINESS_UNIT \n");
@@ -225,7 +226,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         query.setParameter("ncsn", ncsn);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("masterBusinessUnit", masterBusinessUnit);
-        return (query.uniqueResult() == null);
+        return ((BigDecimal) query.uniqueResult() == BigDecimal.ZERO);
     }
     
     public List<String[]> getAffectedNCSerials(String businessUnit, String masterBusinessUnit, Long ncsn){
