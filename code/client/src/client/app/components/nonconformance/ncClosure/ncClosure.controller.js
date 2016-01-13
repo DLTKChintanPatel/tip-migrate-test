@@ -233,8 +233,12 @@ class NcClosureController extends NonConformanceController {
         };
 
         this.clickFirst = () => {
-            $log.info('clickFirst', this.nonconformanceDTO);
-            this.updateLineLetter(0);
+            $log.info('clickFirst');
+            if (this.currentLineLetterIndex === 0) {
+                // noop
+            } else {
+                this.updateLineLetter(0);
+            }
         };
 
         this.clickPrevious = () => {
@@ -257,7 +261,11 @@ class NcClosureController extends NonConformanceController {
 
         this.clickLast = () => {
             $log.info('clickLast');
-            this.updateLineLetter(this.lineLetters.length - 1);
+            if (this.lineLetters.length - 1 === this.currentLineLetterIndex) {
+                // noop
+            } else {
+                this.updateLineLetter(this.lineLetters.length - 1);
+            }
         };
 
         this.clickAdd = () => {
