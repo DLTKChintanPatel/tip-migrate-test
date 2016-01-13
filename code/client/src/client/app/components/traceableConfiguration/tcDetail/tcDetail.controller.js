@@ -15,6 +15,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.allowDeleteRows = false;
         this.allowInsertNewRows = false;
         this.approvalAllowed = false;
+        this.baseAllowDeleteRows = this.allowDeleteRows;
         this.completable = false;
         this.componentPartNumberFilter = "";
         this.curEditRow = {};
@@ -37,6 +38,19 @@ class TcDetailController extends TraceableConfigurationController {
         this.successCheck = "F";
         this.lowerLevelCommentsEditable = false;
          
+        var curPage = this;
+        this.closeEvent = function(event){
+            if(event.data === 'iframe_close'){
+                curPage.clickSave();
+            }
+        }
+        if(window.addEventListener){
+            window.addEventListener("message",this.closeEvent, false);
+        }    
+        else{
+            attachEvent("onmessage", this.closeEvent);
+        }
+        
         this.clickUpperLevelCommentsPaperclip = () => {
             $log.info("clickUpperLevelCommentsPaperclip");
         };
@@ -88,13 +102,14 @@ class TcDetailController extends TraceableConfigurationController {
     };
     clickDrillDown(){
             $log.info("clickDrillDown");
-            let dataGrid = $('#gridContainer').dxDataGrid('instance');
-            let queryData = dataGrid.getSelectedRowsData();
-            $log.info("clickDrillDown:queryData", queryData);
-             queryData.ulSerialNumber = queryData.llSerialNumber;
-             queryData.ulPartNumber = queryData.llPartNumber;
-             queryData.orderNum = queryData.workOrder;
-            this.getGridAndData(queryData);
+            let queryData = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0];
+            if (angular.isObject(queryData)){                
+                $log.info("clickDrillDown:queryData", queryData);
+                queryData.ulSerialNumber = queryData.llSerialNumber;
+                queryData.ulPartNumber = queryData.llPartNumber;
+                queryData.orderNum = queryData.workOrder;
+                this.getGridAndData(queryData);
+            }
     };
         
     clickComponentPlus(){
@@ -138,26 +153,25 @@ class TcDetailController extends TraceableConfigurationController {
             }
     }
     onUlCommentsChange(){
-        //Set the isTextReviced = true;
         this.isUlTextRevised = true;
     }
     onLlCommentsChange(){
         $log.info("onLlCommentsChange");
          var data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
-        //TODO finish!
         $log.info("onLlCommentsChange:data", data);
         data.llcustText = this.lowerLevelMemo;
         data.isTextRevised = true;
-        // and set the value for the row.
     }    
     onChange(){
             $log.info("onChange Filter");
               $("#gridContainer").dxDataGrid('instance').filter(["Part Number", "startswith", this.componentPartNumberFilter]);
     }
+    
+    // Upper level navigation buttons.  First, Last, Next, Previous
     clickFirst(){
         $log.info("clickFirst");
         if (this.validateChanges()){
-            this.applyChanges();
+            this.applyChanges(false);
             let data = this.traceConfig.getTcData().tclist;
             let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
             if (curIndex != 0){
@@ -168,7 +182,7 @@ class TcDetailController extends TraceableConfigurationController {
     clickPrevious(){
         $log.info("clickPrevious");
         if (this.validateChanges()){
-            this.applyChanges();
+            this.applyChanges(false);
             let data = this.traceConfig.getTcData().tclist;
             let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
             let newIndex = curIndex-1;
@@ -180,7 +194,7 @@ class TcDetailController extends TraceableConfigurationController {
     clickNext(){
         $log.info("clickNext");
         if (this.validateChanges()){
-            this.applyChanges();
+            this.applyChanges(false);
             let data = this.traceConfig.getTcData().tclist;
             let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
             let newIndex = curIndex+1;
@@ -192,7 +206,7 @@ class TcDetailController extends TraceableConfigurationController {
     clickLast(){
         $log.info("clickLast");
         if (this.validateChanges()){
-            this.applyChanges();
+            this.applyChanges(false);
             let data = this.traceConfig.getTcData().tclist;
             let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
             if (curIndex != data.length-1){
@@ -213,6 +227,15 @@ class TcDetailController extends TraceableConfigurationController {
         
         $("#gridContainer").dxDataGrid('instance').selectRows(this.curEditRow, false);                
     }
+    clickContinueSave(){
+        $log.info('clickContinueSave');
+        angular.element('#unfinishedConfig').modal('hide');  
+        this.applyChanges(true);
+    }
+    clickStopSave(){
+        $log.info('clickStopSave');
+        angular.element('#unfinishedConfig').modal('hide');
+    }
     clickHideWarning(){
         $log.info('clickHideWarning');
         angular.element('#warningMess').modal('hide');
@@ -220,14 +243,14 @@ class TcDetailController extends TraceableConfigurationController {
     clickViewConfiguration(){
         $log.info("clickViewConfiguration");
         if (this.validateChanges()){
-            this.applyChanges();
+            this.applyChanges(false);
             this.$state.go("app.traceableconfiguration.tcdetailconfiguration");
         }
     };
     clickApproval(){
         $log.info("clickApproval");
         if (this.validateChanges()){
-            this.applyChanges();
+            this.applyChanges(false);
              //TODO need to finish ****************************************************************************************
              if ("SomeSkill" === this.traceConfig.getTcData().deviceApprSkillLevel){
                 this.$state.go("app.traceableconfiguration.tcdeviceapproval");
@@ -251,25 +274,37 @@ class TcDetailController extends TraceableConfigurationController {
             this.tcDetailService.getViewConfiguation(parms)
                 .then(result => { 
                     $log.info('clickComplete:returned result',  result);
-            //TODO need to finish
-                    
+                    let res = result.viewConfigurationList.filter((el) => {
+                        return el.serialNumber === this.serialNumber &&
+                        el.partNumber === this.partNumber &&
+                        el.isConfigComplete !== 'T';
                     });
+                    
+                    if (res.length > 0){
+                        this.warningMessage = "There is at least one lower level record of this Traceable Configuration that is also an upper level Traceable Configuration record, and it is not completed.<br><br>" +
+                        "Do you wish to continue and complete this Traceable Configuration regardless of incomplete lower level Traceable Configurations?";
+                        angular.element('#warningMess').modal('show');      
+                    }
+                    else{
+                        this.applyChanges(true);
+                    }
+                });
        }
     };
     clickSave(){
         $log.info("clickSave");
         if (this.validateChanges()){
-            this.applyChanges();
+            this.applyChanges(false);
             this.$state.go("app.traceableconfiguration.tclist");
         }
     };
     clickApplyChanges(){
         $log.info("clickApplyChanges");
        if (this.validateChanges()){
-           this.applyChanges();       
+           this.applyChanges(false);       
        }
     };
-    applyChagnes(){
+    applyChanges(isConfigComplete){
         let baseData = this.traceConfig.getTcData();
             var saveObj = {};
             saveObj.message = null;
@@ -285,7 +320,7 @@ class TcDetailController extends TraceableConfigurationController {
             saveObj.attachmentGrp = baseData.attachmentGrp;// 0;
             saveObj.isAttachmentRevised =  this.isUlAttachmentRevised ? "T" : "F";
             saveObj.businessUnit = baseData.businessUnit;//"ORA";
-            saveObj.completingConfig =  false;
+            saveObj.completingConfig =  isConfigComplete;
             saveObj.loginId = baseData.loginId;//"jmw";
             saveObj.lowerConfigurationList = this.store._array;
             $log.info('clickApplyChanges:Save Parms',  saveObj);
@@ -297,6 +332,9 @@ class TcDetailController extends TraceableConfigurationController {
                     queryData.substWorkOrder = this.substWorkOrder;
                     this.setDataElements(result, queryData);
                     });
+            if(isConfigComplete){
+                angular.element('#myModal').modal('show');
+            }
     }
     validateChanges(ignoreIsRevised){
          let cont = true;
@@ -479,6 +517,13 @@ class TcDetailController extends TraceableConfigurationController {
                         this.lowerLevelMemo = results;          
                         data.llcustText = this.lowerLevelMemo;
                     });
+            }
+            // If they have insert but not delete, they need to be able to delete the rows they inserted.
+            if (data.isInserted){
+                this.allowDeleteRows = true;
+            }
+            else {
+                this.allowDeleteRows = this.baseAllowDeleteRows;
             }
         }
         else{
@@ -663,6 +708,7 @@ class TcDetailController extends TraceableConfigurationController {
             $log.warn('setupData', setupData);
             this.allowInsertNewRows = (data.isConfigComplete === 'F' && setupData.allowLowerConfigInsert === 'T')
             this.allowDeleteRows = (data.isConfigComplete === 'F' && setupData.lowerConfigDel === 'T')
+            this.baseAllowDeleteRows = this.allowDeleteRows;
             this.completable = (data.isConfigComplete === 'F' && setupData.allowConfigComplete === 'T');
             this.approvalAllowed = (setupData.allowDeviceApprConfig === 'T' && (data.isConfigComplete === 'T' || setupData.allowDevhistPriorConfig === 'T'));
             this.serialNumber = data.ulSerialNumber;
