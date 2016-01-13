@@ -114,6 +114,8 @@ public class NonconformanceService {
         
         syncSerials(nclines, traceableElements, serialCreates);
         
+        ncResponse.setStepOrder(nonconformance.getStepOrder().toString());  //Long to string. 
+        ncResponse.setStepOrderSub(nonconformance.getStepOrderSub().toString());
         ncResponse.setNcline(nclines);
         ncResponse.setSerialMaster(traceableElements);
         ncResponse.setSerialCreate(serialCreates);
