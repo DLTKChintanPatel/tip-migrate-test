@@ -193,8 +193,21 @@ class NcClosureController extends NonConformanceController {
             this.navToShowHeader();
         };
 
+        this.saveNonconformance = () => {
+            //  When the user presses the "Save" button or navigates to another NC Letter using the navigation arrows,
+            //      any pending changes to the Closure Comments text area need to be saved and
+            //      the Nonconformance unlocked.
+
+            //  Call the NonconformanceCloseSave server method.
+            //  Update the revision field with the revision response value and
+            //  update the Closure Comments text area using the closeMtsn return value.
+            //  Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
+
+        };
+
         this.clickSave = () => {
-            $log.info('showclickSaveHeader');
+            // TODO call savenonconformance
+            $log.info('showclickSave');
             this.navigateToList();
         };
 
