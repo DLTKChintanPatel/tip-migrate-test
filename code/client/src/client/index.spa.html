@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>
         function listener(event){
-            if (event.data == 'iframe_close') {
-              //ignore and let the message pass to other listeners.  
+            if (event.data === 'iframe_close') {
+              //ignore and let the message pass to other listeners.
             } else {
                 var data = JSON.parse(event.data);
                 if(data.command === undefined) {
-                    console.log("Storing data into localStorage " + JSON.stringify(event.data));
+                    console.log("Storing data into localStorage ", data);
                     localStorage.setItem('ngStorage-initialData', JSON.stringify(event.data));
                     parent.postMessage('DataReceived', '*');
                 }else{

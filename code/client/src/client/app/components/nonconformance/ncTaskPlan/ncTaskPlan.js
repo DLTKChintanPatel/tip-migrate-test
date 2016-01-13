@@ -19,8 +19,7 @@ let ncTaskPlanModule = angular.module('ncTaskPlan', [
                 url: '/nctaskplan',
                 template: '<nctaskplan></nctaskplan>',
                 params: {
-                    ncNumber: '1235',
-                    ncStatus: 'WCL', 
+                    ncList:null,
                     allowEditKeyTaskData: 'T'
                 }
             });

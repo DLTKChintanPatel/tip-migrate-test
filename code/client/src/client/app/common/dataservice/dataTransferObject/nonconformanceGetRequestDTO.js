@@ -2,8 +2,10 @@
 
 import BaseDto from './baseDto';
 
-class NonconformanceGetRequestDTO {
+class NonconformanceGetRequestDto extends BaseDto {
     constructor() {
+        super();
+
         this.ncsn = null;
         this.ncnumber = null;
         this.loginId = null;
@@ -11,4 +13,4 @@ class NonconformanceGetRequestDTO {
     }
 }
 
-export default NonconformanceGetRequestDTO;
+export default NonconformanceGetRequestDto;
