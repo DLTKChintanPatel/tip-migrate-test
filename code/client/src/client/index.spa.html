@@ -8,6 +8,7 @@
         function listener(event){
             if (event.data === 'iframe_close') {
               //ignore and let the message pass to other listeners.
+              console.log("Received iframe_close message.");
             } else {
                 var data = JSON.parse(event.data);
                 if(data.command === undefined) {
