@@ -16,6 +16,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.allowInsertNewRows = false;
         this.approvalAllowed = false;
         this.baseAllowDeleteRows = this.allowDeleteRows;
+        this.stopNav = false;
         this.completable = false;
         this.componentPartNumberFilter = "";
         this.curEditRow = {};
@@ -121,12 +122,14 @@ class TcDetailController extends TraceableConfigurationController {
     clickComponentMinus(){
             $log.info("clickComponentMinus");
             let dataGrid = $('#gridContainer').dxDataGrid('instance');
+            let theKey = null;
             let indices = dataGrid.getSelectedRowKeys().map(function(key){
+                theKey = key;
                 return dataGrid.getRowIndexByKey(key);
             });
             
-            key.isDeleted = true;
-            angular.merge(this.rowDelta, key);
+            $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0].isDeleted = true;
+            angular.merge(this.rowDelta, theKey);
             dataGrid.deleteRow(indices[0]);
      };
      onGridContentReady(){
@@ -170,48 +173,36 @@ class TcDetailController extends TraceableConfigurationController {
     // Upper level navigation buttons.  First, Last, Next, Previous
     clickFirst(){
         $log.info("clickFirst");
-        if (this.validateChanges()){
-            this.applyChanges(false);
-            let data = this.traceConfig.getTcData().tclist;
-            let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
-            if (curIndex != 0){
-                this.getGridAndData(data[0]); 
-            }
-       }
+        let data = this.traceConfig.getTcData().tclist;
+        let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
+        if (curIndex != 0){
+            this.getGridAndData(data[0]); 
+        }
     };
     clickPrevious(){
         $log.info("clickPrevious");
-        if (this.validateChanges()){
-            this.applyChanges(false);
-            let data = this.traceConfig.getTcData().tclist;
-            let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
-            let newIndex = curIndex-1;
-            if (newIndex >= 0){
-                this.getGridAndData(data[newIndex]); 
-            }
-       }
+        let data = this.traceConfig.getTcData().tclist;
+        let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
+        let newIndex = curIndex-1;
+        if (newIndex >= 0){
+            this.getGridAndData(data[newIndex]); 
+        }
     };
     clickNext(){
         $log.info("clickNext");
-        if (this.validateChanges()){
-            this.applyChanges(false);
-            let data = this.traceConfig.getTcData().tclist;
-            let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
-            let newIndex = curIndex+1;
-            if (newIndex < data.length){
-                this.getGridAndData(data[newIndex]); 
-            }
-       }
+        let data = this.traceConfig.getTcData().tclist;
+        let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
+        let newIndex = curIndex+1;
+        if (newIndex < data.length){
+            this.getGridAndData(data[newIndex]); 
+        }
     };
     clickLast(){
         $log.info("clickLast");
-        if (this.validateChanges()){
-            this.applyChanges(false);
-            let data = this.traceConfig.getTcData().tclist;
-            let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
-            if (curIndex != data.length-1){
-                this.getGridAndData(data[data.length-1]); 
-            }
+        let data = this.traceConfig.getTcData().tclist;
+        let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
+        if (curIndex != data.length-1){
+            this.getGridAndData(data[data.length-1]); 
        }
     };
     clickValidDup(){
@@ -242,10 +233,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
     clickViewConfiguration(){
         $log.info("clickViewConfiguration");
-        if (this.validateChanges()){
-            this.applyChanges(false);
-            this.$state.go("app.traceableconfiguration.tcdetailconfiguration");
-        }
+        this.$state.go("app.traceableconfiguration.tcdetailconfiguration");
     };
     clickApproval(){
         $log.info("clickApproval");
@@ -304,85 +292,90 @@ class TcDetailController extends TraceableConfigurationController {
            this.applyChanges(false);       
        }
     };
+
     applyChanges(isConfigComplete){
         let baseData = this.traceConfig.getTcData();
-            var saveObj = {};
-            saveObj.message = null;
-            saveObj.ulSerialNumber = baseData.ulSerialNumber;//"MK-UP-0119";
-            saveObj.ulPartNumber = baseData.ulPartNumber;//"MK-UPPER-1";
-            saveObj.ulOperation = baseData.ulOperation;//"ASBLT";
-            saveObj.ulsn = baseData.ulsn;//286;
-            saveObj.ulRev = baseData.ulRev;//3.003;
-            saveObj.whoModified = baseData.loginId;//"jmw";
-            saveObj.ulConfigMTSN =  baseData.ulConfigMTSN;//0;
-            saveObj.configText =  this.upperLevelComments = "";
-            saveObj.isTextRevised = this.isUlTextRevised;
-            saveObj.attachmentGrp = baseData.attachmentGrp;// 0;
-            saveObj.isAttachmentRevised =  this.isUlAttachmentRevised ? "T" : "F";
-            saveObj.businessUnit = baseData.businessUnit;//"ORA";
-            saveObj.completingConfig =  isConfigComplete;
-            saveObj.loginId = baseData.loginId;//"jmw";
-            saveObj.lowerConfigurationList = this.store._array;
-            $log.info('clickApplyChanges:Save Parms',  saveObj);
-            this.tcDetailService.applyChangesToTcConfiguration(saveObj)
-                .then(result => { 
-                    $log.info('clickApplyChanges:returned result',  result);
-                    let queryData = {};
-                    queryData.businessUnit = this.$stateParams.data.businessUnit;
-                    queryData.substWorkOrder = this.substWorkOrder;
-                    this.setDataElements(result, queryData);
-                    });
-            if(isConfigComplete){
-                angular.element('#myModal').modal('show');
-            }
+        var saveObj = {};
+        saveObj.message = null;
+        saveObj.ulSerialNumber = baseData.ulSerialNumber;//"MK-UP-0119";
+        saveObj.ulPartNumber = baseData.ulPartNumber;//"MK-UPPER-1";
+        saveObj.ulOperation = baseData.ulOperation;//"ASBLT";
+        saveObj.ulsn = baseData.ulsn;//286;
+        saveObj.ulRev = baseData.ulRev;//3.003;
+        saveObj.whoModified = baseData.loginId;//"jmw";
+        saveObj.ulConfigMTSN =  baseData.ulConfigMTSN;//0;
+        saveObj.configText =  this.upperLevelComments = "";
+        saveObj.isTextRevised = this.isUlTextRevised;
+        saveObj.attachmentGrp = baseData.attachmentGrp;// 0;
+        saveObj.isAttachmentRevised =  this.isUlAttachmentRevised ? "T" : "F";
+        saveObj.businessUnit = baseData.businessUnit;//"ORA";
+        saveObj.completingConfig =  isConfigComplete;
+        saveObj.loginId = baseData.loginId;//"jmw";
+        saveObj.lowerConfigurationList = this.store._array;
+        $log.info('clickApplyChanges:Save Parms',  saveObj);
+        this.tcDetailService.applyChangesToTcConfiguration(saveObj)
+            .then(result => { 
+                $log.info('clickApplyChanges:returned result',  result);
+                let queryData = {};
+                queryData.businessUnit = this.$stateParams.data.businessUnit;
+                queryData.substWorkOrder = this.substWorkOrder;
+                this.setDataElements(result, queryData);
+                this.stopNav = false;
+                });
+        if(isConfigComplete){
+            angular.element('#myModal').modal('show');
+        }
     }
-    validateChanges(ignoreIsRevised){
+    validateChanges(validateAll){
          let cont = true;
          //check if TraceBy match given info
-        cont = this.checkTraceByValues();
+        cont = this.checkTraceByValues(validateAll);
          
-        if (cont && (ignoreIsRevised || this.isUlTextRevised || this.isUlAttachmentRevised)){
+        if (cont && (validateAll || this.isUlTextRevised || this.isUlAttachmentRevised)){
             cont = this.matchSnPartNumFromLlToUl();
         }
         if (cont){
             let e = {};
             let cont = true;
             this.store._array.forEach(function(element) {
-                e.key = element.id;
-                if (cont){
-                    let rtnObj = this.checkDoubles(e);
-                    cont = rtnObj.result;                    
-                    if (cont)
-                    {
-                        cont = this.checkDupCount(rtnObj, element);
-                    }
-                    else{
-                       cont = false;                       
-                    }
+                if (element.isInserted === 'T' || element.isModified === 'T' || validateAll){
+                    e.key = element.id;
+                    if (cont){
+                        let rtnObj = this.checkDoubles(e);
+                        cont = rtnObj.result;                    
+                        if (cont){
+                            cont = this.checkDupCount(rtnObj, element);
+                        }
+                        else{
+                        cont = false;                       
+                        }
+                    }                    
                 }
             }, this);
             return cont;            
         }
     }
-    checkTraceByValues(){
+    checkTraceByValues(validateAll){
          $log.info('checkTraceByValues');
         let errorObj = {};
         let cont = true;
         this.store._array.forEach(function(element) {
-            if (cont && element.traceBySerialNumber == 'T' && (element.llSerialNumber === null || element.llSerialNumber.length == 0)){
-                cont = false;
-                this.warningMessage = "When Trace By Serial Number is true, you need to provide a Serial Number.";
-                errorObj = element;
-            }
-            else if (cont && element.traceByLotCode == 'T' && (element.lotCode === null || element.lotCode.length == 0 )){
-                cont = false;
-                this.warningMessage = "When Trace By Lot Code is true, you need to provide a Lot Code.";
-                errorObj = element;
-            }
-            else if (cont && element.traceByHeatCode == 'T' && (element.heatCode === null || element.heatCode.length == 0)){
-                cont = false;
-                this.warningMessage = "When Trace By Heat Code is true, you need to provide a Heat Code.";
-                errorObj = element;
+            if (element.isInserted === 'T' || element.isModified === 'T' || validateAll){
+                if (cont && element.traceBySerialNumber == 'T' && (element.llSerialNumber === null || element.llSerialNumber.length == 0)){
+                    cont = false;
+                    this.warningMessage = "When Trace By Serial Number is true, you need to provide a Serial Number.";
+                    errorObj = element;
+                }
+                else if (cont && element.traceByLotCode == 'T' && (element.lotCode === null || element.lotCode.length == 0 )){
+                    cont = false;
+                    this.warningMessage = "When Trace By Lot Code is true, you need to provide a Lot Code.";
+                    errorObj = element;
+                }
+                else if (cont && element.traceByHeatCode == 'T' && (element.heatCode === null || element.heatCode.length == 0)){
+                    cont = false;
+                    this.warningMessage = "When Trace By Heat Code is true, you need to provide a Heat Code.";
+                    errorObj = element;
+                }
             }
         }, this);
 
@@ -454,6 +447,7 @@ class TcDetailController extends TraceableConfigurationController {
         $log.info("setNewRowValues");
         e.data = this.tcDetailService.getTcNewDataRowObjDefaults(this.traceConfig.getTcData());
         e.data.id = this.nextId++;
+        this.stopNav = true;
     }
     checkDoubles(e){
         $log.info("checkDoubles", e);
@@ -505,13 +499,10 @@ class TcDetailController extends TraceableConfigurationController {
         var data = selectedItems.selectedRowsData[0];
         if (angular.isObject(data)){
             this.lowerLevelCommentsEditable = true;
-            $log.info('onSelectionChanged:data', data);
             if (data.llcustText != null){
                 this.lowerLevelMemo = data.llcustText;
-                $log.info('onSelectionChanged:Already retrieved', data.llcustText);
             }
             else{
-                $log.info('onSelectionChanged:getLevelComments');
                 this.getLevelComments(data.llCustMtsn)
                     .then(results => {
                         this.lowerLevelMemo = results;          
@@ -532,7 +523,27 @@ class TcDetailController extends TraceableConfigurationController {
     }
     rowUpdating(e){
          $log.info('rowUpdating', e);
+         this.stopNav = true;
+         if (e.newData.llSerialNumber){
+             e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
+             if(!e.oldData.isInserted === 'T'){
+                e.oldData.isModified = 'T';
+            }
+         }
+         if (e.newData.heatCode){
+             e.newData.heatCode = angular.uppercase(e.newData.heatCode);
+             if(!e.oldData.isInserted === 'T'){
+                e.oldData.isModified = 'T';
+            }
+         }
+         if (e.newData.lotCode){
+             e.newData.lotCode = angular.uppercase(e.newData.lotCode);
+             if(!e.oldData.isInserted === 'T'){
+                e.oldData.isModified = 'T';
+            }
+         }
          if (e.newData.llPartNumber){
+             e.newData.llPartNumber = angular.uppercase(e.newData.llPartNumber);
              $log.info('rowUpdating:$stateParams', this.$stateParams);
              let qryParms = {};
              qryParms.partNumber = e.newData.llPartNumber;
@@ -541,11 +552,13 @@ class TcDetailController extends TraceableConfigurationController {
              $log.warn('rowUpdating:qryParms', qryParms);
             let rtn = this.tcDetailService.checkPartNumber(qryParms)
                 .then( data => {
-             $log.warn('rowUpdating:data', data);
                     if (data.isValid){
                         e.oldData.traceBySerialNumber = data.traceBySerialNumber;
                         e.oldData.traceByLotCode = data.traceByLotCode;
                         e.oldData.traceByHeatCode = data.traceByHeatCode;
+                        if(!e.oldData.isInserted === 'T'){
+                            e.oldData.isModified = 'T';
+                        }
                     }
                     else {
                         e.cancel = true;
@@ -575,9 +588,7 @@ class TcDetailController extends TraceableConfigurationController {
                     this.gridInstance = e.component;
                 },
                 columns:this.tcDetailService.getTcDetailsColumns(),
-              //  bindingOptions: {
-                    dataSource:this.store
-              ,//  },
+                dataSource:this.store,
                 editing: {
                     editMode: 'cell',
                     editEnabled: true
@@ -690,14 +701,16 @@ class TcDetailController extends TraceableConfigurationController {
                                 
                 if (element.llComponentBomConfigId === null){
                     element.llComponentBomConfigId = 0;
+                    $log.warn('getTcDropdownListsByRow():no componetBomConfigId');
                 }
                 else{                         
+                    $log.warn('getTcDropdownListsByRow():element', element);
                     this.tcDetailService.getTcDropdownListsByRow(element)
                     .then(rtn => {
                         element.serialNumberList = (angular.isObject(rtn.serialNumberList) && rtn.serialNumberList.length>0) ? rtn.serialNumberList : [element.llSerialNumber || ''];
                         element.lotCodeList = (angular.isObject(rtn.lotCodeList) && rtn.lotCodeList.length>0) ? rtn.lotCodeList : [element.lotCode || ''];
                         element.heatCodeList = (angular.isObject(rtn.heatCodeList) && rtn.heatCodeList.length>0) ? rtn.heatCodeList : [element.heatCode || ''];
-//                        $log.warn('getTcDropdownListsByRow():heatCodeList', rtn.heatCodeList);
+                        $log.warn('getTcDropdownListsByRow():lotCodeList', rtn.lotCodeList);
                     });
                 }
             }, this);/**/
