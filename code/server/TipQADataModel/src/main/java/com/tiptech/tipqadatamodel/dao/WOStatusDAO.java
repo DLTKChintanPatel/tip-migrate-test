@@ -18,7 +18,7 @@ public class WOStatusDAO extends BaseDAO{
     public List<WOIPRecordsDTO> getWOIPRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
         List<WOIPRecordsDTO> response = new ArrayList();
         
-        if (businessUnit == null || masterBusinessUnit == null || orderNum == null){
+        if (businessUnit == null || orderNum == null){
             
             return response;//Malformed input.
         }
@@ -56,7 +56,7 @@ public class WOStatusDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : ""));
         query.setParameter("orderNum", orderNum);
         if (operation != null){
             query.setParameter("operation", operation);
