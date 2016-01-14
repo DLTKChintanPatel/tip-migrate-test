@@ -533,9 +533,10 @@ public class InspectionService {
         inspectionResponseDTO.setIpSetup(ipSetup);
 
         inspectionResponseDTO.setIpTypeObj(ipType);
-        inspectionResponseDTO.setTypeCode(ipType.getTypeCode());
-        inspectionResponseDTO.setTypeRev(ipType.getTypeRev());
-
+        if (ipType != null) {
+            inspectionResponseDTO.setTypeCode(ipType.getTypeCode());
+            inspectionResponseDTO.setTypeRev(ipType.getTypeRev());
+        }
 ////        Map securityGroupMap = inspectionListingRequestDTO.getSecurityGroupMap();
 //        String allowIpUseCriteriaStatus = inspectionListingRequestDTO.getConsolidatedSecurityGroup().getAllowIpUseCriteriaStatus();
 ////(String) securityGroupMap.get("securityGroupMap");
