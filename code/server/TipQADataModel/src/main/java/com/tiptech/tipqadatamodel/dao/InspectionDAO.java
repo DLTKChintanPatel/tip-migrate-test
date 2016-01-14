@@ -867,7 +867,7 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         sb.append(" and ((HOST_ORGANIZATION = '') or (HOST_ORGANIZATION IS NULL) or (HOST_ORGANIZATION = :HOST_ORGANIZATION)) ");
 
         if ("T".equals(reqCritApproval)) {
-            sb.append(" and AND CRIT_REV = ");
+            sb.append(" AND CRIT_REV = ");
             sb.append("     (SELECT MAX(CRIT_REV) ");
             sb.append("        FROM IP_CRITERIA_HIST B ");
             sb.append("        WHERE B.CRIT_SN = IP_CRITERIA_HIST.CRIT_SN ");
