@@ -32,6 +32,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -46,7 +48,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository
 @Transactional
 public class InspectionDAO extends BaseDAO {
-
+final static Logger logger = LogManager.getLogger(InspectionDAO.class);
     public void saveIpRecord(IpRecord ipRecord) throws Exception {
         Transaction tx = null;
         ZNextId zNextIdIpRecord = null;
@@ -832,7 +834,7 @@ public class InspectionDAO extends BaseDAO {
                 operation, customerNumber, stepOrder,
                 subStepOrder, partRevision, hostOrganization,
                 masterBusinessUnit, dfltKeyValue);
-
+        logger.debug("Specific Criteria Query is : "+ query.getQueryString());
         specificCriteriaDTOList = query.list();
         return specificCriteriaDTOList;
     }
