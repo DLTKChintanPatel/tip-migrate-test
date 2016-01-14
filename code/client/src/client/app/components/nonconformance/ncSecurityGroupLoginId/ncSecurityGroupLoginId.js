@@ -19,7 +19,7 @@ let ncSecurityGroupLoginIdModule = angular.module('ncSecurityGroupLoginId', [
                 url: '/ncsecuritygrouploginid',
                 template: '<ncsecuritygrouploginid></ncsecuritygrouploginid>',
                 params:{
-                    ncType: null
+                    ncData: null
                 }
             });
     })
