@@ -23,6 +23,7 @@ class User {
         if(initialData){
             let usr = USER_DATA.get(this);
             usr.serials = initialData.serials;
+            initialData.loginId = usr.loginId;  //Login process LoginId response takes precedence over localStorage/PostMessage loginId value. 
             USER_DATA.set(this, angular.merge({}, usr, initialData));
             
             $log.info(USER_DATA.get(this));
