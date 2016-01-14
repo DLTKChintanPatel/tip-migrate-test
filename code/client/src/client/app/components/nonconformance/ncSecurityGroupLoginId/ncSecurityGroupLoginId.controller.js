@@ -141,11 +141,12 @@ class NcSecurityGroupLoginIdController {
 
     onclickSelectLogin() {
         $log.info('Assigned User: ' + this.selectedUserId);
-        if(this.$stateParams.ncData != null){
+        if(this.ncData != null){
             this.ncData.loginId = this.selectedUserId;
-            this.ncSecurityGroupLoginIdService.process(this.ncData);
+            this.ncSecurityGroupLoginIdService.saveExistingNonConformance(this.ncData).then(data=>{
+                this.$state.go("app.nonconformance.nclist");        
+            });
         }
-        this.$state.go("app.nonconformance.nclist");
     }
 
     onRowClick(e) {

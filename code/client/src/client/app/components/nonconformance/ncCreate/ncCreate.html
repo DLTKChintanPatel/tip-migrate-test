@@ -1,14 +1,14 @@
-<div class='container'>
+<div class='container' ng-show="vm.ncDataLoaded && vm.defectCodesLoaded && vm.defectLocationsLoaded">
     <div class='row form-inline first-row'>
         <div class='col-sm-12'>
             <label for=''>NC Number</label>
-            <input type='text' class='form-control input-sm' id='' placeholder='' ng-readonly="!vm.fromNCList" ng-model='vm.ncData.ncnumber'>
+            <input type='text' class='form-control input-sm' id='' placeholder='' readonly ng-model='vm.ncData.ncnumber'>
             <label for=''>NC Qty</label>
-            <input type='text' class='form-control input-sm' id='' placeholder='' ng-readonly="!vm.fromNCList" ng-model='vm.ncData.ncQtyNc'>
+            <input type='text' class='form-control input-sm' id='' placeholder='' readonly ng-model='vm.ncData.ncQtyNc'>
             <label for=''>NC Status</label>
-            <input type='text' class='form-control input-sm' id='' placeholder='' ng-readonly="!vm.fromNCList" ng-model='vm.ncData.ncStatus'>
+            <input type='text' class='form-control input-sm' id='' placeholder='' readonly ng-model='vm.ncData.ncStatus'>
             <div class='well'>
-                <input type='text' class='form-control input-sm' id='' placeholder='' ng-readonly="!vm.fromNCList" ng-model='vm.ncData.loginId'>
+                <input type='text' class='form-control input-sm' id='' placeholder='' readonly ng-model='vm.ncData.ncWhoResp'>
                 <button class='btn' ng-click='vm.clickReassign()'>Reassign</button>
             </div>
             <button class='btn' ng-click='vm.clickShowHeader()'>Show Header</button>
