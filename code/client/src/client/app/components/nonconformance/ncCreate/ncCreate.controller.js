@@ -4,13 +4,16 @@ import $log from 'hlog';
 class NcCreateController {
     constructor($state, $stateParams, NCCreateService) {
         if($stateParams.ncCreateObj == null){
+            
             this.name = 'nccreate';
             this.$state = $state;
             this.$stateParams = $stateParams;
             this.ncCreateService = NCCreateService;
             
             this.ncData = {}
-
+            this.ncDataLoaded = false;
+            this.defectCodesLoaded = false;
+            this.defectLocationsLoaded = false;
             this.ncParam = $stateParams.ncParam;
             this.ncSerial = $stateParams.ncSerial;
             this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
@@ -195,36 +198,6 @@ class NcCreateController {
                     }
                     this.createNCData(this.ncData);
                 }                        
-                // this.getNCType(    //Server fetches latest nc type data.         
-                //     {
-                //         'typeCode': 'PD',
-                //         'typeRev': '0',
-                //         'loginId': this.ncData.loginId,
-                //         'businessUnit': this.ncData.businessUnit
-                //     }).then(data =>{
-                //         this.ncData.ncTypeObject = data;
-                //         if(this.fromIP){                    
-                //             this.createNCDataFromLinked(this.ncData);
-                //         }
-                //         else if(this.fromNCSerial){
-                //             this.ncData.serialMaster = [];
-                //             for(let i = 0; i < this.ncSerial.length; i++){
-                //                 this.ncData.serialMaster.push({
-                //                     "businessUnit":this.ncData.businessUnit,
-                //                     "transactSn": i+1,
-                //                     "serialNumber":this.ncSerial[i].SerialNumber,
-                //                     "dateCode":null,
-                //                     "heatCode":null,
-                //                     "lotCode":null,
-                //                     "traceCode":null,
-                //                     "quantity":1,
-                //                     "modLinkTransactSn":null,
-                //                     "modLinkFrom":null
-                //                 });
-                //             }
-                //             this.createNCData(this.ncData);
-                //         }                        
-                //     });
                 this.getDefectCodes().then(data =>{
                     if(data && data.length){
                         for(let i = 0; i < data.length; i++){
@@ -232,6 +205,7 @@ class NcCreateController {
                         }
                     }
                     this.defectCode = this.defectCodes[0];
+                    this.defectCodesLoaded = true;
                     });
                     
                 this.getDefectLocations().then(data =>{
@@ -241,22 +215,25 @@ class NcCreateController {
                         }
                     }
                     this.defectLocation = this.defectLocations[0];
+                    this.defectLocationsLoaded = true;
                 });
             }
             else{
-/*                this.lockNC({
+                this.lockNC({
                     "businessUnit" : this.businessUnit,
                     "loginId" : this.hostData.loginId,
                     "ncnumber" : this.ncParam.ncnumber
                 }).then(data =>{
                     if(data.success){
- */                       this.getNCData({
+                        this.getNCData({
                             "businessUnit" : this.businessUnit,
                             "loginId" : this.hostData.loginId,
                             "ncnumber" : this.ncParam.ncnumber
+                        }).then(data =>{
+                            this.isLoaded = true;
                         });
- //                   }
-   //             });
+                    }
+                });
             }
         }
         else{
@@ -306,11 +283,11 @@ class NcCreateController {
 
     clickProcess() {
         $log.info("clickProcess");
-        if(this.ncData.ncStatus === "NEW"){
-            this.ncData.ncStatus = "WD";
+        if(this.validate(this.ncData)){
+            this.ncCreateService.process(this.ncData).then(data => {
+                this.$state.go("app.nonconformance.ncsecuritygrouploginid", {ncData : data});        
+            });         
         }
-        this.process(this.ncData);
-        this.$state.go("app.nonconformance.ncsecuritygrouploginid", {ncType : this.ncData.ncTypeObject});
     }
 
     clickAllocateDeallocate() {
@@ -461,6 +438,7 @@ class NcCreateController {
                                 }
                             }
                         }
+                        this.defectCodesLoaded = true;
                     });
                     this.getDefectLocations().then(data =>{
                     if(data && data.length){
@@ -483,8 +461,10 @@ class NcCreateController {
                                 this.defectLocation = this.defectLocations[0];
                             }
                         }
+                        this.defectLocationsLoaded = true;
                     });
                 }
+                this.ncDataLoaded = true;
         });
     }
     
@@ -496,6 +476,7 @@ class NcCreateController {
                     "loginId" : this.ncData.loginId,
                     "ncnumber" : this.ncData.ncnumber
                 });
+                this.ncDataLoaded = true;
         });
     }
 
@@ -507,6 +488,7 @@ class NcCreateController {
                     "loginId" : this.ncData.loginId,
                     "ncnumber" : this.ncData.ncnumber
                 });
+                this.ncDataLoaded = true;
         });
     }
     
@@ -643,6 +625,45 @@ class NcCreateController {
                 }
             }
         }
+    }
+    
+    validate(data){
+        let message = "";
+        for(let i = 0; i < data.serialMaster.length; i++){
+            let found = false;
+            for(let x = 0; x < data.serialCreate.length && !found; x++){
+                if(data.serialMaster[i].serialNumber == data.serialCreate[x].serialNumber){
+                    found = true;
+                }
+            }
+            if(!found){            
+                message = message.concat("You have not allocated " + data.serialMaster[i].serialNumber + " to a letter yet.\n");
+            }
+        }
+        for(let i = 0; i < data.ncline.length; i++){
+            if(!data.ncline[i].defectCode){
+                message = message.concat("Defect code is blank for letter " + data.ncline[i].ncLetter + '\n');
+            }
+        }
+        for(let i = 0; i < data.ncline.length; i++){
+            if(!data.ncline[i].defectLocation){
+                message = message.concat("Defect location is blank for letter " + data.ncline[i].ncLetter + '\n');
+            }
+        }
+        for(let i = 0; i < data.ncline.length; i++){
+            if(!data.ncline[i].description){
+                message = message.concat("Nonconformance description is blank for letter " + data.ncline[i].ncLetter + '\n');
+            }
+        }
+        for(let i = 0; i < data.ncline.length; i++){
+            if(data.ncline[i].serials.length < 1){
+                message = message.concat("You have not allocated any serials for letter " + data.ncline[i].ncLetter + '\n');
+            }
+        }
+        if(message != ""){
+            window.alert(message);
+        }
+        return message == "";
     }
 }
 

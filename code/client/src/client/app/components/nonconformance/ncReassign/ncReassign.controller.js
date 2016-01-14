@@ -110,7 +110,7 @@ class NcReassignController extends NonConformanceController{
     onClickResultListOk() {
         $log.info('onClickResultListOk()');
         if(this.$state.previousState.name === "app.nonconformance.nccreate"){
-            this.$stateParams.ncCreateObj.ncData.assignedTo = this.resultParameters.loginId;
+            this.$stateParams.ncCreateObj.ncData.ncWhoResp = this.resultParameters.loginId;
             this.$state.go(this.$state.previousState.name,{ncCreateObj: this.$stateParams.ncCreateObj});
             return;
         }
