@@ -16,8 +16,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class WOStatusDAO extends BaseDAO{
     
     public List<WOIPRecordsDTO> getWOIPRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+        List<WOIPRecordsDTO> response = new ArrayList();
+        
         if (businessUnit == null || masterBusinessUnit == null || orderNum == null){
-            return null;//Malformed input.
+            
+            return response;//Malformed input.
         }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
@@ -69,7 +72,6 @@ public class WOStatusDAO extends BaseDAO{
         }
         //Get query response and convert it to required return object:
         List<Object[]> queryResponse = query.list();
-        List<WOIPRecordsDTO> response = new ArrayList();
         for (Object[] record : queryResponse){
             response.add(new WOIPRecordsDTO(record));
         }
@@ -77,8 +79,9 @@ public class WOStatusDAO extends BaseDAO{
     }
     
     public List<WONCRecordsDTO> getWONCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+        List<WONCRecordsDTO> response = new ArrayList();
         if (businessUnit == null || orderNum == null || serials == null){
-            return null;//Malformed input.
+            return response;//Malformed input.
         }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
@@ -127,7 +130,6 @@ public class WOStatusDAO extends BaseDAO{
         }
         //Get query response and convert it to required return object:
         List<Object[]> queryResponse = query.list();
-        List<WONCRecordsDTO> response = new ArrayList();
         for (Object[] record : queryResponse){
             response.add(new WONCRecordsDTO(record));
         }
@@ -135,8 +137,10 @@ public class WOStatusDAO extends BaseDAO{
     }
         
     public List<WOTCRecordsDTO> getWOTCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+        List<WOTCRecordsDTO> response = new ArrayList();
+        
         if (businessUnit == null || orderNum == null || serials == null){
-            return null;//Malformed input.
+            return response;//Malformed input.
         }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
@@ -161,7 +165,6 @@ public class WOStatusDAO extends BaseDAO{
         }
         //Get query response and convert it to required return object:
         List<Object[]> queryResponse = query.list();
-        List<WOTCRecordsDTO> response = new ArrayList();
         for (Object[] record : queryResponse){
             response.add(new WOTCRecordsDTO(record));
         }
