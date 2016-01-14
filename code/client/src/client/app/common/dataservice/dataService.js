@@ -279,22 +279,23 @@ class DataService{
     //Stop NonconformanceListController
 
     // Start NonconformanceTaskController
+
     //@RequestMapping(value = "/loadNonconformanceTask", method = RequestMethod.PUT)
     //public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(@RequestBody NonconformanceTaskLoadRequestDTO request){
-    nonconformanceTaskLoad() {
-        throw "notimplemented";
-        var request = this.dto();
+    nonconformanceTaskLoad(nonconformanceTaskLoadRequestDto) {
+        // TODO remove hard coded values
+        nonconformanceTaskLoadRequestDto.businessUnit = 'DEM';
+        nonconformanceTaskLoadRequestDto.masterBusinessUnit = 'MBU';
+        nonconformanceTaskLoadRequestDto.loginId = 'jpc';
+        nonconformanceTaskLoadRequestDto.ncsn = 12225;
 
-        return this.doPut('url', request);
+        return this.doPut('loadNonconformanceTask', nonconformanceTaskLoadRequestDto);
     }
 
     //@RequestMapping(value = "/saveNonconformanceTask", method = RequestMethod.PUT)
     //public NonconformanceTaskSaveResponseDTO saveNonconformanceTask(@RequestBody NonconformanceTaskSaveRequestDTO request){
-    nonconformanceTaskSave() {
-        throw "notimplemented";
-        var request = this.dto();
-
-        return this.doPut('url', request);
+    nonconformanceTaskSave(nonconformanceTaskSaveRequestDto) {
+        return this.doPut('url', nonconformanceTaskSaveRequestDto);
     }
 
     // Stop NonconformanceTaskController

@@ -7,9 +7,10 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import NCTaskPlanService from './ncTaskPlan.svc'
+import NcTaskPlanService from './ncTaskPlan.svc'
+
 let ncTaskPlanModule = angular.module('ncTaskPlan', [
-	'ui.router', 'ui.bootstrap', NCTaskPlanService.name
+	'ui.router', 'ui.bootstrap'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -19,12 +20,12 @@ let ncTaskPlanModule = angular.module('ncTaskPlan', [
                 url: '/nctaskplan',
                 template: '<nctaskplan></nctaskplan>',
                 params: {
-                    ncList:null,
-                    allowEditKeyTaskData: 'T'
+                    nonconformCloseResponseDto : null
                 }
             });
     })
-.directive('nctaskplan', ncTaskPlanComponent);
+.directive('nctaskplan', ncTaskPlanComponent)
+.factory('ncTaskPlanService', NcTaskPlanService.factory);
 
 export default ncTaskPlanModule;
 

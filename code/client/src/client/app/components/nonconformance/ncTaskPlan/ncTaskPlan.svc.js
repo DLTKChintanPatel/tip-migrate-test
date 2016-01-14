@@ -1,61 +1,55 @@
-'use strict'
+'use strict';
 import $log from 'hlog';
+import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
+import NonconformanceTaskLoadRequestDto from '../../../common/dataservice/dataTransferObject/nonconformanceTaskLoadRequestDto';
 
-const HTTP = new WeakMap();
-const REST = new WeakMap();
+class NcTaskPlanService {
+    constructor(dataService) {
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+    }
+    getMemoText(data) {
+        const request = new MemoRequestDto();
 
-class NCTaskPlanService
-{
-	constructor($http, restService){
-		HTTP.set(this, $http);
-		REST.set(this, restService);
-	}
-	getMemoText(data){
-		let url = REST.get(this).getUrl() + '/memo';
-		return HTTP.get(this).put(url,
-		{
-    		businessUnit: data.businessUnit,
-    		mtsn: data.mtsn,
-    		masterBusinessUnit: data.masterBusinessUnit,
-			moduleType: data.moduleType,
-			rStatus: data.rStatus			
-		}
-		).then(result => {return result.data;});
-	}
-	getNonconformanceTask(){
-		let url = REST.get(this).getUrl() + '/loadNonconformanceTask';
-		return HTTP.get(this).put(url,
-			{
-			    "businessUnit": "DEM",
-			    "masterBusinessUnit": "MBU",
-			    "ncsn":12225,
-			    "orderNum": "JMW121815-1",
-			    "loginId": "jpc",
-			    "serialsList": [
-			        "MK90001",
-			        "MK90002",
-			        "MK90003",
-			        "MK90004",
-			        "MK90005",
-			        "MK90006"
-			    ]
-			} 
-		).then(result => result.data);
-	}
-	
-	setNonconformanceTask(data){
-		
-		let url = REST.get(this).getUrl() + '/saveNonconformanceTask';
-		return HTTP.get(this).put(url,data).then(result => result.data);
-	}
-	static dataFactory ($http,restService) {
-    $log.info( 'datafactory');
-    return new NCTaskPlanService($http, restService);
-  }
+        request.businessUnit = this.userData.businessUnit;
+        request.mtsn = data.mtsn;
+        request.masterBusinessUnit = this.userData.masterBusinessUnit;
+        request.moduleType = data.moduleType;
+        request.rStatus = data.rStatus;
+
+        return this.dataService.getMemo(request)
+            .then(result => { return result.data });
+    }
+    getNonconformanceTask(nonconformCloseResponseDto) {
+        //The view will call the server task plan method using the current logged in users'
+        //"loginID" (jpc) and
+        //"businessUnit" ('DEM')
+        //"ncsn" (12225)
+
+        const request = new NonconformanceTaskLoadRequestDto();
+        //const userData = this.dataService.getUser().getUserData();
+
+        request.businessUnit = this.userData.businessUnit;
+        request.loginId = this.userData.loginId;
+        request.masterBusinessUnit = this.userData.masterBusinessUnit;;
+        request.ncsn = nonconformCloseResponseDto.data.ncsn;
+
+        return this.dataService.nonconformanceTaskLoad(request)
+            .then(nonconformanceTaskLoadResponseDto => {
+                return nonconformanceTaskLoadResponseDto.data;
+            });
+    }
+    setNonconformanceTask(data) {
+        $log.error('need to implement setNonconformanceTask');
+
+        //const url = REST.get(this).getUrl() + '/saveNonconformanceTask';
+        //return HTTP.get(this).put(url, data).then(result => result.data);
+    }
+    static factory (dataService) {
+        return new NcTaskPlanService(dataService);
+    }
 }
-NCTaskPlanService.dataFactory.$inject = ['$http', 'restService'];
 
-angular.module('NCTaskPlanService', [])
-		.factory('NCTaskPlanService', NCTaskPlanService.dataFactory);
-		
-export default NCTaskPlanService;
+//NcTaskPlanService.factory.$inject = ['dataService'];
+
+export default NcTaskPlanService;

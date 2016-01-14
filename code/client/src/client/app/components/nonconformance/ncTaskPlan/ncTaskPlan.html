@@ -42,7 +42,7 @@
             <form>
                 <div class="form-group margin2">
                     <h5 class="margin2"> Disposition Task Instructions</h5>
-                    <textarea class="form-control" rows="3" readonly id="inputDispositionTaskInstructions">{{vm.memoText}}</textarea>
+                    <textarea class="form-control" rows="3" readonly id="inputDispositionTaskInstructions" ng-model="vm.memoText"></textarea>
                 </div>
             </form>
         </div>
@@ -50,7 +50,7 @@
             <form>
                 <div class="form-group margin2">
                     <h5 class="margin2">Results</h5>
-                    <textarea class="form-control" ng-readonly="vm.resultsReadOnly" rows="3" id="inputResults"></textarea>
+                    <textarea class="form-control" ng-readonly="vm.resultsReadOnly" rows="3" id="inputResults" ng-model="vm.results"></textarea>
                 </div>
             </form>
         </div>
