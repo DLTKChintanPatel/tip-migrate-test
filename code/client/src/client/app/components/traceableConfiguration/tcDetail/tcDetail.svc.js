@@ -146,6 +146,15 @@ class TcDetailService
                 },
                 {
                     alignment: "center",
+                    caption:"DefaultSort",
+                    cssClass: 'readonly',
+                    dataField:'llComponentBomConfigId',
+                    allowEditing: false,
+                    visible: false,
+                    sortOrder: 'desc'
+                },
+                {
+                    alignment: "center",
                     caption:'Quantity',
                     cssClass: 'readonly',
                     dataField:'llQuantity',

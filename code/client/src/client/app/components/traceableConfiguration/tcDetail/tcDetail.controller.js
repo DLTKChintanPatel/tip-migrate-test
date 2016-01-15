@@ -156,10 +156,13 @@ class TcDetailController extends TraceableConfigurationController {
             }
     }
     onUlCommentsChange(){
+        $log.info("onUlCommentsChange");
+        this.stopNav = true;
         this.isUlTextRevised = true;
     }
     onLlCommentsChange(){
         $log.info("onLlCommentsChange");
+        this.stopNav = true;
          var data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
         $log.info("onLlCommentsChange:data", data);
         data.llcustText = this.lowerLevelMemo;
@@ -209,7 +212,7 @@ class TcDetailController extends TraceableConfigurationController {
         $log.info('clickValidDup');
         angular.element('#validDup').modal('hide');  
         
-        this.curEditRow.isModified = 'T';
+        this.curEditRow.isModified = true;
         angular.merge(this.rowDelta, this.curEditRow);
     }
     clickNotValidDup(){
@@ -330,7 +333,6 @@ class TcDetailController extends TraceableConfigurationController {
          let cont = true;
          //check if TraceBy match given info
         cont = this.checkTraceByValues(validateAll);
-         
         if (cont && (validateAll || this.isUlTextRevised || this.isUlAttachmentRevised)){
             cont = this.matchSnPartNumFromLlToUl();
         }
@@ -338,16 +340,26 @@ class TcDetailController extends TraceableConfigurationController {
             let e = {};
             let cont = true;
             this.store._array.forEach(function(element) {
-                if (element.isInserted === 'T' || element.isModified === 'T' || validateAll){
+                if (element.isInserted || element.isModified || validateAll){
                     e.key = element.id;
                     if (cont){
-                        let rtnObj = this.checkDoubles(e);
-                        cont = rtnObj.result;                    
-                        if (cont){
-                            cont = this.checkDupCount(rtnObj, element);
+                        if (element.isInserted){
+                            this.validatePartNumber(element.llPartNumber)
+                                .then(rtn => {
+                                    if (!rtn.isValid){
+                                        this.warningMessage = "Please enter a valid Part Number before continuing. Invalid Part Number:" + element.llPartNumber;
+                                        $("#gridContainer").dxDataGrid('instance').selectRows(element.id, false);   
+                                        angular.element('#warningMess').modal('show'); 
+                                        cont = false;    
+                                    }                                    
+                                });
                         }
-                        else{
-                        cont = false;                       
+                        if (cont){
+                            let rtnObj = this.checkDoubles(e);
+                            cont = rtnObj.result;                    
+                            if (cont){
+                                cont = this.checkDupCount(rtnObj, element);
+                            }
                         }
                     }                    
                 }
@@ -360,7 +372,7 @@ class TcDetailController extends TraceableConfigurationController {
         let errorObj = {};
         let cont = true;
         this.store._array.forEach(function(element) {
-            if (element.isInserted === 'T' || element.isModified === 'T' || validateAll){
+            if (element.isInserted || element.isModified || validateAll){
                 if (cont && element.traceBySerialNumber == 'T' && (element.llSerialNumber === null || element.llSerialNumber.length == 0)){
                     cont = false;
                     this.warningMessage = "When Trace By Serial Number is true, you need to provide a Serial Number.";
@@ -521,59 +533,67 @@ class TcDetailController extends TraceableConfigurationController {
             this.lowerLevelCommentsEditable = false;                        
         } 
     }
+    validatePartNumber(partNumber){
+        let qryParms = {};
+        qryParms.partNumber = partNumber;
+        qryParms.businessUnit = this.$stateParams.data.businessUnit;
+        qryParms.masterBusinessUnit = this.$stateParams.data.masterBusinessUnit;
+        $log.warn('validatePartNumber:qryParms', qryParms);
+        let rtn = this.tcDetailService.checkPartNumber(qryParms)
+            .then( data => {
+               return data;
+            });
+       return rtn;
+    }
     rowUpdating(e){
-         $log.info('rowUpdating', e);
+         $log.info('rowUpdating:e', e);
          this.stopNav = true;
          if (e.newData.llSerialNumber){
              e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
-             if(!e.oldData.isInserted === 'T'){
-                e.oldData.isModified = 'T';
+             if(!e.oldData.isInserted){
+                e.oldData.isModified = true;
             }
          }
          if (e.newData.heatCode){
              e.newData.heatCode = angular.uppercase(e.newData.heatCode);
-             if(!e.oldData.isInserted === 'T'){
-                e.oldData.isModified = 'T';
+             if(!e.oldData.isInserted){
+                e.oldData.isModified = true;
             }
          }
          if (e.newData.lotCode){
              e.newData.lotCode = angular.uppercase(e.newData.lotCode);
-             if(!e.oldData.isInserted === 'T'){
-                e.oldData.isModified = 'T';
+             if(!e.oldData.isInserted){
+                e.oldData.isModified = true;
             }
          }
          if (e.newData.llPartNumber){
              e.newData.llPartNumber = angular.uppercase(e.newData.llPartNumber);
              $log.info('rowUpdating:$stateParams', this.$stateParams);
-             let qryParms = {};
-             qryParms.partNumber = e.newData.llPartNumber;
-             qryParms.businessUnit = e.oldData.businessUnit;
-             qryParms.masterBusinessUnit = this.$stateParams.data.masterBusinessUnit;
-             $log.warn('rowUpdating:qryParms', qryParms);
-            let rtn = this.tcDetailService.checkPartNumber(qryParms)
-                .then( data => {
+             this.validatePartNumber(e.newData.llPartNumber)
+                .then(data => {
                     if (data.isValid){
                         e.oldData.traceBySerialNumber = data.traceBySerialNumber;
                         e.oldData.traceByLotCode = data.traceByLotCode;
                         e.oldData.traceByHeatCode = data.traceByHeatCode;
-                        if(!e.oldData.isInserted === 'T'){
-                            e.oldData.isModified = 'T';
+                        if(!e.oldData.isInserted){
+                            e.oldData.isModified = true;
                         }
                     }
                     else {
                         e.cancel = true;
-                        this.warningMessage = "Please enter a valid Part Number before continuing.";
+                        this.warningMessage = "Please enter a valid Part Number before continuing. Invalid Part Number:" + element.llPartNumber;
                         this.successCheck = "F";
-                        $("#gridContainer").dxDataGrid('instance').selectRows(e.oldData.id, false);   
-                        let cell = $("#gridContainer").dxDataGrid('instance').getCellElement(0, 4);           
-
-                        $("#gridContainer").dxDataGrid('instance').focus(cell);
+                        $("#gridContainer").dxDataGrid('instance').selectRows(e.oldData.id, false); 
+                // this sort of works     
+                //     let row = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey( $("#gridContainer").dxDataGrid('instance').getSelectedRowKeys());
+                //     let cell = $("#gridContainer").dxDataGrid('instance').getCellElement(row, 4);           
+                //     $("#gridContainer").dxDataGrid('instance').focus(cell);
+                    
                         angular.element('#warningMess').modal('show');                 
                     } 
-                    return data;
+                    
                 });
-            return rtn;
-            }
+         }
     }
      RenderGrid(){
          
@@ -652,6 +672,7 @@ class TcDetailController extends TraceableConfigurationController {
         if (angular.isDefined(mtsnValue) && mtsnValue > 0) {
             $log.info('ip memo()', mtsnValue);
             let parms = {
+                businessUnit: this.$stateParams.data.businessUnit,
                 moduleType: "SN",
                 rStatus: "A",
                 mtsn: mtsnValue
