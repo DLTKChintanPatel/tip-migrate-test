@@ -13,7 +13,7 @@ public class TraceableConfigurationGetResponseDTO extends UserLoginResponseDTO {
     private String isConfigComplete;
     private String deviceApproved;
     private String whoModified;
-    private long ulConfigMTSN;
+    private long ulConfigMtsn;
     private long attachmentGrp;
     private List<LowerConfigurationDTO> lowerConfigurationList;
 
@@ -81,12 +81,12 @@ public class TraceableConfigurationGetResponseDTO extends UserLoginResponseDTO {
         this.whoModified = whoModified;
     }
 
-    public long getUlConfigMTSN() {
-        return ulConfigMTSN;
+    public long getUlConfigMtsn() {
+        return ulConfigMtsn;
     }
 
-    public void setUlConfigMTSN(long ulConfigMTSN) {
-        this.ulConfigMTSN = ulConfigMTSN;
+    public void setUlConfigMtsn(long ulConfigMtsn) {
+        this.ulConfigMtsn = ulConfigMtsn;
     }
 
     public long getAttachmentGrp() {

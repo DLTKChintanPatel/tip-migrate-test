@@ -8,7 +8,7 @@ public class TraceableConfigurationApplyChangesResponseDTO extends BaseDTO {
     private String success;
     private String errorMessage;
     private BigDecimal ulRev;
-    private long ulConfigMTSN;
+    private long ulConfigMtsn;
     private String whoModified;
     private List<LowerConfigurationDTO> LowerConfigurationDTOList;
 
@@ -37,11 +37,11 @@ public class TraceableConfigurationApplyChangesResponseDTO extends BaseDTO {
     }
 
     public long getUlConfigMTSN() {
-        return ulConfigMTSN;
+        return ulConfigMtsn;
     }
 
-    public void setUlConfigMTSN(long ulConfigMTSN) {
-        this.ulConfigMTSN = ulConfigMTSN;
+    public void setUlConfigMTSN(long ulConfigMtsn) {
+        this.ulConfigMtsn = ulConfigMtsn;
     }
 
     public String getWhoModified() {

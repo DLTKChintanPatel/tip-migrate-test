@@ -11,7 +11,7 @@ public class TraceableConfigurationApplyChangesRequestDTO extends BaseDTO {
     private long ulsn;
     private BigDecimal ulRev;
     private String whoModified;
-    private long ulConfigMTSN;
+    private long ulConfigMtsn;
     private String configText;
     private boolean isTextRevised;
     private long attachmentGrp;
@@ -70,11 +70,11 @@ public class TraceableConfigurationApplyChangesRequestDTO extends BaseDTO {
     }
 
     public long getUlConfigMTSN() {
-        return ulConfigMTSN;
+        return ulConfigMtsn;
     }
 
-    public void setUlConfigMTSN(long ulConfigMTSN) {
-        this.ulConfigMTSN = ulConfigMTSN;
+    public void setUlConfigMTSN(long ulConfigMtsn) {
+        this.ulConfigMtsn = ulConfigMtsn;
     }
 
     public String getConfigText() {
