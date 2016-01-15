@@ -452,9 +452,11 @@ class NcClosureController extends NonConformanceController {
             //Closure Comments - Text - memo (text area) is lazy loaded with a server side call to getMemoText().
             //Pass in to the method the rStatus = 'A', mtsn = NCLetter.closeMtsn and 'NC' for the moduleType.
             const closureCommentsMemoRequest = new MemoRequestDto();
+
             closureCommentsMemoRequest.rStatus = 'A';
             closureCommentsMemoRequest.mtsn = this.currentLineLetter.closeMtsn;
             closureCommentsMemoRequest.moduleType = 'NC';
+            closureCommentsMemoRequest.businessUnit = this.userData.businessUnit;
 
             dataService.getMemo(closureCommentsMemoRequest)
                 .then(result => {
@@ -468,6 +470,7 @@ class NcClosureController extends NonConformanceController {
             dispositionInstructionsMemoRequest.rStatus = 'A';
             dispositionInstructionsMemoRequest.mtsn = this.currentLineLetter.dispMtsn;
             dispositionInstructionsMemoRequest.moduleType = 'NC';
+            dispositionInstructionsMemoRequest.businessUnit = this.userData.businessUnit;
 
             dataService.getMemo(dispositionInstructionsMemoRequest)
                 .then(result => {
@@ -481,6 +484,7 @@ class NcClosureController extends NonConformanceController {
             nonconformanceDescriptionMemoRequest.rStatus = 'A';
             nonconformanceDescriptionMemoRequest.mtsn = this.currentLineLetter.nclineMtsn;
             nonconformanceDescriptionMemoRequest.moduleType = 'NC';
+            nonconformanceDescriptionMemoRequest.businessUnit = this.userData.businessUnit;
 
             dataService.getMemo(nonconformanceDescriptionMemoRequest)
                 .then(result => {
