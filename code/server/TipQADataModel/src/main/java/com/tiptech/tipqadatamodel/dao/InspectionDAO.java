@@ -850,7 +850,11 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         if (processCodes == null) {
             sb.append(" and (PROCESS_CODE = :SUB) ");
         } else {
-            sb.append(" and ((PROCESS_CODE in (:PROCESS_CODE)) or (PROCESS_CODE = :SUB)) ");
+            if (processCodes.length == 0){
+                sb.append(" and (PROCESS_CODE = :SUB) ");            
+            } else {
+                sb.append(" and ((PROCESS_CODE in (:PROCESS_CODE)) or (PROCESS_CODE = :SUB)) ");
+            }
         }
         sb.append(" and ((CUSTOMER_NUMBER = :CUSTOMER_NUMBER) or (CUSTOMER_NUMBER =:SUB))  ");
         if (stepOrder == null) {
@@ -896,7 +900,9 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         query.setParameter("SUB", dfltKeyValue);
         query.setParameter("OPERATION_CODE", operation);
         if (processCodes != null) {
-            query.setParameterList("PROCESS_CODE", processCodes);
+            if (processCodes.length > 0){
+                query.setParameterList("PROCESS_CODE", processCodes);
+            }
         }
         query.setParameter("CUSTOMER_NUMBER", customerNumber);
         if (stepOrder != null) {
@@ -1037,7 +1043,15 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
                 }
                 break;
             case "R":
-                query.setParameter("PROCESS_CODE", processCodes);
+                if (processCodes != null) {
+                    if (processCodes.length > 0){                
+                        query.setParameter("PROCESS_CODE", processCodes);                        
+                    } else {
+                        query.setParameter("PROCESS_CODE", "");                                                
+                    }                                            
+                } else {
+                    query.setParameter("PROCESS_CODE", "");                                                                    
+                }
                 break;
             case "O":
                 query.setParameter("OPERATION_CODE", operation);

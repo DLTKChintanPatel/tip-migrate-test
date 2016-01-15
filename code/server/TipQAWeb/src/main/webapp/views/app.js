@@ -874,6 +874,7 @@ $__System.register('2', ['3', '4', '5', '6'], function (_export) {
                         if (initialData) {
                             var usr = USER_DATA.get(this);
                             usr.serials = initialData.serials;
+                            //PostMessage data login id should be "loginID" not "loginId".  User object has loginId.
                             initialData.loginId = usr.loginId; //Login process LoginId response takes precedence over localStorage/PostMessage loginId value.
                             USER_DATA.set(this, angular.merge({}, usr, initialData));
 
@@ -1023,7 +1024,7 @@ $__System.register('7', ['2', '3', '4', '5', '6'], function (_export) {
                         this.postMessageData = angular.fromJson(initialData);
                         $log.info("PostMessageData from $localStorage is: ", this.postMessageData);
 
-                        this.loginId = this.postMessageData.loginId;
+                        this.loginId = this.postMessageData.loginID;
                         this.businessUnit = this.postMessageData.businessUnit;
 
                         /*
@@ -1049,7 +1050,7 @@ $__System.register('7', ['2', '3', '4', '5', '6'], function (_export) {
                         // $log.info('Login got ', JSON.stringify(this.userData));
 
                         if (!this.userData.isAuthenticated) {
-                            throw "User is not authorized";
+                            throw this.userData.message;
                         }
 
                         this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
@@ -4446,26 +4447,6 @@ $__System.register('4c', ['4', '5', '15', '16', '46'], function (_export) {
         }
     };
 });
-$__System.register('46', ['5'], function (_export) {
-    var _classCallCheck, BaseDto;
-
-    return {
-        setters: [function (_) {
-            _classCallCheck = _['default'];
-        }],
-        execute: function () {
-            'use strict';
-
-            BaseDto = function BaseDto() {
-                _classCallCheck(this, BaseDto);
-
-                this.message = null;
-            };
-
-            _export('default', BaseDto);
-        }
-    };
-});
 $__System.register('4d', ['5', '15', '16', '46'], function (_export) {
     var _classCallCheck, _get, _inherits, BaseDto, NonconformanceGetRequestDto;
 
@@ -4503,8 +4484,77 @@ $__System.register('4d', ['5', '15', '16', '46'], function (_export) {
         }
     };
 });
-$__System.register('4e', ['3', '5', '15', '16', '40', '47', '4f', '4a', '4b', '4c', '4d'], function (_export) {
-    var $log, _classCallCheck, _get, _inherits, NonConformanceController, MemoRequestDto, lodash, NonconformanceDto, NonconformCloseRequestDto, NonconformProcessToCloseRequestDto, NonconformanceGetRequestDto, NcClosureController;
+$__System.register('46', ['5'], function (_export) {
+    var _classCallCheck, BaseDto;
+
+    return {
+        setters: [function (_) {
+            _classCallCheck = _['default'];
+        }],
+        execute: function () {
+            'use strict';
+
+            BaseDto = function BaseDto() {
+                _classCallCheck(this, BaseDto);
+
+                this.message = null;
+            };
+
+            _export('default', BaseDto);
+        }
+    };
+});
+$__System.register('4e', ['4', '5', '15', '16', '46'], function (_export) {
+    var _createClass, _classCallCheck, _get, _inherits, BaseDto, NonconformCloseSaveRequestDto;
+
+    return {
+        setters: [function (_3) {
+            _createClass = _3['default'];
+        }, function (_4) {
+            _classCallCheck = _4['default'];
+        }, function (_) {
+            _get = _['default'];
+        }, function (_2) {
+            _inherits = _2['default'];
+        }, function (_5) {
+            BaseDto = _5['default'];
+        }],
+        execute: function () {
+            'use strict';
+
+            NonconformCloseSaveRequestDto = (function (_BaseDto) {
+                _inherits(NonconformCloseSaveRequestDto, _BaseDto);
+
+                function NonconformCloseSaveRequestDto() {
+                    _classCallCheck(this, NonconformCloseSaveRequestDto);
+
+                    _get(Object.getPrototypeOf(NonconformCloseSaveRequestDto.prototype), 'constructor', this).apply(this, arguments);
+                }
+
+                _createClass(NonconformCloseSaveRequestDto, [{
+                    key: 'controller',
+                    value: function controller() {
+                        this.attachmentGrp = null;
+                        this.businessUnit = null;
+                        this.closeMtsn = null;
+                        this.closureText = null;
+                        this.isTextRevised = null;
+                        this.loginId = null;
+                        this.ncLineClsPk = null;
+                        this.ncsn = null;
+                        this.revision = null;
+                    }
+                }]);
+
+                return NonconformCloseSaveRequestDto;
+            })(BaseDto);
+
+            _export('default', NonconformCloseSaveRequestDto);
+        }
+    };
+});
+$__System.register('4f', ['3', '5', '15', '16', '40', '47', '50', '4a', '4b', '4c', '4d', '4e'], function (_export) {
+    var $log, _classCallCheck, _get, _inherits, NonConformanceController, MemoRequestDto, lodash, NonconformanceDto, NonconformCloseRequestDto, NonconformProcessToCloseRequestDto, NonconformanceGetRequestDto, NonconformCloseSaveRequestDto, NcClosureController;
 
     return {
         setters: [function (_4) {
@@ -4515,12 +4565,12 @@ $__System.register('4e', ['3', '5', '15', '16', '40', '47', '4f', '4a', '4b', '4
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_5) {
-            NonConformanceController = _5['default'];
         }, function (_6) {
-            MemoRequestDto = _6['default'];
-        }, function (_f) {
-            lodash = _f['default'];
+            NonConformanceController = _6['default'];
+        }, function (_7) {
+            MemoRequestDto = _7['default'];
+        }, function (_5) {
+            lodash = _5['default'];
         }, function (_a) {
             NonconformanceDto = _a['default'];
         }, function (_b) {
@@ -4529,6 +4579,8 @@ $__System.register('4e', ['3', '5', '15', '16', '40', '47', '4f', '4a', '4b', '4
             NonconformProcessToCloseRequestDto = _c['default'];
         }, function (_d) {
             NonconformanceGetRequestDto = _d['default'];
+        }, function (_e) {
+            NonconformCloseSaveRequestDto = _e['default'];
         }],
         execute: function () {
             'use strict';
@@ -4719,9 +4771,76 @@ $__System.register('4e', ['3', '5', '15', '16', '40', '47', '4f', '4a', '4b', '4
                         _this.navToShowHeader();
                     };
 
+                    this.saveNonconformance = function () {
+                        //  When the user presses the "Save" button or navigates to another NC Letter using the navigation arrows,
+                        //      any pending changes to the Closure Comments text area need to be saved and
+                        //      the Nonconformance unlocked.
+                        var deferred = _this.$q.defer();
+
+                        var isTextRevised = _this.closureComments !== _this.originalClosureComments;
+                        if (isTextRevised) {
+                            var nonconformCloseSaveRequestDto = new NonconformCloseSaveRequestDto();
+                            nonconformCloseSaveRequestDto.attachmentGrp = _this.currentLineLetter.attachmentGrp;
+                            nonconformCloseSaveRequestDto.businessUnit = _this.userData.businessUnit;
+                            nonconformCloseSaveRequestDto.closeMtsn = _this.currentLineLetter.closeMtsn;
+                            nonconformCloseSaveRequestDto.closureText = _this.closureComments === 'null' ? '' : _this.closureComments;
+                            nonconformCloseSaveRequestDto.isTextRevised = isTextRevised;
+                            nonconformCloseSaveRequestDto.loginId = _this.userData.loginId;
+                            nonconformCloseSaveRequestDto.ncLineClsPk = _this.currentLineLetter.ncLineClsPk;
+                            nonconformCloseSaveRequestDto.ncsn = _this.nonconformanceDTO.data.ncsn;
+                            nonconformCloseSaveRequestDto.revision = _this.nonconformanceDTO.data.revision;
+
+                            dataService.nonconformanceClosureSave(nonconformCloseSaveRequestDto).then(function (response) {
+                                //  Call the NonconformanceCloseSave server method.
+                                //  Update the revision field with the revision response value and
+                                //      THERE IS NO REVISION FIELD ON THE SCREEN it is only in the DTO
+                                //  update the Closure Comments text area using the closeMtsn return value.
+                                //  Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
+                                if (response.data && response.data.success && response.data.success.toLowerCase() === 't') {
+                                    _this.nonconformanceDTO.data.revision = response.revision;
+                                    _this.closureComments = response.closeMtsn;
+                                    deferred.resolve(true);
+                                } else {
+                                    if (response.data.errorMessage) {
+                                        //    errorMessage: "TaskPlan is not complete"
+                                        window.alert('Error message: ' + response.data.errorMessage);
+                                        deferred.resolve(false);
+                                    }
+                                }
+                            });
+                        } else {
+                            deferred.resolve(false);
+                        }
+
+                        return deferred.promise;
+                    };
+
                     this.clickSave = function () {
-                        $log.info('showclickSaveHeader');
-                        _this.navigateToList();
+                        $log.info('click Save');
+                        _this.saveNonconformance().then(function (isSaved) {
+                            // NonconformCloseSaveResponseDTO
+                            //String message;
+                            //private long closeMtsn;
+                            //private long revision;
+                            // TODO check the save Response
+                            debugger;
+                            if (isSaved) {
+                                // this may or may not contain an error.
+                                // who knows. It might say SUCCESS!!!
+                                // no way to tell.
+
+                                _this.unlock().then(function (unlockResponse) {
+                                    if (unlockResponse.data.success) {
+                                        _this.navigateToList();
+                                    } else {
+                                        $log.error(unlockResponse.data.message);
+                                    }
+                                });
+                            } else {
+                                // if it didn't save then...
+                                // reset to dto? who knows.
+                            }
+                        });
                     };
 
                     this.processNonconformance = function () {
@@ -4731,45 +4850,47 @@ $__System.register('4e', ['3', '5', '15', '16', '40', '47', '4f', '4a', '4b', '4
                         var request = new NonconformProcessToCloseRequestDto();
 
                         request.attachmentGrp = _this.currentLineLetter.attachmentGrp;
-                        request.closeMtsn = _this.currentLineLetter.closeMtsn;
-                        request.ncLineClsPk = _this.currentLineLetter.ncLineClsPk;
-                        request.ncsn = _this.nonconformanceDTO.data.ncsn;
-                        request.revision = _this.nonconformanceDTO.data.revision;
                         request.businessUnit = _this.userData.businessUnit;
+                        request.closeMtsn = _this.currentLineLetter.closeMtsn;
                         request.closureText = _this.closureComments === 'null' ? '' : _this.closureComments;
                         request.isTextRevised = _this.closureComments !== _this.originalClosureComments;
                         request.loginId = _this.userData.loginId;
                         request.masterBusinessUnit = _this.userData.masterBusinessUnit;
                         request.message = _this.nonconformanceDTO.data.message;
                         request.ncInspector = _this.nonconformanceDTO.data.ncInspector;
+                        request.ncLineClsPk = _this.currentLineLetter.ncLineClsPk;
+                        request.ncsn = _this.nonconformanceDTO.data.ncsn;
                         request.ncStatus = _this.nonconformanceDTO.data.ncStatus;
                         request.ncWhoResp = _this.nonconformanceDTO.data.ncWhoResp;
+                        request.revision = _this.nonconformanceDTO.data.revision;
+
                         request.notifyAuthorWhenCls = _this.nonconformanceDTO.data.ncType.notifyAuthorWhenCls;
                         $log.info('processNonconformance request', request);
 
                         return dataService.NonconformanceClosureProcessToClose(request);
                     };
 
+                    this.unlock = function () {
+                        var request = new NonconformanceGetRequestDto();
+                        request.ncsn = null;
+                        request.ncnumber = _this.ncList.ncnumber;
+                        request.loginId = _this.userData.loginId;
+                        request.businessUnit = _this.userData.businessUnit;
+                        $log.info('nonconformanceUnlock request', request);
+                        return dataService.nonconformanceUnlock(request);
+                    };
+
                     this.clickProcess = function () {
                         $log.info('clickProcess');
                         _this.processNonconformance().then(function (response) {
                             $log.info('NonconformanceClosureProcessToClose response: ', response);
-
                             if (response.data.success && response.data.success.toLowerCase() === 't') {
-                                var request = new NonconformanceGetRequestDto();
-
-                                request.ncsn = null;
-                                request.ncnumber = _this.ncList.ncnumber;
-                                request.loginId = _this.userData.loginId;
-                                request.businessUnit = _this.userData.businessUnit;
-                                $log.info("nonconformanceUnlock request", request);
-
                                 //      If success = 'T' then, Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
-                                dataService.nonconformanceUnlock(request).then(function (response) {
+                                _this.unlock().then(function (response) {
                                     if (response.data.success) {
                                         _this.navigateToList();
                                     } else {
-                                        var message = "Failed to unlock nonconformance.";
+                                        var message = 'Failed to unlock nonconformance.';
                                         $log.error(message, response);
                                         throw message;
                                     }
@@ -4783,7 +4904,7 @@ $__System.register('4e', ['3', '5', '15', '16', '40', '47', '4f', '4a', '4b', '4
                                 } else {
                                     message = response.data.message;
                                 }
-                                window.alert("Error Message from server: " + message);
+                                window.alert('Error Message from server: ' + message);
                             }
                         });
                     };
@@ -4929,17 +5050,17 @@ $__System.register('4e', ['3', '5', '15', '16', '40', '47', '4f', '4a', '4b', '4
         }
     };
 });
-$__System.register("50", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("51", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('51', ['41', '50', '4e'], function (_export) {
+$__System.register('52', ['41', '51', '4f'], function (_export) {
 	'use strict';
 
 	var template, controller, ncClosureComponent;
 	return {
 		setters: [function (_) {
 			template = _['default'];
-		}, function (_2) {}, function (_e) {
-			controller = _e['default'];
+		}, function (_2) {}, function (_f) {
+			controller = _f['default'];
 		}],
 		execute: function () {
 			ncClosureComponent = function ncClosureComponent() {
@@ -4957,7 +5078,7 @@ $__System.register('51', ['41', '50', '4e'], function (_export) {
 		}
 	};
 });
-$__System.register('52', ['3', '4', '5'], function (_export) {
+$__System.register('53', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, NcClosureService;
 
     return {
@@ -4992,7 +5113,7 @@ $__System.register('52', ['3', '4', '5'], function (_export) {
         }
     };
 });
-$__System.register('53', ['51', '52', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('54', ['52', '53', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var ncClosureComponent, ncClosureService, angular, jQuery, Globalize, dx, ncClosureModule;
     return {
@@ -5026,19 +5147,19 @@ $__System.register('53', ['51', '52', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], 
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("54", [], function() {
-  return "<div class='container'>\r\n    <div class='row form-inline first-row'>\r\n        <div class='col-sm-12'>\r\n            <label for=''>NC Number</label>\r\n            <input type='text' class='form-control input-sm' id='' placeholder='' ng-readonly=\"!vm.fromNCList\" ng-model='vm.ncData.ncnumber'>\r\n            <label for=''>NC Qty</label>\r\n            <input type='text' class='form-control input-sm' id='' placeholder='' ng-readonly=\"!vm.fromNCList\" ng-model='vm.ncData.ncQtyNc'>\r\n            <label for=''>NC Status</label>\r\n            <input type='text' class='form-control input-sm' id='' placeholder='' ng-readonly=\"!vm.fromNCList\" ng-model='vm.ncData.ncStatus'>\r\n            <div class='well'>\r\n                <input type='text' class='form-control input-sm' id='' placeholder='' ng-readonly=\"!vm.fromNCList\" ng-model='vm.ncData.loginId'>\r\n                <button class='btn' ng-click='vm.clickReassign()'>Reassign</button>\r\n            </div>\r\n            <button class='btn' ng-click='vm.clickShowHeader()'>Show Header</button>\r\n            <button class='btn' ng-click='vm.clickSave()'>Save</button>\r\n            <button class='btn' ng-click='vm.clickProcess()'>Process</button>\r\n        </div>\r\n    </div>\r\n    <!--first row-->\r\n    <div class='row'>\r\n        <div class='col-sm-7'>\r\n            <div class='row'>\r\n                <div class='form-horizontal'>\r\n                    <div class='form-group'>\r\n                        <label class='col-sm-2 control-label'>Summary</label>\r\n                        <div class='col-sm-10'>\r\n                            <input type='text' class='form-control input-sm' id='' placeholder='' ng-model='vm.ncData.ncSummary'>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <!--end summary row-->\r\n            <hr />\r\n\r\n            <div class='row'>\r\n\r\n                <div class='col-sm-7' style=''>\r\n                    <button class='btn btn-default' ng-click='vm.clickFirst()'>\r\n                        <span class='glyphicon glyphicon-step-backward '></span>\r\n                    </button>\r\n                    <button class='btn btn-default' ng-click='vm.clickPrevious()'>\r\n                        <span class='glyphicon glyphicon-backward '></span>\r\n                    </button>\r\n                    <button class='btn btn-default' ng-click='vm.clickNext()'>\r\n                        <span class='glyphicon glyphicon-forward '></span>\r\n                    </button>\r\n                    <button class='btn btn-default' ng-click='vm.clickLast()'>\r\n                        <span class='glyphicon glyphicon-step-forward '></span>\r\n                    </button>\r\n                    <button class='btn btn-default' ng-disabled=\"vm.fromIp\" ng-click='vm.clickAdd()'>\r\n                        <span class='glyphicon glyphicon-plus'></span>\r\n                    </button>\r\n                    <button class='btn btn-default' ng-disabled=\"vm.fromIp\" ng-click='vm.clickDelete()'>\r\n                        <span class='glyphicon glyphicon-minus'></span>\r\n                    </button>\r\n                    <button class='btn btn-default' ng-click='vm.clickCancel()'>\r\n                        <span class='glyphicon glyphicon-remove'></span>\r\n                    </button>\r\n                </div>\r\n                <div class='col-sm-5'>\r\n                    <div class='form-inline'>\r\n                        <div class='form-group'>\r\n                            <label for=''>Letter</label>\r\n                            <input type='text' readonly class='form-control input-sm input-width-xs' id='' placeholder='' ng-model='vm.ncLineItem.ncLetter'>\r\n                        </div>\r\n                        <div class='form-group'>\r\n                            <label for=''>Highest Letter</label>\r\n                            <input type='text' readonly class='input-sm form-control input-width-xs' id='' placeholder='' ng-model='vm.letterHighest'>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <!--end vcr button row-->\r\n            <div class='row form-inline set-labelwidth-1'>\r\n                <div class='col-sm-12'>\r\n                    <div class='form-group'>\r\n                        <label class='control-label text-right'>Quantity</label>\r\n                        <input type='text' class='form-control input-sm' id='' readonly ng-model='vm.quantity'>\r\n                        <label class='control-label text-right'>Defect Quantity</label>\r\n                        <input type='text' class='form-control input-sm' id='' placeholder='' ng-model='vm.ncLineItem.defectQty'>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class='row form-inline set-labelwidth-1'>\r\n                <div class='col-sm-12'>\r\n                    <div class='form-group'>\r\n                        <label class='control-label text-right'>Defect Code</label>\r\n                        <select class='form-control input-sm' ng-model=\"vm.defectCode\" ng-options=\"n.defectCodes for n in vm.defectCodes\"></select>\r\n                        <input type='text' class='form-control input-sm' id='' readonly ng-model='vm.defectCode.defLongDesc' style='width:322px;'>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class='row form-inline set-labelwidth-1'>\r\n                <div class='col-sm-12'>\r\n                    <div class='form-group'>\r\n                        <label class='control-label text-right'>Defect Location</label>\r\n                        <select class='form-control input-sm' style='width:409px;' ng-model=\"vm.defectLocation\" ng-options=\"n.defectLocation for n in vm.defectLocations\">\r\n                        </select>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n        <!--end main left column-->\r\n        <div class='col-sm-5'>\r\n            <div class='well well-padding-sm'>\r\n                <div class='form-horizontal'>\r\n                    <div class='form-group'>\r\n                        <label class='col-sm-4 control-label'>Component Part</label>\r\n                        <div class='col-sm-8'>\r\n                            <input type='text' class='form-control input-sm' id='' placeholder='' ng-model='vm.ncLineItem.dispPn'>\r\n                        </div>\r\n                    </div>\r\n                    <div class='form-group'>\r\n                        <label class='col-sm-4 control-label'>Component S/N</label>\r\n                        <div class='col-sm-8'>\r\n                            <input type='text' class='form-control input-sm' id='' placeholder='' ng-model='vm.ncLineItem.dispPnSn'>\r\n                        </div>\r\n                    </div>\r\n                    <div class='form-group'>\r\n                        <label class='col-sm-4 control-label'>Ref Designator</label>\r\n                        <div class='col-sm-8'>\r\n                            <input type='text' class='form-control input-sm' id='' placeholder='' ng-model='vm.ncLineItem.referenceDesignator'>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <!--end right well-->\r\n            <button class='btn center-block' ng-click='vm.clickAllocateDeallocate()'>Allocate / Deallocate</button>\r\n        </div>\r\n        <!--end right main column-->\r\n    </div>\r\n    <!--main row-->\r\n    <div class='row'>\r\n        <div class='col-sm-12'>\r\n            <div>\r\n                <div class='form-group'>\r\n                    <label for=''>Nonconformance Description</label>\r\n                    <textarea type='' class='form-control input-sm' rows='9' id='' ng-model='vm.ncLineItem.description'></textarea>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <div class='row'>\r\n        <div class='col-sm-12'>\r\n            <div class='well well-padding-sm'>\r\n                <button class='glyphicon glyphicon-paperclip'></button>\r\n                <button class='glyphicon glyphicon-search'></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!--container-->\r\n";
+define("55", [], function() {
+  return "<div class='container' ng-show=\"vm.ncDataLoaded && vm.defectCodesLoaded && vm.defectLocationsLoaded\">\r\n    <div class='row form-inline first-row'>\r\n        <div class='col-sm-12'>\r\n            <label for=''>NC Number</label>\r\n            <input type='text' class='form-control input-sm' id='' placeholder='' readonly ng-model='vm.ncData.ncnumber'>\r\n            <label for=''>NC Qty</label>\r\n            <input type='text' class='form-control input-sm' id='' placeholder='' readonly ng-model='vm.ncData.ncQtyNc'>\r\n            <label for=''>NC Status</label>\r\n            <input type='text' class='form-control input-sm' id='' placeholder='' readonly ng-model='vm.ncData.ncStatus'>\r\n            <div class='well'>\r\n                <input type='text' class='form-control input-sm' id='' placeholder='' readonly ng-model='vm.ncData.ncWhoResp'>\r\n                <button class='btn' ng-click='vm.clickReassign()'>Reassign</button>\r\n            </div>\r\n            <button class='btn' ng-click='vm.clickShowHeader()'>Show Header</button>\r\n            <button class='btn' ng-click='vm.clickSave()'>Save</button>\r\n            <button class='btn' ng-click='vm.clickProcess()'>Process</button>\r\n        </div>\r\n    </div>\r\n    <!--first row-->\r\n    <div class='row'>\r\n        <div class='col-sm-7'>\r\n            <div class='row'>\r\n                <div class='form-horizontal'>\r\n                    <div class='form-group'>\r\n                        <label class='col-sm-2 control-label'>Summary</label>\r\n                        <div class='col-sm-10'>\r\n                            <input type='text' class='form-control input-sm' id='' placeholder='' ng-model='vm.ncData.ncSummary'>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <!--end summary row-->\r\n            <hr />\r\n\r\n            <div class='row'>\r\n\r\n                <div class='col-sm-7' style=''>\r\n                    <button class='btn btn-default' ng-click='vm.clickFirst()'>\r\n                        <span class='glyphicon glyphicon-step-backward '></span>\r\n                    </button>\r\n                    <button class='btn btn-default' ng-click='vm.clickPrevious()'>\r\n                        <span class='glyphicon glyphicon-backward '></span>\r\n                    </button>\r\n                    <button class='btn btn-default' ng-click='vm.clickNext()'>\r\n                        <span class='glyphicon glyphicon-forward '></span>\r\n                    </button>\r\n                    <button class='btn btn-default' ng-click='vm.clickLast()'>\r\n                        <span class='glyphicon glyphicon-step-forward '></span>\r\n                    </button>\r\n                    <button class='btn btn-default' ng-disabled=\"vm.fromIp\" ng-click='vm.clickAdd()'>\r\n                        <span class='glyphicon glyphicon-plus'></span>\r\n                    </button>\r\n                    <button class='btn btn-default' ng-disabled=\"vm.fromIp\" ng-click='vm.clickDelete()'>\r\n                        <span class='glyphicon glyphicon-minus'></span>\r\n                    </button>\r\n                    <button class='btn btn-default' ng-click='vm.clickCancel()'>\r\n                        <span class='glyphicon glyphicon-remove'></span>\r\n                    </button>\r\n                </div>\r\n                <div class='col-sm-5'>\r\n                    <div class='form-inline'>\r\n                        <div class='form-group'>\r\n                            <label for=''>Letter</label>\r\n                            <input type='text' readonly class='form-control input-sm input-width-xs' id='' placeholder='' ng-model='vm.ncLineItem.ncLetter'>\r\n                        </div>\r\n                        <div class='form-group'>\r\n                            <label for=''>Highest Letter</label>\r\n                            <input type='text' readonly class='input-sm form-control input-width-xs' id='' placeholder='' ng-model='vm.letterHighest'>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <!--end vcr button row-->\r\n            <div class='row form-inline set-labelwidth-1'>\r\n                <div class='col-sm-12'>\r\n                    <div class='form-group'>\r\n                        <label class='control-label text-right'>Quantity</label>\r\n                        <input type='text' class='form-control input-sm' id='' readonly ng-model='vm.quantity'>\r\n                        <label class='control-label text-right'>Defect Quantity</label>\r\n                        <input type='text' class='form-control input-sm' id='' placeholder='' ng-model='vm.ncLineItem.defectQty'>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class='row form-inline set-labelwidth-1'>\r\n                <div class='col-sm-12'>\r\n                    <div class='form-group'>\r\n                        <label class='control-label text-right'>Defect Code</label>\r\n                        <select class='form-control input-sm' ng-model=\"vm.defectCode\" ng-options=\"n.defectCodes for n in vm.defectCodes\"></select>\r\n                        <input type='text' class='form-control input-sm' id='' readonly ng-model='vm.defectCode.defLongDesc' style='width:322px;'>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class='row form-inline set-labelwidth-1'>\r\n                <div class='col-sm-12'>\r\n                    <div class='form-group'>\r\n                        <label class='control-label text-right'>Defect Location</label>\r\n                        <select class='form-control input-sm' style='width:409px;' ng-model=\"vm.defectLocation\" ng-options=\"n.defectLocation for n in vm.defectLocations\">\r\n                        </select>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n        <!--end main left column-->\r\n        <div class='col-sm-5'>\r\n            <div class='well well-padding-sm'>\r\n                <div class='form-horizontal'>\r\n                    <div class='form-group'>\r\n                        <label class='col-sm-4 control-label'>Component Part</label>\r\n                        <div class='col-sm-8'>\r\n                            <input type='text' class='form-control input-sm' id='' placeholder='' ng-model='vm.ncLineItem.dispPn'>\r\n                        </div>\r\n                    </div>\r\n                    <div class='form-group'>\r\n                        <label class='col-sm-4 control-label'>Component S/N</label>\r\n                        <div class='col-sm-8'>\r\n                            <input type='text' class='form-control input-sm' id='' placeholder='' ng-model='vm.ncLineItem.dispPnSn'>\r\n                        </div>\r\n                    </div>\r\n                    <div class='form-group'>\r\n                        <label class='col-sm-4 control-label'>Ref Designator</label>\r\n                        <div class='col-sm-8'>\r\n                            <input type='text' class='form-control input-sm' id='' placeholder='' ng-model='vm.ncLineItem.referenceDesignator'>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <!--end right well-->\r\n            <button class='btn center-block' ng-click='vm.clickAllocateDeallocate()'>Allocate / Deallocate</button>\r\n        </div>\r\n        <!--end right main column-->\r\n    </div>\r\n    <!--main row-->\r\n    <div class='row'>\r\n        <div class='col-sm-12'>\r\n            <div>\r\n                <div class='form-group'>\r\n                    <label for=''>Nonconformance Description</label>\r\n                    <textarea type='' class='form-control input-sm' rows='9' id='' ng-model='vm.ncLineItem.description'></textarea>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <div class='row'>\r\n        <div class='col-sm-12'>\r\n            <div class='well well-padding-sm'>\r\n                <button class='glyphicon glyphicon-paperclip'></button>\r\n                <button class='glyphicon glyphicon-search'></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!--container-->\r\n";
 });
 
 _removeDefine();
 })();
-$__System.registerDynamic("55", ["56", "57"], true, function($__require, exports, module) {
+$__System.registerDynamic("56", ["57", "58"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var toObject = $__require('56');
-  $__require('57')('keys', function($keys) {
+  var toObject = $__require('57');
+  $__require('58')('keys', function($keys) {
     return function keys(it) {
       return $keys(toObject(it));
     };
@@ -5047,31 +5168,31 @@ $__System.registerDynamic("55", ["56", "57"], true, function($__require, exports
   return module.exports;
 });
 
-$__System.registerDynamic("58", ["55", "59"], true, function($__require, exports, module) {
+$__System.registerDynamic("59", ["56", "5a"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  $__require('55');
-  module.exports = $__require('59').Object.keys;
+  $__require('56');
+  module.exports = $__require('5a').Object.keys;
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("5a", ["58"], true, function($__require, exports, module) {
+$__System.registerDynamic("5b", ["59"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
   module.exports = {
-    "default": $__require('58'),
+    "default": $__require('59'),
     __esModule: true
   };
   global.define = __define;
   return module.exports;
 });
 
-$__System.register('5b', ['3', '4', '5', '5a'], function (_export) {
+$__System.register('5c', ['3', '4', '5', '5b'], function (_export) {
     var $log, _createClass, _classCallCheck, _Object$keys, NcCreateController;
 
     return {
@@ -5081,8 +5202,8 @@ $__System.register('5b', ['3', '4', '5', '5a'], function (_export) {
             _createClass = _['default'];
         }, function (_2) {
             _classCallCheck = _2['default'];
-        }, function (_a) {
-            _Object$keys = _a['default'];
+        }, function (_b) {
+            _Object$keys = _b['default'];
         }],
         execute: function () {
             'use strict';
@@ -5094,13 +5215,16 @@ $__System.register('5b', ['3', '4', '5', '5a'], function (_export) {
                     _classCallCheck(this, NcCreateController);
 
                     if ($stateParams.ncCreateObj == null) {
+
                         this.name = 'nccreate';
                         this.$state = $state;
                         this.$stateParams = $stateParams;
                         this.ncCreateService = NCCreateService;
 
                         this.ncData = {};
-
+                        this.ncDataLoaded = false;
+                        this.defectCodesLoaded = false;
+                        this.defectLocationsLoaded = false;
                         this.ncParam = $stateParams.ncParam;
                         this.ncSerial = $stateParams.ncSerial;
                         this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
@@ -5283,36 +5407,6 @@ $__System.register('5b', ['3', '4', '5', '5a'], function (_export) {
                                 }
                                 this.createNCData(this.ncData);
                             }
-                            // this.getNCType(    //Server fetches latest nc type data.        
-                            //     {
-                            //         'typeCode': 'PD',
-                            //         'typeRev': '0',
-                            //         'loginId': this.ncData.loginId,
-                            //         'businessUnit': this.ncData.businessUnit
-                            //     }).then(data =>{
-                            //         this.ncData.ncTypeObject = data;
-                            //         if(this.fromIP){                   
-                            //             this.createNCDataFromLinked(this.ncData);
-                            //         }
-                            //         else if(this.fromNCSerial){
-                            //             this.ncData.serialMaster = [];
-                            //             for(let i = 0; i < this.ncSerial.length; i++){
-                            //                 this.ncData.serialMaster.push({
-                            //                     "businessUnit":this.ncData.businessUnit,
-                            //                     "transactSn": i+1,
-                            //                     "serialNumber":this.ncSerial[i].SerialNumber,
-                            //                     "dateCode":null,
-                            //                     "heatCode":null,
-                            //                     "lotCode":null,
-                            //                     "traceCode":null,
-                            //                     "quantity":1,
-                            //                     "modLinkTransactSn":null,
-                            //                     "modLinkFrom":null
-                            //                 });
-                            //             }
-                            //             this.createNCData(this.ncData);
-                            //         }                       
-                            //     });
                             this.getDefectCodes().then(function (data) {
                                 if (data && data.length) {
                                     for (var i = 0; i < data.length; i++) {
@@ -5320,6 +5414,7 @@ $__System.register('5b', ['3', '4', '5', '5a'], function (_export) {
                                     }
                                 }
                                 _this.defectCode = _this.defectCodes[0];
+                                _this.defectCodesLoaded = true;
                             });
 
                             this.getDefectLocations().then(function (data) {
@@ -5329,28 +5424,31 @@ $__System.register('5b', ['3', '4', '5', '5a'], function (_export) {
                                     }
                                 }
                                 _this.defectLocation = _this.defectLocations[0];
+                                _this.defectLocationsLoaded = true;
                             });
                         } else {
-                            /*                this.lockNC({
-                                                "businessUnit" : this.businessUnit,
-                                                "loginId" : this.hostData.loginId,
-                                                "ncnumber" : this.ncParam.ncnumber
-                                            }).then(data =>{
-                                                if(data.success){
-                             */this.getNCData({
+                            this.lockNC({
                                 "businessUnit": this.businessUnit,
-                                "loginId": this.hostData.loginId,
+                                "loginId": this.hostData.loginID,
                                 "ncnumber": this.ncParam.ncnumber
+                            }).then(function (data) {
+                                if (data.success) {
+                                    _this.getNCData({
+                                        "businessUnit": _this.businessUnit,
+                                        "loginId": _this.hostData.loginID,
+                                        "ncnumber": _this.ncParam.ncnumber
+                                    }).then(function (data) {
+                                        _this.isLoaded = true;
+                                    });
+                                }
                             });
-                            //                   }
-                            //             });
                         }
                     } else {
-                            for (var obj in $stateParams.ncCreateObj) {
-                                this[obj] = $stateParams.ncCreateObj[obj];
-                            }
-                            this.ncCreateService = NCCreateService;
+                        for (var obj in $stateParams.ncCreateObj) {
+                            this[obj] = $stateParams.ncCreateObj[obj];
                         }
+                        this.ncCreateService = NCCreateService;
+                    }
                     var NCCreateObject = this;
                     this.closeEvent = function (event) {
                         if (event.data === 'iframe_close') {
@@ -5397,12 +5495,14 @@ $__System.register('5b', ['3', '4', '5', '5a'], function (_export) {
                 }, {
                     key: 'clickProcess',
                     value: function clickProcess() {
+                        var _this3 = this;
+
                         $log.info("clickProcess");
-                        if (this.ncData.ncStatus === "NEW") {
-                            this.ncData.ncStatus = "WD";
+                        if (this.validate(this.ncData)) {
+                            this.ncCreateService.process(this.ncData).then(function (data) {
+                                _this3.$state.go("app.nonconformance.ncsecuritygrouploginid", { ncData: data });
+                            });
                         }
-                        this.process(this.ncData);
-                        this.$state.go("app.nonconformance.ncsecuritygrouploginid", { ncType: this.ncData.ncTypeObject });
                     }
                 }, {
                     key: 'clickAllocateDeallocate',
@@ -5514,118 +5614,123 @@ $__System.register('5b', ['3', '4', '5', '5a'], function (_export) {
                 }, {
                     key: 'getNCData',
                     value: function getNCData(data) {
-                        var _this3 = this;
+                        var _this4 = this;
 
                         return this.ncCreateService.getNonConformances(data).then(function (data) {
-                            _this3.ncData = data;
-                            _this3.ncLineItem = _this3.getNCLine("A");
+                            _this4.ncData = data;
+                            _this4.ncLineItem = _this4.getNCLine("A");
                             var qty = 0;
-                            for (var i = 0; i < _this3.ncData.serialCreate.length; i++) {
-                                if (_this3.ncData.serialCreate[i].ncLetter == _this3.getLetterFromNumber(_this3.currentNumber)) {
+                            for (var i = 0; i < _this4.ncData.serialCreate.length; i++) {
+                                if (_this4.ncData.serialCreate[i].ncLetter == _this4.getLetterFromNumber(_this4.currentNumber)) {
                                     qty++;
                                 }
                             }
-                            _this3.quantity = qty;
+                            _this4.quantity = qty;
 
-                            if (_this3.ncData.serialMaster && _this3.ncData.serialCreate) {
-                                for (var i = 0; i < _this3.ncData.serialMaster.length; i++) {
+                            if (_this4.ncData.serialMaster && _this4.ncData.serialCreate) {
+                                for (var i = 0; i < _this4.ncData.serialMaster.length; i++) {
                                     var found = false;
-                                    for (var x = 0; x < _this3.ncData.serialCreate.length && !found; x++) {
-                                        if (_this3.ncData.serialMaster[i].serialNumber === _this3.ncData.serialCreate[x].serialNumber) {
+                                    for (var x = 0; x < _this4.ncData.serialCreate.length && !found; x++) {
+                                        if (_this4.ncData.serialMaster[i].serialNumber === _this4.ncData.serialCreate[x].serialNumber) {
                                             found = true;
                                         }
                                     }
-                                    _this3.ncSerial.push({ "Selected": found, "SerialNumber": _this3.ncData.serialMaster[i].serialNumber });
+                                    _this4.ncSerial.push({ "Selected": found, "SerialNumber": _this4.ncData.serialMaster[i].serialNumber });
                                 }
                             }
 
-                            if (!_this3.objectIsEmpty(_this3.ncLineItem)) {
-                                _this3.currentNumber = 0;
-                                _this3.letterHighest = _this3.getHighestNCLine().ncLetter;
-                                _this3.getDefectCodes().then(function (data) {
+                            if (!_this4.objectIsEmpty(_this4.ncLineItem)) {
+                                _this4.currentNumber = 0;
+                                _this4.letterHighest = _this4.getHighestNCLine().ncLetter;
+                                _this4.getDefectCodes().then(function (data) {
                                     if (data && data.length) {
                                         for (var i = 0; i < data.length; i++) {
-                                            _this3.defectCodes.push(data[i]);
+                                            _this4.defectCodes.push(data[i]);
                                         }
                                     }
-                                    if (_this3.defectCodes && _this3.defectCodes.length > 0) {
+                                    if (_this4.defectCodes && _this4.defectCodes.length > 0) {
                                         var i = 0,
                                             found = false;
-                                        if (_this3.ncLineItem && !_this3.objectIsEmpty(_this3.ncLineItem)) {
-                                            while (i < _this3.defectCodes.length && !found) {
-                                                if (_this3.defectCodes[i].defectCodes == _this3.ncLineItem.defectCode) {
+                                        if (_this4.ncLineItem && !_this4.objectIsEmpty(_this4.ncLineItem)) {
+                                            while (i < _this4.defectCodes.length && !found) {
+                                                if (_this4.defectCodes[i].defectCodes == _this4.ncLineItem.defectCode) {
                                                     found = true;
-                                                    _this3.defectCode = _this3.defectCodes[i];
+                                                    _this4.defectCode = _this4.defectCodes[i];
                                                 }
                                                 i++;
                                             }
                                             if (!found) {
-                                                _this3.defectCode = _this3.defectCodes[0];
+                                                _this4.defectCode = _this4.defectCodes[0];
                                             }
                                         }
                                     }
+                                    _this4.defectCodesLoaded = true;
                                 });
-                                _this3.getDefectLocations().then(function (data) {
+                                _this4.getDefectLocations().then(function (data) {
                                     if (data && data.length) {
                                         for (var i = 0; i < data.length; i++) {
-                                            _this3.defectLocations.push(data[i]);
+                                            _this4.defectLocations.push(data[i]);
                                         }
                                     }
-                                    if (_this3.defectLocations && _this3.defectLocations.length > 0) {
+                                    if (_this4.defectLocations && _this4.defectLocations.length > 0) {
                                         var i = 0,
                                             found = false;
-                                        if (_this3.ncLineItem && !_this3.objectIsEmpty(_this3.ncLineItem)) {
-                                            while (i < _this3.defectLocations.length && !found) {
-                                                if (_this3.defectLocations[i].defectLocation == _this3.ncLineItem.defectLocation) {
+                                        if (_this4.ncLineItem && !_this4.objectIsEmpty(_this4.ncLineItem)) {
+                                            while (i < _this4.defectLocations.length && !found) {
+                                                if (_this4.defectLocations[i].defectLocation == _this4.ncLineItem.defectLocation) {
                                                     found = true;
-                                                    _this3.defectLocation = _this3.defectLocations[i];
+                                                    _this4.defectLocation = _this4.defectLocations[i];
                                                 }
                                                 i++;
                                             }
                                         }
                                         if (!found) {
-                                            _this3.defectLocation = _this3.defectLocations[0];
+                                            _this4.defectLocation = _this4.defectLocations[0];
                                         }
                                     }
+                                    _this4.defectLocationsLoaded = true;
                                 });
                             }
+                            _this4.ncDataLoaded = true;
                         });
                     }
                 }, {
                     key: 'createNCData',
                     value: function createNCData(data) {
-                        var _this4 = this;
-
-                        return this.ncCreateService.saveNewNonConformance(data).then(function (data) {
-                            _this4.ncData = data;
-                            _this4.lockNC({
-                                "businessUnit": _this4.businessUnit,
-                                "loginId": _this4.ncData.loginId,
-                                "ncnumber": _this4.ncData.ncnumber
-                            });
-                        });
-                    }
-                }, {
-                    key: 'createNCDataFromLinked',
-                    value: function createNCDataFromLinked(data) {
                         var _this5 = this;
 
-                        return this.ncCreateService.saveNewNonConformanceFromLinked(data).then(function (data) {
+                        return this.ncCreateService.saveNewNonConformance(data).then(function (data) {
                             _this5.ncData = data;
                             _this5.lockNC({
                                 "businessUnit": _this5.businessUnit,
                                 "loginId": _this5.ncData.loginId,
                                 "ncnumber": _this5.ncData.ncnumber
                             });
+                            _this5.ncDataLoaded = true;
+                        });
+                    }
+                }, {
+                    key: 'createNCDataFromLinked',
+                    value: function createNCDataFromLinked(data) {
+                        var _this6 = this;
+
+                        return this.ncCreateService.saveNewNonConformanceFromLinked(data).then(function (data) {
+                            _this6.ncData = data;
+                            _this6.lockNC({
+                                "businessUnit": _this6.businessUnit,
+                                "loginId": _this6.ncData.loginId,
+                                "ncnumber": _this6.ncData.ncnumber
+                            });
+                            _this6.ncDataLoaded = true;
                         });
                     }
                 }, {
                     key: 'saveExistingNCData',
                     value: function saveExistingNCData(data) {
-                        var _this6 = this;
+                        var _this7 = this;
 
                         return this.ncCreateService.saveExistingNonConformance(data).then(function (data) {
-                            _this6.ncData = data;
+                            _this7.ncData = data;
                         });
                     }
                 }, {
@@ -5770,6 +5875,46 @@ $__System.register('5b', ['3', '4', '5', '5a'], function (_export) {
                             }
                         }
                     }
+                }, {
+                    key: 'validate',
+                    value: function validate(data) {
+                        var message = "";
+                        for (var i = 0; i < data.serialMaster.length; i++) {
+                            var found = false;
+                            for (var x = 0; x < data.serialCreate.length && !found; x++) {
+                                if (data.serialMaster[i].serialNumber == data.serialCreate[x].serialNumber) {
+                                    found = true;
+                                }
+                            }
+                            if (!found) {
+                                message = message.concat("You have not allocated " + data.serialMaster[i].serialNumber + " to a letter yet.\n");
+                            }
+                        }
+                        for (var i = 0; i < data.ncline.length; i++) {
+                            if (!data.ncline[i].defectCode) {
+                                message = message.concat("Defect code is blank for letter " + data.ncline[i].ncLetter + '\n');
+                            }
+                        }
+                        for (var i = 0; i < data.ncline.length; i++) {
+                            if (!data.ncline[i].defectLocation) {
+                                message = message.concat("Defect location is blank for letter " + data.ncline[i].ncLetter + '\n');
+                            }
+                        }
+                        for (var i = 0; i < data.ncline.length; i++) {
+                            if (!data.ncline[i].description) {
+                                message = message.concat("Nonconformance description is blank for letter " + data.ncline[i].ncLetter + '\n');
+                            }
+                        }
+                        for (var i = 0; i < data.ncline.length; i++) {
+                            if (data.ncline[i].serials.length < 1) {
+                                message = message.concat("You have not allocated any serials for letter " + data.ncline[i].ncLetter + '\n');
+                            }
+                        }
+                        if (message != "") {
+                            window.alert(message);
+                        }
+                        return message == "";
+                    }
                 }]);
 
                 return NcCreateController;
@@ -5779,18 +5924,18 @@ $__System.register('5b', ['3', '4', '5', '5a'], function (_export) {
         }
     };
 });
-$__System.register("5c", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("5d", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('5d', ['54', '5b', '5c'], function (_export) {
+$__System.register('5e', ['55', '5c', '5d'], function (_export) {
 	'use strict';
 
 	var template, controller, ncCreateComponent;
 	return {
 		setters: [function (_) {
 			template = _['default'];
-		}, function (_b) {
-			controller = _b['default'];
-		}, function (_c) {}],
+		}, function (_c) {
+			controller = _c['default'];
+		}, function (_d) {}],
 		execute: function () {
 			ncCreateComponent = function ncCreateComponent() {
 				return {
@@ -5807,7 +5952,7 @@ $__System.register('5d', ['54', '5b', '5c'], function (_export) {
 		}
 	};
 });
-$__System.register('5e', ['3', '4', '5', '6'], function (_export) {
+$__System.register('5f', ['3', '4', '5', '6'], function (_export) {
 	var $log, _createClass, _classCallCheck, _WeakMap, HTTP, REST, NCCreateService;
 
 	return {
@@ -5933,22 +6078,22 @@ $__System.register('5e', ['3', '4', '5', '6'], function (_export) {
 		}
 	};
 });
-$__System.register('5f', ['a', '3b', '1b', '5d', '1c', '1d', '1e', '1f', '5e'], function (_export) {
+$__System.register('60', ['a', '3b', '1b', '5e', '1c', '1d', '1e', '1f', '5f'], function (_export) {
     'use strict';
     var angular, ncCreateComponent, jQuery, Globalize, dx, NCCreateService, ncCreateModule;
     return {
         setters: [function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_b2) {}, function (_d) {
-            ncCreateComponent = _d['default'];
-        }, function (_c) {}, function (_d2) {
-            jQuery = _d2;
-        }, function (_e) {
-            Globalize = _e;
+        }, function (_b) {}, function (_b2) {}, function (_e) {
+            ncCreateComponent = _e['default'];
+        }, function (_c) {}, function (_d) {
+            jQuery = _d;
+        }, function (_e2) {
+            Globalize = _e2;
         }, function (_f) {
             dx = _f;
-        }, function (_e2) {
-            NCCreateService = _e2['default'];
+        }, function (_f2) {
+            NCCreateService = _f2['default'];
         }],
         execute: function () {
             ncCreateModule = angular.module('ncCreate', ['ui.router', 'ui.bootstrap', NCCreateService.name]).config(function ($stateProvider, $urlRouterProvider) {
@@ -5972,13 +6117,13 @@ $__System.register('5f', ['a', '3b', '1b', '5d', '1c', '1d', '1e', '1f', '5e'], 
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("60", [], function() {
+define("61", [], function() {
   return "<div class=\"container\">\r\n    <div class=\"form-inline\">\r\n        <div class=\"row\">\r\n            <div class='col-sm-12'>\r\n                <label for=\"txtNCNum\" class='input-sm'>NC Number:</label>\r\n                <input type=\"text\" style=\"width:65px;\" class=\"form-control input-sm \" readonly id=\"txtNCNum\">\r\n                <label for=\"txtNonconforming\" class='input-sm '>Nonconforming:</label>\r\n                <input type=\"text\" style=\"width:40px;\" class=\"form-control input-sm \" readonly id=\"txtNonconforming\">\r\n                <label for=\"txtNcStatus\" class='input-sm '>NC Status:</label>\r\n                <input type=\"text\" style=\"width:65px;\" class=\"form-control input-sm \" readonly id=\"txtNcStatus\">\r\n                <!--<span class='smallgroupbox'>\r\n                  <input type=\"text\" style=\"width:65px;\" class=\"form-control input-sm \" readonly id=\"txtAssign\">\r\n                  <button class=\"btn btn-default\" ng-click=\"vm.onclickReassign()\">Reassign</button>\r\n                </span>-->\r\n                <button class=\"btn btn-default\" ng-click=\"vm.onclickSerialNum()\">Serial Number</button>\r\n                <button class=\"btn btn-default\" data-toggle=\"modal\" data-target=\"#ncworkflow-dialog\">Workflow</button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.onclickNonconformance()\">Nonconformance</button>\r\n            </div>\r\n        </div>\r\n        <div class=\"row\">\r\n            <div class='col-sm-12'>\r\n                <label for=\"txtSummary\" class='input-sm'>Summary:</label>\r\n                <input type=\"text\" style=\"width:860px;\" class=\"form-control input-sm \" readonly id=\"txtSummary\">\r\n            </div>\r\n        </div>\r\n        <div class=\"row\">\r\n            <div class='col-sm-12'>\r\n                <label for=\"txtAuthor\" class='input-sm'>Author:</label>\r\n                <input type=\"text\" style=\"width:70px;\" class=\"form-control input-sm \" readonly id=\"txtAuthor\">\r\n                <label for=\"txtCreated\" class='input-sm'>Date Created:</label>\r\n                <input type=\"text\" style=\"width:70px;\" class=\"form-control input-sm \" readonly id=\"txtCreated\">\r\n                <label for=\"txtLotQty\" class='input-sm'>Lot Quantity:</label>\r\n                <input type=\"text\" style=\"width:70px;\" class=\"form-control input-sm \" readonly id=\"txtLotQty\">\r\n                <label for=\"txtInspectedQty\" class='input-sm'>Inspected Quantity:</label>\r\n                <input type=\"text\" style=\"width:70px;\" class=\"form-control input-sm \" readonly id=\"txtInspectedQty\">\r\n                <label for=\"txtNoncomQty\" class='input-sm'>Nonconforming Quantity:</label>\r\n                <input type=\"text\" style=\"width:70px;\" class=\"form-control input-sm \" readonly id=\"txtNoncomQty\">\r\n\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-sm-12'>\r\n            <hr>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"form-inline\">\r\n            <div class=\"row\">\r\n                <div class='col-sm-2 text-right'>\r\n                    <label for=\"txtPartNum\" class='input-sm '>Part Number:</label>\r\n                </div>\r\n                <div class='col-sm-5'>\r\n                    <input type=\"text\" style=\"width:300px;\" value='abc-123-789-XYZ' readonly class=\"form-control input-sm\" id=\"txtPartNum\">\r\n                </div>\r\n                <div class='col-sm-2 text-right'>\r\n                    <label for=\"txtLocationCode\" class='input-sm '>Location Code:</label>\r\n                </div>\r\n                <div class='col-sm-3'>\r\n                    <input type=\"text\" readonly class=\"form-control input-sm\" id=\"txtLocationCode\">\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class='col-sm-2 text-right'>\r\n                    <label for=\"txtDescription\" class='input-sm '>Description:</label>\r\n                </div>\r\n                <div class='col-sm-5'>\r\n                    <input type=\"text\" style=\"width:300px;\" class=\"form-control input-sm\" readonly id=\"txtDescription\">\r\n                </div>\r\n                <div class='col-sm-2 text-right'>\r\n                    <label for=\"txtWorkOrder\" class='input-sm '>Work Order:</label>\r\n                </div>\r\n                <div class='col-sm-3'>\r\n                    <input type=\"text\" class=\"form-control input-sm\" readonly id=\"txtWorkOrder\">\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class='col-sm-2 text-right'>\r\n                    <label for=\"txtStepOrder\" class='input-sm '>Step Order:</label>\r\n                </div>\r\n                <div class='col-sm-5'>\r\n                    <input type=\"text\" style=\"width:65px;\" readonly value='0100' class=\"form-control input-sm\" id=\"txtStepOrder\">\r\n                    <label for=\"txtOperationCode\" class='input-sm '>Oper. Code:</label>\r\n                    <input type=\"text\" style=\"width:65px;\" readonly value='ASSY' class=\"form-control input-sm\" id=\"txtOperationCode\">\r\n                    <label for=\"txtSubStepOrder\" class='input-sm '>Sub Step:</label>\r\n                    <input type=\"text\" style=\"width:65px;\" readonly value='ASSY' class=\"form-control input-sm\" id=\"txtSubStepOrder\">\r\n                </div>\r\n                <div class='col-sm-2 text-right'>\r\n                    <label for=\"txtDrawingRev\" class='input-sm '>Drawing Revision:</label>\r\n                </div>\r\n                <div class='col-sm-3'>\r\n                    <input type=\"text\" readonly class=\"form-control input-sm\" id=\"txtDrawingRev\">\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class='col-sm-2 text-right'>\r\n                    <label for=\"txtCommodityCode\" class='input-sm '>Commodity Code:</label>\r\n                </div>\r\n                <div class='col-sm-5'>\r\n                    <input type=\"text\" readonly class=\"form-control input-sm\" id=\"txtCommodityCode\">\r\n                </div>\r\n                <div class='col-sm-2 text-right'>\r\n                    <label for=\"txtFactoryCode\" class='input-sm '>Factory Code:</label>\r\n                </div>\r\n                <div class='col-sm-3'>\r\n                    <input type=\"text\" readonly value='STANDARD LOT' class=\"form-control input-sm\" id=\"txtFactoryCode\">\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class='col-sm-2 text-right'>\r\n                    <label for=\"txtPartyCriticality\" class='input-sm '>Part Criticality Code:</label>\r\n                </div>\r\n                <div class='col-sm-5'>\r\n                    <input type=\"text\" readonly class=\"form-control input-sm\" id=\"txtPartyCriticality\">\r\n                </div>\r\n                <div class='col-sm-2 text-right'>\r\n                    <label for=\"txtProgramCode\" class='input-sm '>Program Code:</label>\r\n                </div>\r\n                <div class='col-sm-3'>\r\n                    <input type=\"text\" readonly class=\"form-control input-sm\" id=\"txtProgramCode\">\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<div class=\"modal fade\" id=\"ncworkflow-dialog\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"ncworkflow-dialog\" aria-hidden=\"true\">\r\n    <div class=\"modal-dialog modal-lg\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <button type=\"button\" class=\"btn btn-default right-block\" style=\"float:right;\" data-dismiss=\"modal\">Ok</button>\r\n                <h2 class=\"modal-title\">NC Workflow</h2>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"panel-group\">\r\n                    <div class=\"panel panel-default\">\r\n                        <div class=\"panel-heading\">\r\n                            <h5>Found</h5>\r\n                        </div>\r\n                        <div class=\"panel-body\">\r\n                            <form class=\"form-horizontal\">\r\n                                <div class=\"form-group\">\r\n                                    <label class=\"col-sm-2 control-label\" for=\"stepOrder\">Step Order</label>\r\n\r\n                                    <div class=\"col-sm-2\">\r\n                                        <input type=\"text\" class=\"form-control\" id=\"stepOrder\" placeholder=\"0010\" readonly />\r\n                                    </div>\r\n                                    <label class=\"col-sm-2 control-label\" for=\"operationCode\">Operation Code</label>\r\n\r\n                                    <div class=\"col-sm-2\">\r\n                                        <input type=\"text\" class=\"form-control\" id=\"operationCode\" placeholder=\"ASSY\" readonly />\r\n                                    </div>\r\n                                    <label class=\"col-sm-2 control-label\" for=\"subStepOrder\">Sub Step Order</label>\r\n\r\n                                    <div class=\"col-sm-2\">\r\n                                        <input type=\"text\" class=\"form-control\" id=\"subStepOrder\" placeholder=\"1\" readonly />\r\n                                    </div>\r\n                                </div>\r\n                            </form>\r\n                        </div>\r\n                    </div>\r\n                    <!--close panel-->\r\n                    <!-- HOLD -->\r\n                    <div class=\"panel panel-default\">\r\n                        <div class=\"panel-heading\">\r\n                            <h5>Hold</h5>\r\n                        </div>\r\n                        <div class=\"panel-body\">\r\n                            <form class=\"form-horizontal\">\r\n                                <div class=\"form-group\">\r\n                                    <label class=\"col-sm-2 control-label\" for=\"stepOrder\">Step Order</label>\r\n\r\n                                    <div class=\"col-sm-2\">\r\n                                        <input type=\"text\" class=\"form-control\" id=\"stepOrder\" placeholder=\"0010\" readonly />\r\n                                    </div>\r\n                                    <label class=\"col-sm-2 control-label\" for=\"operationCode\">Operation Code</label>\r\n\r\n                                    <div class=\"col-sm-2\">\r\n                                        <input type=\"text\" class=\"form-control\" id=\"operationCode\" placeholder=\"ASSY\" readonly />\r\n                                    </div>\r\n                                    <label class=\"col-sm-2 control-label\" for=\"subStepOrder\">Sub Step Order</label>\r\n\r\n                                    <div class=\"col-sm-2\">\r\n                                        <input type=\"text\" class=\"form-control\" id=\"subStepOrder\" placeholder=\"1\" readonly />\r\n                                    </div>\r\n                                </div>\r\n                            </form>\r\n                        </div>\r\n                    </div>\r\n                    <!--close panel-->\r\n                    <!-- Rework/Repair -->\r\n                    <div class=\"panel panel-default\">\r\n                        <div class=\"panel-heading\">\r\n                            <h5>Rework/Repair</h5>\r\n                        </div>\r\n                        <div class=\"panel-body\">\r\n                            <form class=\"form-horizontal\">\r\n                                <div class=\"form-group\">\r\n                                    <label class=\"col-sm-2 control-label\" for=\"stepOrder\">Step Order</label>\r\n\r\n                                    <div class=\"col-sm-2\">\r\n                                        <input type=\"text\" class=\"form-control\" id=\"stepOrder\" placeholder=\"0010\" readonly />\r\n                                    </div>\r\n                                    <label class=\"col-sm-2 control-label\" for=\"operationCode\">Operation Code</label>\r\n\r\n                                    <div class=\"col-sm-2\">\r\n                                        <input type=\"text\" class=\"form-control\" id=\"operationCode\" placeholder=\"ASSY\" readonly />\r\n                                    </div>\r\n                                    <label class=\"col-sm-2 control-label\" for=\"subStepOrder\">Sub Step Order</label>\r\n\r\n                                    <div class=\"col-sm-2\">\r\n                                        <input type=\"text\" class=\"form-control\" id=\"subStepOrder\" placeholder=\"1\" readonly />\r\n                                    </div>\r\n                                </div>\r\n                            </form>\r\n                        </div>\r\n                    </div>\r\n                    <!--close panel-->\r\n                </div>\r\n                <!--close panel group-->\r\n            </div>\r\n            <!--close modal body-->\r\n        </div>\r\n    </div>\r\n\r\n</div>\r\n";
 });
 
 _removeDefine();
 })();
-$__System.register('61', ['3', '4', '5'], function (_export) {
+$__System.register('62', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, NcHeaderController;
 
     return {
@@ -6034,9 +6179,9 @@ $__System.register('61', ['3', '4', '5'], function (_export) {
         }
     };
 });
-$__System.register("62", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("63", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('63', ['60', '61', '62'], function (_export) {
+$__System.register('64', ['61', '62', '63'], function (_export) {
 	'use strict';
 
 	var template, controller, ncHeaderComponent;
@@ -6062,7 +6207,7 @@ $__System.register('63', ['60', '61', '62'], function (_export) {
 		}
 	};
 });
-$__System.register('64', ['63', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('65', ['64', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var ncHeaderComponent, angular, jQuery, Globalize, dx, ncHeaderModule;
     return {
@@ -6097,13 +6242,13 @@ $__System.register('64', ['63', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], functi
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("65", [], function() {
+define("66", [], function() {
   return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-9 h2 margin2\">Nonconformance Status</div>\r\n        <div class=\"col-xs-3\">\r\n            <div id=\"createNC\" class=\"btn btn-default\" ng-click=\"vm.clickCreateNonconformance()\" ng-disabled=\"vm.isDisabledCreateNonconformance\">Create NC</div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <hr>\r\n        </div>\r\n    </div>\r\n    <div class='row'>\r\n        <div class=\"form-inline\" id=\"staticDataHeader\">\r\n            <div class='col-sm-6'>\r\n                <label for=\"txtPartNumber\">Part Number:</label>\r\n                <input type=\"text\" class=\"form-control\" readonly id=\"txtPartNumber\" ng-model=\"vm.selectedPartNumber\">\r\n            </div>\r\n            <div class='col-sm-6'>\r\n                <label for=\"txtDescription\">Description:</label>\r\n                <input type=\"text\" class=\"form-control\" readonly id=\"txtDescription\" ng-model=\"vm.selectedDescription\">\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <hr>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfig\"></div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 _removeDefine();
 })();
-$__System.register('66', ['3', '4', '5', '15', '16', '40', '4f'], function (_export) {
+$__System.register('67', ['3', '4', '5', '15', '16', '40', '50'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, NonConformanceController, lodash, NcListController;
 
     return {
@@ -6119,8 +6264,8 @@ $__System.register('66', ['3', '4', '5', '15', '16', '40', '4f'], function (_exp
             _inherits = _2['default'];
         }, function (_6) {
             NonConformanceController = _6['default'];
-        }, function (_f) {
-            lodash = _f['default'];
+        }, function (_7) {
+            lodash = _7['default'];
         }],
         execute: function () {
             'use strict';
@@ -6402,9 +6547,9 @@ $__System.register('66', ['3', '4', '5', '15', '16', '40', '4f'], function (_exp
         }
     };
 });
-$__System.register("67", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("68", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('68', ['65', '66', '67'], function (_export) {
+$__System.register('69', ['66', '67', '68'], function (_export) {
 	'use strict';
 
 	var template, controller, ncListComponent;
@@ -6430,7 +6575,7 @@ $__System.register('68', ['65', '66', '67'], function (_export) {
 		}
 	};
 });
-$__System.register('69', ['3', '4', '5', '4f'], function (_export) {
+$__System.register('6a', ['3', '4', '5', '50'], function (_export) {
     var $log, _createClass, _classCallCheck, lodash, NcListService;
 
     return {
@@ -6440,8 +6585,8 @@ $__System.register('69', ['3', '4', '5', '4f'], function (_export) {
             _createClass = _['default'];
         }, function (_2) {
             _classCallCheck = _2['default'];
-        }, function (_f) {
-            lodash = _f['default'];
+        }, function (_4) {
+            lodash = _4['default'];
         }],
         execute: function () {
             'use strict';
@@ -6477,14 +6622,12 @@ $__System.register('69', ['3', '4', '5', '4f'], function (_export) {
         }
     };
 });
-$__System.register('6a', ['68', '69', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('6b', ['69', 'a', '3b', '1b', '1c', '1d', '1e', '1f', '6a'], function (_export) {
     'use strict';
-    var ncListComponent, ncListService, angular, jQuery, Globalize, dx, ncListModule;
+    var ncListComponent, angular, jQuery, Globalize, dx, ncListService, ncListModule;
     return {
         setters: [function (_) {
             ncListComponent = _['default'];
-        }, function (_2) {
-            ncListService = _2['default'];
         }, function (_a) {
             angular = _a['default'];
         }, function (_b) {}, function (_b2) {}, function (_c) {}, function (_d) {
@@ -6493,6 +6636,8 @@ $__System.register('6a', ['68', '69', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], 
             Globalize = _e;
         }, function (_f) {
             dx = _f;
+        }, function (_a2) {
+            ncListService = _a2['default'];
         }],
         execute: function () {
             ncListModule = angular.module('ncList', ['ui.router', 'ui.bootstrap']).config(function ($stateProvider, $urlRouterProvider) {
@@ -6510,13 +6655,13 @@ $__System.register('6a', ['68', '69', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], 
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("6b", [], function() {
+define("6c", [], function() {
   return "<div class=\"container\" id=\"ncreassign\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-6 h3 margin2\">Nonconformance Reassign</div>\r\n        <div class=\"form-inline col-xs-6\">\r\n            <label for=\"currentlyAssignedTo\">Currently Assigned To:</label>\r\n            <input type=\"text\" class=\"form-control\" readonly id=\"currentlyAssignedTo\" ng-value=\"vm.currentlyAssignedTo\" />\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <hr>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12\">\r\n            <uib-tabset>\r\n                <uib-tab heading=\"Result List\" active=\"vm.resultListTabActive\">\r\n                    <div class=\"row\">\r\n                        <div class=\"col-xs-3\">\r\n                            <h5>Reassign Result List</h5>\r\n                        </div>\r\n\r\n                        <div class=\"col-xs-offset-7 col-xs-2\">\r\n                            <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.onClickResultListCancel()\">Cancel</button>\r\n                            <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.onClickResultListOk()\">Ok</button>\r\n                        </div>\r\n\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class='col-xs-12'>\r\n                            <hr>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-xs-12\">\r\n                            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n                        </div>\r\n                    </div>\r\n                </uib-tab>\r\n\r\n                <uib-tab heading=\"Query\" active=\"vm.queryListTabActive\">\r\n                    <!-- first row-->\r\n                    <div class=\"row\">\r\n                        <!-- radio input panel-->\r\n                        <div class=\"col-xs-3 col-xs-offset-2\">\r\n                            <div class=\"panel panel-default\">\r\n                                <div class=\"panel-heading\">\r\n                                    <h6>Search On</h6>\r\n                                </div>\r\n                                <div class=\"panel-body\">\r\n                                    <form class=\"form-horizontal\">\r\n                                        <div class=\"form-group\">\r\n                                            <div class=\"radio col-xs-12\">\r\n                                                <label>\r\n                                                    <input type=\"radio\" name=\"optionsRadiosContent\" ng-click=\"vm.onClickSearchOnPerson()\" id=\"personRadio\" value=\"person\" ng-model=\"vm.searchContent\"> Person\r\n                                                </label>\r\n                                            </div>\r\n                                            <div class=\"radio col-xs-12\">\r\n                                                <label>\r\n                                                    <input type=\"radio\" name=\"optionsRadiosContent\" ng-click=\"vm.onClickSearchOnGroup()\" id=\"approvalGroupRadio\" value=\"approvalGroup\" ng-model=\"vm.searchContent\"> Approval Group\r\n                                                </label>\r\n                                            </div>\r\n                                        </div>\r\n                                    </form>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n\r\n                        <!--ok cancel -->\r\n                        <div class=\"col-xs-3 col-xs-offset-4\">\r\n                            <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.onClickQueryCancel()\">Cancel</button>\r\n                            <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.onClickQueryOk()\">Ok</button>\r\n                        </div>\r\n                    </div>\r\n\r\n                    <!-- search criteria row -->\r\n                    <div class=\"row\">\r\n                        <div class=\"col-xs-8 col-xs-offset-2\" id=\"searchCriteriaWrapper\">\r\n\r\n                            <!-- person search content -->\r\n                            <div ng-show=\"vm.isPerson()\">\r\n                                <div class=\"panel panel-default\">\r\n                                    <div class=\"panel-body\">\r\n                                        <form class=\"form-horizontal\">\r\n                                            <!--login id -->\r\n                                            <div class=\"form-group\">\r\n                                                <label for=\"inputLoginId\" class=\"col-xs-3 control-label\">\r\n                                                    Login ID\r\n                                                </label>\r\n\r\n                                                <div class=\"col-xs-9\">\r\n                                                    <input type=\"text\" class=\"form-control\" id=\"inputLoginId\" ng-model=\"vm.inputLoginId\">\r\n                                                </div>\r\n                                            </div>\r\n                                            <!--Department Number-->\r\n                                            <div class=\"form-group\">\r\n                                                <label for=\"inputDepartmentNumber\" class=\"col-xs-3 control-label\">\r\n                                                    Department Number\r\n                                                </label>\r\n\r\n                                                <div class=\"col-xs-9\">\r\n                                                    <input type=\"text\" class=\"form-control\" id=\"inputDepartmentNumber\" ng-model=\"vm.department\">\r\n                                                </div>\r\n                                            </div>\r\n                                            <!--First Name -->\r\n                                            <div class=\"form-group\">\r\n                                                <label for=\"inputFirstName\" class=\"col-xs-3 control-label\">\r\n                                                    First Name\r\n                                                </label>\r\n\r\n                                                <div class=\"col-xs-9\">\r\n                                                    <input type=\"text\" class=\"form-control\" id=\"inputFirstName\" ng-model=\"vm.firstName\">\r\n                                                </div>\r\n                                            </div>\r\n                                            <!--Last Name -->\r\n                                            <div class=\"form-group\">\r\n                                                <label for=\"inputLastName\" class=\"col-xs-3 control-label\">\r\n                                                    Last Name\r\n                                                </label>\r\n\r\n                                                <div class=\"col-xs-9\">\r\n                                                    <input type=\"text\" class=\"form-control\" id=\"inputLastName\" ng-model=\"vm.lastName\">\r\n                                                </div>\r\n                                            </div>\r\n                                            <!--Email-->\r\n                                            <div class=\"form-group\">\r\n                                                <label for=\"inputEmail\" class=\"col-xs-3 control-label\">Email</label>\r\n                                                <div class=\"col-xs-9\">\r\n                                                    <input type=\"email\" class=\"form-control\" id=\"inputEmail\" ng-model=\"vm.email\">\r\n                                                </div>\r\n                                            </div>\r\n                                        </form>\r\n                                    </div>\r\n                                </div>\r\n                            </div>\r\n\r\n                            <!-- approvalGroup search content -->\r\n                            <div ng-show=\"vm.searchContent == 'approvalGroup'\">\r\n                                <div class=\"panel panel-default\">\r\n                                    <div class=\"panel-body\">\r\n                                        <form class=\"form-horizontal\">\r\n                                            <!--Approval Group -->\r\n                                            <div class=\"form-group\">\r\n                                                <label for=\"inputApprovalGroup\" class=\"col-xs-3 control-label\">\r\n                                                    Approval Group\r\n                                                </label>\r\n\r\n                                                <div class=\"col-xs-9\">\r\n                                                    <input type=\"text\" class=\"form-control\" id=\"inputApprovalGroup\" ng-model=\"inputApprovalGroup\">\r\n                                                </div>\r\n                                            </div>\r\n                                            <!--Department Number-->\r\n                                            <div class=\"form-group\">\r\n                                                <label for=\"inputDescription\" class=\"col-xs-3 control-label\">Description</label>\r\n\r\n                                                <div class=\"col-xs-9\">\r\n                                                    <input type=\"text\" class=\"form-control\" id=\"inputDescription\" ng-model=\"inputApprovalGroupDescription\">\r\n                                                </div>\r\n                                            </div>\r\n                                        </form>\r\n                                    </div>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </uib-tab>\r\n            </uib-tabset>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 _removeDefine();
 })();
-$__System.register('6c', ['3', '4', '5', '15', '16', '40'], function (_export) {
+$__System.register('6d', ['3', '4', '5', '15', '16', '40'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, NonConformanceController, NcReassignController;
 
     return {
@@ -6653,7 +6798,7 @@ $__System.register('6c', ['3', '4', '5', '15', '16', '40'], function (_export) {
                     value: function onClickResultListOk() {
                         $log.info('onClickResultListOk()');
                         if (this.$state.previousState.name === "app.nonconformance.nccreate") {
-                            this.$stateParams.ncCreateObj.ncData.assignedTo = this.resultParameters.loginId;
+                            this.$stateParams.ncCreateObj.ncData.ncWhoResp = this.resultParameters.loginId;
                             this.$state.go(this.$state.previousState.name, { ncCreateObj: this.$stateParams.ncCreateObj });
                             return;
                         }
@@ -6686,18 +6831,18 @@ $__System.register('6c', ['3', '4', '5', '15', '16', '40'], function (_export) {
         }
     };
 });
-$__System.register("6d", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("6e", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('6e', ['6b', '6c', '6d'], function (_export) {
+$__System.register('6f', ['6c', '6d', '6e'], function (_export) {
 	'use strict';
 
 	var template, controller, ncReassignComponent;
 	return {
-		setters: [function (_b) {
-			template = _b['default'];
-		}, function (_c) {
-			controller = _c['default'];
-		}, function (_d) {}],
+		setters: [function (_c) {
+			template = _c['default'];
+		}, function (_d) {
+			controller = _d['default'];
+		}, function (_e) {}],
 		execute: function () {
 			ncReassignComponent = function ncReassignComponent() {
 				return {
@@ -6714,7 +6859,7 @@ $__System.register('6e', ['6b', '6c', '6d'], function (_export) {
 		}
 	};
 });
-$__System.register('6f', ['3', '4', '5'], function (_export) {
+$__System.register('70', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, NcReassignService;
 
     return {
@@ -6812,20 +6957,20 @@ $__System.register('6f', ['3', '4', '5'], function (_export) {
         }
     };
 });
-$__System.register('70', ['a', '3b', '1b', '6e', '6f', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('71', ['70', 'a', '3b', '1b', '6f', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
-    var angular, ncReassignComponent, NcReassignService, jQuery, Globalize, dx, ncReassignModule;
+    var NcReassignService, angular, ncReassignComponent, jQuery, Globalize, dx, ncReassignModule;
     return {
-        setters: [function (_a) {
+        setters: [function (_) {
+            NcReassignService = _['default'];
+        }, function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_b2) {}, function (_e) {
-            ncReassignComponent = _e['default'];
-        }, function (_f) {
-            NcReassignService = _f['default'];
+        }, function (_b) {}, function (_b2) {}, function (_f) {
+            ncReassignComponent = _f['default'];
         }, function (_c) {}, function (_d) {
             jQuery = _d;
-        }, function (_e2) {
-            Globalize = _e2;
+        }, function (_e) {
+            Globalize = _e;
         }, function (_f2) {
             dx = _f2;
         }],
@@ -6849,13 +6994,13 @@ $__System.register('70', ['a', '3b', '1b', '6e', '6f', '1c', '1d', '1e', '1f'], 
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("71", [], function() {
+define("72", [], function() {
   return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-9 h2 margin2\">Security Group Login ID Select</div>\r\n        <div class=\"col-xs-3\">\r\n            <div id=\"createNC\" class=\"btn btn-default pull-right\" ng-click=\"vm.onclickSelectLogin()\">OK</div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <hr>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 _removeDefine();
 })();
-$__System.register('72', ['3', '4', '5'], function (_export) {
+$__System.register('73', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, NcSecurityGroupLoginIdController;
 
     return {
@@ -6954,12 +7099,15 @@ $__System.register('72', ['3', '4', '5'], function (_export) {
                 _createClass(NcSecurityGroupLoginIdController, [{
                     key: 'onclickSelectLogin',
                     value: function onclickSelectLogin() {
+                        var _this = this;
+
                         $log.info('Assigned User: ' + this.selectedUserId);
-                        if (this.$stateParams.ncData != null) {
+                        if (this.ncData != null) {
                             this.ncData.loginId = this.selectedUserId;
-                            this.ncSecurityGroupLoginIdService.process(this.ncData);
+                            this.ncSecurityGroupLoginIdService.saveExistingNonConformance(this.ncData).then(function (data) {
+                                _this.$state.go("app.nonconformance.nclist");
+                            });
                         }
-                        this.$state.go("app.nonconformance.nclist");
                     }
                 }, {
                     key: 'onRowClick',
@@ -7025,9 +7173,9 @@ $__System.register('72', ['3', '4', '5'], function (_export) {
         }
     };
 });
-$__System.register("73", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("74", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('74', ['71', '72', '73'], function (_export) {
+$__System.register('75', ['72', '73', '74'], function (_export) {
 	'use strict';
 
 	var template, controller, ncSecurityGroupLoginIdComponent;
@@ -7053,7 +7201,7 @@ $__System.register('74', ['71', '72', '73'], function (_export) {
 		}
 	};
 });
-$__System.register('75', ['3', '4', '5', '6'], function (_export) {
+$__System.register('76', ['3', '4', '5', '6'], function (_export) {
 	var $log, _createClass, _classCallCheck, _WeakMap, HTTP, REST, NCSecurityGroupLoginIdService;
 
 	return {
@@ -7079,7 +7227,15 @@ $__System.register('75', ['3', '4', '5', '6'], function (_export) {
 					REST.set(this, restService);
 				}
 
-				_createClass(NCSecurityGroupLoginIdService, null, [{
+				_createClass(NCSecurityGroupLoginIdService, [{
+					key: 'saveExistingNonConformance',
+					value: function saveExistingNonConformance(data) {
+						var url = REST.get(this).getUrl() + '/Nonconformances/Update';
+						return HTTP.get(this).put(url, data).then(function (result) {
+							return result.data;
+						});
+					}
+				}], [{
 					key: 'dataFactory',
 					value: function dataFactory($http, restService) {
 						$log.info('datafactory');
@@ -7098,7 +7254,7 @@ $__System.register('75', ['3', '4', '5', '6'], function (_export) {
 		}
 	};
 });
-$__System.register('76', ['74', '75', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('77', ['75', '76', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var ncSecurityGroupLoginIdComponent, NCSecurityGroupLoginIdService, angular, jQuery, Globalize, dx, ncSecurityGroupLoginIdModule;
     return {
@@ -7123,7 +7279,7 @@ $__System.register('76', ['74', '75', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], 
                     url: '/ncsecuritygrouploginid',
                     template: '<ncsecuritygrouploginid></ncsecuritygrouploginid>',
                     params: {
-                        ncType: null
+                        ncData: null
                     }
                 });
             }).directive('ncsecuritygrouploginid', ncSecurityGroupLoginIdComponent);
@@ -7134,13 +7290,13 @@ $__System.register('76', ['74', '75', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], 
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("77", [], function() {
+define("78", [], function() {
   return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-8 h2 margin2\">Nonconformance - Serial Numbers</div>\r\n        <div class=\"col-xs-4\">\r\n            <button class=\"btn btn-default\" ng-click=\"vm.onclickShowHeader()\">\r\n                Show Header\r\n            </button>\r\n            <button class=\"btn btn-default\" ng-click=\"vm.onclickNonconformance()\">\r\n                Nonconformance\r\n            </button>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <hr>\r\n        </div>\r\n    </div>\r\n    <div class='row'>\r\n        <div class='col-xs-12 form-height'>\r\n            <span class='trace-span-format' ng-repeat=\"n in vm.serialNumberList  | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize\">\r\n                <span><label class='trace-span-format'>{{n.SerialNumber}}</label>\r\n        </div></span>\r\n        </span>\r\n    </div>\r\n    <div class='row'>\r\n        <div class='col-xs-10'>\r\n        </div>\r\n        <div class='col-xs-2'>\r\n            <button ng-disabled=\"vm.currentPage == 0\" ng-click=\"vm.currentPage=vm.currentPage-1\">Previous</button>\r\n            {{vm.currentPage+1}}/{{vm.numberOfPages()}}\r\n            <button ng-disabled=\"vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1\" ng-click=\"vm.currentPage=vm.currentPage+1\">\r\n                Next\r\n            </button>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 _removeDefine();
 })();
-$__System.register('78', ['3', '4', '5'], function (_export) {
+$__System.register('79', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, NcSerialNumberListController;
 
     return {
@@ -7216,9 +7372,9 @@ $__System.register('78', ['3', '4', '5'], function (_export) {
         }
     };
 });
-$__System.register("79", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("7a", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('7a', ['77', '78', '79'], function (_export) {
+$__System.register('7b', ['78', '79', '7a'], function (_export) {
 	'use strict';
 
 	var template, controller, ncSerialNumberListComponent;
@@ -7227,7 +7383,7 @@ $__System.register('7a', ['77', '78', '79'], function (_export) {
 			template = _['default'];
 		}, function (_2) {
 			controller = _2['default'];
-		}, function (_3) {}],
+		}, function (_a) {}],
 		execute: function () {
 			ncSerialNumberListComponent = function ncSerialNumberListComponent() {
 				return {
@@ -7244,14 +7400,14 @@ $__System.register('7a', ['77', '78', '79'], function (_export) {
 		}
 	};
 });
-$__System.register('7b', ['a', '3b', '1b', '7a', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('7c', ['a', '3b', '1b', '7b', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var angular, ncSerialNumberListComponent, jQuery, Globalize, dx, ncSerialNumberListModule;
     return {
         setters: [function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_b2) {}, function (_a2) {
-            ncSerialNumberListComponent = _a2['default'];
+        }, function (_b) {}, function (_b2) {}, function (_b3) {
+            ncSerialNumberListComponent = _b3['default'];
         }, function (_c) {}, function (_d) {
             jQuery = _d;
         }, function (_e) {
@@ -7279,13 +7435,13 @@ $__System.register('7b', ['a', '3b', '1b', '7a', '1c', '1d', '1e', '1f'], functi
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("7c", [], function() {
+define("7d", [], function() {
   return "<div class=\"container-fluid\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-8 h2 margin2\">NC Letter Allocate/Unallocate Serial Numbers</div>\r\n        <div class=\"col-xs-4\">\r\n            <button class=\"btn btn-default\" ng-class=\"{'selectedserial': vm.allSelected }\" ng-click=\"vm.onclickAllSerialNumbers()\">\r\n                All Serial Numbers\r\n            </button>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <hr>\r\n        </div>\r\n    </div>\r\n    <div class='row' ng-app=\"test\">\r\n        <div class='col-xs-12 form-height'>\r\n            <span class='trace-span-format' ng-repeat=\"n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber\">\r\n                <span ng-click=\"n.Selected = !n.Selected\">\r\n                    <label ng-class=\"{'selectedserial': n.Selected }\" class='trace-span-format clickable'>{{n.SerialNumber}}</label>\r\n                </span>\r\n            </span>\r\n        </div>\r\n    </div>\r\n    <div class='row'>\r\n        <div class='col-xs-7'>\r\n        </div>\r\n        <div class='col-xs-2'>\r\n            <button ng-disabled=\"vm.currentPage == 0\" ng-click=\"vm.currentPage=vm.currentPage-1\">Previous</button>\r\n            {{vm.currentPage+1}}/{{vm.numberOfPages()}}\r\n            <button ng-disabled=\"vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1\" ng-click=\"vm.currentPage=vm.currentPage+1\">\r\n                Next\r\n            </button>\r\n        </div>\r\n        <div class='col-xs-3'>\r\n            <button class=\"btn bth-default\" ng-click=\"vm.onclickCancel()\">Cancel</button>\r\n            <button class=\"btn bth-primary\" ng-click=\"vm.onclickCreateNC()\">Submit</button>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 _removeDefine();
 })();
-$__System.register('7d', ['3', '4', '5', '15', '16', '40'], function (_export) {
+$__System.register('7e', ['3', '4', '5', '15', '16', '40'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, NonConformanceController, NcSerialNumbersAllocateCreateController;
 
     return {
@@ -7436,18 +7592,18 @@ $__System.register('7d', ['3', '4', '5', '15', '16', '40'], function (_export) {
         }
     };
 });
-$__System.register("7e", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("7f", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('7f', ['7c', '7d', '7e'], function (_export) {
+$__System.register('80', ['7d', '7e', '7f'], function (_export) {
 	'use strict';
 
 	var template, controller, ncSerialNumbersAllocateCreateComponent;
 	return {
-		setters: [function (_c) {
-			template = _c['default'];
-		}, function (_d) {
-			controller = _d['default'];
-		}, function (_e) {}],
+		setters: [function (_d) {
+			template = _d['default'];
+		}, function (_e) {
+			controller = _e['default'];
+		}, function (_f) {}],
 		execute: function () {
 			ncSerialNumbersAllocateCreateComponent = function ncSerialNumbersAllocateCreateComponent() {
 				return {
@@ -7464,20 +7620,20 @@ $__System.register('7f', ['7c', '7d', '7e'], function (_export) {
 		}
 	};
 });
-$__System.register('80', ['a', '3b', '1b', '7f', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('81', ['80', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
-    var angular, ncSerialNumbersAllocateCreateComponent, jQuery, Globalize, dx, ncSerialNumbersAllocateCreateModule;
+    var ncSerialNumbersAllocateCreateComponent, angular, jQuery, Globalize, dx, ncSerialNumbersAllocateCreateModule;
     return {
-        setters: [function (_a) {
+        setters: [function (_) {
+            ncSerialNumbersAllocateCreateComponent = _['default'];
+        }, function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_b2) {}, function (_f) {
-            ncSerialNumbersAllocateCreateComponent = _f['default'];
-        }, function (_c) {}, function (_d) {
+        }, function (_b) {}, function (_b2) {}, function (_c) {}, function (_d) {
             jQuery = _d;
         }, function (_e) {
             Globalize = _e;
-        }, function (_f2) {
-            dx = _f2;
+        }, function (_f) {
+            dx = _f;
         }],
         execute: function () {
             ncSerialNumbersAllocateCreateModule = angular.module('ncSerialNumbersAllocateCreate', ['ui.router', 'ui.bootstrap']).config(function ($stateProvider, $urlRouterProvider) {
@@ -7499,13 +7655,13 @@ $__System.register('80', ['a', '3b', '1b', '7f', '1c', '1d', '1e', '1f'], functi
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("81", [], function() {
+define("82", [], function() {
   return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-8 h2 margin2\">Assign Serial Numbers to a Nonconformance</div>\r\n        <div class=\"col-xs-4\">\r\n            <button class=\"btn btn-default\" ng-class=\"{'selectedserial': vm.allSelected }\" ng-click=\"vm.onclickAllSerialNumbers()\">\r\n                All Serial Numbers\r\n            </button>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <hr>\r\n        </div>\r\n    </div>\r\n    <div class='row' ng-app=\"test\">\r\n        <div class='col-xs-12 form-height'>\r\n            <span class='trace-span-format' ng-repeat=\"n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber\">\r\n                <span ng-click=\"n.Selected = !n.Selected\">\r\n                    <label ng-class=\"{'selectedserial': n.Selected }\" class='trace-span-format clickable'>{{n.SerialNumber}}</label>\r\n                </span>\r\n            </span>\r\n        </div>\r\n\r\n    </div>\r\n    <div class='row'>\r\n        <div class='col-xs-7'>\r\n        </div>\r\n        <div class='col-xs-2'>\r\n            <button ng-disabled=\"vm.currentPage == 0\" ng-click=\"vm.currentPage=vm.currentPage-1\">Previous</button>\r\n            {{vm.currentPage+1}}/{{vm.numberOfPages()}}\r\n            <button ng-disabled=\"vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1\" ng-click=\"vm.currentPage=vm.currentPage+1\">\r\n                Next\r\n            </button>\r\n        </div>\r\n        <div class='col-xs-3'>\r\n            <button class=\"btn bth-default\" ng-click=\"vm.clickCancel()\">Cancel</button>\r\n            <button class=\"btn bth-primary\" ng-click=\"vm.clickSubmit()\">Submit</button>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 _removeDefine();
 })();
-$__System.register('82', ['3', '4', '5', '15', '16', '40', '4f'], function (_export) {
+$__System.register('83', ['3', '4', '5', '15', '16', '40', '50'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, NonConformanceController, lodash, NcSerialNumbersAssignController;
 
     return {
@@ -7521,8 +7677,8 @@ $__System.register('82', ['3', '4', '5', '15', '16', '40', '4f'], function (_exp
             _inherits = _2['default'];
         }, function (_6) {
             NonConformanceController = _6['default'];
-        }, function (_f) {
-            lodash = _f['default'];
+        }, function (_7) {
+            lodash = _7['default'];
         }],
         execute: function () {
             'use strict';
@@ -7591,9 +7747,9 @@ $__System.register('82', ['3', '4', '5', '15', '16', '40', '4f'], function (_exp
         }
     };
 });
-$__System.register("83", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("84", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('84', ['81', '82', '83'], function (_export) {
+$__System.register('85', ['82', '83', '84'], function (_export) {
 	'use strict';
 
 	var template, controller, ncSerialNumbersAssignComponent;
@@ -7619,7 +7775,7 @@ $__System.register('84', ['81', '82', '83'], function (_export) {
 		}
 	};
 });
-$__System.register('85', ['84', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('86', ['85', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var ncSerialNumbersAssignComponent, angular, jQuery, Globalize, dx, ncSerialNumbersAssignModule;
     return {
@@ -7653,7 +7809,7 @@ $__System.register('85', ['84', 'a', '3b', '1b', '1c', '1d', '1e', '1f'], functi
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("86", [], function() {
+define("87", [], function() {
   return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-9 h2 margin2\">Nonconformance Task Plan</div>\r\n        <div class=\"col-xs-3 \">\r\n            <button class=\"btn btn-default pull-right\" ng-click=\"vm.navToEditNc()\">OK</button>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <form class=\"form-horizontal\">\r\n            <label for=\"ncNumber\" class=\"col-xs-2 control-label margin2\">NC Number</label>\r\n            <div class=\"col-xs-1 margin2\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncNumber\" ng-model=\"vm.ncNumber\" readonly>\r\n            </div>\r\n\r\n            <label for=\"ncStatus\" class=\"col-xs-2 control-label\">Status</label>\r\n            <div class=\"col-xs-2\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncStatus\" ng-model=\"vm.ncStatus\" readonly>\r\n            </div>\r\n\r\n            <label for=\"ncDisposition\" class=\"col-xs-2 control-label\">Disposition</label>\r\n            <div class=\"col-xs-1\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncDisposition\" ng-model=\"vm.dispositionCode\" readonly>\r\n            </div>\r\n            <div class=\"col-xs-2\">\r\n                <p class=\"form-control-static\">{{vm.dispositionCauseDescription}}</p>\r\n            </div>\r\n        </form>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <hr>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12\">\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.ncGridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-6\">\r\n            <form>\r\n                <div class=\"form-group margin2\">\r\n                    <h5 class=\"margin2\"> Disposition Task Instructions</h5>\r\n                    <textarea class=\"form-control\" rows=\"3\" readonly id=\"inputDispositionTaskInstructions\">{{vm.memoText}}</textarea>\r\n                </div>\r\n            </form>\r\n        </div>\r\n        <div class=\"col-xs-6\">\r\n            <form>\r\n                <div class=\"form-group margin2\">\r\n                    <h5 class=\"margin2\">Results</h5>\r\n                    <textarea class=\"form-control\" ng-readonly=\"vm.resultsReadOnly\" rows=\"3\" id=\"inputResults\"></textarea>\r\n                </div>\r\n            </form>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-6\">\r\n            <button class=\"glyphicon glyphicon-paperclip\"></button>\r\n            <button class=\"glyphicon glyphicon-search\"></button>\r\n        </div>\r\n        <div class=\"col-xs-6\">\r\n            <button class=\"glyphicon glyphicon-paperclip\"></button>\r\n            <button class=\"glyphicon glyphicon-search\"></button>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
@@ -7740,7 +7896,7 @@ $__System.register('40', ['3', '5', '15', '16', '2d'], function (_export) {
         }
     };
 });
-$__System.register('87', ['3', '4', '5', '15', '16', '40'], function (_export) {
+$__System.register('88', ['3', '4', '5', '15', '16', '40'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, NonConformanceController, NcTaskPlanController;
 
     return {
@@ -8021,9 +8177,9 @@ $__System.register('87', ['3', '4', '5', '15', '16', '40'], function (_export) {
         }
     };
 });
-$__System.register("88", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("89", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('89', ['86', '87', '88'], function (_export) {
+$__System.register('8a', ['87', '88', '89'], function (_export) {
 	'use strict';
 
 	var template, controller, ncTaskPlanComponent;
@@ -8049,7 +8205,7 @@ $__System.register('89', ['86', '87', '88'], function (_export) {
 		}
 	};
 });
-$__System.register('8a', ['3', '4', '5', '6'], function (_export) {
+$__System.register('8b', ['3', '4', '5', '6'], function (_export) {
 	var $log, _createClass, _classCallCheck, _WeakMap, HTTP, REST, NCTaskPlanService;
 
 	return {
@@ -8132,22 +8288,22 @@ $__System.register('8a', ['3', '4', '5', '6'], function (_export) {
 		}
 	};
 });
-$__System.register('8b', ['89', 'a', '3b', '1b', '1c', '1d', '1e', '1f', '8a'], function (_export) {
+$__System.register('8c', ['a', '3b', '1b', '8a', '1c', '1d', '1e', '1f', '8b'], function (_export) {
     'use strict';
-    var ncTaskPlanComponent, angular, jQuery, Globalize, dx, NCTaskPlanService, ncTaskPlanModule;
+    var angular, ncTaskPlanComponent, jQuery, Globalize, dx, NCTaskPlanService, ncTaskPlanModule;
     return {
-        setters: [function (_) {
-            ncTaskPlanComponent = _['default'];
-        }, function (_a) {
+        setters: [function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_b2) {}, function (_c) {}, function (_d) {
+        }, function (_b) {}, function (_b2) {}, function (_a2) {
+            ncTaskPlanComponent = _a2['default'];
+        }, function (_c) {}, function (_d) {
             jQuery = _d;
         }, function (_e) {
             Globalize = _e;
         }, function (_f) {
             dx = _f;
-        }, function (_a2) {
-            NCTaskPlanService = _a2['default'];
+        }, function (_b3) {
+            NCTaskPlanService = _b3['default'];
         }],
         execute: function () {
             ncTaskPlanModule = angular.module('ncTaskPlan', ['ui.router', 'ui.bootstrap', NCTaskPlanService.name]).config(function ($stateProvider, $urlRouterProvider) {
@@ -8167,7 +8323,7 @@ $__System.register('8b', ['89', 'a', '3b', '1b', '1c', '1d', '1e', '1f', '8a'], 
         }
     };
 });
-$__System.register('8c', ['4', '5', '6'], function (_export) {
+$__System.register('8d', ['4', '5', '6'], function (_export) {
     var _createClass, _classCallCheck, _WeakMap, NC, NonconformanceDomain;
 
     return {
@@ -8215,22 +8371,24 @@ $__System.register('8c', ['4', '5', '6'], function (_export) {
         }
     };
 });
-$__System.register('8d', ['53', '64', '70', '76', '80', '85', 'a', '3b', '1b', '1c', '1d', '1e', '1f', '3f', '5f', '6a', '7b', '8b', '8c'], function (_export) {
+$__System.register('8e', ['54', '60', '65', '71', '77', '81', '86', 'a', '3b', '1b', '1c', '1d', '1e', '1f', '3f', '6b', '7c', '8c', '8d'], function (_export) {
     'use strict';
-    var ncClosure, ncHeader, ncReassign, ncSecurityGroupLoginId, ncSerialNumbersAllocateCreate, ncSerialNumbersAssign, angular, jQuery, Globalize, dx, nonconformanceComponent, ncCreate, ncList, ncSerialNumberList, ncTaskPlan, domain, nonconformanceModule;
+    var ncClosure, ncCreate, ncHeader, ncReassign, ncSecurityGroupLoginId, ncSerialNumbersAllocateCreate, ncSerialNumbersAssign, angular, jQuery, Globalize, dx, nonconformanceComponent, ncList, ncSerialNumberList, ncTaskPlan, domain, nonconformanceModule;
     return {
         setters: [function (_) {
             ncClosure = _['default'];
         }, function (_2) {
-            ncHeader = _2['default'];
+            ncCreate = _2['default'];
         }, function (_3) {
-            ncReassign = _3['default'];
+            ncHeader = _3['default'];
         }, function (_4) {
-            ncSecurityGroupLoginId = _4['default'];
+            ncReassign = _4['default'];
         }, function (_5) {
-            ncSerialNumbersAllocateCreate = _5['default'];
+            ncSecurityGroupLoginId = _5['default'];
         }, function (_6) {
-            ncSerialNumbersAssign = _6['default'];
+            ncSerialNumbersAllocateCreate = _6['default'];
+        }, function (_7) {
+            ncSerialNumbersAssign = _7['default'];
         }, function (_a) {
             angular = _a['default'];
         }, function (_b) {}, function (_b2) {}, function (_c) {}, function (_d) {
@@ -8241,16 +8399,14 @@ $__System.register('8d', ['53', '64', '70', '76', '80', '85', 'a', '3b', '1b', '
             dx = _f;
         }, function (_f2) {
             nonconformanceComponent = _f2['default'];
-        }, function (_f3) {
-            ncCreate = _f3['default'];
-        }, function (_a2) {
-            ncList = _a2['default'];
         }, function (_b3) {
-            ncSerialNumberList = _b3['default'];
-        }, function (_b4) {
-            ncTaskPlan = _b4['default'];
+            ncList = _b3['default'];
         }, function (_c2) {
-            domain = _c2['default'];
+            ncSerialNumberList = _c2['default'];
+        }, function (_c3) {
+            ncTaskPlan = _c3['default'];
+        }, function (_d2) {
+            domain = _d2['default'];
         }],
         execute: function () {
             nonconformanceModule = angular.module('app.nonconformance', ['ui.router', 'ui.bootstrap', ncClosure.name, ncCreate.name, ncHeader.name, ncList.name, ncReassign.name, ncSecurityGroupLoginId.name, ncSerialNumberList.name, ncSerialNumbersAllocateCreate.name, ncSerialNumbersAssign.name, ncTaskPlan.name]).config(function ($stateProvider, $urlRouterProvider) {
@@ -8269,18 +8425,18 @@ $__System.register('8d', ['53', '64', '70', '76', '80', '85', 'a', '3b', '1b', '
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("8e", [], function() {
+define("8f", [], function() {
   return "<ui-view></ui-view>";
 });
 
 _removeDefine();
 })();
-$__System.register('8f', ['8e'], function (_export) {
+$__System.register('90', ['8f'], function (_export) {
 	'use strict';
 	var template, traceableConfigurationComponent;
 	return {
-		setters: [function (_e) {
-			template = _e['default'];
+		setters: [function (_f) {
+			template = _f['default'];
 		}],
 		execute: function () {
 			traceableConfigurationComponent = function traceableConfigurationComponent() {
@@ -8297,13 +8453,13 @@ $__System.register('8f', ['8e'], function (_export) {
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("90", [], function() {
+define("91", [], function() {
   return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-9 h2 margin2\">Traceable Configuration Status</div>\r\n        <div class=\"col-sm-3\">\r\n        </div>\r\n    </div>\r\n    <hr>\r\n    <div class='row'>\r\n        <div class=\"form-inline\" id=\"staticDataHeader\">\r\n            <div class='col-sm-6'>\r\n                <label for=\"txtPartNumber\">Part Number:</label>\r\n                <input type=\"text\" class=\"form-control\" readonly id=\"txtPartNumber\" value=\"{{vm.selectedPartNumber}}\">\r\n            </div>\r\n            <div class='col-sm-6'>\r\n                <label for=\"txtDescription\">Description:</label>\r\n                <input type=\"text\" class=\"form-control\" readonly id=\"txtDescription\" value=\"{{vm.selectedDescription}}\">\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-sm-12'>\r\n            <hr>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-sm-12'>\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 _removeDefine();
 })();
-$__System.register('91', ['3', '4', '5', '15', '16', '92'], function (_export) {
+$__System.register('92', ['3', '4', '5', '15', '16', '93'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, TraceableConfigurationController, TcListController;
 
     return {
@@ -8448,9 +8604,9 @@ $__System.register('91', ['3', '4', '5', '15', '16', '92'], function (_export) {
         }
     };
 });
-$__System.register("93", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("94", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('94', ['90', '91', '93'], function (_export) {
+$__System.register('95', ['91', '92', '94'], function (_export) {
 	'use strict';
 	var template, controller, tcListComponent;
 	return {
@@ -8475,7 +8631,7 @@ $__System.register('94', ['90', '91', '93'], function (_export) {
 		}
 	};
 });
-$__System.register('95', ['3', '4', '5'], function (_export) {
+$__System.register('96', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, TCListService;
 
     return {
@@ -8569,7 +8725,7 @@ $__System.register('95', ['3', '4', '5'], function (_export) {
         }
     };
 });
-$__System.register('96', ['94', '95', 'a', '1b', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('97', ['95', '96', 'a', '1b', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var tcListComponent, tcListService, angular, jQuery, Globalize, dx, tcListModule;
     return {
@@ -8602,13 +8758,13 @@ $__System.register('96', ['94', '95', 'a', '1b', '1c', '1d', '1e', '1f'], functi
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("97", [], function() {
-  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-6\">\r\n            <form class=\"form-horizontal\">\r\n                <div class=\"form-group form-group-sm\">\r\n                    <label for=\"\" class=\"col-sm-3 control-label\">Serial Number</label>\r\n                    <div class=\"col-sm-4\">\r\n                        <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.serialNumber\">\r\n                    </div>\r\n                    <label for=\"\" class=\"col-sm-2 control-label\">Operation</label>\r\n                    <div class=\"col-sm-3\">\r\n                        <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.operation\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"form-group form-group-sm\">\r\n                    <label for=\"\" class=\"col-sm-3 control-label\">Part Number</label>\r\n                    <div class=\"col-sm-9\">\r\n                        <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.partNumber\">\r\n                    </div>\r\n                </div>\r\n            </form>\r\n        </div>\r\n        <div class=\"col-sm-6\">\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-click=\"vm.clickViewConfiguration()\">View Configuration</button>\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-click=\"vm.clickFirst()\"><span class='glyphicon glyphicon-step-backward '></span></button>\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-click=\"vm.clickPrevious()\"><span class='glyphicon glyphicon-backward '></span></button>\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-click=\"vm.clickNext()\"><span class='glyphicon glyphicon-forward '></span></button>\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-click=\"vm.clickLast()\"><span class='glyphicon glyphicon-step-forward '></span></button>\r\n\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-click=\"vm.clickSave()\">Save</button>\r\n        </div>\r\n    </div>\r\n    <hr>\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-5\">\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-12\">\r\n                            <form>\r\n                                <div class=\"form-group form-group-sm\">\r\n                                    <label for=\"\">Upper Level Comments</label>\r\n                                    <textarea type=\"text\" class=\"form-control\" id=\"\" placeholder=\"\" rows=\"2\" ng-change=\"vm.onUlCommentsChange()\" ng-model=\"vm.upperLevelComments\"></textarea>\r\n                                </div>\r\n                            </form>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-12\">\r\n                            <button class=\"glyphicon glyphicon-paperclip\" ng-click=\"vm.clickUpperLevelCommentsPaperclip()\"></button>\r\n                            <button class=\"glyphicon glyphicon-search\" ng-click=\"vm.clickUpperLevelCommentsMagnifier()\"></button>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-7\">\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-7\">\r\n                            <div id=\"traceabilityFilter\">\r\n                                <label>Traceability Filter</label>\r\n                                <label class=\"radio-inline\">\r\n                                    <input type=\"radio\" name=\"inlineRadioOptions\" id=\"missing\" value=\"Missing\" ng-click=\"vm.traceToggle('Missing')\" > Missing\r\n                                </label>\r\n                                <label class=\"radio-inline\">\r\n                                    <input type=\"radio\" name=\"inlineRadioOptions\" id=\"allRows\" value=\"AllRows\" ng-click=\"vm.traceToggle('All')\" checked> All Rows\r\n                                </label>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"col-sm-5\">\r\n                            <div class=\"well\">\r\n                                <div class=\"row\">\r\n                                    <div class=\"col-sm-12\">\r\n                                        <div class=\"checkbox-inline readonly\">\r\n                                            <label>\r\n                                                <input type=\"checkbox\" value=\"\" disabled ng-model=\"vm.isComplete\">\r\n                                                Complete\r\n                                            </label>\r\n                                        </div>\r\n                                        <div class=\"checkbox-inline readonly\">\r\n                                            <label>\r\n                                                <input type=\"checkbox\" value=\"\" disabled ng-model=\"vm.isDeviceApproval\">\r\n                                                Device Approval\r\n                                            </label>\r\n                                        </div>\r\n                                    </div>\r\n                                </div>\r\n                                <div class=\"row\">\r\n                                    <div class=\"col-sm-12\">\r\n                                        <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"!vm.completable\" data-toggle=\"modal\" data-target=\"#myModal\" ng-click=\"vm.clickComplete()\">Complete</button>\r\n                                        <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"!vm.approvalAllowed\" ng-click=\"vm.clickApproval()\">Approval</button>\r\n                                    </div>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-4\">\r\n            <form>\r\n                <div class=\"form-group form-group-sm\">\r\n                    <input type=\"text\" class=\"form-control\" id=\"compFilter\" ng-change=\"vm.onChange()\" placeholder=\"Filter by part number.\" ng-model=\"vm.componentPartNumberFilter\">\r\n                </div>\r\n            </form>\r\n        </div>\r\n        <div class=\"col-sm-4\">\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-click=\"vm.clickDrillUp()\">Drill Up</button>\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-click=\"vm.clickDrillDown()\">Drill Down</button>\r\n            <button type=\"button\" class=\"btn btn-default btn-sm btn-wordwrap\" ng-click=\"vm.clickApplyChanges()\">Apply Changes</button>\r\n        </div>\r\n        <div class=\"col-sm-4\">\r\n            <div class=\"well\">\r\n                <span>Component: Add/Remove</span>\r\n                <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"!vm.allowInsertNewRows\" ng-click=\"vm.clickComponentPlus()\">\r\n                    <span class='glyphicon glyphicon-plus'></span>\r\n                </button>\r\n                <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"!vm.allowDeleteRows\" ng-click=\"vm.clickComponentMinus()\">\r\n                    <span class='glyphicon glyphicon-minus'></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <textarea class=\"form-control\" rows=\"2\"  ng-disabled=\"!vm.lowerLevelCommentsEditable\"  ng-model=\"vm.lowerLevelMemo\" ng-change=\"vm.onLlCommentsChange()\"></textarea>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <button class=\"glyphicon glyphicon-paperclip\" ng-click=\"vm.clickblankTextAreaPaperClip()\"></button>\r\n            <button class=\"glyphicon glyphicon-search\" ng-click=\"vm.clickblankTextAreaMagnifier()\"></button>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Modal -->\r\n<div class=\"modal fade\" id=\"myModal\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                The Configuration has been Completed. Do you wish to Approve the Device History?\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.clickDeviceApprovalQuestionCancel()\">Cancel</button>\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickDeviceApprovalQuestionOk()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Modal -->\r\n<div class=\"modal fade\" id=\"validDup\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.dupMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.clickValidDup()\">Yes</button>\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickNotValidDup()\">No</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Modal -->\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickHideWarning()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n";
+define("98", [], function() {
+  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-6\">\r\n            <form class=\"form-horizontal\">\r\n                <div class=\"form-group form-group-sm\">\r\n                    <label for=\"\" class=\"col-sm-3 control-label\">Serial Number</label>\r\n                    <div class=\"col-sm-4\">\r\n                        <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.serialNumber\">\r\n                    </div>\r\n                    <label for=\"\" class=\"col-sm-2 control-label\">Operation</label>\r\n                    <div class=\"col-sm-3\">\r\n                        <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.operation\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"form-group form-group-sm\">\r\n                    <label for=\"\" class=\"col-sm-3 control-label\">Part Number</label>\r\n                    <div class=\"col-sm-9\">\r\n                        <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.partNumber\">\r\n                    </div>\r\n                </div>\r\n            </form>\r\n        </div>\r\n        <div class=\"col-sm-6\">\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"vm.stopNav\" ng-click=\"vm.clickViewConfiguration()\">View Configuration</button>\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"vm.stopNav\" ng-click=\"vm.clickFirst()\"><span class='glyphicon glyphicon-step-backward '></span></button>\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"vm.stopNav\" ng-click=\"vm.clickPrevious()\"><span class='glyphicon glyphicon-backward '></span></button>\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"vm.stopNav\" ng-click=\"vm.clickNext()\"><span class='glyphicon glyphicon-forward '></span></button>\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"vm.stopNav\" ng-click=\"vm.clickLast()\"><span class='glyphicon glyphicon-step-forward '></span></button>\r\n\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\"  ng-disabled=\"!vm.stopNav\" ng-click=\"vm.clickSave()\">Save</button>\r\n        </div>\r\n    </div>\r\n    <hr>\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-5\">\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-12\">\r\n                            <form>\r\n                                <div class=\"form-group form-group-sm\">\r\n                                    <label for=\"\">Upper Level Comments</label>\r\n                                    <textarea type=\"text\" class=\"form-control\" id=\"\" placeholder=\"\" rows=\"2\" ng-change=\"vm.onUlCommentsChange()\" ng-model=\"vm.upperLevelComments\"></textarea>\r\n                                </div>\r\n                            </form>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-12\">\r\n                            <button class=\"glyphicon glyphicon-paperclip\" ng-click=\"vm.clickUpperLevelCommentsPaperclip()\"></button>\r\n                            <button class=\"glyphicon glyphicon-search\" ng-click=\"vm.clickUpperLevelCommentsMagnifier()\"></button>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-7\">\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-7\">\r\n                            <div id=\"traceabilityFilter\">\r\n                                <label>Traceability Filter</label>\r\n                                <label class=\"radio-inline\">\r\n                                    <input type=\"radio\" name=\"inlineRadioOptions\" id=\"missing\" value=\"Missing\" ng-click=\"vm.traceToggle('Missing')\" > Missing\r\n                                </label>\r\n                                <label class=\"radio-inline\">\r\n                                    <input type=\"radio\" name=\"inlineRadioOptions\" id=\"allRows\" value=\"AllRows\" ng-click=\"vm.traceToggle('All')\" checked> All Rows\r\n                                </label>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"col-sm-5\">\r\n                            <div class=\"well\">\r\n                                <div class=\"row\">\r\n                                    <div class=\"col-sm-12\">\r\n                                        <div class=\"checkbox-inline readonly\">\r\n                                            <label>\r\n                                                <input type=\"checkbox\" value=\"\" disabled ng-model=\"vm.isComplete\">\r\n                                                Complete\r\n                                            </label>\r\n                                        </div>\r\n                                        <div class=\"checkbox-inline readonly\">\r\n                                            <label>\r\n                                                <input type=\"checkbox\" value=\"\" disabled ng-model=\"vm.isDeviceApproval\">\r\n                                                Device Approval\r\n                                            </label>\r\n                                        </div>\r\n                                    </div>\r\n                                </div>\r\n                                <div class=\"row\">\r\n                                    <div class=\"col-sm-12\">\r\n                                        <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"!vm.completable\" data-toggle=\"modal\" data-target=\"#myModal\" ng-click=\"vm.clickComplete()\">Complete</button>\r\n                                        <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"!vm.approvalAllowed\" ng-click=\"vm.clickApproval()\">Approval</button>\r\n                                    </div>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-4\">\r\n            <form>\r\n                <div class=\"form-group form-group-sm\">\r\n                    <input type=\"text\" class=\"form-control\" id=\"compFilter\" ng-change=\"vm.onChange()\" placeholder=\"Filter by part number.\" ng-model=\"vm.componentPartNumberFilter\">\r\n                </div>\r\n            </form>\r\n        </div>\r\n        <div class=\"col-sm-4\">\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"vm.stopNav\" ng-click=\"vm.clickDrillUp()\">Drill Up</button>\r\n            <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"vm.stopNav\" ng-click=\"vm.clickDrillDown()\">Drill Down</button>\r\n            <button type=\"button\" class=\"btn btn-default btn-sm btn-wordwrap\" ng-disabled=\"!vm.stopNav\" ng-click=\"vm.clickApplyChanges()\">Apply Changes</button>\r\n        </div>\r\n        <div class=\"col-sm-4\">\r\n            <div class=\"well\">\r\n                <span>Component: Add/Remove</span>\r\n                <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"!vm.allowInsertNewRows\" ng-click=\"vm.clickComponentPlus()\">\r\n                    <span class='glyphicon glyphicon-plus'></span>\r\n                </button>\r\n                <button type=\"button\" class=\"btn btn-default btn-sm\" ng-disabled=\"!vm.allowDeleteRows\" ng-click=\"vm.clickComponentMinus()\">\r\n                    <span class='glyphicon glyphicon-minus'></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <textarea class=\"form-control\" rows=\"2\"  ng-disabled=\"!vm.lowerLevelCommentsEditable\"  ng-model=\"vm.lowerLevelMemo\" ng-change=\"vm.onLlCommentsChange()\"></textarea>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <button class=\"glyphicon glyphicon-paperclip\" ng-click=\"vm.clickblankTextAreaPaperClip()\"></button>\r\n            <button class=\"glyphicon glyphicon-search\" ng-click=\"vm.clickblankTextAreaMagnifier()\"></button>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Modal -->\r\n<div class=\"modal fade\" id=\"myModal\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                The Configuration has been Completed. Do you wish to Approve the Device History?\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.clickDeviceApprovalQuestionCancel()\">Cancel</button>\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickDeviceApprovalQuestionOk()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Modal -->\r\n<div class=\"modal fade\" id=\"validDup\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.dupMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.clickValidDup()\">Yes</button>\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickNotValidDup()\">No</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Modal -->\r\n<div class=\"modal fade\" id=\"unfinishedConfig\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.clickContinueSave()\">Yes</button>\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickStopSave()\">No</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Modal -->\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickHideWarning()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n";
 });
 
 _removeDefine();
 })();
-$__System.register('92', ['3', '5', '15', '16', '2d'], function (_export) {
+$__System.register('93', ['3', '5', '15', '16', '2d'], function (_export) {
    var $log, _classCallCheck, _get, _inherits, ComponentController, TraceableConfigurationController;
 
    return {
@@ -8645,7 +8801,7 @@ $__System.register('92', ['3', '5', '15', '16', '2d'], function (_export) {
       }
    };
 });
-$__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
+$__System.register('99', ['3', '4', '5', '15', '16', '93'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, TraceableConfigurationController, TcDetailController;
 
     return {
@@ -8682,6 +8838,8 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                     this.allowDeleteRows = false;
                     this.allowInsertNewRows = false;
                     this.approvalAllowed = false;
+                    this.baseAllowDeleteRows = this.allowDeleteRows;
+                    this.stopNav = false;
                     this.completable = false;
                     this.componentPartNumberFilter = "";
                     this.curEditRow = {};
@@ -8703,6 +8861,18 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                     this.warningMessage = "";
                     this.successCheck = "F";
                     this.lowerLevelCommentsEditable = false;
+
+                    var curPage = this;
+                    this.closeEvent = function (event) {
+                        if (event.data === 'iframe_close') {
+                            curPage.clickSave();
+                        }
+                    };
+                    if (window.addEventListener) {
+                        window.addEventListener("message", this.closeEvent, false);
+                    } else {
+                        attachEvent("onmessage", this.closeEvent);
+                    }
 
                     this.clickUpperLevelCommentsPaperclip = function () {
                         $log.info("clickUpperLevelCommentsPaperclip");
@@ -8760,13 +8930,14 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                     key: 'clickDrillDown',
                     value: function clickDrillDown() {
                         $log.info("clickDrillDown");
-                        var dataGrid = $('#gridContainer').dxDataGrid('instance');
-                        var queryData = dataGrid.getSelectedRowsData();
-                        $log.info("clickDrillDown:queryData", queryData);
-                        queryData.ulSerialNumber = queryData.llSerialNumber;
-                        queryData.ulPartNumber = queryData.llPartNumber;
-                        queryData.orderNum = queryData.workOrder;
-                        this.getGridAndData(queryData);
+                        var queryData = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0];
+                        if (angular.isObject(queryData)) {
+                            $log.info("clickDrillDown:queryData", queryData);
+                            queryData.ulSerialNumber = queryData.llSerialNumber;
+                            queryData.ulPartNumber = queryData.llPartNumber;
+                            queryData.orderNum = queryData.workOrder;
+                            this.getGridAndData(queryData);
+                        }
                     }
                 }, {
                     key: 'clickComponentPlus',
@@ -8781,12 +8952,14 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                     value: function clickComponentMinus() {
                         $log.info("clickComponentMinus");
                         var dataGrid = $('#gridContainer').dxDataGrid('instance');
+                        var theKey = null;
                         var indices = dataGrid.getSelectedRowKeys().map(function (key) {
+                            theKey = key;
                             return dataGrid.getRowIndexByKey(key);
                         });
 
-                        key.isDeleted = true;
-                        angular.merge(this.rowDelta, key);
+                        $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0].isDeleted = true;
+                        angular.merge(this.rowDelta, theKey);
                         dataGrid.deleteRow(indices[0]);
                     }
                 }, {
@@ -8817,7 +8990,6 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                 }, {
                     key: 'onUlCommentsChange',
                     value: function onUlCommentsChange() {
-                        //Set the isTextReviced = true;
                         this.isUlTextRevised = true;
                     }
                 }, {
@@ -8825,11 +8997,9 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                     value: function onLlCommentsChange() {
                         $log.info("onLlCommentsChange");
                         var data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
-                        //TODO finish!
                         $log.info("onLlCommentsChange:data", data);
                         data.llcustText = this.lowerLevelMemo;
                         data.isTextRevised = true;
-                        // and set the value for the row.
                     }
                 }, {
                     key: 'onChange',
@@ -8837,66 +9007,56 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                         $log.info("onChange Filter");
                         $("#gridContainer").dxDataGrid('instance').filter(["Part Number", "startswith", this.componentPartNumberFilter]);
                     }
+
+                    // Upper level navigation buttons.  First, Last, Next, Previous
                 }, {
                     key: 'clickFirst',
                     value: function clickFirst() {
                         $log.info("clickFirst");
-                        if (this.validateChanges()) {
-                            this.applyChanges();
-                            var data = this.traceConfig.getTcData().tclist;
-                            var curIndex = data.map(function (x) {
-                                return x.ulSerialNumber;
-                            }).indexOf(this.serialNumber);
-                            if (curIndex != 0) {
-                                this.getGridAndData(data[0]);
-                            }
+                        var data = this.traceConfig.getTcData().tclist;
+                        var curIndex = data.map(function (x) {
+                            return x.ulSerialNumber;
+                        }).indexOf(this.serialNumber);
+                        if (curIndex != 0) {
+                            this.getGridAndData(data[0]);
                         }
                     }
                 }, {
                     key: 'clickPrevious',
                     value: function clickPrevious() {
                         $log.info("clickPrevious");
-                        if (this.validateChanges()) {
-                            this.applyChanges();
-                            var data = this.traceConfig.getTcData().tclist;
-                            var curIndex = data.map(function (x) {
-                                return x.ulSerialNumber;
-                            }).indexOf(this.serialNumber);
-                            var newIndex = curIndex - 1;
-                            if (newIndex >= 0) {
-                                this.getGridAndData(data[newIndex]);
-                            }
+                        var data = this.traceConfig.getTcData().tclist;
+                        var curIndex = data.map(function (x) {
+                            return x.ulSerialNumber;
+                        }).indexOf(this.serialNumber);
+                        var newIndex = curIndex - 1;
+                        if (newIndex >= 0) {
+                            this.getGridAndData(data[newIndex]);
                         }
                     }
                 }, {
                     key: 'clickNext',
                     value: function clickNext() {
                         $log.info("clickNext");
-                        if (this.validateChanges()) {
-                            this.applyChanges();
-                            var data = this.traceConfig.getTcData().tclist;
-                            var curIndex = data.map(function (x) {
-                                return x.ulSerialNumber;
-                            }).indexOf(this.serialNumber);
-                            var newIndex = curIndex + 1;
-                            if (newIndex < data.length) {
-                                this.getGridAndData(data[newIndex]);
-                            }
+                        var data = this.traceConfig.getTcData().tclist;
+                        var curIndex = data.map(function (x) {
+                            return x.ulSerialNumber;
+                        }).indexOf(this.serialNumber);
+                        var newIndex = curIndex + 1;
+                        if (newIndex < data.length) {
+                            this.getGridAndData(data[newIndex]);
                         }
                     }
                 }, {
                     key: 'clickLast',
                     value: function clickLast() {
                         $log.info("clickLast");
-                        if (this.validateChanges()) {
-                            this.applyChanges();
-                            var data = this.traceConfig.getTcData().tclist;
-                            var curIndex = data.map(function (x) {
-                                return x.ulSerialNumber;
-                            }).indexOf(this.serialNumber);
-                            if (curIndex != data.length - 1) {
-                                this.getGridAndData(data[data.length - 1]);
-                            }
+                        var data = this.traceConfig.getTcData().tclist;
+                        var curIndex = data.map(function (x) {
+                            return x.ulSerialNumber;
+                        }).indexOf(this.serialNumber);
+                        if (curIndex != data.length - 1) {
+                            this.getGridAndData(data[data.length - 1]);
                         }
                     }
                 }, {
@@ -8917,6 +9077,19 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                         $("#gridContainer").dxDataGrid('instance').selectRows(this.curEditRow, false);
                     }
                 }, {
+                    key: 'clickContinueSave',
+                    value: function clickContinueSave() {
+                        $log.info('clickContinueSave');
+                        angular.element('#unfinishedConfig').modal('hide');
+                        this.applyChanges(true);
+                    }
+                }, {
+                    key: 'clickStopSave',
+                    value: function clickStopSave() {
+                        $log.info('clickStopSave');
+                        angular.element('#unfinishedConfig').modal('hide');
+                    }
+                }, {
                     key: 'clickHideWarning',
                     value: function clickHideWarning() {
                         $log.info('clickHideWarning');
@@ -8926,17 +9099,14 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                     key: 'clickViewConfiguration',
                     value: function clickViewConfiguration() {
                         $log.info("clickViewConfiguration");
-                        if (this.validateChanges()) {
-                            this.applyChanges();
-                            this.$state.go("app.traceableconfiguration.tcdetailconfiguration");
-                        }
+                        this.$state.go("app.traceableconfiguration.tcdetailconfiguration");
                     }
                 }, {
                     key: 'clickApproval',
                     value: function clickApproval() {
                         $log.info("clickApproval");
                         if (this.validateChanges()) {
-                            this.applyChanges();
+                            this.applyChanges(false);
                             //TODO need to finish ****************************************************************************************
                             if ("SomeSkill" === this.traceConfig.getTcData().deviceApprSkillLevel) {
                                 this.$state.go("app.traceableconfiguration.tcdeviceapproval");
@@ -8950,6 +9120,8 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                 }, {
                     key: 'clickComplete',
                     value: function clickComplete() {
+                        var _this2 = this;
+
                         $log.info("clickComplete");
                         if (this.validateChanges(true)) {
                             var parms = {};
@@ -8960,7 +9132,16 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                             parms.includeNCs = false;
                             this.tcDetailService.getViewConfiguation(parms).then(function (result) {
                                 $log.info('clickComplete:returned result', result);
-                                //TODO need to finish
+                                var res = result.viewConfigurationList.filter(function (el) {
+                                    return el.serialNumber === _this2.serialNumber && el.partNumber === _this2.partNumber && el.isConfigComplete !== 'T';
+                                });
+
+                                if (res.length > 0) {
+                                    _this2.warningMessage = "There is at least one lower level record of this Traceable Configuration that is also an upper level Traceable Configuration record, and it is not completed.<br><br>" + "Do you wish to continue and complete this Traceable Configuration regardless of incomplete lower level Traceable Configurations?";
+                                    angular.element('#warningMess').modal('show');
+                                } else {
+                                    _this2.applyChanges(true);
+                                }
                             });
                         }
                     }
@@ -8969,7 +9150,7 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                     value: function clickSave() {
                         $log.info("clickSave");
                         if (this.validateChanges()) {
-                            this.applyChanges();
+                            this.applyChanges(false);
                             this.$state.go("app.traceableconfiguration.tclist");
                         }
                     }
@@ -8978,13 +9159,13 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                     value: function clickApplyChanges() {
                         $log.info("clickApplyChanges");
                         if (this.validateChanges()) {
-                            this.applyChanges();
+                            this.applyChanges(false);
                         }
                     }
                 }, {
-                    key: 'applyChagnes',
-                    value: function applyChagnes() {
-                        var _this2 = this;
+                    key: 'applyChanges',
+                    value: function applyChanges(isConfigComplete) {
+                        var _this3 = this;
 
                         var baseData = this.traceConfig.getTcData();
                         var saveObj = {};
@@ -9001,46 +9182,52 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                         saveObj.attachmentGrp = baseData.attachmentGrp; // 0;
                         saveObj.isAttachmentRevised = this.isUlAttachmentRevised ? "T" : "F";
                         saveObj.businessUnit = baseData.businessUnit; //"ORA";
-                        saveObj.completingConfig = false;
+                        saveObj.completingConfig = isConfigComplete;
                         saveObj.loginId = baseData.loginId; //"jmw";
                         saveObj.lowerConfigurationList = this.store._array;
                         $log.info('clickApplyChanges:Save Parms', saveObj);
                         this.tcDetailService.applyChangesToTcConfiguration(saveObj).then(function (result) {
                             $log.info('clickApplyChanges:returned result', result);
                             var queryData = {};
-                            queryData.businessUnit = _this2.$stateParams.data.businessUnit;
-                            queryData.substWorkOrder = _this2.substWorkOrder;
-                            _this2.setDataElements(result, queryData);
+                            queryData.businessUnit = _this3.$stateParams.data.businessUnit;
+                            queryData.substWorkOrder = _this3.substWorkOrder;
+                            _this3.setDataElements(result, queryData);
+                            _this3.stopNav = false;
                         });
+                        if (isConfigComplete) {
+                            angular.element('#myModal').modal('show');
+                        }
                     }
                 }, {
                     key: 'validateChanges',
-                    value: function validateChanges(ignoreIsRevised) {
-                        var _this3 = this;
+                    value: function validateChanges(validateAll) {
+                        var _this4 = this;
 
                         var cont = true;
                         //check if TraceBy match given info
-                        cont = this.checkTraceByValues();
+                        cont = this.checkTraceByValues(validateAll);
 
-                        if (cont && (ignoreIsRevised || this.isUlTextRevised || this.isUlAttachmentRevised)) {
+                        if (cont && (validateAll || this.isUlTextRevised || this.isUlAttachmentRevised)) {
                             cont = this.matchSnPartNumFromLlToUl();
                         }
                         if (cont) {
                             var _ret = (function () {
                                 var e = {};
                                 var cont = true;
-                                _this3.store._array.forEach(function (element) {
-                                    e.key = element.id;
-                                    if (cont) {
-                                        var rtnObj = this.checkDoubles(e);
-                                        cont = rtnObj.result;
+                                _this4.store._array.forEach(function (element) {
+                                    if (element.isInserted === 'T' || element.isModified === 'T' || validateAll) {
+                                        e.key = element.id;
                                         if (cont) {
-                                            cont = this.checkDupCount(rtnObj, element);
-                                        } else {
-                                            cont = false;
+                                            var rtnObj = this.checkDoubles(e);
+                                            cont = rtnObj.result;
+                                            if (cont) {
+                                                cont = this.checkDupCount(rtnObj, element);
+                                            } else {
+                                                cont = false;
+                                            }
                                         }
                                     }
-                                }, _this3);
+                                }, _this4);
                                 return {
                                     v: cont
                                 };
@@ -9051,23 +9238,25 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                     }
                 }, {
                     key: 'checkTraceByValues',
-                    value: function checkTraceByValues() {
+                    value: function checkTraceByValues(validateAll) {
                         $log.info('checkTraceByValues');
                         var errorObj = {};
                         var cont = true;
                         this.store._array.forEach(function (element) {
-                            if (cont && element.traceBySerialNumber == 'T' && (element.llSerialNumber === null || element.llSerialNumber.length == 0)) {
-                                cont = false;
-                                this.warningMessage = "When Trace By Serial Number is true, you need to provide a Serial Number.";
-                                errorObj = element;
-                            } else if (cont && element.traceByLotCode == 'T' && (element.lotCode === null || element.lotCode.length == 0)) {
-                                cont = false;
-                                this.warningMessage = "When Trace By Lot Code is true, you need to provide a Lot Code.";
-                                errorObj = element;
-                            } else if (cont && element.traceByHeatCode == 'T' && (element.heatCode === null || element.heatCode.length == 0)) {
-                                cont = false;
-                                this.warningMessage = "When Trace By Heat Code is true, you need to provide a Heat Code.";
-                                errorObj = element;
+                            if (element.isInserted === 'T' || element.isModified === 'T' || validateAll) {
+                                if (cont && element.traceBySerialNumber == 'T' && (element.llSerialNumber === null || element.llSerialNumber.length == 0)) {
+                                    cont = false;
+                                    this.warningMessage = "When Trace By Serial Number is true, you need to provide a Serial Number.";
+                                    errorObj = element;
+                                } else if (cont && element.traceByLotCode == 'T' && (element.lotCode === null || element.lotCode.length == 0)) {
+                                    cont = false;
+                                    this.warningMessage = "When Trace By Lot Code is true, you need to provide a Lot Code.";
+                                    errorObj = element;
+                                } else if (cont && element.traceByHeatCode == 'T' && (element.heatCode === null || element.heatCode.length == 0)) {
+                                    cont = false;
+                                    this.warningMessage = "When Trace By Heat Code is true, you need to provide a Heat Code.";
+                                    errorObj = element;
+                                }
                             }
                         }, this);
 
@@ -9150,11 +9339,12 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                         $log.info("setNewRowValues");
                         e.data = this.tcDetailService.getTcNewDataRowObjDefaults(this.traceConfig.getTcData());
                         e.data.id = this.nextId++;
+                        this.stopNav = true;
                     }
                 }, {
                     key: 'checkDoubles',
                     value: function checkDoubles(e) {
-                        var _this4 = this;
+                        var _this5 = this;
 
                         $log.info("checkDoubles", e);
                         var data = {};
@@ -9168,9 +9358,9 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                         $log.info("checkDoubles:qryParms", qryParms);
                         var rtn = this.tcDetailService.checkTcLlDups(qryParms).then(function (data) {
                             if (data.result) {
-                                _this4.dupMessage = "This serial number / part number already exists in the configuration identified by: <br>Serial number: " + e.key.llSerialNumber + "<br>Part number: " + e.key.llPartNumber + "<br>Revision: " + data.ulRev + "<br><br> Do you wish to continue?";
+                                _this5.dupMessage = "This serial number / part number already exists in the configuration identified by: <br>Serial number: " + e.key.llSerialNumber + "<br>Part number: " + e.key.llPartNumber + "<br>Revision: " + data.ulRev + "<br><br> Do you wish to continue?";
 
-                                _this4.curEditRow = e.key;
+                                _this5.curEditRow = e.key;
                                 angular.element('#validDup').modal('show');
                             }
                             return data;
@@ -9201,22 +9391,25 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                 }, {
                     key: 'rowSelectionChanged',
                     value: function rowSelectionChanged(selectedItems) {
-                        var _this5 = this;
+                        var _this6 = this;
 
                         $log.info('onSelectionChanged', selectedItems);
                         var data = selectedItems.selectedRowsData[0];
                         if (angular.isObject(data)) {
                             this.lowerLevelCommentsEditable = true;
-                            $log.info('onSelectionChanged:data', data);
                             if (data.llcustText != null) {
                                 this.lowerLevelMemo = data.llcustText;
-                                $log.info('onSelectionChanged:Already retrieved', data.llcustText);
                             } else {
-                                $log.info('onSelectionChanged:getLevelComments');
                                 this.getLevelComments(data.llCustMtsn).then(function (results) {
-                                    _this5.lowerLevelMemo = results;
-                                    data.llcustText = _this5.lowerLevelMemo;
+                                    _this6.lowerLevelMemo = results;
+                                    data.llcustText = _this6.lowerLevelMemo;
                                 });
+                            }
+                            // If they have insert but not delete, they need to be able to delete the rows they inserted.
+                            if (data.isInserted) {
+                                this.allowDeleteRows = true;
+                            } else {
+                                this.allowDeleteRows = this.baseAllowDeleteRows;
                             }
                         } else {
                             this.lowerLevelCommentsEditable = false;
@@ -9225,10 +9418,30 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                 }, {
                     key: 'rowUpdating',
                     value: function rowUpdating(e) {
-                        var _this6 = this;
+                        var _this7 = this;
 
                         $log.info('rowUpdating', e);
+                        this.stopNav = true;
+                        if (e.newData.llSerialNumber) {
+                            e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
+                            if (!e.oldData.isInserted === 'T') {
+                                e.oldData.isModified = 'T';
+                            }
+                        }
+                        if (e.newData.heatCode) {
+                            e.newData.heatCode = angular.uppercase(e.newData.heatCode);
+                            if (!e.oldData.isInserted === 'T') {
+                                e.oldData.isModified = 'T';
+                            }
+                        }
+                        if (e.newData.lotCode) {
+                            e.newData.lotCode = angular.uppercase(e.newData.lotCode);
+                            if (!e.oldData.isInserted === 'T') {
+                                e.oldData.isModified = 'T';
+                            }
+                        }
                         if (e.newData.llPartNumber) {
+                            e.newData.llPartNumber = angular.uppercase(e.newData.llPartNumber);
                             $log.info('rowUpdating:$stateParams', this.$stateParams);
                             var qryParms = {};
                             qryParms.partNumber = e.newData.llPartNumber;
@@ -9236,15 +9449,17 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                             qryParms.masterBusinessUnit = this.$stateParams.data.masterBusinessUnit;
                             $log.warn('rowUpdating:qryParms', qryParms);
                             var rtn = this.tcDetailService.checkPartNumber(qryParms).then(function (data) {
-                                $log.warn('rowUpdating:data', data);
                                 if (data.isValid) {
                                     e.oldData.traceBySerialNumber = data.traceBySerialNumber;
                                     e.oldData.traceByLotCode = data.traceByLotCode;
                                     e.oldData.traceByHeatCode = data.traceByHeatCode;
+                                    if (!e.oldData.isInserted === 'T') {
+                                        e.oldData.isModified = 'T';
+                                    }
                                 } else {
                                     e.cancel = true;
-                                    _this6.warningMessage = "Please enter a valid Part Number before continuing.";
-                                    _this6.successCheck = "F";
+                                    _this7.warningMessage = "Please enter a valid Part Number before continuing.";
+                                    _this7.successCheck = "F";
                                     $("#gridContainer").dxDataGrid('instance').selectRows(e.oldData.id, false);
                                     var cell = $("#gridContainer").dxDataGrid('instance').getCellElement(0, 4);
 
@@ -9259,7 +9474,7 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                 }, {
                     key: 'RenderGrid',
                     value: function RenderGrid() {
-                        var _this7 = this;
+                        var _this8 = this;
 
                         this.store = new DevExpress.data.ArrayStore({
                             data: this.lowerConfigurationList,
@@ -9269,38 +9484,36 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                         var result = {
                             onInitialized: function onInitialized(e) {
                                 $log.warn('Setting tc detail gridInstance to ', e.component);
-                                _this7.gridInstance = e.component;
+                                _this8.gridInstance = e.component;
                             },
                             columns: this.tcDetailService.getTcDetailsColumns(),
-                            //  bindingOptions: {
                             dataSource: this.store,
-                            //  },
                             editing: {
                                 editMode: 'cell',
                                 editEnabled: true
                             },
                             selection: { mode: 'single' },
                             onSelectionChanged: function onSelectionChanged(e) {
-                                _this7.rowSelectionChanged(e);
+                                _this8.rowSelectionChanged(e);
                             },
                             onEditorPreparing: function onEditorPreparing(e) {
-                                _this7.setDropdowns(e);
+                                _this8.setDropdowns(e);
                             },
                             onInitNewRow: function onInitNewRow(e) {
-                                _this7.setNewRowValues(e);
+                                _this8.setNewRowValues(e);
                             },
                             onRowUpdating: function onRowUpdating(e) {
-                                _this7.rowUpdating(e);
+                                _this8.rowUpdating(e);
                             },
                             paging: { pageSize: 4 },
                             rowAlternationEnabled: true,
                             wordWrapEnabled: true,
                             onRowUpdated: function onRowUpdated(e) {
-                                var rtn = _this7.checkDoubles(e);
-                                _this7.checkDupCount(rtn, e);
+                                var rtn = _this8.checkDoubles(e);
+                                _this8.checkDupCount(rtn, e);
                             },
                             onContentReady: function onContentReady() {
-                                _this7.onGridContentReady();
+                                _this8.onGridContentReady();
                             }
                         };
                         return result;
@@ -9308,7 +9521,7 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                 }, {
                     key: 'activate',
                     value: function activate() {
-                        var _this8 = this;
+                        var _this9 = this;
 
                         //Do we need to check on three parms for this.
                         if (angular.isObject(this.$stateParams.data)) {
@@ -9316,7 +9529,7 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                             this.entryStateParameters = this.$stateParams.data;
                             //these are called in parrallel
                             this.tcDetailService.getTcSetup(this.$stateParams.data).then(function (data) {
-                                _this8.substWorkOrder = data.substWorkOrder;
+                                _this9.substWorkOrder = data.substWorkOrder;
                                 $log.warn('getTcSetup Save Testing this one!', data);
                                 var temp = {};
                                 temp.substWorkOrder = data.substWorkOrder;
@@ -9328,9 +9541,9 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                                 temp.allowChangeNontraceFields = data.allowChangeNontraceFields;
                                 temp.allowLowerConfigInsert = data.allowLowerConfigInsert;
                                 temp.deviceApprSkillLevel = data.deviceApprSkillLevel;
-                                _this8.traceConfig.addTcData(temp);
+                                _this9.traceConfig.addTcData(temp);
 
-                                _this8.getGridAndData(_this8.$stateParams.data);
+                                _this9.getGridAndData(_this9.$stateParams.data);
                             });
                         }
                     }
@@ -9363,18 +9576,18 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                 }, {
                     key: 'getGridAndData',
                     value: function getGridAndData(queryData) {
-                        var _this9 = this;
+                        var _this10 = this;
 
                         $log.info('tc details getData()', queryData);
 
                         return this.tcDetailService.getTcDetail(queryData).then(function (data) {
-                            return _this9.setDataElements(data, queryData);
+                            return _this10.setDataElements(data, queryData);
                         });
                     }
                 }, {
                     key: 'setDataElements',
                     value: function setDataElements(data, queryData) {
-                        var _this10 = this;
+                        var _this11 = this;
 
                         this.data = data;
                         $log.info('tc tcDetailService.getTcDetail', data);
@@ -9391,12 +9604,14 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
 
                                 if (element.llComponentBomConfigId === null) {
                                     element.llComponentBomConfigId = 0;
+                                    $log.warn('getTcDropdownListsByRow():no componetBomConfigId');
                                 } else {
+                                    $log.warn('getTcDropdownListsByRow():element', element);
                                     this.tcDetailService.getTcDropdownListsByRow(element).then(function (rtn) {
                                         element.serialNumberList = angular.isObject(rtn.serialNumberList) && rtn.serialNumberList.length > 0 ? rtn.serialNumberList : [element.llSerialNumber || ''];
                                         element.lotCodeList = angular.isObject(rtn.lotCodeList) && rtn.lotCodeList.length > 0 ? rtn.lotCodeList : [element.lotCode || ''];
                                         element.heatCodeList = angular.isObject(rtn.heatCodeList) && rtn.heatCodeList.length > 0 ? rtn.heatCodeList : [element.heatCode || ''];
-                                        //                        $log.warn('getTcDropdownListsByRow():heatCodeList', rtn.heatCodeList);
+                                        $log.warn('getTcDropdownListsByRow():lotCodeList', rtn.lotCodeList);
                                     });
                                 }
                             }, this); /**/
@@ -9407,6 +9622,7 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                             $log.warn('setupData', setupData);
                             this.allowInsertNewRows = data.isConfigComplete === 'F' && setupData.allowLowerConfigInsert === 'T';
                             this.allowDeleteRows = data.isConfigComplete === 'F' && setupData.lowerConfigDel === 'T';
+                            this.baseAllowDeleteRows = this.allowDeleteRows;
                             this.completable = data.isConfigComplete === 'F' && setupData.allowConfigComplete === 'T';
                             this.approvalAllowed = setupData.allowDeviceApprConfig === 'T' && (data.isConfigComplete === 'T' || setupData.allowDevhistPriorConfig === 'T');
                             this.serialNumber = data.ulSerialNumber;
@@ -9424,7 +9640,7 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
                             $('#gridContainer').dxDataGrid('instance').option('dataSource', this.store);
 
                             this.getLevelComments(data.ulConfigMTSN).then(function (results) {
-                                _this10.upperLevelComments = results;
+                                _this11.upperLevelComments = results;
                             });;
                         }
                         return this.gridConfiguration;
@@ -9438,9 +9654,9 @@ $__System.register('98', ['3', '4', '5', '15', '16', '92'], function (_export) {
         }
     };
 });
-$__System.register("99", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("9a", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('9a', ['97', '98', '99'], function (_export) {
+$__System.register('9b', ['98', '99', '9a'], function (_export) {
 	'use strict';
 
 	var template, controller, tcDetailComponent;
@@ -9449,7 +9665,7 @@ $__System.register('9a', ['97', '98', '99'], function (_export) {
 			template = _['default'];
 		}, function (_2) {
 			controller = _2['default'];
-		}, function (_3) {}],
+		}, function (_a) {}],
 		execute: function () {
 			tcDetailComponent = function tcDetailComponent() {
 				return {
@@ -9466,7 +9682,7 @@ $__System.register('9a', ['97', '98', '99'], function (_export) {
 		}
 	};
 });
-$__System.register('9b', ['3', '4', '5'], function (_export) {
+$__System.register('9c', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, TcDetailService;
 
     return {
@@ -9695,17 +9911,17 @@ $__System.register('9b', ['3', '4', '5'], function (_export) {
         }
     };
 });
-$__System.register('9c', ['a', '3b', '1b', '9a', '9b', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('9d', ['a', '3b', '1b', '9b', '9c', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var angular, tcDetailComponent, tcDetailService, jQuery, Globalize, dx, tcDetailModule;
     return {
         setters: [function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_b2) {}, function (_a2) {
-            tcDetailComponent = _a2['default'];
-        }, function (_b3) {
-            tcDetailService = _b3['default'];
-        }, function (_c) {}, function (_d) {
+        }, function (_b) {}, function (_b2) {}, function (_b3) {
+            tcDetailComponent = _b3['default'];
+        }, function (_c) {
+            tcDetailService = _c['default'];
+        }, function (_c2) {}, function (_d) {
             jQuery = _d;
         }, function (_e) {
             Globalize = _e;
@@ -9729,13 +9945,13 @@ $__System.register('9c', ['a', '3b', '1b', '9a', '9b', '1c', '1d', '1e', '1f'], 
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("9d", [], function() {
+define("9e", [], function() {
   return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <h1>Traceable Configuration - Fully Indentured View</h1>\r\n        </div>\r\n    </div>\r\n    <hr />\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-6\">\r\n                    <form class=\"form-horizontal\">\r\n                        <div class=\"form-group\">\r\n                            <label for=\"\" class=\"col-sm-3 control-label\">Serial Number</label>\r\n                            <div class=\"col-sm-4\">\r\n                                <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.serialNumber\">\r\n                            </div>\r\n                            <label for=\"\" class=\"col-sm-2 control-label\">Operation</label>\r\n                            <div class=\"col-sm-3\">\r\n                                <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.operation\">\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"form-group\">\r\n                            <label for=\"\" class=\"col-sm-3 control-label\">Part Number</label>\r\n                            <div class=\"col-sm-9\">\r\n                                <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.partNumber\">\r\n                            </div>\r\n                        </div>\r\n                    </form>\r\n                </div>\r\n                <div class=\"col-sm-3\">\r\n                    <div class=\"well\">\r\n                        <label class=\"radio-inline\">\r\n                            <input type=\"radio\" name=\"inlineRadioOptions\" id=\"inlineRadio1\" value=\"option1\" ng-model=\"vm.isIncludeNonconformances\"> Include NCs\r\n                        </label>\r\n                        <label class=\"radio-inline\">\r\n                            <input type=\"radio\" name=\"inlineRadioOptions\" id=\"inlineRadio2\" value=\"option2\" ng-model=\"vm.excludeNonconformances\"> Exclude NCs\r\n                        </label>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-2\">\r\n                    <button class=\"btn btn-default\" type=\"submit\" ng-click=\"vm.clickOk()\">OK</button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <hr />\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 _removeDefine();
 })();
-$__System.register('9e', ['3', '5'], function (_export) {
+$__System.register('9f', ['3', '5'], function (_export) {
     var $log, _classCallCheck, TcDetailConfigurationController;
 
     return {
@@ -9929,18 +10145,18 @@ $__System.register('9e', ['3', '5'], function (_export) {
         }
     };
 });
-$__System.register("9f", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("a0", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('a0', ['9d', '9e', '9f'], function (_export) {
+$__System.register('a1', ['9e', '9f', 'a0'], function (_export) {
 	'use strict';
 
 	var template, controller, tcDetailConfigurationComponent;
 	return {
-		setters: [function (_d) {
-			template = _d['default'];
-		}, function (_e) {
-			controller = _e['default'];
-		}, function (_f) {}],
+		setters: [function (_e) {
+			template = _e['default'];
+		}, function (_f) {
+			controller = _f['default'];
+		}, function (_a0) {}],
 		execute: function () {
 			tcDetailConfigurationComponent = function tcDetailConfigurationComponent() {
 				return {
@@ -9957,14 +10173,14 @@ $__System.register('a0', ['9d', '9e', '9f'], function (_export) {
 		}
 	};
 });
-$__System.register('a1', ['a', '3b', '1b', 'a0', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('a2', ['a', '3b', '1b', 'a1', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var angular, tcDetailConfigurationComponent, jQuery, Globalize, dx, tcDetailConfigurationModule;
     return {
         setters: [function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_b2) {}, function (_a0) {
-            tcDetailConfigurationComponent = _a0['default'];
+        }, function (_b) {}, function (_b2) {}, function (_a1) {
+            tcDetailConfigurationComponent = _a1['default'];
         }, function (_c) {}, function (_d) {
             jQuery = _d;
         }, function (_e) {
@@ -9988,13 +10204,13 @@ $__System.register('a1', ['a', '3b', '1b', 'a0', '1c', '1d', '1e', '1f'], functi
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("a2", [], function() {
+define("a3", [], function() {
   return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"form-inline\">\r\n            <div class='col-sm-12'>\r\n                <label class='h2'>Traceable Configuration - Device Approval</label>\r\n                <button class=\"btn btn-default  pull-right\" ng-click=\"vm.onclickOK()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-sm-12'>\r\n            <hr>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"form-inline\">\r\n            <div class=\"row\">\r\n                <div class='col-sm-11 text-right'>\r\n                    <label for=\"txtSerialNumber\" class='input-sm'>Serial Number:</label>\r\n                    <input type=\"text\" class=\"form-control input-sm\" value='12345TSA' readonly id=\"txtSerialNumber\">\r\n                    <label for=\"txtOperation\" class='input-sm '>Operation:</label>\r\n                    <input type=\"text\" class=\"form-control input-sm\" readonly id=\"txtOperation\">\r\n                    <label for=\"txtPartNum\" class='input-sm '>Part Number:</label>\r\n                    <input type=\"text\" style=\"width:270px;\" value='abc-123-789-XYZ' readonly class=\"form-control input-sm\" id=\"txtPartNum\">\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <hr>\r\n    <div class=\"row\">\r\n        <div class='col-sm-12'>\r\n            <div class=\"form\">\r\n                <input type=\"checkbox\" id=\"cbxReinspection\" title='Device History Records'>\r\n                <label for=\"cbxReinspection\">Use Device History Records Only</label>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-sm-12'>\r\n            <button class=\"btn btn-default\" ng-click=\"vm.onclickExceptions()\">Check for Exceptions</button>\r\n            <button class=\"btn btn-default\" ng-click=\"vm.onclickApproval()\">Approve Device History</button>\r\n            <button class=\"btn btn-default pull-right\" ng-click=\"vm.onclickClear()\">Clear</button>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-sm-12 form-group'>\r\n            <label for=\"txtExceptions\" class='input-sm h2'>Device/Component Exceptions</label>\r\n            <textarea class=\"form-control input-sm\" id=\"txtExceptions\" rows='14'>{{vm.exceptionTxt}}</textarea>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 _removeDefine();
 })();
-$__System.register('a3', ['3', '4', '5'], function (_export) {
+$__System.register('a4', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, TcDeviceApprovalController;
 
     return {
@@ -10052,18 +10268,18 @@ $__System.register('a3', ['3', '4', '5'], function (_export) {
         }
     };
 });
-$__System.register("a4", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("a5", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('a5', ['a2', 'a3', 'a4'], function (_export) {
+$__System.register('a6', ['a3', 'a4', 'a5'], function (_export) {
 	'use strict';
 
 	var template, controller, tcDeviceApprovalComponent;
 	return {
-		setters: [function (_a2) {
-			template = _a2['default'];
-		}, function (_a3) {
-			controller = _a3['default'];
-		}, function (_a4) {}],
+		setters: [function (_a3) {
+			template = _a3['default'];
+		}, function (_a4) {
+			controller = _a4['default'];
+		}, function (_a5) {}],
 		execute: function () {
 			tcDeviceApprovalComponent = function tcDeviceApprovalComponent() {
 				return {
@@ -10080,14 +10296,14 @@ $__System.register('a5', ['a2', 'a3', 'a4'], function (_export) {
 		}
 	};
 });
-$__System.register('a6', ['a', '3b', '1b', 'a5', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('a7', ['a', '3b', '1b', 'a6', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var angular, tcDeviceApprovalComponent, jQuery, Globalize, dx, tcDeviceApprovalModule;
     return {
         setters: [function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_b2) {}, function (_a5) {
-            tcDeviceApprovalComponent = _a5['default'];
+        }, function (_b) {}, function (_b2) {}, function (_a6) {
+            tcDeviceApprovalComponent = _a6['default'];
         }, function (_c) {}, function (_d) {
             jQuery = _d;
         }, function (_e) {
@@ -10109,7 +10325,7 @@ $__System.register('a6', ['a', '3b', '1b', 'a5', '1c', '1d', '1e', '1f'], functi
         }
     };
 });
-$__System.register('a7', ['3', '4', '5', '6'], function (_export) {
+$__System.register('a8', ['3', '4', '5', '6'], function (_export) {
     var $log, _createClass, _classCallCheck, _WeakMap, TC, TraceableConfigurationDomain;
 
     return {
@@ -10309,30 +10525,30 @@ $__System.register('a7', ['3', '4', '5', '6'], function (_export) {
         }
     };
 });
-$__System.register('a8', ['96', 'a', '3b', '1b', '8f', '1c', '1d', '1e', '1f', '9c', 'a1', 'a6', 'a7'], function (_export) {
+$__System.register('a9', ['90', '97', 'a', '3b', '1b', '1c', '1d', '1e', '1f', '9d', 'a2', 'a7', 'a8'], function (_export) {
     'use strict';
-    var tcList, angular, traceableConfigurationComponent, jQuery, Globalize, dx, tcDetail, tcDetailConfiguration, tcDeviceApproval, traceableConfigurationDomain, traceableConfigurationModule;
+    var traceableConfigurationComponent, tcList, angular, jQuery, Globalize, dx, tcDetail, tcDetailConfiguration, tcDeviceApproval, traceableConfigurationDomain, traceableConfigurationModule;
     return {
         setters: [function (_) {
-            tcList = _['default'];
+            traceableConfigurationComponent = _['default'];
+        }, function (_2) {
+            tcList = _2['default'];
         }, function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_b2) {}, function (_f) {
-            traceableConfigurationComponent = _f['default'];
-        }, function (_c) {}, function (_d) {
+        }, function (_b) {}, function (_b2) {}, function (_c) {}, function (_d) {
             jQuery = _d;
         }, function (_e) {
             Globalize = _e;
-        }, function (_f2) {
-            dx = _f2;
-        }, function (_c2) {
-            tcDetail = _c2['default'];
-        }, function (_a1) {
-            tcDetailConfiguration = _a1['default'];
-        }, function (_a6) {
-            tcDeviceApproval = _a6['default'];
+        }, function (_f) {
+            dx = _f;
+        }, function (_d2) {
+            tcDetail = _d2['default'];
+        }, function (_a2) {
+            tcDetailConfiguration = _a2['default'];
         }, function (_a7) {
-            traceableConfigurationDomain = _a7['default'];
+            tcDeviceApproval = _a7['default'];
+        }, function (_a8) {
+            traceableConfigurationDomain = _a8['default'];
         }],
         execute: function () {
             traceableConfigurationModule = angular.module('app.traceableconfiguration', ['ui.router', 'ui.bootstrap', tcList.name, tcDetail.name, tcDetailConfiguration.name, tcDeviceApproval.name]).config(function ($stateProvider, $urlRouterProvider) {
@@ -10351,20 +10567,20 @@ $__System.register('a8', ['96', 'a', '3b', '1b', '8f', '1c', '1d', '1e', '1f', '
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("a9", [], function() {
+define("aa", [], function() {
   return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-7 margin2\">IP Inspections</div>\r\n        <div class=\"col-xs-5\">\r\n            <div id=\"createIpInpsection\" class=\"btn btn-default input-sm\" ng-click=\"vm.toggleAllCurrent()\">{{vm.toggleButtonText}}</div>\r\n            <label id='viewingLabel'>{{vm.toggleLabelText}}</label>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerInsp\" dx-data-grid=\"vm.gridIpInspectConfig\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 margin2\">Nonconformance</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerNC\" dx-data-grid=\"vm.gridNonconformanceConfig\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 margin2\">Traceable Configuration</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerTrace\" dx-data-grid=\"vm.gridSourceTraceConfig\"></div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 _removeDefine();
 })();
-$__System.registerDynamic("57", ["aa", "59", "ab"], true, function($__require, exports, module) {
+$__System.registerDynamic("58", ["ab", "5a", "ac"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var $export = $__require('aa'),
-      core = $__require('59'),
-      fails = $__require('ab');
+  var $export = $__require('ab'),
+      core = $__require('5a'),
+      fails = $__require('ac');
   module.exports = function(KEY, exec) {
     var fn = (core.Object || {})[KEY] || Object[KEY],
         exp = {};
@@ -10377,13 +10593,13 @@ $__System.registerDynamic("57", ["aa", "59", "ab"], true, function($__require, e
   return module.exports;
 });
 
-$__System.registerDynamic("ac", ["ad", "57"], true, function($__require, exports, module) {
+$__System.registerDynamic("ad", ["ae", "58"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var toIObject = $__require('ad');
-  $__require('57')('getOwnPropertyDescriptor', function($getOwnPropertyDescriptor) {
+  var toIObject = $__require('ae');
+  $__require('58')('getOwnPropertyDescriptor', function($getOwnPropertyDescriptor) {
     return function getOwnPropertyDescriptor(it, key) {
       return $getOwnPropertyDescriptor(toIObject(it), key);
     };
@@ -10392,13 +10608,13 @@ $__System.registerDynamic("ac", ["ad", "57"], true, function($__require, exports
   return module.exports;
 });
 
-$__System.registerDynamic("ae", ["af", "ac"], true, function($__require, exports, module) {
+$__System.registerDynamic("af", ["b0", "ad"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var $ = $__require('af');
-  $__require('ac');
+  var $ = $__require('b0');
+  $__require('ad');
   module.exports = function getOwnPropertyDescriptor(it, key) {
     return $.getDesc(it, key);
   };
@@ -10406,26 +10622,26 @@ $__System.registerDynamic("ae", ["af", "ac"], true, function($__require, exports
   return module.exports;
 });
 
-$__System.registerDynamic("b0", ["ae"], true, function($__require, exports, module) {
+$__System.registerDynamic("b1", ["af"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
   module.exports = {
-    "default": $__require('ae'),
+    "default": $__require('af'),
     __esModule: true
   };
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("15", ["b0"], true, function($__require, exports, module) {
+$__System.registerDynamic("15", ["b1"], true, function($__require, exports, module) {
   "use strict";
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var _Object$getOwnPropertyDescriptor = $__require('b0')["default"];
+  var _Object$getOwnPropertyDescriptor = $__require('b1')["default"];
   exports["default"] = function get(_x, _x2, _x3) {
     var _again = true;
     _function: while (_again) {
@@ -10464,12 +10680,12 @@ $__System.registerDynamic("15", ["b0"], true, function($__require, exports, modu
   return module.exports;
 });
 
-$__System.registerDynamic("b1", ["af"], true, function($__require, exports, module) {
+$__System.registerDynamic("b2", ["b0"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var $ = $__require('af');
+  var $ = $__require('b0');
   module.exports = function create(P, D) {
     return $.create(P, D);
   };
@@ -10477,27 +10693,27 @@ $__System.registerDynamic("b1", ["af"], true, function($__require, exports, modu
   return module.exports;
 });
 
-$__System.registerDynamic("b2", ["b1"], true, function($__require, exports, module) {
+$__System.registerDynamic("b3", ["b2"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
   module.exports = {
-    "default": $__require('b1'),
+    "default": $__require('b2'),
     __esModule: true
   };
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("b3", ["af", "b4", "b5", "b6"], true, function($__require, exports, module) {
+$__System.registerDynamic("b4", ["b0", "b5", "b6", "b7"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var getDesc = $__require('af').getDesc,
-      isObject = $__require('b4'),
-      anObject = $__require('b5');
+  var getDesc = $__require('b0').getDesc,
+      isObject = $__require('b5'),
+      anObject = $__require('b6');
   var check = function(O, proto) {
     anObject(O);
     if (!isObject(proto) && proto !== null)
@@ -10506,7 +10722,7 @@ $__System.registerDynamic("b3", ["af", "b4", "b5", "b6"], true, function($__requ
   module.exports = {
     set: Object.setPrototypeOf || ('__proto__' in {} ? function(test, buggy, set) {
       try {
-        set = $__require('b6')(Function.call, getDesc(Object.prototype, '__proto__').set, 2);
+        set = $__require('b7')(Function.call, getDesc(Object.prototype, '__proto__').set, 2);
         set(test, []);
         buggy = !(test instanceof Array);
       } catch (e) {
@@ -10527,49 +10743,49 @@ $__System.registerDynamic("b3", ["af", "b4", "b5", "b6"], true, function($__requ
   return module.exports;
 });
 
-$__System.registerDynamic("b7", ["aa", "b3"], true, function($__require, exports, module) {
+$__System.registerDynamic("b8", ["ab", "b4"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var $export = $__require('aa');
-  $export($export.S, 'Object', {setPrototypeOf: $__require('b3').set});
+  var $export = $__require('ab');
+  $export($export.S, 'Object', {setPrototypeOf: $__require('b4').set});
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("b8", ["b7", "59"], true, function($__require, exports, module) {
+$__System.registerDynamic("b9", ["b8", "5a"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  $__require('b7');
-  module.exports = $__require('59').Object.setPrototypeOf;
+  $__require('b8');
+  module.exports = $__require('5a').Object.setPrototypeOf;
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("b9", ["b8"], true, function($__require, exports, module) {
+$__System.registerDynamic("ba", ["b9"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
   module.exports = {
-    "default": $__require('b8'),
+    "default": $__require('b9'),
     __esModule: true
   };
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("16", ["b2", "b9"], true, function($__require, exports, module) {
+$__System.registerDynamic("16", ["b3", "ba"], true, function($__require, exports, module) {
   "use strict";
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var _Object$create = $__require('b2')["default"];
-  var _Object$setPrototypeOf = $__require('b9')["default"];
+  var _Object$create = $__require('b3')["default"];
+  var _Object$setPrototypeOf = $__require('ba')["default"];
   exports["default"] = function(subClass, superClass) {
     if (typeof superClass !== "function" && superClass !== null) {
       throw new TypeError("Super expression must either be null or a function, not " + typeof superClass);
@@ -10588,7 +10804,7 @@ $__System.registerDynamic("16", ["b2", "b9"], true, function($__require, exports
   return module.exports;
 });
 
-$__System.register('ba', ['3', '4', '5', '15', '16', '2d'], function (_export) {
+$__System.register('bb', ['3', '4', '5', '15', '16', '2d'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, ComponentController, WostatusController;
 
     return {
@@ -10880,17 +11096,17 @@ $__System.register('ba', ['3', '4', '5', '15', '16', '2d'], function (_export) {
         }
     };
 });
-$__System.register("bb", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("bc", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('bc', ['a9', 'ba', 'bb'], function (_export) {
+$__System.register('bd', ['aa', 'bb', 'bc'], function (_export) {
 	'use strict';
 	var template, controller, wostatusComponent;
 	return {
-		setters: [function (_a9) {
-			template = _a9['default'];
-		}, function (_ba) {
-			controller = _ba['default'];
-		}, function (_bb) {}],
+		setters: [function (_aa) {
+			template = _aa['default'];
+		}, function (_bb) {
+			controller = _bb['default'];
+		}, function (_bc) {}],
 		execute: function () {
 			wostatusComponent = function wostatusComponent() {
 				return {
@@ -10907,7 +11123,7 @@ $__System.register('bc', ['a9', 'ba', 'bb'], function (_export) {
 		}
 	};
 });
-$__System.register('bd', ['3', '4', '5', '6'], function (_export) {
+$__System.register('be', ['3', '4', '5', '6'], function (_export) {
 				var $log, _createClass, _classCallCheck, _WeakMap, HTTP, REST, WOStatusService;
 
 				return {
@@ -10978,22 +11194,22 @@ $__System.register('bd', ['3', '4', '5', '6'], function (_export) {
 								}
 				};
 });
-$__System.register('be', ['a', '3b', '1b', 'bc', '1c', '1d', '1e', '1f', 'bd'], function (_export) {
+$__System.register('bf', ['a', '3b', '1b', 'bd', '1c', '1d', '1e', '1f', 'be'], function (_export) {
     'use strict';
     var angular, wostatusComponent, jQuery, Globalize, dx, WOStatusService, wostatusModule;
     return {
         setters: [function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_b2) {}, function (_bc) {
-            wostatusComponent = _bc['default'];
+        }, function (_b) {}, function (_b2) {}, function (_bd) {
+            wostatusComponent = _bd['default'];
         }, function (_c) {}, function (_d) {
             jQuery = _d;
         }, function (_e) {
             Globalize = _e;
         }, function (_f) {
             dx = _f;
-        }, function (_bd) {
-            WOStatusService = _bd['default'];
+        }, function (_be) {
+            WOStatusService = _be['default'];
         }],
         execute: function () {
             wostatusModule = angular.module('wostatus', ['ui.router', 'ui.bootstrap', WOStatusService.name]).config(function ($stateProvider, $urlRouterProvider) {
@@ -11009,7 +11225,7 @@ $__System.register('be', ['a', '3b', '1b', 'bc', '1c', '1d', '1e', '1f', 'bd'], 
         }
     };
 });
-$__System.register('bf', ['5'], function (_export) {
+$__System.register('c0', ['5'], function (_export) {
     var _classCallCheck, NonconformanceListRequestDto;
 
     return {
@@ -11036,7 +11252,7 @@ $__System.register('bf', ['5'], function (_export) {
         }
     };
 });
-$__System.register('e', ['3', '4', '5', '6', 'bf'], function (_export) {
+$__System.register('e', ['3', '4', '5', '6', 'c0'], function (_export) {
     var $log, _createClass, _classCallCheck, _WeakMap, NonconformanceListRequestDto, HTTP, Q, USER, DataService;
 
     return {
@@ -11048,8 +11264,8 @@ $__System.register('e', ['3', '4', '5', '6', 'bf'], function (_export) {
             _classCallCheck = _2['default'];
         }, function (_3) {
             _WeakMap = _3['default'];
-        }, function (_bf) {
-            NonconformanceListRequestDto = _bf['default'];
+        }, function (_c0) {
+            NonconformanceListRequestDto = _c0['default'];
         }],
         execute: function () {
             'use strict';
@@ -11433,7 +11649,7 @@ $__System.register('e', ['3', '4', '5', '6', 'bf'], function (_export) {
         }
     };
 });
-$__System.registerDynamic("c0", [], false, function(__require, __exports, __module) {
+$__System.registerDynamic("c1", [], false, function(__require, __exports, __module) {
   var _retrieveGlobal = $__System.get("@@global-helpers").prepareGlobal(__module.id, null, null);
   (function() {
     angular.module("ui.bootstrap", ["ui.bootstrap.tpls", "ui.bootstrap.collapse", "ui.bootstrap.accordion", "ui.bootstrap.alert", "ui.bootstrap.buttons", "ui.bootstrap.carousel", "ui.bootstrap.dateparser", "ui.bootstrap.position", "ui.bootstrap.datepicker", "ui.bootstrap.dropdown", "ui.bootstrap.stackedMap", "ui.bootstrap.modal", "ui.bootstrap.pagination", "ui.bootstrap.tooltip", "ui.bootstrap.popover", "ui.bootstrap.progressbar", "ui.bootstrap.rating", "ui.bootstrap.tabs", "ui.bootstrap.timepicker", "ui.bootstrap.typeahead"]);
@@ -17667,28 +17883,28 @@ $__System.registerDynamic("c0", [], false, function(__require, __exports, __modu
   return _retrieveGlobal();
 });
 
-$__System.registerDynamic("c1", ["c0"], true, function($__require, exports, module) {
+$__System.registerDynamic("c2", ["c1"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  $__require('c0');
+  $__require('c1');
   module.exports = 'ui.bootstrap';
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("3b", ["c1"], true, function($__require, exports, module) {
+$__System.registerDynamic("3b", ["c2"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  module.exports = $__require('c1');
+  module.exports = $__require('c2');
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("c2", ["a"], false, function(__require, __exports, __module) {
+$__System.registerDynamic("c3", ["a"], false, function(__require, __exports, __module) {
   var _retrieveGlobal = $__System.get("@@global-helpers").prepareGlobal(__module.id, null, null);
   (function() {
     "format global";
@@ -19744,25 +19960,25 @@ $__System.registerDynamic("c2", ["a"], false, function(__require, __exports, __m
   return _retrieveGlobal();
 });
 
-$__System.registerDynamic("1b", ["c2"], true, function($__require, exports, module) {
+$__System.registerDynamic("1b", ["c3"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  module.exports = $__require('c2');
+  module.exports = $__require('c3');
   global.define = __define;
   return module.exports;
 });
 
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("c3", [], function() {
-  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12\">\r\n            Error encountered. Please check the console and server logs for details.  {{vm.error}}\r\n        </div>\r\n    </div>\r\n</div>\r\n";
+define("c4", [], function() {
+  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12\">\r\n            Error encountered. {{vm.error}} <br> <br>\r\n            Please check the console and server logs for details.  \r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 _removeDefine();
 })();
-$__System.register('c4', ['3', '5'], function (_export) {
+$__System.register('c5', ['3', '5'], function (_export) {
 	var $log, _classCallCheck, ErrorController;
 
 	return {
@@ -19778,24 +19994,24 @@ $__System.register('c4', ['3', '5'], function (_export) {
 				_classCallCheck(this, ErrorController);
 
 				this.name = 'error';
-				this.error = $stateParams.data.statusText;
+				this.error = $stateParams.data;
 			};
 
 			_export('default', ErrorController);
 		}
 	};
 });
-$__System.register("c5", [], function() { return { setters: [], execute: function() {} } });
+$__System.register("c6", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('c6', ['c3', 'c4', 'c5'], function (_export) {
+$__System.register('c7', ['c4', 'c5', 'c6'], function (_export) {
 	'use strict';
 	var template, controller, errorComponent;
 	return {
-		setters: [function (_c3) {
-			template = _c3['default'];
-		}, function (_c4) {
-			controller = _c4['default'];
-		}, function (_c5) {}],
+		setters: [function (_c4) {
+			template = _c4['default'];
+		}, function (_c5) {
+			controller = _c5['default'];
+		}, function (_c6) {}],
 		execute: function () {
 			errorComponent = function errorComponent() {
 				return {
@@ -19812,7 +20028,7 @@ $__System.register('c6', ['c3', 'c4', 'c5'], function (_export) {
 		}
 	};
 });
-$__System.registerDynamic("c7", [], false, function(__require, __exports, __module) {
+$__System.registerDynamic("c8", [], false, function(__require, __exports, __module) {
   var _retrieveGlobal = $__System.get("@@global-helpers").prepareGlobal(__module.id, "angular", null);
   (function() {
     "format global";
@@ -31217,17 +31433,17 @@ $__System.registerDynamic("c7", [], false, function(__require, __exports, __modu
   return _retrieveGlobal();
 });
 
-$__System.registerDynamic("a", ["c7"], true, function($__require, exports, module) {
+$__System.registerDynamic("a", ["c8"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  module.exports = $__require('c7');
+  module.exports = $__require('c8');
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("c8", ["a"], false, function(__require, __exports, __module) {
+$__System.registerDynamic("c9", ["a"], false, function(__require, __exports, __module) {
   var _retrieveGlobal = $__System.get("@@global-helpers").prepareGlobal(__module.id, null, null);
   (function() {
     "format global";
@@ -31508,17 +31724,17 @@ $__System.registerDynamic("c8", ["a"], false, function(__require, __exports, __m
   return _retrieveGlobal();
 });
 
-$__System.registerDynamic("1c", ["c8"], true, function($__require, exports, module) {
+$__System.registerDynamic("1c", ["c9"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  module.exports = $__require('c8');
+  module.exports = $__require('c9');
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("c9", [], false, function(__require, __exports, __module) {
+$__System.registerDynamic("ca", [], false, function(__require, __exports, __module) {
   var _retrieveGlobal = $__System.get("@@global-helpers").prepareGlobal(__module.id, null, null);
   (function() {
     "format global";
@@ -32710,17 +32926,17 @@ $__System.registerDynamic("c9", [], false, function(__require, __exports, __modu
   return _retrieveGlobal();
 });
 
-$__System.registerDynamic("1e", ["c9"], true, function($__require, exports, module) {
+$__System.registerDynamic("1e", ["ca"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  module.exports = $__require('c9');
+  module.exports = $__require('ca');
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("ca", [], false, function(__require, __exports, __module) {
+$__System.registerDynamic("cb", [], false, function(__require, __exports, __module) {
   var _retrieveGlobal = $__System.get("@@global-helpers").prepareGlobal(__module.id, null, null);
   (function() {
     if (!window.DevExpress || !DevExpress.MOD_CORE) {
@@ -122644,24 +122860,24 @@ $__System.registerDynamic("ca", [], false, function(__require, __exports, __modu
   return _retrieveGlobal();
 });
 
-$__System.registerDynamic("1f", ["ca"], true, function($__require, exports, module) {
+$__System.registerDynamic("1f", ["cb"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  module.exports = $__require('ca');
+  module.exports = $__require('cb');
   global.define = __define;
   return module.exports;
 });
 
-$__System.register('cb', ['a', '3b', '1b', 'c6', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('cc', ['a', '3b', '1b', 'c7', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var angular, errorComponent, jQuery, Globalize, dx, errorModule;
     return {
         setters: [function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_b2) {}, function (_c6) {
-            errorComponent = _c6['default'];
+        }, function (_b) {}, function (_b2) {}, function (_c7) {
+            errorComponent = _c7['default'];
         }, function (_c) {}, function (_d) {
             jQuery = _d;
         }, function (_e) {
@@ -122684,7 +122900,7 @@ $__System.register('cb', ['a', '3b', '1b', 'c6', '1c', '1d', '1e', '1f'], functi
         }
     };
 });
-$__System.registerDynamic("cc", [], true, function($__require, exports, module) {
+$__System.registerDynamic("cd", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -122694,7 +122910,7 @@ $__System.registerDynamic("cc", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("cd", [], true, function($__require, exports, module) {
+$__System.registerDynamic("ce", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -122704,7 +122920,7 @@ $__System.registerDynamic("cd", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("ce", [], true, function($__require, exports, module) {
+$__System.registerDynamic("cf", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -122719,13 +122935,13 @@ $__System.registerDynamic("ce", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("ad", ["cf", "d0"], true, function($__require, exports, module) {
+$__System.registerDynamic("ae", ["d0", "d1"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var IObject = $__require('cf'),
-      defined = $__require('d0');
+  var IObject = $__require('d0'),
+      defined = $__require('d1');
   module.exports = function(it) {
     return IObject(defined(it));
   };
@@ -122733,7 +122949,7 @@ $__System.registerDynamic("ad", ["cf", "d0"], true, function($__require, exports
   return module.exports;
 });
 
-$__System.registerDynamic("d1", [], true, function($__require, exports, module) {
+$__System.registerDynamic("d2", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -122743,17 +122959,17 @@ $__System.registerDynamic("d1", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("d2", ["af", "d3", "d4", "d5", "d6"], true, function($__require, exports, module) {
+$__System.registerDynamic("d3", ["b0", "d4", "d5", "d6", "d7"], true, function($__require, exports, module) {
   "use strict";
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var $ = $__require('af'),
-      descriptor = $__require('d3'),
-      setToStringTag = $__require('d4'),
+  var $ = $__require('b0'),
+      descriptor = $__require('d4'),
+      setToStringTag = $__require('d5'),
       IteratorPrototype = {};
-  $__require('d5')(IteratorPrototype, $__require('d6')('iterator'), function() {
+  $__require('d6')(IteratorPrototype, $__require('d7')('iterator'), function() {
     return this;
   });
   module.exports = function(Constructor, NAME, next) {
@@ -122764,22 +122980,22 @@ $__System.registerDynamic("d2", ["af", "d3", "d4", "d5", "d6"], true, function($
   return module.exports;
 });
 
-$__System.registerDynamic("d7", ["d1", "aa", "d8", "d5", "d9", "da", "d2", "d4", "af", "d6"], true, function($__require, exports, module) {
+$__System.registerDynamic("d8", ["d2", "ab", "d9", "d6", "da", "db", "d3", "d5", "b0", "d7"], true, function($__require, exports, module) {
   "use strict";
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var LIBRARY = $__require('d1'),
-      $export = $__require('aa'),
-      redefine = $__require('d8'),
-      hide = $__require('d5'),
-      has = $__require('d9'),
-      Iterators = $__require('da'),
-      $iterCreate = $__require('d2'),
-      setToStringTag = $__require('d4'),
-      getProto = $__require('af').getProto,
-      ITERATOR = $__require('d6')('iterator'),
+  var LIBRARY = $__require('d2'),
+      $export = $__require('ab'),
+      redefine = $__require('d9'),
+      hide = $__require('d6'),
+      has = $__require('da'),
+      Iterators = $__require('db'),
+      $iterCreate = $__require('d3'),
+      setToStringTag = $__require('d5'),
+      getProto = $__require('b0').getProto,
+      ITERATOR = $__require('d7')('iterator'),
       BUGGY = !([].keys && 'next' in [].keys()),
       FF_ITERATOR = '@@iterator',
       KEYS = 'keys',
@@ -122851,17 +123067,17 @@ $__System.registerDynamic("d7", ["d1", "aa", "d8", "d5", "d9", "da", "d2", "d4",
   return module.exports;
 });
 
-$__System.registerDynamic("db", ["cd", "ce", "da", "ad", "d7"], true, function($__require, exports, module) {
+$__System.registerDynamic("dc", ["ce", "cf", "db", "ae", "d8"], true, function($__require, exports, module) {
   "use strict";
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var addToUnscopables = $__require('cd'),
-      step = $__require('ce'),
-      Iterators = $__require('da'),
-      toIObject = $__require('ad');
-  module.exports = $__require('d7')(Array, 'Array', function(iterated, kind) {
+  var addToUnscopables = $__require('ce'),
+      step = $__require('cf'),
+      Iterators = $__require('db'),
+      toIObject = $__require('ae');
+  module.exports = $__require('d8')(Array, 'Array', function(iterated, kind) {
     this._t = toIObject(iterated);
     this._i = 0;
     this._k = kind;
@@ -122887,24 +123103,24 @@ $__System.registerDynamic("db", ["cd", "ce", "da", "ad", "d7"], true, function($
   return module.exports;
 });
 
-$__System.registerDynamic("dc", ["db", "da"], true, function($__require, exports, module) {
+$__System.registerDynamic("dd", ["dc", "db"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  $__require('db');
-  var Iterators = $__require('da');
+  $__require('dc');
+  var Iterators = $__require('db');
   Iterators.NodeList = Iterators.HTMLCollection = Iterators.Array;
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("cf", ["dd"], true, function($__require, exports, module) {
+$__System.registerDynamic("d0", ["de"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var cof = $__require('dd');
+  var cof = $__require('de');
   module.exports = Object('z').propertyIsEnumerable(0) ? Object : function(it) {
     return cof(it) == 'String' ? it.split('') : Object(it);
   };
@@ -122912,7 +123128,7 @@ $__System.registerDynamic("cf", ["dd"], true, function($__require, exports, modu
   return module.exports;
 });
 
-$__System.registerDynamic("d0", [], true, function($__require, exports, module) {
+$__System.registerDynamic("d1", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -122926,12 +123142,12 @@ $__System.registerDynamic("d0", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("56", ["d0"], true, function($__require, exports, module) {
+$__System.registerDynamic("57", ["d1"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var defined = $__require('d0');
+  var defined = $__require('d1');
   module.exports = function(it) {
     return Object(defined(it));
   };
@@ -122939,12 +123155,12 @@ $__System.registerDynamic("56", ["d0"], true, function($__require, exports, modu
   return module.exports;
 });
 
-$__System.registerDynamic("de", ["dd"], true, function($__require, exports, module) {
+$__System.registerDynamic("df", ["de"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var cof = $__require('dd');
+  var cof = $__require('de');
   module.exports = Array.isArray || function(arg) {
     return cof(arg) == 'Array';
   };
@@ -122952,14 +123168,14 @@ $__System.registerDynamic("de", ["dd"], true, function($__require, exports, modu
   return module.exports;
 });
 
-$__System.registerDynamic("df", ["b4", "de", "d6"], true, function($__require, exports, module) {
+$__System.registerDynamic("e0", ["b5", "df", "d7"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var isObject = $__require('b4'),
-      isArray = $__require('de'),
-      SPECIES = $__require('d6')('species');
+  var isObject = $__require('b5'),
+      isArray = $__require('df'),
+      SPECIES = $__require('d7')('species');
   module.exports = function(original, length) {
     var C;
     if (isArray(original)) {
@@ -122978,16 +123194,16 @@ $__System.registerDynamic("df", ["b4", "de", "d6"], true, function($__require, e
   return module.exports;
 });
 
-$__System.registerDynamic("e0", ["b6", "cf", "56", "e1", "df"], true, function($__require, exports, module) {
+$__System.registerDynamic("e1", ["b7", "d0", "57", "e2", "e0"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var ctx = $__require('b6'),
-      IObject = $__require('cf'),
-      toObject = $__require('56'),
-      toLength = $__require('e1'),
-      asc = $__require('df');
+  var ctx = $__require('b7'),
+      IObject = $__require('d0'),
+      toObject = $__require('57'),
+      toLength = $__require('e2'),
+      asc = $__require('e0');
   module.exports = function(TYPE) {
     var IS_MAP = TYPE == 1,
         IS_FILTER = TYPE == 2,
@@ -123033,21 +123249,21 @@ $__System.registerDynamic("e0", ["b6", "cf", "56", "e1", "df"], true, function($
   return module.exports;
 });
 
-$__System.registerDynamic("e2", ["d5", "e3", "b5", "b4", "e4", "e5", "e0", "d9", "e6"], true, function($__require, exports, module) {
+$__System.registerDynamic("e3", ["d6", "e4", "b6", "b5", "e5", "e6", "e1", "da", "e7"], true, function($__require, exports, module) {
   "use strict";
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var hide = $__require('d5'),
-      redefineAll = $__require('e3'),
-      anObject = $__require('b5'),
-      isObject = $__require('b4'),
-      strictNew = $__require('e4'),
-      forOf = $__require('e5'),
-      createArrayMethod = $__require('e0'),
-      $has = $__require('d9'),
-      WEAK = $__require('e6')('weak'),
+  var hide = $__require('d6'),
+      redefineAll = $__require('e4'),
+      anObject = $__require('b6'),
+      isObject = $__require('b5'),
+      strictNew = $__require('e5'),
+      forOf = $__require('e6'),
+      createArrayMethod = $__require('e1'),
+      $has = $__require('da'),
+      WEAK = $__require('e7')('weak'),
       isExtensible = Object.isExtensible || isObject,
       arrayFind = createArrayMethod(5),
       arrayFindIndex = createArrayMethod(6),
@@ -123131,14 +123347,14 @@ $__System.registerDynamic("e2", ["d5", "e3", "b5", "b4", "e4", "e5", "e0", "d9",
   return module.exports;
 });
 
-$__System.registerDynamic("aa", ["e7", "59", "b6"], true, function($__require, exports, module) {
+$__System.registerDynamic("ab", ["e8", "5a", "b7"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var global = $__require('e7'),
-      core = $__require('59'),
-      ctx = $__require('b6'),
+  var global = $__require('e8'),
+      core = $__require('5a'),
+      ctx = $__require('b7'),
       PROTOTYPE = 'prototype';
   var $export = function(type, name, source) {
     var IS_FORCED = type & $export.F,
@@ -123181,7 +123397,7 @@ $__System.registerDynamic("aa", ["e7", "59", "b6"], true, function($__require, e
   return module.exports;
 });
 
-$__System.registerDynamic("d3", [], true, function($__require, exports, module) {
+$__System.registerDynamic("d4", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -123198,14 +123414,14 @@ $__System.registerDynamic("d3", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("d5", ["af", "d3", "e8"], true, function($__require, exports, module) {
+$__System.registerDynamic("d6", ["b0", "d4", "e9"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var $ = $__require('af'),
-      createDesc = $__require('d3');
-  module.exports = $__require('e8') ? function(object, key, value) {
+  var $ = $__require('b0'),
+      createDesc = $__require('d4');
+  module.exports = $__require('e9') ? function(object, key, value) {
     return $.setDesc(object, key, createDesc(1, value));
   } : function(object, key, value) {
     object[key] = value;
@@ -123215,22 +123431,22 @@ $__System.registerDynamic("d5", ["af", "d3", "e8"], true, function($__require, e
   return module.exports;
 });
 
-$__System.registerDynamic("d8", ["d5"], true, function($__require, exports, module) {
+$__System.registerDynamic("d9", ["d6"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  module.exports = $__require('d5');
+  module.exports = $__require('d6');
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("e3", ["d8"], true, function($__require, exports, module) {
+$__System.registerDynamic("e4", ["d9"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var redefine = $__require('d8');
+  var redefine = $__require('d9');
   module.exports = function(target, src) {
     for (var key in src)
       redefine(target, key, src[key]);
@@ -123240,7 +123456,7 @@ $__System.registerDynamic("e3", ["d8"], true, function($__require, exports, modu
   return module.exports;
 });
 
-$__System.registerDynamic("e9", [], true, function($__require, exports, module) {
+$__System.registerDynamic("ea", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -123254,12 +123470,12 @@ $__System.registerDynamic("e9", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("b6", ["e9"], true, function($__require, exports, module) {
+$__System.registerDynamic("b7", ["ea"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var aFunction = $__require('e9');
+  var aFunction = $__require('ea');
   module.exports = function(fn, that, length) {
     aFunction(fn);
     if (that === undefined)
@@ -123286,12 +123502,12 @@ $__System.registerDynamic("b6", ["e9"], true, function($__require, exports, modu
   return module.exports;
 });
 
-$__System.registerDynamic("ea", ["b5"], true, function($__require, exports, module) {
+$__System.registerDynamic("eb", ["b6"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var anObject = $__require('b5');
+  var anObject = $__require('b6');
   module.exports = function(iterator, fn, value, entries) {
     try {
       return entries ? fn(anObject(value)[0], value[1]) : fn(value);
@@ -123306,13 +123522,13 @@ $__System.registerDynamic("ea", ["b5"], true, function($__require, exports, modu
   return module.exports;
 });
 
-$__System.registerDynamic("eb", ["da", "d6"], true, function($__require, exports, module) {
+$__System.registerDynamic("ec", ["db", "d7"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var Iterators = $__require('da'),
-      ITERATOR = $__require('d6')('iterator'),
+  var Iterators = $__require('db'),
+      ITERATOR = $__require('d7')('iterator'),
       ArrayProto = Array.prototype;
   module.exports = function(it) {
     return it !== undefined && (Iterators.Array === it || ArrayProto[ITERATOR] === it);
@@ -123321,12 +123537,12 @@ $__System.registerDynamic("eb", ["da", "d6"], true, function($__require, exports
   return module.exports;
 });
 
-$__System.registerDynamic("b5", ["b4"], true, function($__require, exports, module) {
+$__System.registerDynamic("b6", ["b5"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var isObject = $__require('b4');
+  var isObject = $__require('b5');
   module.exports = function(it) {
     if (!isObject(it))
       throw TypeError(it + ' is not an object!');
@@ -123336,7 +123552,7 @@ $__System.registerDynamic("b5", ["b4"], true, function($__require, exports, modu
   return module.exports;
 });
 
-$__System.registerDynamic("ec", [], true, function($__require, exports, module) {
+$__System.registerDynamic("ed", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -123350,12 +123566,12 @@ $__System.registerDynamic("ec", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("e1", ["ec"], true, function($__require, exports, module) {
+$__System.registerDynamic("e2", ["ed"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var toInteger = $__require('ec'),
+  var toInteger = $__require('ed'),
       min = Math.min;
   module.exports = function(it) {
     return it > 0 ? min(toInteger(it), 0x1fffffffffffff) : 0;
@@ -123364,7 +123580,7 @@ $__System.registerDynamic("e1", ["ec"], true, function($__require, exports, modu
   return module.exports;
 });
 
-$__System.registerDynamic("dd", [], true, function($__require, exports, module) {
+$__System.registerDynamic("de", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -123377,13 +123593,13 @@ $__System.registerDynamic("dd", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("ed", ["dd", "d6"], true, function($__require, exports, module) {
+$__System.registerDynamic("ee", ["de", "d7"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var cof = $__require('dd'),
-      TAG = $__require('d6')('toStringTag'),
+  var cof = $__require('de'),
+      TAG = $__require('d7')('toStringTag'),
       ARG = cof(function() {
         return arguments;
       }()) == 'Arguments';
@@ -123397,7 +123613,7 @@ $__System.registerDynamic("ed", ["dd", "d6"], true, function($__require, exports
   return module.exports;
 });
 
-$__System.registerDynamic("da", [], true, function($__require, exports, module) {
+$__System.registerDynamic("db", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -123407,15 +123623,15 @@ $__System.registerDynamic("da", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("ee", ["ed", "d6", "da", "59"], true, function($__require, exports, module) {
+$__System.registerDynamic("ef", ["ee", "d7", "db", "5a"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var classof = $__require('ed'),
-      ITERATOR = $__require('d6')('iterator'),
-      Iterators = $__require('da');
-  module.exports = $__require('59').getIteratorMethod = function(it) {
+  var classof = $__require('ee'),
+      ITERATOR = $__require('d7')('iterator'),
+      Iterators = $__require('db');
+  module.exports = $__require('5a').getIteratorMethod = function(it) {
     if (it != undefined)
       return it[ITERATOR] || it['@@iterator'] || Iterators[classof(it)];
   };
@@ -123423,17 +123639,17 @@ $__System.registerDynamic("ee", ["ed", "d6", "da", "59"], true, function($__requ
   return module.exports;
 });
 
-$__System.registerDynamic("e5", ["b6", "ea", "eb", "b5", "e1", "ee"], true, function($__require, exports, module) {
+$__System.registerDynamic("e6", ["b7", "eb", "ec", "b6", "e2", "ef"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var ctx = $__require('b6'),
-      call = $__require('ea'),
-      isArrayIter = $__require('eb'),
-      anObject = $__require('b5'),
-      toLength = $__require('e1'),
-      getIterFn = $__require('ee');
+  var ctx = $__require('b7'),
+      call = $__require('eb'),
+      isArrayIter = $__require('ec'),
+      anObject = $__require('b6'),
+      toLength = $__require('e2'),
+      getIterFn = $__require('ef');
   module.exports = function(iterable, entries, fn, that) {
     var iterFn = getIterFn(iterable),
         f = ctx(fn, that, entries ? 2 : 1),
@@ -123456,7 +123672,7 @@ $__System.registerDynamic("e5", ["b6", "ea", "eb", "b5", "e1", "ee"], true, func
   return module.exports;
 });
 
-$__System.registerDynamic("e4", [], true, function($__require, exports, module) {
+$__System.registerDynamic("e5", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -123470,7 +123686,7 @@ $__System.registerDynamic("e4", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("b4", [], true, function($__require, exports, module) {
+$__System.registerDynamic("b5", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -123482,7 +123698,7 @@ $__System.registerDynamic("b4", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("d9", [], true, function($__require, exports, module) {
+$__System.registerDynamic("da", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -123495,12 +123711,12 @@ $__System.registerDynamic("d9", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("ef", ["e7"], true, function($__require, exports, module) {
+$__System.registerDynamic("f0", ["e8"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var global = $__require('e7'),
+  var global = $__require('e8'),
       SHARED = '__core-js_shared__',
       store = global[SHARED] || (global[SHARED] = {});
   module.exports = function(key) {
@@ -123510,7 +123726,7 @@ $__System.registerDynamic("ef", ["e7"], true, function($__require, exports, modu
   return module.exports;
 });
 
-$__System.registerDynamic("e6", [], true, function($__require, exports, module) {
+$__System.registerDynamic("e7", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -123524,7 +123740,7 @@ $__System.registerDynamic("e6", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("e7", [], true, function($__require, exports, module) {
+$__System.registerDynamic("e8", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -123536,14 +123752,14 @@ $__System.registerDynamic("e7", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("d6", ["ef", "e6", "e7"], true, function($__require, exports, module) {
+$__System.registerDynamic("d7", ["f0", "e7", "e8"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var store = $__require('ef')('wks'),
-      uid = $__require('e6'),
-      Symbol = $__require('e7').Symbol;
+  var store = $__require('f0')('wks'),
+      uid = $__require('e7'),
+      Symbol = $__require('e8').Symbol;
   module.exports = function(name) {
     return store[name] || (store[name] = Symbol && Symbol[name] || (Symbol || uid)('Symbol.' + name));
   };
@@ -123551,14 +123767,14 @@ $__System.registerDynamic("d6", ["ef", "e6", "e7"], true, function($__require, e
   return module.exports;
 });
 
-$__System.registerDynamic("d4", ["af", "d9", "d6"], true, function($__require, exports, module) {
+$__System.registerDynamic("d5", ["b0", "da", "d7"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var def = $__require('af').setDesc,
-      has = $__require('d9'),
-      TAG = $__require('d6')('toStringTag');
+  var def = $__require('b0').setDesc,
+      has = $__require('da'),
+      TAG = $__require('d7')('toStringTag');
   module.exports = function(it, tag, stat) {
     if (it && !has(it = stat ? it : it.prototype, TAG))
       def(it, TAG, {
@@ -123570,7 +123786,7 @@ $__System.registerDynamic("d4", ["af", "d9", "d6"], true, function($__require, e
   return module.exports;
 });
 
-$__System.registerDynamic("ab", [], true, function($__require, exports, module) {
+$__System.registerDynamic("ac", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -123586,12 +123802,12 @@ $__System.registerDynamic("ab", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("e8", ["ab"], true, function($__require, exports, module) {
+$__System.registerDynamic("e9", ["ac"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  module.exports = !$__require('ab')(function() {
+  module.exports = !$__require('ac')(function() {
     return Object.defineProperty({}, 'a', {get: function() {
         return 7;
       }}).a != 7;
@@ -123600,23 +123816,23 @@ $__System.registerDynamic("e8", ["ab"], true, function($__require, exports, modu
   return module.exports;
 });
 
-$__System.registerDynamic("f0", ["af", "e7", "aa", "ab", "d5", "e3", "e5", "e4", "b4", "d4", "e8"], true, function($__require, exports, module) {
+$__System.registerDynamic("f1", ["b0", "e8", "ab", "ac", "d6", "e4", "e6", "e5", "b5", "d5", "e9"], true, function($__require, exports, module) {
   "use strict";
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var $ = $__require('af'),
-      global = $__require('e7'),
-      $export = $__require('aa'),
-      fails = $__require('ab'),
-      hide = $__require('d5'),
-      redefineAll = $__require('e3'),
-      forOf = $__require('e5'),
-      strictNew = $__require('e4'),
-      isObject = $__require('b4'),
-      setToStringTag = $__require('d4'),
-      DESCRIPTORS = $__require('e8');
+  var $ = $__require('b0'),
+      global = $__require('e8'),
+      $export = $__require('ab'),
+      fails = $__require('ac'),
+      hide = $__require('d6'),
+      redefineAll = $__require('e4'),
+      forOf = $__require('e6'),
+      strictNew = $__require('e5'),
+      isObject = $__require('b5'),
+      setToStringTag = $__require('d5'),
+      DESCRIPTORS = $__require('e9');
   module.exports = function(NAME, wrapper, methods, common, IS_MAP, IS_WEAK) {
     var Base = global[NAME],
         C = Base,
@@ -123661,22 +123877,22 @@ $__System.registerDynamic("f0", ["af", "e7", "aa", "ab", "d5", "e3", "e5", "e4",
   return module.exports;
 });
 
-$__System.registerDynamic("f1", ["af", "d8", "e2", "b4", "d9", "f0"], true, function($__require, exports, module) {
+$__System.registerDynamic("f2", ["b0", "d9", "e3", "b5", "da", "f1"], true, function($__require, exports, module) {
   "use strict";
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var $ = $__require('af'),
-      redefine = $__require('d8'),
-      weak = $__require('e2'),
-      isObject = $__require('b4'),
-      has = $__require('d9'),
+  var $ = $__require('b0'),
+      redefine = $__require('d9'),
+      weak = $__require('e3'),
+      isObject = $__require('b5'),
+      has = $__require('da'),
       frozenStore = weak.frozenStore,
       WEAK = weak.WEAK,
       isExtensible = Object.isExtensible || isObject,
       tmp = {};
-  var $WeakMap = $__require('f0')('WeakMap', function(get) {
+  var $WeakMap = $__require('f1')('WeakMap', function(get) {
     return function WeakMap() {
       return get(this, arguments.length > 0 ? arguments[0] : undefined);
     };
@@ -123710,7 +123926,7 @@ $__System.registerDynamic("f1", ["af", "d8", "e2", "b4", "d9", "f0"], true, func
   return module.exports;
 });
 
-$__System.registerDynamic("59", [], true, function($__require, exports, module) {
+$__System.registerDynamic("5a", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -123722,26 +123938,26 @@ $__System.registerDynamic("59", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("f2", ["cc", "dc", "f1", "59"], true, function($__require, exports, module) {
+$__System.registerDynamic("f3", ["cd", "dd", "f2", "5a"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  $__require('cc');
-  $__require('dc');
-  $__require('f1');
-  module.exports = $__require('59').WeakMap;
+  $__require('cd');
+  $__require('dd');
+  $__require('f2');
+  module.exports = $__require('5a').WeakMap;
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("6", ["f2"], true, function($__require, exports, module) {
+$__System.registerDynamic("6", ["f3"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
   module.exports = {
-    "default": $__require('f2'),
+    "default": $__require('f3'),
     __esModule: true
   };
   global.define = __define;
@@ -123881,23 +124097,23 @@ $__System.register('2d', ['3', '4', '5', '6'], function (_export) {
         }
     };
 });
-$__System.register('f3', ['f', 'a', '3c', '8d', 'a8', 'be', 'e', 'cb', '2d'], function (_export) {
+$__System.register('f4', ['f', 'a', '3c', '8e', 'a9', 'bf', 'e', 'cc', '2d'], function (_export) {
     'use strict';
 
     var angular, traceableconfiguration, WoStatus, DataService, error, ComponentController;
     return {
         setters: [function (_f) {}, function (_a) {
             angular = _a['default'];
-        }, function (_c) {}, function (_d) {}, function (_a8) {
-            traceableconfiguration = _a8['default'];
-        }, function (_be) {
-            WoStatus = _be['default'];
-        }, function (_e) {
-            DataService = _e['default'];
-        }, function (_cb) {
-            error = _cb['default'];
-        }, function (_d2) {
-            ComponentController = _d2['default'];
+        }, function (_c) {}, function (_e) {}, function (_a9) {
+            traceableconfiguration = _a9['default'];
+        }, function (_bf) {
+            WoStatus = _bf['default'];
+        }, function (_e2) {
+            DataService = _e2['default'];
+        }, function (_cc) {
+            error = _cc['default'];
+        }, function (_d) {
+            ComponentController = _d['default'];
         }],
         execute: function () {
             _export('default', angular.module('app.components', ['app.ipinspection', 'app.nonconformance', traceableconfiguration.name, WoStatus.name, error.name]).controller('ComponentController', ComponentController));
@@ -123906,7 +124122,7 @@ $__System.register('f3', ['f', 'a', '3c', '8d', 'a8', 'be', 'e', 'cb', '2d'], fu
 });
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("f4", [], function() {
+define("f5", [], function() {
   return "<!--Anything you want to be on every page, place it in this file-->\r\n<div class=\"app\">\r\n\t<div ui-view></div>\r\n</div>\r\n";
 });
 
@@ -129813,7 +130029,7 @@ var _removeDefine = $__System.get("@@amd-helpers").createDefine();
   };
   jQuery.fn.andSelf = jQuery.fn.addBack;
   if (typeof define === "function" && define.amd) {
-    define("f5", [], function() {
+    define("f6", [], function() {
       return jQuery;
     });
   }
@@ -129838,13 +130054,13 @@ _removeDefine();
 })();
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("1d", ["f5"], function(main) {
+define("1d", ["f6"], function(main) {
   return main;
 });
 
 _removeDefine();
 })();
-$__System.registerDynamic("f6", ["1d"], false, function(__require, __exports, __module) {
+$__System.registerDynamic("f7", ["1d"], false, function(__require, __exports, __module) {
   var _retrieveGlobal = $__System.get("@@global-helpers").prepareGlobal(__module.id, "$", null);
   (function() {
     "format global";
@@ -131436,23 +131652,23 @@ $__System.registerDynamic("f6", ["1d"], false, function(__require, __exports, __
   return _retrieveGlobal();
 });
 
-$__System.registerDynamic("f7", ["f6"], true, function($__require, exports, module) {
+$__System.registerDynamic("f8", ["f7"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  module.exports = $__require('f6');
+  module.exports = $__require('f7');
   global.define = __define;
   return module.exports;
 });
-
-$__System.register("f8", [], function() { return { setters: [], execute: function() {} } });
 
 $__System.register("f9", [], function() { return { setters: [], execute: function() {} } });
 
 $__System.register("fa", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('fb', ['3', '4', '5'], function (_export) {
+$__System.register("fb", [], function() { return { setters: [], execute: function() {} } });
+
+$__System.register('fc', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, AppController;
 
     return {
@@ -131506,15 +131722,15 @@ $__System.register('fb', ['3', '4', '5'], function (_export) {
         }
     };
 });
-$__System.register('fc', ['f4', 'f7', 'f8', 'f9', 'fa', 'fb'], function (_export) {
+$__System.register('fd', ['f5', 'f8', 'f9', 'fa', 'fb', 'fc'], function (_export) {
        'use strict';
 
        var template, controller, appComponent;
        return {
-              setters: [function (_f4) {
-                     template = _f4['default'];
-              }, function (_f7) {}, function (_f8) {}, function (_f9) {}, function (_fa) {}, function (_fb) {
-                     controller = _fb['default'];
+              setters: [function (_f5) {
+                     template = _f5['default'];
+              }, function (_f8) {}, function (_f9) {}, function (_fa) {}, function (_fb) {}, function (_fc) {
+                     controller = _fc['default'];
               }],
               execute: function () {
                      appComponent = function appComponent() {
@@ -131532,7 +131748,7 @@ $__System.register('fc', ['f4', 'f7', 'f8', 'f9', 'fa', 'fb'], function (_export
               }
        };
 });
-$__System.registerDynamic("fd", [], true, function($__require, exports, module) {
+$__System.registerDynamic("fe", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -131624,22 +131840,12 @@ $__System.registerDynamic("fd", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("fe", ["fd"], true, function($__require, exports, module) {
-  ;
-  var global = this,
-      __define = global.define;
-  global.define = undefined;
-  module.exports = $__require('fd');
-  global.define = __define;
-  return module.exports;
-});
-
 $__System.registerDynamic("ff", ["fe"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  module.exports = $__System._nodeRequire ? process : $__require('fe');
+  module.exports = $__require('fe');
   global.define = __define;
   return module.exports;
 });
@@ -131649,12 +131855,22 @@ $__System.registerDynamic("100", ["ff"], true, function($__require, exports, mod
   var global = this,
       __define = global.define;
   global.define = undefined;
-  module.exports = $__require('ff');
+  module.exports = $__System._nodeRequire ? process : $__require('ff');
   global.define = __define;
   return module.exports;
 });
 
 $__System.registerDynamic("101", ["100"], true, function($__require, exports, module) {
+  ;
+  var global = this,
+      __define = global.define;
+  global.define = undefined;
+  module.exports = $__require('100');
+  global.define = __define;
+  return module.exports;
+});
+
+$__System.registerDynamic("102", ["101"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -135963,22 +136179,22 @@ $__System.registerDynamic("101", ["100"], true, function($__require, exports, mo
         root._ = _;
       }
     }.call(this));
-  })($__require('100'));
+  })($__require('101'));
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("4f", ["101"], true, function($__require, exports, module) {
+$__System.registerDynamic("50", ["102"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  module.exports = $__require('101');
+  module.exports = $__require('102');
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("af", [], true, function($__require, exports, module) {
+$__System.registerDynamic("b0", [], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
@@ -136000,12 +136216,12 @@ $__System.registerDynamic("af", [], true, function($__require, exports, module) 
   return module.exports;
 });
 
-$__System.registerDynamic("102", ["af"], true, function($__require, exports, module) {
+$__System.registerDynamic("103", ["b0"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var $ = $__require('af');
+  var $ = $__require('b0');
   module.exports = function defineProperty(it, key, desc) {
     return $.setDesc(it, key, desc);
   };
@@ -136013,26 +136229,26 @@ $__System.registerDynamic("102", ["af"], true, function($__require, exports, mod
   return module.exports;
 });
 
-$__System.registerDynamic("103", ["102"], true, function($__require, exports, module) {
+$__System.registerDynamic("104", ["103"], true, function($__require, exports, module) {
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
   module.exports = {
-    "default": $__require('102'),
+    "default": $__require('103'),
     __esModule: true
   };
   global.define = __define;
   return module.exports;
 });
 
-$__System.registerDynamic("4", ["103"], true, function($__require, exports, module) {
+$__System.registerDynamic("4", ["104"], true, function($__require, exports, module) {
   "use strict";
   ;
   var global = this,
       __define = global.define;
   global.define = undefined;
-  var _Object$defineProperty = $__require('103')["default"];
+  var _Object$defineProperty = $__require('104')["default"];
   exports["default"] = (function() {
     function defineProperties(target, props) {
       for (var i = 0; i < props.length; i++) {
@@ -136073,7 +136289,7 @@ $__System.registerDynamic("5", [], true, function($__require, exports, module) {
   return module.exports;
 });
 
-$__System.register('104', ['4', '5'], function (_export) {
+$__System.register('105', ['4', '5'], function (_export) {
     var _createClass, _classCallCheck, Log, _instance;
 
     return {
@@ -136269,7 +136485,7 @@ $__System.register('104', ['4', '5'], function (_export) {
         }
     };
 });
-$__System.register("3", ["104"], function (_export) {
+$__System.register("3", ["105"], function (_export) {
   "use strict";
 
   return {
@@ -136287,10 +136503,10 @@ $__System.register("3", ["104"], function (_export) {
     execute: function () {}
   };
 });
-$__System.register('105', ['3', 'a', '1b', 'b', 'c', 'f3', 'fc', '4f'], function (_export) {
+$__System.register('106', ['3', '50', 'a', '1b', 'b', 'c', 'f4', 'fd'], function (_export) {
     'use strict';
 
-    var $log, angular, Common, Components, AppComponent, lodash, appModule;
+    var $log, lodash, angular, Common, Components, AppComponent, appModule;
 
     function ConfigureHttpProvider($httpProvider) {
         $log.info('Configuring httpProvider');
@@ -136302,18 +136518,18 @@ $__System.register('105', ['3', 'a', '1b', 'b', 'c', 'f3', 'fc', '4f'], function
     }
 
     return {
-        setters: [function (_) {
-            $log = _['default'];
+        setters: [function (_2) {
+            $log = _2['default'];
+        }, function (_) {
+            lodash = _['default'];
         }, function (_a) {
             angular = _a['default'];
         }, function (_b) {}, function (_b2) {}, function (_c) {
             Common = _c['default'];
-        }, function (_f3) {
-            Components = _f3['default'];
-        }, function (_fc) {
-            AppComponent = _fc['default'];
-        }, function (_f) {
-            lodash = _f['default'];
+        }, function (_f4) {
+            Components = _f4['default'];
+        }, function (_fd) {
+            AppComponent = _fd['default'];
         }],
         execute: function () {
             appModule = angular.module('app', ['ui.router', 'ngStorage', Common.name, Components.name]).config(function ($stateProvider, $localStorageProvider) {
@@ -136365,7 +136581,7 @@ $__System.register('105', ['3', 'a', '1b', 'b', 'c', 'f3', 'fc', '4f'], function
         }
     };
 });
-$__System.register('1', ['105'], function (_export) {
+$__System.register('1', ['106'], function (_export) {
 
     /*
      * As we are using ES6 with Angular 1.x we can't use ng-app directive

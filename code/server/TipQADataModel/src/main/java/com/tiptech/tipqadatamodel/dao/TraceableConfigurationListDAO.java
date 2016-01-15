@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class TraceableConfigurationListDAO extends BaseDAO{
     
     public List<TraceableConfigurationListDTO> getTraceableConfigurationList(String businessUnit, String masterBusinessUnit, String orderNum, String serials) throws Exception{
-        if (businessUnit == null || masterBusinessUnit == null || orderNum == null || serials == null){
+        if (businessUnit == null || orderNum == null || serials == null){
             return null;//Malformed input.
         }
         //Build the query string:
@@ -38,7 +38,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit == null ? "" : masterBusinessUnit);
         query.setParameter("orderNum", orderNum);
         List<Object[]> queryResponse = query.list();
         List<TraceableConfigurationListDTO> response = new ArrayList();

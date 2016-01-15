@@ -358,6 +358,8 @@ public class NcTypeHist  implements java.io.Serializable {
      private String editLocationCodeWoReverse;
      private String enableApprovalRelation;
      private Long ncTypePk;
+     private String enableNcHold;
+     private String activateOutboundWorkflow;    
 
     public NcTypeHist() {
     }
@@ -3421,9 +3423,21 @@ public class NcTypeHist  implements java.io.Serializable {
         this.ncTypePk = ncTypePk;
     }
 
+    public String getEnableNcHold() {
+        return this.enableNcHold;
+    }
+    
+    public void setEnableNcHold(String enableNcHold) {
+        this.enableNcHold = enableNcHold;
+    }
 
-
-
+    public String getActivateOutboundWorkflow() {
+        return this.activateOutboundWorkflow;
+    }
+    
+    public void setActivateOutboundWorkflow(String activateOutboundWorkflow) {
+        this.activateOutboundWorkflow = activateOutboundWorkflow;
+    }
 }
 
 

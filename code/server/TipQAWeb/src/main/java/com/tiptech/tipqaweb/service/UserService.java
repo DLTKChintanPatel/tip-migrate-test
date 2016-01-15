@@ -158,7 +158,7 @@ public class UserService {
         //---------------------------------------
         // These are needed for the ReceivingCorrectiveActionService.
         userLoginResponseDTO.setBusinessUnit(gBusinessUnit.getBusinessUnit());
-        userLoginResponseDTO.setMasterBusinessUnit(gBusinessUnit.getParentBu());
+        userLoginResponseDTO.setMasterBusinessUnit(gBusinessUnit.getParentBu() == null ? "" : gBusinessUnit.getParentBu());
         userLoginResponseDTO.setRestrictCustomer(acIdsBum.getRestrictCustomer());
         if(acIdSupplierRel != null) {
             userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
