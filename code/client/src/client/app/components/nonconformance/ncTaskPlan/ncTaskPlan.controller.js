@@ -22,6 +22,8 @@ class NcTaskPlanController extends NonConformanceController {
 
         super('ncTaskPlan', dataService, $state, $q);
         this.dataService = dataService;
+        this.$state = $state;
+
         if (!$stateParams.nonconformCloseResponseDto) {
             throw 'Missing nonconformCloseResponseDto in NcTaskPlanController';
         }
@@ -29,21 +31,27 @@ class NcTaskPlanController extends NonConformanceController {
         //On the top of the view the NC Number, Status and Disposition and the adjacent text field are all read only.  The Disposition Task Instructions text area is also read only.
         this.nonconformCloseResponseDto = $stateParams.nonconformCloseResponseDto;
 
-        this.allowEditKeyTaskData = this.nonconformCloseResponseDto.data.allowEditKeyTaskData;
-        this.autoCloseAfterTaskPlan = this.nonconformCloseResponseDto.data.ncType.autoCloseAfterTaskPlan;
+        //On the top of the view the NC Number, Status and Disposition and the adjacent text field are all read only.  The Disposition Task Instructions text area is also read only.
+        //The Disposition field is bound to the "disposition" value from the query.
+        //The description text field to the right of Disposition is bound to the "disLongDesc" value.
+        // Top Bar
         this.ncNumber = this.nonconformCloseResponseDto.data.ncnumber;
         this.ncStatus = this.nonconformCloseResponseDto.data.ncStatus;
-        this.dispositionTaskInstructions = 'null dispositionTaskInstructions ';
-        this.results = 'null results';
+        this.dispositionCode = null;
+        // bound to TaskPlanDataDto.disLongDesc
+        this.dispositionCauseDescription = null;
 
-        this.$state = $state;
+        // bottom text boxes
+        this.dispositionTaskInstructionsMemo = 'null dispositionTaskInstructions ';// null;
+        this.resultsMemo = 'null resultsMemo';// null;
+        this.resultsMemoOriginal = null;
+        this.resultsMemoIsReadOnly = true;
+
+        this.allowEditKeyTaskData = this.nonconformCloseResponseDto.data.allowEditKeyTaskData;
+        this.autoCloseAfterTaskPlan = this.nonconformCloseResponseDto.data.ncType.autoCloseAfterTaskPlan;
+        this.results = null;
 
         this.skillLevels = null;
-
-        // bound to TaskPlanDataDto.disLongDesc
-        this.dispositionCauseDescription = 'null dispositionCauseDescription';
-
-        this.resultsReadOnly = true;
         this.ncTaskPlanService = ncTaskPlanService;
 
         this.getNCTaskPlan();
@@ -66,6 +74,7 @@ class NcTaskPlanController extends NonConformanceController {
         //Completed By,     completedBy
         //Date Inspected,   dateInspected
         //Inspected by,     inspectedBy
+
 
         const gridColumns = [
             {
@@ -167,44 +176,73 @@ class NcTaskPlanController extends NonConformanceController {
             columnAutoWidth: true,
             columns: gridColumns,
             dataSource: this.gridDataSourceConfiguration,
-            editing: {
-                editMode: 'cell',
-                editEnabled: true
+            editing: { editMode: 'cell', editEnabled: true },
+            onCellClick: this.onCellClick,
+            onRowClick: this.onRowClick,
+            onSelectionChanged: function(e) {
+                //If navigating from one selection to another, send modifications from previously selected row to the database.
+                if (e.currentDeselectedRowKeys.length > 0) {
+                    debugger;
+                    $log.info('navigating away from: ', e.currentDeselectedRowKeys);
+                    this.vm.setNCTaskPlan(e.currentDeselectedRowKeys[0]);
+                }
             },
             paging: { pageSize: 5 },
             rowAlternationEnabled: true,
             selection: { mode: 'single' },
-            onSelectionChanged: function(e) {
-                //If navigating from one selection to another, send modifications from previously selected row to the database.
-                if (e.currentDeselectedRowKeys.length > 0) {
-                    this.vm.setNCTaskPlan(e.currentDeselectedRowKeys[0]);
-                }
-            },
             wordWrapEnabled: true,
-            onCellClick: this.onCellClick,
-            onRowClick: function(e) {
-                //As the user navigates from row to row on the grid the view will update based on the grid row selected.
-                //The Dispostion Task Instruction memo text area and Attachment bar will update.
-                //Call getMemoText service using the taskPlanMtsn, businessUnit, moduleTpe = 'NC' and rStatus = 'A'. (getMemoText Issue 31035 - attachments will be handled by issue 31036)
-
-                //Dealing with a bug where editing a cell on cell click will cause e.key == null.
-                const data = e.key;
-                this.vm.dispositionCode = data.disposition;
-                this.vm.dispositionCauseDescription = data.disLongDesc;
-                this.vm.resultsReadOnly = data.taskCompleteBool === true || data.inspectCompleteBool === true;
-
-                const memoRequestDto = new MemoRequestDto();
-                memoRequestDto.moduleType = 'NC';
-                memoRequestDto.mtsn = data.taskPlanMtsn;
-                memoRequestDto.rStatus = 'A';
-
-                this.vm.ncTaskPlanService.getMemoText(memoRequestDto)
-                    .then(data => {
-                        this.vm.dispositionTaskInstructionsText = data.text;
-                    });
-            }
         };
         return result;
+    }
+    onRowClick(e) {
+        //As the user navigates from row to row on the grid the view will update based on the grid row selected.
+        //The Dispostion Task Instruction memo text area and Attachment bar will update.
+        //Call getMemoText service using the taskPlanMtsn, businessUnit, moduleTpe = 'NC' and rStatus = 'A'. (getMemoText Issue 31035 - attachments will be handled by issue 31036)
+
+        //Dealing with a bug where editing a cell on cell click will cause e.key == null.
+        const data = e.data;
+        this.vm.dispositionCode = data.disposition;
+        this.vm.dispositionCauseDescription = data.disLongDesc;
+
+        // The Results text area will not be allowed to be edited if taskComplete or inspectComplete = 'T'.
+        this.vm.resultsMemoIsReadOnly = data.taskCompleteBool || data.inspectCompleteBool;
+        //The Dispostion Task Instruction memo text area and Attachment bar will update.
+        //Call getMemoText service using the
+        //taskPlanMtsn
+        //businessUnit
+        //moduleTpe = 'NC'
+        //rStatus = 'A'.
+
+
+        const dispositionMemoRequestDto = new MemoRequestDto();
+        dispositionMemoRequestDto.moduleType = 'NC';
+        dispositionMemoRequestDto.mtsn = data.taskPlanMtsn;
+        dispositionMemoRequestDto.rStatus = 'A';
+
+        this.vm.ncTaskPlanService.getMemoText(dispositionMemoRequestDto)
+            .then(response => {
+                this.vm.dispositionTaskInstructionsMemo = response.text;
+            });
+
+        //The Results memo text area and Attachment bar will update.
+        //Call getMemoText service using the
+        //resultMtsn,
+        //businessUnit,
+        //moduleTpe = 'NC'
+        //rStatus = 'A'
+        const resultMemoRequestDto = new MemoRequestDto();
+        resultMemoRequestDto.moduleType = 'NC';
+        // TODO need to find the resultMtsn
+        //debugger;
+        resultMemoRequestDto.mtsn = data.resultMtsn;
+        resultMemoRequestDto.rStatus = 'A';
+
+        this.vm.ncTaskPlanService.getMemoText(resultMemoRequestDto)
+            .then(response => {
+                //debugger;
+                this.vm.resultsMemo = response.text;
+                this.vm.resultsMemoOriginal = response.text;
+            });
     }
     onCellClick(clickedCell) {
         //Set the selected row to the row of the clicked cell. Not doing this automatically for some reason.
@@ -214,28 +252,82 @@ class NcTaskPlanController extends NonConformanceController {
         if (this.vm.ncStatus !== 'WCL' || this.vm.allowEditKeyTaskData !== 'T') {
             return;
         }
-        let column = clickedCell.column;
-        let dataField = column.dataField;
-        let data = clickedCell.data;
-
+        const column = clickedCell.column;
+        const dataField = column.dataField;
+        const data = clickedCell.data;
         $log.info('clickedCell.. dataField ', dataField, ' data ', data);
+
+        // When the user makes an edit to a grid row:
+        // When the user attempts to edit a row the users “Skill Levels” will be evaluated
+        //  if the Task Plan task has a skill level (meaning skillLevel is not '') will be evaluated to allow edit as needed with the proper warning that the user does not have the required Skill Level for this Task Plan task.
+        // The user information gathered during login will have a list of Skill Levels.
+        // If the users list does not have the skill level required for the task then the user is prevented from editing that row on the grid and a message is displayed.
+        // The message is "This {skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.".
+        const hasSkillz = (this.vm.skillLevels.indexOf(data.skillLevel) > 0);
 
         /************************************************************************
          Checking multiple conditions before allowing checkboxes to be toggled.
          ************************************************************************/
+        if (hasSkillz) {
+
+        } else {
+            //window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
+        }
+
+        //The Task Complete and Inspection Complete grid column cells will become editable based on this logic.
+        //  If taskPlanType = 'T' then
+        //      Set the Task Complete column to editable.
+        //      Set the Inspection Complete column read only.
+        //  If taskPlanType = 'I' then
+        //      Set the Task Complete column to read only.
+        //      Set the Inspection Complete column to editable.
+        //  If taskPlanType = 'B' then
+        //      Set the Task Complete column to editable.
+        //      Set the Inspection Complete column to editable.
+        const isTaskCompleteEditable = function(taskPlanType) {
+            switch (taskPlanType) {
+            case 'T':
+                return true;
+            case 'I':
+                return false;
+            case 'B':
+                return true;
+            default:
+                debugger;
+                $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                return false;
+            }
+        };
+        const isInspectionCompleteEditable = function(taskPlanType) {
+            switch (taskPlanType) {
+            case 'T':
+                return false;
+            case 'I':
+                return true;
+            case 'B':
+                return true;
+            default:
+                debugger;
+                $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
+                return false;
+            }
+        };
+
         if (angular.equals(dataField, 'inspectCompleteBool')) {
-            if (data.taskPlanType === 'I' || data.taskPlanType === 'B') {
-
-                if (data.skillLevel == null || this.vm.skillLevels.indexOf(data.skillLevel) != -1) {
+            debugger;
+            if (isInspectionCompleteEditable(data.taskPlanType)) {
+                if (data.skillLevel === null || hasSkillz) {
+                    debugger;
                     clickedCell.data.inspectCompleteBool = !clickedCell.data.inspectCompleteBool;
-
                     if (clickedCell.data.inspectCompleteBool) {
-                        clickedCell.data.dateInspected = new Date();
+                        // If the user checks the Inspection Complete checkbox then set inspectedBy to current users loginId.
                         clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.loginId;
                     } else {
+                        //If the user un-checkes the Inspection Complete checkbox then clear inspectedBy and dateInspected fields.
                         clickedCell.data.dateInspected = '';
                         clickedCell.data.inspectedBy = '';
                     }
+                    // Next set updateDateInspected to true so the server can update the date and time for the dateInspected field.
                     //Would make more of a mess to check if original state equals current state, so if this cell is ever modified, update.
                     clickedCell.data.updateDateInspected = true;
                 } else {
@@ -243,18 +335,20 @@ class NcTaskPlanController extends NonConformanceController {
                 }
             }
         } else if (angular.equals(dataField, 'taskCompleteBool')) {
-            if (data.taskPlanType === 'T' || data.taskPlanType === 'B') {
-
-                if (data.skillLevel == null || this.vm.skillLevels.indexOf(data.skillLevel) !== -1) {
+            debugger;
+            if (isTaskCompleteEditable(data.taskPlanType)) {
+                if (data.skillLevel === null || hasSkillz) {
+                    debugger;
                     clickedCell.data.taskCompleteBool = !clickedCell.data.taskCompleteBool;
                     if (clickedCell.data.taskCompleteBool) {
-                        clickedCell.data.dateCompleted = new Date();
-
+                        // If the user checks the Task Complete checkbox then set completedBy to current users loginId.
                         clickedCell.data.completedBy = this.vm.$state.$current.locals.globals.userService.loginId;
                     } else {
+                        // If the user un-checks the Task Complete checkbox then clear the dateCompleted and completedBy fields.
                         clickedCell.data.dateCompleted = '';
                         clickedCell.data.completedBy = '';
                     }
+                    // Next set updateDateCompleted to true so the server can update the date and time for the dateCompleted field.
                     //Would make more of a mess to check if original state equals current state, so if this cell is ever modified, update.
                     clickedCell.data.updateDateCompleted = true;
                 } else {
@@ -267,22 +361,14 @@ class NcTaskPlanController extends NonConformanceController {
 
     }
     getNCTaskPlan() {
-        //The view will call the server task plan method using the current logged in users'
-        //"loginID" (jpc) and
-        //"businessUnit" ('DEM')
-        //"ncsn" (12225)
-
         this.ncTaskPlanService.getNonconformanceTask(this.nonconformCloseResponseDto)
             .then(nonconformanceTaskLoadResponseDtoData => {
-                //nonconformanceTaskLoadResponseDtoData.skillLevels = []; // List<String>
-                //nonconformanceTaskLoadResponseDtoData.taskPlanData = []; // List<TaskPlanDataDTO>
-                //nonconformanceTaskLoadResponseDtoData.approvalGroups = []; // List<String>
-
                 this.skillLevels = nonconformanceTaskLoadResponseDtoData.skillLevels;
                 for (let i = 0; i < nonconformanceTaskLoadResponseDtoData.taskPlanData.length; i++) {
                     //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
                     nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskCompleteBool = (nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskComplete === 'T' ? true : false);
                     nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectCompleteBool = (nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectComplete === 'T' ? true : false);
+                    //nonconformanceTaskLoadResponseDtoData.taskPlanData[i].resultsTextOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].resultsText;
                 }
                 this.gridDataSourceConfiguration = nonconformanceTaskLoadResponseDtoData.taskPlanData;
                 this.ncGridConfiguration = this.gridConfiguration;
@@ -290,8 +376,8 @@ class NcTaskPlanController extends NonConformanceController {
     }
     setNCTaskPlan(data) {
         $log.info('setNCTaskPlan data', data);
-
-        data.businessUnit = this.dataService.getUser().getUserData().loginId;
+        debugger;
+        data.businessUnit = this.dataService.getUser().getUserData().businessUnit;
         data.updateDateInspected = (data.updateDateInspected) ? true : false;
         data.updateDateCompleted = (data.updateDateCompleted) ? true : false;
 
@@ -299,61 +385,53 @@ class NcTaskPlanController extends NonConformanceController {
         data.taskComplete = (data.taskCompleteBool === true ? 'T' : 'F');
         data.inspectComplete = (data.inspectCompleteBool === true ? 'T' : 'F');
 
-        data.resultsText = (this.dispositionTaskInstructionsText == null ? '' : this.dispositionTaskInstructionsText);
-        data.resultsText = (this.dispositionTaskInstructionsText == null ? '' : this.dispositionTaskInstructionsText);
-        data.resultsText = (this.dispositionTaskInstructionsText == null ? '' : this.dispositionTaskInstructionsText);
 
-        this.ncTaskPlanService.setNonconformanceTask(data).then(response => {
-            return;
-        });
+        //data.resultsText = (this.dispositionTaskInstructionsText == null ? '' : this.dispositionTaskInstructionsText);
+        //data.resultsText = (this.dispositionTaskInstructionsText == null ? '' : this.dispositionTaskInstructionsText);
+        //data.resultsText = (this.dispositionTaskInstructionsText == null ? '' : this.dispositionTaskInstructionsText);
+
+        this.ncTaskPlanService.setNonconformanceTask(data)
+            .then(response => {
+                return;
+            });
     }
 }
 
 export default NcTaskPlanController;
 
 
-//On the top of the view the NC Number, Status and Disposition and the adjacent text field are all read only.  The Disposition Task Instructions text area is also read only.
-
-//The Disposition field is bound to the "disposition" value from the query.
-//The description text field to the right of Disposition is bound to the "disLongDesc" value.
-
-
-
-
-
 //The Results memo text area and Attachment bar will update.
-// Call getMemoText service using the resultMtsn, businessUnit, moduleTpe = 'NC' and rStatus = 'A'. getMemoText is defined on Issue 31035 - attachments will be handled by issue 31036)
+//Call getMemoText service using the resultMtsn, businessUnit, moduleTpe = 'NC' and rStatus = 'A'. getMemoText is defined on Issue 31035 - attachments will be handled by issue 31036)
 
-//The Task Complete and Inspection Complete grid column cells will become editable based on this logic.
-//            If taskPlanType = 'T' then
-//Set the Task Complete column to editable.  Set the Inspection Complete column read only.
-//            If taskPlanType = 'I' then
-//Set the Task Complete column to read only.  Set the Inspection Complete column to editable.
-//            If taskPlanType = 'B' then
-//Set the Task Complete column to editable.  Set the Inspection Complete column to editable.
 
-//        The Results text area will not be allowed to be edited if taskComplete or inspectComplete = 'T'.
-
-//    When the user makes an edit to a grid row:
-//When the user attempts to edit a row the users “Skill Levels” will be evaluated and if the Task Plan task has a skill level (meaning skillLevel is not '') will be evaluated to allow edit as needed with the proper warning that the user does not have the required Skill Level for this Task Plan task.  The user information gathered during login will have a list of Skill Levels.  If the users list does not have the skill level required for the task then the user is prevented from editing that row on the grid and a message is displayed.  The message is "This {skillLevel} is not allowed.  You have not been assigned the required Skill Level or the required Skill Level has expired.".
-
-//        If the user checks the Task Complete checkbox then set completedBy to current users loginId.  Next set updateDateCompleted to true so the server can update the date and time for the dateCompleted field.
-//        If the user un-checks the Task Complete checkbox then clear the dateCompleted and completedBy fields.
-//        If the user checks the Inspection Complete checkbox then set inspectedBy to current users loginId.  Next set updateDateInspected to true so the server can update the date and time for the dateInspected field.
-//        If the user un-checkes the Inspection Complete checkbox then clear inspectedBy and dateInspected fields.
 //-------------------------------------------------------------------At this point-------------------------------------------------------------------------
-//    Also on grid row navigation, save any updates to the grid or Results memo (text area).
-//        Set isResultTextRevised  = 'T' if the Result text was changed.
+// Also on grid row navigation, save any updates to the grid or Results memo (text area).
+// Set isResultTextRevised  = 'T' if the Result text was changed.
 
-//        Increment the revision field by 1.
+// Increment the revision field by 1.
 
-//        On the call to save the data, send Result text with task plan.  The save request DTO will contain these fields. ncTaskPlanPK, businessUnit, ncsn, updateDateCompleted, updateDateInspected, isResultTextRevised, revision, taskComplete, completedBy, inspectComplete and inspectedBy.
+// On the call to save the data, send Result text with task plan.
+// The save request DTO will contain these fields:
+//  ncTaskPlanPK
+//  businessUnit
+//  ncsn
+//  updateDateCompleted
+//  updateDateInspected
+//  isResultTextRevised
+//  revision
+//  taskComplete
+//  completedBy
+//  inspectComplete
+//  inspectedBy
 
-//        The server will return back ncTaskPlanPK, resultMtsn, dateCompleted and dateInspected so the view can update it's display.
+// The server will return back ncTaskPlanPK, resultMtsn, dateCompleted and dateInspected so the view can update it's display.
 
-//    When the User presses the OK button
-//        Save any unsaved changes to the grid or Results text.
+// When the User presses the OK button
+// Save any unsaved changes to the grid or Results text.
+// If autoCloseAfterTaskPlan = 'T' then determine if the Task Plan is complete.
+// Loop through all the Task Plan rows and evaluate each row that
+// if (taskPlanType = 'T' or taskPlanType = 'B') then taskComplete = 'T'
+// if (taskPlanType = 'I' or taskPlanType = 'B') then inspectComplete = 'T'.
 
-//        If autoCloseAfterTaskPlan = 'T' then determine if the Task Plan is complete.  Loop through all the Task Plan rows and evaulate each row that if (taskPlanType = 'T' or taskPlanType = 'B') then taskComplete = 'T' and if (taskPlanType = 'I' or taskPlanType = 'B') then inspectComplete = 'T'.
-
-//            If all rows pass this condition then the Task Plan is complete and return back to the calling form (NC Closure screen) that the Task Plan is complete.  (i.e. taskPlanComplete = true).
+// If all rows pass this condition then the Task Plan is complete and
+// return back to the calling form (NC Closure screen) that the Task Plan is complete.  (i.e. taskPlanComplete = true).

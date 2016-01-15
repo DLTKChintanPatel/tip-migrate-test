@@ -289,10 +289,10 @@ class DataService{
     //public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(@RequestBody NonconformanceTaskLoadRequestDTO request){
     nonconformanceTaskLoad(nonconformanceTaskLoadRequestDto) {
         // TODO remove hard coded values
-        //nonconformanceTaskLoadRequestDto.businessUnit = 'DEM';
-        //nonconformanceTaskLoadRequestDto.masterBusinessUnit = 'MBU';
-        //nonconformanceTaskLoadRequestDto.loginId = 'jpc';
-        //nonconformanceTaskLoadRequestDto.ncsn = 12225;
+        nonconformanceTaskLoadRequestDto.businessUnit = 'DEM';
+        nonconformanceTaskLoadRequestDto.masterBusinessUnit = 'MBU';
+        nonconformanceTaskLoadRequestDto.loginId = 'jpc';
+        nonconformanceTaskLoadRequestDto.ncsn = 12225;
 
         return this.doPut('loadNonconformanceTask', nonconformanceTaskLoadRequestDto);
     }
