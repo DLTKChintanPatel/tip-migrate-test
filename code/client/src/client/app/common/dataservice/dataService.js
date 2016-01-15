@@ -55,7 +55,12 @@ class DataService{
 
     //    @RequestMapping(value = "/memo", method = RequestMethod.PUT)
     //public @ResponseBody MemoResponseDTO receivingCorrectiveAction(@RequestBody MemoRequestDTO req) {
-    getMemo(memoRequestDto){
+    getMemo(memoRequestDto) {
+        if (!memoRequestDto.businessUnit) {throw "getMemo::memoRequestDto missing businessUnit";}
+        if (!memoRequestDto.moduleType) {throw "getMemo::memoRequestDto missing moduleType";}
+        if (!memoRequestDto.rStatus) {throw "getMemo::memoRequestDto missing rStatus";}
+        if (!memoRequestDto.mtsn) {throw "getMemo::memoRequestDto missing mtsn";}
+
         return this.doPut('memo', memoRequestDto);
     }
 
@@ -284,10 +289,10 @@ class DataService{
     //public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(@RequestBody NonconformanceTaskLoadRequestDTO request){
     nonconformanceTaskLoad(nonconformanceTaskLoadRequestDto) {
         // TODO remove hard coded values
-        nonconformanceTaskLoadRequestDto.businessUnit = 'DEM';
-        nonconformanceTaskLoadRequestDto.masterBusinessUnit = 'MBU';
-        nonconformanceTaskLoadRequestDto.loginId = 'jpc';
-        nonconformanceTaskLoadRequestDto.ncsn = 12225;
+        //nonconformanceTaskLoadRequestDto.businessUnit = 'DEM';
+        //nonconformanceTaskLoadRequestDto.masterBusinessUnit = 'MBU';
+        //nonconformanceTaskLoadRequestDto.loginId = 'jpc';
+        //nonconformanceTaskLoadRequestDto.ncsn = 12225;
 
         return this.doPut('loadNonconformanceTask', nonconformanceTaskLoadRequestDto);
     }
