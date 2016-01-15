@@ -581,16 +581,16 @@ public class NonconformanceDAO extends BaseDAO {
         if(aNonconformance.getNcStatus().equals("WD")){
             query.setParameter("OPERATION_CODE", aNonconformance.getHoldOperationCode() == null ? "" : aNonconformance.getHoldOperationCode());
 
-            Long stepOrder = aNonconformance.getStepOrder() == null ? 0 : new Long(aNonconformance.getHoldStepOrder());
-            Long subStepOrder = aNonconformance.getStepOrderSub() == null ? 1 : new Long(aNonconformance.getHoldStepOrderSub());
+            Long stepOrder = aNonconformance.getHoldStepOrder() == null ? 0 : aNonconformance.getHoldStepOrder();
+            Long subStepOrder = aNonconformance.getHoldStepOrderSub() == null ? 1 : aNonconformance.getHoldStepOrderSub();
 
             query.setParameter("STEP_ORDER", stepOrder);
             query.setParameter("STEP_ORDER_SUB", subStepOrder);            
         } else {
             query.setParameter("OPERATION_CODE", aNonconformance.getOperationCode() == null ? "" : aNonconformance.getOperationCode());
             
-            Long stepOrder = aNonconformance.getStepOrder() == null ? 0 : new Long(aNonconformance.getStepOrder());
-            Long subStepOrder = aNonconformance.getStepOrderSub() == null ? 1 : new Long(aNonconformance.getStepOrderSub());
+            Long stepOrder = aNonconformance.getStepOrder() == null ? 0 : aNonconformance.getStepOrder();
+            Long subStepOrder = aNonconformance.getStepOrderSub() == null ? 1 : aNonconformance.getStepOrderSub();
 
             query.setParameter("STEP_ORDER", stepOrder);
             query.setParameter("STEP_ORDER_SUB", subStepOrder);
