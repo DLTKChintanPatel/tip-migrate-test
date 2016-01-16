@@ -88,11 +88,7 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
         this.ncCreateObj.updateNCValues();
         this.navigateToCreate(this.ncCreateObj, null, this.ncCreateObj.ncSerial);
     }
-    
-    allocateDeallocateSerials(){
-        this.ncCreateObj.ncData
-    }
-        
+            
     setUpSerialSelections(){
         if(this.serialNumberList && this.serialNumberList.length > 0){
             for(let i = 0; i < this.serialNumberList.length; i++){

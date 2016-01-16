@@ -16,6 +16,11 @@ class NCSecurityGroupLoginIdService
 		return HTTP.get(this).put(url, data).then(result => result.data);
 	}
 
+    unlock(data){
+		let url = REST.get(this).getUrl() + '/Nonconformances/Unlock';
+		return HTTP.get(this).put(url,data).then(result => result.data);
+    }
+
     static dataFactory ($http,restService) {
     $log.info( 'datafactory');
     return new NCSecurityGroupLoginIdService($http, restService);
