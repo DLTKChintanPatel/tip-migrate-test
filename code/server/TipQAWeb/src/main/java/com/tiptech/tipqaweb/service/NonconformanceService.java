@@ -398,9 +398,10 @@ public class NonconformanceService {
         
         NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformance.getNcStatus().toUpperCase());
         NonconformanceStatus finalStatus = getNextConfiguredStatus(responseDTO.getNcTypeObject(), originalStatus);
-        NonconformanceStatus tempStatus = originalStatus.getNext();
+        NonconformanceStatus tempStatus = originalStatus;
         
         do {
+            tempStatus = tempStatus.getNext();
             switch (tempStatus) {
                 case SPR: 
                     nonconformance = processToSPR(nonconformance);
@@ -426,9 +427,7 @@ public class NonconformanceService {
                 default: 
                     aRequest.setMessage("Could not process to next status!");
                     return aRequest;
-            }
-            
-            tempStatus = tempStatus.getNext();
+            }            
         } while (!tempStatus.equals(finalStatus));
 
         
