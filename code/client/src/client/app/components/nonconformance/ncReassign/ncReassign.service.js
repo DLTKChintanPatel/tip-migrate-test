@@ -48,7 +48,7 @@ class NcReassignService {
                 caption: 'Last Name'
             },{
                 alignment: "center",
-                dataField: 'telephone',
+                dataField: 'phone',
                 caption: 'Telephone'
             },{
                 alignment: "center",

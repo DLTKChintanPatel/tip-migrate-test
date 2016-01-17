@@ -221,13 +221,13 @@ class NcCreateController {
             else{
                 this.lockNC({
                     "businessUnit" : this.businessUnit,
-                    "loginId" : this.hostData.loginId,
+                    "loginId" : this.hostData.loginID,
                     "ncnumber" : this.ncParam.ncnumber
                 }).then(data =>{
                     if(data.success){
                         this.getNCData({
                             "businessUnit" : this.businessUnit,
-                            "loginId" : this.hostData.loginId,
+                            "loginId" : this.hostData.loginID,
                             "ncnumber" : this.ncParam.ncnumber
                         }).then(data =>{
                             this.isLoaded = true;
