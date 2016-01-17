@@ -67,6 +67,9 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         if (email != null){
             query.setParameter("email", email);
         }
+        if (approvalGroup != null){
+            query.setParameter("approvalGroup", approvalGroup);            
+        }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<FindPersonResponseDTO> response = new ArrayList();
