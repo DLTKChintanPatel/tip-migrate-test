@@ -185,7 +185,7 @@ class NcCreateController {
                     for(let i = 0; i < this.ncSerial.length; i++){
                         this.ncData.serialMaster.push({
                             "businessUnit":this.ncData.businessUnit,
-                            "transactSn": i+1,
+                            "transactSn": 0,
                             "serialNumber":this.ncSerial[i].SerialNumber,
                             "dateCode":null,
                             "heatCode":null,
@@ -283,6 +283,7 @@ class NcCreateController {
 
     clickProcess() {
         $log.info("clickProcess");
+        this.writeToExistingLineItem(this.ncLineItem);
         if(this.validate(this.ncData)){
             this.ncCreateService.process(this.ncData).then(data => {
                 this.$state.go("app.nonconformance.ncsecuritygrouploginid", {ncData : data});        
@@ -395,9 +396,11 @@ class NcCreateController {
                 this.ncData = data;
                 this.ncLineItem = this.getNCLine("A");
                 let qty = 0;
-                for(let i = 0; i < this.ncData.serialCreate.length; i++){
-                    if(this.ncData.serialCreate[i].ncLetter == this.getLetterFromNumber(this.currentNumber)){
-                        qty++;
+                if(this.ncData.serialCreate){
+                    for(let i = 0; i < this.ncData.serialCreate.length; i++){
+                        if(this.ncData.serialCreate[i].ncLetter == this.getLetterFromNumber(this.currentNumber)){
+                            qty++;
+                        }
                     }
                 }
                 this.quantity = qty;
@@ -597,28 +600,20 @@ class NcCreateController {
         }        
     }
     
-    breakpoint(){
-        debugger;
-    }
-    
-    getNCType(data){
-        return this.ncCreateService.getNCType(data);
-    }
-    
     objectIsEmpty(obj){
         return Object.keys(obj).length <= 0;
     }
     
     updateNCValues(){
         this.quantity = this.getNCLine(this.getLetterFromNumber(this.currentNumber)).serials.length;
-        if(this.defectCodes && this.defectCodes.length){
+        if(this.defectCodes){
             for(let i = 0; i < this.defectCodes.length; i++){
                 if(this.defectCodes[i].defectCodes == this.ncLineItem.defectCode){
                     this.defectCode = this.defectCodes[i];
                 }
             }
         }
-        if(this.defectLocations && this.defectLocations.length){
+        if(this.defectLocations){
             for(let i = 0; i < this.defectLocations.length; i++){
                 if(this.defectLocations[i].defectLocation == this.ncLineItem.defectLocation){
                     this.defectLocation = this.defectLocations[i];
