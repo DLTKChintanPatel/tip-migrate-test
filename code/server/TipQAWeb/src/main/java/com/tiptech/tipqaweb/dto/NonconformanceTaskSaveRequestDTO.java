@@ -11,7 +11,6 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
     private Boolean updateDateCompleted;
     private Boolean updateDateInspected;
     private String isResultTextRevised;
-    private String revision;
     private String taskComplete;
     private String completedBy;
     private String inspectComplete;
@@ -79,14 +78,6 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
 
     public void setIsResultTextRevised(String isResultTextRevised) {
         this.isResultTextRevised = isResultTextRevised;
-    }
-
-    public String getRevision() {
-        return revision;
-    }
-
-    public void setRevision(String revision) {
-        this.revision = revision;
     }
 
     public String getTaskComplete() {

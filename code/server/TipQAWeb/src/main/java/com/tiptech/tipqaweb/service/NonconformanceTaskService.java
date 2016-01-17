@@ -47,14 +47,13 @@ public class NonconformanceTaskService {
         Boolean updateDateCompleted = request.getUpdateDateCompleted();
         Boolean updateDateInspected = request.getUpdateDateInspected();
         String isResultTextRevised = request.getIsResultTextRevised();
-        String revision = request.getRevision();
         String taskComplete = request.getTaskComplete();
         String completedBy = request.getCompletedBy();
         String inspectComplete = request.getInspectComplete();
         String inspectedBy = request.getInspectedBy();
         //TODO: check for null/empty values and set to known value.
         Long resultMtsn = null;
-        int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, revision, taskComplete, completedBy, inspectComplete, inspectedBy, updateDateCompleted, updateDateInspected);
+        int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, updateDateCompleted, updateDateInspected);
         if (recordsUpdated < 1){
             response.setMessage("There was an error updating the task plan records.");
             return response;

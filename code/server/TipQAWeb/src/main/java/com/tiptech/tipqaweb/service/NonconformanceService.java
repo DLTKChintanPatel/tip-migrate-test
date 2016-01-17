@@ -521,9 +521,9 @@ public class NonconformanceService {
         
         boolean outboundActivated = (gBusinessUnit.getActivateOutboundNc().equals("T") && !StringHelper.isNullorEmpty(aNonconformance.getWorkOrder()));
         String outboundNcType = gBusinessUnit.getNcTransType();
-        
+        String masterBusinessUnit = gBusinessUnit.getParentBu();
         if (outboundActivated && (outboundNcType.equals(outboundType) || outboundNcType.equals("B"))) { //lgh 12/15/2015: "B" indicates both at create and close.
-            nonconformanceDAO.mrbUpload(aNonconformance, holdStatus);  
+            nonconformanceDAO.mrbUpload(aNonconformance, holdStatus, masterBusinessUnit);  
         }       
     }
 
@@ -536,7 +536,7 @@ public class NonconformanceService {
         }
         
         if (ncType.getEnableNcHold().equals("T")){
-            nonconformanceDAO.mrbUpload(aNonconformance, "H");  
+            nonconformanceDAO.mrbUpload(aNonconformance, "H", "");   //NO MBU needed for this status of WD. 
         }
     }
 

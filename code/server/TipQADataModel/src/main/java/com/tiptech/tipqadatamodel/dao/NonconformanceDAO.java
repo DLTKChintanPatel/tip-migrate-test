@@ -486,13 +486,13 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     
-    public void mrbUpload(Nonconform aNonconformance, String holdStatus) throws Exception {
+    public void mrbUpload(Nonconform aNonconformance, String holdStatus, String masterBusinessUnit) throws Exception {
         if (isNull(aNonconformance.getWorkOrder()) || aNonconformance.getWorkOrder().isEmpty()) {
             return;
         }
 
         long transId = updateGHostTrans(aNonconformance, holdStatus);
-        updateGHostTransDisp(aNonconformance, transId); 
+        updateGHostTransDisp(aNonconformance, transId, masterBusinessUnit); 
     }
     
     private long updateGHostTrans(Nonconform aNonconformance, String holdStatus) throws SQLException {
@@ -610,7 +610,7 @@ public class NonconformanceDAO extends BaseDAO {
         return aTransId;  //JPC 12/27/15  used to find the PK in updateGHostTransDisp
     }
     
-    private void updateGHostTransDisp(Nonconform aNonconformance, long transId) throws SQLException {
+    private void updateGHostTransDisp(Nonconform aNonconformance, long transId, String masterBusinessUnit) throws SQLException {
                 
         Session session = sessionFactory.getCurrentSession();
         
@@ -682,7 +682,7 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("NCSN", aNonconformance.getNcsn());
         query.setParameter("BUSINESS_UNIT", aNonconformance.getBusinessUnit());
         if(fromTable.equalsIgnoreCase("NC_SERIAL_DISP")){
-            query.setParameter("MBU", "MBU" );  //wip. 
+            query.setParameter("MBU", masterBusinessUnit);  
         }
         query.setParameter("QA_ORDER_NUMBER", aNonconformance.getWorkOrder());
         query.setParameter("NCNUMBER", aNonconformance.getNcnumber());
