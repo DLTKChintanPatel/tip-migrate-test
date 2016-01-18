@@ -11,9 +11,12 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
         this.ncData = $stateParams.ncData;
         this.ncSecurityGroupLoginIdService = NCSecurityGroupLoginIdService;
         this.selectedUserId = '';
+        this.selectedDept = "";
+        this.loginId = super.getUser().getLoginId();
+        this.businessUnit = super.getUser().getBusinessUnit(); 
         this.queryData = {
             approvalGroup: this.ncData.ncTypeObject.dfltApprGrpWd,
-            businessUnit: super.getUser().getBusinessUnit(),
+            businessUnit: this.businessUnit,
             masterBusinessUnit: super.getUser().getUserData().masterBusinessUnit,
             searchItem: 0
         };        
@@ -80,11 +83,17 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
         $log.info('Assigned User: ' + this.selectedUserId);
         if(this.ncData != null){
             this.ncData.loginId = this.selectedUserId;
+            if(this.ncData.ncWhoResp != this.selectedUserId){
+                this.ncData.lastEscLoginid = "";
+                this.ncData.escsn = 0;
+            }
+            this.ncData.ncWhoResp = this.selectedUserId;
+            this.ncData.ncDeptResp = this.selectedDept;
             this.ncSecurityGroupLoginIdService.saveExistingNonConformance(this.ncData).then(data=>{
                 this.unlockNC({
-                    "businessUnit" : this.$state.$current.locals.globals.user.getBusinessUnit(),
-                    "loginId" : this.ncData.loginId,
-                    "ncnumber" : this.ncData.ncnumber
+                    "businessUnit" : this.businessUnit,
+                    "loginId" : this.loginId,
+                    "ncsn" : this.ncData.ncsn
                 }).then(data=>{
                  //window.alert(data.message);  //lock has been removed.    
                 });
@@ -97,6 +106,7 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
         //Somewhere either in the Dev Express or in the transpiling this funciton gets moved to a different level
         // and as such needs to drill back down into the 'vm' to be scoped correctly.
         this.vm.selectedUserId = e.values[0];
+        this.selectedDept = e.data.department;
         $log.info('Assigned User: ' + this.vm.selectedUserId);
     }
 
