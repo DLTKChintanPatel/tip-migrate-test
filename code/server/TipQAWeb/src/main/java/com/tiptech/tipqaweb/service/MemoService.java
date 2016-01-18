@@ -55,13 +55,16 @@ public class MemoService {
                  * - it does spit out html code.
                  */
                 in = memoTextIntfc.getMemoText().getAsciiStream();
-                //StringWriter w = new StringWriter();
-                //IOUtils.copy(in, w);
-                //memoResponseDTO.setText(w.toString());
+
                 RTFEditorKit rtfParser = new RTFEditorKit();
                 Document document = rtfParser.createDefaultDocument();
                 rtfParser.read(in, document, 0);
                 String text = document.getText(0, document.getLength());
+                if (text.length() == 0) {
+                    StringWriter w = new StringWriter();
+                    IOUtils.copy(memoTextIntfc.getMemoText().getAsciiStream(), w);
+                    text = w.toString(); 
+                }
                 memoResponseDTO.setText(text);
                 //
             } catch (Exception e) {

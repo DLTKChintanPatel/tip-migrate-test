@@ -370,9 +370,9 @@ public class NonconformanceDAO extends BaseDAO {
         tx.setTimeout(10000);
         
         try {
-            ZNextId transactNext = getNext("NC_SERIAL_MASTER", traceableElement.getBusinessUnit(), "NC_TRANSACT_SN", session);
-            traceableElement.setNcTransactSn(transactNext.getNextId());
             if (isNewRecord) {
+                ZNextId transactNext = getNext("NC_SERIAL_MASTER", traceableElement.getBusinessUnit(), "NC_TRANSACT_SN", session);
+                traceableElement.setNcTransactSn(transactNext.getNextId());
                 saveNext(transactNext, session);
                 
                 session.save(traceableElement);

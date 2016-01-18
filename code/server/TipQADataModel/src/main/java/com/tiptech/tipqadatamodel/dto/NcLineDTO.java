@@ -20,8 +20,10 @@ public class NcLineDTO {
     private long revision;
     private String defectCode;
     private String description;
+    private String isTextRevised; 
     private BigDecimal defectQty;
-    private long descriptionMtsn;
+    private BigDecimal lineQty;
+    private long nclineMtsn;
     private long attachmentGrp;
     private String dispPn;
     private String dispPnSn;
@@ -79,12 +81,20 @@ public class NcLineDTO {
         this.defectQty = defectQty;
     }
 
-    public long getDescriptionMtsn() {
-        return descriptionMtsn;
+    public BigDecimal getLineQty() {
+        return lineQty;
     }
 
-    public void setDescriptionMtsn(long descriptionMtsn) {
-        this.descriptionMtsn = descriptionMtsn;
+    public void setLineQty(BigDecimal lineQty) {
+        this.lineQty = lineQty;
+    }
+    
+    public long getNclineMtsn() {
+        return nclineMtsn;
+    }
+
+    public void setNclineMtsn(long nclineMtsn) {
+        this.nclineMtsn = nclineMtsn;
     }
 
     public long getAttachmentGrp() {
@@ -165,5 +175,13 @@ public class NcLineDTO {
 
     public void setModLinkSn(long modLinkSn) {
         this.modLinkSn = modLinkSn;
+    }
+    
+    public String getIsTextRevised() {
+        return isTextRevised;
+    }
+
+    public void setIsTextRevised(String isTextRevised) {
+        this.isTextRevised = isTextRevised;
     }
 }

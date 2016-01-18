@@ -177,7 +177,7 @@ public class NonconformanceService {
             
             MemoRequestDTO memoReq = new MemoRequestDTO();
             memoReq.setModuleType("NC");
-            memoReq.setMtsn(dto.getDescriptionMtsn());
+            memoReq.setMtsn(dto.getNclineMtsn());
             memoReq.setrStatus("A");
             MemoResponseDTO memo = memoService.getMemoText(memoReq, dto.getBusinessUnit());
             
@@ -714,7 +714,7 @@ public class NonconformanceService {
             Ncline updatesNcline = new Ncline();
             BeanUtils.copyProperties(dto, updatesNcline, PropertyHelper.getNullPropertyNames(dto));
             
-            updatesNcline.setLineQty(dto.getDefectQty());
+            updatesNcline.setLineQty(dto.getLineQty());   //dto.getDefectQty()
 
             //lgh: for a new record, set the defaults since we aren't passing them in yet.
             updatesNcline.setPopupComplete("F");
@@ -737,7 +737,7 @@ public class NonconformanceService {
                 ncline = updatesNcline;
             } else {
                 updatesNcline.setRevision(fetchedNcline.getRevision());
-                canSave = PropertyHelper.isModified(fetchedNcline, updatesNcline, true, PropertyHelper.getAllPropertyNames(dto));
+                canSave = PropertyHelper.isModified(fetchedNcline, updatesNcline, true, PropertyHelper.getAllPropertyNames(dto)) || (dto.getIsTextRevised().equalsIgnoreCase("T"));
                 ncline = fetchedNcline;
             }
             
