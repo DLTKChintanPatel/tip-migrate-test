@@ -58,6 +58,12 @@ class NcTaskPlanService {
         request.updateDateInspected = taskPlanDto.updateDateInspected || false;
         $log.info("setNonconformanceTask: request", request);
 
+        // TODO send a resolved defer if we don't need to save
+        //if (request.isResultTextRevised === 'F' && !request.updateDateCompleted && !request.updateDateInspected) {
+        //    $log.warn('nothing has changed. no save required.');
+        //    return null;
+        //}
+
         return this.dataService.nonconformanceTaskSave(request)
             .then(response => {
                 $log.info("setNonconformanceTask: response", response);
