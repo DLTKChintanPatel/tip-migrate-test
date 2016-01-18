@@ -262,10 +262,10 @@ public class NonconformanceService {
                 aRequest.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));
             }
 
-            if (!isNull(aRequest.getSerialCreate())) {
-                aRequest.setSeralized(aRequest.getSerialCreate().size() > 0);
+            if (!isNull(aRequest.getSerialMaster())) {
+                aRequest.setSeralized(aRequest.getSerialMaster().size() > 0);
                 if (aRequest.isSeralized()) {
-                    aRequest.setNcQtyNc(BigDecimal.valueOf(aRequest.getSerialCreate().size()));
+                    aRequest.setNcQtyNc(BigDecimal.valueOf(aRequest.getSerialMaster().size()));
                 }
             }            
         }
