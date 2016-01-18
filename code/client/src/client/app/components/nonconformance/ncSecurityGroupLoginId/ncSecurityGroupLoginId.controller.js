@@ -1,139 +1,79 @@
 'use strict';
 import $log from 'hlog';
+import NonConformanceController from '../nonconformance.controller';
 
-class NcSecurityGroupLoginIdController {
-    constructor($state, NCSecurityGroupLoginIdService, $stateParams) {
+class NcSecurityGroupLoginIdController extends NonConformanceController{
+    constructor($state, NCSecurityGroupLoginIdService, $stateParams, dataService, $q) {
+        super('ncSecurityGroupLoginId', dataService, $state, $q);
+        this.dataService = dataService;
         this.name = 'ncSecurityGroupLoginId';
         this.$state = $state;
         this.ncData = $stateParams.ncData;
         this.ncSecurityGroupLoginIdService = NCSecurityGroupLoginIdService;
         this.selectedUserId = '';
-        this.gridDataSourceConfiguration = {
-            store: [
-                {
-                    LoginId: 'LID12410',
-                    FirstNamen: 'Michael',
-                    LastName: 'Johnson',
-                    Telephone: '800-258-8523',
-                    Email: 'Here@there.com'
-                },
-                {
-                    LoginId: 'LID12445',
-                    FirstNamen: 'Shawn',
-                    LastName: 'Johnson',
-                    Telephone: '(508) 123-1234',
-                    Email: 'Here@there.com'
-                },
-                {
-                    LoginId: 'LID12456',
-                    FirstNamen: 'Philip',
-                    LastName: 'Johnson',
-                    Telephone: '2587413214',
-                    Email: 'Here@there.com'
-                },
-                {
-                    LoginId: 'LID12467',
-                    FirstNamen: 'Lonnie',
-                    LastName: 'Johnson',
-                    Telephone: '',
-                    Email: 'Here@there.com'
-                },
-                {
-                    LoginId: 'LID12489',
-                    FirstNamen: 'Calvin',
-                    LastName: 'Johnson',
-                    Telephone: '',
-                    Email: 'Here@there.com'
-                },
-                {
-                    LoginId: 'LID12488',
-                    FirstNamen: 'Andrew',
-                    LastName: 'Johnson',
-                    Telephone: '',
-                    Email: 'Here@there.com'
-                },
-                {
-                    LoginId: 'LID12487',
-                    FirstNamen: 'Lyndon',
-                    LastName: 'Johnson',
-                    Telephone: '',
-                    Email: 'Here@there.com'
-                },
-                {
-                    LoginId: 'LID12486',
-                    FirstNamen: 'Lady Bird',
-                    LastName: 'Johnson',
-                    Telephone: '',
-                    Email: 'Here@there.com'
-                },
-                {
-                    LoginId: 'LID12425',
-                    FirstNamen: 'Magic',
-                    LastName: 'Johnson',
-                    Telephone: '',
-                    Email: 'Here@there.com'
-                },
-                {
-                    LoginId: 'LID12412',
-                    FirstNamen: 'Don',
-                    LastName: 'Johnson',
-                    Telephone: '',
-                    Email: 'Here@there.com'
-                },
-                {
-                    LoginId: 'LID12469',
-                    FirstNamen: 'Dwane',
-                    LastName: 'Johnson',
-                    Telephone: '',
-                    Email: 'Here@there.com'
-                }
-            ]
-        };
+        this.selectedDept = "";
+        this.loginId = super.getUser().getLoginId();
+        this.businessUnit = super.getUser().getBusinessUnit(); 
+        this.queryData = {
+            approvalGroup: this.ncData.ncTypeObject.dfltApprGrpWd,
+            businessUnit: this.businessUnit,
+            masterBusinessUnit: super.getUser().getUserData().masterBusinessUnit,
+            searchItem: 0
+        };        
+        this.getResults();
     }// End of Constructor
 
+
     get gridConfiguration() {
-        var gridColumns = [
-            {
-                alignment: "center",
-                dataField: 'LoginId'
-            }, {
-                alignment: "center",
-                dataField: 'FirstNamen'
-            }, {
-                alignment: "center",
-                dataField: 'LastName'
-            }, {
-                alignment: "center",
-                dataField: 'Telephone'
-            }, {
-                alignment: "center",
-                dataField: 'Email'
-            }
-        ];
-        let result = {
-            dataSource: this.gridDataSourceConfiguration,
-            columns: gridColumns,
+        var resultGridColumnDefinitions = [
+                {
+                    alignment: "center",
+                    dataField: 'loginId',
+                    caption: 'Login ID'
+                },{
+                    alignment: "center",
+                    dataField: 'firstName',
+                    caption: 'First Name'
+                },{
+                    alignment: "center",
+                    dataField: 'lastName',
+                    caption: 'Last Name'
+                },{
+                    alignment: "center",
+                    dataField: 'phone',
+                    caption: 'Telephone'
+                },{
+                    alignment: "center",
+                    dataField: 'email',
+                    caption: 'Email'
+                }
+            ];
+            let result = {
+            bindingOptions:{
+                dataSource: 'vm.queryResults'
+            },
+            columns: resultGridColumnDefinitions,
             selectedRowKeys: [1],
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             onRowClick: this.onRowClick,
             selection: { mode: 'single' },
-            stateStoring: {
-                enabled: true,
-                type: 'localStorage',
-                storageKey: 'ncSelectLoginStorage'
-            },
+            // stateStoring: {
+            //     enabled: true,
+            //     type: 'localStorage',
+            //     storageKey: 'ncSelectLoginStorage'
+            // },
             headerFilter: {
                 visible: true
             },
             paging: {
                 pageSize: 10
             },
-            pager: {
-                showPageSizeSelector: true,
-                showNavigationButtons: true,
-                allowedPageSizes: [5, 10, 20]
-            }
+            // pager: {
+            //     showPageSizeSelector: true,
+            //     showNavigationButtons: true,
+            //     allowedPageSizes: [5, 10, 20]
+            // }
         };
 
         return result;
@@ -143,7 +83,20 @@ class NcSecurityGroupLoginIdController {
         $log.info('Assigned User: ' + this.selectedUserId);
         if(this.ncData != null){
             this.ncData.loginId = this.selectedUserId;
+            if(this.ncData.ncWhoResp != this.selectedUserId){
+                this.ncData.lastEscLoginid = "";
+                this.ncData.escsn = 0;
+            }
+            this.ncData.ncWhoResp = this.selectedUserId;
+            this.ncData.ncDeptResp = this.selectedDept;
             this.ncSecurityGroupLoginIdService.saveExistingNonConformance(this.ncData).then(data=>{
+                this.unlockNC({
+                    "businessUnit" : this.businessUnit,
+                    "loginId" : this.loginId,
+                    "ncsn" : this.ncData.ncsn
+                }).then(data=>{
+                 //window.alert(data.message);  //lock has been removed.    
+                });
                 this.$state.go("app.nonconformance.nclist");        
             });
         }
@@ -153,7 +106,21 @@ class NcSecurityGroupLoginIdController {
         //Somewhere either in the Dev Express or in the transpiling this funciton gets moved to a different level
         // and as such needs to drill back down into the 'vm' to be scoped correctly.
         this.vm.selectedUserId = e.values[0];
+        this.selectedDept = e.data.department;
         $log.info('Assigned User: ' + this.vm.selectedUserId);
+    }
+
+    unlockNC(data){
+        return this.ncSecurityGroupLoginIdService.unlock(data);
+    }    
+    
+    getResults(){
+        return this.dataService.getNonConformanceReassignPersonOrApprovalGroup(this.queryData).then(result => {
+            $log.info('ncSecurityGroupLoginIdService data source result ', result.data.findPersonResponse);
+            this.queryResults = result.data.findPersonResponse;
+//            $("#gridContainer").dxDataGrid("instance").refresh();            
+            return result.data.findPersonResponse;
+        });
     }
 }
 

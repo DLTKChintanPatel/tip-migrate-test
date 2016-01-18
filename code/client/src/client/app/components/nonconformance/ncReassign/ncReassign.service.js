@@ -14,7 +14,7 @@ class NcReassignService {
         return [
             {
                 alignment: "center",
-                dataField: 'group',
+                dataField: 'approvalGroup',
                 caption: 'Approval Group'
             },{
                 alignment: "center",
@@ -48,7 +48,7 @@ class NcReassignService {
                 caption: 'Last Name'
             },{
                 alignment: "center",
-                dataField: 'telephone',
+                dataField: 'phone',
                 caption: 'Telephone'
             },{
                 alignment: "center",
@@ -65,7 +65,7 @@ class NcReassignService {
             if(angular.equals(queryData.searchItem,0)) {
                 return data.findPersonResponse;
             }else{
-                return data.findApprGroupResponse;
+                return data.findApprGrpResponse;
             }
         });
     }

@@ -2,36 +2,36 @@
 <html lang="en">
 
 <head>
-<meta charset="UTF-8">
-<title>TipTechQA iFrame Wrapper</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
-<!-- Latest compiled and minified CSS -->
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css"
-      integrity="sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ=="
-      crossorigin="anonymous">
-<!-- Latest compiled and minified JavaScript -->
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"
-        integrity="sha512-K1qjQ+NcF2TYO/eI3M6v8EiNYZfA95pQumfvcVrTHtwQVDG+aHRqLi/ETn2uB+1JqwYqVG3LIvdm9lj6imS/pQ=="
-        crossorigin="anonymous"></script>
-<link rel="stylesheet" href="styles/shell.css">
-<script>
-    var dummy = false;
+    <meta charset="UTF-8">
+    <title>TipTechQA iFrame Wrapper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css"
+          integrity="sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ=="
+          crossorigin="anonymous">
+    <!-- Latest compiled and minified JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"
+            integrity="sha512-K1qjQ+NcF2TYO/eI3M6v8EiNYZfA95pQumfvcVrTHtwQVDG+aHRqLi/ETn2uB+1JqwYqVG3LIvdm9lj6imS/pQ=="
+            crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="styles/shell.css">
+    <script>
+        var dummy = false;
 
-    function changeDummy() {
-        console.log("Dummy is ", dummy, " flipping");
-        dummy = !dummy;
-        console.log("Dummy is now ", dummy);
-    }
+        function changeDummy() {
+            console.log("Dummy is ", dummy, " flipping");
+            dummy = !dummy;
+            console.log("Dummy is now ", dummy);
+        }
 
-    var ipInspectionPostMessage = {
-        loginId: "jmw",
-        businessUnit: "ORA",
-        orderNum: "JMW121815-1",
-        operation: "INSP",
-        stepOrder: "20",
-        subStepOrder: "1",
-        serials: [
+        var ipInspectionPostMessage = {
+            loginID: "jmw",
+            businessUnit: "ORA",
+            orderNum: "JMW121815-1",
+            operation: "INSP",
+            stepOrder: "20",
+            subStepOrder: "1",
+            serials: [
             "MK90001",
             "MK90002",
             "MK90003",
@@ -45,352 +45,354 @@
             "MK90011",
             "MK90012",
             "MK90013"
-        ],
-        ipType: "DEFAULT",
-        lotQty: null,
-        location: null,
-        factory: null,
-        workCenter: null,
-        drawingRev: null,
-        releaseNum: null,
-        warehouse: null,
-        programCode: null,
-        processCodes: null
-    };
+            ],
+            ipType: "DEFAULT",
+            lotQty: null,
+            location: null,
+            factory: null,
+            workCenter: null,
+            drawingRev: null,
+            releaseNum: null,
+            warehouse: null,
+            programCode: null,
+            processCodes: null
+        };
 
-    // task plan
+        // task plan
 
-    var nonconformancePostMessage = {
-        atRework: "N",
-        businessUnit: "ORA",
-        buyer: null,
-        commodity: null,
-        contract: null,
-        customerNum: null,
-        drawingNum: null,
-        drawingRev: null,
-        factory: null,
-        inspectionQty: null,
-        location: null,
-        loginId: "jmw",
-        lotQty: null,
-        ncQty: null,
-        ncType: 'PD',
-        operation: "INSP",
-        orderNum: "JMW011116-5",
-        partCost: null,
-        partNum: null,
-        partRev: null,
-        planner: null,
-        priority: null,
-        programCode: null,
-        project: null,
-        serials: ["MK90244", "MK90245", "MK90246", "MK90247", "MK90248"],
-        stepOrder: "20",
-        subStepOrder: "1",
-        summary: null,
-        supplierPart: null,
-        workCenter: null
-    };
+        //var nonconformancePostMessage = {
+        //    atRework: "N",
+        //    businessUnit: "ORA",
+        //    buyer: null,
+        //    commodity: null,
+        //    contract: null,
+        //    customerNum: null,
+        //    drawingNum: null,
+        //    drawingRev: null,
+        //    factory: null,
+        //    inspectionQty: null,
+        //    location: null,
+        //    loginID: "jmw",
+        //    lotQty: null,
+        //    ncQty: null,
+        //    ncType: 'PD',
+        //    operation: "INSP",
+        //    orderNum: "JMW011116-5",
+        //    partCost: null,
+        //    partNum: null,
+        //    partRev: null,
+        //    planner: null,
+        //    priority: null,
+        //    programCode: null,
+        //    project: null,
+        //    serials: ["MK90244","MK90245","MK90246","MK90247","MK90248"],
+        //    stepOrder: "20",
+        //    subStepOrder: "1",
+        //    summary: null,
+        //    supplierPart: null,
+        //    workCenter: null
+        //};
 
-    // nice long list of nonconformances
-    //var nonconformancePostMessage = {
-    //    atRework: "N",
-    //    businessUnit: "ORA",
-    //    buyer: null,
-    //    commodity: null,
-    //    contract: null,
-    //    customerNum: null,
-    //    drawingNum: null,
-    //    drawingRev: null,
-    //    factory: null,
-    //    inspectionQty: null,
-    //    location: null,
-    //    loginId: "jmw",
-    //    lotQty: null,
-    //    ncQty: null,
-    //    ncType: 'PD',
-    //    operation: "INSP",
-    //    orderNum: "JMW011116-1",
-    //    partCost: null,
-    //    partNum: null,
-    //    partRev: null,
-    //    planner: null,
-    //    priority: null,
-    //    programCode: null,
-    //    project: null,
-    //    serials: [ "MK90209", "MK90210", "MK90211", "MK90212", "MK90213", "MK90214", "MK90215", "MK90216", "MK90217", "MK90218"],
-    //    stepOrder: "20",
-    //    subStepOrder: "1",
-    //    summary: null,
-    //    supplierPart: null,
-    //    workCenter: null
-    //};
+        // nice long list of nonconformances
+        var nonconformancePostMessage = {
+            atRework: "N",
+            businessUnit: "ORA",
+            buyer: null,
+            commodity: null,
+            contract: null,
+            customerNum: null,
+            drawingNum: null,
+            drawingRev: null,
+            factory: null,
+            inspectionQty: null,
+            location: null,
+            loginID: "jmw",
+            lotQty: null,
+            ncQty: null,
+            ncType: 'PD',
+            operation: "INSP",
+            orderNum: "JMW011116-1",
+            partCost: null,
+            partNum: null,
+            partRev: null,
+            planner: null,
+            priority: null,
+            programCode: null,
+            project: null,
+            serials: [ "MK90209", "MK90210", "MK90211", "MK90212", "MK90213", "MK90214", "MK90215", "MK90216", "MK90217", "MK90218"],
+            stepOrder: "20",
+            subStepOrder: "1",
+            summary: null,
+            supplierPart: null,
+            workCenter: null
+        };
 
-    /*
-    var nonconformancePostMessage = {
-        atRework: "N",
-        businessUnit: "DEM",
-        buyer: "44503218",
-        commodity: "CCA",
-        contract: "111548",
-        customerNum: "464948",
-        drawingNum: "A101",
-        drawingRev: "A1",
-        factory: "FC 1",
-        inspectionQty: 4,
-        location: "CALIF",
-        loginId: "jpc",
-        lotQty: "4",
-        ncQty: 4,
-        ncType: "PD",
-        operation: "INSP02",
-        orderNum: "J100714-01",
-        partCost: 255,
-        partNum: "JDJTST01",
-        partRev: "A",
-        planner: "44503219",
-        priority: "B",
-        programCode: "PGC01",
-        project: "A1215",
-        serials: ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"],
-        stepOrder: "10",
-        subStepOrder: "1",
-        summary: "Wrong Color",
-        supplierPart: "0129",
-        workCenter: "WC100"
-    };
-    */
+        /*
+        var nonconformancePostMessage = {
+            atRework: "N",
+            businessUnit: "DEM",
+            buyer: "44503218",
+            commodity: "CCA",
+            contract: "111548",
+            customerNum: "464948",
+            drawingNum: "A101",
+            drawingRev: "A1",
+            factory: "FC 1",
+            inspectionQty: 4,
+            location: "CALIF",
+            loginID: "jpc",
+            lotQty: "4",
+            ncQty: 4,
+            ncType: "PD",
+            operation: "INSP02",
+            orderNum: "J100714-01",
+            partCost: 255,
+            partNum: "JDJTST01",
+            partRev: "A",
+            planner: "44503219",
+            priority: "B",
+            programCode: "PGC01",
+            project: "A1215",
+            serials: ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"],
+            stepOrder: "10",
+            subStepOrder: "1",
+            summary: "Wrong Color",
+            supplierPart: "0129",
+            workCenter: "WC100"
+        };
+        */
 
-    /*
-    var nonconformancePostMessage = {
-        atRework: "N",
-        loginId: "jmw",
-        businessUnit: "ORA",
-        orderNum: "JMW010515-2",
-        operation: "INSP",
-        stepOrder: "50",
-        subStepOrder: "1",
-        serials: [
-            "MK90174",
-            "MK90175",
-            "MK90176",
-            "MK90177",
-            "MK90178",
-            "MK90179",
-            "MK90180",
-            "MK90181",
-            "MK90182",
-            "MK90183"
-        ],
-        lotQty: null,
-        ncType: 'PD',
-        partNum: null,
-        partRev: null,
-        inspectionQty: null,
-        ncQty: null,
-        drawingNum: null,
-        drawingRev: null,
-        supplierPart: null,
-        buyer: null,
-        summary: null,
-        customerNum: null,
-        commodity: null,
-        contract: null,
-        project: null,
-        priority: null,
-        programCode: null,
-        planner: null,
-        location: null,
-        partCost: null,
-        factory: null,
-        workCenter: null,
-    };
-    */
+        /*
+        var nonconformancePostMessage = {
+            atRework: "N",
+            loginID: "jmw",
+            businessUnit: "ORA",
+            orderNum: "JMW010515-2",
+            operation: "INSP",
+            stepOrder: "50",
+            subStepOrder: "1",
+            serials: [
+                "MK90174",
+                "MK90175",
+                "MK90176",
+                "MK90177",
+                "MK90178",
+                "MK90179",
+                "MK90180",
+                "MK90181",
+                "MK90182",
+                "MK90183"
+            ],
+            lotQty: null,
+            ncType: 'PD',
+            partNum: null,
+            partRev: null,
+            inspectionQty: null,
+            ncQty: null,
+            drawingNum: null,
+            drawingRev: null,
+            supplierPart: null,
+            buyer: null,
+            summary: null,
+            customerNum: null,
+            commodity: null,
+            contract: null,
+            project: null,
+            priority: null,
+            programCode: null,
+            planner: null,
+            location: null,
+            partCost: null,
+            factory: null,
+            workCenter: null,
+        };
+        */
 
-    /*
-    var nonconformancePostMessage = {
-        atRework: "N",
-        businessUnit: "DEM",
-        buyer: "44503218",
-        commodity: "CCA",
-        contract: "111548",
-        customerNum: "464948",
-        drawingNum: "A101",
-        drawingRev: "A1",
-        factory: "FC 1",
-        inspectionQty: 4,
-        location: "CALIF",
-        loginId: "jpc",
-        lotQty: "4",
-        ncQty: 4,
-        ncType: "PD",
-        operation: "INSP02",
-        orderNum: "J100714-01",
-        partCost: 255,
-        partNum: "JDJTST01",
-        partRev: "A",
-        planner: "44503219",
-        priority: "B",
-        programCode: "PGC01",
-        project: "A1215",
-        serials: ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"],
-        stepOrder: "10",
-        subStepOrder: "1",
-        summary: "Wrong Color",
-        supplierPart: "0129",
-        workCenter: "WC100"
-    };
-    */
+        /*
+        var nonconformancePostMessage = {
+            atRework: "N",
+            businessUnit: "DEM",
+            buyer: "44503218",
+            commodity: "CCA",
+            contract: "111548",
+            customerNum: "464948",
+            drawingNum: "A101",
+            drawingRev: "A1",
+            factory: "FC 1",
+            inspectionQty: 4,
+            location: "CALIF",
+            loginID: "jpc",
+            lotQty: "4",
+            ncQty: 4,
+            ncType: "PD",
+            operation: "INSP02",
+            orderNum: "J100714-01",
+            partCost: 255,
+            partNum: "JDJTST01",
+            partRev: "A",
+            planner: "44503219",
+            priority: "B",
+            programCode: "PGC01",
+            project: "A1215",
+            serials: ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"],
+            stepOrder: "10",
+            subStepOrder: "1",
+            summary: "Wrong Color",
+            supplierPart: "0129",
+            workCenter: "WC100"
+        };
+        */
 
-    var tcPostMessage = {
-        "businessUnit": "DEM",
-        "masterBusinessUnit": "MBU",
-        "orderNum": "W20345-2",
-        "serials": ["20-002", "20-003", "20-001", "20-004"],
-        loginId: "vps"
-    };
-    var tcPostMessage = {
-        "businessUnit": "ORA",
-        "masterBusinessUnit": "MBU",
-        "orderNum": "JMW121615-4",
-        "serials": ["YY1001"],
-        loginId: "jmw",
-    };
-    var tcPostMessage2 = {
-        businessUnit: "ORA",
-        "masterBusinessUnit": "MBU",
-        orderNum: "1.5.16.5",
-        loginId: "jmw",
-        serials: ["MK-UP-0120"]
-    };
-    var tcPostMessage2 = {
-        "businessUnit": "ORA",
-        "orderNum": "JMW121815-1",
-        "serials": ["MK90001", "MK90002", "MK90003", "MK90004", "MK90005", "MK90006", "MK90007", "MK90008", "MK90009", "MK90010"],
-        loginId: "jmw"
-    };
-    var tcPostMessage = {
+        var tcPostMessage = {
+            "businessUnit": "DEM",
+            "masterBusinessUnit": "MBU",
+            "orderNum": "W20345-2",
+            "serials": ["20-002", "20-003", "20-001", "20-004"],
+            loginID: "vps"
+        }
+        var tcPostMessage = {
+            "businessUnit": "ORA",
+            "masterBusinessUnit": "MBU",
+            "orderNum": "JMW121615-4",
+            "serials": ["YY1001"],
+            loginID: "jmw",
+        }
+        var tcPostMessage2 = {   
+            businessUnit: "ORA",
+            "masterBusinessUnit": "MBU",
+            orderNum: "1.5.16.5",
+            loginID: "jmw",
+            serials: ["MK-UP-0120"]
+        }
+        var tcPostMessage2 = {
+            "businessUnit": "ORA",
+            "orderNum": "JMW121815-1",
+            "serials": ["MK90001",	"MK90002",	"MK90003",	"MK90004",	"MK90005",	"MK90006",	"MK90007",	"MK90008",	"MK90009",	"MK90010"],
+            loginID: "jmw"
+        }
+        var tcPostMessage = {
         businessUnit: "ORA",
         orderNum: "1.14.16.6",
-        loginId: "jmw",
+        loginID: "jmw",
         serials: ["MK0001"]
-    };
-    var woPostMessage = {
-        loginId: "jmw",
-        businessUnit: "ORA",
-        orderNum: "JMW121815-1",
-        operation: "INSP",
-        stepOrder: 20,
-        subStepOrder: 1,
-        serials: [
-            "MK90001",
-            "MK90002",
-            "MK90003",
-            "MK90004",
-            "MK90005",
-            "MK90006",
-            "MK90007",
-            "MK90008",
-            "MK90009",
-            "MK90010",
-            "MK90011",
-            "MK90012",
-            "MK90013"
-        ],
-        ncType: "PD",
-        ipType: "DEFAULT"
-    };
+        }
+
+        var woPostMessage = {
+            loginID: "jmw",
+            businessUnit: "ORA",
+            orderNum: "JMW121815-1",
+            operation: "INSP",
+            stepOrder: 20,
+            subStepOrder: 1,
+            serials: [
+			"MK90001",
+			"MK90002",
+			"MK90003",
+			"MK90004",
+			"MK90005",
+			"MK90006",
+			"MK90007",
+			"MK90008",
+			"MK90009",
+			"MK90010",
+			"MK90011",
+			"MK90012",
+			"MK90013"
+            ],
+            ncType: "PD",
+            ipType: "DEFAULT"
+        }
 
 
-    //listener for postmessage
-    if (window.addEventListener) {
-        addEventListener("message", listener, false);
-    } else {
-        attachEvent("onmessage", listener);
-    }
+        //listener for postmessage
+        if (window.addEventListener) {
+            addEventListener("message", listener, false);
+        } else {
+            attachEvent("onmessage", listener);
+        }
 
-    var iframe;
-    var win;
-    var urlToNavigateTo;
+        var iframe;
+        var win;
+        var urlToNavigateTo;
 
-    window.onload = function() {
-        iframe = document.getElementById("iframe");
-        win = iframe.contentWindow;
-    };
+        window.onload = function () {
+            iframe = document.getElementById("iframe");
+            win = iframe.contentWindow;
+        };
 
-    function listener(event) {
-        //now url
-        const url = `./index.spa.html#/app/${urlToNavigateTo}`;
-        console.log(`Child receviedPost message, navigating to url now ${url}`);
-        iframe.src = url;
-    }
+        function listener(event) {
+            //now url
+            var url = `./index.spa.html#/app/${urlToNavigateTo}`;
 
-    function setURL(url, data) {
+            console.log("Child receviedPost message, navigating to url now " + url);
+            iframe.src = url;
+        }
 
-        console.log("Sending Message");
-        urlToNavigateTo = url;
+        function setURL(url, data) {
 
-        data.dummyLogin = dummy;
+            console.log("Sending Message");
+            urlToNavigateTo = url;
 
-        //get our stuff to sessionStorage first
-        //the child will post back to us once it has the data so that we can navigate to the url
-        win.postMessage(JSON.stringify(data), '*');
-    }
+            data.dummyLogin = dummy;
 
-    function sendIframeClose() {
-        win.postMessage('iframe_close', '*');
-    }
-</script>
+            //get our stuff to sessionStorage first
+            //the child will post back to us once it has the data so that we can navigate to the url
+            win.postMessage(JSON.stringify(data), '*');
+        }
+
+        function sendIframeClose() {
+            win.postMessage('iframe_close', '*');
+        }
+    </script>
 </head>
 <body>
-<div class="container" id="root">
-    <div class="row">
-        <div class="col-md-12">
-            <img src="images\common\header.png"/>
+    <div class="container" id="root">
+        <div class="row">
+            <div class="col-md-12">
+                <img src="images\common\header.png" />
+            </div>
         </div>
-    </div>
-    <div class="row ">
-        <div class="col-md-12">
-            <div class="well well-sm main-nav">
-                <ul class="nav nav-pills">
-                    <li role="presentation">
-                        <a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a>
-                    </li>
-                    <li role="presentation">
-                        <a href="#" role="tab" data-toggle="tab"
-                           onclick="setURL('nonconformance/nclist', nonconformancePostMessage)">Nonconformance</a>
-                    </li>
-                    <li role="presentation">
-                        <a href="#" role="tab" data-toggle="tab"
-                           onclick="setURL('traceableconfiguration/tclist', tcPostMessage)">Operational Configuration</a>
-                    </li>
-                    <li role="presentation">
-                        <a href="#" role="tab" data-toggle="tab"
-                           onclick="setURL('ipinspection/ipinspectionlist', ipInspectionPostMessage)">IP Inspection</a>
-                    </li>
-                    <li role="presentation">
-                        <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus', woPostMessage)">WO Status</a>
-                    </li>
-                    <li>
-                        <button type="button" class="btn btn-primary active navbar-btn btn-dummy" data-toggle="button"
-                                aria-pressed="true" autocomplete="off" onclick="changeDummy()">
-                            DUMMY LOGIN
-                        </button>
-                    </li>
-                    <li role="presentation">
-                        <a href="#" role="tab" data-toggle="tab" onclick="sendIframeClose()">Iframe Close</a>
-                    </li>
-                </ul>
+        <div class="row ">
+            <div class="col-md-12">
+                <div class="well well-sm main-nav">
+                    <ul class="nav nav-pills">
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab"
+                               onclick="setURL('nonconformance/nclist', nonconformancePostMessage)">Nonconformance</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab"
+                               onclick="setURL('traceableconfiguration/tclist',tcPostMessage)">Operational Configuration</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab"
+                               onclick="setURL('ipinspection/ipinspectionlist', ipInspectionPostMessage)">IP Inspection</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus', woPostMessage)">WO Status</a>
+                        </li>
+                        <li>
+                            <button type="button" class="btn btn-primary active navbar-btn btn-dummy" data-toggle="button"
+                                    aria-pressed="true" autocomplete="off" onclick="changeDummy()">
+                                DUMMY LOGIN
+                            </button>
+                        </li>
+                        <li role="presentation">
+                            <a href="#" role="tab" data-toggle="tab" onclick="sendIframeClose()">Iframe Close</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <!-- source this here so that we at least get loading going prior to them clicking a button..=. this allows the message to make it -->
+                <iframe id="iframe" class="" scrolling="no" seamless src="./index.spa.html"></iframe>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-12">
-            <!-- source this here so that we at least get loading going prior to them clicking a button..=. this allows the message to make it -->
-            <iframe id="iframe" class="" scrolling="no" seamless src="./index.spa.html"></iframe>
-        </div>
-    </div>
-</div>
 </body>
 </html>

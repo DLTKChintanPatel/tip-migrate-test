@@ -17,6 +17,7 @@ class NcCreateController {
             this.ncParam = $stateParams.ncParam;
             this.ncSerial = $stateParams.ncSerial;
             this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
+            this.loginId = this.$state.$current.locals.globals.user.getLoginId();
             this.hostData = this.$state.$current.locals.globals.userService.postMessageData;
             $log.info("PostMessageData" + this.hostData);
 
@@ -34,7 +35,7 @@ class NcCreateController {
             {
                 "ncsn":0,                   "ncLetter": this.getLetterFromNumber(this.currentNumber),
                 "revision":0,               "businessUnit":this.businessUnit,
-                "defectCode":"",            "loginid": this.ncData.loginId,
+                "defectCode":"",            "loginid": this.loginId,
                 "defectQty":0,              "description":"",
                 "descriptionMtsn":0,        "attachmentGrp":0,
                 "dispPn":null,              "dispPnSn":null,
@@ -130,10 +131,10 @@ class NcCreateController {
 */                         
             if(!this.fromNCList){
                 //Only some fields need to be filled in.  The server create method populates many. 
-                this.ncData.ncnumber = "PD-NEW";
                 this.ncData.businessUnit = this.businessUnit;
                 this.ncData.ncType = this.hostData.ncType;
                 this.ncData.ncTypeRev = 0;
+                this.ncData.ncnumber = this.ncData.ncType + "-NEW";
                 this.ncData.workOrder = this.hostData.orderNum;
                 this.ncData.operationCode = this.hostData.operation;
                 this.ncData.stepOrder = this.hostData.stepOrder;
@@ -162,18 +163,18 @@ class NcCreateController {
                 this.ncData.ncPriority = this.hostData.priority;
                 this.ncData.ncPnCost = this.hostData.partCost;
                 this.ncData.workCenter = this.hostData.workCenter;
-                this.ncData.loginId = this.hostData.loginId; 
-                this.ncData.ncWhoResp = this.hostData.loginId;
+                this.ncData.loginId = this.loginId;
+                this.ncData.ncWhoResp = this.loginId;
                 this.ncData.seralized = this.ncSerial.length > 0;
                 this.ncData.ncline = [{
                     "ncsn":0,                   "ncLetter": this.getLetterFromNumber(this.currentNumber),
                     "revision":0,               "businessUnit":this.businessUnit,
-                    "defectCode":"",            "loginid": this.ncData.loginId,
+                    "defectCode":"",            "loginid": this.loginId,
                     "defectQty":0,              "description":"",
                     "descriptionMtsn":0,        "attachmentGrp":0,
                     "dispPn":null,              "dispPnSn":null,
                     "modLinkFrom": "",          "defectLocation": "",
-                    "modLinkSN": 0,             "referenceDesignator":"",
+                    "modLinkSN": null,             "referenceDesignator":"",
                     "serials":[]
                 }];
                 this.ncData.serialCreate = [];
@@ -185,7 +186,7 @@ class NcCreateController {
                     for(let i = 0; i < this.ncSerial.length; i++){
                         this.ncData.serialMaster.push({
                             "businessUnit":this.ncData.businessUnit,
-                            "transactSn": i+1,
+                            "transactSn": 0,
                             "serialNumber":this.ncSerial[i].SerialNumber,
                             "dateCode":null,
                             "heatCode":null,
@@ -219,21 +220,21 @@ class NcCreateController {
                 });
             }
             else{
-                this.lockNC({
+                // this.lockNC({
+                //     "businessUnit" : this.businessUnit,
+                //     "loginId" : this.loginId,
+                //     "ncnumber" : this.ncParam.ncnumber
+                // }).then(data =>{
+                //     if(data.success){
+                this.getNCData({
                     "businessUnit" : this.businessUnit,
-                    "loginId" : this.hostData.loginId,
+                    "loginId" : this.loginId,
                     "ncnumber" : this.ncParam.ncnumber
                 }).then(data =>{
-                    if(data.success){
-                        this.getNCData({
-                            "businessUnit" : this.businessUnit,
-                            "loginId" : this.hostData.loginId,
-                            "ncnumber" : this.ncParam.ncnumber
-                        }).then(data =>{
-                            this.isLoaded = true;
-                        });
-                    }
+                    this.isLoaded = true;
                 });
+                //     }
+                // });
             }
         }
         else{
@@ -274,8 +275,8 @@ class NcCreateController {
         this.saveExistingNCData(this.ncData).then(data =>{
             this.unlockNC({
                 "businessUnit" : this.businessUnit,
-                "loginId" : this.ncData.loginId,
-                "ncnumber" : this.ncData.ncnumber
+                "loginId" : this.loginId,
+                "ncsn" : this.ncData.ncsn
             });
         });
         this.$state.go("app.nonconformance.nclist");
@@ -283,6 +284,7 @@ class NcCreateController {
 
     clickProcess() {
         $log.info("clickProcess");
+        this.writeToExistingLineItem(this.ncLineItem);
         if(this.validate(this.ncData)){
             this.ncCreateService.process(this.ncData).then(data => {
                 this.$state.go("app.nonconformance.ncsecuritygrouploginid", {ncData : data});        
@@ -357,7 +359,7 @@ class NcCreateController {
         {
             "ncsn":0,                   "ncLetter": this.getLetterFromNumber(this.currentNumber),
             "revision":0,               "businessUnit":this.businessUnit,
-            "defectCode":"",            "loginid": this.ncData.loginId,
+            "defectCode":"",            "loginid": this.loginId,
             "defectQty":0,              "description":"",
             "descriptionMtsn":0,        "attachmentGrp":0,
             "dispPn":null,              "dispPnSn":null,
@@ -395,9 +397,11 @@ class NcCreateController {
                 this.ncData = data;
                 this.ncLineItem = this.getNCLine("A");
                 let qty = 0;
-                for(let i = 0; i < this.ncData.serialCreate.length; i++){
-                    if(this.ncData.serialCreate[i].ncLetter == this.getLetterFromNumber(this.currentNumber)){
-                        qty++;
+                if(this.ncData.serialCreate){
+                    for(let i = 0; i < this.ncData.serialCreate.length; i++){
+                        if(this.ncData.serialCreate[i].ncLetter == this.getLetterFromNumber(this.currentNumber)){
+                            qty++;
+                        }
                     }
                 }
                 this.quantity = qty;
@@ -471,11 +475,11 @@ class NcCreateController {
     createNCData(data){
         return this.ncCreateService.saveNewNonConformance(data).then(data => {
                 this.ncData = data;
-                this.lockNC({
-                    "businessUnit" : this.businessUnit,
-                    "loginId" : this.ncData.loginId,
-                    "ncnumber" : this.ncData.ncnumber
-                });
+                // this.lockNC({
+                //     "businessUnit" : this.businessUnit,
+                //     "loginId" : this.loginId,
+                //     "ncnumber" : this.ncData.ncnumber
+                // });
                 this.ncDataLoaded = true;
         });
     }
@@ -483,11 +487,11 @@ class NcCreateController {
     createNCDataFromLinked(data){
         return this.ncCreateService.saveNewNonConformanceFromLinked(data).then(data => {
                 this.ncData = data;
-                this.lockNC({
-                    "businessUnit" : this.businessUnit,
-                    "loginId" : this.ncData.loginId,
-                    "ncnumber" : this.ncData.ncnumber
-                });
+                // this.lockNC({
+                //     "businessUnit" : this.businessUnit,
+                //     "loginId" : this.loginId,
+                //     "ncnumber" : this.ncData.ncnumber
+                // });
                 this.ncDataLoaded = true;
         });
     }
@@ -597,28 +601,20 @@ class NcCreateController {
         }        
     }
     
-    breakpoint(){
-        debugger;
-    }
-    
-    getNCType(data){
-        return this.ncCreateService.getNCType(data);
-    }
-    
     objectIsEmpty(obj){
         return Object.keys(obj).length <= 0;
     }
     
     updateNCValues(){
         this.quantity = this.getNCLine(this.getLetterFromNumber(this.currentNumber)).serials.length;
-        if(this.defectCodes && this.defectCodes.length){
+        if(this.defectCodes){
             for(let i = 0; i < this.defectCodes.length; i++){
                 if(this.defectCodes[i].defectCodes == this.ncLineItem.defectCode){
                     this.defectCode = this.defectCodes[i];
                 }
             }
         }
-        if(this.defectLocations && this.defectLocations.length){
+        if(this.defectLocations){
             for(let i = 0; i < this.defectLocations.length; i++){
                 if(this.defectLocations[i].defectLocation == this.ncLineItem.defectLocation){
                     this.defectLocation = this.defectLocations[i];

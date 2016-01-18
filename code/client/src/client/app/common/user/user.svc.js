@@ -22,7 +22,7 @@ class UserService {
         this.postMessageData = angular.fromJson(initialData);
         $log.info("PostMessageData from $localStorage is: ",this.postMessageData);
 
-        this.loginId = this.postMessageData.loginId;
+        this.loginId = this.postMessageData.loginID;
         this.businessUnit = this.postMessageData.businessUnit; 
 
         /*

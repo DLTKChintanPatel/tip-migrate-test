@@ -40,7 +40,7 @@
                             <form>
                                 <div class="form-group form-group-sm">
                                     <label for="">Upper Level Comments</label>
-                                    <textarea type="text" class="form-control" id="" placeholder="" rows="2" ng-change="vm.onUlCommentsChange()" ng-model="vm.upperLevelComments"></textarea>
+                                    <textarea type="text" class="form-control" id="" placeholder="" rows="2" ng-disabled="vm.isComplete" ng-change="vm.onUlCommentsChange()" ng-model="vm.upperLevelComments"></textarea>
                                 </div>
                             </form>
                         </div>
@@ -132,7 +132,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <textarea class="form-control" rows="2"  ng-disabled="!vm.lowerLevelCommentsEditable"  ng-model="vm.lowerLevelMemo" ng-change="vm.onLlCommentsChange()"></textarea>
+            <textarea class="form-control" rows="2"  ng-disabled="!vm.lowerLevelCommentsEditable || vm.isComplete"  ng-model="vm.lowerLevelMemo" ng-change="vm.onLlCommentsChange()"></textarea>
         </div>
     </div>
     <div class="row">
@@ -142,7 +142,7 @@
         </div>
     </div>
 </div>
-
+<!-- Modals ------------------------------------------------------------------------------------------------------------------------------------------------------->
 <!-- Modal -->
 <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
@@ -151,8 +151,8 @@
                 The Configuration has been Completed. Do you wish to Approve the Device History?
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.clickDeviceApprovalQuestionCancel()">Cancel</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.clickDeviceApprovalQuestionOk()">OK</button>
+                <button type="button" class="btn btn-default" ng-click="vm.clickDeviceApprovalQuestionCancel()">No</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickDeviceApprovalQuestionOk()">Yes</button>
             </div>
         </div>
     </div>
@@ -202,3 +202,18 @@
     </div>
 </div>
 
+<!-- Modal -->
+<div class="modal fade" id="completeAnyway" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                There is at least one lower level record of this Traceable Configuration that is also an upper level Traceable Configuration record, and it is not completed.<br><br>
+                Do you wish to continue and complete this Traceable Configuration regardless of incomplete lower level Traceable Configurations?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.clickCompleteAnywayCancel()">No</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickCompleteAnywayOk()">Yes</button>
+            </div>
+        </div>
+    </div>
+</div>

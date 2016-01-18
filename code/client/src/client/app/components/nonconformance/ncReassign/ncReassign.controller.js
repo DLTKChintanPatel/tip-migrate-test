@@ -83,6 +83,7 @@ class NcReassignController extends NonConformanceController{
             department: this.department,
             email: this.email,
             businessUnit: super.getUser().getBusinessUnit(),
+            masterBusinessUnit: super.getUser().getUserData().masterBusinessUnit,
             searchItem: (this.isPerson() ? 0 : 1)
         };
 

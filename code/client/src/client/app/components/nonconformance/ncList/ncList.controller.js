@@ -152,6 +152,28 @@ class NcListController extends NonConformanceController {
                 } else {
                     $log.info('data.nonconformanceList is null');
                 }
+                
+                var serialnumbersHost = lodash.uniq(this.dataservice.getUser().getSerials());
+                // set button
+                //7. If all serial numbers from the host are allocated on the Nonconformances listed then disable the NC Create button.
+                // All serial numbers are allocated and no more NCs can be created.
+                var serialnumbersFromServer = [];
+                lodash.forEach(data.nonconformanceList, function(row) {
+                    serialnumbersFromServer.push(row.sn);
+                });
+                serialnumbersFromServer = lodash.uniq(serialnumbersFromServer);
+
+                // that is inclusive of all serial numbers passed in from the host then,
+                this.unallocatedSerialNumbers = lodash.xor(serialnumbersFromServer, serialnumbersHost);
+                $log.info('unallocatedSerialNumbers', this.unallocatedSerialNumbers);
+                var serialNumbersAreAllAllocated = this.unallocatedSerialNumbers.length === 0;
+
+                if (serialNumbersAreAllAllocated) {
+                    $log.info('All Serial Numbers are allocated so create nc is NOT allowed');
+                } else {
+                    $log.info('Not all Serial Numbers are allocated so create nc is allowed');
+                }                
+                
                 data.nonconformanceList = lodash.remove(data.nonconformanceList, function(row) {
                     const status = row.ncStatus.toLowerCase();
                     return status === 'cls' || status === 'new' || status === 'wcl';
@@ -172,27 +194,6 @@ class NcListController extends NonConformanceController {
                 }
                 $log.info('RESULTS: ', this.results);
 
-                var serialnumbersHost = lodash.uniq(this.dataservice.getUser().getSerials());
-
-                // set button
-                //7. If all serial numbers from the host are allocated on the Nonconformances listed then disable the NC Create button.
-                // All serial numbers are allocated and no more NCs can be created.
-                var serialnumbersFromServer = [];
-                lodash.forEach(data.nonconformanceList, function(row) {
-                    serialnumbersFromServer.push(row.sn);
-                });
-                serialnumbersFromServer = lodash.uniq(serialnumbersFromServer);
-
-                // that is inclusive of all serial numbers passed in from the host then,
-                this.unallocatedSerialNumbers = lodash.xor(serialnumbersFromServer, serialnumbersHost);
-                $log.info('unallocatedSerialNumbers', this.unallocatedSerialNumbers);
-                var serialNumbersAreAllAllocated = this.unallocatedSerialNumbers.length === 0;
-
-                if (serialNumbersAreAllAllocated) {
-                    $log.info('All Serial Numbers are allocated so create nc is NOT allowed');
-                } else {
-                    $log.info('Not all Serial Numbers are allocated so create nc is allowed');
-                }
                 if (atRework === 'y') {
                     $log.info("atRework is 'y' so create nc is not allowed");
                 }
