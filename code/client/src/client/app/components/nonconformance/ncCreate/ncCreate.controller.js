@@ -26,7 +26,6 @@ class NcCreateController {
             this.fromIP = this.$state.previousState.name === "app.nonconformance.nclist";
             this.currentNumber = 0;
             this.letterHighest = "A";
-            this.quantity = 0;
             this.defectCode = {};
             this.defectLocation = {};
             this.defectCodes = [{"defectCodes": "", "defLongDesc" : ""}];
@@ -37,11 +36,11 @@ class NcCreateController {
                 "revision":0,               "businessUnit":this.businessUnit,
                 "defectCode":"",            "loginid": this.loginId,
                 "defectQty":0,              "description":"",
-                "descriptionMtsn":0,        "attachmentGrp":0,
+                "nclineMtsn":0,             "attachmentGrp":0,
                 "dispPn":null,              "dispPnSn":null,
                 "modLinkFrom": "",          "defectLocation": "",
                 "modLinkSN": 0,             "referenceDesignator":"",
-                "serials":[]
+                "serials":[],               "isTextRevised":"F"
             };
             
             //Initial test data
@@ -110,7 +109,7 @@ class NcCreateController {
                             "businessUnit":"T91",       "revision":1,
                             "defectCode":"hi",          "description":"This is an instruction.\r\n\r\nThis is a remark!\r\n\r\nThis is about measurements?",
                             "loginid": "lgh",           "defectQty":1,
-                            "descriptionMtsn":9,        "attachmentGrp":0,
+                            "nclineMtsn":9,        "attachmentGrp":0,
                   componentPart number          "dispPn":null,             component sn "dispPnSn":null,
                             "defectLocation": "Hell",   "modLinkFrom": "IP",
                             "modLinkSN": 1,             "referenceDesignator":"updateRef",
@@ -171,7 +170,7 @@ class NcCreateController {
                     "revision":0,               "businessUnit":this.businessUnit,
                     "defectCode":"",            "loginid": this.loginId,
                     "defectQty":0,              "description":"",
-                    "descriptionMtsn":0,        "attachmentGrp":0,
+                    "nclineMtsn":0,             "attachmentGrp":0,
                     "dispPn":null,              "dispPnSn":null,
                     "modLinkFrom": "",          "defectLocation": "",
                     "modLinkSN": null,             "referenceDesignator":"",
@@ -361,11 +360,11 @@ class NcCreateController {
             "revision":0,               "businessUnit":this.businessUnit,
             "defectCode":"",            "loginid": this.loginId,
             "defectQty":0,              "description":"",
-            "descriptionMtsn":0,        "attachmentGrp":0,
+            "nclineMtsn":0,             "attachmentGrp":0,
             "dispPn":null,              "dispPnSn":null,
             "modLinkFrom": "",          "defectLocation": "",
             "modLinkSN": 0,             "referenceDesignator":"",
-            "serials":[]
+            "serials":[],               "isTextRevised":"F"
         };
         this.ncData.ncline.push(jQuery.extend(true,{},this.ncLineItem));
         this.letterHighest = this.ncLineItem.ncLetter;
@@ -396,15 +395,15 @@ class NcCreateController {
         return this.ncCreateService.getNonConformances(data).then(data => {                
                 this.ncData = data;
                 this.ncLineItem = this.getNCLine("A");
-                let qty = 0;
-                if(this.ncData.serialCreate){
-                    for(let i = 0; i < this.ncData.serialCreate.length; i++){
-                        if(this.ncData.serialCreate[i].ncLetter == this.getLetterFromNumber(this.currentNumber)){
-                            qty++;
-                        }
-                    }
-                }
-                this.quantity = qty;
+                // let qty = 0;
+                // if(this.ncData.serialCreate){
+                //     for(let i = 0; i < this.ncData.serialCreate.length; i++){
+                //         if(this.ncData.serialCreate[i].ncLetter == this.getLetterFromNumber(this.currentNumber)){
+                //             qty++;
+                //         }
+                //     }
+                // }
+                //this.quantity = qty;
                 
                 if(this.ncData.serialMaster && this.ncData.serialCreate){
                     for(let i = 0; i < this.ncData.serialMaster.length; i++){
@@ -606,7 +605,7 @@ class NcCreateController {
     }
     
     updateNCValues(){
-        this.quantity = this.getNCLine(this.getLetterFromNumber(this.currentNumber)).serials.length;
+        this.ncLineItem.lineQty = this.getNCLine(this.getLetterFromNumber(this.currentNumber)).serials.length;
         if(this.defectCodes){
             for(let i = 0; i < this.defectCodes.length; i++){
                 if(this.defectCodes[i].defectCodes == this.ncLineItem.defectCode){

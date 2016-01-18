@@ -75,7 +75,7 @@
                 <div class='col-sm-12'>
                     <div class='form-group'>
                         <label class='control-label text-right'>Quantity</label>
-                        <input type='text' class='form-control input-sm' id='' readonly ng-model='vm.quantity'>
+                        <input type='text' class='form-control input-sm' id='' readonly ng-model='vm.ncLineItem.lineQty'>
                         <label class='control-label text-right'>Defect Quantity</label>
                         <input type='text' class='form-control input-sm' id='' placeholder='' ng-model='vm.ncLineItem.defectQty'>
                     </div>
@@ -135,7 +135,7 @@
             <div>
                 <div class='form-group'>
                     <label for=''>Nonconformance Description</label>
-                    <textarea type='' class='form-control input-sm' rows='9' id='' ng-model='vm.ncLineItem.description'></textarea>
+                    <textarea type='' class='form-control input-sm' rows='9' id='' ng-model='vm.ncLineItem.description' ng-change="vm.ncLineItem.isTextRevised = 'T'"></textarea>
                 </div>
             </div>
         </div>

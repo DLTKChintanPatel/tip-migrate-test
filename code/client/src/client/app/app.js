@@ -61,7 +61,12 @@ let appModule = angular.module('app', [
         let deRegistrationCallback = $rootScope.$on('$stateChangeError',function(event, toState, toParams, fromState, fromParams, error) {
             event.preventDefault();
             //$state.get('error').error = error;
-            $state.go('error', {data: error});
+            if(error = "NoPostMessageData"){
+                $log.info("Post Message not loaded yet. moving to a waiting state.");
+                $state.go('waiting');   //go to a waiting state, blank page like app.html 
+            } else {   
+                $state.go('error', {data: error});
+            }
         });
 
         $rootScope.$on('$stateChangeSuccess',function(event, toState, toParams, fromState, fromParams, error) {

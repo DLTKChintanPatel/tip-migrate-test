@@ -174,11 +174,11 @@ class NcListController extends NonConformanceController {
                     $log.info('Not all Serial Numbers are allocated so create nc is allowed');
                 }                
                 
-                data.nonconformanceList = lodash.remove(data.nonconformanceList, function(row) {
-                    const status = row.ncStatus.toLowerCase();
-                    return status === 'cls' || status === 'new' || status === 'wcl';
-                });
-                $log.info('data.nonconformanceList length after filtering', data.nonconformanceList.length);
+                // data.nonconformanceList = lodash.remove(data.nonconformanceList, function(row) {
+                //     const status = row.ncStatus.toLowerCase();
+                //     return status === 'cls' || status === 'new' || status === 'wcl';
+                // });
+                // $log.info('data.nonconformanceList length after filtering', data.nonconformanceList.length);
 
                 // filter the results from the server based on ncstatus
                 var atRework = this.dataservice.getUser().getAtRework().toLowerCase();

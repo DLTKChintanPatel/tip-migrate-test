@@ -105,22 +105,31 @@ class NcReassignController extends NonConformanceController{
 
     onClickQueryCancel(){
         $log.info('onClickQueryCancel()');
-        this.$state.go("app.nonconformance.ncclosure");
+        if(this.$state.previousState.name === "app.nonconformance.nccreate"){
+            this.$state.go(this.$state.previousState.name,{ncCreateObj: this.$stateParams.ncCreateObj});
+        } else {
+            this.$state.go("app.nonconformance.ncclosure",{data:this.resultParameters});
+        }
     }
 
     onClickResultListOk() {
         $log.info('onClickResultListOk()');
         if(this.$state.previousState.name === "app.nonconformance.nccreate"){
-            this.$stateParams.ncCreateObj.ncData.ncWhoResp = this.resultParameters.loginId;
+            if(this.isPerson()){
+                this.$stateParams.ncCreateObj.ncData.ncWhoResp = this.resultParameters.loginId;
+            } else {
+                this.$stateParams.ncCreateObj.ncData.ncWhoResp = this.resultParameters.approvalGroup;                
+            }
             this.$state.go(this.$state.previousState.name,{ncCreateObj: this.$stateParams.ncCreateObj});
-            return;
+        } else {
+            this.$state.go("app.nonconformance.ncclosure",{data:this.resultParameters});
         }
-        this.$state.go("app.nonconformance.ncclosure",{data:this.resultParameters});
     }
 
     onClickResultListCancel(){
         $log.info('onClickResultListCancel()');
-        this.queryListTabActive=true;
+        this.onClickQueryCancel();
+        //this.queryListTabActive=true;
     }
 
     onClickSearchOnPerson(){

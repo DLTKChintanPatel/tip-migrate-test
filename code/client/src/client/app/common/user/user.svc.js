@@ -21,7 +21,9 @@ class UserService {
     validateUser(initialData){
         this.postMessageData = angular.fromJson(initialData);
         $log.info("PostMessageData from $localStorage is: ",this.postMessageData);
-
+        if(!this.postMessageData){
+            throw("NoPostMessageData");
+        }
         this.loginId = this.postMessageData.loginID;
         this.businessUnit = this.postMessageData.businessUnit; 
 
