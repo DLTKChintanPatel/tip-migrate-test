@@ -7,31 +7,30 @@ const USER = new WeakMap();
 
 import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
 
-class DataService{
+class DataService {
     constructor ($q, $http, restService) {
         this.API_BASE_URL = restService.getUrl();
-        Q.set(this,$q);
+        Q.set(this, $q);
 
-        HTTP.set(this,$http);
+        HTTP.set(this, $http);
+    }
+    isUndefinedOrNull(obj) {
+        return !angular.isDefined(obj) || obj === null;
     }
 
     /* FOR DUMMY */
-    getHttp(){
+    getHttp() {
         return HTTP.get(this);
     }
-
-    setUser(user){
-        USER.set(this,user);
+    setUser(user) {
+        USER.set(this, user);
     }
-
-    getUser(){
+    getUser() {
         return USER.get(this);
     }
-
-    doPut(api, queryData){
-        let url = this.API_BASE_URL + api;
-        let queryJson = angular.toJson(queryData);
-
+    doPut(api, queryData) {
+        const url = this.API_BASE_URL + api;
+        const queryJson = angular.toJson(queryData);
         $log.info('DataService::doPut Url and parameters: ', [url, queryData]);
 
         return HTTP.get(this).put(url, queryJson);
@@ -56,79 +55,71 @@ class DataService{
     //    @RequestMapping(value = "/memo", method = RequestMethod.PUT)
     //public @ResponseBody MemoResponseDTO receivingCorrectiveAction(@RequestBody MemoRequestDTO req) {
     getMemo(memoRequestDto) {
-        if (!memoRequestDto.businessUnit) {throw "getMemo::memoRequestDto missing businessUnit";}
-        if (!memoRequestDto.moduleType) {throw "getMemo::memoRequestDto missing moduleType";}
-        if (!memoRequestDto.rStatus) {throw "getMemo::memoRequestDto missing rStatus";}
-        if (!memoRequestDto.mtsn) {throw "getMemo::memoRequestDto missing mtsn";}
+        if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {
+            throw 'getMemo::memoRequestDto missing businessUnit';
+        }
+        if (this.isUndefinedOrNull(memoRequestDto.moduleType)) {
+            throw 'getMemo::memoRequestDto missing moduleType';
+        }
+        if (this.isUndefinedOrNull(memoRequestDto.rStatus)) {
+            throw 'getMemo::memoRequestDto missing rStatus';
+        }
+        if (this.isUndefinedOrNull(memoRequestDto.mtsn)) {
+            throw 'getMemo::memoRequestDto missing mtsn';
+        }
 
         return this.doPut('memo', memoRequestDto);
     }
-
-    getNonConformanceReassignPersonOrApprovalGroup(queryData){
+    getNonConformanceReassignPersonOrApprovalGroup(queryData) {
         return this.doPut('findPersonOrApprGrp', queryData);
     }
-
     getIpInspectionListing () {
-        return this.doPut('IPInspectionListing',this.getUser().getUserData());
+        return this.doPut('IPInspectionListing', this.getUser().getUserData());
     }
-
     getTcListing () {
-        return this.doPut('getTraceableConfigurationList',this.getUser().getUserData());
+        return this.doPut('getTraceableConfigurationList', this.getUser().getUserData());
     }
-
     getIpInspectionDetails (qryParms) {
-        return this.doPut('IPInspection',qryParms);
+        return this.doPut('IPInspection', qryParms);
     }
-
     getTcSetup (qryParms) {
-        return this.doPut('traceableConfiguration/setup',qryParms);
+        return this.doPut('traceableConfiguration/setup', qryParms);
     }
-
     getTcDetail (qryParms) {
-        return this.doPut('traceableConfiguration/get',qryParms);
+        return this.doPut('traceableConfiguration/get', qryParms);
     }
-
     getDrillUpDetails (qryParms) {
-        return this.doPut('traceableConfiguration/drillUp',qryParms);
+        return this.doPut('traceableConfiguration/drillUp', qryParms);
     }
-
     getTcDetailDropdowns (qryParms) {
-        return this.doPut('traceableConfiguration/getPickListValues',qryParms);
+        return this.doPut('traceableConfiguration/getPickListValues', qryParms);
     }
-
     getViewConfiguation (qryParms) {
-        return this.doPut('viewTracableConfiguration',qryParms);
+        return this.doPut('viewTracableConfiguration', qryParms);
     }
-
-    getIpInspectionDetailsMemo(qryParms){
-        return this.doPut('IPInspection/memotext',qryParms);
+    getIpInspectionDetailsMemo(qryParms) {
+        return this.doPut('IPInspection/memotext', qryParms);
     }
-
-    checkTcLlDups(qryParms){
-        return this.doPut('traceableConfiguration/checkDupSNPNinLL',qryParms);
+    checkTcLlDups(qryParms) {
+        return this.doPut('traceableConfiguration/checkDupSNPNinLL', qryParms);
     }
-
     checkPartNumber (qryParms) {
-        return this.doPut('traceableConfiguration/validatePartNumber ',qryParms);
+        return this.doPut('traceableConfiguration/validatePartNumber ', qryParms);
     }
-
-    getIpStandardRemarkData(){
-        let params = {
-            businessUnit : this.getUser().getUserData()['businessUnit'],
+    getIpStandardRemarkData() {
+        const params = {
+            businessUnit: this.getUser().getUserData()['businessUnit'],
             masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit']
-        }
-
-        return this.doPut('getStandardRemarks',params);
+        };
+        return this.doPut('getStandardRemarks', params);
     }
+    getIpStandardRemarkMemo(qryParms) {
+        qryParms['businessUnit'] = this.getUser().getUserData()['businessUnit'];
 
-    getIpStandardRemarkMemo(qryParms){
-        qryParms['businessUnit']=this.getUser().getUserData()['businessUnit'];
-
-        return this.doPut('memo',qryParms);
+        return this.doPut('memo', qryParms);
     }
-
-    login(loginId, businessUnit){
-        return this.doPut('iframe/login',{"loginId": loginId, "businessUnit": businessUnit});
+    login(loginId, businessUnit) {
+        return this.doPut('iframe/login', { "loginId": loginId, "businessUnit": businessUnit });
     }
 
     // Start NonconformanceClosureController
@@ -142,9 +133,9 @@ class DataService{
             && nonconformCloseRequestDto.ncNumber
             && nonconformCloseRequestDto.securityGroups) {
             return this.doPut('getNonconformanceClosureInfo', nonconformCloseRequestDto);
-        }else {
-            $log.error("missing parameter in getNonconformanceClosureInfo", nonconformCloseRequestDto);
-            throw "missing parameter in getNonconformanceClosureInfo";
+        } else {
+            $log.error('missing parameter in getNonconformanceClosureInfo', nonconformCloseRequestDto);
+            throw 'missing parameter in getNonconformanceClosureInfo';
         }
     }
 
@@ -166,34 +157,31 @@ class DataService{
     //@RequestMapping(value = "/Nonconformances/CreateFromLinked", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO createNonconformanceFromLinked(@RequestBody NonconformanceLinkedCreateRequestDTO aRequest) {
     nonconformanceCreateFromLinked() {
-        throw "notimplemented";
-        var request = this.dto();
-
+        throw 'notimplemented';
+        const request = this.dto();
         return this.doPut('url', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/Create", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO createNonconformance(@RequestBody NonconformanceDTO aRequest) {
     nonconformanceCreate() {
-        throw "notimplemented";
-        var request = this.dto();
-
+        throw 'notimplemented';
+        const request = this.dto();
         return this.doPut('url', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/Update", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO updateNonconformance(@RequestBody NonconformanceDTO aRequest) {
     nonconformanceUpdate() {
-        throw "notimplemented";
-        var request = this.dto();
-
+        throw 'notimplemented';
+        const request = this.dto();
         return this.doPut('url', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/Get", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO getNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceGet() {
-        throw "notimplemented";
+        throw 'notimplemented';
         //var request =
 
         return this.doPut('Nonconformances/Get', request);
@@ -215,45 +203,40 @@ class DataService{
     //@RequestMapping(value = "/Nonconformances/ProcessToNextStatus", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO processToNextStatus(@RequestBody NonconformanceDTO aRequest) {
     nonconformanceProcessToNextStatus() {
-        throw "notimplemented";
-        var request = this.dto();
-
+        throw 'notimplemented';
+        const request = this.dto();
         return this.doPut('Nonconformances/ProcessToNextStatus', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/getNcType", method = RequestMethod.PUT)
     //public @ResponseBody NcType getNcType(@RequestBody NcTypeRequestDTO aRequest) {
     nonconformanceGetNcType() {
-        throw "notimplemented";
-        var request = this.dto();
-
+        throw 'notimplemented';
+        const request = this.dto();
         return this.doPut('url', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/DefectCodes", method = RequestMethod.PUT)
     //public @ResponseBody List<DefectCodeResponseDTO> getDefectCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
     nonconformanceDefectCodes() {
-        throw "notimplemented";
-        var request = this.dto();
-
+        throw 'notimplemented';
+        const request = this.dto();
         return this.doPut('url', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/DefectLocations", method = RequestMethod.PUT)
     //public @ResponseBody List<DefectLocationResponseDTO> getDefectLocations(@RequestBody SimpleCodeRequestDTO aRequest) {
     nonconformanceDefectLocations() {
-        throw "notimplemented";
-        var request = this.dto();
-
+        throw 'notimplemented';
+        const request = this.dto();
         return this.doPut('url', request);
     }
 
     //@RequestMapping(value = "/PortalNonconformances", method = RequestMethod.PUT)
     //public @ResponseBody List<PortalNonconformanceResponseDTO> getPortalNonconformances(@RequestBody PortalRequestDTO req){
     nonconformancePortalNonconformances() {
-        throw "notimplemented";
-        var request = this.dto();
-
+        throw 'notimplemented';
+        const request = this.dto();
         return this.doPut('url', request);
     }
 
@@ -264,9 +247,8 @@ class DataService{
     //@RequestMapping(value = "/getNonconformanceList", method = RequestMethod.PUT)
     //public NonconformanceListResponseDTO getNonconformanceList(@RequestBody NonconformanceListRequestDTO request) {
     nonconformanceListGet() {
-        var userData = this.getUser().getUserData();
-        var request = new NonconformanceListRequestDto();
-
+        const userData = this.getUser().getUserData();
+        const request = new NonconformanceListRequestDto();
         request.businessUnit = userData.businessUnit;
         request.businessUnit = userData.businessUnit;
         request.masterBusinessUnit = userData.masterBusinessUnit;
@@ -289,10 +271,10 @@ class DataService{
     //public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(@RequestBody NonconformanceTaskLoadRequestDTO request){
     nonconformanceTaskLoad(nonconformanceTaskLoadRequestDto) {
         // TODO remove hard coded values
-        nonconformanceTaskLoadRequestDto.businessUnit = 'DEM';
-        nonconformanceTaskLoadRequestDto.masterBusinessUnit = 'MBU';
-        nonconformanceTaskLoadRequestDto.loginId = 'jpc';
-        nonconformanceTaskLoadRequestDto.ncsn = 12225;
+        //nonconformanceTaskLoadRequestDto.businessUnit = 'DEM';
+        //nonconformanceTaskLoadRequestDto.masterBusinessUnit = 'MBU';
+        //nonconformanceTaskLoadRequestDto.loginId = 'jpc';
+        //nonconformanceTaskLoadRequestDto.ncsn = 12225;
 
         return this.doPut('loadNonconformanceTask', nonconformanceTaskLoadRequestDto);
     }
@@ -300,26 +282,21 @@ class DataService{
     //@RequestMapping(value = "/saveNonconformanceTask", method = RequestMethod.PUT)
     //public NonconformanceTaskSaveResponseDTO saveNonconformanceTask(@RequestBody NonconformanceTaskSaveRequestDTO request){
     nonconformanceTaskSave(nonconformanceTaskSaveRequestDto) {
-        return this.doPut('url', nonconformanceTaskSaveRequestDto);
+        return this.doPut('saveNonconformanceTask', nonconformanceTaskSaveRequestDto);
     }
 
     // Stop NonconformanceTaskController
 
     // Stop nonconformance
-
     getAdhocAttachment(attachmentRequest) {
         return this.doPut('getAttachment', attachmentRequest);
     }
-
     saveInspection(saveRequest) {
         return this.doPut('IPInspection/save', saveRequest);
     }
-
     applyChangesToTcConfiguration (saveRequest) {
         return this.doPut('traceableConfiguration/configurationApplyChanges', saveRequest);
     }
-
-
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

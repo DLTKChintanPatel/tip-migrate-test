@@ -75,7 +75,6 @@ class NcTaskPlanController extends NonConformanceController {
         //Date Inspected,   dateInspected
         //Inspected by,     inspectedBy
 
-
         const gridColumns = [
             {
                 alignment: 'center',
@@ -182,9 +181,16 @@ class NcTaskPlanController extends NonConformanceController {
             onSelectionChanged: function(e) {
                 //If navigating from one selection to another, send modifications from previously selected row to the database.
                 if (e.currentDeselectedRowKeys.length > 0) {
-                    debugger;
+                    //debugger;
                     $log.info('navigating away from: ', e.currentDeselectedRowKeys);
-                    this.vm.setNCTaskPlan(e.currentDeselectedRowKeys[0]);
+                    this.vm.setNCTaskPlan(e.currentDeselectedRowKeys[0]).then(result => {
+                        $log.info('onSelectionChanged', [result, e]);
+                        //debugger;
+                        e.selectedRowsData[0].dateCompleted = result.dateCompleted;
+                        e.selectedRowsData[0].dateInspected = result.dateInspected;
+                        //this.getNCTaskPlan();
+                        // update the row...
+                    });
                 }
             },
             paging: { pageSize: 5 },
@@ -214,7 +220,13 @@ class NcTaskPlanController extends NonConformanceController {
         //rStatus = 'A'.
 
 
+        //request.businessUnit = this.userData.businessUnit;
+        //request.masterBusinessUnit = this.userData.masterBusinessUnit;
+        var userData = this.vm.ncTaskPlanService.userData;
+
         const dispositionMemoRequestDto = new MemoRequestDto();
+        dispositionMemoRequestDto.businessUnit = userData.businessUnit;
+        dispositionMemoRequestDto.masterBusinessUnit = userData.masterBusinessUnit;
         dispositionMemoRequestDto.moduleType = 'NC';
         dispositionMemoRequestDto.mtsn = data.taskPlanMtsn;
         dispositionMemoRequestDto.rStatus = 'A';
@@ -231,15 +243,15 @@ class NcTaskPlanController extends NonConformanceController {
         //moduleTpe = 'NC'
         //rStatus = 'A'
         const resultMemoRequestDto = new MemoRequestDto();
+        resultMemoRequestDto.businessUnit = userData.businessUnit;
+        resultMemoRequestDto.masterBusinessUnit = userData.masterBusinessUnit;
         resultMemoRequestDto.moduleType = 'NC';
-        // TODO need to find the resultMtsn
-        //debugger;
         resultMemoRequestDto.mtsn = data.resultMtsn;
         resultMemoRequestDto.rStatus = 'A';
 
+        //todo UNCOMMENT THIS ONCE THE SERVICE IS FIXED
         this.vm.ncTaskPlanService.getMemoText(resultMemoRequestDto)
             .then(response => {
-                //debugger;
                 this.vm.resultsMemo = response.text;
                 this.vm.resultsMemoOriginal = response.text;
             });
@@ -286,38 +298,37 @@ class NcTaskPlanController extends NonConformanceController {
         //      Set the Inspection Complete column to editable.
         const isTaskCompleteEditable = function(taskPlanType) {
             switch (taskPlanType) {
-            case 'T':
-                return true;
-            case 'I':
-                return false;
-            case 'B':
-                return true;
-            default:
-                debugger;
-                $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
-                return false;
+                case 'T':
+                    return true;
+                case 'I':
+                    return false;
+                case 'B':
+                    return true;
+                default:
+                    //debugger;
+                    $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                    return false;
             }
         };
         const isInspectionCompleteEditable = function(taskPlanType) {
             switch (taskPlanType) {
-            case 'T':
-                return false;
-            case 'I':
-                return true;
-            case 'B':
-                return true;
-            default:
-                debugger;
-                $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
-                return false;
+                case 'T':
+                    return false;
+                case 'I':
+                    return true;
+                case 'B':
+                    return true;
+                default:
+                    //debugger;
+                    $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
+                    return false;
             }
         };
 
         if (angular.equals(dataField, 'inspectCompleteBool')) {
-            debugger;
             if (isInspectionCompleteEditable(data.taskPlanType)) {
                 if (data.skillLevel === null || hasSkillz) {
-                    debugger;
+                    //debugger;
                     clickedCell.data.inspectCompleteBool = !clickedCell.data.inspectCompleteBool;
                     if (clickedCell.data.inspectCompleteBool) {
                         // If the user checks the Inspection Complete checkbox then set inspectedBy to current users loginId.
@@ -333,12 +344,14 @@ class NcTaskPlanController extends NonConformanceController {
                 } else {
                     window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
                 }
+            } else {
+                $log.info('InspectionComplete is not editable due to taskPlanType', data.taskPlanType);
             }
         } else if (angular.equals(dataField, 'taskCompleteBool')) {
-            debugger;
+            //debugger;
             if (isTaskCompleteEditable(data.taskPlanType)) {
                 if (data.skillLevel === null || hasSkillz) {
-                    debugger;
+                    //debugger;
                     clickedCell.data.taskCompleteBool = !clickedCell.data.taskCompleteBool;
                     if (clickedCell.data.taskCompleteBool) {
                         // If the user checks the Task Complete checkbox then set completedBy to current users loginId.
@@ -354,6 +367,8 @@ class NcTaskPlanController extends NonConformanceController {
                 } else {
                     window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
                 }
+            } else {
+                $log.info('TaskComplete is not editable due to taskPlanType', data.taskPlanType);
             }
         } else {
             $log.info('Not processing cellclick for dataField: ', dataField);
@@ -374,26 +389,17 @@ class NcTaskPlanController extends NonConformanceController {
                 this.ncGridConfiguration = this.gridConfiguration;
             });
     }
-    setNCTaskPlan(data) {
-        $log.info('setNCTaskPlan data', data);
-        debugger;
-        data.businessUnit = this.dataService.getUser().getUserData().businessUnit;
-        data.updateDateInspected = (data.updateDateInspected) ? true : false;
-        data.updateDateCompleted = (data.updateDateCompleted) ? true : false;
+    setNCTaskPlan(taskPlanDto) {
+        $log.info('setNCTaskPlan data', taskPlanDto);
 
         //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
-        data.taskComplete = (data.taskCompleteBool === true ? 'T' : 'F');
-        data.inspectComplete = (data.inspectCompleteBool === true ? 'T' : 'F');
+        taskPlanDto.taskComplete = (taskPlanDto.taskCompleteBool === true ? 'T' : 'F');
+        taskPlanDto.inspectComplete = (taskPlanDto.inspectCompleteBool === true ? 'T' : 'F');
 
+        var resultsText = this.resultsMemo;
+        var resultsMemoOriginal = this.resultsMemoOriginal;
 
-        //data.resultsText = (this.dispositionTaskInstructionsText == null ? '' : this.dispositionTaskInstructionsText);
-        //data.resultsText = (this.dispositionTaskInstructionsText == null ? '' : this.dispositionTaskInstructionsText);
-        //data.resultsText = (this.dispositionTaskInstructionsText == null ? '' : this.dispositionTaskInstructionsText);
-
-        this.ncTaskPlanService.setNonconformanceTask(data)
-            .then(response => {
-                return;
-            });
+        return this.ncTaskPlanService.setNonconformanceTask(taskPlanDto, resultsText, resultsMemoOriginal);
     }
 }
 
