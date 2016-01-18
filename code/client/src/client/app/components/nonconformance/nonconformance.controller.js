@@ -45,8 +45,8 @@ class NonConformanceController extends ComponentController{
             $log.info("navigateToSerialNumbersAssign", data );
             this.$state.go("app.nonconformance.ncserialnumbersassign", { data: data });
         }
-        this.navigateToTaskPlan=(ncList, allowEditKeyTaskData) => {
-            var param = { ncList:ncList, allowEditKeyTaskData: allowEditKeyTaskData};
+        this.navigateToTaskPlan=(nonconformCloseResponseDto) => {
+            var param = { nonconformCloseResponseDto:nonconformCloseResponseDto};
             $log.info("navigateToTaskPlan", param );
             this.$state.go("app.nonconformance.nctaskplan", param);
         }

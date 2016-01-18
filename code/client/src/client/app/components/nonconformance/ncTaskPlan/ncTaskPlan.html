@@ -8,11 +8,11 @@
     <div class="row">
         <form class="form-horizontal">
             <label for="ncNumber" class="col-xs-2 control-label margin2">NC Number</label>
-            <div class="col-xs-1 margin2">
+            <div class="col-xs-2 margin2">
                 <input type="text" class="form-control input-sm" id="ncNumber" ng-model="vm.ncNumber" readonly>
             </div>
 
-            <label for="ncStatus" class="col-xs-2 control-label">Status</label>
+            <label for="ncStatus" class="col-xs-1 control-label">Status</label>
             <div class="col-xs-2">
                 <input type="text" class="form-control input-sm" id="ncStatus" ng-model="vm.ncStatus" readonly>
             </div>
@@ -22,7 +22,7 @@
                 <input type="text" class="form-control input-sm" id="ncDisposition" ng-model="vm.dispositionCode" readonly>
             </div>
             <div class="col-xs-2">
-                <p class="form-control-static">{{vm.dispositionCauseDescription}}</p>
+                <span class="form-control-static">{{vm.dispositionCauseDescription}}</span>
             </div>
         </form>
     </div>
@@ -42,7 +42,7 @@
             <form>
                 <div class="form-group margin2">
                     <h5 class="margin2"> Disposition Task Instructions</h5>
-                    <textarea class="form-control" rows="3" readonly id="inputDispositionTaskInstructions">{{vm.memoText}}</textarea>
+                    <textarea class="form-control" rows="3" readonly id="inputDispositionTaskInstructions" ng-model="vm.dispositionTaskInstructionsMemo"></textarea>
                 </div>
             </form>
         </div>
@@ -50,7 +50,7 @@
             <form>
                 <div class="form-group margin2">
                     <h5 class="margin2">Results</h5>
-                    <textarea class="form-control" ng-readonly="vm.resultsReadOnly" rows="3" id="inputResults"></textarea>
+                    <textarea class="form-control" ng-readonly="vm.resultsMemoIsReadOnly" rows="3" id="inputResults" ng-model="vm.resultsMemo"></textarea>
                 </div>
             </form>
         </div>

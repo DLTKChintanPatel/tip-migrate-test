@@ -1,0 +1,23 @@
+﻿'use strict';
+
+import BaseDto from './baseDto';
+
+class NonconformanceTaskSaveRequestDto extends BaseDto{
+    constructor() {
+        super();
+        this.businessUnit = null;
+        this.completedBy = null;
+        this.inspectComplete = null;
+        this.inspectedBy = null;
+        this.isResultTextRevised = null;
+        this.ncsn = null;
+        this.ncTaskPlanPk = null;
+        this.resultsText = null;
+        this.taskComplete = null;
+        this.tpsn = null;
+        this.updateDateCompleted = null;
+        this.updateDateInspected = null;
+    }
+}
+
+export default NonconformanceTaskSaveRequestDto;
