@@ -20,6 +20,7 @@ public class TaskPlanDataDTO extends BaseDTO{
     private Date dateInspected;
     private String inspectedBy;
     private Long taskPlanMtsn;
+    private Long resultMtsn; 
     private Long attachGrpTaskPlan;
     private Long attachGrpResult;
     private Long taskSequence;
@@ -69,6 +70,8 @@ public class TaskPlanDataDTO extends BaseDTO{
             this.tpsn = ((BigDecimal)queryResult[24]).longValueExact();
         if (queryResult[25] != null)
             this.ncsn = ((BigDecimal)queryResult[25]).longValueExact();
+        if (queryResult[26] != null)
+            this.resultMtsn = ((BigDecimal)queryResult[26]).longValueExact();
     }
 
     public String getTaskCode() {
@@ -173,6 +176,14 @@ public class TaskPlanDataDTO extends BaseDTO{
 
     public void setTaskPlanMtsn(Long taskPlanMtsn) {
         this.taskPlanMtsn = taskPlanMtsn;
+    }
+
+    public Long getResultMtsn() {
+        return resultMtsn;
+    }
+
+    public void setgetResultMtsn(Long resultMtsn) {
+        this.resultMtsn = resultMtsn;
     }
 
     public Long getAttachGrpTaskPlan() {
