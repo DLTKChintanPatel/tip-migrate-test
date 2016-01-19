@@ -654,8 +654,8 @@ public class InspectionService {
             boolean loadThisCrit = true;
             boolean loadCritHidden = false;
 
-            int qtyCompare = ipCriteria.getQuantity().compareTo(new BigDecimal(0L));
-
+            int qtyCompare = ((new BigDecimal(0L)).compareTo(ipCriteria.getQuantity()));
+            
             BigDecimal totalQuantity = ipCriteria.getQuantityCount().add(new BigDecimal(lotQty));
 
             int totalQtyCompare = totalQuantity.compareTo(ipCriteria.getQuantity());
@@ -669,13 +669,13 @@ public class InspectionService {
             if (("E".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateExpires().before(currentDBDate)))) {
                 loadThisCrit = false;
             }
-            if (("E".equals(ipCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == 1))) {
+            if (("E".equals(ipCriteria.getPeriodType()) && (qtyCompare == -1) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == 1))) {
                 loadThisCrit = false;
             }
             if (("E".equals(ipCriteria.getPeriodType()) && ("L".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == 1))) {
                 loadThisCrit = false;
             }
-            if (("Q".equals(ipCriteria.getPeriodType()) && ("P".equals(ipCriteria.getQuantityType())) && (qtyCompare == 1))) {
+            if (("Q".equals(ipCriteria.getPeriodType()) && ("P".equals(ipCriteria.getQuantityType())) && (qtyCompare == -1))) {
                 loadCritHidden = true;
             }
             if (("Q".equals(ipCriteria.getPeriodType()) && ("L".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == -1))) {
