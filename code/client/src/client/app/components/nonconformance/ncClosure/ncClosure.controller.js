@@ -102,11 +102,11 @@ class NcClosureController extends NonConformanceController {
                     this.updateLineLetter(0);
                 }
 
-                this.assignedTo = data.ncWhoResp || 'null';
-                this.letterHighest = data.highestLetter || 'null';
-                this.ncNumber = data.ncnumber || 'null';
-                this.ncQuantity = data.ncLotQty || 'null';
-                this.ncStatus = data.ncStatus || 'null';
+                this.assignedTo = data.ncWhoResp || '';
+                this.letterHighest = data.highestLetter || '';
+                this.ncNumber = data.ncnumber || '';
+                this.ncQuantity = data.ncLotQty || '';
+                this.ncStatus = data.ncStatus || '';
 
                 //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
                 if (data.ncStatus.toLowerCase() === 'cls') {
@@ -224,7 +224,7 @@ class NcClosureController extends NonConformanceController {
                 nonconformCloseSaveRequestDto.attachmentGrp = this.currentLineLetter.attachmentGrp;
                 nonconformCloseSaveRequestDto.businessUnit = this.userData.businessUnit;
                 nonconformCloseSaveRequestDto.closeMtsn = this.currentLineLetter.closeMtsn;
-                nonconformCloseSaveRequestDto.closureText = this.closureComments === 'null' ? '' : this.closureComments;
+                nonconformCloseSaveRequestDto.closureText = this.closureComments;
                 nonconformCloseSaveRequestDto.isTextRevised = isTextRevised ? 'T' : 'F';
                 nonconformCloseSaveRequestDto.loginId = this.userData.loginId;
                 nonconformCloseSaveRequestDto.ncLineClsPk = this.currentLineLetter.ncLineClsPk;
@@ -295,7 +295,7 @@ class NcClosureController extends NonConformanceController {
             request.attachmentGrp = this.currentLineLetter.attachmentGrp;
             request.businessUnit = this.userData.businessUnit;
             request.closeMtsn = this.currentLineLetter.closeMtsn;
-            request.closureText = this.closureComments === 'null' ? '' : this.closureComments;
+            request.closureText = this.closureComments;
             request.isTextRevised = (this.closureComments !== this.originalClosureComments);
             request.loginId = this.userData.loginId;
             request.masterBusinessUnit = this.userData.masterBusinessUnit;
@@ -418,23 +418,23 @@ class NcClosureController extends NonConformanceController {
 
             $log.info('currentLineLetter and currentLineLetterIndex', [this.currentLineLetter, this.currentLineLetterIndex]);
 
-            this.causeCode = this.currentLineLetter.causeCode || 'null';
-            this.causeDescription = this.currentLineLetter.causeLongDesc || 'null';
-            this.componentPart = this.currentLineLetter.dispPn || 'null';
-            this.componentSerialNumber = this.currentLineLetter.dispPnSn || 'null';
-            this.costOfQuality = this.currentLineLetter.costOfQuality || 'null';
-            this.defectCode = this.currentLineLetter.defectCode || 'null';
-            this.defectCodeDescription = this.currentLineLetter.defLongDesc || 'null';
-            this.defectLocation = this.currentLineLetter.defectLocation || 'null';
-            this.defectQuantity = this.currentLineLetter.defectQty || 'null';
-            this.dispositionCauseDescription = this.currentLineLetter.disLongDesc || 'null';
-            this.dispositionCode = this.currentLineLetter.disposition || 'null';
-            this.letterCurrent = this.currentLineLetter.ncLetter || 'null';
-            this.lhQuantity = this.currentLineLetter.lineQty || 'null';
-            this.ncChild = this.currentLineLetter.childDocNcsn || 'null';
-            this.physicalQuantity = this.currentLineLetter.physicalQty || 'null';
-            this.referenceDesignator = this.currentLineLetter.referenceDesignator || 'null';
-            this.status = this.currentLineLetter.childStatus || 'null';
+            this.causeCode = this.currentLineLetter.causeCode;
+            this.causeDescription = this.currentLineLetter.causeLongDesc;
+            this.componentPart = this.currentLineLetter.dispPn;
+            this.componentSerialNumber = this.currentLineLetter.dispPnSn;
+            this.costOfQuality = this.currentLineLetter.costOfQuality;
+            this.defectCode = this.currentLineLetter.defectCode;
+            this.defectCodeDescription = this.currentLineLetter.defLongDesc;
+            this.defectLocation = this.currentLineLetter.defectLocation;
+            this.defectQuantity = this.currentLineLetter.defectQty;
+            this.dispositionCauseDescription = this.currentLineLetter.disLongDesc;
+            this.dispositionCode = this.currentLineLetter.disposition;
+            this.letterCurrent = this.currentLineLetter.ncLetter;
+            this.lhQuantity = this.currentLineLetter.lineQty;
+            this.ncChild = this.currentLineLetter.childDocNcsn;
+            this.physicalQuantity = this.currentLineLetter.physicalQty;
+            this.referenceDesignator = this.currentLineLetter.referenceDesignator;
+            this.status = this.currentLineLetter.childStatus;
 
             //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
             // TODO this needs to be updated when the nc line letter changes
@@ -460,7 +460,7 @@ class NcClosureController extends NonConformanceController {
 
             dataService.getMemo(closureCommentsMemoRequest)
                 .then(result => {
-                    this.closureComments = this.originalClosureComments = result.data.text || 'null';
+                    this.closureComments = this.originalClosureComments = result.data.text;
                     $log.info('closureCommentsMemo', [closureCommentsMemoRequest, result]);
                 });
 
@@ -474,7 +474,7 @@ class NcClosureController extends NonConformanceController {
 
             dataService.getMemo(dispositionInstructionsMemoRequest)
                 .then(result => {
-                    this.dispositionInstructions = result.data.text || 'null';
+                    this.dispositionInstructions = result.data.text;
                     $log.info('dispositionInstructionsMemo', [dispositionInstructionsMemoRequest, result]);
                 });
 
@@ -488,7 +488,7 @@ class NcClosureController extends NonConformanceController {
 
             dataService.getMemo(nonconformanceDescriptionMemoRequest)
                 .then(result => {
-                    this.ncDescription = result.data.text || 'null';
+                    this.ncDescription = result.data.text;
                     $log.info('nonconformanceDescriptionMemo', [nonconformanceDescriptionMemoRequest, result]);
                 });
         };
