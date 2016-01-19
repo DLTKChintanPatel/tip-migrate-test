@@ -84,7 +84,7 @@ class NcClosureController extends NonConformanceController {
 
         dataService.nonconformanceClosureGet(nonconformCloseRequestDto)
             .then(response => {
-                //This screen is launched only from the Nonconformance Status Listing screen (issue 31165) when the user clicks on a row with an NC Status = ‘WCL’ or ‘CLS’.
+                //This screen is launched only from the Nonconformance Status Listing screen (issue 31165) when the user clicks on a row with an NC Status = ï¿½WCLï¿½ or ï¿½CLSï¿½.
                 //The listing screen passes over the ncNumber and businessUnit of the selected row.
                 //Using that data and the loginId & security groups from the current logged in user,
                 //call the getNonconformanceClosureInfo server service and use the NonconformCloseResponseDTO to populate the screen .
@@ -198,7 +198,7 @@ class NcClosureController extends NonConformanceController {
         //Update the revision field with the revision response value and update the Closure Comments text area using the closeMtsn return value.
         //Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
 
-        //If the web page receives a message via PostMessage() saying “iframe_close”  then the inspection state will be saved just as if the user pressed the "save" button.
+        //If the web page receives a message via PostMessage() saying ï¿½iframe_closeï¿½  then the inspection state will be saved just as if the user pressed the "save" button.
         //In this in case the host system is closing the iframe suddenly for some reason.
 
         this.clickReassign = () => {
@@ -454,7 +454,7 @@ class NcClosureController extends NonConformanceController {
             const closureCommentsMemoRequest = new MemoRequestDto();
 
             closureCommentsMemoRequest.rStatus = 'A';
-            closureCommentsMemoRequest.mtsn = this.currentLineLetter.closeMtsn;
+            closureCommentsMemoRequest.mtsn = this.currentLineLetter.closeMtsn || 0;
             closureCommentsMemoRequest.moduleType = 'NC';
             closureCommentsMemoRequest.businessUnit = this.userData.businessUnit;
 
@@ -468,7 +468,7 @@ class NcClosureController extends NonConformanceController {
             //Pass in to the method the rStatus = 'A', mtsn = NCLetter.dispMtsn and 'NC' for the moduleType.
             const dispositionInstructionsMemoRequest = new MemoRequestDto();
             dispositionInstructionsMemoRequest.rStatus = 'A';
-            dispositionInstructionsMemoRequest.mtsn = this.currentLineLetter.dispMtsn;
+            dispositionInstructionsMemoRequest.mtsn = this.currentLineLetter.dispMtsn || 0;
             dispositionInstructionsMemoRequest.moduleType = 'NC';
             dispositionInstructionsMemoRequest.businessUnit = this.userData.businessUnit;
 
@@ -482,7 +482,7 @@ class NcClosureController extends NonConformanceController {
             //Pass in to the method the rStatus = 'A', mtsn = NCLetter.nclineMtsn and 'NC' for the moduleType.
             const nonconformanceDescriptionMemoRequest = new MemoRequestDto();
             nonconformanceDescriptionMemoRequest.rStatus = 'A';
-            nonconformanceDescriptionMemoRequest.mtsn = this.currentLineLetter.nclineMtsn;
+            nonconformanceDescriptionMemoRequest.mtsn = this.currentLineLetter.nclineMtsn || 0;
             nonconformanceDescriptionMemoRequest.moduleType = 'NC';
             nonconformanceDescriptionMemoRequest.businessUnit = this.userData.businessUnit;
 
