@@ -127,7 +127,8 @@ public class NonconformanceClosureService {
         if ("".equals(isTextRevised)) isTextRevised = null;
         if ("".equals(loginId)) loginId = null;
         if ("T".equals(isTextRevised)){
-            response.setCloseMtsn(memosDAO.updateMemo("NC", closureText, businessUnit, closeMtsn));
+            closeMtsn = memosDAO.updateMemo("NC", closureText, businessUnit, closeMtsn);
+            response.setCloseMtsn(closeMtsn);
         }
         response.setRevision(revision+1);
         boolean result = nonconformanceClosureDAO.updateNCLineCls(ncLineClsPk, closeMtsn, isTextRevised, revision, loginId, attachmentGrp);
