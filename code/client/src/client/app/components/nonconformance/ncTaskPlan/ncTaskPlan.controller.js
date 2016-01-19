@@ -175,38 +175,42 @@ class NcTaskPlanController extends NonConformanceController {
             columnAutoWidth: true,
             columns: gridColumns,
             dataSource: this.gridDataSourceConfiguration,
-            editing: { editMode: 'cell', editEnabled: true },
+            editing: { mode: 'cell', allowUpdating: true },
             onCellClick: this.onCellClick,
             onRowClick: this.onRowClick,
             onSelectionChanged: this.onSelectionChanged,
             paging: { pageSize: 5 },
             rowAlternationEnabled: true,
             selection: { mode: 'single' },
-            wordWrapEnabled: true,
+            wordWrapEnabled: true
         };
         return result;
     }
     onSelectionChanged(e) {
-        return;
         //If navigating from one selection to another, send modifications from previously selected row to the database.
         if (e.currentDeselectedRowKeys.length > 0) {
-
             $log.info('navigating away from: ', e.currentDeselectedRowKeys);
-            this.vm.setNCTaskPlan(e.currentDeselectedRowKeys[0]).then(result => {
-                if (!result) {
-                    return;
-                }
-                $log.info('onSelectionChanged', [result, e]);
+            if (!e.currentDeselectedRowKeys[0].updateDateCompleted &&
+                !e.currentDeselectedRowKeys[0].updateDateInspected &&
+                this.vm.resultsMemo === this.vm.resultsMemoOriginal) {
+                $log.info("nothing has changed so don't call the server");
+                return;
+            }
+            this.vm.setNCTaskPlan(e.currentDeselectedRowKeys[0])
+                .then(result => {
 
-                e.selectedRowsData[0].dateCompleted = result.dateCompleted;
-                e.selectedRowsData[0].dateInspected = result.dateInspected;
-                //this.getNCTaskPlan();
-                // update the row...
-            });
+                    if (!result) {
+                        return;
+                    }
+                    $log.info('onSelectionChanged', [result, e]);
+
+                    e.selectedRowsData[0].dateCompleted = result.dateCompleted;
+                    e.selectedRowsData[0].dateInspected = result.dateInspected;
+                    e.selectedRowsData[0].taskPlanMtsn = result.resultMtsn;
+                });
         }
     }
     onRowClick(e) {
-        return;
         //As the user navigates from row to row on the grid the view will update based on the grid row selected.
         //The Dispostion Task Instruction memo text area and Attachment bar will update.
         //Call getMemoText service using the taskPlanMtsn, businessUnit, moduleTpe = 'NC' and rStatus = 'A'. (getMemoText Issue 31035 - attachments will be handled by issue 31036)
@@ -219,21 +223,25 @@ class NcTaskPlanController extends NonConformanceController {
         }
 
         if (isUndefinedOrNull(e.data)) {
+
             return;
         }
+
         const data = e.data;
         this.vm.dispositionCode = data.disposition;
         this.vm.dispositionCauseDescription = data.disLongDesc;
+        $log.info('disposition data', [data.disposition, data.disLongDesc]);
 
         // The Results text area will not be allowed to be edited if taskComplete or inspectComplete = 'T'.
         this.vm.resultsMemoIsReadOnly = data.taskCompleteBool || data.inspectCompleteBool;
+        $log.info('resultsMemoIsReadOnly', this.vm.resultsMemoIsReadOnly);
+
         //The Dispostion Task Instruction memo text area and Attachment bar will update.
         //Call getMemoText service using the
         //taskPlanMtsn
         //businessUnit
         //moduleTpe = 'NC'
         //rStatus = 'A'.
-
 
         //request.businessUnit = this.userData.businessUnit;
         //request.masterBusinessUnit = this.userData.masterBusinessUnit;
@@ -265,12 +273,13 @@ class NcTaskPlanController extends NonConformanceController {
 
         this.vm.ncTaskPlanService.getMemoText(resultMemoRequestDto)
             .then(response => {
-                this.vm.resultsMemo = response.text;
-                this.vm.resultsMemoOriginal = response.text;
+                this.vm.resultsMemo = this.vm.resultsMemoOriginal = response.text;
             });
     }
     onCellClick(clickedCell) {
-        return;
+        //NOTE: cellClick fires before rowClick.
+        //http://js.devexpress.com/Documentation/ApiReference/UI_Widgets/dxDataGrid/Events/?version=15_2&approach=AngularJS#cellClick
+        $log.info('onCellClick', clickedCell);
         //if (!clickedCell.row || !clickedCell.row.dataIndex) {
         //    return;
         //}
@@ -282,6 +291,7 @@ class NcTaskPlanController extends NonConformanceController {
         if (this.vm.ncStatus !== 'WCL' || this.vm.allowEditKeyTaskData !== 'T') {
             return;
         }
+        return;
         const column = clickedCell.column;
         const dataField = column.dataField;
         const data = clickedCell.data;
@@ -415,12 +425,7 @@ class NcTaskPlanController extends NonConformanceController {
         const resultsText = this.resultsMemo;
         const resultsMemoOriginal = this.resultsMemoOriginal;
 
-        return this.ncTaskPlanService.setNonconformanceTask(taskPlanDto, resultsText, resultsMemoOriginal)
-            .then(response => {
-                if (response) {
-
-                }
-            });
+        return this.ncTaskPlanService.setNonconformanceTask(taskPlanDto, resultsText, resultsMemoOriginal);
     }
 }
 
