@@ -6,18 +6,18 @@ import NonconformanceTaskSaveRequestDto from '../../../common/dataservice/dataTr
 
 
 class NcTaskPlanService {
-    constructor(dataService) {
+    constructor(dataService, $q) {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
+        this.$q = $q;
     }
 
     // mtsn, moduleType, rStatus
-//request.businessUnit = this.userData.businessUnit;
-//request.mtsn = data.mtsn;
-//request.masterBusinessUnit = this.userData.masterBusinessUnit;
-//request.moduleType = data.moduleType;
-//request.rStatus = data.rStatus;
-
+    //request.businessUnit = this.userData.businessUnit;
+    //request.mtsn = data.mtsn;
+    //request.masterBusinessUnit = this.userData.masterBusinessUnit;
+    //request.moduleType = data.moduleType;
+    //request.rStatus = data.rStatus;
     getMemoText(memoRequestDto) {
         return this.dataService.getMemo(memoRequestDto)
             .then(result => { return result.data });
@@ -56,22 +56,21 @@ class NcTaskPlanService {
         request.tpsn = taskPlanDto.tpsn;
         request.updateDateCompleted = taskPlanDto.updateDateCompleted || false;
         request.updateDateInspected = taskPlanDto.updateDateInspected || false;
-        $log.info("setNonconformanceTask: request", request);
-
-        // TODO send a resolved defer if we don't need to save
-        //if (request.isResultTextRevised === 'F' && !request.updateDateCompleted && !request.updateDateInspected) {
-        //    $log.warn('nothing has changed. no save required.');
-        //    return null;
-        //}
+        $log.info('setNonconformanceTask: request', request);
 
         return this.dataService.nonconformanceTaskSave(request)
             .then(response => {
-                $log.info("setNonconformanceTask: response", response);
+                // TODO do some error checking
+                if (response.data.message) {
+                    $log.error('setNonconformanceTask: response', response);
+                }else{
+                    $log.info('setNonconformanceTask: response', response);
+                }
                 return response.data;
             });
     }
-    static factory (dataService) {
-        return new NcTaskPlanService(dataService);
+    static factory (dataService, $q) {
+        return new NcTaskPlanService(dataService, $q);
     }
 }
 
