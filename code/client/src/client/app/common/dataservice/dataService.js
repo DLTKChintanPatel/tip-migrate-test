@@ -65,6 +65,7 @@ class DataService {
             throw 'getMemo::memoRequestDto missing rStatus';
         }
         if (this.isUndefinedOrNull(memoRequestDto.mtsn)) {
+            debugger;
             throw 'getMemo::memoRequestDto missing mtsn';
         }
 
@@ -270,12 +271,6 @@ class DataService {
     //@RequestMapping(value = "/loadNonconformanceTask", method = RequestMethod.PUT)
     //public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(@RequestBody NonconformanceTaskLoadRequestDTO request){
     nonconformanceTaskLoad(nonconformanceTaskLoadRequestDto) {
-        // TODO remove hard coded values
-        //nonconformanceTaskLoadRequestDto.businessUnit = 'DEM';
-        //nonconformanceTaskLoadRequestDto.masterBusinessUnit = 'MBU';
-        //nonconformanceTaskLoadRequestDto.loginId = 'jpc';
-        //nonconformanceTaskLoadRequestDto.ncsn = 12225;
-
         return this.doPut('loadNonconformanceTask', nonconformanceTaskLoadRequestDto);
     }
 

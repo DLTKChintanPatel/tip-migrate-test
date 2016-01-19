@@ -61,7 +61,11 @@ class NcTaskPlanService {
         return this.dataService.nonconformanceTaskSave(request)
             .then(response => {
                 // TODO do some error checking
-                $log.info('setNonconformanceTask: response', response);
+                if (response.data.message) {
+                    $log.error('setNonconformanceTask: response', response);
+                }else{
+                    $log.info('setNonconformanceTask: response', response);
+                }
                 return response.data;
             });
     }
