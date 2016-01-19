@@ -181,14 +181,14 @@ class NcTaskPlanController extends NonConformanceController {
             onSelectionChanged: function(e) {
                 //If navigating from one selection to another, send modifications from previously selected row to the database.
                 if (e.currentDeselectedRowKeys.length > 0) {
-                    //debugger;
+
                     $log.info('navigating away from: ', e.currentDeselectedRowKeys);
                     this.vm.setNCTaskPlan(e.currentDeselectedRowKeys[0]).then(result => {
                         if (!result) {
                             return;
                         }
                         $log.info('onSelectionChanged', [result, e]);
-                        //debugger;
+
                         e.selectedRowsData[0].dateCompleted = result.dateCompleted;
                         e.selectedRowsData[0].dateInspected = result.dateInspected;
                         //this.getNCTaskPlan();
@@ -204,7 +204,7 @@ class NcTaskPlanController extends NonConformanceController {
         return result;
     }
     onRowClick(e) {
-        //debugger;
+
         //As the user navigates from row to row on the grid the view will update based on the grid row selected.
         //The Dispostion Task Instruction memo text area and Attachment bar will update.
         //Call getMemoText service using the taskPlanMtsn, businessUnit, moduleTpe = 'NC' and rStatus = 'A'. (getMemoText Issue 31035 - attachments will be handled by issue 31036)
@@ -268,9 +268,8 @@ class NcTaskPlanController extends NonConformanceController {
             });
     }
     onCellClick(clickedCell) {
-        //debugger;
+
         //if (!clickedCell.row || !clickedCell.row.dataIndex) {
-        //    debugger;
         //    return;
         //}
 
@@ -322,7 +321,7 @@ class NcTaskPlanController extends NonConformanceController {
             case 'B':
                 return true;
             default:
-                //debugger;
+
                 $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
                 return false;
             }
@@ -336,7 +335,7 @@ class NcTaskPlanController extends NonConformanceController {
             case 'B':
                 return true;
             default:
-                //debugger;
+
                 $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
                 return false;
             }
@@ -345,7 +344,7 @@ class NcTaskPlanController extends NonConformanceController {
         if (angular.equals(dataField, 'inspectCompleteBool')) {
             if (isInspectionCompleteEditable(data.taskPlanType)) {
                 if (data.skillLevel === null || hasSkillz) {
-                    //debugger;
+
                     clickedCell.data.inspectCompleteBool = !clickedCell.data.inspectCompleteBool;
                     if (clickedCell.data.inspectCompleteBool) {
                         // If the user checks the Inspection Complete checkbox then set inspectedBy to current users loginId.
@@ -365,10 +364,10 @@ class NcTaskPlanController extends NonConformanceController {
                 $log.info('InspectionComplete is not editable due to taskPlanType', data.taskPlanType);
             }
         } else if (angular.equals(dataField, 'taskCompleteBool')) {
-            //debugger;
+
             if (isTaskCompleteEditable(data.taskPlanType)) {
                 if (data.skillLevel === null || hasSkillz) {
-                    //debugger;
+
                     clickedCell.data.taskCompleteBool = !clickedCell.data.taskCompleteBool;
                     if (clickedCell.data.taskCompleteBool) {
                         // If the user checks the Task Complete checkbox then set completedBy to current users loginId.
@@ -413,11 +412,11 @@ class NcTaskPlanController extends NonConformanceController {
         taskPlanDto.inspectComplete = (taskPlanDto.inspectCompleteBool === true ? 'T' : 'F');
         const resultsText = this.resultsMemo;
         const resultsMemoOriginal = this.resultsMemoOriginal;
-        //debugger;
+
         return this.ncTaskPlanService.setNonconformanceTask(taskPlanDto, resultsText, resultsMemoOriginal)
             .then(response => {
                 if (response) {
-                    //debugger;
+
                 }
             });
     }

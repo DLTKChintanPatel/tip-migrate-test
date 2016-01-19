@@ -45,7 +45,6 @@ class NcListController extends NonConformanceController {
             allowColumnReordering: true,
             allowColumnResizing: true,
             //cellClick: (e) => {
-            //    debugger;
             //},
             columns: [
                 {
@@ -152,7 +151,7 @@ class NcListController extends NonConformanceController {
                 } else {
                     $log.info('data.nonconformanceList is null');
                 }
-                
+
                 var serialnumbersHost = lodash.uniq(this.dataservice.getUser().getSerials());
                 // set button
                 //7. If all serial numbers from the host are allocated on the Nonconformances listed then disable the NC Create button.
@@ -172,8 +171,8 @@ class NcListController extends NonConformanceController {
                     $log.info('All Serial Numbers are allocated so create nc is NOT allowed');
                 } else {
                     $log.info('Not all Serial Numbers are allocated so create nc is allowed');
-                }                
-                
+                }
+
                 // data.nonconformanceList = lodash.remove(data.nonconformanceList, function(row) {
                 //     const status = row.ncStatus.toLowerCase();
                 //     return status === 'cls' || status === 'new' || status === 'wcl';
