@@ -38,7 +38,7 @@ class NcClosureController extends NonConformanceController {
         this.userData = this.user.getUserData();
 
         this.ncNumber = null;
-        this.ncQuantity = null;
+        this.ncQtyNc = null;
         this.ncStatus = null;
         this.assignedTo = null;
         this.letterCurrent = null;
@@ -105,7 +105,7 @@ class NcClosureController extends NonConformanceController {
                 this.assignedTo = data.ncWhoResp || '';
                 this.letterHighest = data.highestLetter || '';
                 this.ncNumber = data.ncnumber || '';
-                this.ncQuantity = data.ncLotQty || '';
+                this.ncQtyNc = data.ncQtyNc || '';
                 this.ncStatus = data.ncStatus || '';
 
                 //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
