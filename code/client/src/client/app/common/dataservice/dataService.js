@@ -65,6 +65,7 @@ class DataService {
             throw 'getMemo::memoRequestDto missing rStatus';
         }
         if (this.isUndefinedOrNull(memoRequestDto.mtsn)) {
+            debugger;
             throw 'getMemo::memoRequestDto missing mtsn';
         }
 
@@ -142,7 +143,7 @@ class DataService {
     //@RequestMapping(value = "/nonconformanceClosureSave", method = RequestMethod.PUT)
     //public NonconformCloseSaveResponseDTO nonconformanceClosureSave(@RequestBody NonconformCloseSaveRequestDTO request){
     nonconformanceClosureSave(nonconformCloseSaveRequestDto) {
-        return this.doPut('processToClose', nonconformCloseSaveRequestDto);
+        return this.doPut('nonconformanceClosureSave', nonconformCloseSaveRequestDto);
     }
 
     //@RequestMapping(value = "/processToClose", method = RequestMethod.PUT)
@@ -270,12 +271,6 @@ class DataService {
     //@RequestMapping(value = "/loadNonconformanceTask", method = RequestMethod.PUT)
     //public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(@RequestBody NonconformanceTaskLoadRequestDTO request){
     nonconformanceTaskLoad(nonconformanceTaskLoadRequestDto) {
-        // TODO remove hard coded values
-        //nonconformanceTaskLoadRequestDto.businessUnit = 'DEM';
-        //nonconformanceTaskLoadRequestDto.masterBusinessUnit = 'MBU';
-        //nonconformanceTaskLoadRequestDto.loginId = 'jpc';
-        //nonconformanceTaskLoadRequestDto.ncsn = 12225;
-
         return this.doPut('loadNonconformanceTask', nonconformanceTaskLoadRequestDto);
     }
 

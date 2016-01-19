@@ -4,8 +4,7 @@ import IpInspectionController from '../ipinspection.controller';
 
 class IpInspectionListController extends IpInspectionController {
     constructor(ipInspectionListService, dataService, $state, $stateParams, $q, ipInspection) {
-        //debugger;
-        super('ipinspectionlist', dataService, $state, $stateParams, $q, ipInspection,true);
+        super('ipinspectionlist', dataService, $state, $stateParams, $q, ipInspection, true);
         this.hidden = true;
         this.allSerialsHaveInspections = true;
         this.ipService = ipInspectionListService;
@@ -17,7 +16,6 @@ class IpInspectionListController extends IpInspectionController {
         this.selectedDescription = null;
         this.activate();
     }
-
     activate() {
 
         this.gridConfiguration = {
@@ -35,20 +33,20 @@ class IpInspectionListController extends IpInspectionController {
                 this.navToIpInspectionDetail(e.data);
             },
             onContentReady: (e) => {
-               e.component.selectRowsByIndexes(0);
-               
-               var selectedRowKey = e.component.getKeyByRowIndex(0);
-               $log.info('Selected row keys are : ', selectedRowKey);
-               //e.component.getSelectedRowKeys();
-               //e.component.getSelectedRowsData();
-               //this.selectedPartNumber = this.getKeysFromSelectedRow(selectedRowKey, 'partNumber');
-               //this.selectedDescription = this.getKeysFromSelectedRow(selectedRowKey, 'partDesc');
+                e.component.selectRowsByIndexes(0);
+
+                var selectedRowKey = e.component.getKeyByRowIndex(0);
+                $log.info('Selected row keys are : ', selectedRowKey);
+                //e.component.getSelectedRowKeys();
+                //e.component.getSelectedRowsData();
+                //this.selectedPartNumber = this.getKeysFromSelectedRow(selectedRowKey, 'partNumber');
+                //this.selectedDescription = this.getKeysFromSelectedRow(selectedRowKey, 'partDesc');
             },
             onInitialized: (e) => {
                 $log.info('Setting gridInstance to ', e.component);
                 this.gridInstance = e.component;
             },
-            selection: {mode: 'single'},
+            selection: { mode: 'single' },
             // stateStoring: {
             //     enabled: true,
             //     type: 'localStorage',
@@ -82,20 +80,19 @@ class IpInspectionListController extends IpInspectionController {
                     //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
                     $log.info('selecting row ', this.results.ipList[0]);
                     this.gridInstance.selectRows(this.results.ipList[0]);
-                    dataToAddToDomain=this.results.ipList;
+                    dataToAddToDomain = this.results.ipList;
                 } else {
-                    dataToAddToDomain=this.results.ipList;
+                    dataToAddToDomain = this.results.ipList;
                     this.navToIpInspectionDetail(this.results.ipList);
                 }
                 //add the ipdata
                 this.ipInspection.addIpData(dataToAddToDomain);
             });
     }
-
     getGridAndData() {
         return this.ipService.getIpInspectionListing()
             .then(data => {
-                $log.info("Received: ", data);
+                $log.info('Received: ', data);
                 this.results = data;
                 this.allSerialsHaveInspections = true;
                 if (angular.isObject(this.results.availableSerials)) {
@@ -103,41 +100,38 @@ class IpInspectionListController extends IpInspectionController {
                         this.allSerialsHaveInspections = false;
                     }
                 }
-                
+
                 return (this.hasMoreThanOneRow(data.ipList));
             });
     }
-
     navToIpInspectionDetail(data) {
         let parms = {};
         if (angular.isObject(data)) {
             parms = this.setQueryParms(data);
         } else {
-            if(this.allSerialsHaveInspections) {
+            if (this.allSerialsHaveInspections) {
                 return;
             }
             //parms = this.setQueryParms(this.results[0]);
             //TODO : Sent the serial numbers that do not have inspection
-            
+
             parms = this.setQueryParms(this.results.availableSerials);
             //parms = super.getUser().getUserData();
             parms['serials'] = this.results.availableSerials;
         }
         $log.info('navToIpInspectionDetail');
-        this.$state.go("app.ipinspection.ipinspectiondetail", {data: parms});
+        this.$state.go('app.ipinspection.ipinspectiondetail', { data: parms });
     }
-
     setQueryParms(data) {
-        return angular.merge({},super.getUser().getUserData(),data);
+        return angular.merge({}, super.getUser().getUserData(), data);
     }
-    
     getKeysFromSelectedRow(data, key) {
-        var values = [];
-        var keys = key.split(',');
-        for (var k in keys) {
-            var kv = keys[k];
-            var found = false;
-            for (var prop in data) {
+        const values = [];
+        const keys = key.split(',');
+        for (let k in keys) {
+            const kv = keys[k];
+            let found = false;
+            for (let prop in data) {
                 if (prop == kv) {
                     found = true;
                     values.push(data[prop]);
@@ -150,8 +144,8 @@ class IpInspectionListController extends IpInspectionController {
         }
         return values;
     }
-    
-    
+
+
 }
 
 export default IpInspectionListController;
