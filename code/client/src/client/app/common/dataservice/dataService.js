@@ -142,7 +142,7 @@ class DataService {
     //@RequestMapping(value = "/nonconformanceClosureSave", method = RequestMethod.PUT)
     //public NonconformCloseSaveResponseDTO nonconformanceClosureSave(@RequestBody NonconformCloseSaveRequestDTO request){
     nonconformanceClosureSave(nonconformCloseSaveRequestDto) {
-        return this.doPut('processToClose', nonconformCloseSaveRequestDto);
+        return this.doPut('nonconformanceClosureSave', nonconformCloseSaveRequestDto);
     }
 
     //@RequestMapping(value = "/processToClose", method = RequestMethod.PUT)

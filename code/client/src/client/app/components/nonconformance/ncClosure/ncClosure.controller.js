@@ -225,7 +225,7 @@ class NcClosureController extends NonConformanceController {
                 nonconformCloseSaveRequestDto.businessUnit = this.userData.businessUnit;
                 nonconformCloseSaveRequestDto.closeMtsn = this.currentLineLetter.closeMtsn;
                 nonconformCloseSaveRequestDto.closureText = this.closureComments === 'null' ? '' : this.closureComments;
-                nonconformCloseSaveRequestDto.isTextRevised = isTextRevised;
+                nonconformCloseSaveRequestDto.isTextRevised = isTextRevised ? 'T' : 'F';
                 nonconformCloseSaveRequestDto.loginId = this.userData.loginId;
                 nonconformCloseSaveRequestDto.ncLineClsPk = this.currentLineLetter.ncLineClsPk;
                 nonconformCloseSaveRequestDto.ncsn = this.nonconformCloseResponseDto.data.ncsn;
@@ -234,24 +234,30 @@ class NcClosureController extends NonConformanceController {
                 dataService.nonconformanceClosureSave(nonconformCloseSaveRequestDto)
                     .then(response => {
                         //  Call the NonconformanceCloseSave server method.
-                        //  Update the revision field with the revision response value and
-                        //      THERE IS NO REVISION FIELD ON THE SCREEN it is only in the DTO
                         //  update the Closure Comments text area using the closeMtsn return value.
-                        //  Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
-                        if (response.data && response.data.success && response.data.success.toLowerCase() === 't') {
-                            this.nonconformCloseResponseDto.data.revision = response.revision;
-                            this.closureComments = response.closeMtsn;
+
+                        // There was an error
+                        if (response.data.errorMessage) {
+                            $log.error('nonconformanceClosureSave', response);
+                            window.alert(`Error message: ${response.data.errorMessage}`);
+                            return deferred.resolve(false);
+                        }
+                        // As a bonus feature, sometimes the erorr message is in the message property!
+                        if (response.data.message) {
+                            $log.error('nonconformanceClosureSave', response);
+                            window.alert(`Error message: ${response.data.message}`);
+                            return deferred.resolve(false);
+                        }
+
+                        if (response.data && response.data.closeMtsn && response.data.revision) {
                             deferred.resolve(true);
                         } else {
-                            if (response.data.errorMessage) {
-                                //    errorMessage: "TaskPlan is not complete"
-                                window.alert(`Error message: ${response.data.errorMessage}`);
-                                deferred.resolve(false);
-                            }
+                            $log.error('Success was false but there was no error. This is something to look into...', response);
                         }
                     });
             } else {
-                deferred.resolve(false);
+                $log.info('ncClosure: Closure Comments were not modified so no save is necessary.');
+                deferred.resolve(true);
             }
 
             return deferred.promise;
@@ -259,18 +265,12 @@ class NcClosureController extends NonConformanceController {
 
         this.clickSave = () => {
             $log.info('click Save');
+
             this.saveNonconformance()
                 .then(isSaved => {
-                    // NonconformCloseSaveResponseDTO
-                    //String message;
-                    //private long closeMtsn;
-                    //private long revision;
-                    // TODO check the save Response
-                    if (isSaved) {
-                        // this may or may not contain an error.
-                        // who knows. It might say SUCCESS!!!
-                        // no way to tell.
 
+                    //  Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
+                    if (isSaved) {
                         this.unlock()
                             .then(unlockResponse => {
                                 if (unlockResponse.data.success) {

@@ -178,24 +178,7 @@ class NcTaskPlanController extends NonConformanceController {
             editing: { editMode: 'cell', editEnabled: true },
             onCellClick: this.onCellClick,
             onRowClick: this.onRowClick,
-            onSelectionChanged: function(e) {
-                //If navigating from one selection to another, send modifications from previously selected row to the database.
-                if (e.currentDeselectedRowKeys.length > 0) {
-
-                    $log.info('navigating away from: ', e.currentDeselectedRowKeys);
-                    this.vm.setNCTaskPlan(e.currentDeselectedRowKeys[0]).then(result => {
-                        if (!result) {
-                            return;
-                        }
-                        $log.info('onSelectionChanged', [result, e]);
-
-                        e.selectedRowsData[0].dateCompleted = result.dateCompleted;
-                        e.selectedRowsData[0].dateInspected = result.dateInspected;
-                        //this.getNCTaskPlan();
-                        // update the row...
-                    });
-                }
-            },
+            onSelectionChanged: this.onSelectionChanged,
             paging: { pageSize: 5 },
             rowAlternationEnabled: true,
             selection: { mode: 'single' },
@@ -203,8 +186,27 @@ class NcTaskPlanController extends NonConformanceController {
         };
         return result;
     }
-    onRowClick(e) {
+    onSelectionChanged(e) {
+        return;
+        //If navigating from one selection to another, send modifications from previously selected row to the database.
+        if (e.currentDeselectedRowKeys.length > 0) {
 
+            $log.info('navigating away from: ', e.currentDeselectedRowKeys);
+            this.vm.setNCTaskPlan(e.currentDeselectedRowKeys[0]).then(result => {
+                if (!result) {
+                    return;
+                }
+                $log.info('onSelectionChanged', [result, e]);
+
+                e.selectedRowsData[0].dateCompleted = result.dateCompleted;
+                e.selectedRowsData[0].dateInspected = result.dateInspected;
+                //this.getNCTaskPlan();
+                // update the row...
+            });
+        }
+    }
+    onRowClick(e) {
+        return;
         //As the user navigates from row to row on the grid the view will update based on the grid row selected.
         //The Dispostion Task Instruction memo text area and Attachment bar will update.
         //Call getMemoText service using the taskPlanMtsn, businessUnit, moduleTpe = 'NC' and rStatus = 'A'. (getMemoText Issue 31035 - attachments will be handled by issue 31036)
@@ -268,7 +270,7 @@ class NcTaskPlanController extends NonConformanceController {
             });
     }
     onCellClick(clickedCell) {
-
+        return;
         //if (!clickedCell.row || !clickedCell.row.dataIndex) {
         //    return;
         //}
