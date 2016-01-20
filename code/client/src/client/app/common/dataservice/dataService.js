@@ -200,7 +200,6 @@ class DataService {
         return this.doPut('Nonconformances/Unlock', nonconformanceGetRequestDto);
     }
 
-
     //@RequestMapping(value = "/Nonconformances/ProcessToNextStatus", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO processToNextStatus(@RequestBody NonconformanceDTO aRequest) {
     nonconformanceProcessToNextStatus() {

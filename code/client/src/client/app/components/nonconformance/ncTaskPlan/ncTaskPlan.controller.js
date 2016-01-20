@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
+import lodash from 'lodash';
 
 class NcTaskPlanController extends NonConformanceController {
     constructor(ncTaskPlanService, $stateParams, $state, dataService, $q) {
@@ -24,12 +25,19 @@ class NcTaskPlanController extends NonConformanceController {
         this.dataService = dataService;
         this.$state = $state;
 
+        //nonconformCloseResponseDto: null,
+        //ncList: null
+
         if (!$stateParams.nonconformCloseResponseDto) {
             throw 'Missing nonconformCloseResponseDto in NcTaskPlanController';
         }
 
-        //On the top of the view the NC Number, Status and Disposition and the adjacent text field are all read only.  The Disposition Task Instructions text area is also read only.
+        if (!$stateParams.ncList) {
+            throw 'Missing ncList in NcTaskPlanController';
+        }
+
         this.nonconformCloseResponseDto = $stateParams.nonconformCloseResponseDto;
+        this.ncList = $stateParams.ncList;
 
         //On the top of the view the NC Number, Status and Disposition and the adjacent text field are all read only.  The Disposition Task Instructions text area is also read only.
         //The Disposition field is bound to the "disposition" value from the query.
@@ -48,20 +56,47 @@ class NcTaskPlanController extends NonConformanceController {
         this.resultsMemoIsReadOnly = true;
 
         this.allowEditKeyTaskData = this.nonconformCloseResponseDto.data.allowEditKeyTaskData;
-        this.autoCloseAfterTaskPlan = this.nonconformCloseResponseDto.data.ncType.autoCloseAfterTaskPlan;
+        this.isAutoCloseAfterTaskPlan = this.nonconformCloseResponseDto.data.ncType.autoCloseAfterTaskPlan.toLowerCase() === 't';
         this.results = null;
 
         this.skillLevels = null;
         this.ncTaskPlanService = ncTaskPlanService;
-
+        this.ncGridConfiguration = null;
         this.getNCTaskPlan();
     }
-    navToEditNc() {
-        // todo look into all nav
-        debugger;
-        // TODO call save on currently selected row
+    isTaskPlanComplete() {
+        //If autoCloseAfterTaskPlan = 'T'
+        if (this.isAutoCloseAfterTaskPlan) {
+            $log.info('AutoCloseAfterTaskPlan');
+            //then determine if the Task Plan is complete.
+            //  Loop through all the Task Plan rows and evaulate each row that
+            //      if (taskPlanType = 'T' or taskPlanType = 'B') then taskComplete = 'T' and
+            //      if (taskPlanType = 'I' or taskPlanType = 'B') then inspectComplete = 'T'.
+            //If all rows pass this condition then the Task Plan is complete.
+            // return back to the calling form (NC Closure screen) that the Task Plan is complete.  (i.e. taskPlanComplete = true).
 
-        this.navigateToClosure(this.ncList);
+
+            // If any of the task plans and inspections are not checked then the task plan is not complete
+            // https://lodash.com/docs#every
+            // Checks if predicate returns truthy for all elements of collection.
+            // Iteration is stopped once predicate returns falsey. The predicate is invoked with three arguments: (value, index|key, collection).
+            const val = lodash.every(this.gridDataSourceConfiguration,
+                function(value, key, collection) {
+                    const taskPlanType = value.taskPlanType.toLowerCase();
+                    const isTaskComplete = (taskPlanType === 't' || taskPlanType === 'b') ? value.taskCompleteBool : true;
+                    const isInspectionComplete = (taskPlanType === 'i' || taskPlanType === 'b') ? value.inspectCompleteBool : true;
+                    return (isTaskComplete && isInspectionComplete);
+                });
+            $log.info('is the task plan complete?', val);
+            return val;
+        } else {
+            $log.info('Do not AutoCloseAfterTaskPlan');
+            return null;
+        }
+    }
+    navToEditNc() {
+        // TODO call save on currently selected row
+        this.navigateToClosure(this.ncList, this.isTaskPlanComplete());
     }
     get gridConfiguration() {
         //Grid column field mapping to the inital query.
@@ -183,6 +218,11 @@ class NcTaskPlanController extends NonConformanceController {
             onCellClick: this.onCellClick,
             onRowClick: this.onRowClick,
             onSelectionChanged: this.onSelectionChanged,
+            onContentReady: (e) => {
+                e.component.selectRowsByIndexes(0);
+                var selectedRowKey = e.component.getKeyByRowIndex(0);
+                $log.info('Selected row keys are : ', selectedRowKey);
+            },
             paging: { pageSize: 5 },
             rowAlternationEnabled: true,
             selection: { mode: 'single' },
@@ -193,23 +233,27 @@ class NcTaskPlanController extends NonConformanceController {
     onSelectionChanged(e) {
         //If navigating from one selection to another, send modifications from previously selected row to the database.
         if (e.currentDeselectedRowKeys.length > 0) {
+            var deselectedRow = e.currentDeselectedRowKeys[0];
             $log.info('onSelectionChanged away from: ', e.currentDeselectedRowKeys);
-            if (!e.currentDeselectedRowKeys[0].updateDateCompleted &&
-                !e.currentDeselectedRowKeys[0].updateDateInspected &&
+            if (!deselectedRow.updateDateCompleted &&
+                !deselectedRow.updateDateInspected &&
                 this.vm.resultsMemo === this.vm.resultsMemoOriginal) {
                 $log.info("nothing has changed so don't call the server");
                 return;
             }
-            this.vm.setNCTaskPlan(e.currentDeselectedRowKeys[0])
-                .then(result => {
-                    if (!result) {
+
+            // taskPlanDto
+            this.vm.setNCTaskPlan(deselectedRow)
+                .then(nonconformanceTaskSaveResponseDto => {
+                    if (!deselectedRow) {
+                        debugger;
+                    }
+                    if (!nonconformanceTaskSaveResponseDto) {
                         return;
                     }
-                    $log.info('onSelectionChanged', [result, e]);
+                    $log.info('onSelectionChanged', [nonconformanceTaskSaveResponseDto, e]);
 
-                    e.selectedRowsData[0].dateCompleted = result.dateCompleted;
-                    e.selectedRowsData[0].dateInspected = result.dateInspected;
-                    e.selectedRowsData[0].taskPlanMtsn = result.resultMtsn;
+                    this.vm.getNCTaskPlan();
                 });
         } else {
             $log.info('onSelectionChanged away from nothing apparently');
@@ -296,7 +340,7 @@ class NcTaskPlanController extends NonConformanceController {
         //}
 
         //Set the selected row to the row of the clicked cell. Not doing this automatically for some reason.
-        //$('#gridContainer').dxDataGrid('instance').selectRowsByIndexes(clickedCell.row.dataIndex);
+        $('#gridContainer').dxDataGrid('instance').selectRowsByIndexes(clickedCell.row.dataIndex);
 
         //checking if the checkboxes are editable. Setting this in grid configuration was causing checkboxes to be modified when they shouldn't be.
         if (this.vm.ncStatus !== 'WCL' || this.vm.allowEditKeyTaskData !== 'T') {
@@ -322,7 +366,6 @@ class NcTaskPlanController extends NonConformanceController {
         if (hazSkillz) {
             $log.info('user has appropriate skill level');
         } else {
-            debugger;
             $log.warn('user does not have appropriate skill level', [data.skillLevel, this.vm.skillLevels]);
             // TODO show warning
             //window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
@@ -372,14 +415,16 @@ class NcTaskPlanController extends NonConformanceController {
                     if (clickedCell.data.inspectCompleteBool) {
                         // If the user checks the Inspection Complete checkbox then set inspectedBy to current users loginId.
                         clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.loginId;
+                        clickedCell.data.inspectComplete = 'T';
+                        // Next set updateDateInspected to true so the server can update the date and time for the dateInspected field.
+                        //Would make more of a mess to check if original state equals current state, so if this cell is ever modified, update.
+                        clickedCell.data.updateDateInspected = true;
                     } else {
                         //If the user un-checkes the Inspection Complete checkbox then clear inspectedBy and dateInspected fields.
                         clickedCell.data.dateInspected = '';
                         clickedCell.data.inspectedBy = '';
+                        clickedCell.data.inspectComplete = 'F';
                     }
-                    // Next set updateDateInspected to true so the server can update the date and time for the dateInspected field.
-                    //Would make more of a mess to check if original state equals current state, so if this cell is ever modified, update.
-                    clickedCell.data.updateDateInspected = true;
                 } else {
                     window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
                 }
@@ -389,19 +434,20 @@ class NcTaskPlanController extends NonConformanceController {
         } else if (angular.equals(dataField, 'taskCompleteBool')) {
             if (isTaskCompleteEditable(data.taskPlanType)) {
                 if (hazSkillz) {
-
                     clickedCell.data.taskCompleteBool = !clickedCell.data.taskCompleteBool;
                     if (clickedCell.data.taskCompleteBool) {
                         // If the user checks the Task Complete checkbox then set completedBy to current users loginId.
                         clickedCell.data.completedBy = this.vm.$state.$current.locals.globals.userService.loginId;
+                        clickedCell.data.taskComplete = 'T';
+                        // Next set updateDateCompleted to true so the server can update the date and time for the dateCompleted field.
+                        //Would make more of a mess to check if original state equals current state, so if this cell is ever modified, update.
+                        clickedCell.data.updateDateCompleted = true;
                     } else {
                         // If the user un-checks the Task Complete checkbox then clear the dateCompleted and completedBy fields.
                         clickedCell.data.dateCompleted = '';
                         clickedCell.data.completedBy = '';
+                        clickedCell.data.taskComplete = 'F';
                     }
-                    // Next set updateDateCompleted to true so the server can update the date and time for the dateCompleted field.
-                    //Would make more of a mess to check if original state equals current state, so if this cell is ever modified, update.
-                    clickedCell.data.updateDateCompleted = true;
                 } else {
                     window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
                 }
@@ -430,11 +476,8 @@ class NcTaskPlanController extends NonConformanceController {
     setNCTaskPlan(taskPlanDto) {
         $log.info('setNCTaskPlan data', taskPlanDto);
         //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
-        taskPlanDto.taskComplete = (taskPlanDto.taskCompleteBool === true ? 'T' : 'F');
-        taskPlanDto.inspectComplete = (taskPlanDto.inspectCompleteBool === true ? 'T' : 'F');
         const resultsText = this.resultsMemo;
         const resultsMemoOriginal = this.resultsMemoOriginal;
-
         return this.ncTaskPlanService.setNonconformanceTask(taskPlanDto, resultsText, resultsMemoOriginal);
     }
 }
