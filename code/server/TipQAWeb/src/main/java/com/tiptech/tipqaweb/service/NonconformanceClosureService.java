@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.dto.NCTypeDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaweb.dto.BaseDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseResponseDTO;
@@ -71,6 +72,9 @@ public class NonconformanceClosureService {
     
     @Autowired
     private SnProcService snProcService;
+    
+    @Autowired
+    private DateUtils dateUtils;    
     
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
         String businessUnit = request.getBusinessUnit();
@@ -173,6 +177,7 @@ public class NonconformanceClosureService {
         //Get and update nonconform table row:
         Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
         nonconformToUpdate.setNcStatus("CLS");
+        nonconformToUpdate.setNcDateCls(dateUtils.getCurrentDBDate());
         nonconformToUpdate.setNcDeptResp(userDAO.getDeptForUser(businessUnit, loginId));
         
         nonconformanceService.doMrbUploadClose(nonconformToUpdate);
