@@ -62,7 +62,7 @@ class NcTaskPlanService {
             .then(response => {
                 // TODO do some error checking
                 if (response.data.message) {
-                    $log.error('setNonconformanceTask: response', response);
+                    $log.error('Error in setNonconformanceTask: response', response);
                 }else{
                     $log.info('setNonconformanceTask: response', response);
                 }
