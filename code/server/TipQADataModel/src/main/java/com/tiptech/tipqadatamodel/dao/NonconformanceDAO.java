@@ -587,13 +587,37 @@ public class NonconformanceDAO extends BaseDAO {
             query.setParameter("STEP_ORDER", stepOrder);
             query.setParameter("STEP_ORDER_SUB", subStepOrder);            
         } else {
-            query.setParameter("OPERATION_CODE", aNonconformance.getOperationCode() == null ? "" : aNonconformance.getOperationCode());
-            
-            Long stepOrder = aNonconformance.getStepOrder() == null ? 0 : aNonconformance.getStepOrder();
-            Long subStepOrder = aNonconformance.getStepOrderSub() == null ? 1 : aNonconformance.getStepOrderSub();
+            if(aNonconformance.getNcStatus().equals("CLS")){
+                String operationCode = "";
+                long stepOrder = 0;
+                long subStepOrder = 0;
+                if(aNonconformance.getReworkOperationCode() != null){
+                    operationCode = aNonconformance.getReworkOperationCode() == null ? "" : aNonconformance.getReworkOperationCode();
+                    stepOrder = aNonconformance.getReworkStepOrder() == null ? 0 : aNonconformance.getReworkStepOrder();
+                    subStepOrder = aNonconformance.getReworkStepOrderSub() == null ? 1 : aNonconformance.getReworkStepOrderSub();                    
+                } else {
+                    if(aNonconformance.getHoldOperationCode() != null){
+                        operationCode = aNonconformance.getHoldOperationCode() == null ? "" : aNonconformance.getHoldOperationCode();
+                        stepOrder = aNonconformance.getHoldStepOrder() == null ? 0 : aNonconformance.getHoldStepOrder();
+                        subStepOrder = aNonconformance.getHoldStepOrderSub() == null ? 1 : aNonconformance.getHoldStepOrderSub();                        
+                    } else {
+                        operationCode = aNonconformance.getOperationCode() == null ? "" : aNonconformance.getOperationCode();
+                        stepOrder = aNonconformance.getStepOrder() == null ? 0 : aNonconformance.getStepOrder();
+                        subStepOrder = aNonconformance.getStepOrderSub() == null ? 1 : aNonconformance.getStepOrderSub();
+                    }                        
+                }
+                query.setParameter("OPERATION_CODE", operationCode);
+                query.setParameter("STEP_ORDER", stepOrder);
+                query.setParameter("STEP_ORDER_SUB", subStepOrder);
+            } else {  //NEW
+                query.setParameter("OPERATION_CODE", aNonconformance.getOperationCode() == null ? "" : aNonconformance.getOperationCode());
 
-            query.setParameter("STEP_ORDER", stepOrder);
-            query.setParameter("STEP_ORDER_SUB", subStepOrder);
+                Long stepOrder = aNonconformance.getStepOrder() == null ? 0 : aNonconformance.getStepOrder();
+                Long subStepOrder = aNonconformance.getStepOrderSub() == null ? 1 : aNonconformance.getStepOrderSub();
+
+                query.setParameter("STEP_ORDER", stepOrder);
+                query.setParameter("STEP_ORDER_SUB", subStepOrder);
+            }
         }
         query.setParameter("HOST_ORGANIZATION", hostOrg);
         query.setParameter("ORIG_LOT_QTY", aNonconformance.getNcLotQty());

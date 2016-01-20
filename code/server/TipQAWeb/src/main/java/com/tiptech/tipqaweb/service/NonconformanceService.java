@@ -574,6 +574,11 @@ public class NonconformanceService {
         nonconformance.setDateModified(dateUtils.getDateTime());
         nonconformance.setStepOrder(Long.parseLong(aRequest.getStepOrder()));  //String to long. 
         nonconformance.setStepOrderSub(Long.parseLong(aRequest.getStepOrderSub()));
+        //Set the HOLD At values to equal the Found at values.  
+        nonconformance.setHoldOperationCode(nonconformance.getOperationCode());
+        nonconformance.setHoldStepOrder(nonconformance.getStepOrder());
+        nonconformance.setHoldStepOrderSub(nonconformance.getStepOrderSub());
+        
         nonconformance.setRevision(aRequest.getRevision() + 1);
         aRequest.setRevision(nonconformance.getRevision());
         

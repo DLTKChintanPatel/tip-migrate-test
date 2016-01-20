@@ -161,26 +161,49 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public int updateTaskPlan(Long ncTaskPlanPk, String isResultTextRevised, String taskComplete, String completedBy, String inspectComplete, String inspectedBy, Boolean updateDateCompleted, Boolean updateDateInspected) throws SQLException{
+    public int updateTaskPlan(Long ncTaskPlanPk, String isResultTextRevised, String taskComplete, String completedBy, String inspectComplete, String inspectedBy, Boolean updateDateCompleted, Boolean updateDateInspected, long resultMtsn) throws SQLException{
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("UPDATE NC_TASK_PLAN \n");
-        sql.append("SET IS_RESULT_TEXT_REVISED='").append(isResultTextRevised).
-                append("', REVISION=REVISION+1, TASK_COMPLETE='").append(taskComplete).
-                append("', COMPLETED_BY='").append(completedBy).
-                append("', INSPECT_COMPLETE='").append(inspectComplete).
-                append("', INSPECTED_BY='").append(inspectedBy).append("'");
-        Date date = dateUtils.getCurrentDBDate();
+        sql.append("UPDATE NC_TASK_PLAN ");
+        sql.append("SET IS_RESULT_TEXT_REVISED = :IS_TEXT_REVISED, ");
+        sql.append("REVISION = REVISION + 1, TASK_COMPLETE = :TASK_COMPLETE, ");
+        sql.append("COMPLETED_BY = :COMPLETED_BY,  ");
+        sql.append("INSPECT_COMPLETE = :INSPECT_COMPLETE, ");
+        sql.append("INSPECTED_BY = :INSPECTED_BY, ");
+        sql.append("WHO_MODIFIED = :WHO_MODIFIED, ");
+        sql.append("DATE_MODIFIED = :DATE_MODIFIED ");
+        if("T".equals(isResultTextRevised)){
+            sql.append(", RESULT_MTSN = :RESULT_MTSN ");
+        }                   
         if (updateDateCompleted){
-            sql.append(", DATE_COMPLETED=").append(date).append(" \n");
+            sql.append(", DATE_COMPLETED = :DATE_COMPLETED ");
         }
         if (updateDateInspected){
-            sql.append(", DATE_INSPECTED=").append(date).append(" \n");
+            sql.append(", DATE_INSPECTED = :DATE_INSPECTED ");
         }
-        sql.append("WHERE NC_TASK_PLAN_PK = ").append(ncTaskPlanPk).append(" \n");
+        sql.append("WHERE NC_TASK_PLAN_PK = :NC_TASK_PLAN_PK");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("IS_TEXT_REVISED", isResultTextRevised);
+        query.setParameter("TASK_COMPLETE", taskComplete);
+        query.setParameter("COMPLETED_BY", completedBy);
+        query.setParameter("INSPECT_COMPLETE", inspectComplete);
+        query.setParameter("INSPECTED_BY", inspectedBy);
+        java.sql.Date date = dateUtils.getCurrentSQLDate();
+        query.setParameter("WHO_MODIFIED", "");  //TODO: need to pass down loginId. 
+        query.setParameter("DATE_MODIFIED", date);
+        if("T".equals(isResultTextRevised)){
+            query.setParameter("RESULT_MTSN", resultMtsn);
+        }
+        if (updateDateCompleted){
+            query.setParameter("DATE_COMPLETED", date);
+        }
+        if (updateDateInspected){
+            query.setParameter("DATE_INSPECTED", date);
+        }
+
+        query.setParameter("NC_TASK_PLAN_PK", ncTaskPlanPk);
         //Execute query:
         int recordsUpdated = query.executeUpdate();
         return recordsUpdated;

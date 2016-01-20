@@ -52,14 +52,14 @@ public class NonconformanceTaskService {
         String inspectComplete = request.getInspectComplete();
         String inspectedBy = request.getInspectedBy();
         //TODO: check for null/empty values and set to known value.
-        Long resultMtsn = null;
-        int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, updateDateCompleted, updateDateInspected);
+        Long resultMtsn = 0L;
+        if ("T".equals(isResultTextRevised)){
+            resultMtsn = memosDAO.updateMemo("NC", resultsText, businessUnit, ncsn);
+        }
+        int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, updateDateCompleted, updateDateInspected, resultMtsn);
         if (recordsUpdated < 1){
             response.setMessage("There was an error updating the task plan records.");
             return response;
-        }
-        if ("T".equals(isResultTextRevised)){
-            resultMtsn = memosDAO.updateMemo("NC", resultsText, businessUnit, ncsn);
         }
         response.setTpsn(tpsn);
         response.setResultMtsn(resultMtsn);
