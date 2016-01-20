@@ -10,9 +10,9 @@ import * as dx from 'DevExpress';
 import NcTaskPlanService from './ncTaskPlan.svc'
 
 let ncTaskPlanModule = angular.module('ncTaskPlan', [
-	'ui.router', 'ui.bootstrap'
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
+        'ui.router', 'ui.bootstrap'
+    ])
+    .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
@@ -20,12 +20,12 @@ let ncTaskPlanModule = angular.module('ncTaskPlan', [
                 url: '/nctaskplan',
                 template: '<nctaskplan></nctaskplan>',
                 params: {
-                    nonconformCloseResponseDto : null
+                    nonconformCloseResponseDto: null,
+                    ncList: null
                 }
             });
     })
-.directive('nctaskplan', ncTaskPlanComponent)
-.factory('ncTaskPlanService', NcTaskPlanService.factory);
+    .directive('nctaskplan', ncTaskPlanComponent)
+    .factory('ncTaskPlanService', NcTaskPlanService.factory);
 
 export default ncTaskPlanModule;
-
