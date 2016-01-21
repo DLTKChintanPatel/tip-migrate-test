@@ -5,16 +5,16 @@ import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 
 class NcHeaderController extends NonConformanceController {
-    constructor(dataService, $state, $q, $stateParams) {
+    constructor(dataService, $state, $q, $stateParams, domain) {
         super('ncHeader', dataService, $state, $q);
         this.name = 'ncHeader';
         this.$state = $state;
         this.$stateParams = $stateParams;
+        this.domain = domain;
 
         //this.nonconformCloseResponseDto = this.nonconformCloseResponseDto;
         this.ncCreateObj = $state.params && $state.params.ncCreateObj || null;
-        this.nonconformCloseResponseDto = $state.params && $state.params.nonconformCloseResponseDto || null;
-
+        this.nonconformCloseResponseDto = this.domain.nonconformCloseResponseDto ? this.domain.nonconformCloseResponseDto : null;
 
         $log.info('ncHeader params:', [this.nonconformCloseResponseDto, this.ncCreateObj]);
 
