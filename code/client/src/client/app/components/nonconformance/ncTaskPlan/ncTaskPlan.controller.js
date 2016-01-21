@@ -96,7 +96,7 @@ class NcTaskPlanController extends NonConformanceController {
     }
     navToEditNc() {
         // TODO call save on currently selected row
-        this.navigateToClosure(this.ncList, this.isTaskPlanComplete());
+        this.navigateToClosure();
     }
     get gridConfiguration() {
         //Grid column field mapping to the inital query.
@@ -246,7 +246,7 @@ class NcTaskPlanController extends NonConformanceController {
             this.vm.setNCTaskPlan(deselectedRow)
                 .then(nonconformanceTaskSaveResponseDto => {
                     if (!deselectedRow) {
-                        debugger;
+                        //debugger;
                     }
                     if (!nonconformanceTaskSaveResponseDto) {
                         return;
@@ -383,28 +383,28 @@ class NcTaskPlanController extends NonConformanceController {
         //      Set the Inspection Complete column to editable.
         const isTaskCompleteEditable = function(taskPlanType) {
             switch (taskPlanType) {
-            case 'T':
-                return true;
-            case 'I':
-                return false;
-            case 'B':
-                return true;
-            default:
-                $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
-                return false;
+                case 'T':
+                    return true;
+                case 'I':
+                    return false;
+                case 'B':
+                    return true;
+                default:
+                    $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                    return false;
             }
         };
         const isInspectionCompleteEditable = function(taskPlanType) {
             switch (taskPlanType) {
-            case 'T':
-                return false;
-            case 'I':
-                return true;
-            case 'B':
-                return true;
-            default:
-                $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
-                return false;
+                case 'T':
+                    return false;
+                case 'I':
+                    return true;
+                case 'B':
+                    return true;
+                default:
+                    $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
+                    return false;
             }
         };
 

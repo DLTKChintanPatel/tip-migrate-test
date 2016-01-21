@@ -1,31 +1,55 @@
+
+
 'use strict';
 import $log from 'hlog';
+import NonConformanceController from '../nonconformance.controller';
 
-class NcHeaderController {
-    constructor($state, $stateParams) {
+class NcHeaderController extends NonConformanceController {
+    constructor(dataService, $state, $q, $stateParams) {
+        super('ncHeader', dataService, $state, $q);
         this.name = 'ncHeader';
         this.$state = $state;
         this.$stateParams = $stateParams;
-    }
 
+        //this.nonconformCloseResponseDto = this.nonconformCloseResponseDto;
+        this.ncCreateObj = $state.params && $state.params.ncCreateObj || null;
+        this.nonconformCloseResponseDto = $state.params && $state.params.nonconformCloseResponseDto || null;
+
+        $log.info('ncHeader params:', [this.nonconformCloseResponseDto, this.ncCreateObj]);
+
+        this.fromNcClosure = this.$state.previousState.name === 'app.nonconformance.ncclosure';
+        this.fromNcCreate = this.$state.previousState.name === 'app.nonconformance.nccreate';
+        this.data = null;
+
+        if (this.fromNcClosure) {
+            // this is defined in the base nc controller
+            this.data = this.nonconformCloseResponseDto;
+        } else if (this.fromNcCreate) {
+            this.data = this.ncCreateObj;
+        }
+        if (this.data === null) {
+            throw"data didn't get populated from closure or create data";
+        }
+    }
     onclickReassign(selecteditems) {
         $log.info('Reassign Onclick');
-        this.$state.go("app.nonconformance.ncreassign");
+        this.navigateToReassign(null);
+        this.$state.go('app.nonconformance.ncreassign');
     }
-
     onclickSerialNum(selecteditems) {
         $log.info('Serial Number Onclick');
-        this.$state.go("app.nonconformance.ncserialnumberlist", {ncCreateObj: this.$stateParams.ncCreateObj});
+        this.$state.go('app.nonconformance.ncserialnumberlist', { ncCreateObj: this.$stateParams.ncCreateObj });
     }
-
     onclickWorkFlow(selecteditems) {
         $log.info('Workflow Onclick');
-        this.$state.go("app.nonconformance.ncworkflow");
+        // show modal
     }
-
-    onclickNonconformance(selecteditems) {
+    onclickNonconformance() {
         $log.info('Nonconformance Onclick');
-        this.$state.go("app.nonconformance.nccreate", {ncCreateObj: this.$stateParams.ncCreateObj});
+        if (this.fromNcClosure) {
+            this.navigateToClosure(null, null);
+        }
+        this.$state.go('app.nonconformance.nccreate', { ncCreateObj: this.$stateParams.ncCreateObj });
     }
 }
 

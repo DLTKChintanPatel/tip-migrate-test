@@ -65,7 +65,6 @@ class DataService {
             throw 'getMemo::memoRequestDto missing rStatus';
         }
         if (this.isUndefinedOrNull(memoRequestDto.mtsn)) {
-            debugger;
             throw 'getMemo::memoRequestDto missing mtsn';
         }
 
