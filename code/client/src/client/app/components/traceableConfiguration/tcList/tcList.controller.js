@@ -58,7 +58,7 @@ class TcListController extends TraceableConfigurationController {
                 this.selectedDescription = data.partDesc;
             },
             paging: {
-                pageSize: 8
+                pageSize: 10
             },
             wordWrapEnabled: true
         };

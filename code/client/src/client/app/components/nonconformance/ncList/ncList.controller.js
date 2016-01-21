@@ -96,7 +96,7 @@ class NcListController extends NonConformanceController {
                 }, {
                     alignment: 'center',
                     dataField: 'whoModified',
-                    caption: 'Completed By'
+                    caption: 'Revised By'
                 }
             ],
             headerFilter: {
@@ -123,7 +123,7 @@ class NcListController extends NonConformanceController {
                 storageKey: 'ncListingStorage'
             },
             paging: {
-                pageSize: 8
+                pageSize: 10
             },
             // pager: {
             //     showPageSizeSelector: true,

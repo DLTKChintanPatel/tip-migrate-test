@@ -53,7 +53,7 @@ class IpInspectionListController extends IpInspectionController {
             //     storageKey: 'ipInspectionStorage'
             // },
             paging: {
-                pageSize: 8
+                pageSize: 10
             },
             // pager: {
             //     showPageSizeSelector: true,
