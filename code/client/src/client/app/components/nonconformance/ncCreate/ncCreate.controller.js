@@ -328,6 +328,10 @@ class NcCreateController {
     getNCData(data){
         return this.ncCreateService.getNonConformances(data).then(data => {                
                 this.ncData = data;
+                if(this.ncData.message) {
+                    $log.info("Record Locked : " + this.ncData.message); 
+                    alert("This Record has already been locked by \n" + this.ncData.message);
+                }
                 this.ncLineItem = this.getNCLine("A");
                 // let qty = 0;
                 // if(this.ncData.serialCreate){
