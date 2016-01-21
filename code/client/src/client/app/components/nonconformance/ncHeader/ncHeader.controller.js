@@ -5,16 +5,16 @@ import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 
 class NcHeaderController extends NonConformanceController {
-    constructor(dataService, $state, $q, $stateParams) {
+    constructor(dataService, $state, $q, $stateParams, domain) {
         super('ncHeader', dataService, $state, $q);
         this.name = 'ncHeader';
         this.$state = $state;
         this.$stateParams = $stateParams;
+        this.domain = domain;
 
         //this.nonconformCloseResponseDto = this.nonconformCloseResponseDto;
         this.ncCreateObj = $state.params && $state.params.ncCreateObj || null;
-        this.nonconformCloseResponseDto = $state.params && $state.params.nonconformCloseResponseDto || null;
-
+        this.nonconformCloseResponseDto = this.domain.nonconformCloseResponseDto ? this.domain.nonconformCloseResponseDto : null;
 
         $log.info('ncHeader params:', [this.nonconformCloseResponseDto, this.ncCreateObj]);
 
@@ -37,11 +37,11 @@ class NcHeaderController extends NonConformanceController {
         this.navigateToReassign(null);
         this.$state.go('app.nonconformance.ncreassign');
     }
-    onclickSerialNum(selecteditems) {
+    onclickSerialNum() {
         $log.info('Serial Number Onclick');
         this.$state.go('app.nonconformance.ncserialnumberlist', { ncCreateObj: this.$stateParams.ncCreateObj });
     }
-    onclickWorkFlow(selecteditems) {
+    onclickWorkFlow() {
         $log.info('Workflow Onclick');
         // show modal
     }
@@ -50,7 +50,10 @@ class NcHeaderController extends NonConformanceController {
         if (this.fromNcClosure) {
             this.navigateToClosure(null, null);
         }
-        this.$state.go('app.nonconformance.nccreate', { ncCreateObj: this.$stateParams.ncCreateObj });
+        if (this.fromNcCreate) {
+            // TODO wireup nav to create
+            this.navigateToCreate(null, null, null);
+        }
     }
 }
 
