@@ -35,7 +35,7 @@ class NcClosureController extends NonConformanceController {
         // if an ncList is passed in than shove that into the domain
         if ($state.params.ncList) {
             debugger;
-            this.domain.ncList = $state.params.ncList;
+            this.domain.ncList($state.params.ncList);
         }
 
         if (!this.taskPlanComplete) {
