@@ -1,8 +1,9 @@
 'use strict';
 import $log from 'hlog';
-
-class NcCreateController {
-    constructor($state, $stateParams, NCCreateService) {
+import NonConformanceController from '../nonconformance.controller';
+class NcCreateController extends NonConformanceController {
+    constructor($state, $stateParams, NCCreateService, dataService, $q) {
+        super('nccreate', dataService, $state, $q);
         if ($stateParams.ncCreateObj == null) {
 
             this.name = 'nccreate';
@@ -204,7 +205,8 @@ class NcCreateController {
     }
     clickShowHeader() {
         $log.info('clickShowHeader');
-        this.$state.go('app.nonconformance.ncheader', { ncCreateObj: this });
+
+        this.navigateToHeader(null, this.ncData);
     }
     clickSave() {
         $log.info('showclickSaveHeader');
@@ -533,7 +535,7 @@ class NcCreateController {
         }
         return {};
     }
-    writeToExistingLineItem(ncLineItem) {
+    writeToExistingLineItem(ncLineItem) {f
         const index = this.getNCLineIndex(ncLineItem.ncLetter);
         if (index != -1) {
             ncLineItem.defectCode = this.defectCode.defectCodes;

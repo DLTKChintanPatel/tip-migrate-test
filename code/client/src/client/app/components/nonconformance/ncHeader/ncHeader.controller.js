@@ -15,6 +15,7 @@ class NcHeaderController extends NonConformanceController {
         this.ncCreateObj = $state.params && $state.params.ncCreateObj || null;
         this.nonconformCloseResponseDto = $state.params && $state.params.nonconformCloseResponseDto || null;
 
+
         $log.info('ncHeader params:', [this.nonconformCloseResponseDto, this.ncCreateObj]);
 
         this.fromNcClosure = this.$state.previousState.name === 'app.nonconformance.ncclosure';
