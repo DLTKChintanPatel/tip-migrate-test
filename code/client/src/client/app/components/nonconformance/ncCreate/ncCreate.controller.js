@@ -41,93 +41,7 @@ class NcCreateController {
                 "modLinkFrom": "",          "defectLocation": "",
                 "modLinkSN": 0,             "referenceDesignator":"",
                 "serials":[],               "isTextRevised":"F"
-            };
-            
-            //Initial test data
-/*
-            this.ncData = this.fromIP ? {
-                    "businessUnit":             "T91", "ncType": "PD",
-                    "ncTypeRev": 0,             "ncStatus": "NEW",
-                    "ncFactoryCode": "FACT",    "modLinkFrom": "IP",
-                    "modLinkSN": 1,             "partNumber": "XA1000",
-                    "partRev": "A",             "orderNum": "158150",
-                    "lotQty": 2,                "qtyInsp": 2,
-                    "ncQtyNc": 2,               "stepOrder": 30,
-                    "stepOrderSub": 1,          "serialized": true,
-                    "lotControlled": true,      "ncPnCost": 123,
-                    "loginId": "lgh",           "ncWhoResp": "lgh",
-                    "traceableElements": [
-/*
-                        {
-                            "businessUnit": "T91", "serialNumber": "A1",
-                            "quantity": 1,          "modLinkFrom": "IP",
-                            "modLinkTransactSn": 1
-                        }
-*
-                    ],
-                    "defects": [
-/*                        
-                        {
-                            "defectLocation": "FUA314",                         "failQty": 1,
-                            "measurementText": "This is about measurements",    "remarks": "This is a remark!",
-                            "instructions": "This is an instruction.",          "serials": ["A1", "A2"]
-                        }
-*
-                    ]
-                }
-                :
-                {
-                    "message":null,         "ncsn":1,                   "ncnumber":"PD00000001",    
-                    "businessUnit":"T91",   "ncType":"PD",              "ncTypeRev":3,
-                    "ncStatus":"NEW",       "modLinkFrom":"IP",         "modLinkSn":1,
-                    "revision":1,           "ncPn":"XA1000",            "ncPnRev":"A",
-                    "workOrder":"158150",   "operationCode":null,       "stepOrder":null,
-                    "stepOrderSub":null,    "ncDrawRev":null,           "ncDrawNum":null,
-                    "ncLotQty":2,           "ncQtyInsp":2,              "ncQtyNc":2,
-                    "seralized":true,       "ncFactoryCode":"FACT",     "ncLocation":null,
-                    "ncProgramcode":null,   "ncPartCriticality":null,   "ncSupPn":null,             
-                    "ncBuyer":null,         "ncSummary":null,           "customerNumber":null,
-                    "ncCommodity":null,     "ncContract":null,          "ncProject":null,
-                    "ncPriority":null,      "ncPnCost":null,            "workCenter":null,
-                    "lotControlled":false,  "whoModified":"lgh",        "loginId": "lgh",
-                    "ncWhoResp": "lgh",
-                    "serialMaster":[
-/*                        
-                        {
-                            "businessUnit":"T91",   "transactSn":1,
-                            "serialNumber":"A1",    "dateCode":null,
-                            "heatCode":null,        "lotCode":null,
-                            "traceCode":null,       "quantity":1,
-                            "modLinkTransactSn":1,  "modLinkFrom":"IP"
-                        }
-*
-                    ],
-                    "ncline":[
-/*
-                        {
-                            "ncsn":1,                   "ncLetter":"A",
-                            "businessUnit":"T91",       "revision":1,
-                            "defectCode":"hi",          "description":"This is an instruction.\r\n\r\nThis is a remark!\r\n\r\nThis is about measurements?",
-                            "loginid": "lgh",           "defectQty":1,
-                            "nclineMtsn":9,        "attachmentGrp":0,
-                  componentPart number          "dispPn":null,             component sn "dispPnSn":null,
-                            "defectLocation": "Hell",   "modLinkFrom": "IP",
-                            "modLinkSN": 1,             "referenceDesignator":"updateRef",
-                            "serials":["A1"]
-                        }
-*
-                    ],
-                    "serialCreate":[
-/*
-                        {
-                            "ncsn":1,               "ncLetter":"A",
-                            "businessUnit":"T91",   "ncTransactSN":1,
-                            "quantity":1,           "serialNumber":"A1"
-                        }
-*
-                    ]                    
-                };                       
-*/                         
+            };                                  
             if(!this.fromNCList){
                 //Only some fields need to be filled in.  The server create method populates many. 
                 this.ncData.businessUnit = this.businessUnit;
@@ -165,6 +79,7 @@ class NcCreateController {
                 this.ncData.loginId = this.loginId;
                 this.ncData.ncWhoResp = this.loginId;
                 this.ncData.seralized = this.ncSerial.length > 0;
+                this.ncData.serialCreate = [];
                 this.ncData.ncline = [{
                     "ncsn":0,                   "ncLetter": this.getLetterFromNumber(this.currentNumber),
                     "revision":0,               "businessUnit":this.businessUnit,
@@ -173,10 +88,19 @@ class NcCreateController {
                     "nclineMtsn":0,             "attachmentGrp":0,
                     "dispPn":null,              "dispPnSn":null,
                     "modLinkFrom": "",          "defectLocation": "",
-                    "modLinkSN": null,             "referenceDesignator":"",
-                    "serials":[]
+                    "modLinkSN": null,          "referenceDesignator":"",
+                    "serials":[],               "lineQty":0
                 }];
-                this.ncData.serialCreate = [];
+                if(this.ncSerial.length = 1){
+                    this.ncLineItem.serials.push(this.ncSerial[0].SerialNumber);
+                    this.ncLineItem.lineQty = 1;
+                    this.ncData.serialCreate.push(
+                    {
+                        "ncsn":1,                   "ncLetter": this.getLetterFromNumber(this.currentNumber),
+                        "ncTransactSN":0,           "businessUnit": this.businessUnit,
+                        "quantity":1,               "serialNumber": this.ncSerial[0].SerialNumber
+                    });                        
+                }    
                 if(this.fromIP){                    
                     this.createNCDataFromLinked(this.ncData);
                 }
@@ -366,6 +290,16 @@ class NcCreateController {
             "modLinkSN": 0,             "referenceDesignator":"",
             "serials":[],               "isTextRevised":"F"
         };
+        if(this.ncSerial.length = 1){
+            this.ncLineItem.serials.push(this.ncSerial[0].SerialNumber);
+            
+            this.ncData.serialCreate.push(
+            {
+                "ncsn":1,                   "ncLetter": this.getLetterFromNumber(this.currentNumber),
+                "ncTransactSN":0,           "businessUnit": this.businessUnit,
+                "quantity":1,               "serialNumber": this.ncSerial[0].SerialNumber
+            });             
+        }   
         this.ncData.ncline.push(jQuery.extend(true,{},this.ncLineItem));
         this.letterHighest = this.ncLineItem.ncLetter;
         this.updateNCValues();
