@@ -1,11 +1,13 @@
 'use strict';
+
 import $log from 'hlog';
+import NonConformanceController from '../nonconformance.controller';
 
-class NcCreateController {
-    constructor($state, $stateParams, NCCreateService) {
+class NcCreateController extends NonConformanceController {
+    constructor(dataService, $state, $q, $stateParams, NCCreateService) {
         if ($stateParams.ncCreateObj == null) {
+            super('nccreate', dataService, $state, $q);
 
-            this.name = 'nccreate';
             this.$state = $state;
             this.$stateParams = $stateParams;
             this.ncCreateService = NCCreateService;
@@ -19,19 +21,20 @@ class NcCreateController {
             this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
             this.loginId = this.$state.$current.locals.globals.user.getLoginId();
             this.hostData = this.$state.$current.locals.globals.userService.postMessageData;
-            $log.info(`PostMessageData${this.hostData}`);
+            $log.info('PostMessageData', this.hostData);
 
             this.fromNCList = this.$state.previousState.name === 'app.nonconformance.nclist';
             this.fromNCSerial = this.$state.previousState.name === 'app.nonconformance.ncserialnumbersassign';
             this.fromIP = this.$state.previousState.name === 'app.nonconformance.nclist';
+            this.fromNCHeader = this.$state.previousState.name === 'app.nonconformance.ncheader';
+
             this.currentNumber = 0;
             this.letterHighest = 'A';
             this.defectCode = {};
             this.defectLocation = {};
             this.defectCodes = [{ "defectCodes": '', "defLongDesc": '' }];
             this.defectLocations = [{ "defectLocation": '', "defLocDesc": '' }];
-            this.ncLineItem =
-            {
+            this.ncLineItem = {
                 "ncsn": 0,
                 "ncLetter": this.getLetterFromNumber(this.currentNumber),
                 "revision": 0,
@@ -204,7 +207,7 @@ class NcCreateController {
     }
     clickShowHeader() {
         $log.info('clickShowHeader');
-        this.$state.go('app.nonconformance.ncheader', { ncCreateObj: this });
+        this.navigateToHeader(null, this.ncData);
     }
     clickSave() {
         $log.info('showclickSaveHeader');

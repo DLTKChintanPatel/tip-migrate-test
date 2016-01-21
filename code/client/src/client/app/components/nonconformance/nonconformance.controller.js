@@ -8,18 +8,18 @@ class NonConformanceController extends ComponentController {
 
         $log.info('NonConformanceController Constructor for[', name, ']');
 
-        this.navigateToClosure = (ncList, taskPlanComplete, nonconformCloseResponseDto) => {
+        this.navigateToClosure = (ncList, taskPlanComplete) => {
             $log.info('navigateToClosure: ncList, taskPlanComplete', [ncList, taskPlanComplete]);
-            this.$state.go('app.nonconformance.ncclosure', { ncList: ncList, taskPlanComplete: taskPlanComplete, nonconformCloseResponseDto: nonconformCloseResponseDto });
+            this.$state.go('app.nonconformance.ncclosure', { ncList: ncList, taskPlanComplete: taskPlanComplete });
         };
         this.navigateToCreate = (ncCreateObj, ncList, ncSerial) => {
             var params = { ncCreateObj: ncCreateObj, ncParam: ncList, ncSerial: ncSerial };
             $log.info('navigateToCreate', [ncCreateObj, ncList, ncSerial]);
             this.$state.go('app.nonconformance.nccreate', params);
         };
-        this.navigateToHeader = (nonconformCloseResponseDto) => {
+        this.navigateToHeader = (nonconformCloseResponseDto, ncCreateObj) => {
             $log.info('navigateToHeader', nonconformCloseResponseDto);
-            this.$state.go('app.nonconformance.ncheader', { nonconformCloseResponseDto: nonconformCloseResponseDto });
+            this.$state.go('app.nonconformance.ncheader', { nonconformCloseResponseDto: nonconformCloseResponseDto, ncCreateObj: ncCreateObj });
         };
         this.navigateToList = (data) => {
             $log.info('navigateToList', data);
