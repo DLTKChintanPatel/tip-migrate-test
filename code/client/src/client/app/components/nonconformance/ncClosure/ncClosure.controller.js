@@ -28,6 +28,7 @@ class NcClosureController extends NonConformanceController {
         super('ncclosure', dataService, $state, $q);
         this.ncList = $state.params && $state.params.ncList || null;
         this.taskPlanComplete = $state.params && $state.params.taskPlanComplete || null;
+        this.nonconformCloseResponseDto = $state.params && $state.params.nonconformCloseResponseDto || null;
 
         if (!this.ncList) {
             $log.error("ncList is missing from the state params. Can't load page");
@@ -85,6 +86,10 @@ class NcClosureController extends NonConformanceController {
         this.isTaskPlanHidden = false;
         this.isReassignDisabled = false;
         this.isProcessDisabled = false;
+
+
+        this.nonconformCloseResponseDto = null;
+
 
         var nonconformCloseRequestDto = new NonconformCloseRequestDto();
 
@@ -223,7 +228,7 @@ class NcClosureController extends NonConformanceController {
 
         this.clickShowHeader = () => {
             $log.info('clickShowHeader');
-            this.navToShowHeader();
+            this.navigateToHeader(this.nonconformCloseResponseDto);
         };
 
         this.saveNonconformance = () => {
