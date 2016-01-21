@@ -24,34 +24,26 @@ import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransfe
 import NonconformCloseSaveRequestDto from '../../../common/dataservice/dataTransferObject/nonconformCloseSaveRequestDto';
 
 class NcClosureController extends NonConformanceController {
-    constructor(dataService, $state, $q, domain) {
+    constructor(dataService, $state, $q, domain, ncClosureService) {
         super('ncclosure', dataService, $state, $q);
         this.domain = domain;
         this.domain.dumpToLog();
 
-        $log.error('domain', this.domain);
-        // moved ncList to the root controller
-        this.ncList = $state.params && $state.params.ncList || this.ncList;
+        this.ncClosureService = ncClosureService;
+        this.taskPlanComplete = $state.params.taskPlanComplete;
 
-        this.taskPlanComplete = $state.params && $state.params.taskPlanComplete || null;
-
-        if (!this.domain.nonconformCloseResponseDto) {
-            this.domain.addNcData({ nonconformCloseResponseDto: null });
-        }
-
-        if (!this.ncList) {
-            $log.error("ncList is missing from the state params. Can't load page");
-            throw "ncList is missing from the state params. Can't load page";
-        } else {
-
+        // if an ncList is passed in than shove that into the domain
+        if ($state.params.ncList) {
+            debugger;
+            this.domain.ncList = $state.params.ncList;
         }
 
         if (!this.taskPlanComplete) {
             $log.warn('taskPlanComplete is missing from the state params');
         }
 
-        if (!this.ncList && !this.taskPlanComplete) {
-            throw "ncList and taskPlanComplete are missing from the NcClosureController state params. Can't load page";
+        if (!this.ncList) {
+            $log.warn('ncList is missing from the state params');
         }
 
         $log.info('ncList StateParam', this.ncList);
@@ -109,7 +101,7 @@ class NcClosureController extends NonConformanceController {
         nonconformCloseRequestDto.ncsn = this.ncList.ncsn;
         nonconformCloseRequestDto.securityGroups = this.userData.securityGroups;
 
-        dataService.nonconformanceClosureGet(nonconformCloseRequestDto)
+        this.ncClosureService.nonconformanceClosureGet(nonconformCloseRequestDto)
             .then(response => {
                 return this.bindMainScreenData(response);
             })

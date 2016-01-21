@@ -16,7 +16,30 @@ class NonconformanceDomain {
         return NC.get(this);
     }
     get nonconformCloseResponseDto() {
-        return this.getNcData()['nonconformCloseResponseDto'];
+        let val = this.getNcData()['nonconformCloseResponseDto'];
+        if (!val) {
+            this.addNcData({ nonconformCloseResponseDto: null });
+            val = this.getNcData()['nonconformCloseResponseDto'];
+        }
+        return val;
+    }
+    set nonnonconformCloseResponseDto(dto) {
+        debugger;
+        this.addNcData({ nonconformCloseResponseDto: null });
+        this.addNcData({ nonconformCloseResponseDto: dto });
+    }
+    get ncList() {
+        let val = this.getNcData()['ncList'];
+        if (!val) {
+            this.addNcData({ ncList: null });
+            val = this.getNcData()['ncList'];
+        }
+        return val;
+    }
+    set ncList(dto) {
+        debugger;
+        this.addNcData({ ncList: null });
+        this.addNcData({ ncList: dto });
     }
     dumpToLog() {
         $log.info('ncDomain', NC.get(this));
