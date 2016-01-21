@@ -112,7 +112,7 @@ class NcCreateController extends NonConformanceController {
                         "lineQty": 0
                     }
                 ];
-                if (this.ncSerial.length = 1) {
+                if (this.ncSerial.length === 1) {
                     this.ncLineItem.serials.push(this.ncSerial[0].SerialNumber);
                     this.ncLineItem.lineQty = 1;
                     this.ncData.serialCreate.push(
@@ -226,8 +226,15 @@ class NcCreateController extends NonConformanceController {
         $log.info('clickProcess');
         this.writeToExistingLineItem(this.ncLineItem);
         if (this.validate(this.ncData)) {
-            this.ncCreateService.process(this.ncData).then(data => {
-                this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data });
+            this.saveExistingNCData(this.ncData).then(data => {
+                this.ncCreateService.process(this.ncData).then(data => {
+                    // this.unlockNC({  //Will be unlocked by ncsecuritygrouploginid
+                    //     "businessUnit": this.businessUnit,
+                    //     "loginId": this.loginId,
+                    //     "ncsn": this.ncData.ncsn
+                    // });                    
+                    this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data });
+                });
             });
         }
     }
@@ -310,7 +317,7 @@ class NcCreateController extends NonConformanceController {
             "serials": [],
             "isTextRevised": 'F'
         };
-        if (this.ncSerial.length = 1) {
+        if (this.ncSerial.length === 1) {
             this.ncLineItem.serials.push(this.ncSerial[0].SerialNumber);
 
             this.ncData.serialCreate.push(
