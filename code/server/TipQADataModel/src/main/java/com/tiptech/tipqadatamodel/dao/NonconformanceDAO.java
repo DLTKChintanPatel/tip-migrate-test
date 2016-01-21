@@ -683,7 +683,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("insert into G_HOST_TRANS_DISP (TRANS_ID, BUSINESS_UNIT, MODULE_CODE, ");
         sql.append(" QA_ORDER_NUMBER, TRANSTAT, SERIAL_NUM, LOT_CODE, DATE_CODE, DISPOSITION, QUANTITY, ");
         sql.append(" HOST_INSP_ID, HOST_SERIAL_LOT_SUB_KEY, HOST_TRANS_QTY, NCNUMBER, ARD_NUMBER, SYSTEM_LOT, HOST_ORDER_NUMBER, ");
-        sql.append(" DATE_MODIFIED, G_HOST_TRANS_PK) ");
+        sql.append(" NCSN, DATE_MODIFIED, G_HOST_TRANS_PK) ");
         sql.append(" select (").append(firstId.toString()).append(" + ROW_NUMBER() OVER (ORDER BY NC_TRANSACT_SN)) as TRANSACT_SN, BUSINESS_UNIT, 'NC', :QA_ORDER_NUMBER, 'R', ");
         sql.append(String.format(TraceableSubSelect, "SN"));
         sql.append(String.format(TraceableSubSelect, "LOT_CODE"));
@@ -697,7 +697,7 @@ public class NonconformanceDAO extends BaseDAO {
         } else {
             sql.append(" '',");
         }
-        sql.append("  QUANTITY, NULL, NULL, NULL, :NCNUMBER, NULL , NULL, NULL, :DATE_MODIFIED, :G_HOST_TRANS_PK ");
+        sql.append("  QUANTITY, NULL, NULL, NULL, :NCNUMBER, NULL , NULL, NULL, :NCSN, :DATE_MODIFIED, :G_HOST_TRANS_PK ");
         sql.append("  from ").append(fromTable).append(" where NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT");
         
         SQLQuery query = session.createSQLQuery(sql.toString());
