@@ -320,6 +320,12 @@ public class NonconformanceClosureService {
         response.setOperationCode(nonconform.getOperationCode());
         response.setStepOrder(nonconform.getStepOrder());
         response.setStepOrderSub(nonconform.getStepOrderSub());
+        response.setHoldOperationCode(nonconform.getHoldOperationCode());
+        response.setHoldStepOrder(nonconform.getHoldStepOrder());
+        response.setHoldStepOrderSub(nonconform.getHoldStepOrderSub());
+        response.setReworkOperationCode(nonconform.getReworkOperationCode());
+        response.setReworkStepOrder(nonconform.getReworkStepOrder());
+        response.setReworkStepOrderSub(nonconform.getReworkStepOrderSub());
         response.setNcCommodity(nonconform.getNcCommodity());
         response.setNcPartCriticality(nonconform.getNcPartCriticality());
         response.setNcLocation(nonconform.getNcLocation());

@@ -23,6 +23,7 @@ public class BaseNonconformanceDTO extends BaseDTO {
     protected long modLinkSn;
     protected long revision;
     protected String ncPn;
+    protected String ncPnDesc;
     protected String ncPnRev;
     protected String workOrder;
     protected String operationCode;
@@ -51,7 +52,13 @@ public class BaseNonconformanceDTO extends BaseDTO {
     protected boolean lotControlled;
     protected String loginId;
     private String ncWhoResp;
-
+    private String holdOperationCode;//Added for issue 31427.
+    private Long holdStepOrder;//Added for issue 31427.
+    private Long holdStepOrderSub;//Added for issue 31427.
+    private String reworkOperationCode;//Added for issue 31427.
+    private Long reworkStepOrder;//Added for issue 31427.
+    private Long reworkStepOrderSub;//Added for issue 31427.    
+    
     public long getNcsn() {
         return ncsn;
     }
@@ -363,5 +370,60 @@ public class BaseNonconformanceDTO extends BaseDTO {
     public void setNcWhoResp(String ncWhoResp) {
         this.ncWhoResp = ncWhoResp;
     }
-    
+
+    public String getNcPnDesc() {
+        return ncPnDesc;
+    }
+
+    public void setNcPnDesc(String ncPnDesc) {
+        this.ncPnDesc = ncPnDesc;
+    }
+
+    public String getHoldOperationCode() {
+        return holdOperationCode;
+    }
+
+    public void setHoldOperationCode(String holdOperationCode) {
+        this.holdOperationCode = holdOperationCode;
+    }
+
+    public Long getHoldStepOrder() {
+        return holdStepOrder;
+    }
+
+    public void setHoldStepOrder(Long holdStepOrder) {
+        this.holdStepOrder = holdStepOrder;
+    }
+
+    public Long getHoldStepOrderSub() {
+        return holdStepOrderSub;
+    }
+
+    public void setHoldStepOrderSub(Long holdStepOrderSub) {
+        this.holdStepOrderSub = holdStepOrderSub;
+    }
+
+    public String getReworkOperationCode() {
+        return reworkOperationCode;
+    }
+
+    public void setReworkOperationCode(String reworkOperationCode) {
+        this.reworkOperationCode = reworkOperationCode;
+    }
+
+    public Long getReworkStepOrder() {
+        return reworkStepOrder;
+    }
+
+    public void setReworkStepOrder(Long reworkStepOrder) {
+        this.reworkStepOrder = reworkStepOrder;
+    }
+
+    public Long getReworkStepOrderSub() {
+        return reworkStepOrderSub;
+    }
+
+    public void setReworkStepOrderSub(Long reworkStepOrderSub) {
+        this.reworkStepOrderSub = reworkStepOrderSub;
+    }
 }
