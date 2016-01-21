@@ -37,11 +37,11 @@ class NcHeaderController extends NonConformanceController {
         this.navigateToReassign(null);
         this.$state.go('app.nonconformance.ncreassign');
     }
-    onclickSerialNum(selecteditems) {
+    onclickSerialNum() {
         $log.info('Serial Number Onclick');
         this.$state.go('app.nonconformance.ncserialnumberlist', { ncCreateObj: this.$stateParams.ncCreateObj });
     }
-    onclickWorkFlow(selecteditems) {
+    onclickWorkFlow() {
         $log.info('Workflow Onclick');
         // show modal
     }
@@ -50,7 +50,10 @@ class NcHeaderController extends NonConformanceController {
         if (this.fromNcClosure) {
             this.navigateToClosure(null, null);
         }
-        this.$state.go('app.nonconformance.nccreate', { ncCreateObj: this.$stateParams.ncCreateObj });
+        if (this.fromNcCreate) {
+            // TODO wireup nav to create
+            this.navigateToCreate(null, null, null);
+        }
     }
 }
 
