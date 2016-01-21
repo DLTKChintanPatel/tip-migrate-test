@@ -535,7 +535,7 @@ class NcCreateController extends NonConformanceController {
         }
         return {};
     }
-    writeToExistingLineItem(ncLineItem) {f
+    writeToExistingLineItem(ncLineItem) {
         const index = this.getNCLineIndex(ncLineItem.ncLetter);
         if (index != -1) {
             ncLineItem.defectCode = this.defectCode.defectCodes;
