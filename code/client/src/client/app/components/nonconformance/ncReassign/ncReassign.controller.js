@@ -2,9 +2,9 @@
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 
-class NcReassignController extends NonConformanceController{
+class NcReassignController extends NonConformanceController {
     constructor(ncReassignService, dataService, $state, $q, $stateParams) {
-        super('ncReassign',dataService, $state, $q);
+        super('ncReassign', dataService, $state, $q);
         this.$stateParams = $stateParams;
         //from view
         this.email = '';
@@ -14,36 +14,35 @@ class NcReassignController extends NonConformanceController{
         this.inputLoginId = '';
         this.inputApprovalGroup = '';
         this.inputApprovalGroupDescription = '';
-        this.searchContent="person";
-        this.currentlyAssignedTo=super.getUser().getLoginId();
+        this.searchContent = 'person';
+        this.currentlyAssignedTo = super.getUser().getLoginId();
 
 
         this.resultParameters = {};
         this.gridConfiguration = {};
-        this.queryResultsColumns=[];
+        this.queryResultsColumns = [];
         this.queryResults = [];
 
 
         this.ncReassignService = ncReassignService;
-        this.queryListTabActive=true;
-        this.resultListTabActive=false;
+        this.queryListTabActive = true;
+        this.resultListTabActive = false;
 
         this.activate();
     }
-
     activate() {
 
         this.gridConfiguration = {
             bindingOptions: {
-                dataSource : 'vm.queryResults',
+                dataSource: 'vm.queryResults',
                 columns: 'vm.queryResultsColumns'
             },
 
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
-            onRowClick: function (selectedItems) {
+            onRowClick: function(selectedItems) {
                 $log.info('onRowClick', selectedItems);
-                let data = selectedItems.data;
+                const data = selectedItems.data;
                 if (angular.isDefined(data)) {
                     this.vm.resultParameters = {
                         department: data.department,
@@ -61,20 +60,16 @@ class NcReassignController extends NonConformanceController{
             },
             pager: {
                 showNavigationButtons: true,
-                    allowedPageSizes: [10]
+                allowedPageSizes: [10]
             }
         };
     }
-
-    isPerson(){
-        return angular.equals(this.searchContent,'person');
+    isPerson() {
+        return angular.equals(this.searchContent, 'person');
     }
-
-
     onClickQueryOk() {
         $log.info('onClickQueryOk()');
-
-        let queryData = {
+        const queryData = {
             approvalGroup: this.inputApprovalGroup,
             description: this.inputApprovalGroupDescription,
             loginId: this.inputLoginId,
@@ -86,13 +81,12 @@ class NcReassignController extends NonConformanceController{
             masterBusinessUnit: super.getUser().getUserData().masterBusinessUnit,
             searchItem: (this.isPerson() ? 0 : 1)
         };
-
         this.ncReassignService.getData(queryData).then(result => {
-            $log.info('ncReassign data source result ',result);
+            $log.info('ncReassign data source result ', result);
 
-            if(this.isPerson()){
+            if (this.isPerson()) {
                 this.queryResultsColumns = this.ncReassignService.resultGridColumnDefinitions;
-            }else{
+            } else {
                 this.queryResultsColumns = this.ncReassignService.approvalGridColumnDefinitions;
             }
 
@@ -100,44 +94,39 @@ class NcReassignController extends NonConformanceController{
             return this.queryResults;
         });
 
-        this.resultListTabActive=true;
+        this.resultListTabActive = true;
     }
-
-    onClickQueryCancel(){
+    onClickQueryCancel() {
         $log.info('onClickQueryCancel()');
-        if(this.$state.previousState.name === "app.nonconformance.nccreate"){
-            this.$state.go(this.$state.previousState.name,{ncCreateObj: this.$stateParams.ncCreateObj});
+        if (this.$state.previousState.name === 'app.nonconformance.nccreate') {
+            this.$state.go(this.$state.previousState.name, { ncCreateObj: this.$stateParams.ncCreateObj });
         } else {
-            this.$state.go("app.nonconformance.ncclosure",{data:this.resultParameters});
+            this.$state.go('app.nonconformance.ncclosure', { data: this.resultParameters });
         }
     }
-
     onClickResultListOk() {
         $log.info('onClickResultListOk()');
-        if(this.$state.previousState.name === "app.nonconformance.nccreate"){
-            if(this.isPerson()){
+        if (this.$state.previousState.name === 'app.nonconformance.nccreate') {
+            if (this.isPerson()) {
                 this.$stateParams.ncCreateObj.ncData.ncWhoResp = this.resultParameters.loginId;
             } else {
-                this.$stateParams.ncCreateObj.ncData.ncWhoResp = this.resultParameters.approvalGroup;                
+                this.$stateParams.ncCreateObj.ncData.ncWhoResp = this.resultParameters.approvalGroup;
             }
-            this.$state.go(this.$state.previousState.name,{ncCreateObj: this.$stateParams.ncCreateObj});
+            this.$state.go(this.$state.previousState.name, { ncCreateObj: this.$stateParams.ncCreateObj });
         } else {
-            this.$state.go("app.nonconformance.ncclosure",{data:this.resultParameters});
+            this.$state.go('app.nonconformance.ncclosure', { data: this.resultParameters });
         }
     }
-
-    onClickResultListCancel(){
+    onClickResultListCancel() {
         $log.info('onClickResultListCancel()');
         this.onClickQueryCancel();
         //this.queryListTabActive=true;
     }
-
-    onClickSearchOnPerson(){
+    onClickSearchOnPerson() {
         $log.info('onClickSearchOnPerson()');
         this.dataSource = [];
     }
-
-    onClickSearchOnGroup(){
+    onClickSearchOnGroup() {
         $log.info('onClickSearchOnGroup()');
         this.dataSource = [];
     }
