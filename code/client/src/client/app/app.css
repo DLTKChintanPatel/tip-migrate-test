@@ -70,3 +70,8 @@
 .dx-dropdowneditor-button {
     width: 24px;
 }
+
+.dx-datagrid-header-panel {
+    visibility: hidden;
+    height: 0px;
+}

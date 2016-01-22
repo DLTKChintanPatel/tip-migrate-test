@@ -62,9 +62,16 @@ class IpinspectiondetailController extends IpInspectionController {
         this.ipInspection = ipInspection;
 
         this.changedRow = null;
-        this.rowDelta = {};
+        //this.rowDelta = {};
         this.isRowUpdated = false;
 
+        //Current criteria row selected.  Master criteria records vs child measurement records.
+        this.currentCriteria = {
+            critCode: "",
+            critSN: 0,
+            critType: ""
+        };   
+        
         //standard remarks
         this.standardRemarkData = null;
         //this.standardRemark = null;
@@ -160,18 +167,22 @@ class IpinspectiondetailController extends IpInspectionController {
     }
 
     saveRecord() {
+        this.saveInspection();       
+        this.NavToIpInspection();    
+    }
+
+    saveInspection() {
         $log.info('saveRecord');
+        $('#gridContainer').dxDataGrid('instance').saveEditData();
         let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
 
         this.saveInspectionRowRequestDTO.isSaving = true;
 
         this.saveRow(rows[0]);
         
-        this.saveInspectionRowRequestDTO.isSaving = false;
-       
-        this.NavToIpInspection();    
+        this.saveInspectionRowRequestDTO.isSaving = false;        
     }
-
+    
     saveRow(rowData) {
         $log.info('saveRow');
         let saveChecks = {
@@ -184,15 +195,25 @@ class IpinspectiondetailController extends IpInspectionController {
         if (this.initialRemarks != this.resultRemarks) {
             saveChecks.isTextRevised = true;
             rowData.result = this.resultRemarks;
+            //set text to all other criteria lines?  Work around for master/detail issue. 
+            var critList = this.specificCriteriaDTOList.filter(c =>{
+                return (c.critCode === rowData.critCode) && (c.critSN === rowData.critSN) && (c.critType === rowData.critType);
+            });
+            critList.forEach(e => {
+                e.result = this.resultRemarks;
+            });
+           
         }
 
         this.saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
         angular.merge(rowData, saveChecks);
+        this.saveInspectionRowRequestDTO.ipCrit = [];  //DO we need the array?  maybe later for insert criteria?
         this.saveInspectionRowRequestDTO.ipCrit.push(rowData);
 
+
         $log.info('this.saveInspectionRowRequestDTO', this.saveInspectionRowRequestDTO);
-        $log.info('this.rowDelta', this.rowDelta); //could be useful
+        //$log.info('this.rowDelta', this.rowDelta); //could be useful
 
         this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO);
         this.changedRow = null; 
@@ -204,6 +225,7 @@ class IpinspectiondetailController extends IpInspectionController {
         $log.info("NavToShowHeader");
 //		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
         //this.entryStateParameters.ipsn = this.ipInspection.ipsn;  
+        this.saveInspection();
 		this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
         //this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(this.entryStateParameters)});
     }
@@ -219,6 +241,7 @@ class IpinspectiondetailController extends IpInspectionController {
     }
 
     NavToNcCriteriaSelect() {
+        this.saveInspection();
         $log.info("NavToNcCriteriaSelect");
         this.$state.go('app.ipinspection.ipnccriteriaselect');
     }
@@ -235,58 +258,70 @@ class IpinspectiondetailController extends IpInspectionController {
 
             this.changedRow = rowData;
 
-            this.instructionAttachSettings.attachmentGrp = rowData.attachmentGrp ? rowData.attachmentGrp : 0;
-            this.resultAttachSettings.attachmentGrp = rowData.resultAttachmentGrp ? rowData.resultAttachmentGrp : 0;
-            var attachmentGrpViewable = rowData.attachmentGrpViewable ? rowData.attachmentGrpViewable : 0;
+            if(this.getUserOnDifferentCriteria(rowData)){
+                this.instructionAttachSettings.attachmentGrp = rowData.attachmentGrp ? rowData.attachmentGrp : 0;
+                this.resultAttachSettings.attachmentGrp = rowData.resultAttachmentGrp ? rowData.resultAttachmentGrp : 0;
+                var attachmentGrpViewable = rowData.attachmentGrpViewable ? rowData.attachmentGrpViewable : 0;
 
-            if (attachmentGrpViewable > 0) {
-                var attachRequest = {
-                    moduleType: "IP",
+                if (attachmentGrpViewable > 0) {
+                    var attachRequest = {
+                        moduleType: "IP",
+                        businessUnit: rowData.businessUnit,
+                        attachmentGrp: attachmentGrpViewable,
+                        atSn: 0,
+                        atRev: 0,
+                        rStatus: "A"
+                    };
+
+                    this.dataService.getAdhocAttachment(attachRequest).then(repsonse => {
+                        $log.info(angular.toJson(repsonse));
+                        this.inpsectionImage = repsonse.data.attachment;
+                    });
+                } else {
+                    this.inpsectionImage = TRANSPARENT_IMAGE;
+                }
+
+                let instructionParams = {
+                    critType: rowData.critType,
+                    critSN: rowData.critSN,
+                    critCode: rowData.critCode,
+                    critRev: rowData.critRev,
                     businessUnit: rowData.businessUnit,
-                    attachmentGrp: attachmentGrpViewable,
-                    atSn: 0,
-                    atRev: 0,
-                    rStatus: "A"
+                    memoRequestDTO: {
+                        rStatus: 'A',
+                        mtsn: rowData.instructionsMTSN,
+                        moduleType: 'IP'}
                 };
 
-                this.dataService.getAdhocAttachment(attachRequest).then(repsonse => {
-                    $log.info(angular.toJson(repsonse));
-                    this.inpsectionImage = repsonse.data.attachment;
-                });
-            } else {
-                this.inpsectionImage = TRANSPARENT_IMAGE;
+            if (instructionParams.memoRequestDTO.mtsn != null) {
+                    this.ipDetailService.getIpInspectionMemo(instructionParams)
+                        .then(data => {
+                            $log.info(angular.toJson(data));
+                            this.instructions = data.text;
+                        });
+                } else {
+                    this.instructions = '';
+                }
+
+                this.resultRemarks = rowData.result;
+                this.initialRemarks = this.resultRemarks;
             }
-
-            let instructionParams = {
-                critType: rowData.critType,
-                critSN: rowData.critSN,
-                critCode: rowData.critCode,
-                critRev: rowData.critRev,
-                businessUnit: rowData.businessUnit,
-                memoRequestDTO: {
-                    rStatus: 'A',
-                    mtsn: rowData.instructionsMTSN,
-                    moduleType: 'IP'}
-            };
-
-           if (instructionParams.memoRequestDTO.mtsn != null) {
-                this.ipDetailService.getIpInspectionMemo(instructionParams)
-                    .then(data => {
-                        $log.info(angular.toJson(data));
-                        this.instructions = data.text;
-                    });
-            } else {
-                this.instructions = '';
-            }
-
-            this.resultRemarks = rowData.result;
-            this.initialRemarks = this.resultRemarks;
         }
         else {
             this.instructions = '';
         }
     }
 
+    getUserOnDifferentCriteria(row){
+        //Object.is() did not work in testing.  
+        var crit = {critCode: row.critCode, critSN: row.critSN, critType: row.critType};
+        var diff = !angular.equals(crit, this.currentCriteria);
+        if (diff){
+            this.currentCriteria = crit;
+        } 
+        return diff; 
+    }
+    
     getIpStandardRemarkMemo(selectedRowData) {
         $log.info('IpInspectionDetailController::getIpStandardRemarkMemo()', angular.toJson(selectedRowData));
 
@@ -345,26 +380,55 @@ class IpinspectiondetailController extends IpInspectionController {
             allowColumnResizing: true,
             allowColumnReordering: true,
             columnAutoWidth: false,
-            editing: {mode: 'cell'},
+            editing: {mode: 'batch'},
             paging: {pageSize: 4},
             rowAlternationEnabled: true,
-            onContentReady: (e) => {
+            onContentReady: (e) => {           
+                e.component.element().find(".dx-datagrid-header-panel").hide();    
+                e.component.pageSize(4);
                 var pageIndex = e.component.pageIndex() + 1;
                 var pageSize = e.component.pageSize();
                 var selectedRowKeys = e.component.getSelectedRowKeys();
                 if (selectedRowKeys == undefined || selectedRowKeys.length == 0) {
                     e.component.selectRowsByIndexes(0);
                 }
+
             },
             onSelectionChanged: (e) => {
+                $("#gridContainer").dxDataGrid('instance').saveEditData();
                 this.changeRow(e.selectedRowsData[0]);
+                //var index = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey(e.selectedRowsData[0]);
+                //$("#gridContainer").dxDataGrid('instance').editRow(index);                
              },
             onRowClick: (e) => {
                 //this.changeRow(e.data);
             },
-            onRowUpdated: (e) => {
+            onRowUpdated: (e) => {  //Fires after onSelectionChanged. 
+                // this.isRowUpdated = true;
+                // angular.merge(this.rowDelta, e.data);
+                // this.changedRow = e.key;  //Since the key is the entire row. 
+                
+            },
+            onRowUpdating: (e) => {
+                $log.info('updating row');
                 this.isRowUpdated = true;
-                angular.merge(this.rowDelta, e.data);
+                //angular.merge(this.rowDelta, e.data);
+                if(e.newData.operationStatus || e.newData.defectCode){
+                    var critList = this.specificCriteriaDTOList.filter(c =>{
+                        return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
+                    });
+                    if(e.newData.operationStatus){
+                        critList.forEach(row => {
+                            row.operationStatus = e.newData.operationStatus;
+                        });
+                    }
+                    if(e.newData.defectCode){
+                        critList.forEach(row => {
+                            row.defectCode = e.newData.defectCode; 
+                        });                        
+                    }
+                }
+                this.changedRow = e.key;  //Since the key is the entire row. 
             },
             onEditorPreparing: (e) =>{
                 $("#gridContainer").dxDataGrid('instance').selectRows(e.row.key, false); 
