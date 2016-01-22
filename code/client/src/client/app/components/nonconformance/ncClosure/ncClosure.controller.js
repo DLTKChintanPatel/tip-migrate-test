@@ -195,7 +195,7 @@ class NcClosureController extends NonConformanceController {
             //The "Reassign" button is enabled if the same conditions are met and if alwReassign = 'T'.
             if (this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl'
                 && this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f'
-                && lodash.includes(this.domain.nonconformCloseResponseDto.secApprGroups, this.domain.nonconformCloseResponseDto.ncWhoResp)
+                //&& lodash.includes(this.domain.nonconformCloseResponseDto.secApprGroups, this.domain.nonconformCloseResponseDto.ncWhoResp)
                 && this.domain.nonconformCloseResponseDto.alwReassign.toLowerCase() === 't') {
                 $log.info('The Reassign button is enabled');
                 this.isReassignDisabled = false;
