@@ -33,9 +33,10 @@ class NonConformanceController extends ComponentController {
             $log.info('navigateToSecurityGroupLoginId', data);
             this.$state.go('app.nonconformance.ncsecuritygrouploginid', { data: data });
         };
-        this.navigateToSerialNumberList = (data) => {
-            $log.info('navigateToSerialNumberList', data);
-            this.$state.go('app.nonconformance.ncserialnumberlist', { data: data });
+        this.navigateToSerialNumberList = (serialNumbers, ncStatus, ncCreateObj) => {
+            $log.info('navigateToSerialNumberList', [serialNumbers, ncStatus, ncCreateObj]);
+            //if (!serialNumbers || !ncStatus || !ncCreateObj)debugger;
+            this.$state.go('app.nonconformance.ncserialnumberlist', { serialNumbers: serialNumbers, ncStatus: ncStatus, ncCreateObj: ncCreateObj });
         };
         this.navigateToSerialNumbersAllocateCreate = (data) => {
             $log.info('navigateToSerialNumbersAllocateCreate', data);

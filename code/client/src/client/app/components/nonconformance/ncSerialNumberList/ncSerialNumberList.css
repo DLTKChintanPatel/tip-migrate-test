@@ -23,3 +23,8 @@ ncserialnumberlist .trace-span-format {
 ncserialnumberlist .form-height{
   height: 355px;
 }
+
+ncserialnumberlist .selectedserial{
+  background-color: #305496;
+  color: white;
+}
