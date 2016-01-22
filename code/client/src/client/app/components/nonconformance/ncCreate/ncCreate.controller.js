@@ -15,7 +15,7 @@ class NcCreateController extends NonConformanceController {
             this.ncDataLoaded = false;
             this.defectCodesLoaded = false;
             this.defectLocationsLoaded = false;
-            this.ncParam = $stateParams.ncParam;
+            this.ncParam = $stateParams.nonconformanceListDto;
             this.ncSerial = $stateParams.ncSerial;
             this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
             this.loginId = this.$state.$current.locals.globals.user.getLoginId();
@@ -232,7 +232,7 @@ class NcCreateController extends NonConformanceController {
                     //     "businessUnit": this.businessUnit,
                     //     "loginId": this.loginId,
                     //     "ncsn": this.ncData.ncsn
-                    // });                    
+                    // });
                     this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data });
                 });
             });

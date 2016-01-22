@@ -30,24 +30,21 @@ class NcClosureController extends NonConformanceController {
         this.domain.dumpToLog();
 
         this.ncClosureService = ncClosureService;
+
         this.taskPlanComplete = $state.params.taskPlanComplete;
 
         // if an ncList is passed in than shove that into the domain
-        if ($state.params.ncList) {
-            debugger;
-            this.domain.ncList($state.params.ncList);
+        if ($state.params.nonconformanceListDto) {
+            this.domain.setNonconformanceListDto($state.params.nonconformanceListDto);
         }
         if (!this.taskPlanComplete) {
+            // TODO determine if this should get pushed into the domain
             $log.warn('taskPlanComplete is missing from the state params');
         }
-        if (!this.ncList) {
+        if (!this.domain.nonconformanceListDto) {
             $log.error("ncList is missing from the state params. Can't load page");
             this.navigateToList();
         }
-
-        $log.info('ncList StateParam', this.ncList);
-
-        $log.info('ncList from root controller', this.ncList);
 
         this.currentLineLetter = null;
         this.currentLineLetterIndex = null;
@@ -96,8 +93,8 @@ class NcClosureController extends NonConformanceController {
         nonconformCloseRequestDto.businessUnit = this.userData.businessUnit;
         nonconformCloseRequestDto.loginId = this.userData.loginId;
         nonconformCloseRequestDto.masterBusinessUnit = this.userData.masterBusinessUnit;
-        nonconformCloseRequestDto.ncNumber = this.ncList.ncnumber;
-        nonconformCloseRequestDto.ncsn = this.ncList.ncsn;
+        nonconformCloseRequestDto.ncNumber = this.domain.nonconformanceListDto.ncnumber;
+        nonconformCloseRequestDto.ncsn = this.domain.nonconformanceListDto.ncsn;
         nonconformCloseRequestDto.securityGroups = this.userData.securityGroups;
 
         this.ncClosureService.nonconformanceClosureGet(nonconformCloseRequestDto)
@@ -128,7 +125,7 @@ class NcClosureController extends NonConformanceController {
                 var request = new NonconformanceGetRequestDto();
 
                 request.ncsn = this.domain.nonconformCloseResponseDto.ncsn;
-                request.ncnumber = this.ncList.ncnumber;
+                request.ncnumber = this.domain.nonconformanceListDto.ncnumber;
                 request.loginId = this.userData.loginId;
                 request.businessUnit = this.userData.businessUnit;
 
@@ -338,7 +335,7 @@ class NcClosureController extends NonConformanceController {
         this.unlock = () => {
             const request = new NonconformanceGetRequestDto();
             request.ncsn = null;
-            request.ncnumber = this.ncList.ncnumber;
+            request.ncnumber = this.domain.nonconformanceListDto.ncnumber;
             request.loginId = this.userData.loginId;
             request.businessUnit = this.userData.businessUnit;
             $log.info('nonconformanceUnlock request', request);
@@ -417,7 +414,7 @@ class NcClosureController extends NonConformanceController {
 
         this.clickTaskPlan = () => {
             $log.info('clickTaskPlan');
-            this.navigateToTaskPlan(this.domain.nonconformCloseResponseDto, this.ncList);
+            this.navigateToTaskPlan(this.domain.nonconformCloseResponseDto, this.domain.nonconformanceListDto);
         };
 
         this.updateLineLetter = (index) => {

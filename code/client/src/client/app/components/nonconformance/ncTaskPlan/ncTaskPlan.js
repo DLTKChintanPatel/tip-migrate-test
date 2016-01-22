@@ -21,7 +21,7 @@ let ncTaskPlanModule = angular.module('ncTaskPlan', [
                 template: '<nctaskplan></nctaskplan>',
                 params: {
                     nonconformCloseResponseDto: null,
-                    ncList: null
+                    nonconformanceListDto: null
                 }
             });
     })

@@ -57,11 +57,11 @@ class NcHeaderController extends NonConformanceController {
     onclickNonconformance() {
         $log.info('Nonconformance Onclick');
         if (this.fromNcClosure) {
-            // TODO  (ncList, taskPlanComplete)
+            // TODO  (nonconformanceListDto, taskPlanComplete)
             this.navigateToClosure(null, null);
         }
         if (this.fromNcCreate) {
-            // TODO (ncCreateObj, ncList, ncSerial)
+            // TODO (ncCreateObj, nonconformanceListDto, ncSerial)
             this.navigateToCreate(null, null, null);
         }
     }

@@ -15,6 +15,21 @@ class NonconformanceDomain {
     getNcData() {
         return NC.get(this);
     }
+
+    get ncCreateObj() {
+        let val = this.getNcData()['ncCreateObj'];
+        if (!val) {
+            this.addNcData({ ncCreateObj: null });
+            val = this.getNcData()['ncCreateObj'];
+        }
+        return val;
+    }
+    setNcCreateObj(dto) {
+        this.addNcData({ ncCreateObj: null });
+        this.addNcData({ ncCreateObj: dto });
+        $log.info('ncDomain::ncCreateObj', dto);
+    }
+
     get nonconformCloseResponseDto() {
         let val = this.getNcData()['nonconformCloseResponseDto'];
         if (!val) {
@@ -23,24 +38,26 @@ class NonconformanceDomain {
         }
         return val;
     }
-    set nonnonconformCloseResponseDto(dto) {
-        debugger;
+    setNonconformCloseResponseDto(dto) {
         this.addNcData({ nonconformCloseResponseDto: null });
         this.addNcData({ nonconformCloseResponseDto: dto });
+        $log.info('ncDomain::setNonconformCloseResponseDto', dto);
     }
-    get ncList() {
-        let val = this.getNcData()['ncList'];
+
+    get nonconformanceListDto() {
+        let val = this.getNcData()['nonconformanceListDto'];
         if (!val) {
-            this.addNcData({ ncList: null });
-            val = this.getNcData()['ncList'];
+            this.addNcData({ nonconformanceListDto: null });
+            val = this.getNcData()['nonconformanceListDto'];
         }
         return val;
     }
-    set ncList(dto) {
-        debugger;
-        this.addNcData({ ncList: null });
-        this.addNcData({ ncList: dto });
+    setNonconformanceListDto(dto) {
+        this.addNcData({ nonconformanceListDto: null });
+        this.addNcData({ nonconformanceListDto: dto });
+        $log.info('ncDomain::nonconformanceListDto', dto);
     }
+
     dumpToLog() {
         $log.info('ncDomain', NC.get(this));
     }
