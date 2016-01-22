@@ -1,8 +1,7 @@
-
-
 'use strict';
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
+import lodash from 'lodash';
 
 class NcHeaderController extends NonConformanceController {
     constructor(dataService, $state, $q, $stateParams, domain) {
@@ -12,7 +11,7 @@ class NcHeaderController extends NonConformanceController {
         this.$stateParams = $stateParams;
         this.domain = domain;
 
-        //this.nonconformCloseResponseDto = this.nonconformCloseResponseDto;
+        //this.nonconformCloseResponseDto = this.nonconformCloseResponseDto;erialNumbers = lodash.forEac
         this.ncCreateObj = $state.params.ncCreateObj;
         this.nonconformCloseResponseDto = this.domain.nonconformCloseResponseDto;
 
@@ -22,23 +21,46 @@ class NcHeaderController extends NonConformanceController {
         this.fromNcCreate = this.$state.previousState.name === 'app.nonconformance.nccreate';
         this.fromNcSerialNumberList = this.$state.previousState.name === 'app.nonconformance.ncserialnumberlist';
 
+        // all of the ui elements are bound to this.data
         this.data = null;
+        this.serialNumbers = null;
+        this.ncStatus = null;
 
         if (this.fromNcClosure) {
-            this.data = this.nonconformCloseResponseDto;
+            const temp = this.nonconformCloseResponseDto || this.domain.nonconformCloseResponseDto;
+            this.data = temp;
+            this.ncStatus = temp.ncStatus;
+            this.serialNumbers = temp.serialNumbers;
         } else if (this.fromNcCreate) {
             this.data = this.ncCreateObj;
-        }else if (this.fromNcSerialNumberList) {
-            this.navigateToList();
+            this.ncStatus = this.ncCreateObj.ncStatus;
+            this.serialNumbers = lodash.map(this.ncCreateObj.serialMaster, function(serial) {
+                return serial.serialNumber;
+            });
+        } else if (this.fromNcSerialNumberList) {
+            // todo clean this up. need better way to deal w/ serialnumber
+            if (!(this.nonconformCloseResponseDto || this.domain.nonconformCloseResponseDto) && !this.ncCreateObj) {
+                throw 'this should not happen';
+            }
+            if (this.nonconformCloseResponseDto || this.domain.nonconformCloseResponseDto) {
+                const temp = this.nonconformCloseResponseDto || this.domain.nonconformCloseResponseDto;
+                this.data = temp;
+                this.ncStatus = temp.ncStatus;
+                this.serialNumbers = temp.serialNumbers;
+            }
+            if (this.ncCreateObj) {
+                this.data = this.ncCreateObj;
+                this.ncStatus = this.ncCreateObj.ncStatus;
+                this.serialNumbers = lodash.map(this.ncCreateObj.serialMaster, function(serial) {
+                    return serial.serialNumber;
+                });
+            }
         }
 
         if (this.data === null) {
             $log.error("data didn't get populated from closure or create data");
             this.navigateToList();
         }
-
-        this.serialNumbers = this.data.serialNumbers;
-        this.ncStatus = this.data.ncStatus;
     }
     onclickReassign(selecteditems) {
         $log.info('Reassign Onclick');
@@ -55,14 +77,28 @@ class NcHeaderController extends NonConformanceController {
         // show modal
     }
     onclickNonconformance() {
-        $log.info('Nonconformance Onclick');
+        $log.info('Nonconformance Onclick: [state, previous state}', [this.$state, this.$state.previousState]);
         if (this.fromNcClosure) {
-            // TODO  (ncList, taskPlanComplete)
+            $log.info('Nonconformance Onclick: fromNcClosure');
+            // TODO  (nonconformanceListDto, taskPlanComplete)
             this.navigateToClosure(null, null);
         }
         if (this.fromNcCreate) {
-            // TODO (ncCreateObj, ncList, ncSerial)
-            this.navigateToCreate(null, null, null);
+            $log.info('Nonconformance Onclick: fromNcCreate');
+            //(ncCreateObj, nonconformanceListDto, ncSerial)
+            // todo possibly add in the nonconformanceListDto
+            this.navigateToCreate(this.ncCreateObj, null, null);
+        }
+        if (this.fromNcSerialNumberList) {
+            $log.info('Nonconformance Onclick: fromNcSerialNumberList');
+            if (this.ncCreateObj) {
+                // todo possibly add in the nonconformanceListDto
+                this.navigateToCreate(this.ncCreateObj, null, null);
+            }
+            if (this.nonconformCloseResponseDto) {
+                //debugger;
+            }
+            //debugger;
         }
     }
 }

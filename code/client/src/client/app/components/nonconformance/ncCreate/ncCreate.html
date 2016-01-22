@@ -1,150 +1,149 @@
-<div class='container' ng-show="vm.ncDataLoaded && vm.defectCodesLoaded && vm.defectLocationsLoaded">
-    <div class='row form-inline first-row'>
-        <div class='col-sm-12'>
-            <label for=''>NC Number</label>
-            <input type='text' class='form-control input-sm' id='' placeholder='' readonly ng-model='vm.ncData.ncnumber'>
-            <label for=''>NC Qty</label>
-            <input type='text' class='form-control input-sm' id='' placeholder='' readonly ng-model='vm.ncData.ncQtyNc'>
-            <label for=''>NC Status</label>
-            <input type='text' class='form-control input-sm' id='' placeholder='' readonly ng-model='vm.ncData.ncStatus'>
-            <div class='well'>
-                <input type='text' class='form-control input-sm' id='' placeholder='' readonly ng-model='vm.ncData.ncWhoResp'>
-                <button class='btn' ng-click='vm.clickReassign()'>Reassign</button>
+<div class="container" ng-show="vm.ncDataLoaded && vm.defectCodesLoaded && vm.defectLocationsLoaded">
+    <div class="row form-inline first-row">
+        <div class="col-sm-12">
+            <label for="">NC Number</label>
+            <input type="text" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.ncData.ncnumber">
+            <label for="">NC Qty</label>
+            <input type="text" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.ncData.ncQtyNc">
+            <label for="">NC Status</label>
+            <input type="text" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.ncData.ncStatus">
+            <div class="well">
+                <input type="text" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.ncData.ncWhoResp">
+                <button class="btn" ng-click="vm.clickReassign()">Reassign</button>
             </div>
-            <button class='btn' ng-click='vm.clickShowHeader()'>Show Header</button>
-            <button class='btn' ng-click='vm.clickSave()'>Save</button>
-            <button class='btn' ng-click='vm.clickProcess()'>Process</button>
+            <button class="btn" ng-click="vm.clickShowHeader()">Show Header</button>
+            <button class="btn" ng-click="vm.clickSave()">Save</button>
+            <button class="btn" ng-click="vm.clickProcess()">Process</button>
         </div>
     </div>
     <!--first row-->
-    <div class='row'>
-        <div class='col-sm-7'>
-            <div class='row'>
-                <div class='form-horizontal'>
-                    <div class='form-group'>
-                        <label class='col-sm-2 control-label'>Summary</label>
-                        <div class='col-sm-10'>
-                            <input type='text' class='form-control input-sm' id='' placeholder='' ng-model='vm.ncData.ncSummary'>
+    <div class="row">
+        <div class="col-sm-7">
+            <div class="row">
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Summary</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.ncData.ncSummary">
                         </div>
                     </div>
                 </div>
             </div>
             <!--end summary row-->
-            <hr />
+            <hr/>
 
-            <div class='row'>
+            <div class="row">
 
-                <div class='col-sm-7' style=''>
-                    <button class='btn btn-default' ng-click='vm.clickFirst()'>
-                        <span class='glyphicon glyphicon-step-backward '></span>
+                <div class="col-sm-7" style="">
+                    <button class="btn btn-default" ng-click="vm.clickFirst()">
+                        <span class="glyphicon glyphicon-step-backward "></span>
                     </button>
-                    <button class='btn btn-default' ng-click='vm.clickPrevious()'>
-                        <span class='glyphicon glyphicon-backward '></span>
+                    <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                        <span class="glyphicon glyphicon-backward "></span>
                     </button>
-                    <button class='btn btn-default' ng-click='vm.clickNext()'>
-                        <span class='glyphicon glyphicon-forward '></span>
+                    <button class="btn btn-default" ng-click="vm.clickNext()">
+                        <span class="glyphicon glyphicon-forward "></span>
                     </button>
-                    <button class='btn btn-default' ng-click='vm.clickLast()'>
-                        <span class='glyphicon glyphicon-step-forward '></span>
+                    <button class="btn btn-default" ng-click="vm.clickLast()">
+                        <span class="glyphicon glyphicon-step-forward "></span>
                     </button>
-                    <button class='btn btn-default' ng-disabled="vm.fromIp" ng-click='vm.clickAdd()'>
-                        <span class='glyphicon glyphicon-plus'></span>
+                    <button class="btn btn-default" ng-disabled="vm.fromIp" ng-click="vm.clickAdd()">
+                        <span class="glyphicon glyphicon-plus"></span>
                     </button>
-                    <button class='btn btn-default' ng-disabled="vm.fromIp" ng-click='vm.clickDelete()'>
-                        <span class='glyphicon glyphicon-minus'></span>
+                    <button class="btn btn-default" ng-disabled="vm.fromIp" ng-click="vm.clickDelete()">
+                        <span class="glyphicon glyphicon-minus"></span>
                     </button>
-                    <button class='btn btn-default' ng-click='vm.clickCancel()'>
-                        <span class='glyphicon glyphicon-remove'></span>
+                    <button class="btn btn-default" ng-click="vm.clickCancel()">
+                        <span class="glyphicon glyphicon-remove"></span>
                     </button>
                 </div>
-                <div class='col-sm-5'>
-                    <div class='form-inline'>
-                        <div class='form-group'>
-                            <label for=''>Letter</label>
-                            <input type='text' readonly class='form-control input-sm input-width-xs' id='' placeholder='' ng-model='vm.ncLineItem.ncLetter'>
+                <div class="col-sm-5">
+                    <div class="form-inline">
+                        <div class="form-group">
+                            <label for="">Letter</label>
+                            <input type="text" readonly class="form-control input-sm input-width-xs" id="" placeholder="" ng-model="vm.ncLineItem.ncLetter">
                         </div>
-                        <div class='form-group'>
-                            <label for=''>Highest Letter</label>
-                            <input type='text' readonly class='input-sm form-control input-width-xs' id='' placeholder='' ng-model='vm.letterHighest'>
+                        <div class="form-group">
+                            <label for="">Highest Letter</label>
+                            <input type="text" readonly class="input-sm form-control input-width-xs" id="" placeholder="" ng-model="vm.letterHighest">
                         </div>
                     </div>
                 </div>
             </div>
             <!--end vcr button row-->
-            <div class='row form-inline set-labelwidth-1'>
-                <div class='col-sm-12'>
-                    <div class='form-group'>
-                        <label class='control-label text-right'>Quantity</label>
-                        <input type='text' class='form-control input-sm' id='' readonly ng-model='vm.ncLineItem.lineQty'>
-                        <label class='control-label text-right'>Defect Quantity</label>
-                        <input type='text' class='form-control input-sm' id='' placeholder='' ng-model='vm.ncLineItem.defectQty'>
+            <div class="row form-inline set-labelwidth-1">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label class="control-label text-right">Quantity</label>
+                        <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.ncLineItem.lineQty">
+                        <label class="control-label text-right">Defect Quantity</label>
+                        <input type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.ncLineItem.defectQty">
                     </div>
                 </div>
             </div>
-            <div class='row form-inline set-labelwidth-1'>
-                <div class='col-sm-12'>
-                    <div class='form-group'>
-                        <label class='control-label text-right'>Defect Code</label>
-                        <select class='form-control input-sm' ng-model="vm.defectCode" ng-options="n.defectCodes for n in vm.defectCodes"></select>
-                        <input type='text' class='form-control input-sm' id='' readonly ng-model='vm.defectCode.defLongDesc' style='width:322px;'>
+            <div class="row form-inline set-labelwidth-1">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label class="control-label text-right">Defect Code</label>
+                        <select class="form-control input-sm" ng-model="vm.defectCode" ng-options="n.defectCodes for n in vm.defectCodes"></select>
+                        <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.defectCode.defLongDesc" style="width: 322px;">
                     </div>
                 </div>
             </div>
-            <div class='row form-inline set-labelwidth-1'>
-                <div class='col-sm-12'>
-                    <div class='form-group'>
-                        <label class='control-label text-right'>Defect Location</label>
-                        <select class='form-control input-sm' style='width:409px;' ng-model="vm.defectLocation" ng-options="n.defectLocation for n in vm.defectLocations">
-                        </select>
+            <div class="row form-inline set-labelwidth-1">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label class="control-label text-right">Defect Location</label>
+                        <select class="form-control input-sm" style="width: 409px;" ng-model="vm.defectLocation" ng-options="n.defectLocation for n in vm.defectLocations"></select>
                     </div>
                 </div>
             </div>
         </div>
         <!--end main left column-->
-        <div class='col-sm-5'>
-            <div class='well well-padding-sm'>
-                <div class='form-horizontal'>
-                    <div class='form-group'>
-                        <label class='col-sm-4 control-label'>Component Part</label>
-                        <div class='col-sm-8'>
-                            <input type='text' class='form-control input-sm text-uppercase' id='' placeholder='' ng-model='vm.ncLineItem.dispPn'>
+        <div class="col-sm-5">
+            <div class="well well-padding-sm">
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">Component Part</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control input-sm text-uppercase" id="" placeholder="" ng-model="vm.ncLineItem.dispPn">
                         </div>
                     </div>
-                    <div class='form-group'>
-                        <label class='col-sm-4 control-label'>Component S/N</label>
-                        <div class='col-sm-8'>
-                            <input type='text' class='form-control input-sm text-uppercase' id='' placeholder='' ng-model='vm.ncLineItem.dispPnSn'>
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">Component S/N</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control input-sm text-uppercase" id="" placeholder="" ng-model="vm.ncLineItem.dispPnSn">
                         </div>
                     </div>
-                    <div class='form-group'>
-                        <label class='col-sm-4 control-label'>Ref Designator</label>
-                        <div class='col-sm-8'>
-                            <input type='text' class='form-control input-sm text-uppercase' id='' placeholder='' ng-model='vm.ncLineItem.referenceDesignator'>
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">Ref Designator</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control input-sm text-uppercase" id="" placeholder="" ng-model="vm.ncLineItem.referenceDesignator">
                         </div>
                     </div>
                 </div>
             </div>
             <!--end right well-->
-            <button class='btn center-block' ng-click='vm.clickAllocateDeallocate()'>Allocate / Deallocate</button>
+            <button class="btn center-block" ng-click="vm.clickAllocateDeallocate()">Allocate / Deallocate</button>
         </div>
         <!--end right main column-->
     </div>
     <!--main row-->
-    <div class='row'>
-        <div class='col-sm-12'>
+    <div class="row">
+        <div class="col-sm-12">
             <div>
-                <div class='form-group'>
-                    <label for=''>Nonconformance Description</label>
-                    <textarea type='' class='form-control input-sm' rows='9' id='' ng-model='vm.ncLineItem.description' ng-change="vm.ncLineItem.isTextRevised = 'T'"></textarea>
+                <div class="form-group">
+                    <label for="">Nonconformance Description</label>
+                    <textarea type="" class="form-control input-sm" rows="9" id="" ng-model="vm.ncLineItem.description" ng-change="vm.ncLineItem.isTextRevised = 'T'"></textarea>
                 </div>
             </div>
         </div>
     </div>
-    <div class='row'>
-        <div class='col-sm-12'>
-            <div class='well well-padding-sm'>
-                <button class='glyphicon glyphicon-paperclip'></button>
-                <button class='glyphicon glyphicon-search'></button>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="well well-padding-sm">
+                <button class="glyphicon glyphicon-paperclip"></button>
+                <button class="glyphicon glyphicon-search"></button>
             </div>
         </div>
     </div>

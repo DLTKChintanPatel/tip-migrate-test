@@ -7,9 +7,9 @@ import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
 
 class NcSerialNumberListController extends NonConformanceController {
-    constructor($state, $stateParams, dataService, $q) {
-        super(name, dataService, $state, $q);
-
+    constructor($state, $stateParams, dataService, $q, domain) {
+        super(name, dataService, $state, $q, domain);
+        this.domain = domain;
         this.currentPage = 0;
         this.pageSize = 50;
 
@@ -17,6 +17,7 @@ class NcSerialNumberListController extends NonConformanceController {
             return { SerialNumber: serialNumber, Selected: true };
         });
 
+        this.isFromNcClosure = this.$state.previousState.name === 'app.nonconformance.ncclosure';
         this.ncCreateObj = $stateParams.ncCreateObj;
         this.ncStatus = $stateParams.ncStatus.toLowerCase();
         $log.info('NcSerialNumberListController: [serialNumberList, ncStatus]', [this.serialNumberList, this.ncStatus]);
@@ -26,21 +27,28 @@ class NcSerialNumberListController extends NonConformanceController {
         return Math.ceil(this.serialNumberList.length / this.pageSize);
     }
     onclickShowHeader() {
+        // todo pull only from domain.
         $log.info('Show Header Onclick');
         if (this.ncCreateObj) {
             this.navigateToHeader(null, this.ncCreateObj);
-        } else {
-            this.navigateToList();
+        }
+        if (this.ncStatus === 'wcl' || this.ncStatus === 'cls') {
+            this.navigateToHeader(this.domain.nonconformCloseResponseDto, null);
         }
     }
     onclickNonconformance() {
         $log.info('nonconformance Onclick');
         if (this.ncCreateObj) {
+            // todo make the nav back to create work
             this.$state.go('app.nonconformance.nccreate', { ncCreateObj: this.ncCreateObj });
         }
         if (this.ncStatus === 'wcl' || this.ncStatus === 'cls') {
-            this.navigateToClosure(null, null);
+            this.navigateToClosure(this.domain.nonconformCloseResponseDto, null);
         }
+        $log.error('should not be here. ncSerialNumberList::onclickShowHeader does not know where to go');
+    }
+    onclickOk() {
+        this.navigateToClosure();
     }
 }
 

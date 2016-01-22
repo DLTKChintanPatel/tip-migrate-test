@@ -20,9 +20,9 @@ let ncCreateModule = angular.module('ncCreate', [
                 url: '/nccreate',
                 template: '<nccreate></nccreate>',
                 params: {
-                    ncCreateObj : null, /*This parameter is used to pass the current state of the ncCreate controller. 
+                    ncCreateObj : null, /*This parameter is used to pass the current state of the ncCreate controller.
                                         The original intent was to save the current state of ncCreate screen across multiple screens within the create workflow. */
-                    ncParam: null,      /*This parameter is intended to be used to pull or create a new Nonconformance.*/
+                    nonconformanceListDto: null,      /*This parameter is intended to be used to pull or create a new Nonconformance.*/
                     ncSerial: []
                 }
             });

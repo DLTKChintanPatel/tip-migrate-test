@@ -25,19 +25,16 @@ class NcTaskPlanController extends NonConformanceController {
         this.dataService = dataService;
         this.$state = $state;
 
-        //nonconformCloseResponseDto: null,
-        //ncList: null
-
         if (!$stateParams.nonconformCloseResponseDto) {
             throw 'Missing nonconformCloseResponseDto in NcTaskPlanController';
         }
 
-        if (!$stateParams.ncList) {
-            throw 'Missing ncList in NcTaskPlanController';
+        if (!$stateParams.nonconformanceListDto) {
+            throw 'Missing nonconformanceListDto in NcTaskPlanController';
         }
 
         this.nonconformCloseResponseDto = $stateParams.nonconformCloseResponseDto;
-        this.ncList = $stateParams.ncList;
+        this.nonconformanceListDto = $stateParams.nonconformanceListDto;
 
         //On the top of the view the NC Number, Status and Disposition and the adjacent text field are all read only.  The Disposition Task Instructions text area is also read only.
         //The Disposition field is bound to the "disposition" value from the query.

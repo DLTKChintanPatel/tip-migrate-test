@@ -24,41 +24,30 @@ import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransfe
 import NonconformCloseSaveRequestDto from '../../../common/dataservice/dataTransferObject/nonconformCloseSaveRequestDto';
 
 class NcClosureController extends NonConformanceController {
-    constructor(dataService, $state, $q, domain) {
+    constructor(dataService, $state, $q, domain, ncClosureService) {
         super('ncclosure', dataService, $state, $q);
         this.domain = domain;
         this.domain.dumpToLog();
 
-        $log.error('domain', this.domain);
-        // moved ncList to the root controller
-        this.ncList = $state.params && $state.params.ncList || this.ncList;
+        this.ncClosureService = ncClosureService;
 
-        this.taskPlanComplete = $state.params && $state.params.taskPlanComplete || null;
+        this.taskPlanComplete = $state.params.taskPlanComplete;
 
-        if (!this.domain.nonconformCloseResponseDto) {
-            this.domain.addNcData({ nonconformCloseResponseDto: null });
+        // if an ncList is passed in than shove that into the domain
+        if ($state.params.nonconformanceListDto) {
+            this.domain.setNonconformanceListDto($state.params.nonconformanceListDto);
         }
-
-        if (!this.ncList) {
-            $log.error("ncList is missing from the state params. Can't load page");
-            this.navigateToList();
-        } else {
-
-        }
-
         if (!this.taskPlanComplete) {
+            // TODO determine if this should get pushed into the domain
             $log.warn('taskPlanComplete is missing from the state params');
         }
-
-        if (!this.ncList && !this.taskPlanComplete) {
-            throw "ncList and taskPlanComplete are missing from the NcClosureController state params. Can't load page";
+        if (!this.domain.nonconformanceListDto) {
+            $log.error("ncList is missing from the state params. Can't load page");
+            this.navigateToList();
         }
 
-        $log.info('ncList StateParam', this.ncList);
-
-        $log.info('ncList from root controller', this.ncList);
-
         this.currentLineLetter = null;
+        this.currentLineLetterSerials = null;
         this.currentLineLetterIndex = null;
         this.lineLetters = [];
 
@@ -105,11 +94,11 @@ class NcClosureController extends NonConformanceController {
         nonconformCloseRequestDto.businessUnit = this.userData.businessUnit;
         nonconformCloseRequestDto.loginId = this.userData.loginId;
         nonconformCloseRequestDto.masterBusinessUnit = this.userData.masterBusinessUnit;
-        nonconformCloseRequestDto.ncNumber = this.ncList.ncnumber;
-        nonconformCloseRequestDto.ncsn = this.ncList.ncsn;
+        nonconformCloseRequestDto.ncNumber = this.domain.nonconformanceListDto.ncnumber;
+        nonconformCloseRequestDto.ncsn = this.domain.nonconformanceListDto.ncsn;
         nonconformCloseRequestDto.securityGroups = this.userData.securityGroups;
 
-        dataService.nonconformanceClosureGet(nonconformCloseRequestDto)
+        this.ncClosureService.nonconformanceClosureGet(nonconformCloseRequestDto)
             .then(response => {
                 return this.bindMainScreenData(response);
             })
@@ -137,7 +126,7 @@ class NcClosureController extends NonConformanceController {
                 var request = new NonconformanceGetRequestDto();
 
                 request.ncsn = this.domain.nonconformCloseResponseDto.ncsn;
-                request.ncnumber = this.ncList.ncnumber;
+                request.ncnumber = this.domain.nonconformanceListDto.ncnumber;
                 request.loginId = this.userData.loginId;
                 request.businessUnit = this.userData.businessUnit;
 
@@ -195,13 +184,12 @@ class NcClosureController extends NonConformanceController {
             //The Closure Comments text area is editable
             //  if ncStatus = 'WCL' and NcTypeRec.restrictCls = 'F' and the ncWhoResp value is in the secApprGroups list.
             if (this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl'
-                && this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f'
-                && lodash.includes(this.domain.nonconformCloseResponseDto.secApprGroups, this.domain.nonconformCloseResponseDto.ncWhoResp)) {
+                && this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f') {
                 $log.info('The Closure Comments text area is editable');
                 this.isClosureCommentsReadonly = false;
             } else {
                 $log.info('The Closure Comments text area is NOT editable');
-                this.isClosureCommentsReadonly =true ;
+                this.isClosureCommentsReadonly = true;
             }
 
             //The "Reassign" button is enabled if the same conditions are met and if alwReassign = 'T'.
@@ -347,7 +335,7 @@ class NcClosureController extends NonConformanceController {
         this.unlock = () => {
             const request = new NonconformanceGetRequestDto();
             request.ncsn = null;
-            request.ncnumber = this.ncList.ncnumber;
+            request.ncnumber = this.domain.nonconformanceListDto.ncnumber;
             request.loginId = this.userData.loginId;
             request.businessUnit = this.userData.businessUnit;
             $log.info('nonconformanceUnlock request', request);
@@ -383,9 +371,10 @@ class NcClosureController extends NonConformanceController {
             });
         };
 
-        this.clickAllocateDeallocate = () => {
-            $log.info('clickAllocateDeallocate');
-            this.navigateToSerialNumbersAllocateCreate();
+        this.clickSerialNumber = () => {
+            $log.info('clickSerialNumber');
+            // (serialNumbers, ncStatus, ncCreateObj)
+            this.navigateToSerialNumberList(this.currentLineLetterSerials, this.domain.nonconformCloseResponseDto.ncStatus, null);
         };
 
         this.clickFirst = () => {
@@ -426,7 +415,7 @@ class NcClosureController extends NonConformanceController {
 
         this.clickTaskPlan = () => {
             $log.info('clickTaskPlan');
-            this.navigateToTaskPlan(this.domain.nonconformCloseResponseDto, this.ncList);
+            this.navigateToTaskPlan(this.domain.nonconformCloseResponseDto, this.domain.nonconformanceListDto);
         };
 
         this.updateLineLetter = (index) => {
@@ -454,6 +443,7 @@ class NcClosureController extends NonConformanceController {
             this.referenceDesignator = this.currentLineLetter.referenceDesignator;
             this.status = this.currentLineLetter.childStatus;
 
+            this.currentLineLetterSerials = this.currentLineLetter.serialNumbers;
             //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
             // TODO this needs to be updated when the nc line letter changes
             if (this.currentLineLetter.detailTaskPlanReq.toLowerCase() === 'f' || this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'cls') {

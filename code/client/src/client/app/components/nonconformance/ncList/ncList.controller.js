@@ -8,6 +8,7 @@ class NcListController extends NonConformanceController {
         super('ncList', dataService, $state, $q, domain);
         this.ncListService = ncListService;
         this.dataservice = dataService;
+        this.domain = domain;
 
         this.results = null;
         this.gridInstance = null;
@@ -18,17 +19,17 @@ class NcListController extends NonConformanceController {
         this.isDisabledCreateNonconformance = true;
         this.unallocatedSerialNumbers = null;
 
-        this.navigateBasedOnStatus = (ncList) => {
-            var status = ncList.ncStatus.toLowerCase();
+        this.navigateBasedOnStatus = (nonconformanceListDto) => {
+            var status = nonconformanceListDto.ncStatus.toLowerCase();
             switch (status) {
                 case 'new':
-                    this.navigateToCreate(null, ncList, null);
+                    this.navigateToCreate(null, nonconformanceListDto, null);
                     break;
                 case 'wcl':
-                    this.navigateToClosure(ncList);
+                    this.navigateToClosure(nonconformanceListDto, null);
                     break;
                 case 'cls':
-                    this.navigateToClosure(ncList);
+                    this.navigateToClosure(nonconformanceListDto, null);
                     break;
                 default:
                     $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
@@ -229,8 +230,9 @@ class NcListController extends NonConformanceController {
                     if (serialNumbersAreAllAllocated) {
                         if (data.nonconformanceList[0].ncStatus.toLowerCase() === 'new') {
                             $log.info('if the NC Status is "NEW",  navigate to the NC Create screen');
-                            var ncList = data.nonconformanceList[0];
-                            this.navigateToCreate(null, ncList, null);
+                            var nonconformanceListDto = data.nonconformanceList[0];
+                            this.domain.setNonconformanceListDto(nonconformanceListDto);
+                            this.navigateToCreate(null, nonconformanceListDto, null);
                         } else {
                             $log.info('navigate to "NC Closure" screen.');
                             this.navigateToClosure(data.nonconformanceList[0]);
