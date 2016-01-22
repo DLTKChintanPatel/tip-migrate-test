@@ -3,9 +3,11 @@ import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 
 class NcReassignController extends NonConformanceController {
-    constructor(ncReassignService, dataService, $state, $q, $stateParams) {
-        super('ncReassign', dataService, $state, $q);
+    constructor(ncReassignService, dataService, $state, $q, $stateParams, domain) {
+        super('ncReassign', dataService, $state, $q, domain);
         this.$stateParams = $stateParams;
+        this.domain = domain;
+
         //from view
         this.email = '';
         this.lastName = '';
@@ -17,12 +19,10 @@ class NcReassignController extends NonConformanceController {
         this.searchContent = 'person';
         this.currentlyAssignedTo = super.getUser().getLoginId();
 
-
         this.resultParameters = {};
         this.gridConfiguration = {};
         this.queryResultsColumns = [];
         this.queryResults = [];
-
 
         this.ncReassignService = ncReassignService;
         this.queryListTabActive = true;
@@ -31,7 +31,6 @@ class NcReassignController extends NonConformanceController {
         this.activate();
     }
     activate() {
-
         this.gridConfiguration = {
             bindingOptions: {
                 dataSource: 'vm.queryResults',
@@ -99,28 +98,37 @@ class NcReassignController extends NonConformanceController {
     onClickQueryCancel() {
         $log.info('onClickQueryCancel()');
         if (this.$state.previousState.name === 'app.nonconformance.nccreate') {
-            this.$state.go(this.$state.previousState.name, { ncCreateObj: this.$stateParams.ncCreateObj });
+            // (ncCreateObj, nonconformanceListDto, ncSerial)
+            this.navigateToCreate(this.$stateParams.ncCreateObj, null, null);
+            //this.$state.go(this.$state.previousState.name, { ncCreateObj: this.$stateParams.ncCreateObj });
         } else {
-            this.$state.go('app.nonconformance.ncclosure', { data: this.resultParameters });
+            this.navigateToClosure(null, null, null);
         }
     }
     onClickResultListOk() {
         $log.info('onClickResultListOk()');
+
+        var ncWhoResp = null;
+        if (this.isPerson()) {
+            ncWhoResp = this.resultParameters.loginId;
+        } else {
+            ncWhoResp = this.resultParameters.approvalGroup;
+        }
+
         if (this.$state.previousState.name === 'app.nonconformance.nccreate') {
-            if (this.isPerson()) {
-                this.$stateParams.ncCreateObj.ncData.ncWhoResp = this.resultParameters.loginId;
-            } else {
-                this.$stateParams.ncCreateObj.ncData.ncWhoResp = this.resultParameters.approvalGroup;
-            }
+            this.$stateParams.ncCreateObj.ncData.ncWhoResp = ncWhoResp;
+            // TODO
             this.$state.go(this.$state.previousState.name, { ncCreateObj: this.$stateParams.ncCreateObj });
         } else {
-            this.$state.go('app.nonconformance.ncclosure', { data: this.resultParameters });
+            var temp = this.domain.nonconformCloseResponseDto;
+            temp.ncWhoResp = ncWhoResp;
+            this.domain.setNonconformCloseResponseDto(temp);
+            this.navigateToClosure(null, null, null);
         }
     }
     onClickResultListCancel() {
         $log.info('onClickResultListCancel()');
         this.onClickQueryCancel();
-        //this.queryListTabActive=true;
     }
     onClickSearchOnPerson() {
         $log.info('onClickSearchOnPerson()');
