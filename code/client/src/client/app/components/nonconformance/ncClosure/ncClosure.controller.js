@@ -183,8 +183,7 @@ class NcClosureController extends NonConformanceController {
             //The Closure Comments text area is editable
             //  if ncStatus = 'WCL' and NcTypeRec.restrictCls = 'F' and the ncWhoResp value is in the secApprGroups list.
             if (this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl'
-                && this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f'
-                && lodash.includes(this.domain.nonconformCloseResponseDto.secApprGroups, this.domain.nonconformCloseResponseDto.ncWhoResp)) {
+                && this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f') {
                 $log.info('The Closure Comments text area is editable');
                 this.isClosureCommentsReadonly = false;
             } else {
