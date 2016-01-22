@@ -2,11 +2,14 @@
     <div class="row">
         <div class="col-xs-8 h2 margin2">Nonconformance - Serial Numbers</div>
         <div class="col-xs-4">
-            <button class="btn btn-default" ng-click="vm.onclickShowHeader()">
+            <button class="btn btn-default ng-hide" ng-click="vm.onclickShowHeader()" ng-show="!vm.isFromNcClosure">
                 Show Header
             </button>
-            <button class="btn btn-default" ng-click="vm.onclickNonconformance()">
+            <button class="btn btn-default ng-hide" ng-click="vm.onclickNonconformance()" ng-show="!vm.isFromNcClosure" hidden>
                 Nonconformance
+            </button>
+            <button class="btn btn-default ng-hide" ng-click="vm.onclickOk()" ng-show="vm.isFromNcClosure" hidden>
+                Ok
             </button>
         </div>
     </div>
@@ -17,9 +20,9 @@
     </div>
     <div class="row">
         <div class="col-xs-12 form-height">
-            <span class='trace-span-format' ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber">
+            <span class="trace-span-format" ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber">
                 <span ng-click="n.Selected = !n.Selected">
-                    <label ng-class="{'selectedserial': n.Selected }" class='trace-span-format clickable'>{{n.SerialNumber}}</label>
+                    <label ng-class="{'selectedserial': n.Selected }" class="trace-span-format clickable">{{n.SerialNumber}}</label>
                 </span>
             </span>
         </div>

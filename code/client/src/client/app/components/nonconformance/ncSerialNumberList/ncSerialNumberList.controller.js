@@ -17,6 +17,7 @@ class NcSerialNumberListController extends NonConformanceController {
             return { SerialNumber: serialNumber, Selected: true };
         });
 
+        this.isFromNcClosure = this.$state.previousState.name === 'app.nonconformance.ncclosure';
         this.ncCreateObj = $stateParams.ncCreateObj;
         this.ncStatus = $stateParams.ncStatus.toLowerCase();
         $log.info('NcSerialNumberListController: [serialNumberList, ncStatus]', [this.serialNumberList, this.ncStatus]);
@@ -34,8 +35,6 @@ class NcSerialNumberListController extends NonConformanceController {
         if (this.ncStatus === 'wcl' || this.ncStatus === 'cls') {
             this.navigateToHeader(this.domain.nonconformCloseResponseDto, null);
         }
-        $log.error('should not be here. ncSerialNumberList::onclickShowHeader does not know where to go');
-        throw 'should not be here. ncSerialNumberList::onclickShowHeader does not know where to go';
     }
     onclickNonconformance() {
         $log.info('nonconformance Onclick');
@@ -45,7 +44,11 @@ class NcSerialNumberListController extends NonConformanceController {
         if (this.ncStatus === 'wcl' || this.ncStatus === 'cls') {
             this.navigateToClosure(this.domain.nonconformCloseResponseDto, null);
         }
+        debugger;
         $log.error('should not be here. ncSerialNumberList::onclickShowHeader does not know where to go');
+    }
+    onclickOk() {
+        this.navigateToClosure();
     }
 }
 

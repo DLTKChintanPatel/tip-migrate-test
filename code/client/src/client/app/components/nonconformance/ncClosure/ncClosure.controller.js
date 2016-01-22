@@ -370,9 +370,11 @@ class NcClosureController extends NonConformanceController {
             });
         };
 
-        this.clickAllocateDeallocate = () => {
-            $log.info('clickAllocateDeallocate');
-            this.navigateToSerialNumbersAllocateCreate();
+        this.clickSerialNumber = () => {
+            $log.info('clickSerialNumber');
+
+            // (serialNumbers, ncStatus, ncCreateObj)
+            this.navigateToSerialNumberList(this.domain.nonconformCloseResponseDto.serialNumbers, this.domain.nonconformCloseResponseDto.ncStatus, null);
         };
 
         this.clickFirst = () => {

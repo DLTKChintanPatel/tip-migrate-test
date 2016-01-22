@@ -5,7 +5,6 @@ import NonConformanceController from '../nonconformance.controller';
 class NcSerialNumbersAllocateCreateController extends NonConformanceController {
     constructor(dataService, $state, $q, $stateParams, domain) {
         super('ncSerialNumbersAllocateCreate', dataService, $state, $q, domain);
-
         this.$state = $state;
         this.$stateParams = $stateParams;
         this.currentPage = 0;

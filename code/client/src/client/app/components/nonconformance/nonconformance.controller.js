@@ -13,7 +13,7 @@ class NonConformanceController extends ComponentController {
             this.$state.go('app.nonconformance.ncclosure', { nonconformanceListDto: nonconformanceListDto, taskPlanComplete: taskPlanComplete });
         };
         this.navigateToCreate = (ncCreateObj, nonconformanceListDto, ncSerial) => {
-            var params = { ncCreateObj: ncCreateObj, ncParam: nonconformanceListDto, ncSerial: ncSerial };
+            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial };
             $log.info('navigateToCreate', [ncCreateObj, nonconformanceListDto, ncSerial]);
             this.$state.go('app.nonconformance.nccreate', params);
         };
