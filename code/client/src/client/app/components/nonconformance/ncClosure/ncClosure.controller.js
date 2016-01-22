@@ -41,7 +41,7 @@ class NcClosureController extends NonConformanceController {
 
         if (!this.ncList) {
             $log.error("ncList is missing from the state params. Can't load page");
-            throw "ncList is missing from the state params. Can't load page";
+            this.navigateToList();
         } else {
 
         }

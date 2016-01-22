@@ -9,9 +9,9 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 
 let ncSerialNumberListModule = angular.module('ncSerialNumberList', [
-	'ui.router', 'ui.bootstrap'
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
+        'ui.router', 'ui.bootstrap'
+    ])
+    .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
@@ -19,12 +19,14 @@ let ncSerialNumberListModule = angular.module('ncSerialNumberList', [
                 url: '/ncserialnumberlist',
                 template: '<ncserialnumberlist></ncserialnumberlist>',
                 params: {
-                    ncCreateObj : null /*This parameter is used to pass the current state of the ncCreate controller. 
-                                        The original intent was to save the current state of ncCreate screen across multiple screens within the create workflow. */
+                    /*This parameter is used to pass the current state of the ncCreate controller.
+                    The original intent was to save the current state of ncCreate screen across multiple screens within the create workflow. */
+                    ncCreateObj: null,
+                    serialNumbers: null,
+                    ncStatus: null
                 }
             });
     })
-.directive('ncserialnumberlist', ncSerialNumberListComponent);
+    .directive('ncserialnumberlist', ncSerialNumberListComponent);
 
 export default ncSerialNumberListModule;
-

@@ -11,26 +11,28 @@
         </div>
     </div>
     <div class="row">
-        <div class='col-xs-12'>
+        <div class="col-xs-12">
             <hr>
         </div>
     </div>
-    <div class='row'>
-        <div class='col-xs-12 form-height'>
-            <span class='trace-span-format' ng-repeat="n in vm.serialNumberList  | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize">
-                <span><label class='trace-span-format'>{{n.SerialNumber}}</label>
-        </div></span>
-        </span>
-    </div>
-    <div class='row'>
-        <div class='col-xs-10'>
+    <div class="row">
+        <div class="col-xs-12 form-height">
+            <span class='trace-span-format' ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber">
+                <span ng-click="n.Selected = !n.Selected">
+                    <label ng-class="{'selectedserial': n.Selected }" class='trace-span-format clickable'>{{n.SerialNumber}}</label>
+                </span>
+            </span>
         </div>
-        <div class='col-xs-2'>
-            <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1">Previous</button>
-            {{vm.currentPage+1}}/{{vm.numberOfPages()}}
-            <button ng-disabled="vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1">
-                Next
-            </button>
+        <div class="row">
+            <div class="col-xs-10">
+            </div>
+            <div class="col-xs-2">
+                <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1">Previous</button>
+                {{vm.currentPage+1}}/{{vm.numberOfPages()}}
+                <button ng-disabled="vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1">
+                    Next
+                </button>
+            </div>
         </div>
     </div>
 </div>
