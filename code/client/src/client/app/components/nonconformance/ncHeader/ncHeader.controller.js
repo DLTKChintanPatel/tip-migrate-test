@@ -19,17 +19,26 @@ class NcHeaderController extends NonConformanceController {
         $log.info('ncHeader params:', [this.nonconformCloseResponseDto, this.ncCreateObj]);
 
         this.fromNcClosure = this.$state.previousState.name === 'app.nonconformance.ncclosure';
-        this.fromNcCreate = this.$state.previousState.name === 'app.nonconformance.nccreate';
         this.fromNcSerialNumberList = this.$state.previousState.name === 'app.nonconformance.ncserialnumberlist';
 
         this.data = null;
 
         if (this.fromNcClosure) {
-            this.data = this.nonconformCloseResponseDto;
+            this.data = this.nonconformCloseResponseDto || this.domain.nonconformCloseResponseDto;
         } else if (this.fromNcCreate) {
             this.data = this.ncCreateObj;
-        }else if (this.fromNcSerialNumberList) {
-            this.navigateToList();
+        } else if (this.fromNcSerialNumberList) {
+            // todo clean this up. need better way to deal w/ serialnumber
+            if ((this.nonconformCloseResponseDto || this.domain.nonconformCloseResponseDto) && this.ncCreateObj) {
+                throw 'this should not happen';
+            }
+
+            if (this.nonconformCloseResponseDto || this.domain.nonconformCloseResponseDto) {
+                this.data = this.nonconformCloseResponseDto || this.domain.nonconformCloseResponseDto;
+            }
+            if (this.ncCreateObj) {
+                this.data = this.ncCreateObj;
+            }
         }
 
         if (this.data === null) {
