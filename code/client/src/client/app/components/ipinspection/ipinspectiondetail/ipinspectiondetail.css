@@ -62,3 +62,8 @@ ipinspectiondetail #instructionsMemo {
 ipinspectiondetail #resultsMemo {
     height: 70px;
 }
+
+.dx-datagrid-header-panel {
+    visibility: hidden;
+    height: 0px;
+}

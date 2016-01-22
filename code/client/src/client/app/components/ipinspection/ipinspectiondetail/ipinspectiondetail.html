@@ -82,7 +82,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-9" id="resultRemarksContainer">
-                    <textarea id="resultsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks" ng-disabled="vm.ipInspection.isIpClosed()"></textarea>
+                    <textarea id="resultsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks" ng-disabled="vm.ipInspection.isIpClosed()" ng-change="vm.isRowUpdated = 'T'"></textarea>
                 </div>
                 <div class="col-sm-3">
                     <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark" ng-disabled="vm.ipInspection.isIpClosed()"> Standard Remark</button>
