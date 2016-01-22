@@ -47,6 +47,7 @@ class NcClosureController extends NonConformanceController {
         }
 
         this.currentLineLetter = null;
+        this.currentLineLetterSerials = null;
         this.currentLineLetterIndex = null;
         this.lineLetters = [];
 
@@ -188,7 +189,7 @@ class NcClosureController extends NonConformanceController {
                 this.isClosureCommentsReadonly = false;
             } else {
                 $log.info('The Closure Comments text area is NOT editable');
-                this.isClosureCommentsReadonly =true ;
+                this.isClosureCommentsReadonly = true;
             }
 
             //The "Reassign" button is enabled if the same conditions are met and if alwReassign = 'T'.
@@ -372,9 +373,8 @@ class NcClosureController extends NonConformanceController {
 
         this.clickSerialNumber = () => {
             $log.info('clickSerialNumber');
-
             // (serialNumbers, ncStatus, ncCreateObj)
-            this.navigateToSerialNumberList(this.domain.nonconformCloseResponseDto.serialNumbers, this.domain.nonconformCloseResponseDto.ncStatus, null);
+            this.navigateToSerialNumberList(this.currentLineLetterSerials, this.domain.nonconformCloseResponseDto.ncStatus, null);
         };
 
         this.clickFirst = () => {
@@ -443,6 +443,7 @@ class NcClosureController extends NonConformanceController {
             this.referenceDesignator = this.currentLineLetter.referenceDesignator;
             this.status = this.currentLineLetter.childStatus;
 
+            this.currentLineLetterSerials = this.currentLineLetter.serialNumbers;
             //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
             // TODO this needs to be updated when the nc line letter changes
             if (this.currentLineLetter.detailTaskPlanReq.toLowerCase() === 'f' || this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'cls') {

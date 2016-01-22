@@ -39,12 +39,12 @@ class NcSerialNumberListController extends NonConformanceController {
     onclickNonconformance() {
         $log.info('nonconformance Onclick');
         if (this.ncCreateObj) {
+            // todo make the nav back to create work
             this.$state.go('app.nonconformance.nccreate', { ncCreateObj: this.ncCreateObj });
         }
         if (this.ncStatus === 'wcl' || this.ncStatus === 'cls') {
             this.navigateToClosure(this.domain.nonconformCloseResponseDto, null);
         }
-        debugger;
         $log.error('should not be here. ncSerialNumberList::onclickShowHeader does not know where to go');
     }
     onclickOk() {

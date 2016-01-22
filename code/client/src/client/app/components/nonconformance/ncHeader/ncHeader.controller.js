@@ -85,19 +85,20 @@ class NcHeaderController extends NonConformanceController {
         }
         if (this.fromNcCreate) {
             $log.info('Nonconformance Onclick: fromNcCreate');
-            // TODO (ncCreateObj, nonconformanceListDto, ncSerial)
-            debugger;
+            //(ncCreateObj, nonconformanceListDto, ncSerial)
+            // todo possibly add in the nonconformanceListDto
             this.navigateToCreate(this.ncCreateObj, null, null);
         }
         if (this.fromNcSerialNumberList) {
             $log.info('Nonconformance Onclick: fromNcSerialNumberList');
             if (this.ncCreateObj) {
+                // todo possibly add in the nonconformanceListDto
                 this.navigateToCreate(this.ncCreateObj, null, null);
             }
             if (this.nonconformCloseResponseDto) {
-                debugger;
+                //debugger;
             }
-            debugger;
+            //debugger;
         }
     }
 }
