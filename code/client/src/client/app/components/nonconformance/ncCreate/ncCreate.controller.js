@@ -5,35 +5,35 @@ import NonConformanceController from '../nonconformance.controller';
 class NcCreateController extends NonConformanceController {
     constructor($state, $stateParams, NCCreateService, dataService, $q) {
         super('nccreate', dataService, $state, $q);
-        this.$state = $state;
-        this.$stateParams = $stateParams;
-        this.ncSerial = $stateParams.ncSerial;
-        this.nonconformanceListDto = $stateParams.nonconformanceListDto;
-
-        this.fromNCList = this.$state.previousState.name === 'app.nonconformance.nclist';
-        this.fromNCSerial = this.$state.previousState.name === 'app.nonconformance.ncserialnumbersassign';
-        this.fromIP = this.$state.previousState.name === 'app.nonconformance.nclist';
-
-        this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
-        this.loginId = this.$state.$current.locals.globals.user.getLoginId();
-        this.hostData = this.$state.$current.locals.globals.userService.postMessageData;
-
-        this.ncCreateService = NCCreateService;
-
-        this.ncData = {};
-        this.ncDataLoaded = false;
-        this.defectCodesLoaded = false;
-        this.defectLocationsLoaded = false;
-
         if ($stateParams.ncCreateObj == null) {
+
+            this.name = 'nccreate';
+            this.$state = $state;
+            this.$stateParams = $stateParams;
+            this.ncCreateService = NCCreateService;
+
+            this.ncData = {};
+            this.ncDataLoaded = false;
+            this.defectCodesLoaded = false;
+            this.defectLocationsLoaded = false;
+            this.ncParam = $stateParams.nonconformanceListDto;
+            this.ncSerial = $stateParams.ncSerial;
+            this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
+            this.loginId = this.$state.$current.locals.globals.user.getLoginId();
+            this.hostData = this.$state.$current.locals.globals.userService.postMessageData;
             $log.info(`PostMessageData${this.hostData}`);
+
+            this.fromNCList = this.$state.previousState.name === 'app.nonconformance.nclist';
+            this.fromNCSerial = this.$state.previousState.name === 'app.nonconformance.ncserialnumbersassign';
+            this.fromIP = this.$state.previousState.name === 'app.nonconformance.nclist';
             this.currentNumber = 0;
             this.letterHighest = 'A';
             this.defectCode = {};
             this.defectLocation = {};
             this.defectCodes = [{ "defectCodes": '', "defLongDesc": '' }];
             this.defectLocations = [{ "defectLocation": '', "defLocDesc": '' }];
-            this.ncLineItem = {
+            this.ncLineItem =
+            {
                 "ncsn": 0,
                 "ncLetter": this.getLetterFromNumber(this.currentNumber),
                 "revision": 0,
@@ -53,22 +53,7 @@ class NcCreateController extends NonConformanceController {
                 "serials": [],
                 "isTextRevised": 'F'
             };
-
-            if (this.fromNCList) {
-                // this.lockNC({
-                //     "businessUnit" : this.businessUnit,
-                //     "loginId" : this.loginId,
-                //     "ncnumber" : this.nonconformanceListDto.ncnumber
-                // }).then(data =>{
-                //     if(data.success){
-                this.getNCData({
-                    "businessUnit": this.businessUnit,
-                    "loginId": this.loginId,
-                    "ncnumber": this.nonconformanceListDto.ncnumber
-                }).then(data => {
-                    this.isLoaded = true;
-                });
-            } else {
+            if (!this.fromNCList) {
                 //Only some fields need to be filled in.  The server create method populates many.
                 this.ncData.businessUnit = this.businessUnit;
                 this.ncData.ncType = this.hostData.ncType;
@@ -180,9 +165,24 @@ class NcCreateController extends NonConformanceController {
                     this.defectLocation = this.defectLocations[0];
                     this.defectLocationsLoaded = true;
                 });
+            } else {
+                // this.lockNC({
+                //     "businessUnit" : this.businessUnit,
+                //     "loginId" : this.loginId,
+                //     "ncnumber" : this.ncParam.ncnumber
+                // }).then(data =>{
+                //     if(data.success){
+                this.getNCData({
+                    "businessUnit": this.businessUnit,
+                    "loginId": this.loginId,
+                    "ncnumber": this.ncParam.ncnumber
+                }).then(data => {
+                    this.isLoaded = true;
+                });
+                //     }
+                // });
             }
         } else {
-            // $stateParams.ncCreateObj isn't null so... WTF is here?
             for (var obj in $stateParams.ncCreateObj) {
                 this[obj] = $stateParams.ncCreateObj[obj];
             }
@@ -199,7 +199,6 @@ class NcCreateController extends NonConformanceController {
         } else {
             attachEvent('onmessage', this.closeEvent);
         }
-        debugger;
     }
     clickReassign() {
         $log.info('clickReassign');
@@ -383,6 +382,7 @@ class NcCreateController extends NonConformanceController {
                     this.ncSerial.push({ "Selected": found, "SerialNumber": this.ncData.serialMaster[i].serialNumber });
                 }
             }
+
             if (!this.objectIsEmpty(this.ncLineItem)) {
                 this.currentNumber = 0;
                 this.letterHighest = this.getHighestNCLine().ncLetter;
@@ -410,7 +410,6 @@ class NcCreateController extends NonConformanceController {
                     }
                     this.defectCodesLoaded = true;
                 });
-                debugger;
                 this.getDefectLocations().then(data => {
                     if (data && data.length) {
                         for (let i = 0; i < data.length; i++) {
