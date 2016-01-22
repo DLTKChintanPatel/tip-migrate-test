@@ -1,16 +1,17 @@
 'use strict';
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
+
 class NcSerialNumbersAllocateCreateController extends NonConformanceController {
     constructor(dataService, $state, $q, $stateParams, domain) {
         super('ncSerialNumbersAllocateCreate', dataService, $state, $q, domain);
-        this.name = 'ncSerialNumbersAllocateCreate';
+
         this.$state = $state;
         this.$stateParams = $stateParams;
         this.currentPage = 0;
         this.pageSize = 50;
         this.allSelected = false;
-        this.ncCreateObj = this.$stateParams.ncCreateObj;        
+        this.ncCreateObj = this.$stateParams.ncCreateObj;
         this.serialNumberList = this.ncCreateObj.ncSerial;
         this.setUpSerialSelections();
     } // end of constructor
@@ -34,17 +35,17 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
         for (let i = 0; i < this.serialNumberList.length; i++) {
             if (!this.serialNumberList[i].Selected) {
                 //add to selected list to create Noncon.
-                if(this.ncCreateObj.ncData.serialCreate){
-                    for(let x = this.ncCreateObj.ncData.serialCreate.length-1; x >= 0; x--){
-                        if(this.ncCreateObj.ncData.serialCreate[x].ncLetter == this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber)){
-                            if(this.ncCreateObj.ncData.serialCreate[x].serialNumber == this.serialNumberList[i].SerialNumber){
-                                this.ncCreateObj.ncData.serialCreate.splice(x,1);
+                if (this.ncCreateObj.ncData.serialCreate) {
+                    for (let x = this.ncCreateObj.ncData.serialCreate.length - 1; x >= 0; x--) {
+                        if (this.ncCreateObj.ncData.serialCreate[x].ncLetter == this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber)) {
+                            if (this.ncCreateObj.ncData.serialCreate[x].serialNumber == this.serialNumberList[i].SerialNumber) {
+                                this.ncCreateObj.ncData.serialCreate.splice(x, 1);
                                 let index = this.ncCreateObj.getNCLineIndex(this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber));
-                                if(index >= 0){
-                                    for(let y = this.ncCreateObj.ncData.ncline[index].serials.length-1; y >= 0; y--){
-                                        if(this.ncCreateObj.ncData.ncline[index].serials[y] === this.serialNumberList[i].SerialNumber){
-                                            this.ncCreateObj.ncData.ncline[index].serials.splice(y,1);
-                                            this.ncCreateObj.ncLineItem.serials.splice(y,1);
+                                if (index >= 0) {
+                                    for (let y = this.ncCreateObj.ncData.ncline[index].serials.length - 1; y >= 0; y--) {
+                                        if (this.ncCreateObj.ncData.ncline[index].serials[y] === this.serialNumberList[i].SerialNumber) {
+                                            this.ncCreateObj.ncData.ncline[index].serials.splice(y, 1);
+                                            this.ncCreateObj.ncLineItem.serials.splice(y, 1);
                                         }
                                     }
                                 }
@@ -52,33 +53,35 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
                         }
                     }
                 }
-            }
-            else{
+            } else {
                 let found = false;
-                if(this.ncCreateObj.ncData.serialCreate){
-                    for(let x = 0; x < this.ncCreateObj.ncData.serialCreate.length; x++){
-                        if(this.ncCreateObj.ncData.serialCreate[x].ncLetter == this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber)){
-                            if(this.ncCreateObj.ncData.serialCreate[x].serialNumber == this.serialNumberList[i].SerialNumber){
+                if (this.ncCreateObj.ncData.serialCreate) {
+                    for (let x = 0; x < this.ncCreateObj.ncData.serialCreate.length; x++) {
+                        if (this.ncCreateObj.ncData.serialCreate[x].ncLetter == this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber)) {
+                            if (this.ncCreateObj.ncData.serialCreate[x].serialNumber == this.serialNumberList[i].SerialNumber) {
                                 found = true;
                             }
                         }
                     }
                 }
-                if(!found){
+                if (!found) {
                     let transactSN = -1;
-                    for(let x = 0; x < this.ncCreateObj.ncData.serialMaster.length; x++){
-                        if(this.ncCreateObj.ncData.serialMaster[x].serialNumber == this.serialNumberList[i].SerialNumber){
+                    for (let x = 0; x < this.ncCreateObj.ncData.serialMaster.length; x++) {
+                        if (this.ncCreateObj.ncData.serialMaster[x].serialNumber == this.serialNumberList[i].SerialNumber) {
                             transactSN = this.ncCreateObj.ncData.serialMaster[x].transactSn;
                         }
                     }
                     this.ncCreateObj.ncData.serialCreate.push(
                     {
-                        "ncsn":1,                   "ncLetter": this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber),
-                        "ncTransactSN":transactSN,  "businessUnit": this.ncCreateObj.ncData.businessUnit,
-                        "quantity":1,               "serialNumber": this.serialNumberList[i].SerialNumber
+                        "ncsn": 1,
+                        "ncLetter": this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber),
+                        "ncTransactSN": transactSN,
+                        "businessUnit": this.ncCreateObj.ncData.businessUnit,
+                        "quantity": 1,
+                        "serialNumber": this.serialNumberList[i].SerialNumber
                     });
                     let index = this.ncCreateObj.getNCLineIndex(this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber));
-                    if(index >= 0){
+                    if (index >= 0) {
                         this.ncCreateObj.ncData.ncline[index].serials.push(this.serialNumberList[i].SerialNumber);
                         this.ncCreateObj.ncLineItem.serials.push(this.serialNumberList[i].SerialNumber);
                     }
@@ -88,15 +91,14 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
         this.ncCreateObj.updateNCValues();
         this.navigateToCreate(this.ncCreateObj, null, this.ncCreateObj.ncSerial);
     }
-            
-    setUpSerialSelections(){
-        if(this.serialNumberList && this.serialNumberList.length > 0){
-            for(let i = 0; i < this.serialNumberList.length; i++){
+    setUpSerialSelections() {
+        if (this.serialNumberList && this.serialNumberList.length > 0) {
+            for (let i = 0; i < this.serialNumberList.length; i++) {
                 let selected = false;
-                if(this.ncCreateObj.ncData.serialCreate){
-                    for(let x = 0; x < this.ncCreateObj.ncData.serialCreate.length; x++){
-                        if(this.ncCreateObj.ncData.serialCreate[x].ncLetter == this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber) 
-                        && this.ncCreateObj.ncData.serialCreate[x].serialNumber == this.serialNumberList[i].SerialNumber){
+                if (this.ncCreateObj.ncData.serialCreate) {
+                    for (let x = 0; x < this.ncCreateObj.ncData.serialCreate.length; x++) {
+                        if (this.ncCreateObj.ncData.serialCreate[x].ncLetter == this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber)
+                            && this.ncCreateObj.ncData.serialCreate[x].serialNumber == this.serialNumberList[i].SerialNumber) {
                             selected = true;
                         }
                     }

@@ -37,13 +37,12 @@ class NcClosureController extends NonConformanceController {
             debugger;
             this.domain.ncList($state.params.ncList);
         }
-
         if (!this.taskPlanComplete) {
             $log.warn('taskPlanComplete is missing from the state params');
         }
-
         if (!this.ncList) {
-            $log.warn('ncList is missing from the state params');
+            $log.error("ncList is missing from the state params. Can't load page");
+            this.navigateToList();
         }
 
         $log.info('ncList StateParam', this.ncList);
@@ -189,11 +188,11 @@ class NcClosureController extends NonConformanceController {
             if (this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl'
                 && this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f'
                 && lodash.includes(this.domain.nonconformCloseResponseDto.secApprGroups, this.domain.nonconformCloseResponseDto.ncWhoResp)) {
-                $log.info('The Closure Comments text area is NOT editable');
+                $log.info('The Closure Comments text area is editable');
                 this.isClosureCommentsReadonly = false;
             } else {
-                $log.info('The Closure Comments text area is editable');
-                this.isClosureCommentsReadonly = true;
+                $log.info('The Closure Comments text area is NOT editable');
+                this.isClosureCommentsReadonly =true ;
             }
 
             //The "Reassign" button is enabled if the same conditions are met and if alwReassign = 'T'.

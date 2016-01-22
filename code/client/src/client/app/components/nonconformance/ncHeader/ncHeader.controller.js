@@ -13,24 +13,32 @@ class NcHeaderController extends NonConformanceController {
         this.domain = domain;
 
         //this.nonconformCloseResponseDto = this.nonconformCloseResponseDto;
-        this.ncCreateObj = $state.params && $state.params.ncCreateObj || null;
-        this.nonconformCloseResponseDto = this.domain.nonconformCloseResponseDto ? this.domain.nonconformCloseResponseDto : null;
+        this.ncCreateObj = $state.params.ncCreateObj;
+        this.nonconformCloseResponseDto = this.domain.nonconformCloseResponseDto;
 
         $log.info('ncHeader params:', [this.nonconformCloseResponseDto, this.ncCreateObj]);
 
         this.fromNcClosure = this.$state.previousState.name === 'app.nonconformance.ncclosure';
         this.fromNcCreate = this.$state.previousState.name === 'app.nonconformance.nccreate';
+        this.fromNcSerialNumberList = this.$state.previousState.name === 'app.nonconformance.ncserialnumberlist';
+
         this.data = null;
 
         if (this.fromNcClosure) {
-            // this is defined in the base nc controller
             this.data = this.nonconformCloseResponseDto;
         } else if (this.fromNcCreate) {
             this.data = this.ncCreateObj;
+        }else if (this.fromNcSerialNumberList) {
+            this.navigateToList();
         }
+
         if (this.data === null) {
-            throw"data didn't get populated from closure or create data";
+            $log.error("data didn't get populated from closure or create data");
+            this.navigateToList();
         }
+
+        this.serialNumbers = this.data.serialNumbers;
+        this.ncStatus = this.data.ncStatus;
     }
     onclickReassign(selecteditems) {
         $log.info('Reassign Onclick');
@@ -39,7 +47,8 @@ class NcHeaderController extends NonConformanceController {
     }
     onclickSerialNum() {
         $log.info('Serial Number Onclick');
-        this.$state.go('app.nonconformance.ncserialnumberlist', { ncCreateObj: this.$stateParams.ncCreateObj });
+        this.navigateToSerialNumberList(this.serialNumbers, this.ncStatus, this.$stateParams.ncCreateObj);
+        //this.$state.go('app.nonconformance.ncserialnumberlist', { ncCreateObj: this.$stateParams.ncCreateObj });
     }
     onclickWorkFlow() {
         $log.info('Workflow Onclick');
@@ -48,10 +57,11 @@ class NcHeaderController extends NonConformanceController {
     onclickNonconformance() {
         $log.info('Nonconformance Onclick');
         if (this.fromNcClosure) {
+            // TODO  (ncList, taskPlanComplete)
             this.navigateToClosure(null, null);
         }
         if (this.fromNcCreate) {
-            // TODO wireup nav to create
+            // TODO (ncCreateObj, ncList, ncSerial)
             this.navigateToCreate(null, null, null);
         }
     }
