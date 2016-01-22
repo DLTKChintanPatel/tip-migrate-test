@@ -167,12 +167,12 @@ public class InspectionService {
         ipRecord.setRevision(1L);
         ipRecord.setDateModified(dateUtils.getCurrentDBDate());
         
-        //JPC?  Make sure resultMTSN = 0 and remove this code. 
+        //JPC?  Make sure resultMtsn = 0 and remove this code. 
         // TODO: RJH - This should all be done in one transaction boundary; however, hibernate is failing to work this way.  This is probably because the relationships in the tables below are not configured in hibernate.
         for (InspectionCriteriaDTO dto : inspectionResponseDTO.getSpecificCriteriaDTOList()) {
             if (!StringUtils.isEmpty(dto.getResult())) {
                 mtsn = memoService.saveMemo("IP", dto.getBusinessUnit(), dto.getResult(), 0L);
-                dto.setResultMTSN(mtsn);
+                dto.setResultMtsn(mtsn);
             }
         }
 
@@ -417,13 +417,13 @@ public class InspectionService {
             inspectionCriteriaDTO.setAttachmentGrp(ipResult.getInstAttachmentGrp());
 
             // get Memo Text
-            if (!Objects.isNull(inspectionCriteriaDTO.getResultMTSN()) && inspectionCriteriaDTO.getResultMTSN() != 0) {
+            if (!Objects.isNull(inspectionCriteriaDTO.getResultMtsn()) && inspectionCriteriaDTO.getResultMtsn() != 0) {
                 MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
                 memoRequestDTO.setModuleType("IP");
                 memoRequestDTO.setrStatus("A");
 
-                memoRequestDTO.setMtsn(inspectionCriteriaDTO.getResultMTSN());
-                inspectionCriteriaDTO.setResult(memoService.getMemoText(memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), true).getText());
+                memoRequestDTO.setMtsn(inspectionCriteriaDTO.getResultMtsn());
+                inspectionCriteriaDTO.setResult(memoService.getMemoText(memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), false).getText());
             } else {
                 inspectionCriteriaDTO.setResult("");
             }
@@ -886,6 +886,15 @@ public class InspectionService {
 
         if (saveInspectionRowRequestDTO.isIsCriteriaRowSaving()) {
             for (InspectionSaveCritDTO inspectionSaveCritDTO : saveInspectionRowRequestDTO.getIpCrit()) {
+                if (inspectionSaveCritDTO.isIsTextRevised() && !inspectionSaveCritDTO.isIsBlankInstRevised()) {
+                    long resultMtsn = memoService.saveMemo("IP", saveInspectionRowRequestDTO.getBusinessUnit(), inspectionSaveCritDTO.getResult(), inspectionSaveCritDTO.getResultMtsn());
+                    inspectionSaveCritDTO.setResultMtsn(resultMtsn);
+                }
+                if (inspectionSaveCritDTO.isIsBlankInstRevised()) {
+                    long resultMtsn = memoService.saveMemo("IP", saveInspectionRowRequestDTO.getBusinessUnit(), inspectionSaveCritDTO.getResult(), 0L);
+                    inspectionSaveCritDTO.setResultMtsn(resultMtsn);
+                }
+
                 IpResult ipResult = new IpResult();
                 if (inspectionSaveCritDTO.isIsNewCriteriaRow()) {
                     ipResult.setRevisionDate(null);
@@ -893,6 +902,7 @@ public class InspectionService {
                     ipResult = inspectionDAO.getIpResult(inspectionSaveCritDTO.getBusinessUnit(), ipRecord.getIpsn(), inspectionSaveCritDTO.getCritCode(), inspectionSaveCritDTO.getCritRev(), inspectionSaveCritDTO.getCritSN());
                     ipResult.setRevisionDate(currentDBDate);
                 }
+
                 BeanUtils.copyProperties(ipResult, inspectionSaveCritDTO);
                 ipResult.setIpsn(saveInspectionRowRequestDTO.getIpsn());
                 ipResult.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
@@ -903,30 +913,18 @@ public class InspectionService {
                 //ipResult.setResultAttachmentGrp(0L);
                 inspectionDAO.saveIpResult(ipResult);
 
-                if (inspectionSaveCritDTO.isIsTextRevised() && !inspectionSaveCritDTO.isIsBlankInstRevised()) {
-                    long resultMtsn = memoService.saveMemo("IP", saveInspectionRowRequestDTO.getBusinessUnit(), inspectionSaveCritDTO.getResult(), inspectionSaveCritDTO.getResultMTSN());
-                    inspectionSaveCritDTO.setResultMTSN(resultMtsn);
-                }
-                if (inspectionSaveCritDTO.isIsBlankInstRevised()) {
-                    long resultMtsn = memoService.saveMemo("IP", saveInspectionRowRequestDTO.getBusinessUnit(), inspectionSaveCritDTO.getResult(), 0L);
-                    inspectionSaveCritDTO.setResultMTSN(resultMtsn);
-                }
-
-               /* IpNumResult ipNumResult = inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSn(), inspectionSaveCritDTO.getBusinessUnit());
+               IpNumResult ipNumResult = inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSn(), inspectionSaveCritDTO.getBusinessUnit());
                 if (ipNumResult == null) {
                     ipNumResult = new IpNumResult();
                 }
-                if (inspectionSaveCritDTO.isIsNewMeasurement()) {
-                    ipNumResult.setDateModified(currentDBDate);
-                } else {
-                    ipNumResult = inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSn(), inspectionSaveCritDTO.getBusinessUnit());
-                }
+//                if (inspectionSaveCritDTO.isIsNewMeasurement()) {
+                //if serials, attribute, measure, piece change then:
+                ipNumResult.setDateModified(currentDBDate);
                 BeanUtils.copyProperties(ipNumResult, inspectionSaveCritDTO);
+                ipNumResult.setSerialNum(inspectionSaveCritDTO.getSerialNumber());
                 ipNumResult.setRStatus("A");
-                ipNumResult.setWhoModified(null);
-                ipNumResult.setDateModified(null);
                 long numResultSn = inspectionDAO.saveIpNumResult(ipNumResult);
-                inspectionSaveCritDTO.setNumResultSn(numResultSn); */
+                inspectionSaveCritDTO.setNumResultSn(numResultSn); 
             }
         }
         if (saveInspectionRowRequestDTO.isIsCompleting() || saveInspectionRowRequestDTO.isIsSaving()) {

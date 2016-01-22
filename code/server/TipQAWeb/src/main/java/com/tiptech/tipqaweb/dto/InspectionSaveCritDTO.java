@@ -24,7 +24,7 @@ public class InspectionSaveCritDTO implements java.io.Serializable {
     private String operationStatus;
     private String defectCode;
     private String result;
-    private long resultMTSN;
+    private long resultMtsn;
     private long blankInstructionsMTSN;
     private String blankInstructions;
     private Date revisionDate;
@@ -194,12 +194,12 @@ public class InspectionSaveCritDTO implements java.io.Serializable {
         this.result = result;
     }
 
-    public long getResultMTSN() {
-        return resultMTSN;
+    public long getResultMtsn() {
+        return resultMtsn;
     }
 
-    public void setResultMTSN(long resultMTSN) {
-        this.resultMTSN = resultMTSN;
+    public void setResultMtsn(long resultMtsn) {
+        this.resultMtsn = resultMtsn;
     }
 
     public long getBlankInstructionsMTSN() {

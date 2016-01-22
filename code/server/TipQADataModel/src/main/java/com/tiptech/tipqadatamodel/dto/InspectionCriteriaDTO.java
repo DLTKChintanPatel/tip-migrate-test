@@ -35,7 +35,7 @@ public class InspectionCriteriaDTO {
     private String operationStatus;
     private String defectCode;
     private String result;
-    private Long resultMTSN;
+    private Long resultMtsn;
     private String instructions;
     private Long instructionsMTSN;
     private Long blankInstructionsMTSN;
@@ -293,12 +293,12 @@ public class InspectionCriteriaDTO {
         this.result = result;
     }
 
-    public Long getResultMTSN() {
-        return resultMTSN;
+    public Long getResultMtsn() {
+        return resultMtsn;
     }
 
-    public void setResultMTSN(Long resultMTSN) {
-        this.resultMTSN = resultMTSN;
+    public void setResultMtsn(Long resultMtsn) {
+        this.resultMtsn = resultMtsn;
     }
 
     public String getInstructions() {

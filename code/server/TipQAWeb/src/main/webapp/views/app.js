@@ -2081,7 +2081,10 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16'], function (_export) {
                                 }
                             },
                             onSelectionChanged: function onSelectionChanged(e) {
+                                //                $("#gridContainer").dxDataGrid('instance').saveEditData();
                                 _this5.changeRow(e.selectedRowsData[0]);
+                                //                var index = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey(e.selectedRowsData[0]);
+                                //                $("#gridContainer").dxDataGrid('instance').editRow(index);              
                             },
                             onRowClick: function onRowClick(e) {
                                 //this.changeRow(e.data);
@@ -2089,6 +2092,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16'], function (_export) {
                             onRowUpdated: function onRowUpdated(e) {
                                 _this5.isRowUpdated = true;
                                 angular.merge(_this5.rowDelta, e.data);
+                                _this5.changedRow = e.key; //Since the key is the entire row.
                             },
                             onEditorPreparing: function onEditorPreparing(e) {
                                 $("#gridContainer").dxDataGrid('instance').selectRows(e.row.key, false);
@@ -4235,10 +4239,9 @@ $__System.register('4a', ['3', '5', '15', '16', '40', '45', '46', '47', '48', '4
 
                     this.taskPlanComplete = $state.params && $state.params.taskPlanComplete || null;
 
-                    this.nonconformCloseResponseDto = null;
-                    this.domain.addNcData({ nonconformCloseResponseDto: null });
-
-                    //this.domain.nonconformCloseResponseDto;
+                    if (!this.domain.nonconformCloseResponseDto) {
+                        this.domain.addNcData({ nonconformCloseResponseDto: null });
+                    }
 
                     if (!this.ncList) {
                         $log.error("ncList is missing from the state params. Can't load page");
@@ -4299,8 +4302,6 @@ $__System.register('4a', ['3', '5', '15', '16', '40', '45', '46', '47', '48', '4
                     this.isReassignDisabled = false;
                     this.isProcessDisabled = false;
 
-                    this.nonconformCloseResponseDto = null;
-
                     var nonconformCloseRequestDto = new NonconformCloseRequestDto();
 
                     nonconformCloseRequestDto.businessUnit = this.userData.businessUnit;
@@ -4327,13 +4328,13 @@ $__System.register('4a', ['3', '5', '15', '16', '40', '45', '46', '47', '48', '4
                         return _this.updateMemoFields();
                     }).then(function (response) {
                         //var loginId = this.user.getLoginId();
-                        //var data = this.nonconformCloseResponseDto;
+                        //var data = this.domain.nonconformCloseResponseDto;
                         //Next Lock nonconformance record with the 'Nonconformances/Lock' server method.
                         //Get the ncsn value from NonconformCloseResponseDTO response and loginId and businessUnit from the current logged in user.
 
                         var request = new NonconformanceGetRequestDto();
 
-                        request.ncsn = _this.nonconformCloseResponseDto.ncsn;
+                        request.ncsn = _this.domain.nonconformCloseResponseDto.ncsn;
                         request.ncnumber = _this.ncList.ncnumber;
                         request.loginId = _this.userData.loginId;
                         request.businessUnit = _this.userData.businessUnit;
@@ -4357,8 +4358,9 @@ $__System.register('4a', ['3', '5', '15', '16', '40', '45', '46', '47', '48', '4
                         //The listing screen passes over the ncNumber and businessUnit of the selected row.
                         //Using that data and the loginId & security groups from the current logged in user,
                         //call the getNonconformanceClosureInfo server service and use the NonconformCloseResponseDTO to populate the screen .
-                        _this.nonconformCloseResponseDto = response.data;
-                        _this.domain.addNcData({ nonconformCloseResponseDto: _this.nonconformCloseResponseDto });
+                        _this.domain.addNcData({ nonconformCloseResponseDto: response.data });
+                        //this.domain.nonconformCloseResponseDto = response.data;
+                        //this.domain.addNcData({ nonconformCloseResponseDto: this.domain.nonconformCloseResponseDto });
 
                         $log.info('getNonconformanceClosureInfo response', response);
 
@@ -4366,20 +4368,20 @@ $__System.register('4a', ['3', '5', '15', '16', '40', '45', '46', '47', '48', '4
                         //Disposition Attach Bar - view only - NCLetter.nclinedAttachmentGroup
                         //Nonconformance Description Attach Bar - standard - view only - NCLetter.nclineAttachmentGrp
 
-                        if (_this.nonconformCloseResponseDto.ncLineLetters.length > 0) {
-                            _this.lineLetters = _this.nonconformCloseResponseDto.ncLineLetters;
+                        if (_this.domain.nonconformCloseResponseDto.ncLineLetters.length > 0) {
+                            _this.lineLetters = _this.domain.nonconformCloseResponseDto.ncLineLetters;
                             _this.currentLineLetterIndex = 0;
                             _this.updateLineLetter(0);
                         }
 
-                        _this.assignedTo = _this.nonconformCloseResponseDto.ncWhoResp || '';
-                        _this.letterHighest = _this.nonconformCloseResponseDto.highestLetter || '';
-                        _this.ncNumber = _this.nonconformCloseResponseDto.ncnumber || '';
-                        _this.ncQtyNc = _this.nonconformCloseResponseDto.ncQtyNc || '';
-                        _this.ncStatus = _this.nonconformCloseResponseDto.ncStatus || '';
+                        _this.assignedTo = _this.domain.nonconformCloseResponseDto.ncWhoResp || '';
+                        _this.letterHighest = _this.domain.nonconformCloseResponseDto.highestLetter || '';
+                        _this.ncNumber = _this.domain.nonconformCloseResponseDto.ncnumber || '';
+                        _this.ncQtyNc = _this.domain.nonconformCloseResponseDto.ncQtyNc || '';
+                        _this.ncStatus = _this.domain.nonconformCloseResponseDto.ncStatus || '';
 
                         //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
-                        if (_this.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'cls') {
+                        if (_this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'cls') {
                             $log.info("If the Nonconformance is already closed, ncStatus = 'CLS' then disable the 'Process' button.");
                             _this.isProcessButtonDisabled = true;
                         } else {
@@ -4389,16 +4391,16 @@ $__System.register('4a', ['3', '5', '15', '16', '40', '45', '46', '47', '48', '4
 
                         //The Closure Comments text area is editable
                         //  if ncStatus = 'WCL' and NcTypeRec.restrictCls = 'F' and the ncWhoResp value is in the secApprGroups list.
-                        if (_this.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl' && _this.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f' && lodash.includes(_this.nonconformCloseResponseDto.secApprGroups, _this.nonconformCloseResponseDto.ncWhoResp)) {
-                            $log.info('The Closure Comments text area is NOT editable');
+                        if (_this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl' && _this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f' && lodash.includes(_this.domain.nonconformCloseResponseDto.secApprGroups, _this.domain.nonconformCloseResponseDto.ncWhoResp)) {
+                            $log.info('The Closure Comments text area is editable');
                             _this.isClosureCommentsReadonly = false;
                         } else {
-                            $log.info('The Closure Comments text area is editable');
+                            $log.info('The Closure Comments text area is NOT editable');
                             _this.isClosureCommentsReadonly = true;
                         }
 
                         //The "Reassign" button is enabled if the same conditions are met and if alwReassign = 'T'.
-                        if (_this.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl' && _this.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f' && lodash.includes(_this.nonconformCloseResponseDto.secApprGroups, _this.nonconformCloseResponseDto.ncWhoResp) && _this.nonconformCloseResponseDto.alwReassign.toLowerCase() === 't') {
+                        if (_this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl' && _this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f' && lodash.includes(_this.domain.nonconformCloseResponseDto.secApprGroups, _this.domain.nonconformCloseResponseDto.ncWhoResp) && _this.domain.nonconformCloseResponseDto.alwReassign.toLowerCase() === 't') {
                             $log.info('The Reassign button is enabled');
                             _this.isReassignDisabled = false;
                         } else {
@@ -4407,7 +4409,7 @@ $__System.register('4a', ['3', '5', '15', '16', '40', '45', '46', '47', '48', '4
                         }
 
                         //The "Process" button is enabled if the same conditions are met and if allowProcWcl = 'T'.
-                        if (_this.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl' && _this.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f' && lodash.includes(_this.nonconformCloseResponseDto.secApprGroups, _this.nonconformCloseResponseDto.ncWhoResp) && _this.nonconformCloseResponseDto.allowProcWcl.toLowerCase() === 't') {
+                        if (_this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl' && _this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f' && lodash.includes(_this.domain.nonconformCloseResponseDto.secApprGroups, _this.domain.nonconformCloseResponseDto.ncWhoResp) && _this.domain.nonconformCloseResponseDto.allowProcWcl.toLowerCase() === 't') {
                             $log.info('The Process button is enabled');
                             _this.isProcessDisabled = false;
                         } else {
@@ -4427,7 +4429,7 @@ $__System.register('4a', ['3', '5', '15', '16', '40', '45', '46', '47', '48', '4
                     this.clickShowHeader = function () {
                         $log.info('clickShowHeader');
 
-                        _this.navigateToHeader(_this.nonconformCloseResponseDto);
+                        _this.navigateToHeader();
                     };
 
                     this.saveNonconformance = function () {
@@ -4446,8 +4448,8 @@ $__System.register('4a', ['3', '5', '15', '16', '40', '45', '46', '47', '48', '4
                             nonconformCloseSaveRequestDto.isTextRevised = isTextRevised ? 'T' : 'F';
                             nonconformCloseSaveRequestDto.loginId = _this.userData.loginId;
                             nonconformCloseSaveRequestDto.ncLineClsPk = _this.currentLineLetter.ncLineClsPk;
-                            nonconformCloseSaveRequestDto.ncsn = _this.nonconformCloseResponseDto.ncsn;
-                            nonconformCloseSaveRequestDto.revision = _this.nonconformCloseResponseDto.revision;
+                            nonconformCloseSaveRequestDto.ncsn = _this.domain.nonconformCloseResponseDto.ncsn;
+                            nonconformCloseSaveRequestDto.revision = _this.domain.nonconformCloseResponseDto.revision;
 
                             dataService.nonconformanceClosureSave(nonconformCloseSaveRequestDto).then(function (response) {
                                 //  Call the NonconformanceCloseSave server method.
@@ -4514,15 +4516,15 @@ $__System.register('4a', ['3', '5', '15', '16', '40', '45', '46', '47', '48', '4
                         request.isTextRevised = _this.closureComments !== _this.originalClosureComments;
                         request.loginId = _this.userData.loginId;
                         request.masterBusinessUnit = _this.userData.masterBusinessUnit;
-                        request.message = _this.nonconformCloseResponseDto.message;
-                        request.ncInspector = _this.nonconformCloseResponseDto.ncInspector;
+                        request.message = _this.domain.nonconformCloseResponseDto.message;
+                        request.ncInspector = _this.domain.nonconformCloseResponseDto.ncInspector;
                         request.ncLineClsPk = _this.currentLineLetter.ncLineClsPk;
-                        request.ncsn = _this.nonconformCloseResponseDto.ncsn;
-                        request.ncStatus = _this.nonconformCloseResponseDto.ncStatus;
-                        request.ncWhoResp = _this.nonconformCloseResponseDto.ncWhoResp;
-                        request.revision = _this.nonconformCloseResponseDto.revision;
+                        request.ncsn = _this.domain.nonconformCloseResponseDto.ncsn;
+                        request.ncStatus = _this.domain.nonconformCloseResponseDto.ncStatus;
+                        request.ncWhoResp = _this.domain.nonconformCloseResponseDto.ncWhoResp;
+                        request.revision = _this.domain.nonconformCloseResponseDto.revision;
 
-                        request.notifyAuthorWhenCls = _this.nonconformCloseResponseDto.ncType.notifyAuthorWhenCls;
+                        request.notifyAuthorWhenCls = _this.domain.nonconformCloseResponseDto.ncType.notifyAuthorWhenCls;
                         $log.info('processNonconformance request', request);
 
                         return dataService.NonconformanceClosureProcessToClose(request);
@@ -4610,12 +4612,12 @@ $__System.register('4a', ['3', '5', '15', '16', '40', '45', '46', '47', '48', '4
 
                     this.clickTaskPlan = function () {
                         $log.info('clickTaskPlan');
-                        _this.navigateToTaskPlan(_this.nonconformCloseResponseDto, _this.ncList);
+                        _this.navigateToTaskPlan(_this.domain.nonconformCloseResponseDto, _this.ncList);
                     };
 
                     this.updateLineLetter = function (index) {
                         // todo add some error checking
-                        _this.currentLineLetter = _this.nonconformCloseResponseDto.ncLineLetters[index];
+                        _this.currentLineLetter = _this.domain.nonconformCloseResponseDto.ncLineLetters[index];
                         _this.currentLineLetterIndex = index;
 
                         $log.info('currentLineLetter and currentLineLetterIndex', [_this.currentLineLetter, _this.currentLineLetterIndex]);
@@ -4640,8 +4642,8 @@ $__System.register('4a', ['3', '5', '15', '16', '40', '45', '46', '47', '48', '4
 
                         //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
                         // TODO this needs to be updated when the nc line letter changes
-                        if (_this.currentLineLetter.detailTaskPlanReq.toLowerCase() === 'f' || _this.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'cls') {
-                            $log.info("Hide the 'Task Plan' button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'", [_this.currentLineLetter.detailTaskPlanReq.toLowerCase(), _this.nonconformCloseResponseDto.ncStatus]);
+                        if (_this.currentLineLetter.detailTaskPlanReq.toLowerCase() === 'f' || _this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'cls') {
+                            $log.info("Hide the 'Task Plan' button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'", [_this.currentLineLetter.detailTaskPlanReq.toLowerCase(), _this.domain.nonconformCloseResponseDto.ncStatus]);
                             _this.isTaskPlanHidden = true;
                         } else {
                             _this.isTaskPlanHidden = false;
@@ -5105,8 +5107,15 @@ $__System.register('58', ['3', '4', '5', '15', '16', '40', '57'], function (_exp
                         $log.info('clickProcess');
                         this.writeToExistingLineItem(this.ncLineItem);
                         if (this.validate(this.ncData)) {
-                            this.ncCreateService.process(this.ncData).then(function (data) {
-                                _this3.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data });
+                            this.saveExistingNCData(this.ncData).then(function (data) {
+                                _this3.ncCreateService.process(_this3.ncData).then(function (data) {
+                                    // this.unlockNC({  //Will be unlocked by ncsecuritygrouploginid
+                                    //     "businessUnit": this.businessUnit,
+                                    //     "loginId": this.loginId,
+                                    //     "ncsn": this.ncData.ncsn
+                                    // });                   
+                                    _this3.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data });
+                                });
                             });
                         }
                     }
@@ -5770,17 +5779,18 @@ $__System.register('5e', ['3', '4', '5', '15', '16', '40'], function (_export) {
             NcHeaderController = (function (_NonConformanceController) {
                 _inherits(NcHeaderController, _NonConformanceController);
 
-                function NcHeaderController(dataService, $state, $q, $stateParams) {
+                function NcHeaderController(dataService, $state, $q, $stateParams, domain) {
                     _classCallCheck(this, NcHeaderController);
 
                     _get(Object.getPrototypeOf(NcHeaderController.prototype), 'constructor', this).call(this, 'ncHeader', dataService, $state, $q);
                     this.name = 'ncHeader';
                     this.$state = $state;
                     this.$stateParams = $stateParams;
+                    this.domain = domain;
 
                     //this.nonconformCloseResponseDto = this.nonconformCloseResponseDto;
                     this.ncCreateObj = $state.params && $state.params.ncCreateObj || null;
-                    this.nonconformCloseResponseDto = $state.params && $state.params.nonconformCloseResponseDto || null;
+                    this.nonconformCloseResponseDto = this.domain.nonconformCloseResponseDto ? this.domain.nonconformCloseResponseDto : null;
 
                     $log.info('ncHeader params:', [this.nonconformCloseResponseDto, this.ncCreateObj]);
 
@@ -5808,13 +5818,13 @@ $__System.register('5e', ['3', '4', '5', '15', '16', '40'], function (_export) {
                     }
                 }, {
                     key: 'onclickSerialNum',
-                    value: function onclickSerialNum(selecteditems) {
+                    value: function onclickSerialNum() {
                         $log.info('Serial Number Onclick');
                         this.$state.go('app.nonconformance.ncserialnumberlist', { ncCreateObj: this.$stateParams.ncCreateObj });
                     }
                 }, {
                     key: 'onclickWorkFlow',
-                    value: function onclickWorkFlow(selecteditems) {
+                    value: function onclickWorkFlow() {
                         $log.info('Workflow Onclick');
                         // show modal
                     }
@@ -5825,7 +5835,10 @@ $__System.register('5e', ['3', '4', '5', '15', '16', '40'], function (_export) {
                         if (this.fromNcClosure) {
                             this.navigateToClosure(null, null);
                         }
-                        this.$state.go('app.nonconformance.nccreate', { ncCreateObj: this.$stateParams.ncCreateObj });
+                        if (this.fromNcCreate) {
+                            // TODO wireup nav to create
+                            this.navigateToCreate(null, null, null);
+                        }
                     }
                 }]);
 
