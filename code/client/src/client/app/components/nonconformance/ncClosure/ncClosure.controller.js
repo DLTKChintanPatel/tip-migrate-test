@@ -221,14 +221,18 @@ class NcClosureController extends NonConformanceController {
 
         this.clickReassign = () => {
             $log.info('clickReassign');
-            //When the user presses the "Reassign" button they are navigated to the reassign screen.
-            this.navigateToReassign(null);
+            this.saveNonconformance()
+                .then(response => {
+                    this.navigateToReassign(null);
+                });
         };
 
         this.clickShowHeader = () => {
             $log.info('clickShowHeader');
-
-            this.navigateToHeader();
+            this.saveNonconformance()
+                .then(response => {
+                    this.navigateToHeader();
+                });
         };
 
         this.saveNonconformance = () => {
@@ -374,7 +378,10 @@ class NcClosureController extends NonConformanceController {
         this.clickSerialNumber = () => {
             $log.info('clickSerialNumber');
             // (serialNumbers, ncStatus, ncCreateObj)
-            this.navigateToSerialNumberList(this.currentLineLetterSerials, this.domain.nonconformCloseResponseDto.ncStatus, null);
+            this.saveNonconformance()
+                .then(response => {
+                    this.navigateToSerialNumberList(this.currentLineLetterSerials, this.domain.nonconformCloseResponseDto.ncStatus, null);
+                });
         };
 
         this.clickFirst = () => {
