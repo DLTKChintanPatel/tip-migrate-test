@@ -865,24 +865,25 @@ public class InspectionService {
             ipRecord.setDateModified(currentDBDate);
             if (saveInspectionRowRequestDTO.isIsCompleting()) {
                 ipRecord.setDateCompleted(currentDBDate);
+                ipRecord.setInspStatus("C");
             }
             inspectionDAO.saveIpRecord(ipRecord);
-        }
-        if (saveInspectionRowRequestDTO.isIsCompleting()) {
-            for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
-                IpTransact ipTransact = transactionDAO.getIpTransact(saveInspectionRowRequestDTO.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn());
-                if (ipTransact == null) {
-                    ipTransact = new IpTransact();
+            if (saveInspectionRowRequestDTO.isIsCompleting()) {
+                for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
+                    IpTransact ipTransact = transactionDAO.getIpTransact(saveInspectionRowRequestDTO.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn());
+                    if (ipTransact == null) {
+                        ipTransact = new IpTransact();
+                    }
+                    BeanUtils.copyProperties(ipTransact, ipRecord);
+                    BeanUtils.copyProperties(ipTransact, serialNumberSaveDTO);
+                    ipTransact.setDateTransact(currentDBDate);
+                    ipTransact.setMrpStatus(serialNumberSaveDTO.getMrpStatus());
+                    ipTransact.setUidConfirmed("F");
+                    transactionDAO.saveIpTransact(ipTransact);
                 }
-                BeanUtils.copyProperties(ipTransact, ipRecord);
-                BeanUtils.copyProperties(ipTransact, serialNumberSaveDTO);
-                ipTransact.setDateTransact(currentDBDate);
-                ipTransact.setMrpStatus(serialNumberSaveDTO.getMrpStatus());
-                ipTransact.setUidConfirmed("F");
-                transactionDAO.saveIpTransact(ipTransact);
-            }
+                saveGHostTrans(saveInspectionRowRequestDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getWorkOrder(), ipRecord.getDateCompleted());
+            }                
         }
-//not on row save.        saveGHostTrans(saveInspectionRowRequestDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getWorkOrder(), ipRecord.getDateCompleted());
 
         if (saveInspectionRowRequestDTO.isIsCriteriaRowSaving()) {
             for (InspectionSaveCritDTO inspectionSaveCritDTO : saveInspectionRowRequestDTO.getIpCrit()) {
@@ -958,7 +959,7 @@ public class InspectionService {
             gHostTrans.setOpControlInspection("F");
             gHostTrans.setOpControlManufacturing("F");
             gHostTrans.setOpControlOsp("F");
-            inspectionDAO.saveGHostTrans(gHostTrans);
+            long gHostTransPk = inspectionDAO.saveGHostTrans(gHostTrans);
 
             for (SerialNumberSaveDTO serialDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
                 GHostTransDisp gHostTransDisp = null;
@@ -968,13 +969,15 @@ public class InspectionService {
                 //}
                 gHostTransDisp.setTranstat("R");
                 gHostTransDisp.setModuleCode("IP");
-                gHostTransDisp.setHostInspId(ipsn);
+                gHostTransDisp.setinspId(ipsn);
                 gHostTransDisp.setDisposition(serialDTO.getMrpStatus());
                 gHostTransDisp.setQuantity(new BigDecimal(1L));
                 gHostTransDisp.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
                 gHostTransDisp.setQaOrderNumber(orderNumber);
                 gHostTransDisp.setSerialNum(serialDTO.getSerialNum());
                 gHostTransDisp.setHostOrderNumber(hostOrderNumber);
+                gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
+                gHostTransDisp.setgHostTransPk(gHostTransPk);                
                 inspectionDAO.saveGHostTransDisp(gHostTransDisp);
             }
         }
