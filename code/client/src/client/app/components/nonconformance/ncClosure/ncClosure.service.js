@@ -14,12 +14,14 @@ class NcClosureService {
 
     nonconformanceClosureGet(nonconformCloseRequestDto) {
         var deferred = this.$q.defer();
-        if (this.domain.nonconformanceListDto && this.domain.nonconformCloseResponseDto) {
 
+        if (this.domain.nonconformCloseResponseDto) {
+            deferred.resolve(this.domain.nonconformCloseResponseDto);
         }
         this.dataService.nonconformanceClosureGet(nonconformCloseRequestDto)
             .then(response => {
-                deferred.resolve(response);
+                // todo do some error checking...
+                deferred.resolve(response.data);
             });
         return deferred.promise;
     }
