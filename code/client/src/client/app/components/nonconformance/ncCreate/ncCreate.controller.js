@@ -214,29 +214,32 @@ class NcCreateController extends NonConformanceController {
         if (this.currentNumber >= 0) {
             this.writeToExistingLineItem(this.ncLineItem);
         }
-        this.saveExistingNCData(this.ncData).then(data => {
-            this.unlockNC({
-                "businessUnit": this.businessUnit,
-                "loginId": this.loginId,
-                "ncsn": this.ncData.ncsn
+        this.saveExistingNCData(this.ncData)
+            .then(data => {
+                this.unlockNC({
+                    "businessUnit": this.businessUnit,
+                    "loginId": this.loginId,
+                    "ncsn": this.ncData.ncsn
+                });
             });
-        });
-        this.$state.go('app.nonconformance.nclist');
+        this.navigateToList();
     }
     clickProcess() {
         $log.info('clickProcess');
         this.writeToExistingLineItem(this.ncLineItem);
         if (this.validate(this.ncData)) {
-            this.saveExistingNCData(this.ncData).then(data => {
-                this.ncCreateService.process(this.ncData).then(data => {
-                    // this.unlockNC({  //Will be unlocked by ncsecuritygrouploginid
-                    //     "businessUnit": this.businessUnit,
-                    //     "loginId": this.loginId,
-                    //     "ncsn": this.ncData.ncsn
-                    // });
-                    this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data });
+            this.saveExistingNCData(this.ncData)
+                .then(data => {
+                    this.ncCreateService.process(this.ncData)
+                        .then(data => {
+                            // this.unlockNC({  //Will be unlocked by ncsecuritygrouploginid
+                            //     "businessUnit": this.businessUnit,
+                            //     "loginId": this.loginId,
+                            //     "ncsn": this.ncData.ncsn
+                            // });
+                            this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data });
+                        });
                 });
-            });
         }
     }
     clickAllocateDeallocate() {
@@ -248,6 +251,7 @@ class NcCreateController extends NonConformanceController {
         this.$state.go('app.nonconformance.ncserialnumbersallocatecreate', { ncCreateObj: this });
     }
     clickFirst() {
+        $log.info('clickFirst');
         if (this.currentNumber <= 0) {
             return;
         }
@@ -255,9 +259,10 @@ class NcCreateController extends NonConformanceController {
         this.currentNumber = 0;
         this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         this.updateNCValues();
-        $log.info('clickFirst');
+        this.saveExistingNCData(this.ncData);
     }
     clickPrevious() {
+        $log.info('clickPrevious');
         if (this.currentNumber <= 0) {
             return;
         }
@@ -265,9 +270,10 @@ class NcCreateController extends NonConformanceController {
         this.writeToExistingLineItem(this.ncLineItem);
         this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         this.updateNCValues();
-        $log.info('clickPrevious');
+        this.saveExistingNCData(this.ncData);
     }
     clickNext() {
+        $log.info('clickNext');
         if (this.currentNumber < 0 || this.currentNumber >= 701 || this.currentNumber >= this.getNumberFromLetter(this.letterHighest)) {
             return;
         }
@@ -275,9 +281,10 @@ class NcCreateController extends NonConformanceController {
         this.currentNumber++;
         this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         this.updateNCValues();
-        $log.info('clickNext');
+        this.saveExistingNCData(this.ncData);
     }
     clickLast() {
+        $log.info('clickLast');
         if (this.currentNumber < 0 || this.currentNumber == 701 || this.currentNumber == this.getNumberFromLetter(this.letterHighest)) {
             return;
         }
@@ -285,7 +292,7 @@ class NcCreateController extends NonConformanceController {
         this.currentNumber = this.getNumberFromLetter(this.letterHighest);
         this.ncLineItem = this.getNCLine(this.letterHighest);
         this.updateNCValues();
-        $log.info('clickLast');
+        this.saveExistingNCData(this.ncData);
     }
     clickAdd() {
         $log.info('clickAdd');
@@ -461,9 +468,13 @@ class NcCreateController extends NonConformanceController {
         });
     }
     saveExistingNCData(data) {
-        return this.ncCreateService.saveExistingNonConformance(data).then(data => {
-            this.ncData = data;
-        });
+        $log.info('saveExistingNCData: beginning', data);
+        return this.ncCreateService.saveExistingNonConformance(data)
+            .then(data => {
+                $log.info('saveExistingNCData: end', data);
+                // todo deal with errors
+                this.ncData = data;
+            });
     }
     unlockNC(data) {
         this.ncCreateService.unlock(data);
