@@ -48,8 +48,8 @@
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" ng-disabled="vm.ipInspection.isIpClosed()">Insert Criteria</button>
         </div>
         <div class="col-sm-2">
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveRecord()" ng-disabled="vm.ipInspection.isIpClosed()">Save</button>
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.NavToNcCriteriaSelect()" ng-disabled="vm.ipInspection.isIpClosed()">Complete</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()" ng-disabled="vm.ipInspection.isIpClosed()">Save</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed()">Complete</button>
         </div>
     </div>
     <!--image and text boxes-->

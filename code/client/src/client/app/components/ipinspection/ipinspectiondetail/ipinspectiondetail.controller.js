@@ -166,9 +166,22 @@ class IpinspectiondetailController extends IpInspectionController {
         }
     }
 
-    saveRecord() {
+    saveButtonClick() {
         this.saveInspection();       
         this.NavToIpInspection();    
+    }
+
+    inspectionCompleteClick() {
+        //Validations.
+        
+        //Set serial dispositions for any accepted serials?
+        //Tell Server Inspection Complete. 
+        this.saveInspectionRowRequestDTO.serialNumbers = this.serialList;
+        this.saveInspectionRowRequestDTO.isCompleting = true;
+        this.saveInspection();
+        this.saveInspectionRowRequestDTO.isCompleting = false;
+        $log.info("NavToNcCriteriaSelect");
+        this.$state.go('app.ipinspection.ipnccriteriaselect');
     }
 
     saveInspection() {
@@ -240,15 +253,9 @@ class IpinspectiondetailController extends IpInspectionController {
         this.$state.go('app.ipinspection.ipinspectionlist',{data:this.entryStateParameters});
     }
 
-    NavToNcCriteriaSelect() {
-        this.saveInspection();
-        $log.info("NavToNcCriteriaSelect");
-        this.$state.go('app.ipinspection.ipnccriteriaselect');
-    }
-
     changeRow(rowData) {
         $log.info('changeRow');
-        $log.info(angular.toJson(rowData));
+        //$log.info(angular.toJson(rowData));
 
         if (angular.isObject(rowData)) {
 
@@ -336,7 +343,9 @@ class IpinspectiondetailController extends IpInspectionController {
     appendStandardRemarkModalValue(){
         //this.standardRemark = (this.standardRemark ? this.standardRemark : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
         this.resultRemarks = (this.resultRemarks ? this.resultRemarks : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
-
+        if(this.isRowUpdated === false){
+            this.isRowUpdated = (this.initialRemarks != this.resultRemarks)
+        }
         //TODO lgh: have to append attachments or replace?
     }
 
