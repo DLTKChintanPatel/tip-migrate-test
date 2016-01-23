@@ -51,6 +51,8 @@ class NcClosureController extends NonConformanceController {
         this.currentLineLetterIndex = null;
         this.lineLetters = [];
 
+        this.ncWhoRespIsDirty = false;
+
         this.user = dataService.getUser();
         this.userData = this.user.getUserData();
 
@@ -100,21 +102,19 @@ class NcClosureController extends NonConformanceController {
 
         this.ncClosureService.nonconformanceClosureGet(nonconformCloseRequestDto)
             .then(response => {
-                return this.bindMainScreenData(response);
+                this.domain.setNonconformCloseResponseDto(response);
+                return this.bindMainScreenData();
             })
             .then(response => {
                 $log.info('autoprocess check');
-                if (!response.data) {
-                    throw 'dataService.nonconformanceClosureGet. response.data is null';
-                }
                 //When the user clicks the Task Plan button, completes the Tasks and navigates back to this screen, the Task Plan screen returns a value indicating if the Tasks were completed (e.x. taskPlanComplete = true).
-                if (this.taskPlanComplete && response.data.ncType.autoCloseAfterTaskPlan) {
+                if (this.taskPlanComplete && this.domain.nonconformCloseResponseDto.ncType.autoCloseAfterTaskPlan) {
                     //If the task are completed and autoCloseAfterTaskPlan = 'T' then process the noconformance to close by executing the actions when the user presses the "Process" button.
                     $log.warn('The tasks are completed and autoCloseAfterTaskPlan = T. Processing the nonconformance to close by executing the actions when the user presses the Process button.');
                     this.clickProcess();
                 }
             })
-            .then(response => {
+            .then(response => {s
                 return this.updateMemoFields();
             })
             .then(response => {
@@ -144,22 +144,16 @@ class NcClosureController extends NonConformanceController {
                     });
             });
 
-        this.bindMainScreenData = (response) => {
+        this.bindMainScreenData = () => {
             $log.info('bindMainScreenData');
             //This screen is launched only from the Nonconformance Status Listing screen (issue 31165) when the user clicks on a row with an NC Status = "WCL" or "CLS".
             //The listing screen passes over the ncNumber and businessUnit of the selected row.
             //Using that data and the loginId & security groups from the current logged in user,
             //call the getNonconformanceClosureInfo server service and use the NonconformCloseResponseDTO to populate the screen .
-            this.domain.addNcData({ nonconformCloseResponseDto: response.data });
-            //this.domain.nonconformCloseResponseDto = response.data;
-            //this.domain.addNcData({ nonconformCloseResponseDto: this.domain.nonconformCloseResponseDto });
 
-            $log.info('getNonconformanceClosureInfo response', response);
-
-            //Closure Comments Attach Bar - editable - NCLetter.attachmentGrp
-            //Disposition Attach Bar - view only - NCLetter.nclinedAttachmentGroup
-            //Nonconformance Description Attach Bar - standard - view only - NCLetter.nclineAttachmentGrp
-
+            //TODO Closure Comments Attach Bar - editable - NCLetter.attachmentGrp
+            //TODO Disposition Attach Bar - view only - NCLetter.nclinedAttachmentGroup
+            //TODO Nonconformance Description Attach Bar - standard - view only - NCLetter.nclineAttachmentGrp
             if (this.domain.nonconformCloseResponseDto.ncLineLetters.length > 0) {
                 this.lineLetters = this.domain.nonconformCloseResponseDto.ncLineLetters;
                 this.currentLineLetterIndex = 0;
@@ -195,7 +189,7 @@ class NcClosureController extends NonConformanceController {
             //The "Reassign" button is enabled if the same conditions are met and if alwReassign = 'T'.
             if (this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl'
                 && this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f'
-                //&& lodash.includes(this.domain.nonconformCloseResponseDto.secApprGroups, this.domain.nonconformCloseResponseDto.ncWhoResp)
+                //TODO talk to jim && lodash.includes(this.domain.nonconformCloseResponseDto.secApprGroups, this.domain.nonconformCloseResponseDto.ncWhoResp)
                 && this.domain.nonconformCloseResponseDto.alwReassign.toLowerCase() === 't') {
                 $log.info('The Reassign button is enabled');
                 this.isReassignDisabled = false;
@@ -207,7 +201,7 @@ class NcClosureController extends NonConformanceController {
             //The "Process" button is enabled if the same conditions are met and if allowProcWcl = 'T'.
             if (this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl'
                 && this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f'
-                && lodash.includes(this.domain.nonconformCloseResponseDto.secApprGroups, this.domain.nonconformCloseResponseDto.ncWhoResp)
+                //TODO talk to jim && lodash.includes(this.domain.nonconformCloseResponseDto.secApprGroups, this.domain.nonconformCloseResponseDto.ncWhoResp)
                 && this.domain.nonconformCloseResponseDto.allowProcWcl.toLowerCase() === 't') {
                 $log.info('The Process button is enabled');
                 this.isProcessDisabled = false;
@@ -216,7 +210,6 @@ class NcClosureController extends NonConformanceController {
                 this.isProcessDisabled = true;
             }
 
-            return response;
         };
 
         this.clickReassign = () => {
@@ -242,7 +235,8 @@ class NcClosureController extends NonConformanceController {
             var deferred = this.$q.defer();
 
             var isTextRevised = (this.closureComments !== this.originalClosureComments);
-            if (isTextRevised) {
+
+            if (isTextRevised || this.ncWhoRespIsDirty) {
                 const nonconformCloseSaveRequestDto = new NonconformCloseSaveRequestDto();
                 nonconformCloseSaveRequestDto.attachmentGrp = this.currentLineLetter.attachmentGrp;
                 nonconformCloseSaveRequestDto.businessUnit = this.userData.businessUnit;
@@ -253,6 +247,7 @@ class NcClosureController extends NonConformanceController {
                 nonconformCloseSaveRequestDto.ncLineClsPk = this.currentLineLetter.ncLineClsPk;
                 nonconformCloseSaveRequestDto.ncsn = this.domain.nonconformCloseResponseDto.ncsn;
                 nonconformCloseSaveRequestDto.revision = this.domain.nonconformCloseResponseDto.revision;
+                nonconformCloseSaveRequestDto.ncWhoResp = this.domain.nonconformCloseResponseDto.ncWhoResp;
 
                 dataService.nonconformanceClosureSave(nonconformCloseSaveRequestDto)
                     .then(response => {

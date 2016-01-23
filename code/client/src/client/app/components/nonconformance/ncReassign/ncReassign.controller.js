@@ -122,8 +122,10 @@ class NcReassignController extends NonConformanceController {
         } else {
             var temp = this.domain.nonconformCloseResponseDto;
             temp.ncWhoResp = ncWhoResp;
+            temp.ncWhoRespIsDirty = true;
             this.domain.setNonconformCloseResponseDto(temp);
-            this.navigateToClosure(null, null, null);
+            //(nonconformanceListDto, taskPlanComplete)
+            this.navigateToClosure(null, null);
         }
     }
     onClickResultListCancel() {
