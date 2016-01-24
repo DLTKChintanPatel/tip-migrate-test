@@ -9,12 +9,12 @@ class IpshowheaderController extends IpInspectionController {
 
     onclickTrace(selecteditems){
         $log.info('Traceability Onclick');
-        this.$state.go('app.ipinspection.iptraceability',{data:this.$stateParams.data});
+        this.$state.go('app.ipinspection.iptraceability', {data:this.$stateParams.data});
     }
 
     onclickIpInsp(selecteditems) {
         $log.info('IpInspection Onclick');
-        this.$state.go('app.ipinspection.ipinspectiondetail',{data:this.$stateParams.data});
+        this.$state.go('app.ipinspection.ipinspectiondetail', {data:this.$stateParams.data});
     }
 }
 

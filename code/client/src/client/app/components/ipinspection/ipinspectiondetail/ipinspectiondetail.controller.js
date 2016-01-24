@@ -71,6 +71,7 @@ class IpinspectiondetailController extends IpInspectionController {
             critSN: 0,
             critType: ""
         };   
+        this.failedCriteria = [];
         
         //standard remarks
         this.standardRemarkData = null;
@@ -106,24 +107,33 @@ class IpinspectiondetailController extends IpInspectionController {
             // }           
         });
 
-        this.testMessage = 'MESSAGE for Listener.';
-        
-  ///      $scope.saveRecord = this.saveRecord;
-        //$scope.stateparamdata = this.$stateParams.data;
-        
-        $scope.ipListener = function(event){
-            if (event.data == 'iframe_close') {
-                () => {$log.info(this.testMessage)};
-        //        $scope.saveRecord();
-                removeEventListener("message", $scope.ipListener);
-            }        
+        var curPage = this;
+        this.closeEvent = function(event){
+            if(event.data === 'iframe_close'){
+                curPage.clickSave();
+            }
+        }
+        if(window.addEventListener){
+            window.addEventListener("message",this.closeEvent, false);
+        }    
+        else{
+            attachEvent("onmessage", this.closeEvent);
         }
         
-        if (window.addEventListener) {
-            addEventListener("message", $scope.ipListener, false);
-        } else {
-            attachEvent("onmessage", $scope.ipListener);
-        }
+        //this.testMessage = 'MESSAGE for Listener.';
+        //$scope.ipListener = function(event){
+        //     if (event.data == 'iframe_close') {
+        //         () => {$log.info(this.testMessage)};
+        // //        $scope.saveRecord();  //Doesn't know what saveRecord() is. 
+        //         removeEventListener("message", $scope.ipListener);
+        //     }        
+        // }
+        
+        // if (window.addEventListener) {
+        //     addEventListener("message", $scope.ipListener, false);
+        // } else {
+        //     attachEvent("onmessage", $scope.ipListener);
+        // }
         
         this.activate();
     }
@@ -180,8 +190,21 @@ class IpinspectiondetailController extends IpInspectionController {
         this.saveInspectionRowRequestDTO.isCompleting = true;
         this.saveInspection();
         this.saveInspectionRowRequestDTO.isCompleting = false;
+        var critList = this.specificCriteriaDTOList.filter(c =>{
+            return c.defectCode;
+        });
+        var prevCrit = {};
+        critList.forEach(e => {  //Only one row per criteria.  So only unique critCode, critSN, and critType combinations. 
+            var crit = {critCode: e.critCode, critSN: e.critSN, critType: e.critType};
+            var diff = !angular.equals(crit, prevCrit);
+            if (diff){
+                prevCrit = crit;
+                this.failedCriteria.push(e); 
+            }             
+        });
+        
         $log.info("NavToNcCriteriaSelect");
-        this.$state.go('app.ipinspection.ipnccriteriaselect');
+        this.$state.go('app.ipinspection.ipnccriteriaselect', {data: this.failedCriteria});
     }
 
     saveInspection() {
@@ -237,8 +260,10 @@ class IpinspectiondetailController extends IpInspectionController {
     navToShowHeader() {
         $log.info("NavToShowHeader");
 //		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
-        //this.entryStateParameters.ipsn = this.ipInspection.ipsn;  
-        this.saveInspection();
+        //this.entryStateParameters.ipsn = this.ipInspection.ipsn;
+        if(!this.ipInspection.isIpClosed()){   //Don't save a completed inspection.   
+            this.saveInspection()
+        }
 		this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
         //this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(this.entryStateParameters)});
     }
@@ -281,7 +306,7 @@ class IpinspectiondetailController extends IpInspectionController {
                     };
 
                     this.dataService.getAdhocAttachment(attachRequest).then(repsonse => {
-                        $log.info(angular.toJson(repsonse));
+                        //$log.info(angular.toJson(repsonse));
                         this.inpsectionImage = repsonse.data.attachment;
                     });
                 } else {
@@ -303,7 +328,7 @@ class IpinspectiondetailController extends IpInspectionController {
             if (instructionParams.memoRequestDTO.mtsn != null) {
                     this.ipDetailService.getIpInspectionMemo(instructionParams)
                         .then(data => {
-                            $log.info(angular.toJson(data));
+                            //$log.info(angular.toJson(data));
                             this.instructions = data.text;
                         });
                 } else {
@@ -334,7 +359,7 @@ class IpinspectiondetailController extends IpInspectionController {
 
         this.ipDetailService.getIpStandardRemarkMemo(selectedRowData)
         .then(data => {
-           this.standardRemarkModalValue = (data.text ? '\n'+ data.text : '');
+           this.standardRemarkModalValue = (data.text ? data.text : '');
         });
 
         this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp ? selectedRowData.attachmentGrp : 0;
@@ -511,9 +536,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 this.specificCriteriaDTOList = data.specificCriteriaDTOList;
                 
                 //If the inspection was created update the state data. 
-                if (this.entryStateParameters.ipsn == 0) {
-                    this.entryStateParameters.data.ipsn = data.ipsn
-                }
+                this.entryStateParameters.ipsn = data.ipsn;
                 
                 this.resultAttachSettings.isViewOnly = this.ipInspection.isIpClosed();
 
