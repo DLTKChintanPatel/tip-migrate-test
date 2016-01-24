@@ -1771,6 +1771,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16'], function (_export) {
                         critSN: 0,
                         critType: ""
                     };
+                    this.failedCriteria = [];
 
                     //standard remarks
                     this.standardRemarkData = null;
@@ -1806,28 +1807,32 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16'], function (_export) {
                         // }         
                     });
 
-                    this.testMessage = 'MESSAGE for Listener.';
-
-                    ///      $scope.saveRecord = this.saveRecord;
-                    //$scope.stateparamdata = this.$stateParams.data;
-
-                    $scope.ipListener = function (event) {
-                        var _this = this;
-
-                        if (event.data == 'iframe_close') {
-                            (function () {
-                                $log.info(_this.testMessage);
-                            });
-                            //        $scope.saveRecord();
-                            removeEventListener("message", $scope.ipListener);
+                    var curPage = this;
+                    this.closeEvent = function (event) {
+                        if (event.data === 'iframe_close') {
+                            curPage.clickSave();
                         }
                     };
-
                     if (window.addEventListener) {
-                        addEventListener("message", $scope.ipListener, false);
+                        window.addEventListener("message", this.closeEvent, false);
                     } else {
-                        attachEvent("onmessage", $scope.ipListener);
+                        attachEvent("onmessage", this.closeEvent);
                     }
+
+                    //this.testMessage = 'MESSAGE for Listener.';
+                    //$scope.ipListener = function(event){
+                    //     if (event.data == 'iframe_close') {
+                    //         () => {$log.info(this.testMessage)};
+                    // //        $scope.saveRecord();  //Doesn't know what saveRecord() is.
+                    //         removeEventListener("message", $scope.ipListener);
+                    //     }       
+                    // }
+
+                    // if (window.addEventListener) {
+                    //     addEventListener("message", $scope.ipListener, false);
+                    // } else {
+                    //     attachEvent("onmessage", $scope.ipListener);
+                    // }
 
                     this.activate();
                 }
@@ -1882,6 +1887,8 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16'], function (_export) {
                 }, {
                     key: 'inspectionCompleteClick',
                     value: function inspectionCompleteClick() {
+                        var _this = this;
+
                         //Validations.
 
                         //Set serial dispositions for any accepted serials?
@@ -1890,8 +1897,22 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16'], function (_export) {
                         this.saveInspectionRowRequestDTO.isCompleting = true;
                         this.saveInspection();
                         this.saveInspectionRowRequestDTO.isCompleting = false;
+                        var critList = this.specificCriteriaDTOList.filter(function (c) {
+                            return c.defectCode;
+                        });
+                        var prevCrit = {};
+                        critList.forEach(function (e) {
+                            //Only one row per criteria.  So only unique critCode, critSN, and critType combinations.
+                            var crit = { critCode: e.critCode, critSN: e.critSN, critType: e.critType };
+                            var diff = !angular.equals(crit, prevCrit);
+                            if (diff) {
+                                prevCrit = crit;
+                                _this.failedCriteria.push(e);
+                            }
+                        });
+
                         $log.info("NavToNcCriteriaSelect");
-                        this.$state.go('app.ipinspection.ipnccriteriaselect');
+                        this.$state.go('app.ipinspection.ipnccriteriaselect', { data: this.failedCriteria });
                     }
                 }, {
                     key: 'saveInspection',
@@ -1950,8 +1971,11 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16'], function (_export) {
                     value: function navToShowHeader() {
                         $log.info("NavToShowHeader");
                         //		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
-                        //this.entryStateParameters.ipsn = this.ipInspection.ipsn; 
-                        this.saveInspection();
+                        //this.entryStateParameters.ipsn = this.ipInspection.ipsn;
+                        if (!this.ipInspection.isIpClosed()) {
+                            //Don't save a completed inspection.  
+                            this.saveInspection();
+                        }
                         this.$state.go('app.ipinspection.ipshowheader', { data: this.entryStateParameters });
                         //this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(this.entryStateParameters)});
                     }
@@ -1999,7 +2023,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16'], function (_export) {
                                     };
 
                                     this.dataService.getAdhocAttachment(attachRequest).then(function (repsonse) {
-                                        $log.info(angular.toJson(repsonse));
+                                        //$log.info(angular.toJson(repsonse));
                                         _this3.inpsectionImage = repsonse.data.attachment;
                                     });
                                 } else {
@@ -2020,7 +2044,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16'], function (_export) {
 
                                 if (instructionParams.memoRequestDTO.mtsn != null) {
                                     this.ipDetailService.getIpInspectionMemo(instructionParams).then(function (data) {
-                                        $log.info(angular.toJson(data));
+                                        //$log.info(angular.toJson(data));
                                         _this3.instructions = data.text;
                                     });
                                 } else {
@@ -2053,7 +2077,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16'], function (_export) {
                         $log.info('IpInspectionDetailController::getIpStandardRemarkMemo()', angular.toJson(selectedRowData));
 
                         this.ipDetailService.getIpStandardRemarkMemo(selectedRowData).then(function (data) {
-                            _this4.standardRemarkModalValue = data.text ? '\n' + data.text : '';
+                            _this4.standardRemarkModalValue = data.text ? data.text : '';
                         });
 
                         this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp ? selectedRowData.attachmentGrp : 0;
@@ -2236,9 +2260,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16'], function (_export) {
                             _this7.specificCriteriaDTOList = data.specificCriteriaDTOList;
 
                             //If the inspection was created update the state data.
-                            if (_this7.entryStateParameters.ipsn == 0) {
-                                _this7.entryStateParameters.data.ipsn = data.ipsn;
-                            }
+                            _this7.entryStateParameters.ipsn = data.ipsn;
 
                             _this7.resultAttachSettings.isViewOnly = _this7.ipInspection.isIpClosed();
 
@@ -2640,7 +2662,135 @@ define("2c", [], function() {
 
 _removeDefine();
 })();
-$__System.register('14', ['3', '5', '15', '16', '2d'], function (_export) {
+$__System.register('2d', ['3', '4', '5', '14', '15', '16'], function (_export) {
+    var $log, _createClass, _classCallCheck, IpInspectionController, _get, _inherits, IptraceabilityController;
+
+    return {
+        setters: [function (_5) {
+            $log = _5['default'];
+        }, function (_3) {
+            _createClass = _3['default'];
+        }, function (_4) {
+            _classCallCheck = _4['default'];
+        }, function (_6) {
+            IpInspectionController = _6['default'];
+        }, function (_) {
+            _get = _['default'];
+        }, function (_2) {
+            _inherits = _2['default'];
+        }],
+        execute: function () {
+            'use strict';
+
+            IptraceabilityController = (function (_IpInspectionController) {
+                _inherits(IptraceabilityController, _IpInspectionController);
+
+                function IptraceabilityController(dataService, $state, $stateParams, $q, ipInspection) {
+                    _classCallCheck(this, IptraceabilityController);
+
+                    _get(Object.getPrototypeOf(IptraceabilityController.prototype), 'constructor', this).call(this, 'iptraceabilitycontroller', dataService, $state, $stateParams, $q, ipInspection, false);
+
+                    this.currentPage = 0;
+                    this.pageSize = 50;
+
+                    this.serialList = this.ipInspection.serialList;
+                }
+
+                // end of constructor
+
+                _createClass(IptraceabilityController, [{
+                    key: 'numberOfPages',
+                    value: function numberOfPages() {
+                        $log.info('number of pages called');
+                        return Math.ceil(this.serialList.length / this.pageSize);
+                    }
+                }, {
+                    key: 'onclickShowHeader',
+                    value: function onclickShowHeader(selecteditems) {
+                        $log.info('Show Header Onclick');
+                        this.$state.go('app.ipinspection.ipshowheader', { data: this.$stateParams.data });
+                    }
+                }, {
+                    key: 'onclickIpInsp',
+                    value: function onclickIpInsp(selecteditems) {
+                        $log.info('Ip Inspection Onclick');
+                        this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.$stateParams.data });
+                    }
+                }]);
+
+                return IptraceabilityController;
+            })(IpInspectionController);
+
+            _export('default', IptraceabilityController);
+        }
+    };
+});
+$__System.register("2e", [], function() { return { setters: [], execute: function() {} } });
+
+$__System.register('2f', ['2c', '2d', '2e'], function (_export) {
+	'use strict';
+
+	var template, controller, iptraceabilityComponent;
+	return {
+		setters: [function (_c) {
+			template = _c['default'];
+		}, function (_d) {
+			controller = _d['default'];
+		}, function (_e) {}],
+		execute: function () {
+			iptraceabilityComponent = function iptraceabilityComponent() {
+				return {
+					template: template,
+					controller: controller,
+					restrict: 'E',
+					controllerAs: 'vm',
+					scope: {},
+					bindToController: true
+				};
+			};
+
+			_export('default', iptraceabilityComponent);
+		}
+	};
+});
+$__System.register('30', ['a', '1b', '2f'], function (_export) {
+  'use strict';
+  var angular, iptraceabilityComponent, iptraceabilityModule;
+  return {
+    setters: [function (_a) {
+      angular = _a['default'];
+    }, function (_b) {}, function (_f) {
+      iptraceabilityComponent = _f['default'];
+    }],
+    execute: function () {
+      iptraceabilityModule = angular.module('iptraceability', ['ui.router']).config(function ($stateProvider, $urlRouterProvider) {
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider.state('app.ipinspection.iptraceability', {
+          url: '/iptraceability',
+          params: { data: null },
+          template: '<iptraceability></iptraceability>'
+        });
+      }).directive('iptraceability', iptraceabilityComponent).filter('startFrom', function () {
+        return function (input, start) {
+          start = +start; //parse to int
+          return input.slice(start);
+        };
+      });
+
+      _export('default', iptraceabilityModule);
+    }
+  };
+});
+(function() {
+var _removeDefine = $__System.get("@@amd-helpers").createDefine();
+define("31", [], function() {
+  return "<div class=\"container-fluid\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 h1 margin2 text-center\">Select Transactions to Assign to NC</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 margin2 text-center\">Select the unassigned transactions that should be included in the Nonconformance you are about to create</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">        \r\n        <div class=\"col-xs-4 col-xs-offset-8\">\r\n            <button class=\"btn bth-primary\" ng-click=\"vm.onclickCreateNC()\">Create NC</button>\r\n        </div>\r\n    </div>\r\n</div>";
+});
+
+_removeDefine();
+})();
+$__System.register('14', ['3', '5', '15', '16', '32'], function (_export) {
     var $log, _classCallCheck, _get, _inherits, ComponentController, IpInspectionController;
 
     return {
@@ -2652,8 +2802,8 @@ $__System.register('14', ['3', '5', '15', '16', '2d'], function (_export) {
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_d) {
-            ComponentController = _d['default'];
+        }, function (_5) {
+            ComponentController = _5['default'];
         }],
         execute: function () {
             'use strict';
@@ -2680,290 +2830,67 @@ $__System.register('14', ['3', '5', '15', '16', '2d'], function (_export) {
         }
     };
 });
-$__System.register('2e', ['3', '4', '5', '14', '15', '16'], function (_export) {
-        var $log, _createClass, _classCallCheck, IpInspectionController, _get, _inherits, IptraceabilityController;
-
-        return {
-                setters: [function (_5) {
-                        $log = _5['default'];
-                }, function (_3) {
-                        _createClass = _3['default'];
-                }, function (_4) {
-                        _classCallCheck = _4['default'];
-                }, function (_6) {
-                        IpInspectionController = _6['default'];
-                }, function (_) {
-                        _get = _['default'];
-                }, function (_2) {
-                        _inherits = _2['default'];
-                }],
-                execute: function () {
-                        'use strict';
-
-                        IptraceabilityController = (function (_IpInspectionController) {
-                                _inherits(IptraceabilityController, _IpInspectionController);
-
-                                function IptraceabilityController(dataService, $state, $stateParams, $q, ipInspection) {
-                                        _classCallCheck(this, IptraceabilityController);
-
-                                        _get(Object.getPrototypeOf(IptraceabilityController.prototype), 'constructor', this).call(this, 'iptraceabilitycontroller', dataService, $state, $stateParams, $q, ipInspection, false);
-
-                                        this.currentPage = 0;
-                                        this.pageSize = 50;
-
-                                        this.serialList = this.ipInspection.serialList;
-                                }
-
-                                // end of constructor
-
-                                _createClass(IptraceabilityController, [{
-                                        key: 'numberOfPages',
-                                        value: function numberOfPages() {
-                                                $log.info('number of pages called');
-                                                return Math.ceil(this.serialList.length / this.pageSize);
-                                        }
-                                }, {
-                                        key: 'onclickShowHeader',
-                                        value: function onclickShowHeader(selecteditems) {
-                                                $log.info('Show Header Onclick');
-                                                this.$state.go('app.ipinspection.ipshowheader', { data: this.$stateParams.data });
-                                        }
-                                }, {
-                                        key: 'onclickIpInsp',
-                                        value: function onclickIpInsp(selecteditems) {
-                                                $log.info('Ip Inspection Onclick');
-                                                this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.$stateParams.data });
-                                        }
-                                }]);
-
-                                return IptraceabilityController;
-                        })(IpInspectionController);
-
-                        _export('default', IptraceabilityController);
-                }
-        };
-});
-$__System.register("2f", [], function() { return { setters: [], execute: function() {} } });
-
-$__System.register('30', ['2c', '2e', '2f'], function (_export) {
-	'use strict';
-
-	var template, controller, iptraceabilityComponent;
-	return {
-		setters: [function (_c) {
-			template = _c['default'];
-		}, function (_e) {
-			controller = _e['default'];
-		}, function (_f) {}],
-		execute: function () {
-			iptraceabilityComponent = function iptraceabilityComponent() {
-				return {
-					template: template,
-					controller: controller,
-					restrict: 'E',
-					controllerAs: 'vm',
-					scope: {},
-					bindToController: true
-				};
-			};
-
-			_export('default', iptraceabilityComponent);
-		}
-	};
-});
-$__System.register('31', ['30', 'a', '1b'], function (_export) {
-  'use strict';
-  var iptraceabilityComponent, angular, iptraceabilityModule;
-  return {
-    setters: [function (_) {
-      iptraceabilityComponent = _['default'];
-    }, function (_a) {
-      angular = _a['default'];
-    }, function (_b) {}],
-    execute: function () {
-      iptraceabilityModule = angular.module('iptraceability', ['ui.router']).config(function ($stateProvider, $urlRouterProvider) {
-        $urlRouterProvider.otherwise('/');
-
-        $stateProvider.state('app.ipinspection.iptraceability', {
-          url: '/iptraceability',
-          template: '<iptraceability></iptraceability>'
-        });
-      }).directive('iptraceability', iptraceabilityComponent).filter('startFrom', function () {
-        return function (input, start) {
-          start = +start; //parse to int
-          return input.slice(start);
-        };
-      });
-
-      _export('default', iptraceabilityModule);
-    }
-  };
-});
-(function() {
-var _removeDefine = $__System.get("@@amd-helpers").createDefine();
-define("32", [], function() {
-  return "<div class=\"container-fluid\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 h1 margin2 text-center\">Select Transactions to Assign to NC</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 margin2 text-center\">Select the unassigned transactions that should be included in the Nonconformance you are about to create</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">        \r\n        <div class=\"col-xs-4 col-xs-offset-8\">\r\n            <button class=\"btn bth-primary\" ng-click=\"vm.onclickCreateNC()\">Create NC</button>\r\n        </div>\r\n    </div>\r\n</div>";
-});
-
-_removeDefine();
-})();
-$__System.register('33', ['3', '4', '5'], function (_export) {
-    var $log, _createClass, _classCallCheck, IpnccriteriaselectController;
+$__System.register('33', ['3', '4', '5', '14', '15', '16'], function (_export) {
+    var $log, _createClass, _classCallCheck, IpInspectionController, _get, _inherits, IpnccriteriaselectController;
 
     return {
-        setters: [function (_3) {
-            $log = _3['default'];
+        setters: [function (_5) {
+            $log = _5['default'];
+        }, function (_3) {
+            _createClass = _3['default'];
+        }, function (_4) {
+            _classCallCheck = _4['default'];
+        }, function (_6) {
+            IpInspectionController = _6['default'];
         }, function (_) {
-            _createClass = _['default'];
+            _get = _['default'];
         }, function (_2) {
-            _classCallCheck = _2['default'];
+            _inherits = _2['default'];
         }],
         execute: function () {
             'use strict';
 
-            IpnccriteriaselectController = (function () {
-                function IpnccriteriaselectController($state) {
+            IpnccriteriaselectController = (function (_IpInspectionController) {
+                _inherits(IpnccriteriaselectController, _IpInspectionController);
+
+                function IpnccriteriaselectController(dataService, $state, $stateParams, $q, ipInspection) {
                     _classCallCheck(this, IpnccriteriaselectController);
 
-                    this.$state = $state;
+                    _get(Object.getPrototypeOf(IpnccriteriaselectController.prototype), 'constructor', this).call(this, 'ipnccriteriaselect', dataService, $state, $stateParams, $q, ipInspection, false);
 
-                    this.name = 'ipnccriteriaselect';
-
-                    this.gridDataSourceConfiguration = {
-                        store: [{
-                            CriteriaCode: 'ATTRIB 1',
-                            Description: 'Pass/Fail Attribute 1',
-                            Quantity: 1,
-                            SerialNumber: 'GE12447',
-                            DefectCode: 'ASSY',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'VARM 2',
-                            Description: 'Variable Measure 1',
-                            Quantity: 2,
-                            SerialNumber: 'GE124548',
-                            DefectCode: 'DIM',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'ATTRIB 3',
-                            Description: 'Some Description',
-                            Quantity: 3,
-                            SerialNumber: 'GE12449',
-                            DefectCode: 'ASSY',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'ATTRIB 1',
-                            Description: 'Pass/Fail Attribute 1',
-                            Quantity: 1,
-                            SerialNumber: 'GE12450',
-                            DefectCode: 'ASSY',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'VARM 2',
-                            Description: 'Variable Measure 1',
-                            Quantity: 2,
-                            SerialNumber: 'GE124551',
-                            DefectCode: 'DIM',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'ATTRIB 3',
-                            Description: 'Some Description',
-                            Quantity: 3,
-                            SerialNumber: 'GE12452',
-                            DefectCode: 'ASSY',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'ATTRIB 1',
-                            Description: 'Pass/Fail Attribute 1',
-                            Quantity: 1,
-                            SerialNumber: 'GE12453',
-                            DefectCode: 'ASSY',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'VARM 2',
-                            Description: 'Variable Measure 1',
-                            Quantity: 2,
-                            SerialNumber: 'GE124554',
-                            DefectCode: 'DIM',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'ATTRIB 3',
-                            Description: 'Some Description',
-                            Quantity: 3,
-                            SerialNumber: 'GE12455',
-                            DefectCode: 'ASSY',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'ATTRIB 1',
-                            Description: 'Pass/Fail Attribute 1',
-                            Quantity: 1,
-                            SerialNumber: 'GE12456',
-                            DefectCode: 'ASSY',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'VARM 2',
-                            Description: 'Variable Measure 1',
-                            Quantity: 2,
-                            SerialNumber: 'GE124557',
-                            DefectCode: 'DIM',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'ATTRIB 3',
-                            Description: 'Some Description',
-                            Quantity: 3,
-                            SerialNumber: 'GE12458',
-                            DefectCode: 'ASSY',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'ATTRIB 1',
-                            Description: 'Pass/Fail Attribute 1',
-                            Quantity: 1,
-                            SerialNumber: 'GE12459',
-                            DefectCode: 'ASSY',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'VARM 2',
-                            Description: 'Variable Measure 1',
-                            Quantity: 2,
-                            SerialNumber: 'GE124560',
-                            DefectCode: 'DIM',
-                            PartNumber: "Something"
-                        }, {
-                            CriteriaCode: 'ATTRIB 3',
-                            Description: 'Some Description',
-                            Quantity: 3,
-                            SerialNumber: 'GE12461',
-                            DefectCode: 'ASSY',
-                            PartNumber: "Something"
-                        }]
-                    };
+                    this.gridDataSourceConfiguration = this.$stateParams.data;
                 }
 
                 _createClass(IpnccriteriaselectController, [{
                     key: 'onclickCreateNC',
                     value: function onclickCreateNC() {
                         $log.info('Create NC Onclick');
-                        this.$state.go('app.nonconformance.nclist');
+                        //this.$state.go('app.nonconformance.nclist');
                     }
                 }, {
                     key: 'gridConfiguration',
                     get: function get() {
 
                         var gridColumns = [{
+                            caption: 'Criteria Code',
                             alignment: "center",
-                            dataField: 'CriteriaCode'
+                            dataField: 'critCode'
                         }, {
+                            caption: 'Description',
                             alignment: "center",
-                            dataField: 'Description'
+                            dataField: 'critDesc'
                         }, {
+                            caption: 'Quantity',
                             alignment: "center",
-                            dataField: 'Quantity'
+                            dataField: 'failQty'
                         }, {
+                            caption: 'Serial Number',
                             alignment: "center",
-                            dataField: 'SerialNumber'
+                            dataField: 'serialNumber'
                         }, {
+                            caption: 'Defect Code',
                             alignment: "center",
-                            dataField: 'DefectCode'
+                            dataField: 'defectCode'
                         }];
 
                         var result = {
@@ -2972,22 +2899,22 @@ $__System.register('33', ['3', '4', '5'], function (_export) {
                             headerFilter: {
                                 visible: true
                             },
-                            pager: {
-                                showPageSizeSelector: true,
-                                showNavigationButtons: true,
-                                allowedPageSizes: [5, 10, 20]
-                            },
+                            // pager: {
+                            //     showPageSizeSelector: true,
+                            //     showNavigationButtons: true,
+                            //     allowedPageSizes: [5, 10, 20]
+                            // },
                             paging: {
                                 pageSize: 10
                             },
                             rowAlternationEnabled: true,
                             selection: { mode: 'multiple' },
-                            stateStoring: {
-                                enabled: true,
-                                type: 'localStorage',
-                                storageKey: 'ipncCriterialSelectStorage'
-                            },
-                            wordWrapEnabled: true
+                            // stateStoring: {
+                            //     enabled: true,
+                            //     type: 'localStorage',
+                            //     storageKey: 'ipncCriterialSelectStorage'
+                            // },
+                            wordWrapEnabled: false
                         };
 
                         return result;
@@ -2995,15 +2922,136 @@ $__System.register('33', ['3', '4', '5'], function (_export) {
                 }]);
 
                 return IpnccriteriaselectController;
-            })();
+            })(IpInspectionController);
 
             _export('default', IpnccriteriaselectController);
+
+            //     this.gridDataSourceConfiguration = {
+            //         store: [
+            //             {
+            //                 CriteriaCode: 'ATTRIB 1',
+            //                 Description: 'Pass/Fail Attribute 1',
+            //                 Quantity: 1,
+            //                 SerialNumber: 'GE12447',
+            //                 DefectCode: 'ASSY',
+            //                 PartNumber: "Something"
+            //             },
+            //             {
+            //                 CriteriaCode: 'VARM 2',
+            //                 Description: 'Variable Measure 1',
+            //                 Quantity: 2,
+            //                 SerialNumber: 'GE124548',
+            //                 DefectCode: 'DIM',
+            //                 PartNumber: "Something"
+            //             },
+            //             {
+            //                 CriteriaCode: 'ATTRIB 3',
+            //                 Description: 'Some Description',
+            //                 Quantity: 3,
+            //                 SerialNumber: 'GE12449',
+            //                 DefectCode: 'ASSY',
+            //                 PartNumber: "Something"
+            //             }, {
+            //                 CriteriaCode: 'ATTRIB 1',
+            //                 Description: 'Pass/Fail Attribute 1',
+            //                 Quantity: 1,
+            //                 SerialNumber: 'GE12450',
+            //                 DefectCode: 'ASSY',
+            //                 PartNumber: "Something"
+            //             },
+            //             {
+            //                 CriteriaCode: 'VARM 2',
+            //                 Description: 'Variable Measure 1',
+            //                 Quantity: 2,
+            //                 SerialNumber: 'GE124551',
+            //                 DefectCode: 'DIM',
+            //                 PartNumber: "Something"
+            //             },
+            //             {
+            //                 CriteriaCode: 'ATTRIB 3',
+            //                 Description: 'Some Description',
+            //                 Quantity: 3,
+            //                 SerialNumber: 'GE12452',
+            //                 DefectCode: 'ASSY',
+            //                 PartNumber: "Something"
+            //             }, {
+            //                 CriteriaCode: 'ATTRIB 1',
+            //                 Description: 'Pass/Fail Attribute 1',
+            //                 Quantity: 1,
+            //                 SerialNumber: 'GE12453',
+            //                 DefectCode: 'ASSY',
+            //                 PartNumber: "Something"
+            //             },
+            //             {
+            //                 CriteriaCode: 'VARM 2',
+            //                 Description: 'Variable Measure 1',
+            //                 Quantity: 2,
+            //                 SerialNumber: 'GE124554',
+            //                 DefectCode: 'DIM',
+            //                 PartNumber: "Something"
+            //             },
+            //             {
+            //                 CriteriaCode: 'ATTRIB 3',
+            //                 Description: 'Some Description',
+            //                 Quantity: 3,
+            //                 SerialNumber: 'GE12455',
+            //                 DefectCode: 'ASSY',
+            //                 PartNumber: "Something"
+            //             }, {
+            //                 CriteriaCode: 'ATTRIB 1',
+            //                 Description: 'Pass/Fail Attribute 1',
+            //                 Quantity: 1,
+            //                 SerialNumber: 'GE12456',
+            //                 DefectCode: 'ASSY',
+            //                 PartNumber: "Something"
+            //             },
+            //             {
+            //                 CriteriaCode: 'VARM 2',
+            //                 Description: 'Variable Measure 1',
+            //                 Quantity: 2,
+            //                 SerialNumber: 'GE124557',
+            //                 DefectCode: 'DIM',
+            //                 PartNumber: "Something"
+            //             },
+            //             {
+            //                 CriteriaCode: 'ATTRIB 3',
+            //                 Description: 'Some Description',
+            //                 Quantity: 3,
+            //                 SerialNumber: 'GE12458',
+            //                 DefectCode: 'ASSY',
+            //                 PartNumber: "Something"
+            //             }, {
+            //                 CriteriaCode: 'ATTRIB 1',
+            //                 Description: 'Pass/Fail Attribute 1',
+            //                 Quantity: 1,
+            //                 SerialNumber: 'GE12459',
+            //                 DefectCode: 'ASSY',
+            //                 PartNumber: "Something"
+            //             },
+            //             {
+            //                 CriteriaCode: 'VARM 2',
+            //                 Description: 'Variable Measure 1',
+            //                 Quantity: 2,
+            //                 SerialNumber: 'GE124560',
+            //                 DefectCode: 'DIM',
+            //                 PartNumber: "Something"
+            //             },
+            //             {
+            //                 CriteriaCode: 'ATTRIB 3',
+            //                 Description: 'Some Description',
+            //                 Quantity: 3,
+            //                 SerialNumber: 'GE12461',
+            //                 DefectCode: 'ASSY',
+            //                 PartNumber: "Something"
+            //             }
+            //         ]
+            //     };
         }
     };
 });
 $__System.register("34", [], function() { return { setters: [], execute: function() {} } });
 
-$__System.register('35', ['32', '33', '34'], function (_export) {
+$__System.register('35', ['31', '33', '34'], function (_export) {
 	'use strict';
 
 	var template, controller, ipnccriteriaselectComponent;
@@ -3044,6 +3092,7 @@ $__System.register('36', ['35', 'a', '1b'], function (_export) {
 
                 $stateProvider.state('app.ipinspection.ipnccriteriaselect', {
                     url: '/ipnccriteriaselect',
+                    params: { data: null },
                     template: '<ipnccriteriaselect></ipnccriteriaselect>'
                 });
             }).directive('ipnccriteriaselect', ipnccriteriaselectComponent);
@@ -3809,7 +3858,7 @@ $__System.register('26', ['38', '39', 'a', '3b', '1b', '1c', '1d', '1e', '1f', '
         }
     };
 });
-$__System.register('3c', ['11', '25', '26', '31', '36', '37', 'a', '3b', '1b', '1c', '1d', '1e', '1f', '1a', '2b'], function (_export) {
+$__System.register('3c', ['11', '25', '26', '30', '36', '37', 'a', '3b', '1b', '1c', '1d', '1e', '1f', '1a', '2b'], function (_export) {
     'use strict';
     var ipInspectionComponent, IpinspectionDetail, attachmentBarModule, Iptraceability, IpncCriteriaSelect, IpInspectionDomain, angular, jQuery, Globalize, dx, IpInspectionList, IpshowHeader, ipInspectionModule;
     return {
@@ -7665,7 +7714,7 @@ define("83", [], function() {
 
 _removeDefine();
 })();
-$__System.register('40', ['3', '5', '15', '16', '2d'], function (_export) {
+$__System.register('40', ['3', '5', '15', '16', '32'], function (_export) {
     var $log, _classCallCheck, _get, _inherits, ComponentController, NonConformanceController;
 
     return {
@@ -7677,8 +7726,8 @@ $__System.register('40', ['3', '5', '15', '16', '2d'], function (_export) {
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_d) {
-            ComponentController = _d['default'];
+        }, function (_5) {
+            ComponentController = _5['default'];
         }],
         execute: function () {
             'use strict';
@@ -9428,7 +9477,7 @@ define("9a", [], function() {
 
 _removeDefine();
 })();
-$__System.register('95', ['3', '5', '15', '16', '2d'], function (_export) {
+$__System.register('95', ['3', '5', '15', '16', '32'], function (_export) {
    var $log, _classCallCheck, _get, _inherits, ComponentController, TraceableConfigurationController;
 
    return {
@@ -9440,8 +9489,8 @@ $__System.register('95', ['3', '5', '15', '16', '2d'], function (_export) {
          _get = _['default'];
       }, function (_2) {
          _inherits = _2['default'];
-      }, function (_d) {
-         ComponentController = _d['default'];
+      }, function (_5) {
+         ComponentController = _5['default'];
       }],
       execute: function () {
          'use strict';
@@ -11509,7 +11558,7 @@ $__System.registerDynamic("16", ["b5", "bc"], true, function($__require, exports
   return module.exports;
 });
 
-$__System.register('bd', ['3', '4', '5', '15', '16', '2d'], function (_export) {
+$__System.register('bd', ['3', '4', '5', '15', '16', '32'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, ComponentController, WostatusController;
 
     return {
@@ -11523,8 +11572,8 @@ $__System.register('bd', ['3', '4', '5', '15', '16', '2d'], function (_export) {
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_d) {
-            ComponentController = _d['default'];
+        }, function (_6) {
+            ComponentController = _6['default'];
         }],
         execute: function () {
             'use strict';
@@ -124757,7 +124806,7 @@ $__System.registerDynamic("6", ["fa"], true, function($__require, exports, modul
   return module.exports;
 });
 
-$__System.register('2d', ['3', '4', '5', '6'], function (_export) {
+$__System.register('32', ['3', '4', '5', '6'], function (_export) {
     var $log, _createClass, _classCallCheck, _WeakMap, USER, ComponentController;
 
     return {
@@ -124890,12 +124939,14 @@ $__System.register('2d', ['3', '4', '5', '6'], function (_export) {
         }
     };
 });
-$__System.register('fb', ['90', 'f', 'a', '3c', 'ab', 'c1', 'e', 'c7', 'd3', '2d'], function (_export) {
+$__System.register('fb', ['32', '90', 'f', 'a', '3c', 'ab', 'c1', 'e', 'c7', 'd3'], function (_export) {
     'use strict';
 
-    var angular, traceableconfiguration, WoStatus, DataService, waiting, error, ComponentController;
+    var ComponentController, angular, traceableconfiguration, WoStatus, DataService, waiting, error;
     return {
-        setters: [function (_) {}, function (_f) {}, function (_a) {
+        setters: [function (_2) {
+            ComponentController = _2['default'];
+        }, function (_) {}, function (_f) {}, function (_a) {
             angular = _a['default'];
         }, function (_c) {}, function (_ab) {
             traceableconfiguration = _ab['default'];
@@ -124907,8 +124958,6 @@ $__System.register('fb', ['90', 'f', 'a', '3c', 'ab', 'c1', 'e', 'c7', 'd3', '2d
             waiting = _c7['default'];
         }, function (_d3) {
             error = _d3['default'];
-        }, function (_d) {
-            ComponentController = _d['default'];
         }],
         execute: function () {
             _export('default', angular.module('app.components', ['app.ipinspection', 'app.nonconformance', traceableconfiguration.name, WoStatus.name, waiting.name, error.name]).controller('ComponentController', ComponentController));

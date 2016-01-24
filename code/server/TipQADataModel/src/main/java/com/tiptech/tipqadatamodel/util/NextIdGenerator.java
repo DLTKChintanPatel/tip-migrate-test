@@ -25,7 +25,7 @@ public class NextIdGenerator {
         cr.add(Restrictions.eq("tableName", tableName));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("fieldName", fieldName));
-        cr.setLockMode(LockMode.PESSIMISTIC_WRITE);
+//        cr.setLockMode(LockMode.PESSIMISTIC_WRITE);
         ZNextId zNextId = (ZNextId)cr.uniqueResult();
         if (zNextId == null) {
             SQLQuery query = session.createSQLQuery("Select max(z_next_id_pk) from z_next_id");

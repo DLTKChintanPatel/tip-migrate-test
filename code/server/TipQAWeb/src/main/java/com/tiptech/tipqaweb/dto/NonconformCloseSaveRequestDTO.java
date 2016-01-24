@@ -12,6 +12,7 @@ public class NonconformCloseSaveRequestDTO extends BaseDTO{
     private long revision;
     private long closeMtsn;
     private long attachmentGrp;
+    private String ncWhoResp;
 
     public long getNcLineClsPk() {
         return ncLineClsPk;
@@ -85,4 +86,11 @@ public class NonconformCloseSaveRequestDTO extends BaseDTO{
         this.attachmentGrp = attachmentGrp;
     }
 
+    public String getNcWhoResp() {
+        return ncWhoResp;
+    }
+
+    public void setNcWhoResp(String ncWhoResp) {
+        this.ncWhoResp = ncWhoResp;
+    }
 }

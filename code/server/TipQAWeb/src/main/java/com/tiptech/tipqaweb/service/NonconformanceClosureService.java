@@ -134,11 +134,15 @@ public class NonconformanceClosureService {
             closeMtsn = memosDAO.updateMemo("NC", closureText, businessUnit, closeMtsn);
         }
         response.setCloseMtsn(closeMtsn);
-        response.setRevision(revision+1);
+        response.setRevision(revision+1);        
         boolean result = nonconformanceClosureDAO.updateNCLineCls(ncLineClsPk, closeMtsn, isTextRevised, revision, loginId, attachmentGrp);
         if (!result){
             response.setMessage("Memo failed to update.");
         }
+        Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
+        nonconformToUpdate.setNcWhoResp(request.getNcWhoResp());
+        nonconformanceClosureDAO.commitChanges(nonconformToUpdate);        
+        
         return response;
     }
     
