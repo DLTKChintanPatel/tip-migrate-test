@@ -18,10 +18,22 @@ class NcTaskPlanService {
     //request.masterBusinessUnit = this.userData.masterBusinessUnit;
     //request.moduleType = data.moduleType;
     //request.rStatus = data.rStatus;
-    getMemoText(memoRequestDto) {
+    getMemoText(mtsn) {
+        const memoRequestDto = new MemoRequestDto();
+        memoRequestDto.businessUnit = this.userData.businessUnit;
+        memoRequestDto.masterBusinessUnit = this.userData.masterBusinessUnit;
+        memoRequestDto.moduleType = 'NC';
+        memoRequestDto.mtsn = mtsn;
+        memoRequestDto.rStatus = 'A';
         return this.dataService.getMemo(memoRequestDto)
             .then(result => { return result.data });
     }
+
+    //getMemoText(memoRequestDto) {
+
+    //    return this.dataService.getMemo(memoRequestDto)
+    //        .then(result => { return result.data });
+    //}
     getNonconformanceTask(nonconformCloseResponseDto) {
         //The view will call the server task plan method using the current logged in users'
         //"loginID" (jpc) and
@@ -42,6 +54,8 @@ class NcTaskPlanService {
             });
     }
     setNonconformanceTask(taskPlanDto, resultsText, originalResultsText) {
+        $log.info('NcTaskPlanService::setNonconformanceTask [taskPlanDto, resultsText, originalResultsText]', [taskPlanDto, resultsText, originalResultsText]);
+        debugger;
         const request = new NonconformanceTaskSaveRequestDto();
 
         request.businessUnit = this.userData.businessUnit;
@@ -54,20 +68,57 @@ class NcTaskPlanService {
         request.resultsText = resultsText;
         request.taskComplete = taskPlanDto.taskComplete;
         request.tpsn = taskPlanDto.tpsn;
-        request.updateDateCompleted = taskPlanDto.updateDateCompleted || false;
-        request.updateDateInspected = taskPlanDto.updateDateInspected || false;
+        request.updateDateCompleted = taskPlanDto.inspectComplete !== taskPlanDto.inspectCompleteOriginal;
+        request.updateDateInspected = taskPlanDto.updateDateInspected !== taskPlanDto.updateDateInspectedOriginal;
+        if (request.updateDateCompleted || request.updateDateInspected) {
+            debugger;
+        } else {
+            debugger;
+        }
         $log.info('setNonconformanceTask: request', request);
 
         return this.dataService.nonconformanceTaskSave(request)
             .then(response => {
+
                 // TODO do some error checking
                 if (response.data.message) {
                     $log.error('Error in setNonconformanceTask: response', response);
-                }else{
+                } else {
                     $log.info('setNonconformanceTask: response', response);
                 }
                 return response.data;
             });
+    }
+    isTaskPlanComplete(gridDataSourceConfiguration) {
+        $log.info('NcTaskPlanController::isTaskPlanComplete');
+        //If autoCloseAfterTaskPlan = 'T'
+        if (this.isAutoCloseAfterTaskPlan) {
+            $log.info('AutoCloseAfterTaskPlan');
+            //then determine if the Task Plan is complete.
+            //  Loop through all the Task Plan rows and evaulate each row that
+            //      if (taskPlanType = 'T' or taskPlanType = 'B') then taskComplete = 'T' and
+            //      if (taskPlanType = 'I' or taskPlanType = 'B') then inspectComplete = 'T'.
+            //If all rows pass this condition then the Task Plan is complete.
+            // return back to the calling form (NC Closure screen) that the Task Plan is complete.  (i.e. taskPlanComplete = true).
+
+
+            // If any of the task plans and inspections are not checked then the task plan is not complete
+            // https://lodash.com/docs#every
+            // Checks if predicate returns truthy for all elements of collection.
+            // Iteration is stopped once predicate returns falsey. The predicate is invoked with three arguments: (value, index|key, collection).
+            const val = lodash.every(gridDataSourceConfiguration,
+                function(value, key, collection) {
+                    const taskPlanType = value.taskPlanType.toLowerCase();
+                    const isTaskComplete = (taskPlanType === 't' || taskPlanType === 'b') ? value.taskCompleteBool : true;
+                    const isInspectionComplete = (taskPlanType === 'i' || taskPlanType === 'b') ? value.inspectCompleteBool : true;
+                    return (isTaskComplete && isInspectionComplete);
+                });
+            $log.info('is the task plan complete?', val);
+            return val;
+        } else {
+            $log.info('Do not AutoCloseAfterTaskPlan');
+            return null;
+        }
     }
     static factory (dataService, $q) {
         return new NcTaskPlanService(dataService, $q);
