@@ -178,15 +178,21 @@ class IpinspectiondetailController extends IpInspectionController {
 
     saveButtonClick() {
         this.saveInspection();       
-        this.NavToIpInspection();    
+        this.NavToIpList();    
     }
 
     inspectionCompleteClick() {
         //Validations.
+        // -	complete validations: 
+        // -	check that all criteria have been given a attribute or measurement
+        // -	ip pwadmin security
+        // -   based on security, make sure text has been entered. 
+        // -   pass + fail is not > sample size.
+        // -	all criteria status have been populated
+        // -	all failed criteri have a defect code        
         
         //Set serial dispositions for any accepted serials?
         //Tell Server Inspection Complete. 
-        this.saveInspectionRowRequestDTO.serialNumbers = this.serialList;
         this.saveInspectionRowRequestDTO.isCompleting = true;
         this.saveInspection();
         this.saveInspectionRowRequestDTO.isCompleting = false;
@@ -204,13 +210,21 @@ class IpinspectiondetailController extends IpInspectionController {
         });
         
         $log.info("NavToNcCriteriaSelect");
-        this.$state.go('app.ipinspection.ipnccriteriaselect', {data: this.failedCriteria});
+        if(this.failedCriteria.length > 0){
+            this.$state.go('app.ipinspection.ipnccriteriaselect', {data: this.failedCriteria});        
+        } else {
+            this.NavToIpList();                    
+        }
     }
 
     saveInspection() {
         $log.info('saveRecord');
         $('#gridContainer').dxDataGrid('instance').saveEditData();
         let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+
+        this.saveInspectionRowRequestDTO.serialNumbers = this.serialList;
+        this.saveInspectionRowRequestDTO.qtyAccepted = this.data.qtyAccepted;
+        this.saveInspectionRowRequestDTO.qtyMrb = this.data.qtyMrb;
 
         this.saveInspectionRowRequestDTO.isSaving = true;
 
@@ -272,7 +286,7 @@ class IpinspectiondetailController extends IpInspectionController {
         return angular.merge({},this.ipInspection,qryParms);
     }
 
-    NavToIpInspection() {
+    NavToIpList() {
         $log.info("NavToIpInspection");
 //        this.$state.go('app.ipinspection.ipinspectiondetail',{data:this.entryStateParameters});
         this.$state.go('app.ipinspection.ipinspectionlist',{data:this.entryStateParameters});
@@ -284,13 +298,19 @@ class IpinspectiondetailController extends IpInspectionController {
 
         if (angular.isObject(rowData)) {
 
+            let userOnDifferentCriteria = this.getUserOnDifferentCriteria(rowData);
+
+            // if(userOnDifferentCriteria)){
+            //    if(rowData) 
+            // }
+            
             if (this.changedRow != null && this.isRowUpdated) {
                 this.saveRow(this.changedRow);
             }
 
             this.changedRow = rowData;
 
-            if(this.getUserOnDifferentCriteria(rowData)){
+            if(userOnDifferentCriteria){
                 this.instructionAttachSettings.attachmentGrp = rowData.attachmentGrp ? rowData.attachmentGrp : 0;
                 this.resultAttachSettings.attachmentGrp = rowData.resultAttachmentGrp ? rowData.resultAttachmentGrp : 0;
                 var attachmentGrpViewable = rowData.attachmentGrpViewable ? rowData.attachmentGrpViewable : 0;
@@ -352,6 +372,30 @@ class IpinspectiondetailController extends IpInspectionController {
             this.currentCriteria = crit;
         } 
         return diff; 
+    }
+
+    isMeasurementPass(measure, specMin, specMax, toleranceType){
+        let measurementPass = true;
+        switch (toleranceType.toUpperCase()) {
+            case "B":
+            case "U":
+            case "M":
+                measurementPass = ((specMin < measure) && (measure < specMax));
+            break;
+            case "N":  //Min only
+                measurementPass = (measure > specMin);
+            break;
+            case "X":  //Max only
+                measurementPass = (measure < specMax);
+            break;
+            case "T":
+            case "D":
+                measurementPass = true; 
+            break;
+            default:
+                $log.warn("Unknown Tolernace type when evaluating new measurement.");                            
+        }
+        return measurementPass;
     }
     
     getIpStandardRemarkMemo(selectedRowData) {
@@ -428,6 +472,19 @@ class IpinspectiondetailController extends IpInspectionController {
                 }
 
             },
+            onEditingStart: (e) => {
+                e.cancel = false;
+                if(e.column.dataField === 'attribute'){
+                    if(e.data.measurementType === 'V'){
+                        e.cancel = true;       
+                    }
+                }
+                if(e.column.dataField === 'measure'){
+                    if(e.data.measurementType === 'A'){
+                        e.cancel = true;       
+                    }
+                }
+            },
             onSelectionChanged: (e) => {
                 $("#gridContainer").dxDataGrid('instance').saveEditData();
                 this.changeRow(e.selectedRowsData[0]);
@@ -447,8 +504,134 @@ class IpinspectiondetailController extends IpInspectionController {
                 $log.info('updating row');
                 this.isRowUpdated = true;
                 //angular.merge(this.rowDelta, e.data);
+                let newAttribute = false;
+                if(e.newData.attribute) {
+                    newAttribute = true;
+                    if (e.newData.attribute.toUpperCase() === 'PASS') {
+                        if(e.key.preloadQtyType === '1'){
+                            e.key.measurePassQty = e.key.sampleSize;                            
+                            if(this.data.ipTypeObj){
+                                if(!e.key.operationStatus){
+                                    e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
+                                    e.newData.operationStatus = e.key.operationStatus;
+                                }
+                            }
+                        } else {
+                            e.key.measurePassQty = 1;                                    
+                        }
+                        e.key.measureFailQty = 0;
+                    }
+                    if (e.newData.attribute.toUpperCase() === 'FAIL') {
+                        e.key.measurePassQty = 0;
+                        if(e.key.preloadQtyType === '1'){
+                            e.key.measureFailQty = e.key.sampleSize;
+                            if(this.data.ipTypeObj){
+                                if(!e.key.operationStatus){
+                                    e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
+                                    e.newData.operationStatus = e.key.operationStatus;
+                                }
+                            }
+                        } else {
+                            e.key.measureFailQty = 1;                            
+                        }
+                    }
+                    if(e.key.preloadQtyType === '1'){                    
+                        e.key.passQty = e.key.measurePassQty;
+                        e.key.failQty = e.key.measurefailQty;
+                    }                    
+                }
+                let newMeasure = false;
+                if(e.newData.measure){
+                    newMeasure = true;
+                    let measurementPass = false;  //Is the measurement within tollerances?
+                    measurementPass = this.isMeasurementPass(e.newData.measure, e.key.specMin, e.key.specMax, e.key.toleranceType);
+                    e.key.measurePassQty = measurementPass ? 1 : 0;
+                    e.key.measureFailQty = measurementPass ? 0 : 1;
+                }
+                //JS Bug?  this doesn't work when one is undefined, which is all cases: if((e.newData.measure) || (e.newData.attribute)){
+                if(newAttribute || newMeasure){
+                    //Sum pass and fail qtys for the criteria variable measurements. 
+                    let critList = this.specificCriteriaDTOList.filter(c =>{
+                        return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
+                    });     
+                    //if(e.key)
+                    //Make sure this list is sorted by piece. (else use lodash.KeyBy to get groups of pieces?)              
+                    critList.sort((a,b) =>{
+                        if(a.piece.toUpperCase() > b.piece.toUpperCase()){
+                            return 1;
+                        }
+                        if (a.piece.toUpperCase() < b.piece.toUpperCase()){
+                            return -1;
+                        }
+                        return 0;
+                    }); 
+                    let currentPiece = "";
+                    let fail = 0;
+                    let pass = 0;
+                    critList.forEach((row) =>{
+                        if(row.piece != currentPiece) {  //If we are on a new piece  or the last one. 
+                            //Get all measurements for this piece
+                            let pieceCritList = critList.filter(c => {  
+                                return c.piece === row.piece;
+                            });
+                            //are all the measurements recorded for this piece?
+                            const allMeasurementsTaken = pieceCritList.every(r =>{
+                                if(row.measurementType === 'V'){
+                                    return angular.isNumber(r.measure) || (r.numResultSn === e.key.numResultSn);  //Else the row that was just updated. 
+                                } else {
+                                    return angular.isDefined(r.attribute) || (r.numResultSn === e.key.numResultSn);
+                                }                    
+                            });
+                            
+                            if(allMeasurementsTaken){
+                                let failedPiece = pieceCritList.some(r => r.measureFailQty > 0);   
+                                if(failedPiece){  //If just one measurement failed, then the part is bad.
+                                    fail += 1;  //increment fail qty. 
+                                    if(this.data.ipTypeObj){
+                                        if(!e.key.operationStatus){
+                                            e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
+                                            e.newData.operationStatus = e.key.operationStatus;
+                                        }
+                                    }                        
+                                } else {
+                                    pass += 1; //It doesn't matter how many measurements passed, all count as one passed for the piece.
+                                }
+                            }
+                            currentPiece = row.piece;
+                        }
+                    });
+                    e.key.passQty = pass;
+                    e.key.failQty = fail;
+                    //Update inspection qtys.  Organize criteria by serial number
+                    let qtyAcc = 0;
+                    let qtyMrb = 0;
+                    $log.info("Count serial pass/fail");
+                    $log.info(this.serialList);
+                    this.serialList.forEach(serial =>{
+                        $log.info(serial);
+                        critList = this.specificCriteriaDTOList.filter(c =>{
+                            return (c.serialNumber === serial.serialNum)  
+                        });                        
+                        if(critList.length > 0){
+                            const oneFailed = critList.some(r => r.measureFailQty > 0);
+                            if(oneFailed){
+                                qtyMrb += 1;
+                                serial.mrpStatus = "N";
+                            } else {
+                                const allPassed = critList.every(r => r.measurePassQty > 0);
+                                if(allPassed) {
+                                    qtyAcc += 1;
+                                    serial.mrpStatus = "A";                                   
+                                } 
+                            }
+                        }
+                    }); 
+                    this.data.qtyAccepted = qtyAcc;
+                    this.data.qtyMrb = qtyMrb;
+                    this.ipInspection.addIpData(this.data);
+                };
                 if(e.newData.operationStatus || e.newData.defectCode){
-                    var critList = this.specificCriteriaDTOList.filter(c =>{
+                    let critList = this.specificCriteriaDTOList.filter(c =>{
                         return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
                     });
                     if(e.newData.operationStatus){
@@ -462,6 +645,7 @@ class IpinspectiondetailController extends IpInspectionController {
                         });                        
                     }
                 }
+                
                 this.changedRow = e.key;  //Since the key is the entire row. 
             },
             onEditorPreparing: (e) =>{
@@ -539,6 +723,39 @@ class IpinspectiondetailController extends IpInspectionController {
                 this.entryStateParameters.ipsn = data.ipsn;
                 
                 this.resultAttachSettings.isViewOnly = this.ipInspection.isIpClosed();
+                
+                //Calculate measurement pass/fail qtys since they are not stored in the database.
+                this.specificCriteriaDTOList.forEach( row => {
+                    if(row.measurementType ==='V'){
+                        if(row.measure){
+                            const measurementPass = this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.toleranceType);
+                            if(row.preloadQAtyType === '1') {
+                                row.measurePassQty = measurementPass ? row.sampleSize : 0;
+                                row.measureFailQty = measurementPass ? 0 : row.sampleSize;
+                            } else {
+                                row.measurePassQty = measurementPass ? 1 : 0;
+                                row.measureFailQty = measurementPass ? 0 : 1;                                
+                            }                            
+                        } else {
+                            row.measurePassQty = 0;
+                            row.measureFailQty = 0;                            
+                        }
+                    }   
+                    if(row.measurementType ==='A'){
+                        if(row.attribute){
+                            if(row.preloadQAtyType === '1') {
+                                row.measurePassQty = row.attribute.toUpperCase() === 'PASS' ? row.sampleSize : 0;
+                                row.measureFailQty = row.attribute.toUpperCase() === 'FAIL' ? row.sampleSize : 0;                                                                
+                            } else {
+                                row.measurePassQty = row.attribute.toUpperCase() === 'PASS' ? 1 : 0;
+                                row.measureFailQty = row.attribute.toUpperCase() === 'FAIL' ? 1 : 0;                                
+                            }
+                        } else {
+                            row.measurePassQty = 0;
+                            row.measureFailQty = 0;
+                        }
+                    }                 
+                })
 
                 //Update grid configuration now that the inspection is loaded. 
                 this.gridCanEdit = !this.ipInspection.isIpClosed();

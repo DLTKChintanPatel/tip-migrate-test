@@ -249,7 +249,6 @@ class DataService {
         const userData = this.getUser().getUserData();
         const request = new NonconformanceListRequestDto();
         request.businessUnit = userData.businessUnit;
-        request.businessUnit = userData.businessUnit;
         request.masterBusinessUnit = userData.masterBusinessUnit;
         request.orderNum = userData.orderNum;
         request.operation = userData.operation;
@@ -257,6 +256,7 @@ class DataService {
         request.serialsList = userData.serials;
         request.stepOrder = userData.stepOrder;
         request.subStepOrder = userData.subStepOrder;
+        request.atRework = userData.atRework;
 
         // do more error checking
         return this.doPut('getNonconformanceList', request);

@@ -112,10 +112,18 @@ class IpInspectionDomain {
         return this.getIpData()['qtyMrb'];
     }
 
+    set qtyMrb(qty){
+        this.getIpData()['qtyMrb'] = qty;    
+    }
+
     get qtyAccepted(){
         return this.getIpData()['qtyAccepted'];
     }
-
+    
+    set qtyAcccepted(qty){
+        this.getIpData()['qtyAccepted'] = qty;    
+    }
+    
     get openQty(){
         return this.lotQty - (this.qtyAccepted + this.qtyMrb);
     }

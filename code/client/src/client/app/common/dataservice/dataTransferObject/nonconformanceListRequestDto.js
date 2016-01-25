@@ -10,6 +10,7 @@ class NonconformanceListRequestDto {
         this.subStepOrder = null;
         this.partNum = null;
         this.serialsList = [];
+        this.atRework = null;
     }
 }
 

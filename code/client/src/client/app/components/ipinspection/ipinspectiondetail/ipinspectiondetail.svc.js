@@ -79,16 +79,25 @@ class IpDetailService {
                 format: 'decimal',
                 width: '57px',
                 cellTemplate: function (container, options) {
-                    if (options.data.measure) {
-                        container[0].innerText = options.data.measure;
+                    if (options.data.measurementType === 'V') {
                         container.css('background-color', '#01FFFF');
                     }
+                    container[0].innerText = options.data.measure;
                 }
             }, {
                 caption: 'Pass/Fail',
                 dataField: 'attribute',
                 lookup: lookups.passfail,
-                width: '63px'
+                width: '63px',
+                cellTemplate: function (container, options) {
+                    if (options.data.measurementType === 'A') {
+                        container.css('background-color', '#01FFFF');
+                        allowEditing: true;
+                    } else {
+                        allowEditing: false;
+                    }
+                    container[0].innerText = options.data.attribute;
+                } 
             }, {
                 allowEditing: false,
                 caption: 'Target',
@@ -103,21 +112,21 @@ class IpDetailService {
                 width: '57px'
             }, {
                 caption: 'Pass Qty',
-                dataField: 'passQty',
+                dataField: 'measurePassQty',
                 width: '57px',
                 cellTemplate: function (container, options) {
-                    container[0].innerText = options.data.passQty;
-                    if (options.data.passQty > 0) {
+                    container[0].innerText = options.data.measurePassQty;
+                    if (options.data.measurePassQty > 0) {
                         container.css('background-color', '#01FF33');
                     }
                 }
             }, {
                 caption: 'Fail Qty',
-                dataField: 'failQty',
+                dataField: 'measureFailQty',
                 width: '57px',
                 cellTemplate: function (container, options) {
-                    container[0].innerText = options.data.failQty;
-                    if (options.data.failQty > 0) {
+                    container[0].innerText = options.data.measureFailQty;
+                    if (options.data.measureFailQty > 0) {
                         container.css('background-color', 'red');
                     }
                 }

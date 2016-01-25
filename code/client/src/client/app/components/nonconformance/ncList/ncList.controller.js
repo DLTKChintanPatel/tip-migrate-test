@@ -19,6 +19,7 @@ class NcListController extends NonConformanceController {
         this.flag = false;
         this.isDisabledCreateNonconformance = true;
         this.unallocatedSerialNumbers = null;
+        this.atRework = null;
 
         this.navigateBasedOnStatus = (nonconformanceListDto) => {
             var status = nonconformanceListDto.ncStatus.toLowerCase();
@@ -119,11 +120,11 @@ class NcListController extends NonConformanceController {
                 //this.gridInstance.clearSelection();
             },
             selection: { mode: 'single' },
-            stateStoring: {
-                enabled: true,
-                type: 'localStorage',
-                storageKey: 'ncListingStorage'
-            },
+            // stateStoring: {
+            //     enabled: true,
+            //     type: 'localStorage',
+            //     storageKey: 'ncListingStorage'
+            // },
             paging: {
                 pageSize: 10
             },
@@ -181,21 +182,23 @@ class NcListController extends NonConformanceController {
                 // });
                 // $log.info('data.nonconformanceList length after filtering', data.nonconformanceList.length);
 
-                // filter the results from the server based on ncstatus
-                var atRework = this.dataservice.getUser().getAtRework().toLowerCase();
-                if (atRework === 'y') {
-                    // display NCs from any Operation at a status of WCL
-                    this.results = lodash.filter(data.nonconformanceList, function(row) {
-                        return row.ncStatus.toLowerCase() === 'wcl';
-                    });
-                }
-                if (atRework === 'n') {
-                    // Normal display or create functionality.
-                    this.results = data.nonconformanceList;
-                }
+                //Server does the filter now.  Server is also querying without using Operation code if atRework = Y.
+                // // filter the results from the server based on ncstatus
+                this.atRework = this.dataservice.getUser().getAtRework().toLowerCase();
+                // if (atRework === 'y') {
+                //     // display NCs from any Operation at a status of WCL
+                //     this.results = lodash.filter(data.nonconformanceList, function(row) {
+                //         return row.ncStatus.toLowerCase() === 'wcl';
+                //     });
+                // }
+                // if (atRework === 'n') {
+                //     // Normal display or create functionality.
+                //     this.results = data.nonconformanceList;
+                // }
+                this.results = data.nonconformanceList;
                 $log.info('RESULTS: ', this.results);
 
-                if (atRework === 'y') {
+                if (this.atRework === 'y') {
                     $log.info("atRework is 'y' so create nc is not allowed");
                 }
                 // Rework Operation.  Y
@@ -206,7 +209,7 @@ class NcListController extends NonConformanceController {
                 // Rework Operation.  N
                 //      Not a rework.  Normal display or create functionality.
 
-                if (atRework === 'y' || serialNumbersAreAllAllocated) {
+                if (this.atRework === 'y' || serialNumbersAreAllAllocated) {
                     // button is disabled
                     this.isDisabledCreateNonconformance = true;
                 } else {
@@ -229,14 +232,15 @@ class NcListController extends NonConformanceController {
                     $log.info('If there is only 1 unique NC Number record returned from the server');
                     $log.info('that is inclusive of all serial numbers passed in from the host then');
                     if (serialNumbersAreAllAllocated) {
+                        var nonconformanceListDto = data.nonconformanceList[0];
+                        this.domain.setNonconformanceListDto(nonconformanceListDto);
                         if (data.nonconformanceList[0].ncStatus.toLowerCase() === 'new') {
                             $log.info('if the NC Status is "NEW",  navigate to the NC Create screen');
-                            var nonconformanceListDto = data.nonconformanceList[0];
-                            this.domain.setNonconformanceListDto(nonconformanceListDto);
                             this.navigateToCreate(null, nonconformanceListDto, null);
                         } else {
                             $log.info('navigate to "NC Closure" screen.');
-                            this.navigateToClosure(data.nonconformanceList[0]);
+                            this.navigateBasedOnStatus(nonconformanceListDto);
+//                            this.navigateToClosure(data.nonconformanceList[0]);
                         }
                     } else {
                         $log.info('If there is only one unique NC Number but does not include all serial numbers passed in from the host then populate the grid and auto select (highlight) the first row.');
@@ -245,7 +249,7 @@ class NcListController extends NonConformanceController {
                     $log.info('If there are more than 1 unique NC Number records returned from the server, populate the grid and auto select (highlight) the first row.');
                 }
 
-                if (data.nonconformanceList.length === 0) {
+                if (data.nonconformanceList.length === 0 && this.atRework.toUpperCase() === "n") {
                     $log.info('If no rows are returned from the server query then the system creates a new NC record.');
                     //this.navigateToCreate(null, null, null);
                     this.navigateToSerialNumbersAssign(serialnumbersHost); //User picks serial numbers.

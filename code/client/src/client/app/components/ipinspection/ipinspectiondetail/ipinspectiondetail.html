@@ -42,10 +42,10 @@
         </div>
         <div class="col-sm-7">
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.navToShowHeader()">Show Header</button>
-            <button class="btn btn-default btn-sm" type="submit">IP Configuration</button>
-            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows" ng-disabled="vm.ipInspection.isIpClosed()">Manage Rows</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-disabled="true">IP Configuration</button>
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows" ng-disabled="vm.ipInspection.isIpClosed() || true">Manage Rows</button>
 
-            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" ng-disabled="vm.ipInspection.isIpClosed()">Insert Criteria</button>
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" ng-disabled="vm.ipInspection.isIpClosed() || true">Insert Criteria</button>
         </div>
         <div class="col-sm-2">
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()" ng-disabled="vm.ipInspection.isIpClosed()">Save</button>

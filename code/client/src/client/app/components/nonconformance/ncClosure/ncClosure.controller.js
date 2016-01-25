@@ -51,7 +51,7 @@ class NcClosureController extends NonConformanceController {
         this.currentLineLetterIndex = null;
         this.lineLetters = [];
 
-        this.ncWhoRespIsDirty = false;
+        //this.ncWhoRespIsDirty = false;
 
         this.user = dataService.getUser();
         this.userData = this.user.getUserData();
@@ -114,7 +114,7 @@ class NcClosureController extends NonConformanceController {
                     this.clickProcess();
                 }
             })
-            .then(response => {s
+            .then(response => {
                 return this.updateMemoFields();
             })
             .then(response => {
@@ -236,7 +236,7 @@ class NcClosureController extends NonConformanceController {
 
             var isTextRevised = (this.closureComments !== this.originalClosureComments);
 
-            if (isTextRevised || this.ncWhoRespIsDirty) {
+            if (isTextRevised || this.domain.nonconformCloseResponseDto.ncWhoRespIsDirty) {
                 const nonconformCloseSaveRequestDto = new NonconformCloseSaveRequestDto();
                 nonconformCloseSaveRequestDto.attachmentGrp = this.currentLineLetter.attachmentGrp;
                 nonconformCloseSaveRequestDto.businessUnit = this.userData.businessUnit;
@@ -333,8 +333,8 @@ class NcClosureController extends NonConformanceController {
 
         this.unlock = () => {
             const request = new NonconformanceGetRequestDto();
-            request.ncsn = null;
-            request.ncnumber = this.domain.nonconformanceListDto.ncnumber;
+            request.ncsn = this.domain.nonconformCloseResponseDto.ncsn;
+            request.ncnumber = this.domain.nonconformanceListDto.ncnumber;  //Not needed.
             request.loginId = this.userData.loginId;
             request.businessUnit = this.userData.businessUnit;
             $log.info('nonconformanceUnlock request', request);
