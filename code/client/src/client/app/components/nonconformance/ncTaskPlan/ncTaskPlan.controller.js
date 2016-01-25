@@ -6,6 +6,7 @@ import lodash from 'lodash';
 
 class NcTaskPlanController extends NonConformanceController {
     constructor(ncTaskPlanService, $stateParams, $state, dataService, $q) {
+        $log.info('NcTaskPlanController::constructor');
         //Task Plan View Logic
         //The NC Close screen, which is the calling form, will pass to this NC Task Plan view it's
         //Nonconformance number
@@ -53,6 +54,8 @@ class NcTaskPlanController extends NonConformanceController {
         this.resultsMemoIsReadOnly = true;
 
         this.allowEditKeyTaskData = this.nonconformCloseResponseDto.allowEditKeyTaskData;
+        this.isAllowEditKeyTaskData = this.nonconformCloseResponseDto.allowEditKeyTaskData.toLowerCase() === 't';
+
         this.isAutoCloseAfterTaskPlan = this.nonconformCloseResponseDto.ncType.autoCloseAfterTaskPlan.toLowerCase() === 't';
         this.results = null;
 
@@ -92,10 +95,12 @@ class NcTaskPlanController extends NonConformanceController {
         }
     }
     navToEditNc() {
+        $log.info('NcTaskPlanController::navToEditNc');
         // TODO call save on currently selected row
         this.navigateToClosure();
     }
     get gridConfiguration() {
+        $log.info('NcTaskPlanController::gridConfiguration');
         //Grid column field mapping to the inital query.
         //Column Caption, variable name
         //Task Code,        taskCode
@@ -215,11 +220,7 @@ class NcTaskPlanController extends NonConformanceController {
             onCellClick: this.onCellClick,
             onRowClick: this.onRowClick,
             onSelectionChanged: this.onSelectionChanged,
-            onContentReady: (e) => {
-                e.component.selectRowsByIndexes(0);
-                var selectedRowKey = e.component.getKeyByRowIndex(0);
-                $log.info('Selected row keys are : ', selectedRowKey);
-            },
+            onContentReady: this.onContentReady,
             paging: { pageSize: 5 },
             rowAlternationEnabled: true,
             selection: { mode: 'single' },
@@ -227,28 +228,81 @@ class NcTaskPlanController extends NonConformanceController {
         };
         return result;
     }
+    //The Task Complete and Inspection Complete grid column cells will become editable based on this logic.
+    //  If taskPlanType = 'T' then
+    //      Set the Task Complete column to editable.
+    //      Set the Inspection Complete column read only.
+    //  If taskPlanType = 'I' then
+    //      Set the Task Complete column to read only.
+    //      Set the Inspection Complete column to editable.
+    //  If taskPlanType = 'B' then
+    //      Set the Task Complete column to editable.
+    //      Set the Inspection Complete column to editable.
+    isTaskCompleteEditable(taskPlanType, blah) {
+        $log.info('isTaskCompleteEditable', taskPlanType);
+        if (!taskPlanType) {
+            return false;
+        }
+        debugger;
+        if (this.ncStatus.toLowerCase() === 'wcl' && this.isAllowEditKeyTaskData) {
+            switch (taskPlanType) {
+            case 'T':
+                return true;
+            case 'I':
+                return false;
+            case 'B':
+                return true;
+            default:
+                $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+    isInspectionCompleteEditable(taskPlanType) {
+        switch (taskPlanType) {
+        case 'T':
+            return false;
+        case 'I':
+            return true;
+        case 'B':
+            return true;
+        default:
+            $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
+            return false;
+        }
+    }
+
+    // save changes and upgrade deselected row
     onSelectionChanged(e) {
+        $log.info('NcTaskPlanController::onSelectionChanged e', e);
         //If navigating from one selection to another, send modifications from previously selected row to the database.
         if (e.currentDeselectedRowKeys.length > 0) {
             var deselectedRow = e.currentDeselectedRowKeys[0];
             $log.info('onSelectionChanged away from: ', e.currentDeselectedRowKeys);
-            if (!deselectedRow.updateDateCompleted &&
-                !deselectedRow.updateDateInspected &&
-                this.vm.resultsMemo === this.vm.resultsMemoOriginal) {
-                $log.info("nothing has changed so don't call the server");
-                return;
-            }
+            //if (!deselectedRow.updateDateCompleted &&
+            //    !deselectedRow.updateDateInspected &&
+            //    this.vm.resultsMemo === this.vm.resultsMemoOriginal) {
+            //    $log.info("nothing has changed so don't call the server");
+            //    return;
+            //}
 
             // taskPlanDto
             this.vm.setNCTaskPlan(deselectedRow)
                 .then(nonconformanceTaskSaveResponseDto => {
                     if (!deselectedRow) {
-                        //debugger;
+                        //
                     }
                     if (!nonconformanceTaskSaveResponseDto) {
                         return;
                     }
                     $log.info('onSelectionChanged', [nonconformanceTaskSaveResponseDto, e]);
+
+                    deselectedRow.tpsn = nonconformanceTaskSaveResponseDto.tpsn;
+                    deselectedRow.resultMtsn = nonconformanceTaskSaveResponseDto.resultMtsn;
+                    deselectedRow.dateCompleted = nonconformanceTaskSaveResponseDto.dateCompleted;
+                    deselectedRow.dateInspected = nonconformanceTaskSaveResponseDto.dateInspected;
 
                     this.vm.getNCTaskPlan();
                 });
@@ -256,21 +310,34 @@ class NcTaskPlanController extends NonConformanceController {
             $log.info('onSelectionChanged away from nothing apparently');
         }
     }
+    onContentReady(e) {
+        $log.info('NcTaskPlanController::onContentReady', e);
+        //TODO implement selection of first row... wasn't loading the memo correctly
+
+        //e.component.selectRowsByIndexes(0);
+        //var selectedRowKey = e.component.getKeyByRowIndex(0);
+        //$log.info('Selected row keys are : ', selectedRowKey);
+    }
+
+    // get the memos for the selected row
+    // set readonly flag for result memo
+    // set header values
     onRowClick(e) {
         //As the user navigates from row to row on the grid the view will update based on the grid row selected.
         //The Dispostion Task Instruction memo text area and Attachment bar will update.
         //Call getMemoText service using the taskPlanMtsn, businessUnit, moduleTpe = 'NC' and rStatus = 'A'. (getMemoText Issue 31035 - attachments will be handled by issue 31036)
 
-        $log.info('onRowClick: e, this.vm', [e, this.vm]);
+        $log.info('NcTaskPlanController:: onRowClick: e, this.vm', [e, this.vm]);
 
         //Dealing with a bug where editing a cell on cell click will cause e.key == null.
-        function isUndefinedOrNull(obj) {
-            return !angular.isDefined(obj) || obj === null;
-        }
+        //function isUndefinedOrNull(obj) {
+        //    return !angular.isDefined(obj) || obj === null;
+        //}
 
-        if (isUndefinedOrNull(e.data)) {
-            return;
-        }
+        //if (isUndefinedOrNull(e.data)) {
+
+        //    return;
+        //}
 
         const data = e.data;
         this.vm.dispositionCode = data.disposition;
@@ -281,47 +348,25 @@ class NcTaskPlanController extends NonConformanceController {
         this.vm.resultsMemoIsReadOnly = data.taskCompleteBool || data.inspectCompleteBool;
         $log.info('resultsMemoIsReadOnly', this.vm.resultsMemoIsReadOnly);
 
-        //The Dispostion Task Instruction memo text area and Attachment bar will update.
-        //Call getMemoText service using the
+        //The Dispostion Task Instruction memo text area and...
+        // TODO: Attachment bar will update.
         //taskPlanMtsn
-        //businessUnit
-        //moduleTpe = 'NC'
-        //rStatus = 'A'.
 
-        //request.businessUnit = this.userData.businessUnit;
-        //request.masterBusinessUnit = this.userData.masterBusinessUnit;
-        const userData = this.vm.ncTaskPlanService.userData;
-        const dispositionMemoRequestDto = new MemoRequestDto();
-        dispositionMemoRequestDto.businessUnit = userData.businessUnit;
-        dispositionMemoRequestDto.masterBusinessUnit = userData.masterBusinessUnit;
-        dispositionMemoRequestDto.moduleType = 'NC';
-        dispositionMemoRequestDto.mtsn = data.taskPlanMtsn;
-        dispositionMemoRequestDto.rStatus = 'A';
-
-        this.vm.ncTaskPlanService.getMemoText(dispositionMemoRequestDto)
+        this.vm.ncTaskPlanService.getMemoText(data.taskPlanMtsn)
             .then(response => {
                 this.vm.dispositionTaskInstructionsMemo = response.text;
             });
 
-        //The Results memo text area and Attachment bar will update.
-        //Call getMemoText service using the
+        //The Results memo text area and ...
+        // TODO: Attachment bar will update.
         //resultMtsn,
-        //businessUnit,
-        //moduleTpe = 'NC'
-        //rStatus = 'A'
-        const resultMemoRequestDto = new MemoRequestDto();
-        resultMemoRequestDto.businessUnit = userData.businessUnit;
-        resultMemoRequestDto.masterBusinessUnit = userData.masterBusinessUnit;
-        resultMemoRequestDto.moduleType = 'NC';
-        resultMemoRequestDto.mtsn = data.resultMtsn;
-        resultMemoRequestDto.rStatus = 'A';
-
-        this.vm.ncTaskPlanService.getMemoText(resultMemoRequestDto)
+        this.vm.ncTaskPlanService.getMemoText(data.resultMtsn)
             .then(response => {
                 this.vm.resultsMemo = this.vm.resultsMemoOriginal = response.text;
             });
     }
     onCellClick(clickedCell) {
+        $log.info('NcTaskPlanController::onCellClick', clickedCell);
         const column = clickedCell.column;
         const dataField = column.dataField;
         const data = clickedCell.data;
@@ -337,7 +382,7 @@ class NcTaskPlanController extends NonConformanceController {
         //}
 
         //Set the selected row to the row of the clicked cell. Not doing this automatically for some reason.
-        $('#gridContainer').dxDataGrid('instance').selectRowsByIndexes(clickedCell.row.dataIndex);
+        //$('#gridContainer').dxDataGrid('instance').selectRowsByIndexes(clickedCell.row.dataIndex);
 
         //checking if the checkboxes are editable. Setting this in grid configuration was causing checkboxes to be modified when they shouldn't be.
         if (this.vm.ncStatus !== 'WCL' || this.vm.allowEditKeyTaskData !== 'T') {
@@ -436,9 +481,6 @@ class NcTaskPlanController extends NonConformanceController {
                         // If the user checks the Task Complete checkbox then set completedBy to current users loginId.
                         clickedCell.data.completedBy = this.vm.$state.$current.locals.globals.userService.loginId;
                         clickedCell.data.taskComplete = 'T';
-                        // Next set updateDateCompleted to true so the server can update the date and time for the dateCompleted field.
-                        //Would make more of a mess to check if original state equals current state, so if this cell is ever modified, update.
-                        clickedCell.data.updateDateCompleted = true;
                     } else {
                         // If the user un-checks the Task Complete checkbox then clear the dateCompleted and completedBy fields.
                         clickedCell.data.dateCompleted = '';
@@ -457,13 +499,18 @@ class NcTaskPlanController extends NonConformanceController {
 
     }
     getNCTaskPlan() {
+        $log.info('NcTaskPlanController::getNCTaskPlan');
         this.ncTaskPlanService.getNonconformanceTask(this.nonconformCloseResponseDto)
             .then(nonconformanceTaskLoadResponseDtoData => {
                 this.skillLevels = nonconformanceTaskLoadResponseDtoData.skillLevels;
                 for (let i = 0; i < nonconformanceTaskLoadResponseDtoData.taskPlanData.length; i++) {
                     //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
                     nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskCompleteBool = (nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskComplete === 'T' ? true : false);
+                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskCompleteOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskComplete;
+
                     nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectCompleteBool = (nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectComplete === 'T' ? true : false);
+                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectCompleteOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectComplete;
+
                     //nonconformanceTaskLoadResponseDtoData.taskPlanData[i].resultsTextOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].resultsText;
                 }
                 this.gridDataSourceConfiguration = nonconformanceTaskLoadResponseDtoData.taskPlanData;
@@ -471,7 +518,8 @@ class NcTaskPlanController extends NonConformanceController {
             });
     }
     setNCTaskPlan(taskPlanDto) {
-        $log.info('setNCTaskPlan data', taskPlanDto);
+        $log.info('setNCTaskPlan::setNCTaskPlan taskPlanDto', taskPlanDto);
+
         //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
         const resultsText = this.resultsMemo;
         const resultsMemoOriginal = this.resultsMemoOriginal;
