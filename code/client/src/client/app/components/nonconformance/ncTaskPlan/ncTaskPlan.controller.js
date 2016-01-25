@@ -40,8 +40,8 @@ class NcTaskPlanController extends NonConformanceController {
         //The Disposition field is bound to the "disposition" value from the query.
         //The description text field to the right of Disposition is bound to the "disLongDesc" value.
         // Top Bar
-        this.ncNumber = this.nonconformCloseResponseDto.data.ncnumber;
-        this.ncStatus = this.nonconformCloseResponseDto.data.ncStatus;
+        this.ncNumber = this.nonconformCloseResponseDto.ncnumber;
+        this.ncStatus = this.nonconformCloseResponseDto.ncStatus;
         this.dispositionCode = null;
         // bound to TaskPlanDataDto.disLongDesc
         this.dispositionCauseDescription = null;
@@ -52,8 +52,8 @@ class NcTaskPlanController extends NonConformanceController {
         this.resultsMemoOriginal = null;
         this.resultsMemoIsReadOnly = true;
 
-        this.allowEditKeyTaskData = this.nonconformCloseResponseDto.data.allowEditKeyTaskData;
-        this.isAutoCloseAfterTaskPlan = this.nonconformCloseResponseDto.data.ncType.autoCloseAfterTaskPlan.toLowerCase() === 't';
+        this.allowEditKeyTaskData = this.nonconformCloseResponseDto.allowEditKeyTaskData;
+        this.isAutoCloseAfterTaskPlan = this.nonconformCloseResponseDto.ncType.autoCloseAfterTaskPlan.toLowerCase() === 't';
         this.results = null;
 
         this.skillLevels = null;

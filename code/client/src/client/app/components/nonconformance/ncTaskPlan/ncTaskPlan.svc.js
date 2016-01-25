@@ -34,7 +34,7 @@ class NcTaskPlanService {
         request.businessUnit = this.userData.businessUnit;
         request.loginId = this.userData.loginId;
         request.masterBusinessUnit = this.userData.masterBusinessUnit;;
-        request.ncsn = nonconformCloseResponseDto.data.ncsn;
+        request.ncsn = nonconformCloseResponseDto.ncsn;
 
         return this.dataService.nonconformanceTaskLoad(request)
             .then(nonconformanceTaskLoadResponseDto => {

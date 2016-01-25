@@ -57,61 +57,62 @@
     };
 
     //Test Case for NC Closure Serials and Closure Validation 2016/01/22
-    var nonconformancePostMessage = {
-        atRework: "N",
-        businessUnit: "ORA",
-        buyer: null,
-        commodity: null,
-        contract: null,
-        customerNum: null,
-        drawingNum: null,
-        drawingRev: null,
-        factory: null,
-        inspectionQty: null,
-        location: null,
-        loginID: "yuuup",
-        lotQty: null,
-        ncQty: null,
-        ncType: "PD",
-        operation: "INSP",
-        orderNum: "JMW012216-5",
-        partCost: null,
-        partNum: null,
-        partRev: null,
-        planner: null,
-        priority: null,
-        programCode: null,
-        project: null,
-        serials: [
-            "MK90969",
-            "MK90970",
-            "MK90971",
-            "MK90972",
-            "MK90973",
-            "MK90974",
-            "MK90975",
-            "MK90976",
-            "MK90977",
-            "MK90978",
-            "MK90979",
-            "MK90980",
-            "MK90981",
-            "MK90982",
-            "MK90983",
-            "MK90984",
-            "MK90985",
-            "MK90986",
-            "MK90987",
-            "MK90988"
-        ],
-        stepOrder: "20",
-        subStepOrder: "1",
-        summary: null,
-        supplierPart: null,
-        workCenter: null
-    };
+    //var nonconformancePostMessage = {
+    //    atRework: "N",
+    //    businessUnit: "ORA",
+    //    buyer: null,
+    //    commodity: null,
+    //    contract: null,
+    //    customerNum: null,
+    //    drawingNum: null,
+    //    drawingRev: null,
+    //    factory: null,
+    //    inspectionQty: null,
+    //    location: null,
+    //    loginID: "yuuup",
+    //    lotQty: null,
+    //    ncQty: null,
+    //    ncType: "PD",
+    //    operation: "INSP",
+    //    orderNum: "JMW012216-5",
+    //    partCost: null,
+    //    partNum: null,
+    //    partRev: null,
+    //    planner: null,
+    //    priority: null,
+    //    programCode: null,
+    //    project: null,
+    //    serials: [
+    //        "MK90969",
+    //        "MK90970",
+    //        "MK90971",
+    //        "MK90972",
+    //        "MK90973",
+    //        "MK90974",
+    //        "MK90975",
+    //        "MK90976",
+    //        "MK90977",
+    //        "MK90978",
+    //        "MK90979",
+    //        "MK90980",
+    //        "MK90981",
+    //        "MK90982",
+    //        "MK90983",
+    //        "MK90984",
+    //        "MK90985",
+    //        "MK90986",
+    //        "MK90987",
+    //        "MK90988"
+    //    ],
+    //    stepOrder: "20",
+    //    subStepOrder: "1",
+    //    summary: null,
+    //    supplierPart: null,
+    //    workCenter: null
+    //};
 
     // jim: I have one NC 402 (no task plan) at WCL
+    // no task plans
     //var nonconformancePostMessage = {
     //    atRework: "N",
     //    businessUnit: "ORA",
@@ -167,6 +168,7 @@
     //};
 
     // task plan
+    // no tasks
     //var nonconformancePostMessage = {
     //    atRework: "N",
     //    businessUnit: "ORA",
@@ -200,7 +202,8 @@
     //    workCenter: null
     //};
 
-    // nice long list of nonconformances
+    //nice long list of nonconformances
+    // no tasks
     //var nonconformancePostMessage = {
     //    atRework: "N",
     //    businessUnit: "ORA",
@@ -234,86 +237,74 @@
     //    workCenter: null
     //};
 
-    /*
-    var nonconformancePostMessage = {
-        atRework: "N",
-        businessUnit: "DEM",
-        buyer: "44503218",
-        commodity: "CCA",
-        contract: "111548",
-        customerNum: "464948",
-        drawingNum: "A101",
-        drawingRev: "A1",
-        factory: "FC 1",
-        inspectionQty: 4,
-        location: "CALIF",
-        loginID: "jpc",
-        lotQty: "4",
-        ncQty: 4,
-        ncType: "PD",
-        operation: "INSP02",
-        orderNum: "J100714-01",
-        partCost: 255,
-        partNum: "JDJTST01",
-        partRev: "A",
-        planner: "44503219",
-        priority: "B",
-        programCode: "PGC01",
-        project: "A1215",
-        serials: ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"],
-        stepOrder: "10",
-        subStepOrder: "1",
-        summary: "Wrong Color",
-        supplierPart: "0129",
-        workCenter: "WC100"
-    };
-    */
+    // All wd
+    //var nonconformancePostMessage = {
+    //    atRework: "N",
+    //    businessUnit: "DEM",
+    //    buyer: "44503218",
+    //    commodity: "CCA",
+    //    contract: "111548",
+    //    customerNum: "464948",
+    //    drawingNum: "A101",
+    //    drawingRev: "A1",
+    //    factory: "FC 1",
+    //    inspectionQty: 4,
+    //    location: "CALIF",
+    //    loginID: "jpc",
+    //    lotQty: "4",
+    //    ncQty: 4,
+    //    ncType: "PD",
+    //    operation: "INSP02",
+    //    orderNum: "J100714-01",
+    //    partCost: 255,
+    //    partNum: "JDJTST01",
+    //    partRev: "A",
+    //    planner: "44503219",
+    //    priority: "B",
+    //    programCode: "PGC01",
+    //    project: "A1215",
+    //    serials: ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"],
+    //    stepOrder: "10",
+    //    subStepOrder: "1",
+    //    summary: "Wrong Color",
+    //    supplierPart: "0129",
+    //    workCenter: "WC100"
+    //};
 
-    /*
+    // has a task plan
     var nonconformancePostMessage = {
         atRework: "N",
-        loginID: "jmw",
         businessUnit: "ORA",
-        orderNum: "JMW010515-2",
-        operation: "INSP",
-        stepOrder: "50",
-        subStepOrder: "1",
-        serials: [
-            "MK90174",
-            "MK90175",
-            "MK90176",
-            "MK90177",
-            "MK90178",
-            "MK90179",
-            "MK90180",
-            "MK90181",
-            "MK90182",
-            "MK90183"
-        ],
-        lotQty: null,
-        ncType: 'PD',
-        partNum: null,
-        partRev: null,
-        inspectionQty: null,
-        ncQty: null,
-        drawingNum: null,
-        drawingRev: null,
-        supplierPart: null,
         buyer: null,
-        summary: null,
-        customerNum: null,
         commodity: null,
         contract: null,
-        project: null,
+        customerNum: null,
+        drawingNum: null,
+        drawingRev: null,
+        factory: null,
+        inspectionQty: null,
+        location: null,
+        loginID: "jmw",
+        lotQty: null,
+        ncQty: null,
+        ncType: 'PD',
+        operation: "INSP",
+        orderNum: "JMW012516-14",
+        partCost: null,
+        partNum: null,
+        partRev: null,
+        planner: null,
         priority: null,
         programCode: null,
-        planner: null,
-        location: null,
-        partCost: null,
-        factory: null,
+        project: null,
+        serials: ["MK91013"],
+        stepOrder: "20",
+        subStepOrder: "1",
+        summary: null,
+        supplierPart: null,
         workCenter: null,
     };
-    */
+
 
     /*
     var nonconformancePostMessage = {
