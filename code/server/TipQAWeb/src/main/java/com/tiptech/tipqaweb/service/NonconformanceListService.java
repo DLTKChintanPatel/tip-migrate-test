@@ -16,7 +16,8 @@ public class NonconformanceListService {
     @Autowired
     private NonconformanceListDAO nonconformanceListDAO;
     
-    public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{      
+    public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{   
+        String atRework = request.getAtRework();
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String orderNum = request.getOrderNum();
@@ -47,7 +48,7 @@ public class NonconformanceListService {
             serials = null;
         }
         NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
-        response.setNonconformanceList(nonconformanceListDAO.getNonconformanceList(businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum));
+        response.setNonconformanceList(nonconformanceListDAO.getNonconformanceList(atRework, businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum));
         return response;
     }
 }

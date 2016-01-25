@@ -5,6 +5,7 @@ import java.util.List;
 
 public class NonconformanceListRequestDTO {
     
+    private String atRework;
     private String businessUnit;
     private String masterBusinessUnit;
     private String orderNum;
@@ -14,6 +15,14 @@ public class NonconformanceListRequestDTO {
     private String partNum;
     private List<String> serialsList;
 
+    public String getAtRework() {
+        return atRework;
+    }
+
+    public void setAtRework(String atRework) {
+        this.atRework = atRework;
+    }
+    
     public String getBusinessUnit() {
         return businessUnit;
     }

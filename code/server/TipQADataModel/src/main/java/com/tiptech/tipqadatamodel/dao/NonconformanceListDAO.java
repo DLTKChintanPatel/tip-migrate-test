@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class NonconformanceListDAO extends BaseDAO{
     
-    public List<NonconformanceListDTO> getNonconformanceList(String businessUnit, String masterBusinessUnit, String serials, String orderNum, String operation, String stepOrder, String subStepOrder, String partNum) throws Exception{
+    public List<NonconformanceListDTO> getNonconformanceList(String atRework, String businessUnit, String masterBusinessUnit, String serials, String orderNum, String operation, String stepOrder, String subStepOrder, String partNum) throws Exception{
         if (businessUnit == null || masterBusinessUnit == null || orderNum == null){
             return null;//Malformed input.
         }
@@ -29,7 +29,7 @@ public class NonconformanceListDAO extends BaseDAO{
             sql.append("AND S.SN IN (").append(serials).append(") \n");
         }
         sql.append("AND ((N.WORK_ORDER = :orderNum) OR (N.NCSN IN (SELECT NCSN FROM NC_MULTIPLE_WORK_ORDERS NMWO WHERE NMWO.WORK_ORDER = :orderNum AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
-        if (operation != null){
+        if (operation != null && "N".equalsIgnoreCase(atRework)){
             sql.append("AND N.OPERATION_CODE = :operation \n");
         }
         if (stepOrder != null){
@@ -42,6 +42,9 @@ public class NonconformanceListDAO extends BaseDAO{
             sql.append("AND N.NC_PN = :partNum \n");
         }
         sql.append("AND N.BUSINESS_UNIT = :businessUnit AND N.NC_STATUS <> 'VD' \n");
+        if ("Y".equalsIgnoreCase(atRework)) {
+            sql.append("AND N.NC_STATUS = 'WCL' \n");
+        }
         sql.append("ORDER BY N.NCSN \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -50,7 +53,7 @@ public class NonconformanceListDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("masterBusinessUnit", masterBusinessUnit);
         query.setParameter("orderNum", orderNum);
-        if (operation != null){
+        if (operation != null && "N".equalsIgnoreCase(atRework)){
             query.setParameter("operation", operation);
         }
         if (stepOrder != null){

@@ -13,6 +13,7 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private String inspStatus;
     private BigDecimal qtyAccepted;
     private BigDecimal qtyRejected;
+    private BigDecimal qtyMrb;
     private String whoModified;
     private Date dateModified;
     private long revision;
@@ -123,5 +124,12 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     public void setSerialNumbers(List<SerialNumberSaveDTO> serialNumbers) {
         this.serialNumbers = serialNumbers;
     }
+    
+    public BigDecimal getQtyMrb() {
+        return qtyMrb;
+    }
 
+    public void setQtyMrb(BigDecimal qtyMrb) {
+        this.qtyMrb = qtyMrb;
+    }
 }

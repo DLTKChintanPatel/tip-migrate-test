@@ -122,6 +122,7 @@ public class InspectionService {
                 inspectionResponseDTO.setIpType(ipRecord.getIptype()); //ipRecord iptype is all lower case and doesn't copy. 
                 ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit());     
                 //If ipType == null return error. 
+                inspectionResponseDTO.setIpTypeObj(ipType);
                 inspectionResponseDTO = getInspectionRecord(inspectionResponseDTO, inspectionListingRequestDTO, ipType);
             } else {
                 inspectionResponseDTO.setMessage(errorMessage);
@@ -886,7 +887,8 @@ public class InspectionService {
             ipRecord.setRevision(ipRecord.getRevision() + 1L);
             ipRecord.setInspStatus(saveInspectionRowRequestDTO.getInspStatus());
             ipRecord.setQtyAccepted(saveInspectionRowRequestDTO.getQtyAccepted());
-            ipRecord.setQtyRejected(saveInspectionRowRequestDTO.getQtyRejected());
+            ipRecord.setQtyMrb(saveInspectionRowRequestDTO.getQtyMrb());
+            ipRecord.setQtyRejected(saveInspectionRowRequestDTO.getQtyRejected());  //not used at this time. 
             ipRecord.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
             ipRecord.setDateModified(currentDBDate);
             if (saveInspectionRowRequestDTO.isIsCompleting()) {
@@ -894,20 +896,22 @@ public class InspectionService {
                 ipRecord.setInspStatus("C");
             }
             inspectionDAO.saveIpRecord(ipRecord);
-            if (saveInspectionRowRequestDTO.isIsCompleting()) {
-                for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
-                    IpTransact ipTransact = transactionDAO.getIpTransact(saveInspectionRowRequestDTO.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn());
-                    if (ipTransact == null) {
-                        ipTransact = new IpTransact();
-                    }
-                    BeanUtils.copyProperties(ipTransact, ipRecord);
-                    BeanUtils.copyProperties(ipTransact, serialNumberSaveDTO);
-                    ipTransact.setDateTransact(currentDBDate);
-                    ipTransact.setMrpStatus(serialNumberSaveDTO.getMrpStatus());
-                    ipTransact.setUidConfirmed("F");
-                    transactionDAO.saveIpTransact(ipTransact);
+
+            for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
+                IpTransact ipTransact = transactionDAO.getIpTransact(saveInspectionRowRequestDTO.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn());
+                if (ipTransact == null) {
+                    ipTransact = new IpTransact();
                 }
+                BeanUtils.copyProperties(ipTransact, ipRecord);
+                BeanUtils.copyProperties(ipTransact, serialNumberSaveDTO);
+                ipTransact.setDateTransact(currentDBDate);
+                ipTransact.setMrpStatus(serialNumberSaveDTO.getMrpStatus());
+                ipTransact.setUidConfirmed("F");
+                transactionDAO.saveIpTransact(ipTransact);
+            }
                 
+            if (saveInspectionRowRequestDTO.isIsCompleting()) {
+        
                 GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
                 if ("T".equals(gBusinessUnit.getActivateOutboundIpInspect()) && ("C".equals(gBusinessUnit.getIpTransType()) || "B".equals(gBusinessUnit.getIpTransType()))) {
                     saveGHostTrans(saveInspectionRowRequestDTO, ipRecord);
