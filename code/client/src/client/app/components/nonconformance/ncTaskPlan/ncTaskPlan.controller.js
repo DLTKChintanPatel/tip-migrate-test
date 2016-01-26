@@ -331,6 +331,7 @@ class NcTaskPlanController extends NonConformanceController {
             // TODO show warning
             //window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
         }
+        debugger;
         if (angular.equals(dataField, 'inspectCompleteBool')) {
             if (this.vm.isInspectionCompleteEditable(data.taskPlanType)) {
                 if (hazSkillz) {
@@ -371,6 +372,16 @@ class NcTaskPlanController extends NonConformanceController {
         }
     }
     onClickOk() {
+        // When the User presses the OK button
+        // Save any unsaved changes to the grid or Results text.
+        // If autoCloseAfterTaskPlan = 'T' then determine if the Task Plan is complete.
+        // Loop through all the Task Plan rows and evaluate each row that
+        // if (taskPlanType = 'T' or taskPlanType = 'B') then taskComplete = 'T'
+        // if (taskPlanType = 'I' or taskPlanType = 'B') then inspectComplete = 'T'.
+
+        // If all rows pass this condition then the Task Plan is complete and
+        // return back to the calling form (NC Closure screen) that the Task Plan is complete.  (i.e. taskPlanComplete = true).
+
         $log.info('NcTaskPlanController::navToEditNc');
         // TODO call save on currently selected row
         this.navigateToClosure();
@@ -413,14 +424,14 @@ class NcTaskPlanController extends NonConformanceController {
         return this.ncTaskPlanService.setNonconformanceTask(taskPlanDto, resultsText, resultsMemoOriginal)
             .then(responseData => {
                 $log.error('saveData Result [responseData, taskPlanDto]', [responseData, taskPlanDto]);
-
                 taskPlanDto.tpsn = responseData.tpsn;
                 taskPlanDto.resultMtsn = responseData.resultMtsn;
-                debugger;
-                taskPlanDto.dateCompleted = new Date(responseData.dateCompleted);
-                taskPlanDto.dateInspected = new Date(responseData.dateInspected);
-
-                // this.gridDataSourceConfiguration.
+                if (responseData.dateCompleted) {
+                    taskPlanDto.dateCompleted = new Date(responseData.dateCompleted);
+                }
+                if (responseData.dateInspected) {
+                    taskPlanDto.dateInspected = new Date(responseData.dateInspected);
+                }
             });
     }
 }
@@ -436,30 +447,4 @@ export default NcTaskPlanController;
 // Also on grid row navigation, save any updates to the grid or Results memo (text area).
 // Set isResultTextRevised  = 'T' if the Result text was changed.
 
-// Increment the revision field by 1.
 
-// On the call to save the data, send Result text with task plan.
-// The save request DTO will contain these fields:
-//  ncTaskPlanPK
-//  businessUnit
-//  ncsn
-//  updateDateCompleted
-//  updateDateInspected
-//  isResultTextRevised
-//  revision
-//  taskComplete
-//  completedBy
-//  inspectComplete
-//  inspectedBy
-
-// The server will return back ncTaskPlanPK, resultMtsn, dateCompleted and dateInspected so the view can update it's display.
-
-// When the User presses the OK button
-// Save any unsaved changes to the grid or Results text.
-// If autoCloseAfterTaskPlan = 'T' then determine if the Task Plan is complete.
-// Loop through all the Task Plan rows and evaluate each row that
-// if (taskPlanType = 'T' or taskPlanType = 'B') then taskComplete = 'T'
-// if (taskPlanType = 'I' or taskPlanType = 'B') then inspectComplete = 'T'.
-
-// If all rows pass this condition then the Task Plan is complete and
-// return back to the calling form (NC Closure screen) that the Task Plan is complete.  (i.e. taskPlanComplete = true).
