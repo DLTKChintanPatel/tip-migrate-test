@@ -14,9 +14,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class NonconformanceListDAO extends BaseDAO{
     
     public List<NonconformanceListDTO> getNonconformanceList(String atRework, String businessUnit, String masterBusinessUnit, String serials, String orderNum, String operation, String stepOrder, String subStepOrder, String partNum) throws Exception{
-        if (businessUnit == null || orderNum == null){
-            return null;//Malformed input.
-        }
+        List<NonconformanceListDTO> response = new ArrayList();
+
+        if (businessUnit != null && orderNum != null) {
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT S.SN, N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, ( \n");
@@ -66,9 +66,9 @@ public class NonconformanceListDAO extends BaseDAO{
             query.setParameter("partNum", partNum);
         }
         List<Object[]> queryResponse = query.list();
-        List<NonconformanceListDTO> response = new ArrayList();
         for (Object[] record : queryResponse){
             response.add(new NonconformanceListDTO(record));
+        }
         }
         return response;
     }
