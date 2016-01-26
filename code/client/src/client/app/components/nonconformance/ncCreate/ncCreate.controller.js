@@ -25,7 +25,7 @@ class NcCreateController extends NonConformanceController {
 
             this.fromNCList = this.$state.previousState.name === 'app.nonconformance.nclist';
             this.fromNCSerial = this.$state.previousState.name === 'app.nonconformance.ncserialnumbersassign';
-            this.fromIP = this.$state.previousState.name === 'app.nonconformance.nclist';
+            this.fromIP = this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
             this.currentNumber = 0;
             this.letterHighest = 'A';
             this.defectCode = {};
@@ -90,45 +90,51 @@ class NcCreateController extends NonConformanceController {
                 this.ncData.loginId = this.loginId;
                 this.ncData.ncWhoResp = this.loginId;
                 this.ncData.seralized = this.ncSerial.length > 0;
-                this.ncData.serialCreate = [];
-                this.ncData.ncline = [
-                    {
-                        "ncsn": 0,
-                        "ncLetter": this.getLetterFromNumber(this.currentNumber),
-                        "revision": 0,
-                        "businessUnit": this.businessUnit,
-                        "defectCode": '',
-                        "loginid": this.loginId,
-                        "defectQty": 0,
-                        "description": '',
-                        "nclineMtsn": 0,
-                        "attachmentGrp": 0,
-                        "dispPn": null,
-                        "dispPnSn": null,
-                        "modLinkFrom": '',
-                        "defectLocation": '',
-                        "modLinkSN": null,
-                        "referenceDesignator": '',
-                        "serials": [],
-                        "lineQty": 0
-                    }
-                ];
-                if (this.ncSerial.length === 1) {
-                    this.ncLineItem.serials.push(this.ncSerial[0].SerialNumber);
-                    this.ncLineItem.lineQty = 1;
-                    this.ncData.serialCreate.push(
-                    {
-                        "ncsn": 1,
-                        "ncLetter": this.getLetterFromNumber(this.currentNumber),
-                        "ncTransactSN": 0,
-                        "businessUnit": this.businessUnit,
-                        "quantity": 1,
-                        "serialNumber": this.ncSerial[0].SerialNumber
-                    });
-                }
                 if (this.fromIP) {
+                    this.ncData.modLinkSn = this.ncParam.modLinkSn;
+                    this.ncData.modLinkFrom = this.ncParam.modLinkFrom;
+                    this.ncData.ncType = this.ncParam.ncType; 
+                    this.ncData.traceableElements = this.ncParam.traceableElements;
+                    this.ncData.defects = this.ncParam.defects;
+                    
                     this.createNCDataFromLinked(this.ncData);
                 } else if (this.fromNCSerial) {
+                    this.ncData.serialCreate = [];
+                    this.ncData.ncline = [
+                        {
+                            "ncsn": 0,
+                            "ncLetter": this.getLetterFromNumber(this.currentNumber),
+                            "revision": 0,
+                            "businessUnit": this.businessUnit,
+                            "defectCode": '',
+                            "loginid": this.loginId,
+                            "defectQty": 0,
+                            "description": '',
+                            "nclineMtsn": 0,
+                            "attachmentGrp": 0,
+                            "dispPn": null,
+                            "dispPnSn": null,
+                            "modLinkFrom": '',
+                            "defectLocation": '',
+                            "modLinkSN": null,
+                            "referenceDesignator": '',
+                            "serials": [],
+                            "lineQty": 0
+                        }
+                    ];
+                    if (this.ncSerial.length === 1) {
+                        this.ncLineItem.serials.push(this.ncSerial[0].SerialNumber);
+                        this.ncLineItem.lineQty = 1;
+                        this.ncData.serialCreate.push(
+                        {
+                            "ncsn": 1,
+                            "ncLetter": this.getLetterFromNumber(this.currentNumber),
+                            "ncTransactSN": 0,
+                            "businessUnit": this.businessUnit,
+                            "quantity": 1,
+                            "serialNumber": this.ncSerial[0].SerialNumber
+                        });
+                    }
                     this.ncData.serialMaster = [];
                     for (let i = 0; i < this.ncSerial.length; i++) {
                         this.ncData.serialMaster.push({
@@ -222,7 +228,11 @@ class NcCreateController extends NonConformanceController {
                     "ncsn": this.ncData.ncsn
                 });
             });
-        this.navigateToList();
+        if(this.fromIP){
+            this.navigateBackToIP();
+        } else {
+            this.navigateToList();            
+        }         
     }
     clickProcess() {
         $log.info('clickProcess');
@@ -464,6 +474,79 @@ class NcCreateController extends NonConformanceController {
             //     "loginId" : this.loginId,
             //     "ncnumber" : this.ncData.ncnumber
             // });
+
+            this.ncLineItem = this.getNCLine('A');
+  
+            if (this.ncData.serialMaster && this.ncData.serialCreate) {
+                for (let i = 0; i < this.ncData.serialMaster.length; i++) {
+                    let found = false;
+                    for (let x = 0; x < this.ncData.serialCreate.length && !found; x++) {
+                        if (this.ncData.serialMaster[i].serialNumber === this.ncData.serialCreate[x].serialNumber) {
+                            found = true;
+                        }
+                    }
+                    this.ncSerial.push({ "Selected": found, "SerialNumber": this.ncData.serialMaster[i].serialNumber });
+                }
+            }
+
+            if (!this.objectIsEmpty(this.ncLineItem)) {
+                this.currentNumber = 0;
+                this.letterHighest = this.getHighestNCLine().ncLetter;
+                this.getDefectCodes().then(data => {
+                    if (data && data.length) {
+                        for (let i = 0; i < data.length; i++) {
+                            this.defectCodes.push(data[i]);
+                        }
+                    }
+                    if (this.defectCodes && this.defectCodes.length > 0) {
+                        if (this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)) {
+                            let i = 0;
+                            let found = false;
+                            while (i < this.defectCodes.length && !found) {
+                                if (this.defectCodes[i].defectCodes == this.ncLineItem.defectCode) {
+                                    found = true;
+                                    this.defectCode = this.defectCodes[i];
+                                }
+                                i++;
+                            }
+                            if (!found) {
+                                this.defectCode = this.defectCodes[0];
+                            }
+                        }
+                    }
+                    this.defectCodesLoaded = true;
+                });
+                this.getDefectLocations().then(data => {
+                    if (data && data.length) {
+                        for (let i = 0; i < data.length; i++) {
+                            this.defectLocations.push(data[i]);
+                        }
+                    }
+                    if (this.defectLocations && this.defectLocations.length > 0) {
+                        let found = false;
+                        if (this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)) {
+                            let i = 0;
+                            while (i < this.defectLocations.length && !found) {
+                                if (this.defectLocations[i].defectLocation == this.ncLineItem.defectLocation) {
+                                    found = true;
+                                    this.defectLocation = this.defectLocations[i];
+                                }
+                                i++;
+                            }
+                        }
+                        if (!found) {
+                            this.defectLocation = this.defectLocations[0];
+                        }
+                    }
+                    this.defectLocationsLoaded = true;
+                });
+            }
+
+
+
+
+
+
             this.ncDataLoaded = true;
         });
     }

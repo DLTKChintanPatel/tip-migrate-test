@@ -83,7 +83,7 @@ class IpInspectionListController extends IpInspectionController {
                     dataToAddToDomain = this.results.ipList;
                 } else {
                     dataToAddToDomain = this.results.ipList;
-                    this.navToIpInspectionDetail(this.results.ipList);
+                    this.navToIpInspectionDetail(this.results.ipList[0]);
                 }
                 //add the ipdata
                 this.ipInspection.addIpData(dataToAddToDomain);

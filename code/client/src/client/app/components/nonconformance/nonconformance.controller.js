@@ -25,6 +25,10 @@ class NonConformanceController extends ComponentController {
             $log.info('navigateToList', data);
             this.$state.go('app.nonconformance.nclist', { data: data });
         };
+        this.navigateBackToIP = (data) => {
+            $log.info('navigateBackToIP', data);
+            this.$state.go('app.ipinspection.ipinspectionlist', { data: data });
+        };
         this.navigateToReassign = (data) => {
             $log.info('navigateToReassign', data);
             this.$state.go('app.nonconformance.ncreassign', { data: data });

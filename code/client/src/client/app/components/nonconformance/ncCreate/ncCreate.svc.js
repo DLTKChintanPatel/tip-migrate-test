@@ -17,8 +17,8 @@ class NCCreateService {
         const url = REST.get(this).getUrl() + '/Nonconformances/Create';
         return HTTP.get(this).put(url, data).then(result => result.data);
     }
-    saveNewNonConformanceFromLinked(data) {
-        const url = REST.get(this).getUrl() + '/Nonconformances/createNonconformanceFromLinked';
+    saveNewNonConformanceFromLinked(data) {   
+        const url = REST.get(this).getUrl() + '/Nonconformances/CreateFromLinked';
         $log.info(JSON.stringify(data));
         return HTTP.get(this).put(url, data).then(result => result.data);
     }

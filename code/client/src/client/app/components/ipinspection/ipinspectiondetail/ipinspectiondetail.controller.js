@@ -200,8 +200,14 @@ class IpinspectiondetailController extends IpInspectionController {
             return c.defectCode;
         });
         var prevCrit = {};
-        critList.forEach(e => {  //Only one row per criteria.  So only unique critCode, critSN, and critType combinations. 
-            var crit = {critCode: e.critCode, critSN: e.critSN, critType: e.critType};
+        //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
+        critList.forEach(e => {   
+            var crit = {
+                critCode: e.critCode, 
+                critSN: e.critSN, 
+                critType: e.critType,
+                critSerial: e.serialNumber
+            };
             var diff = !angular.equals(crit, prevCrit);
             if (diff){
                 prevCrit = crit;
@@ -211,7 +217,11 @@ class IpinspectiondetailController extends IpInspectionController {
         
         $log.info("NavToNcCriteriaSelect");
         if(this.failedCriteria.length > 0){
-            this.$state.go('app.ipinspection.ipnccriteriaselect', {data: this.failedCriteria});        
+            const param = { 
+                failedCriteria: this.failedCriteria,
+                ipRecordData: this.data
+            }
+            this.$state.go('app.ipinspection.ipnccriteriaselect', {data: param});        
         } else {
             this.NavToIpList();                    
         }
@@ -288,7 +298,6 @@ class IpinspectiondetailController extends IpInspectionController {
 
     NavToIpList() {
         $log.info("NavToIpInspection");
-//        this.$state.go('app.ipinspection.ipinspectiondetail',{data:this.entryStateParameters});
         this.$state.go('app.ipinspection.ipinspectionlist',{data:this.entryStateParameters});
     }
 
