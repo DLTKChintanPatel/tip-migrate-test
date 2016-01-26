@@ -54,7 +54,7 @@ public class InspectionCriteriaDTO {
     private long pk;
 
     public Long getCritSN() {
-        return critSN;
+        return critSN == null ? 0 : critSN;
     }
 
     public void setCritSN(Long critSN) {
@@ -342,7 +342,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getCritGroupOrder() {
-        return critGroupOrder;
+        return critGroupOrder == null ? 0 : critGroupOrder;
     }
 
     public void setCritGroupOrder(Long critGroupOrder) {
@@ -350,7 +350,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getCritCodeOrder() {
-        return critCodeOrder;
+        return critCodeOrder == null ? 0 : critCodeOrder;
     }
 
     public void setCritCodeOrder(Long critCodeOrder) {

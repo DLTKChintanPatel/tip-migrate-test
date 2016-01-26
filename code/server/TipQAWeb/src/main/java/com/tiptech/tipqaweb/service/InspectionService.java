@@ -42,6 +42,7 @@ import com.tiptech.tipqaweb.dto.helper.DTOHelper;
 import com.tiptech.tipqaweb.util.CalculationHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -678,18 +679,29 @@ public class InspectionService {
     private List<InspectionCriteriaDTO> filterSpecificCriteria(List<IpCriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType) throws Exception {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCriteriaList.size());
         for (IpCriteriaIntfc ipCriteria : ipCriteriaList) {
-
+//            assert (ipCriteria != null) : "Unexpected Scenario - ipCriteria is NULL";
             boolean loadThisCrit = true;
             boolean loadCritHidden = false;
 
-            int qtyCompare = ((new BigDecimal(0L)).compareTo(ipCriteria.getQuantity()));
             
-            BigDecimal totalQuantity = ipCriteria.getQuantityCount().add(new BigDecimal(lotQty));
-
-            int totalQtyCompare = totalQuantity.compareTo(ipCriteria.getQuantity());
-
-            BigDecimal qtyCountPlusOne = ipCriteria.getQuantityCount().add(new BigDecimal(1L));
-            int qtyPlusOneCompare = qtyCountPlusOne.compareTo(ipCriteria.getQuantity());
+            BigDecimal totalQuantity = new BigDecimal(0L);
+            if (lotQty != null){
+                totalQuantity = new BigDecimal(lotQty);                      
+            }
+            BigDecimal qtyCountPlusOne = new BigDecimal(0L);
+            if (ipCriteria.getQuantityCount() != null) {
+                totalQuantity = ipCriteria.getQuantityCount().add(new BigDecimal(lotQty));
+                qtyCountPlusOne = ipCriteria.getQuantityCount().add(new BigDecimal(1L));
+            }
+            int qtyCompare = 0;
+            int totalQtyCompare = 0;
+            int qtyPlusOneCompare = 0;
+            if (ipCriteria.getQuantity() != null) {
+                   qtyCompare = ((new BigDecimal(0L)).compareTo(ipCriteria.getQuantity()));
+                   totalQtyCompare = totalQuantity.compareTo(ipCriteria.getQuantity());
+                   qtyPlusOneCompare = qtyCountPlusOne.compareTo(ipCriteria.getQuantity());
+            }
+            
             Date currentDBDate = dateUtils.getCurrentDBDate();
             if (("S".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateNextLoad().after(currentDBDate)))) {
                 loadThisCrit = false;
@@ -697,13 +709,13 @@ public class InspectionService {
             if (("E".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateExpires().before(currentDBDate)))) {
                 loadThisCrit = false;
             }
-            if (("E".equals(ipCriteria.getPeriodType()) && (qtyCompare == -1) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == 1))) {
+            if (("E".equals(ipCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == 1))) {
                 loadThisCrit = false;
             }
             if (("E".equals(ipCriteria.getPeriodType()) && ("L".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == 1))) {
                 loadThisCrit = false;
             }
-            if (("Q".equals(ipCriteria.getPeriodType()) && ("P".equals(ipCriteria.getQuantityType())) && (qtyCompare == -1))) {
+            if (("Q".equals(ipCriteria.getPeriodType()) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == -1))) {
                 loadCritHidden = true;
             }
             if (("Q".equals(ipCriteria.getPeriodType()) && ("L".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == -1))) {
@@ -922,23 +934,27 @@ public class InspectionService {
 
         if (saveInspectionRowRequestDTO.isIsCriteriaRowSaving()) {
             for (InspectionSaveCritDTO inspectionSaveCritDTO : saveInspectionRowRequestDTO.getIpCrit()) {
-                if (inspectionSaveCritDTO.isIsTextRevised() && !inspectionSaveCritDTO.isIsBlankInstRevised()) {
-                    long resultMtsn = memoService.saveMemo("IP", saveInspectionRowRequestDTO.getBusinessUnit(), inspectionSaveCritDTO.getResult(), inspectionSaveCritDTO.getResultMtsn());
-                    inspectionSaveCritDTO.setResultMtsn(resultMtsn);
-                }
-                if (inspectionSaveCritDTO.isIsBlankInstRevised()) {
-                    long resultMtsn = memoService.saveMemo("IP", saveInspectionRowRequestDTO.getBusinessUnit(), inspectionSaveCritDTO.getResult(), 0L);
-                    inspectionSaveCritDTO.setResultMtsn(resultMtsn);
-                }
-
                 IpResult ipResult = new IpResult();
                 if (inspectionSaveCritDTO.isIsNewCriteriaRow()) {
                     ipResult.setRevisionDate(null);
                 } else {
                     ipResult = inspectionDAO.getIpResult(inspectionSaveCritDTO.getBusinessUnit(), ipRecord.getIpsn(), inspectionSaveCritDTO.getCritCode(), inspectionSaveCritDTO.getCritRev(), inspectionSaveCritDTO.getCritSN());
-                    ipResult.setRevisionDate(currentDBDate);
+                    ipResult.setRevisionDate(currentDBDate);                    
                 }
 
+                if (inspectionSaveCritDTO.isIsTextRevised() && !inspectionSaveCritDTO.isIsBlankInstRevised()) {
+                    long resultMtsn = memoService.saveMemo("IP", saveInspectionRowRequestDTO.getBusinessUnit(), inspectionSaveCritDTO.getResult(), inspectionSaveCritDTO.getResultMtsn());
+                    inspectionSaveCritDTO.setResultMtsn(resultMtsn);
+                } else {
+                    if (inspectionSaveCritDTO.isIsBlankInstRevised()) {
+                        long resultMtsn = memoService.saveMemo("IP", saveInspectionRowRequestDTO.getBusinessUnit(), inspectionSaveCritDTO.getResult(), 0L);
+                        inspectionSaveCritDTO.setResultMtsn(resultMtsn);
+                    } else {
+                        inspectionSaveCritDTO.setResultMtsn(ipResult.getResultMtsn());  //View does not keep an updated copy of the resultMtsn value.  So overrwite the value from the view.                 
+                    }
+                }
+//                String[] ignoreProps = {"resultMtsn"};
+//                PropertyHelper.copyProperties(ipResult, inspectionSaveCritDTO, ignoreProps);
                 BeanUtils.copyProperties(ipResult, inspectionSaveCritDTO);
                 ipResult.setIpsn(saveInspectionRowRequestDTO.getIpsn());
                 ipResult.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());

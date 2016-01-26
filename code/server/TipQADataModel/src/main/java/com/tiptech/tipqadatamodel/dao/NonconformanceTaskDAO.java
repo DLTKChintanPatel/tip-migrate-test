@@ -53,7 +53,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
     }
     
     public List<TaskPlanDataDTO> getTaskPlanData(String businessUnit, String masterBusinessUnit, Long ncsn) throws Exception{
-        if (businessUnit == null || masterBusinessUnit == null || ncsn == null){
+        if (businessUnit == null || ncsn == null){
             return null;//Malformed input.
         }
         //Build the query string:

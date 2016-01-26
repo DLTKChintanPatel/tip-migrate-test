@@ -35,7 +35,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
     }
     
     public List<NCLetterDTO> getNonconformanceLetterInfo(String businessUnit, String masterBusinessUnit, Long ncsn) throws Exception{
-        if (businessUnit == null || masterBusinessUnit == null){
+        if (businessUnit == null){
             return null;//Malformed input.
         }
         if (ncsn == null){
@@ -195,7 +195,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
     }
     
     public Boolean isTaskPlanComplete(String businessUnit, String masterBusinessUnit, Long ncsn) throws Exception{
-        if (businessUnit == null || masterBusinessUnit == null || ncsn == null){
+        if (businessUnit == null || ncsn == null){
             return false;//Malformed input.
         }
         //Build the query string:
@@ -230,7 +230,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
     }
     
     public List<String[]> getAffectedNCSerials(String businessUnit, String masterBusinessUnit, Long ncsn){
-        if (businessUnit == null || masterBusinessUnit == null || ncsn == null){
+        if (businessUnit == null || ncsn == null){
             return null;//Malformed input.
         }
         //Build the query string:

@@ -14,7 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class NonconformanceListDAO extends BaseDAO{
     
     public List<NonconformanceListDTO> getNonconformanceList(String atRework, String businessUnit, String masterBusinessUnit, String serials, String orderNum, String operation, String stepOrder, String subStepOrder, String partNum) throws Exception{
-        if (businessUnit == null || masterBusinessUnit == null || orderNum == null){
+        if (businessUnit == null || orderNum == null){
             return null;//Malformed input.
         }
         //Build the query string:

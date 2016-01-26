@@ -81,7 +81,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
     }
     
     public List<FindApprGrpResponseDTO> getApprovals(String moduleType, String businessUnit, String masterBusinessUnit, String approvalGroup, String description) throws Exception{
-        if (businessUnit == null || masterBusinessUnit == null){
+        if (businessUnit == null){
             return null;//Malformed input.
         }
         //Build the query string:

@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class CriteriaDAO extends BaseDAO{
     
     public List<CommonCriteriaLookupDTO> lookupCommonCriteria(String businessUnit, String masterBusinessUnit) throws Exception{
-        if (businessUnit == null || masterBusinessUnit == null){
+        if (businessUnit == null){
             return null;//Malformed input.
         }
         //Build the query string:
