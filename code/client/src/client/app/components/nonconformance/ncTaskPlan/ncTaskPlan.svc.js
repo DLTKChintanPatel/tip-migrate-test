@@ -55,7 +55,7 @@ class NcTaskPlanService {
     }
     setNonconformanceTask(taskPlanDto, resultsText, originalResultsText) {
         $log.info('NcTaskPlanService::setNonconformanceTask [taskPlanDto, resultsText, originalResultsText]', [taskPlanDto, resultsText, originalResultsText]);
-        debugger;
+
         const request = new NonconformanceTaskSaveRequestDto();
 
         request.businessUnit = this.userData.businessUnit;
@@ -68,13 +68,17 @@ class NcTaskPlanService {
         request.resultsText = resultsText;
         request.taskComplete = taskPlanDto.taskComplete;
         request.tpsn = taskPlanDto.tpsn;
-        request.updateDateCompleted = taskPlanDto.inspectComplete !== taskPlanDto.inspectCompleteOriginal;
-        request.updateDateInspected = taskPlanDto.updateDateInspected !== taskPlanDto.updateDateInspectedOriginal;
-        if (request.updateDateCompleted || request.updateDateInspected) {
-            debugger;
-        } else {
-            debugger;
+
+        //request.updateDateCompleted = taskPlanDto.inspectComplete !== taskPlanDto.inspectCompleteOriginal;
+        //request.updateDateInspected = taskPlanDto.updateDateInspected !== taskPlanDto.updateDateInspectedOriginal;
+
+        if (request.taskComplete) {
+            request.updateDateCompleted = true;
         }
+        if (request.inspectComplete) {
+            request.updateDateInspected = true;
+        }
+
         $log.info('setNonconformanceTask: request', request);
 
         return this.dataService.nonconformanceTaskSave(request)

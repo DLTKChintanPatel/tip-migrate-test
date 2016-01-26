@@ -62,42 +62,30 @@ class NcTaskPlanController extends NonConformanceController {
         this.skillLevels = null;
         this.ncTaskPlanService = ncTaskPlanService;
         this.ncGridConfiguration = null;
+        this.gridDataSourceConfiguration = null;
         this.getNCTaskPlan();
     }
-    isTaskPlanComplete() {
-        //If autoCloseAfterTaskPlan = 'T'
-        if (this.isAutoCloseAfterTaskPlan) {
-            $log.info('AutoCloseAfterTaskPlan');
-            //then determine if the Task Plan is complete.
-            //  Loop through all the Task Plan rows and evaulate each row that
-            //      if (taskPlanType = 'T' or taskPlanType = 'B') then taskComplete = 'T' and
-            //      if (taskPlanType = 'I' or taskPlanType = 'B') then inspectComplete = 'T'.
-            //If all rows pass this condition then the Task Plan is complete.
-            // return back to the calling form (NC Closure screen) that the Task Plan is complete.  (i.e. taskPlanComplete = true).
+    changeRow(data) {
 
-
-            // If any of the task plans and inspections are not checked then the task plan is not complete
-            // https://lodash.com/docs#every
-            // Checks if predicate returns truthy for all elements of collection.
-            // Iteration is stopped once predicate returns falsey. The predicate is invoked with three arguments: (value, index|key, collection).
-            const val = lodash.every(this.gridDataSourceConfiguration,
-                function(value, key, collection) {
-                    const taskPlanType = value.taskPlanType.toLowerCase();
-                    const isTaskComplete = (taskPlanType === 't' || taskPlanType === 'b') ? value.taskCompleteBool : true;
-                    const isInspectionComplete = (taskPlanType === 'i' || taskPlanType === 'b') ? value.inspectCompleteBool : true;
-                    return (isTaskComplete && isInspectionComplete);
-                });
-            $log.info('is the task plan complete?', val);
-            return val;
-        } else {
-            $log.info('Do not AutoCloseAfterTaskPlan');
-            return null;
-        }
     }
-    navToEditNc() {
-        $log.info('NcTaskPlanController::navToEditNc');
-        // TODO call save on currently selected row
-        this.navigateToClosure();
+    getNCTaskPlan() {
+        $log.info('NcTaskPlanController::getNCTaskPlan');
+        this.ncTaskPlanService.getNonconformanceTask(this.nonconformCloseResponseDto)
+            .then(nonconformanceTaskLoadResponseDtoData => {
+                this.skillLevels = nonconformanceTaskLoadResponseDtoData.skillLevels;
+                for (let i = 0; i < nonconformanceTaskLoadResponseDtoData.taskPlanData.length; i++) {
+                    //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskCompleteBool = (nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskComplete === 'T' ? true : false);
+                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskCompleteOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskComplete;
+
+                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectCompleteBool = (nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectComplete === 'T' ? true : false);
+                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectCompleteOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectComplete;
+
+                    //nonconformanceTaskLoadResponseDtoData.taskPlanData[i].resultsTextOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].resultsText;
+                }
+                this.gridDataSourceConfiguration = nonconformanceTaskLoadResponseDtoData.taskPlanData;
+                this.ncGridConfiguration = this.gridConfiguration;
+            });
     }
     get gridConfiguration() {
         $log.info('NcTaskPlanController::gridConfiguration');
@@ -228,22 +216,35 @@ class NcTaskPlanController extends NonConformanceController {
         };
         return result;
     }
-    //The Task Complete and Inspection Complete grid column cells will become editable based on this logic.
-    //  If taskPlanType = 'T' then
-    //      Set the Task Complete column to editable.
-    //      Set the Inspection Complete column read only.
-    //  If taskPlanType = 'I' then
-    //      Set the Task Complete column to read only.
-    //      Set the Inspection Complete column to editable.
-    //  If taskPlanType = 'B' then
-    //      Set the Task Complete column to editable.
-    //      Set the Inspection Complete column to editable.
+    isInspectionCompleteEditable(taskPlanType) {
+        switch (taskPlanType) {
+        case 'T':
+            return false;
+        case 'I':
+            return true;
+        case 'B':
+            return true;
+        default:
+            $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
+            return false;
+        }
+    }
     isTaskCompleteEditable(taskPlanType, blah) {
+        //The Task Complete and Inspection Complete grid column cells will become editable based on this logic.
+        //  If taskPlanType = 'T' then
+        //      Set the Task Complete column to editable.
+        //      Set the Inspection Complete column read only.
+        //  If taskPlanType = 'I' then
+        //      Set the Task Complete column to read only.
+        //      Set the Inspection Complete column to editable.
+        //  If taskPlanType = 'B' then
+        //      Set the Task Complete column to editable.
+        //      Set the Inspection Complete column to editable.
         $log.info('isTaskCompleteEditable', taskPlanType);
         if (!taskPlanType) {
             return false;
         }
-        debugger;
+
         if (this.ncStatus.toLowerCase() === 'wcl' && this.isAllowEditKeyTaskData) {
             switch (taskPlanType) {
             case 'T':
@@ -260,109 +261,60 @@ class NcTaskPlanController extends NonConformanceController {
             return false;
         }
     }
-    isInspectionCompleteEditable(taskPlanType) {
-        switch (taskPlanType) {
-        case 'T':
-            return false;
-        case 'I':
-            return true;
-        case 'B':
-            return true;
-        default:
-            $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
-            return false;
-        }
-    }
+    isTaskPlanComplete() {
+        //If autoCloseAfterTaskPlan = 'T'
+        if (this.isAutoCloseAfterTaskPlan) {
+            $log.info('AutoCloseAfterTaskPlan');
+            //then determine if the Task Plan is complete.
+            //  Loop through all the Task Plan rows and evaulate each row that
+            //      if (taskPlanType = 'T' or taskPlanType = 'B') then taskComplete = 'T' and
+            //      if (taskPlanType = 'I' or taskPlanType = 'B') then inspectComplete = 'T'.
+            //If all rows pass this condition then the Task Plan is complete.
+            // return back to the calling form (NC Closure screen) that the Task Plan is complete.  (i.e. taskPlanComplete = true).
 
-    // save changes and upgrade deselected row
-    onSelectionChanged(e) {
-        $log.info('NcTaskPlanController::onSelectionChanged e', e);
-        //If navigating from one selection to another, send modifications from previously selected row to the database.
-        if (e.currentDeselectedRowKeys.length > 0) {
-            var deselectedRow = e.currentDeselectedRowKeys[0];
-            $log.info('onSelectionChanged away from: ', e.currentDeselectedRowKeys);
-            //if (!deselectedRow.updateDateCompleted &&
-            //    !deselectedRow.updateDateInspected &&
-            //    this.vm.resultsMemo === this.vm.resultsMemoOriginal) {
-            //    $log.info("nothing has changed so don't call the server");
-            //    return;
-            //}
 
-            // taskPlanDto
-            this.vm.setNCTaskPlan(deselectedRow)
-                .then(nonconformanceTaskSaveResponseDto => {
-                    if (!deselectedRow) {
-                        //
-                    }
-                    if (!nonconformanceTaskSaveResponseDto) {
-                        return;
-                    }
-                    $log.info('onSelectionChanged', [nonconformanceTaskSaveResponseDto, e]);
-
-                    deselectedRow.tpsn = nonconformanceTaskSaveResponseDto.tpsn;
-                    deselectedRow.resultMtsn = nonconformanceTaskSaveResponseDto.resultMtsn;
-                    deselectedRow.dateCompleted = nonconformanceTaskSaveResponseDto.dateCompleted;
-                    deselectedRow.dateInspected = nonconformanceTaskSaveResponseDto.dateInspected;
-
-                    this.vm.getNCTaskPlan();
+            // If any of the task plans and inspections are not checked then the task plan is not complete
+            // https://lodash.com/docs#every
+            // Checks if predicate returns truthy for all elements of collection.
+            // Iteration is stopped once predicate returns falsey. The predicate is invoked with three arguments: (value, index|key, collection).
+            const val = lodash.every(this.gridDataSourceConfiguration,
+                function(value, key, collection) {
+                    const taskPlanType = value.taskPlanType.toLowerCase();
+                    const isTaskComplete = (taskPlanType === 't' || taskPlanType === 'b') ? value.taskCompleteBool : true;
+                    const isInspectionComplete = (taskPlanType === 'i' || taskPlanType === 'b') ? value.inspectCompleteBool : true;
+                    return (isTaskComplete && isInspectionComplete);
                 });
+            $log.info('is the task plan complete?', val);
+            return val;
         } else {
-            $log.info('onSelectionChanged away from nothing apparently');
+            $log.info('Do not AutoCloseAfterTaskPlan');
+            return null;
         }
     }
-    onContentReady(e) {
-        $log.info('NcTaskPlanController::onContentReady', e);
-        //TODO implement selection of first row... wasn't loading the memo correctly
-
-        //e.component.selectRowsByIndexes(0);
-        //var selectedRowKey = e.component.getKeyByRowIndex(0);
-        //$log.info('Selected row keys are : ', selectedRowKey);
-    }
-
-    // get the memos for the selected row
-    // set readonly flag for result memo
-    // set header values
-    onRowClick(e) {
-        //As the user navigates from row to row on the grid the view will update based on the grid row selected.
-        //The Dispostion Task Instruction memo text area and Attachment bar will update.
-        //Call getMemoText service using the taskPlanMtsn, businessUnit, moduleTpe = 'NC' and rStatus = 'A'. (getMemoText Issue 31035 - attachments will be handled by issue 31036)
-
-        $log.info('NcTaskPlanController:: onRowClick: e, this.vm', [e, this.vm]);
-
-        //Dealing with a bug where editing a cell on cell click will cause e.key == null.
-        //function isUndefinedOrNull(obj) {
-        //    return !angular.isDefined(obj) || obj === null;
-        //}
-
-        //if (isUndefinedOrNull(e.data)) {
-
-        //    return;
-        //}
-
-        const data = e.data;
-        this.vm.dispositionCode = data.disposition;
-        this.vm.dispositionCauseDescription = data.disLongDesc;
+    loadNonGridFieldsBasedOffOfRowData(data) {
+        this.dispositionCode = data.disposition;
+        this.dispositionCauseDescription = data.disLongDesc;
         $log.info('disposition data', [data.disposition, data.disLongDesc]);
 
         // The Results text area will not be allowed to be edited if taskComplete or inspectComplete = 'T'.
-        this.vm.resultsMemoIsReadOnly = data.taskCompleteBool || data.inspectCompleteBool;
-        $log.info('resultsMemoIsReadOnly', this.vm.resultsMemoIsReadOnly);
+        this.resultsMemoIsReadOnly = data.taskCompleteBool || data.inspectCompleteBool;
+        $log.info('resultsMemoIsReadOnly', this.resultsMemoIsReadOnly);
 
         //The Dispostion Task Instruction memo text area and...
         // TODO: Attachment bar will update.
         //taskPlanMtsn
 
-        this.vm.ncTaskPlanService.getMemoText(data.taskPlanMtsn)
+        this.ncTaskPlanService.getMemoText(data.taskPlanMtsn)
             .then(response => {
-                this.vm.dispositionTaskInstructionsMemo = response.text;
+                this.dispositionTaskInstructionsMemo = response.text;
             });
 
         //The Results memo text area and ...
         // TODO: Attachment bar will update.
         //resultMtsn,
-        this.vm.ncTaskPlanService.getMemoText(data.resultMtsn)
+        this.ncTaskPlanService.getMemoText(data.resultMtsn)
             .then(response => {
-                this.vm.resultsMemo = this.vm.resultsMemoOriginal = response.text;
+                this.resultsMemo = this.resultsMemoOriginal = response.text;
             });
     }
     onCellClick(clickedCell) {
@@ -425,28 +377,28 @@ class NcTaskPlanController extends NonConformanceController {
         //      Set the Inspection Complete column to editable.
         const isTaskCompleteEditable = function(taskPlanType) {
             switch (taskPlanType) {
-                case 'T':
-                    return true;
-                case 'I':
-                    return false;
-                case 'B':
-                    return true;
-                default:
-                    $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
-                    return false;
+            case 'T':
+                return true;
+            case 'I':
+                return false;
+            case 'B':
+                return true;
+            default:
+                $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                return false;
             }
         };
         const isInspectionCompleteEditable = function(taskPlanType) {
             switch (taskPlanType) {
-                case 'T':
-                    return false;
-                case 'I':
-                    return true;
-                case 'B':
-                    return true;
-                default:
-                    $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
-                    return false;
+            case 'T':
+                return false;
+            case 'I':
+                return true;
+            case 'B':
+                return true;
+            default:
+                $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
+                return false;
             }
         };
 
@@ -498,32 +450,109 @@ class NcTaskPlanController extends NonConformanceController {
         }
 
     }
-    getNCTaskPlan() {
-        $log.info('NcTaskPlanController::getNCTaskPlan');
-        this.ncTaskPlanService.getNonconformanceTask(this.nonconformCloseResponseDto)
-            .then(nonconformanceTaskLoadResponseDtoData => {
-                this.skillLevels = nonconformanceTaskLoadResponseDtoData.skillLevels;
-                for (let i = 0; i < nonconformanceTaskLoadResponseDtoData.taskPlanData.length; i++) {
-                    //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
-                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskCompleteBool = (nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskComplete === 'T' ? true : false);
-                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskCompleteOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskComplete;
-
-                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectCompleteBool = (nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectComplete === 'T' ? true : false);
-                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectCompleteOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectComplete;
-
-                    //nonconformanceTaskLoadResponseDtoData.taskPlanData[i].resultsTextOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].resultsText;
-                }
-                this.gridDataSourceConfiguration = nonconformanceTaskLoadResponseDtoData.taskPlanData;
-                this.ncGridConfiguration = this.gridConfiguration;
-            });
+    onClickOk() {
+        $log.info('NcTaskPlanController::navToEditNc');
+        // TODO call save on currently selected row
+        this.navigateToClosure();
     }
-    setNCTaskPlan(taskPlanDto) {
-        $log.info('setNCTaskPlan::setNCTaskPlan taskPlanDto', taskPlanDto);
+    onContentReady(e) {
+        $log.info('NcTaskPlanController::onContentReady', e);
+        const selectedRowKeys = e.component.getSelectedRowKeys();
+        if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
+            e.component.selectRowsByIndexes(0);
+        }
+        $log.info('selected row data', e.component.getSelectedRowsData()[0]);
+        const data = e.component.getSelectedRowsData()[0];
+        this.vm.loadNonGridFieldsBasedOffOfRowData(data);
+    }
+    onRowClick(e) {
+        // get the memos for the selected row
+        // set readonly flag for result memo
+        // set header values
 
-        //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+        //As the user navigates from row to row on the grid the view will update based on the grid row selected.
+        //The Dispostion Task Instruction memo text area and Attachment bar will update.
+        //Call getMemoText service using the taskPlanMtsn, businessUnit, moduleTpe = 'NC' and rStatus = 'A'. (getMemoText Issue 31035 - attachments will be handled by issue 31036)
+
+        // if the current index is the incoming index then
+        $log.info('NcTaskPlanController:: onRowClick: e, this.vm', [e, this.vm]);
+
+        //if (e.data) {
+        //
+        //    this.vm.loadNonGridFieldsBasedOffOfRowData(e.data);
+        //} else {
+        //
+        //    this.vm.loadNonGridFieldsBasedOffOfRowData(e.component.getSelectedRowsData()[0]);
+        //}
+
+    }
+    onSelectionChanged(e) {
+        // save changes and upgrade deselected row
+        // Save Data
+        //this.saveData(e.selectedRowsData[0]);
+        // Change Row
+        //this.changeRow(e.selectedRowsData[0]);
+        //
+        //return;
+        $log.info('NcTaskPlanController::onSelectionChanged e', e);
+        //If navigating from one selection to another, send modifications from previously selected row to the database.
+        if (e.currentDeselectedRowKeys.length > 0) {
+            var deselectedRow = e.currentDeselectedRowKeys[0];
+            $log.info('onSelectionChanged away from: ', e.currentDeselectedRowKeys);
+            //if (!deselectedRow.updateDateCompleted &&
+            //    !deselectedRow.updateDateInspected &&
+            //    this.vm.resultsMemo === this.vm.resultsMemoOriginal) {
+            //    $log.info("nothing has changed so don't call the server");
+            //    return;
+            //}
+
+            // taskPlanDto
+            this.vm.saveData(deselectedRow);
+            //        .then(nonconformanceTaskSaveResponseDto => {
+            //            if (!deselectedRow) {
+            //                //
+            //            }
+            //            if (!nonconformanceTaskSaveResponseDto) {
+            //                return;
+            //            }
+            //            $log.info('onSelectionChanged', [nonconformanceTaskSaveResponseDto, e]);
+
+            //            deselectedRow.tpsn = nonconformanceTaskSaveResponseDto.tpsn;
+            //            deselectedRow.resultMtsn = nonconformanceTaskSaveResponseDto.resultMtsn;
+            //            deselectedRow.dateCompleted = nonconformanceTaskSaveResponseDto.dateCompleted;
+            //            deselectedRow.dateInspected = nonconformanceTaskSaveResponseDto.dateInspected;
+
+            //            //this.vm.getNCTaskPlan();
+            //        });
+            //} else {
+            //    $log.info('onSelectionChanged away from nothing apparently');
+            //}
+
+            if (e.data) {
+
+                this.vm.loadNonGridFieldsBasedOffOfRowData(e.data);
+            } else {
+
+                this.vm.loadNonGridFieldsBasedOffOfRowData(e.component.getSelectedRowsData()[0]);
+            }
+        }
+    }
+    saveData(taskPlanDto) {
+        $log.info('NcTaskPlanController::saveData taskPlanDto', taskPlanDto);
         const resultsText = this.resultsMemo;
         const resultsMemoOriginal = this.resultsMemoOriginal;
-        return this.ncTaskPlanService.setNonconformanceTask(taskPlanDto, resultsText, resultsMemoOriginal);
+        return null;
+        return this.ncTaskPlanService.setNonconformanceTask(taskPlanDto, resultsText, resultsMemoOriginal)
+            .then(responseData => {
+                $log.error('saveData Result [responseData, taskPlanDto]', [responseData, taskPlanDto]);
+
+                taskPlanDto.tpsn = responseData.tpsn;
+                taskPlanDto.resultMtsn = responseData.resultMtsn;
+                taskPlanDto.dateCompleted = responseData.dateCompleted;
+                taskPlanDto.dateInspected = responseData.dateInspected;
+
+                // this.gridDataSourceConfiguration.
+            });
     }
 }
 
