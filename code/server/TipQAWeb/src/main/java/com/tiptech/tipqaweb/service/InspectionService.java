@@ -335,6 +335,7 @@ public class InspectionService {
         BeanUtils.copyProperties(c, dto);
         BeanUtils.copyProperties(c, ipNumResult);
         c.setRowOrder(ipNumResult.getDisplayNumber());
+        c.setSerialNumber(ipNumResult.getSerialNum());
         return c;
     }
     

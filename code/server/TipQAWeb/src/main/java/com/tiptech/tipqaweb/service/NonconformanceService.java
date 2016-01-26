@@ -812,6 +812,7 @@ public class NonconformanceService {
             ncline.setBusinessUnit(aBusinessUnit);
             ncline.setNcLetter(ncLetter);
             ncline.setDefectQty(defect.getFailQty());
+            ncline.setLineQty(BigDecimal.valueOf(defect.getSerials().size()));
             ncline.setSerials(defect.getSerials());
             ncline.setDefectLocation(defect.getDefectLocation());
             ncline.setModLinkFrom(defect.getModLinkFrom());
