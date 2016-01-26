@@ -74,12 +74,15 @@ class NcTaskPlanController extends NonConformanceController {
             .then(nonconformanceTaskLoadResponseDtoData => {
                 this.skillLevels = nonconformanceTaskLoadResponseDtoData.skillLevels;
                 for (let i = 0; i < nonconformanceTaskLoadResponseDtoData.taskPlanData.length; i++) {
+                    const taskPlan = nonconformanceTaskLoadResponseDtoData.taskPlanData[i];
                     //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
-                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskCompleteBool = (nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskComplete === 'T' ? true : false);
-                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskCompleteOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].taskComplete;
+                    taskPlan.taskCompleteBool = (taskPlan.taskComplete === 'T' ? true : false);
+                    taskPlan.taskCompleteOriginal = taskPlan.taskComplete;
+                    taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType);
 
-                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectCompleteBool = (nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectComplete === 'T' ? true : false);
-                    nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectCompleteOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].inspectComplete;
+                    taskPlan.inspectCompleteBool = (taskPlan.inspectComplete === 'T' ? true : false);
+                    taskPlan.inspectCompleteOriginal = taskPlan.inspectComplete;
+                    taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType);
 
                     //nonconformanceTaskLoadResponseDtoData.taskPlanData[i].resultsTextOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].resultsText;
                 }
@@ -142,8 +145,14 @@ class NcTaskPlanController extends NonConformanceController {
                 allowEditing: true,
                 // If allowEditKeyTaskData = 'T' and ncStatus = 'WCL' then the Task Complete and Inspection Complete grid columns are editable.
                 // Else those two columns are read only.
-                cssClass: (this.ncStatus === 'WCL' && this.allowEditKeyTaskData === 'T') ? '' : 'readonly',
+                //cssClass: (this.ncStatus === 'WCL' && this.allowEditKeyTaskData === 'T') ? '' : 'readonly',
+                //cellTemplate: 'taskCompleteCellTemplate',
                 width: 65,
+                //dataType: 'boolean',
+                //cellTemplate: function(container, options) {
+                //    $log.info('Task Complete [container, options]', [container, options]);
+                //    //debugger;
+                //},
                 dataType: 'boolean'
             }, {
                 alignment: 'center',
@@ -152,7 +161,7 @@ class NcTaskPlanController extends NonConformanceController {
                 allowEditing: true,
                 // If allowEditKeyTaskData = 'T' and ncStatus = 'WCL' then the Task Complete and Inspection Complete grid columns are editable.
                 // Else those two columns are read only.
-                cssClass: (this.ncStatus === 'WCL' && this.allowEditKeyTaskData === 'T') ? '' : 'readonly',
+                //cssClass: (this.ncStatus === 'WCL' && this.allowEditKeyTaskData === 'T') ? '' : 'readonly',
                 width: 68,
                 dataType: 'boolean'
             }, {
@@ -213,7 +222,7 @@ class NcTaskPlanController extends NonConformanceController {
             //},
             //onRowClick: this.onRowClick,
             onSelectionChanged: this.onSelectionChanged,
-            //onContentReady: this.onContentReady,
+            onContentReady: this.onContentReady,
             paging: { pageSize: 5 },
             rowAlternationEnabled: true,
             selection: { mode: 'single' },
@@ -222,12 +231,12 @@ class NcTaskPlanController extends NonConformanceController {
         return result;
     }
     isInspectionCompleteEditable(taskPlanType) {
-        switch (taskPlanType) {
-        case 'T':
+        switch (taskPlanType.toLowerCase()) {
+        case 't':
             return false;
-        case 'I':
+        case 'i':
             return true;
-        case 'B':
+        case 'b':
             return true;
         default:
             $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
@@ -235,23 +244,15 @@ class NcTaskPlanController extends NonConformanceController {
         }
     }
     isTaskCompleteEditable(taskPlanType) {
-        $log.info('isTaskCompleteEditable', taskPlanType);
-        if (!taskPlanType) {
+        switch (taskPlanType.toLowerCase()) {
+        case 't':
+            return true;
+        case 'i':
             return false;
-        }
-        if (this.ncStatus.toLowerCase() === 'wcl' && this.isAllowEditKeyTaskData) {
-            switch (taskPlanType) {
-            case 'T':
-                return true;
-            case 'I':
-                return false;
-            case 'B':
-                return true;
-            default:
-                $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
-                return false;
-            }
-        } else {
+        case 'b':
+            return true;
+        default:
+            $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
             return false;
         }
     }
@@ -292,6 +293,9 @@ class NcTaskPlanController extends NonConformanceController {
         this.ncTaskPlanService.getMemoText(data.resultMtsn)
             .then(response => {
                 this.resultsMemo = this.resultsMemoOriginal = response.text;
+                if (this.vm) {
+                    this.vm.resultsMemo = this.vm.resultsMemoOriginal = response.text;
+                }
             });
     }
     onCellClick(clickedCell) {
@@ -331,7 +335,7 @@ class NcTaskPlanController extends NonConformanceController {
             // TODO show warning
             //window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
         }
-        debugger;
+
         if (angular.equals(dataField, 'inspectCompleteBool')) {
             if (this.vm.isInspectionCompleteEditable(data.taskPlanType)) {
                 if (hazSkillz) {
@@ -446,5 +450,3 @@ export default NcTaskPlanController;
 //-------------------------------------------------------------------At this point-------------------------------------------------------------------------
 // Also on grid row navigation, save any updates to the grid or Results memo (text area).
 // Set isResultTextRevised  = 'T' if the Result text was changed.
-
-
