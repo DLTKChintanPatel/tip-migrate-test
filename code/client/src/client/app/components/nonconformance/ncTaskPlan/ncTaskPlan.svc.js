@@ -11,13 +11,6 @@ class NcTaskPlanService {
         this.userData = this.dataService.getUser().getUserData();
         this.$q = $q;
     }
-
-    // mtsn, moduleType, rStatus
-    //request.businessUnit = this.userData.businessUnit;
-    //request.mtsn = data.mtsn;
-    //request.masterBusinessUnit = this.userData.masterBusinessUnit;
-    //request.moduleType = data.moduleType;
-    //request.rStatus = data.rStatus;
     getMemoText(mtsn) {
         const memoRequestDto = new MemoRequestDto();
         memoRequestDto.businessUnit = this.userData.businessUnit;
@@ -28,20 +21,8 @@ class NcTaskPlanService {
         return this.dataService.getMemo(memoRequestDto)
             .then(result => { return result.data });
     }
-
-    //getMemoText(memoRequestDto) {
-
-    //    return this.dataService.getMemo(memoRequestDto)
-    //        .then(result => { return result.data });
-    //}
     getNonconformanceTask(nonconformCloseResponseDto) {
-        //The view will call the server task plan method using the current logged in users'
-        //"loginID" (jpc) and
-        //"businessUnit" ('DEM')
-        //"ncsn" (12225)
-
         const request = new NonconformanceTaskLoadRequestDto();
-        //const userData = this.dataService.getUser().getUserData();
 
         request.businessUnit = this.userData.businessUnit;
         request.loginId = this.userData.loginId;
@@ -59,9 +40,7 @@ class NcTaskPlanService {
         const request = new NonconformanceTaskSaveRequestDto();
 
         request.businessUnit = this.userData.businessUnit;
-        request.completedBy = taskPlanDto.completedBy;
         request.inspectComplete = taskPlanDto.inspectComplete;
-        request.inspectedBy = this.userData.loginId;
         request.isResultTextRevised = originalResultsText !== resultsText ? 'T' : 'F';
         request.ncsn = taskPlanDto.ncsn;
         request.ncTaskPlanPk = taskPlanDto.ncTaskPlanPk;
@@ -69,18 +48,24 @@ class NcTaskPlanService {
         request.taskComplete = taskPlanDto.taskComplete;
         request.tpsn = taskPlanDto.tpsn;
 
-        //request.updateDateCompleted = taskPlanDto.inspectComplete !== taskPlanDto.inspectCompleteOriginal;
-        //request.updateDateInspected = taskPlanDto.updateDateInspected !== taskPlanDto.updateDateInspectedOriginal;
-
-        if (request.taskComplete) {
+        if (taskPlanDto.taskCompleteBool) {
             request.updateDateCompleted = true;
+            request.completedBy = taskPlanDto.completedBy;
+        } else {
+            request.completedBy = '';
+            request.updateDateCompleted = false;
         }
-        if (request.inspectComplete) {
+
+        if (taskPlanDto.inspectCompleteBool) {
             request.updateDateInspected = true;
+            request.inspectedBy = this.userData.loginId;
+        } else {
+            request.inspectedBy = '';
+            request.updateDateInspected = false;
         }
 
         $log.info('setNonconformanceTask: request', request);
-
+        debugger;
         return this.dataService.nonconformanceTaskSave(request)
             .then(response => {
 
