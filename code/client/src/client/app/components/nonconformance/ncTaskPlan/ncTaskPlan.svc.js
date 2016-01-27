@@ -102,7 +102,8 @@ class NcTaskPlanService {
         request.tpsn = taskPlanDto.tpsn;
 
         // TODO the server should clear the date if the datecompleted or the inspectioncompleted
-        // changes from true to false but it can't do that right now.
+        // changes from true to false but it can't do that right now so the client code doesn't
+        // reflect that ability
 
         // TASK COMPLETE
         // it's true, editable and has changed
@@ -115,6 +116,7 @@ class NcTaskPlanService {
             request.updateDateCompleted = false;
         }
 
+        // INSPECT Complete
         // it's true, editable and has changed
         if (taskPlanDto.inspectCompleteBool
             && taskPlanDto.inspectCompleteIsEditable
