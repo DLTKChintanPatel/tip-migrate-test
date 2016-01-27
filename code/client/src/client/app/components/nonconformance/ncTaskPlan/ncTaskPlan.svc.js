@@ -3,7 +3,7 @@ import $log from 'hlog';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
 import NonconformanceTaskLoadRequestDto from '../../../common/dataservice/dataTransferObject/nonconformanceTaskLoadRequestDto';
 import NonconformanceTaskSaveRequestDto from '../../../common/dataservice/dataTransferObject/nonconformanceTaskSaveRequestDto';
-
+import lodash from 'lodash';
 
 class NcTaskPlanService {
     constructor(dataService, $q) {
@@ -139,11 +139,11 @@ class NcTaskPlanService {
                 return response.data;
             });
     }
-    isTaskPlanComplete(gridDataSourceConfiguration) {
+    isTaskPlanComplete(gridDataSourceConfiguration, isAutoCloseAfterTaskPlan) {
         $log.info('NcTaskPlanController::isTaskPlanComplete');
         //If autoCloseAfterTaskPlan = 'T'
-        if (this.isAutoCloseAfterTaskPlan) {
-            $log.info('AutoCloseAfterTaskPlan');
+        if (isAutoCloseAfterTaskPlan) {
+            $log.info('isTaskPlanComplete: AutoCloseAfterTaskPlan');
             //then determine if the Task Plan is complete.
             //  Loop through all the Task Plan rows and evaulate each row that
             //      if (taskPlanType = 'T' or taskPlanType = 'B') then taskComplete = 'T' and
@@ -166,8 +166,8 @@ class NcTaskPlanService {
             $log.info('is the task plan complete?', val);
             return val;
         } else {
-            $log.info('Do not AutoCloseAfterTaskPlan');
-            return null;
+            $log.info('isTaskPlanComplete: Do not AutoCloseAfterTaskPlan');
+            return false;
         }
     }
     static factory (dataService, $q) {
