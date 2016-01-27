@@ -15,51 +15,50 @@ import org.springframework.transaction.annotation.Transactional;
 public class CriteriaDAO extends BaseDAO{
     
     public List<CommonCriteriaLookupDTO> lookupCommonCriteria(String businessUnit, String masterBusinessUnit) throws Exception{
-        if (businessUnit == null){
-            return null;//Malformed input.
-        }
-        //Build the query string:
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT CRIT_CODE, CRIT_DESC \n");
-        sql.append("FROM IP_COMM_CRIT \n");
-        sql.append("WHERE CRIT_CODE IS NOT NULL \n");
-        sql.append("AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) \n");
-        sql.append("ORDER BY CRIT_CODE \n");
-        //Get current session and create query:
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        //Add parameters in:
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
-        //Execute query and get response:
-        List<Object[]> queryResponseList = query.list();
         List<CommonCriteriaLookupDTO> response = new ArrayList();
-        //Convert query response to return type:
-        for (Object[] queryResponse : queryResponseList) {
-            response.add(new CommonCriteriaLookupDTO(queryResponse));
+        if (businessUnit != null){
+            //Build the query string:
+            StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT CRIT_CODE, CRIT_DESC \n");
+            sql.append("FROM IP_COMM_CRIT \n");
+            sql.append("WHERE CRIT_CODE IS NOT NULL \n");
+            sql.append("AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) \n");
+            sql.append("ORDER BY CRIT_CODE \n");
+            //Get current session and create query:
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            //Add parameters in:
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("masterBusinessUnit", masterBusinessUnit);
+            //Execute query and get response:
+            List<Object[]> queryResponseList = query.list();
+            //Convert query response to return type:
+            for (Object[] queryResponse : queryResponseList) {
+                response.add(new CommonCriteriaLookupDTO(queryResponse));
+            }
         }
         return response;
     }
     
     public SingleCommonCriteriaLookupDTO lookupSingleCommonCriteria(String businessUnit, String critCode){
-        if (businessUnit == null || critCode == null){
-            return null;//Malformed input.
+        SingleCommonCriteriaLookupDTO response = new SingleCommonCriteriaLookupDTO(null);
+        if (businessUnit != null && critCode != null){
+            //Build the query string:
+            StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT CRIT_CODE, CRIT_REV, CRIT_DESC, BUSINESS_UNIT, MEASUREMENT_REQ, SPEC_MIN, SPEC_MAX, TARGET, PLAN_CODE, PERCENT_QTY, INST_MTSN, SKILL_LEVEL, ATTACHMENT_GRP, MEASUREMENT_TYPE, TOLERANCE_TYPE, PRELOAD_QTY_TYPE, NUMBER_ROWS_PER_PIECE, ATTACHMENT_GRP_VIEWABLE \n");
+            sql.append("FROM IP_COMM_CRIT \n");
+            sql.append("WHERE CRIT_CODE = :critCode  \n");
+            sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+            //Get current session and create query:
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            //Add parameters in:
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("critCode", critCode);
+            //Execute query and get response:
+            Object[] queryResponse = (Object[])query.uniqueResult();
+            response = new SingleCommonCriteriaLookupDTO(queryResponse);
         }
-        //Build the query string:
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT CRIT_CODE, CRIT_REV, CRIT_DESC, BUSINESS_UNIT, MEASUREMENT_REQ, SPEC_MIN, SPEC_MAX, TARGET, PLAN_CODE, PERCENT_QTY, INST_MTSN, SKILL_LEVEL, ATTACHMENT_GRP, MEASUREMENT_TYPE, TOLERANCE_TYPE, PRELOAD_QTY_TYPE, NUMBER_ROWS_PER_PIECE, ATTACHMENT_GRP_VIEWABLE \n");
-        sql.append("FROM IP_COMM_CRIT \n");
-        sql.append("WHERE CRIT_CODE = :critCode  \n");
-        sql.append("AND BUSINESS_UNIT = :businessUnit \n");
-        //Get current session and create query:
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        //Add parameters in:
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("critCode", critCode);
-        //Execute query and get response:
-        Object[] queryResponse = (Object[])query.uniqueResult();
-        SingleCommonCriteriaLookupDTO response = new SingleCommonCriteriaLookupDTO(queryResponse);
         return response;
     }
 }

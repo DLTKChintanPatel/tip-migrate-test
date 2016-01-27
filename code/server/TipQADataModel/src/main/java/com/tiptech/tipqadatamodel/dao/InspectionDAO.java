@@ -388,7 +388,6 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
     }
 
     public List<GDefectCodes> getDefectCodeList(String businessUnit, String masterBusinessUnit, String useProcessToDefect, String useDefectLocRel) {
-        Map<String, String> defectCodeMap = new HashMap();
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT * ");
         sb.append(" FROM G_DEFECT_CODES  ");

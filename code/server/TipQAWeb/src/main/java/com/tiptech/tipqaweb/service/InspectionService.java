@@ -950,11 +950,9 @@ public class InspectionService {
                         long resultMtsn = memoService.saveMemo("IP", saveInspectionRowRequestDTO.getBusinessUnit(), inspectionSaveCritDTO.getResult(), 0L);
                         inspectionSaveCritDTO.setResultMtsn(resultMtsn);
                     } else {
-                        inspectionSaveCritDTO.setResultMtsn(ipResult.getResultMtsn());  //View does not keep an updated copy of the resultMtsn value.  So overrwite the value from the view.                 
+                        inspectionSaveCritDTO.setResultMtsn(ipResult.getResultMtsn() == null? 0 : ipResult.getResultMtsn());  //View does not keep an updated copy of the resultMtsn value.  So overrwite the value from the view.                 
                     }
                 }
-//                String[] ignoreProps = {"resultMtsn"};
-//                PropertyHelper.copyProperties(ipResult, inspectionSaveCritDTO, ignoreProps);
                 BeanUtils.copyProperties(ipResult, inspectionSaveCritDTO);
                 ipResult.setIpsn(saveInspectionRowRequestDTO.getIpsn());
                 ipResult.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
