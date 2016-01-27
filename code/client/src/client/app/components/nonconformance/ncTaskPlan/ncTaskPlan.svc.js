@@ -10,6 +10,8 @@ class NcTaskPlanService {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.$q = $q;
+        this.allowEditKeyTaskData = null;
+        this.ncStatus = null;
     }
     getMemoText(mtsn) {
         const memoRequestDto = new MemoRequestDto();
@@ -29,10 +31,60 @@ class NcTaskPlanService {
         request.masterBusinessUnit = this.userData.masterBusinessUnit;;
         request.ncsn = nonconformCloseResponseDto.ncsn;
 
+        this.allowEditKeyTaskData = nonconformCloseResponseDto.allowEditKeyTaskData;
+        this.ncStatus = nonconformCloseResponseDto.ncStatus;
+
         return this.dataService.nonconformanceTaskLoad(request)
             .then(nonconformanceTaskLoadResponseDto => {
+                for (let i = 0; i < nonconformanceTaskLoadResponseDto.data.taskPlanData.length; i++) {
+                    const taskPlan = nonconformanceTaskLoadResponseDto.data.taskPlanData[i];
+                    //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+                    taskPlan.taskCompleteBool = (taskPlan.taskComplete === 'T' ? true : false);
+                    taskPlan.taskCompleteOriginal = taskPlan.taskComplete;
+                    taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType);
+
+                    taskPlan.inspectCompleteBool = (taskPlan.inspectComplete === 'T' ? true : false);
+                    taskPlan.inspectCompleteOriginal = taskPlan.inspectComplete;
+                    taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType);
+
+                    //taskPlan.resultsTextOriginal = taskPlan.resultsText;
+                }
                 return nonconformanceTaskLoadResponseDto.data;
             });
+    }
+    isTaskCompleteEditable(taskPlanType) {
+        if (this.allowEditKeyTaskData.toLowerCase() === 't' || this.ncStatus.toLowerCase() === 'WCL') {
+            switch (taskPlanType.toLowerCase()) {
+            case 't':
+                return true;
+            case 'i':
+                return false;
+            case 'b':
+                return true;
+            default:
+                $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+    isInspectionCompleteEditable(taskPlanType) {
+        if (this.allowEditKeyTaskData.toLowerCase() === 't' || this.ncStatus.toLowerCase() === 'WCL') {
+            switch (taskPlanType.toLowerCase()) {
+            case 't':
+                return false;
+            case 'i':
+                return true;
+            case 'b':
+                return true;
+            default:
+                $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
+                return false;
+            }
+        } else {
+            return false;
+        }
     }
     setNonconformanceTask(taskPlanDto, resultsText, originalResultsText) {
         $log.info('NcTaskPlanService::setNonconformanceTask [taskPlanDto, resultsText, originalResultsText]', [taskPlanDto, resultsText, originalResultsText]);
