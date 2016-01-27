@@ -10,6 +10,8 @@ class NcTaskPlanService {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.$q = $q;
+        this.allowEditKeyTaskData = null;
+        this.ncStatus = null;
     }
     getMemoText(mtsn) {
         const memoRequestDto = new MemoRequestDto();
@@ -29,10 +31,60 @@ class NcTaskPlanService {
         request.masterBusinessUnit = this.userData.masterBusinessUnit;;
         request.ncsn = nonconformCloseResponseDto.ncsn;
 
+        this.allowEditKeyTaskData = nonconformCloseResponseDto.allowEditKeyTaskData;
+        this.ncStatus = nonconformCloseResponseDto.ncStatus;
+
         return this.dataService.nonconformanceTaskLoad(request)
             .then(nonconformanceTaskLoadResponseDto => {
+                for (let i = 0; i < nonconformanceTaskLoadResponseDto.data.taskPlanData.length; i++) {
+                    const taskPlan = nonconformanceTaskLoadResponseDto.data.taskPlanData[i];
+                    //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+                    taskPlan.taskCompleteBool = (taskPlan.taskComplete === 'T' ? true : false);
+                    taskPlan.taskCompleteOriginal = taskPlan.taskComplete;
+                    taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType);
+
+                    taskPlan.inspectCompleteBool = (taskPlan.inspectComplete === 'T' ? true : false);
+                    taskPlan.inspectCompleteOriginal = taskPlan.inspectComplete;
+                    taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType);
+
+                    //taskPlan.resultsTextOriginal = taskPlan.resultsText;
+                }
                 return nonconformanceTaskLoadResponseDto.data;
             });
+    }
+    isTaskCompleteEditable(taskPlanType) {
+        if (this.allowEditKeyTaskData.toLowerCase() === 't' || this.ncStatus.toLowerCase() === 'WCL') {
+            switch (taskPlanType.toLowerCase()) {
+            case 't':
+                return true;
+            case 'i':
+                return false;
+            case 'b':
+                return true;
+            default:
+                $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+    isInspectionCompleteEditable(taskPlanType) {
+        if (this.allowEditKeyTaskData.toLowerCase() === 't' || this.ncStatus.toLowerCase() === 'WCL') {
+            switch (taskPlanType.toLowerCase()) {
+            case 't':
+                return false;
+            case 'i':
+                return true;
+            case 'b':
+                return true;
+            default:
+                $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
+                return false;
+            }
+        } else {
+            return false;
+        }
     }
     setNonconformanceTask(taskPlanDto, resultsText, originalResultsText) {
         $log.info('NcTaskPlanService::setNonconformanceTask [taskPlanDto, resultsText, originalResultsText]', [taskPlanDto, resultsText, originalResultsText]);
@@ -44,29 +96,40 @@ class NcTaskPlanService {
         request.isResultTextRevised = originalResultsText !== resultsText ? 'T' : 'F';
         request.ncsn = taskPlanDto.ncsn;
         request.ncTaskPlanPk = taskPlanDto.ncTaskPlanPk;
+
         request.resultsText = resultsText;
         request.taskComplete = taskPlanDto.taskComplete;
         request.tpsn = taskPlanDto.tpsn;
 
-        if (taskPlanDto.taskCompleteBool) {
-            request.updateDateCompleted = true;
+        // TODO the server should clear the date if the datecompleted or the inspectioncompleted
+        // changes from true to false but it can't do that right now so the client code doesn't
+        // reflect that ability
+
+        // TASK COMPLETE
+        // it's true, editable and has changed
+        if (taskPlanDto.taskCompleteBool
+            && taskPlanDto.taskCompleteIsEditable
+            && taskPlanDto.taskCompleteOriginal !== taskPlanDto.taskComplete) {
             request.completedBy = taskPlanDto.completedBy;
+            request.updateDateCompleted = true;
         } else {
-            request.completedBy = '';
             request.updateDateCompleted = false;
         }
 
-        if (taskPlanDto.inspectCompleteBool) {
+        // INSPECT Complete
+        // it's true, editable and has changed
+        if (taskPlanDto.inspectCompleteBool
+            && taskPlanDto.inspectCompleteIsEditable
+            && taskPlanDto.inspectCompleteOriginal !== taskPlanDto.inspectComplete) {
+            request.inspectedBy = taskPlanDto.inspectedBy;
             request.updateDateInspected = true;
-            request.inspectedBy = this.userData.loginId;
         } else {
-            request.inspectedBy = '';
             request.updateDateInspected = false;
         }
-
         $log.info('setNonconformanceTask: request', request);
         return this.dataService.nonconformanceTaskSave(request)
             .then(response => {
+
                 // TODO do some error checking
                 if (response.data.message) {
                     $log.error('Error in setNonconformanceTask: response', response);

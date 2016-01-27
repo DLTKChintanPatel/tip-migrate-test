@@ -73,19 +73,6 @@ class NcTaskPlanController extends NonConformanceController {
         this.ncTaskPlanService.getNonconformanceTask(this.nonconformCloseResponseDto)
             .then(nonconformanceTaskLoadResponseDtoData => {
                 this.skillLevels = nonconformanceTaskLoadResponseDtoData.skillLevels;
-                for (let i = 0; i < nonconformanceTaskLoadResponseDtoData.taskPlanData.length; i++) {
-                    const taskPlan = nonconformanceTaskLoadResponseDtoData.taskPlanData[i];
-                    //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
-                    taskPlan.taskCompleteBool = (taskPlan.taskComplete === 'T' ? true : false);
-                    taskPlan.taskCompleteOriginal = taskPlan.taskComplete;
-                    taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType);
-
-                    taskPlan.inspectCompleteBool = (taskPlan.inspectComplete === 'T' ? true : false);
-                    taskPlan.inspectCompleteOriginal = taskPlan.inspectComplete;
-                    taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType);
-
-                    //nonconformanceTaskLoadResponseDtoData.taskPlanData[i].resultsTextOriginal = nonconformanceTaskLoadResponseDtoData.taskPlanData[i].resultsText;
-                }
                 this.gridDataSourceConfiguration = nonconformanceTaskLoadResponseDtoData.taskPlanData;
                 this.ncGridConfiguration = this.gridConfiguration;
             });
@@ -151,7 +138,7 @@ class NcTaskPlanController extends NonConformanceController {
                 //dataType: 'boolean',
                 //cellTemplate: function(container, options) {
                 //    $log.info('Task Complete [container, options]', [container, options]);
-                //    //debugger;
+                //    //
                 //},
                 dataType: 'boolean'
             }, {
@@ -230,32 +217,6 @@ class NcTaskPlanController extends NonConformanceController {
         };
         return result;
     }
-    isInspectionCompleteEditable(taskPlanType) {
-        switch (taskPlanType.toLowerCase()) {
-        case 't':
-            return false;
-        case 'i':
-            return true;
-        case 'b':
-            return true;
-        default:
-            $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
-            return false;
-        }
-    }
-    isTaskCompleteEditable(taskPlanType) {
-        switch (taskPlanType.toLowerCase()) {
-        case 't':
-            return true;
-        case 'i':
-            return false;
-        case 'b':
-            return true;
-        default:
-            $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
-            return false;
-        }
-    }
     isTaskPlanComplete() {
         //If autoCloseAfterTaskPlan = 'T'
         if (this.isAutoCloseAfterTaskPlan) {
@@ -331,15 +292,16 @@ class NcTaskPlanController extends NonConformanceController {
         if (hazSkillz) {
             $log.info('user has appropriate skill level');
         } else {
-            $log.warn('user does not have appropriate skill level', [data.skillLevel, this.vm.skillLevels]);
+            $log.info('user does not have appropriate skill level', [data.skillLevel, this.vm.skillLevels]);
             // TODO show warning
             //window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
         }
 
         if (angular.equals(dataField, 'inspectCompleteBool')) {
-            if (this.vm.isInspectionCompleteEditable(data.taskPlanType)) {
+            if (data.inspectCompleteIsEditable) {
                 if (hazSkillz) {
                     if (clickedCell.data.inspectCompleteBool) {
+
                         clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.loginId;
                         clickedCell.data.inspectComplete = 'T';
                         clickedCell.data.updateDateInspected = true;
@@ -352,10 +314,10 @@ class NcTaskPlanController extends NonConformanceController {
                     window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
                 }
             } else {
-                $log.info('InspectionComplete is not editable due to taskPlanType', data.taskPlanType);
+                $log.warn('InspectionComplete is not editable due to taskPlanType', data.taskPlanType);
             }
         } else if (angular.equals(dataField, 'taskCompleteBool')) {
-            if (this.vm.isTaskCompleteEditable(data.taskPlanType)) {
+            if (data.taskCompleteIsEditable) {
                 if (hazSkillz) {
                     if (clickedCell.data.taskCompleteBool) {
                         clickedCell.data.completedBy = this.vm.$state.$current.locals.globals.userService.loginId;
@@ -369,7 +331,7 @@ class NcTaskPlanController extends NonConformanceController {
                     window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
                 }
             } else {
-                $log.info('TaskComplete is not editable due to taskPlanType', data.taskPlanType);
+                $log.warn('TaskComplete is not editable due to taskPlanType', data.taskPlanType);
             }
         } else {
             $log.info('Not processing cellclick for dataField: ', dataField);
@@ -405,10 +367,11 @@ class NcTaskPlanController extends NonConformanceController {
         //$log.info('NcTaskPlanController:: onRowClick: e, this.vm', [e, this.vm]);
     }
     onSelectionChanged(e) {
+        $log.info('NcTaskPlanController::onSelectionChanged e', e);
         this.selectedTaskPlan = e.selectedRowsData[0];
         //return;
         $log.info('onSelectionChanged: selected data', this.selectedTaskPlan);
-        $log.info('NcTaskPlanController::onSelectionChanged e', e);
+        $log.info('NcTaskPlanController::onSelectionChanged this.gridDataSourceConfiguration', this.vm.gridDataSourceConfiguration);
         if (e.currentDeselectedRowKeys.length > 0) {
             const deselectedRow = e.currentDeselectedRowKeys[0];
             $log.info('onSelectionChanged away from: ', e.currentDeselectedRowKeys);
@@ -419,6 +382,7 @@ class NcTaskPlanController extends NonConformanceController {
                 this.vm.loadNonGridFieldsBasedOffOfRowData(e.component.getSelectedRowsData()[0]);
             }
         }
+
     }
     saveData(taskPlanDto) {
         $log.info('NcTaskPlanController::saveData taskPlanDto', taskPlanDto);
@@ -429,7 +393,9 @@ class NcTaskPlanController extends NonConformanceController {
             .then(responseData => {
                 $log.error('saveData Result [responseData, taskPlanDto]', [responseData, taskPlanDto]);
                 taskPlanDto.tpsn = responseData.tpsn;
-                taskPlanDto.resultMtsn = responseData.resultMtsn;
+                if (responseData.resultMtsn !== 0) {
+                    taskPlanDto.resultMtsn = responseData.resultMtsn;
+                }
                 if (responseData.dateCompleted) {
                     taskPlanDto.dateCompleted = new Date(responseData.dateCompleted);
                 }
