@@ -96,29 +96,38 @@ class NcTaskPlanService {
         request.isResultTextRevised = originalResultsText !== resultsText ? 'T' : 'F';
         request.ncsn = taskPlanDto.ncsn;
         request.ncTaskPlanPk = taskPlanDto.ncTaskPlanPk;
+
         request.resultsText = resultsText;
         request.taskComplete = taskPlanDto.taskComplete;
         request.tpsn = taskPlanDto.tpsn;
 
-        if (taskPlanDto.taskCompleteBool) {
-            request.updateDateCompleted = true;
+        // TODO the server should clear the date if the datecompleted or the inspectioncompleted
+        // changes from true to false but it can't do that right now.
+
+        // TASK COMPLETE
+        // it's true, editable and has changed
+        if (taskPlanDto.taskCompleteBool
+            && taskPlanDto.taskCompleteIsEditable
+            && taskPlanDto.taskCompleteOriginal !== taskPlanDto.taskComplete) {
             request.completedBy = taskPlanDto.completedBy;
+            request.updateDateCompleted = true;
         } else {
-            request.completedBy = '';
             request.updateDateCompleted = false;
         }
 
-        if (taskPlanDto.inspectCompleteBool) {
+        // it's true, editable and has changed
+        if (taskPlanDto.inspectCompleteBool
+            && taskPlanDto.inspectCompleteIsEditable
+            && taskPlanDto.inspectCompleteOriginal !== taskPlanDto.inspectComplete) {
+            request.inspectedBy = taskPlanDto.inspectedBy;
             request.updateDateInspected = true;
-            request.inspectedBy = this.userData.loginId;
         } else {
-            request.inspectedBy = '';
             request.updateDateInspected = false;
         }
-
         $log.info('setNonconformanceTask: request', request);
         return this.dataService.nonconformanceTaskSave(request)
             .then(response => {
+
                 // TODO do some error checking
                 if (response.data.message) {
                     $log.error('Error in setNonconformanceTask: response', response);
