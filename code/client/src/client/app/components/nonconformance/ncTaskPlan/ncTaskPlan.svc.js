@@ -53,7 +53,7 @@ class NcTaskPlanService {
             });
     }
     isTaskCompleteEditable(taskPlanType) {
-        if (this.allowEditKeyTaskData.toLowerCase() === 't' || this.ncStatus.toLowerCase() === 'WCL') {
+        if (this.allowEditKeyTaskData.toLowerCase() === 't' || this.ncStatus.toLowerCase() === 'wcl') {
             switch (taskPlanType.toLowerCase()) {
             case 't':
                 return true;
@@ -70,7 +70,7 @@ class NcTaskPlanService {
         }
     }
     isInspectionCompleteEditable(taskPlanType) {
-        if (this.allowEditKeyTaskData.toLowerCase() === 't' || this.ncStatus.toLowerCase() === 'WCL') {
+        if (this.allowEditKeyTaskData.toLowerCase() === 't' || this.ncStatus.toLowerCase() === 'wcl') {
             switch (taskPlanType.toLowerCase()) {
             case 't':
                 return false;
