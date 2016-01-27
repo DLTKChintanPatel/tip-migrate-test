@@ -65,9 +65,6 @@ class NcTaskPlanController extends NonConformanceController {
         this.gridDataSourceConfiguration = null;
         this.getNCTaskPlan();
     }
-    changeRow(data) {
-
-    }
     getNCTaskPlan() {
         $log.info('NcTaskPlanController::getNCTaskPlan');
         this.ncTaskPlanService.getNonconformanceTask(this.nonconformCloseResponseDto)
@@ -202,12 +199,6 @@ class NcTaskPlanController extends NonConformanceController {
             dataSource: this.gridDataSourceConfiguration,
             editing: { mode: 'cell', allowUpdating: true },
             onCellClick: this.onCellClick,
-            //onEditingStart: function(e) {
-            //    $log.info("onEditingStart e", e);
-            //    e.component.selectRows([e.key]);
-            //    e.cancel = true;
-            //},
-            //onRowClick: this.onRowClick,
             onSelectionChanged: this.onSelectionChanged,
             onContentReady: this.onContentReady,
             paging: { pageSize: 5 },
@@ -216,24 +207,6 @@ class NcTaskPlanController extends NonConformanceController {
             wordWrapEnabled: true
         };
         return result;
-    }
-    isTaskPlanComplete() {
-        //If autoCloseAfterTaskPlan = 'T'
-        if (this.isAutoCloseAfterTaskPlan) {
-            $log.info('AutoCloseAfterTaskPlan');
-            const val = lodash.every(this.gridDataSourceConfiguration,
-                function(value, key, collection) {
-                    const taskPlanType = value.taskPlanType.toLowerCase();
-                    const isTaskComplete = (taskPlanType === 't' || taskPlanType === 'b') ? value.taskCompleteBool : true;
-                    const isInspectionComplete = (taskPlanType === 'i' || taskPlanType === 'b') ? value.inspectCompleteBool : true;
-                    return (isTaskComplete && isInspectionComplete);
-                });
-            $log.info('is the task plan complete?', val);
-            return val;
-        } else {
-            $log.info('Do not AutoCloseAfterTaskPlan');
-            return null;
-        }
     }
     loadNonGridFieldsBasedOffOfRowData(data) {
         $log.info('loadNonGridFieldsBasedOffOfRowData', data);
@@ -296,7 +269,6 @@ class NcTaskPlanController extends NonConformanceController {
             // TODO show warning
             //window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
         }
-
         if (angular.equals(dataField, 'inspectCompleteBool')) {
             if (data.inspectCompleteIsEditable) {
                 if (hazSkillz) {
@@ -337,6 +309,16 @@ class NcTaskPlanController extends NonConformanceController {
             $log.info('Not processing cellclick for dataField: ', dataField);
         }
     }
+    getCurrentlySelectedRow() {
+        const rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        var row;
+        if (!rows || rows.length === 0) {
+            throw 'there should always be a selected row';
+        } else {
+            row = rows[0];
+        }
+        return row;
+    }
     onClickOk() {
         // When the User presses the OK button
         // Save any unsaved changes to the grid or Results text.
@@ -347,10 +329,18 @@ class NcTaskPlanController extends NonConformanceController {
 
         // If all rows pass this condition then the Task Plan is complete and
         // return back to the calling form (NC Closure screen) that the Task Plan is complete.  (i.e. taskPlanComplete = true).
-
-        $log.info('NcTaskPlanController::navToEditNc');
-        // TODO call save on currently selected row
-        this.navigateToClosure();
+        const currentRow = this.getCurrentlySelectedRow();
+        this.saveData(currentRow)
+            .then(response => {
+                var isCompleteAndAutoClose = this.ncTaskPlanService.isTaskPlanComplete(this.gridDataSourceConfiguration, this.isAutoCloseAfterTaskPlan);
+                return isCompleteAndAutoClose;
+            }).then(isCompleteAndAutoClose => {
+                if (isCompleteAndAutoClose) {
+                    this.navigateToClosure(null, true);
+                } else {
+                    this.navigateToClosure();
+                }
+            });
     }
     onContentReady(e) {
         $log.info('NcTaskPlanController::onContentReady', e);
@@ -362,14 +352,9 @@ class NcTaskPlanController extends NonConformanceController {
         const data = e.component.getSelectedRowsData()[0];
         this.vm.loadNonGridFieldsBasedOffOfRowData(data);
     }
-    onRowClick(e) {
-        // if the current index is the incoming index then
-        //$log.info('NcTaskPlanController:: onRowClick: e, this.vm', [e, this.vm]);
-    }
     onSelectionChanged(e) {
         $log.info('NcTaskPlanController::onSelectionChanged e', e);
         this.selectedTaskPlan = e.selectedRowsData[0];
-        //return;
         $log.info('onSelectionChanged: selected data', this.selectedTaskPlan);
         $log.info('NcTaskPlanController::onSelectionChanged this.gridDataSourceConfiguration', this.vm.gridDataSourceConfiguration);
         if (e.currentDeselectedRowKeys.length > 0) {
@@ -407,12 +392,3 @@ class NcTaskPlanController extends NonConformanceController {
 }
 
 export default NcTaskPlanController;
-
-
-//The Results memo text area and Attachment bar will update.
-//Call getMemoText service using the resultMtsn, businessUnit, moduleTpe = 'NC' and rStatus = 'A'. getMemoText is defined on Issue 31035 - attachments will be handled by issue 31036)
-
-
-//-------------------------------------------------------------------At this point-------------------------------------------------------------------------
-// Also on grid row navigation, save any updates to the grid or Results memo (text area).
-// Set isResultTextRevised  = 'T' if the Result text was changed.
