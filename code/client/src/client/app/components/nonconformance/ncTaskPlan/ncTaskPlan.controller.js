@@ -138,7 +138,7 @@ class NcTaskPlanController extends NonConformanceController {
                 //dataType: 'boolean',
                 //cellTemplate: function(container, options) {
                 //    $log.info('Task Complete [container, options]', [container, options]);
-                //    //debugger;
+                //    //
                 //},
                 dataType: 'boolean'
             }, {
@@ -298,9 +298,10 @@ class NcTaskPlanController extends NonConformanceController {
         }
 
         if (angular.equals(dataField, 'inspectCompleteBool')) {
-            if (data.inspectCompleteIsEditable(data.taskPlanType)) {
+            if (data.inspectCompleteIsEditable) {
                 if (hazSkillz) {
                     if (clickedCell.data.inspectCompleteBool) {
+
                         clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.loginId;
                         clickedCell.data.inspectComplete = 'T';
                         clickedCell.data.updateDateInspected = true;
@@ -313,7 +314,7 @@ class NcTaskPlanController extends NonConformanceController {
                     window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
                 }
             } else {
-                $log.info('InspectionComplete is not editable due to taskPlanType', data.taskPlanType);
+                $log.warn('InspectionComplete is not editable due to taskPlanType', data.taskPlanType);
             }
         } else if (angular.equals(dataField, 'taskCompleteBool')) {
             if (data.taskCompleteIsEditable) {
@@ -330,7 +331,7 @@ class NcTaskPlanController extends NonConformanceController {
                     window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
                 }
             } else {
-                $log.info('TaskComplete is not editable due to taskPlanType', data.taskPlanType);
+                $log.warn('TaskComplete is not editable due to taskPlanType', data.taskPlanType);
             }
         } else {
             $log.info('Not processing cellclick for dataField: ', dataField);
