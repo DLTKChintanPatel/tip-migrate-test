@@ -377,81 +377,7 @@ class NcCreateController extends NonConformanceController {
                 $log.info(`Record Locked : ${this.ncData.message}`);
                 alert(`This Record has already been locked by \n${this.ncData.message}`);
             }
-            this.ncLineItem = this.getNCLine('A');
-            // let qty = 0;
-            // if(this.ncData.serialCreate){
-            //     for(let i = 0; i < this.ncData.serialCreate.length; i++){
-            //         if(this.ncData.serialCreate[i].ncLetter == this.getLetterFromNumber(this.currentNumber)){
-            //             qty++;
-            //         }
-            //     }
-            // }
-            //this.quantity = qty;
-
-            if (this.ncData.serialMaster && this.ncData.serialCreate) {
-                for (let i = 0; i < this.ncData.serialMaster.length; i++) {
-                    let found = false;
-                    for (let x = 0; x < this.ncData.serialCreate.length && !found; x++) {
-                        if (this.ncData.serialMaster[i].serialNumber === this.ncData.serialCreate[x].serialNumber) {
-                            found = true;
-                        }
-                    }
-                    this.ncSerial.push({ "Selected": found, "SerialNumber": this.ncData.serialMaster[i].serialNumber });
-                }
-            }
-
-            if (!this.objectIsEmpty(this.ncLineItem)) {
-                this.currentNumber = 0;
-                this.letterHighest = this.getHighestNCLine().ncLetter;
-                this.getDefectCodes().then(data => {
-                    if (data && data.length) {
-                        for (let i = 0; i < data.length; i++) {
-                            this.defectCodes.push(data[i]);
-                        }
-                    }
-                    if (this.defectCodes && this.defectCodes.length > 0) {
-                        if (this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)) {
-                            let i = 0;
-                            let found = false;
-                            while (i < this.defectCodes.length && !found) {
-                                if (this.defectCodes[i].defectCodes == this.ncLineItem.defectCode) {
-                                    found = true;
-                                    this.defectCode = this.defectCodes[i];
-                                }
-                                i++;
-                            }
-                            if (!found) {
-                                this.defectCode = this.defectCodes[0];
-                            }
-                        }
-                    }
-                    this.defectCodesLoaded = true;
-                });
-                this.getDefectLocations().then(data => {
-                    if (data && data.length) {
-                        for (let i = 0; i < data.length; i++) {
-                            this.defectLocations.push(data[i]);
-                        }
-                    }
-                    if (this.defectLocations && this.defectLocations.length > 0) {
-                        let found = false;
-                        if (this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)) {
-                            let i = 0;
-                            while (i < this.defectLocations.length && !found) {
-                                if (this.defectLocations[i].defectLocation == this.ncLineItem.defectLocation) {
-                                    found = true;
-                                    this.defectLocation = this.defectLocations[i];
-                                }
-                                i++;
-                            }
-                        }
-                        if (!found) {
-                            this.defectLocation = this.defectLocations[0];
-                        }
-                    }
-                    this.defectLocationsLoaded = true;
-                });
-            }
+            refreshViewAfterDataLoad();
             this.ncDataLoaded = true;
         });
     }
@@ -474,81 +400,77 @@ class NcCreateController extends NonConformanceController {
             //     "loginId" : this.loginId,
             //     "ncnumber" : this.ncData.ncnumber
             // });
-
-            this.ncLineItem = this.getNCLine('A');
-  
-            if (this.ncData.serialMaster && this.ncData.serialCreate) {
-                for (let i = 0; i < this.ncData.serialMaster.length; i++) {
-                    let found = false;
-                    for (let x = 0; x < this.ncData.serialCreate.length && !found; x++) {
-                        if (this.ncData.serialMaster[i].serialNumber === this.ncData.serialCreate[x].serialNumber) {
-                            found = true;
-                        }
-                    }
-                    this.ncSerial.push({ "Selected": found, "SerialNumber": this.ncData.serialMaster[i].serialNumber });
-                }
-            }
-
-            if (!this.objectIsEmpty(this.ncLineItem)) {
-                this.currentNumber = 0;
-                this.letterHighest = this.getHighestNCLine().ncLetter;
-                this.getDefectCodes().then(data => {
-                    if (data && data.length) {
-                        for (let i = 0; i < data.length; i++) {
-                            this.defectCodes.push(data[i]);
-                        }
-                    }
-                    if (this.defectCodes && this.defectCodes.length > 0) {
-                        if (this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)) {
-                            let i = 0;
-                            let found = false;
-                            while (i < this.defectCodes.length && !found) {
-                                if (this.defectCodes[i].defectCodes == this.ncLineItem.defectCode) {
-                                    found = true;
-                                    this.defectCode = this.defectCodes[i];
-                                }
-                                i++;
-                            }
-                            if (!found) {
-                                this.defectCode = this.defectCodes[0];
-                            }
-                        }
-                    }
-                    this.defectCodesLoaded = true;
-                });
-                this.getDefectLocations().then(data => {
-                    if (data && data.length) {
-                        for (let i = 0; i < data.length; i++) {
-                            this.defectLocations.push(data[i]);
-                        }
-                    }
-                    if (this.defectLocations && this.defectLocations.length > 0) {
-                        let found = false;
-                        if (this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)) {
-                            let i = 0;
-                            while (i < this.defectLocations.length && !found) {
-                                if (this.defectLocations[i].defectLocation == this.ncLineItem.defectLocation) {
-                                    found = true;
-                                    this.defectLocation = this.defectLocations[i];
-                                }
-                                i++;
-                            }
-                        }
-                        if (!found) {
-                            this.defectLocation = this.defectLocations[0];
-                        }
-                    }
-                    this.defectLocationsLoaded = true;
-                });
-            }
-
-
-
-
-
-
+            refreshViewAfterDataLoad();
             this.ncDataLoaded = true;
         });
+    }
+    refreshViewAfterDataLoad() {
+        this.ncLineItem = this.getNCLine('A');
+
+        if (this.ncData.serialMaster && this.ncData.serialCreate) {
+            for (let i = 0; i < this.ncData.serialMaster.length; i++) {
+                let found = false;
+                for (let x = 0; x < this.ncData.serialCreate.length && !found; x++) {
+                    if (this.ncData.serialMaster[i].serialNumber === this.ncData.serialCreate[x].serialNumber) {
+                        found = true;
+                    }
+                }
+                this.ncSerial.push({ "Selected": found, "SerialNumber": this.ncData.serialMaster[i].serialNumber });
+            }
+        }
+
+        if (!this.objectIsEmpty(this.ncLineItem)) {
+            this.currentNumber = 0;
+            this.letterHighest = this.getHighestNCLine().ncLetter;
+            this.getDefectCodes().then(data => {
+                if (data && data.length) {
+                    for (let i = 0; i < data.length; i++) {
+                        this.defectCodes.push(data[i]);
+                    }
+                }
+                if (this.defectCodes && this.defectCodes.length > 0) {
+                    if (this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)) {
+                        let i = 0;
+                        let found = false;
+                        while (i < this.defectCodes.length && !found) {
+                            if (this.defectCodes[i].defectCodes == this.ncLineItem.defectCode) {
+                                found = true;
+                                this.defectCode = this.defectCodes[i];
+                            }
+                            i++;
+                        }
+                        if (!found) {
+                            this.defectCode = this.defectCodes[0];
+                        }
+                    }
+                }
+                this.defectCodesLoaded = true;
+            });
+            this.getDefectLocations().then(data => {
+                if (data && data.length) {
+                    for (let i = 0; i < data.length; i++) {
+                        this.defectLocations.push(data[i]);
+                    }
+                }
+                if (this.defectLocations && this.defectLocations.length > 0) {
+                    let found = false;
+                    if (this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)) {
+                        let i = 0;
+                        while (i < this.defectLocations.length && !found) {
+                            if (this.defectLocations[i].defectLocation == this.ncLineItem.defectLocation) {
+                                found = true;
+                                this.defectLocation = this.defectLocations[i];
+                            }
+                            i++;
+                        }
+                    }
+                    if (!found) {
+                        this.defectLocation = this.defectLocations[0];
+                    }
+                }
+                this.defectLocationsLoaded = true;
+            });
+        }
     }
     saveExistingNCData(data) {
         $log.info('saveExistingNCData: beginning', data);
