@@ -249,7 +249,7 @@ class NcListController extends NonConformanceController {
                     $log.info('If there are more than 1 unique NC Number records returned from the server, populate the grid and auto select (highlight) the first row.');
                 }
 
-                if (data.nonconformanceList.length === 0 && this.atRework.toUpperCase() === "n") {
+                if (data.nonconformanceList && data.nonconformanceList.length === 0 && this.atRework === "n") {
                     $log.info('If no rows are returned from the server query then the system creates a new NC record.');
                     //this.navigateToCreate(null, null, null);
                     this.navigateToSerialNumbersAssign(serialnumbersHost); //User picks serial numbers.

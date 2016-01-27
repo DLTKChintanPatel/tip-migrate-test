@@ -468,11 +468,11 @@ class IpinspectiondetailController extends IpInspectionController {
             allowColumnReordering: true,
             columnAutoWidth: false,
             editing: {mode: 'batch'},
-            paging: {pageSize: 4},
+            paging: {pageSize: 5},
             rowAlternationEnabled: true,
             onContentReady: (e) => {           
                 e.component.element().find(".dx-datagrid-header-panel").hide();    
-                e.component.pageSize(4);
+                //e.component.pageSize(5);
                 var pageIndex = e.component.pageIndex() + 1;
                 var pageSize = e.component.pageSize();
                 var selectedRowKeys = e.component.getSelectedRowKeys();
@@ -654,7 +654,7 @@ class IpinspectiondetailController extends IpInspectionController {
                         });                        
                     }
                 }
-                
+                $log.info("Changed Row data", e.key);
                 this.changedRow = e.key;  //Since the key is the entire row. 
             },
             onEditorPreparing: (e) =>{
@@ -676,7 +676,7 @@ class IpinspectiondetailController extends IpInspectionController {
         // Configuration of the lookup datasource
         var lookups = {
             serialNumber: {
-                dataSource: this.serialList,
+                dataSource: this.serialDisplayList,
                 valueExpr: 'serialNum',
                 displayExpr: 'serialNum'
             },
@@ -719,12 +719,25 @@ class IpinspectiondetailController extends IpInspectionController {
 
                 //Set the list of possible serial numbers on the inpsection.
                 this.serialList = data.serialList;
+                this.serialDisplayList = [];
+                data.serialList.forEach(row => {
+                    this.serialDisplayList.push({serialNum: row.serialNum});
+                });
+                this.serialDisplayList.push({serialNum: ""});
 
                 //Set the Status dropdown items list
                 this.operationStatus = data.gOperationStatusList;
+                this.operationStatus.push({
+                    statusCode: "",
+                    statusCodeDesc: "",
+                })
 
                 //Set the Defect Code dropdown items list
                 this.defectCode = data.defectCodeList;
+                this.defectCode.push({
+                    businessUnit: "",
+                    defectCode: ""
+                });
 
                 this.specificCriteriaDTOList = data.specificCriteriaDTOList;
                 
