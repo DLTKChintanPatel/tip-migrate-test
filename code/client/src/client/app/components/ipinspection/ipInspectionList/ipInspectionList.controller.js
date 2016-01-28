@@ -14,6 +14,7 @@ class IpInspectionListController extends IpInspectionController {
         this.gridInstance = null;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
+        this.allSerialsHaveInspections = null;
         this.activate();
     }
     activate() {
@@ -70,12 +71,11 @@ class IpInspectionListController extends IpInspectionController {
             wordWrapEnabled: true
         };
 
-
         this.getGridAndData()
             .then(hasMoreThanOne => {
                 $log.info('IpInspectionController::hasMoreThanOne() ', hasMoreThanOne);
                 let dataToAddToDomain = {};
-                if (hasMoreThanOne) {
+                if (hasMoreThanOne) {  //Need to determine if it's zero inspections or 1 or more than 1.
                     //selecting row!
                     //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
                     $log.info('selecting row ', this.results.ipList[0]);

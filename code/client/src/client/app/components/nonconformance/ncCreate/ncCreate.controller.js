@@ -20,8 +20,8 @@ class NcCreateController extends NonConformanceController {
             this.ncSerial = $stateParams.ncSerial;
             this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
             this.loginId = this.$state.$current.locals.globals.user.getLoginId();
-            this.hostData = this.$state.$current.locals.globals.userService.postMessageData;
-            $log.info(`PostMessageData${this.hostData}`);
+            this.hostData = this.$state.$current.locals.globals.user.getUserData();
+            $log.info('PostMessageData', this.hostData);
 
             this.fromNCList = this.$state.previousState.name === 'app.nonconformance.nclist';
             this.fromNCSerial = this.$state.previousState.name === 'app.nonconformance.ncserialnumbersassign';
@@ -377,7 +377,7 @@ class NcCreateController extends NonConformanceController {
                 $log.info(`Record Locked : ${this.ncData.message}`);
                 alert(`This Record has already been locked by \n${this.ncData.message}`);
             }
-            refreshViewAfterDataLoad();
+            this.refreshViewAfterDataLoad();
             this.ncDataLoaded = true;
         });
     }
@@ -400,7 +400,7 @@ class NcCreateController extends NonConformanceController {
             //     "loginId" : this.loginId,
             //     "ncnumber" : this.ncData.ncnumber
             // });
-            refreshViewAfterDataLoad();
+            this.refreshViewAfterDataLoad();
             this.ncDataLoaded = true;
         });
     }

@@ -262,14 +262,14 @@ class IpinspectiondetailController extends IpInspectionController {
                 concat("  Please review and correct before attempting a completion.");
             //Filter grid for failed columns.
             $("#gridContainer").dxDataGrid('instance').filter(["failed", "=", true]);       
-            $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes(1);           
+            $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes(0);           
             if (someCriteriaFailed) {
                 angular.element('#warningMess').modal('show'); 
             } else if (someCriteriaHasWarning) {
                 angular.element('#InspectionCompleteConfirm').modal('show');                 
             }                        
         } else {  
-            doInspectionComplete();
+            this.doInspectionComplete();
         }
     }
     clickInspectionCompleteConfirmOk() {
@@ -328,9 +328,10 @@ class IpinspectiondetailController extends IpInspectionController {
     //pass + fail is not > sample size.
     validatePassFail(row){
         let ok = true; 
-        if (row.measurementType === 'A'  && row.preloadQtyType === '1') {
-            ok = (row.measurePassQty + row.measureFailQty) >= row.sampleSize;
-        } 
+        //TODO: this probably needs to be checking each unique criteria's pass + fail qty against the samplesize. 
+        // if (row.measurementType === 'A'  && row.preloadQtyType === '1') {
+        //     ok = (row.measurePassQty + row.measureFailQty) >= row.sampleSize;
+        // } 
         if (!ok) {row.failed = true} 
         return !ok;
     }
@@ -752,6 +753,7 @@ class IpinspectiondetailController extends IpInspectionController {
 
             },
             onEditingStart: (e) => {
+                //Read only cells.
                 e.cancel = false;
                 if(e.column.dataField === 'attribute'){
                     if(e.data.measurementType === 'V'){
@@ -763,6 +765,19 @@ class IpinspectiondetailController extends IpInspectionController {
                         e.cancel = true;       
                     }
                 }
+                //Before Edit row validations:
+                //  Check skill Level
+                // if (e.data.skillLevel && e.data.skillLevel != ""){
+                //     var hasSkill = this.data.gSkillsToEmpList.some(skill =>{
+                //         return skill.skillLevel === e.data.skillLEvel;
+                //     })                    
+                //     if (!hasSkill) {
+                //         this.warningMessage = "You do not have the Skill Level required to edit this Criteria.";
+                //         angular.element('#warningMess').modal('show');
+                //         e.cancel = true;                           
+                //     }
+                // }
+                //  Check previous operation for completion. 
             },
             onSelectionChanged: (e) => {
                 $("#gridContainer").dxDataGrid('instance').saveEditData();
@@ -883,13 +898,13 @@ class IpinspectiondetailController extends IpInspectionController {
                 this.specificCriteriaDTOList.forEach( row => {
                     if(row.measurementType ==='V'){
                         if(row.measure){
-                            const measurementPass = this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.toleranceType);
+                            const measurementPassed = this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.toleranceType);
                             if(row.preloadQAtyType === '1') {
-                                row.measurePassQty = measurementPass ? row.sampleSize : 0;
-                                row.measureFailQty = measurementPass ? 0 : row.sampleSize;
+                                row.measurePassQty = measurementPassed ? row.sampleSize : 0;
+                                row.measureFailQty = measurementPassed ? 0 : row.sampleSize;
                             } else {
-                                row.measurePassQty = measurementPass ? 1 : 0;
-                                row.measureFailQty = measurementPass ? 0 : 1;                                
+                                row.measurePassQty = measurementPassed ? 1 : 0;
+                                row.measureFailQty = measurementPassed ? 0 : 1;                                
                             }                            
                         } else {
                             row.measurePassQty = 0;

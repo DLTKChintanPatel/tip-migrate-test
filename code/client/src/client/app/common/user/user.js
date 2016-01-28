@@ -59,7 +59,8 @@ class User {
         if (this.getUserData().hasOwnProperty(key)) {
             return this.getUserValue(key);
         } else {
-            throw "Attempting to access " + key + " which does not exist";
+            return "n";  //Transistion from IP to NC may not have atRework in user data yet. 
+            $log.warn("Attempting to access " + key + " which does not exist");
         }
     }
 
