@@ -1078,7 +1078,6 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
     public IpCommCritIntfc getCriteria(String critCode, Long critRev, String businessUnit) {
         return getCriteria(critCode, critRev, businessUnit, false);
     }
-
     
     public IpCommCritIntfc getCriteria(String critCode, Long critRev, String businessUnit, boolean useHistory) {
         Session session = sessionFactory.getCurrentSession();
@@ -1094,7 +1093,12 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         cr.add(Restrictions.eq("critCode", critCode));
         cr.add(Restrictions.eq("critRev", critRev));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        IpCommCrit ipCommCrit = (IpCommCrit) cr.uniqueResult();
+        IpCommCritIntfc ipCommCrit = null;
+        if (useHistory) {
+            ipCommCrit = (IpCommCritHist) cr.uniqueResult();            
+        } else {
+            ipCommCrit = (IpCommCrit) cr.uniqueResult();            
+        }
         return ipCommCrit;
     }
 
@@ -1116,7 +1120,12 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         cr.add(Restrictions.eq("critSn", critSn));
         cr.add(Restrictions.eq("critRev", critRev));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        IpCriteria ipCriteria = (IpCriteria) cr.uniqueResult();
+        IpCriteriaIntfc ipCriteria = null;
+        if (useHistory) {
+            ipCriteria = (IpCriteriaHist) cr.uniqueResult();
+        } else {
+            ipCriteria = (IpCriteria) cr.uniqueResult();
+        }
         return ipCriteria;
     }
 
