@@ -62,7 +62,7 @@ class IpinspectiondetailController extends IpInspectionController {
         this.ipInspection = ipInspection;
 
         this.changedRow = null;
-        //this.rowDelta = {};
+        this.warningMessage = "";
         this.isRowUpdated = false;
 
         //Current criteria row selected.  Master criteria records vs child measurement records.
@@ -183,15 +183,104 @@ class IpinspectiondetailController extends IpInspectionController {
 
     inspectionCompleteClick() {
         //Validations.
-        // -	complete validations: 
+        // IP complete validations: 
         // -	check that all criteria have been given a attribute or measurement
-        // -	ip pwadmin security
-        // -   based on security, make sure text has been entered. 
-        // -   pass + fail is not > sample size.
+        // -    pass + fail is not > sample size.
         // -	all criteria status have been populated
-        // -	all failed criteri have a defect code        
+        // -	all failed criteria have a defect code        
+        // -    based on security, make sure result text has been entered. 
+        // -    A user can complete an inspection when the IP PwAdmin Security value allowCompleteInspection = ‘T’
+        var validationMessage = "";
+        var someCriteriaFailed = false;
+        var someCriteriaHasWarning = false;
+        //Reset failed rows. 
+        $("#gridContainer").dxDataGrid('instance').clearFilter();
+        this.specificCriteriaDTOList.forEach(row => {
+            row.failed = false; 
+        }) 
         
-        //Set serial dispositions for any accepted serials?
+        // -	check that all criteria have been given a attribute or measurement
+        let failedCrit = this.specificCriteriaDTOList.filter(row =>{
+            return this.validateMeasureRecorded(row)
+        });
+        if (failedCrit.length > 0) {
+            validationMessage = validationMessage.concat("Missing a measurement or attribute. ");
+            someCriteriaFailed = true;
+        }
+
+        // -    pass + fail is not > sample size.
+        failedCrit = this.specificCriteriaDTOList.filter(row => {
+            return this.validatePassFail(row);
+        });
+        if (failedCrit.length > 0){
+            validationMessage = validationMessage.concat("Pass + Fail quantities are less than the Sample Size. ");
+            someCriteriaFailed = true;
+        }
+        // -	all criteria status have been populated
+        failedCrit = this.specificCriteriaDTOList.filter(row => {
+            return this.validateOperationStatus(row);
+        });
+        if (failedCrit.length > 0) {
+            validationMessage = validationMessage.concat("Missing a Status Code. ");
+            someCriteriaFailed = true;
+        }
+
+        // -	all failed criteria have a defect code        
+        failedCrit = this.specificCriteriaDTOList.filter(row => {
+            return this.validateDefectCode(row);        
+        });
+        if (failedCrit.length > 0) {
+            validationMessage = validationMessage.concat("Missing a Defect Code. ");
+            someCriteriaFailed = true;
+        }
+        // -    based on security, make sure result text has been entered. 
+        if (this.data.ipTypeObj.reqResultText.toUpperCase() != "N") {
+            failedCrit = this.specificCriteriaDTOList.filter(row => {
+                const ok = row.result ? row.result.length > 0 : false;
+                if (!ok) {row.failed = true} 
+                return !ok;                           
+            });
+            if (failedCrit.length > 0) {
+                switch (this.data.ipTypeObj.reqResultText.toUpperCase()) {
+                    case "P":     
+                        validationMessage = validationMessage.concat("A Result Description must be entered.");           
+                        someCriteriaFailed = true;
+                    break;
+                    case "M":
+                        validationMessage = validationMessage.concat("Warning: A Result Description must be entered.");
+                        someCriteriaHasWarning = true;           
+                    break;
+                    default:
+                        $log.warn("Unknown ipTypeObj.reqResultText type when evaluating criteria.");
+                }                                            
+            }
+        }
+                    
+        if (someCriteriaFailed || someCriteriaHasWarning) {
+            $log.info("One or more criteria failed validation for one or more of the following reasons: \n", validationMessage);            
+            this.warningMessage = "One or more criteria failed validation for one or more of the following reasons: ".concat(validationMessage).
+                concat("  Please review and correct before attempting a completion.");
+            //Filter grid for failed columns.
+            $("#gridContainer").dxDataGrid('instance').filter(["failed", "=", true]);       
+            $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes(1);           
+            if (someCriteriaFailed) {
+                angular.element('#warningMess').modal('show'); 
+            } else if (someCriteriaHasWarning) {
+                angular.element('#InspectionCompleteConfirm').modal('show');                 
+            }                        
+        } else {  
+            doInspectionComplete();
+        }
+    }
+    clickInspectionCompleteConfirmOk() {
+        angular.element('#InspectionCompleteConfirm').modal('hide');
+        this.doInspectionComplete();
+    }
+    clickInspectionCompleteConfirmCancel() {
+        $log.info('clickInspectionCompleteConfirmCancel');
+        angular.element('#InspectionCompleteConfirm').modal('hide');
+    }
+    doInspectionComplete() {
         //Tell Server Inspection Complete. 
         this.saveInspectionRowRequestDTO.isCompleting = true;
         this.saveInspection();
@@ -225,6 +314,41 @@ class IpinspectiondetailController extends IpInspectionController {
         } else {
             this.NavToIpList();                    
         }
+    }
+    //check that all criteria have been given a attribute or measurement
+    validateMeasureRecorded(row){    
+        const hasMeasure = row.measure ? true : false;
+        const hasAttribute = row.attribute ? true : false; 
+        const validMeasure = ((row.measurementType != "V") || (row.measurementType === "V" && hasMeasure));
+        const validAttribute = ((row.measurementType != "A") || (row.measurementType === "A" && hasAttribute));
+        const ok = (validMeasure && validAttribute);
+        if (!ok) {row.failed = true} 
+        return !ok;    
+    }
+    //pass + fail is not > sample size.
+    validatePassFail(row){
+        let ok = true; 
+        if (row.measurementType === 'A'  && row.preloadQtyType === '1') {
+            ok = (row.measurePassQty + row.measureFailQty) >= row.sampleSize;
+        } 
+        if (!ok) {row.failed = true} 
+        return !ok;
+    }
+    //all criteria status have been populated
+    validateOperationStatus(row){
+        let ok = false;
+        if (row.operationStatus) {ok = true} 
+        if (!ok) {row.failed = true} 
+        return !ok;
+    }
+    //all failed criteria have a defect code
+    validateDefectCode(row){        
+        let ok = true;
+        if (row.measureFailQty && row.measureFailQty > 0) {
+            ok = row.defectCode ? true : false;
+        } 
+        if (!ok) {row.failed = true} 
+        return !ok;
     }
 
     saveInspection() {
@@ -354,7 +478,7 @@ class IpinspectiondetailController extends IpInspectionController {
                         moduleType: 'IP'}
                 };
 
-            if (instructionParams.memoRequestDTO.mtsn != null) {
+                if (instructionParams.memoRequestDTO.mtsn != null) {
                     this.ipDetailService.getIpInspectionMemo(instructionParams)
                         .then(data => {
                             //$log.info(angular.toJson(data));
@@ -363,7 +487,6 @@ class IpinspectiondetailController extends IpInspectionController {
                 } else {
                     this.instructions = '';
                 }
-
                 this.resultRemarks = rowData.result;
                 this.initialRemarks = this.resultRemarks;
             }
@@ -406,6 +529,153 @@ class IpinspectiondetailController extends IpInspectionController {
         }
         return measurementPass;
     }
+
+    RowUpdating(e){
+        this.isRowUpdated = true;
+        let newAttribute = false;
+        if(e.newData.attribute) {
+            newAttribute = true;
+            if (e.newData.attribute.toUpperCase() === 'PASS') {
+                if(e.key.preloadQtyType === '1'){
+                    e.key.measurePassQty = e.key.sampleSize;                            
+                    if(this.data.ipTypeObj){
+                        if(!e.key.operationStatus){
+                            e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
+                            e.newData.operationStatus = e.key.operationStatus;
+                        }
+                    }
+                } else {
+                    e.key.measurePassQty = 1;                                    
+                }
+                e.key.measureFailQty = 0;
+            }
+            if (e.newData.attribute.toUpperCase() === 'FAIL') {
+                e.key.measurePassQty = 0;
+                if(e.key.preloadQtyType === '1'){
+                    e.key.measureFailQty = e.key.sampleSize;
+                    if(this.data.ipTypeObj){
+                        if(!e.key.operationStatus){
+                            e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
+                            e.newData.operationStatus = e.key.operationStatus;
+                        }
+                    }
+                } else {
+                    e.key.measureFailQty = 1;                            
+                }
+            }
+            if(e.key.preloadQtyType === '1'){                    
+                e.key.passQty = e.key.measurePassQty;
+                e.key.failQty = e.key.measurefailQty;
+            }                    
+        }
+        let newMeasure = false;
+        if(e.newData.measure){
+            newMeasure = true;
+            let measurementPass = false;  //Is the measurement within tollerances?
+            measurementPass = this.isMeasurementPass(e.newData.measure, e.key.specMin, e.key.specMax, e.key.toleranceType);
+            e.key.measurePassQty = measurementPass ? 1 : 0;
+            e.key.measureFailQty = measurementPass ? 0 : 1;
+        }
+        //JS Bug?  this doesn't work when one is undefined, which is all cases: if((e.newData.measure) || (e.newData.attribute)){
+        if(newAttribute || newMeasure){
+            //Sum pass and fail qtys for the criteria variable measurements. 
+            let critList = this.specificCriteriaDTOList.filter(c =>{
+                return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
+            });     
+            //if(e.key)
+            //Make sure this list is sorted by piece. (else use lodash.KeyBy to get groups of pieces?)              
+            critList.sort((a,b) =>{
+                if(a.piece.toUpperCase() > b.piece.toUpperCase()){
+                    return 1;
+                }
+                if (a.piece.toUpperCase() < b.piece.toUpperCase()){
+                    return -1;
+                }
+                return 0;
+            }); 
+            let currentPiece = "";
+            let fail = 0;
+            let pass = 0;
+            critList.forEach((row) =>{
+                if(row.piece != currentPiece) {  //If we are on a new piece  or the last one. 
+                    //Get all measurements for this piece
+                    let pieceCritList = critList.filter(c => {  
+                        return c.piece === row.piece;
+                    });
+                    //are all the measurements recorded for this piece?
+                    const allMeasurementsTaken = pieceCritList.every(r =>{
+                        if(row.measurementType === 'V'){
+                            return angular.isNumber(r.measure) || (r.numResultSn === e.key.numResultSn);  //Else the row that was just updated. 
+                        } else {
+                            return angular.isDefined(r.attribute) || (r.numResultSn === e.key.numResultSn);
+                        }                    
+                    });
+                    
+                    if(allMeasurementsTaken){
+                        let failedPiece = pieceCritList.some(r => r.measureFailQty > 0);   
+                        if(failedPiece){  //If just one measurement failed, then the part is bad.
+                            fail += 1;  //increment fail qty. 
+                            if(this.data.ipTypeObj){
+                                if(!e.key.operationStatus){
+                                    e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
+                                    e.newData.operationStatus = e.key.operationStatus;
+                                }
+                            }                        
+                        } else {
+                            pass += 1; //It doesn't matter how many measurements passed, all count as one passed for the piece.
+                        }
+                    }
+                    currentPiece = row.piece;
+                }
+            });
+            e.key.passQty = pass;
+            e.key.failQty = fail;
+            //Update inspection qtys.  Organize criteria by serial number
+            let qtyAcc = 0;
+            let qtyMrb = 0;
+            $log.info("Count serial pass/fail");
+            $log.info(this.serialList);
+            this.serialList.forEach(serial =>{
+                $log.info(serial);
+                critList = this.specificCriteriaDTOList.filter(c =>{
+                    return (c.serialNumber === serial.serialNum)  
+                });                        
+                if(critList.length > 0){
+                    const oneFailed = critList.some(r => r.measureFailQty > 0);
+                    if(oneFailed){
+                        qtyMrb += 1;
+                        serial.mrpStatus = "N";
+                    } else {
+                        const allPassed = critList.every(r => r.measurePassQty > 0);
+                        if(allPassed) {
+                            qtyAcc += 1;
+                            serial.mrpStatus = "A";                                   
+                        } 
+                    }
+                }
+            }); 
+            this.data.qtyAccepted = qtyAcc;
+            this.data.qtyMrb = qtyMrb;
+            this.ipInspection.addIpData(this.data);
+        };
+        if(e.newData.operationStatus || e.newData.defectCode){
+            let critList = this.specificCriteriaDTOList.filter(c =>{
+                return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
+            });
+            if(e.newData.operationStatus){
+                critList.forEach(row => {
+                    row.operationStatus = e.newData.operationStatus;
+                });
+            }
+            if(e.newData.defectCode){
+                critList.forEach(row => {
+                    row.defectCode = e.newData.defectCode; 
+                });                        
+            }
+        }
+        $log.info("Changed Row data", e.key);
+        this.changedRow = e.key;  //Since the key is the entire row.
+    } 
     
     getIpStandardRemarkMemo(selectedRowData) {
         $log.info('IpInspectionDetailController::getIpStandardRemarkMemo()', angular.toJson(selectedRowData));
@@ -511,151 +781,7 @@ class IpinspectiondetailController extends IpInspectionController {
             },
             onRowUpdating: (e) => {
                 $log.info('updating row');
-                this.isRowUpdated = true;
-                //angular.merge(this.rowDelta, e.data);
-                let newAttribute = false;
-                if(e.newData.attribute) {
-                    newAttribute = true;
-                    if (e.newData.attribute.toUpperCase() === 'PASS') {
-                        if(e.key.preloadQtyType === '1'){
-                            e.key.measurePassQty = e.key.sampleSize;                            
-                            if(this.data.ipTypeObj){
-                                if(!e.key.operationStatus){
-                                    e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
-                                    e.newData.operationStatus = e.key.operationStatus;
-                                }
-                            }
-                        } else {
-                            e.key.measurePassQty = 1;                                    
-                        }
-                        e.key.measureFailQty = 0;
-                    }
-                    if (e.newData.attribute.toUpperCase() === 'FAIL') {
-                        e.key.measurePassQty = 0;
-                        if(e.key.preloadQtyType === '1'){
-                            e.key.measureFailQty = e.key.sampleSize;
-                            if(this.data.ipTypeObj){
-                                if(!e.key.operationStatus){
-                                    e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
-                                    e.newData.operationStatus = e.key.operationStatus;
-                                }
-                            }
-                        } else {
-                            e.key.measureFailQty = 1;                            
-                        }
-                    }
-                    if(e.key.preloadQtyType === '1'){                    
-                        e.key.passQty = e.key.measurePassQty;
-                        e.key.failQty = e.key.measurefailQty;
-                    }                    
-                }
-                let newMeasure = false;
-                if(e.newData.measure){
-                    newMeasure = true;
-                    let measurementPass = false;  //Is the measurement within tollerances?
-                    measurementPass = this.isMeasurementPass(e.newData.measure, e.key.specMin, e.key.specMax, e.key.toleranceType);
-                    e.key.measurePassQty = measurementPass ? 1 : 0;
-                    e.key.measureFailQty = measurementPass ? 0 : 1;
-                }
-                //JS Bug?  this doesn't work when one is undefined, which is all cases: if((e.newData.measure) || (e.newData.attribute)){
-                if(newAttribute || newMeasure){
-                    //Sum pass and fail qtys for the criteria variable measurements. 
-                    let critList = this.specificCriteriaDTOList.filter(c =>{
-                        return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
-                    });     
-                    //if(e.key)
-                    //Make sure this list is sorted by piece. (else use lodash.KeyBy to get groups of pieces?)              
-                    critList.sort((a,b) =>{
-                        if(a.piece.toUpperCase() > b.piece.toUpperCase()){
-                            return 1;
-                        }
-                        if (a.piece.toUpperCase() < b.piece.toUpperCase()){
-                            return -1;
-                        }
-                        return 0;
-                    }); 
-                    let currentPiece = "";
-                    let fail = 0;
-                    let pass = 0;
-                    critList.forEach((row) =>{
-                        if(row.piece != currentPiece) {  //If we are on a new piece  or the last one. 
-                            //Get all measurements for this piece
-                            let pieceCritList = critList.filter(c => {  
-                                return c.piece === row.piece;
-                            });
-                            //are all the measurements recorded for this piece?
-                            const allMeasurementsTaken = pieceCritList.every(r =>{
-                                if(row.measurementType === 'V'){
-                                    return angular.isNumber(r.measure) || (r.numResultSn === e.key.numResultSn);  //Else the row that was just updated. 
-                                } else {
-                                    return angular.isDefined(r.attribute) || (r.numResultSn === e.key.numResultSn);
-                                }                    
-                            });
-                            
-                            if(allMeasurementsTaken){
-                                let failedPiece = pieceCritList.some(r => r.measureFailQty > 0);   
-                                if(failedPiece){  //If just one measurement failed, then the part is bad.
-                                    fail += 1;  //increment fail qty. 
-                                    if(this.data.ipTypeObj){
-                                        if(!e.key.operationStatus){
-                                            e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
-                                            e.newData.operationStatus = e.key.operationStatus;
-                                        }
-                                    }                        
-                                } else {
-                                    pass += 1; //It doesn't matter how many measurements passed, all count as one passed for the piece.
-                                }
-                            }
-                            currentPiece = row.piece;
-                        }
-                    });
-                    e.key.passQty = pass;
-                    e.key.failQty = fail;
-                    //Update inspection qtys.  Organize criteria by serial number
-                    let qtyAcc = 0;
-                    let qtyMrb = 0;
-                    $log.info("Count serial pass/fail");
-                    $log.info(this.serialList);
-                    this.serialList.forEach(serial =>{
-                        $log.info(serial);
-                        critList = this.specificCriteriaDTOList.filter(c =>{
-                            return (c.serialNumber === serial.serialNum)  
-                        });                        
-                        if(critList.length > 0){
-                            const oneFailed = critList.some(r => r.measureFailQty > 0);
-                            if(oneFailed){
-                                qtyMrb += 1;
-                                serial.mrpStatus = "N";
-                            } else {
-                                const allPassed = critList.every(r => r.measurePassQty > 0);
-                                if(allPassed) {
-                                    qtyAcc += 1;
-                                    serial.mrpStatus = "A";                                   
-                                } 
-                            }
-                        }
-                    }); 
-                    this.data.qtyAccepted = qtyAcc;
-                    this.data.qtyMrb = qtyMrb;
-                    this.ipInspection.addIpData(this.data);
-                };
-                if(e.newData.operationStatus || e.newData.defectCode){
-                    let critList = this.specificCriteriaDTOList.filter(c =>{
-                        return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
-                    });
-                    if(e.newData.operationStatus){
-                        critList.forEach(row => {
-                            row.operationStatus = e.newData.operationStatus;
-                        });
-                    }
-                    if(e.newData.defectCode){
-                        critList.forEach(row => {
-                            row.defectCode = e.newData.defectCode; 
-                        });                        
-                    }
-                }
-                $log.info("Changed Row data", e.key);
-                this.changedRow = e.key;  //Since the key is the entire row. 
+                this.RowUpdating(e);
             },
             onEditorPreparing: (e) =>{
                 $("#gridContainer").dxDataGrid('instance').selectRows(e.row.key, false); 
@@ -727,17 +853,24 @@ class IpinspectiondetailController extends IpInspectionController {
 
                 //Set the Status dropdown items list
                 this.operationStatus = data.gOperationStatusList;
+                if (!this.operationStatus) {
+                    this.operationStatus = [];
+                }
                 this.operationStatus.push({
                     statusCode: "",
                     statusCodeDesc: "",
-                })
+                })                    
 
                 //Set the Defect Code dropdown items list
                 this.defectCode = data.defectCodeList;
+                
+                if (!this.defectCode) {
+                    this.defectCode = []
+                }
                 this.defectCode.push({
                     businessUnit: "",
                     defectCode: ""
-                });
+                })                    
 
                 this.specificCriteriaDTOList = data.specificCriteriaDTOList;
                 
@@ -801,6 +934,10 @@ class IpinspectiondetailController extends IpInspectionController {
 
         });
     }
+    clickHideWarning(){
+        $log.info('clickHideWarning');
+        angular.element('#warningMess').modal('hide');
+    }    
 }
 
 

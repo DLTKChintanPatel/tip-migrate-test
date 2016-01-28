@@ -146,6 +146,12 @@ class IpDetailService {
                 cssClass: 'readonly',
                 dataField: 'rowOrder',
                 width: '57px'
+            }, {
+                allowEditing: false,
+                caption: 'Failed Row',
+                cssClass: 'readonly',
+                dataField: 'failed',
+                visible: false
             }
         ];
     }

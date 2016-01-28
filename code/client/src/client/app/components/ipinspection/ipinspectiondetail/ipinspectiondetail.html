@@ -272,3 +272,29 @@
         </div>
     </div>
 </div>
+<!-- Modal -->
+<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="InspectionCompleteConfirm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clickInspectionCompleteConfirmCancel()">Cancel</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickInspectionCompleteConfirmOk()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
