@@ -9,6 +9,7 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
         this.name = 'ncSecurityGroupLoginId';
         this.$state = $state;
         this.ncData = $stateParams.ncData;
+        this.navToIP = $stateParams.navToIP;
         this.ncSecurityGroupLoginIdService = NCSecurityGroupLoginIdService;
         this.selectedUserId = '';
         this.selectedDept = "";
@@ -97,7 +98,12 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
                 }).then(data=>{
                  //window.alert(data.message);  //lock has been removed.    
                 });
-                this.$state.go("app.nonconformance.nclist");        
+                if (this.navToIP){
+                    this.navigateBackToIP();
+                } else {
+                    this.navigateToList();            
+                }                             
+//               this.$state.go("app.nonconformance.nclist");        
             });
         }
     }

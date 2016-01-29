@@ -64,6 +64,7 @@ class IpinspectiondetailController extends IpInspectionController {
         this.changedRow = null;
         this.warningMessage = "";
         this.isRowUpdated = false;
+        this.currentRowIsReadOnly = false;
 
         //Current criteria row selected.  Master criteria records vs child measurement records.
         this.currentCriteria = {
@@ -429,7 +430,27 @@ class IpinspectiondetailController extends IpInspectionController {
     changeRow(rowData) {
         $log.info('changeRow');
         //$log.info(angular.toJson(rowData));
+        
+        $("#gridContainer").dxDataGrid('instance').saveEditData();
+        this.currentRowIsReadOnly = false;
 
+        //Check skill Level. Need to check on every row change because of the Results Remarks textarea.         
+        if (!this.ipInspection.isIpClosed()){  //Don't do validations on a closed IP.
+            if (rowData.skillLevel) {
+                if (rowData.skillLevel != ""){
+                    var hasSkill = this.data.gSkillsToEmpList.some(skill =>{
+                        return skill.skillLevel === rowData.skillLevel;
+                    })                    
+                    if (!hasSkill) {
+                        this.currentRowIsReadOnly = true;                            
+                        this.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.skillLevel).concat(") or the required Skill Level has expired.");
+                        angular.element('#warningMess').modal('show');
+                        //e.cancel = true;                           
+                    }
+                }
+            }                
+        }
+                
         if (angular.isObject(rowData)) {
 
             let userOnDifferentCriteria = this.getUserOnDifferentCriteria(rowData);
@@ -530,7 +551,11 @@ class IpinspectiondetailController extends IpInspectionController {
         }
         return measurementPass;
     }
-
+    
+    resultsRemarksChanged() {
+        this.isRowUpdated = 'T';
+    }
+    
     RowUpdating(e){
         this.isRowUpdated = true;
         let newAttribute = false;
@@ -580,10 +605,10 @@ class IpinspectiondetailController extends IpInspectionController {
         //JS Bug?  this doesn't work when one is undefined, which is all cases: if((e.newData.measure) || (e.newData.attribute)){
         if(newAttribute || newMeasure){
             //Sum pass and fail qtys for the criteria variable measurements. 
+            //Get all rows for this criteria. 
             let critList = this.specificCriteriaDTOList.filter(c =>{
                 return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
             });     
-            //if(e.key)
             //Make sure this list is sorted by piece. (else use lodash.KeyBy to get groups of pieces?)              
             critList.sort((a,b) =>{
                 if(a.piece.toUpperCase() > b.piece.toUpperCase()){
@@ -624,6 +649,7 @@ class IpinspectiondetailController extends IpInspectionController {
                             }                        
                         } else {
                             pass += 1; //It doesn't matter how many measurements passed, all count as one passed for the piece.
+                            
                         }
                     }
                     currentPiece = row.piece;
@@ -631,6 +657,21 @@ class IpinspectiondetailController extends IpInspectionController {
             });
             e.key.passQty = pass;
             e.key.failQty = fail;
+            //if all measurement taken and status (operationCode) is not set then set all these criteria rows to the this.data.ipTypeObj.dfltCritStatusOnPass value.
+            const allMeasurementsTaken = critList.every(r =>{
+                if(r.measurementType === 'V'){
+                    return angular.isNumber(r.measure) || (r.numResultSn === e.key.numResultSn);  //Else the row that was just updated. 
+                } else {
+                    return angular.isDefined(r.attribute) || (r.numResultSn === e.key.numResultSn);
+                }                    
+            });
+            if (allMeasurementsTaken) {
+                if(!e.key.operationStatus && e.key.failQty == 0){
+                    e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
+                    e.newData.operationStatus = e.key.operationStatus;
+                }                
+            }
+             
             //Update inspection qtys.  Organize criteria by serial number
             let qtyAcc = 0;
             let qtyMrb = 0;
@@ -659,20 +700,29 @@ class IpinspectiondetailController extends IpInspectionController {
             this.data.qtyMrb = qtyMrb;
             this.ipInspection.addIpData(this.data);
         };
-        if(e.newData.operationStatus || e.newData.defectCode){
+        //IF Operation status or Defect Code was changed, then update all of this criteria's rows. 
+        if(angular.isDefined(e.newData.operationStatus) || angular.isDefined(e.newData.defectCode)){
             let critList = this.specificCriteriaDTOList.filter(c =>{
                 return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
             });
-            if(e.newData.operationStatus){
+            if(angular.isDefined(e.newData.operationStatus)){
                 critList.forEach(row => {
                     row.operationStatus = e.newData.operationStatus;
                 });
             }
-            if(e.newData.defectCode){
+            if(angular.isDefined(e.newData.defectCode)){
                 critList.forEach(row => {
                     row.defectCode = e.newData.defectCode; 
                 });                        
             }
+        }
+        //After Edit validations:
+        //Validate user has entered in a Defect Code.
+        var currentDefectCode = e.newData.defectCode ? e.newData.defectCode : e.oldData.defectCode ? e.oldData.defectCode : "";   
+        if (e.key.measureFailQty > 0 && currentDefectCode.length == 0) {
+            this.warningMessage = "A Defect Code is required for this Criteria.";
+            $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
+            angular.element('#warningMess').modal('show');                        
         }
         $log.info("Changed Row data", e.key);
         this.changedRow = e.key;  //Since the key is the entire row.
@@ -753,34 +803,33 @@ class IpinspectiondetailController extends IpInspectionController {
 
             },
             onEditingStart: (e) => {
-                //Read only cells.
                 e.cancel = false;
-                if(e.column.dataField === 'attribute'){
-                    if(e.data.measurementType === 'V'){
-                        e.cancel = true;       
+                $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false); 
+                if (this.currentRowIsReadOnly) {
+                    var crit = {critCode: e.key.critCode, critSN: e.key.critSN, critType: e.key.critType};
+                    var diff = !angular.equals(crit, this.currentCriteria);        
+                    if(!diff) {            
+                        e.cancel = true;
                     }
-                }
-                if(e.column.dataField === 'measure'){
-                    if(e.data.measurementType === 'A'){
-                        e.cancel = true;       
+                } else {
+                    //Read only cells.
+                    if(e.column.dataField === 'attribute'){
+                        if(e.data.measurementType === 'V'){
+                            e.cancel = true;       
+                        }
                     }
+                    if(e.column.dataField === 'measure'){
+                        if(e.data.measurementType === 'A'){
+                            e.cancel = true;       
+                        }
+                    }
+                    //Before Edit row validations:
+
+                    //  Check previous operation for completion. 
+                    
                 }
-                //Before Edit row validations:
-                //  Check skill Level
-                // if (e.data.skillLevel && e.data.skillLevel != ""){
-                //     var hasSkill = this.data.gSkillsToEmpList.some(skill =>{
-                //         return skill.skillLevel === e.data.skillLEvel;
-                //     })                    
-                //     if (!hasSkill) {
-                //         this.warningMessage = "You do not have the Skill Level required to edit this Criteria.";
-                //         angular.element('#warningMess').modal('show');
-                //         e.cancel = true;                           
-                //     }
-                // }
-                //  Check previous operation for completion. 
             },
             onSelectionChanged: (e) => {
-                $("#gridContainer").dxDataGrid('instance').saveEditData();
                 this.changeRow(e.selectedRowsData[0]);
                 //var index = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey(e.selectedRowsData[0]);
                 //$("#gridContainer").dxDataGrid('instance').editRow(index);                
@@ -799,7 +848,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 this.RowUpdating(e);
             },
             onEditorPreparing: (e) =>{
-                $("#gridContainer").dxDataGrid('instance').selectRows(e.row.key, false); 
+         //       $("#gridContainer").dxDataGrid('instance').selectRows(e.row.key, false); 
             },
             selection: {mode: 'single'},
             wordWrapEnabled: false
@@ -852,6 +901,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 this.saveInspectionRowRequestDTO.businessUnit = data.businessUnit;
 
                 this.data = data;
+                $log.info("Received IP Record data:", data);
 
                 //Clear out any data (like serialList) from a previous IP.  
                 this.ipInspection.clearIPdata();

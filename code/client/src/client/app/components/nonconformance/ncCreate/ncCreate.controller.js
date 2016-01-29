@@ -227,12 +227,12 @@ class NcCreateController extends NonConformanceController {
                     "loginId": this.loginId,
                     "ncsn": this.ncData.ncsn
                 });
+                if(this.fromIP){
+                    this.navigateBackToIP();
+                } else {
+                    this.navigateToList();            
+                }         
             });
-        if(this.fromIP){
-            this.navigateBackToIP();
-        } else {
-            this.navigateToList();            
-        }         
     }
     clickProcess() {
         $log.info('clickProcess');
@@ -247,7 +247,7 @@ class NcCreateController extends NonConformanceController {
                             //     "loginId": this.loginId,
                             //     "ncsn": this.ncData.ncsn
                             // });
-                            this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data });
+                            this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP });
                         });
                 });
         }
@@ -313,6 +313,7 @@ class NcCreateController extends NonConformanceController {
         if (this.currentNumber >= 0) {
             this.writeToExistingLineItem(this.ncLineItem);
         }
+        this.saveExistingNCData(this.ncData);        
         this.currentNumber = this.currentNumber != -1 ? this.getNumberFromLetter(this.letterHighest) + 1 : 0;
         this.ncLineItem =
         {
