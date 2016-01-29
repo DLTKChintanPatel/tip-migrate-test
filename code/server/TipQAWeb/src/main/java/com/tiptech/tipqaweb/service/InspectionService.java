@@ -755,6 +755,7 @@ public class InspectionService {
         inspectionCriteriaDTO.setRevision(0L);
         inspectionCriteriaDTO.setInternalCritType("N");
         inspectionCriteriaDTO.setSampleSize(CalculationHelper.calculateSamplingValues(ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), lotQty.longValue()).longValue());
+        inspectionCriteriaDTO.setInstructionsMTSN(ipCriteria.getInstMtsn());
 
         specificCriteriaDTOList.add(inspectionCriteriaDTO);
 
@@ -786,6 +787,8 @@ public class InspectionService {
 
             inspectionCriteriaDTO.setSampleSize(CalculationHelper.calculateSamplingValues(ipCommCritIntfc.getPlanCode(), ipCommCritIntfc.getPercentQty(), lotQty.longValue()).longValue());
 
+            inspectionCriteriaDTO.setInstructionsMTSN(ipCommCritIntfc.getInstMtsn());
+            
             inspectionCriteriaDTOList.add(inspectionCriteriaDTO);
         }
 
@@ -813,6 +816,8 @@ public class InspectionService {
             inspectionCriteriaDTO.setInternalCritType("N");
 
             inspectionCriteriaDTO.setSampleSize(CalculationHelper.calculateSamplingValues(ipCriteriaIntfc.getPlanCode(), ipCriteriaIntfc.getPercentQty(), lotQty.longValue()).longValue());
+
+            inspectionCriteriaDTO.setInstructionsMTSN(ipCriteriaIntfc.getInstMtsn());
 
             inspectionCriteriaDTOList.add(inspectionCriteriaDTO);
         }

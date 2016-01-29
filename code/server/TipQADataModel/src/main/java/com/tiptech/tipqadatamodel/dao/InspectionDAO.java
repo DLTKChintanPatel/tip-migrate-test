@@ -734,9 +734,7 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         sb.append("  WHERE (B.BUSINESS_UNIT =:BUSINESS_UNIT)) ");
         sb.append(" and a.business_unit = :BUSINESS_UNIT ");
         SQLQuery query = session.createSQLQuery(sb.toString());
-        query
-                .addEntity(IpSetup.class
-                );
+        query.addEntity(IpSetup.class);
         query.setParameter(
                 "BUSINESS_UNIT", businessUnit);
         IpSetup ipSetup = (IpSetup) query.uniqueResult();

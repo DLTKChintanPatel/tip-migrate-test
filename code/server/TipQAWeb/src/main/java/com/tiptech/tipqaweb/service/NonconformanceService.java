@@ -240,9 +240,10 @@ public class NonconformanceService {
         setupNcType(aRequest);
         setupNcPwadmin(aRequest);
 
-        if (!validateNonconformanceData(aRequest, aRequest.getNcTypeObject())) {
-            return aRequest;
-        }
+        //Evaluate if we need this for Proficy Web, else move it to AFTER we get the Part Number from the Work Order on a NEW NC. 
+//        if (!validateNonconformanceData(aRequest, aRequest.getNcTypeObject())) {
+//            return aRequest;
+//        }
         
         //TODO ?? Populate fields that can get data from other sources, for example work orders
        
@@ -548,7 +549,7 @@ public class NonconformanceService {
         
         if (isNull(ncType)) {
             ncType = ncTypeDAO.getNcType(aRequest.getNcType(), aRequest.getNcTypeRev(), aRequest.getBusinessUnit());
-            aRequest.setNcTypeObject(ncType);
+            aRequest.setNcTypeObject(ncType);            
             aRequest.setNcTypeRev(ncType.getTypeRev());
         }
         
