@@ -142,7 +142,7 @@ public class WOStatusDAO extends BaseDAO{
         }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT UL_SERIAL_NUMBER, IS_CONFIG_COMPLETE, DEVICE_APPROVED, UL_OPERATION, DATE_MODIFIED, WHO_MODIFIED \n");
+        sql.append("SELECT UL_SERIAL_NUMBER, UL_PART_NUMBER, IS_CONFIG_COMPLETE, DEVICE_APPROVED, UL_OPERATION, DATE_MODIFIED, WHO_MODIFIED \n");
         sql.append("FROM SN_UPPER_LEVEL \n");
         sql.append("WHERE (BUSINESS_UNIT = :businessUnit) \n");
         sql.append("AND (WORK_ORDER = :orderNum) \n");

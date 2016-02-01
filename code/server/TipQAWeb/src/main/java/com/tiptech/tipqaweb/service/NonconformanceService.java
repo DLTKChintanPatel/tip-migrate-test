@@ -577,8 +577,8 @@ public class NonconformanceService {
         nonconformance.setNcSerials(booleanToSimpleString(aRequest.isSeralized()));
   
         nonconformance.setDateModified(dateUtils.getDateTime());
-        nonconformance.setStepOrder(Long.parseLong(aRequest.getStepOrder()));  //String to long. 
-        nonconformance.setStepOrderSub(Long.parseLong(aRequest.getStepOrderSub()));
+        nonconformance.setStepOrder(Long.valueOf(aRequest.getStepOrder()));  //String to long. 
+        nonconformance.setStepOrderSub(Long.valueOf(aRequest.getStepOrderSub()));
         //Set the HOLD At values to equal the Found at values.  
         nonconformance.setHoldOperationCode(nonconformance.getOperationCode());
         nonconformance.setHoldStepOrder(nonconformance.getStepOrder());

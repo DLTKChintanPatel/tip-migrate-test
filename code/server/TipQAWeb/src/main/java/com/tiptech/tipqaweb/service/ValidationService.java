@@ -119,6 +119,7 @@ public class ValidationService {
             partNumberValidationResponseDTO.setTraceBySerialNumber(gItemMaster.getTraceBySerialNumber());
             partNumberValidationResponseDTO.setTraceByHeatCode(gItemMaster.getTraceByHeatCode());
             partNumberValidationResponseDTO.setTraceByLotCode(gItemMaster.getTraceByLotCode());
+            partNumberValidationResponseDTO.setPartDesc(gItemMaster.getPartDesc());
         }
         return partNumberValidationResponseDTO;
     }

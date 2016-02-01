@@ -7,6 +7,7 @@ public class PartNumberValidationResponseDTO extends BaseDTO {
     String traceBySerialNumber;
     String traceByLotCode;
     String traceByHeatCode;
+    String partDesc;
 
     public boolean isIsValid() {
         return isValid;
@@ -46,5 +47,13 @@ public class PartNumberValidationResponseDTO extends BaseDTO {
 
     public void setTraceByHeatCode(String traceByHeatCode) {
         this.traceByHeatCode = traceByHeatCode;
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
     }
 }

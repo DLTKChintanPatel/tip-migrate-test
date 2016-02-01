@@ -7,6 +7,7 @@ import java.util.Date;
 public class WOTCRecordsDTO {
     
     private String ulSerialNumber;
+    private String ulPartNumber;
     private String isConfigComplete;
     private String deviceApproved;
     private String ulOperation;
@@ -15,11 +16,12 @@ public class WOTCRecordsDTO {
     
     public WOTCRecordsDTO(Object[] queryResponse){
         this.ulSerialNumber = (String)queryResponse[0];
-        this.isConfigComplete = (String)queryResponse[1];
-        this.deviceApproved = (String)queryResponse[2];
-        this.ulOperation = (String)queryResponse[3];
-        this.dateModified = (Timestamp)queryResponse[4];
-        this.whoModified = (String)queryResponse[5];
+        this.ulPartNumber = (String) queryResponse[1];
+        this.isConfigComplete = (String)queryResponse[2];
+        this.deviceApproved = (String)queryResponse[3];
+        this.ulOperation = (String)queryResponse[4];
+        this.dateModified = (Timestamp)queryResponse[5];
+        this.whoModified = (String)queryResponse[6];
     }
 
     public String getUlSerialNumber() {
@@ -29,6 +31,14 @@ public class WOTCRecordsDTO {
     public void setUlSerialNumber(String ulSerialNumber) {
         this.ulSerialNumber = ulSerialNumber;
     }
+
+    public String getUlPartNumber() {
+        return ulPartNumber;
+    }
+
+    public void setUlPartNumber(String ulPartNumber) {
+        this.ulPartNumber = ulPartNumber;
+    }    
 
     public String getIsConfigComplete() {
         return isConfigComplete;

@@ -1,5 +1,7 @@
 package com.tiptech.tipqaweb.service;
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -11,8 +13,11 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalNonconformDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRiRecordDTO;
+import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.DateUtils.formatDateTime;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import org.apache.commons.beanutils.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -33,6 +39,13 @@ import org.springframework.stereotype.Service;
 public class DeviceApprovalService {
     @Autowired
     private DeviceApprovalDAO deviceApprovalDAO;
+    @Autowired
+    private ItemDAO itemDAO;
+    @Autowired
+    private TraceableConfigurationListDAO traceableConfigurationListDAO;
+    @Autowired
+    private DateUtils dateUtils;
+    
     private int indentLevel = 1;
     private SnSetup snSetup;
     private Boolean snUniquePartSerial = false;
@@ -68,14 +81,50 @@ public class DeviceApprovalService {
        return sb.toString();
     }
 
-    public DeviceApprovalResponseDTO approveDeviceApproval(DeviceApprovalRequestDTO aRequest) throws SQLException {
-        //TODO: rjw - fill out stub method to mark Device as approved
+    public DeviceApprovalResponseDTO approveDeviceApproval(ApproveDeviceApprovalRequestDTO aRequest) throws Exception {
         List<String> resultList = new ArrayList();
         DeviceApprovalResponseDTO responseDTO = new DeviceApprovalResponseDTO();
-        responseDTO.setDeviceApproved(Boolean.TRUE);
-        responseDTO.setIsConfigComplete(Boolean.TRUE);
-        responseDTO.setDeviceHistoryExists(Boolean.TRUE);
-        resultList.add("*** STUB METHOD: approveDeviceApproval ***");
+        DeviceApprovalRequestDTO snUpperRequest = new DeviceApprovalRequestDTO(); 
+        BeanUtils.copyProperties(snUpperRequest, aRequest);
+        SnUpperLevel oldSnUpperLevel = deviceApprovalDAO.getSnUpperLevel(snUpperRequest, false);
+        String approvalStatus = aRequest.getApproved() == true ? "T" : "F";
+        String checkStatus = aRequest.getApproved() == true ? "F" : "T";
+        if (oldSnUpperLevel != null){
+            if ("T".equalsIgnoreCase(oldSnUpperLevel.getIsConfigComplete()) && checkStatus.equalsIgnoreCase(oldSnUpperLevel.getDeviceApproved())){
+                oldSnUpperLevel.setRStatus("I");
+                itemDAO.saveSnUpperLevel(oldSnUpperLevel);
+
+                BigDecimal newULRev = oldSnUpperLevel.getUlRev().add(BigDecimal.ONE);
+                
+                SnUpperLevel newSnUpperLevel = new SnUpperLevel();
+                BeanUtils.copyProperties(newSnUpperLevel, oldSnUpperLevel);
+                newSnUpperLevel.setRStatus(("A"));           
+                newSnUpperLevel.setDeviceApproved(approvalStatus);
+                newSnUpperLevel.setUlRev(newULRev);
+                newSnUpperLevel.setWhoModified(aRequest.getLoginId());
+                newSnUpperLevel.setDateConfirmed(dateUtils.getCurrentDBDate());
+                newSnUpperLevel.setSnUpperLevelPk(0);
+                itemDAO.saveSnUpperLevel(newSnUpperLevel);
+                
+                //Update ULRev to newULRev on all lower rows and write audit trail. 
+                List<SnLowerLevel> snLowerLevelList = deviceApprovalDAO.getSnLowerLevel(oldSnUpperLevel);        
+                for (SnLowerLevel aSnLowerLevel : snLowerLevelList){
+                    long llsn = traceableConfigurationListDAO.getLlsn(aRequest.getBusinessUnit());
+                    SnLowerLevel newSnLowerLevel = new SnLowerLevel();
+                    BeanUtils.copyProperties(newSnLowerLevel, aSnLowerLevel);
+                    newSnLowerLevel.setUlRev(newULRev);
+                    newSnLowerLevel.setLlsn(llsn);
+                    newSnLowerLevel.setSnLowerLevelPk(0);
+                    traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);                                    
+                } 
+                
+                if (aRequest.getApproved()) { 
+                    resultList.add("*** DEVICE HISTORY HAS BEEN APPROVED ***");
+                } else {
+                    resultList.add("*** DEVICE HISTORY HAS BEEN DISAPPROVED ***");                    
+                }
+            }
+        }
         responseDTO.setResults(resultList);
         return responseDTO;        
     }
@@ -207,9 +256,9 @@ public class DeviceApprovalService {
         }
 // not sure if these are needed, think from Lower level only. So they'd have
 //  to be passed as params        
-//        sbMsg.append(" Design Rev: ").append(snUpperLevel.getul());
-//        sbMsg.append(" Build Rev: ").append(snUpperLevel.getul());
-//        sbMsg.append(" Cust Code: ").append(snUpperLevel.getul());
+//        sbMsg.append(" Design Rev: ").append(oldSnUpperLevel.getul());
+//        sbMsg.append(" Build Rev: ").append(oldSnUpperLevel.getul());
+//        sbMsg.append(" Cust Code: ").append(oldSnUpperLevel.getul());
         if (!nullOrEmpty(snUpperLevel.getDeviceApproved())) {
             if (snUpperLevel.getDeviceApproved().equalsIgnoreCase("T")) {
                 sbMsg.append(" *** APPROVED ***");

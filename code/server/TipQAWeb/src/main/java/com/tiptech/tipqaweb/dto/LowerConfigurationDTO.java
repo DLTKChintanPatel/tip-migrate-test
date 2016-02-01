@@ -9,11 +9,12 @@ public class LowerConfigurationDTO {
     private String heatCode;
     private BigDecimal llQuantity;
     private String llPartNumber;
-    private String llPartDesc;
+    private String partDesc;
     private String llRefDesignator;
     private String llDesignRevision;
     private Long llCustMtsn;
     private long attachmentGrp;
+    private long llOrder;
     private String traceBySerialNumber;
     private String traceByLotCode;
     private String traceByHeatCode;
@@ -67,12 +68,12 @@ public class LowerConfigurationDTO {
         this.llPartNumber = llPartNumber;
     }
 
-    public String getLlPartDesc() {
-        return llPartDesc;
+    public String getPartDesc() {
+        return partDesc;
     }
 
-    public void setLlPartDesc(String llPartDesc) {
-        this.llPartDesc = llPartDesc;
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
     }
 
     public String getLlRefDesignator() {
@@ -107,6 +108,14 @@ public class LowerConfigurationDTO {
         this.attachmentGrp = attachmentGrp;
     }
 
+    public long getllOrder() {
+        return llOrder;
+    }
+
+    public void setllOrder(long llOrder) {
+        this.llOrder = llOrder;
+    }
+    
     public String getTraceBySerialNumber() {
         return traceBySerialNumber;
     }
