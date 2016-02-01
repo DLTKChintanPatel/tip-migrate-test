@@ -26,6 +26,7 @@ class NcCreateController extends NonConformanceController {
             this.fromNCList = this.$state.previousState.name === 'app.nonconformance.nclist';
             this.fromNCSerial = this.$state.previousState.name === 'app.nonconformance.ncserialnumbersassign';
             this.fromIP = this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
+            this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
             this.currentNumber = 0;
             this.letterHighest = 'A';
             this.defectCode = {};
@@ -53,7 +54,7 @@ class NcCreateController extends NonConformanceController {
                 "serials": [],
                 "isTextRevised": 'F'
             };
-            if (!this.fromNCList) {
+            if (!this.fromNCList && !this.fromWOStatus) {
                 //Only some fields need to be filled in.  The server create method populates many.
                 this.ncData.businessUnit = this.businessUnit;
                 this.ncData.ncType = this.hostData.ncType;

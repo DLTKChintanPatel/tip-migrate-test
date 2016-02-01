@@ -19,7 +19,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.stopNav = false;
         this.completable = false;
         this.componentPartNumberFilter = "";
-        this.curEditRow = {};
+        this.curEditRow = {};   //TODO eval if this is used or should be removed.
         this.dupMessage = "";
         this.gridInstance = {};
         this.isComplete = true;
@@ -31,7 +31,8 @@ class TcDetailController extends TraceableConfigurationController {
         this.nextId = 0;
         this.operation = "";
         this.partNumber = "";
-        this.rowDelta = {};
+        this.rowDelta = {};   //TODO eval if this is used or should be removed.
+        this.rowWasDeleted = false;
         this.serialNumber = "";
         this.store = {};
         this.upperLevelComments = "";
@@ -66,14 +67,14 @@ class TcDetailController extends TraceableConfigurationController {
         };
         this.clickDeviceApprovalQuestionCancel = () => {
             $log.info("clickDeviceApprovalQuestionCancel");
-            angular.element('#myModal').modal('hide');
+            angular.element('#DeviceApprovalQuestion').modal('hide');
         };
         this.clickDeviceApprovalQuestionOk = () => {
             $log.info("clickDeviceApprovalQuestionOk");
-            angular.element('#myModal').on('hidden.bs.modal', function (e) {
+            angular.element('#DeviceApprovalQuestion').on('hidden.bs.modal', function (e) {
                 $state.go("app.traceableconfiguration.tcdeviceapproval");
             });
-            angular.element('#myModal').modal('hide');
+            angular.element('#DeviceApprovalQuestion').modal('hide');
         };
         this.clickCompleteAnywayCancel = () => {
             $log.info("clickCompleteAnywayCancel");
@@ -81,9 +82,12 @@ class TcDetailController extends TraceableConfigurationController {
         };
         this.clickCompleteAnywayOk = () => {
             $log.info("clickCompleteAnywayOk");
-            this.applyChanges(true);
             angular.element('#completeAnyway').modal('hide');
+            this.applyChanges(true);
         };
+
+        //load grid
+        this.gridConfiguration = this.RenderGrid();
 
         this.activate();
     }
@@ -119,12 +123,14 @@ class TcDetailController extends TraceableConfigurationController {
         
     clickComponentPlus(){
             $log.info("clickComponentPlus");
-            $('#gridContainer').dxDataGrid('instance').insertRow();
+            $('#gridContainer').dxDataGrid('instance').addRow();
             this.lowerLevelMemo = "";
             this.jumpToPage = true;
     };
     clickComponentMinus(){
             $log.info("clickComponentMinus");
+            this.rowWasDeleted = true;
+            this.stopNav = true;
             let dataGrid = $('#gridContainer').dxDataGrid('instance');
             let theKey = null;
             let indices = dataGrid.getSelectedRowKeys().map(function(key){
@@ -133,7 +139,7 @@ class TcDetailController extends TraceableConfigurationController {
             });
             
             $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0].isDeleted = true;
-            angular.merge(this.rowDelta, theKey);
+            angular.merge(this.rowDelta, theKey);  
             dataGrid.deleteRow(indices[0]);
      };
      onGridContentReady(){
@@ -167,10 +173,11 @@ class TcDetailController extends TraceableConfigurationController {
     onLlCommentsChange(){
         $log.info("onLlCommentsChange");
         this.stopNav = true;
-         var data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
+        var data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
         $log.info("onLlCommentsChange:data", data);
         data.llcustText = this.lowerLevelMemo;
         data.isTextRevised = true;
+        data.isModified = true; 
     }    
     onChange(){
             $log.info("onChange Filter");
@@ -247,14 +254,14 @@ class TcDetailController extends TraceableConfigurationController {
         if (this.validateChanges()){
             this.applyChanges(false);
              //TODO need to finish ****************************************************************************************
-             if ("SomeSkill" === this.traceConfig.getTcData().deviceApprSkillLevel){
+             //if ("SomeSkill" === this.traceConfig.getTcData().deviceApprSkillLevel){
                 this.$state.go("app.traceableconfiguration.tcdeviceapproval");
-             }
-             else{
-                this.warningMessage = "You do not have the correct skill to complete this configuration.";
-                $("#gridContainer").dxDataGrid('instance').selectRows(itemFound.id, false);                
-                angular.element('#warningMess').modal('show');         
-             }
+             //}
+            //  else{
+            //     this.warningMessage = "You do not have the correct skill to complete this configuration.";
+            //     $("#gridContainer").dxDataGrid('instance').selectRows(itemFound.id, false);                
+            //     angular.element('#warningMess').modal('show');         
+            //  }
        }
     };       
     clickComplete(){
@@ -266,41 +273,41 @@ class TcDetailController extends TraceableConfigurationController {
             parms.serialNumber = this.serialNumber;
             parms.workOrder =  this.$stateParams.data.orderNum;
             parms.includeNCs = false;
-            this.tcDetailService.getViewConfiguation(parms)
-                .then(result => { 
-                    $log.info('clickComplete:returned result',  result);
-                    
-                    //TODO not sure if this 'res' is getting the right filtered dataset out.
-                    let res = result.viewConfigurationList.filter((el) => {
-                        return el.serialNumber === this.serialNumber &&
-                        el.partNumber === this.partNumber &&
-                        el.isConfigComplete !== 'T';
-                    });
-                    if (res.length > 0){
-                        angular.element('#completeAnyway').modal('show');      
-                    }
-                    else{
-                        this.applyChanges(true);
-                    }
+            this.tcDetailService.getViewConfiguation(parms).then(result => { 
+                $log.info('clickComplete:returned result',  result);
+                
+                //TODO not sure if this 'res' is getting the right filtered dataset out.
+                let res = result.viewConfigurationList.filter((el) => {
+                    return el.serialNumber === this.serialNumber &&
+                    el.partNumber === this.partNumber &&
+                    el.isConfigComplete !== 'T';
                 });
+                if (res.length > 0){
+                    angular.element('#completeAnyway').modal('show');      
+                }
+                else{
+                    this.applyChanges(true);
+                }
+            });
        }
     };
     clickSave(){
         $log.info("clickSave");
         if (this.validateChanges()){
-            this.applyChanges(false);
-            this.$state.go("app.traceableconfiguration.tclist");
+            this.applyChanges(false).then(result =>{
+                this.$state.go("app.traceableconfiguration.tclist");
+            })
         }
     };
     clickApplyChanges(){
         $log.info("clickApplyChanges");
-       if (this.validateChanges()){
-           this.applyChanges(false);       
-       }
-       else{
-            this.warningMessage = "An error occured while saving changes.";
-            angular.element('#warningMess').modal('show'); 
-       }
+        if (this.validateChanges()){
+            this.applyChanges(false);       
+        } 
+        // else{
+        //      this.warningMessage = "An error occured while saving changes.";
+        //      angular.element('#warningMess').modal('show'); 
+        // }
     };
 
     applyChanges(isConfigComplete){
@@ -314,33 +321,35 @@ class TcDetailController extends TraceableConfigurationController {
         saveObj.ulRev = baseData.ulRev;//3.003;
         saveObj.whoModified = baseData.loginId;//"jmw";
         saveObj.ulConfigMtsn =  baseData.ulConfigMtsn;//0;
-        saveObj.configText =  this.upperLevelComments = "";
+        saveObj.configText =  this.upperLevelComments;
         saveObj.isTextRevised = this.isUlTextRevised;
         saveObj.attachmentGrp = baseData.attachmentGrp;// 0;
         saveObj.isAttachmentRevised =  this.isUlAttachmentRevised ? "T" : "F";
-        saveObj.businessUnit = baseData.businessUnit;//"ORA";
-        saveObj.completingConfig =  isConfigComplete;
-        saveObj.loginId = baseData.loginId;//"jmw";
+        saveObj.businessUnit = baseData.businessUnit;
+        saveObj.completingConfig = isConfigComplete;  //Are we trying to complete this configuration. 
+        saveObj.loginId = baseData.loginId;
+        saveObj.isRowDeleted = this.rowWasDeleted;
         saveObj.lowerConfigurationList = this.store._array;
         $log.info('clickApplyChanges:Save Parms',  saveObj);
-        this.tcDetailService.applyChangesToTcConfiguration(saveObj)
+        return this.tcDetailService.applyChangesToTcConfiguration(saveObj)
             .then(result => { 
                 $log.info('clickApplyChanges:returned result',  result);
+                this.rowWasDeleted = false;
                 let queryData = {};
-                queryData.businessUnit = this.$stateParams.data.businessUnit;
+                queryData.businessUnit = baseData.businessUnit;
                 queryData.substWorkOrder = this.substWorkOrder;
                 this.setDataElements(result, queryData);
                 this.stopNav = false;
-                if(isConfigComplete){
-                    angular.element('#myModal').modal('show');
+                if(isConfigComplete && result.success === 'T'){
+                    angular.element('#DeviceApprovalQuestion').modal('show');
                 }
             });
     }
     validateChanges(validateAll){
-         let cont = true;
-         //check if TraceBy match given info
+        let cont = true;
+        //check if TraceBy match given info
         cont = this.checkTraceByValues(validateAll);
-       if (cont && (validateAll || this.isUlTextRevised || this.isUlAttachmentRevised)){
+        if (cont && (validateAll || this.isUlTextRevised || this.isUlAttachmentRevised)){
             cont = this.matchSnPartNumFromLlToUl();
         }
         if (cont){
@@ -458,6 +467,10 @@ class TcDetailController extends TraceableConfigurationController {
             }
             if (e.parentType === 'dataRow' && e.dataField === "llPartNumber") {
                 e.editorOptions.placeholder = e.row.data.llPartNumber;
+                e.cancel = true;
+            }
+            if (e.parentType === 'dataRow' && e.dataField === "llRefDesignator") {
+                e.editorOptions.placeholder = e.row.data.llRefDesignator;
                 e.cancel = true;
             }
         }
@@ -583,98 +596,76 @@ class TcDetailController extends TraceableConfigurationController {
                         e.oldData.traceBySerialNumber = data.traceBySerialNumber;
                         e.oldData.traceByLotCode = data.traceByLotCode;
                         e.oldData.traceByHeatCode = data.traceByHeatCode;
+                        e.oldData.partDesc = data.partDesc;
                         if(!e.oldData.isInserted){
                             e.oldData.isModified = true;
                         }
                     }
                     else {
                         e.cancel = true;
-                        this.warningMessage = "Please enter a valid Part Number before continuing. Invalid Part Number:" + element.llPartNumber;
+                        this.warningMessage = "Please enter a valid Part Number before continuing. Invalid Part Number:" + e.newData.llPartNumber;
                         this.successCheck = "F";
-                        $("#gridContainer").dxDataGrid('instance').selectRows(e.oldData.id, false); 
-                // this sort of works     
-                //     let row = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey( $("#gridContainer").dxDataGrid('instance').getSelectedRowKeys());
-                //     let cell = $("#gridContainer").dxDataGrid('instance').getCellElement(row, 4);           
-                //     $("#gridContainer").dxDataGrid('instance').focus(cell);
-                    
                         angular.element('#warningMess').modal('show');                 
+                        $("#gridContainer").dxDataGrid('instance').selectRows(e.oldData.id, false);
+                        let row = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey(e.oldData.id);
+                        $("#gridContainer").dxDataGrid('instance').editCell(row, 'llPartNumber');
+                        //$("#gridContainer").dxDataGrid('instance').cellValue(row, 'llPartNumber', '');
+                        
+                        // this sort of works     
+                        //     let row = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey( $("#gridContainer").dxDataGrid('instance').getSelectedRowKeys());
+                        //     let cell = $("#gridContainer").dxDataGrid('instance').getCellElement(row, 4);           
+                        //     $("#gridContainer").dxDataGrid('instance').focus(cell);
+                    
                     } 
                     
                 });
          }
+         if (e.newData.llRefDesignator){
+             e.newData.llRefDesignator = angular.uppercase(e.newData.llRefDesignator);
+         }
     }
-     RenderGrid(){
-         
-         this.store = new DevExpress.data.ArrayStore({
-                        data:this.lowerConfigurationList,
-                        key:"id"
-                    });
-                    
-            let result = {
-                onInitialized: (e) => {
-                    $log.warn('Setting tc detail gridInstance to ', e.component);
-                    this.gridInstance = e.component;
-                },
-                columns:this.tcDetailService.getTcDetailsColumns(),
-                dataSource:this.store,
-                editing: {
-                    editMode: 'cell',
-                    editEnabled: !this.isComplete
-                },
-                selection: {mode: 'single'},
-                onSelectionChanged: (e) => {
-                   this.rowSelectionChanged(e);
-                },
-                onEditorPreparing: (e) => {
-                    this.setDropdowns(e);
-                },
-                onInitNewRow: (e) => {
-                    this.setNewRowValues(e);
-                },
-                onRowUpdating: (e) =>{
-                    this.rowUpdating(e);
-                },
-                paging:{pageSize:4},
-                rowAlternationEnabled:true,
-                wordWrapEnabled:true,
-                onRowUpdated: (e) => {
-                    let rtn = this.checkDoubles(e);
-                     this.checkDupCount(rtn, e);
-                }, 
-                onContentReady: ()=> {
-                     this.onGridContentReady()
-                }
-            };
-            return result;
-        }
+    RenderGrid(){                           
+        let result = {
+            allowColumnResizing: true,
+            rowAlternationEnabled:true,
+            wordWrapEnabled: false,
+            bindingOptions: {
+                dataSource: 'vm.store',
+                'editing.allowUpdating': '!vm.isComplete'
+            },
+            columns:this.tcDetailService.getTcDetailsColumns(),
+            selection: {mode: 'single'},
+            paging:{pageSize:4},
+            onInitialized: (e) => {
+                $log.warn('Setting tc detail gridInstance to ', e.component);
+                this.gridInstance = e.component;
+            },
+            editing: {
+                mode: 'cell'
+            },
+            onSelectionChanged: (e) => {
+                this.rowSelectionChanged(e);
+            },
+            onEditorPreparing: (e) => {
+                this.setDropdowns(e);
+            },
+            onInitNewRow: (e) => {
+                this.setNewRowValues(e);
+            },
+            onRowUpdating: (e) =>{
+                this.rowUpdating(e);
+            },
+            onRowUpdated: (e) => {
+                let rtn = this.checkDoubles(e);
+                    this.checkDupCount(rtn, e);
+            }, 
+            onContentReady: ()=> {
+                    this.onGridContentReady()
+            }
+        };
+        return result;
+    }
         
-   activate() {
-        //Do we need to check on three parms for this.
-        if (angular.isObject(this.$stateParams.data)) {
-            //make sure we have these
-            this.entryStateParameters = this.$stateParams.data;
-            //these are called in parrallel
-            this.tcDetailService.getTcSetup(this.$stateParams.data)
-                .then(data => {
-                    this.substWorkOrder = data.substWorkOrder;
-                    $log.warn('getTcSetup Save Testing this one!', data);
-                    let temp = {};
-                    temp.substWorkOrder = data.substWorkOrder;
-                    temp.allowDeviceApprConfig = data.allowDeviceApprConfig;
-                    temp.allowDevhistPriorConfig = data.allowDevhistPriorConfig
-                    temp.allowConfigComplete = data.allowConfigComplete;
-                    temp.lockULConfgCmnt = data.lockULConfgCmnt;
-                    temp.lowerConfigDel = data.lowerConfigDel;
-                    temp.allowChangeNontraceFields = data.allowChangeNontraceFields;
-                    temp.allowLowerConfigInsert = data.allowLowerConfigInsert;
-                    temp.deviceApprSkillLevel = data.deviceApprSkillLevel;
-                    this.traceConfig.addTcData(temp);
-
-                    this.getGridAndData(this.$stateParams.data);   
-                });
-        }
-    }
-    
     getLevelComments(mtsnValue) {
         $log.info('getLevelComments', mtsnValue);
         if (angular.isDefined(mtsnValue) && mtsnValue > 0) {
@@ -703,6 +694,33 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
+   activate() {
+        //Do we need to check on three parms for this.
+        if (angular.isObject(this.$stateParams.data)) {
+            //make sure we have these
+            this.entryStateParameters = this.$stateParams.data;
+            //these are called in parrallel
+            this.tcDetailService.getTcSetup(this.$stateParams.data)
+                .then(data => {
+                    this.substWorkOrder = data.substWorkOrder;
+                    $log.warn('getTcSetup Save Testing this one!', data);
+                    let temp = {};
+                    temp.substWorkOrder = data.substWorkOrder;
+                    temp.allowDeviceApprConfig = data.allowDeviceApprConfig;
+                    temp.allowDevhistPriorConfig = data.allowDevhistPriorConfig
+                    temp.allowConfigComplete = data.allowConfigComplete;
+                    temp.lockULConfgCmnt = data.lockULConfgCmnt;
+                    temp.lowerConfigDel = data.lowerConfigDel;
+                    temp.allowChangeNontraceFields = data.allowChangeNontraceFields;
+                    temp.allowLowerConfigInsert = data.allowLowerConfigInsert;
+                    temp.deviceApprSkillLevel = data.deviceApprSkillLevel;
+                    this.traceConfig.addTcData(temp);
+
+                    this.getGridAndData(this.$stateParams.data);   
+                });
+        }
+    }
+    
     getGridAndData(queryData) {
         $log.info('tc details getData()', queryData);
 
@@ -739,12 +757,23 @@ class TcDetailController extends TraceableConfigurationController {
                         element.serialNumberList = (angular.isObject(rtn.serialNumberList) && rtn.serialNumberList.length>0) ? rtn.serialNumberList : [element.llSerialNumber || ''];
                         element.lotCodeList = (angular.isObject(rtn.lotCodeList) && rtn.lotCodeList.length>0) ? rtn.lotCodeList : [element.lotCode || ''];
                         element.heatCodeList = (angular.isObject(rtn.heatCodeList) && rtn.heatCodeList.length>0) ? rtn.heatCodeList : [element.heatCode || ''];
-                       // $log.warn('getTcDropdownListsByRow():lotCodeList', rtn.lotCodeList);
+                        // $log.warn('getTcDropdownListsByRow():lotCodeList', rtn.lotCodeList);
+                        //Add options to blank out cells. 
+                        if (angular.isArray(element.serialNumberList)) {
+                            element.serialNumberList.push("");
+                        }
+                        if (angular.isArray(element.lotCodeList)) {
+                            element.lotCodeList.push("");                            
+                        }
+                        if (angular.isArray(element.heatCodeList)) {
+                            element.heatCodeList.push("");                            
+                        }
                     });
                 }
             }, this);/**/
 
-            //add to ipDataObject
+            //add to TcDataObject
+            this.data.orderNum = queryData.orderNum; //Make orderNum part of the TC domain. querydata is stateparam.data. 
             this.traceConfig.addTcData(this.data);
             var setupData = this.traceConfig.getTcData();
             $log.warn('setupData', setupData);
@@ -762,8 +791,10 @@ class TcDetailController extends TraceableConfigurationController {
             this.lowerConfigurationList = data.lowerConfigurationList;
             $log.info('lowerConfigurationList', this.lowerConfigurationList);
 
-            //load grid
-            this.gridConfiguration = this.RenderGrid();
+            this.store = new DevExpress.data.ArrayStore({
+                data: this.lowerConfigurationList,
+                key: "id"
+            });
             //This is a hack.
             $('#gridContainer').dxDataGrid('instance').option('dataSource', this.store);
 

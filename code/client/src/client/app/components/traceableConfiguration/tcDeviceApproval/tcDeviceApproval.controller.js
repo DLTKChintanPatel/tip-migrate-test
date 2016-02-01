@@ -1,28 +1,84 @@
 'use strict';
 import $log from 'hlog';
+import TraceableConfigurationController from '../traceableConfiguration.controller';
 
-class TcDeviceApprovalController {
-    constructor($state){
-        // 31170: TC Device Approval screen – HTML
+//31170: TC Device Approval screen
+class TcDeviceApprovalController extends TraceableConfigurationController {
+    constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig) {
+        super('tcdeviceapproval', dataService, $state, $stateParams, $q, traceConfig);    
+        this.tcdata = this.traceConfig.getTcData();     
+        this.tcDetailService = tcDetailService;   
 
-        this.name = 'tcdeviceapproval';
-        this.$state = $state;
         this.exceptionTxt = '';
+        this.useDeviceHistoryRecordsOnly = false; 
+        this.deviceApproved = this.tcdata.deviceApproved === 'T';
+        this.approveDeviceHistoryButtonDisabled = !this.deviceApproved; //If approved then enable it so it can be disapproved. 
+        this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
     }
-
+    setApproveDeviceHistoryButtonLabel(deviceApproved) {
+        if (deviceApproved) {
+            this.approveDeviceHistoryButtonLabel = "Disapprove Device History";                        
+        } else {
+            this.approveDeviceHistoryButtonLabel = "Approve Device History";            
+        }        
+    }
     onclickOK(){
         $log.info('onclickOK Onclick');
-        this.$state.go("app.traceableconfiguration.tcdetail");
+        $log.info('parameters back to TC Detail:', this.tcdata);
+        this.$state.go("app.traceableconfiguration.tcdetail", { data: this.tcdata });
     }
 
     onclickExceptions(){
         $log.info('onclickExceptions Onclick');
-        this.exceptionTxt = '*** DEVICE HISTORY EXCEPTIONS WERE FOUND - CANNOT APPROVE ***';
+        let param = {
+            loginId: this.tcdata.loginId,
+            businessUnit: this.tcdata.businessUnit,
+            masterBusinessUnit: this.tcdata.masterBusinessUnit, 
+            orderNum: this.tcdata.orderNum,
+            partNumber: this.tcdata.ulPartNumber,     
+            serialNumber: this.tcdata.ulSerialNumber,
+            dateCode: null,
+            heatCode: null, 
+            lotCode: null, 
+            traceCode: null,
+            checkException: true,
+            useDeviceHistoryRecordsOnly: this.useDeviceHistoryRecordsOnly            
+        };
+        this.tcDetailService.getCheckDeviceApproval(param).then(response =>{
+            // private Boolean deviceHistoryExists;
+            // private Boolean deviceApproved;
+            // private Boolean isConfigComplete;
+            
+            this.exceptionTxt = response.results.join("\n");
+            this.approveDeviceHistoryButtonDisabled = !response.canApprove;
+        });
+        //this.exceptionTxt = '*** DEVICE HISTORY EXCEPTIONS WERE FOUND - CANNOT APPROVE ***';
     }
 
     onclickApproval(){
         $log.info('onclickApproval Onclick');
-        this.exceptionTxt = '*** No Exceptions Found. Device Approved ***';
+        let param = {
+            loginId: this.tcdata.loginId,
+            businessUnit: this.tcdata.businessUnit,
+            masterBusinessUnit: this.tcdata.masterBusinessUnit, 
+            orderNum: this.tcdata.orderNum,
+            partNumber: this.tcdata.ulPartNumber,     
+            serialNumber: this.tcdata.ulSerialNumber,
+            dateCode: null,
+            heatCode: null, 
+            lotCode: null, 
+            traceCode: null,
+            approved: !this.deviceApproved            
+        };       
+        this.tcDetailService.getapproveDeviceApproval(param).then(response => {
+            this.deviceApproved = !this.deviceApproved;
+            this.exceptionTxt = response.results.join("\n");
+            this.tcdata.deviceApproved = this.deviceApproved === true ? "T" : "F";
+            this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
+            if (!this.deviceApproved) {
+                this.approveDeviceHistoryButtonDisabled = true;     
+            }
+        });
     }
 
     onclickClear(){

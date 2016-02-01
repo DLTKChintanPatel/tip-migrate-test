@@ -50,7 +50,7 @@ class TcDetailService
 
   getViewConfiguation(qryParms){
       $log.info('getViewConfiguation()', qryParms);
-        return this.dataService.getViewConfiguation(qryParms).then(result => result.data);            
+      return this.dataService.getViewConfiguation(qryParms).then(result => result.data);            
   }
 
   checkTcLlDups(qryParms){
@@ -148,10 +148,10 @@ class TcDetailService
                     alignment: "center",
                     caption:"DefaultSort",
                     cssClass: 'readonly',
-                    dataField:'llComponentBomConfigId',
+                    dataField: 'llOrder',//'llComponentBomConfigId',
                     allowEditing: false,
                     visible: false,
-                    sortOrder: 'desc'
+                    sortOrder: 'asc'
                 },
                 {
                     alignment: "center",
@@ -160,7 +160,7 @@ class TcDetailService
                     dataField:'llQuantity',
                     allowEditing: false
                 },
-                {
+                {   //Overwrote dx-texteditor-input css to force uppercase in editor. 
                     alignment: "center",
                     caption:'Part Number',
                     dataField:'llPartNumber'
@@ -169,15 +169,15 @@ class TcDetailService
                     alignment: "center",
                     caption:'Description',
                     cssClass: 'readonly',
-                    dataField:'llPartDesc',
+                    dataField:'partDesc',
                     allowEditing: false
                 },
                 {
                     alignment: "center",
                     caption:'Ref Designator',
-                    cssClass: 'readonly',
-                    dataField:'llRefDesignator',
-                    allowEditing: false
+                    dataField:'llRefDesignator'
+                    //cssClass: 'readonly',
+                    //allowEditing: false
                 },
                 {
                     alignment: "center",
@@ -189,9 +189,19 @@ class TcDetailService
             ];
     }
     
-  static factory (dataService) {
-    return new TcDetailService(dataService);
-  }
+    getCheckDeviceApproval(qryParms) {
+        $log.info('getCheckDeviceApproval()', qryParms);
+        return this.dataService.getCheckDeviceApproval(qryParms).then(result => result.data);                    
+    }
+
+    getapproveDeviceApproval(qryParms) {
+        $log.info('getapproveDeviceApproval()', qryParms);
+        return this.dataService.getapproveDeviceApproval(qryParms).then(result => result.data);                    
+    }
+    
+    static factory (dataService) {
+        return new TcDetailService(dataService);
+    }
 }
 
 TcDetailService.factory.$inject = ['dataService'];

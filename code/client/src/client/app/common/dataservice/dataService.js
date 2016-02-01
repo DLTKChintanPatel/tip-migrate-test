@@ -97,6 +97,12 @@ class DataService {
     getViewConfiguation (qryParms) {
         return this.doPut('viewTracableConfiguration', qryParms);
     }
+    getCheckDeviceApproval(qryParms){
+        return this.doPut('checkDeviceApproval', qryParms);
+    }    
+    getapproveDeviceApproval(qryParms){
+        return this.doPut('approveDeviceApproval', qryParms);
+    }    
     getIpInspectionDetailsMemo(qryParms) {
         return this.doPut('IPInspection/memotext', qryParms);
     }
@@ -289,6 +295,21 @@ class DataService {
     }
     applyChangesToTcConfiguration (saveRequest) {
         return this.doPut('traceableConfiguration/configurationApplyChanges', saveRequest);
+    }
+    getWOStatus(viewAll) {
+        const userData = this.getUser().getUserData();
+        const operationCode = viewAll == true ? null : userData.operation;
+        const request = {
+            businessUnit: userData.businessUnit,
+            masterBusinessUnit: userData.masterBusinessUnit,
+            orderNum: userData.orderNum,
+            operation: operationCode,
+            stepOrder: userData.stepOrder,
+            subStepOrder: userData.subStepOrder,
+            serials: userData.serials,
+            partNum: userData.partNum
+        }        
+        return this.doPut('getWOStatus', request);
     }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

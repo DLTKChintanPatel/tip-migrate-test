@@ -161,7 +161,6 @@ class IpinspectiondetailController extends IpInspectionController {
     }
 
     activate() {
-
         //Do we need to check on three parms for this.
         if (angular.isObject(this.$stateParams.data)) {
             //make sure we have these
@@ -178,11 +177,13 @@ class IpinspectiondetailController extends IpInspectionController {
     }
 
     saveButtonClick() {
-        this.saveInspection();       
-        this.NavToIpList();    
+        this.saveInspection().then(result =>{
+            this.NavToIpList();                
+        })       
     }
 
     inspectionCompleteClick() {
+        $("#gridContainer").dxDataGrid('instance').saveEditData();
         //Validations.
         // IP complete validations: 
         // -	check that all criteria have been given a attribute or measurement
@@ -284,37 +285,38 @@ class IpinspectiondetailController extends IpInspectionController {
     doInspectionComplete() {
         //Tell Server Inspection Complete. 
         this.saveInspectionRowRequestDTO.isCompleting = true;
-        this.saveInspection();
-        this.saveInspectionRowRequestDTO.isCompleting = false;
-        var critList = this.specificCriteriaDTOList.filter(c =>{
-            return c.defectCode;
-        });
-        var prevCrit = {};
-        //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
-        critList.forEach(e => {   
-            var crit = {
-                critCode: e.critCode, 
-                critSN: e.critSN, 
-                critType: e.critType,
-                critSerial: e.serialNumber
-            };
-            var diff = !angular.equals(crit, prevCrit);
-            if (diff){
-                prevCrit = crit;
-                this.failedCriteria.push(e); 
-            }             
-        });
-        
-        $log.info("NavToNcCriteriaSelect");
-        if(this.failedCriteria.length > 0){
-            const param = { 
-                failedCriteria: this.failedCriteria,
-                ipRecordData: this.data
-            }
-            this.$state.go('app.ipinspection.ipnccriteriaselect', {data: param});        
-        } else {
-            this.NavToIpList();                    
-        }
+        return this.saveInspection().then(result =>{
+            this.saveInspectionRowRequestDTO.isCompleting = false;
+            var critList = this.specificCriteriaDTOList.filter(c =>{
+                return c.defectCode;
+            });
+            var prevCrit = {};
+            //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
+            critList.forEach(e => {   
+                var crit = {
+                    critCode: e.critCode, 
+                    critSN: e.critSN, 
+                    critType: e.critType,
+                    critSerial: e.serialNumber
+                };
+                var diff = !angular.equals(crit, prevCrit);
+                if (diff){
+                    prevCrit = crit;
+                    this.failedCriteria.push(e); 
+                }             
+            });
+            
+            $log.info("NavToNcCriteriaSelect");
+            if(this.failedCriteria.length > 0){
+                const param = { 
+                    failedCriteria: this.failedCriteria,
+                    ipRecordData: this.data
+                }
+                this.$state.go('app.ipinspection.ipnccriteriaselect', {data: param});        
+            } else {
+                this.NavToIpList();                    
+            }            
+        })
     }
     //check that all criteria have been given a attribute or measurement
     validateMeasureRecorded(row){    
@@ -364,9 +366,9 @@ class IpinspectiondetailController extends IpInspectionController {
 
         this.saveInspectionRowRequestDTO.isSaving = true;
 
-        this.saveRow(rows[0]);
-        
-        this.saveInspectionRowRequestDTO.isSaving = false;        
+        return this.saveRow(rows[0]).then(result =>{
+            this.saveInspectionRowRequestDTO.isSaving = false;                    
+        });        
     }
     
     saveRow(rowData) {
@@ -401,21 +403,29 @@ class IpinspectiondetailController extends IpInspectionController {
         $log.info('this.saveInspectionRowRequestDTO', this.saveInspectionRowRequestDTO);
         //$log.info('this.rowDelta', this.rowDelta); //could be useful
 
-        this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO);
         this.changedRow = null; 
         this.isRowUpdated = false; 
-        this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
+        return this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO).then(result =>{
+            this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;              
+        });
     }
 
-    navToShowHeader() {
-        $log.info("NavToShowHeader");
+    showHeaderClick() {
+        $log.info("showHeaderClick");
 //		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
         //this.entryStateParameters.ipsn = this.ipInspection.ipsn;
         if(!this.ipInspection.isIpClosed()){   //Don't save a completed inspection.   
-            this.saveInspection()
+            this.saveInspection().then(result =>{
+        		this.navToShowHeader();                
+            })
+        } else {
+      		this.navToShowHeader();                
         }
-		this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
-        //this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(this.entryStateParameters)});
+    }
+    
+    navToShowHeader(){
+        $log.info("navToShowHeader");
+        this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});        
     }
 
     setQueryParms(qryParms) {

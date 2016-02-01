@@ -10,7 +10,7 @@ import * as dx from 'DevExpress';
 import WOStatusService from './wostatus.svc';
 
 let wostatusModule = angular.module('wostatus', [
-    'ui.router', 'ui.bootstrap', WOStatusService.name
+    'ui.router', 'ui.bootstrap', 'app.common'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -21,6 +21,7 @@ let wostatusModule = angular.module('wostatus', [
                 template: '<wostatus></wostatus>'
             });
     })
-.directive('wostatus', wostatusComponent);
+    .directive('wostatus', wostatusComponent)
+    .factory('WOStatusService', WOStatusService.factory);
 
 export default wostatusModule;

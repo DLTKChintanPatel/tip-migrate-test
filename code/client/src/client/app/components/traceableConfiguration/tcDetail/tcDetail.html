@@ -27,7 +27,7 @@
             <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickNext()"><span class='glyphicon glyphicon-forward '></span></button>
             <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickLast()"><span class='glyphicon glyphicon-step-forward '></span></button>
 
-            <button type="button" class="btn btn-default btn-sm"  ng-disabled="!vm.stopNav" ng-click="vm.clickSave()">Save</button>
+            <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickSave()">Save</button>
         </div>
     </div>
     <hr>
@@ -104,7 +104,7 @@
         <div class="col-sm-4">
             <form>
                 <div class="form-group form-group-sm">
-                    <input type="text" class="form-control" id="compFilter" ng-change="vm.onChange()" placeholder="Filter by part number." ng-model="vm.componentPartNumberFilter">
+                    <input type="text" class="form-control text-uppercase" id="compFilter" ng-change="vm.onChange()" placeholder="Filter by part number." ng-model="vm.componentPartNumberFilter">
                 </div>
             </form>
         </div>
@@ -132,7 +132,8 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <textarea class="form-control" rows="2"  ng-disabled="!vm.lowerLevelCommentsEditable || vm.isComplete"  ng-model="vm.lowerLevelMemo" ng-change="vm.onLlCommentsChange()"></textarea>
+            <label for="">Lower Level Comments</label>
+            <textarea class="form-control" rows="1"  ng-disabled="!vm.lowerLevelCommentsEditable || vm.isComplete"  ng-model="vm.lowerLevelMemo" ng-change="vm.onLlCommentsChange()"></textarea>
         </div>
     </div>
     <div class="row">
@@ -144,7 +145,7 @@
 </div>
 <!-- Modals ------------------------------------------------------------------------------------------------------------------------------------------------------->
 <!-- Modal -->
-<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+<div class="modal fade" id="DeviceApprovalQuestion" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body">

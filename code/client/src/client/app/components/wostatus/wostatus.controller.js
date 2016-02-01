@@ -12,14 +12,13 @@ class WostatusController extends ComponentController {
         this.$stateParams = $stateParams;
         this.name = 'wostatus';
         this.wostatusservice = WOStatusService;
-        this.toggleButtonText = 'Show Current Operation';
-        this.toggleLabelText = 'View all Operations';
-        this.viewAll = true;
+        this.viewAll = true;  //Show All Operations
         this.gridIpInspectConfig = this.gridConfigurationInspections;
         this.gridNonconformanceConfig = this.gridConfigurationNonconformance;
         this.gridSourceTraceConfig = this.gridConfigurationTrace;
         
-        this.getWOStatus(this.getUser().getUserData());
+        this.toggleAllCurrent();
+        //this.getWOStatus(this.viewAll);
      }
 
     get gridConfigurationNonconformance() {
@@ -75,8 +74,8 @@ class WostatusController extends ComponentController {
                     visible: true
                 },
                 rowAlternationEnabled: true,
-                onRowClick: function (selecteditems) {
-               //     location.href = '#app/nonconformance/ncclosure';
+                onRowClick: (e) => {
+                    this.clickNonconformance(e.data)
                 },
                 selection: { mode: 'single' },
                 // stateStoring: {
@@ -154,11 +153,10 @@ class WostatusController extends ComponentController {
             allowColumnReordering: true,
             allowColumnResizing: true,
             columns: gridColumns,
-            //dataSource: this.gridDataSourceInspections,
             headerFilter: { visible: true },
             rowAlternationEnabled: true,
-            onRowClick: function () {
-           //     location.href = '#app/ipinspectiondetail';
+            onRowClick: (e) => {
+                this.clickIPInspection(e.data)
             },
             selection: { mode: 'single' },
             // stateStoring: { enabled: true,
@@ -200,6 +198,10 @@ class WostatusController extends ComponentController {
                 alignment: "center",
                 dataField: 'whoModified',
                 caption: 'Revised By'
+            },{
+                dataField: 'ulPartNumber',
+                allowEditing: false,
+                visible: false                
             }
         ];
         let result = {
@@ -209,13 +211,12 @@ class WostatusController extends ComponentController {
             allowColumnReordering: true,
             allowColumnResizing: true,
             columns: gridColumns,
-            //dataSource: this.gridDataSourceTrace,
             headerFilter: {
                 visible: true
             },
             rowAlternationEnabled: true,
-            onRowClick: function () {
-           //     location.href = '#app/traceableconfiguration/tcdetail';
+            onRowClick: (e) => {
+                this.clickTraceableConfig(e.data)
             },
             selection: { mode: 'single' },
             // stateStoring: {
@@ -235,26 +236,64 @@ class WostatusController extends ComponentController {
 
         return result;
     }
-
-     toggleAllCurrent(){
-         if (this.viewAll){
-            this.toggleButtonText = 'Show All Operations';
-            this.toggleLabelText = 'Viewing Current Operations';
-            this.getWOStatus(this.getUser().getUserData());
-         }
-         else{
+    clickIPInspection(row) {
+        let params = this.setQueryParms(row);       
+        $log.info('navigateToIPDetail', params);
+        this.$state.go('app.ipinspection.ipinspectiondetail', { data: params });        
+    }
+    clickNonconformance(row) {
+        //Based on status.
+        switch (row.ncStatus.toLowerCase()) {
+            case 'new':
+                this.navToNCCreate(row);
+                break;
+            case 'wcl':
+            case 'cls':
+                this.navToNCClosure(row);
+                break;
+            default:
+                $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
+                break;
+        }
+    }
+    navToNCCreate(row) {
+        var params = { ncCreateObj: null, nonconformanceListDto: row, ncSerial: null };
+        $log.info('navigateToNCCreate', params);
+        this.$state.go('app.nonconformance.nccreate', params);               
+    }        
+    navToNCClosure(row) {
+        $log.info('navigateToNCClose', row);
+        this.$state.go('app.nonconformance.ncclosure', { nonconformanceListDto: row, taskPlanComplete: null });               
+    }        
+    clickTraceableConfig(row) {
+        let params = {
+            ulSerialNumber: row.ulSerialNumber,
+            ulPartNumber: row.ulPartNumber
+        }
+        params = this.setQueryParms(params);
+        $log.info('navigateToTCDetail', params);        
+        this.$state.go('app.traceableconfiguration.tcdetail', { data: params });
+    }
+    setQueryParms(data) {
+        return angular.merge( {}, super.getUser().getUserData(), data );
+    }    
+    toggleAllCurrent(){
+        if (this.viewAll){
             this.toggleButtonText = 'Show Current Operation';
             this.toggleLabelText = 'Viewing all Operations';
-            this.getWOStatus(this.getUser().getUserData());
-         }
-         this.viewAll = !this.viewAll;
+        } else{
+            this.toggleButtonText = 'Show All Operations';
+            this.toggleLabelText = 'Viewing Current Operations';
+        }
+        this.getWOStatus(this.viewAll);
+        this.viewAll = !this.viewAll;
      }
-     getWOStatus(queryData){
-         return this.wostatusservice.getWOStatus(queryData).then(data => {
-            this.gridDataSourceInspections = {store: data.ip};
-            this.gridDataSourceNonconformance = {store: data.nc};
-            this.gridDataSourceTrace = {store: data.tc};
-            $("#gridContainerInsp").dxDataGrid("instance").refresh();             
+     getWOStatus(viewAll){
+         return this.wostatusservice.getWOStatus(viewAll).then(data => {
+             this.gridDataSourceInspections = {store: data.ip};
+             this.gridDataSourceNonconformance = {store: data.nc};
+             this.gridDataSourceTrace = {store: data.tc};
+             $("#gridContainerInsp").dxDataGrid("instance").refresh();             
          });
      }
 }

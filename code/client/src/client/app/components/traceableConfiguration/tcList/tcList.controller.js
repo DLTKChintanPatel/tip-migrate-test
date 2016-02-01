@@ -82,8 +82,12 @@ class TcListController extends TraceableConfigurationController {
                         this.gridInstance.selectRows(this.results.tclist[0]);
                     } 
                     else {
-                        $log.info('only one row, navigate to detail screen.');
-                        this.navToTcDetail(this.results.tclist[0]);
+                        if (this.results.tclist.length > 0){
+                            $log.info('only one row, navigate to detail screen.');
+                            this.navToTcDetail(this.results.tclist[0]);                            
+                        } else {
+                            $log.info('No records returned from the server, staying on list view');
+                        }
                     }
                 }
             });

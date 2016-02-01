@@ -27,3 +27,7 @@ tcdetail hr {
 tcdetail .dx-pager{
   padding: 1px;
 }
+
+tcdetail .dx-texteditor-input{
+    text-transform: uppercase
+} 

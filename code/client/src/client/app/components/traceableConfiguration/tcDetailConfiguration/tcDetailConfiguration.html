@@ -31,10 +31,10 @@
                 <div class="col-sm-3">
                     <div class="well">
                         <label class="radio-inline">
-                            <input type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1" ng-model="vm.isIncludeNonconformances"> Include NCs
+                            <input type="radio" name="inlineRadioOptions" id="inlineRadio1" ng-value="true" ng-model="vm.isIncludeNonconformances" ng-click="vm.getViewConfigurationData(true)"> Include NCs
                         </label>
                         <label class="radio-inline">
-                            <input type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2" ng-model="vm.excludeNonconformances"> Exclude NCs
+                            <input type="radio" name="inlineRadioOptions" id="inlineRadio2" ng-value="false" ng-model="vm.isIncludeNonconformances" ng-click="vm.getViewConfigurationData(false)"> Exclude NCs
                         </label>
                     </div>
                 </div>

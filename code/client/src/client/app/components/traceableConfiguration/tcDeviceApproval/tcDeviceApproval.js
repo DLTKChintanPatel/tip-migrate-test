@@ -17,6 +17,7 @@ let tcDeviceApprovalModule = angular.module('tcDeviceApproval', [
         $stateProvider
             .state('app.traceableconfiguration.tcdeviceapproval', {
                 url: '/tcdeviceapproval',
+                params: { data: null },
                 template: '<tcdeviceapproval></tcdeviceapproval>'
             });
     })

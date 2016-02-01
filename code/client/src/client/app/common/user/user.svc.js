@@ -52,6 +52,10 @@ class UserService {
             throw this.userData.message;
         }
 
+        if(!this.postMessageData.subStepOrder) {
+            this.postMessageData.subStepOrder = 1;  //For Nonconformance, Proficy is not sending the subStepOrder
+        }
+
         this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
 
         //flush storage

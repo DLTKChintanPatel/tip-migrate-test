@@ -19,10 +19,15 @@ class User {
         $log.info("syncLocal SYNCING");
       
         this.$localStorage.$sync();
+        //This code is ran mostly where the user is switching from module to module.  i.e. From NC to IP via Proficy's TIPQA module buttons.
+        //The login routine in user.svc.js handles the localstorage postmessage data on the first login. 
         let initialData = angular.fromJson(this.$localStorage.initialData);
         if(initialData){
             let usr = USER_DATA.get(this);
             usr.serials = initialData.serials;
+            if(!initialData.subStepOrder) {
+                initialData.subStepOrder = 1;  //For Nonconformance, Proficy is not sending the subStepOrder
+            }
             //PostMessage data login id should be "loginID" not "loginId".  User object has loginId.
             initialData.loginId = usr.loginId;  //Login process LoginId response takes precedence over localStorage/PostMessage loginId value. 
             USER_DATA.set(this, angular.merge({}, usr, initialData));
@@ -64,7 +69,7 @@ class User {
         }
     }
 
-        getLoginId(){
+    getLoginId(){
         return this.getUserValue('loginId');
     }
 

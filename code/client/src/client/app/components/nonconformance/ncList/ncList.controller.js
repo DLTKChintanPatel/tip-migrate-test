@@ -152,9 +152,8 @@ class NcListController extends NonConformanceController {
                 if (data.nonconformanceList) {
                     $log.info('data.nonconformanceList length before filtering', data.nonconformanceList.length);
                 } else {
-                    $log.info('data.nonconformanceList is null');
+                    $log.warn('data.nonconformanceList is null');
                 }
-
                 var serialnumbersHost = lodash.uniq(this.dataservice.getUser().getSerials());
                 // set button
                 //7. If all serial numbers from the host are allocated on the Nonconformances listed then disable the NC Create button.
