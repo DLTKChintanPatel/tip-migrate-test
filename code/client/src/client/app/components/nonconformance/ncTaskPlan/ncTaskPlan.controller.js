@@ -5,10 +5,10 @@ import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoR
 import lodash from 'lodash';
 
 class NcTaskPlanController extends NonConformanceController {
-    constructor(ncTaskPlanService, $stateParams, $state, dataService, $q) {
+    constructor(ncTaskPlanService, $stateParams, $state, dataService, $q, $scope) {
         $log.info('NcTaskPlanController::constructor');
         //Task Plan View Logic
-        //The NC Close screen, which is the calling form, will pass to this NC Task Plan view it's
+        //The NC Close screen, which is theï¿½calling form, will pass to this NC Task Plan view it's
         //Nonconformance number
         //  nonconformCloseResponseDto.ncNumber
         //sequence number
@@ -37,7 +37,7 @@ class NcTaskPlanController extends NonConformanceController {
         this.nonconformCloseResponseDto = $stateParams.nonconformCloseResponseDto;
         this.nonconformanceListDto = $stateParams.nonconformanceListDto;
 
-        //On the top of the view the NC Number, Status and Disposition and the adjacent text field are all read only.  The Disposition Task Instructions text area is also read only.
+        //On the top of the view the NC Number, Status and Disposition and the adjacent text field are all read only. ï¿½The Disposition Task Instructions text area is also read only.
         //The Disposition field is bound to the "disposition" value from the query.
         //The description text field to the right of Disposition is bound to the "disLongDesc" value.
         // Top Bar
@@ -64,6 +64,37 @@ class NcTaskPlanController extends NonConformanceController {
         this.ncGridConfiguration = null;
         this.gridDataSourceConfiguration = null;
         this.getNCTaskPlan();
+        
+        this.messageHandler = (event) => {
+            if(event.data === 'iframe_close'){
+                $log.info("CAPTURED iframe_close.");
+                const currentRow = this.getCurrentlySelectedRow();
+                this.saveData(currentRow)
+            }            
+        }
+        this.unloadHandler = (event) => {
+            $log.info("CAPTURED unload.");
+            const currentRow = this.getCurrentlySelectedRow();
+            this.saveData(currentRow)
+        }
+        if(window.addEventListener){
+            window.addEventListener("message", this.messageHandler, false);
+            window.addEventListener("beforeunload", this.unloadHandler, false);
+        }    
+        else{
+            attachEvent("onmessage", this.messageHandler);
+            attachEvent("onunload", this.unloadHandler);
+        }
+        // doesn't work.  $rootScope.$on('message', this.listener);
+        $scope.$on('$stateChangeStart', () => {
+            $log.info("CAPTURED StateChange.")
+            removeEventListener("message", this.messageHandler);
+            removeEventListener("beforeunload", this.unloadHandler);
+            // var answer = confirm("Are you sure you want to leave this page?");
+            // if (!answer) {
+            //     event.preventDefault();
+            // }           
+        });        
     }
     getNCTaskPlan() {
         $log.info('NcTaskPlanController::getNCTaskPlan');
@@ -328,7 +359,7 @@ class NcTaskPlanController extends NonConformanceController {
         // if (taskPlanType = 'I' or taskPlanType = 'B') then inspectComplete = 'T'.
 
         // If all rows pass this condition then the Task Plan is complete and
-        // return back to the calling form (NC Closure screen) that the Task Plan is complete.  (i.e. taskPlanComplete = true).
+        // return back to the calling form (NC Closure screen) that the Task Plan is complete. ï¿½(i.e. taskPlanComplete = true).
         const currentRow = this.getCurrentlySelectedRow();
         this.saveData(currentRow)
             .then(response => {

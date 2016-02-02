@@ -107,11 +107,11 @@ class IpInspectionListController extends IpInspectionController {
     navToIpInspectionDetail(data) {
         let parms = {};
         if (angular.isObject(data)) {
-            parms = this.setQueryParms(data);
-        } else {
-            if (this.allSerialsHaveInspections) {
+            if (!this.allSerialsHaveInspections) {
                 return;
             }
+            parms = this.setQueryParms(data);
+        } else {
             //parms = this.setQueryParms(this.results[0]);
             //TODO : Sent the serial numbers that do not have inspection
 

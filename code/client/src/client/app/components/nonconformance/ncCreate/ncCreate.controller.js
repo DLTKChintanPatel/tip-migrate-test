@@ -3,7 +3,7 @@ import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 
 class NcCreateController extends NonConformanceController {
-    constructor($state, $stateParams, NCCreateService, dataService, $q) {
+    constructor($state, $stateParams, NCCreateService, dataService, $q, $scope) {
         super('nccreate', dataService, $state, $q);
         if ($stateParams.ncCreateObj == null) {
 
@@ -195,17 +195,35 @@ class NcCreateController extends NonConformanceController {
             }
             this.ncCreateService = NCCreateService;
         }
-        var NCCreateObject = this;
-        this.closeEvent = function(event) {
-            if (event.data === 'iframe_close') {
-                NCCreateObject.clickSave();
-            }
-        };
-        if (window.addEventListener) {
-            window.addEventListener('message', this.closeEvent, false);
-        } else {
-            attachEvent('onmessage', this.closeEvent);
+        
+        this.messageHandler = (event) => {
+            if(event.data === 'iframe_close'){
+                $log.info("CAPTURED iframe_close.");
+                this.clickSave(false);
+            }            
         }
+        this.unloadHandler = (event) => {
+            $log.info("CAPTURED unload.");
+            this.clickSave(false);
+        }
+        if(window.addEventListener){
+            window.addEventListener("message", this.messageHandler, false);
+            window.addEventListener("beforeunload", this.unloadHandler, false);
+        }    
+        else{
+            attachEvent("onmessage", this.messageHandler);
+            attachEvent("onunload", this.unloadHandler);
+        }
+        // doesn't work.  $rootScope.$on('message', this.listener);
+        $scope.$on('$stateChangeStart', () => {
+            $log.info("CAPTURED StateChange.")
+            removeEventListener("message", this.messageHandler);
+            removeEventListener("beforeunload", this.unloadHandler);
+            // var answer = confirm("Are you sure you want to leave this page?");
+            // if (!answer) {
+            //     event.preventDefault();
+            // }           
+        });
     }
     clickReassign() {
         $log.info('clickReassign');

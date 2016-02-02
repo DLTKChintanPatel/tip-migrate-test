@@ -24,7 +24,7 @@ import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransfe
 import NonconformCloseSaveRequestDto from '../../../common/dataservice/dataTransferObject/nonconformCloseSaveRequestDto';
 
 class NcClosureController extends NonConformanceController {
-    constructor(dataService, $state, $q, domain, ncClosureService) {
+    constructor(dataService, $state, $q, domain, ncClosureService, $scope) {
         super('ncclosure', dataService, $state, $q);
         this.domain = domain;
         this.domain.dumpToLog();
@@ -503,6 +503,35 @@ class NcClosureController extends NonConformanceController {
                     $log.info('nonconformanceDescriptionMemo', [nonconformanceDescriptionMemoRequest, result]);
                 });
         };
+        
+        this.messageHandler = (event) => {
+            if(event.data === 'iframe_close'){
+                $log.info("CAPTURED iframe_close.");
+                this.clickSave(false);
+            }            
+        }
+        this.unloadHandler = (event) => {
+            $log.info("CAPTURED unload.");
+            this.clickSave(false);
+        }
+        if(window.addEventListener){
+            window.addEventListener("message", this.messageHandler, false);
+            window.addEventListener("beforeunload", this.unloadHandler, false);
+        }    
+        else{
+            attachEvent("onmessage", this.messageHandler);
+            attachEvent("onunload", this.unloadHandler);
+        }
+        // doesn't work.  $rootScope.$on('message', this.listener);
+        $scope.$on('$stateChangeStart', () => {
+            $log.info("CAPTURED StateChange.")
+            removeEventListener("message", this.messageHandler);
+            removeEventListener("beforeunload", this.unloadHandler);
+            // var answer = confirm("Are you sure you want to leave this page?");
+            // if (!answer) {
+            //     event.preventDefault();
+            // }           
+        });        
     }
 }
 

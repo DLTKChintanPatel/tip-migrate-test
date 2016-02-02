@@ -97,45 +97,36 @@ class IpinspectiondetailController extends IpInspectionController {
                 serialNumbers: []
         };
         
+        this.messageHandler = (event) => {
+            if(event.data === 'iframe_close'){
+                $log.info("CAPTURED iframe_close.");
+                this.saveInspection();
+            }            
+        }
+        this.unloadHandler = (event) => {
+            $log.info("CAPTURED unload.");
+            this.saveInspection();
+        }
+        if(window.addEventListener){
+            window.addEventListener("message", this.messageHandler, false);
+            window.addEventListener("beforeunload", this.unloadHandler, false);
+        }    
+        else{
+            attachEvent("onmessage", this.messageHandler);
+            attachEvent("onunload", this.unloadHandler);
+        }
         // doesn't work.  $rootScope.$on('message', this.listener);
-
-        $scope.$on('$stateChangeStart', function( event ){
+        $scope.$on('$stateChangeStart', () => {
             $log.info("CAPTURED StateChange.")
-            removeEventListener("message", $scope.ipListener);
+            removeEventListener("message", this.messageHandler);
+            removeEventListener("beforeunload", this.unloadHandler);
             // var answer = confirm("Are you sure you want to leave this page?");
             // if (!answer) {
             //     event.preventDefault();
             // }           
         });
-
-        var curPage = this;
-        this.closeEvent = function(event){
-            if(event.data === 'iframe_close'){
-                curPage.clickSave();
-            }
-        }
-        if(window.addEventListener){
-            window.addEventListener("message",this.closeEvent, false);
-        }    
-        else{
-            attachEvent("onmessage", this.closeEvent);
-        }
         
-        //this.testMessage = 'MESSAGE for Listener.';
-        //$scope.ipListener = function(event){
-        //     if (event.data == 'iframe_close') {
-        //         () => {$log.info(this.testMessage)};
-        // //        $scope.saveRecord();  //Doesn't know what saveRecord() is. 
-        //         removeEventListener("message", $scope.ipListener);
-        //     }        
-        // }
-        
-        // if (window.addEventListener) {
-        //     addEventListener("message", $scope.ipListener, false);
-        // } else {
-        //     attachEvent("onmessage", $scope.ipListener);
-        // }
-        
+                
         this.activate();
     }
 

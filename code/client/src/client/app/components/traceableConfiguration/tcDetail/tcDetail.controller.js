@@ -3,7 +3,7 @@ import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 
 class TcDetailController extends TraceableConfigurationController {
-    constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig) {
+    constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig, $scope) {
         super('tcDetail', dataService, $state, $stateParams, $q, traceConfig);
         // 31166: Traceable Configuration screen – HTML
         
@@ -31,7 +31,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.nextId = 0;
         this.operation = "";
         this.partNumber = "";
-        this.rowDelta = {};   //TODO eval if this is used or should be removed.
+   //     this.rowDelta = {};   //TODO eval if this is used or should be removed.
         this.rowWasDeleted = false;
         this.serialNumber = "";
         this.store = {};
@@ -40,18 +40,34 @@ class TcDetailController extends TraceableConfigurationController {
         this.successCheck = "F";
         this.lowerLevelCommentsEditable = false;
          
-        var curPage = this;
-        this.closeEvent = function(event){
+        this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
-                curPage.clickSave();
-            }
+                $log.info("CAPTURED iframe_close.");
+                this.applyChanges(false);
+            }            
+        }
+        this.unloadHandler = (event) => {
+            $log.info("CAPTURED unload.");
+            this.applyChanges(false);
         }
         if(window.addEventListener){
-            window.addEventListener("message",this.closeEvent, false);
+            window.addEventListener("message", this.messageHandler, false);
+            window.addEventListener("beforeunload", this.unloadHandler, false);
         }    
         else{
-            attachEvent("onmessage", this.closeEvent);
+            attachEvent("onmessage", this.messageHandler);
+            attachEvent("onunload", this.unloadHandler);
         }
+        // doesn't work.  $rootScope.$on('message', this.listener);
+        $scope.$on('$stateChangeStart', () => {
+            $log.info("CAPTURED StateChange.")
+            removeEventListener("message", this.messageHandler);
+            removeEventListener("beforeunload", this.unloadHandler);
+            // var answer = confirm("Are you sure you want to leave this page?");
+            // if (!answer) {
+            //     event.preventDefault();
+            // }           
+        });
         
         this.clickUpperLevelCommentsPaperclip = () => {
             $log.info("clickUpperLevelCommentsPaperclip");
@@ -139,7 +155,7 @@ class TcDetailController extends TraceableConfigurationController {
             });
             
             $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0].isDeleted = true;
-            angular.merge(this.rowDelta, theKey);  
+            //angular.merge(this.rowDelta, theKey);  
             dataGrid.deleteRow(indices[0]);
      };
      onGridContentReady(){
@@ -223,8 +239,8 @@ class TcDetailController extends TraceableConfigurationController {
         $log.info('clickValidDup');
         angular.element('#validDup').modal('hide');  
         
-        this.curEditRow.isModified = true;
-        angular.merge(this.rowDelta, this.curEditRow);
+        // this.curEditRow.isModified = true;
+        // angular.merge(this.rowDelta, curEditRow);
     }
     clickNotValidDup(){
         $log.info('clickNotValidDup');
@@ -251,6 +267,7 @@ class TcDetailController extends TraceableConfigurationController {
     };
     clickApproval(){
         $log.info("clickApproval");
+        $("#gridContainer").dxDataGrid('instance').saveEditData();        
         if (this.validateChanges()){
             this.applyChanges(false);
              //TODO need to finish ****************************************************************************************
@@ -266,6 +283,7 @@ class TcDetailController extends TraceableConfigurationController {
     };       
     clickComplete(){
         $log.info("clickComplete");
+        $("#gridContainer").dxDataGrid('instance').saveEditData();        
          if (this.validateChanges(true)){
             let parms = {};
             parms.businessUnit = this.$stateParams.data.businessUnit;
@@ -276,11 +294,12 @@ class TcDetailController extends TraceableConfigurationController {
             this.tcDetailService.getViewConfiguation(parms).then(result => { 
                 $log.info('clickComplete:returned result',  result);
                 
-                //TODO not sure if this 'res' is getting the right filtered dataset out.
+                //VieConfiguration will return NULL in isConfigComplete if the lower is not an upper
+                // The null will be treated as a "T" or N/A.  Verified this is how the Delphi Client also works. 
+                //TODO: change the function to return "N/A" or "T" and make the functionality cleaner than it was in client/server. 
                 let res = result.viewConfigurationList.filter((el) => {
-                    return el.serialNumber === this.serialNumber &&
-                    el.partNumber === this.partNumber &&
-                    el.isConfigComplete !== 'T';
+                    return el.ulsn != this.data.ulsn &&
+                    el.isConfigComplete === 'F';
                 });
                 if (res.length > 0){
                     angular.element('#completeAnyway').modal('show');      
@@ -293,6 +312,7 @@ class TcDetailController extends TraceableConfigurationController {
     };
     clickSave(){
         $log.info("clickSave");
+        $("#gridContainer").dxDataGrid('instance').saveEditData();        
         if (this.validateChanges()){
             this.applyChanges(false).then(result =>{
                 this.$state.go("app.traceableconfiguration.tclist");
@@ -301,6 +321,7 @@ class TcDetailController extends TraceableConfigurationController {
     };
     clickApplyChanges(){
         $log.info("clickApplyChanges");
+        $("#gridContainer").dxDataGrid('instance').saveEditData();        
         if (this.validateChanges()){
             this.applyChanges(false);       
         } 
@@ -359,7 +380,7 @@ class TcDetailController extends TraceableConfigurationController {
                 if (element.isInserted || element.isModified || validateAll){
                     e.key = element.id;
                     if (cont){
-                        if (element.isInserted){
+                        if (element.isInserted || element.llComponentBomConfigId === 0){
                             this.validatePartNumber(element.llPartNumber)
                                 .then(rtn => {
                                     if (!rtn.isValid){
@@ -374,7 +395,7 @@ class TcDetailController extends TraceableConfigurationController {
                             this.checkDoubles(e)
                                 .then(rtnObj => {
                                     cont = rtnObj.result;                    
-                                   if (cont){
+                                    if (cont){
                                         cont = this.checkDupCount(rtnObj, element);
                                     }
                                 });
@@ -444,7 +465,9 @@ class TcDetailController extends TraceableConfigurationController {
                     value: e.value,
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
-                e.cancel = true;
+                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
+                    e.cancel = true;                    
+                }
                 $log.info('onEditorPreparing:Serial', e.row.data.serialNumberList);
             }
             if (e.parentType === 'dataRow' && e.dataField === "lotCode") {
@@ -453,7 +476,9 @@ class TcDetailController extends TraceableConfigurationController {
                     value: e.value,
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
-                e.cancel = true;
+                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
+                    e.cancel = true;                    
+                }
                 $log.info('onEditorPreparing:LotCode', e.row.data.lotCodeList);
             }
             if (e.parentType === 'dataRow' && e.dataField === "heatCode") {
@@ -462,16 +487,22 @@ class TcDetailController extends TraceableConfigurationController {
                     value: e.value,
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
-                e.cancel = true;
+                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
+                    e.cancel = true;                    
+                }
                 $log.info('onEditorPreparing:HeatCode', e.row.data.heatCodeList);
             }
             if (e.parentType === 'dataRow' && e.dataField === "llPartNumber") {
                 e.editorOptions.placeholder = e.row.data.llPartNumber;
-                e.cancel = true;
+                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
+                    e.cancel = true;                    
+                }
             }
             if (e.parentType === 'dataRow' && e.dataField === "llRefDesignator") {
                 e.editorOptions.placeholder = e.row.data.llRefDesignator;
-                e.cancel = true;
+                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
+                    e.cancel = true;                    
+                }
             }
         }
         $("#gridContainer").dxDataGrid('instance').selectRows(e.row.key, false);                
@@ -499,7 +530,6 @@ class TcDetailController extends TraceableConfigurationController {
                 {
                     this.dupMessage = "This serial number / part number already exists in the configuration identified by: <br>Serial number: " +
                     e.key.llSerialNumber + "<br>Part number: " + e.key.llPartNumber + "<br>Revision: " + data.ulRev  +"<br><br> Do you wish to continue?";
-                    
                     this.curEditRow = e.key;
                     angular.element('#validDup').modal('show');
                 } 
@@ -508,21 +538,27 @@ class TcDetailController extends TraceableConfigurationController {
          return rtn;
     }
     checkDupCount(dupCheckCount, rowdata){
+        var data = {};
+        $("#gridContainer").dxDataGrid('instance').byKey(rowdata.key).then(result => {data = result;});        
         let cont = true;
-        let maxDups = 1;
+        let maxDups = 1;        
         let dups = this.store._array.filter((el) =>{
-            return el.llSerialNumber == rowdata.llSerialNumber &&
-                    el.llPartNumber == rowdata.llPartNumber;
+            return el.llSerialNumber == data.llSerialNumber &&
+                    el.llPartNumber == data.llPartNumber;
         });
         
         if (dupCheckCount.allowDupLlForAQty == 'T'){
             maxDups = dupCheckCount.allowDupLlForQty;
         }
         if (dups.length + dupCheckCount.duplicateCount > maxDups){
-            this.dupMessage = "This serial number / part number combination exceeded Max allowed";
+            this.dupMessage = "This serial number / part number combination exceeded the maximum allowed (".concat(maxDups).concat(") \r\n Do you wish to continue?");
             
             this.curEditRow = rowdata.key;
             angular.element('#validDup').modal('show');
+            //Doesn't work well enough but here it is just incase
+            let row = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey(rowdata.key);
+            $("#gridContainer").dxDataGrid('instance').editCell(row, 'llSerialNumber');
+            //$("#gridContainer").dxDataGrid('instance').cellValue(row, 'llPartNumber', '');
 
             cont = false;
         }
@@ -656,11 +692,12 @@ class TcDetailController extends TraceableConfigurationController {
                 this.rowUpdating(e);
             },
             onRowUpdated: (e) => {
-                let rtn = this.checkDoubles(e);
-                    this.checkDupCount(rtn, e);
+                this.checkDoubles(e).then(rtn =>{
+                    this.checkDupCount(rtn, e);                    
+                })
             }, 
             onContentReady: ()=> {
-                    this.onGridContentReady()
+                this.onGridContentReady()
             }
         };
         return result;
