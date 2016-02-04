@@ -818,6 +818,8 @@ class TcDetailController extends TraceableConfigurationController {
 
             //add to TcDataObject
             this.data.orderNum = queryData.orderNum; //Make orderNum part of the TC domain. querydata is stateparam.data. 
+            this.data.fromIP = this.fromIP;
+            this.data.ipStateData = this.ipStateData; 
             this.traceConfig.addTcData(this.data);
             var setupData = this.traceConfig.getTcData();
             $log.warn('setupData', setupData);
