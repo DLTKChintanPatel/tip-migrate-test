@@ -747,7 +747,7 @@ public class NonconformanceService {
                 ncline = updatesNcline;
             } else {
                 updatesNcline.setRevision(fetchedNcline.getRevision());
-                canSave = PropertyHelper.isModified(fetchedNcline, updatesNcline, true, PropertyHelper.getAllPropertyNames(dto)) || (dto.getIsTextRevised().equalsIgnoreCase("T"));
+                canSave = PropertyHelper.isModified(fetchedNcline, updatesNcline, true, PropertyHelper.getAllPropertyNames(dto)) || ("T".equalsIgnoreCase(dto.getIsTextRevised()));
                 ncline = fetchedNcline;
             }
             

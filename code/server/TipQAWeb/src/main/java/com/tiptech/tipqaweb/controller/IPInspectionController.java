@@ -2,6 +2,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaweb.dto.DeleteInspectionRowRequestDTO;
+import com.tiptech.tipqaweb.dto.IPInstructionsListRequestDTO;
+import com.tiptech.tipqaweb.dto.IPInstructionsListResponseDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionResponseDTO;
@@ -55,6 +57,19 @@ public class IPInspectionController {
             memoResponseDTO.setMessage("Service failed due to unexpected exception.");
         }
         return memoResponseDTO;
+    }
+    
+    @RequestMapping(value = "/IPInspection/instructionslist", method = RequestMethod.PUT)
+    public IPInstructionsListResponseDTO ipInspectionInstructionsList(@RequestBody IPInstructionsListRequestDTO req){
+        IPInstructionsListResponseDTO response = null;
+        try {
+            response = inspectionService.getMemoTextlist(req);            
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            response = new IPInstructionsListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
     }
     
     @RequestMapping(value = "/IPInspection/delete", method = RequestMethod.PUT)

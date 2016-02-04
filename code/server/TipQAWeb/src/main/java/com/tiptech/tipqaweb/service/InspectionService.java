@@ -43,6 +43,8 @@ import com.tiptech.tipqaweb.util.CalculationHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaweb.dto.IPInstructionsListRequestDTO;
+import com.tiptech.tipqaweb.dto.IPInstructionsListResponseDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -280,14 +282,23 @@ public class InspectionService {
             }
             //Loop based on number of samples. 
             /*  “Piece” will start out a 001 and increment, 002, 003, 004, etc. as needed. If the inspection only has 
-            one serial number and the ipType value require_serial_measurements is set to 'T' then auto fill the serial number column with the Serial Number   */
+            one serial number and the ipType value require_serial_measurements is set to 'T' then auto fill the serial number column with the Serial Number   
+            1)	If w/o is serialized and inspection qty is >1, then all criteria shall load with 1 row per sample size as a minimum.
+            2)	If w/o is serialized and inspection qty is >1, then all criteria with a “specified number of rows per piece” will add additional rows in addition to the rows above. (5 piece sample with 2 rows per = 10 rows total)
+            3)	If the w/o is non-serialized, then we load the criteria based on the “Preload Data Capture Grid” settings from the Criteria.            
+            */
             long numRows = 1;
             long sampleSize = dto.getSampleSize() == 0 ? 1 :dto.getSampleSize();
             IpNumResult ipNumResult = null;            
             switch (dto.getPreloadQtyType()){
                 case "1": 
-                    critList.add(AppendMeasurement(dto, ipNumResult, inspectionResponseDTO, inspectionListingRequestDTO, 1, displayNum++));
-                    break;
+                    //Per jmw there "1" can't work in WEB serialized, because we need the correlation between Serials and pass/fail. See above comment. 
+                    if (inspectionResponseDTO.getSerialList() != null && inspectionResponseDTO.getSerialList().size() > 0) {                      
+                        //Let case "M" run instead. 
+                    } else {
+                        critList.add(AppendMeasurement(dto, ipNumResult, inspectionResponseDTO, inspectionListingRequestDTO, 1, displayNum++));
+                        break;
+                    }
                 case "M":
                     numRows = sampleSize; 
                     for(int i = 1; i <= numRows; i++){
@@ -894,6 +905,21 @@ public class InspectionService {
         return memoResponseDTO;
     }
 
+    public IPInstructionsListResponseDTO getMemoTextlist(IPInstructionsListRequestDTO req) throws Exception {
+        IPInstructionsListResponseDTO response = new IPInstructionsListResponseDTO();
+        response.setInstructions( new ArrayList());  //Move to DTO's constructor?
+        MemoResponseDTO memoResponse = null;
+        IPInstructionsListResponseDTO.InstructionsTextResponse listResponse = null;
+        for(InspectionMemoRequestDTO row : req.getInstructions()){
+            memoResponse = getMemoText(row);
+            listResponse = new IPInstructionsListResponseDTO.InstructionsTextResponse();
+            BeanUtils.copyProperties(listResponse, row);            
+            listResponse.setText(memoResponse.getText());  
+            response.getInstructions().add(listResponse);            
+        }
+        return response;
+    }
+    
     public void saveInspectionRow(SaveInspectionRowRequestDTO saveInspectionRowRequestDTO) throws IllegalAccessException, InvocationTargetException, Exception {
         Date currentDBDate = dateUtils.getCurrentDBDate();
         IpRecord ipRecord = inspectionDAO.getIpRecord(saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getIpsn());
@@ -924,7 +950,7 @@ public class InspectionService {
                 BeanUtils.copyProperties(ipTransact, serialNumberSaveDTO);
                 ipTransact.setDateTransact(currentDBDate);
                 ipTransact.setMrpStatus(serialNumberSaveDTO.getMrpStatus());
-                ipTransact.setUidConfirmed("F");
+                ipTransact.setUidConfirmed("F");               
                 transactionDAO.saveIpTransact(ipTransact);
             }
                 
@@ -964,6 +990,8 @@ public class InspectionService {
                 ipResult.setOriginatingBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
                 ipResult.setRevision(1L);
                 ipResult.setIntCritType("N");
+                ipResult.setLoginId(saveInspectionRowRequestDTO.getWhoModified());
+                ipResult.setRevisionDate(currentDBDate);                
                 //ipResult.setInstAttachmentGrp(0L);
                 //ipResult.setResultAttachmentGrp(0L);
                 inspectionDAO.saveIpResult(ipResult);
@@ -978,6 +1006,8 @@ public class InspectionService {
                 BeanUtils.copyProperties(ipNumResult, inspectionSaveCritDTO);
                 ipNumResult.setSerialNum(inspectionSaveCritDTO.getSerialNumber());
                 ipNumResult.setRStatus("A");
+                ipNumResult.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
+                ipNumResult.setDateModified(currentDBDate);                
                 long numResultSn = inspectionDAO.saveIpNumResult(ipNumResult);
                 inspectionSaveCritDTO.setNumResultSn(numResultSn); 
             }
