@@ -11,6 +11,9 @@ class TcDetailController extends TraceableConfigurationController {
         this.$state = $state;
         $log.info("TcDetailController!");
         this.tcDetailService = tcDetailService;
+        this.ipStateData = this.$stateParams.data.ipStateData;
+        this.fromIP = this.ipStateData ? true : false;   
+        this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
         
         this.allowDeleteRows = false;
         this.allowInsertNewRows = false;
@@ -315,7 +318,11 @@ class TcDetailController extends TraceableConfigurationController {
         $("#gridContainer").dxDataGrid('instance').saveEditData();        
         if (this.validateChanges()){
             this.applyChanges(false).then(result =>{
-                this.$state.go("app.traceableconfiguration.tclist");
+                if (this.fromIP) {
+                    this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData });
+                } else {
+                    this.$state.go("app.traceableconfiguration.tclist");                    
+                }
             })
         }
     };
@@ -715,7 +722,7 @@ class TcDetailController extends TraceableConfigurationController {
             };
             return this.tcDetailService.getTcMemo(parms)
                 .then(data => {
-        $log.info('getLevelComments:data', data);
+                    $log.info('getLevelComments:data', data);
                     let comments = data.text;
                     return comments;
                 });

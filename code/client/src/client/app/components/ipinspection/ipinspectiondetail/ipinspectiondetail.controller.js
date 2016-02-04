@@ -283,17 +283,18 @@ class IpinspectiondetailController extends IpInspectionController {
             });
             var prevCrit = {};
             //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
-            critList.forEach(e => {   
+            critList.forEach(c => {   
                 var crit = {
-                    critCode: e.critCode, 
-                    critSN: e.critSN, 
-                    critType: e.critType,
-                    critSerial: e.serialNumber
+                    critCode: c.critCode, 
+                    critSN: c.critSN, 
+                    critType: c.critType,
+                    critSerial: c.serialNumber
                 };
                 var diff = !angular.equals(crit, prevCrit);
                 if (diff){
                     prevCrit = crit;
-                    this.failedCriteria.push(e); 
+                    c.consumed = false;   //Mark criteria as not yet used in a NC. 
+                    this.failedCriteria.push(c); 
                 }             
             });
             
@@ -301,7 +302,20 @@ class IpinspectiondetailController extends IpInspectionController {
             if(this.failedCriteria.length > 0){
                 const param = { 
                     failedCriteria: this.failedCriteria,
-                    ipRecordData: this.data
+                    ipRecordData: {
+                        serialList: this.data.serialList,
+                        businessUnit: this.data.businessUnit,
+                        loginId: this.data.loginId,  
+                        ipsn: this.data.ipsn,
+                        ipTypeObj: {
+                            critRmrkToNc: this.data.ipTypeObj.critRmrkToNc,
+                            critInstToNc: this.data.ipTypeObj.critInstToNc,
+                            critInstHeaderToNc: this.data.ipTypeObj.critInstHeaderToNc,
+                            critRmrkHeaderToNc: this.data.ipTypeObj.critRmrkHeaderToNc 
+                        }
+                    },
+                    measurementRows: critList,
+                    allCriteriaUsed: false 
                 }
                 this.$state.go('app.ipinspection.ipnccriteriaselect', {data: param});        
             } else {
@@ -412,20 +426,34 @@ class IpinspectiondetailController extends IpInspectionController {
         } else {
       		this.navToShowHeader();                
         }
-    }
-    
+    }   
     navToShowHeader(){
         $log.info("navToShowHeader");
-        this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});        
+        return this.saveInspection().then(result =>{            
+            this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
+        });        
     }
-
-    setQueryParms(qryParms) {
-        return angular.merge({},this.ipInspection,qryParms);
+    navToTCDetail(){
+        return this.saveInspection().then(result =>{   
+            let serials = [];
+            this.serialList.forEach(row => {
+                serials.push(row.serialNum);
+            });         
+            let params = {
+                ipStateData: this.entryStateParameters,
+                serials: serials
+            };
+            params = this.setQueryParms(params);
+            $log.info('navigateToTCList');        
+            this.$state.go('app.traceableconfiguration.tclist', { data: params } );
+        });      
     }
-
     NavToIpList() {
         $log.info("NavToIpInspection");
         this.$state.go('app.ipinspection.ipinspectionlist',{data:this.entryStateParameters});
+    }
+    setQueryParms(qryParms) {
+        return angular.merge({},this.ipInspection,qryParms);
     }
 
     changeRow(rowData) {
@@ -434,6 +462,7 @@ class IpinspectiondetailController extends IpInspectionController {
         
         $("#gridContainer").dxDataGrid('instance').saveEditData();
         this.currentRowIsReadOnly = false;
+        this.resultAttachSettings.isViewOnly = this.ipInspection.isIpClosed();  //TODO: Work around until Attachment bar uses ng-disable.        
 
         //Check skill Level. Need to check on every row change because of the Results Remarks textarea.         
         if (!this.ipInspection.isIpClosed()){  //Don't do validations on a closed IP.
@@ -443,7 +472,8 @@ class IpinspectiondetailController extends IpInspectionController {
                         return skill.skillLevel === rowData.skillLevel;
                     })                    
                     if (!hasSkill) {
-                        this.currentRowIsReadOnly = true;                            
+                        this.currentRowIsReadOnly = true;   
+                        this.resultAttachSettings.isViewOnly = true;  //TODO: Work around until Attachment bar uses ng-disable.                         
                         this.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.skillLevel).concat(") or the required Skill Level has expired.");
                         angular.element('#warningMess').modal('show');
                         //e.cancel = true;                           
@@ -563,37 +593,37 @@ class IpinspectiondetailController extends IpInspectionController {
         if(e.newData.attribute) {
             newAttribute = true;
             if (e.newData.attribute.toUpperCase() === 'PASS') {
-                if(e.key.preloadQtyType === '1'){
-                    e.key.measurePassQty = e.key.sampleSize;                            
-                    if(this.data.ipTypeObj){
-                        if(!e.key.operationStatus){
-                            e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
-                            e.newData.operationStatus = e.key.operationStatus;
-                        }
-                    }
-                } else {
+                // if(e.key.preloadQtyType === '1'){
+                //     e.key.measurePassQty = e.key.sampleSize;                            
+                //     if(this.data.ipTypeObj){
+                //         if(!e.key.operationStatus){
+                //             e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
+                //             e.newData.operationStatus = e.key.operationStatus;
+                //         }
+                //     }
+                // } else {
                     e.key.measurePassQty = 1;                                    
-                }
+//                }
                 e.key.measureFailQty = 0;
             }
             if (e.newData.attribute.toUpperCase() === 'FAIL') {
                 e.key.measurePassQty = 0;
-                if(e.key.preloadQtyType === '1'){
-                    e.key.measureFailQty = e.key.sampleSize;
-                    if(this.data.ipTypeObj){
-                        if(!e.key.operationStatus){
-                            e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
-                            e.newData.operationStatus = e.key.operationStatus;
-                        }
-                    }
-                } else {
+                // if(e.key.preloadQtyType === '1'){
+                //     e.key.measureFailQty = e.key.sampleSize;
+                //     if(this.data.ipTypeObj){
+                //         if(!e.key.operationStatus){
+                //             e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
+                //             e.newData.operationStatus = e.key.operationStatus;
+                //         }
+                //     }
+                // } else {
                     e.key.measureFailQty = 1;                            
-                }
+//                }
             }
-            if(e.key.preloadQtyType === '1'){                    
-                e.key.passQty = e.key.measurePassQty;
-                e.key.failQty = e.key.measurefailQty;
-            }                    
+            // if(e.key.preloadQtyType === '1'){                    
+            //     e.key.passQty = e.key.measurePassQty;
+            //     e.key.failQty = e.key.measurefailQty;
+            // }                    
         }
         let newMeasure = false;
         if(e.newData.measure){
@@ -657,7 +687,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 }
             });
             e.key.passQty = pass;
-            e.key.failQty = fail;
+            e.key.failQty = fail;  //TODO: update all criteria's rows with these values. 
             //if all measurement taken and status (operationCode) is not set then set all these criteria rows to the this.data.ipTypeObj.dfltCritStatusOnPass value.
             const allMeasurementsTaken = critList.every(r =>{
                 if(r.measurementType === 'V'){
@@ -950,13 +980,13 @@ class IpinspectiondetailController extends IpInspectionController {
                     if(row.measurementType ==='V'){
                         if(row.measure){
                             const measurementPassed = this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.toleranceType);
-                            if(row.preloadQAtyType === '1') {
-                                row.measurePassQty = measurementPassed ? row.sampleSize : 0;
-                                row.measureFailQty = measurementPassed ? 0 : row.sampleSize;
-                            } else {
+                            // if(row.preloadQtyType === '1') {
+                            //     row.measurePassQty = measurementPassed ? row.sampleSize : 0;
+                            //     row.measureFailQty = measurementPassed ? 0 : row.sampleSize;
+                            // } else {
                                 row.measurePassQty = measurementPassed ? 1 : 0;
                                 row.measureFailQty = measurementPassed ? 0 : 1;                                
-                            }                            
+//                            }                            
                         } else {
                             row.measurePassQty = 0;
                             row.measureFailQty = 0;                            
@@ -964,13 +994,13 @@ class IpinspectiondetailController extends IpInspectionController {
                     }   
                     if(row.measurementType ==='A'){
                         if(row.attribute){
-                            if(row.preloadQAtyType === '1') {
-                                row.measurePassQty = row.attribute.toUpperCase() === 'PASS' ? row.sampleSize : 0;
-                                row.measureFailQty = row.attribute.toUpperCase() === 'FAIL' ? row.sampleSize : 0;                                                                
-                            } else {
+                            // if(row.preloadQtyType === '1') {
+                            //     row.measurePassQty = row.attribute.toUpperCase() === 'PASS' ? row.sampleSize : 0;
+                            //     row.measureFailQty = row.attribute.toUpperCase() === 'FAIL' ? row.sampleSize : 0;                                                                
+                            // } else {
                                 row.measurePassQty = row.attribute.toUpperCase() === 'PASS' ? 1 : 0;
                                 row.measureFailQty = row.attribute.toUpperCase() === 'FAIL' ? 1 : 0;                                
-                            }
+//                            }
                         } else {
                             row.measurePassQty = 0;
                             row.measureFailQty = 0;

@@ -99,7 +99,7 @@ class NcReassignController extends NonConformanceController {
         $log.info('onClickQueryCancel()');
         if (this.$state.previousState.name === 'app.nonconformance.nccreate') {
             // (ncCreateObj, nonconformanceListDto, ncSerial)
-            this.navigateToCreate(this.$stateParams.ncCreateObj, null, null);
+            this.navigateToCreate(this.$stateParams.ncCreateObj, null, null, null);
             //this.$state.go(this.$state.previousState.name, { ncCreateObj: this.$stateParams.ncCreateObj });
         } else {
             this.navigateToClosure(null, null, null);

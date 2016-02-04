@@ -27,7 +27,7 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
     }
     onclickCancel() {
         $log.info('Cancel Onclick');
-        this.navigateToCreate(this.ncCreateObj, null, this.ncCreateObj.ncSerial);
+        this.navigateToCreate(this.ncCreateObj, null, this.ncCreateObj.ncSerial, null);
     }
     onclickCreateNC(selecteditems) {
         $log.info('Create SN Onclick');
@@ -88,7 +88,7 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
             }
         }
         this.ncCreateObj.updateNCValues();
-        this.navigateToCreate(this.ncCreateObj, null, this.ncCreateObj.ncSerial);
+        this.navigateToCreate(this.ncCreateObj, null, this.ncCreateObj.ncSerial, null);
     }
     setUpSerialSelections() {
         if (this.serialNumberList && this.serialNumberList.length > 0) {

@@ -12,9 +12,9 @@ class NonConformanceController extends ComponentController {
             $log.info('navigateToClosure: nonconformanceListDto, taskPlanComplete', [nonconformanceListDto, taskPlanComplete]);
             this.$state.go('app.nonconformance.ncclosure', { nonconformanceListDto: nonconformanceListDto, taskPlanComplete: taskPlanComplete });
         };
-        this.navigateToCreate = (ncCreateObj, nonconformanceListDto, ncSerial) => {
-            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial };
-            $log.info('navigateToCreate', [ncCreateObj, nonconformanceListDto, ncSerial]);
+        this.navigateToCreate = (ncCreateObj, nonconformanceListDto, ncSerial, ipStateData) => {
+            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData };
+            $log.info('navigateToCreate', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData]);
             this.$state.go('app.nonconformance.nccreate', params);
         };
         this.navigateToHeader = (nonconformCloseResponseDto, ncCreateObj) => {
@@ -27,7 +27,11 @@ class NonConformanceController extends ComponentController {
         };
         this.navigateBackToIP = (data) => {
             $log.info('navigateBackToIP', data);
-            this.$state.go('app.ipinspection.ipinspectionlist', { data: data });
+            if (angular.isDefined(data.allCriteriaUsed) && data.allCriteriaUsed === true){
+                this.$state.go('app.ipinspection.ipinspectionlist', { data: data });                
+            } else {
+                this.$state.go('app.ipinspection.ipnccriteriaselect', { data: data });                
+            }
         };
         this.navigateToReassign = (data) => {
             $log.info('navigateToReassign', data);

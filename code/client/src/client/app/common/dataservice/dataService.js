@@ -76,8 +76,8 @@ class DataService {
     getIpInspectionListing () {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
     }
-    getTcListing () {
-        return this.doPut('getTraceableConfigurationList', this.getUser().getUserData());
+    getTcListing (qryParms) {
+        return this.doPut('getTraceableConfigurationList', qryParms);
     }
     getIpInspectionDetails (qryParms) {
         return this.doPut('IPInspection', qryParms);
@@ -124,6 +124,9 @@ class DataService {
 
         return this.doPut('memo', qryParms);
     }
+    getIPInstructionsTextList(qryParms) {
+        return this.doPut('IPInspection/instructionslist', qryParms);
+    }    
     login(loginId, businessUnit) {
         return this.doPut('iframe/login', { "loginId": loginId, "businessUnit": businessUnit });
     }
@@ -135,7 +138,6 @@ class DataService {
     nonconformanceClosureGet(nonconformCloseRequestDto) {
         if (nonconformCloseRequestDto.businessUnit
             && nonconformCloseRequestDto.loginId
-            && nonconformCloseRequestDto.masterBusinessUnit
             && nonconformCloseRequestDto.ncNumber
             && nonconformCloseRequestDto.securityGroups) {
             return this.doPut('getNonconformanceClosureInfo', nonconformCloseRequestDto);
@@ -299,13 +301,15 @@ class DataService {
     getWOStatus(viewAll) {
         const userData = this.getUser().getUserData();
         const operationCode = viewAll == true ? null : userData.operation;
+        const stepOrder = viewAll == true ? null : userData.stepOrder;
+        const subStepOrder = viewAll == true ? null : userData.subStepOrder;
         const request = {
             businessUnit: userData.businessUnit,
             masterBusinessUnit: userData.masterBusinessUnit,
             orderNum: userData.orderNum,
             operation: operationCode,
-            stepOrder: userData.stepOrder,
-            subStepOrder: userData.subStepOrder,
+            stepOrder: stepOrder,
+            subStepOrder: subStepOrder,
             serials: userData.serials,
             partNum: userData.partNum
         }        

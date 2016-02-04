@@ -26,6 +26,7 @@ class NcCreateController extends NonConformanceController {
             this.fromNCList = this.$state.previousState.name === 'app.nonconformance.nclist';
             this.fromNCSerial = this.$state.previousState.name === 'app.nonconformance.ncserialnumbersassign';
             this.fromIP = this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
+            this.ipStateData = this.$stateParams.ipStateData;  
             this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
             this.currentNumber = 0;
             this.letterHighest = 'A';
@@ -153,25 +154,27 @@ class NcCreateController extends NonConformanceController {
                     }
                     this.createNCData(this.ncData);
                 }
-                this.getDefectCodes().then(data => {
-                    if (data && data.length) {
-                        for (let i = 0; i < data.length; i++) {
-                            this.defectCodes.push(data[i]);
+                if (!this.fromIP) {  //Codes are already loaded in refresh method after NC generation from IP. 
+                    this.getDefectCodes().then(data => {
+                        if (data && data.length) {
+                            for (let i = 0; i < data.length; i++) {
+                                this.defectCodes.push(data[i]);
+                            }
                         }
-                    }
-                    this.defectCode = this.defectCodes[0];
-                    this.defectCodesLoaded = true;
-                });
+                        this.defectCode = this.defectCodes[0];
+                        this.defectCodesLoaded = true;
+                    });
 
-                this.getDefectLocations().then(data => {
-                    if (data && data.length) {
-                        for (let i = 0; i < data.length; i++) {
-                            this.defectLocations.push(data[i]);
+                    this.getDefectLocations().then(data => {
+                        if (data && data.length) {
+                            for (let i = 0; i < data.length; i++) {
+                                this.defectLocations.push(data[i]);
+                            }
                         }
-                    }
-                    this.defectLocation = this.defectLocations[0];
-                    this.defectLocationsLoaded = true;
-                });
+                        this.defectLocation = this.defectLocations[0];
+                        this.defectLocationsLoaded = true;
+                    });
+                }
             } else {
                 // this.lockNC({
                 //     "businessUnit" : this.businessUnit,
@@ -247,7 +250,7 @@ class NcCreateController extends NonConformanceController {
                     "ncsn": this.ncData.ncsn
                 });
                 if(this.fromIP){
-                    this.navigateBackToIP();
+                    this.navigateBackToIP(this.ipStateData);
                 } else {
                     this.navigateToList();            
                 }         
@@ -266,7 +269,7 @@ class NcCreateController extends NonConformanceController {
                             //     "loginId": this.loginId,
                             //     "ncsn": this.ncData.ncsn
                             // });
-                            this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP });
+                            this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, ipStateData: this.ipStateData });
                         });
                 });
         }
