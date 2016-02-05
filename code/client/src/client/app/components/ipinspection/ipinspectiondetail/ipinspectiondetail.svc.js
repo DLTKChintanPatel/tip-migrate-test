@@ -5,34 +5,29 @@ class IpDetailService {
     constructor(dataService) {
         this.dataService = dataService;
     }
-
     saveInspection(saveRequest) {
         return this.dataService.saveInspection(saveRequest).then(result => result.data);   
     }
-    
+    deleteInspectionRow(deleteRequest) {
+        return this.dataService.deleteInspectionRow(deleteRequest).then(result => result.data);           
+    }
     getIpInspectionMemo(qryParms) {
         return this.dataService.getIpInspectionDetailsMemo(qryParms).then(result => result.data);
     }
-
     getIpInspectionDetails(qryParms) {
         return this.dataService.getIpInspectionDetails(qryParms).then(result => result.data);
     }
-
     getStandardRemarkData(){
         return this.dataService.getIpStandardRemarkData().then(result => result.data);
     }
-
     getIpStandardRemarkMemo(qryParms){
-
         let parms = {
             rStatus: 'A',
             mtsn: qryParms.standardTextMtsn,
             moduleType: 'G'
         }
-
         return this.dataService.getIpStandardRemarkMemo(parms).then(result => result.data);
     }
-
     getIpStandardRemarkColumns(){
         return [
             {
@@ -48,14 +43,13 @@ class IpDetailService {
             }
         ];
     }
-
     getIpInspectionDetailsColumns(lookups) {
         return [
             {
                 allowEditing: false,
                 caption: 'Criteria Code',
                 cssClass: 'readonly',
-                dataField: 'critCode',
+                dataField: 'critCode',                
                 width: '70px'
             }, {
                 allowEditing: false,
@@ -149,7 +143,7 @@ class IpDetailService {
             }, {
                 allowEditing: false,
                 caption: 'Failed Row',
-                cssClass: 'readonly',
+                cssClass: 'readonly',                
                 dataField: 'failed',
                 visible: false
             }

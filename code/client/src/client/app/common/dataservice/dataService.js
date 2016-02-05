@@ -295,6 +295,9 @@ class DataService {
     saveInspection(saveRequest) {
         return this.doPut('IPInspection/save', saveRequest);
     }
+    deleteInspectionRow(saveRequest) {
+        return this.doPut('IPInspection/delete', saveRequest);
+    }
     applyChangesToTcConfiguration (saveRequest) {
         return this.doPut('traceableConfiguration/configurationApplyChanges', saveRequest);
     }

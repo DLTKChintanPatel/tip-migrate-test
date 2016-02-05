@@ -378,7 +378,7 @@ class IpinspectiondetailController extends IpInspectionController {
     
     saveRow(rowData) {
         $log.info('saveRow');
-        let saveChecks = {
+        var saveChecks = {
             isNewCriteriaRow: false,
             isNewMeasurement: false,
             isTextRevised: false,
@@ -386,7 +386,7 @@ class IpinspectiondetailController extends IpInspectionController {
         }
 
         if (this.initialRemarks != this.resultRemarks) {
-            saveChecks.isTextRevised = true;
+            rowData.isTextRevised = true;
             rowData.result = this.resultRemarks;
             //set text to all other criteria lines?  Work around for master/detail issue. 
             var critList = this.specificCriteriaDTOList.filter(c =>{
@@ -400,7 +400,7 @@ class IpinspectiondetailController extends IpInspectionController {
 
         this.saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
-        angular.merge(rowData, saveChecks);
+        rowData = angular.merge({}, saveChecks, rowData);  //set some defaults. 
         this.saveInspectionRowRequestDTO.ipCrit = [];  //DO we need the array?  maybe later for insert criteria?
         this.saveInspectionRowRequestDTO.ipCrit.push(rowData);
 
@@ -411,7 +411,8 @@ class IpinspectiondetailController extends IpInspectionController {
         this.changedRow = null; 
         this.isRowUpdated = false; 
         return this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO).then(result =>{
-            this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;              
+            this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
+            angular.merge(rowData, saveChecks);  //Reset criteria save state.             
         });
     }
 
@@ -455,7 +456,97 @@ class IpinspectiondetailController extends IpInspectionController {
     setQueryParms(qryParms) {
         return angular.merge({},this.ipInspection,qryParms);
     }
+    addMeasurement() {
+        //Find current row
+        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let insertCopyRow = rows[0];
 
+        //copy the values from the current row.
+        $log.info("Insert row.  Previous row is:", insertCopyRow);
+        let rowIndex = this.specificCriteriaDTOList.indexOf(insertCopyRow);
+        var newRow = angular.merge({}, this.specificCriteriaDTOList[rowIndex]);  //SHALLOW COPY the row.
+
+        //set numResultSN to maximum and set insert flag to make sure server inserts the row in ip_num_result.
+        this.specificCriteriaDTOList.forEach(row =>{
+            if (newRow.numResultSn < row.numResultSn) {
+                newRow.numResultSn = row.numResultSn;
+            }    
+        })
+        newRow.numResultSn += 1;  //Next unique number. 
+        newRow.isNewMeasurement = true; 
+        newRow.attribute = "";
+        newRow.measure = null;
+        newRow.measurePassQty = 0;
+        newRow.measureFailQty = 0;
+        newRow.serialNumber = ""; 
+        //Auto fill serial number if serial count = 1.
+        if (this.serialList) {
+            if (this.serialList.length === 1) {
+                newRow.serialNumber = this.serialList[0].serialNum;    
+            }            
+        }
+        this.specificCriteriaDTOList.splice(rowIndex+1, 0, newRow);  //Insert row into the grid after the selected row.  
+        //Re-order row numbers?
+        //Do row save.            
+        this.saveRow(newRow);            
+        
+    }
+    deleteMeasurement() {
+        //Calculate the minium number of rows for this currently selected criteria. if serialized skip preload type 1.
+        //Find current row
+        let dataGrid = $('#gridContainer').dxDataGrid('instance');
+        let rows = dataGrid.getSelectedRowsData();
+        let selectedRow = rows[0];
+        let preLoad = selectedRow.preloadQtyType.toUpperCase();
+        let sampleSize = selectedRow.sampleSize < 1 ? 1 : selectedRow.sampleSize;
+        let rowsPerPiece = selectedRow.numberRowsPerPiece ? selectedRow.numberRowsPerPiece : 0;
+        let numRows = 0;
+        switch (preLoad) {
+            case "1":
+                numRows = (this.data.isSerialized === 'T') ? sampleSize : 1;
+            break;
+            case "M":
+                numRows = sampleSize;
+            break;
+            case "S":            
+                numRows = sampleSize * rowsPerPiece;
+            break;
+            default:
+                $log.warn("Unknown preloadQtyType value when evaluating deletion of measurement row.");                            
+        }                 
+        if (numRows < 1)
+            numRows = 1;
+        let measurementRows = 0;
+        this.specificCriteriaDTOList.forEach(c =>{
+            if ((c.critCode === selectedRow.critCode) && (c.critSN === selectedRow.critSN) && (c.critType === selectedRow.critType)){
+                measurementRows++;
+            }
+        });     
+        //Allow delete if the number of rows for the criteria is above the minimum requirement. 
+        if (measurementRows > numRows) {
+            let deleteRequest = {
+                deleteCriteria: false,   //Delete row not the entire criteria. 
+                businessUnit:  this.data.businessUnit,
+                ipsn: this.data.ipsn,
+                numResultSn: selectedRow.numResultSn,
+                critCode: selectedRow.critCode,
+                critRev: selectedRow.critRev,
+                critSn: selectedRow.critSN     
+            };
+            this.ipDetailService.deleteInspectionRow(deleteRequest);
+
+            let rowIndex = dataGrid.getRowIndexByKey(selectedRow);            
+            dataGrid.deleteRow(rowIndex);
+            dataGrid.saveEditData();
+            let indexes = [];
+            indexes.push(rowIndex-1);
+            dataGrid.refresh();
+            dataGrid.selectRowsByIndexes(indexes); 
+        } else {
+            this.warningMessage = "The row cannot be deleted.";
+            angular.element('#warningMess').modal('show');            
+        }
+    }
     changeRow(rowData) {
         $log.info('changeRow');
         //$log.info(angular.toJson(rowData));
@@ -463,26 +554,25 @@ class IpinspectiondetailController extends IpInspectionController {
         $("#gridContainer").dxDataGrid('instance').saveEditData();
         this.currentRowIsReadOnly = false;
         this.resultAttachSettings.isViewOnly = this.ipInspection.isIpClosed();  //TODO: Work around until Attachment bar uses ng-disable.        
-
-        //Check skill Level. Need to check on every row change because of the Results Remarks textarea.         
-        if (!this.ipInspection.isIpClosed()){  //Don't do validations on a closed IP.
-            if (rowData.skillLevel) {
-                if (rowData.skillLevel != ""){
-                    var hasSkill = this.data.gSkillsToEmpList.some(skill =>{
-                        return skill.skillLevel === rowData.skillLevel;
-                    })                    
-                    if (!hasSkill) {
-                        this.currentRowIsReadOnly = true;   
-                        this.resultAttachSettings.isViewOnly = true;  //TODO: Work around until Attachment bar uses ng-disable.                         
-                        this.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.skillLevel).concat(") or the required Skill Level has expired.");
-                        angular.element('#warningMess').modal('show');
-                        //e.cancel = true;                           
-                    }
-                }
-            }                
-        }
                 
         if (angular.isObject(rowData)) {
+            //Check skill Level. Need to check on every row change because of the Results Remarks textarea.         
+            if (!this.ipInspection.isIpClosed()){  //Don't do validations on a closed IP.
+                if (rowData.skillLevel) {
+                    if (rowData.skillLevel != ""){
+                        var hasSkill = this.data.gSkillsToEmpList.some(skill =>{
+                            return skill.skillLevel === rowData.skillLevel;
+                        })                    
+                        if (!hasSkill) {
+                            this.currentRowIsReadOnly = true;   
+                            this.resultAttachSettings.isViewOnly = true;  //TODO: Work around until Attachment bar uses ng-disable.                         
+                            this.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.skillLevel).concat(") or the required Skill Level has expired.");
+                            angular.element('#warningMess').modal('show');
+                            //e.cancel = true;                           
+                        }
+                    }
+                }                
+            }
 
             let userOnDifferentCriteria = this.getUserOnDifferentCriteria(rowData);
 
@@ -822,7 +912,7 @@ class IpinspectiondetailController extends IpInspectionController {
             editing: {mode: 'batch'},
             paging: {pageSize: 5},
             rowAlternationEnabled: true,
-            onContentReady: (e) => {           
+            onContentReady: (e) => {          
                 e.component.element().find(".dx-datagrid-header-panel").hide();    
                 //e.component.pageSize(5);
                 var pageIndex = e.component.pageIndex() + 1;
@@ -968,6 +1058,16 @@ class IpinspectiondetailController extends IpInspectionController {
                     defectCode: ""
                 })                    
 
+                //The grid tosses an error if sortOrder is added to a column, So lets sort the criteria here by rowOrder. 
+                data.specificCriteriaDTOList.sort((a,b) =>{
+                    if(a.rowOrder > b.rowOrder){
+                        return 1;
+                    }
+                    if (a.rowOrder < b.rowOrder){
+                        return -1;
+                    }
+                    return 0;
+                }); 
                 this.specificCriteriaDTOList = data.specificCriteriaDTOList;
                 
                 //If the inspection was created update the state data. 
@@ -1010,7 +1110,7 @@ class IpinspectiondetailController extends IpInspectionController {
 
                 //Update grid configuration now that the inspection is loaded. 
                 this.gridCanEdit = !this.ipInspection.isIpClosed();
-                this.gridCols = this.setGridColumns();                
+                this.gridCols = this.setGridColumns();
                 //return this.gridConfiguration;
             });
 
