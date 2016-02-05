@@ -39,6 +39,7 @@ public class InspectionSaveCritDTO implements java.io.Serializable {
     private String piece;
     private BigDecimal measure;
     private String attribute;
+    private String measurementType;
     private String whoModified;
     private Date dateModified;
 
@@ -330,5 +331,11 @@ public class InspectionSaveCritDTO implements java.io.Serializable {
         this.dateModified = dateModified;
     }
     
-    
+    public String getMeasurementType() {
+        return measurementType;
+    }
+
+    public void setMeasurementType(String measurementType) {
+        this.measurementType = measurementType;
+    }    
 }

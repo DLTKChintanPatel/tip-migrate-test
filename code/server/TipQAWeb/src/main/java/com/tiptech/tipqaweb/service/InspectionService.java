@@ -605,7 +605,6 @@ public class InspectionService {
         inspectionResponseDTO.setInspStatus("S");        
         inspectionResponseDTO.setIpType("L");
         inspectionResponseDTO.setFromHost("F");
-        inspectionResponseDTO.setIsSerialized("T");
         inspectionResponseDTO.setSerializedFrmHst("F");
         inspectionResponseDTO.setIsLotControlled("F");
         inspectionResponseDTO.setLotResultMtsn(0L);
@@ -616,7 +615,17 @@ public class InspectionService {
         inspectionResponseDTO.setLotQty(inspectionListingRequestDTO.getLotQty());
         inspectionResponseDTO.setQtyAccepted(BigDecimal.ZERO);
         inspectionResponseDTO.setQtyMrb(BigDecimal.ZERO);
-            
+
+        if (inspectionListingRequestDTO.getSerials() != null) {
+            if (inspectionListingRequestDTO.getSerials().length > 0){
+                inspectionResponseDTO.setIsSerialized("T");                
+            } else {
+                inspectionResponseDTO.setIsSerialized("F"); 
+            }
+        } else {
+            inspectionResponseDTO.setIsSerialized("F");
+        }
+
         for (String serialNum : inspectionListingRequestDTO.getSerials()) {
             SerialDTO serialDTO = new SerialDTO();
             BeanUtils.copyProperties(serialDTO, inspectionResponseDTO);
@@ -996,14 +1005,24 @@ public class InspectionService {
                 //ipResult.setResultAttachmentGrp(0L);
                 inspectionDAO.saveIpResult(ipResult);
 
-               IpNumResult ipNumResult = inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSn(), inspectionSaveCritDTO.getBusinessUnit());
-                if (ipNumResult == null) {
+                IpNumResult ipNumResult;
+                if (inspectionSaveCritDTO.isIsNewMeasurement()) {
                     ipNumResult = new IpNumResult();
+                } else {
+                    ipNumResult = inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSn(), inspectionSaveCritDTO.getBusinessUnit());
+                    if (ipNumResult == null) {
+                        ipNumResult = new IpNumResult();
+                    }                    
                 }
-//                if (inspectionSaveCritDTO.isIsNewMeasurement()) {
                 //if serials, attribute, measure, piece change then:
                 ipNumResult.setDateModified(currentDBDate);
                 BeanUtils.copyProperties(ipNumResult, inspectionSaveCritDTO);
+                if (inspectionSaveCritDTO.isIsNewMeasurement()) {
+                    ipNumResult.setNumResultSn(0);           
+                    ipNumResult.setCritSn(inspectionSaveCritDTO.getCritSN());
+                    ipNumResult.setDisplayNumber(inspectionSaveCritDTO.getRowOrder());
+                    ipNumResult.setIpsn(saveInspectionRowRequestDTO.getIpsn());
+                }
                 ipNumResult.setSerialNum(inspectionSaveCritDTO.getSerialNumber());
                 ipNumResult.setRStatus("A");
                 ipNumResult.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
@@ -1088,7 +1107,10 @@ public class InspectionService {
     }
 
     public void deleteInspectionRow(DeleteInspectionRowRequestDTO dto) throws Exception {
-        inspectionDAO.deleteIpNumResult(dto.getBusinessUnit(), dto.getNumResultSn());
-        inspectionDAO.deleteIpResult(dto.getBusinessUnit(), dto.getIpsn(), dto.getCritCode(), dto.getCritRev(), dto.getCritSn());
+        if (dto.isDeleteCriteria()) {
+            inspectionDAO.deleteIpResult(dto.getBusinessUnit(), dto.getIpsn(), dto.getCritCode(), dto.getCritRev(), dto.getCritSn());            
+        } else {
+            inspectionDAO.deleteIpNumResult(dto.getBusinessUnit(), dto.getNumResultSn());            
+        }
     }
 }
