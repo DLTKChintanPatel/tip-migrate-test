@@ -97,6 +97,14 @@ class IpinspectiondetailController extends IpInspectionController {
                 serialNumbers: []
         };
         
+        this.insertCriteria = {
+            insertCriteriaSelection: "",
+            insertDescription: "",
+            commonCriteriaList: [],
+            commonDescription: "",
+            editDescription: ""                      
+        }
+        
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
@@ -343,7 +351,7 @@ class IpinspectiondetailController extends IpInspectionController {
         if (!ok) {row.failed = true} 
         return !ok;
     }
-    //all criteria status have been populated
+    //criteria status have been populated
     validateOperationStatus(row){
         let ok = false;
         if (row.operationStatus) {ok = true} 
@@ -356,6 +364,13 @@ class IpinspectiondetailController extends IpInspectionController {
         if (row.measureFailQty && row.measureFailQty > 0) {
             ok = row.defectCode ? true : false;
         } 
+        if (!ok) {row.failed = true} 
+        return !ok;
+    }
+    //Is the row missing a serial number?   
+    validateSerialNumberExists(row){
+        let ok = false;
+        if (row.serialNumber) {ok = true} 
         if (!ok) {row.failed = true} 
         return !ok;
     }
@@ -754,7 +769,7 @@ class IpinspectiondetailController extends IpInspectionController {
                         if(row.measurementType === 'V'){
                             return angular.isNumber(r.measure) || (r.numResultSn === e.key.numResultSn);  //Else the row that was just updated. 
                         } else {
-                            return angular.isDefined(r.attribute) || (r.numResultSn === e.key.numResultSn);
+                            return angular.isString(r.attribute) || (r.numResultSn === e.key.numResultSn);
                         }                    
                     });
                     
@@ -777,7 +792,12 @@ class IpinspectiondetailController extends IpInspectionController {
                 }
             });
             e.key.passQty = pass;
-            e.key.failQty = fail;  //TODO: update all criteria's rows with these values. 
+            e.key.failQty = fail;  
+            //Update all criteria's rows with these values.
+            critList.forEach(row => {
+                row.passQty = e.key.passQty;
+                row.failQty = e.key.failQty;    
+            });
             //if all measurement taken and status (operationCode) is not set then set all these criteria rows to the this.data.ipTypeObj.dfltCritStatusOnPass value.
             const allMeasurementsTaken = critList.every(r =>{
                 if(r.measurementType === 'V'){
@@ -847,7 +867,27 @@ class IpinspectiondetailController extends IpInspectionController {
         }
         $log.info("Changed Row data", e.key);
         this.changedRow = e.key;  //Since the key is the entire row.
-    } 
+    }
+    setCriteriaFilterByIncomplete(doFilter){
+        if (doFilter === true) {            
+            this.specificCriteriaDTOList.forEach(row =>{
+                row.failed = false;
+                if (this.data.isSerialized === 'T' && this.validateSerialNumberExists(row)) {
+                    row.failed = true; 
+                }
+                if ((this.validateMeasureRecorded(row) || this.validateOperationStatus(row))){
+                    row.failed = true;
+                }    
+            });        
+            $("#gridContainer").dxDataGrid('instance').filter(["failed", "=", true]);       
+        } else {
+            $("#gridContainer").dxDataGrid('instance').clearFilter();       
+        }
+        $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes(0);           
+    }   
+    insertCriteriaClick() {
+        
+    }  
     
     getIpStandardRemarkMemo(selectedRowData) {
         $log.info('IpInspectionDetailController::getIpStandardRemarkMemo()', angular.toJson(selectedRowData));
@@ -910,6 +950,7 @@ class IpinspectiondetailController extends IpInspectionController {
             allowColumnReordering: true,
             columnAutoWidth: false,
             editing: {mode: 'batch'},
+            pager: {visible: true},
             paging: {pageSize: 5},
             rowAlternationEnabled: true,
             onContentReady: (e) => {          
