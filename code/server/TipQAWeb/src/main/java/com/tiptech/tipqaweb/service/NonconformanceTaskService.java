@@ -56,7 +56,10 @@ public class NonconformanceTaskService {
         if ("T".equals(isResultTextRevised)){
             resultMtsn = memosDAO.updateMemo("NC", resultsText, businessUnit, ncsn);
         }
-        int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, updateDateCompleted, updateDateInspected, resultMtsn);
+        Long attachGrpResult = request.getAttachGrpResult();
+        
+        
+        int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, updateDateCompleted, updateDateInspected, resultMtsn, attachGrpResult);
         if (recordsUpdated < 1){
             response.setMessage("There was an error updating the task plan records.");
             return response;

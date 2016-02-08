@@ -15,6 +15,7 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
     private String completedBy;
     private String inspectComplete;
     private String inspectedBy;
+    private Long attachGrpResult;
 
     public Long getTpsn() {
         return tpsn;
@@ -110,6 +111,14 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
 
     public void setInspectedBy(String inspectedBy) {
         this.inspectedBy = inspectedBy;
+    }
+
+    public Long getAttachGrpResult() {
+        return attachGrpResult;
+    }
+
+    public void setAttachGrpResult(Long attachGrpResult) {
+        this.attachGrpResult = attachGrpResult;
     }
 
 }
