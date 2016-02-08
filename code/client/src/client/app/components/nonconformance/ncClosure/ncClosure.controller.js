@@ -52,7 +52,7 @@ class NcClosureController extends NonConformanceController {
         };
         
        this.closureAttachSettings = {
-            isViewOnly: false,
+            isViewOnly: true,
             moduleType: "NC",
             canInsertAttachment: false,
             maxAttachmentSize: 0,
@@ -217,9 +217,11 @@ class NcClosureController extends NonConformanceController {
                 && this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f') {
                 $log.info('The Closure Comments text area is editable');
                 this.isClosureCommentsReadonly = false;
+                this.closureAttachSettings.isViewOnly = false;
             } else {
                 $log.info('The Closure Comments text area is NOT editable');
                 this.isClosureCommentsReadonly = true;
+                this.closureAttachSettings.isViewOnly = true;
             }
 
             //The "Reassign" button is enabled if the same conditions are met and if alwReassign = 'T'.
