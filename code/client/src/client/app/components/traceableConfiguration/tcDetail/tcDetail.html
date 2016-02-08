@@ -47,8 +47,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <button class="glyphicon glyphicon-paperclip" ng-click="vm.clickUpperLevelCommentsPaperclip()"></button>
-                            <button class="glyphicon glyphicon-search" ng-click="vm.clickUpperLevelCommentsMagnifier()"></button>
+                            <attachmentbar settings="vm.upperLevelAttachSettings" save-parent="vm.saveUpperLevelAttach(attachmentGrp)"></attachmentbar>
                         </div>
                     </div>
                 </div>
@@ -138,8 +137,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <button class="glyphicon glyphicon-paperclip" ng-click="vm.clickblankTextAreaPaperClip()"></button>
-            <button class="glyphicon glyphicon-search" ng-click="vm.clickblankTextAreaMagnifier()"></button>
+            <attachmentbar class="dropup" settings="vm.lowerLevelAttachSettings" save-parent="vm.saveLowerLevelAttach(attachmentGrp)"></attachmentbar>
         </div>
     </div>
 </div>

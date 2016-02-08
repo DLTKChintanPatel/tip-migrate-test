@@ -106,6 +106,19 @@ class ComponentController {
     //we could maybe have the router do it?? via onEnter
     activate(){}
 
+    setupAttachBars(settings) {
+        let user = this.getUser();
+        let userData = user.getUserData()
+        //settings.isViewOnly = false;
+        //settings.moduleType = "IP";
+        settings.canInsertAttachment = (userData.businessUnitObj.attachmentInsert == "T");
+        settings.maxAttachmentSize = userData.setupObj.maxAttachmentSize;
+        settings.allowProprietary = (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
+        settings.canShowProprietary = (userData.businessUnitObj.proprietaryAttachments == "T");
+        settings.businessUnit = userData.businessUnit;
+        //settings.attachmentGrp = 0;
+    }
+
 }
 
 export default ComponentController;

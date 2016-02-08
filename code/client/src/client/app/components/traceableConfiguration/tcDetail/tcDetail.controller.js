@@ -12,6 +12,28 @@ class TcDetailController extends TraceableConfigurationController {
         $log.info("TcDetailController!");
         this.tcDetailService = tcDetailService;
         
+        this.upperLevelAttachSettings = {
+            isViewOnly: false,
+            moduleType: "SN",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0
+        };
+        
+        this.lowerLevelAttachSettings = {
+            isViewOnly: true,
+            moduleType: "SN",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0
+        };
+        
         this.allowDeleteRows = false;
         this.allowInsertNewRows = false;
         this.approvalAllowed = false;
@@ -68,23 +90,12 @@ class TcDetailController extends TraceableConfigurationController {
             //     event.preventDefault();
             // }           
         });
-        
-        this.clickUpperLevelCommentsPaperclip = () => {
-            $log.info("clickUpperLevelCommentsPaperclip");
-        };
-        this.clickUpperLevelCommentsMagnifier = () => {
-            $log.info("clickUpperLevelCommentsMagnifier");
-        };
-        this.clickblankTextAreaPaperClip = () => {
-            $log.info("clickblankTextAreaPaperClip");
-        };
-        this.clickblankTextAreaMagnifier = () => {
-            $log.info("clickblankTextAreaMagnifier");
-        };
+               
         this.clickDeviceApprovalQuestionCancel = () => {
             $log.info("clickDeviceApprovalQuestionCancel");
             angular.element('#DeviceApprovalQuestion').modal('hide');
         };
+        
         this.clickDeviceApprovalQuestionOk = () => {
             $log.info("clickDeviceApprovalQuestionOk");
             angular.element('#DeviceApprovalQuestion').on('hidden.bs.modal', function (e) {
@@ -92,10 +103,12 @@ class TcDetailController extends TraceableConfigurationController {
             });
             angular.element('#DeviceApprovalQuestion').modal('hide');
         };
+        
         this.clickCompleteAnywayCancel = () => {
             $log.info("clickCompleteAnywayCancel");
             angular.element('#completeAnyway').modal('hide');
         };
+        
         this.clickCompleteAnywayOk = () => {
             $log.info("clickCompleteAnywayOk");
             angular.element('#completeAnyway').modal('hide');
@@ -125,6 +138,7 @@ class TcDetailController extends TraceableConfigurationController {
                 return this.setDataElements(data, queryData);
             });
     };
+    
     clickDrillDown(){
         $log.info("clickDrillDown");
         let queryData = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0];
@@ -143,6 +157,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.lowerLevelMemo = "";
             this.jumpToPage = true;
     };
+    
     clickComponentMinus(){
             $log.info("clickComponentMinus");
             this.rowWasDeleted = true;
@@ -158,6 +173,7 @@ class TcDetailController extends TraceableConfigurationController {
             //angular.merge(this.rowDelta, theKey);  
             dataGrid.deleteRow(indices[0]);
      };
+     
      onGridContentReady(){
         $log.info("onGridContentReady");
         if (this.jumpToPage) {
@@ -181,11 +197,13 @@ class TcDetailController extends TraceableConfigurationController {
               $("#gridContainer").dxDataGrid('instance').filter(["Part Number", "startswith", this.componentPartNumberFilter]);                
             }
     }
+    
     onUlCommentsChange(){
         $log.info("onUlCommentsChange");
         this.stopNav = true;
         this.isUlTextRevised = true;
     }
+    
     onLlCommentsChange(){
         $log.info("onLlCommentsChange");
         this.stopNav = true;
@@ -194,7 +212,8 @@ class TcDetailController extends TraceableConfigurationController {
         data.llcustText = this.lowerLevelMemo;
         data.isTextRevised = true;
         data.isModified = true; 
-    }    
+    }   
+     
     onChange(){
             $log.info("onChange Filter");
               $("#gridContainer").dxDataGrid('instance').filter(["Part Number", "startswith", this.componentPartNumberFilter]);
@@ -209,6 +228,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.getGridAndData(data[0]); 
         }
     };
+    
     clickPrevious(){
         $log.info("clickPrevious");
         let data = this.traceConfig.getTcData().tclist;
@@ -218,6 +238,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.getGridAndData(data[newIndex]); 
         }
     };
+    
     clickNext(){
         $log.info("clickNext");
         let data = this.traceConfig.getTcData().tclist;
@@ -227,6 +248,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.getGridAndData(data[newIndex]); 
         }
     };
+    
     clickLast(){
         $log.info("clickLast");
         let data = this.traceConfig.getTcData().tclist;
@@ -235,6 +257,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.getGridAndData(data[data.length-1]); 
        }
     };
+    
     clickValidDup(){
         $log.info('clickValidDup');
         angular.element('#validDup').modal('hide');  
@@ -242,29 +265,35 @@ class TcDetailController extends TraceableConfigurationController {
         // this.curEditRow.isModified = true;
         // angular.merge(this.rowDelta, curEditRow);
     }
+    
     clickNotValidDup(){
         $log.info('clickNotValidDup');
         angular.element('#validDup').modal('hide');
         
         $("#gridContainer").dxDataGrid('instance').selectRows(this.curEditRow, false);                
     }
+    
     clickContinueSave(){
         $log.info('clickContinueSave');
         angular.element('#unfinishedConfig').modal('hide');  
         this.applyChanges(true);
     }
+    
     clickStopSave(){
         $log.info('clickStopSave');
         angular.element('#unfinishedConfig').modal('hide');
     }
+    
     clickHideWarning(){
         $log.info('clickHideWarning');
         angular.element('#warningMess').modal('hide');
     }
+    
     clickViewConfiguration(){
         $log.info("clickViewConfiguration");
         this.$state.go("app.traceableconfiguration.tcdetailconfiguration");
     };
+    
     clickApproval(){
         $log.info("clickApproval");
         $("#gridContainer").dxDataGrid('instance').saveEditData();        
@@ -280,7 +309,8 @@ class TcDetailController extends TraceableConfigurationController {
             //     angular.element('#warningMess').modal('show');         
             //  }
        }
-    };       
+    };     
+      
     clickComplete(){
         $log.info("clickComplete");
         $("#gridContainer").dxDataGrid('instance').saveEditData();        
@@ -310,6 +340,7 @@ class TcDetailController extends TraceableConfigurationController {
             });
        }
     };
+    
     clickSave(){
         $log.info("clickSave");
         $("#gridContainer").dxDataGrid('instance').saveEditData();        
@@ -319,6 +350,7 @@ class TcDetailController extends TraceableConfigurationController {
             })
         }
     };
+    
     clickApplyChanges(){
         $log.info("clickApplyChanges");
         $("#gridContainer").dxDataGrid('instance').saveEditData();        
@@ -330,6 +362,20 @@ class TcDetailController extends TraceableConfigurationController {
         //      angular.element('#warningMess').modal('show'); 
         // }
     };
+    
+    saveUpperLevelAttach(attachmentGrp){
+        let baseData = this.traceConfig.getTcData();
+        this.isUlAttachmentRevised = true;
+        baseData.attachmentGrp = attachmentGrp;
+        this.applyChanges(false);      
+    }
+    
+    saveLowerLevelAttach(attachmentGrp){
+        let data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
+        data.attachmentGrp = attachmentGrp;
+        data.isModified = true;
+        this.applyChanges(false);    
+    }
 
     applyChanges(isConfigComplete){
         let baseData = this.traceConfig.getTcData();
@@ -366,6 +412,7 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             });
     }
+    
     validateChanges(validateAll){
         let cont = true;
         //check if TraceBy match given info
@@ -406,6 +453,7 @@ class TcDetailController extends TraceableConfigurationController {
             return cont;            
         }
     }
+    
     checkTraceByValues(validateAll){
          $log.info('checkTraceByValues');
         let errorObj = {};
@@ -437,6 +485,7 @@ class TcDetailController extends TraceableConfigurationController {
 
         return cont;
     }
+    
     matchSnPartNumFromLlToUl(){
          $log.info('matchSnPartNumFromLlToUl',  this.store);
          let found = false;
@@ -507,12 +556,14 @@ class TcDetailController extends TraceableConfigurationController {
         }
         $("#gridContainer").dxDataGrid('instance').selectRows(e.row.key, false);                
     }
+    
     setNewRowValues(e){
         $log.info("setNewRowValues");
         e.data = this.tcDetailService.getTcNewDataRowObjDefaults(this.traceConfig.getTcData());
         e.data.id = this.nextId++;
         this.stopNav = true;
     }
+    
     checkDoubles(e){
         $log.info("checkDoubles", e);
         var data = {};
@@ -537,6 +588,7 @@ class TcDetailController extends TraceableConfigurationController {
             });
          return rtn;
     }
+    
     checkDupCount(dupCheckCount, rowdata){
         var data = {};
         $("#gridContainer").dxDataGrid('instance').byKey(rowdata.key).then(result => {data = result;});        
@@ -563,10 +615,14 @@ class TcDetailController extends TraceableConfigurationController {
             cont = false;
         }
     }
+    
     rowSelectionChanged(selectedItems){
         $log.info('onSelectionChanged', selectedItems);
         var data = selectedItems.selectedRowsData[0];
         if (angular.isObject(data)){
+            this.lowerLevelAttachSettings.isViewOnly = false;
+            this.lowerLevelAttachSettings.attachmentGrp = data.attachmentGrp; 
+            
             this.lowerLevelCommentsEditable = true;
             if (data.llcustText != null){
                 this.lowerLevelMemo = data.llcustText;
@@ -587,9 +643,11 @@ class TcDetailController extends TraceableConfigurationController {
             }
         }
         else{
-            this.lowerLevelCommentsEditable = false;                        
+            this.lowerLevelCommentsEditable = false;
+            this.lowerLevelAttachSettings.isViewOnly = true;                        
         } 
     }
+    
     validatePartNumber(partNumber){
         let qryParms = {};
         qryParms.partNumber = partNumber;
@@ -602,6 +660,7 @@ class TcDetailController extends TraceableConfigurationController {
             });
        return rtn;
     }
+    
     rowUpdating(e){
          $log.info('rowUpdating:e', e);
          this.stopNav = true;
@@ -660,6 +719,7 @@ class TcDetailController extends TraceableConfigurationController {
              e.newData.llRefDesignator = angular.uppercase(e.newData.llRefDesignator);
          }
     }
+    
     RenderGrid(){                           
         let result = {
             allowColumnResizing: true,
@@ -755,6 +815,9 @@ class TcDetailController extends TraceableConfigurationController {
 
                     this.getGridAndData(this.$stateParams.data);   
                 });
+                
+            this.setupAttachBars(this.upperLevelAttachSettings);
+            this.setupAttachBars(this.lowerLevelAttachSettings);
         }
     }
     
@@ -839,7 +902,9 @@ class TcDetailController extends TraceableConfigurationController {
             this.getLevelComments(data.ulConfigMtsn) 
                 .then(results => {
                     this.upperLevelComments = results;
-                });;
+                });
+                
+           this.upperLevelAttachSettings.attachmentGrp = this.data.attachmentGrp;
 
         }
         return this.gridConfiguration;

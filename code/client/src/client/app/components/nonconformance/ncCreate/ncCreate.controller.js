@@ -5,6 +5,18 @@ import NonConformanceController from '../nonconformance.controller';
 class NcCreateController extends NonConformanceController {
     constructor($state, $stateParams, NCCreateService, dataService, $q, $scope) {
         super('nccreate', dataService, $state, $q);
+        
+        this.descriptionAttachSettings = {
+            isViewOnly: false,
+            moduleType: "NC",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0
+        };
+        
         if ($stateParams.ncCreateObj == null) {
 
             this.name = 'nccreate';
@@ -33,6 +45,7 @@ class NcCreateController extends NonConformanceController {
             this.defectLocation = {};
             this.defectCodes = [{ "defectCodes": '', "defLongDesc": '' }];
             this.defectLocations = [{ "defectLocation": '', "defLocDesc": '' }];
+            
             this.ncLineItem =
             {
                 "ncsn": 0,
@@ -54,6 +67,7 @@ class NcCreateController extends NonConformanceController {
                 "serials": [],
                 "isTextRevised": 'F'
             };
+            
             if (!this.fromNCList && !this.fromWOStatus) {
                 //Only some fields need to be filled in.  The server create method populates many.
                 this.ncData.businessUnit = this.businessUnit;
@@ -123,6 +137,7 @@ class NcCreateController extends NonConformanceController {
                             "lineQty": 0
                         }
                     ];
+                    
                     if (this.ncSerial.length === 1) {
                         this.ncLineItem.serials.push(this.ncSerial[0].SerialNumber);
                         this.ncLineItem.lineQty = 1;
@@ -136,6 +151,7 @@ class NcCreateController extends NonConformanceController {
                             "serialNumber": this.ncSerial[0].SerialNumber
                         });
                     }
+                    
                     this.ncData.serialMaster = [];
                     for (let i = 0; i < this.ncSerial.length; i++) {
                         this.ncData.serialMaster.push({
@@ -153,6 +169,7 @@ class NcCreateController extends NonConformanceController {
                     }
                     this.createNCData(this.ncData);
                 }
+                
                 this.getDefectCodes().then(data => {
                     if (data && data.length) {
                         for (let i = 0; i < data.length; i++) {
@@ -196,16 +213,20 @@ class NcCreateController extends NonConformanceController {
             this.ncCreateService = NCCreateService;
         }
         
+        this.setupAttachBars(this.descriptionAttachSettings); //lgh: not sure why there isn't an activate() method
+        
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
                 this.clickSave(false);
             }            
         }
+        
         this.unloadHandler = (event) => {
             $log.info("CAPTURED unload.");
             this.clickSave(false);
         }
+        
         if(window.addEventListener){
             window.addEventListener("message", this.messageHandler, false);
             window.addEventListener("beforeunload", this.unloadHandler, false);
@@ -214,6 +235,7 @@ class NcCreateController extends NonConformanceController {
             attachEvent("onmessage", this.messageHandler);
             attachEvent("onunload", this.unloadHandler);
         }
+        
         // doesn't work.  $rootScope.$on('message', this.listener);
         $scope.$on('$stateChangeStart', () => {
             $log.info("CAPTURED StateChange.")
@@ -225,15 +247,18 @@ class NcCreateController extends NonConformanceController {
             // }           
         });
     }
+    
     clickReassign() {
         $log.info('clickReassign');
         this.$state.go('app.nonconformance.ncreassign', { ncCreateObj: this });
     }
+    
     clickShowHeader() {
         $log.info('clickShowHeader');
 
         this.navigateToHeader(null, this.ncData);
     }
+    
     clickSave() {
         $log.info('showclickSaveHeader');
         if (this.currentNumber >= 0) {
@@ -253,6 +278,7 @@ class NcCreateController extends NonConformanceController {
                 }         
             });
     }
+    
     clickProcess() {
         $log.info('clickProcess');
         this.writeToExistingLineItem(this.ncLineItem);
@@ -271,6 +297,7 @@ class NcCreateController extends NonConformanceController {
                 });
         }
     }
+    
     clickAllocateDeallocate() {
         if (this.currentNumber < 0) {
             return;
@@ -279,6 +306,7 @@ class NcCreateController extends NonConformanceController {
         $log.info('clickAllocateDeallocate');
         this.$state.go('app.nonconformance.ncserialnumbersallocatecreate', { ncCreateObj: this });
     }
+    
     clickFirst() {
         $log.info('clickFirst');
         if (this.currentNumber <= 0) {
@@ -290,6 +318,7 @@ class NcCreateController extends NonConformanceController {
         this.updateNCValues();
         this.saveExistingNCData(this.ncData);
     }
+    
     clickPrevious() {
         $log.info('clickPrevious');
         if (this.currentNumber <= 0) {
@@ -301,6 +330,7 @@ class NcCreateController extends NonConformanceController {
         this.updateNCValues();
         this.saveExistingNCData(this.ncData);
     }
+    
     clickNext() {
         $log.info('clickNext');
         if (this.currentNumber < 0 || this.currentNumber >= 701 || this.currentNumber >= this.getNumberFromLetter(this.letterHighest)) {
@@ -312,6 +342,7 @@ class NcCreateController extends NonConformanceController {
         this.updateNCValues();
         this.saveExistingNCData(this.ncData);
     }
+    
     clickLast() {
         $log.info('clickLast');
         if (this.currentNumber < 0 || this.currentNumber == 701 || this.currentNumber == this.getNumberFromLetter(this.letterHighest)) {
@@ -323,6 +354,7 @@ class NcCreateController extends NonConformanceController {
         this.updateNCValues();
         this.saveExistingNCData(this.ncData);
     }
+    
     clickAdd() {
         $log.info('clickAdd');
         if (this.letterHighest === 'ZZ') {
@@ -372,6 +404,7 @@ class NcCreateController extends NonConformanceController {
         this.letterHighest = this.ncLineItem.ncLetter;
         this.updateNCValues();
     }
+    
     clickDelete() {
         $log.info('clickDelete');
         this.clickLast();
@@ -385,11 +418,13 @@ class NcCreateController extends NonConformanceController {
         this.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
         this.updateNCValues();
     }
+    
     clickCancel() {
         $log.info('clickCancel');
         this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         this.updateNCValues();
     }
+    
     getNCData(data) {
         return this.ncCreateService.getNonConformances(data).then(data => {
             this.ncData = data;
@@ -401,6 +436,7 @@ class NcCreateController extends NonConformanceController {
             this.ncDataLoaded = true;
         });
     }
+    
     createNCData(data) {
         return this.ncCreateService.saveNewNonConformance(data).then(data => {
             this.ncData = data;
@@ -412,6 +448,7 @@ class NcCreateController extends NonConformanceController {
             this.ncDataLoaded = true;
         });
     }
+    
     createNCDataFromLinked(data) {
         return this.ncCreateService.saveNewNonConformanceFromLinked(data).then(data => {
             this.ncData = data;
@@ -424,6 +461,7 @@ class NcCreateController extends NonConformanceController {
             this.ncDataLoaded = true;
         });
     }
+    
     refreshViewAfterDataLoad() {
         this.ncLineItem = this.getNCLine('A');
 
@@ -465,6 +503,8 @@ class NcCreateController extends NonConformanceController {
                     }
                 }
                 this.defectCodesLoaded = true;
+                
+                this.descriptionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
             });
             this.getDefectLocations().then(data => {
                 if (data && data.length) {
@@ -492,6 +532,13 @@ class NcCreateController extends NonConformanceController {
             });
         }
     }
+    
+    saveDescriptionAttach(attachmentGrp) {
+        this.ncLineItem.attachmentGrp = attachmentGrp;
+        
+        this.saveExistingNCData(this.ncData);    
+    }
+    
     saveExistingNCData(data) {
         $log.info('saveExistingNCData: beginning', data);
         return this.ncCreateService.saveExistingNonConformance(data)
@@ -501,15 +548,19 @@ class NcCreateController extends NonConformanceController {
                 this.ncData = data;
             });
     }
+    
     unlockNC(data) {
         this.ncCreateService.unlock(data);
     }
+    
     lockNC(data) {
         return this.ncCreateService.lock(data);
     }
+    
     process(data) {
         this.ncCreateService.process(data);
     }
+    
     getDefectCodes() {
         const ncRequestDTO = {
             "businessUnit": this.businessUnit,
@@ -517,6 +568,7 @@ class NcCreateController extends NonConformanceController {
         };
         return this.ncCreateService.getDefectCodes(ncRequestDTO);
     }
+    
     getDefectLocations() {
         const ncRequestDTO = {
             "businessUnit": this.businessUnit,
@@ -524,6 +576,7 @@ class NcCreateController extends NonConformanceController {
         };
         return this.ncCreateService.getDefectLocations(ncRequestDTO);
     }
+    
     getLetterFromNumber(currentNumber) {
         if (currentNumber < 0) {
             return '';
@@ -538,6 +591,7 @@ class NcCreateController extends NonConformanceController {
         secondLetter = String.fromCharCode((currentNumber % 26) + 65);
         return firstLetter + secondLetter;
     }
+    
     getNumberFromLetter(letter) {
         if (letter.length > 1) {
             return (letter.charCodeAt(0) - 64) * 26 + letter.charCodeAt(1) - 65;
@@ -545,6 +599,7 @@ class NcCreateController extends NonConformanceController {
             return letter.charCodeAt(0) - 65;
         }
     }
+    
     getNCLine(currentLetter) {
         if (currentLetter != '') {
             if (this.ncData.ncline && this.ncData.ncline.length > 0) {
@@ -557,6 +612,7 @@ class NcCreateController extends NonConformanceController {
         }
         return {};
     }
+    
     getNCLineIndex(currentLetter) {
         if (this.ncData.ncline && this.ncData.ncline.length > 0) {
             for (let i = 0; i < this.ncData.ncline.length; i++) {
@@ -567,6 +623,7 @@ class NcCreateController extends NonConformanceController {
         }
         return -1; //Line doesn't exist
     }
+    
     getHighestNCLine() {
         if (this.ncData.ncline && this.ncData.ncline.length > 0) {
             let largestNCLineIndex = 0;
@@ -579,6 +636,7 @@ class NcCreateController extends NonConformanceController {
         }
         return {};
     }
+    
     writeToExistingLineItem(ncLineItem) {
         const index = this.getNCLineIndex(ncLineItem.ncLetter);
         if (index != -1) {
@@ -587,9 +645,11 @@ class NcCreateController extends NonConformanceController {
             this.ncData.ncline[index] = jQuery.extend(true, {}, ncLineItem);
         }
     }
+    
     objectIsEmpty(obj) {
         return Object.keys(obj).length <= 0;
     }
+    
     updateNCValues() {
         this.ncLineItem.lineQty = this.getNCLine(this.getLetterFromNumber(this.currentNumber)).serials.length;
         if (this.defectCodes) {
@@ -607,6 +667,7 @@ class NcCreateController extends NonConformanceController {
             }
         }
     }
+    
     validate(data) {
         let message = '';
         for (let i = 0; i < data.serialMaster.length; i++) {

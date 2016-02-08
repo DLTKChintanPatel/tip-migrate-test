@@ -140,17 +140,6 @@ class IpinspectiondetailController extends IpInspectionController {
         this.saveRow(updatedRow);
     }
 
-    setupAttachBars(settings) {
-        //settings.isViewOnly = false;
-        //settings.moduleType = "IP";
-        settings.canInsertAttachment = (this.entryStateParameters.businessUnitObj.attachmentInsert == "T");
-        settings.maxAttachmentSize = this.entryStateParameters.setupObj.maxAttachmentSize;
-        settings.allowProprietary = (this.entryStateParameters.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
-        settings.canShowProprietary = (this.entryStateParameters.businessUnitObj.proprietaryAttachments == "T");
-        settings.businessUnit = this.entryStateParameters.businessUnit;
-        //settings.attachmentGrp = 0;
-    }
-
     activate() {
         //Do we need to check on three parms for this.
         if (angular.isObject(this.$stateParams.data)) {

@@ -29,6 +29,41 @@ class NcClosureController extends NonConformanceController {
         this.domain = domain;
         this.domain.dumpToLog();
 
+        this.descriptionAttachSettings = {
+            isViewOnly: true,
+            moduleType: "NC",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0
+        };
+        
+       this.dispositionAttachSettings = {
+            isViewOnly: true,
+            moduleType: "NC",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0
+        };
+        
+       this.closureAttachSettings = {
+            isViewOnly: false,
+            moduleType: "NC",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0
+        };
+        
+        this.closureAttachDirty = false;
+        
         this.ncClosureService = ncClosureService;
 
         this.taskPlanComplete = $state.params.taskPlanComplete;
@@ -151,9 +186,10 @@ class NcClosureController extends NonConformanceController {
             //Using that data and the loginId & security groups from the current logged in user,
             //call the getNonconformanceClosureInfo server service and use the NonconformCloseResponseDTO to populate the screen .
 
-            //TODO Closure Comments Attach Bar - editable - NCLetter.attachmentGrp
-            //TODO Disposition Attach Bar - view only - NCLetter.nclinedAttachmentGroup
-            //TODO Nonconformance Description Attach Bar - standard - view only - NCLetter.nclineAttachmentGrp
+            this.setupAttachBars(this.dispositionAttachSettings);
+            this.setupAttachBars(this.closureAttachSettings);            
+            this.setupAttachBars(this.descriptionAttachSettings);
+            
             if (this.domain.nonconformCloseResponseDto.ncLineLetters.length > 0) {
                 this.lineLetters = this.domain.nonconformCloseResponseDto.ncLineLetters;
                 this.currentLineLetterIndex = 0;
@@ -227,6 +263,15 @@ class NcClosureController extends NonConformanceController {
                     this.navigateToHeader();
                 });
         };
+        
+        this.saveClosureAttachments = (attachmentGrp) => {
+            this.currentLineLetter.attachmentGrp = attachmentGrp;
+            this.closureAttachDirty = true;
+            this.saveNonconformance()
+                .then(response => {
+                    this.closureAttachDirty = false;        
+                });       
+        };
 
         this.saveNonconformance = () => {
             //  When the user presses the "Save" button or navigates to another NC Letter using the navigation arrows,
@@ -236,7 +281,7 @@ class NcClosureController extends NonConformanceController {
 
             var isTextRevised = (this.closureComments !== this.originalClosureComments);
 
-            if (isTextRevised || this.domain.nonconformCloseResponseDto.ncWhoRespIsDirty) {
+            if (isTextRevised || this.domain.nonconformCloseResponseDto.ncWhoRespIsDirty || this.closureAttachDirty) {
                 const nonconformCloseSaveRequestDto = new NonconformCloseSaveRequestDto();
                 nonconformCloseSaveRequestDto.attachmentGrp = this.currentLineLetter.attachmentGrp;
                 nonconformCloseSaveRequestDto.businessUnit = this.userData.businessUnit;
@@ -260,7 +305,7 @@ class NcClosureController extends NonConformanceController {
                             window.alert(`Error message: ${response.data.errorMessage}`);
                             return deferred.resolve(false);
                         }
-                        // As a bonus feature, sometimes the erorr message is in the message property!
+                        // As a bonus feature, sometimes the error message is in the message property!
                         if (response.data.message) {
                             $log.error('nonconformanceClosureSave', response);
                             window.alert(`Error message: ${response.data.message}`);
@@ -444,6 +489,9 @@ class NcClosureController extends NonConformanceController {
             this.physicalQuantity = this.currentLineLetter.physicalQty;
             this.referenceDesignator = this.currentLineLetter.referenceDesignator;
             this.status = this.currentLineLetter.childStatus;
+            this.closureAttachSettings.attachmentGrp = this.currentLineLetter.attachmentGrp;
+            this.dispositionAttachSettings.attachmentGrp = this.currentLineLetter.nclinedAttachmentGroup;
+            this.descriptionAttachSettings.attachmentGrp = this.currentLineLetter.nclineAttachmentGrp;
 
             this.currentLineLetterSerials = this.currentLineLetter.serialNumbers;
             //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
