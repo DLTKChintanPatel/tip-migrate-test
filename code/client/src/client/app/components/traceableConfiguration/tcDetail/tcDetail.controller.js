@@ -363,10 +363,15 @@ class TcDetailController extends TraceableConfigurationController {
             .then(result => { 
                 $log.info('clickApplyChanges:returned result',  result);
                 this.rowWasDeleted = false;
-                let queryData = {};
-                queryData.businessUnit = baseData.businessUnit;
-                queryData.substWorkOrder = this.substWorkOrder;
-                this.setDataElements(result, queryData);
+                this.data.ulRev = result.ulRev;
+                this.data.ulConfigMtsn = result.ulConfigMtsn;
+                this.data.lowerConfigurationList = result.lowerConfigurationList;
+                this.lowerConfigurationList = result.lowerConfigurationList;
+                this.traceConfig.addTcData(this.data);
+                // let queryData = {};
+                // queryData.businessUnit = baseData.businessUnit;
+                // queryData.substWorkOrder = this.substWorkOrder;
+                // this.setDataElements(result, queryData);
                 this.stopNav = false;
                 if(isConfigComplete && result.success === 'T'){
                     angular.element('#DeviceApprovalQuestion').modal('show');

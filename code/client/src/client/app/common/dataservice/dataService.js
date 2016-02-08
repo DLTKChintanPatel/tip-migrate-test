@@ -76,6 +76,12 @@ class DataService {
     getIpInspectionListing () {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
     }
+    getCommonCriteriaLookup () {        
+        return this.doPut('commonCriteriaLookup', this.getUser().getUserData());
+    }
+    getSingleCommonCriteriaLookup(qryParms) {
+        return this.doPut('singleCommonCriteriaLookup', qryParms);        
+    }
     getTcListing (qryParms) {
         return this.doPut('getTraceableConfigurationList', qryParms);
     }

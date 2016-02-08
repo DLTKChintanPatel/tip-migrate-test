@@ -101,8 +101,9 @@ class IpinspectiondetailController extends IpInspectionController {
             insertCriteriaSelection: "",
             insertDescription: "",
             commonCriteriaList: [],
-            commonDescription: "",
-            editDescription: ""                      
+            selectedCommonCriteria: "",
+            editDescription: "",
+            newInstructions: ""
         }
         
         this.messageHandler = (event) => {
@@ -172,6 +173,7 @@ class IpinspectiondetailController extends IpInspectionController {
 
             this.getGridAndData();
             this.getStandardRemarkGridAndData();
+            this.getCommonCriteriaLookup();
         }
     }
 
@@ -480,7 +482,9 @@ class IpinspectiondetailController extends IpInspectionController {
         $log.info("Insert row.  Previous row is:", insertCopyRow);
         let rowIndex = this.specificCriteriaDTOList.indexOf(insertCopyRow);
         var newRow = angular.merge({}, this.specificCriteriaDTOList[rowIndex]);  //SHALLOW COPY the row.
-
+        this.appendMeasurement(newRow, rowIndex);        
+    }
+    appendMeasurement(newRow, rowIndex) {
         //set numResultSN to maximum and set insert flag to make sure server inserts the row in ip_num_result.
         this.specificCriteriaDTOList.forEach(row =>{
             if (newRow.numResultSn < row.numResultSn) {
@@ -512,25 +516,7 @@ class IpinspectiondetailController extends IpInspectionController {
         let dataGrid = $('#gridContainer').dxDataGrid('instance');
         let rows = dataGrid.getSelectedRowsData();
         let selectedRow = rows[0];
-        let preLoad = selectedRow.preloadQtyType.toUpperCase();
-        let sampleSize = selectedRow.sampleSize < 1 ? 1 : selectedRow.sampleSize;
-        let rowsPerPiece = selectedRow.numberRowsPerPiece ? selectedRow.numberRowsPerPiece : 0;
-        let numRows = 0;
-        switch (preLoad) {
-            case "1":
-                numRows = (this.data.isSerialized === 'T') ? sampleSize : 1;
-            break;
-            case "M":
-                numRows = sampleSize;
-            break;
-            case "S":            
-                numRows = sampleSize * rowsPerPiece;
-            break;
-            default:
-                $log.warn("Unknown preloadQtyType value when evaluating deletion of measurement row.");                            
-        }                 
-        if (numRows < 1)
-            numRows = 1;
+        let numRows = this.getMeasurementQtyRows(selectedRow).numRows;
         let measurementRows = 0;
         this.specificCriteriaDTOList.forEach(c =>{
             if ((c.critCode === selectedRow.critCode) && (c.critSN === selectedRow.critSN) && (c.critType === selectedRow.critType)){
@@ -561,6 +547,145 @@ class IpinspectiondetailController extends IpInspectionController {
             this.warningMessage = "The row cannot be deleted.";
             angular.element('#warningMess').modal('show');            
         }
+    }
+    insertCriteriaOkClick() {
+        $log.info("Insert Criteria Selection: ", this.insertCriteria.insertCriteriaSelection);  
+        switch (this.insertCriteria.insertCriteriaSelection.toLowerCase()) {
+            case "insertblank":  this.insertBlankCriteria();   
+            break;
+            case "insertcommon": this.insertCommonCriteria();
+            break;
+            case "edit":
+            break;
+            case "delete":
+            break;
+            default:
+                $log.warn("Unknown insert Criteria selection.");
+        }          
+    }  
+    insertBlankCriteria(){
+        //Find current row
+        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let insertCopyRow = rows[0];
+
+        //copy the values from the current row.
+        $log.info("Insert row.  Previous row is:", insertCopyRow);
+        let rowIndex = this.specificCriteriaDTOList.indexOf(insertCopyRow);
+        var newCrit = angular.merge({}, this.specificCriteriaDTOList[rowIndex]);  //SHALLOW COPY the row.
+        
+        this.setNewCriteria(newCrit);        
+        newCrit.critType = "X";
+         
+        let numRows = this.getMeasurementQtyRows(newCrit);
+        for(let i=1; i <= numRows.numRows; i++) {
+            newCrit.piece = String("000" + i).slice(-3);
+            
+            for(let j=1; j <= numRows.rowsPerPiece; j++){
+                this.appendMeasurement(newCrit, rowIndex++);                
+            }
+        }                
+    }
+    insertCommonCriteria(){
+        //Find current row
+        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let insertCopyRow = rows[0];
+
+        //copy the values from the current row.
+        $log.info("Insert row.  Previous row is:", insertCopyRow);
+        let rowIndex = this.specificCriteriaDTOList.indexOf(insertCopyRow);
+        var newCrit = angular.merge({}, this.specificCriteriaDTOList[rowIndex]);  //SHALLOW COPY the row.
+
+        this.setNewCriteria(newCrit);        
+        newCrit.critType = "I";
+
+        //Pull common criteria info from server.
+        let selectedCrit = angular.fromJson(this.insertCriteria.selectedCommonCriteria);
+        let critReq = {
+            businessUnit: selectedCrit.businessUnit,  //Business Unit of the criteria selected, could be MBU.
+            critCode: selectedCrit.critCode,
+            lotQty: this.data.lotQty
+        };
+        return this.ipDetailService.getSingleCommonCriteriaLookup(critReq).then(data => {
+            angular.merge(newCrit, data);
+            let numRows = this.getMeasurementQtyRows(newCrit);
+            for(let i=1; i <= numRows.numRows; i++) {
+                newCrit.piece = String("000" + i).slice(-3);
+                
+                for(let j=1; j <= numRows.rowsPerPiece; j++){
+                    this.appendMeasurement(newCrit, rowIndex++);                
+                }
+            }           
+        });          
+    }
+    setNewCriteria(newCrit) {
+        //Get temp new CritSn.
+        this.specificCriteriaDTOList.forEach(row =>{
+            if (newCrit.critSN < row.critSN) {
+                newCrit.critSN = row.critSN;
+            }    
+        });
+        newCrit.critSN++;
+        newCrit.critDesc = this.insertCriteria.insertDescription ? this.insertCriteria.insertDescription : "INFO"; 
+        newCrit.revision = 1;
+        newCrit.loginID = "";
+        newCrit.skillLevel = "";
+        newCrit.sampleSize = 0;
+        newCrit.passQty = 0;
+        newCrit.failQty = 0;
+        newCrit.measurePassQty = 0;
+        newCrit.measureFailQty = 0;
+        newCrit.measurementReq = "F";
+        newCrit.internalCritType = "N";
+        newCrit.resultAttachmentGrp = 0;
+        newCrit.instructions = "";
+        newCrit.result = "";
+        newCrit.attribute = "";
+        newCrit.measure = null;
+        newCrit.serialNumber = "";
+        newCrit.piece = "001";
+        newCrit.operationStatus = "";
+        newCrit.defectCode = "";
+        newCrit.resultMtsn = 0;
+        newCrit.instructionsMTSN = 0;
+        newCrit.blankInstructionsMTSN = 0;
+        newCrit.blankInstructions = this.insertCriteria.newInstructions;
+        newCrit.attachmentGrp = 0;
+        newCrit.attachmentGrpViewable = 0;
+        newCrit.specMin = null;
+        newCrit.specMax = null;
+        newCrit.toleranceType = "T";
+        newCrit.preloadQtyType = "1";
+        newCrit.numberRowsPerPiece = 0;
+        newCrit.isNewCriteriaRow = true; //First one is a new criteria row.     
+        this.resultRemarks = newCrit.result;  //Update memo changed flag.             
+    }
+    getMeasurementQtyRows(criteria) {
+        let preLoad = criteria.preloadQtyType.toUpperCase();
+        let sampleSize = criteria.sampleSize < 1 ? 1 : criteria.sampleSize;
+        let rowsPerPiece = criteria.numberRowsPerPiece ? criteria.numberRowsPerPiece : 0;
+        let numRows = 0;
+        let rpp = 1;
+        switch (preLoad) {
+            case "1":
+                numRows = (this.data.isSerialized === 'T') ? sampleSize : 1;
+            break;
+            case "M":
+                numRows = sampleSize;
+            break;
+            case "S":            
+                numRows = sampleSize * rowsPerPiece;
+                rpp = rowsPerPiece;
+            break;
+            default:
+                $log.warn("Unknown preloadQtyType value when evaluating deletion of measurement row.");                            
+        }                 
+        if (numRows < 1)
+            numRows = 1;
+        let response = {
+            numRows: numRows,
+            rowsPerPiece: rpp   //For looping, to count pieces. 
+        }   
+        return response;                 
     }
     changeRow(rowData) {
         $log.info('changeRow');
@@ -885,10 +1010,6 @@ class IpinspectiondetailController extends IpInspectionController {
         }
         $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes(0);           
     }   
-    insertCriteriaClick() {
-        
-    }  
-    
     getIpStandardRemarkMemo(selectedRowData) {
         $log.info('IpInspectionDetailController::getIpStandardRemarkMemo()', angular.toJson(selectedRowData));
 
@@ -1170,6 +1291,15 @@ class IpinspectiondetailController extends IpInspectionController {
             return this.standardRemarkGridConfiguration;
 
         });
+    }
+    getCommonCriteriaLookup(){
+        $log.info('getCommonCriteriaLookup()');
+        return this.ipDetailService.getCommonCriteriaLookup().then(data => {
+            $log.info('Received common criteria lookup list');
+            if (angular.isObject(data.commonCriteriaList)) {
+                this.insertCriteria.commonCriteriaList = data.commonCriteriaList;
+            }
+        })
     }
     clickHideWarning(){
         $log.info('clickHideWarning');

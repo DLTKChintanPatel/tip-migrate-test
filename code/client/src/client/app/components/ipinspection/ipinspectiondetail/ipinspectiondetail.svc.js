@@ -17,6 +17,12 @@ class IpDetailService {
     getIpInspectionDetails(qryParms) {
         return this.dataService.getIpInspectionDetails(qryParms).then(result => result.data);
     }
+    getCommonCriteriaLookup(){
+        return this.dataService.getCommonCriteriaLookup().then(result => result.data);
+    }
+    getSingleCommonCriteriaLookup(qryParms) {
+        return this.dataService.getSingleCommonCriteriaLookup(qryParms).then(result => result.data);        
+    }
     getStandardRemarkData(){
         return this.dataService.getIpStandardRemarkData().then(result => result.data);
     }

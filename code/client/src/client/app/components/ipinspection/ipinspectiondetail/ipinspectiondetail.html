@@ -173,10 +173,10 @@
                     <!-- Nav tabs -->
                     <ul class="nav nav-pills" role="tablist">
                         <!--<li role="presentation"><a href="#isblank" aria-controls="isblank" role="tab" data-toggle="tab">asdf</a></li>-->
-                        <li role="presentation"><a href="#insertBlank" aria-controls="insertBlank" role="tab" data-toggle="tab" ng-click="vm.insertCriteriaSelection='insertblank'">Insert Blank</a></li>
-                        <li role="presentation"><a href="#insertCommon" aria-controls="insertCommon" role="tab" data-toggle="tab" ng-click="vm.insertCriteriaSelection='insertcommon'">Insert Common</a></li>
-                        <li role="presentation"><a href="#editInserted" aria-controls="editInserted" role="tab" data-toggle="tab" ng-click="vm.insertCriteriaSelection='edit'">Edit Inserted</a></li>
-                        <li role="presentation"><a href="#deleteInserted" aria-controls="deleteInserted" role="tab" data-toggle="tab" ng-click="vm.insertCriteriaSelection='delete'">Delete Inserted</a></li>
+                        <li role="presentation"><a href="#insertBlank" aria-controls="insertBlank" role="tab" data-toggle="tab" ng-click="vm.insertCriteria.insertCriteriaSelection='insertblank'">Insert Blank</a></li>
+                        <li role="presentation"><a href="#insertCommon" aria-controls="insertCommon" role="tab" data-toggle="tab" ng-click="vm.insertCriteria.insertCriteriaSelection='insertcommon'">Insert Common</a></li>
+                        <li role="presentation"><a href="#editInserted" aria-controls="editInserted" role="tab" data-toggle="tab" ng-click="vm.insertCriteria.insertCriteriaSelection='edit'">Edit Inserted</a></li>
+                        <li role="presentation"><a href="#deleteInserted" aria-controls="deleteInserted" role="tab" data-toggle="tab" ng-click="vm.insertCriteria.insertCriteriaSelection='delete'">Delete Inserted</a></li>
                     </ul>
 
                     <!-- Tab panes -->
@@ -186,7 +186,7 @@
                                 <div class="form-group">
                                     <label class="control-label col-sm-3">Description</label>
                                     <div class="col-sm-9">
-                                        <input type="<tex></tex>t" class="form-control" value="Blank Criteria Description Text"></input>
+                                        <input type="<tex></tex>t" class="form-control" ng-model="vm.insertCriteria.insertDescription"></input>
                                     </div>
                                 </div>
                             </form>
@@ -196,14 +196,12 @@
                                 <div class="form-group">
                                     <label class="control-label col-sm-3">Common Criteria</label>
                                     <div class="col-sm-3">
-                                        <select class="form-control">
-                                            <option>COM_INSP1</option>
-                                            <option>COM_INSP2</option>
-                                            <option>COM_INSP3</option>
+                                        <select class="form-control" ng-model="vm.insertCriteria.selectedCommonCriteria" 
+                                            ng-options="option.critCode for option in vm.insertCriteria.commonCriteriaList track by option.critCode">
                                         </select>
                                     </div>
                                     <div class="col-sm-6">
-                                        <input type="text" class="form-control" value="Criteria Description Text"></input>
+                                        <input type="text" readonly class="form-control" ng-model="vm.insertCriteria.selectedCommonCriteria.critDesc"></input>
                                     </div>
                                 </div>
                             </form>
@@ -213,7 +211,7 @@
                                 <div class="form-group">
                                     <label class="control-label col-sm-3">Description</label>
                                     <div class="col-sm-9">
-                                        <input type="text" class="form-control" value="Blank Criteria Description Text"></input>
+                                        <input type="text" class="form-control" ng-model="vm.insertCriteria.editDescription"></input>
                                     </div>
                                 </div>
                             </form>
@@ -227,12 +225,11 @@
                     <button type="button" class="btn btn-default" data-toggle="collapse" data-target="#collapseExample" aria-expanded="false"
                     aria-controls="collapseExample">Insert Criteria Instruction</button>
                     <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="insertCriteriaClick()">Done</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.insertCriteriaOkClick()">Done</button>
                 </div>
                 <div class="collapse" id="collapseExample">
                     <div class="">
-
-                        <textarea rows="5" class="form-control"></textarea>
+                        <textarea rows="5" class="form-control" ng-model="vm.insertCriteria.newInstructions"></textarea>
                     </div>
                 </div>
             </div>
