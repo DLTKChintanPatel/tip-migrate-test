@@ -96,6 +96,8 @@ class NcTaskPlanService {
         request.isResultTextRevised = originalResultsText !== resultsText ? 'T' : 'F';
         request.ncsn = taskPlanDto.ncsn;
         request.ncTaskPlanPk = taskPlanDto.ncTaskPlanPk;
+        
+        request.attachGrpResult = taskPlanDto.attachGrpResult;
 
         request.resultsText = resultsText;
         request.taskComplete = taskPlanDto.taskComplete;
@@ -149,7 +151,7 @@ class NcTaskPlanService {
             //      if (taskPlanType = 'T' or taskPlanType = 'B') then taskComplete = 'T' and
             //      if (taskPlanType = 'I' or taskPlanType = 'B') then inspectComplete = 'T'.
             //If all rows pass this condition then the Task Plan is complete.
-            // return back to the calling form (NC Closure screen) that the Task Plan is complete.  (i.e. taskPlanComplete = true).
+            // return back to the calling form (NC Closure screen) that the Task Plan is complete. ï¿½(i.e. taskPlanComplete = true).
 
 
             // If any of the task plans and inspections are not checked then the task plan is not complete

@@ -36,6 +36,32 @@ class NcTaskPlanController extends NonConformanceController {
 
         this.nonconformCloseResponseDto = $stateParams.nonconformCloseResponseDto;
         this.nonconformanceListDto = $stateParams.nonconformanceListDto;
+        
+        
+        this.instructionAttachSettings = {
+            isViewOnly: true,
+            moduleType: "NC",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0
+        };
+        
+        this.resultAttachSettings = {
+            isViewOnly: false,
+            moduleType: "NC",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0
+        };
+        
+        this.setupAttachBars(this.instructionAttachSettings);
+        this.setupAttachBars(this.resultAttachSettings);
 
         //On the top of the view the NC Number, Status and Disposition and the adjacent text field are all read only. �The Disposition Task Instructions text area is also read only.
         //The Disposition field is bound to the "disposition" value from the query.
@@ -96,6 +122,7 @@ class NcTaskPlanController extends NonConformanceController {
             // }           
         });        
     }
+    
     getNCTaskPlan() {
         $log.info('NcTaskPlanController::getNCTaskPlan');
         this.ncTaskPlanService.getNonconformanceTask(this.nonconformCloseResponseDto)
@@ -105,6 +132,7 @@ class NcTaskPlanController extends NonConformanceController {
                 this.ncGridConfiguration = this.gridConfiguration;
             });
     }
+    
     get gridConfiguration() {
         $log.info('NcTaskPlanController::gridConfiguration');
         //Grid column field mapping to the inital query.
@@ -239,15 +267,21 @@ class NcTaskPlanController extends NonConformanceController {
         };
         return result;
     }
+    
     loadNonGridFieldsBasedOffOfRowData(data) {
         $log.info('loadNonGridFieldsBasedOffOfRowData', data);
         this.dispositionCode = data.disposition;
         this.dispositionCauseDescription = data.disLongDesc;
         $log.info('disposition data', [data.disposition, data.disLongDesc]);
+        
+        this.instructionAttachSettings.attachmentGrp = data.attachGrpTaskPlan;
+        this.resultAttachSettings.attachmentGrp = data.attachGrpResult;
 
         // The Results text area will not be allowed to be edited if taskComplete or inspectComplete = 'T'.
         this.resultsMemoIsReadOnly = data.taskCompleteBool || data.inspectCompleteBool;
         $log.info('resultsMemoIsReadOnly', this.resultsMemoIsReadOnly);
+        
+        this.resultAttachSettings.isViewOnly = this.resultsMemoIsReadOnly;
 
         // TODO: Attachment bar will update.
         this.ncTaskPlanService.getMemoText(data.taskPlanMtsn)
@@ -263,6 +297,7 @@ class NcTaskPlanController extends NonConformanceController {
                 }
             });
     }
+    
     onCellClick(clickedCell) {
         $log.info('NcTaskPlanController::onCellClick', clickedCell);
         var currentRow = clickedCell.component.getSelectedRowKeys()[0];
@@ -340,6 +375,7 @@ class NcTaskPlanController extends NonConformanceController {
             $log.info('Not processing cellclick for dataField: ', dataField);
         }
     }
+    
     getCurrentlySelectedRow() {
         const rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
         var row;
@@ -350,6 +386,7 @@ class NcTaskPlanController extends NonConformanceController {
         }
         return row;
     }
+    
     onClickOk() {
         // When the User presses the OK button
         // Save any unsaved changes to the grid or Results text.
@@ -373,6 +410,7 @@ class NcTaskPlanController extends NonConformanceController {
                 }
             });
     }
+    
     onContentReady(e) {
         $log.info('NcTaskPlanController::onContentReady', e);
         const selectedRowKeys = e.component.getSelectedRowKeys();
@@ -383,6 +421,7 @@ class NcTaskPlanController extends NonConformanceController {
         const data = e.component.getSelectedRowsData()[0];
         this.vm.loadNonGridFieldsBasedOffOfRowData(data);
     }
+    
     onSelectionChanged(e) {
         $log.info('NcTaskPlanController::onSelectionChanged e', e);
         this.selectedTaskPlan = e.selectedRowsData[0];
@@ -400,6 +439,13 @@ class NcTaskPlanController extends NonConformanceController {
         }
 
     }
+    
+    saveResultAttach(attachmentGrp) {
+        let currentRow = this.getCurrentlySelectedRow(); 
+        currentRow.attachGrpResult = attachmentGrp;
+        this.saveData(currentRow);   
+    }
+    
     saveData(taskPlanDto) {
         $log.info('NcTaskPlanController::saveData taskPlanDto', taskPlanDto);
         const resultsText = this.resultsMemo;

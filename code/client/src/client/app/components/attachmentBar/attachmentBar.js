@@ -278,12 +278,17 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         .then(function(response) {                   
             $scope.attachments = $filter('filter')($scope.attachments, 
                 {filename: '!' + attachmentUploadDTO.filename});  
-            $scope.settings.attachmentGrp = response.data.attachmentGrp;
+            
             $scope.attachments.forEach(function(element, index, array) {
                 element.attachmentGrp = response.data.attachmentGrp;    
             }, this);
-            // $scope.response = response.data;
-            $scope.saveParent({attachmentGrp: response.data.attachmentGrp});
+            
+            if ($scope.attachments.length == 0) {
+                $scope.settings.attachmentGrp = 0;    
+            } else {
+                $scope.settings.attachmentGrp = response.data.attachmentGrp;
+            }
+            $scope.saveParent({attachmentGrp: $scope.settings.attachmentGrp});
         }, function(response) {});
     };
     
