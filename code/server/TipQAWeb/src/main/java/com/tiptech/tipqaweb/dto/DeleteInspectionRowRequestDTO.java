@@ -1,22 +1,22 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.tiptech.tipqaweb.dto;
 
-/**
- *
- * @author avmin
- */
-public class DeleteInspectionRowRequestDTO extends UserLoginResponseDTO {
-
-    private long numResultSn;
+public class DeleteInspectionRowRequestDTO extends BaseDTO {
+    private boolean deleteCriteria;
+    private String businessUnit;
     private Long ipsn;
+    private long numResultSn;
     private String critCode;
     private Long critRev;
     private Long critSn;
 
+    public boolean isDeleteCriteria() {
+        return deleteCriteria;
+    }
+
+    public void setDeleteCriteria(boolean deleteCriteria) {
+        this.deleteCriteria = deleteCriteria;
+    }
+    
     public long getNumResultSn() {
         return numResultSn;
     }
@@ -33,6 +33,14 @@ public class DeleteInspectionRowRequestDTO extends UserLoginResponseDTO {
         this.ipsn = ipsn;
     }
 
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+    
     public String getCritCode() {
         return critCode;
     }

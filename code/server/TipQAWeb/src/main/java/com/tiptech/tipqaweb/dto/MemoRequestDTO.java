@@ -1,9 +1,18 @@
 package com.tiptech.tipqaweb.dto;
 
-public class MemoRequestDTO extends UserLoginResponseDTO {
+public class MemoRequestDTO extends BaseDTO {
     private String moduleType;
     private String rStatus;
     private long mtsn;
+    private String businessUnit;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
 
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;

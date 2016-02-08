@@ -10,13 +10,19 @@
         http://www.springframework.org/schema/security
         http://www.springframework.org/schema/security/spring-security.xsd">
      
+    <!--
     <bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
         <property name="driverClassName" value="oracle.jdbc.driver.OracleDriver" />
         <property name="url" value="jdbc:oracle:thin:@ora12c:1521:ORA12C" />
         <property name="username" value="test_77" />
         <property name="password" value="test_77" />
-		<property name="maxTotal" value="200" />
+        <property name="maxTotal" value="200"/>
     </bean>    
+    -->
+    
+    <bean id="dataSource" class="org.springframework.jndi.JndiObjectFactoryBean">
+	<property name="jndiName" value="java:comp/env/jdbc/tipqa"/>
+    </bean>
     
     <import resource="classpath:tipQADataModelContext.xml"/>
  
