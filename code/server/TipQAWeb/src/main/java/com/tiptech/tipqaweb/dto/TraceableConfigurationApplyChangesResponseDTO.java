@@ -10,7 +10,7 @@ public class TraceableConfigurationApplyChangesResponseDTO extends BaseDTO {
     private BigDecimal ulRev;
     private long ulConfigMtsn;
     private String whoModified;
-    private List<LowerConfigurationDTO> LowerConfigurationDTOList;
+    private List<LowerConfigurationDTO> lowerConfigurationList;
 
     public String getSuccess() {
         return success;
@@ -52,12 +52,12 @@ public class TraceableConfigurationApplyChangesResponseDTO extends BaseDTO {
         this.whoModified = whoModified;
     }
 
-    public List<LowerConfigurationDTO> getLowerConfigurationDTOList() {
-        return LowerConfigurationDTOList;
+    public List<LowerConfigurationDTO> getLowerConfigurationList() {
+        return lowerConfigurationList;
     }
 
-    public void setLowerConfigurationDTOList(List<LowerConfigurationDTO> LowerConfigurationDTOList) {
-        this.LowerConfigurationDTOList = LowerConfigurationDTOList;
+    public void setLowerConfigurationList(List<LowerConfigurationDTO> lowerConfigurationList) {
+        this.lowerConfigurationList = lowerConfigurationList;
     }
 
 }

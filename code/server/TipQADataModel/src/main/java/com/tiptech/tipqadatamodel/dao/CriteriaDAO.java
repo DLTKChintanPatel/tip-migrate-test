@@ -19,7 +19,7 @@ public class CriteriaDAO extends BaseDAO{
         if (businessUnit != null){
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT CRIT_CODE, CRIT_DESC \n");
+            sql.append("SELECT CRIT_CODE, CRIT_DESC, BUSINESS_UNIT \n");
             sql.append("FROM IP_COMM_CRIT \n");
             sql.append("WHERE CRIT_CODE IS NOT NULL \n");
             sql.append("AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) \n");

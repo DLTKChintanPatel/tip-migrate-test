@@ -480,9 +480,9 @@ public class InspectionService {
                     inspectionCriteriaDTO.setCritDesc(ipResult.getBlankCritDesc());
                 }
             } else if ("S".equals(ipResult.getCritType()) || "D".equals(ipResult.getCritType())) {
-                ipCriteria = inspectionDAO.getCriteria(ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getBusinessUnit());
+                ipCriteria = inspectionDAO.getCriteria(ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit());
                 if (ipCriteria == null) {
-                    ipCriteria = inspectionDAO.getCriteria(ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getBusinessUnit(), true);
+                    ipCriteria = inspectionDAO.getCriteria(ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit(), true);
                 }
                 if (ipCriteria != null) {
                     inspectionCriteriaDTO.setCritDesc(ipCriteria.getCritDesc());
@@ -505,9 +505,9 @@ public class InspectionService {
                 }
                 
             } else {  //Common Criteria. 
-                ipCommCrit = inspectionDAO.getCriteria(ipResult.getCritCode(), ipResult.getCritRev(), ipResult.getBusinessUnit());
+                ipCommCrit = inspectionDAO.getCriteria(ipResult.getCritCode(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit());
                 if (ipCommCrit == null) {
-                    ipCommCrit = inspectionDAO.getCriteria(ipResult.getCritCode(), ipResult.getCritRev(), ipResult.getBusinessUnit(), true);
+                    ipCommCrit = inspectionDAO.getCriteria(ipResult.getCritCode(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit(), true);
                 }
                 if (ipCommCrit != null) {
                     inspectionCriteriaDTO.setCritDesc(ipCommCrit.getCritDesc());
@@ -545,7 +545,7 @@ public class InspectionService {
         for (InspectionCriteriaDTO inspectionCriteriaDTO : inspectionCriteriaDTOList) {
             boolean measurementWasFound = false;
             for (IpNumResult ipNumResult : ipNumResultList) {
-                if (inspectionCriteriaDTO.getCritCode().equals(ipNumResult.getCritCode())) {  //and crit rev, 
+                if (inspectionCriteriaDTO.getCritCode().equals(ipNumResult.getCritCode()) && inspectionCriteriaDTO.getCritSN().equals(ipNumResult.getCritSn()) && inspectionCriteriaDTO.getCritType().equals(ipNumResult.getCritType())) { 
                     measurementWasFound = true;
                     InspectionCriteriaDTO inspectionCriteriaWithMeasurementDTO = new InspectionCriteriaDTO();
                     BeanUtils.copyProperties(inspectionCriteriaWithMeasurementDTO, inspectionCriteriaDTO);
@@ -977,6 +977,7 @@ public class InspectionService {
                 IpResult ipResult = new IpResult();
                 if (inspectionSaveCritDTO.isIsNewCriteriaRow()) {
                     ipResult.setRevisionDate(null);
+                    ipResult.setSampleSize(BigDecimal.ZERO);                    
                 } else {
                     ipResult = inspectionDAO.getIpResult(inspectionSaveCritDTO.getBusinessUnit(), ipRecord.getIpsn(), inspectionSaveCritDTO.getCritCode(), inspectionSaveCritDTO.getCritRev(), inspectionSaveCritDTO.getCritSN());
                     ipResult.setRevisionDate(currentDBDate);                    
@@ -994,9 +995,9 @@ public class InspectionService {
                     }
                 }
                 BeanUtils.copyProperties(ipResult, inspectionSaveCritDTO);
+                ipResult.setCritSn(inspectionSaveCritDTO.getCritSN());
                 ipResult.setIpsn(saveInspectionRowRequestDTO.getIpsn());
                 ipResult.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
-                ipResult.setOriginatingBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
                 ipResult.setRevision(1L);
                 ipResult.setIntCritType("N");
                 ipResult.setLoginId(saveInspectionRowRequestDTO.getWhoModified());

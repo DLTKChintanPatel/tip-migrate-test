@@ -329,13 +329,13 @@ public class TraceableConfigurationListService {
             response.setUlRev(newSnUpperLevel.getUlRev());
             response.setUlConfigMTSN(newSnUpperLevel.getUlConfigMtsn());
             response.setWhoModified(newSnUpperLevel.getWhoModified());
-            response.setLowerConfigurationDTOList(responseConfigList);
+            response.setLowerConfigurationList(responseConfigList);
         } else {
             response.setSuccess("T");
             response.setUlRev(requestDTO.getUlRev());
             response.setUlConfigMTSN(requestDTO.getUlConfigMTSN());
             response.setWhoModified(requestDTO.getWhoModified());
-            response.setLowerConfigurationDTOList(requestDTO.getLowerConfigurationList());                        
+            response.setLowerConfigurationList(requestDTO.getLowerConfigurationList());                        
         }
         return response;
     }
