@@ -23,18 +23,44 @@
         dummy = !dummy;
         console.log("Dummy is now ", dummy);
     }
-
-    var ipInspectionPostMessage = {
-        loginID: "jmw",
-        businessUnit: "ORA",
+/*
+        orderNum: "1.14.16.6",
+        serials: [
+			"MK0001"
+		],
         orderNum: "JMW012716-4",
         operation: "INSP",
-        stepOrder: "23",
+        stepOrder: "35",
         subStepOrder: "1",
         serials: [
-			"MK91036"
-			,"MK91037"
-			,"MK91038"
+			"MK91055"
+			,"MK91056"
+			,"MK91057"
+			,"MK91058"
+			,"MK91059"
+			,"MK91060"
+			,"MK91061"
+			,"MK91062"
+        ],
+		
+		*/	
+    var ipInspectionPostMessage = {
+        loginID: "yuuup",
+        businessUnit: "ORA",
+        orderNum: "1.14.16.6",
+        operation: "INSP",
+        stepOrder: "35",
+        subStepOrder: "1",
+        serials: [
+			"MK0001"
+			,"MK91055"
+			,"MK91056"
+			,"MK91057"
+			,"MK91058"
+			,"MK91059"
+			,"MK91060"
+			,"MK91061"
+			,"MK91062"
         ],
         ipType: "DEFAULT",
         lotQty: null,
@@ -47,7 +73,7 @@
         programCode: null,
         processCodes: null
     };
-<!--
+/*
             "MK90001"
             ,"MK90002"
             ,"MK90003"
@@ -59,7 +85,107 @@
             ,"MK90009"
             ,"MK90010"
             ,"MK90011"
--->			
+			,"MK91037"
+			,"MK91038"
+			,"MK91039"			
+
+
+        businessUnit: "ORA",
+        orderNum: "JMW012816-1",
+        operation: "INSP",
+        stepOrder: "20",
+        subStepOrder: "1",
+        serials: [
+			"MK91052"
+		],		
+*/		
+
+    var nonconformancePostMessage = {
+        atRework: "N",
+        businessUnit: "ORA",	
+        operation: "INSP",
+        orderNum: "JMW012716-4",
+        serials: [
+			"MK91052"
+			,"MK91053"
+			,"MK91054"
+        ],
+        stepOrder: "35",
+        subStepOrder: "1",		
+        buyer: null,
+        commodity: null,
+        contract: null,
+        customerNum: null,
+        drawingNum: null,
+        drawingRev: null,
+        factory: null,
+        inspectionQty: null,
+        location: null,
+        loginID: "jmw",
+        lotQty: null,
+        ncQty: null,
+        ncType: 'PD',
+        partCost: null,
+        partNum: null,
+        partRev: null,
+        planner: null,
+        priority: null,
+        programCode: null,
+        project: null,
+        summary: null,
+        supplierPart: null,
+        workCenter: null
+    };
+
+/*    var tcPostMessage = {
+        businessUnit: "ORA",
+        orderNum: "1.14.16.6",
+        loginID: "jmw",
+        serials: ["MK0001"]
+    };
+	*/
+    var tcPostMessage = {
+
+       businessUnit: "ORA",
+        orderNum: "1.14.16.6",
+        loginID: "jmw",
+        serials: [
+			"MK0001"
+		],
+    };	
+    var woPostMessage = {
+        loginID: "yuuup",
+        businessUnit: "ORA",
+        operation: "INSP",
+        orderNum: "JMW012716-4",
+        stepOrder: 35,
+        subStepOrder: 1,
+        serials: [
+            "MK90001"
+            ,"MK90002"
+            ,"MK90003"
+            ,"MK90004"
+            ,"MK90005"
+            ,"MK90006"
+            ,"MK90007"
+            ,"MK90008"
+            ,"MK90009"
+            ,"MK90010"
+            ,"MK90011"
+            ,"MK90012"
+            ,"MK90013"
+			,"MK91037"
+			,"MK91038"
+			,"MK91039"					
+			,"MK91040"
+			,"MK91052"	
+			,"MK91055"
+			,"MK91056"						
+        ],
+        ncType: "PD",
+        ipType: "DEFAULT"
+    };
+	
     //Test Case for NC Closure Serials and Closure Validation 2016/01/22
     //var nonconformancePostMessage = {
     //    atRework: "N",
@@ -275,74 +401,6 @@
     //    workCenter: "WC100"
     //};
 
-    // has a task plan
-    var nonconformancePostMessage = {
-        atRework: "N",
-        businessUnit: "ORA",
-        buyer: null,
-        commodity: null,
-        contract: null,
-        customerNum: null,
-        drawingNum: null,
-        drawingRev: null,
-        factory: null,
-        inspectionQty: null,
-        location: null,
-        loginID: "jmw",
-        lotQty: null,
-        ncQty: null,
-        ncType: 'PD',
-        operation: "INSP",
-        orderNum: "JMW012516-14",
-        partCost: null,
-        partNum: null,
-        partRev: null,
-        planner: null,
-        priority: null,
-        programCode: null,
-        project: null,
-        serials: ["MK91013"],
-        stepOrder: "20",
-        subStepOrder: "1",
-        summary: null,
-        supplierPart: null,
-        workCenter: null,
-    };
-    
-//         var nonconformancePostMessage = {
-//         atRework: "N",
-//         businessUnit: "ORA",
-//         buyer: null,
-//         commodity: null,
-//         contract: null,
-//         customerNum: null,
-//         drawingNum: null,
-//         drawingRev: null,
-//         factory: null,
-//         inspectionQty: null,
-//         location: null,
-//         loginID: "jmw",
-//         lotQty: null,
-//         ncQty: null,
-//         ncType: 'PD',
-//         operation: "0300",
-// //        orderNum: "JMW012516-14",
-//         orderNum: "JMW020116-2",
-//         partCost: null,
-//         partNum: null,
-//         partRev: null,
-//         planner: null,
-//         priority: null,
-//         programCode: null,
-//         project: null,
-//         serials: ["MK91075"],
-//         stepOrder: "20",
-//         subStepOrder: "1",
-//         summary: null,
-//         supplierPart: null,
-//         workCenter: null,
-//     };
-
 
     /*
     var nonconformancePostMessage = {
@@ -378,7 +436,7 @@
         workCenter: "WC100"
     };
     */
-
+/*
     var tcPostMessage = {
         "businessUnit": "DEM",
         "masterBusinessUnit": "MBU",
@@ -406,38 +464,7 @@
         "serials": ["MK90001", "MK90002", "MK90003", "MK90004", "MK90005", "MK90006", "MK90007", "MK90008", "MK90009", "MK90010"],
         loginID: "jmw"
     };
-    var tcPostMessage = {
-        businessUnit: "ORA",
-        orderNum: "1.14.16.6",
-        loginID: "jmw",
-        serials: ["MK0001"]
-    };
-    var woPostMessage = {
-        loginID: "jmw",
-        businessUnit: "ORA",
-        orderNum: "JMW121815-1",
-        operation: "INSP",
-        stepOrder: 20,
-        subStepOrder: 1,
-        serials: [
-            "MK90001",
-            "MK90002",
-            "MK90003",
-            "MK90004",
-            "MK90005",
-            "MK90006",
-            "MK90007",
-            "MK90008",
-            "MK90009",
-            "MK90010",
-            "MK90011",
-            "MK90012",
-            "MK90013"
-        ],
-        ncType: "PD",
-        ipType: "DEFAULT"
-    };
-
+*/
 
     //listener for postmessage
     if (window.addEventListener) {

@@ -18,6 +18,7 @@ let tcListModule = angular.module('tcList', [
         $stateProvider
             .state('app.traceableconfiguration.tclist', {
                 url: '/tclist',
+                params: { data: null },
                 template: '<tclist></tclist>'
             });
     })

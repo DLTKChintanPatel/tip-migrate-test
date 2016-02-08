@@ -41,7 +41,7 @@ class NcSerialNumbersAssignController extends NonConformanceController {
         const selectedSerialNumbers = lodash.filter(
             this.serialNumberList,
             function(serialNumber) { return serialNumber.Selected });
-        this.navigateToCreate(null, null, selectedSerialNumbers);
+        this.navigateToCreate(null, null, selectedSerialNumbers, null);
     }
 }
 

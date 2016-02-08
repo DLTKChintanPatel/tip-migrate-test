@@ -59,7 +59,7 @@ class WostatusController extends ComponentController {
             },{
                 alignment: "center",
                 dataField: 'whoModified',
-                caption: 'Completed By'
+                caption: 'Revised By'
             }];
 
             let result = {

@@ -25,7 +25,7 @@ class NcListController extends NonConformanceController {
             var status = nonconformanceListDto.ncStatus.toLowerCase();
             switch (status) {
                 case 'new':
-                    this.navigateToCreate(null, nonconformanceListDto, null);
+                    this.navigateToCreate(null, nonconformanceListDto, null, null);
                     break;
                 case 'wcl':
                     this.navigateToClosure(nonconformanceListDto, null);
@@ -235,7 +235,7 @@ class NcListController extends NonConformanceController {
                         this.domain.setNonconformanceListDto(nonconformanceListDto);
                         if (data.nonconformanceList[0].ncStatus.toLowerCase() === 'new') {
                             $log.info('if the NC Status is "NEW",  navigate to the NC Create screen');
-                            this.navigateToCreate(null, nonconformanceListDto, null);
+                            this.navigateToCreate(null, nonconformanceListDto, null, null);
                         } else {
                             $log.info('navigate to "NC Closure" screen.');
                             this.navigateBasedOnStatus(nonconformanceListDto);

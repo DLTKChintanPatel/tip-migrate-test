@@ -11,6 +11,9 @@ class TcDetailController extends TraceableConfigurationController {
         this.$state = $state;
         $log.info("TcDetailController!");
         this.tcDetailService = tcDetailService;
+        this.ipStateData = this.$stateParams.data.ipStateData;
+        this.fromIP = this.ipStateData ? true : false;   
+        this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
         
         this.upperLevelAttachSettings = {
             isViewOnly: false,
@@ -346,7 +349,11 @@ class TcDetailController extends TraceableConfigurationController {
         $("#gridContainer").dxDataGrid('instance').saveEditData();        
         if (this.validateChanges()){
             this.applyChanges(false).then(result =>{
-                this.$state.go("app.traceableconfiguration.tclist");
+                if (this.fromIP) {
+                    this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData });
+                } else {
+                    this.$state.go("app.traceableconfiguration.tclist");                    
+                }
             })
         }
     };
@@ -775,7 +782,7 @@ class TcDetailController extends TraceableConfigurationController {
             };
             return this.tcDetailService.getTcMemo(parms)
                 .then(data => {
-        $log.info('getLevelComments:data', data);
+                    $log.info('getLevelComments:data', data);
                     let comments = data.text;
                     return comments;
                 });
@@ -874,6 +881,8 @@ class TcDetailController extends TraceableConfigurationController {
 
             //add to TcDataObject
             this.data.orderNum = queryData.orderNum; //Make orderNum part of the TC domain. querydata is stateparam.data. 
+            this.data.fromIP = this.fromIP;
+            this.data.ipStateData = this.ipStateData; 
             this.traceConfig.addTcData(this.data);
             var setupData = this.traceConfig.getTcData();
             $log.warn('setupData', setupData);

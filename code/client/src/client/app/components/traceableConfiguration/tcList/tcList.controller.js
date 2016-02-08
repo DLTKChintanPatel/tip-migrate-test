@@ -14,6 +14,13 @@ class TcListController extends TraceableConfigurationController {
         this.gridInstance = null;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
+        this.fromIP = this.$state.previousState.name === 'app.ipinspection.ipinspectiondetail';
+        this.ipStateData = null;
+        this.ipSerials = null;
+        if ($stateParams.data){
+            this.ipStateData = angular.isDefined($stateParams.data.ipStateData) ? $stateParams.data.ipStateData : null;
+            this.ipSerials = angular.isDefined($stateParams.data.serials) ? $stateParams.data.serials : null;            
+        }
         this.activate();
     }
 
@@ -94,7 +101,11 @@ class TcListController extends TraceableConfigurationController {
     }
 
     getGridAndData() {
-        return this.tcListService.getTCList()
+        let qryParms = this.getUser().getUserData();
+        if (this.fromIP) {
+            qryParms.serials = this.ipSerials
+        }
+        return this.tcListService.getTCList(qryParms)
             .then(data => {
                 $log.info("Received: ", data);
                 this.results = data;
@@ -107,6 +118,9 @@ class TcListController extends TraceableConfigurationController {
         $log.info('navToTcDetail', data);
         if (angular.isObject(data)) {
             parms = this.setQueryParms(data);
+        }
+        if (this.fromIP) {
+            parms.ipStateData = this.ipStateData;
         }
         this.$state.go("app.traceableconfiguration.tcdetail", {data: parms});
     }

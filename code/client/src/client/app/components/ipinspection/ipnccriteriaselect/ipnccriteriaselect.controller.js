@@ -1,3 +1,4 @@
+/* global critCode */
 'use strict';
 import $log from 'hlog';
 //import IpInspectionController from '../ipinspection.controller';
@@ -10,25 +11,39 @@ class IpnccriteriaselectController extends NonConformanceController {
     //     super('ipnccriteriaselect', dataService, $state, $stateParams, $q, ipInspection, false);
     constructor(dataService, $state, $stateParams, $q, domain) {
         super('ipnccriteriaselect', dataService, $state, $q, domain);
-        
-        this.failedCriteria = $stateParams.data.failedCriteria;
+        this.dataService = dataService;
+        this.entryStateParams = $stateParams.data;
         this.ipRecordData = $stateParams.data.ipRecordData;
-        this.gridConfiguration = this.getGridConfiguration();
+        this.measurementRows = $stateParams.data.measurementRows;
+        this.failedCriteria = $stateParams.data.failedCriteria;
+        //If we are looping back from NC Create, exculde NCs already used. 
+        let unUsed = this.failedCriteria.filter(row =>{
+            return row.consumed === false;
+        });
+        this.failedCriteria = unUsed;
+        this.store = {};
         this.selectedCriteria = null;
         this.hasSelected = false;
-    }
 
+        this.gridConfiguration = this.getGridConfiguration();        
+    }
+    
     getGridConfiguration() {
 
         var gridColumns = [
             {
+                caption: 'Serial Number',
+                alignment: "center",
+                dataField: 'serialNumber',
+                sortIndex: 0,
+                sortOrder: "asc"
+            }, {
                 caption: 'Criteria Code',
                 alignment: "center",
                 dataField: 'critCode',
                 sortIndex: 1,
                 sortOrder: "asc"
-            },
-            {
+            }, {
                 caption: 'Description',
                 alignment: "center",
                 dataField: 'critDesc'
@@ -37,21 +52,20 @@ class IpnccriteriaselectController extends NonConformanceController {
                 alignment: "center",
                 dataField: 'failQty'
             }, {
-                caption: 'Serial Number',
-                alignment: "center",
-                dataField: 'serialNumber',
-                sortIndex: 0,
-                sortOrder: "asc"
-            }, {
                 caption: 'Defect Code',
                 alignment: "center",
                 dataField: 'defectCode'
             }
         ];
 
+        this.store = new DevExpress.data.ArrayStore({
+            data: this.failedCriteria,
+            key: "serialNumber"  //["serialNumber", "critCode"]
+        });
+        
         let result = {
             columns: gridColumns,
-            dataSource: this.failedCriteria,
+            dataSource: this.store,
             allowColumnResizing: true,
             allowColumnReordering: true,
             columnAutoWidth: false,
@@ -65,6 +79,7 @@ class IpnccriteriaselectController extends NonConformanceController {
                 pageSize: 10
             },
             onSelectionChanged: (e) => {
+                $log.info(e);
                 this.hasSelected = e.selectedRowsData.length > 0;
             },
             rowAlternationEnabled: true,
@@ -77,36 +92,31 @@ class IpnccriteriaselectController extends NonConformanceController {
 
     onclickCreateNC() {
         $log.info('Create NC Onclick');
-        this.selectedCriteria = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-        $log.info('Selected Criteria: ' + this.selectedCriteria);
-        
-        if(this.selectedCriteria.length > 0){            
-            let serials = [];
-            this.selectedCriteria.forEach(row =>{
-                if(row.serialNumber.length > 0){
-                    serials.push(row.serialNumber)                    
+        let selectedKeys = $('#gridContainer').dxDataGrid('instance').getSelectedRowKeys();  //Only gives the Key row. 
+        $log.info('Selected key row: ', selectedKeys);       
+        if (selectedKeys.length > 0) {            
+            //Get the rest of the criteria rows from the serial key.
+            this.selectedCriteria = [];  
+            selectedKeys.forEach(key =>{
+                const crits = this.failedCriteria.filter(row =>{
+                    if (row.serialNumber === key) {
+                        row.consumed = true; 
+                    }
+                    return row.serialNumber === key;
+                });
+                if (angular.isArray(crits)) {
+                    this.selectedCriteria = this.selectedCriteria.concat(crits);
+                } else {
+                    this.selectedCriteria.push(crits);
                 }
+            }) 
+            //Has the user selected all the criteria?
+            this.entryStateParams.allCriteriaUsed = this.failedCriteria.every(row => {
+                return row.consumed === true;
             });
-            serials = lodash.uniq(serials);
-            
-            var traceableElements = [];
-            serials.forEach(sn => {
-                const transactSN = lodash.find(this.ipRecordData.serialList, {'serialNum': sn});
-                traceableElements.push({
-                    businessUnit: this.ipRecordData.businessUnit,
-                    transactSn: 0,
-                    serialNumber: sn,
-                    dateCode: null,
-                    heatCode: null,
-                    lotCode: null,
-                    traceCode: null,
-                    quantity: 1,
-                    modLinkTransactSn: transactSN.ipTransactSn,
-                    modLinkFrom: "IP"
-                })                            
-            })
-            
-            var defects = [];                
+            $log.info('All criteria used? ', this.entryStateParams.allCriteriaUsed);
+            $log.info('Selected Criteria: ', this.selectedCriteria);                   
+            //Get each criteria as a NC Defect letter. 
             let prevCrit = {};
             var uniqueCriteriaList = [];
             this.selectedCriteria.forEach(row => {   
@@ -119,43 +129,137 @@ class IpnccriteriaselectController extends NonConformanceController {
                 if (diff){
                     prevCrit = crit;
                     var currentCriteria = this.selectedCriteria.filter(r =>{
-                        return (r.critCode === row.critCode) && (r.critSN === row.critSN) && (r.critType === row.critType) && (r.serialNumber.length > 0)
+                        return (r.critCode === row.critCode) && (r.critSN === row.critSN) && (r.critType === row.critType) && (r.serialNumber)
                     })
                     var serials = [];
                     var c = currentCriteria.forEach(r =>{
                         serials.push(r.serialNumber)
                     })
-                    serials = lodash.uniq(serials);                  
-                    
-                    row.serials = serials;  
-                    uniqueCriteriaList.push(row);
-                     
+                    serials = lodash.uniq(serials);                                      
+                    row.serials = serials;                                           
+                    uniqueCriteriaList.push(row);                     
                 }             
-            });                         
-            uniqueCriteriaList.forEach(row =>{
-                const critRows = 
-                defects.push({
-                    defectCode: row.defectCode,
-                    failQty: row.failQty,
-                    instructions: row.instructions,
-                    defectLocation: "",
-                    remarks: row.result,
-                    measurementText: "",
-                    loginId: this.ipRecordData.loginId,
-                    modLinkFrom: "IP",
-                    modLinkSn: this.ipRecordData.ipsn,
-                    serials: row.serials                        
-                })
-            })
-            const nonconformanceListDto = {
-                modLinkSn: this.ipRecordData.ipsn,
-                modLinkFrom: "IP",
-                ncType: "PD",
-                traceableElements: traceableElements,
-                defects: defects
+            });
+            if (this.ipRecordData.ipTypeObj.critInstToNc === 'T') {
+                //Get instructions for each unique criteria.
+                let insturctionsListRequest = {
+                    instructions: []
+                };            
+                //Build the request for each row.  Only one call to the server for all the Instruction memo text.  
+                uniqueCriteriaList.forEach(row =>{
+                    if (row.instructionsMTSN != null && row.instructionsMTSN > 0) {                    
+                        let instructionParams = {
+                            critType: row.critType,
+                            critSN: row.critSN,
+                            critCode: row.critCode,
+                            critRev: row.critRev,
+                            businessUnit: row.businessUnit,
+                            memoRequestDTO: {
+                                rStatus: 'A',
+                                mtsn: row.instructionsMTSN,
+                                moduleType: 'IP'
+                            }
+                        };
+                        insturctionsListRequest.instructions.push(instructionParams);
+                    };
+                });
+                //Call server using insturctionsListRequest.
+                this.dataService.getIPInstructionsTextList(insturctionsListRequest).then(response =>{
+                    this.createNC(uniqueCriteriaList, response.data);
+                });                                
+            } else {
+                this.createNC(uniqueCriteriaList, null);                
             }
-            this.navigateToCreate(null, nonconformanceListDto, null);            
         }
+    }
+    createNC(uniqueCriteriaList, instructionsList){
+        let serials = [];
+        this.selectedCriteria.forEach(row =>{
+            if(row.serialNumber){
+                serials.push(row.serialNumber)                    
+            }
+        });
+        serials = lodash.uniq(serials);
+        
+        //Make a list of unique serial numbers for the TraceableElements. 
+        var traceableElements = [];
+        serials.forEach(sn => {
+            const transactSN = lodash.find(this.ipRecordData.serialList, {'serialNum': sn});
+            traceableElements.push({
+                businessUnit: this.ipRecordData.businessUnit,
+                transactSn: 0,
+                serialNumber: sn,
+                dateCode: null,
+                heatCode: null,
+                lotCode: null,
+                traceCode: null,
+                quantity: 1,
+                modLinkTransactSn: transactSN.ipTransactSn,
+                modLinkFrom: "IP"
+            })                            
+        })
+        
+        var defects = [];                
+        
+        uniqueCriteriaList.forEach(row =>{
+            if (instructionsList) {  //null because this.ipRecordData.ipTypeObj.critInstToNc is "F"alse.
+                const arow = instructionsList.instructions.filter(textRow =>{
+                    return textRow.critType === row.critType && textRow.critSN === row.critSN && textRow.critCode === row.critCode && textRow.critRev === row.critRev;
+                })
+                row.instructions = "";                
+                if(angular.isArray(arow)){
+                    if (this.ipRecordData.ipTypeObj.critInstHeaderToNc === 'T') {
+                        row.instructions = "\n\nCriteria Instructions:\n";    
+                    }
+                    row.instructions = row.instructions.concat(arow[0].text);                        
+                }
+            } else {
+                row.instructions = "";
+            }
+            let resultText = "";
+            if (this.ipRecordData.ipTypeObj.critRmrkToNc === 'T') {
+                if (this.ipRecordData.ipTypeObj.critRmrkHeaderToNc ) {
+                    resultText = "\n\nRemarks:\n";    
+                }
+                resultText = resultText.concat(row.result);
+            }
+            let serials = null;
+            serials = row.serials;  //Pass serials for A or V measurementType. 
+            var critHeader = "";
+            if (row.measurementType === 'V'){
+//                serials = row.serials;
+                critHeader = "Criteria Code: ".concat(row.critCode).concat(" | Criteria Description: ")
+                    .concat(row.critDesc).concat(" | Min: ").concat(row.spec_min).concat(" | Target: ").concat(row.target)
+                    .concat(" | Max: ").concat(row.specMax).concat("\n");
+                let measurements = this.measurementRows.filter( c => {
+                    return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;                    
+                })
+                measurements.forEach(m =>{
+                    critHeader = critHeader.concat("SN: ").concat(m.serialNumber).concat(" | Piece: ").concat(m.piece)
+                        .concat(" |  Variable: ").concat(m.measure).concat("\n");
+                })
+            }
+            defects.push({
+                defectCode: row.defectCode,
+                failQty: row.failQty,
+                instructions: row.instructions,
+                defectLocation: "",
+                remarks: resultText,
+                measurementText: critHeader,
+                loginId: this.ipRecordData.loginId,
+                modLinkFrom: "IP",
+                modLinkSn: this.ipRecordData.ipsn,
+                serials: serials                        
+            })
+        })
+        const nonconformanceListDto = {
+            modLinkSn: this.ipRecordData.ipsn,
+            modLinkFrom: "IP",
+            ncType: "PD",
+            traceableElements: traceableElements,
+            defects: defects
+        }
+        this.navigateToCreate(null, nonconformanceListDto, null, this.entryStateParams);                        
     }
 }
 

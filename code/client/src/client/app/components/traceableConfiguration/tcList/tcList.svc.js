@@ -7,8 +7,8 @@ class TCListService
       this.dataService = dataService;
   }
 
-  getTCList () {
-    return this.dataService.getTcListing().then(result => result.data);
+  getTCList(qryParms) {
+    return this.dataService.getTcListing(qryParms).then(result => result.data);
   }
 
   getTcListingColumnDefinitions(){
@@ -50,24 +50,4 @@ class TCListService
 TCListService.factory.$inject = ['dataService'];
 export default TCListService;
 
-	
-	/*getTCList(){
-		let url = REST.get(this).getUrl() + '/getTraceableConfigurationList';
-		return HTTP.get(this).put(url,
-		{
-		    "businessUnit": "ORA",
-		    "masterBusinessUnit": "MBU",
-		    "orderNum": "JMW121815-1",
-		    "loginId": "jpc",
-		    "serialsList": [
-		        "MK90001",
-		        "MK90002",
-		        "MK90003",
-		        "MK90004",
-		        "MK90005",
-		        "MK90006"
-		    ]
-		} 
-		).then(result => result.data);
-	}*/
 			
