@@ -205,8 +205,9 @@ public class TraceableConfigurationListService {
 
     public TraceableConfigurationApplyChangesResponseDTO configurationApplyChanges(TraceableConfigurationApplyChangesRequestDTO requestDTO) throws SQLException, Exception {
         TraceableConfigurationApplyChangesResponseDTO response = new TraceableConfigurationApplyChangesResponseDTO();       
-        
-        boolean hasChanges = requestDTO.getIsTextRevised() || requestDTO.isCompletingConfig() || requestDTO.isIsRowDeleted();
+          
+        boolean isAttachmentRevised = ("T".equals(requestDTO.getIsAttachmentRevised()));
+        boolean hasChanges = requestDTO.getIsTextRevised() || requestDTO.isCompletingConfig() || requestDTO.isIsRowDeleted() || isAttachmentRevised;
         for (LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {  
             if (lowerConfigurationDTO.isIsModified() || lowerConfigurationDTO.isIsInserted() || lowerConfigurationDTO.isIsDeleted()) {
                 hasChanges = true;
@@ -244,9 +245,14 @@ public class TraceableConfigurationListService {
     //            if (requestDTO.getIsTextRevised())
                 UlRev = UlRev.add(new BigDecimal("0.001"));            
             }
+            
+            if (isAttachmentRevised) {
+                newSnUpperLevel.setAttachmentGrp(requestDTO.getAttachmentGrp());
+            }
 
             newSnUpperLevel.setUlRev(UlRev);
             newSnUpperLevel.setWhoModified(requestDTO.getLoginId());
+            
             newSnUpperLevel.setDateConfirmed(dateUtils.getCurrentDBDate());
             newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.                    
             itemDAO.saveSnUpperLevel(newSnUpperLevel);

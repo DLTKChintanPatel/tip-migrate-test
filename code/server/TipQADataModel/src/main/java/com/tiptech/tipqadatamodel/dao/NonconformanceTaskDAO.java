@@ -161,7 +161,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public int updateTaskPlan(Long ncTaskPlanPk, String isResultTextRevised, String taskComplete, String completedBy, String inspectComplete, String inspectedBy, Boolean updateDateCompleted, Boolean updateDateInspected, long resultMtsn) throws SQLException{
+    public int updateTaskPlan(Long ncTaskPlanPk, String isResultTextRevised, String taskComplete, String completedBy, String inspectComplete, String inspectedBy, Boolean updateDateCompleted, Boolean updateDateInspected, long resultMtsn, long attachGrpResult) throws SQLException{
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("UPDATE NC_TASK_PLAN ");
@@ -181,6 +181,9 @@ public class NonconformanceTaskDAO extends BaseDAO{
         if (updateDateInspected){
             sql.append(", DATE_INSPECTED = :DATE_INSPECTED ");
         }
+        
+        sql.append(", ATTACH_GRP_RESULT = :ATTACH_GRP_RESULT ");
+        
         sql.append("WHERE NC_TASK_PLAN_PK = :NC_TASK_PLAN_PK");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -203,6 +206,8 @@ public class NonconformanceTaskDAO extends BaseDAO{
             query.setParameter("DATE_INSPECTED", date);
         }
 
+        query.setParameter("ATTACH_GRP_RESULT", attachGrpResult);
+        
         query.setParameter("NC_TASK_PLAN_PK", ncTaskPlanPk);
         //Execute query:
         int recordsUpdated = query.executeUpdate();
