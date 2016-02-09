@@ -283,11 +283,12 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
                 element.attachmentGrp = response.data.attachmentGrp;    
             }, this);
             
-            if ($scope.attachments.length == 0) {
-                $scope.settings.attachmentGrp = 0;    
-            } else {
+            if ($scope.hasAttachments) {
                 $scope.settings.attachmentGrp = response.data.attachmentGrp;
+            } else {
+                $scope.settings.attachmentGrp = 0;  
             }
+            
             $scope.saveParent({attachmentGrp: $scope.settings.attachmentGrp});
         }, function(response) {});
     };

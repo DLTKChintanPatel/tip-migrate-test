@@ -1012,11 +1012,33 @@ class IpinspectiondetailController extends IpInspectionController {
 
     appendStandardRemarkModalValue(){
         //this.standardRemark = (this.standardRemark ? this.standardRemark : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
-        this.resultRemarks = (this.resultRemarks ? this.resultRemarks : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
+        this.resultRemarks = (this.resultRemarks ? this.resultRemarks : '') + '\n' + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
         if(this.isRowUpdated === false){
             this.isRowUpdated = (this.initialRemarks != this.resultRemarks)
+        };
+        
+        if (this.standardRemarkAttachSettings.attachmentGrp != 0) {
+            var copyAttachmentsDTO = {
+                copyFromAttachmentDTO: {},
+                copyToAttachmentDTO: {}
+            };
+            
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardRemarkAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardRemarkAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardRemarkAttachSettings.attachmentGrp;
+            
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.resultAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.resultAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.resultAttachSettings.attachmentGrp;
+            
+            this.dataService.copyAttachments(copyAttachmentsDTO)
+                .then(result => {
+                    this.saveResultAttachments(result.data);
+                    this.resultAttachSettings.attachmentGrp = result.data;
+                });
         }
-        //TODO lgh: have to append attachments or replace?
     }
 
     clearStandardRemarkModalValue(){
