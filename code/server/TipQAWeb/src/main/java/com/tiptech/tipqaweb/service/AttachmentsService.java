@@ -4,7 +4,10 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
+import com.tiptech.tipqaweb.dto.AttachmentCopyRequestDTO;
 import java.sql.SQLException;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,6 +56,41 @@ public class AttachmentsService {
     
     public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest) throws SQLException {
         return attachmentsDAO.updateAttachment(aRequest);
+    }
+    
+    public long copyAttachments(AttachmentCopyRequestDTO request) throws SQLException {
+        long attachGrp;
+        
+        AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
+        
+        AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
+        List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(fromCopy);
+        
+        
+        AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
+        PropertyHelper.copyProperties(attachmentTo, updateRequest, getNullPropertyNames(attachmentTo));
+        updateRequest.setUpdateKind(UpdateKind.MoveGroup);
+        
+        AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest);
+
+        attachGrp = moveGroupResponse.getAttachmentGrp();
+        
+        AttachmentRequestDTO dto = new AttachmentRequestDTO();
+        for (AttachmentResponseDTO attachmentFrom : attachmentsFrom) {
+            PropertyHelper.copyProperties(attachmentFrom, dto, getNullPropertyNames(attachmentFrom));
+            dto.setModuleType(fromCopy.getModuleType());
+            dto.setrStatus(fromCopy.getrStatus());
+            
+            AttachmentResponseDTO attachment = attachmentsDAO.getAttachment(dto); 
+            
+            PropertyHelper.copyProperties(attachment, updateRequest, getNullPropertyNames(attachment));
+            updateRequest.setUpdateKind(UpdateKind.Insert);
+            updateRequest.setModuleType(attachmentTo.getModuleType());
+            updateRequest.setAttachmentGrp(0);
+            attachmentsDAO.updateAttachment(updateRequest, attachGrp);
+        }
+        
+        return attachGrp;
     }
     
 }

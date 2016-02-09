@@ -158,14 +158,24 @@ public class AttachmentsDAO {
         }
         return responseDTO;
     }
-
+    
     public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest) throws SQLException {
+        return updateAttachment(aRequest, 0);
+    }
+    
+    public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest, long anAttachGrp) throws SQLException {
         AttachmentResponseDTO responseDTO;
         String critTableName = aRequest.getModuleType() + "_CRIT_ATTACH";
         String relTableName = aRequest.getModuleType() + "_GRP_TO_ATTACH";
         String businessUnit = aRequest.getBusinessUnit();
+        
         long attachGrp;
-        attachGrp = getNextAttachmentGrp(relTableName, businessUnit);
+        
+        if (anAttachGrp == 0) {
+            attachGrp = getNextAttachmentGrp(relTableName, businessUnit);
+        } else {
+            attachGrp = anAttachGrp;
+        }
 
         StringBuilder sqlBase = new StringBuilder(200);
         sqlBase.append("INSERT INTO ");
@@ -193,7 +203,7 @@ public class AttachmentsDAO {
             int rowCount = query.executeUpdate();
             canContinue = (rowCount != 0);
         } else {
-            canContinue = (aRequest.getUpdateKind() == UpdateKind.Insert);
+            canContinue = (aRequest.getUpdateKind() == UpdateKind.Insert || aRequest.getUpdateKind() == UpdateKind.MoveGroup);
         }
 
         if (canContinue) {
@@ -234,6 +244,10 @@ public class AttachmentsDAO {
                 case Delete:
                     responseDTO = deleteAttachment(aRequest, relTableName, attachGrp);
                     //TODO lgh 2/8/2016: we should probably check to see if there are no more attachments active in the group and return an attachmentGrp of zero in that case. Currently catching it on the client side.
+                    break;
+                case MoveGroup:    
+                    responseDTO = new AttachmentResponseDTO();
+                    responseDTO.setAttachmentGrp(attachGrp);
                     break;
                 default:
                     throw new IllegalStateException("Unsupported UpdateKind: " + aRequest.getUpdateKind());
