@@ -3,7 +3,7 @@
 <hibernate-configuration>
   <session-factory>
     <property name="hibernate.dialect">org.hibernate.dialect.Oracle10gDialect</property>
-    <property name="hibernate.show_sql">true</property>
+    <property name="hibernate.show_sql">false</property>
     <!--<property name="hibernate.default_schema"></property> -->
     <!-- enable second level cache and query cache -->
     <!--

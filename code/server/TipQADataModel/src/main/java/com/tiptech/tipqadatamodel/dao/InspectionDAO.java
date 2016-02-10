@@ -48,7 +48,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository
 @Transactional
 public class InspectionDAO extends BaseDAO {
-final static Logger logger = LogManager.getLogger(InspectionDAO.class);
+    
+    final static Logger logger = LogManager.getLogger(InspectionDAO.class);
+    
     public void saveIpRecord(IpRecord ipRecord) throws Exception {
         Transaction tx = null;
         ZNextId zNextIdIpRecord = null;
@@ -126,14 +128,7 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         }
     }
 
-    public void deleteIpResult(String businessUnit, long ipsn, String critCode, long critRev, long critSn) throws Exception {
-        List critTypeList = new ArrayList();
-        critTypeList.add("I");
-        critTypeList.add("X");
-        
-        IpResult ipResult = getIpResult(businessUnit, ipsn, critCode, critRev, critSn, critTypeList);
-        IpResultAudit ipResultAudit = getIpResultAudit(businessUnit, ipsn, critCode, critRev, critSn, critTypeList);
-
+    public void deleteIpResult(IpResult ipResult, List<IpResultAudit> ipResultAudit) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -145,7 +140,9 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
             }
 
             if (ipResultAudit != null) {
-                session.delete(ipResultAudit);
+                ipResultAudit.forEach((ipra) -> {
+                    session.delete(ipra);
+                });
             }
             tx.commit();
             session.close();
@@ -157,32 +154,28 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         }
     }
 
-    public IpResult getIpResult(String businessUnit, long ipsn, String critCode, long critRev, long critSn) {
-        return getIpResult(businessUnit, ipsn, critCode, critRev, critSn, null);
+    public IpResult getIpResult(String businessUnit, long ipsn, String critCode, long critSn) {
+        return getIpResult(businessUnit, ipsn, critCode, critSn, null);
     }
     
-    public IpResult getIpResult(String businessUnit, long ipsn, String critCode, long critRev, long critSn, List<String> critTypes) {
+    public IpResult getIpResult(String businessUnit, long ipsn, String critCode, long critSn, String critType) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpResult.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ipsn", ipsn));
         cr.add(Restrictions.eq("critCode", critCode));
-        cr.add(Restrictions.eq("critRev", critRev));
         cr.add(Restrictions.eq("critSn", critSn));
+        cr.add(Restrictions.eq("critType", critType));
         
-        if (Objects.nonNull(critTypes)) {
-            cr.add(Restrictions.in("critType", critTypes));
-        }
-
         IpResult ipResult = (IpResult) cr.uniqueResult();
         return ipResult;
     }
 
-    public IpResultAudit getIpResultAudit(String businessUnit, long ipsn, String critCode, long critRev, long critSn) {
-        return getIpResultAudit(businessUnit, ipsn, critCode, critRev, critSn, null);
-    }
+//    public IpResultAudit getIpResultAudit(String businessUnit, long ipsn, String critCode, long critRev, long critSn) {
+//        return getIpResultAudit(businessUnit, ipsn, critCode, critRev, critSn, null);
+//    }
     
-    public IpResultAudit getIpResultAudit(String businessUnit, long ipsn, String critCode, long critRev, long critSn, List<String> critTypes) {
+    public List<IpResultAudit> getIpResultAudit(String businessUnit, long ipsn, String critCode, long critRev, long critSn, String critType) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpResultAudit.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -190,13 +183,10 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         cr.add(Restrictions.eq("critCode", critCode));
         cr.add(Restrictions.eq("critRev", critRev));
         cr.add(Restrictions.eq("critSn", critSn));
-        
-        if (Objects.nonNull(critTypes)) {
-            cr.add(Restrictions.in("critType", critTypes));
-        }
+        cr.add(Restrictions.eq("critType", critType));
 
-        IpResultAudit ipResultAudit = (IpResultAudit) cr.uniqueResult();
-        return ipResultAudit;
+        List<IpResultAudit> ipResultAuditList = cr.list();
+        return ipResultAuditList;
     }
 
     public void saveIpCriteria(IpCriteria ipCriteria) throws Exception {
@@ -237,18 +227,19 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         Transaction tx = null;
         ZNextId ipNumResultNext = null;
         Session session = sessionFactory.openSession();
+        if (ipNumResult.getNumResultSn() == 0) {
+            ipNumResultNext = getNext("IP_NUM_RESULT", ipNumResult.getBusinessUnit(), "NUM_RESULT_SN", session);
+            ipNumResult.setNumResultSn(ipNumResultNext.getNextId());
+            //saveNext(ipNumResultNext, session);
+            logger.info("NEXT ID=" + ipNumResultNext.getNextId() + " PEICE="+ipNumResult.getPiece());
+        }
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            if (ipNumResult.getNumResultSn() == 0) {
-                ipNumResultNext = getNext("IP_NUM_RESULT", ipNumResult.getBusinessUnit(), "NUM_RESULT_SN", session);
-                ipNumResult.setNumResultSn(ipNumResultNext.getNextId());
-                saveNext(ipNumResultNext, session);
-            }
             session.saveOrUpdate(ipNumResult);
             tx.commit();
             session.close();
-        } catch (IllegalArgumentException iae) {
+        } catch (Exception iae) {
             tx.rollback();
             session.close();
             Exception exception = new Exception(iae);
@@ -258,8 +249,7 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         return ipNumResult.getNumResultSn();
     }
 
-    public void deleteIpNumResult(String businessUnit, long numResultSn) throws Exception {
-        IpNumResult ipNumResult = this.getIpNumResult(numResultSn, businessUnit);
+    public void deleteIpNumResult(IpNumResult ipNumResult) throws Exception {
         if (ipNumResult != null) {
             Transaction tx = null;
             Session session = sessionFactory.openSession();
@@ -940,7 +930,7 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         }
 
         Session session = sessionFactory.getCurrentSession();
-        String sql = buildQueryCriteriaForCommonCriteria(tableName, criteriaType, processUsesOperationCode);
+        String sql = buildQueryCriteriaForCommonCriteria(tableName, criteriaType, processUsesOperationCode, reqCritApproval);
         SQLQuery query = session.createSQLQuery(sql);
 
         if ("T".equals(reqCritApproval)) {
@@ -959,7 +949,7 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         return commonCriteriaList;
     }
 
-    private String buildQueryCriteriaForCommonCriteria(String tableName, String criteriaType, boolean processUsesOperationCode) {
+    private String buildQueryCriteriaForCommonCriteria(String tableName, String criteriaType, boolean processUsesOperationCode, String reqCritApproval) {
         StringBuilder sb = new StringBuilder(1024);
 
         sb.append(" SELECT * FROM ");
@@ -1009,7 +999,7 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         sb.append(" AND x.BUSINESS_UNIT in (:BUSINESS_UNIT, :MBU) ");
         sb.append(" AND c.BUSINESS_UNIT in (:BUSINESS_UNIT, :MBU) ");
 
-        if (tableName.equals("IP_COMM_CRIT_HIST")) {
+        if("T".equals(reqCritApproval)){
             sb.append("  AND CRIT_REV = (SELECT MAX(CRIT_REV) ");
             sb.append("                    FROM IP_COMM_CRIT_HIST B  ");
             sb.append("                   WHERE B.CRIT_CODE = C.CRIT_CODE  ");
@@ -1139,6 +1129,18 @@ final static Logger logger = LogManager.getLogger(InspectionDAO.class);
         return cr.list();
     }
 
+    public List<IpNumResult> getIpNumResultByCrit(long ipsn, String businessUnit, String critCode, long critSn, String critType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpNumResult.class);
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.eq("critSn", critSn));
+        cr.add(Restrictions.eq("critType", critType));
+        return cr.list();
+    }
+    
     public IpNumResult getIpNumResult(long numResultSn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpNumResult.class);
