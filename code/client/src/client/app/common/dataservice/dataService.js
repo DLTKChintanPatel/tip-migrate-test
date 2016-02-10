@@ -304,6 +304,9 @@ class DataService {
     deleteInspectionRow(saveRequest) {
         return this.doPut('IPInspection/delete', saveRequest);
     }
+    setInsertCommonCriteria(qryParms) {
+        return this.doPut('IPInspection/insertcommoncriteria', qryParms);        
+    }    
     applyChangesToTcConfiguration (saveRequest) {
         return this.doPut('traceableConfiguration/configurationApplyChanges', saveRequest);
     }

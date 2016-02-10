@@ -65,7 +65,8 @@ class IpinspectiondetailController extends IpInspectionController {
         this.warningMessage = "";
         this.isRowUpdated = false;
         this.currentRowIsReadOnly = false;
-
+        this.isCollapsed = true;  //Insert Criteria insert instructions box. 
+        
         //Current criteria row selected.  Master criteria records vs child measurement records.
         this.currentCriteria = {
             critCode: "",
@@ -91,7 +92,6 @@ class IpinspectiondetailController extends IpInspectionController {
                 qtyRejected: 0,
                 whoModified: "",
                 dateModified: 0,
-                revision: 0,
                 hostOrderNumber: 0,
                 ipCrit: [],
                 serialNumbers: []
@@ -390,7 +390,15 @@ class IpinspectiondetailController extends IpInspectionController {
             isTextRevised: false,
             isBlankInstRevised: false
         }
-
+        if (!rowData.isNewCriteriaRow)
+            rowData.isNewCriteriaRow = false;
+        if (!rowData.isNewMeasurement)
+            rowData.isNewMeasurement = false;
+        if (!rowData.isTextRevised)
+            rowData.isTextRevised = false;
+        if (!rowData.isBlankInstRevised)
+            rowData.isBlankInstRevised = false;
+            
         if (this.initialRemarks != this.resultRemarks) {
             rowData.isTextRevised = true;
             rowData.result = this.resultRemarks;
@@ -406,7 +414,7 @@ class IpinspectiondetailController extends IpInspectionController {
 
         this.saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
-        rowData = angular.merge({}, saveChecks, rowData);  //set some defaults. 
+        //rowData = angular.merge({}, saveChecks, rowData);  //set some defaults. 
         this.saveInspectionRowRequestDTO.ipCrit = [];  //DO we need the array?  maybe later for insert criteria?
         this.saveInspectionRowRequestDTO.ipCrit.push(rowData);
 
@@ -417,7 +425,10 @@ class IpinspectiondetailController extends IpInspectionController {
         this.changedRow = null; 
         this.isRowUpdated = false; 
         return this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO).then(result =>{
-            this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
+            this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+            if(angular.isArray(result.ipCrit)) {
+                angular.merge(rowData, result.ipCrit[0])                
+            }  
             angular.merge(rowData, saveChecks);  //Reset criteria save state.             
         });
     }
@@ -471,7 +482,10 @@ class IpinspectiondetailController extends IpInspectionController {
         $log.info("Insert row.  Previous row is:", insertCopyRow);
         let rowIndex = this.specificCriteriaDTOList.indexOf(insertCopyRow);
         var newRow = angular.merge({}, this.specificCriteriaDTOList[rowIndex]);  //SHALLOW COPY the row.
-        this.appendMeasurement(newRow, rowIndex);        
+        this.appendMeasurement(newRow, rowIndex); 
+        this.saveRow(newRow).then(()=> {
+            this.recalculateRowOrder();                      
+        })       
     }
     appendMeasurement(newRow, rowIndex) {
         //set numResultSN to maximum and set insert flag to make sure server inserts the row in ip_num_result.
@@ -494,10 +508,7 @@ class IpinspectiondetailController extends IpInspectionController {
             }            
         }
         this.specificCriteriaDTOList.splice(rowIndex+1, 0, newRow);  //Insert row into the grid after the selected row.  
-        //Re-order row numbers?
-        //Do row save.            
-        this.saveRow(newRow);            
-        
+        this.recalculateRowOrder();                      
     }
     deleteMeasurement() {
         //Calculate the minium number of rows for this currently selected criteria. if serialized skip preload type 1.
@@ -521,7 +532,8 @@ class IpinspectiondetailController extends IpInspectionController {
                 numResultSn: selectedRow.numResultSn,
                 critCode: selectedRow.critCode,
                 critRev: selectedRow.critRev,
-                critSn: selectedRow.critSN     
+                critSn: selectedRow.critSN,
+                critType: selectedRow.critType     
             };
             this.ipDetailService.deleteInspectionRow(deleteRequest);
 
@@ -530,13 +542,28 @@ class IpinspectiondetailController extends IpInspectionController {
             dataGrid.saveEditData();
             let indexes = [];
             indexes.push(rowIndex-1);
+            this.recalculateRowOrder();                      
             dataGrid.refresh();
             dataGrid.selectRowsByIndexes(indexes); 
+            
         } else {
             this.warningMessage = "The row cannot be deleted.";
             angular.element('#warningMess').modal('show');            
         }
     }
+    setupInsertCriteriaClick() {
+        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        this.changedRow = rows[0];
+        this.insertCriteria.editDescription = ""; 
+        this.insertCriteria.newInstructions = "";            
+        this.insertCriteria.insertDescription = "";
+        
+        if (this.changedRow.critType === "X") {
+            this.insertCriteria.editDescription = this.changedRow.critDesc; 
+            this.insertCriteria.newInstructions = this.instructions;            
+        }
+        //Show modal?
+    }    
     insertCriteriaOkClick() {
         $log.info("Insert Criteria Selection: ", this.insertCriteria.insertCriteriaSelection);  
         switch (this.insertCriteria.insertCriteriaSelection.toLowerCase()) {
@@ -544,48 +571,30 @@ class IpinspectiondetailController extends IpInspectionController {
             break;
             case "insertcommon": this.insertCommonCriteria();
             break;
-            case "edit":
+            case "edit": this.editInsertedDescription();
             break;
-            case "delete":
+            case "delete": this.deleteInsertedCriteria();
             break;
             default:
                 $log.warn("Unknown insert Criteria selection.");
         }          
     }  
     insertBlankCriteria(){
-        //Find current row
-        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-        let insertCopyRow = rows[0];
-
-        //copy the values from the current row.
-        $log.info("Insert row.  Previous row is:", insertCopyRow);
-        let rowIndex = this.specificCriteriaDTOList.indexOf(insertCopyRow);
-        var newCrit = angular.merge({}, this.specificCriteriaDTOList[rowIndex]);  //SHALLOW COPY the row.
+        let response = this.getSelectedLastCritRow();
+        let newCrit = response.critRow;
+        let rowIndex = response.rowIndex;
         
-        this.setNewCriteria(newCrit);        
         newCrit.critType = "X";
-         
-        let numRows = this.getMeasurementQtyRows(newCrit);
-        for(let i=1; i <= numRows.numRows; i++) {
-            newCrit.piece = String("000" + i).slice(-3);
-            
-            for(let j=1; j <= numRows.rowsPerPiece; j++){
-                this.appendMeasurement(newCrit, rowIndex++);                
-            }
-        }                
+        this.setNewCriteria(newCrit);        
+        this.appendMeasurement(newCrit, rowIndex++); 
+        this.saveRow(newCrit).then(()=> {
+            this.sortCriteria();                                  
+        });                               
     }
     insertCommonCriteria(){
-        //Find current row
-        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-        let insertCopyRow = rows[0];
-
-        //copy the values from the current row.
-        $log.info("Insert row.  Previous row is:", insertCopyRow);
-        let rowIndex = this.specificCriteriaDTOList.indexOf(insertCopyRow);
-        var newCrit = angular.merge({}, this.specificCriteriaDTOList[rowIndex]);  //SHALLOW COPY the row.
-
-        this.setNewCriteria(newCrit);        
-        newCrit.critType = "I";
+        let response = this.getSelectedLastCritRow();
+        let newCrit = response.critRow;
+        let rowIndex = response.rowIndex + 1;
 
         //Pull common criteria info from server.
         let selectedCrit = angular.fromJson(this.insertCriteria.selectedCommonCriteria);
@@ -595,16 +604,84 @@ class IpinspectiondetailController extends IpInspectionController {
             lotQty: this.data.lotQty
         };
         return this.ipDetailService.getSingleCommonCriteriaLookup(critReq).then(data => {
+            this.setNewCriteria(newCrit);        
             angular.merge(newCrit, data);
-            let numRows = this.getMeasurementQtyRows(newCrit);
-            for(let i=1; i <= numRows.numRows; i++) {
-                newCrit.piece = String("000" + i).slice(-3);
-                
-                for(let j=1; j <= numRows.rowsPerPiece; j++){
-                    this.appendMeasurement(newCrit, rowIndex++);                
-                }
-            }           
-        });          
+            newCrit.critType = "I";
+            this.saveInspectionRowRequestDTO.ipCrit = [];  
+            this.saveInspectionRowRequestDTO.ipCrit.push(newCrit);
+            this.saveInspectionRowRequestDTO.serialNumbers = this.serialList;
+            this.ipDetailService.setInsertCommonCriteria(this.saveInspectionRowRequestDTO).then(data =>{
+                data.ipCrit.forEach(row =>{
+                    row.measurePassQty = 0;
+                    row.measureFailQty = 0;                    
+                    this.specificCriteriaDTOList.splice(rowIndex++, 0, row);                            
+                });
+                this.sortCriteria();
+            });                        
+        });    
+    }
+    editInsertedDescription() {
+        this.changedRow.critDesc = this.insertCriteria.editDescription;
+        this.changedRow.blankCritDesc = this.insertCriteria.editDescription;
+        this.changedRow.instructions = this.insertCriteria.newInstructions;
+        this.changedRow.blankInstructions = this.insertCriteria.newInstructions;
+        this.instructions = this.insertCriteria.newInstructions;
+        this.changedRow.isBlankInstRevised = this.insertCriteria.newInstructions != "";
+        this.saveRow(this.changedRow);    
+        this.insertCriteria.editDescription = "";
+        this.insertCriteria.newInstructions = "";
+    }
+    deleteInsertedCriteria(){
+        //Find current row
+        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let selectedRow = rows[0];
+        if (selectedRow.critType === "X" || selectedRow.critType === "I") {
+            let deleteRequest = {
+                deleteCriteria: true,   //Delete entire criteria. 
+                businessUnit:  this.data.businessUnit,
+                ipsn: this.data.ipsn,
+                numResultSn: selectedRow.numResultSn,
+                critCode: selectedRow.critCode,
+                critRev: selectedRow.critRev,
+                critSn: selectedRow.critSN,
+                critType: selectedRow.critType
+            };
+            
+            this.ipDetailService.deleteInspectionRow(deleteRequest);
+            let deleteList = [];
+            for(let i=0; i < this.specificCriteriaDTOList.length; i++) {
+                if ((this.specificCriteriaDTOList[i].critCode === selectedRow.critCode) && (this.specificCriteriaDTOList[i].critSN === selectedRow.critSN) && (this.specificCriteriaDTOList[i].critType === selectedRow.critType)) {
+                    deleteList.push(i);
+                }                
+            };
+            for(let i=deleteList.length-1; i > -1; i--) {
+                this.specificCriteriaDTOList.splice(deleteList[i], 1);                    
+            };
+            this.sortCriteria();            
+        } else {
+            this.warningMessage = "The row cannot be deleted.  Cannot delete a planned criteria.";
+            angular.element('#warningMess').modal('show');   
+        }
+    }
+    getSelectedLastCritRow(){
+        //Find current row
+        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let currentRow = rows[0];
+
+        //copy the values from the current row.
+        $log.info("Insert row.  Previous row is:", currentRow);
+        //Find last row of the criteria. 
+        let currCrit = this.specificCriteriaDTOList.filter(c =>{
+            return (c.critCode === currentRow.critCode) && (c.critSN === currentRow.critSN) && (c.critType === currentRow.critType);
+        });
+        let lastCritRow = currCrit[currCrit.length-1];
+        let rowIndex = this.specificCriteriaDTOList.indexOf(lastCritRow);
+        let critRow = angular.merge({}, this.specificCriteriaDTOList[rowIndex]);  //SHALLOW COPY the row.
+        let response = {
+            critRow: critRow,
+            rowIndex: rowIndex
+        };
+        return response;        
     }
     setNewCriteria(newCrit) {
         //Get temp new CritSn.
@@ -614,8 +691,6 @@ class IpinspectiondetailController extends IpInspectionController {
             }    
         });
         newCrit.critSN++;
-        newCrit.critDesc = this.insertCriteria.insertDescription ? this.insertCriteria.insertDescription : "INFO"; 
-        newCrit.revision = 1;
         newCrit.loginID = "";
         newCrit.skillLevel = "";
         newCrit.sampleSize = 0;
@@ -637,7 +712,13 @@ class IpinspectiondetailController extends IpInspectionController {
         newCrit.resultMtsn = 0;
         newCrit.instructionsMTSN = 0;
         newCrit.blankInstructionsMTSN = 0;
-        newCrit.blankInstructions = this.insertCriteria.newInstructions;
+        if (newCrit.critType === "X") {
+            newCrit.critDesc = this.insertCriteria.insertDescription ? this.insertCriteria.insertDescription : "INFO"; 
+            newCrit.blankCritDesc = newCrit.critDesc;            
+            newCrit.blankInstructions = this.insertCriteria.newInstructions;
+            newCrit.instructions = newCrit.blankInstructions;            
+            newCrit.isBlankInstRevised = newCrit.blankInstructions != ""; 
+        }
         newCrit.attachmentGrp = 0;
         newCrit.attachmentGrpViewable = 0;
         newCrit.specMin = null;
@@ -645,11 +726,13 @@ class IpinspectiondetailController extends IpInspectionController {
         newCrit.toleranceType = "T";
         newCrit.preloadQtyType = "1";
         newCrit.numberRowsPerPiece = 0;
-        newCrit.isNewCriteriaRow = true; //First one is a new criteria row.     
-        this.resultRemarks = newCrit.result;  //Update memo changed flag.             
+        newCrit.isNewCriteriaRow = true; //First one is a new criteria row. 
     }
     getMeasurementQtyRows(criteria) {
-        let preLoad = criteria.preloadQtyType.toUpperCase();
+        let preLoad = "";
+        if (criteria.preloadQtyType) {
+            preLoad = criteria.preloadQtyType.toUpperCase();        
+        }
         let sampleSize = criteria.sampleSize < 1 ? 1 : criteria.sampleSize;
         let rowsPerPiece = criteria.numberRowsPerPiece ? criteria.numberRowsPerPiece : 0;
         let numRows = 0;
@@ -675,6 +758,49 @@ class IpinspectiondetailController extends IpInspectionController {
             rowsPerPiece: rpp   //For looping, to count pieces. 
         }   
         return response;                 
+    }
+    sortCriteria(){
+        this.specificCriteriaDTOList.sort((a,b) =>{
+            let v1 = a.critGroupOrder - b.critGroupOrder;
+            if (v1 === 0) {
+                let v2 = a.critCodeOrder - b.critCodeOrder;
+                if (v2 === 0) {
+                    let v3 = 0;
+                    if (a.critCode > b.critCode){
+                        v3 = 1;
+                    }
+                    if (a.critCode < b.critCode){
+                        v3 = -1;
+                    }
+                    if (v3 === 0) {
+                        let v4 = a.critSN - b.critSN;
+                        if (v4 === 0) {
+                            if(a.piece.toUpperCase() > b.piece.toUpperCase()){
+                                return 1;
+                            }
+                            if (a.piece.toUpperCase() < b.piece.toUpperCase()){
+                                return -1;
+                            }
+                            return 0;
+                        } else {
+                            return v4;
+                        }
+                    } else {
+                        return v3;
+                    }
+                } else {
+                    return v2;
+                }
+            } 
+            return v1;
+        });         
+        
+        this.recalculateRowOrder();       
+    }
+    recalculateRowOrder(){
+        for(let i=0; i < this.specificCriteriaDTOList.length; i++) {
+            this.specificCriteriaDTOList[i].rowOrder = i+1;
+        }              
     }
     changeRow(rowData) {
         $log.info('changeRow');
@@ -737,16 +863,22 @@ class IpinspectiondetailController extends IpInspectionController {
                 } else {
                     this.inpsectionImage = TRANSPARENT_IMAGE;
                 }
-
+                let mtsn = 0;
+                if (rowData.critType === "X") {
+                    mtsn = rowData.blankInstructionsMTSN
+                } else {
+                    mtsn = rowData.instructionsMTSN                    
+                }
                 let instructionParams = {
                     critType: rowData.critType,
                     critSN: rowData.critSN,
                     critCode: rowData.critCode,
                     critRev: rowData.critRev,
                     businessUnit: rowData.businessUnit,
+                    reqCritApproval: this.data.ipSetup.reqCritApproval,
                     memoRequestDTO: {
                         rStatus: 'A',
-                        mtsn: rowData.instructionsMTSN,
+                        mtsn: mtsn,
                         moduleType: 'IP'}
                 };
 
@@ -761,7 +893,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 }
                 this.resultRemarks = rowData.result;
                 this.initialRemarks = this.resultRemarks;
-            }
+            }            
         }
         else {
             this.instructions = '';

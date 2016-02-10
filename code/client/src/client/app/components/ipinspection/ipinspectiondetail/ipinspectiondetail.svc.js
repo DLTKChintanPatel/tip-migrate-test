@@ -23,6 +23,9 @@ class IpDetailService {
     getSingleCommonCriteriaLookup(qryParms) {
         return this.dataService.getSingleCommonCriteriaLookup(qryParms).then(result => result.data);        
     }
+    setInsertCommonCriteria(qryParms) {
+        return this.dataService.setInsertCommonCriteria(qryParms).then(result => result.data);                
+    }        
     getStandardRemarkData(){
         return this.dataService.getIpStandardRemarkData().then(result => result.data);
     }

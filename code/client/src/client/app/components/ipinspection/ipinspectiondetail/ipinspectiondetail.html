@@ -42,10 +42,11 @@
         </div>
         <div class="col-sm-7">
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.showHeaderClick()">Show Header</button>
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.navToTCDetail()" ng-disabled="false">IP Configuration</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.navToTCDetail()">IP Configuration</button>
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows" ng-disabled="vm.ipInspection.isIpClosed()">Manage Rows</button>
 
-            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" ng-disabled="vm.ipInspection.isIpClosed()">Insert Criteria</button>
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" 
+                ng-disabled="vm.ipInspection.isIpClosed()" ng-click="vm.setupInsertCriteriaClick()">Insert Criteria</button>
         </div>
         <div class="col-sm-2">
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()" ng-disabled="vm.ipInspection.isIpClosed()">Save</button>
@@ -173,10 +174,14 @@
                     <!-- Nav tabs -->
                     <ul class="nav nav-pills" role="tablist">
                         <!--<li role="presentation"><a href="#isblank" aria-controls="isblank" role="tab" data-toggle="tab">asdf</a></li>-->
-                        <li role="presentation"><a href="#insertBlank" aria-controls="insertBlank" role="tab" data-toggle="tab" ng-click="vm.insertCriteria.insertCriteriaSelection='insertblank'">Insert Blank</a></li>
-                        <li role="presentation"><a href="#insertCommon" aria-controls="insertCommon" role="tab" data-toggle="tab" ng-click="vm.insertCriteria.insertCriteriaSelection='insertcommon'">Insert Common</a></li>
-                        <li role="presentation"><a href="#editInserted" aria-controls="editInserted" role="tab" data-toggle="tab" ng-click="vm.insertCriteria.insertCriteriaSelection='edit'">Edit Inserted</a></li>
-                        <li role="presentation"><a href="#deleteInserted" aria-controls="deleteInserted" role="tab" data-toggle="tab" ng-click="vm.insertCriteria.insertCriteriaSelection='delete'">Delete Inserted</a></li>
+                        <li role="presentation"><a href="#insertBlank" aria-controls="insertBlank" role="tab" data-toggle="tab" 
+                            ng-click="vm.insertCriteria.insertCriteriaSelection='insertblank'">Insert Blank</a></li>
+                        <li role="presentation"><a href="#insertCommon" aria-controls="insertCommon" role="tab" data-toggle="tab" 
+                            ng-click="vm.insertCriteria.insertCriteriaSelection='insertcommon'">Insert Common</a></li>
+                        <li role="presentation"><a href="#editInserted" aria-controls="editInserted" role="tab" data-toggle="tab" 
+                            ng-click="vm.insertCriteria.insertCriteriaSelection='edit'" ng-show="vm.changedRow.critType === 'X'">Edit Inserted</a></li>
+                        <li role="presentation"><a href="#deleteInserted" aria-controls="deleteInserted" role="tab" data-toggle="tab" 
+                            ng-click="vm.insertCriteria.insertCriteriaSelection='delete'" ng-show="vm.changedRow.critType === 'X' || vm.changedRow.critType === 'I'">Delete Inserted</a></li>
                     </ul>
 
                     <!-- Tab panes -->
@@ -211,25 +216,26 @@
                                 <div class="form-group">
                                     <label class="control-label col-sm-3">Description</label>
                                     <div class="col-sm-9">
-                                        <input type="text" class="form-control" ng-model="vm.insertCriteria.editDescription"></input>
+                                        <input type="text" class="form-control" ng-disabled="vm.changedRow.critType != 'X'" ng-model="vm.insertCriteria.editDescription"></input>
                                     </div>
                                 </div>
                             </form>
                         </div>
-                        <div role="tabpanel" class="tab-pane" id="deleteInserted">Delete Inserted</div>
+                        <div role="tabpanel" class="tab-pane" id="deleteInserted"></div>
                     </div>
                 </div>
                 <!-- end of tabs -->
 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-toggle="collapse" data-target="#collapseExample" aria-expanded="false"
-                    aria-controls="collapseExample">Insert Criteria Instruction</button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.insertCriteriaOkClick()">Done</button>
+                    <button type="button" class="btn btn-default" ng-click="vm.isCollapsed = !vm.isCollapsed" 
+                        ng-show="(vm.insertCriteria.insertCriteriaSelection==='edit' || vm.insertCriteria.insertCriteriaSelection==='insertblank')">Insert Criteria Instruction</button>
+                    <button type="button" class="btn btn-default" ng-click="vm.isCollapsed = true" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.isCollapsed = true; vm.insertCriteriaOkClick()">Done</button>
                 </div>
-                <div class="collapse" id="collapseExample">
+                <div collapse="vm.isCollapsed">
                     <div class="">
-                        <textarea rows="5" class="form-control" ng-model="vm.insertCriteria.newInstructions"></textarea>
+                        <textarea rows="5" class="form-control" ng-show="(vm.insertCriteria.insertCriteriaSelection==='edit' || vm.insertCriteria.insertCriteriaSelection==='insertblank')" 
+                            ng-model="vm.insertCriteria.newInstructions"></textarea>
                     </div>
                 </div>
             </div>
