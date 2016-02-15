@@ -83,10 +83,21 @@ public class IPInspectionController {
         return req;
     }
 
-        @RequestMapping(value = "/IPInspection/save", method = RequestMethod.PUT)
+    @RequestMapping(value = "/IPInspection/save", method = RequestMethod.PUT)
     public SaveInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveInspectionRowRequestDTO req){
         try {
             inspectionService.saveInspectionRow(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            req.setMessage("Service failed due to unexpected exception."); 
+        }
+        return req;
+    }
+
+    @RequestMapping(value = "/IPInspection/insertcommoncriteria", method = RequestMethod.PUT)
+    public SaveInspectionRowRequestDTO ipInspectionInsertCommonCriteria(@RequestBody SaveInspectionRowRequestDTO req){
+        try {
+            inspectionService.insertCommonCriteria(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             req.setMessage("Service failed due to unexpected exception."); 

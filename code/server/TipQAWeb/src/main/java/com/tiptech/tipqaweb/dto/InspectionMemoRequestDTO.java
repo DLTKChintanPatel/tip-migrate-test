@@ -15,6 +15,7 @@ public class InspectionMemoRequestDTO {
     private String critCode;
     private long critRev;
     private String businessUnit;
+    private String reqCritApproval;
     
     private MemoRequestDTO memoRequestDTO;
 
@@ -66,4 +67,11 @@ public class InspectionMemoRequestDTO {
         this.businessUnit = businessUnit;
     }
 
+    public String getReqCritApproval() {
+        return reqCritApproval;
+    }
+
+    public void setReqCritApproval(String reqCritApproval) {
+        this.reqCritApproval = reqCritApproval;
+    }
 }

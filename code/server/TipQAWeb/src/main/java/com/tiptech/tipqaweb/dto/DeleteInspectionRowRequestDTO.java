@@ -8,6 +8,7 @@ public class DeleteInspectionRowRequestDTO extends BaseDTO {
     private String critCode;
     private Long critRev;
     private Long critSn;
+    private String critType;
 
     public boolean isDeleteCriteria() {
         return deleteCriteria;
@@ -65,4 +66,11 @@ public class DeleteInspectionRowRequestDTO extends BaseDTO {
         this.critSn = critSn;
     }
 
+    public String getCritType() {
+        return critType;
+    }
+
+    public void setCritType(String critType) {
+        this.critType = critType;
+    }
 }

@@ -125,7 +125,7 @@ public class MemosDAO extends BaseDAO {
 
         long memoSN = 0;
 
-        if (!text.isEmpty()) {
+        if (text != null && !text.isEmpty()) {
             //Get a new memo sequence number
             memoSN = getMemoSN(moduleType, "", businessUnit);
             //Next insert the memo
