@@ -1,0 +1,170 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import java.util.Date;
+import java.util.Objects;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author lgh
+ */
+
+@Repository
+@Transactional
+public class AgingDAO extends BaseDAO {
+  
+    public Date getPreviousActionDate(String module, long sequenceNumber, String businessUnit) {
+        String agingTableName = module + "_AGING";
+        String agingSeqFieldName = module + "SN";
+        
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("select max(ACTION_DATE) from ")
+            .append(agingTableName)
+            .append(" where (")
+            .append(agingSeqFieldName)
+            .append(" = ")
+            .append(Long.toString(sequenceNumber))
+            .append(") and ")
+            .append("BUSINESS_UNIT = :BUSINESS_UNIT order by ACTION_DATE DESC");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        
+        Object result = query.uniqueResult();
+        
+        if (Objects.isNull(result)) {
+            return null;
+        }
+        
+        return (Date) result;     
+    }
+    
+    public void saveAgingInfo(String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp, 
+                                String deptResp, String revision, String actionBy, String businessUnit,
+                                Date actionDate, Date prevActionDate, long mtsn, long delayMinutes) throws Exception {
+        
+        String agingTableName = module + "_AGING";
+        String agingSeqFieldName = module + "SN";
+        String revisionFieldName = "REVISION";
+        
+        if ("DM".equalsIgnoreCase(module)) {
+            revisionFieldName = "DOC_REV";
+        }
+        
+        StringBuilder sql = new StringBuilder(512);
+  
+        sql.setLength(0);
+        sql.append("insert into ")
+           .append(agingTableName)
+           .append(" (")
+           .append(agingSeqFieldName)
+           .append(", ")
+           .append(revisionFieldName)
+           .append(", ACTION_DATE, BEFORE_STAT, AFTER_STAT, AFTER_RESP, AFTER_DEPT, ACTION_BY, ")
+           .append(" PREV_ACTION_DATE, DELAY_MIN, AGING_MTSN, BUSINESS_UNIT) ")
+           .append(" VALUES (:SN, :REV, ")
+           .append(" :ACTION_DATE ,:BEFORE_STAT, :AFTER_STAT, :AFTER_RESP, :AFTER_DEPT, :ACTION_BY, ")
+           .append(" :PREV_ACTION_DATE, :DELAY_MIN, :AGING_MTSN, :BUSINESS_UNIT)");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameter("SN", sequenceNumber);
+        query.setParameter("REV", revision);
+        query.setParameter("ACTION_DATE", actionDate);
+        query.setParameter("BEFORE_STAT", beforeStatus);
+        query.setParameter("AFTER_STAT", afterStatus);
+        query.setParameter("AFTER_RESP", whoResp);
+        query.setParameter("AFTER_DEPT", deptResp);
+        query.setParameter("ACTION_BY", actionBy);
+        query.setParameter("PREV_ACTION_DATE", prevActionDate);
+        query.setParameter("DELAY_MIN", delayMinutes);
+        query.setParameter("AGING_MTSN", mtsn);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        
+        query.executeUpdate();
+    }
+    
+    public long getAgingDelayMinutes(Date actionDate, Date prevActionDate, String businessUnit) {
+        String sql = getAgingCalcSql(); 
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql);
+        
+        //query.setParameter("ACTION_DATE", actionDate);
+
+        query.setTime("ACTION_DATE", actionDate);
+        query.setTime("PREV_ACTION_DATE", prevActionDate);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        
+        Number result = (Number) query.uniqueResult();
+        
+        return result.longValue();
+    }
+    
+    //TODO lgh - 2/15/2016: This SQL is Oracle specific. Needs to be rewritten in HQL, or some other DB neutral way. 
+    private String getAgingCalcSql() {
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("with AGING as (select :PREV_ACTION_DATE as PREV_ACTION_DATE, :ACTION_DATE as ACTION_DATE from dual), ")
+                .append(" AGE_HOURS as ( ");
+        
+        for (int i = 0; i < 24; i++) {
+            sql.append(" select BUSINESS_UNIT, DOW, ")
+                    .append(Integer.toString(i))
+                    .append(" as HOUR, ")
+                    .append(" (case H").append(Integer.toString(i+1)).append(" when 'T' then 1 else 0 end) as VALUE ")
+                    .append(" from G_AGE_HOURS ");
+            
+            if (i < 23) {
+                sql.append(" union all ");
+            } 
+        }
+        
+        sql.append(") ")
+                .append(" select sum(MINUTES) as DELAY_MIN from ( ")
+                .append(" select COALESCE(60 * SUM(HRS), 0) as MINUTES from ( ")
+                .append(" select gwd.CALENDAR_DATE, gah.HRS ")
+                .append(" from G_WORK_DAYS gwd ")
+                .append(" join G_AGE_HOURS gah on to_char(gwd.CALENDAR_DATE, 'D') = gah.DOW and gwd.BUSINESS_UNIT = gah.BUSINESS_UNIT ")
+                .append(" where gwd.BUSINESS_UNIT = :BUSINESS_UNIT ")
+                .append(" and WORK_DAY = 'T' and (CALENDAR_DATE > (select to_char(PREV_ACTION_DATE) from AGING) ")
+                .append(" and CALENDAR_DATE < (select to_char(ACTION_DATE) from AGING))) ")
+                .append(" union all ")
+                .append(" select COALESCE(60 * SUM(VALUE), 0) as MINUTES ")
+                .append(" from AGE_HOURS ")
+                .append(" where BUSINESS_UNIT = :BUSINESS_UNIT ")
+                .append(" and DOW = (select to_char(PREV_ACTION_DATE, 'D') from AGING) ")
+                .append(" and (HOUR >= (select to_char(PREV_ACTION_DATE, 'HH24') from AGING) and HOUR < 23) ")
+                .append(" and ((select to_char(PREV_ACTION_DATE) from AGING) <> (select to_char(ACTION_DATE) from AGING)) ")
+                .append(" union all ")
+                .append(" select COALESCE(60 * SUM(VALUE), 0) as MINUTES ")
+                .append(" from AGE_HOURS ")
+                .append(" where BUSINESS_UNIT = :BUSINESS_UNIT ")
+                .append(" and DOW = (select to_char(ACTION_DATE, 'D') from AGING) ")
+                .append(" and (HOUR >= 0 and HOUR < (select to_char(ACTION_DATE, 'HH24') from AGING)) ")
+                .append(" and ((select to_char(PREV_ACTION_DATE) from AGING) <> (select to_char(ACTION_DATE) from AGING)) ")
+                .append(" union all ")
+                .append(" select to_number(to_char(ACTION_DATE, 'MI')) as MINUTES from AGING ")
+                .append(" where (select to_char(ACTION_DATE, 'HH24') from AGING) <> (select to_char(PREV_ACTION_DATE, 'HH24') from AGING) ")
+                .append(" union all ")
+                .append(" select COALESCE(60 - (to_char(PREV_ACTION_DATE, 'MI')), 0) as MINUTES from AGING ")
+                .append(" where (select to_char(ACTION_DATE, 'HH24') from AGING) <> (select to_char(PREV_ACTION_DATE, 'HH24') from AGING) ")
+                .append(" union all ")
+                .append(" select round(to_number(ACTION_DATE - PREV_ACTION_DATE) * 1440) as MINUTES from AGING ")
+                .append(" where ((select to_char(PREV_ACTION_DATE) from AGING) = (select to_char(ACTION_DATE) from AGING)) ")
+                .append(" and (select to_char(ACTION_DATE, 'HH24') from AGING) = (select to_char(PREV_ACTION_DATE, 'HH24') from AGING))");
+                
+        return sql.toString();
+    }
+    
+}

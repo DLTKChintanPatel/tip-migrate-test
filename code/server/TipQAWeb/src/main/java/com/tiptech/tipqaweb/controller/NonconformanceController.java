@@ -16,9 +16,12 @@ import com.tiptech.tipqaweb.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceLinkedCreateRequestDTO;
 import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaweb.dto.SimpleCodeRequestDTO;
+import com.tiptech.tipqaweb.service.AgingService;
 import com.tiptech.tipqaweb.service.NonconformanceService;
 import com.tiptech.tipqaweb.service.RecordLockingService;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -44,6 +47,30 @@ public class NonconformanceController {
     
     @Autowired
     private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private AgingService agingService;
+    
+    @RequestMapping(value = "/Nonconformances/Aging", method = RequestMethod.PUT)
+    public @ResponseBody long aging() {
+        try {
+            Calendar cal = Calendar.getInstance();
+
+            Date anActionDate = cal.getTime();
+            cal.add(Calendar.MINUTE, -10);
+
+            Date aPrevActionDate = cal.getTime();
+
+            String businessUnit = "DEM";
+            
+            return agingService.calcAgingDelay(aPrevActionDate, anActionDate, businessUnit);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+
+            return -1;
+        }        
+    }
+    
     
     @RequestMapping(value = "/Nonconformances/CreateFromLinked", method = RequestMethod.PUT)
     public @ResponseBody NonconformanceDTO createNonconformanceFromLinked(@RequestBody NonconformanceLinkedCreateRequestDTO aRequest) {

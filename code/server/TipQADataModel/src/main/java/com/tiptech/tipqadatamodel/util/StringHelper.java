@@ -56,6 +56,10 @@ public final class StringHelper {
         return Boolean.toString(aValue).substring(0, 1).toUpperCase();
     }
     
+    public static boolean simpleStringToBoolean(String aValue) {
+        return "T".equalsIgnoreCase(aValue);
+    }
+    
     public static boolean isNullorEmpty(String aValue) {
         return StringUtils.isEmpty(aValue);
     }

@@ -29,6 +29,7 @@ import com.tiptech.tipqaweb.dto.NonconformanceDTO;
 import com.tiptech.tipqaweb.dto.TraceableElementDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaweb.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaweb.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaweb.dto.MemoRequestDTO;
@@ -47,7 +48,6 @@ import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
 import org.apache.commons.lang.ArrayUtils;
-import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -92,6 +92,12 @@ public class NonconformanceService {
     
     @Autowired
     private WorkOrderDAO workOrderDAO;    
+    
+    @Autowired
+    private AgingService agingService;
+    
+    @Autowired
+    private EmailService emailService;
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -286,6 +292,11 @@ public class NonconformanceService {
         }
         
         nonconformanceDAO.saveNonconformance(nonconformance);
+        agingService.saveAgingInfo("NC", nonconformance.getNcsn(), "-", nonconformance.getNcStatus(), 
+                            nonconformance.getNcWhoResp(), nonconformance.getNcDeptResp(), nonconformance.getNcRev(),
+                            null, userInfo.getLoginId(), nonconformance.getBusinessUnit());
+        
+        createNcEmail(nonconformance);
         
         aRequest.setNcsn(nonconformance.getNcsn());
         aRequest.setNcnumber(nonconformance.getNcnumber());
@@ -339,11 +350,24 @@ public class NonconformanceService {
             revision = fetched.getRevision() + 1; //lgh: trust the database over what was passed in.
             updates.setNonconformPk(fetched.getNonconformPk());
             
+            String previousResp = fetched.getNcWhoResp();
+            String previousStatus = fetched.getNcStatus();
+            
             BeanUtils.copyProperties(updates, fetched, PropertyHelper.getNullPropertyNames(updates));
 
             fetched.setRevision(revision);
 
             nonconformanceDAO.updateNonconformance(fetched);
+            
+            if (!previousStatus.equals(fetched.getNcStatus()) || !previousResp.equals(fetched.getNcWhoResp())) {
+                agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(), 
+                                        fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
+                                        null, userInfo.getLoginId(), fetched.getBusinessUnit());
+            }
+            
+            if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
+                createNcEmail(fetched);
+            }
         }
         
         return revision;
@@ -437,7 +461,8 @@ public class NonconformanceService {
 
         
         if (updateNonconformance(nonconformance, PropertyHelper.getAllPropertyNames(aRequest)) > -1) {           
-            doMrbUploadHold(nonconformance);   //JPC 12/27/15
+            doMrbUploadHold(nonconformance);   //JPC 12/27/15       
+            
             BeanUtils.copyProperties(nonconformance, responseDTO);
         } else {
             responseDTO.setMessage("Could not update to next status.");
@@ -507,6 +532,38 @@ public class NonconformanceService {
         return aNonconformance;
     }
     
+    private void createNcEmail(Nonconform aNonconformance) throws Exception{
+        String customEmailValue = "";
+        
+        if (!isNullorEmpty(aNonconformance.getNcPn())) {
+            customEmailValue = " Part Number: " + aNonconformance.getNcPn();
+        }
+        
+        if (!isNullorEmpty(aNonconformance.getNcPn())) {
+            customEmailValue = " Work Order: " + aNonconformance.getWorkOrder();
+        }
+                
+        if (!isNullorEmpty(aNonconformance.getNcPn())) {
+            customEmailValue = " PO Number: " + aNonconformance.getNcPo();
+        }
+        
+        if (!isNullorEmpty(aNonconformance.getNcPn())) {
+            customEmailValue = " PO Line: " + aNonconformance.getNcLn();
+        }
+        
+        if (!isNullorEmpty(aNonconformance.getNcPn())) {
+            customEmailValue = " Supplier: " + aNonconformance.getNcSupplier();
+        }
+        
+        if (!isNullorEmpty(aNonconformance.getNcPn())) {
+            customEmailValue = " Customer: " + aNonconformance.getCustomerNumber();
+        }
+        
+        emailService.createEmailRecord(aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(), 
+                                        userInfo.getLoginId(), aNonconformance.getBusinessUnit(), null, null, customEmailValue, aNonconformance.getNcsn(),
+                                        0, aNonconformance.getNcQtyNc(), null, null, null, false, false);
+                
+    }
     
     public void doMrbUpdloadCreate(Nonconform aNonconformance) throws Exception {
         doMrbUpload(aNonconformance, "N", "F");  
