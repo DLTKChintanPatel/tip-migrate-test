@@ -610,10 +610,17 @@ public class InspectionDAO extends BaseDAO {
 //    }
     public List getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String serials) {
         try {
+            boolean isSeralized = !StringHelper.isNullorEmpty(serials);
             StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT T.SERIAL_NUM, IP.IPSN, IP.INSP_STATUS, IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, IP.DATE_INSP, IP.STARTED_BY, IP.DATE_COMPLETED, IP.INSP_BY, IP.PART_NUMBER, (SELECT G_ITEM_MASTER.PART_DESC FROM G_ITEM_MASTER WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:BUSINESS_UNIT, :MBU)) AS PART_DESC ");
-            sql.append("FROM IP_RECORD IP, IP_TRANSACT T ");
-            sql.append("WHERE IP.IPSN = T.IPSN AND IP.BUSINESS_UNIT = T.BUSINESS_UNIT ");
+            if (isSeralized) {
+                sql.append("SELECT T.SERIAL_NUM, IP.IPSN, IP.INSP_STATUS, IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, IP.DATE_INSP, IP.STARTED_BY, IP.DATE_COMPLETED, IP.INSP_BY, IP.PART_NUMBER, (SELECT G_ITEM_MASTER.PART_DESC FROM G_ITEM_MASTER WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:BUSINESS_UNIT, :MBU)) AS PART_DESC ");
+                sql.append("FROM IP_RECORD IP, IP_TRANSACT T ");
+                sql.append("WHERE IP.IPSN = T.IPSN AND IP.BUSINESS_UNIT = T.BUSINESS_UNIT AND IP.IS_SERIALIZED = 'T' ");
+            } else {
+                sql.append("SELECT '' as SERIAL_NUM, IP.IPSN, IP.INSP_STATUS, IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, IP.DATE_INSP, IP.STARTED_BY, IP.DATE_COMPLETED, IP.INSP_BY, IP.PART_NUMBER, (SELECT G_ITEM_MASTER.PART_DESC FROM G_ITEM_MASTER WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:BUSINESS_UNIT, :MBU)) AS PART_DESC ");
+                sql.append("FROM IP_RECORD IP ");
+                sql.append("WHERE IP.IS_SERIALIZED = 'F' ");  
+            }
             sql.append("AND IP.WORK_ORDER = :OrderNum ");
             if (operation != null) {
                 sql.append("AND IP.OPERATION_CODE = :Operation ");
@@ -626,7 +633,7 @@ public class InspectionDAO extends BaseDAO {
             }
             sql.append("AND IP.TYPE_CODE = :IpType ");
             //Serials is a list of multiple values, and so can't be added as a parameter.
-            if (serials != null) {
+            if (isSeralized) {
                 sql.append("AND T.SERIAL_NUM IN (");
                 sql.append(serials);
                 sql.append(") ");

@@ -6,6 +6,7 @@
 package com.tiptech.tipqaweb.dto;
 
 import java.math.BigDecimal;
+import java.util.Date;
 
 /**
  *
@@ -57,7 +58,8 @@ public class BaseNonconformanceDTO extends BaseDTO {
     private Long holdStepOrderSub;//Added for issue 31427.
     private String reworkOperationCode;//Added for issue 31427.
     private Long reworkStepOrder;//Added for issue 31427.
-    private Long reworkStepOrderSub;//Added for issue 31427.    
+    private Long reworkStepOrderSub;//Added for issue 31427. 
+    private Date ncDateCreat; 
     
     public long getNcsn() {
         return ncsn;
@@ -425,5 +427,13 @@ public class BaseNonconformanceDTO extends BaseDTO {
 
     public void setReworkStepOrderSub(Long reworkStepOrderSub) {
         this.reworkStepOrderSub = reworkStepOrderSub;
+    }
+
+    public Date getNcDateCreat() {
+        return ncDateCreat;
+    }
+
+    public void setNcDateCreat(Date ncDateCreat) {
+        this.ncDateCreat = ncDateCreat;
     }
 }

@@ -16,7 +16,7 @@ public class NonconformanceListRequestDTO {
     private List<String> serialsList;
 
     public String getAtRework() {
-        return atRework;
+        return atRework;        
     }
 
     public void setAtRework(String atRework) {
@@ -79,11 +79,11 @@ public class NonconformanceListRequestDTO {
         this.partNum = partNum;
     }
 
-    public List<String> getSerials() {
+    public List<String> getSerialsList() {
         return serialsList;
     }
 
-    public void setSerials(List<String> serials) {
-        this.serialsList = serials;
+    public void setSerialsList(List<String> serialsList) {
+        this.serialsList = serialsList;
     }
 }

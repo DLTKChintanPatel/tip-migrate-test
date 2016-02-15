@@ -32,7 +32,9 @@ public class WOStatusService {
         if ("".equals(operation)) operation = null;
         if ("".equals(stepOrder)) stepOrder = null;
         if ("".equals(subStepOrder)) subStepOrder = null;
-        if (serialsList.isEmpty()) serialsList = null;
+        if (serialsList != null){
+            if (serialsList.isEmpty()) serialsList = null;
+        }
         if ("".equals(partNum)) partNum = null;
         //Convert serialsList to string format expected by DAO:
         String serials = "";
