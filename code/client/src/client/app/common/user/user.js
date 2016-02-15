@@ -112,6 +112,10 @@ class User {
     getLastName(){
         return this.getUserValue('lastName');
     }
+    getIsSerialized(){
+        let user = this.getUserData();
+        return angular.isArray(user.serials) && user.serials.length > 0;
+    }
 }
 
 export default User;

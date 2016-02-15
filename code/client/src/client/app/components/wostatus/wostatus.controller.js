@@ -5,27 +5,31 @@ import ComponentController from '../components.controller';
 class WostatusController extends ComponentController {
     constructor (dataService, $state, $stateParams, $q, WOStatusService){
         super('wostatus', dataService, $state, $q);
-    
-    // constructor($log, WOStatusService, $stateParams){
-        // 31171: WO Status screen – HTML
+        
         $log.info('WOStatusService',WOStatusService);
         this.$stateParams = $stateParams;
         this.name = 'wostatus';
         this.wostatusservice = WOStatusService;
         this.viewAll = true;  //Show All Operations
+        
+        this.isSerailized = false;
+        if ($stateParams.serials) {
+            this.isSerailized = angular.isArray($stateParams.serials) && $stateParams.serials.length > 0;
+        }
+        
         this.gridIpInspectConfig = this.gridConfigurationInspections;
         this.gridNonconformanceConfig = this.gridConfigurationNonconformance;
         this.gridSourceTraceConfig = this.gridConfigurationTrace;
         
         this.toggleAllCurrent();
-        //this.getWOStatus(this.viewAll);
      }
 
     get gridConfigurationNonconformance() {
         var gridColumns = [{
                 alignment: "center",
                 dataField: 'sn',
-                caption: 'Serial Number'
+                caption: 'Serial Number',
+                visible: this.isSerailized
             },{
                 alignment: "center",
                 dataField: 'operationCode',
@@ -85,10 +89,10 @@ class WostatusController extends ComponentController {
                 // },
                 pager: {
                     showNavigationButtons: false,
-                    allowedPageSizes: [2]
+                    visible: true                
                 },
                 paging: {
-                    pageSize: 2
+                    pageSize: this.isSerailized == true ? 2 : 4
                 },
                 wordWrapEnabled: false
             };
@@ -101,7 +105,8 @@ class WostatusController extends ComponentController {
             {
                 alignment: 'center',
                 dataField: 'serialNum',
-                caption: 'Serial Number'
+                caption: 'Serial Number',
+                visible: this.isSerailized                
             },{
                 alignment: 'center',
                 dataField: 'operationCode',
@@ -117,7 +122,8 @@ class WostatusController extends ComponentController {
             },{
                 alignment: 'center',
                 dataField: 'inspStatus',
-                caption: 'Status'
+                caption: 'Status',
+                dataType: 'string'
             },{
                 alignment: 'center',
                 dataField: 'DateStarted',
@@ -134,8 +140,8 @@ class WostatusController extends ComponentController {
                 dataType: 'date'
             },{
                 alignment: 'center',
-                dataField: 'CompletedBy',
-                caption: 'Completed By'
+                dataField: 'inspBy',
+                caption: 'Inspected By'
             },{
                 alignment: 'center',
                 dataField: 'ncNumber',
@@ -162,9 +168,13 @@ class WostatusController extends ComponentController {
             // stateStoring: { enabled: true,
             //                 type: 'localStorage',
             //                 storageKey: 'wo_insp' },
-            paging: { pageSize: 2 },
-            pager: { showNavigationButtons: false,
-                     allowedPageSizes: [2] },
+            paging: { 
+                pageSize: this.isSerailized == true ? 2 : 4 
+            },
+            pager: {
+                showNavigationButtons: false,
+                visible: true                
+            },
             wordWrapEnabled: false
         };
 
@@ -226,7 +236,7 @@ class WostatusController extends ComponentController {
             // },
             pager: {
                 showNavigationButtons: false,
-                allowedPageSizes: [2]
+                visible: true                                       
             },
             paging: {
                 pageSize: 2

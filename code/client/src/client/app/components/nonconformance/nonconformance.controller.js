@@ -59,6 +59,10 @@ class NonConformanceController extends ComponentController {
             $log.info('navigateToTaskPlan', param);
             this.$state.go('app.nonconformance.nctaskplan', param);
         };
+        this.navigateToQtySelect = (nonconformanceListDto, ipStateData) => {
+            $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData]);
+            this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData });
+        };
     }
 }
 

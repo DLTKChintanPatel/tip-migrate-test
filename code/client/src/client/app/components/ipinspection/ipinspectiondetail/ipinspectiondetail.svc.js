@@ -52,7 +52,7 @@ class IpDetailService {
             }
         ];
     }
-    getIpInspectionDetailsColumns(lookups) {
+    getIpInspectionDetailsColumns(lookups, isSerialized) {
         return [
             {
                 allowEditing: false,
@@ -65,12 +65,13 @@ class IpDetailService {
                 caption: 'Description',
                 cssClass: 'readonly',
                 dataField: 'critDesc',
-                width: '141px'
+                // width: '141px'
             }, {
                 caption: 'Serial Number',
                 dataField: 'serialNumber',
                 lookup: lookups.serialNumber,
-                width: '143px'
+                width: '143px',
+                visible: isSerialized
             }, {
                 caption: 'Piece',
                 dataField: 'piece',
@@ -153,7 +154,7 @@ class IpDetailService {
                 allowEditing: false,
                 caption: 'Failed Row',
                 cssClass: 'readonly',                
-                dataField: 'failed',
+                dataField: 'failed',                
                 visible: false
             }
         ];

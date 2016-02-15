@@ -20,6 +20,7 @@ class NcListController extends NonConformanceController {
         this.isDisabledCreateNonconformance = true;
         this.unallocatedSerialNumbers = null;
         this.atRework = null;
+        this.isSerailized = super.getUser().getIsSerialized();
 
         this.navigateBasedOnStatus = (nonconformanceListDto) => {
             var status = nonconformanceListDto.ncStatus.toLowerCase();
@@ -53,7 +54,8 @@ class NcListController extends NonConformanceController {
                 {
                     alignment: 'center',
                     dataField: 'sn',
-                    caption: 'Serial Number'
+                    caption: 'Serial Number',
+                    visible: this.isSerailized
                 }, {
                     alignment: 'center',
                     dataField: 'ncnumber',
@@ -71,6 +73,10 @@ class NcListController extends NonConformanceController {
                     dataField: 'ncStatus',
                     caption: 'Status'
                 }, {
+                    alignment: 'center',
+                    dataField: 'ncQtyNc',
+                    caption: 'Quantity'
+                }, {                    
                     alignment: 'center',
                     dataField: 'stepOrder',
                     caption: 'Step Order'
@@ -208,7 +214,7 @@ class NcListController extends NonConformanceController {
                 // Rework Operation.  N
                 //      Not a rework.  Normal display or create functionality.
 
-                if (this.atRework === 'y' || serialNumbersAreAllAllocated) {
+                if (this.atRework === 'y' || (this.isSerailized && serialNumbersAreAllAllocated) || (!this.isSerailized)) {
                     // button is disabled
                     this.isDisabledCreateNonconformance = true;
                 } else {
@@ -230,19 +236,26 @@ class NcListController extends NonConformanceController {
                 if (uniqueNcNumbers === 1) {
                     $log.info('If there is only 1 unique NC Number record returned from the server');
                     $log.info('that is inclusive of all serial numbers passed in from the host then');
-                    if (serialNumbersAreAllAllocated) {
+                    if (this.isSerailized && serialNumbersAreAllAllocated) {
                         var nonconformanceListDto = data.nonconformanceList[0];
                         this.domain.setNonconformanceListDto(nonconformanceListDto);
-                        if (data.nonconformanceList[0].ncStatus.toLowerCase() === 'new') {
-                            $log.info('if the NC Status is "NEW",  navigate to the NC Create screen');
-                            this.navigateToCreate(null, nonconformanceListDto, null, null);
-                        } else {
-                            $log.info('navigate to "NC Closure" screen.');
-                            this.navigateBasedOnStatus(nonconformanceListDto);
-//                            this.navigateToClosure(data.nonconformanceList[0]);
-                        }
+                        this.navigateBasedOnStatus(nonconformanceListDto);
+//                         if (data.nonconformanceList[0].ncStatus.toLowerCase() === 'new') {
+//                             $log.info('if the NC Status is "NEW",  navigate to the NC Create screen');
+//                             this.navigateToCreate(null, nonconformanceListDto, null, null);
+//                         } else {
+//                             $log.info('navigate to "NC Closure" screen.');
+//                             this.navigateBasedOnStatus(nonconformanceListDto);
+// //                            this.navigateToClosure(data.nonconformanceList[0]);
+//                         }                    
                     } else {
-                        $log.info('If there is only one unique NC Number but does not include all serial numbers passed in from the host then populate the grid and auto select (highlight) the first row.');
+                        if (!this.isSerailized) {  
+                            var nonconformanceListDto = data.nonconformanceList[0];
+                            this.domain.setNonconformanceListDto(nonconformanceListDto);
+                            this.navigateBasedOnStatus(nonconformanceListDto);                            
+                        } else {                            
+                            $log.info('If there is only one unique NC Number but does not include all serial numbers passed in from the host then populate the grid and auto select (highlight) the first row.');
+                        }
                     }
                 } else {
                     $log.info('If there are more than 1 unique NC Number records returned from the server, populate the grid and auto select (highlight) the first row.');
@@ -250,8 +263,7 @@ class NcListController extends NonConformanceController {
 
                 if (data.nonconformanceList && data.nonconformanceList.length === 0 && this.atRework === "n") {
                     $log.info('If no rows are returned from the server query then the system creates a new NC record.');
-                    //this.navigateToCreate(null, null, null);
-                    this.navigateToSerialNumbersAssign(serialnumbersHost); //User picks serial numbers.
+                    this.NavToCreateNC(this.isSerailized, serialnumbersHost);  //if serialized user picks serial numbers. 
                 }
             });
     }
@@ -259,9 +271,16 @@ class NcListController extends NonConformanceController {
         if (this.isDisabledCreateNonconformance) {
             $log.info('isDisabledCreateNonconformance');
         } else {
-            $log.info('not isDisabledCreateNonconformance');
-            this.navigateToSerialNumbersAssign(this.unallocatedSerialNumbers);
+            $log.info('not isDisabledCreateNonconformance');            
+            this.NavToCreateNC(this.isSerailized, this.unallocatedSerialNumbers);
         }
+    }
+    NavToCreateNC(serialized, serialnumbersHost) {
+        if (serialized) {
+            this.navigateToSerialNumbersAssign(serialnumbersHost); //User picks serial numbers.
+        } else { 
+            this.navigateToQtySelect(); 
+        }                            
     }
 }
 

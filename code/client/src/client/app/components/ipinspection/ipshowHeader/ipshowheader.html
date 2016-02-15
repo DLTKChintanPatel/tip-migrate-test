@@ -8,7 +8,7 @@
         <input type="text" style="width:40px;" class="form-control input-sm " readonly id="txtInspStatus" ng-model="vm.ipInspection.inspStatus">
         <label for="txtInspQty" class='input-sm '>Inspection Qty:</label>
         <input type="text" style="width:65px;" class="form-control input-sm " readonly id="txtInspQty" ng-model="vm.ipInspection.lotQty">
-        <button class="btn btn-default" ng-click="vm.onclickTrace()">Serial Numbers</button>
+        <button class="btn btn-default" ng-show="vm.isSerialized" ng-click="vm.onclickTrace()">Serial Numbers</button>
         <button class="btn btn-default" ng-click="vm.onclickIpInsp()">IP Inspection</button>
       </div>
     </div>

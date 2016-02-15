@@ -19,6 +19,7 @@ import ncSerialNumberList from './ncSerialNumberList/ncSerialNumberList';
 import ncSerialNumbersAllocateCreate from './ncSerialNumbersAllocateCreate/ncSerialNumbersAllocateCreate';
 import ncSerialNumbersAssign from './ncSerialNumbersAssign/ncSerialNumbersAssign';
 import ncTaskPlan from './ncTaskPlan/ncTaskPlan';
+import ncQtySelect from './ncQtySelect/ncQtySelect';
 import domain from './nonconformance.domain';
 
 let nonconformanceModule = angular.module('app.nonconformance', [
@@ -33,7 +34,8 @@ let nonconformanceModule = angular.module('app.nonconformance', [
         ncSerialNumberList.name,
         ncSerialNumbersAllocateCreate.name,
         ncSerialNumbersAssign.name,
-        ncTaskPlan.name
+        ncTaskPlan.name,
+        ncQtySelect.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

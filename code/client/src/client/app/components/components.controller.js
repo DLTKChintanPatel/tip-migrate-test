@@ -83,7 +83,7 @@ class ComponentController {
         //angular.isArray(value)
 
         if(angular.isObject(data)){
-            $log.info("isObject(true)!");
+            //$log.info("isObject(true)!");
             if(angular.isUndefined(data.message) || data.message == null || !~data.message.indexOf('error')){
                 $log.info('data.message is not defined or it does not contain the word error');
                 if(data.length > 1){

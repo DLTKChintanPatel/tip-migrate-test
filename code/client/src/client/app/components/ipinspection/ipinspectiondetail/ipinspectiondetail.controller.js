@@ -1,5 +1,6 @@
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import IpInspectionController from '../ipinspection.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
@@ -52,6 +53,8 @@ class IpinspectiondetailController extends IpInspectionController {
         this.operationStatus = [];
         this.defectCode = [];
 
+        this.isSerialized = super.getUser().getIsSerialized();
+
         this.gridCols = null;
         this.gridCanEdit = null;
         this.gridConfiguration = this.setGridConifg();
@@ -80,7 +83,7 @@ class IpinspectiondetailController extends IpInspectionController {
         //this.standardRemark = null;
         this.standardRemarkGridConfiguration = null;
         this.standardRemarkModalValue = null;
-
+        
         this.saveInspectionRowRequestDTO = {
                 ipsn: 0,
                 businessUnit: "",
@@ -253,8 +256,11 @@ class IpinspectiondetailController extends IpInspectionController {
             this.warningMessage = "One or more criteria failed validation for one or more of the following reasons: ".concat(validationMessage).
                 concat("  Please review and correct before attempting a completion.");
             //Filter grid for failed columns.
-            $("#gridContainer").dxDataGrid('instance').filter(["failed", "=", true]);       
-            $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes(0);           
+            $("#gridContainer").dxDataGrid('instance').filter(["failed", "=", true]);      
+            $("#Incomplete").prop("checked", true);
+            setTimeout(()=>{
+                $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes([0]);                       
+            }, 0);             
             if (someCriteriaFailed) {
                 angular.element('#warningMess').modal('show'); 
             } else if (someCriteriaHasWarning) {
@@ -303,6 +309,8 @@ class IpinspectiondetailController extends IpInspectionController {
                     failedCriteria: this.failedCriteria,
                     ipRecordData: {
                         serialList: this.data.serialList,
+                        isSerialized: this.isSerialized,
+                        lotQty: this.data.lotQty,
                         businessUnit: this.data.businessUnit,
                         loginId: this.data.loginId,  
                         ipsn: this.data.ipsn,
@@ -944,37 +952,37 @@ class IpinspectiondetailController extends IpInspectionController {
         if(e.newData.attribute) {
             newAttribute = true;
             if (e.newData.attribute.toUpperCase() === 'PASS') {
-                // if(e.key.preloadQtyType === '1'){
-                //     e.key.measurePassQty = e.key.sampleSize;                            
-                //     if(this.data.ipTypeObj){
-                //         if(!e.key.operationStatus){
-                //             e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
-                //             e.newData.operationStatus = e.key.operationStatus;
-                //         }
-                //     }
-                // } else {
+                if(!this.isSerialized && e.key.preloadQtyType === '1'){
+                    e.key.measurePassQty = e.key.sampleSize;                            
+                    if(this.data.ipTypeObj){
+                        if(!e.key.operationStatus){
+                            e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
+                            e.newData.operationStatus = e.key.operationStatus;
+                        }
+                    }
+                } else {
                     e.key.measurePassQty = 1;                                    
-//                }
+                }
                 e.key.measureFailQty = 0;
             }
             if (e.newData.attribute.toUpperCase() === 'FAIL') {
                 e.key.measurePassQty = 0;
-                // if(e.key.preloadQtyType === '1'){
-                //     e.key.measureFailQty = e.key.sampleSize;
-                //     if(this.data.ipTypeObj){
-                //         if(!e.key.operationStatus){
-                //             e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
-                //             e.newData.operationStatus = e.key.operationStatus;
-                //         }
-                //     }
-                // } else {
+                if(!this.isSerialized && e.key.preloadQtyType === '1'){
+                    e.key.measureFailQty = e.key.sampleSize;
+                    if(this.data.ipTypeObj){
+                        if(!e.key.operationStatus){
+                            e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
+                            e.newData.operationStatus = e.key.operationStatus;
+                        }
+                    }
+                } else {
                     e.key.measureFailQty = 1;                            
-//                }
+                }
             }
-            // if(e.key.preloadQtyType === '1'){                    
-            //     e.key.passQty = e.key.measurePassQty;
-            //     e.key.failQty = e.key.measurefailQty;
-            // }                    
+            if(!this.isSerialized && e.key.preloadQtyType === '1'){                    
+                e.key.passQty = e.key.measurePassQty;
+                e.key.failQty = e.key.measureFailQty;
+            }                    
         }
         let newMeasure = false;
         if(e.newData.measure){
@@ -1020,9 +1028,13 @@ class IpinspectiondetailController extends IpInspectionController {
                     });
                     
                     if(allMeasurementsTaken){
+                        let qty = 1;
+                        if (!this.isSerialized && (row.measurementType === 'A' && row.preloadQtyType === '1')) {
+                            qty = row.sampleSize;
+                        }
                         let failedPiece = pieceCritList.some(r => r.measureFailQty > 0);   
                         if(failedPiece){  //If just one measurement failed, then the part is bad.
-                            fail += 1;  //increment fail qty. 
+                            fail += qty;  //increment fail qty. 
                             if(this.data.ipTypeObj){
                                 if(!e.key.operationStatus){
                                     e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
@@ -1030,7 +1042,7 @@ class IpinspectiondetailController extends IpInspectionController {
                                 }
                             }                        
                         } else {
-                            pass += 1; //It doesn't matter how many measurements passed, all count as one passed for the piece.
+                            pass += qty; //It doesn't matter how many measurements passed, all count as one passed for the piece.
                             
                         }
                     }
@@ -1062,27 +1074,56 @@ class IpinspectiondetailController extends IpInspectionController {
             //Update inspection qtys.  Organize criteria by serial number
             let qtyAcc = 0;
             let qtyMrb = 0;
-            $log.info("Count serial pass/fail");
-            $log.info(this.serialList);
-            this.serialList.forEach(serial =>{
-                $log.info(serial);
-                critList = this.specificCriteriaDTOList.filter(c =>{
-                    return (c.serialNumber === serial.serialNum)  
-                });                        
-                if(critList.length > 0){
-                    const oneFailed = critList.some(r => r.measureFailQty > 0);
-                    if(oneFailed){
-                        qtyMrb += 1;
-                        serial.mrpStatus = "N";
-                    } else {
-                        const allPassed = critList.every(r => r.measurePassQty > 0);
-                        if(allPassed) {
-                            qtyAcc += 1;
-                            serial.mrpStatus = "A";                                   
-                        } 
+            $log.info("Count pass/fail");
+            if (this.isSerialized) {
+                $log.info(this.serialList);
+                this.serialList.forEach(serial =>{
+                    critList = this.specificCriteriaDTOList.filter(c =>{
+                        return (c.serialNumber === serial.serialNum)  
+                    });                        
+                    if(critList.length > 0){
+                        const oneFailed = critList.some(r => r.measureFailQty > 0);
+                        if(oneFailed){
+                            qtyMrb += 1;
+                            serial.mrpStatus = "N";
+                        } else {
+                            const allPassed = critList.every(r => r.measurePassQty > 0);
+                            if(allPassed) {
+                                qtyAcc += 1;
+                                serial.mrpStatus = "A";                                   
+                            } 
+                        }
                     }
-                }
-            }); 
+                });                 
+            } else {  //NON serialized
+                //make a unique list of pieces.
+                let pieceList = []; 
+                this.specificCriteriaDTOList.forEach(row =>{
+                    pieceList.push(row.piece);
+                });
+                pieceList = lodash.uniq(pieceList);
+                //loop through the same way as serials. 
+                pieceList.forEach(row =>{
+                    critList = this.specificCriteriaDTOList.filter(c =>{
+                        return (c.piece === row)  
+                    });                        
+                    if(critList.length > 0){
+                        let qty = 1;
+                        if (!this.isSerialized && (row.measurementType === 'V' && row.preloadQtyType === '1')) {
+                            qty = row.sampleSize;
+                        }
+                        const oneFailed = critList.some(r => r.measureFailQty > 0);
+                        if(oneFailed){
+                            qtyMrb += qty;
+                        } else {
+                            const allPassed = critList.every(r => r.measurePassQty > 0);
+                            if(allPassed) {
+                                qtyAcc += qty;
+                            } 
+                        }
+                    }                    
+                })                
+            }
             this.data.qtyAccepted = qtyAcc;
             this.data.qtyMrb = qtyMrb;
             this.ipInspection.addIpData(this.data);
@@ -1126,10 +1167,12 @@ class IpinspectiondetailController extends IpInspectionController {
                 }    
             });        
             $("#gridContainer").dxDataGrid('instance').filter(["failed", "=", true]);       
+            setTimeout(()=>{
+                $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes([0]);                       
+            }, 0);
         } else {
             $("#gridContainer").dxDataGrid('instance').clearFilter();       
         }
-        $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes(0);           
     }   
     getIpStandardRemarkMemo(selectedRowData) {
         $log.info('IpInspectionDetailController::getIpStandardRemarkMemo()', angular.toJson(selectedRowData));
@@ -1312,7 +1355,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 displayExpr: 'defectCode'
             }
         };
-        return this.ipDetailService.getIpInspectionDetailsColumns(lookups);        
+        return this.ipDetailService.getIpInspectionDetailsColumns(lookups, this.isSerialized);        
     }
 
     getGridAndData() {
@@ -1399,13 +1442,13 @@ class IpinspectiondetailController extends IpInspectionController {
                     }   
                     if(row.measurementType ==='A'){
                         if(row.attribute){
-                            // if(row.preloadQtyType === '1') {
-                            //     row.measurePassQty = row.attribute.toUpperCase() === 'PASS' ? row.sampleSize : 0;
-                            //     row.measureFailQty = row.attribute.toUpperCase() === 'FAIL' ? row.sampleSize : 0;                                                                
-                            // } else {
+                            if(!this.isSerialized && row.preloadQtyType === '1') {
+                                row.measurePassQty = row.attribute.toUpperCase() === 'PASS' ? row.sampleSize : 0;
+                                row.measureFailQty = row.attribute.toUpperCase() === 'FAIL' ? row.sampleSize : 0;                                                                
+                            } else {
                                 row.measurePassQty = row.attribute.toUpperCase() === 'PASS' ? 1 : 0;
                                 row.measureFailQty = row.attribute.toUpperCase() === 'FAIL' ? 1 : 0;                                
-//                            }
+                            }
                         } else {
                             row.measurePassQty = 0;
                             row.measureFailQty = 0;

@@ -15,6 +15,9 @@ class IpInspectionListController extends IpInspectionController {
         this.selectedPartNumber = null;
         this.selectedDescription = null;
         this.allSerialsHaveInspections = null;
+        
+        this.isSerailized = super.getUser().getIsSerialized();
+
         this.activate();
     }
     activate() {
@@ -25,7 +28,7 @@ class IpInspectionListController extends IpInspectionController {
             },
             allowColumnReordering: true,
             allowColumnResizing: true,
-            columns: this.ipService.getIpInspectionListingColumnDefinitions(),
+            columns: this.ipService.getIpInspectionListingColumnDefinitions(this.isSerailized),
             headerFilter: {
                 visible: true
             },
@@ -72,7 +75,7 @@ class IpInspectionListController extends IpInspectionController {
         };
 
         this.getGridAndData()
-            .then(hasMoreThanOne => {
+            .then(hasMoreThanOne => {                
                 $log.info('IpInspectionController::hasMoreThanOne() ', hasMoreThanOne);
                 let dataToAddToDomain = {};
                 if (hasMoreThanOne) {  //Need to determine if it's zero inspections or 1 or more than 1.
@@ -83,7 +86,11 @@ class IpInspectionListController extends IpInspectionController {
                     dataToAddToDomain = this.results.ipList;
                 } else {
                     dataToAddToDomain = this.results.ipList;
-                    this.navToIpInspectionDetail(this.results.ipList[0]);
+                    if (angular.isArray(this.results.ipList) && this.results.ipList.length > 0) {
+                        this.navToIpInspectionDetail(this.results.ipList[0]);                        
+                    } else {
+                        this.navToIpInspectionDetail(null);
+                    }
                 }
                 //add the ipdata
                 this.ipInspection.addIpData(dataToAddToDomain);
@@ -107,8 +114,10 @@ class IpInspectionListController extends IpInspectionController {
     navToIpInspectionDetail(data) {
         let parms = {};
         if (angular.isObject(data)) {
-            if (!this.allSerialsHaveInspections) {
-                return;
+            if (this.isSerailized) {
+                if (!this.allSerialsHaveInspections) {
+                    return;
+                }
             }
             parms = this.setQueryParms(data);
         } else {
