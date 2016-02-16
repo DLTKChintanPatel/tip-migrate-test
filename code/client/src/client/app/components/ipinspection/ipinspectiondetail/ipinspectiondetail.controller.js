@@ -924,13 +924,13 @@ class IpinspectiondetailController extends IpInspectionController {
             case "B":
             case "U":
             case "M":
-                measurementPass = ((specMin < measure) && (measure < specMax));
+                measurementPass = ((specMin <= measure) && (measure <= specMax));
             break;
             case "N":  //Min only
-                measurementPass = (measure > specMin);
+                measurementPass = (measure >= specMin);
             break;
             case "X":  //Max only
-                measurementPass = (measure < specMax);
+                measurementPass = (measure <= specMax);
             break;
             case "T":
             case "D":

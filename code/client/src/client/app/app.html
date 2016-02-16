@@ -1,4 +1,12 @@
 <!--Anything you want to be on every page, place it in this file-->
 <div class="app">
-	<div ui-view></div>
+        <div id="myLoadPanel" style="vertical-align: middle" dx-load-panel="{
+                shadingColor: 'rgba(0,0,0,0.4)',
+                showIndicator: true,
+	            showPane: true,
+	            shading: true,
+                showIndicator: true
+                }"></div>              
+	<div ui-view> 
+    </div>
 </div>

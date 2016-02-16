@@ -462,7 +462,7 @@ class NcCreateController extends NonConformanceController {
             }
             this.refreshViewAfterDataLoad();
             this.ncDataLoaded = true;
-            this.isSerialized = data.ncSerials === 'T';
+            this.isSerialized = data.seralized;
         });
     }
     
