@@ -555,7 +555,7 @@ public class NonconformanceService {
             customEmailValue = " PO Number: " + aNonconformance.getNcPo();
         }
         
-        if (aNonconformance.getNcLn() != 0) {
+        if (aNonconformance.getNcLn() != null && aNonconformance.getNcLn() != 0) {
             customEmailValue = " PO Line: " + aNonconformance.getNcLn();
         }
         

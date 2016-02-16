@@ -112,6 +112,7 @@ public class InspectionService {
         } else {
             //don't try to lock completed inspection.  
             IpRecord ipRecord = inspectionDAO.getIpRecord(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
+            ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit());     
             boolean recordLockOk = true;
             String errorMessage = "";
             if(!"C".equals(ipRecord.getInspStatus())){
@@ -124,7 +125,6 @@ public class InspectionService {
             if (recordLockOk) {
                 BeanUtils.copyProperties(inspectionResponseDTO, ipRecord);
                 inspectionResponseDTO.setIpType(ipRecord.getIptype()); //ipRecord iptype is all lower case and doesn't copy. 
-                ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit());     
                 //If ipType == null return error. 
                 inspectionResponseDTO.setIpTypeObj(ipType);
                 inspectionResponseDTO = getInspectionRecord(inspectionResponseDTO, inspectionListingRequestDTO, ipType);
