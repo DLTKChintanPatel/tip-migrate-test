@@ -108,15 +108,14 @@ class NcClosureController extends NonConformanceController {
         this.referenceDesignator = null;
         this.ncChild = null;
         this.status = null;
-        this.physicalQuantity = null;
+        this.physicalQuantity = 0;
         this.costOfQuality = null;
         this.dispositionCode = null;
         this.dispositionCauseDescription = null;
         this.causeCode = null;
         this.causeDescription = null;
-        this.physicalQuantity = null;
         this.dispositionInstructions = null;
-
+        this.dispQty = 0;
         this.closureComments = null;
         this.originalClosureComments = null;
         this.isClosureCommentsReadonly = true;
@@ -390,6 +389,18 @@ class NcClosureController extends NonConformanceController {
 
         this.clickProcess = () => {
             $log.info('clickProcess');
+            
+            var totalPhysicalQty = 0;
+            
+            for (var line in this.lineLetters) {
+                totalPhysicalQty = line.physicalQty;    
+            }
+            
+            if (totalPhysicalQty != this.ncQtyNc) {
+                window.alert("Total closure quantity must be equal to quantity nonconforming.");
+                return;    
+            }
+            
             this.processNonconformance().then(response => {
                 $log.info('NonconformanceClosureProcessToClose response: ', response);
                 if (response.data.success && response.data.success.toLowerCase() === 't') {
@@ -494,7 +505,7 @@ class NcClosureController extends NonConformanceController {
             this.closureAttachSettings.attachmentGrp = this.currentLineLetter.attachmentGrp;
             this.dispositionAttachSettings.attachmentGrp = this.currentLineLetter.nclinedAttachmentGroup;
             this.descriptionAttachSettings.attachmentGrp = this.currentLineLetter.nclineAttachmentGrp;
-
+            this.dispQty = this.currentLineLetter.dispQty;
             this.currentLineLetterSerials = this.currentLineLetter.serialNumbers;
             //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
             // TODO this needs to be updated when the nc line letter changes
