@@ -19,6 +19,11 @@ class NcSerialNumbersAssignController extends NonConformanceController {
         this.serialNumberList = lodash.map(serialNumbers, function(serialNumber) {
             return { SerialNumber: serialNumber, Selected: false };
         });
+
+        if (serialNumbers && angular.isArray(serialNumbers) && serialNumbers.length == 1) {
+            this.onclickAllSerialNumbers();
+            this.clickSubmit();    
+        }            
     } // end of constructor
     numberOfPages() {
         $log.info('number of pages called');

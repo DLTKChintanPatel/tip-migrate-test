@@ -67,6 +67,8 @@ class NcClosureController extends NonConformanceController {
         this.ncClosureService = ncClosureService;
 
         this.taskPlanComplete = $state.params.taskPlanComplete;
+        
+        this.showScreen = false; 
 
         // if an ncList is passed in than shove that into the domain
         if ($state.params.nonconformanceListDto) {
@@ -137,32 +139,14 @@ class NcClosureController extends NonConformanceController {
         nonconformCloseRequestDto.securityGroups = this.userData.securityGroups;
 
         this.ncClosureService.nonconformanceClosureGet(nonconformCloseRequestDto)
-            .then(response => {
-                this.domain.setNonconformCloseResponseDto(response);
-                return this.bindMainScreenData();
-            })
-            .then(response => {
-                $log.info('autoprocess check');
-                //When the user clicks the Task Plan button, completes the Tasks and navigates back to this screen, the Task Plan screen returns a value indicating if the Tasks were completed (e.x. taskPlanComplete = true).
-                if (this.taskPlanComplete && this.domain.nonconformCloseResponseDto.ncType.autoCloseAfterTaskPlan) {
-                    //If the task are completed and autoCloseAfterTaskPlan = 'T' then process the noconformance to close by executing the actions when the user presses the "Process" button.
-                    $log.warn('The tasks are completed and autoCloseAfterTaskPlan = T. Processing the nonconformance to close by executing the actions when the user presses the Process button.');
-                    this.clickProcess();
-                }
-            })
-            .then(response => {
-                return this.updateMemoFields();
-            })
-            .then(response => {
+            .then(response => {               
                 //var loginId = this.user.getLoginId();
                 //var data = this.domain.nonconformCloseResponseDto;
                 //Next Lock nonconformance record with the 'Nonconformances/Lock' server method.
                 //Get the ncsn value from NonconformCloseResponseDTO response and loginId and businessUnit from the current logged in user.
-
                 var request = new NonconformanceGetRequestDto();
-
-                request.ncsn = this.domain.nonconformCloseResponseDto.ncsn;
-                request.ncnumber = this.domain.nonconformanceListDto.ncnumber;
+                request.ncsn = response.ncsn;  // this.domain.nonconformCloseResponseDto.ncsn;
+                request.ncnumber = response.ncnumber; //this.domain.nonconformanceListDto.ncnumber;
                 request.loginId = this.userData.loginId;
                 request.businessUnit = this.userData.businessUnit;
 
@@ -172,12 +156,29 @@ class NcClosureController extends NonConformanceController {
                         if (lockResponse.data.success) {
                             $log.info('nonconformanceLock success', lockResponse);
                         } else {
-                            // TODO not sure what to do if we are unable to obtain a lock
                             $log.error('nonconformanceLock error', lockResponse);
+                            this.userMessage = `This Record has already been locked by \n${lockResponse.data.message}`;
+		                    angular.element('#userMessage').modal('show');
                         }
 
-                        return lockResponse;
+                        return { lockOk: lockResponse.data.success, data: response };
                     });
+            })
+            .then(response => {
+                if (response.lockOk) {
+                    this.showScreen = true; 
+                    this.domain.setNonconformCloseResponseDto(response.data);
+                    this.bindMainScreenData();
+                    this.updateMemoFields();
+                    $log.info('autoprocess check');
+                    //When the user clicks the Task Plan button, completes the Tasks and navigates back to this screen, the Task Plan screen returns a value indicating if the Tasks were completed (e.x. taskPlanComplete = true).
+                    if (this.taskPlanComplete && this.domain.nonconformCloseResponseDto.ncType.autoCloseAfterTaskPlan) {
+                        //If the task are completed and autoCloseAfterTaskPlan = 'T' then process the noconformance to close by executing the actions when the user presses the "Process" button.
+                        $log.warn('The tasks are completed and autoCloseAfterTaskPlan = T. Processing the nonconformance to close by executing the actions when the user presses the Process button.');
+                        this.clickProcess();
+                    }
+                }
+                return response.lockOk;
             });
 
         this.bindMainScreenData = () => {
@@ -555,6 +556,9 @@ class NcClosureController extends NonConformanceController {
                     $log.info('nonconformanceDescriptionMemo', [nonconformanceDescriptionMemoRequest, result]);
                 });
         };
+        this.clickHideMessage = () => {
+            angular.element('#userMessage').modal('hide');   
+        }  
         
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){

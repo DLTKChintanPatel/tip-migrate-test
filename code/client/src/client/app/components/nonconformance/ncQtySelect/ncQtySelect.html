@@ -1,0 +1,56 @@
+<div class="container">
+    <div class="row">
+        <div class="col-xs-12 h2 text-center">Establish Nonconformance Quantities</div>
+        </div>                
+    </div>
+    <div class="row">
+        <div class="col-xs-12 h4 text-center">Set the Inspection and Nonconforming Quantities associated with this Non-Serialized Nonconformance</div>
+        </div>                
+    </div>
+    <div class="row" style="margin-top:30px">
+    </div>
+    <div class="row form-horizontal">
+        <div class="col-sm-12 form-group">
+            <label class="control-label col-sm-5 text-right">Lot Quantity</label>
+            <div class="col-sm-2">
+                <input class="form-control input-sm" style="" ng-model="vm.lotQty" readonly></input>
+            </div>
+        </div>
+    </div>    
+    <div class="row form-horizontal">
+        <div class="col-sm-12 form-group">
+            <label class="control-label col-sm-5 text-right">Inspected Quantity</label>
+            <div class="col-sm-2">
+                <input type="number" min="0" class="form-control input-sm" style="" ng-model="vm.inspectionQty"></input>
+            </div>
+        </div>
+    </div>       
+    <div class="row form-horizontal">
+        <div class="col-sm-12 form-group">
+            <label class="control-label col-sm-5 text-right">Nonconforming Quantity</label>
+            <div class="col-sm-2">
+                <input type="number" min="0" class="form-control input-sm" style="" ng-model="vm.ncQty"></input>
+            </div>
+        </div>
+    </div>
+    <div class="row form-horizontal">        
+        <div class="col-sm-12 col-sm-offset-4">
+            <button type="button" class="btn btn-default" ng-disabled="vm.fromIP" ng-click="vm.onClickCancel()">Cancel</button>
+            <button type="button" class="btn btn-default" ng-click="vm.onClickCreateNc()">Create NC</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="errorMess" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.errorMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideError()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
