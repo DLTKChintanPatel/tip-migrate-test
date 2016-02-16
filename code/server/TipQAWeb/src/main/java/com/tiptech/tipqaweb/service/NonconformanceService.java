@@ -46,6 +46,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import static java.util.Objects.isNull;
 import org.apache.commons.lang.ArrayUtils;
 import org.springframework.beans.BeanUtils;
@@ -310,7 +311,7 @@ public class NonconformanceService {
         aRequest.setNcDateCreat(nonconformance.getNcDateCreat());
                 
         saveNcLines(aRequest.getNcline(), aRequest.getNcsn());
-        saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn());
+        saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn(), aRequest.getBusinessUnit());
         
         doMrbUpdloadCreate(nonconformance);
         
@@ -343,7 +344,7 @@ public class NonconformanceService {
         }
         
         saveNcLines(aRequest.getNcline(), aRequest.getNcsn());
-        saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn());
+        saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn(), aRequest.getBusinessUnit());
         
         return aRequest;
     } 
@@ -707,7 +708,7 @@ public class NonconformanceService {
         return result;
     }
     
-    private void saveTraceableElements(List<NcLineDTO> nclines, List<TraceableElementDTO> elements, List<NcSerialCreateDTO> createRecords, long ncsn) throws Exception {
+    private void saveTraceableElements(List<NcLineDTO> nclines, List<TraceableElementDTO> elements, List<NcSerialCreateDTO> createRecords, long ncsn, String businessUnit) throws Exception {       
         for (TraceableElementDTO element: elements) {
             boolean isNew = false;
             NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
@@ -741,7 +742,7 @@ public class NonconformanceService {
         });
         
         createRecords.forEach((record) -> {
-            serialCreates.put(record.getSerialNumber(), record);
+            serialCreates.put(record.getSerialNumber() + "^" + record.getNcLetter(), record);
         });
         
         for (NcLineDTO ncline: nclines) {
@@ -755,7 +756,7 @@ public class NonconformanceService {
                     isNew = true;
                 }
 
-                NcSerialCreateDTO createDTO = serialCreates.get(sn);
+                NcSerialCreateDTO createDTO = serialCreates.get(sn + "^" + ncline.getNcLetter());
                 record.setBusinessUnit(element.getBusinessUnit());
                 record.setNcsn(ncsn);
                 record.setNcTransactSn(element.getTransactSn());
@@ -769,8 +770,26 @@ public class NonconformanceService {
                 }
                 
                 BeanUtils.copyProperties(record, createDTO, PropertyHelper.getNullPropertyNames(record));
+                serialCreates.put(createDTO.getSerialNumber() + "^" + createDTO.getNcLetter(), createDTO); //add to map so we don't accidentally delete below
             }
         }
+        
+        //serial_create deletes
+        List<NcSerialCreate> existingSerialCreates = nonconformanceDAO.getNcSerialCreates(ncsn, businessUnit);
+        
+        for (NcSerialCreate record : existingSerialCreates) {
+            NcSerialCreateDTO createDTO = null;
+            NcSerialMaster master = nonconformanceDAO.getNcSerialMaster(record.getNcTransactSn(), businessUnit);
+            
+            if (Objects.nonNull(master)) {
+                createDTO = serialCreates.get(master.getSn() + "^" + record.getNcLetter());
+                
+                //since the record is not in our serialCreates map from the client, but is in the database, delete it.
+                if (Objects.isNull(createDTO)) {
+                    nonconformanceDAO.deleteNcSerialCreate(record);
+                }  
+            }
+        }   
     }
     
      private List<NcLineDTO> saveNcLines(List<NcLineDTO> dtos, long aNcsn) throws Exception {
