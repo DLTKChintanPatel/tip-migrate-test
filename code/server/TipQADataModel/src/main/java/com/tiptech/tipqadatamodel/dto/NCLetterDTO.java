@@ -18,7 +18,7 @@ public class NCLetterDTO {
     private String dispPnSn;
     private String referenceDesignator;
     private Long childDocNcsn;
-    private Long lineQty1;
+    private Long dispQty;
     private BigDecimal costOfQuality;
     private String disposition;
     private String disLongDesc;
@@ -54,7 +54,7 @@ public class NCLetterDTO {
         if (queryResult[11] != null)
             this.childDocNcsn = ((BigDecimal)queryResult[11]).longValue();
         if (queryResult[12] != null)
-            this.lineQty1 = ((BigDecimal)queryResult[12]).longValue();
+            this.dispQty = ((BigDecimal)queryResult[12]).longValue();
         if (queryResult[13] != null)
             this.costOfQuality = (BigDecimal)queryResult[13];
         this.disposition = (String)queryResult[14];
@@ -180,12 +180,12 @@ public class NCLetterDTO {
         this.childDocNcsn = childDocNcsn;
     }
 
-    public Long getLineQty1() {
-        return lineQty1;
+    public Long getDispQty() {
+        return dispQty;
     }
 
-    public void setLineQty1(Long lineQty1) {
-        this.lineQty1 = lineQty1;
+    public void setDispQty(Long dispQty) {
+        this.dispQty = dispQty;
     }
 
     public BigDecimal getCostOfQuality() {
