@@ -241,7 +241,7 @@ public class NonconformanceClosureService {
                 }
                 //Commit any changed to ipInspection.
                 nonconformanceClosureDAO.commitChanges(ipInspection);
-                if (nonconformanceClosureDAO.queryRecordAudit(businessUnit, ncsn, revision) == null){
+                if (nonconformanceClosureDAO.queryRecordAudit(businessUnit, nonconformToUpdate.getModLinkSn(), ipInspection.getRevision()) == null){
                     nonconformanceClosureDAO.updateRecordAudit(ipInspection);
                 }
                 recordLockingService.unLockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);

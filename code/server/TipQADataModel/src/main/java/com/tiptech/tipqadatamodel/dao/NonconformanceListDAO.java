@@ -19,14 +19,24 @@ public class NonconformanceListDAO extends BaseDAO{
         if (businessUnit != null && orderNum != null) {
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT S.SN, N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, ( \n");
+            sql.append("SELECT ");
+            if (serials != null ) {
+                sql.append("S.SN, ");
+            } else {
+                sql.append("'' as SN, ");
+            }
+            sql.append("N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, ( \n");
             sql.append("    SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
-            sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC\n");
-            sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S \n");
-            sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT \n");
-            if (serials != null){
-                sql.append("AND S.SN IN (").append(serials).append(") \n");
+            sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC, \n");
+            sql.append(" N.NC_QTY_NC \n");
+            if (serials != null ) {
+                sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S \n");
+                sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT \n");
+                sql.append("AND S.SN IN (").append(serials).append(") AND N.NC_SERIALS = 'T' \n");
+            } else {
+                sql.append("FROM NONCONFORM N \n");
+                sql.append("WHERE N.NC_SERIALS = 'F' \n");                
             }
             sql.append("AND ((N.WORK_ORDER = :orderNum) OR (N.NCSN IN (SELECT NCSN FROM NC_MULTIPLE_WORK_ORDERS NMWO WHERE NMWO.WORK_ORDER = :orderNum AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
             if (operation != null && "N".equalsIgnoreCase(atRework)){

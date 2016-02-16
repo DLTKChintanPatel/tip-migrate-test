@@ -21,16 +21,29 @@ public class WOStatusDAO extends BaseDAO{
         if (businessUnit != null && orderNum != null){
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT T.SERIAL_NUM, IP.IPSN, IP.INSP_STATUS, IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, IP.DATE_INSP, IP.STARTED_BY, IP.DATE_COMPLETED, IP.INSP_BY, IP.PART_NUMBER, ( \n");
+            sql.append("SELECT ");
+            if (serials != null){            
+                sql.append("T.SERIAL_NUM,");
+            } else {
+                sql.append("'' as SERIAL_NUM,");
+            }
+            sql.append(" IP.IPSN, IP.INSP_STATUS, IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, IP.DATE_INSP, IP.STARTED_BY, IP.DATE_COMPLETED, IP.INSP_BY, IP.PART_NUMBER, ( \n");
             sql.append("    SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
             sql.append("    WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
             sql.append("    AND BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit)) \n");
             sql.append("    AS PART_DESC, N.NCNUMBER, N.NC_STATUS \n");
             sql.append("FROM IP_RECORD IP \n");
-            sql.append("INNER JOIN IP_TRANSACT T ON (IP.IPSN = T.IPSN AND IP.BUSINESS_UNIT = T.BUSINESS_UNIT) \n");
+            if (serials != null){
+                sql.append("INNER JOIN IP_TRANSACT T ON (IP.IPSN = T.IPSN AND IP.BUSINESS_UNIT = T.BUSINESS_UNIT) \n");
+            }
             sql.append("LEFT OUTER JOIN NONCONFORM N ON ( \n");
-            sql.append("(N.MOD_LINK_FROM = 'IP' AND N.MOD_LINK_SN = IP.IPSN AND N.BUSINESS_UNIT = IP.BUSINESS_UNIT) OR (N.NCSN = T.CHILD_NCSN AND N.BUSINESS_UNIT = IP.BUSINESS_UNIT)) \n");
+            sql.append("(N.MOD_LINK_FROM = 'IP' AND N.MOD_LINK_SN = IP.IPSN AND N.BUSINESS_UNIT = IP.BUSINESS_UNIT) ");
+            if (serials != null){
+                sql.append("OR (N.NCSN = T.CHILD_NCSN AND N.BUSINESS_UNIT = IP.BUSINESS_UNIT)) \n");
+            } else {
+                sql.append(")");
+            }
             sql.append("WHERE IP.WORK_ORDER = :orderNum \n");
             if (operation != null){
                 sql.append("AND IP.OPERATION_CODE = :operation \n");
@@ -78,15 +91,22 @@ public class WOStatusDAO extends BaseDAO{
     
     public List<WONCRecordsDTO> getWONCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
         List<WONCRecordsDTO> response = new ArrayList();
-        if (businessUnit == null || orderNum == null || serials == null){
+        if (businessUnit == null || orderNum == null){
             return response;//Malformed input.
         }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT S.SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED \n");
-        sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S \n");
-        sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT AND S.SN IN (").append(serials).append(") \n");
-        sql.append("AND ( \n");
+        
+        if (serials != null){
+            sql.append("SELECT S.SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED \n");
+            sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S \n");
+            sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT AND S.SN IN (").append(serials).append(") \n");
+            sql.append("AND ( \n");
+        } else {
+            sql.append("SELECT '' as SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED \n");
+            sql.append("FROM NONCONFORM N \n");
+            sql.append("WHERE ( ");            
+        }
         sql.append("    (N.WORK_ORDER = :orderNum) \n");
         sql.append("    OR ( \n");
         sql.append("        N.NCSN IN ( \n");

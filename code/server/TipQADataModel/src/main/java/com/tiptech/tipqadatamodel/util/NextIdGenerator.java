@@ -33,7 +33,7 @@ public class NextIdGenerator {
         } else {
             Long nextId = zNextId.getNextId();
             zNextId.setNextId(nextId + anIncrement);
-            session.saveOrUpdate(zNextId);
+//            session.update(zNextId);
         }
         return zNextId;
     }

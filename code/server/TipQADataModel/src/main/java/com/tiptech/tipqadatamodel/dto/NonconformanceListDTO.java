@@ -19,7 +19,8 @@ public class NonconformanceListDTO {
     private String whoModified;
     private String ncPn;
     private String partDesc;
-    
+    private Long ncQtyNc;
+
     public NonconformanceListDTO(Object[] queryResponse){
         this.sn = (String)queryResponse[0];
         this.ncnumber = (String)queryResponse[1];
@@ -35,6 +36,7 @@ public class NonconformanceListDTO {
         this.whoModified = (String)queryResponse[9];
         this.ncPn = (String)queryResponse[10];
         this.partDesc = (String)queryResponse[11];
+        this.ncQtyNc = ((BigDecimal) queryResponse[12]).longValueExact();
     }
 
     public String getSn() {
@@ -131,5 +133,13 @@ public class NonconformanceListDTO {
 
     public void setPartDesc(String partDesc) {
         this.partDesc = partDesc;
+    }
+
+    public Long getNcQtyNc() {
+        return ncQtyNc;
+    }
+
+    public void setNcQtyNc(Long ncQtyNc) {
+        this.ncQtyNc = ncQtyNc;
     }
 }

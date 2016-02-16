@@ -290,6 +290,10 @@ public class NonconformanceService {
             nonconformance.setOriginatingWorkOrder(aRequest.getWorkOrder());
             nonconformance.setTypeSrClass(aRequest.getNcTypeObject().getTypeSrClass());
             nonconformance.setCheckedStatus("O"); //lgh - 12/17/2015: This is being defaulted to O in udmNcProcess in Delphi. Not sure where and if it is ever changed.
+            //Set the HOLD At values to equal the Found at values.  
+            nonconformance.setHoldOperationCode(nonconformance.getOperationCode());
+            nonconformance.setHoldStepOrder(nonconformance.getStepOrder());
+            nonconformance.setHoldStepOrderSub(nonconformance.getStepOrderSub());            
         }
         
         nonconformanceDAO.saveNonconformance(nonconformance);
@@ -301,7 +305,11 @@ public class NonconformanceService {
         
         aRequest.setNcsn(nonconformance.getNcsn());
         aRequest.setNcnumber(nonconformance.getNcnumber());
-        
+        aRequest.setHoldOperationCode(nonconformance.getHoldOperationCode());
+        aRequest.setHoldStepOrder(nonconformance.getHoldStepOrder());
+        aRequest.setHoldStepOrderSub(nonconformance.getHoldStepOrderSub());
+        aRequest.setNcDateCreat(nonconformance.getNcDateCreat());
+                
         saveNcLines(aRequest.getNcline(), aRequest.getNcsn());
         saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn(), aRequest.getBusinessUnit());
         
@@ -637,10 +645,6 @@ public class NonconformanceService {
         nonconformance.setDateModified(dateUtils.getDateTime());
         nonconformance.setStepOrder(Long.valueOf(aRequest.getStepOrder()));  //String to long. 
         nonconformance.setStepOrderSub(Long.valueOf(aRequest.getStepOrderSub()));
-        //Set the HOLD At values to equal the Found at values.  
-        nonconformance.setHoldOperationCode(nonconformance.getOperationCode());
-        nonconformance.setHoldStepOrder(nonconformance.getStepOrder());
-        nonconformance.setHoldStepOrderSub(nonconformance.getStepOrderSub());
         
         nonconformance.setRevision(aRequest.getRevision() + 1);
         aRequest.setRevision(nonconformance.getRevision());
@@ -889,7 +893,11 @@ public class NonconformanceService {
             ncline.setBusinessUnit(aBusinessUnit);
             ncline.setNcLetter(ncLetter);
             ncline.setDefectQty(defect.getFailQty());
-            ncline.setLineQty(BigDecimal.valueOf(defect.getSerials().size()));
+            if (defect.getSerials().size() > 0) {
+                ncline.setLineQty(BigDecimal.valueOf(defect.getSerials().size()));
+            } else {
+                ncline.setLineQty(defect.getFailQty());
+            }
             ncline.setSerials(defect.getSerials());
             ncline.setDefectLocation(defect.getDefectLocation());
             ncline.setModLinkFrom(defect.getModLinkFrom());

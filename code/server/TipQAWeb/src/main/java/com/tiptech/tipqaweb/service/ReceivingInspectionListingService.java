@@ -36,9 +36,9 @@ public class ReceivingInspectionListingService {
                 }
             }
 
-            List<String> availableSerials = new LinkedList<String>();  
+            List<String> availableSerials = new LinkedList<>();  
             if (serials != null) {
-                availableSerials.addAll( Arrays.asList(serials)); //JPC 12/27/15 List of all serials from Host.
+                availableSerials.addAll(Arrays.asList(serials)); //JPC 12/27/15 List of all serials from Host.
             }
             List<String> usedSerials = new ArrayList();
 
