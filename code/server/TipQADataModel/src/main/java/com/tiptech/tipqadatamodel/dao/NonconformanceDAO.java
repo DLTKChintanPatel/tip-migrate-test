@@ -418,6 +418,23 @@ public class NonconformanceDAO extends BaseDAO {
         return record.size();
     }
     
+    public void deleteNcSerialCreate(NcSerialCreate traceableElement) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(traceableElement);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }     
+    }
+    
     public void saveNcSerialCreate(NcSerialCreate traceableElement) throws IllegalAccessException, InvocationTargetException {
         writeNcSerialCreate(traceableElement, true);
     }
