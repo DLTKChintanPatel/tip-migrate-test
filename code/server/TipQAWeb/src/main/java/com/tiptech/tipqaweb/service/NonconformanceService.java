@@ -539,23 +539,23 @@ public class NonconformanceService {
             customEmailValue = " Part Number: " + aNonconformance.getNcPn();
         }
         
-        if (!isNullorEmpty(aNonconformance.getNcPn())) {
+        if (!isNullorEmpty(aNonconformance.getWorkOrder())) {
             customEmailValue = " Work Order: " + aNonconformance.getWorkOrder();
         }
                 
-        if (!isNullorEmpty(aNonconformance.getNcPn())) {
+        if (!isNullorEmpty(aNonconformance.getNcPo())) {
             customEmailValue = " PO Number: " + aNonconformance.getNcPo();
         }
         
-        if (!isNullorEmpty(aNonconformance.getNcPn())) {
+        if (aNonconformance.getNcLn() != 0) {
             customEmailValue = " PO Line: " + aNonconformance.getNcLn();
         }
         
-        if (!isNullorEmpty(aNonconformance.getNcPn())) {
+        if (!isNullorEmpty(aNonconformance.getNcSupplier())) {
             customEmailValue = " Supplier: " + aNonconformance.getNcSupplier();
         }
         
-        if (!isNullorEmpty(aNonconformance.getNcPn())) {
+        if (!isNullorEmpty(aNonconformance.getCustomerNumber())) {
             customEmailValue = " Customer: " + aNonconformance.getCustomerNumber();
         }
         

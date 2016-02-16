@@ -207,7 +207,7 @@ public class EmailService {
     }
     
     private boolean canReceiveEmail(AcIds record, String moduleToEmail) {
-        boolean canReceiveEmail = false;
+        boolean canReceiveEmail = true;
         
         if (!StringHelper.isNullorEmpty(moduleToEmail)) {
             String propertyName = "receive" + moduleToEmail + "Email";
