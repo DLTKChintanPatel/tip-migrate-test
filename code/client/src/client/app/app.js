@@ -2,7 +2,6 @@ import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
 
-
 import Common from './common/common';
 import Components from './components/components';
 import AppComponent from './app.component';
@@ -44,7 +43,7 @@ let appModule = angular.module('app', [
         $logProvider.debuEnabled=true;
     })
     .config((restServiceProvider) => {
-        restServiceProvider.setBaseUrl('http://localhost:8080'); //http://localhost:8080
+        restServiceProvider.setBaseUrl(''); //http://localhost:8080
         restServiceProvider.setApiPath('/TipQAWeb/');
     })
     .config(['$httpProvider', ConfigureHttpProvider])
@@ -56,7 +55,7 @@ let appModule = angular.module('app', [
         PrintToConsole.active = true;
     }])
 
-    .run( ($state,$rootScope) => {
+    .run( ($state,$rootScope, $templateCache) => {
         "use strict";
         let deRegistrationCallback = $rootScope.$on('$stateChangeError',function(event, toState, toParams, fromState, fromParams, error) {
             event.preventDefault();
@@ -74,6 +73,11 @@ let appModule = angular.module('app', [
             $state.previousState = fromState;
         });
         $rootScope.$on('$destroy',deRegistrationCallback);
+        
+        // //http://opensourcesoftwareandme.blogspot.com/2014/02/safely-prevent-template-caching-in-angularjs.html
+        // $rootScope.$on('$viewContentLoaded', function() {
+        //     $templateCache.removeAll();
+        // });       
     });
 
 function ConfigureHttpProvider ($httpProvider) {

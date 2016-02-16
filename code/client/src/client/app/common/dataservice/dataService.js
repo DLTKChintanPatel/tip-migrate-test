@@ -28,12 +28,17 @@ class DataService {
     getUser() {
         return USER.get(this);
     }
-    doPut(api, queryData) {
+    doPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
         $log.info('DataService::doPut Url and parameters: ', [url, queryData]);
-
-        return HTTP.get(this).put(url, queryJson);
+        if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
+            $("#myLoadPanel").dxLoadPanel("instance").show();
+        }
+        return HTTP.get(this).put(url, queryJson).then(data =>{
+            $("#myLoadPanel").dxLoadPanel("instance").hide();
+            return data;                        
+        });
         /*
         var promise = HTTP.get(this).put(url, queryData).then( result => {
 
@@ -68,7 +73,7 @@ class DataService {
             throw 'getMemo::memoRequestDto missing mtsn';
         }
 
-        return this.doPut('memo', memoRequestDto);
+        return this.doPut('memo', memoRequestDto, true);
     }
     getNonConformanceReassignPersonOrApprovalGroup(queryData) {
         return this.doPut('findPersonOrApprGrp', queryData);
@@ -110,7 +115,7 @@ class DataService {
         return this.doPut('approveDeviceApproval', qryParms);
     }    
     getIpInspectionDetailsMemo(qryParms) {
-        return this.doPut('IPInspection/memotext', qryParms);
+        return this.doPut('IPInspection/memotext', qryParms, true);
     }
     checkTcLlDups(qryParms) {
         return this.doPut('traceableConfiguration/checkDupSNPNinLL', qryParms);
@@ -170,34 +175,25 @@ class DataService {
     // Start NonconformanceController
     //@RequestMapping(value = "/Nonconformances/CreateFromLinked", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO createNonconformanceFromLinked(@RequestBody NonconformanceLinkedCreateRequestDTO aRequest) {
-    nonconformanceCreateFromLinked() {
-        throw 'notimplemented';
-        const request = this.dto();
-        return this.doPut('url', request);
+    nonconformanceCreateFromLinked(request) {
+        return this.doPut('Nonconformances/CreateFromLinked', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/Create", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO createNonconformance(@RequestBody NonconformanceDTO aRequest) {
-    nonconformanceCreate() {
-        throw 'notimplemented';
-        const request = this.dto();
-        return this.doPut('url', request);
+    nonconformanceCreate(request) {
+        return this.doPut('Nonconformances/Create', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/Update", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO updateNonconformance(@RequestBody NonconformanceDTO aRequest) {
-    nonconformanceUpdate() {
-        throw 'notimplemented';
-        const request = this.dto();
-        return this.doPut('url', request);
+    nonconformanceUpdate(request) {
+        return this.doPut('Nonconformances/Update', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/Get", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO getNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
-    nonconformanceGet() {
-        throw 'notimplemented';
-        //var request =
-
+    getNonConformances(request) {
         return this.doPut('Nonconformances/Get', request);
     }
 
@@ -215,34 +211,26 @@ class DataService {
 
     //@RequestMapping(value = "/Nonconformances/ProcessToNextStatus", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO processToNextStatus(@RequestBody NonconformanceDTO aRequest) {
-    nonconformanceProcessToNextStatus() {
-        throw 'notimplemented';
-        const request = this.dto();
+    nonconformanceProcessToNextStatus(request) {
         return this.doPut('Nonconformances/ProcessToNextStatus', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/getNcType", method = RequestMethod.PUT)
     //public @ResponseBody NcType getNcType(@RequestBody NcTypeRequestDTO aRequest) {
-    nonconformanceGetNcType() {
-        throw 'notimplemented';
-        const request = this.dto();
-        return this.doPut('url', request);
+    nonconformanceGetNcType(request) {
+        return this.doPut('Nonconformances/getNcType', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/DefectCodes", method = RequestMethod.PUT)
     //public @ResponseBody List<DefectCodeResponseDTO> getDefectCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
-    nonconformanceDefectCodes() {
-        throw 'notimplemented';
-        const request = this.dto();
-        return this.doPut('url', request);
+    nonconformanceDefectCodes(request) {
+        return this.doPut('Nonconformances/DefectCodes', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/DefectLocations", method = RequestMethod.PUT)
     //public @ResponseBody List<DefectLocationResponseDTO> getDefectLocations(@RequestBody SimpleCodeRequestDTO aRequest) {
-    nonconformanceDefectLocations() {
-        throw 'notimplemented';
-        const request = this.dto();
-        return this.doPut('url', request);
+    nonconformanceDefectLocations(request) {
+        return this.doPut('Nonconformances/DefectLocations', request);
     }
 
     //@RequestMapping(value = "/PortalNonconformances", method = RequestMethod.PUT)
@@ -296,7 +284,7 @@ class DataService {
 
     // Stop nonconformance
     getAdhocAttachment(attachmentRequest) {
-        return this.doPut('getAttachment', attachmentRequest);
+        return this.doPut('getAttachment', attachmentRequest, true);
     }
     saveInspection(saveRequest) {
         return this.doPut('IPInspection/save', saveRequest);

@@ -40,17 +40,18 @@
                 </ul>
             </div>
         </div>
-        <div class="col-sm-7">
+        <div class="col-sm-6">
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.showHeaderClick()">Show Header</button>
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.navToTCDetail()">IP Configuration</button>
-            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows" ng-disabled="vm.ipInspection.isIpClosed()">Manage Rows</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-show="vm.isSerialized" ng-click="vm.navToTCDetail()">IP Configuration</button>
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows" 
+                ng-disabled="vm.ipInspection.isIpClosed() || (vm.changedRow.measurementType === 'A'  && vm.changedRow.preloadQtyType === '1')">Manage Rows</button>
 
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" 
                 ng-disabled="vm.ipInspection.isIpClosed()" ng-click="vm.setupInsertCriteriaClick()">Insert Criteria</button>
         </div>
-        <div class="col-sm-2">
+        <div class="col-sm-3">
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()" ng-disabled="vm.ipInspection.isIpClosed()">Save</button>
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed()">Complete</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed()">IP Complete</button>
         </div>
     </div>
     <!--image and text boxes-->

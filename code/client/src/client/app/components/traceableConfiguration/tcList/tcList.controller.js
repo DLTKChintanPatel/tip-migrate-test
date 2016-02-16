@@ -14,13 +14,13 @@ class TcListController extends TraceableConfigurationController {
         this.gridInstance = null;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
-        this.fromIP = this.$state.previousState.name === 'app.ipinspection.ipinspectiondetail';
         this.ipStateData = null;
         this.ipSerials = null;
         if ($stateParams.data){
             this.ipStateData = angular.isDefined($stateParams.data.ipStateData) ? $stateParams.data.ipStateData : null;
             this.ipSerials = angular.isDefined($stateParams.data.serials) ? $stateParams.data.serials : null;            
         }
+        this.fromIP = this.ipStateData ? true : false; //this.$state.previousState.name === 'app.ipinspection.ipinspectiondetail';
         this.activate();
     }
 

@@ -11,12 +11,13 @@ class IpInspectionListService
     return this.dataService.getIpInspectionListing().then(result => result.data);
   }
 
-  getIpInspectionListingColumnDefinitions(){
+  getIpInspectionListingColumnDefinitions(isSerailized){
       return [
           {
               alignment: "center",
               dataField: 'serialNum',
-              caption: 'Serial Number'
+              caption: 'Serial Number',
+              visible: isSerailized
           },{
               alignment: "center",
               dataField: 'ipsn',

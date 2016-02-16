@@ -32,9 +32,9 @@ class NcHeaderController extends NonConformanceController {
             this.ncStatus = temp.ncStatus;
             this.serialNumbers = temp.serialNumbers;
         } else if (this.fromNcCreate) {
-            this.data = this.ncCreateObj;
-            this.ncStatus = this.ncCreateObj.ncStatus;
-            this.serialNumbers = lodash.map(this.ncCreateObj.serialMaster, function(serial) {
+            this.data = this.ncCreateObj.ncData;
+            this.ncStatus = this.ncCreateObj.ncData.ncStatus;
+            this.serialNumbers = lodash.map(this.ncCreateObj.ncData.serialMaster, function(serial) {
                 return serial.serialNumber;
             });
         } else if (this.fromNcSerialNumberList) {
@@ -49,9 +49,9 @@ class NcHeaderController extends NonConformanceController {
                 this.serialNumbers = temp.serialNumbers;
             }
             if (this.ncCreateObj) {
-                this.data = this.ncCreateObj;
-                this.ncStatus = this.ncCreateObj.ncStatus;
-                this.serialNumbers = lodash.map(this.ncCreateObj.serialMaster, function(serial) {
+                this.data = this.ncCreateObj.ncData;
+                this.ncStatus = this.ncCreateObj.ncData.ncStatus;
+                this.serialNumbers = lodash.map(this.ncCreateObj.ncData.serialMaster, function(serial) {
                     return serial.serialNumber;
                 });
             }
@@ -61,6 +61,7 @@ class NcHeaderController extends NonConformanceController {
             $log.error("data didn't get populated from closure or create data");
             this.navigateToList();
         }
+        this.isSerialized = this.data.ncSerials === 'T';
     }
     onclickReassign(selecteditems) {
         $log.info('Reassign Onclick');

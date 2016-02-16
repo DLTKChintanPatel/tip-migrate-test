@@ -75,9 +75,9 @@
                 <div class="col-sm-12">
                     <div class="form-group">
                         <label class="control-label text-right">Quantity</label>
-                        <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.ncLineItem.lineQty">
+                        <input type="number" class="form-control input-sm" min="0" id="" ng-readonly="vm.isSerialized" ng-model="vm.ncLineItem.lineQty">
                         <label class="control-label text-right">Defect Quantity</label>
-                        <input type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.ncLineItem.defectQty">
+                        <input type="number" class="form-control input-sm" min="0" id="" placeholder="" ng-model="vm.ncLineItem.defectQty">
                     </div>
                 </div>
             </div>
@@ -124,7 +124,7 @@
                 </div>
             </div>
             <!--end right well-->
-            <button class="btn center-block" ng-click="vm.clickAllocateDeallocate()">Allocate / Deallocate</button>
+            <button class="btn center-block" ng-click="vm.clickAllocateDeallocate()" ng-show="vm.isSerialized">Allocate / Deallocate</button>
         </div>
         <!--end right main column-->
     </div>

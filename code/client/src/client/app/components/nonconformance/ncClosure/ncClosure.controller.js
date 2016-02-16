@@ -124,6 +124,7 @@ class NcClosureController extends NonConformanceController {
         this.isTaskPlanHidden = false;
         this.isReassignDisabled = false;
         this.isProcessDisabled = false;
+        this.isSerialized = false;
 
         var nonconformCloseRequestDto = new NonconformCloseRequestDto();
 
@@ -200,6 +201,7 @@ class NcClosureController extends NonConformanceController {
             this.ncNumber = this.domain.nonconformCloseResponseDto.ncnumber || '';
             this.ncQtyNc = this.domain.nonconformCloseResponseDto.ncQtyNc || '';
             this.ncStatus = this.domain.nonconformCloseResponseDto.ncStatus || '';
+            this.isSerialized = this.domain.nonconformCloseResponseDto.ncSerials === 'T';
 
             //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
             if (this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'cls') {

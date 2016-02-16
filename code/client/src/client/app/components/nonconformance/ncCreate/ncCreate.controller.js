@@ -17,6 +17,8 @@ class NcCreateController extends NonConformanceController {
             attachmentGrp: 0
         };
         
+        this.isSerialized = false;
+        
         if ($stateParams.ncCreateObj == null) {
 
             this.name = 'nccreate';
@@ -30,6 +32,9 @@ class NcCreateController extends NonConformanceController {
             this.defectLocationsLoaded = false;
             this.ncParam = $stateParams.nonconformanceListDto;
             this.ncSerial = $stateParams.ncSerial;
+            if (this.ncSerial) {
+                this.isSerialized = this.ncSerial.length > 0;
+            }
             this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
             this.loginId = this.$state.$current.locals.globals.user.getLoginId();
             this.hostData = this.$state.$current.locals.globals.user.getUserData();
@@ -37,8 +42,9 @@ class NcCreateController extends NonConformanceController {
 
             this.fromNCList = this.$state.previousState.name === 'app.nonconformance.nclist';
             this.fromNCSerial = this.$state.previousState.name === 'app.nonconformance.ncserialnumbersassign';
-            this.fromIP = this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
+            this.fromNcQtySelect = this.$state.previousState.name === 'app.nonconformance.ncqtyselect'; 
             this.ipStateData = this.$stateParams.ipStateData;  
+            this.fromIP = this.ipStateData ? true : false;  //this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
             this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
             this.currentNumber = 0;
             this.letterHighest = 'A';
@@ -56,6 +62,7 @@ class NcCreateController extends NonConformanceController {
                 "defectCode": '',
                 "loginid": this.loginId,
                 "defectQty": 0,
+                "lineQty": 0,                
                 "description": '',
                 "nclineMtsn": 0,
                 "attachmentGrp": 0,
@@ -75,20 +82,35 @@ class NcCreateController extends NonConformanceController {
                 this.ncData.ncType = this.hostData.ncType;
                 this.ncData.ncTypeRev = 0;
                 this.ncData.ncnumber = this.ncData.ncType + '-NEW';
+                this.ncData.seralized = this.isSerialized; //this.ncSerial && this.ncSerial.length > 0;
                 this.ncData.workOrder = this.hostData.orderNum;
                 this.ncData.operationCode = this.hostData.operation;
                 this.ncData.stepOrder = this.hostData.stepOrder;
                 this.ncData.stepOrderSub = this.hostData.subStepOrder;
                 this.ncData.ncDrawRev = this.hostData.drawingRev;
                 this.ncData.ncDrawNum = this.hostData.drawingNum;
-                this.ncData.ncLotQty = this.hostData.lotQty;
-                this.ncData.ncQtyInsp = this.hostData.inspectionQty;
-                if (!this.ncData.ncQtyInsp) {
-                    this.ncData.ncQtyInsp = this.hostData.serials.length;
+                if (this.ncParam.lotQty) {
+                    this.ncData.ncLotQty = this.ncParam.lotQty; 
+                } else {
+                    this.ncData.ncLotQty = this.hostData.lotQty;
                 }
-                this.ncData.ncQtyNc = this.hostData.ncQty;
+                if (this.ncParam.ncQty) {
+                    this.ncData.ncQtyNc = this.ncParam.ncQty;
+                } else {
+                    this.ncData.ncQtyNc = this.hostData.ncQty;
+                }
                 if (!this.ncData.ncQtyNc) {
-                    this.ncData.ncQtyNc = this.ncSerial.length;
+                    if (this.ncSerial)
+                        this.ncData.ncQtyNc = this.ncSerial.length;
+                }
+                if (this.ncParam.inspectionQty) {
+                    this.ncData.ncQtyInsp = this.ncParam.inspectionQty;                    
+                } else {
+                    this.ncData.ncQtyInsp = this.hostData.inspectionQty;
+                }
+                if (!this.ncData.ncQtyInsp) {
+                    if (this.hostData.serials)
+                        this.ncData.ncQtyInsp = this.hostData.serials.length;
                 }
                 this.ncData.ncFactoryCode = this.hostData.factory;
                 this.ncData.ncLocation = this.hostData.location;
@@ -105,8 +127,12 @@ class NcCreateController extends NonConformanceController {
                 this.ncData.workCenter = this.hostData.workCenter;
                 this.ncData.loginId = this.loginId;
                 this.ncData.ncWhoResp = this.loginId;
-                this.ncData.seralized = this.ncSerial.length > 0;
                 if (this.fromIP) {
+                    if (this.ncParam.isSerialized === false) {
+                        this.ncData.ncLotQty = this.ncParam.lotQty;
+                        this.ncData.ncQtyNc = this.ncParam.lotQty;
+                        this.ncData.ncQtyInsp = this.ncParam.lotQty;
+                    }
                     this.ncData.modLinkSn = this.ncParam.modLinkSn;
                     this.ncData.modLinkFrom = this.ncParam.modLinkFrom;
                     this.ncData.ncType = this.ncParam.ncType; 
@@ -114,7 +140,7 @@ class NcCreateController extends NonConformanceController {
                     this.ncData.defects = this.ncParam.defects;
                     
                     this.createNCDataFromLinked(this.ncData);
-                } else if (this.fromNCSerial) {
+                } else if (this.fromNCSerial || this.fromNcQtySelect) {
                     this.ncData.serialCreate = [];
                     this.ncData.ncline = [
                         {
@@ -258,7 +284,7 @@ class NcCreateController extends NonConformanceController {
     clickShowHeader() {
         $log.info('clickShowHeader');
 
-        this.navigateToHeader(null, this.ncData);
+        this.navigateToHeader(null, this);  //this.ncData
     }
     
     clickSave() {
@@ -436,6 +462,7 @@ class NcCreateController extends NonConformanceController {
             }
             this.refreshViewAfterDataLoad();
             this.ncDataLoaded = true;
+            this.isSerialized = data.seralized;
         });
     }
     
@@ -653,7 +680,11 @@ class NcCreateController extends NonConformanceController {
     }
     
     updateNCValues() {
-        this.ncLineItem.lineQty = this.getNCLine(this.getLetterFromNumber(this.currentNumber)).serials.length;
+        if (this.isSerialized) {
+            this.ncLineItem.lineQty = this.getNCLine(this.getLetterFromNumber(this.currentNumber)).serials.length;
+        } else {
+            this.ncLineItem.lineQty = this.getNCLine(this.getLetterFromNumber(this.currentNumber)).lineQty;
+        }
         if (this.defectCodes) {
             for (let i = 0; i < this.defectCodes.length; i++) {
                 if (this.defectCodes[i].defectCodes == this.ncLineItem.defectCode) {
@@ -683,26 +714,37 @@ class NcCreateController extends NonConformanceController {
                 message = message.concat(`You have not allocated ${data.serialMaster[i].serialNumber} to a letter yet.\n`);
             }
         }
+        let sumLineQty = 0;
         for (let i = 0; i < data.ncline.length; i++) {
+            sumLineQty += data.ncline[i].lineQty;
             if (!data.ncline[i].defectCode) {
                 message = message.concat(`Defect code is blank for letter ${data.ncline[i].ncLetter}\n`);
             }
-        }
-        for (let i = 0; i < data.ncline.length; i++) {
             if (!data.ncline[i].defectLocation) {
                 message = message.concat(`Defect location is blank for letter ${data.ncline[i].ncLetter}\n`);
             }
-        }
-        for (let i = 0; i < data.ncline.length; i++) {
             if (!data.ncline[i].description) {
                 message = message.concat(`Nonconformance description is blank for letter ${data.ncline[i].ncLetter}\n`);
-            }
-        }
-        for (let i = 0; i < data.ncline.length; i++) {
-            if (data.ncline[i].serials.length < 1) {
+            }           
+            if (this.isSerialized && data.ncline[i].serials.length < 1) {
                 message = message.concat(`You have not allocated any serials for letter ${data.ncline[i].ncLetter}\n`);
+            }            
+            if (data.ncline[i].defectQty < data.ncline[i].lineQty) {
+                message = message.concat(`Defect Quantity must be greater than or equal to Quantity for letter ${data.ncline[i].ncLetter}\n`);                
             }
+            if (!this.isSerialized) {
+                if (data.ncline[i].lineQty <= 0) {
+                    message = message.concat(`Quantity must be greater than zero for letter ${data.ncline[i].ncLetter}\n`);                                    
+                }    
+                if (data.ncline[i].lineQty > this.ncData.ncQtyNc) {
+                    message = message.concat(`Quantity must be equal to or less than the quantity Nonconforming (${data.ncQtyNc}) for letter ${data.ncline[i].ncLetter}\n`);                                    
+                }    
+            } 
         }
+        if (sumLineQty < this.ncData.ncQtyNc) {
+            message = message.concat(`The Sum Quantity of all the lettered line items (Item A, Item B, etc.) must be greater than or equal to the Quantity Nonconforming.\n`);                                                
+        }
+        
         if (message != '') {
             window.alert(message);
         }

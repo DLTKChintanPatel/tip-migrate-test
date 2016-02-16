@@ -5,6 +5,7 @@ import IpInspectionController from '../ipinspection.controller';
 class IpshowheaderController extends IpInspectionController {
     constructor(dataService, $state, $stateParams, $q, ipInspection){
         super('ipshowheader', dataService, $state, $stateParams, $q, ipInspection, false);
+        this.isSerialized = super.getUser().getIsSerialized();
 	}
 
     onclickTrace(selecteditems){
