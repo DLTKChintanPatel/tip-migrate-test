@@ -172,4 +172,22 @@ public final class PropertyHelper {
         BeanUtils.copyProperties(source, target, ignoreProperties);
     }
     
+    //case insensitive compare of property names. if there is more than one property that differs only by case the first matched will be used.
+    public static <T> boolean checkPropertyValueByName(Object anObject, String aPropertyName, T aValue) {
+        final BeanWrapper src = new BeanWrapperImpl(anObject);
+        java.beans.PropertyDescriptor[] pds = src.getPropertyDescriptors();
+        String validName = "";
+        
+        for (java.beans.PropertyDescriptor pd : pds) {
+            if (pd.getName().equalsIgnoreCase(aPropertyName)) {
+                validName = pd.getName();
+                break;
+            }
+        }
+        
+        Object testValue = src.getPropertyValue(validName);
+        
+        return aValue.equals(testValue);
+    }
+    
 }

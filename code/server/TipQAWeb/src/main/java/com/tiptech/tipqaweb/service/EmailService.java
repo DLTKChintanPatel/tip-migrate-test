@@ -1,0 +1,275 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.service;
+
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.EmailDAO;
+import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GEmailMsg;
+import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Objects;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+/**
+ *
+ * @author lgh
+ */
+
+@Service
+@Scope("singleton")
+public class EmailService {
+    @Autowired
+    private EmailDAO emailDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private FindPersonOrApprGrpDAO findPersonOrApprGrpDAO;
+    
+    public void createEmailRecord(String documentNumber, String module, String whoResp, String status, 
+                                  String loginId, String businessUnit, String memoText, List<String> ccUsers, 
+                                  String value, long docSn, long mtsn, BigDecimal qtyNc, Date dateResponseDue,
+                                  Date dateExtended, Date dateActionDue, boolean canActivateParallelEmails,
+                                  boolean canActivateReleaseNotification) throws Exception {
+        
+        String messageText = "";
+        boolean canSendPrimaryEmail = false;
+        boolean canSendCCEmail = false;
+        String whoRespFormattedName = "";
+        String whoRespEmail = "";
+        String whoByFormattedName = "";
+        String whoByEmail = "";
+        String primaryLogins = "";
+        String ccLogins = "";
+        AcIds loginRecord;
+        List<ApprovalGroupToLoginDTO> approvalGroupToLogins;
+        
+        if (!isApprovalGroup(whoResp)) {
+            loginRecord = getLoginInfo(whoResp, "");
+            
+            if (Objects.nonNull(loginRecord)) {
+                whoRespFormattedName = loginRecord.getFirstname().trim() + " " + loginRecord.getLastname().trim();
+                whoRespEmail = loginRecord.getEmail();
+
+                if (StringHelper.isNullorEmpty(whoRespEmail)) {
+                    whoRespEmail = "Email not on file";
+                }
+                
+                canSendPrimaryEmail = canReceiveEmail(loginRecord, module);
+                
+                if (canSendPrimaryEmail) {
+                    primaryLogins = whoResp;
+                }
+            }
+        } else {
+            approvalGroupToLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(whoResp, module, businessUnit);
+            String comma = "";
+            if (Objects.nonNull(approvalGroupToLogins)) { 
+                canSendPrimaryEmail = true;
+                for (ApprovalGroupToLoginDTO dto : approvalGroupToLogins) {
+                    whoRespFormattedName = whoRespFormattedName + comma + dto.getFirstName() + " " + dto.getLastName();
+                    
+                    if (comma.isEmpty()) {
+                        comma = ", ";
+                    }
+                    
+                    if (dto.isUseAsPrimary()) {
+                        if (!primaryLogins.isEmpty()) {
+                            primaryLogins = primaryLogins + System.lineSeparator();
+                        }
+                        primaryLogins = primaryLogins + dto.getLoginId();
+                    } else {
+                        if (!ccLogins.isEmpty()) {
+                            ccLogins = ccLogins + System.lineSeparator();
+                        }
+                        ccLogins = ccLogins + dto.getLoginId();
+                    }  
+                }
+            }
+        }
+        
+        loginRecord = getLoginInfo(loginId, "");
+            
+        if (Objects.nonNull(loginRecord)) {
+            whoByFormattedName = loginRecord.getFirstname().trim() + " " + loginRecord.getLastname().trim();
+            whoByEmail = loginRecord.getEmail();
+
+            if (StringHelper.isNullorEmpty(whoRespEmail)) {
+                whoByEmail = "Email not on file";
+            }
+        }
+        
+        if (Objects.nonNull(ccUsers)) {
+            
+            List<String> tempCCList = new ArrayList();
+
+            for (String ccUser : ccUsers) {
+                if (!tempCCList.contains(ccUser)) {
+                    if (!isApprovalGroup(ccUser)) {
+                        loginRecord = getLoginInfo(whoResp, module);
+
+                        if (Objects.nonNull(loginRecord)) {
+                            tempCCList.add(ccUser);
+                            canSendCCEmail = true;
+                        }  
+                    } else {
+                        approvalGroupToLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(ccUser, module, businessUnit);
+
+                        if (Objects.nonNull(approvalGroupToLogins)) {
+                            canSendCCEmail = true;
+                            for (ApprovalGroupToLoginDTO dto : approvalGroupToLogins) {
+                                if (!tempCCList.contains(dto.getLoginId())) {
+                                    tempCCList.add(dto.getLoginId());
+                                }
+                            }   
+                        }   
+                    }
+                }
+            }  
+            
+            ccLogins = ""; //lgh 2/10/2016: not sure why we don't append if there are existing, but in Delphi we wipe out any existing values.
+            
+            for (String user : tempCCList) {
+                if (!ccLogins.isEmpty()) {
+                    ccLogins = ccLogins + System.lineSeparator();
+                }
+                ccLogins = ccLogins + user;
+            }
+        }
+        
+        if ("NC".equalsIgnoreCase(module)) {
+            messageText = generateNcEmailText(documentNumber, value, qtyNc, status, businessUnit, whoResp, whoRespFormattedName,
+                                                whoRespEmail, loginId, whoByFormattedName, whoByEmail, memoText, mtsn);
+        }
+        
+        if (canSendPrimaryEmail || canSendCCEmail) {
+            writeEmailRecord(whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn, mtsn, canActivateParallelEmails, "");
+        }
+        
+    }
+    
+    public void writeEmailRecord(String recipient, String recType, String msgType, String msgText, String primaryLogins, String ccLogins,
+                                String businessUnit, String aReportType, long docSn, long mtsn, boolean canActivateParallelEmails, String siteCode) throws Exception {
+    
+        if (!canActivateParallelEmails && docSn > 0) {
+            emailDAO.updateEmailMsg(docSn, msgType, businessUnit);
+        }
+        
+        GEmailMsg emailRecord = new GEmailMsg();
+        
+        emailRecord.setRecipientCode(recipient);
+        emailRecord.setRecipientType(recType);
+        emailRecord.setMessageType(msgType);
+        
+        if (msgText.length() > 255) {
+            emailRecord.setMessageText(msgText.substring(1, 255));
+            if (msgText.length() <= 510) {
+                emailRecord.setMessageText2(msgText.substring(256, msgText.length()));
+            } else {
+                emailRecord.setMessageText2(msgText.substring(256, 490) + " [Message Too Large]");
+            }   
+        } else {
+            emailRecord.setMessageText(msgText);
+        }
+
+        emailRecord.setPrimaryLogins(primaryLogins);
+        emailRecord.setCcLogins(ccLogins);
+        emailRecord.setBusinessUnit(businessUnit);
+        emailRecord.setReportType(aReportType);
+        emailRecord.setDocumentSn(docSn);
+        emailRecord.setMessageMtsn(mtsn);
+        
+        emailRecord.setRStatus("A");
+        emailRecord.setEnteredDate(dateUtils.getDateTime());
+        
+        emailRecord.setSiteCode(siteCode);
+        
+        emailDAO.insertEmailMsg(emailRecord);
+        
+        //TODO lgh: handle attachments
+    }
+    
+    private boolean canReceiveEmail(AcIds record, String moduleToEmail) {
+        boolean canReceiveEmail = true;
+        
+        if (!StringHelper.isNullorEmpty(moduleToEmail)) {
+            String propertyName = "receive" + moduleToEmail + "Email";
+
+            canReceiveEmail = PropertyHelper.checkPropertyValueByName(record, propertyName, "T");
+        }
+        
+        return canReceiveEmail;
+    }
+    
+    private AcIds getLoginInfo(String aLoginId, String moduleToEmail) {
+        AcIds record = businessUnitDAO.getAcIds(aLoginId);
+        
+        if (!canReceiveEmail(record, moduleToEmail)) {
+            record = null;
+        }
+
+        return record;
+    }
+    
+    private boolean isApprovalGroup(String aValue) {
+        return aValue.equals(aValue.toUpperCase());
+    }
+    
+    private String generateNcEmailText(String documentNumber, String value, BigDecimal qtyNc, String status, String businessUnit, 
+                                        String whoResp, String whoRespFormattedName, String whoRespEmail, String loginId, String whoByFormattedName,
+                                        String whoByEmail, String memoText, long mtsn) {
+        String emailText = "NC document" + " " + documentNumber;
+        
+        if (!StringHelper.isNullorEmpty(value)) {
+            emailText = emailText + value;
+        }
+        
+        emailText = emailText + " Quantity NC " + qtyNc.toString();
+        
+        emailText = emailText + " at Status " + status +
+          " in Business Unit " +  businessUnit +
+          " was assigned to " +  whoResp +
+          " ( " + whoRespFormattedName;
+        
+        if (!StringHelper.isNullorEmpty(whoRespEmail)) {
+            emailText = emailText + " - " + whoRespEmail;
+        }
+        
+        emailText = emailText + " ) ";
+        
+        emailText = emailText + " by " + loginId + " ( " + whoByFormattedName;
+        
+        if (!StringHelper.isNullorEmpty(whoByEmail)) {
+            emailText = emailText + " - " + whoByEmail;
+        }        
+        
+        emailText = emailText + " ) ";
+        
+        emailText = emailText + " on " + dateUtils.getDateTime().toString();
+        
+        if ((StringHelper.isNullorEmpty(memoText)) && mtsn == 0) {
+            emailText = emailText + " without comment.";
+        } else {
+            emailText = emailText + " with the following comments: " + memoText;    
+        }
+        
+        return emailText;
+    }
+}

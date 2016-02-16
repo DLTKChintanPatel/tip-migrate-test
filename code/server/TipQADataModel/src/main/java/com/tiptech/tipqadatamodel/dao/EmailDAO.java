@@ -1,0 +1,79 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GEmailMsg;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author lgh
+ */
+
+@Repository
+@Transactional
+public class EmailDAO extends BaseDAO {
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    public void updateEmailMsg(long docSn, String msgType, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("UPDATE G_EMAIL_MSG SET R_STATUS = 'D' ");
+        sql.append(" WHERE DOCUMENT_SN = :DOCUMENT_SN ");
+        sql.append(" AND MESSAGE_TYPE = :MESSAGE_TYPE ");
+        sql.append(" AND BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append(" AND R_STATUS = 'A' ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameter("DOCUMENT_SN", docSn);
+        query.setParameter("MESSAGE_TYPE", msgType);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        
+        query.executeUpdate();
+    }
+    
+    public void insertEmailMsg(GEmailMsg anEmail) throws Exception {
+        Transaction tx = null;
+        ZNextId zNextIdGEmailMsg = null;
+        
+        Session session = sessionFactory.openSession();
+        if (anEmail.getMsgId() == 0) {
+            zNextIdGEmailMsg = getNext("G_EMAIL_MSG", anEmail.getBusinessUnit(), "MSG_ID", session);
+            anEmail.setMsgId(zNextIdGEmailMsg.getNextId());
+        }
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(anEmail);
+            if (zNextIdGEmailMsg != null) {
+                saveNext(zNextIdGEmailMsg, session);
+            }
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+    }
+    
+    public GEmailMsg getEmailMsg(long GEmailMsgPk) {
+     
+        return null;
+    }
+
+}

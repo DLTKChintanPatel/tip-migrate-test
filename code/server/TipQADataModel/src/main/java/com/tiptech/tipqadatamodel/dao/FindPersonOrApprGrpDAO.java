@@ -1,8 +1,10 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.FindApprGrpResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindPersonResponseDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.SQLQuery;
@@ -126,6 +128,39 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         //Convert query response to return type:
         for (Object[] queryResponse : queryResponseList) {
             response.add(new FindApprGrpResponseDTO(queryResponse));
+        }
+        return response;
+    }
+    
+    public List<ApprovalGroupToLoginDTO> getApprovalGroupToLogins(String approvalGroup, String module, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("SELECT G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP, ");
+        sql.append(" G_APPR_GROUPS_TO_LOGIN_REL.LOGINID, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, ");
+        sql.append(" G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_PRIMARY ");
+        sql.append(" FROM G_APPR_GROUPS_TO_LOGIN_REL, AC_IDS ");
+        sql.append(" WHERE (G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP = :APPROVAL_GROUP) ");
+        sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = :APPLIES_TO_MODULE) ");
+        sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.LOGINID = AC_IDS.LOGINID) ");
+        
+        if (!StringHelper.isNullorEmpty(module)) {
+            sql.append(" AND (AC_IDS.RECEIVE_").append(module).append("_EMAIL = 'T') ");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameter("APPROVAL_GROUP", approvalGroup);
+        query.setParameter("APPLIES_TO_MODULE", module);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        List<ApprovalGroupToLoginDTO> response = new ArrayList();
+        //Convert query response to return type:
+        for (Object[] queryResponse : queryResponseList) {
+            response.add(new ApprovalGroupToLoginDTO(queryResponse));
         }
         return response;
     }

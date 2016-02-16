@@ -74,7 +74,13 @@ public class NonconformanceClosureService {
     private SnProcService snProcService;
     
     @Autowired
-    private DateUtils dateUtils;    
+    private DateUtils dateUtils;  
+    
+    @Autowired
+    private AgingService agingService;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
         String businessUnit = request.getBusinessUnit();
@@ -180,6 +186,7 @@ public class NonconformanceClosureService {
         }
         //Get and update nonconform table row:
         Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
+        String originalStatus = nonconformToUpdate.getNcStatus();
         nonconformToUpdate.setNcStatus("CLS");
         nonconformToUpdate.setNcDateCls(dateUtils.getCurrentDBDate());
         nonconformToUpdate.setNcDeptResp(userDAO.getDeptForUser(businessUnit, loginId));
@@ -244,6 +251,11 @@ public class NonconformanceClosureService {
         nonconformToUpdate.setLastEscLoginid("");
         nonconformToUpdate.setEscsn(null);
         nonconformanceClosureDAO.commitChanges(nonconformToUpdate);
+        
+        agingService.saveAgingInfo("NC", nonconformToUpdate.getNcsn(), originalStatus, nonconformToUpdate.getNcStatus(), 
+                            nonconformToUpdate.getNcWhoResp(), nonconformToUpdate.getNcDeptResp(), nonconformToUpdate.getNcRev(),
+                            null, userInfo.getLoginId(), nonconformToUpdate.getBusinessUnit());
+        
         response.setSuccess("T");
         return response;
     }
