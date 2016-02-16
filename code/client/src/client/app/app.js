@@ -43,7 +43,7 @@ let appModule = angular.module('app', [
         $logProvider.debuEnabled=true;
     })
     .config((restServiceProvider) => {
-        restServiceProvider.setBaseUrl(''); //http://localhost:8080
+        restServiceProvider.setBaseUrl('http://localhost:8080'); //http://localhost:8080
         restServiceProvider.setApiPath('/TipQAWeb/');
     })
     .config(['$httpProvider', ConfigureHttpProvider])
@@ -74,7 +74,9 @@ let appModule = angular.module('app', [
         });
         $rootScope.$on('$destroy',deRegistrationCallback);
         
+        //Trying to resolve the problem of Chrome caching html.
         // //http://opensourcesoftwareandme.blogspot.com/2014/02/safely-prevent-template-caching-in-angularjs.html
+        //Causes problems with ncReassign. 
         // $rootScope.$on('$viewContentLoaded', function() {
         //     $templateCache.removeAll();
         // });       

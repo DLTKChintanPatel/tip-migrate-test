@@ -13,6 +13,7 @@ class DataService {
         Q.set(this, $q);
 
         HTTP.set(this, $http);
+        this.xhr = 0;
     }
     isUndefinedOrNull(obj) {
         return !angular.isDefined(obj) || obj === null;
@@ -28,16 +29,33 @@ class DataService {
     getUser() {
         return USER.get(this);
     }
+    updateRequests(hideLoadPanel) {
+        if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
+            this.xhr++;
+            $("#myLoadPanel").dxLoadPanel("instance").show();
+        }
+    }
+    updateReponses(hideLoadPanel) {
+        if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
+            this.xhr--;
+            if (this.xhr < 0)
+                this.xhr = 0;
+            if (this.xhr == 0) {
+                $("#myLoadPanel").dxLoadPanel("instance").hide();                
+            }
+        }                    
+    }
     doPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
         $log.info('DataService::doPut Url and parameters: ', [url, queryData]);
-        if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
-            $("#myLoadPanel").dxLoadPanel("instance").show();
-        }
+        this.updateRequests(hideLoadPanel);
         return HTTP.get(this).put(url, queryJson).then(data =>{
-            $("#myLoadPanel").dxLoadPanel("instance").hide();
+            this.updateReponses(hideLoadPanel);
             return data;                        
+        }, response =>{            
+            this.updateReponses(hideLoadPanel);
+            return Q.get(this).reject(response); 
         });
         /*
         var promise = HTTP.get(this).put(url, queryData).then( result => {

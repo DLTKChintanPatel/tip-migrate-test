@@ -32,9 +32,6 @@ class NcCreateController extends NonConformanceController {
             this.defectLocationsLoaded = false;
             this.ncParam = $stateParams.nonconformanceListDto;
             this.ncSerial = $stateParams.ncSerial;
-            if (this.ncSerial) {
-                this.isSerialized = this.ncSerial.length > 0;
-            }
             this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
             this.loginId = this.$state.$current.locals.globals.user.getLoginId();
             this.hostData = this.$state.$current.locals.globals.user.getUserData();
@@ -46,6 +43,14 @@ class NcCreateController extends NonConformanceController {
             this.ipStateData = this.$stateParams.ipStateData;  
             this.fromIP = this.ipStateData ? true : false;  //this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
             this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
+            if (this.fromIP) {
+                this.isSerialized = this.ncParam.isSerialized;
+            } else {
+                if (this.ncSerial) {
+                    this.isSerialized = this.ncSerial.length > 0;
+                }
+            }
+            
             this.currentNumber = 0;
             this.letterHighest = 'A';
             this.defectCode = {};
@@ -89,12 +94,12 @@ class NcCreateController extends NonConformanceController {
                 this.ncData.stepOrderSub = this.hostData.subStepOrder;
                 this.ncData.ncDrawRev = this.hostData.drawingRev;
                 this.ncData.ncDrawNum = this.hostData.drawingNum;
-                if (this.ncParam.lotQty) {
+                if (this.ncParam && this.ncParam.lotQty) {
                     this.ncData.ncLotQty = this.ncParam.lotQty; 
                 } else {
                     this.ncData.ncLotQty = this.hostData.lotQty;
                 }
-                if (this.ncParam.ncQty) {
+                if (this.ncParam && this.ncParam.ncQty) {
                     this.ncData.ncQtyNc = this.ncParam.ncQty;
                 } else {
                     this.ncData.ncQtyNc = this.hostData.ncQty;
@@ -103,7 +108,7 @@ class NcCreateController extends NonConformanceController {
                     if (this.ncSerial)
                         this.ncData.ncQtyNc = this.ncSerial.length;
                 }
-                if (this.ncParam.inspectionQty) {
+                if (this.ncParam && this.ncParam.inspectionQty) {
                     this.ncData.ncQtyInsp = this.ncParam.inspectionQty;                    
                 } else {
                     this.ncData.ncQtyInsp = this.hostData.inspectionQty;
@@ -128,11 +133,11 @@ class NcCreateController extends NonConformanceController {
                 this.ncData.loginId = this.loginId;
                 this.ncData.ncWhoResp = this.loginId;
                 if (this.fromIP) {
-                    if (this.ncParam.isSerialized === false) {
-                        this.ncData.ncLotQty = this.ncParam.lotQty;
-                        this.ncData.ncQtyNc = this.ncParam.lotQty;
-                        this.ncData.ncQtyInsp = this.ncParam.lotQty;
-                    }
+                    // if (this.ncParam.isSerialized === false) {
+                    //     this.ncData.ncLotQty = this.ncParam.lotQty;
+                    //     this.ncData.ncQtyNc = this.ncParam.lotQty;
+                    //     this.ncData.ncQtyInsp = this.ncParam.lotQty;
+                    // }
                     this.ncData.modLinkSn = this.ncParam.modLinkSn;
                     this.ncData.modLinkFrom = this.ncParam.modLinkFrom;
                     this.ncData.ncType = this.ncParam.ncType; 
@@ -458,7 +463,12 @@ class NcCreateController extends NonConformanceController {
             this.ncData = data;
             if (this.ncData.message) {
                 $log.info(`Record Locked : ${this.ncData.message}`);
-                alert(`This Record has already been locked by \n${this.ncData.message}`);
+                this.userMessage = this.ncData.message;
+                const errorMessage = "Service failed due to unexpected exception.";
+                if (this.ncData.message.substr(0, errorMessage.length) != errorMessage) {
+                    this.userMessage = `This Record has already been locked by \n${this.ncData.message}`;
+                }
+                angular.element('#userMessage').modal('show');                            
             }
             this.refreshViewAfterDataLoad();
             this.ncDataLoaded = true;
@@ -474,6 +484,10 @@ class NcCreateController extends NonConformanceController {
             //     "loginId" : this.loginId,
             //     "ncnumber" : this.ncData.ncnumber
             // });
+            if (this.ncData.message) {
+                this.userMessage = this.ncData.message;
+                angular.element('#userMessage').modal('show');                            
+            }
             this.ncDataLoaded = true;
         });
     }
@@ -486,6 +500,10 @@ class NcCreateController extends NonConformanceController {
             //     "loginId" : this.loginId,
             //     "ncnumber" : this.ncData.ncnumber
             // });
+            if (this.ncData.message) {
+                this.userMessage = this.ncData.message;
+                angular.element('#userMessage').modal('show');                            
+            }
             this.refreshViewAfterDataLoad();
             this.ncDataLoaded = true;
         });
@@ -750,6 +768,9 @@ class NcCreateController extends NonConformanceController {
         }
         return message == '';
     }
+    clickHideMessage() {
+        angular.element('#userMessage').modal('hide');        
+    }    
 }
 
 export default NcCreateController;

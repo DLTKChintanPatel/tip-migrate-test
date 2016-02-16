@@ -146,3 +146,16 @@
     </div>
 </div>
 <!--container-->
+<!-- Modal -->
+<div class="modal fade" id="userMessage" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.userMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideMessage()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
