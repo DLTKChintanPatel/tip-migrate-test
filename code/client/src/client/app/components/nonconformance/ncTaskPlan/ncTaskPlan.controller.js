@@ -37,6 +37,7 @@ class NcTaskPlanController extends NonConformanceController {
         this.nonconformCloseResponseDto = $stateParams.nonconformCloseResponseDto;
         this.nonconformanceListDto = $stateParams.nonconformanceListDto;
         
+        this.isRowUpdated = false;
         
         this.instructionAttachSettings = {
             isViewOnly: true,
@@ -260,6 +261,7 @@ class NcTaskPlanController extends NonConformanceController {
             onCellClick: this.onCellClick,
             onSelectionChanged: this.onSelectionChanged,
             onContentReady: this.onContentReady,
+            onRowUpdating: this.rowUpdating,
             paging: { pageSize: 5 },
             rowAlternationEnabled: true,
             selection: { mode: 'single' },
@@ -296,6 +298,11 @@ class NcTaskPlanController extends NonConformanceController {
                     this.vm.resultsMemo = this.vm.resultsMemoOriginal = response.text;
                 }
             });
+    }
+    
+    rowUpdating(e) {
+        $log.info('updating row');
+        this.vm.isRowUpdated = true;        
     }
     
     onCellClick(clickedCell) {
@@ -350,6 +357,8 @@ class NcTaskPlanController extends NonConformanceController {
                     }
                 } else {
                     window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
+                    clickedCell.data.inspectCompleteBool = false;
+                    this.vm.isRowUpdated = false;
                 }
             } else {
                 $log.warn('InspectionComplete is not editable due to taskPlanType', data.taskPlanType);
@@ -367,6 +376,8 @@ class NcTaskPlanController extends NonConformanceController {
                     }
                 } else {
                     window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
+                    clickedCell.data.taskCompleteBool = false;
+                    this.vm.isRowUpdated = false;
                 }
             } else {
                 $log.warn('TaskComplete is not editable due to taskPlanType', data.taskPlanType);
@@ -427,7 +438,7 @@ class NcTaskPlanController extends NonConformanceController {
         this.selectedTaskPlan = e.selectedRowsData[0];
         $log.info('onSelectionChanged: selected data', this.selectedTaskPlan);
         $log.info('NcTaskPlanController::onSelectionChanged this.gridDataSourceConfiguration', this.vm.gridDataSourceConfiguration);
-        if (e.currentDeselectedRowKeys.length > 0) {
+        if (e.currentDeselectedRowKeys.length > 0 && this.vm.isRowUpdated == true) {
             const deselectedRow = e.currentDeselectedRowKeys[0];
             $log.info('onSelectionChanged away from: ', e.currentDeselectedRowKeys);
             this.vm.saveData(deselectedRow);
@@ -437,13 +448,18 @@ class NcTaskPlanController extends NonConformanceController {
                 this.vm.loadNonGridFieldsBasedOffOfRowData(e.component.getSelectedRowsData()[0]);
             }
         }
-
+        $('#gridContainer').dxDataGrid('instance').columnOption("inspectCompleteBool", "allowEditing", this.selectedTaskPlan.inspectCompleteIsEditable);
+        $('#gridContainer').dxDataGrid('instance').columnOption("taskCompleteBool", "allowEditing", this.selectedTaskPlan.taskCompleteIsEditable);
+        
+        this.vm.isRowUpdated = false;
     }
     
     saveResultAttach(attachmentGrp) {
         let currentRow = this.getCurrentlySelectedRow(); 
         currentRow.attachGrpResult = attachmentGrp;
+        this.isRowUpdated = true;
         this.saveData(currentRow);   
+        this.isRowUpdated = false;
     }
     
     saveData(taskPlanDto) {

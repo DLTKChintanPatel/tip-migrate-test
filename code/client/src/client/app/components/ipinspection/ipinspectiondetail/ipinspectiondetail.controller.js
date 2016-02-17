@@ -943,7 +943,7 @@ class IpinspectiondetailController extends IpInspectionController {
     }
     
     resultsRemarksChanged() {
-        this.isRowUpdated = 'T';
+        this.isRowUpdated = true;
     }
     
     RowUpdating(e){
