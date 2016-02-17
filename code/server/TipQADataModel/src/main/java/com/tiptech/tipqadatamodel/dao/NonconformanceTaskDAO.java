@@ -211,7 +211,48 @@ public class NonconformanceTaskDAO extends BaseDAO{
         query.setParameter("NC_TASK_PLAN_PK", ncTaskPlanPk);
         //Execute query:
         int recordsUpdated = query.executeUpdate();
+        if (recordsUpdated > 0) {
+            saveTaskPlanHist(ncTaskPlanPk);
+        }
+        
         return recordsUpdated;
+    }
+    
+    private void saveTaskPlanHist(Long ncTaskPlanPk) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("insert into NC_TASK_PLAN (TPSN, PARENT_TPSN, \n" +
+                    "NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT, \n" +
+                    "TASK_CODE, TASK_DESC, TASK_PLAN_MTSN, ATTACH_GRP_TASK_PLAN, \n" +
+                    "IS_TASK_PLAN_TEXT_REVISED, TASK_COMPLETE, \n" +
+                    "DATE_COMPLETED, COMPLETED_BY, INSPECT_COMPLETE, \n" +
+                    "DATE_INSPECTED, INSPECTED_BY, REVISION, WHO_MODIFIED, \n" +
+                    "DATE_MODIFIED, TASK_ID, PREDECESSOR_ID, NC_LETTER_ORD, \n" +
+                    "ASSIGN_TO, DATE_ACTION_DUE, DATE_EXTENDED, \n" +
+                    "EXTENDED_BY, NEXT_ESC_DATE, LAST_ESC_LOGINID, \n" +
+                    "TASK_SEQUENCE, RESULT_MTSN, ATTACH_GRP_RESULT, \n" +
+                    "IS_RESULT_TEXT_REVISED, SKILL_LEVEL, ESCSN, \n" +
+                    "NC_TASK_PLAN_PK) ");
+        sql.append("(select TPSN, PARENT_TPSN, \n" +
+                    "NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT, \n" +
+                    "TASK_CODE, TASK_DESC, TASK_PLAN_MTSN, ATTACH_GRP_TASK_PLAN, \n" +
+                    "IS_TASK_PLAN_TEXT_REVISED, TASK_COMPLETE, \n" +
+                    "DATE_COMPLETED, COMPLETED_BY, INSPECT_COMPLETE, \n" +
+                    "DATE_INSPECTED, INSPECTED_BY, REVISION, WHO_MODIFIED, \n" +
+                    "DATE_MODIFIED, TASK_ID, PREDECESSOR_ID, NC_LETTER_ORD, \n" +
+                    "ASSIGN_TO, DATE_ACTION_DUE, DATE_EXTENDED, \n" +
+                    "EXTENDED_BY, NEXT_ESC_DATE, LAST_ESC_LOGINID, \n" +
+                    "TASK_SEQUENCE, RESULT_MTSN, ATTACH_GRP_RESULT, \n" +
+                    "IS_RESULT_TEXT_REVISED, SKILL_LEVEL, ESCSN, \n" +
+                    "NC_TASK_PLAN_PK ");
+        sql.append("from NC_TASK_PLAN ");        
+        sql.append("where NC_TASK_PLAN_PK = :NC_TASK_PLAN_PK)");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameter("NC_TASK_PLAN_PK", ncTaskPlanPk);
+
+        query.executeUpdate();       
     }
     
     public Date getDateCompleted(Long ncTaskPlanPk){
