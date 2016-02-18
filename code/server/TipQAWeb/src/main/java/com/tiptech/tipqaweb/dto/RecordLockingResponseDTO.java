@@ -4,7 +4,6 @@ package com.tiptech.tipqaweb.dto;
 public class RecordLockingResponseDTO extends BaseDTO{
     
     private boolean success;
-    private String message;
 
     public boolean isSuccess() {
         return success;
@@ -12,14 +11,5 @@ public class RecordLockingResponseDTO extends BaseDTO{
 
     public void setSuccess(boolean success) {
         this.success = success;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
-    }
-    
+    }   
 }
