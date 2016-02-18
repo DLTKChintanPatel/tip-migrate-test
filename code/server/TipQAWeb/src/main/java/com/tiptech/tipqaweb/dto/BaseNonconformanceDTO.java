@@ -59,7 +59,8 @@ public class BaseNonconformanceDTO extends BaseDTO {
     private String reworkOperationCode;//Added for issue 31427.
     private Long reworkStepOrder;//Added for issue 31427.
     private Long reworkStepOrderSub;//Added for issue 31427. 
-    private Date ncDateCreat; 
+    private Date ncDateCreat;
+    private String ncInspector;
     
     public long getNcsn() {
         return ncsn;
@@ -435,5 +436,13 @@ public class BaseNonconformanceDTO extends BaseDTO {
 
     public void setNcDateCreat(Date ncDateCreat) {
         this.ncDateCreat = ncDateCreat;
+    }
+
+    public String getNcInspector() {
+        return ncInspector;
+    }
+
+    public void setNcInspector(String ncInspector) {
+        this.ncInspector = ncInspector;
     }
 }

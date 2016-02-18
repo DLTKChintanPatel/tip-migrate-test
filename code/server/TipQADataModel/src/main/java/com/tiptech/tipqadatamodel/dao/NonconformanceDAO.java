@@ -513,7 +513,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     private long updateGHostTrans(Nonconform aNonconformance, String holdStatus) throws SQLException {
-        String QtySubSelect = "(SELECT SUM(LINE_QTY) as %s FROM NCLINE_D WHERE NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT " +
+        String QtySubSelect = "(SELECT COALESCE(SUM(LINE_QTY), 0) as %s FROM NCLINE_D WHERE NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT " +
             " and exists (select 1 from G_DISP_CODES where NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE and G_DISP_CODES.MRP_DIS_CODE = '%s')), ";
         
         GWorkOrderOperationSteps steps = getUploadSteps(aNonconformance);

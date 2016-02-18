@@ -388,8 +388,9 @@ public class InspectionService {
         gHostTrans.setDateModified(dateUtils.getCurrentSQLDate());
         if ("C".equals(inspectionResponseDTO.getInspStatus())){
             gHostTrans.setDateCompleted(dateCompleted);
-            gHostTrans.setInspBy(inspectionResponseDTO.getInspBy());  
+              
         }
+        gHostTrans.setInspBy(inspectionResponseDTO.getInspBy());
         long gHostTransPk = inspectionDAO.saveGHostTrans(gHostTrans);
 
         for (SerialDTO serialDTO : inspectionResponseDTO.getSerialList()) {
