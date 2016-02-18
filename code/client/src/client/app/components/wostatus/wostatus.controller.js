@@ -12,10 +12,10 @@ class WostatusController extends ComponentController {
         this.wostatusservice = WOStatusService;
         this.viewAll = true;  //Show All Operations
         
-        this.isSerailized = false;
-        if ($stateParams.serials) {
-            this.isSerailized = angular.isArray($stateParams.serials) && $stateParams.serials.length > 0;
-        }
+        this.isSerailized = super.getUser().getIsSerialized();
+        // if ($stateParams.serials) {
+        //     this.isSerailized = angular.isArray($stateParams.serials) && $stateParams.serials.length > 0;
+        // }
         
         this.gridIpInspectConfig = this.gridConfigurationInspections;
         this.gridNonconformanceConfig = this.gridConfigurationNonconformance;

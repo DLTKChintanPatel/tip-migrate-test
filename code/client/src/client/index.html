@@ -60,12 +60,12 @@
         businessUnit: "ORA",
         orderNum: "JMW012716-4",
         operation: "INSP",
-        stepOrder: "39",
-        subStepOrder: "1",
+        stepOrder: "42",
+        subStepOrder: "7",
         ipType: "DEFAULT",
-		serials:[],
+
         location: null,
-		lotQty: 3,
+		lotQty: 50,
         factory: null,
         workCenter: null,
         drawingRev: null,
@@ -118,10 +118,20 @@
         atRework: "N",
         businessUnit: "ORA",	
         operation: "INSP",
-        orderNum: "JMW012716-4",
-        serials: ["MK91052", "MK91053", "MK91054", "MK91055" ,"MK91056" ,"MK91057" ,"MK91051" ,"MK91050","MK91049"
-			],
-        stepOrder: "5",
+        orderNum: "JMW021816-1",
+        serials: [
+			"MK91120",
+			"MK91121",
+			"MK91122",
+			"MK91123",
+			"MK91124",
+			"MK91125",
+			"MK91126",
+			"MK91127",
+			"MK91128",		
+			"MK91129"
+		],
+        stepOrder: "20",
         subStepOrder: "1",		
         lotQty: null,
         buyer: null,
@@ -160,13 +170,38 @@
         "orderNum": "JMW020816-2",
         "serials": ["MK91092", "MK91093", "MK91094"],
         loginID: "jmw",
-    };	
+    };
+	 var woPostMessage = {
+		businessUnit: "ORA",
+      	orderNum: "JMW021816-1",
+      	operation: "INSP",
+      	stepOrder: 20,
+      	subStepOrder: 1,
+		loginID: "yuuup",
+      	serials:[     
+			"MK91120",
+			"MK91121",
+			"MK91122",
+			"MK91123",
+			"MK91124",
+			"MK91125",
+			"MK91126",
+			"MK91127",
+			"MK91128",		
+			"MK91129"
+		],
+		ncType: null,
+      	ipType: null,
+		partNum: null,
+    }; 
+	
+	/*
     var woPostMessage = {
         loginID: "yuuup",
         businessUnit: "ORA",
         operation: "INSP",
-        orderNum: "JMW012716-4",
-        stepOrder: 35,
+        orderNum: "JMW021816-1",
+        stepOrder: 20,
         subStepOrder: 1,
         serials: [],
 		lotQty: 4,
