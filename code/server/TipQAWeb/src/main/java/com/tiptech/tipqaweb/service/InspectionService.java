@@ -122,15 +122,12 @@ public class InspectionService {
                     errorMessage = recordLockingResponseDTO.getMessage();
                 }
             }
-            if (recordLockOk) {
-                BeanUtils.copyProperties(inspectionResponseDTO, ipRecord);
-                inspectionResponseDTO.setIpType(ipRecord.getIptype()); //ipRecord iptype is all lower case and doesn't copy. 
-                //If ipType == null return error. 
-                inspectionResponseDTO.setIpTypeObj(ipType);
-                inspectionResponseDTO = getInspectionRecord(inspectionResponseDTO, inspectionListingRequestDTO, ipType);
-            } else {
-                inspectionResponseDTO.setMessage(errorMessage);
-            }
+            inspectionResponseDTO.setMessage(errorMessage);
+            BeanUtils.copyProperties(inspectionResponseDTO, ipRecord);
+            inspectionResponseDTO.setIpType(ipRecord.getIptype()); //ipRecord iptype is all lower case and doesn't copy. 
+            //If ipType == null return error. 
+            inspectionResponseDTO.setIpTypeObj(ipType);
+            inspectionResponseDTO = getInspectionRecord(inspectionResponseDTO, inspectionListingRequestDTO, ipType);
         }
 
         List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(inspectionListingRequestDTO.getLoginId(), inspectionListingRequestDTO.getBusinessUnit());
@@ -628,8 +625,8 @@ public class InspectionService {
         inspectionResponseDTO.setIsLotControlled("F");
         inspectionResponseDTO.setLotResultMtsn(0L);
         
-        if (inspectionListingRequestDTO.getLotQty() == 0) {
-            inspectionListingRequestDTO.setLotQty(inspectionListingRequestDTO.getSerials().length);
+        if (inspectionListingRequestDTO.getSerials().length > 0) {
+            inspectionListingRequestDTO.setLotQty(inspectionListingRequestDTO.getSerials().length);            
         }
         inspectionResponseDTO.setLotQty(inspectionListingRequestDTO.getLotQty());
         inspectionResponseDTO.setQtyAccepted(BigDecimal.ZERO);
@@ -1068,7 +1065,8 @@ public class InspectionService {
             logger.info("Attempting to release the record lock in IP");
             RecordLockingResponseDTO recordUnlockDTO = recordLockingService.unLockRecord(saveInspectionRowRequestDTO.getIpsn(), "IP", saveInspectionRowRequestDTO.getWhoModified(), saveInspectionRowRequestDTO.getBusinessUnit());
             if (!recordUnlockDTO.isSuccess()) {
-                throw new Exception(recordUnlockDTO.getMessage());
+                saveInspectionRowRequestDTO.setMessage(recordUnlockDTO.getMessage());
+                //throw new Exception(recordUnlockDTO.getMessage());
             }
         }
     }

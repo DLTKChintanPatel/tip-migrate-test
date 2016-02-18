@@ -115,7 +115,7 @@ public class WOStatusDAO extends BaseDAO{
         sql.append("            WHERE NMWO.WORK_ORDER = :orderNum \n");
         sql.append("            AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
         if (operation != null && stepOrder != null && subStepOrder != null){
-            sql.append("AND (NC_STATUS = 'NEW' AND OPERATION_CODE = :operation AND STEP_ORDER = :stepOrder AND STEP_ORDER_SUB = :subStepOrder) ");
+            sql.append("AND ((NC_STATUS = 'NEW' AND OPERATION_CODE = :operation AND STEP_ORDER = :stepOrder AND STEP_ORDER_SUB = :subStepOrder) ");
             sql.append("OR ");
             sql.append("(NC_STATUS IN ('WD', 'WA') AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder) ");
             sql.append("OR ");
@@ -123,7 +123,7 @@ public class WOStatusDAO extends BaseDAO{
             sql.append("  ((REWORK_OPERATION_CODE = 'INSP' AND REWORK_STEP_ORDER = :stepOrder AND REWORK_STEP_ORDER_SUB = :subStepOrder) ");
             sql.append("  OR ");
             sql.append("  (((REWORK_OPERATION_CODE IS NULL OR REWORK_OPERATION_CODE = '') AND (REWORK_STEP_ORDER IS NULL OR REWORK_STEP_ORDER = '') AND (REWORK_STEP_ORDER_SUB IS NULL OR REWORK_STEP_ORDER_SUB = '')) ");
-            sql.append("    AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder)))");
+            sql.append("    AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder))))");
         }
 //        if (operation != null ){
 //            sql.append("AND N.OPERATION_CODE = :operation \n");
