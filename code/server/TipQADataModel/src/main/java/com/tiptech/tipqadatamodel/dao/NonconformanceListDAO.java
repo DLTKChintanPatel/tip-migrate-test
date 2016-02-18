@@ -39,15 +39,26 @@ public class NonconformanceListDAO extends BaseDAO{
                 sql.append("WHERE N.NC_SERIALS = 'F' \n");                
             }
             sql.append("AND ((N.WORK_ORDER = :orderNum) OR (N.NCSN IN (SELECT NCSN FROM NC_MULTIPLE_WORK_ORDERS NMWO WHERE NMWO.WORK_ORDER = :orderNum AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
-            if (operation != null && "N".equalsIgnoreCase(atRework)){
-                sql.append("AND N.OPERATION_CODE = :operation \n");
-            }
-            if (stepOrder != null){
-                sql.append("AND N.STEP_ORDER = :stepOrder \n");
-            }
-            if (subStepOrder != null){
-                sql.append("AND N.STEP_ORDER_SUB = :subStepOrder \n");
-            }
+            if ("N".equalsIgnoreCase(atRework)) {
+                sql.append("AND ((NC_STATUS = 'NEW' AND OPERATION_CODE = :operation AND STEP_ORDER = :stepOrder AND STEP_ORDER_SUB = :subStepOrder) ");
+                sql.append("OR ");
+                sql.append("(NC_STATUS IN ('WD', 'WA') AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder) ");
+                sql.append("OR ");
+                sql.append("(NC_STATUS IN ('WCL', 'CLS') AND ");
+                sql.append("  ((REWORK_OPERATION_CODE = :operation AND REWORK_STEP_ORDER = :stepOrder AND REWORK_STEP_ORDER_SUB = :subStepOrder) ");
+                sql.append("  OR ");
+                sql.append("  (((REWORK_OPERATION_CODE IS NULL OR REWORK_OPERATION_CODE = '') AND (REWORK_STEP_ORDER IS NULL OR REWORK_STEP_ORDER = '') AND (REWORK_STEP_ORDER_SUB IS NULL OR REWORK_STEP_ORDER_SUB = '')) ");
+                sql.append("    AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder))))");
+            } 
+//            if (operation != null && "N".equalsIgnoreCase(atRework)){
+//                sql.append("AND N.OPERATION_CODE = :operation \n");
+//            }
+//            if (stepOrder != null){
+//                sql.append("AND N.STEP_ORDER = :stepOrder \n");
+//            }
+//            if (subStepOrder != null){
+//                sql.append("AND N.STEP_ORDER_SUB = :subStepOrder \n");
+//            }            
             if (partNum != null){
                 sql.append("AND N.NC_PN = :partNum \n");
             }
@@ -63,15 +74,20 @@ public class NonconformanceListDAO extends BaseDAO{
             query.setParameter("businessUnit", businessUnit);
             query.setParameter("masterBusinessUnit", masterBusinessUnit);
             query.setParameter("orderNum", orderNum);
-            if (operation != null && "N".equalsIgnoreCase(atRework)){
-                query.setParameter("operation", operation);
-            }
-            if (stepOrder != null){
+            if ("N".equalsIgnoreCase(atRework)) {
+                query.setParameter("operation", operation);            
                 query.setParameter("stepOrder", stepOrder);
-            }
-            if (subStepOrder != null){
                 query.setParameter("subStepOrder", subStepOrder);
             }
+//            if (operation != null && "N".equalsIgnoreCase(atRework)){
+//                query.setParameter("operation", operation);
+//            }
+//            if (stepOrder != null){
+//                query.setParameter("stepOrder", stepOrder);
+//            }
+//            if (subStepOrder != null){
+//                query.setParameter("subStepOrder", subStepOrder);
+//            }
             if (partNum != null){
                 query.setParameter("partNum", partNum);
             }

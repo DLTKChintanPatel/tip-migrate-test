@@ -119,8 +119,8 @@ public class WOStatusDAO extends BaseDAO{
             sql.append("OR ");
             sql.append("(NC_STATUS IN ('WD', 'WA') AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder) ");
             sql.append("OR ");
-            sql.append("(NC_STATUS IN ('WLC', 'CLS') AND ");
-            sql.append("  ((REWORK_OPERATION_CODE = 'INSP' AND REWORK_STEP_ORDER = :stepOrder AND REWORK_STEP_ORDER_SUB = :subStepOrder) ");
+            sql.append("(NC_STATUS IN ('WCL', 'CLS') AND ");
+            sql.append("  ((REWORK_OPERATION_CODE = :operation AND REWORK_STEP_ORDER = :stepOrder AND REWORK_STEP_ORDER_SUB = :subStepOrder) ");
             sql.append("  OR ");
             sql.append("  (((REWORK_OPERATION_CODE IS NULL OR REWORK_OPERATION_CODE = '') AND (REWORK_STEP_ORDER IS NULL OR REWORK_STEP_ORDER = '') AND (REWORK_STEP_ORDER_SUB IS NULL OR REWORK_STEP_ORDER_SUB = '')) ");
             sql.append("    AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder))))");
