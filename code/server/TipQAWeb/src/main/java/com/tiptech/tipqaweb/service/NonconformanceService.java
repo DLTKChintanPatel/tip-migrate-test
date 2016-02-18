@@ -140,7 +140,6 @@ public class NonconformanceService {
         
         RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
         if (!lockResponse.isSuccess()) {
-            ncResponse = new NonconformanceDTO();
             ncResponse.setMessage(lockResponse.getMessage());
         }
         
@@ -317,7 +316,6 @@ public class NonconformanceService {
         
         RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
         if (!lockResponse.isSuccess()) {
-            aRequest = new NonconformanceDTO();
             aRequest.setMessage(lockResponse.getMessage());
         }
         
