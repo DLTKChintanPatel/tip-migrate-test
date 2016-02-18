@@ -44,14 +44,14 @@
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.showHeaderClick()">Show Header</button>
             <button class="btn btn-default btn-sm" type="submit" ng-show="vm.isSerialized" ng-click="vm.navToTCDetail()">IP Configuration</button>
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows" 
-                ng-disabled="vm.ipInspection.isIpClosed() || (vm.changedRow.measurementType === 'A'  && vm.changedRow.preloadQtyType === '1')">Manage Rows</button>
+                ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly || (vm.changedRow.measurementType === 'A'  && vm.changedRow.preloadQtyType === '1')">Manage Rows</button>
 
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" 
-                ng-disabled="vm.ipInspection.isIpClosed()" ng-click="vm.setupInsertCriteriaClick()">Insert Criteria</button>
+                ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly" ng-click="vm.setupInsertCriteriaClick()">Insert Criteria</button>
         </div>
         <div class="col-sm-3">
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()" ng-disabled="vm.ipInspection.isIpClosed()">Save</button>
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed()">IP Complete</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly">IP Complete</button>
         </div>
     </div>
     <!--image and text boxes-->
@@ -84,15 +84,15 @@
             </div>
             <div class="row">
                 <div class="col-sm-9" id="resultRemarksContainer">
-                    <textarea id="resultsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks" ng-disabled="vm.ipInspection.isIpClosed()" ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly"></textarea>
+                    <textarea id="resultsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly" ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly"></textarea>
                 </div>
                 <div class="col-sm-3">
-                    <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark" ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly"> Standard Remark</button>
+                    <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark" ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly"> Standard Remark</button>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly"></attachmentbar>
+                    <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly"></attachmentbar>
                 </div>           
             </div>
         </div>

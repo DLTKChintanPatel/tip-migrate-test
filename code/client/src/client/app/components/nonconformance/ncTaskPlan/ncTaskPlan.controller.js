@@ -36,6 +36,7 @@ class NcTaskPlanController extends NonConformanceController {
 
         this.nonconformCloseResponseDto = $stateParams.nonconformCloseResponseDto;
         this.nonconformanceListDto = $stateParams.nonconformanceListDto;
+        this.recordIsViewOnly = $stateParams.isViewOnly;   //Parent form indicates we are in a read-only state. e.x. nc close record lock failure. 
         
         this.isRowUpdated = false;
         
@@ -51,7 +52,7 @@ class NcTaskPlanController extends NonConformanceController {
         };
         
         this.resultAttachSettings = {
-            isViewOnly: false,
+            isViewOnly: !this.recordIsViewOnly,
             moduleType: "NC",
             canInsertAttachment: false,
             maxAttachmentSize: 0,
@@ -257,7 +258,7 @@ class NcTaskPlanController extends NonConformanceController {
             columnAutoWidth: true,
             columns: gridColumns,
             dataSource: this.gridDataSourceConfiguration,
-            editing: { mode: 'cell', allowUpdating: true },
+            editing: { mode: 'cell', allowUpdating: !this.recordIsViewOnly },
             onCellClick: this.onCellClick,
             onSelectionChanged: this.onSelectionChanged,
             onContentReady: this.onContentReady,
@@ -279,8 +280,8 @@ class NcTaskPlanController extends NonConformanceController {
         this.instructionAttachSettings.attachmentGrp = data.attachGrpTaskPlan;
         this.resultAttachSettings.attachmentGrp = data.attachGrpResult;
 
-        // The Results text area will not be allowed to be edited if taskComplete or inspectComplete = 'T'.
-        this.resultsMemoIsReadOnly = data.taskCompleteBool || data.inspectCompleteBool;
+        // The Results text area will not be allowed to be edited if taskComplete or inspectComplete = 'T'.  And if the whole form is read-only. 
+        this.resultsMemoIsReadOnly = data.taskCompleteBool || data.inspectCompleteBool || this.recordIsViewOnly;
         $log.info('resultsMemoIsReadOnly', this.resultsMemoIsReadOnly);
         
         this.resultAttachSettings.isViewOnly = this.resultsMemoIsReadOnly;
@@ -324,7 +325,7 @@ class NcTaskPlanController extends NonConformanceController {
         //http://js.devexpress.com/Documentation/ApiReference/UI_Widgets/dxDataGrid/Events/?version=15_2&approach=AngularJS#cellClick
         $log.info('onCellClick', clickedCell);
 
-        if (this.vm.ncStatus !== 'WCL' || this.vm.allowEditKeyTaskData !== 'T') {
+        if (this.vm.ncStatus !== 'WCL' || this.vm.allowEditKeyTaskData !== 'T' || this.vm.recordIsViewOnly) {
             $log.info('checkboxes are NOT editable');
             return;
         } else {

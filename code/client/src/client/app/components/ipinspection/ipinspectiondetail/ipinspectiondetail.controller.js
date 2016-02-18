@@ -54,7 +54,7 @@ class IpinspectiondetailController extends IpInspectionController {
         this.defectCode = [];
 
         this.isSerialized = super.getUser().getIsSerialized();
-
+        this.recordIsViewOnly = false; 
         this.gridCols = null;
         this.gridCanEdit = null;
         this.gridConfiguration = this.setGridConifg();
@@ -445,7 +445,7 @@ class IpinspectiondetailController extends IpInspectionController {
         $log.info("showHeaderClick");
 //		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
         //this.entryStateParameters.ipsn = this.ipInspection.ipsn;
-        if(!this.ipInspection.isIpClosed()){   //Don't save a completed inspection.   
+        if(!this.ipInspection.isIpClosed() && !this.recordIsViewOnly){   //Don't save a completed inspection.   
             this.saveInspection().then(result =>{
         		this.navToShowHeader();                
             })
@@ -816,11 +816,11 @@ class IpinspectiondetailController extends IpInspectionController {
         
         $("#gridContainer").dxDataGrid('instance').saveEditData();
         this.currentRowIsReadOnly = false;
-        this.resultAttachSettings.isViewOnly = this.ipInspection.isIpClosed();  //TODO: Work around until Attachment bar uses ng-disable.        
+        this.resultAttachSettings.isViewOnly = this.ipInspection.isIpClosed() || this.recordIsViewOnly;  //TODO: Work around until Attachment bar uses ng-disable.        
                 
         if (angular.isObject(rowData)) {
             //Check skill Level. Need to check on every row change because of the Results Remarks textarea.         
-            if (!this.ipInspection.isIpClosed()){  //Don't do validations on a closed IP.
+            if (!this.ipInspection.isIpClosed() && !this.recordIsViewOnly){  //Don't do validations on a closed IP or a locked IP. 
                 if (rowData.skillLevel) {
                     if (rowData.skillLevel != ""){
                         var hasSkill = this.data.gSkillsToEmpList.some(skill =>{
@@ -1361,12 +1361,13 @@ class IpinspectiondetailController extends IpInspectionController {
     getGridAndData() {
         $log.info('ip details getData()');
 
-
         return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
             .then(data => {
+                this.recordIsViewOnly = false; 
                 if (data.message) {
                     $log.info(`Record Locked : ${data.message}`);
                     this.warningMessage = data.message;
+                    this.recordIsViewOnly = true; 
                     const errorMessage = "Service failed due to unexpected exception.";
                     if (data.message.substr(0, errorMessage.length) != errorMessage) {
                         this.warningMessage = `This Record has already been locked by \n${data.message}`;
@@ -1430,7 +1431,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 //If the inspection was created update the state data. 
                 this.entryStateParameters.ipsn = data.ipsn;
                 
-                this.resultAttachSettings.isViewOnly = this.ipInspection.isIpClosed();
+                this.resultAttachSettings.isViewOnly = this.ipInspection.isIpClosed() || this.recordIsViewOnly;
                 
                 //Calculate measurement pass/fail qtys since they are not stored in the database.
                 this.specificCriteriaDTOList.forEach( row => {
@@ -1466,7 +1467,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 })
 
                 //Update grid configuration now that the inspection is loaded. 
-                this.gridCanEdit = !this.ipInspection.isIpClosed();
+                this.gridCanEdit = !this.ipInspection.isIpClosed() && !this.recordIsViewOnly;
                 this.gridCols = this.setGridColumns();
                 //return this.gridConfiguration;
             });

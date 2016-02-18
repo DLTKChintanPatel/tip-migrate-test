@@ -397,7 +397,6 @@ class NcCreateController extends NonConformanceController {
         if (this.currentNumber >= 0) {
             this.writeToExistingLineItem(this.ncLineItem);
         }
-        this.saveExistingNCData(this.ncData);        
         this.currentNumber = this.currentNumber != -1 ? this.getNumberFromLetter(this.letterHighest) + 1 : 0;
         this.ncLineItem =
         {
@@ -436,6 +435,7 @@ class NcCreateController extends NonConformanceController {
         this.ncData.ncline.push(jQuery.extend(true, {}, this.ncLineItem));
         this.letterHighest = this.ncLineItem.ncLetter;
         this.updateNCValues();
+        this.saveExistingNCData(this.ncData);        
     }
     
     clickDelete() {
@@ -450,6 +450,7 @@ class NcCreateController extends NonConformanceController {
         this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         this.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
         this.updateNCValues();
+        this.saveExistingNCData(this.ncData);        
     }
     
     clickCancel() {

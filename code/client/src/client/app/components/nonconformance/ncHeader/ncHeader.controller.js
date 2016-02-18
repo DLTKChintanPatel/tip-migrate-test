@@ -61,7 +61,7 @@ class NcHeaderController extends NonConformanceController {
             $log.error("data didn't get populated from closure or create data");
             this.navigateToList();
         }
-        this.isSerialized = this.data.ncSerials === 'T';
+        this.isSerialized = this.serialNumbers && this.serialNumbers.length > 0;
     }
     onclickReassign(selecteditems) {
         $log.info('Reassign Onclick');
