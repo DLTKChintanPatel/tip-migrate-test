@@ -1364,7 +1364,16 @@ class IpinspectiondetailController extends IpInspectionController {
 
         return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
             .then(data => {
-
+                if (data.message) {
+                    $log.info(`Record Locked : ${data.message}`);
+                    this.warningMessage = data.message;
+                    const errorMessage = "Service failed due to unexpected exception.";
+                    if (data.message.substr(0, errorMessage.length) != errorMessage) {
+                        this.warningMessage = `This Record has already been locked by \n${data.message}`;
+                    }
+                    angular.element('#warningMess').modal('show');                            
+                    
+                }
                 this.saveInspectionRowRequestDTO.ipsn = data.ipsn;
                 this.saveInspectionRowRequestDTO.whoModified = data.loginId;
                 this.saveInspectionRowRequestDTO.businessUnit = data.businessUnit;

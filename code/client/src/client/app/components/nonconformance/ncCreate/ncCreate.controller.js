@@ -36,7 +36,7 @@ class NcCreateController extends NonConformanceController {
             this.loginId = this.$state.$current.locals.globals.user.getLoginId();
             this.hostData = this.$state.$current.locals.globals.user.getUserData();
             $log.info('PostMessageData', this.hostData);
-
+            this.recordIsViewOnly = false; 
             this.fromNCList = this.$state.previousState.name === 'app.nonconformance.nclist';
             this.fromNCSerial = this.$state.previousState.name === 'app.nonconformance.ncserialnumbersassign';
             this.fromNcQtySelect = this.$state.previousState.name === 'app.nonconformance.ncqtyselect'; 
@@ -464,6 +464,7 @@ class NcCreateController extends NonConformanceController {
             if (this.ncData.message) {
                 $log.info(`Record Locked : ${this.ncData.message}`);
                 this.userMessage = this.ncData.message;
+                this.recordIsViewOnly = true; 
                 const errorMessage = "Service failed due to unexpected exception.";
                 if (this.ncData.message.substr(0, errorMessage.length) != errorMessage) {
                     this.userMessage = `This Record has already been locked by \n${this.ncData.message}`;
@@ -486,6 +487,8 @@ class NcCreateController extends NonConformanceController {
             // });
             if (this.ncData.message) {
                 this.userMessage = this.ncData.message;
+                this.recordIsViewOnly = true; 
+                this.descriptionAttachSettings.isViewOnly = this.recordIsViewOnly;
                 angular.element('#userMessage').modal('show');                            
             }
             this.ncDataLoaded = true;

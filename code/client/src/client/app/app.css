@@ -11,6 +11,9 @@
   lightTextColor = #F5F5F5
   darkTextColor = #212121
 */
+.ge-blue-background{
+    background-color: #0099FF;
+}
 #app-container{
   width:984px;
   height:465px;

@@ -106,7 +106,9 @@ class TcDetailService
                         var data = options.data.traceBySerialNumber;
                         $log.info('SerialNumber', options.data);
                         if (data == 'T' ) {
-                            container.css('background-color', '#01FFFF');
+                            container.css('background-color', '#0099FF');
+                            //container.addClass('ge-blue-background');  Gets overridden every even row.
+                            // container.css('background-color', '#01FFFF');
                         }
                         container[0].innerText = options.displayValue;
                     },
@@ -118,7 +120,9 @@ class TcDetailService
                     cellTemplate: function (container, options) {
                         var data = options.data.traceByLotCode ;
                         if (data == 'T') {
-                            container.css('background-color', '#01FFFF');
+                            container.css('background-color', '#0099FF');
+                            //container.addClass('ge-blue-background');  Gets overridden every even row.
+                            // container.css('background-color', '#01FFFF');
                         }
                         container[0].innerText = options.displayValue;
                     },
@@ -130,7 +134,9 @@ class TcDetailService
                     cellTemplate: function (container, options) {
                         var data = options.data.traceByHeatCode;
                         if(data == 'T'){
-                            container.css('background-color', '#01FFFF');
+                            container.css('background-color', '#0099FF');
+                            //container.addClass('ge-blue-background');  Gets overridden every even row.
+                            // container.css('background-color', '#01FFFF');
                         }
                         container[0].innerText = options.displayValue;
                     },
@@ -197,6 +203,25 @@ class TcDetailService
     getapproveDeviceApproval(qryParms) {
         $log.info('getapproveDeviceApproval()', qryParms);
         return this.dataService.getapproveDeviceApproval(qryParms).then(result => result.data);                    
+    }
+    
+    lockRecord(qryParms) {
+        qryParms = {
+           lockSN: qryParms.lockSN,
+           moduleCode: "SN",
+           loginId: qryParms.loginId,
+           businessUnit: qryParms.businessUnit 
+        }
+        return this.dataService.lockRecord(qryParms).then(result => result.data);
+    }
+    unLockRecord(qryParms) {
+        qryParms = {
+           lockSN: qryParms.lockSN,
+           moduleCode: "SN",
+           loginId: qryParms.loginId,
+           businessUnit: qryParms.businessUnit 
+        }
+        return this.dataService.unLockRecord(qryParms).then(result => result.data);        
     }
     
     static factory (dataService) {

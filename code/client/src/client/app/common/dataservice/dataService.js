@@ -339,6 +339,13 @@ class DataService {
         return this.doPut('copyAttachments', attachmentCopyRequestDTO);    
     }
     
+    lockRecord(qryParms) {
+        return this.doPut('lockRecord', qryParms);         
+    }
+    unLockRecord(qryParms) {
+        return this.doPut('unLockRecord', qryParms);                
+    }
+    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
