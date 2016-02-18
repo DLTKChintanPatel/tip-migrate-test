@@ -499,7 +499,7 @@ class NcClosureController extends NonConformanceController {
             this.defectQuantity = this.currentLineLetter.defectQty;
             this.dispositionCauseDescription = this.currentLineLetter.disLongDesc;
             this.dispositionCode = this.currentLineLetter.disposition;
-            this.letterCurrent = this.currentLineLetter.ncLetter;
+            this.letterCurrent = this.currentLineLetter.ncLetter + this.currentLineLetter.lineNumber;
             this.lhQuantity = this.currentLineLetter.lineQty;
             this.ncChild = this.currentLineLetter.childDocNcsn;
             this.physicalQuantity = this.currentLineLetter.physicalQty;
