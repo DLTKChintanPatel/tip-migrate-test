@@ -15,7 +15,7 @@
     <div class='row' ng-app="test">
         <div class='col-xs-12 form-height'>
             <span class='trace-span-format' ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber">
-                <span ng-click="n.Selected = !n.Selected">
+                <span ng-click="n.Selected = !n.Selected; vm.allSelected = false">
                     <label ng-class="{'selectedserial': n.Selected }" class='trace-span-format clickable'>{{n.SerialNumber}}</label>
                 </span>
             </span>
