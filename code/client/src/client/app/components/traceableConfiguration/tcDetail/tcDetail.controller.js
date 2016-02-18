@@ -14,6 +14,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.ipStateData = this.$stateParams.data.ipStateData;
         this.fromIP = this.ipStateData ? true : false;   
         this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
+        this.recordIsViewOnly = true;
         
         this.upperLevelAttachSettings = {
             isViewOnly: false,
@@ -69,11 +70,13 @@ class TcDetailController extends TraceableConfigurationController {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
                 this.applyChanges(false);
+                this.unLockRecord();
             }            
         }
         this.unloadHandler = (event) => {
             $log.info("CAPTURED unload.");
             this.applyChanges(false);
+            this.unLockRecord();
         }
         if(window.addEventListener){
             window.addEventListener("message", this.messageHandler, false);
@@ -137,7 +140,10 @@ class TcDetailController extends TraceableConfigurationController {
 
         return this.tcDetailService.getDrillUpDetails(queryData)
             .then(data => {
-            $log.info("clickDrillUp:return data", data);
+                $log.info("clickDrillUp:return data", data);
+                if (data.ulsn > 0) {
+                    this.unLockRecord();                    
+                }
                 return this.setDataElements(data, queryData);
             });
     };
@@ -147,6 +153,7 @@ class TcDetailController extends TraceableConfigurationController {
         let queryData = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0];
         if (angular.isObject(queryData)){                
             $log.info("clickDrillDown:queryData", queryData);
+            this.unLockRecord();
             queryData.ulSerialNumber = queryData.llSerialNumber;
             queryData.ulPartNumber = queryData.llPartNumber;
             queryData.orderNum = queryData.workOrder;
@@ -228,6 +235,7 @@ class TcDetailController extends TraceableConfigurationController {
         let data = this.traceConfig.getTcData().tclist;
         let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
         if (curIndex != 0){
+            this.unLockRecord();
             this.getGridAndData(data[0]); 
         }
     };
@@ -238,6 +246,7 @@ class TcDetailController extends TraceableConfigurationController {
         let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
         let newIndex = curIndex-1;
         if (newIndex >= 0){
+            this.unLockRecord();
             this.getGridAndData(data[newIndex]); 
         }
     };
@@ -248,6 +257,7 @@ class TcDetailController extends TraceableConfigurationController {
         let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
         let newIndex = curIndex+1;
         if (newIndex < data.length){
+            this.unLockRecord();
             this.getGridAndData(data[newIndex]); 
         }
     };
@@ -257,17 +267,19 @@ class TcDetailController extends TraceableConfigurationController {
         let data = this.traceConfig.getTcData().tclist;
         let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
         if (curIndex != data.length-1){
+            this.unLockRecord();
             this.getGridAndData(data[data.length-1]); 
        }
     };
-    
-    clickValidDup(){
-        $log.info('clickValidDup');
-        angular.element('#validDup').modal('hide');  
+
+    //Not used anymore.     
+    // clickValidDup(){  
+    //     $log.info('clickValidDup');
+    //     angular.element('#validDup').modal('hide');  
         
-        // this.curEditRow.isModified = true;
-        // angular.merge(this.rowDelta, curEditRow);
-    }
+    //     // this.curEditRow.isModified = true;
+    //     // angular.merge(this.rowDelta, curEditRow);
+    // }
     
     clickNotValidDup(){
         $log.info('clickNotValidDup');
@@ -346,15 +358,17 @@ class TcDetailController extends TraceableConfigurationController {
     
     clickSave(){
         $log.info("clickSave");
-        $("#gridContainer").dxDataGrid('instance').saveEditData();        
-        if (this.validateChanges()){
-            this.applyChanges(false).then(result =>{
-                if (this.fromIP) {
-                    this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData });
-                } else {
-                    this.$state.go("app.traceableconfiguration.tclist");                    
-                }
-            })
+        if (this.recordIsViewOnly) {
+            this.navBack();
+        } else {
+            $("#gridContainer").dxDataGrid('instance').saveEditData();        
+            if (this.validateChanges()){
+                this.applyChanges(false).then(result =>{
+                    this.unLockRecord().then(result=>{                    
+                        this.navBack();
+                    })
+                })
+            }
         }
     };
     
@@ -370,6 +384,13 @@ class TcDetailController extends TraceableConfigurationController {
         // }
     };
     
+    navBack() {
+        if (this.fromIP) {
+            this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData });
+        } else {
+            this.$state.go("app.traceableconfiguration.tclist");                    
+        }         
+    }
     saveUpperLevelAttach(attachmentGrp){
         let baseData = this.traceConfig.getTcData();
         this.isUlAttachmentRevised = true;
@@ -592,7 +613,7 @@ class TcDetailController extends TraceableConfigurationController {
                 if (data.result)
                 {
                     this.dupMessage = "This serial number / part number already exists in the configuration identified by: <br>Serial number: " +
-                    e.key.llSerialNumber + "<br>Part number: " + e.key.llPartNumber + "<br>Revision: " + data.ulRev  +"<br><br> Do you wish to continue?";
+                    e.key.llSerialNumber + "<br>Part number: " + e.key.llPartNumber + "<br>Revision: " + data.ulRev;
                     this.curEditRow = e.key;
                     angular.element('#validDup').modal('show');
                 } 
@@ -615,7 +636,7 @@ class TcDetailController extends TraceableConfigurationController {
             maxDups = dupCheckCount.allowDupLlForQty;
         }
         if (dups.length + dupCheckCount.duplicateCount > maxDups){
-            this.dupMessage = "This serial number / part number combination exceeded the maximum allowed (".concat(maxDups).concat(") \r\n Do you wish to continue?");
+            this.dupMessage = "This serial number / part number combination exceeded the maximum allowed (".concat(maxDups).concat(")");
             
             this.curEditRow = rowdata.key;
             angular.element('#validDup').modal('show');
@@ -632,7 +653,7 @@ class TcDetailController extends TraceableConfigurationController {
         $log.info('onSelectionChanged', selectedItems);
         var data = selectedItems.selectedRowsData[0];
         if (angular.isObject(data)){
-            this.lowerLevelAttachSettings.isViewOnly = false;
+            this.lowerLevelAttachSettings.isViewOnly = false  || this.recordIsViewOnly;
             this.lowerLevelAttachSettings.attachmentGrp = data.attachmentGrp; 
             
             this.lowerLevelCommentsEditable = true;
@@ -739,7 +760,7 @@ class TcDetailController extends TraceableConfigurationController {
             wordWrapEnabled: false,
             bindingOptions: {
                 dataSource: 'vm.store',
-                'editing.allowUpdating': '!vm.isComplete'
+                'editing.allowUpdating': '!vm.isComplete && !vm.recordIsViewOnly'
             },
             columns:this.tcDetailService.getTcDetailsColumns(),
             selection: {mode: 'single'},
@@ -803,6 +824,15 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
+    unLockRecord() {
+        let params = {            
+            lockSN: this.data.ulsn,
+            loginId: this.data.loginId,
+            businessUnit: this.$stateParams.data.businessUnit 
+        };
+        return this.tcDetailService.unLockRecord(params);        
+    }
+    
    activate() {
         //Do we need to check on three parms for this.
         if (angular.isObject(this.$stateParams.data)) {
@@ -838,16 +868,33 @@ class TcDetailController extends TraceableConfigurationController {
 
         return this.tcDetailService.getTcDetail(queryData)
             .then(data => {
-                return this.setDataElements(data, queryData);
+                if (data.ulsn > 0) {
+                    //lockRecord.
+                    let params = {            
+                        lockSN: data.ulsn,
+                        loginId: data.loginId,
+                        businessUnit: this.$stateParams.data.businessUnit 
+                    };
+                    this.tcDetailService.lockRecord(params).then(response =>{
+                        this.recordIsViewOnly = !response.success;
+                        if (!response.success) {
+                            //Show message
+                            $log.info(`Record Locked : ${response.message}`);
+                            this.warningMessage = `This Record has already been locked by \n${response.message}`;
+                            angular.element('#warningMess').modal('show');
+                        }
+                        return this.setDataElements(data, queryData);                    
+                    });
+                }
             });
     }
     
     setDataElements(data, queryData){
         this.data = data;
         $log.info('tc tcDetailService.getTcDetail', data);
-        if (angular.isObject(data.lowerConfigurationList)){
-            data.lowerConfigurationList.forEach(function(element) {
                 
+        if (angular.isObject(data.lowerConfigurationList)){
+            data.lowerConfigurationList.forEach(function(element) {                
                 element.id = this.nextId++;
                 element.serialNumberList = [element.llSerialNumber || ''];
                 element.lotCodeList = [element.lotCode || ''];
@@ -912,13 +959,14 @@ class TcDetailController extends TraceableConfigurationController {
             //This is a hack.
             $('#gridContainer').dxDataGrid('instance').option('dataSource', this.store);
 
-            $log.warn('data', data);
+            //$log.warn('data', data);
             this.getLevelComments(data.ulConfigMtsn) 
                 .then(results => {
                     this.upperLevelComments = results;
                 });
                 
            this.upperLevelAttachSettings.attachmentGrp = this.data.attachmentGrp;
+           this.upperLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
 
         }
         return this.gridConfiguration;
