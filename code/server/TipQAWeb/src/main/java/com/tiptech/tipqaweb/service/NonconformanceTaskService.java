@@ -21,6 +21,9 @@ public class NonconformanceTaskService {
     @Autowired
     private MemosDAO memosDAO;
     
+    @Autowired
+    private UserInfo userInfo;
+    
     public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(NonconformanceTaskLoadRequestDTO request) throws Exception{
         NonconformanceTaskLoadResponseDTO response = new NonconformanceTaskLoadResponseDTO();
         String businessUnit = request.getBusinessUnit();
@@ -59,7 +62,7 @@ public class NonconformanceTaskService {
         Long attachGrpResult = request.getAttachGrpResult();
         
         
-        int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, updateDateCompleted, updateDateInspected, resultMtsn, attachGrpResult);
+        int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, userInfo.getLoginId(), updateDateCompleted, updateDateInspected, resultMtsn, attachGrpResult);
         if (recordsUpdated < 1){
             response.setMessage("There was an error updating the task plan records.");
             return response;

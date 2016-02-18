@@ -56,7 +56,9 @@ public class NonconformCloseResponseDTO extends BaseDTO{
     private Long holdStepOrderSub;//Added for issue 31427.
     private String reworkOperationCode;//Added for issue 31427.
     private Long reworkStepOrder;//Added for issue 31427.
-    private Long reworkStepOrderSub;//Added for issue 31427.       
+    private Long reworkStepOrderSub;//Added for issue 31427.
+    private Date ncDateCreat;
+    private String ncDrawRev;
     
     public String getNcnumber() {
         return ncnumber;
@@ -440,5 +442,21 @@ public class NonconformCloseResponseDTO extends BaseDTO{
 
     public void setNcPnDesc(String ncPnDesc) {
         this.ncPnDesc = ncPnDesc;
+    }
+
+    public Date getNcDateCreat() {
+        return ncDateCreat;
+    }
+
+    public void setNcDateCreat(Date ncDateCreat) {
+        this.ncDateCreat = ncDateCreat;
+    }
+
+    public String getNcDrawRev() {
+        return ncDrawRev;
+    }
+
+    public void setNcDrawRev(String ncDrawRev) {
+        this.ncDrawRev = ncDrawRev;
     }
 }

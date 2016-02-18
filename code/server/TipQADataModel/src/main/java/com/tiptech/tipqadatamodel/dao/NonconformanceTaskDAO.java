@@ -161,7 +161,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public int updateTaskPlan(Long ncTaskPlanPk, String isResultTextRevised, String taskComplete, String completedBy, String inspectComplete, String inspectedBy, Boolean updateDateCompleted, Boolean updateDateInspected, long resultMtsn, long attachGrpResult) throws SQLException{
+    public int updateTaskPlan(Long ncTaskPlanPk, String isResultTextRevised, String taskComplete, String completedBy, String inspectComplete, String inspectedBy, String whoModified, Boolean updateDateCompleted, Boolean updateDateInspected, long resultMtsn, long attachGrpResult) throws SQLException{
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("UPDATE NC_TASK_PLAN ");
@@ -177,9 +177,13 @@ public class NonconformanceTaskDAO extends BaseDAO{
         }                   
         if (updateDateCompleted){
             sql.append(", DATE_COMPLETED = :DATE_COMPLETED ");
+        } else {
+            sql.append(", DATE_COMPLETED = null ");
         }
         if (updateDateInspected){
             sql.append(", DATE_INSPECTED = :DATE_INSPECTED ");
+        } else {
+            sql.append(", DATE_INSPECTED = null ");
         }
         
         sql.append(", ATTACH_GRP_RESULT = :ATTACH_GRP_RESULT ");
@@ -194,7 +198,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         query.setParameter("INSPECT_COMPLETE", inspectComplete);
         query.setParameter("INSPECTED_BY", inspectedBy);
         java.sql.Date date = dateUtils.getCurrentSQLDate();
-        query.setParameter("WHO_MODIFIED", "");  //TODO: need to pass down loginId. 
+        query.setParameter("WHO_MODIFIED", whoModified); 
         query.setParameter("DATE_MODIFIED", date);
         if("T".equals(isResultTextRevised)){
             query.setParameter("RESULT_MTSN", resultMtsn);
@@ -211,7 +215,48 @@ public class NonconformanceTaskDAO extends BaseDAO{
         query.setParameter("NC_TASK_PLAN_PK", ncTaskPlanPk);
         //Execute query:
         int recordsUpdated = query.executeUpdate();
+        if (recordsUpdated > 0) {
+            saveTaskPlanHist(ncTaskPlanPk);
+        }
+        
         return recordsUpdated;
+    }
+    
+    private void saveTaskPlanHist(Long ncTaskPlanPk) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("insert into NC_TASK_PLAN_HIST (TPSN, PARENT_TPSN, " +
+                    "NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT, " +
+                    "TASK_CODE, TASK_DESC, TASK_PLAN_MTSN, ATTACH_GRP_TASK_PLAN, " +
+                    "IS_TASK_PLAN_TEXT_REVISED, TASK_COMPLETE, " +
+                    "DATE_COMPLETED, COMPLETED_BY, INSPECT_COMPLETE, " +
+                    "DATE_INSPECTED, INSPECTED_BY, REVISION, WHO_MODIFIED, " +
+                    "DATE_MODIFIED, TASK_ID, PREDECESSOR_ID, NC_LETTER_ORD, " +
+                    "ASSIGN_TO, DATE_ACTION_DUE, DATE_EXTENDED, " +
+                    "EXTENDED_BY, NEXT_ESC_DATE, LAST_ESC_LOGINID, " +
+                    "TASK_SEQUENCE, RESULT_MTSN, ATTACH_GRP_RESULT, " +
+                    "IS_RESULT_TEXT_REVISED, SKILL_LEVEL, ESCSN, " +
+                    "NC_TASK_PLAN_PK) ");
+        sql.append("select TPSN, PARENT_TPSN, " +
+                    "NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT, " +
+                    "TASK_CODE, TASK_DESC, TASK_PLAN_MTSN, ATTACH_GRP_TASK_PLAN, " +
+                    "IS_TASK_PLAN_TEXT_REVISED, TASK_COMPLETE, " +
+                    "DATE_COMPLETED, COMPLETED_BY, INSPECT_COMPLETE, " +
+                    "DATE_INSPECTED, INSPECTED_BY, REVISION, WHO_MODIFIED, " +
+                    "DATE_MODIFIED, TASK_ID, PREDECESSOR_ID, NC_LETTER_ORD, " +
+                    "ASSIGN_TO, DATE_ACTION_DUE, DATE_EXTENDED, " +
+                    "EXTENDED_BY, NEXT_ESC_DATE, LAST_ESC_LOGINID, " +
+                    "TASK_SEQUENCE, RESULT_MTSN, ATTACH_GRP_RESULT, " +
+                    "IS_RESULT_TEXT_REVISED, SKILL_LEVEL, ESCSN, " +
+                    "NC_TASK_PLAN_PK ");
+        sql.append("from NC_TASK_PLAN ");        
+        sql.append("where NC_TASK_PLAN_PK = :NC_TASK_PLAN_PK");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameter("NC_TASK_PLAN_PK", ncTaskPlanPk);
+
+        query.executeUpdate();       
     }
     
     public Date getDateCompleted(Long ncTaskPlanPk){
