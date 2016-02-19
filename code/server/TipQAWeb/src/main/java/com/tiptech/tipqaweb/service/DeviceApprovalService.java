@@ -132,6 +132,8 @@ public class DeviceApprovalService {
     public DeviceApprovalResponseDTO getDeviceApproval(DeviceApprovalRequestDTO aRequest) throws SQLException {
         String businessUnit = aRequest.getBusinessUnit();        
         SnUpperLevel snUpperLevel = deviceApprovalDAO.getSnUpperLevel(aRequest, false);
+        exceptionsFound = false;
+        indentLevel = 1;
         
         StringBuilder sbDeviceInfo = new StringBuilder(200);
         sbDeviceInfo.append("Part Number ").append(aRequest.getPartNumber());
@@ -259,7 +261,8 @@ public class DeviceApprovalService {
 //        sbMsg.append(" Design Rev: ").append(oldSnUpperLevel.getul());
 //        sbMsg.append(" Build Rev: ").append(oldSnUpperLevel.getul());
 //        sbMsg.append(" Cust Code: ").append(oldSnUpperLevel.getul());
-        if (!nullOrEmpty(snUpperLevel.getDeviceApproved())) {
+        if (indentLevel > 1 && !nullOrEmpty(snUpperLevel.getDeviceApproved())) {
+//        if (!nullOrEmpty(snUpperLevel.getDeviceApproved())) {
             if (snUpperLevel.getDeviceApproved().equalsIgnoreCase("T")) {
                 sbMsg.append(" *** APPROVED ***");
             } else {
