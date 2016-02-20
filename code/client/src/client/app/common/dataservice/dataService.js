@@ -304,8 +304,8 @@ class DataService {
     getAdhocAttachment(attachmentRequest) {
         return this.doPut('getAttachment', attachmentRequest, true);
     }
-    saveInspection(saveRequest) {
-        return this.doPut('IPInspection/save', saveRequest);
+    saveInspection(saveRequest, hideLoadPanel) {
+        return this.doPut('IPInspection/save', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. 
     }
     deleteInspectionRow(saveRequest) {
         return this.doPut('IPInspection/delete', saveRequest);

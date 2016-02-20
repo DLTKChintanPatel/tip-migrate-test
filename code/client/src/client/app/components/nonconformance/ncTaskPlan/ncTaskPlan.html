@@ -50,7 +50,7 @@
             <form>
                 <div class="form-group margin2">
                     <h5 class="margin2">Results</h5>
-                    <textarea class="form-control" ng-readonly="vm.resultsMemoIsReadOnly" rows="3" id="inputResults" ng-model="vm.resultsMemo"></textarea>
+                    <textarea class="form-control" ng-readonly="vm.resultsMemoIsReadOnly" rows="3" id="inputResults" ng-model="vm.resultsMemo" ng-change="vm.isRowUpdated = true"></textarea>
                 </div>
             </form>
         </div>

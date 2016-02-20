@@ -5,8 +5,8 @@ class IpDetailService {
     constructor(dataService) {
         this.dataService = dataService;
     }
-    saveInspection(saveRequest) {
-        return this.dataService.saveInspection(saveRequest).then(result => result.data);   
+    saveInspection(saveRequest, hideLoadPanel) {
+        return this.dataService.saveInspection(saveRequest, hideLoadPanel).then(result => result.data);   
     }
     deleteInspectionRow(deleteRequest) {
         return this.dataService.deleteInspectionRow(deleteRequest).then(result => result.data);           

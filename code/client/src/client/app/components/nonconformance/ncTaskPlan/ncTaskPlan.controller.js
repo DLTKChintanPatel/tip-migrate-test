@@ -39,6 +39,7 @@ class NcTaskPlanController extends NonConformanceController {
         this.recordIsViewOnly = $stateParams.isViewOnly;   //Parent form indicates we are in a read-only state. e.x. nc close record lock failure. 
         
         this.isRowUpdated = false;
+        this.currentRowIsReadOnly = false;
         
         this.instructionAttachSettings = {
             isViewOnly: true,
@@ -188,25 +189,13 @@ class NcTaskPlanController extends NonConformanceController {
                 dataField: 'taskCompleteBool',
                 caption: 'Task Complete',
                 allowEditing: true,
-                // If allowEditKeyTaskData = 'T' and ncStatus = 'WCL' then the Task Complete and Inspection Complete grid columns are editable.
-                // Else those two columns are read only.
-                //cssClass: (this.ncStatus === 'WCL' && this.allowEditKeyTaskData === 'T') ? '' : 'readonly',
-                //cellTemplate: 'taskCompleteCellTemplate',
-                width: 65,
-                //dataType: 'boolean',
-                //cellTemplate: function(container, options) {
-                //    $log.info('Task Complete [container, options]', [container, options]);
-                //    //
-                //},
+                width: 65,           
                 dataType: 'boolean'
             }, {
                 alignment: 'center',
                 dataField: 'inspectCompleteBool',
                 caption: 'Inspection Complete',
                 allowEditing: true,
-                // If allowEditKeyTaskData = 'T' and ncStatus = 'WCL' then the Task Complete and Inspection Complete grid columns are editable.
-                // Else those two columns are read only.
-                //cssClass: (this.ncStatus === 'WCL' && this.allowEditKeyTaskData === 'T') ? '' : 'readonly',
                 width: 68,
                 dataType: 'boolean'
             }, {
@@ -263,8 +252,10 @@ class NcTaskPlanController extends NonConformanceController {
             onSelectionChanged: this.onSelectionChanged,
             onContentReady: this.onContentReady,
             onRowUpdating: this.rowUpdating,
+            onEditingStart: this.editingStart,
+            onCellPrepared: this.onCellPrepared,
             paging: { pageSize: 5 },
-            rowAlternationEnabled: true,
+            //rowAlternationEnabled: true,
             selection: { mode: 'single' },
             wordWrapEnabled: true
         };
@@ -281,7 +272,7 @@ class NcTaskPlanController extends NonConformanceController {
         this.resultAttachSettings.attachmentGrp = data.attachGrpResult;
 
         // The Results text area will not be allowed to be edited if taskComplete or inspectComplete = 'T'.  And if the whole form is read-only. 
-        this.resultsMemoIsReadOnly = data.taskCompleteBool || data.inspectCompleteBool || this.recordIsViewOnly;
+        this.resultsMemoIsReadOnly = data.taskCompleteBool || data.inspectCompleteBool || this.recordIsViewOnly || this.currentRowIsReadOnly;
         $log.info('resultsMemoIsReadOnly', this.resultsMemoIsReadOnly);
         
         this.resultAttachSettings.isViewOnly = this.resultsMemoIsReadOnly;
@@ -306,6 +297,39 @@ class NcTaskPlanController extends NonConformanceController {
         this.vm.isRowUpdated = true;        
     }
     
+    editingStart(e) {
+        e.cancel = true;
+        if (this.vm.currentRowIsReadOnly) {
+            e.cancel = true;
+        } else {            
+            if (this.vm.ncStatus === 'WCL' && this.vm.allowEditKeyTaskData == 'T' && !this.vm.recordIsViewOnly) {
+                if (e.column.dataField === 'inspectCompleteBool' && e.data.inspectCompleteIsEditable) {
+                    e.cancel = false;
+                }
+                if (e.column.dataField === 'taskCompleteBool' && e.data.taskCompleteIsEditable) {
+                    e.cancel = false;
+                }
+            }
+        }
+    }
+    onCellPrepared(e) {
+        if (e.rowType == "data") {
+            if (e.column.dataField === 'inspectCompleteBool') {
+                if (e.data.inspectCompleteIsEditable) { 
+                    e.cellElement.addClass('ge-blue-background'); 
+                } else {
+                    e.cellElement.empty();                    
+                }
+            }
+            if (e.column.dataField === 'taskCompleteBool') {
+                if (e.data.taskCompleteIsEditable) { 
+                    e.cellElement.addClass('ge-blue-background'); 
+                } else {
+                    e.cellElement.empty();                    
+                }
+            }
+        }        
+    }
     onCellClick(clickedCell) {
         $log.info('NcTaskPlanController::onCellClick', clickedCell);
         var currentRow = clickedCell.component.getSelectedRowKeys()[0];
@@ -334,18 +358,11 @@ class NcTaskPlanController extends NonConformanceController {
 
         $log.info('clickedCell: dataField, data ', [dataField, data]);
 
-        const hazSkillz = data.skillLevel == null || (this.vm.skillLevels.indexOf(data.skillLevel) > 0);
+        const hasSkillz = data.skillLevel == null || (this.vm.skillLevels.indexOf(data.skillLevel) > 0);
 
-        if (hazSkillz) {
-            $log.info('user has appropriate skill level');
-        } else {
-            $log.info('user does not have appropriate skill level', [data.skillLevel, this.vm.skillLevels]);
-            // TODO show warning
-            //window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
-        }
         if (angular.equals(dataField, 'inspectCompleteBool')) {
             if (data.inspectCompleteIsEditable) {
-                if (hazSkillz) {
+                if (hasSkillz) {
                     if (clickedCell.data.inspectCompleteBool) {
 
                         clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.loginId;
@@ -357,7 +374,6 @@ class NcTaskPlanController extends NonConformanceController {
                         clickedCell.data.inspectComplete = 'F';
                     }
                 } else {
-                    window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
                     clickedCell.data.inspectCompleteBool = false;
                     this.vm.isRowUpdated = false;
                 }
@@ -366,7 +382,7 @@ class NcTaskPlanController extends NonConformanceController {
             }
         } else if (angular.equals(dataField, 'taskCompleteBool')) {
             if (data.taskCompleteIsEditable) {
-                if (hazSkillz) {
+                if (hasSkillz) {
                     if (clickedCell.data.taskCompleteBool) {
                         clickedCell.data.completedBy = this.vm.$state.$current.locals.globals.userService.loginId;
                         clickedCell.data.taskComplete = 'T';
@@ -376,7 +392,6 @@ class NcTaskPlanController extends NonConformanceController {
                         clickedCell.data.taskComplete = 'F';
                     }
                 } else {
-                    window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
                     clickedCell.data.taskCompleteBool = false;
                     this.vm.isRowUpdated = false;
                 }
@@ -435,8 +450,22 @@ class NcTaskPlanController extends NonConformanceController {
     }
     
     onSelectionChanged(e) {
-        $log.info('NcTaskPlanController::onSelectionChanged e', e);
+        this.vm.currentRowIsReadOnly = false;
+        $log.info('NcTaskPlanController::onSelectionChanged e', e);        
         this.selectedTaskPlan = e.selectedRowsData[0];
+        
+        const hasSkillz = this.selectedTaskPlan.skillLevel == null || (this.vm.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) > 0);
+
+        if (hasSkillz) {
+            $log.info('user has appropriate skill level');
+        } else {
+            this.vm.currentRowIsReadOnly = true;   
+            this.vm.resultAttachSettings.isViewOnly = true;                                      
+            $log.info('user does not have appropriate skill level', [this.selectedTaskPlan.skillLevel, this.vm.skillLevels]);
+            window.alert(`This ${this.selectedTaskPlan.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
+        }
+        
+        $("#gridContainer").dxDataGrid('instance').saveEditData();
         $log.info('onSelectionChanged: selected data', this.selectedTaskPlan);
         $log.info('NcTaskPlanController::onSelectionChanged this.gridDataSourceConfiguration', this.vm.gridDataSourceConfiguration);
         if (e.currentDeselectedRowKeys.length > 0 && this.vm.isRowUpdated == true) {
@@ -449,8 +478,8 @@ class NcTaskPlanController extends NonConformanceController {
                 this.vm.loadNonGridFieldsBasedOffOfRowData(e.component.getSelectedRowsData()[0]);
             }
         }
-        $('#gridContainer').dxDataGrid('instance').columnOption("inspectCompleteBool", "allowEditing", this.selectedTaskPlan.inspectCompleteIsEditable);
-        $('#gridContainer').dxDataGrid('instance').columnOption("taskCompleteBool", "allowEditing", this.selectedTaskPlan.taskCompleteIsEditable);
+        //$('#gridContainer').dxDataGrid('instance').columnOption("inspectCompleteBool", "allowEditing", this.selectedTaskPlan.inspectCompleteIsEditable);
+        //$('#gridContainer').dxDataGrid('instance').columnOption("taskCompleteBool", "allowEditing", this.selectedTaskPlan.taskCompleteIsEditable);
         
         this.vm.isRowUpdated = false;
     }

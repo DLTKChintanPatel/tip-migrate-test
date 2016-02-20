@@ -138,7 +138,12 @@ class NcClosureController extends NonConformanceController {
         nonconformCloseRequestDto.securityGroups = this.userData.securityGroups;
 
         this.ncClosureService.nonconformanceClosureGet(nonconformCloseRequestDto)
-            .then(response => {               
+            .then(response => {
+                if (response.message) {
+                   this.userMessage = response.message;
+	               angular.element('#userMessage').modal('show');
+                }               
+                
                 this.domain.setNonconformCloseResponseDto(response);
                 this.bindMainScreenData();
                 this.updateMemoFields();
@@ -162,8 +167,9 @@ class NcClosureController extends NonConformanceController {
                 return dataService.nonconformanceLock(request)
                     .then(lockResponse => {
                         $log.info('nonconformanceLock', lockResponse);
-                        this.recordIsViewOnly = !lockResponse.data.success;  
-                        this.closureAttachSettings.isViewOnly = this.recordIsViewOnly;
+                        this.recordIsViewOnly = !lockResponse.data.success;
+                        if (this.recordIsViewOnly)  
+                            this.closureAttachSettings.isViewOnly = true;
                         if (lockResponse.data.success) {
                             $log.info('nonconformanceLock success', lockResponse);
                         } else {
@@ -196,7 +202,7 @@ class NcClosureController extends NonConformanceController {
             this.ncNumber = this.domain.nonconformCloseResponseDto.ncnumber || '';
             this.ncQtyNc = this.domain.nonconformCloseResponseDto.ncQtyNc || '';
             this.ncStatus = this.domain.nonconformCloseResponseDto.ncStatus || '';
-            this.isSerialized = this.domain.nonconformCloseResponseDto.ncSerials === 'T';
+            this.isSerialized = this.domain.nonconformCloseResponseDto.serialNumbers && this.domain.nonconformCloseResponseDto.serialNumbers.length > 0;
 
             //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
             if (this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'cls') {
@@ -389,9 +395,13 @@ class NcClosureController extends NonConformanceController {
             
             var totalPhysicalQty = 0;
             
-            for (var line in this.lineLetters) {
-                totalPhysicalQty = line.physicalQty;    
-            }
+            this.lineLetters.forEach(line =>{
+                totalPhysicalQty += line.physicalQty;                    
+            });
+            
+            // for (var line in this.lineLetters) {
+            //     totalPhysicalQty = line.physicalQty;    
+            // }
             
             if (totalPhysicalQty != this.ncQtyNc) {
                 window.alert("Total closure quantity must be equal to quantity nonconforming.");
