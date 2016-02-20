@@ -61,6 +61,12 @@ public class EmailService {
         AcIds loginRecord;
         List<ApprovalGroupToLoginDTO> approvalGroupToLogins;
         
+        // key functionality from TSharedData.RecordEmailInfo that was missed.. 
+        //  Don't send emails to ourselves, we already know we processed the record
+        if (whoResp.equals(loginId)) {
+            return;
+        }
+            
         if (!isApprovalGroup(whoResp)) {
             loginRecord = getLoginInfo(whoResp, "");
             
