@@ -222,7 +222,6 @@ public class InspectionService {
         
         long displayNum = 1;        
         for (InspectionCriteriaDTO dto : inspectionResponseDTO.getSpecificCriteriaDTOList()) {
-            IpCriteriaIntfc ipCriteriaIntfc = null;
             IpResult ipResult = new IpResult();
             ipResult = DTOHelper.inspectionCriteriaDTOToIpResult(ipResult, dto);
             ipResult.setIpsn(ipRecord.getIpsn());
@@ -230,12 +229,21 @@ public class InspectionService {
             ipResult.setLoginId(dto.getLoginID());
             ipResult.setRevisionDate(null);
             ipResult.setInstAttachmentGrp(dto.getAttachmentGrp());
-            ipResult.setResultAttachmentGrp(0L);            
+            ipResult.setResultAttachmentGrp(0L);   
+            ipResult.setRejectQty(BigDecimal.ZERO);
+            ipResult.setFaiComplete("F");
+            ipResult.setCp(BigDecimal.ZERO);
+            ipResult.setCpk(BigDecimal.ZERO);
+            ipResult.setMean(BigDecimal.ZERO);
+            ipResult.setStddev(BigDecimal.ZERO);  
+            ipResult.setBlankInstMtsn(0L);
+            ipResult.setIsTextRevised("F");
             inspectionDAO.saveIpResult(ipResult);
 
             if (("S".equals(ipResult.getCritType()) || "H".equals(ipResult.getCritType())) && (!"N".equals(dto.getPeriodType()))) {
                 Map criteriaMap = getInitialCriteria(ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev());
                 isHistorical = (Boolean) criteriaMap.get("isHistorical");
+                IpCriteriaIntfc ipCriteriaIntfc = null;
                 ipCriteriaIntfc = (IpCriteriaIntfc) criteriaMap.get("ipCriteriaIntfc");
                 if (ipCriteriaIntfc != null) {
                     if ("S".equals(ipCriteriaIntfc.getPeriodType())) {
@@ -1020,11 +1028,20 @@ public class InspectionService {
                     ipResult.setRevisionDate(null);
                     ipResult.setSampleSize(BigDecimal.ZERO);                    
                     ipResult.setRevision(0L);
+                    ipResult.setAql(BigDecimal.ZERO);
+                    ipResult.setPlanCode(null);
+                    ipResult.setRejectQty(BigDecimal.ZERO);
+                    ipResult.setPercentQty(0L);
+                    ipResult.setFaiComplete("F");
+                    ipResult.setCp(BigDecimal.ZERO);
+                    ipResult.setCpk(BigDecimal.ZERO);
+                    ipResult.setMean(BigDecimal.ZERO);
+                    ipResult.setStddev(BigDecimal.ZERO);
                 } else {
                     ipResult.setRevisionDate(currentDBDate);                    
                 }
 
-                ipResult.setBlankInstMtsn(inspectionSaveCritDTO.getBlankInstructionsMTSN());
+                ipResult.setBlankInstMtsn(inspectionSaveCritDTO.getBlankInstructionsMTSN() == null? 0 : inspectionSaveCritDTO.getBlankInstructionsMTSN());
                 ipResult.setCritSn(inspectionSaveCritDTO.getCritSN());
                 ipResult.setIpsn(saveInspectionRowRequestDTO.getIpsn());
                 ipResult.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());

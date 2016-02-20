@@ -17,6 +17,9 @@ public class InspectionCriteriaDTO {
     private String loginID;
     private String skillLevel;
     private Long sampleSize;
+    private BigDecimal aql;
+    private String planCode;
+    private Long percentQty;
     private boolean measurementRequired;
     private String toleranceType;
     private String measurementType;
@@ -429,4 +432,27 @@ public class InspectionCriteriaDTO {
         this.pk = pk;
     }
 
+    public BigDecimal getAql() {
+        return aql;
+    }
+
+    public void setAql(BigDecimal aql) {
+        this.aql = aql;
+    }
+
+    public String getPlanCode() {
+        return planCode;
+    }
+
+    public void setPlanCode(String planCode) {
+        this.planCode = planCode;
+    }
+
+    public Long getPercentQty() {
+        return percentQty;
+    }
+
+    public void setPercentQty(Long percentQty) {
+        this.percentQty = percentQty;
+    }
 }
