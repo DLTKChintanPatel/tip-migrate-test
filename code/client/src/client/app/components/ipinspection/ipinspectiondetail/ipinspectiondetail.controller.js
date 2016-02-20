@@ -20,7 +20,8 @@ class IpinspectiondetailController extends IpInspectionController {
                     allowProprietary: false,
                     canShowProprietary: false,
                     businessUnit: "",
-                    attachmentGrp: 0
+                    attachmentGrp: 0,
+                    viewingDoc: false
         };
 
        this.resultRemarks = "";
@@ -33,7 +34,8 @@ class IpinspectiondetailController extends IpInspectionController {
                     allowProprietary: false,
                     canShowProprietary: false,
                     businessUnit: "",
-                    attachmentGrp: 0
+                    attachmentGrp: 0,
+                    viewingDoc: false
         };
 
         this.standardRemarkAttachSettings = {
@@ -44,7 +46,8 @@ class IpinspectiondetailController extends IpInspectionController {
                     allowProprietary: false,
                     canShowProprietary: false,
                     businessUnit: "",
-                    attachmentGrp: 0
+                    attachmentGrp: 0,
+                    viewingDoc: false
         };
 
         this.ipDetailService = ipDetailService;
@@ -144,12 +147,20 @@ class IpinspectiondetailController extends IpInspectionController {
 
     saveResultAttachments(attachmentGrp) {
         $log.info('saveResultAttachments');
-        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-        let updatedRow = rows[0];
+        // not needed for here like it is in Nc, not sure why viewing in IP doesn't run the save event but it does in NC.
+        // if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc || this.standardRemarkAttachSettings.viewingDoc) {
+        //     this.instructionAttachSettings.viewingDoc = false;
+        //     this.resultAttachSettings.viewingDoc = false;
+        //     this.standardRemarkAttachSettings.viewingDoc = false;
+        // }
+        // else {
+            let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+            let updatedRow = rows[0];
 
-        updatedRow.resultAttachmentGrp = attachmentGrp;
+            updatedRow.resultAttachmentGrp = attachmentGrp;
 
-        this.saveRow(updatedRow);
+            this.saveRow(updatedRow);
+        // }            
     }
 
     activate() {

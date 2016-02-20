@@ -49,7 +49,8 @@ class NcTaskPlanController extends NonConformanceController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: 0
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         
         this.resultAttachSettings = {
@@ -60,7 +61,8 @@ class NcTaskPlanController extends NonConformanceController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: 0
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         
         this.setupAttachBars(this.instructionAttachSettings);
@@ -102,9 +104,15 @@ class NcTaskPlanController extends NonConformanceController {
             }            
         }
         this.unloadHandler = (event) => {
-            $log.info("CAPTURED unload.");
-            const currentRow = this.getCurrentlySelectedRow();
-            this.saveData(currentRow)
+            $log.info("CAPTURED unload.", this);
+            if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc) {
+                this.instructionAttachSettings.viewingDoc = false;
+                this.resultAttachSettings.viewingDoc = false;
+            } 
+            else {
+                const currentRow = this.getCurrentlySelectedRow();
+                this.saveData(currentRow);                
+            }
         }
         if(window.addEventListener){
             window.addEventListener("message", this.messageHandler, false);
