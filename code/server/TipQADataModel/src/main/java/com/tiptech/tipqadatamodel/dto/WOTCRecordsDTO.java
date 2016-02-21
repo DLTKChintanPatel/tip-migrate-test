@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.sql.Timestamp;
+import java.util.Arrays;
 import java.util.Date;
 
 public class WOTCRecordsDTO {
@@ -14,7 +15,20 @@ public class WOTCRecordsDTO {
     private Date dateModified;
     private String whoModified;
     
-    public WOTCRecordsDTO(Object[] queryResponse){
+    public WOTCRecordsDTO(){
+        super();
+    }
+    
+    public void updateObject(Object[] queryResponse) {
+        if ((queryResponse == null) || (queryResponse.length < 7)) {
+            StringBuffer message = new StringBuffer(500)
+                        .append("Expecting a non-null query response array with a length of 7.")
+                        .append("\nReceived the value :")
+                        .append("\n")
+                        .append(Arrays.toString(queryResponse));
+                        
+            throw new IllegalArgumentException(message.toString());
+        }
         this.ulSerialNumber = (String)queryResponse[0];
         this.ulPartNumber = (String) queryResponse[1];
         this.isConfigComplete = (String)queryResponse[2];

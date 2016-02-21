@@ -11,4 +11,14 @@ public class BaseDTO {
         this.message = message;
     }
     
+    public boolean validate() throws Exception {
+        /**
+         * TODO :
+         * Consider an Interface instead of a base class
+         * The variable message and the associated getters and setters 
+         * makes sense for a Response DTO and not for a request DTO.
+         */
+        return true;
+    }
+    
 }

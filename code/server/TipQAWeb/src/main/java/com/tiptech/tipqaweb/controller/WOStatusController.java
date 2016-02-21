@@ -14,22 +14,25 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class WOStatusController {
-    
+
     final static Logger logger = LogManager.getLogger(WOStatusController.class);
-    
+
     @Autowired
     private WOStatusService woStatusService;
 
     @RequestMapping(value = "/getWOStatus", method = RequestMethod.PUT)
-    public WOStatusResponseDTO getWOStatus(@RequestBody WOStatusRequestDTO request){
-        try{
-            WOStatusResponseDTO response = woStatusService.getWOStatus(request);
-            return response;
+    public WOStatusResponseDTO getWOStatus(@RequestBody WOStatusRequestDTO request) {
+        WOStatusResponseDTO response = null;
+        try {
+            if (request.validate()) {
+                response = woStatusService.getWOStatus(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            WOStatusResponseDTO response = new WOStatusResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new WOStatusResponseDTO();
+            response.setMessage("Error Encountered : \n" + e.getMessage());
         }
+        return response;
+
     }
 }

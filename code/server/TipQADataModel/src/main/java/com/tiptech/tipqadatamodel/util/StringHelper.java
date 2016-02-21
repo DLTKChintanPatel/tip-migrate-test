@@ -11,7 +11,10 @@ import org.apache.commons.lang.StringUtils;
  *
  * @author lgh
  */
-public final class StringHelper {   
+public final class StringHelper {
+    
+    public static final String EMPTY_STRING = "";
+    
     //lgh - 12/9/2015: reimplemented existing Pascal method from uUtilsGlobal. 
     //TODO Reimplement to be simpler and easier to read (less nested if statements).
     public static String IncRevLetter(String aLetter) {

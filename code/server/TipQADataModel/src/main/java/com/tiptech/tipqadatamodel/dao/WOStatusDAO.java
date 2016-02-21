@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.WOIPRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WONCRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WOTCRecordsDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.SQLQuery;
@@ -16,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class WOStatusDAO extends BaseDAO{
     
     public List<WOIPRecordsDTO> getWOIPRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+        
         List<WOIPRecordsDTO> response = new ArrayList();
         
         if (businessUnit != null && orderNum != null){
@@ -66,7 +68,7 @@ public class WOStatusDAO extends BaseDAO{
             SQLQuery query = session.createSQLQuery(sql.toString());
             //Add parameters in:
             query.setParameter("businessUnit", businessUnit);
-            query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : ""));
+            query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
             query.setParameter("orderNum", orderNum);
             if (operation != null){
                 query.setParameter("operation", operation);
@@ -82,8 +84,12 @@ public class WOStatusDAO extends BaseDAO{
             }
             //Get query response and convert it to required return object:
             List<Object[]> queryResponse = query.list();
+            WOIPRecordsDTO woIPRecordsDTO = null;
+            
             for (Object[] record : queryResponse){
-                response.add(new WOIPRecordsDTO(record));
+                woIPRecordsDTO = new WOIPRecordsDTO();
+                woIPRecordsDTO.updateObject(record);
+                response.add(woIPRecordsDTO);
             }
         }
         return response;
@@ -91,7 +97,7 @@ public class WOStatusDAO extends BaseDAO{
     
     public List<WONCRecordsDTO> getWONCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
         List<WONCRecordsDTO> response = new ArrayList();
-        if (businessUnit == null || orderNum == null){
+        if (businessUnit == null || orderNum == null) {
             return response;//Malformed input.
         }
         //Build the query string:
@@ -125,18 +131,7 @@ public class WOStatusDAO extends BaseDAO{
             sql.append("  (((REWORK_OPERATION_CODE IS NULL OR REWORK_OPERATION_CODE = '') AND (REWORK_STEP_ORDER IS NULL OR REWORK_STEP_ORDER = '') AND (REWORK_STEP_ORDER_SUB IS NULL OR REWORK_STEP_ORDER_SUB = '')) ");
             sql.append("    AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder))))");
         }
-//        if (operation != null ){
-//            sql.append("AND N.OPERATION_CODE = :operation \n");
-//        }
-//        if (stepOrder != null){
-//            sql.append("AND N.STEP_ORDER = :stepOrder \n");
-//        }
-//        if (subStepOrder != null){
-//            sql.append("AND N.STEP_ORDER_SUB = :subStepOrder \n");
-//        }
-//        if (partNum != null){
-//            sql.append("AND N.NC_PN = :partNum \n");
-//        }
+
         sql.append("AND N.BUSINESS_UNIT = :businessUnit AND N.NC_STATUS <> 'VD'  \n");
         sql.append("ORDER BY N.NCSN \n");
         //Get current session and create query:
@@ -150,23 +145,17 @@ public class WOStatusDAO extends BaseDAO{
             query.setParameter("stepOrder", stepOrder);
             query.setParameter("subStepOrder", subStepOrder);
         }
-//        if (operation != null){
-//            query.setParameter("operation", operation);
-//        }
-//        if (stepOrder != null){
-//            query.setParameter("stepOrder", stepOrder);
-//        }
-//        if (subStepOrder != null){
-//            query.setParameter("subStepOrder", subStepOrder);
-//        }
         if (partNum != null){
             query.setParameter("partNum", partNum);
         }
         //Get query response and convert it to required return object:
         List<Object[]> queryResponse = query.list();
-        for (Object[] record : queryResponse){
-            response.add(new WONCRecordsDTO(record));
-        }
+        WONCRecordsDTO woNCRecordsDTO = null;
+            for (Object[] record : queryResponse){
+                woNCRecordsDTO = new WONCRecordsDTO();
+                woNCRecordsDTO.updateObject(record);
+                response.add(woNCRecordsDTO);
+            }
         return response;
     }
         
@@ -199,9 +188,12 @@ public class WOStatusDAO extends BaseDAO{
         }
         //Get query response and convert it to required return object:
         List<Object[]> queryResponse = query.list();
-        for (Object[] record : queryResponse){
-            response.add(new WOTCRecordsDTO(record));
-        }
+        WOTCRecordsDTO woTCRecordsDTO = null;
+            for (Object[] record : queryResponse){
+                woTCRecordsDTO = new WOTCRecordsDTO();
+                woTCRecordsDTO.updateObject(record);
+                response.add(woTCRecordsDTO);
+            }
         return response;
     }
 }
