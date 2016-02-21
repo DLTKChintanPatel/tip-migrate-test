@@ -192,7 +192,7 @@ $__System.register('7', ['2', '3', '4', '5', '6'], function (_export) {
 
                     REST.set(this, dataService);
 
-                    this.loginId = '';
+                    this.loginId = ''; //GE Alias or login from Postmessage
                     this.postMessageData = {};
                     this.userData = {};
                     this.user = {};
@@ -219,7 +219,7 @@ $__System.register('7', ['2', '3', '4', '5', '6'], function (_export) {
                             }
                         }
 
-                        this.loginId = this.postMessageData.loginID;
+                        this.loginId = this.postMessageData.loginID; //GE Alias.
                         this.businessUnit = this.postMessageData.businessUnit;
 
                         return REST.get(this).login(this.loginId, this.businessUnit).then(function (result) {
@@ -935,7 +935,8 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                         allowProprietary: false,
                         canShowProprietary: false,
                         businessUnit: "",
-                        attachmentGrp: 0
+                        attachmentGrp: 0,
+                        viewingDoc: false
                     };
 
                     this.resultRemarks = "";
@@ -948,7 +949,8 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                         allowProprietary: false,
                         canShowProprietary: false,
                         businessUnit: "",
-                        attachmentGrp: 0
+                        attachmentGrp: 0,
+                        viewingDoc: false
                     };
 
                     this.standardRemarkAttachSettings = {
@@ -959,7 +961,8 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                         allowProprietary: false,
                         canShowProprietary: false,
                         businessUnit: "",
-                        attachmentGrp: 0
+                        attachmentGrp: 0,
+                        viewingDoc: false
                     };
 
                     this.ipDetailService = ipDetailService;
@@ -1059,12 +1062,20 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                     key: 'saveResultAttachments',
                     value: function saveResultAttachments(attachmentGrp) {
                         $log.info('saveResultAttachments');
+                        // not needed for here like it is in Nc, not sure why viewing in IP doesn't run the save event but it does in NC.
+                        // if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc || this.standardRemarkAttachSettings.viewingDoc) {
+                        //     this.instructionAttachSettings.viewingDoc = false;
+                        //     this.resultAttachSettings.viewingDoc = false;
+                        //     this.standardRemarkAttachSettings.viewingDoc = false;
+                        // }
+                        // else {
                         var rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
                         var updatedRow = rows[0];
 
                         updatedRow.resultAttachmentGrp = attachmentGrp;
 
-                        this.saveRow(updatedRow);
+                        this.saveRow(updatedRow, true);
+                        // }          
                     }
                 }, {
                     key: 'activate',
@@ -1124,7 +1135,6 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                             validationMessage = validationMessage.concat("Missing a measurement or attribute. ");
                             someCriteriaFailed = true;
                         }
-
                         // -    pass + fail is not > sample size.
                         failedCrit = this.specificCriteriaDTOList.filter(function (row) {
                             return _this3.validatePassFail(row);
@@ -1174,7 +1184,15 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                                 }
                             }
                         }
-
+                        if (this.isSerialized && this.data.ipTypeObj.requireSerialMeasurements === 'T') {
+                            failedCrit = this.specificCriteriaDTOList.filter(function (row) {
+                                return _this3.validateSerialNumberExists(row);
+                            });
+                            if (failedCrit.length > 0) {
+                                validationMessage = validationMessage.concat("Missing a Serial Number. ");
+                                someCriteriaFailed = true;
+                            }
+                        }
                         if (someCriteriaFailed || someCriteriaHasWarning) {
                             $log.info("One or more criteria failed validation for one or more of the following reasons: \n", validationMessage);
                             this.warningMessage = "One or more criteria failed validation for one or more of the following reasons: ".concat(validationMessage).concat("  Please review and correct before attempting a completion.");
@@ -1354,7 +1372,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                     }
                 }, {
                     key: 'saveRow',
-                    value: function saveRow(rowData) {
+                    value: function saveRow(rowData, hideLoadPanel) {
                         var _this6 = this;
 
                         $log.info('saveRow');
@@ -1392,7 +1410,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
 
                         this.changedRow = null;
                         this.isRowUpdated = false;
-                        return this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO).then(function (result) {
+                        return this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO, hideLoadPanel).then(function (result) {
                             _this6.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
                             if (angular.isArray(result.ipCrit)) {
                                 angular.merge(rowData, result.ipCrit[0]);
@@ -1471,7 +1489,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                         var rowIndex = this.specificCriteriaDTOList.indexOf(insertCopyRow);
                         var newRow = angular.merge({}, this.specificCriteriaDTOList[rowIndex]); //SHALLOW COPY the row.
                         this.appendMeasurement(newRow, rowIndex);
-                        this.saveRow(newRow).then(function () {
+                        this.saveRow(newRow, true).then(function () {
                             _this10.recalculateRowOrder();
                         });
                     }
@@ -1493,7 +1511,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                         newRow.serialNumber = "";
                         //Auto fill serial number if serial count = 1.
                         if (this.serialList) {
-                            if (this.serialList.length === 1) {
+                            if (this.serialList.length === 1 && this.data.ipTypeObj.requireSerialMeasurements === 'T') {
                                 newRow.serialNumber = this.serialList[0].serialNum;
                             }
                         }
@@ -1636,7 +1654,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                         this.changedRow.blankInstructions = this.insertCriteria.newInstructions;
                         this.instructions = this.insertCriteria.newInstructions;
                         this.changedRow.isBlankInstRevised = this.insertCriteria.newInstructions != "";
-                        this.saveRow(this.changedRow);
+                        this.saveRow(this.changedRow, true);
                         this.insertCriteria.editDescription = "";
                         this.insertCriteria.newInstructions = "";
                     }
@@ -1861,7 +1879,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                             // }
 
                             if (this.changedRow != null && this.isRowUpdated) {
-                                this.saveRow(this.changedRow);
+                                this.saveRow(this.changedRow, true);
                             }
 
                             this.changedRow = rowData;
@@ -2234,7 +2252,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                         if (doFilter === true) {
                             this.specificCriteriaDTOList.forEach(function (row) {
                                 row.failed = false;
-                                if (_this15.data.isSerialized === 'T' && _this15.validateSerialNumberExists(row)) {
+                                if (_this15.data.isSerialized === 'T' && _this15.data.ipTypeObj.requireSerialMeasurements === 'T' && _this15.validateSerialNumberExists(row)) {
                                     row.failed = true;
                                 }
                                 if (_this15.validateMeasureRecorded(row) || _this15.validateOperationStatus(row)) {
@@ -2459,9 +2477,13 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                                 }
                                 angular.element('#warningMess').modal('show');
                             }
+                            _this20.saveInspectionRowRequestDTO.inspStatus = data.inspStatus;
                             _this20.saveInspectionRowRequestDTO.ipsn = data.ipsn;
                             _this20.saveInspectionRowRequestDTO.whoModified = data.loginId;
                             _this20.saveInspectionRowRequestDTO.businessUnit = data.businessUnit;
+                            _this20.saveInspectionRowRequestDTO.qtyAccepted = data.qtyAccepted;
+                            _this20.saveInspectionRowRequestDTO.qtyRejected = data.qtyRejected;
+                            _this20.saveInspectionRowRequestDTO.hostOrderNumber = data.hostOrderNumber;
 
                             _this20.data = data;
                             $log.info("Received IP Record data:", data);
@@ -3007,7 +3029,7 @@ $__System.register('2c', ['a', '1d', '2b'], function (_export) {
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
 define("2d", [], function() {
-  return "<div class=\"container-fluid\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-8 h2 margin2\">IP Inspection - Serial Numbers</div>\r\n        <div class=\"col-xs-4\">\r\n            <button class=\"btn btn-default\" ng-click=\"vm.onclickShowHeader()\">\r\n                Show Header\r\n            </button>\r\n            <button class=\"btn btn-default\" ng-click=\"vm.onclickIpInsp()\">\r\n                IP Inspection\r\n            </button>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <hr>\r\n        </div>\r\n    </div>\r\n    <div class='row'>\r\n        <div class='col-xs-12 form-height'>\r\n            <span class='trace-span-format' ng-repeat=\"val in vm.serialList  | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize\">\r\n                <span>\r\n                    <label class='trace-span-format'>{{val.serialNum}}</label>\r\n                </span>\r\n            </span>\r\n        </div>\r\n    </div>\r\n    <div class='row'>\r\n        <div class='col-xs-10'></div>\r\n        <div class='col-xs-2'>\r\n            <button ng-disabled=\"vm.currentPage == 0\" ng-click=\"vm.currentPage=vm.currentPage-1\">Previous</button>\r\n            {{vm.currentPage+1}}/{{vm.numberOfPages()}}\r\n            <button ng-disabled=\"vm.currentPage >= vm.numberOfPages()/vm.pageSize - 1\" ng-click=\"vm.currentPage=vm.currentPage+1\">\r\n                Next\r\n            </button>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
+  return "<div class=\"container-fluid\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-8 h2 margin2\">IP Inspection - Serial Numbers</div>\r\n        <div class=\"col-xs-4\">\r\n            <button class=\"btn btn-default\" ng-click=\"vm.onclickShowHeader()\">\r\n                Show Header\r\n            </button>\r\n            <button class=\"btn btn-default\" ng-click=\"vm.onclickIpInsp()\">\r\n                IP Inspection\r\n            </button>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <hr>\r\n        </div>\r\n    </div>\r\n    <div class='row'>\r\n        <div class='col-xs-12 form-height'>\r\n            <span class='trace-span-format' ng-repeat=\"val in vm.serialList  | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize\">\r\n                <span>\r\n                    <label class='trace-span-format'>{{val.serialNum}}</label>\r\n                </span>\r\n            </span>\r\n        </div>\r\n    </div>\r\n    <div class='row'>\r\n        <div class='col-xs-10'></div>\r\n        <div class='col-xs-2'>\r\n            <button ng-disabled=\"vm.currentPage == 0\" ng-click=\"vm.currentPage=vm.currentPage-1\">Previous</button>\r\n            {{vm.currentPage+1}}/{{vm.numberOfPages()}}\r\n            <button ng-disabled=\"vm.currentPage >= vm.numberOfPages()\" ng-click=\"vm.currentPage=vm.currentPage+1\">\r\n                Next\r\n            </button>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 _removeDefine();
@@ -3175,7 +3197,7 @@ $__System.register('32', ['31', 'a', '1d'], function (_export) {
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
 define("33", [], function() {
-  return "<div class=\"container-fluid\" ng-show=\"vm.isSerialized\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 h1 margin2 text-center\">Select Transactions to Assign to NC</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 margin2 text-center\">Select the unassigned transactions that should be included in the Nonconformance you are about to create</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">        \r\n        <div class=\"col-xs-4 col-xs-offset-8\">\r\n            <button class=\"btn bth-primary\" ng-click=\"vm.onclickCreateNC()\" ng-disabled=\"!vm.hasSelected\">Create NC</button>\r\n        </div>\r\n    </div>\r\n</div>";
+  return "<div class=\"container-fluid\" ng-show=\"vm.isSerialized\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 h1 margin2 text-center\">Select Transactions to Assign to NC</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 margin2 text-center\">Select the unassigned transactions that should be included in the Nonconformance you are about to create</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">        \r\n        <div class=\"col-xs-4 col-xs-offset-8\">\r\n            <button class=\"btn bth-primary\" ng-click=\"vm.onclickCreateNC()\" ng-disabled=\"!vm.hasSelected\">Create NC</button>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickHideWarning()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 _removeDefine();
@@ -3406,7 +3428,12 @@ $__System.register('34', ['3', '4', '5', '15', '16', '22', '35'], function (_exp
                                 });
                                 //Call server using insturctionsListRequest.
                                 _this3.dataService.getIPInstructionsTextList(insturctionsListRequest).then(function (response) {
-                                    _this3.createNC(uniqueCriteriaList, response.data);
+                                    if (response.data.message) {
+                                        _this3.warningMessage = response.message;
+                                        angular.element('#warningMess').modal('show');
+                                    } else {
+                                        _this3.createNC(uniqueCriteriaList, response.data);
+                                    }
                                 });
                             })();
                         } else {
@@ -3453,7 +3480,7 @@ $__System.register('34', ['3', '4', '5', '15', '16', '22', '35'], function (_exp
                                     return textRow.critType === row.critType && textRow.critSN === row.critSN && textRow.critCode === row.critCode && textRow.critRev === row.critRev;
                                 });
                                 row.instructions = "";
-                                if (angular.isArray(arow)) {
+                                if (angular.isArray(arow) && arow.length > 0) {
                                     if (_this4.ipRecordData.ipTypeObj.critInstHeaderToNc === 'T') {
                                         row.instructions = "\n\nCriteria Instructions:\n";
                                     }
@@ -3467,7 +3494,7 @@ $__System.register('34', ['3', '4', '5', '15', '16', '22', '35'], function (_exp
                                 if (_this4.ipRecordData.ipTypeObj.critRmrkHeaderToNc) {
                                     resultText = "\n\nRemarks:\n";
                                 }
-                                resultText = resultText.concat(row.result);
+                                resultText = resultText.concat(row.result ? row.result : "");
                             }
                             var serials = null;
                             serials = row.serials; //Pass serials for A or V measurementType.
@@ -3486,6 +3513,9 @@ $__System.register('34', ['3', '4', '5', '15', '16', '22', '35'], function (_exp
                                 });
                             }
                             defects.push({
+                                critCode: row.critCode,
+                                critSN: row.critSN,
+                                critType: row.critType,
                                 defectCode: row.defectCode,
                                 failQty: row.failQty,
                                 instructions: row.instructions,
@@ -3512,6 +3542,12 @@ $__System.register('34', ['3', '4', '5', '15', '16', '22', '35'], function (_exp
                         } else {
                             this.navigateToQtySelect(nonconformanceListDto, this.entryStateParams);
                         }
+                    }
+                }, {
+                    key: 'clickHideWarning',
+                    value: function clickHideWarning() {
+                        $log.info('clickHideWarning');
+                        angular.element('#warningMess').modal('hide');
                     }
                 }]);
 
@@ -4262,6 +4298,8 @@ $__System.register('27', ['a', '3d', '1d', '3a', '3b', '1e', '1b', '1c', '1f', '
                 $scope.downloadFile = function (aFile) {
                     var url = API_BASE_URL + "downloadAttachment";
 
+                    $scope.settings.viewingDoc = true;
+
                     var form = document.createElement("form");
                     form.method = "POST";
                     form.action = url;
@@ -4847,7 +4885,8 @@ $__System.register('4b', ['3', '5', '15', '16', '22', '35', '46', '47', '48', '4
                         allowProprietary: false,
                         canShowProprietary: false,
                         businessUnit: "",
-                        attachmentGrp: 0
+                        attachmentGrp: 0,
+                        viewingDoc: false
                     };
 
                     this.dispositionAttachSettings = {
@@ -4858,7 +4897,8 @@ $__System.register('4b', ['3', '5', '15', '16', '22', '35', '46', '47', '48', '4
                         allowProprietary: false,
                         canShowProprietary: false,
                         businessUnit: "",
-                        attachmentGrp: 0
+                        attachmentGrp: 0,
+                        viewingDoc: false
                     };
 
                     this.closureAttachSettings = {
@@ -4869,7 +4909,8 @@ $__System.register('4b', ['3', '5', '15', '16', '22', '35', '46', '47', '48', '4
                         allowProprietary: false,
                         canShowProprietary: false,
                         businessUnit: "",
-                        attachmentGrp: 0
+                        attachmentGrp: 0,
+                        viewingDoc: false
                     };
 
                     this.closureAttachDirty = false;
@@ -5105,13 +5146,15 @@ $__System.register('4b', ['3', '5', '15', '16', '22', '35', '46', '47', '48', '4
                                 // There was an error
                                 if (response.data.errorMessage) {
                                     $log.error('nonconformanceClosureSave', response);
-                                    window.alert('Error message: ' + response.data.errorMessage);
+                                    _this.userMessage = 'Error message: ' + response.data.errorMessage;
+                                    angular.element('#userMessage').modal('show');
                                     return deferred.resolve(false);
                                 }
                                 // As a bonus feature, sometimes the error message is in the message property!
                                 if (response.data.message) {
                                     $log.error('nonconformanceClosureSave', response);
-                                    window.alert('Error message: ' + response.data.message);
+                                    _this.userMessage = 'Error message: ' + response.data.message;
+                                    angular.element('#userMessage').modal('show');
                                     return deferred.resolve(false);
                                 }
 
@@ -5201,7 +5244,8 @@ $__System.register('4b', ['3', '5', '15', '16', '22', '35', '46', '47', '48', '4
                         // }
 
                         if (totalPhysicalQty != _this.ncQtyNc) {
-                            window.alert("Total closure quantity must be equal to quantity nonconforming.");
+                            _this.userMessage = "Total closure quantity must be equal to quantity nonconforming.";
+                            angular.element('#userMessage').modal('show');
                             return;
                         }
 
@@ -5227,7 +5271,8 @@ $__System.register('4b', ['3', '5', '15', '16', '22', '35', '46', '47', '48', '4
                                 } else {
                                     message = response.data.message;
                                 }
-                                window.alert('Error Message from server: ' + message);
+                                _this.userMessage = 'Error Message from server: ' + message;
+                                angular.element('#userMessage').modal('show');
                             }
                         });
                     };
@@ -5375,8 +5420,14 @@ $__System.register('4b', ['3', '5', '15', '16', '22', '35', '46', '47', '48', '4
                         }
                     };
                     this.unloadHandler = function (event) {
-                        $log.info("CAPTURED unload.");
-                        _this.clickSave(false);
+                        $log.info("CAPTURED unload.", _this);
+                        if (_this.dispositionAttachSettings.viewingDoc || _this.closureAttachSettings.viewingDoc || _this.descriptionAttachSettings.viewingDoc) {
+                            _this.dispositionAttachSettings.viewingDoc = false;
+                            _this.closureAttachSettings.viewingDoc = false;
+                            _this.descriptionAttachSettings.viewingDoc = false;
+                        } else {
+                            _this.clickSave(false);
+                        }
                     };
                     if (window.addEventListener) {
                         window.addEventListener("message", this.messageHandler, false);
@@ -5607,7 +5658,8 @@ $__System.register('58', ['3', '4', '5', '15', '16', '35', '57'], function (_exp
                         allowProprietary: false,
                         canShowProprietary: false,
                         businessUnit: "",
-                        attachmentGrp: 0
+                        attachmentGrp: 0,
+                        viewingDoc: false
                     };
 
                     this.isSerialized = false;
@@ -5844,8 +5896,12 @@ $__System.register('58', ['3', '4', '5', '15', '16', '35', '57'], function (_exp
                     };
 
                     this.unloadHandler = function (event) {
-                        $log.info("CAPTURED unload.");
-                        _this.clickSave(false);
+                        $log.info("CAPTURED unload.", _this);
+                        if (_this.descriptionAttachSettings.viewingDoc) {
+                            _this.descriptionAttachSettings.viewingDoc = false;
+                        } else {
+                            _this.clickSave(false);
+                        }
                     };
 
                     if (window.addEventListener) {
@@ -5990,7 +6046,8 @@ $__System.register('58', ['3', '4', '5', '15', '16', '35', '57'], function (_exp
                     value: function clickAdd() {
                         $log.info('clickAdd');
                         if (this.letterHighest === 'ZZ') {
-                            window.alert('You have already created the maximum number of NCLines. Please delete one and try again.');
+                            this.userMessage = 'You have already created the maximum number of NCLines. Please delete one and try again.';
+                            angular.element('#userMessage').modal('show');
                             return;
                         }
                         if (this.currentNumber >= 0) {
@@ -6092,9 +6149,9 @@ $__System.register('58', ['3', '4', '5', '15', '16', '35', '57'], function (_exp
                             //     "ncnumber" : this.ncData.ncnumber
                             // });
                             if (_this5.ncData.message) {
-                                _this5.userMessage = _this5.ncData.message;
                                 _this5.recordIsViewOnly = true;
                                 _this5.descriptionAttachSettings.isViewOnly = _this5.recordIsViewOnly;
+                                _this5.userMessage = _this5.ncData.message;
                                 angular.element('#userMessage').modal('show');
                             }
                             _this5.ncDataLoaded = true;
@@ -6396,7 +6453,8 @@ $__System.register('58', ['3', '4', '5', '15', '16', '35', '57'], function (_exp
                         }
 
                         if (message != '') {
-                            window.alert(message);
+                            this.userMessage = message;
+                            angular.element('#userMessage').modal('show');
                         }
                         return message == '';
                     }
@@ -6755,10 +6813,9 @@ $__System.register('5e', ['3', '4', '5', '15', '16', '22', '35'], function (_exp
                                 // todo possibly add in the nonconformanceListDto
                                 this.navigateToCreate(this.ncCreateObj, null, null, null);
                             }
-                            if (this.nonconformCloseResponseDto) {}
-                            //debugger;
-
-                            //debugger;
+                            if (this.nonconformCloseResponseDto) {
+                                this.navigateToClosure(null, null);
+                            }
                         }
                     }
                 }]);
@@ -7709,8 +7766,6 @@ $__System.register('6f', ['3', '4', '5', '15', '16', '35'], function (_export) {
                                     "businessUnit": _this.businessUnit,
                                     "loginId": _this.loginId,
                                     "ncsn": _this.ncData.ncsn
-                                }).then(function (data) {
-                                    //window.alert(data.message);  //lock has been removed.   
                                 });
                                 if (_this.navToIP) {
                                     _this.navigateBackToIP(_this.ipStateData);
@@ -8480,7 +8535,7 @@ $__System.register('82', ['81', 'a', '3d', '1d', '1e', '1b', '1c', '1f'], functi
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
 define("83", [], function() {
-  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-9 h2 margin2\">Nonconformance Task Plan</div>\r\n        <div class=\"col-xs-3 \">\r\n            <button class=\"btn btn-default pull-right\" ng-click=\"vm.onClickOk()\">OK</button>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <form class=\"form-horizontal\">\r\n            <label for=\"ncNumber\" class=\"col-xs-2 control-label margin2\">NC Number</label>\r\n            <div class=\"col-xs-2 margin2\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncNumber\" ng-model=\"vm.ncNumber\" readonly>\r\n            </div>\r\n\r\n            <label for=\"ncStatus\" class=\"col-xs-1 control-label\">Status</label>\r\n            <div class=\"col-xs-2\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncStatus\" ng-model=\"vm.ncStatus\" readonly>\r\n            </div>\r\n\r\n            <label for=\"ncDisposition\" class=\"col-xs-2 control-label\">Disposition</label>\r\n            <div class=\"col-xs-1\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncDisposition\" ng-model=\"vm.dispositionCode\" readonly>\r\n            </div>\r\n            <div class=\"col-xs-2\">\r\n                <span class=\"form-control-static\">{{vm.dispositionCauseDescription}}</span>\r\n            </div>\r\n        </form>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <hr>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12\">\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.ncGridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-6\">\r\n            <form>\r\n                <div class=\"form-group margin2\">\r\n                    <h5 class=\"margin2\"> Disposition Task Instructions</h5>\r\n                    <textarea class=\"form-control\" rows=\"3\" readonly id=\"inputDispositionTaskInstructions\" ng-model=\"vm.dispositionTaskInstructionsMemo\"></textarea>\r\n                </div>\r\n            </form>\r\n        </div>\r\n        <div class=\"col-xs-6\">\r\n            <form>\r\n                <div class=\"form-group margin2\">\r\n                    <h5 class=\"margin2\">Results</h5>\r\n                    <textarea class=\"form-control\" ng-readonly=\"vm.resultsMemoIsReadOnly\" rows=\"3\" id=\"inputResults\" ng-model=\"vm.resultsMemo\" ng-change=\"vm.isRowUpdated = true\"></textarea>\r\n                </div>\r\n            </form>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-6\">\r\n            <attachmentbar class=\"dropup\" settings=\"vm.instructionAttachSettings\"></attachmentbar>\r\n        </div>\r\n        <div class=\"col-xs-6\">\r\n            <attachmentbar class=\"dropup\" settings=\"vm.resultAttachSettings\" save-parent=\"vm.saveResultAttach(attachmentGrp)\"></attachmentbar>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
+  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-9 h2 margin2\">Nonconformance Task Plan</div>\r\n        <div class=\"col-xs-3 \">\r\n            <button class=\"btn btn-default pull-right\" ng-click=\"vm.onClickOk()\">OK</button>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <form class=\"form-horizontal\">\r\n            <label for=\"ncNumber\" class=\"col-xs-2 control-label margin2\">NC Number</label>\r\n            <div class=\"col-xs-2 margin2\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncNumber\" ng-model=\"vm.ncNumber\" readonly>\r\n            </div>\r\n\r\n            <label for=\"ncStatus\" class=\"col-xs-1 control-label\">Status</label>\r\n            <div class=\"col-xs-2\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncStatus\" ng-model=\"vm.ncStatus\" readonly>\r\n            </div>\r\n\r\n            <label for=\"ncDisposition\" class=\"col-xs-2 control-label\">Disposition</label>\r\n            <div class=\"col-xs-1\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncDisposition\" ng-model=\"vm.dispositionCode\" readonly>\r\n            </div>\r\n            <div class=\"col-xs-2\">\r\n                <span class=\"form-control-static\">{{vm.dispositionCauseDescription}}</span>\r\n            </div>\r\n        </form>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <hr>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12\">\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.ncGridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-6\">\r\n            <form>\r\n                <div class=\"form-group margin2\">\r\n                    <h5 class=\"margin2\"> Disposition Task Instructions</h5>\r\n                    <textarea class=\"form-control\" rows=\"3\" readonly id=\"inputDispositionTaskInstructions\" ng-model=\"vm.dispositionTaskInstructionsMemo\"></textarea>\r\n                </div>\r\n            </form>\r\n        </div>\r\n        <div class=\"col-xs-6\">\r\n            <form>\r\n                <div class=\"form-group margin2\">\r\n                    <h5 class=\"margin2\">Results</h5>\r\n                    <textarea class=\"form-control\" ng-readonly=\"vm.resultsMemoIsReadOnly\" rows=\"3\" id=\"inputResults\" ng-model=\"vm.resultsMemo\" ng-change=\"vm.isRowUpdated = true\"></textarea>\r\n                </div>\r\n            </form>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-6\">\r\n            <attachmentbar class=\"dropup\" settings=\"vm.instructionAttachSettings\"></attachmentbar>\r\n        </div>\r\n        <div class=\"col-xs-6\">\r\n            <attachmentbar class=\"dropup\" settings=\"vm.resultAttachSettings\" save-parent=\"vm.saveResultAttach(attachmentGrp)\"></attachmentbar>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickHideMessage()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\t";
 });
 
 _removeDefine();
@@ -8552,6 +8607,8 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                     this.isRowUpdated = false;
                     this.currentRowIsReadOnly = false;
 
+                    this.warningMessage = "";
+
                     this.instructionAttachSettings = {
                         isViewOnly: true,
                         moduleType: "NC",
@@ -8560,7 +8617,8 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                         allowProprietary: false,
                         canShowProprietary: false,
                         businessUnit: "",
-                        attachmentGrp: 0
+                        attachmentGrp: 0,
+                        viewingDoc: false
                     };
 
                     this.resultAttachSettings = {
@@ -8571,7 +8629,8 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                         allowProprietary: false,
                         canShowProprietary: false,
                         businessUnit: "",
-                        attachmentGrp: 0
+                        attachmentGrp: 0,
+                        viewingDoc: false
                     };
 
                     this.setupAttachBars(this.instructionAttachSettings);
@@ -8613,9 +8672,14 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                         }
                     };
                     this.unloadHandler = function (event) {
-                        $log.info("CAPTURED unload.");
-                        var currentRow = _this.getCurrentlySelectedRow();
-                        _this.saveData(currentRow);
+                        $log.info("CAPTURED unload.", _this);
+                        if (_this.instructionAttachSettings.viewingDoc || _this.resultAttachSettings.viewingDoc) {
+                            _this.instructionAttachSettings.viewingDoc = false;
+                            _this.resultAttachSettings.viewingDoc = false;
+                        } else {
+                            var currentRow = _this.getCurrentlySelectedRow();
+                            _this.saveData(currentRow);
+                        }
                     };
                     if (window.addEventListener) {
                         window.addEventListener("message", this.messageHandler, false);
@@ -8651,8 +8715,6 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                 }, {
                     key: 'loadNonGridFieldsBasedOffOfRowData',
                     value: function loadNonGridFieldsBasedOffOfRowData(data) {
-                        var _this3 = this;
-
                         $log.info('loadNonGridFieldsBasedOffOfRowData', data);
                         this.dispositionCode = data.disposition;
                         this.dispositionCauseDescription = data.disLongDesc;
@@ -8666,22 +8728,10 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                         $log.info('resultsMemoIsReadOnly', this.resultsMemoIsReadOnly);
 
                         this.resultAttachSettings.isViewOnly = this.resultsMemoIsReadOnly;
-
-                        // TODO: Attachment bar will update.
-                        this.ncTaskPlanService.getMemoText(data.taskPlanMtsn).then(function (response) {
-                            _this3.dispositionTaskInstructionsMemo = response.text;
-                        });
-                        // TODO: Attachment bar will update.
-                        this.ncTaskPlanService.getMemoText(data.resultMtsn).then(function (response) {
-                            _this3.resultsMemo = _this3.resultsMemoOriginal = response.text;
-                            if (_this3.vm) {
-                                _this3.vm.resultsMemo = _this3.vm.resultsMemoOriginal = response.text;
-                            }
-                        });
                     }
                 }, {
-                    key: 'rowUpdating',
-                    value: function rowUpdating(e) {
+                    key: 'rowUpdated',
+                    value: function rowUpdated(e) {
                         $log.info('updating row');
                         this.vm.isRowUpdated = true;
                     }
@@ -8759,7 +8809,7 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                                 if (hasSkillz) {
                                     if (clickedCell.data.inspectCompleteBool) {
 
-                                        clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.loginId;
+                                        clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.userData.loginId;
                                         clickedCell.data.inspectComplete = 'T';
                                         clickedCell.data.updateDateInspected = true;
                                     } else {
@@ -8778,7 +8828,7 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                             if (data.taskCompleteIsEditable) {
                                 if (hasSkillz) {
                                     if (clickedCell.data.taskCompleteBool) {
-                                        clickedCell.data.completedBy = this.vm.$state.$current.locals.globals.userService.loginId;
+                                        clickedCell.data.completedBy = this.vm.$state.$current.locals.globals.userService.userData.loginId;
                                         clickedCell.data.taskComplete = 'T';
                                     } else {
                                         clickedCell.data.dateCompleted = '';
@@ -8811,7 +8861,7 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                 }, {
                     key: 'onClickOk',
                     value: function onClickOk() {
-                        var _this4 = this;
+                        var _this3 = this;
 
                         // When the User presses the OK button
                         // Save any unsaved changes to the grid or Results text.
@@ -8824,13 +8874,13 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                         // return back to the calling form (NC Closure screen) that the Task Plan is complete. �(i.e. taskPlanComplete = true).
                         var currentRow = this.getCurrentlySelectedRow();
                         this.saveData(currentRow).then(function (response) {
-                            var isCompleteAndAutoClose = _this4.ncTaskPlanService.isTaskPlanComplete(_this4.gridDataSourceConfiguration, _this4.isAutoCloseAfterTaskPlan);
+                            var isCompleteAndAutoClose = _this3.ncTaskPlanService.isTaskPlanComplete(_this3.gridDataSourceConfiguration, _this3.isAutoCloseAfterTaskPlan);
                             return isCompleteAndAutoClose;
                         }).then(function (isCompleteAndAutoClose) {
                             if (isCompleteAndAutoClose) {
-                                _this4.navigateToClosure(null, true);
+                                _this3.navigateToClosure(null, true);
                             } else {
-                                _this4.navigateToClosure();
+                                _this3.navigateToClosure();
                             }
                         });
                     }
@@ -8849,6 +8899,8 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                 }, {
                     key: 'onSelectionChanged',
                     value: function onSelectionChanged(e) {
+                        var _this4 = this;
+
                         this.vm.currentRowIsReadOnly = false;
                         $log.info('NcTaskPlanController::onSelectionChanged e', e);
                         this.selectedTaskPlan = e.selectedRowsData[0];
@@ -8861,7 +8913,8 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                             this.vm.currentRowIsReadOnly = true;
                             this.vm.resultAttachSettings.isViewOnly = true;
                             $log.info('user does not have appropriate skill level', [this.selectedTaskPlan.skillLevel, this.vm.skillLevels]);
-                            window.alert('This ' + this.selectedTaskPlan.skillLevel + ' is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.');
+                            this.warningMessage = 'This ' + this.selectedTaskPlan.skillLevel + ' is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.';
+                            angular.element('#warningMess').modal('show');
                         }
 
                         $("#gridContainer").dxDataGrid('instance').saveEditData();
@@ -8877,6 +8930,16 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                                 this.vm.loadNonGridFieldsBasedOffOfRowData(e.component.getSelectedRowsData()[0]);
                             }
                         }
+                        var data = this.selectedTaskPlan;
+                        this.vm.ncTaskPlanService.getMemoText(data.taskPlanMtsn).then(function (response) {
+                            _this4.dispositionTaskInstructionsMemo = response.text;
+                        });
+                        this.vm.ncTaskPlanService.getMemoText(data.resultMtsn).then(function (response) {
+                            _this4.resultsMemo = _this4.resultsMemoOriginal = response.text;
+                            if (_this4.vm) {
+                                _this4.vm.resultsMemo = _this4.vm.resultsMemoOriginal = response.text;
+                            }
+                        });
                         //$('#gridContainer').dxDataGrid('instance').columnOption("inspectCompleteBool", "allowEditing", this.selectedTaskPlan.inspectCompleteIsEditable);
                         //$('#gridContainer').dxDataGrid('instance').columnOption("taskCompleteBool", "allowEditing", this.selectedTaskPlan.taskCompleteIsEditable);
 
@@ -8899,7 +8962,7 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                         var resultsMemoOriginal = this.resultsMemoOriginal;
 
                         return this.ncTaskPlanService.setNonconformanceTask(taskPlanDto, resultsText, resultsMemoOriginal).then(function (responseData) {
-                            $log.error('saveData Result [responseData, taskPlanDto]', [responseData, taskPlanDto]);
+                            $log.info('saveData Result [responseData, taskPlanDto]', [responseData, taskPlanDto]);
                             taskPlanDto.tpsn = responseData.tpsn;
                             if (responseData.resultMtsn !== 0) {
                                 taskPlanDto.resultMtsn = responseData.resultMtsn;
@@ -8911,6 +8974,11 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                                 taskPlanDto.dateInspected = new Date(responseData.dateInspected);
                             }
                         });
+                    }
+                }, {
+                    key: 'clickHideMessage',
+                    value: function clickHideMessage() {
+                        angular.element('#warningMess').modal('hide');
                     }
                 }, {
                     key: 'gridConfiguration',
@@ -9027,7 +9095,7 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                             onCellClick: this.onCellClick,
                             onSelectionChanged: this.onSelectionChanged,
                             onContentReady: this.onContentReady,
-                            onRowUpdating: this.rowUpdating,
+                            onRowUpdated: this.rowUpdated,
                             onEditingStart: this.editingStart,
                             onCellPrepared: this.onCellPrepared,
                             paging: { pageSize: 5 },
@@ -9663,19 +9731,19 @@ $__System.register('8d', ['3', '4', '5', '22', '4c', '8b', '8c'], function (_exp
                         // changes from true to false but it can't do that right now so the client code doesn't
                         // reflect that ability
 
+                        request.completedBy = taskPlanDto.completedBy;
                         // TASK COMPLETE
                         // it's true, editable and has changed
                         if (taskPlanDto.taskCompleteBool && taskPlanDto.taskCompleteIsEditable && taskPlanDto.taskCompleteOriginal !== taskPlanDto.taskComplete) {
-                            request.completedBy = taskPlanDto.completedBy;
                             request.updateDateCompleted = true;
                         } else {
                             request.updateDateCompleted = false;
                         }
 
+                        request.inspectedBy = taskPlanDto.inspectedBy;
                         // INSPECT Complete
                         // it's true, editable and has changed
                         if (taskPlanDto.inspectCompleteBool && taskPlanDto.inspectCompleteIsEditable && taskPlanDto.inspectCompleteOriginal !== taskPlanDto.inspectComplete) {
-                            request.inspectedBy = taskPlanDto.inspectedBy;
                             request.updateDateInspected = true;
                         } else {
                             request.updateDateInspected = false;
@@ -10605,7 +10673,8 @@ $__System.register('a0', ['3', '4', '5', '15', '16', '9a'], function (_export) {
                         allowProprietary: false,
                         canShowProprietary: false,
                         businessUnit: "",
-                        attachmentGrp: 0
+                        attachmentGrp: 0,
+                        viewingDoc: false
                     };
 
                     this.lowerLevelAttachSettings = {
@@ -10616,7 +10685,8 @@ $__System.register('a0', ['3', '4', '5', '15', '16', '9a'], function (_export) {
                         allowProprietary: false,
                         canShowProprietary: false,
                         businessUnit: "",
-                        attachmentGrp: 0
+                        attachmentGrp: 0,
+                        viewingDoc: false
                     };
 
                     this.allowDeleteRows = false;
@@ -11010,18 +11080,32 @@ $__System.register('a0', ['3', '4', '5', '15', '16', '9a'], function (_export) {
                 }, {
                     key: 'saveUpperLevelAttach',
                     value: function saveUpperLevelAttach(attachmentGrp) {
+                        $log.info('saveUpperLevelAttach');
+                        // not needed for here like it is in Nc, not sure why viewing in SN doesn't run the save event but it does in NC.
+                        // if (this.upperLevelAttachSettings.viewingDoc) {
+                        //     this.upperLevelAttachSettings.viewingDoc = false;
+                        // }
+                        // else {
                         var baseData = this.traceConfig.getTcData();
                         this.isUlAttachmentRevised = true;
                         baseData.attachmentGrp = attachmentGrp;
                         this.applyChanges(false);
+                        // }
                     }
                 }, {
                     key: 'saveLowerLevelAttach',
                     value: function saveLowerLevelAttach(attachmentGrp) {
+                        $log.info('saveLowerLevelAttach');
+                        // not needed for here like it is in Nc, not sure why viewing in SN doesn't run the save event but it does in NC.
+                        // if (this.lowerLevelAttachSettings.viewingDoc) {
+                        //     this.lowerLevelAttachSettings.viewingDoc = false;
+                        // }
+                        // else {
                         var data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
                         data.attachmentGrp = attachmentGrp;
                         data.isModified = true;
                         this.applyChanges(false);
+                        // }  
                     }
                 }, {
                     key: 'applyChanges',
@@ -11970,7 +12054,7 @@ $__System.register('a4', ['a', '3d', '1d', 'a2', 'a3', '1e', '1b', '1c', '1f'], 
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
 define("a5", [], function() {
-  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <h1>Traceable Configuration - Fully Indentured View</h1>\r\n        </div>\r\n    </div>\r\n    <hr />\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-6\">\r\n                    <form class=\"form-horizontal\">\r\n                        <div class=\"form-group\">\r\n                            <label for=\"\" class=\"col-sm-3 control-label\">Serial Number</label>\r\n                            <div class=\"col-sm-4\">\r\n                                <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.serialNumber\">\r\n                            </div>\r\n                            <label for=\"\" class=\"col-sm-2 control-label\">Operation</label>\r\n                            <div class=\"col-sm-3\">\r\n                                <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.operation\">\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"form-group\">\r\n                            <label for=\"\" class=\"col-sm-3 control-label\">Part Number</label>\r\n                            <div class=\"col-sm-9\">\r\n                                <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.partNumber\">\r\n                            </div>\r\n                        </div>\r\n                    </form>\r\n                </div>\r\n                <div class=\"col-sm-3\">\r\n                    <div class=\"well\">\r\n                        <label class=\"radio-inline\">\r\n                            <input type=\"radio\" name=\"inlineRadioOptions\" id=\"inlineRadio1\" ng-value=\"true\" ng-model=\"vm.isIncludeNonconformances\" ng-click=\"vm.getViewConfigurationData(true)\"> Include NCs\r\n                        </label>\r\n                        <label class=\"radio-inline\">\r\n                            <input type=\"radio\" name=\"inlineRadioOptions\" id=\"inlineRadio2\" ng-value=\"false\" ng-model=\"vm.isIncludeNonconformances\" ng-click=\"vm.getViewConfigurationData(false)\"> Exclude NCs\r\n                        </label>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-2\">\r\n                    <button class=\"btn btn-default\" type=\"submit\" ng-click=\"vm.clickOk()\">OK</button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <hr />\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
+  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <h1>Traceable Configuration - Fully Indentured View</h1>\r\n        </div>\r\n    </div>\r\n    <hr />\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-6\">\r\n                    <form class=\"form-horizontal\">\r\n                        <div class=\"form-group\">\r\n                            <label for=\"\" class=\"col-sm-3 control-label\">Serial Number</label>\r\n                            <div class=\"col-sm-4\">\r\n                                <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.serialNumber\">\r\n                            </div>\r\n                            <label for=\"\" class=\"col-sm-2 control-label\">Operation</label>\r\n                            <div class=\"col-sm-3\">\r\n                                <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.operation\">\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"form-group\">\r\n                            <label for=\"\" class=\"col-sm-3 control-label\">Part Number</label>\r\n                            <div class=\"col-sm-9\">\r\n                                <input type=\"text\" class=\"form-control\" readonly id=\"\" placeholder=\"\" ng-model=\"vm.partNumber\">\r\n                            </div>\r\n                        </div>\r\n                    </form>\r\n                </div>\r\n                <div class=\"col-sm-3\">\r\n                    <div class=\"well\">\r\n                        <label class=\"radio-inline\">\r\n                            <input type=\"radio\" name=\"inlineRadioOptions\" id=\"inlineRadio1\" ng-value=\"true\" ng-model=\"vm.isIncludeNonconformances\" ng-click=\"vm.getViewConfigurationData(true)\"> Include NCs\r\n                        </label>\r\n                        <label class=\"radio-inline\">\r\n                            <input type=\"radio\" name=\"inlineRadioOptions\" id=\"inlineRadio2\" ng-value=\"false\" ng-model=\"vm.isIncludeNonconformances\" ng-click=\"vm.getViewConfigurationData(false)\"> Exclude NCs\r\n                        </label>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-2\">\r\n                    <button class=\"btn btn-default\" type=\"submit\" ng-click=\"vm.clickOk()\">OK</button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <hr />\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickHideMessage()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\t";
 });
 
 _removeDefine();
@@ -12025,6 +12109,11 @@ $__System.register('a6', ['3', '4', '5', '15', '16', '9a'], function (_export) {
                 }
 
                 _createClass(TcDetailConfigurationController, [{
+                    key: 'clickHideMessage',
+                    value: function clickHideMessage() {
+                        angular.element('#warningMess').modal('hide');
+                    }
+                }, {
                     key: 'activate',
                     value: function activate() {
                         //Call the server right away.
@@ -12044,7 +12133,8 @@ $__System.register('a6', ['3', '4', '5', '15', '16', '9a'], function (_export) {
                         this.tcDetailService.getViewConfiguation(parms).then(function (result) {
                             $log.info('getViewConfiguation returned result:', result);
                             if (result.message != null) {
-                                alert(result.message);
+                                _this2.warningMessage = result.message;
+                                angular.element('#warningMess').modal('show');
                             }
                             _this2.gridData = result.viewConfigurationList;
                         });
@@ -12674,7 +12764,7 @@ $__System.register('b0', ['97', 'a', '3d', '1d', '1e', '1b', '1c', '1f', '9e', '
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
 define("b1", [], function() {
-  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-7 margin2\">IP Inspection</div>\r\n        <div class=\"col-xs-5\">\r\n            <div id=\"createIpInpsection\" class=\"btn btn-default input-sm\" ng-click=\"vm.toggleAllCurrent()\">{{vm.toggleButtonText}}</div>\r\n            <label id='viewingLabel'>{{vm.toggleLabelText}}</label>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerInsp\" dx-data-grid=\"vm.gridIpInspectConfig\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 margin2\">Nonconformance</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerNC\" dx-data-grid=\"vm.gridNonconformanceConfig\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\" ng-show=\"vm.isSerailized\">\r\n        <div class=\"col-xs-12 margin2\">Traceable Configuration</div>\r\n    </div>\r\n    <div class=\"row\" ng-show=\"vm.isSerailized\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerTrace\" dx-data-grid=\"vm.gridSourceTraceConfig\"></div>\r\n        </div>\r\n    </div>\r\n</div>";
+  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-7 margin2\">IP Inspection</div>\r\n        <div class=\"col-xs-5\">\r\n            <div id=\"createIpInpsection\" class=\"btn btn-default input-sm\" ng-click=\"vm.toggleAllCurrent()\">{{vm.toggleButtonText}}</div>\r\n            <label id='viewingLabel'>{{vm.toggleLabelText}}</label>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerInsp\" dx-data-grid=\"vm.gridIpInspectConfig\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 margin2\">Nonconformance</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerNC\" dx-data-grid=\"vm.gridNonconformanceConfig\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\" ng-show=\"vm.isSerailized\">\r\n        <div class=\"col-xs-12 margin2\">Traceable Configuration</div>\r\n    </div>\r\n    <div class=\"row\" ng-show=\"vm.isSerailized\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerTrace\" dx-data-grid=\"vm.gridSourceTraceConfig\"></div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickHideWarning()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 _removeDefine();
@@ -12975,10 +13065,22 @@ $__System.register('c2', ['3', '4', '5', '15', '16', '2e'], function (_export) {
                             case 'cls':
                                 this.navToNCClosure(row);
                                 break;
+                            case 'wd':
+                                var message = "Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation. The status is WD.";
+                                $log.error(message);
+                                this.warningMessage = message;
+                                angular.element('#warningMess').modal('show');
+                                break;
                             default:
                                 $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
                                 break;
                         }
+                    }
+                }, {
+                    key: 'clickHideWarning',
+                    value: function clickHideWarning() {
+                        $log.info('clickHideWarning');
+                        angular.element('#warningMess').modal('hide');
                     }
                 }, {
                     key: 'navToNCCreate',
@@ -13028,10 +13130,23 @@ $__System.register('c2', ['3', '4', '5', '15', '16', '2e'], function (_export) {
                         var _this = this;
 
                         return this.wostatusservice.getWOStatus(viewAll).then(function (data) {
+                            if (data.message) {
+                                $log.info('Looks like an exception occured during WO Status request processing', data.message);
+                                _this.$state.go('error', { data: data.message });
+                            }
                             _this.gridDataSourceInspections = { store: data.ip };
                             _this.gridDataSourceNonconformance = { store: data.nc };
                             _this.gridDataSourceTrace = { store: data.tc };
-                            $("#gridContainerInsp").dxDataGrid("instance").refresh();
+
+                            if (angular.isArray(data.ip) && data.ip.length < 2) {
+                                $("#gridContainerInsp").dxDataGrid("instance").option('height', 120);
+                            }
+                            if (angular.isArray(data.nc) && data.nc.length < 2) {
+                                $("#gridContainerNC").dxDataGrid("instance").option('height', 120);
+                            }
+                            if (angular.isArray(data.tc) && data.tc.length < 2) {
+                                $("#gridContainerTrace").dxDataGrid("instance").option('height', 120);
+                            }
                         });
                     }
                 }, {
@@ -13506,6 +13621,7 @@ $__System.register('e', ['3', '4', '5', '6', 'c7'], function (_export) {
                             _this.updateReponses(hideLoadPanel);
                             return data;
                         }, function (response) {
+                            $log.error('Server Request Error: ', response);
                             _this.updateReponses(hideLoadPanel);
                             return Q.get(_this).reject(response);
                         });
@@ -138919,7 +139035,7 @@ $__System.register('112', ['3', '22', '100', '109', 'a', '1d', 'b', 'c'], functi
                 "use strict";
                 $logProvider.debuEnabled = true;
             }).config(function (restServiceProvider) {
-                restServiceProvider.setBaseUrl(''); //http://localhost:8080
+                restServiceProvider.setBaseUrl('http://localhost:8080'); //http://localhost:8080
                 restServiceProvider.setApiPath('/TipQAWeb/');
             }).config(['$httpProvider', ConfigureHttpProvider]).directive('app', AppComponent).run(['PrintToConsole', function (PrintToConsole) {
                 PrintToConsole.active = true;
