@@ -886,7 +886,7 @@ $__System.register('1a', ['18', '19', 'a', '1d', '1e', '1b', '1c', '1f'], functi
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
 define("20", [], function() {
-  return "<div class=\"container-fluid\" id=\"ip-inspection-container\">\r\n    <!--inspection status and buttons-->\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-3\">\r\n            <h5 class=\"pull-left\">Inspection Status</h5>\r\n            <div class=\"dropdown pull-left\">\r\n                <button id=\"dLabel\" type=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\" class=\"btn\">\r\n                    {{vm.ipInspection.inspStatus}}\r\n                    <span class=\"caret\"></span>\r\n                </button>\r\n                <ul class=\"dropdown-menu\" aria-labelledby=\"dLabel\">\r\n                    <li>\r\n                        <form class=\"form-horizontal\" id=\"ISDropDown\">\r\n                            <div class=\"form-group form-group-sm\">\r\n                                <label class=\"col-sm-6 control-label\" for=\"ISDropDown_InspectionStatus\">Inspection Status</label>\r\n                                <div class=\"col-sm-6\">\r\n                                    <input class=\"form-control\" type=\"text\" id=\"ISDropDown_InspectionStatus\" placeholder=\"Inspection Status\" ng-model=\"vm.ipInspection.inspStatus\" readonly>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"form-group form-group-sm\">\r\n                                <label class=\"col-sm-6 control-label\" for=\"ISDropDown_OpenQuantity\">Open Qty</label>\r\n                                <div class=\"col-sm-6\">\r\n                                    <input class=\"form-control\" type=\"text\" id=\"ISDropDown_OpenQuantity\" placeholder=\"Open Qty\" ng-model=\"vm.ipInspection.openQty\" readonly>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"form-group form-group-sm\">\r\n                                <label class=\"col-sm-6 control-label\" for=\"ISDropDown_AcceptQuantity\">Accept Qty</label>\r\n                                <div class=\"col-sm-6\">\r\n                                    <input class=\"form-control\" type=\"text\" id=\"ISDropDown_AcceptQuantity\" placeholder=\"Accept Qty\" ng-model=\"vm.ipInspection.qtyAccepted\" readonly>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"form-group form-group-sm\">\r\n                                <label class=\"col-sm-6 control-label\" for=\"ISDropDown_NCRQuantity\">NCR Qty</label>\r\n                                <div class=\"col-sm-6\">\r\n                                    <input class=\"form-control\" type=\"text\" id=\"ISDropDown_NCRQuantity\" placeholder=\"NCR Qty\" ng-model=\"vm.ipInspection.qtyMrb\" readonly>\r\n                                </div>\r\n                            </div>\r\n                        </form>\r\n                    </li>\r\n                </ul>\r\n            </div>\r\n        </div>\r\n        <div class=\"col-sm-6\">\r\n            <button class=\"btn btn-default btn-sm\" type=\"submit\" ng-click=\"vm.showHeaderClick()\">Show Header</button>\r\n            <button class=\"btn btn-default btn-sm\" type=\"submit\" ng-show=\"vm.isSerialized\" ng-click=\"vm.navToTCDetail()\">IP Configuration</button>\r\n            <button class=\"btn btn-default btn-sm\" type=\"submit\" data-toggle=\"modal\" data-target=\"#manageRows\" \r\n                ng-disabled=\"vm.ipInspection.isIpClosed() || vm.recordIsViewOnly || (vm.changedRow.measurementType === 'A'  && vm.changedRow.preloadQtyType === '1')\">Manage Rows</button>\r\n\r\n            <button class=\"btn btn-default btn-sm\" type=\"submit\" data-toggle=\"modal\" data-target=\"#insertCriteria\" \r\n                ng-disabled=\"vm.ipInspection.isIpClosed() || vm.recordIsViewOnly\" ng-click=\"vm.setupInsertCriteriaClick()\">Insert Criteria</button>\r\n        </div>\r\n        <div class=\"col-sm-3\">\r\n            <button class=\"btn btn-default btn-sm\" type=\"submit\" ng-click=\"vm.saveButtonClick()\" ng-disabled=\"vm.ipInspection.isIpClosed()\">Save</button>\r\n            <button class=\"btn btn-default btn-sm\" type=\"submit\" ng-click=\"vm.inspectionCompleteClick()\" ng-disabled=\"vm.ipInspection.isIpClosed() || vm.recordIsViewOnly\">IP Complete</button>\r\n        </div>\r\n    </div>\r\n    <!--image and text boxes-->\r\n    <div class=\"row\">\r\n        <!-- left column-->\r\n        <div class=\"col-sm-6\">\r\n            <img ng-src=\"data:image/*;base64,{{vm.inpsectionImage}}\" id=\"ip-inspection-image\" />\r\n        </div>\r\n        <!-- right column-->\r\n        <div class=\"col-sm-6\">\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-12\">\r\n                    <span>Instructions</span>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-12\">\r\n                    <textarea id=\"instructionsMemo\" class=\"textarea-smaller form-control form-control-static\" rows=\"3\" readonly ng-model=\"vm.instructions\"></textarea>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-12\">\r\n                    <attachmentbar settings=\"vm.instructionAttachSettings\" save-parent=\"vm.saveInstructionAttachments(attachmentGrp)\"></attachmentbar>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-12\">\r\n                    <span>Result Remarks</span>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-9\" id=\"resultRemarksContainer\">\r\n                    <textarea id=\"resultsMemo\" class=\"form-control textarea-smaller\" rows=\"3\" ng-model=\"vm.resultRemarks\" ng-disabled=\"vm.ipInspection.isIpClosed() || vm.recordIsViewOnly\" ng-change=\"vm.resultsRemarksChanged()\" ng-readonly=\"vm.currentRowIsReadOnly\"></textarea>\r\n                </div>\r\n                <div class=\"col-sm-3\">\r\n                    <button class=\"btn btn-default btn-wordwrap col-sm-12\" data-toggle=\"modal\" data-target=\"#standardRemark\" ng-disabled=\"vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly\"> Standard Remark</button>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-12\">\r\n                    <attachmentbar settings=\"vm.resultAttachSettings\" save-parent=\"vm.saveResultAttachments(attachmentGrp)\" ng-disabled=\"vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly\"></attachmentbar>\r\n                </div>           \r\n            </div>\r\n        </div>\r\n    </div>\r\n    <!--grid container-->\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n    <!--radio button filters-->\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-3\">  \r\n            <form class=\"criteriaFilterRow padLeft\">\r\n                <div style=\"margin-top: 5px\">Criteria Filter:&nbsp\r\n                    <label class=\"radio-inline\" style=\"margin-top: -5px\">\r\n                        <input type=\"radio\" name=\"inlineRadioOptions\" ng-click=\"vm.setCriteriaFilterByIncomplete(true)\" id=\"Incomplete\" value=\"Incomplete\"> Incomplete\r\n                    </label>\r\n                    <label class=\"radio-inline\" style=\"margin-top: -5px\">\r\n                        <input type=\"radio\" name=\"inlineRadioOptions\" ng-click=\"vm.setCriteriaFilterByIncomplete(false)\" id=\"All\" checked=\"checked\" value=\"All\"> All\r\n                    </label>\r\n                </div>\r\n            </form>\r\n        </div>\r\n        <div class=\"col-sm-3\">\r\n            <form class=\"criteriaFilterRow form-inline padLeft\">\r\n                <div>Pass:\r\n                    <input type=\"text\" readonly class=\"form-control input-sm\" id=\"passQty\" style=\"width: 35px\" ng-model=\"vm.changedRow.passQty\">\r\n                    &nbsp Fail:                            \r\n                    <input type=\"text\" readonly class=\"form-control input-sm\" id=\"failQty\" style=\"width: 35px\" ng-model=\"vm.changedRow.failQty\">\r\n                </div>\r\n            </form>\r\n        </div>\r\n    </div>\r\n \r\n</div>\r\n<!-- end of container-->\r\n\r\n<!-- Manage Row Modal -->\r\n<div class=\"modal \" id=\"manageRows\" tabindex=\"-1\" role=\"dialog\">\r\n    <div class=\"modal-dialog modal-sm\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n\r\n                <h4 class=\"modal-title text-center\">Mangage Rows to Record </h4>\r\n\r\n                <h4 class=\"modal-title text-center\">Variable Data</h4>\r\n\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <button class=\"btn btn-default center-block\" type=\"submit\" ng-click=\"vm.addMeasurement()\" data-dismiss=\"modal\">Add Additional Row</button>\r\n                    </div>\r\n                </div>\r\n                </br>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <button class=\"btn btn-default center-block\" type=\"submit\" ng-click=\"vm.deleteMeasurement()\" data-dismiss=\"modal\">Remove Added Row</button>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default center-block\" data-dismiss=\"modal\">Cancel</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Insert Criteria Modal -->\r\n<div class=\"modal \" id=\"insertCriteria\" tabindex=\"-1\" role=\"dialog\">\r\n    <div class=\"modal-dialog modal-lg\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h4 class=\"modal-title text-center\">Maintain unplanned insertion of additional criteria</h4>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div>\r\n\r\n                    <!-- Nav tabs -->\r\n                    <ul class=\"nav nav-pills\" role=\"tablist\">\r\n                        <!--<li role=\"presentation\"><a href=\"#isblank\" aria-controls=\"isblank\" role=\"tab\" data-toggle=\"tab\">asdf</a></li>-->\r\n                        <li role=\"presentation\"><a href=\"#insertBlank\" aria-controls=\"insertBlank\" role=\"tab\" data-toggle=\"tab\" \r\n                            ng-click=\"vm.insertCriteria.insertCriteriaSelection='insertblank'\">Insert Blank</a></li>\r\n                        <li role=\"presentation\"><a href=\"#insertCommon\" aria-controls=\"insertCommon\" role=\"tab\" data-toggle=\"tab\" \r\n                            ng-click=\"vm.insertCriteria.insertCriteriaSelection='insertcommon'\">Insert Common</a></li>\r\n                        <li role=\"presentation\"><a href=\"#editInserted\" aria-controls=\"editInserted\" role=\"tab\" data-toggle=\"tab\" \r\n                            ng-click=\"vm.insertCriteria.insertCriteriaSelection='edit'\" ng-show=\"vm.changedRow.critType === 'X'\">Edit Inserted</a></li>\r\n                        <li role=\"presentation\"><a href=\"#deleteInserted\" aria-controls=\"deleteInserted\" role=\"tab\" data-toggle=\"tab\" \r\n                            ng-click=\"vm.insertCriteria.insertCriteriaSelection='delete'\" ng-show=\"vm.changedRow.critType === 'X' || vm.changedRow.critType === 'I'\">Delete Inserted</a></li>\r\n                    </ul>\r\n\r\n                    <!-- Tab panes -->\r\n                    <div class=\"tab-content well\">\r\n                        <div role=\"tabpanel\" class=\"tab-pane\" id=\"insertBlank\">\r\n                            <form class=\"form-horizontal\">\r\n                                <div class=\"form-group\">\r\n                                    <label class=\"control-label col-sm-3\">Description</label>\r\n                                    <div class=\"col-sm-9\">\r\n                                        <input type=\"<tex></tex>t\" class=\"form-control\" ng-model=\"vm.insertCriteria.insertDescription\"></input>\r\n                                    </div>\r\n                                </div>\r\n                            </form>\r\n                        </div>\r\n                        <div role=\"tabpanel\" class=\"tab-pane\" id=\"insertCommon\">\r\n                            <form class=\"form-horizontal\">\r\n                                <div class=\"form-group\">\r\n                                    <label class=\"control-label col-sm-3\">Common Criteria</label>\r\n                                    <div class=\"col-sm-3\">\r\n                                        <select class=\"form-control\" ng-model=\"vm.insertCriteria.selectedCommonCriteria\" \r\n                                            ng-options=\"option.critCode for option in vm.insertCriteria.commonCriteriaList track by option.critCode\">\r\n                                        </select>\r\n                                    </div>\r\n                                    <div class=\"col-sm-6\">\r\n                                        <input type=\"text\" readonly class=\"form-control\" ng-model=\"vm.insertCriteria.selectedCommonCriteria.critDesc\"></input>\r\n                                    </div>\r\n                                </div>\r\n                            </form>\r\n                        </div>\r\n                        <div role=\"tabpanel\" class=\"tab-pane\" id=\"editInserted\">\r\n                            <form class=\"form-horizontal\">\r\n                                <div class=\"form-group\">\r\n                                    <label class=\"control-label col-sm-3\">Description</label>\r\n                                    <div class=\"col-sm-9\">\r\n                                        <input type=\"text\" class=\"form-control\" ng-disabled=\"vm.changedRow.critType != 'X'\" ng-model=\"vm.insertCriteria.editDescription\"></input>\r\n                                    </div>\r\n                                </div>\r\n                            </form>\r\n                        </div>\r\n                        <div role=\"tabpanel\" class=\"tab-pane\" id=\"deleteInserted\"></div>\r\n                    </div>\r\n                </div>\r\n                <!-- end of tabs -->\r\n\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.isCollapsed = !vm.isCollapsed\" \r\n                        ng-show=\"(vm.insertCriteria.insertCriteriaSelection==='edit' || vm.insertCriteria.insertCriteriaSelection==='insertblank')\">Insert Criteria Instruction</button>\r\n                    <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.isCollapsed = true\" data-dismiss=\"modal\">Cancel</button>\r\n                    <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-click=\"vm.isCollapsed = true; vm.insertCriteriaOkClick()\">Done</button>\r\n                </div>\r\n                <div collapse=\"vm.isCollapsed\">\r\n                    <div class=\"\">\r\n                        <textarea rows=\"5\" class=\"form-control\" ng-show=\"(vm.insertCriteria.insertCriteriaSelection==='edit' || vm.insertCriteria.insertCriteriaSelection==='insertblank')\" \r\n                            ng-model=\"vm.insertCriteria.newInstructions\"></textarea>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Standard Remark Modal -->\r\n<div class=\"modal fade\" id=\"standardRemark\" tabindex=\"-1\" role=\"dialog\" >\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 5px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">Standard Remark</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <div id=\"standardRemarkGridContainer\" dx-data-grid=\"vm.standardRemarkGridConfiguration\"></div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        Standard Remark\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <textarea class=\"form-control form-control-static\" resize=\"none\" rows=\"4\" readonly ng-model=\"vm.standardRemarkModalValue\"></textarea>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <attachmentbar class=\"dropup\" settings=\"vm.standardRemarkAttachSettings\"></attachmentbar>\r\n                    </div>\r\n                </div>\r\n\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\" ng-click=\"vm.clearStandardRemarkModalValue()\">Cancel</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.appendStandardRemarkModalValue()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- Modal -->\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickHideWarning()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal fade\" id=\"InspectionCompleteConfirm\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickInspectionCompleteConfirmCancel()\">Cancel</button>\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickInspectionCompleteConfirmOk()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
+  return "<div class=\"container-fluid\" id=\"ip-inspection-container\">\r\n    <!--inspection status and buttons-->\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-3\">\r\n            <h5 class=\"pull-left\">Inspection Status</h5>\r\n            <div class=\"dropdown pull-left\">\r\n                <button id=\"dLabel\" type=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\" class=\"btn\">\r\n                    {{vm.ipInspection.inspStatus}}\r\n                    <span class=\"caret\"></span>\r\n                </button>\r\n                <ul class=\"dropdown-menu\" aria-labelledby=\"dLabel\">\r\n                    <li>\r\n                        <form class=\"form-horizontal\" id=\"ISDropDown\">\r\n                            <div class=\"form-group form-group-sm\">\r\n                                <label class=\"col-sm-6 control-label\" for=\"ISDropDown_InspectionStatus\">Inspection Status</label>\r\n                                <div class=\"col-sm-6\">\r\n                                    <input class=\"form-control\" type=\"text\" id=\"ISDropDown_InspectionStatus\" placeholder=\"Inspection Status\" ng-model=\"vm.ipInspection.inspStatus\" readonly>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"form-group form-group-sm\">\r\n                                <label class=\"col-sm-6 control-label\" for=\"ISDropDown_OpenQuantity\">Open Qty</label>\r\n                                <div class=\"col-sm-6\">\r\n                                    <input class=\"form-control\" type=\"text\" id=\"ISDropDown_OpenQuantity\" placeholder=\"Open Qty\" ng-model=\"vm.ipInspection.openQty\" readonly>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"form-group form-group-sm\">\r\n                                <label class=\"col-sm-6 control-label\" for=\"ISDropDown_AcceptQuantity\">Accept Qty</label>\r\n                                <div class=\"col-sm-6\">\r\n                                    <input class=\"form-control\" type=\"text\" id=\"ISDropDown_AcceptQuantity\" placeholder=\"Accept Qty\" ng-model=\"vm.ipInspection.qtyAccepted\" readonly>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"form-group form-group-sm\">\r\n                                <label class=\"col-sm-6 control-label\" for=\"ISDropDown_NCRQuantity\">NCR Qty</label>\r\n                                <div class=\"col-sm-6\">\r\n                                    <input class=\"form-control\" type=\"text\" id=\"ISDropDown_NCRQuantity\" placeholder=\"NCR Qty\" ng-model=\"vm.ipInspection.qtyMrb\" readonly>\r\n                                </div>\r\n                            </div>\r\n                        </form>\r\n                    </li>\r\n                </ul>\r\n            </div>\r\n        </div>\r\n        <div class=\"col-sm-6\">\r\n            <button class=\"btn btn-default btn-sm\" type=\"submit\" ng-click=\"vm.showHeaderClick()\">Show Header</button>\r\n            <button class=\"btn btn-default btn-sm\" type=\"submit\" ng-show=\"vm.isSerialized\" ng-click=\"vm.navToTCDetail()\">IP Configuration</button>\r\n            <button class=\"btn btn-default btn-sm\" type=\"submit\" data-toggle=\"modal\" data-target=\"#manageRows\" \r\n                ng-disabled=\"vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly || (vm.changedRow.measurementType === 'A'  && vm.changedRow.preloadQtyType === '1')\">Manage Rows</button>\r\n\r\n            <button class=\"btn btn-default btn-sm\" type=\"submit\" data-toggle=\"modal\" data-target=\"#insertCriteria\" \r\n                ng-disabled=\"vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly\" ng-click=\"vm.setupInsertCriteriaClick()\">Insert Criteria</button>\r\n        </div>\r\n        <div class=\"col-sm-3\">\r\n            <button class=\"btn btn-default btn-sm\" type=\"submit\" ng-click=\"vm.saveButtonClick()\" ng-disabled=\"vm.ipInspection.isIpClosed()\">Save</button>\r\n            <button class=\"btn btn-default btn-sm\" type=\"submit\" ng-click=\"vm.inspectionCompleteClick()\" ng-disabled=\"vm.ipInspection.isIpClosed() || vm.recordIsViewOnly\">IP Complete</button>\r\n        </div>\r\n    </div>\r\n    <!--image and text boxes-->\r\n    <div class=\"row\">\r\n        <!-- left column-->\r\n        <div class=\"col-sm-6\">\r\n            <img ng-src=\"data:image/*;base64,{{vm.inpsectionImage}}\" id=\"ip-inspection-image\" />\r\n        </div>\r\n        <!-- right column-->\r\n        <div class=\"col-sm-6\">\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-12\">\r\n                    <span>Instructions</span>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-12\">\r\n                    <textarea id=\"instructionsMemo\" class=\"textarea-smaller form-control form-control-static\" rows=\"3\" readonly ng-model=\"vm.instructions\"></textarea>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-12\">\r\n                    <attachmentbar settings=\"vm.instructionAttachSettings\" save-parent=\"vm.saveInstructionAttachments(attachmentGrp)\"></attachmentbar>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-12\">\r\n                    <span>Result Remarks</span>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-9\" id=\"resultRemarksContainer\">\r\n                    <textarea id=\"resultsMemo\" class=\"form-control textarea-smaller\" rows=\"3\" ng-model=\"vm.resultRemarks\" ng-disabled=\"vm.ipInspection.isIpClosed() || vm.recordIsViewOnly\" ng-change=\"vm.resultsRemarksChanged()\" ng-readonly=\"vm.currentRowIsReadOnly\"></textarea>\r\n                </div>\r\n                <div class=\"col-sm-3\">\r\n                    <button class=\"btn btn-default btn-wordwrap col-sm-12\" data-toggle=\"modal\" data-target=\"#standardRemark\" ng-disabled=\"vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly\"> Standard Remark</button>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-12\">\r\n                    <attachmentbar settings=\"vm.resultAttachSettings\" save-parent=\"vm.saveResultAttachments(attachmentGrp)\" ng-disabled=\"vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly\"></attachmentbar>\r\n                </div>           \r\n            </div>\r\n        </div>\r\n    </div>\r\n    <!--grid container-->\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n    <!--radio button filters-->\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-3\">  \r\n            <form class=\"criteriaFilterRow padLeft\">\r\n                <div style=\"margin-top: 5px\">Criteria Filter:&nbsp\r\n                    <label class=\"radio-inline\" style=\"margin-top: -5px\">\r\n                        <input type=\"radio\" name=\"inlineRadioOptions\" ng-click=\"vm.setCriteriaFilterByIncomplete(true)\" id=\"Incomplete\" value=\"Incomplete\"> Incomplete\r\n                    </label>\r\n                    <label class=\"radio-inline\" style=\"margin-top: -5px\">\r\n                        <input type=\"radio\" name=\"inlineRadioOptions\" ng-click=\"vm.setCriteriaFilterByIncomplete(false)\" id=\"All\" checked=\"checked\" value=\"All\"> All\r\n                    </label>\r\n                </div>\r\n            </form>\r\n        </div>\r\n        <div class=\"col-sm-3\">\r\n            <form class=\"criteriaFilterRow form-inline padLeft\">\r\n                <div>Pass:\r\n                    <input type=\"text\" readonly class=\"form-control input-sm\" id=\"passQty\" style=\"width: 35px\" ng-model=\"vm.changedRow.passQty\">\r\n                    &nbsp Fail:                            \r\n                    <input type=\"text\" readonly class=\"form-control input-sm\" id=\"failQty\" style=\"width: 35px\" ng-model=\"vm.changedRow.failQty\">\r\n                </div>\r\n            </form>\r\n        </div>\r\n    </div>\r\n \r\n</div>\r\n<!-- end of container-->\r\n\r\n<!-- Manage Row Modal -->\r\n<div class=\"modal \" id=\"manageRows\" tabindex=\"-1\" role=\"dialog\">\r\n    <div class=\"modal-dialog modal-sm\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n\r\n                <h4 class=\"modal-title text-center\">Mangage Rows to Record </h4>\r\n\r\n                <h4 class=\"modal-title text-center\">Variable Data</h4>\r\n\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <button class=\"btn btn-default center-block\" type=\"submit\" ng-click=\"vm.addMeasurement()\" data-dismiss=\"modal\">Add Additional Row</button>\r\n                    </div>\r\n                </div>\r\n                </br>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <button class=\"btn btn-default center-block\" type=\"submit\" ng-click=\"vm.deleteMeasurement()\" data-dismiss=\"modal\">Remove Added Row</button>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default center-block\" data-dismiss=\"modal\">Cancel</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Insert Criteria Modal -->\r\n<div class=\"modal \" id=\"insertCriteria\" tabindex=\"-1\" role=\"dialog\">\r\n    <div class=\"modal-dialog modal-lg\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h4 class=\"modal-title text-center\">Maintain unplanned insertion of additional criteria</h4>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div>\r\n\r\n                    <!-- Nav tabs -->\r\n                    <ul class=\"nav nav-pills\" role=\"tablist\">\r\n                        <!--<li role=\"presentation\"><a href=\"#isblank\" aria-controls=\"isblank\" role=\"tab\" data-toggle=\"tab\">asdf</a></li>-->\r\n                        <li role=\"presentation\"><a href=\"#insertBlank\" aria-controls=\"insertBlank\" role=\"tab\" data-toggle=\"tab\" \r\n                            ng-click=\"vm.insertCriteria.insertCriteriaSelection='insertblank'\">Insert Blank</a></li>\r\n                        <li role=\"presentation\"><a href=\"#insertCommon\" aria-controls=\"insertCommon\" role=\"tab\" data-toggle=\"tab\" \r\n                            ng-click=\"vm.insertCriteria.insertCriteriaSelection='insertcommon'\">Insert Common</a></li>\r\n                        <li role=\"presentation\"><a href=\"#editInserted\" aria-controls=\"editInserted\" role=\"tab\" data-toggle=\"tab\" \r\n                            ng-click=\"vm.insertCriteria.insertCriteriaSelection='edit'\" ng-show=\"vm.changedRow.critType === 'X'\">Edit Inserted</a></li>\r\n                        <li role=\"presentation\"><a href=\"#deleteInserted\" aria-controls=\"deleteInserted\" role=\"tab\" data-toggle=\"tab\" \r\n                            ng-click=\"vm.insertCriteria.insertCriteriaSelection='delete'\" ng-show=\"vm.changedRow.critType === 'X' || vm.changedRow.critType === 'I'\">Delete Inserted</a></li>\r\n                    </ul>\r\n\r\n                    <!-- Tab panes -->\r\n                    <div class=\"tab-content well\">\r\n                        <div role=\"tabpanel\" class=\"tab-pane\" id=\"insertBlank\">\r\n                            <form class=\"form-horizontal\">\r\n                                <div class=\"form-group\">\r\n                                    <label class=\"control-label col-sm-3\">Description</label>\r\n                                    <div class=\"col-sm-9\">\r\n                                        <input type=\"<tex></tex>t\" class=\"form-control\" ng-model=\"vm.insertCriteria.insertDescription\"></input>\r\n                                    </div>\r\n                                </div>\r\n                            </form>\r\n                        </div>\r\n                        <div role=\"tabpanel\" class=\"tab-pane\" id=\"insertCommon\">\r\n                            <form class=\"form-horizontal\">\r\n                                <div class=\"form-group\">\r\n                                    <label class=\"control-label col-sm-3\">Common Criteria</label>\r\n                                    <div class=\"col-sm-3\">\r\n                                        <select class=\"form-control\" ng-model=\"vm.insertCriteria.selectedCommonCriteria\" \r\n                                            ng-options=\"option.critCode for option in vm.insertCriteria.commonCriteriaList track by option.critCode\">\r\n                                        </select>\r\n                                    </div>\r\n                                    <div class=\"col-sm-6\">\r\n                                        <input type=\"text\" readonly class=\"form-control\" ng-model=\"vm.insertCriteria.selectedCommonCriteria.critDesc\"></input>\r\n                                    </div>\r\n                                </div>\r\n                            </form>\r\n                        </div>\r\n                        <div role=\"tabpanel\" class=\"tab-pane\" id=\"editInserted\">\r\n                            <form class=\"form-horizontal\">\r\n                                <div class=\"form-group\">\r\n                                    <label class=\"control-label col-sm-3\">Description</label>\r\n                                    <div class=\"col-sm-9\">\r\n                                        <input type=\"text\" class=\"form-control\" ng-disabled=\"vm.changedRow.critType != 'X'\" ng-model=\"vm.insertCriteria.editDescription\"></input>\r\n                                    </div>\r\n                                </div>\r\n                            </form>\r\n                        </div>\r\n                        <div role=\"tabpanel\" class=\"tab-pane\" id=\"deleteInserted\"></div>\r\n                    </div>\r\n                </div>\r\n                <!-- end of tabs -->\r\n\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.isCollapsed = !vm.isCollapsed\" \r\n                        ng-show=\"(vm.insertCriteria.insertCriteriaSelection==='edit' || vm.insertCriteria.insertCriteriaSelection==='insertblank')\">Insert Criteria Instruction</button>\r\n                    <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.isCollapsed = true\" data-dismiss=\"modal\">Cancel</button>\r\n                    <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-click=\"vm.isCollapsed = true; vm.insertCriteriaOkClick()\">Done</button>\r\n                </div>\r\n                <div collapse=\"vm.isCollapsed\">\r\n                    <div class=\"\">\r\n                        <textarea rows=\"5\" class=\"form-control\" ng-show=\"(vm.insertCriteria.insertCriteriaSelection==='edit' || vm.insertCriteria.insertCriteriaSelection==='insertblank')\" \r\n                            ng-model=\"vm.insertCriteria.newInstructions\"></textarea>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Standard Remark Modal -->\r\n<div class=\"modal fade\" id=\"standardRemark\" tabindex=\"-1\" role=\"dialog\" >\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 5px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">Standard Remark</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <div id=\"standardRemarkGridContainer\" dx-data-grid=\"vm.standardRemarkGridConfiguration\"></div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        Standard Remark\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <textarea class=\"form-control form-control-static\" resize=\"none\" rows=\"4\" readonly ng-model=\"vm.standardRemarkModalValue\"></textarea>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <attachmentbar class=\"dropup\" settings=\"vm.standardRemarkAttachSettings\"></attachmentbar>\r\n                    </div>\r\n                </div>\r\n\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\" ng-click=\"vm.clearStandardRemarkModalValue()\">Cancel</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.appendStandardRemarkModalValue()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- Modal -->\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickHideWarning()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal fade\" id=\"InspectionCompleteConfirm\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickInspectionCompleteConfirmCancel()\">Cancel</button>\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickInspectionCompleteConfirmOk()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 _removeDefine();
@@ -1266,7 +1266,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                 }, {
                     key: 'validateMeasureRecorded',
                     value: function validateMeasureRecorded(row) {
-                        var hasMeasure = row.measure ? true : false;
+                        var hasMeasure = angular.isNumber(row.measure);
                         var hasAttribute = row.attribute ? true : false;
                         var validMeasure = row.measurementType != "V" || row.measurementType === "V" && hasMeasure;
                         var validAttribute = row.measurementType != "A" || row.measurementType === "A" && hasAttribute;
@@ -1972,7 +1972,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
 
                         this.isRowUpdated = true;
                         var newAttribute = false;
-                        if (e.newData.attribute) {
+                        if (angular.isDefined(e.newData.attribute)) {
                             newAttribute = true;
                             if (e.newData.attribute.toUpperCase() === 'PASS') {
                                 if (!this.isSerialized && e.key.preloadQtyType === '1') {
@@ -2002,18 +2002,34 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                                     e.key.measureFailQty = 1;
                                 }
                             }
+                            if (e.newData.attribute === "") {
+                                e.key.measurePassQty = 0;
+                                e.key.measureFailQty = 0;
+                                e.key.operationStatus = "";
+                                e.newData.operationStatus = "";
+                                e.key.defectCode = "";
+                                e.newData.defectCode = "";
+                            }
                             if (!this.isSerialized && e.key.preloadQtyType === '1') {
                                 e.key.passQty = e.key.measurePassQty;
                                 e.key.failQty = e.key.measureFailQty;
                             }
                         }
                         var newMeasure = false;
-                        if (e.newData.measure) {
+                        if (angular.isDefined(e.newData.measure)) {
                             newMeasure = true;
-                            var measurementPass = false; //Is the measurement within tollerances?
-                            measurementPass = this.isMeasurementPass(e.newData.measure, e.key.specMin, e.key.specMax, e.key.toleranceType);
-                            e.key.measurePassQty = measurementPass ? 1 : 0;
-                            e.key.measureFailQty = measurementPass ? 0 : 1;
+                            if (e.newData.measure == null || e.newData.measure === "") {
+                                e.key.measurePassQty = 0;
+                                e.key.measureFailQty = 0;
+                                e.key.operationStatus = "";
+                                e.newData.operationStatus = "";
+                                e.key.defectCode = "";
+                                e.newData.defectCode = "";
+                            } else {
+                                var measurementPass = this.isMeasurementPass(e.newData.measure, e.key.specMin, e.key.specMax, e.key.toleranceType);
+                                e.key.measurePassQty = measurementPass ? 1 : 0;
+                                e.key.measureFailQty = measurementPass ? 0 : 1;
+                            }
                         }
                         //JS Bug?  this doesn't work when one is undefined, which is all cases: if((e.newData.measure) || (e.newData.attribute)){
                         if (newAttribute || newMeasure) {
@@ -2046,10 +2062,18 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                                         //are all the measurements recorded for this piece?
                                         var _allMeasurementsTaken = pieceCritList.every(function (r) {
                                             if (row.measurementType === 'V') {
-                                                return angular.isNumber(r.measure) || r.numResultSn === e.key.numResultSn; //Else the row that was just updated.
+                                                if (r.numResultSn === e.key.numResultSn) {
+                                                    return angular.isNumber(e.newData.measure); //the row that was just updated.                               
+                                                } else {
+                                                        return angular.isNumber(r.measure);
+                                                    }
                                             } else {
-                                                    return angular.isString(r.attribute) || r.numResultSn === e.key.numResultSn;
+                                                if (r.numResultSn === e.key.numResultSn) {
+                                                    return e.newData.attribute != "";
+                                                } else {
+                                                    return angular.isString(r.attribute) && r.attribute != "";
                                                 }
+                                            }
                                         });
 
                                         if (_allMeasurementsTaken) {
@@ -2086,10 +2110,18 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                                 //if all measurement taken and status (operationCode) is not set then set all these criteria rows to the this.data.ipTypeObj.dfltCritStatusOnPass value.
                                 var allMeasurementsTaken = critList.every(function (r) {
                                     if (r.measurementType === 'V') {
-                                        return angular.isNumber(r.measure) || r.numResultSn === e.key.numResultSn; //Else the row that was just updated.
+                                        if (r.numResultSn === e.key.numResultSn) {
+                                            return angular.isNumber(e.newData.measure); //the row that was just updated.                               
+                                        } else {
+                                                return angular.isNumber(r.measure);
+                                            }
                                     } else {
-                                            return angular.isDefined(r.attribute) || r.numResultSn === e.key.numResultSn;
+                                        if (r.numResultSn === e.key.numResultSn) {
+                                            return e.newData.attribute != "";
+                                        } else {
+                                            return angular.isString(r.attribute) && r.attribute != "";
                                         }
+                                    }
                                 });
                                 if (allMeasurementsTaken) {
                                     if (!e.key.operationStatus && e.key.failQty == 0) {
@@ -2381,7 +2413,7 @@ $__System.register('21', ['3', '4', '5', '14', '15', '16', '22'], function (_exp
                     value: function setGridColumns() {
                         // Lookup Data for drop downs
                         var passFail = [{ key: 'PASS', value: 'Pass' }, //Key must match database value, so must be uppercase PASS/FAIL.
-                        { key: 'FAIL', value: 'Fail' }];
+                        { key: 'FAIL', value: 'Fail' }, { key: '', value: '' }];
 
                         // Configuration of the lookup datasource
                         var lookups = {
@@ -2618,8 +2650,8 @@ $__System.register('25', ['3', '4', '5'], function (_export) {
 
                 _createClass(IpDetailService, [{
                     key: 'saveInspection',
-                    value: function saveInspection(saveRequest) {
-                        return this.dataService.saveInspection(saveRequest).then(function (result) {
+                    value: function saveInspection(saveRequest, hideLoadPanel) {
+                        return this.dataService.saveInspection(saveRequest, hideLoadPanel).then(function (result) {
                             return result.data;
                         });
                     }
@@ -4916,6 +4948,11 @@ $__System.register('4b', ['3', '5', '15', '16', '22', '35', '46', '47', '48', '4
                     nonconformCloseRequestDto.securityGroups = this.userData.securityGroups;
 
                     this.ncClosureService.nonconformanceClosureGet(nonconformCloseRequestDto).then(function (response) {
+                        if (response.message) {
+                            _this.userMessage = response.message;
+                            angular.element('#userMessage').modal('show');
+                        }
+
                         _this.domain.setNonconformCloseResponseDto(response);
                         _this.bindMainScreenData();
                         _this.updateMemoFields();
@@ -4939,7 +4976,7 @@ $__System.register('4b', ['3', '5', '15', '16', '22', '35', '46', '47', '48', '4
                         return dataService.nonconformanceLock(request).then(function (lockResponse) {
                             $log.info('nonconformanceLock', lockResponse);
                             _this.recordIsViewOnly = !lockResponse.data.success;
-                            _this.closureAttachSettings.isViewOnly = _this.recordIsViewOnly;
+                            if (_this.recordIsViewOnly) _this.closureAttachSettings.isViewOnly = true;
                             if (lockResponse.data.success) {
                                 $log.info('nonconformanceLock success', lockResponse);
                             } else {
@@ -4972,7 +5009,7 @@ $__System.register('4b', ['3', '5', '15', '16', '22', '35', '46', '47', '48', '4
                         _this.ncNumber = _this.domain.nonconformCloseResponseDto.ncnumber || '';
                         _this.ncQtyNc = _this.domain.nonconformCloseResponseDto.ncQtyNc || '';
                         _this.ncStatus = _this.domain.nonconformCloseResponseDto.ncStatus || '';
-                        _this.isSerialized = _this.domain.nonconformCloseResponseDto.ncSerials === 'T';
+                        _this.isSerialized = _this.domain.nonconformCloseResponseDto.serialNumbers && _this.domain.nonconformCloseResponseDto.serialNumbers.length > 0;
 
                         //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
                         if (_this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'cls') {
@@ -5155,9 +5192,13 @@ $__System.register('4b', ['3', '5', '15', '16', '22', '35', '46', '47', '48', '4
 
                         var totalPhysicalQty = 0;
 
-                        for (var line in _this.lineLetters) {
-                            totalPhysicalQty = line.physicalQty;
-                        }
+                        _this.lineLetters.forEach(function (line) {
+                            totalPhysicalQty += line.physicalQty;
+                        });
+
+                        // for (var line in this.lineLetters) {
+                        //     totalPhysicalQty = line.physicalQty;   
+                        // }
 
                         if (totalPhysicalQty != _this.ncQtyNc) {
                             window.alert("Total closure quantity must be equal to quantity nonconforming.");
@@ -7959,24 +8000,27 @@ $__System.register('75', ['3', '4', '5', '15', '16', '22', '35'], function (_exp
                     value: function onclickShowHeader() {
                         // todo pull only from domain.
                         $log.info('Show Header Onclick');
-                        if (this.ncCreateObj) {
-                            this.navigateToHeader(null, this.ncCreateObj);
-                        }
                         if (this.ncStatus === 'wcl' || this.ncStatus === 'cls') {
                             this.navigateToHeader(this.domain.nonconformCloseResponseDto, null);
+                        }
+
+                        if (this.ncCreateObj) {
+                            this.navigateToHeader(null, this.ncCreateObj);
                         }
                     }
                 }, {
                     key: 'onclickNonconformance',
                     value: function onclickNonconformance() {
                         $log.info('nonconformance Onclick');
+                        if (this.ncStatus === 'wcl' || this.ncStatus === 'cls') {
+                            this.navigateToClosure(this.domain.nonconformCloseResponseDto, null);
+                        }
+
                         if (this.ncCreateObj) {
                             // todo make the nav back to create work
                             this.$state.go('app.nonconformance.nccreate', { ncCreateObj: this.ncCreateObj });
                         }
-                        if (this.ncStatus === 'wcl' || this.ncStatus === 'cls') {
-                            this.navigateToClosure(this.domain.nonconformCloseResponseDto, null);
-                        }
+
                         $log.error('should not be here. ncSerialNumberList::onclickShowHeader does not know where to go');
                     }
                 }, {
@@ -8436,7 +8480,7 @@ $__System.register('82', ['81', 'a', '3d', '1d', '1e', '1b', '1c', '1f'], functi
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
 define("83", [], function() {
-  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-9 h2 margin2\">Nonconformance Task Plan</div>\r\n        <div class=\"col-xs-3 \">\r\n            <button class=\"btn btn-default pull-right\" ng-click=\"vm.onClickOk()\">OK</button>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <form class=\"form-horizontal\">\r\n            <label for=\"ncNumber\" class=\"col-xs-2 control-label margin2\">NC Number</label>\r\n            <div class=\"col-xs-2 margin2\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncNumber\" ng-model=\"vm.ncNumber\" readonly>\r\n            </div>\r\n\r\n            <label for=\"ncStatus\" class=\"col-xs-1 control-label\">Status</label>\r\n            <div class=\"col-xs-2\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncStatus\" ng-model=\"vm.ncStatus\" readonly>\r\n            </div>\r\n\r\n            <label for=\"ncDisposition\" class=\"col-xs-2 control-label\">Disposition</label>\r\n            <div class=\"col-xs-1\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncDisposition\" ng-model=\"vm.dispositionCode\" readonly>\r\n            </div>\r\n            <div class=\"col-xs-2\">\r\n                <span class=\"form-control-static\">{{vm.dispositionCauseDescription}}</span>\r\n            </div>\r\n        </form>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <hr>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12\">\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.ncGridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-6\">\r\n            <form>\r\n                <div class=\"form-group margin2\">\r\n                    <h5 class=\"margin2\"> Disposition Task Instructions</h5>\r\n                    <textarea class=\"form-control\" rows=\"3\" readonly id=\"inputDispositionTaskInstructions\" ng-model=\"vm.dispositionTaskInstructionsMemo\"></textarea>\r\n                </div>\r\n            </form>\r\n        </div>\r\n        <div class=\"col-xs-6\">\r\n            <form>\r\n                <div class=\"form-group margin2\">\r\n                    <h5 class=\"margin2\">Results</h5>\r\n                    <textarea class=\"form-control\" ng-readonly=\"vm.resultsMemoIsReadOnly\" rows=\"3\" id=\"inputResults\" ng-model=\"vm.resultsMemo\"></textarea>\r\n                </div>\r\n            </form>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-6\">\r\n            <attachmentbar class=\"dropup\" settings=\"vm.instructionAttachSettings\"></attachmentbar>\r\n        </div>\r\n        <div class=\"col-xs-6\">\r\n            <attachmentbar class=\"dropup\" settings=\"vm.resultAttachSettings\" save-parent=\"vm.saveResultAttach(attachmentGrp)\"></attachmentbar>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
+  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-9 h2 margin2\">Nonconformance Task Plan</div>\r\n        <div class=\"col-xs-3 \">\r\n            <button class=\"btn btn-default pull-right\" ng-click=\"vm.onClickOk()\">OK</button>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <form class=\"form-horizontal\">\r\n            <label for=\"ncNumber\" class=\"col-xs-2 control-label margin2\">NC Number</label>\r\n            <div class=\"col-xs-2 margin2\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncNumber\" ng-model=\"vm.ncNumber\" readonly>\r\n            </div>\r\n\r\n            <label for=\"ncStatus\" class=\"col-xs-1 control-label\">Status</label>\r\n            <div class=\"col-xs-2\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncStatus\" ng-model=\"vm.ncStatus\" readonly>\r\n            </div>\r\n\r\n            <label for=\"ncDisposition\" class=\"col-xs-2 control-label\">Disposition</label>\r\n            <div class=\"col-xs-1\">\r\n                <input type=\"text\" class=\"form-control input-sm\" id=\"ncDisposition\" ng-model=\"vm.dispositionCode\" readonly>\r\n            </div>\r\n            <div class=\"col-xs-2\">\r\n                <span class=\"form-control-static\">{{vm.dispositionCauseDescription}}</span>\r\n            </div>\r\n        </form>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <hr>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12\">\r\n            <div id=\"gridContainer\" dx-data-grid=\"vm.ncGridConfiguration\"></div>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-6\">\r\n            <form>\r\n                <div class=\"form-group margin2\">\r\n                    <h5 class=\"margin2\"> Disposition Task Instructions</h5>\r\n                    <textarea class=\"form-control\" rows=\"3\" readonly id=\"inputDispositionTaskInstructions\" ng-model=\"vm.dispositionTaskInstructionsMemo\"></textarea>\r\n                </div>\r\n            </form>\r\n        </div>\r\n        <div class=\"col-xs-6\">\r\n            <form>\r\n                <div class=\"form-group margin2\">\r\n                    <h5 class=\"margin2\">Results</h5>\r\n                    <textarea class=\"form-control\" ng-readonly=\"vm.resultsMemoIsReadOnly\" rows=\"3\" id=\"inputResults\" ng-model=\"vm.resultsMemo\" ng-change=\"vm.isRowUpdated = true\"></textarea>\r\n                </div>\r\n            </form>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-6\">\r\n            <attachmentbar class=\"dropup\" settings=\"vm.instructionAttachSettings\"></attachmentbar>\r\n        </div>\r\n        <div class=\"col-xs-6\">\r\n            <attachmentbar class=\"dropup\" settings=\"vm.resultAttachSettings\" save-parent=\"vm.saveResultAttach(attachmentGrp)\"></attachmentbar>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 _removeDefine();
@@ -8506,6 +8550,7 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                     this.recordIsViewOnly = $stateParams.isViewOnly; //Parent form indicates we are in a read-only state. e.x. nc close record lock failure.
 
                     this.isRowUpdated = false;
+                    this.currentRowIsReadOnly = false;
 
                     this.instructionAttachSettings = {
                         isViewOnly: true,
@@ -8617,7 +8662,7 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                         this.resultAttachSettings.attachmentGrp = data.attachGrpResult;
 
                         // The Results text area will not be allowed to be edited if taskComplete or inspectComplete = 'T'.  And if the whole form is read-only.
-                        this.resultsMemoIsReadOnly = data.taskCompleteBool || data.inspectCompleteBool || this.recordIsViewOnly;
+                        this.resultsMemoIsReadOnly = data.taskCompleteBool || data.inspectCompleteBool || this.recordIsViewOnly || this.currentRowIsReadOnly;
                         $log.info('resultsMemoIsReadOnly', this.resultsMemoIsReadOnly);
 
                         this.resultAttachSettings.isViewOnly = this.resultsMemoIsReadOnly;
@@ -8639,6 +8684,43 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                     value: function rowUpdating(e) {
                         $log.info('updating row');
                         this.vm.isRowUpdated = true;
+                    }
+                }, {
+                    key: 'editingStart',
+                    value: function editingStart(e) {
+                        e.cancel = true;
+                        if (this.vm.currentRowIsReadOnly) {
+                            e.cancel = true;
+                        } else {
+                            if (this.vm.ncStatus === 'WCL' && this.vm.allowEditKeyTaskData == 'T' && !this.vm.recordIsViewOnly) {
+                                if (e.column.dataField === 'inspectCompleteBool' && e.data.inspectCompleteIsEditable) {
+                                    e.cancel = false;
+                                }
+                                if (e.column.dataField === 'taskCompleteBool' && e.data.taskCompleteIsEditable) {
+                                    e.cancel = false;
+                                }
+                            }
+                        }
+                    }
+                }, {
+                    key: 'onCellPrepared',
+                    value: function onCellPrepared(e) {
+                        if (e.rowType == "data") {
+                            if (e.column.dataField === 'inspectCompleteBool') {
+                                if (e.data.inspectCompleteIsEditable) {
+                                    e.cellElement.addClass('ge-blue-background');
+                                } else {
+                                    e.cellElement.empty();
+                                }
+                            }
+                            if (e.column.dataField === 'taskCompleteBool') {
+                                if (e.data.taskCompleteIsEditable) {
+                                    e.cellElement.addClass('ge-blue-background');
+                                } else {
+                                    e.cellElement.empty();
+                                }
+                            }
+                        }
                     }
                 }, {
                     key: 'onCellClick',
@@ -8670,18 +8752,11 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
 
                         $log.info('clickedCell: dataField, data ', [dataField, data]);
 
-                        var hazSkillz = data.skillLevel == null || this.vm.skillLevels.indexOf(data.skillLevel) > 0;
+                        var hasSkillz = data.skillLevel == null || this.vm.skillLevels.indexOf(data.skillLevel) > 0;
 
-                        if (hazSkillz) {
-                            $log.info('user has appropriate skill level');
-                        } else {
-                            $log.info('user does not have appropriate skill level', [data.skillLevel, this.vm.skillLevels]);
-                            // TODO show warning
-                            //window.alert(`This ${data.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
-                        }
                         if (angular.equals(dataField, 'inspectCompleteBool')) {
                             if (data.inspectCompleteIsEditable) {
-                                if (hazSkillz) {
+                                if (hasSkillz) {
                                     if (clickedCell.data.inspectCompleteBool) {
 
                                         clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.loginId;
@@ -8693,7 +8768,6 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                                         clickedCell.data.inspectComplete = 'F';
                                     }
                                 } else {
-                                    window.alert('This ' + data.skillLevel + ' is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.');
                                     clickedCell.data.inspectCompleteBool = false;
                                     this.vm.isRowUpdated = false;
                                 }
@@ -8702,7 +8776,7 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                             }
                         } else if (angular.equals(dataField, 'taskCompleteBool')) {
                             if (data.taskCompleteIsEditable) {
-                                if (hazSkillz) {
+                                if (hasSkillz) {
                                     if (clickedCell.data.taskCompleteBool) {
                                         clickedCell.data.completedBy = this.vm.$state.$current.locals.globals.userService.loginId;
                                         clickedCell.data.taskComplete = 'T';
@@ -8712,7 +8786,6 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                                         clickedCell.data.taskComplete = 'F';
                                     }
                                 } else {
-                                    window.alert('This ' + data.skillLevel + ' is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.');
                                     clickedCell.data.taskCompleteBool = false;
                                     this.vm.isRowUpdated = false;
                                 }
@@ -8776,8 +8849,22 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                 }, {
                     key: 'onSelectionChanged',
                     value: function onSelectionChanged(e) {
+                        this.vm.currentRowIsReadOnly = false;
                         $log.info('NcTaskPlanController::onSelectionChanged e', e);
                         this.selectedTaskPlan = e.selectedRowsData[0];
+
+                        var hasSkillz = this.selectedTaskPlan.skillLevel == null || this.vm.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) > 0;
+
+                        if (hasSkillz) {
+                            $log.info('user has appropriate skill level');
+                        } else {
+                            this.vm.currentRowIsReadOnly = true;
+                            this.vm.resultAttachSettings.isViewOnly = true;
+                            $log.info('user does not have appropriate skill level', [this.selectedTaskPlan.skillLevel, this.vm.skillLevels]);
+                            window.alert('This ' + this.selectedTaskPlan.skillLevel + ' is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.');
+                        }
+
+                        $("#gridContainer").dxDataGrid('instance').saveEditData();
                         $log.info('onSelectionChanged: selected data', this.selectedTaskPlan);
                         $log.info('NcTaskPlanController::onSelectionChanged this.gridDataSourceConfiguration', this.vm.gridDataSourceConfiguration);
                         if (e.currentDeselectedRowKeys.length > 0 && this.vm.isRowUpdated == true) {
@@ -8790,8 +8877,8 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                                 this.vm.loadNonGridFieldsBasedOffOfRowData(e.component.getSelectedRowsData()[0]);
                             }
                         }
-                        $('#gridContainer').dxDataGrid('instance').columnOption("inspectCompleteBool", "allowEditing", this.selectedTaskPlan.inspectCompleteIsEditable);
-                        $('#gridContainer').dxDataGrid('instance').columnOption("taskCompleteBool", "allowEditing", this.selectedTaskPlan.taskCompleteIsEditable);
+                        //$('#gridContainer').dxDataGrid('instance').columnOption("inspectCompleteBool", "allowEditing", this.selectedTaskPlan.inspectCompleteIsEditable);
+                        //$('#gridContainer').dxDataGrid('instance').columnOption("taskCompleteBool", "allowEditing", this.selectedTaskPlan.taskCompleteIsEditable);
 
                         this.vm.isRowUpdated = false;
                     }
@@ -8879,25 +8966,13 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                             dataField: 'taskCompleteBool',
                             caption: 'Task Complete',
                             allowEditing: true,
-                            // If allowEditKeyTaskData = 'T' and ncStatus = 'WCL' then the Task Complete and Inspection Complete grid columns are editable.
-                            // Else those two columns are read only.
-                            //cssClass: (this.ncStatus === 'WCL' && this.allowEditKeyTaskData === 'T') ? '' : 'readonly',
-                            //cellTemplate: 'taskCompleteCellTemplate',
                             width: 65,
-                            //dataType: 'boolean',
-                            //cellTemplate: function(container, options) {
-                            //    $log.info('Task Complete [container, options]', [container, options]);
-                            //    //
-                            //},
                             dataType: 'boolean'
                         }, {
                             alignment: 'center',
                             dataField: 'inspectCompleteBool',
                             caption: 'Inspection Complete',
                             allowEditing: true,
-                            // If allowEditKeyTaskData = 'T' and ncStatus = 'WCL' then the Task Complete and Inspection Complete grid columns are editable.
-                            // Else those two columns are read only.
-                            //cssClass: (this.ncStatus === 'WCL' && this.allowEditKeyTaskData === 'T') ? '' : 'readonly',
                             width: 68,
                             dataType: 'boolean'
                         }, {
@@ -8953,8 +9028,10 @@ $__System.register('84', ['3', '4', '5', '15', '16', '22', '35', '4c'], function
                             onSelectionChanged: this.onSelectionChanged,
                             onContentReady: this.onContentReady,
                             onRowUpdating: this.rowUpdating,
+                            onEditingStart: this.editingStart,
+                            onCellPrepared: this.onCellPrepared,
                             paging: { pageSize: 5 },
-                            rowAlternationEnabled: true,
+                            //rowAlternationEnabled: true,
                             selection: { mode: 'single' },
                             wordWrapEnabled: true
                         };
@@ -12597,7 +12674,7 @@ $__System.register('b0', ['97', 'a', '3d', '1d', '1e', '1b', '1c', '1f', '9e', '
 (function() {
 var _removeDefine = $__System.get("@@amd-helpers").createDefine();
 define("b1", [], function() {
-  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-7 margin2\">IP Inspections</div>\r\n        <div class=\"col-xs-5\">\r\n            <div id=\"createIpInpsection\" class=\"btn btn-default input-sm\" ng-click=\"vm.toggleAllCurrent()\">{{vm.toggleButtonText}}</div>\r\n            <label id='viewingLabel'>{{vm.toggleLabelText}}</label>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerInsp\" dx-data-grid=\"vm.gridIpInspectConfig\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 margin2\">Nonconformance</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerNC\" dx-data-grid=\"vm.gridNonconformanceConfig\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\" ng-show=\"vm.isSerailized\">\r\n        <div class=\"col-xs-12 margin2\">Traceable Configuration</div>\r\n    </div>\r\n    <div class=\"row\" ng-show=\"vm.isSerailized\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerTrace\" dx-data-grid=\"vm.gridSourceTraceConfig\"></div>\r\n        </div>\r\n    </div>\r\n</div>";
+  return "<div class=\"container\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-7 margin2\">IP Inspection</div>\r\n        <div class=\"col-xs-5\">\r\n            <div id=\"createIpInpsection\" class=\"btn btn-default input-sm\" ng-click=\"vm.toggleAllCurrent()\">{{vm.toggleButtonText}}</div>\r\n            <label id='viewingLabel'>{{vm.toggleLabelText}}</label>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerInsp\" dx-data-grid=\"vm.gridIpInspectConfig\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 margin2\">Nonconformance</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerNC\" dx-data-grid=\"vm.gridNonconformanceConfig\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\" ng-show=\"vm.isSerailized\">\r\n        <div class=\"col-xs-12 margin2\">Traceable Configuration</div>\r\n    </div>\r\n    <div class=\"row\" ng-show=\"vm.isSerailized\">\r\n        <div class='col-xs-12'>\r\n            <div id=\"gridContainerTrace\" dx-data-grid=\"vm.gridSourceTraceConfig\"></div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 _removeDefine();
@@ -12867,10 +12944,10 @@ $__System.register('c2', ['3', '4', '5', '15', '16', '2e'], function (_export) {
                     this.wostatusservice = WOStatusService;
                     this.viewAll = true; //Show All Operations
 
-                    this.isSerailized = false;
-                    if ($stateParams.serials) {
-                        this.isSerailized = angular.isArray($stateParams.serials) && $stateParams.serials.length > 0;
-                    }
+                    this.isSerailized = _get(Object.getPrototypeOf(WostatusController.prototype), 'getUser', this).call(this).getIsSerialized();
+                    // if ($stateParams.serials) {
+                    //     this.isSerailized = angular.isArray($stateParams.serials) && $stateParams.serials.length > 0;
+                    // }
 
                     this.gridIpInspectConfig = this.gridConfigurationInspections;
                     this.gridNonconformanceConfig = this.gridConfigurationNonconformance;
@@ -13752,8 +13829,8 @@ $__System.register('e', ['3', '4', '5', '6', 'c7'], function (_export) {
                     }
                 }, {
                     key: 'saveInspection',
-                    value: function saveInspection(saveRequest) {
-                        return this.doPut('IPInspection/save', saveRequest);
+                    value: function saveInspection(saveRequest, hideLoadPanel) {
+                        return this.doPut('IPInspection/save', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving.
                     }
                 }, {
                     key: 'deleteInspectionRow',
