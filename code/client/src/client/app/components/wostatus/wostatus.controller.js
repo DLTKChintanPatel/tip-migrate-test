@@ -300,6 +300,10 @@ class WostatusController extends ComponentController {
      }
      getWOStatus(viewAll){
          return this.wostatusservice.getWOStatus(viewAll).then(data => {
+              if (data.message) {
+                  $log.info('Looks like an exception occured during WO Status request processing', data.message);
+                  this.$state.go('error', { data: data.message });
+              }
              this.gridDataSourceInspections = {store: data.ip};
              this.gridDataSourceNonconformance = {store: data.nc};
              this.gridDataSourceTrace = {store: data.tc};
