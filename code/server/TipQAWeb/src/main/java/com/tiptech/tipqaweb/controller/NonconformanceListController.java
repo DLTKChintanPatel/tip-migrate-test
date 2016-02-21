@@ -23,15 +23,17 @@ public class NonconformanceListController {
     
     @RequestMapping(value = "/getNonconformanceList", method = RequestMethod.PUT)
     public NonconformanceListResponseDTO getNonconformanceList(@RequestBody NonconformanceListRequestDTO request) {
+        NonconformanceListResponseDTO response = null;
         try {
-            NonconformanceListResponseDTO response = nonconformanceListService.getNonconformanceList(request);
-            return response;
+            if (request.validate()) {
+                response = nonconformanceListService.getNonconformanceList(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response = new NonconformanceListResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
         }
-    }   
+        return response;
+    }
 }
