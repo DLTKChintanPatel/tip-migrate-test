@@ -261,11 +261,21 @@ class WostatusController extends ComponentController {
             case 'cls':
                 this.navToNCClosure(row);
                 break;
+            case 'wd':
+                const message = "Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation. The status is WD.";
+                $log.error(message);
+                this.warningMessage = message;
+                angular.element('#warningMess').modal('show'); 
+                break;
             default:
                 $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
                 break;
         }
     }
+    clickHideWarning(){
+        $log.info('clickHideWarning');
+        angular.element('#warningMess').modal('hide');
+    }   
     navToNCCreate(row) {
         var params = { ncCreateObj: null, nonconformanceListDto: row, ncSerial: null };
         $log.info('navigateToNCCreate', params);
