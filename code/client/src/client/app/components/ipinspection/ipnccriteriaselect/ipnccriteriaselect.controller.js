@@ -188,7 +188,12 @@ class IpnccriteriaselectController extends NonConformanceController {
             });
             //Call server using insturctionsListRequest.
             this.dataService.getIPInstructionsTextList(insturctionsListRequest).then(response =>{
-                this.createNC(uniqueCriteriaList, response.data);
+                if (response.data.message) {
+                    this.warningMessage = response.message;
+                    angular.element('#warningMess').modal('show');                    
+                } else {
+                    this.createNC(uniqueCriteriaList, response.data);                    
+                }
             });                                
         } else {
             this.createNC(uniqueCriteriaList, null);                
@@ -229,7 +234,7 @@ class IpnccriteriaselectController extends NonConformanceController {
                     return textRow.critType === row.critType && textRow.critSN === row.critSN && textRow.critCode === row.critCode && textRow.critRev === row.critRev;
                 })
                 row.instructions = "";                
-                if(angular.isArray(arow)){
+                if(angular.isArray(arow) && arow.length > 0){
                     if (this.ipRecordData.ipTypeObj.critInstHeaderToNc === 'T') {
                         row.instructions = "\n\nCriteria Instructions:\n";    
                     }
@@ -243,7 +248,7 @@ class IpnccriteriaselectController extends NonConformanceController {
                 if (this.ipRecordData.ipTypeObj.critRmrkHeaderToNc ) {
                     resultText = "\n\nRemarks:\n";    
                 }
-                resultText = resultText.concat(row.result);
+                resultText = resultText.concat(row.result ? row.result : "");
             }
             let serials = null;
             serials = row.serials;  //Pass serials for A or V measurementType. 
@@ -265,6 +270,9 @@ class IpnccriteriaselectController extends NonConformanceController {
                 })
             }
             defects.push({
+                critCode: row.critCode,
+                critSN: row.critSN,
+                critType: row.critType,
                 defectCode: row.defectCode,
                 failQty: row.failQty,
                 instructions: row.instructions,
@@ -292,6 +300,10 @@ class IpnccriteriaselectController extends NonConformanceController {
             this.navigateToQtySelect(nonconformanceListDto, this.entryStateParams); 
         }
     }
+    clickHideWarning(){
+        $log.info('clickHideWarning');
+        angular.element('#warningMess').modal('hide');
+    }        
 }
 
 export default IpnccriteriaselectController;

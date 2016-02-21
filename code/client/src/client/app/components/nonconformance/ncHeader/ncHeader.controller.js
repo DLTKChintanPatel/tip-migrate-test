@@ -97,9 +97,8 @@ class NcHeaderController extends NonConformanceController {
                 this.navigateToCreate(this.ncCreateObj, null, null, null);
             }
             if (this.nonconformCloseResponseDto) {
-                //debugger;
+                this.navigateToClosure(null, null);
             }
-            //debugger;
         }
     }
 }

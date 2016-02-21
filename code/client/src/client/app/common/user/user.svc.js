@@ -9,7 +9,7 @@ class UserService {
     constructor(dataService,  $localStorage){
         REST.set(this,dataService);
 
-        this.loginId = '';
+        this.loginId = '';  //GE Alias or login from Postmessage
         this.postMessageData = {};
         this.userData = {};
         this.user = {};
@@ -30,7 +30,7 @@ class UserService {
             }                    
         }                
         
-        this.loginId = this.postMessageData.loginID;
+        this.loginId = this.postMessageData.loginID;  //GE Alias.
         this.businessUnit = this.postMessageData.businessUnit; 
 
         return REST.get(this).login(this.loginId, this.businessUnit).then(result => {

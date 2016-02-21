@@ -397,7 +397,8 @@ class NcCreateController extends NonConformanceController {
     clickAdd() {
         $log.info('clickAdd');
         if (this.letterHighest === 'ZZ') {
-            window.alert('You have already created the maximum number of NCLines. Please delete one and try again.');
+            this.userMessage = 'You have already created the maximum number of NCLines. Please delete one and try again.'; 
+            angular.element('#userMessage').modal('show');                            
             return;
         }
         if (this.currentNumber >= 0) {
@@ -499,9 +500,9 @@ class NcCreateController extends NonConformanceController {
             //     "ncnumber" : this.ncData.ncnumber
             // });
             if (this.ncData.message) {
-                this.userMessage = this.ncData.message;
                 this.recordIsViewOnly = true; 
                 this.descriptionAttachSettings.isViewOnly = this.recordIsViewOnly;
+                this.userMessage = this.ncData.message;
                 angular.element('#userMessage').modal('show');                            
             }
             this.ncDataLoaded = true;
@@ -780,7 +781,8 @@ class NcCreateController extends NonConformanceController {
         }
         
         if (message != '') {
-            window.alert(message);
+            this.userMessage = message;
+            angular.element('#userMessage').modal('show');                            
         }
         return message == '';
     }

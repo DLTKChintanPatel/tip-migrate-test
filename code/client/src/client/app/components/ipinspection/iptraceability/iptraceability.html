@@ -29,7 +29,7 @@
         <div class='col-xs-2'>
             <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1">Previous</button>
             {{vm.currentPage+1}}/{{vm.numberOfPages()}}
-            <button ng-disabled="vm.currentPage >= vm.numberOfPages()/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1">
+            <button ng-disabled="vm.currentPage >= vm.numberOfPages()" ng-click="vm.currentPage=vm.currentPage+1">
                 Next
             </button>
         </div>

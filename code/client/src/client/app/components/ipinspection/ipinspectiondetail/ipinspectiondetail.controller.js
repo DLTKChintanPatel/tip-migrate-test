@@ -159,7 +159,7 @@ class IpinspectiondetailController extends IpInspectionController {
 
             updatedRow.resultAttachmentGrp = attachmentGrp;
 
-            this.saveRow(updatedRow);
+            this.saveRow(updatedRow, true);
         // }            
     }
 
@@ -213,7 +213,6 @@ class IpinspectiondetailController extends IpInspectionController {
             validationMessage = validationMessage.concat("Missing a measurement or attribute. ");
             someCriteriaFailed = true;
         }
-
         // -    pass + fail is not > sample size.
         failedCrit = this.specificCriteriaDTOList.filter(row => {
             return this.validatePassFail(row);
@@ -261,7 +260,15 @@ class IpinspectiondetailController extends IpInspectionController {
                 }                                            
             }
         }
-                    
+        if (this.isSerialized && this.data.ipTypeObj.requireSerialMeasurements === 'T') {
+            failedCrit = this.specificCriteriaDTOList.filter(row => {
+                return this.validateSerialNumberExists(row);        
+            });
+            if (failedCrit.length > 0) {
+                validationMessage = validationMessage.concat("Missing a Serial Number. ");
+                someCriteriaFailed = true;
+            }
+        }            
         if (someCriteriaFailed || someCriteriaHasWarning) {
             $log.info("One or more criteria failed validation for one or more of the following reasons: \n", validationMessage);            
             this.warningMessage = "One or more criteria failed validation for one or more of the following reasons: ".concat(validationMessage).
@@ -401,7 +408,7 @@ class IpinspectiondetailController extends IpInspectionController {
         });        
     }
     
-    saveRow(rowData) {
+    saveRow(rowData, hideLoadPanel) {
         $log.info('saveRow');
         var saveChecks = {
             isNewCriteriaRow: false,
@@ -443,7 +450,7 @@ class IpinspectiondetailController extends IpInspectionController {
 
         this.changedRow = null; 
         this.isRowUpdated = false; 
-        return this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO).then(result =>{
+        return this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO, hideLoadPanel).then(result =>{
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             if(angular.isArray(result.ipCrit)) {
                 angular.merge(rowData, result.ipCrit[0])                
@@ -502,7 +509,7 @@ class IpinspectiondetailController extends IpInspectionController {
         let rowIndex = this.specificCriteriaDTOList.indexOf(insertCopyRow);
         var newRow = angular.merge({}, this.specificCriteriaDTOList[rowIndex]);  //SHALLOW COPY the row.
         this.appendMeasurement(newRow, rowIndex); 
-        this.saveRow(newRow).then(()=> {
+        this.saveRow(newRow, true).then(()=> {
             this.recalculateRowOrder();                      
         })       
     }
@@ -522,7 +529,7 @@ class IpinspectiondetailController extends IpInspectionController {
         newRow.serialNumber = ""; 
         //Auto fill serial number if serial count = 1.
         if (this.serialList) {
-            if (this.serialList.length === 1) {
+            if (this.serialList.length === 1 && this.data.ipTypeObj.requireSerialMeasurements === 'T') {
                 newRow.serialNumber = this.serialList[0].serialNum;    
             }            
         }
@@ -646,7 +653,7 @@ class IpinspectiondetailController extends IpInspectionController {
         this.changedRow.blankInstructions = this.insertCriteria.newInstructions;
         this.instructions = this.insertCriteria.newInstructions;
         this.changedRow.isBlankInstRevised = this.insertCriteria.newInstructions != "";
-        this.saveRow(this.changedRow);    
+        this.saveRow(this.changedRow, true);    
         this.insertCriteria.editDescription = "";
         this.insertCriteria.newInstructions = "";
     }
@@ -855,7 +862,7 @@ class IpinspectiondetailController extends IpInspectionController {
             // }
             
             if (this.changedRow != null && this.isRowUpdated) {
-                this.saveRow(this.changedRow);
+                this.saveRow(this.changedRow, true);
             }
 
             this.changedRow = rowData;
@@ -1202,7 +1209,7 @@ class IpinspectiondetailController extends IpInspectionController {
         if (doFilter === true) {            
             this.specificCriteriaDTOList.forEach(row =>{
                 row.failed = false;
-                if (this.data.isSerialized === 'T' && this.validateSerialNumberExists(row)) {
+                if (this.data.isSerialized === 'T' && this.data.ipTypeObj.requireSerialMeasurements === 'T' && this.validateSerialNumberExists(row)) {
                     row.failed = true; 
                 }
                 if ((this.validateMeasureRecorded(row) || this.validateOperationStatus(row))){
@@ -1424,9 +1431,13 @@ class IpinspectiondetailController extends IpInspectionController {
                         //Do Nothing
                     }
                 }
+                this.saveInspectionRowRequestDTO.inspStatus = data.inspStatus;
                 this.saveInspectionRowRequestDTO.ipsn = data.ipsn;
                 this.saveInspectionRowRequestDTO.whoModified = data.loginId;
                 this.saveInspectionRowRequestDTO.businessUnit = data.businessUnit;
+                this.saveInspectionRowRequestDTO.qtyAccepted = data.qtyAccepted;
+                this.saveInspectionRowRequestDTO.qtyRejected = data.qtyRejected;
+                this.saveInspectionRowRequestDTO.hostOrderNumber = data.hostOrderNumber;
 
                 this.data = data;
                 $log.info("Received IP Record data:", data);

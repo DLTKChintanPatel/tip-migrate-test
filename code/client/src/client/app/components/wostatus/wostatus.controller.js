@@ -317,7 +317,16 @@ class WostatusController extends ComponentController {
              this.gridDataSourceInspections = {store: data.ip};
              this.gridDataSourceNonconformance = {store: data.nc};
              this.gridDataSourceTrace = {store: data.tc};
-             $("#gridContainerInsp").dxDataGrid("instance").refresh();             
+             
+             if (angular.isArray(data.ip) && data.ip.length < 2) {
+                 $("#gridContainerInsp").dxDataGrid("instance").option('height', 120);                              
+             }
+             if (angular.isArray(data.nc) && data.nc.length < 2) {
+                 $("#gridContainerNC").dxDataGrid("instance").option('height', 120);                              
+             }
+             if (angular.isArray(data.tc) && data.tc.length < 2) {
+                 $("#gridContainerTrace").dxDataGrid("instance").option('height', 120);                              
+             }
          });
      }
 }
