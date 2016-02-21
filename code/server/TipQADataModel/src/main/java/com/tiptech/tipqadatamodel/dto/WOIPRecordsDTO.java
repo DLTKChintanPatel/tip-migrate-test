@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.sql.Timestamp;
+import java.util.Arrays;
 import java.util.Date;
 
 public class WOIPRecordsDTO {
@@ -22,16 +23,35 @@ public class WOIPRecordsDTO {
     private String ncNumber;
     private String ncStatus;
     
-    public WOIPRecordsDTO(Object[] queryResponse){
+    public WOIPRecordsDTO() {
+        super();
+    }
+    
+    public void updateObject(Object[] queryResponse) {
+        
+        if (queryResponse == null || queryResponse.length < 14) {
+            StringBuffer message = new StringBuffer(500)
+                        .append("Expecting a non-null query response array with a length of 14.")
+                        .append("\nReceived the value :")
+                        .append("\n")
+                        .append(Arrays.toString(queryResponse));
+                        
+            throw new IllegalArgumentException(message.toString());
+        }
+        
         this.serialNum = (String)queryResponse[0];
-        if (queryResponse[1] != null)
+        if (queryResponse[1] != null) {
             this.ipsn = ((BigDecimal)queryResponse[1]).longValueExact();
+        }
         this.inspStatus = (String)queryResponse[2];
         this.operationCode = (String)queryResponse[3];
-        if (queryResponse[4] != null)
+        
+        if (queryResponse[4] != null) {
             this.stepOrder = ((BigDecimal)queryResponse[4]).longValueExact();
-        if (queryResponse[5] != null)
+        }
+        if (queryResponse[5] != null) {
             this.subStepOrder = ((BigDecimal)queryResponse[5]).longValueExact();
+        }
         this.dateInsp = (Timestamp)queryResponse[6];
         this.startedBy = (String)queryResponse[7];
         this.dateCompleted = (Timestamp)queryResponse[8];

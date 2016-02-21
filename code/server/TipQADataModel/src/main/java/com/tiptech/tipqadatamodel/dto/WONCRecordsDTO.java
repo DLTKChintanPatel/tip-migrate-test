@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.sql.Timestamp;
+import java.util.Arrays;
 import java.util.Date;
 
 public class WONCRecordsDTO {
@@ -17,11 +18,25 @@ public class WONCRecordsDTO {
     private Date ncDateCls;
     private String whoModified;
     
-    public WONCRecordsDTO(Object[] queryResponse){
+    public WONCRecordsDTO(){
+       super();
+    }
+    
+    public void updateObject(Object[] queryResponse){
+        if ((queryResponse == null) || (queryResponse.length < 9)) {
+            StringBuffer message = new StringBuffer(500)
+                        .append("Expecting a non-null query response array with a length of 9.")
+                        .append("\nReceived the value :")
+                        .append("\n")
+                        .append(Arrays.toString(queryResponse));
+                        
+            throw new IllegalArgumentException(message.toString());
+        }
         this.sn = (String)queryResponse[0];
         this.operationCode = (String)queryResponse[1];
-        if (queryResponse[2] != null)
+        if (queryResponse[2] != null) {
             this.stepOrder = ((BigDecimal)queryResponse[2]).longValueExact();
+        }
         this.ncnumber = (String)queryResponse[3];
         this.ncStatus = (String)queryResponse[4];
         this.ncDateCreat = (Timestamp)queryResponse[5];

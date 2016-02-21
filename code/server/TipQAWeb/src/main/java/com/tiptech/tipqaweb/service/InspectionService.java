@@ -609,7 +609,7 @@ public class InspectionService {
 
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(inspectionListingRequestDTO.getOrderNum(), inspectionListingRequestDTO.getBusinessUnit());
         if (gWorkOrders == null) {
-            throw new Exception("USETHISMESSAGE: This Business Unit and Work Order is invalid " + inspectionListingRequestDTO.getBusinessUnit() + " " + inspectionListingRequestDTO.getOrderNum());
+            throw new Exception("This Work Order is invalid : " + inspectionListingRequestDTO.getOrderNum());
         }
         BeanUtils.copyProperties(inspectionResponseDTO, gWorkOrders);
         inspectionResponseDTO.setOrderNum(gWorkOrders.getWorkOrder());
