@@ -468,15 +468,21 @@ class NcCreateController extends NonConformanceController {
     getNCData(data) {
         return this.ncCreateService.getNonConformances(data).then(data => {
             this.ncData = data;
-            if (this.ncData.message) {
-                $log.info(`Record Locked : ${this.ncData.message}`);
-                this.userMessage = this.ncData.message;
-                this.recordIsViewOnly = true; 
-                const errorMessage = "Service failed due to unexpected exception.";
-                if (this.ncData.message.substr(0, errorMessage.length) != errorMessage) {
-                    this.userMessage = `This Record has already been locked by \n${this.ncData.message}`;
-                }
-                angular.element('#userMessage').modal('show');                            
+             $log.info(`Message type received from server is : ${this.ncData.messageType}`);
+                if (this.ncData.message) {
+                    if (this.ncData.messageType && this.ncData.messageType == "INFO") {
+                        const errorMessage = "This Record has already been locked by";
+                        if (this.ncData.message.substr(0, errorMessage.length) == errorMessage) {
+                            $log.info(`Record Locked : ${this.ncData.message}`);
+                            this.userMessage = this.ncData.message;
+                            this.recordIsViewOnly = true;
+                            angular.element('#userMessage').modal('show');
+                        }
+                    } else if (this.ncData.messageType && this.ncData.messageType == "ERROR") {
+                        this.$state.go('error', { data: this.ncData.message });
+                    } else {
+                        //Do Nothing
+                    }
             }
             this.refreshViewAfterDataLoad();
             this.ncDataLoaded = true;
