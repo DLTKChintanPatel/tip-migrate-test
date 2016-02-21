@@ -5,9 +5,11 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
@@ -16,6 +18,8 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
+import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
@@ -113,6 +117,12 @@ public class NonconformanceService {
     
     @Autowired
     private ContractDAO contractDAO;
+    
+    @Autowired
+    private TransactionDAO transactionDAO;
+    
+    @Autowired
+    private InspectionDAO inspectionDAO;    
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -251,22 +261,52 @@ public class NonconformanceService {
         NonconformanceDTO ncResponse = new NonconformanceDTO();
         BeanUtils.copyProperties(aRequest, ncResponse, PropertyHelper.getNullPropertyNames(aRequest));
 
-        //JPC todo: Refactor all this into createNonconformance so the ncLine can be created after the lookup of work order to get part number and order qty. 
-        // this method calls createNonconformance with a param saying created from other module or have it just check the ModLinkFrom. 
     //    NcType ncType = 
         setupNcType(ncResponse);
              
-        ncResponse.setLotControlled(false);
+        //JPC todo: Refactor all this into createNonconformance so the ncLine can be created after the lookup of work order to get part number and order qty. 
+        // this method calls createNonconformance with a param saying created from other module or have it just check the ModLinkFrom. 
+        if (isNullorEmpty(aRequest.getNcPn())) {
+            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());        
+            if (gWorkOrders == null) {
+                throw new Exception("Error: This Work Order is invalid: " + aRequest.getWorkOrder());
+            }
+            aRequest.setNcPn(gWorkOrders.getPartNumber());                
+            aRequest.setNcPnRev(gWorkOrders.getPartRevision());                                
+        }
+                
         ncResponse.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));
         ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit()));//, ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getNcSummary()));
         ncResponse.setSerialMaster(aRequest.getTraceableElements());
         ncResponse.setSerialCreate(getSerialCreateRecords(ncResponse.getNcline(), ncResponse.getSerialMaster())); //TODO lgh: reevaluate
+        ncResponse.setLotControlled(false);
             
         ncResponse = createNonconformance(ncResponse);
 
+        //Update IP serials and criteria (ip_result) for the new Nonconformance.
+        if ("IP".equalsIgnoreCase(aRequest.getModLinkFrom())) {
+            //Can this be forked into another thread or some kind of async call?  Don't need to wait for this to finish. 
+            updateIpForNewNc(ncResponse, aRequest);
+        }
+        
         return ncResponse;
     }
-       
+    
+    public void updateIpForNewNc(NonconformanceDTO ncRecord, NonconformanceLinkedCreateRequestDTO ipData) throws Exception {
+        //Update IP Serials with NCSN  (ip_transact)
+        //Update IP Criteria with NCSN  (ip_result)
+        for (TraceableElementDTO row: ipData.getTraceableElements()) {
+            IpTransact ipTransact = transactionDAO.getIpTransact(ipData.getBusinessUnit(), row.getModLinkTransactSn());
+            ipTransact.setChildNcsn(ncRecord.getNcsn());
+            transactionDAO.saveIpTransact(ipTransact);
+        }
+        for (DefectDTO row: ipData.getDefects()) {
+            IpResult ipResult = inspectionDAO.getIpResult(ipData.getBusinessUnit(), ipData.getModLinkSn(), row.getCritCode(), row.getCritSN(), row.getCritType());
+            ipResult.setChildNcsn(ncRecord.getNcsn());
+            inspectionDAO.saveIpResult(ipResult);
+        }
+    }
+    
     public NonconformanceDTO createNonconformance(NonconformanceDTO aRequest) throws Exception {
         boolean isNew = (aRequest.getNcsn() == 0);
         

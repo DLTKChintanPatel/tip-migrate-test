@@ -12,7 +12,10 @@ import java.util.List;
  *
  * @author lgh
  */
-public class DefectDTO {
+public class DefectDTO {    
+    private String critCode;
+    private Long critSN;
+    private String critType;
     private String defectCode;
     private BigDecimal failQty;
     private String instructions;
@@ -23,6 +26,30 @@ public class DefectDTO {
     private String modLinkFrom;
     private long modLinkSn;
     private List<String> serials;
+
+    public String getCritCode() {
+        return critCode;
+    }
+
+    public void setCritCode(String critCode) {
+        this.critCode = critCode;
+    }
+
+    public Long getCritSN() {
+        return critSN;
+    }
+
+    public void setCritSN(Long critSN) {
+        this.critSN = critSN;
+    }
+
+    public String getCritType() {
+        return critType;
+    }
+
+    public void setCritType(String critType) {
+        this.critType = critType;
+    }
 
     public String getDefectCode() {
         return defectCode;

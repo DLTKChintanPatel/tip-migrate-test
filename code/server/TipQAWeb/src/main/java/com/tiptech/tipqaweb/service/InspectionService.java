@@ -303,7 +303,7 @@ public class InspectionService {
             long sampleSize = dto.getSampleSize() == 0 ? 1 :dto.getSampleSize();
             IpNumResult ipNumResult = null;            
             String serial = "";
-            if (inspectionListingRequestDTO.getSerials().length == 1) {
+            if (inspectionListingRequestDTO.getSerials().length == 1 && "T".equalsIgnoreCase(ipType.getRequireSerialMeasurements())) {
                 serial = inspectionListingRequestDTO.getSerials()[0];
             }
             switch (dto.getPreloadQtyType()){
