@@ -14,7 +14,8 @@ class NcCreateController extends NonConformanceController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: 0
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         
         this.isSerialized = false;
@@ -256,8 +257,13 @@ class NcCreateController extends NonConformanceController {
         }
         
         this.unloadHandler = (event) => {
-            $log.info("CAPTURED unload.");
-            this.clickSave(false);
+            $log.info("CAPTURED unload.", this);
+            if (this.descriptionAttachSettings.viewingDoc) {
+                this.descriptionAttachSettings.viewingDoc = false;
+            }
+            else {
+              this.clickSave(false);    
+            }
         }
         
         if(window.addEventListener){

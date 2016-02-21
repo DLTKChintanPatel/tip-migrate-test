@@ -37,7 +37,8 @@ class NcClosureController extends NonConformanceController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: 0
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         
        this.dispositionAttachSettings = {
@@ -48,7 +49,8 @@ class NcClosureController extends NonConformanceController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: 0
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         
        this.closureAttachSettings = {
@@ -59,7 +61,8 @@ class NcClosureController extends NonConformanceController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: 0
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         
         this.closureAttachDirty = false;
@@ -582,8 +585,15 @@ class NcClosureController extends NonConformanceController {
             }            
         }
         this.unloadHandler = (event) => {
-            $log.info("CAPTURED unload.");
-            this.clickSave(false);
+            $log.info("CAPTURED unload.", this);
+            if (this.dispositionAttachSettings.viewingDoc || this.closureAttachSettings.viewingDoc || this.descriptionAttachSettings.viewingDoc) {
+                this.dispositionAttachSettings.viewingDoc = false;
+                this.closureAttachSettings.viewingDoc = false;
+                this.descriptionAttachSettings.viewingDoc = false;
+            }
+            else {
+                this.clickSave(false);                
+            }            
         }
         if(window.addEventListener){
             window.addEventListener("message", this.messageHandler, false);

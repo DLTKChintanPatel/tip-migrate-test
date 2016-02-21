@@ -261,11 +261,21 @@ class WostatusController extends ComponentController {
             case 'cls':
                 this.navToNCClosure(row);
                 break;
+            case 'wd':
+                const message = "Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation. The status is WD.";
+                $log.error(message);
+                this.warningMessage = message;
+                angular.element('#warningMess').modal('show'); 
+                break;
             default:
                 $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
                 break;
         }
     }
+    clickHideWarning(){
+        $log.info('clickHideWarning');
+        angular.element('#warningMess').modal('hide');
+    }   
     navToNCCreate(row) {
         var params = { ncCreateObj: null, nonconformanceListDto: row, ncSerial: null };
         $log.info('navigateToNCCreate', params);
@@ -300,6 +310,10 @@ class WostatusController extends ComponentController {
      }
      getWOStatus(viewAll){
          return this.wostatusservice.getWOStatus(viewAll).then(data => {
+              if (data.message) {
+                  $log.info('Looks like an exception occured during WO Status request processing', data.message);
+                  this.$state.go('error', { data: data.message });
+              }
              this.gridDataSourceInspections = {store: data.ip};
              this.gridDataSourceNonconformance = {store: data.nc};
              this.gridDataSourceTrace = {store: data.tc};
