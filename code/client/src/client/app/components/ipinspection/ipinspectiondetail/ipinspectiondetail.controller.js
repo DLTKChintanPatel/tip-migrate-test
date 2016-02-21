@@ -159,7 +159,7 @@ class IpinspectiondetailController extends IpInspectionController {
 
             updatedRow.resultAttachmentGrp = attachmentGrp;
 
-            this.saveRow(updatedRow);
+            this.saveRow(updatedRow, true);
         // }            
     }
 
@@ -408,7 +408,7 @@ class IpinspectiondetailController extends IpInspectionController {
         });        
     }
     
-    saveRow(rowData) {
+    saveRow(rowData, hideLoadPanel) {
         $log.info('saveRow');
         var saveChecks = {
             isNewCriteriaRow: false,
@@ -450,7 +450,7 @@ class IpinspectiondetailController extends IpInspectionController {
 
         this.changedRow = null; 
         this.isRowUpdated = false; 
-        return this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO).then(result =>{
+        return this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO, hideLoadPanel).then(result =>{
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             if(angular.isArray(result.ipCrit)) {
                 angular.merge(rowData, result.ipCrit[0])                
@@ -509,7 +509,7 @@ class IpinspectiondetailController extends IpInspectionController {
         let rowIndex = this.specificCriteriaDTOList.indexOf(insertCopyRow);
         var newRow = angular.merge({}, this.specificCriteriaDTOList[rowIndex]);  //SHALLOW COPY the row.
         this.appendMeasurement(newRow, rowIndex); 
-        this.saveRow(newRow).then(()=> {
+        this.saveRow(newRow, true).then(()=> {
             this.recalculateRowOrder();                      
         })       
     }
@@ -653,7 +653,7 @@ class IpinspectiondetailController extends IpInspectionController {
         this.changedRow.blankInstructions = this.insertCriteria.newInstructions;
         this.instructions = this.insertCriteria.newInstructions;
         this.changedRow.isBlankInstRevised = this.insertCriteria.newInstructions != "";
-        this.saveRow(this.changedRow);    
+        this.saveRow(this.changedRow, true);    
         this.insertCriteria.editDescription = "";
         this.insertCriteria.newInstructions = "";
     }
@@ -862,7 +862,7 @@ class IpinspectiondetailController extends IpInspectionController {
             // }
             
             if (this.changedRow != null && this.isRowUpdated) {
-                this.saveRow(this.changedRow);
+                this.saveRow(this.changedRow, true);
             }
 
             this.changedRow = rowData;
