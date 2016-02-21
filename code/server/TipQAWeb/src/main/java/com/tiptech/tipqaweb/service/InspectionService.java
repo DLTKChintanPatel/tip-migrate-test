@@ -25,9 +25,11 @@ import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.enums.CriteriaType;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaweb.dto.BaseDTO;
 import com.tiptech.tipqaweb.dto.DefectCodeDTO;
 import com.tiptech.tipqaweb.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
@@ -97,6 +99,9 @@ public class InspectionService {
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private SnProcService snProcService;
 
     final static Logger logger = LogManager.getLogger(InspectionService.class);
 
@@ -1058,6 +1063,9 @@ public class InspectionService {
                 ipTransact.setMrpStatus(serialNumberSaveDTO.getMrpStatus());
                 ipTransact.setUidConfirmed("F");               
                 transactionDAO.saveIpTransact(ipTransact);
+                if (saveInspectionRowRequestDTO.isIsCompleting()) {
+                    BaseDTO response = WriteSnTestInspectRecord(ipRecord, ipTransact);
+                }
             }
                 
             if (saveInspectionRowRequestDTO.isIsCompleting()) {
@@ -1325,4 +1333,61 @@ public class InspectionService {
             //inspectionDAO.deleteIpNumResult(dto.getBusinessUnit(), dto.getNumResultSn());            
         }
     }
+    
+    public BaseDTO WriteSnTestInspectRecord(IpRecord ipRecord, IpTransact ipTransact)  throws Exception {
+        BaseDTO response = null;
+        String businessUnit = ipRecord.getBusinessUnit();
+//        long ncsn = nonconform.getNcsn();
+        
+        SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
+        snProcRequestDTO.setSerialnum(ipTransact.getSerialNum());
+        snProcRequestDTO.setBusinessUnit(businessUnit);
+        snProcRequestDTO.setPartNumber(ipRecord.getPartNumber());
+        snProcRequestDTO.setWorkOrder(ipRecord.getWorkOrder());
+        snProcRequestDTO.setOperationCode(ipRecord.getOperationCode());
+        snProcRequestDTO.setWorkCenter(ipRecord.getWorkCenter());
+        snProcRequestDTO.setReinspect("T".equals(ipRecord.getReinspect()));
+        snProcRequestDTO.setStepOrder(ipRecord.getStepOrder());
+        snProcRequestDTO.setStepOrderSub(ipRecord.getStepOrderSub());
+        if (ipRecord.getQtyAccepted().compareTo(BigDecimal.ZERO ) == 1) {
+            snProcRequestDTO.setAccepted(Boolean.TRUE);
+        } else {
+            snProcRequestDTO.setAccepted(Boolean.FALSE);
+        }        
+        
+        snProcRequestDTO.setHeatCode(ipTransact.getHeatCode());
+        snProcRequestDTO.setDateCode(ipTransact.getDateCode());
+        snProcRequestDTO.setLotCode(ipTransact.getLotCode());
+        snProcRequestDTO.setNcQtyNc(ipTransact.getQuantity());
+        snProcRequestDTO.setDateCodeQuantity(ipTransact.getQuantity());
+        snProcRequestDTO.setOperator(ipTransact.getWhoResp());
+        snProcRequestDTO.setOperationCode(ipRecord.getOperationCode());
+
+// TODO: rjw - scenerio not valid at this time for GE iFrame project, eventually
+//       this will need to be implemented, if NC's can be created before the IP
+//       IP is closed.
+//
+//        if ("N".equals(ipTransact.getMrpStatus())) {
+//            List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnit, masterBusinessUnit, ncsn);
+//            for (NCLetterDTO ncLetter : ncLetters){
+//                snProcRequestDTO.setNcnumber(nonconform.getNcnumber());
+//                snProcRequestDTO.setNcsn(ncsn);
+//                snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
+//                snProcRequestDTO.setDefectCode(dispCode);
+//                response = snProcService.executeSnProc(snProcRequestDTO);
+//            }
+//        } else {
+            if ("S".equals(ipTransact.getMrpStatus())) {
+                snProcRequestDTO.setDefectCode("IPSCRAP");
+            } else {
+                snProcRequestDTO.setDefectCode("0");
+            }
+            response = snProcService.executeSnProc(snProcRequestDTO);
+//        }
+            
+        if (response == null) {
+            response = new BaseDTO();
+        }
+        return response;
+    }    
 }

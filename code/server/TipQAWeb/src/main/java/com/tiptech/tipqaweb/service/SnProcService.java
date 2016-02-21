@@ -217,6 +217,7 @@ public class SnProcService {
             snTransCurr.setPassFail("F");
         }
         snTransCurr.setLineQty(aRequest.getNcQtyNc());
+        snTransCurr.setNcsn(aRequest.getNcsn() == null ? 0: aRequest.getNcsn());
         
         try {
             snProcDAO.saveSnTransCurr(snTransCurr, aRequest);
@@ -278,7 +279,7 @@ public class SnProcService {
                     search: 
                         for (OperationStepDTO nextOperationStep : operationSteps) {
                             if (getNext) {
-                                result = woOperationStep;
+                                result = nextOperationStep;
 //                                result = nextOperationStep.getOperationCode();
 //                                nextOpStepOrder = nextOperationStep.getStepOrder();
 //                                nextOpStepOrderSub = nextOperationStep.getStepOrderSub();
@@ -299,7 +300,7 @@ public class SnProcService {
                                             userService.getParentBusinessUnit(aRequest.getBusinessUnit()));
                                     
                                     if ("T".equals(operation.getPassFail())) {
-                                        result = woOperationStep;
+                                        result = nextOperationStep;
 //                                        result = aRequest.getOperationCode();
 //                                        nextOpStepOrder = aRequest.getStepOrder();
 //                                        nextOpStepOrderSub = aRequest.getStepOrderSub();
