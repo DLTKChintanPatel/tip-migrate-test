@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
@@ -167,6 +168,7 @@ public class NonconformanceService {
         RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
         if (!lockResponse.isSuccess()) {
             ncResponse.setMessage(lockResponse.getMessage());
+            ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
         
         return ncResponse;
@@ -496,6 +498,7 @@ public class NonconformanceService {
         RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
         if (!lockResponse.isSuccess()) {
             aRequest.setMessage(lockResponse.getMessage());
+            aRequest.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
                 
         return aRequest;

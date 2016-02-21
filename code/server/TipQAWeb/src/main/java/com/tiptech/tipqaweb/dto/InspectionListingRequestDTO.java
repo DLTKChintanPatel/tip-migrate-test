@@ -1,6 +1,8 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.dto;
 
+import java.util.Arrays;
+
 public class InspectionListingRequestDTO extends UserLoginResponseDTO {
 
     private long ipRecordPk;
@@ -25,6 +27,9 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
     private String partGroup;
     private String attribute;
 
+    public InspectionListingRequestDTO() {
+        super();
+    }
     public String getOrderNum() {
         return orderNum;
     }
@@ -195,5 +200,42 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
     public void setAttribute(String attribute) {
         this.attribute = attribute;
     }
+
+    @Override
+    public boolean validate() throws Exception {
+        
+        boolean result = super.validate();
+        if (result) {
+            /**
+             * Login ID, Business Unit, order num, operation,
+             * step order, sub step order, serials, lot quantity, and 
+             * ip type cannot be null.
+             * They are mandatory for IP Inspection request. 
+             * Login ID has already been validated.
+             */
+            if ((getBusinessUnit() == null) || (orderNum == null) || (operation == null)
+                    || (stepOrder == null) || (subStepOrder == null) //|| (serials == null)
+                    || (lotQty == null) || (ipType == null)) {
+                StringBuffer message = new StringBuffer(500)
+                        .append("IPInspection request expects a value for the following : ")
+                        .append("\nReceived the values :")
+                        .append("\nBusiness Unit : " + getBusinessUnit())
+                        .append("\nWO Number : " + orderNum)
+                        .append("\nOperation : " + operation)
+                        .append("\nStep Order : " + stepOrder)
+                        .append("\nSub-step order : " + subStepOrder)
+                        //.append("\nSerials : " + ((serials != null) ? Arrays.toString(serials) : "null"))
+                        .append("\nLot Quantity : " + lotQty)
+                        .append("\nIP Type : " + ipType);
+                
+                throw new IllegalArgumentException(message.toString());
+
+            }
+            result = true;
+        }
+        return result;
+    }
+    
+    
 
 }

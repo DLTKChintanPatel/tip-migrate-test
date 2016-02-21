@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.dto.NCTypeDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaweb.dto.BaseDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseRequestDTO;
@@ -222,9 +223,11 @@ public class NonconformanceClosureService {
                         if ("T".equals(ipTypeParameters[0])){//Index 0 of list corresponds to createSnTransRecord.
                             BaseDTO snResponse = WriteSnTestInspectRecord(nonconformToUpdate, ipInspection, masterBusinessUnit,
                                     affectedSerial[0].toString(), affectedSerial[1].toString());
+                            
                             if (snResponse != null && snResponse.getMessage() != null) {                               
                                 response.setSuccess("F");
                                 response.setErrorMessage("WriteSnTestInspectRecord failed: " + snResponse.getMessage());
+                                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                                 return response;
                             }
                         }

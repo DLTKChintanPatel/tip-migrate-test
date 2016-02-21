@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaweb.dto.WOStatusRequestDTO;
 import com.tiptech.tipqaweb.dto.WOStatusResponseDTO;
 import com.tiptech.tipqaweb.service.WOStatusService;
@@ -31,6 +32,7 @@ public class WOStatusController {
             logger.error(e.getMessage(), e);
             response = new WOStatusResponseDTO();
             response.setMessage("Error Encountered : \n" + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
 

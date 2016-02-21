@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaweb.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.dto.IPInstructionsListRequestDTO;
 import com.tiptech.tipqaweb.dto.IPInstructionsListResponseDTO;
@@ -30,17 +31,22 @@ public class IPInspectionController {
     public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req){
         InspectionResponseDTO inspectionResponseDTO = null;
         try {
-            inspectionResponseDTO = inspectionService.getInspectionDTO(req);
+            if(req.validate()) {
+                inspectionResponseDTO = inspectionService.getInspectionDTO(req);
+            }
         } catch (Throwable th) {
-            th.printStackTrace();
             logger.error("Exception Occured : " + th.getMessage(), th);
             inspectionResponseDTO = new InspectionResponseDTO();
+            inspectionResponseDTO.setMessage(th.getMessage());
+            inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            /**
             if (th.getMessage() != null && th.getMessage().startsWith("USETHISMESSAGE:")) {
                 String message = th.getMessage().replaceAll("USETHISMESSAGE:", "");
                 inspectionResponseDTO.setMessage(message);
             } else {
                 inspectionResponseDTO.setMessage("Service failed due to unexpected exception.");
             }
+            */
         }
         return inspectionResponseDTO;
     }
@@ -55,6 +61,7 @@ public class IPInspectionController {
             logger.error(th.getMessage(), th);
             memoResponseDTO = new MemoResponseDTO();
             memoResponseDTO.setMessage("Service failed due to unexpected exception.");
+            memoResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return memoResponseDTO;
     }
@@ -68,6 +75,7 @@ public class IPInspectionController {
             logger.error(th.getMessage(), th);
             response = new IPInstructionsListResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
@@ -79,6 +87,7 @@ public class IPInspectionController {
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             req.setMessage("Service failed due to unexpected exception."); 
+            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return req;
     }
@@ -90,6 +99,7 @@ public class IPInspectionController {
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             req.setMessage("Service failed due to unexpected exception."); 
+            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return req;
     }
@@ -101,6 +111,7 @@ public class IPInspectionController {
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             req.setMessage("Service failed due to unexpected exception."); 
+            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return req;
     }

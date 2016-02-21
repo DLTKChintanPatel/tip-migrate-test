@@ -64,6 +64,7 @@ public class GWorkOrders  implements java.io.Serializable {
      private String warehouse;
 
     public GWorkOrders() {
+        super();
     }
 
 	

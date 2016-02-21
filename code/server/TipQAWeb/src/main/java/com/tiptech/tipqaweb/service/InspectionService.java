@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.enums.CriteriaType;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaweb.dto.DefectCodeDTO;
 import com.tiptech.tipqaweb.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
@@ -106,20 +107,37 @@ public class InspectionService {
         IpType ipType = null;  
 
         if (inspectionListingRequestDTO.getIpsn() == 0) {
-            ipType = inspectionDAO.getLatestIpTypeRevision(inspectionListingRequestDTO.getIpType(), inspectionListingRequestDTO.getBusinessUnit());
+            ipType = inspectionDAO.getLatestIpTypeRevision(
+                    inspectionListingRequestDTO.getIpType(), inspectionListingRequestDTO.getBusinessUnit());
             
             inspectionResponseDTO = performInitialSave(inspectionResponseDTO, inspectionListingRequestDTO, ipType);
         } else {
             //don't try to lock completed inspection.  
-            IpRecord ipRecord = inspectionDAO.getIpRecord(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
-            ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit());     
+            IpRecord ipRecord = inspectionDAO.getIpRecord(
+                    inspectionListingRequestDTO.getBusinessUnit(), 
+                    inspectionListingRequestDTO.getIpsn());
+            
+            ipType = inspectionDAO.getIpType(
+                    ipRecord.getTypeCode(), 
+                    ipRecord.getTypeRev(), 
+                    ipRecord.getBusinessUnit());
+            
             boolean recordLockOk = true;
             String errorMessage = "";
-            if(!"C".equals(ipRecord.getInspStatus())){
-                RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.lockRecord(inspectionListingRequestDTO.getIpsn(), "IP", inspectionListingRequestDTO.getLoginId(), inspectionListingRequestDTO.getBusinessUnit());
+            
+            if(!"C".equals(ipRecord.getInspStatus())) {
+                
+                RecordLockingResponseDTO recordLockingResponseDTO = 
+                        recordLockingService.lockRecord(
+                                inspectionListingRequestDTO.getIpsn(), 
+                                "IP", 
+                                inspectionListingRequestDTO.getLoginId(), 
+                                inspectionListingRequestDTO.getBusinessUnit());
+                
                 recordLockOk = recordLockingResponseDTO.isSuccess(); 
-                if(!recordLockOk){
+                if (!recordLockOk){
                     errorMessage = recordLockingResponseDTO.getMessage();
+                    inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
             }
             inspectionResponseDTO.setMessage(errorMessage);
@@ -127,13 +145,26 @@ public class InspectionService {
             inspectionResponseDTO.setIpType(ipRecord.getIptype()); //ipRecord iptype is all lower case and doesn't copy. 
             //If ipType == null return error. 
             inspectionResponseDTO.setIpTypeObj(ipType);
-            inspectionResponseDTO = getInspectionRecord(inspectionResponseDTO, inspectionListingRequestDTO, ipType);
+            
+            inspectionResponseDTO = getInspectionRecord(
+                    inspectionResponseDTO, 
+                    inspectionListingRequestDTO, 
+                    ipType);
         }
 
-        List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(inspectionListingRequestDTO.getLoginId(), inspectionListingRequestDTO.getBusinessUnit());
+        List<GSkillsToEmp> gSkillsToEmpList = 
+                userService.getGSkillsToEmpList(
+                        inspectionListingRequestDTO.getLoginId(), 
+                        inspectionListingRequestDTO.getBusinessUnit());
         inspectionResponseDTO.setgSkillsToEmpList(gSkillsToEmpList);
 
-        List<GDefectCodes> gDefectCodeList = inspectionDAO.getDefectCodeList(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getMasterBusinessUnit(), ipType.getUseProcessToDefect(), ipType.getUseDefectLocRel());
+        List<GDefectCodes> gDefectCodeList = 
+                inspectionDAO.getDefectCodeList(
+                        inspectionListingRequestDTO.getBusinessUnit(), 
+                        inspectionListingRequestDTO.getMasterBusinessUnit(), 
+                        ipType.getUseProcessToDefect(), 
+                        ipType.getUseDefectLocRel());
+        
         List<DefectCodeDTO> defectCodeDTOList = new ArrayList();
         for (GDefectCodes dto : gDefectCodeList) {
             DefectCodeDTO defectCodeDTO = new DefectCodeDTO();
@@ -146,16 +177,20 @@ public class InspectionService {
         IpSetup ipSetup = inspectionDAO.getIpSetup(inspectionListingRequestDTO.getBusinessUnit());
         inspectionResponseDTO.setIpSetup(ipSetup);
         
-//        Map securityGroupMap = inspectionListingRequestDTO.getSecurityGroupMap();
         String allowIpUseCriteriaStatus = inspectionListingRequestDTO.getConsolidatedSecurityGroup().getAllowIpUseCriteriaStatus();
-//(String) securityGroupMap.get("securityGroupMap");
-        List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatus(inspectionListingRequestDTO.getBusinessUnit(), allowIpUseCriteriaStatus);
+        List<GOperationStatus> gOperationStatusList = 
+                inspectionDAO.getGOperationStatus(
+                        inspectionListingRequestDTO.getBusinessUnit(), allowIpUseCriteriaStatus);
         inspectionResponseDTO.setgOperationStatusList(gOperationStatusList);
         
         return inspectionResponseDTO;
     }
 
-    private InspectionResponseDTO performInitialSave(InspectionResponseDTO inspectionResponseDTO, InspectionListingRequestDTO inspectionListingRequestDTO, IpType ipType) throws Exception {
+    private InspectionResponseDTO performInitialSave(
+            InspectionResponseDTO inspectionResponseDTO, 
+            InspectionListingRequestDTO inspectionListingRequestDTO, 
+            IpType ipType) throws Exception {
+        
         long mtsn = 0L;
         BigDecimal quantityCount = new BigDecimal(0L);
         LocalDateTime periodDate = null;
@@ -590,35 +625,47 @@ public class InspectionService {
         return criteriaAndMeasurementCombinedList;
     }
 
-    private InspectionResponseDTO createInspection(InspectionResponseDTO inspectionResponseDTO, InspectionListingRequestDTO inspectionListingRequestDTO, IpType ipType) throws Exception {
+    private InspectionResponseDTO createInspection(
+            InspectionResponseDTO inspectionResponseDTO,
+            InspectionListingRequestDTO inspectionListingRequestDTO,
+            IpType ipType) throws Exception {
+
         List<InspectionCriteriaDTO> criteriaDTOList = new ArrayList();
 
         IpSetup ipSetup = inspectionDAO.getIpSetup(inspectionListingRequestDTO.getBusinessUnit());
         inspectionResponseDTO.setIpSetup(ipSetup);
-
+        //TODO!!! The following 3 setters can be moved to line 111 before calling performInitialSave
         inspectionResponseDTO.setIpTypeObj(ipType);
         if (ipType != null) {
             inspectionResponseDTO.setTypeCode(ipType.getTypeCode());
             inspectionResponseDTO.setTypeRev(ipType.getTypeRev());
         }
-////        Map securityGroupMap = inspectionListingRequestDTO.getSecurityGroupMap();
-//        String allowIpUseCriteriaStatus = inspectionListingRequestDTO.getConsolidatedSecurityGroup().getAllowIpUseCriteriaStatus();
-////(String) securityGroupMap.get("securityGroupMap");
-//        List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatus(inspectionListingRequestDTO.getBusinessUnit(), allowIpUseCriteriaStatus);
-//        inspectionResponseDTO.setgOperationStatusList(gOperationStatusList);
 
-        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(inspectionListingRequestDTO.getOrderNum(), inspectionListingRequestDTO.getBusinessUnit());
+        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(
+                inspectionListingRequestDTO.getOrderNum(),
+                inspectionListingRequestDTO.getBusinessUnit());
+
         if (gWorkOrders == null) {
             throw new Exception("This Work Order is invalid : " + inspectionListingRequestDTO.getOrderNum());
         }
+
+        /**
+         * Copying properties and then setting the values to response
+         * individually does not make sense. TODO !!
+         */
         BeanUtils.copyProperties(inspectionResponseDTO, gWorkOrders);
+
         inspectionResponseDTO.setOrderNum(gWorkOrders.getWorkOrder());
         inspectionResponseDTO.setDueDate(gWorkOrders.getSchCompleteDate());
         inspectionResponseDTO.setOrderDate(gWorkOrders.getJobdate());
         inspectionResponseDTO.setPartPlanner(gWorkOrders.getPlanner());
         inspectionResponseDTO.setCustomerNumber(gWorkOrders.getCustomerId());
 
-        GItemMaster gItemMaster = itemDAO.getItemMaster(gWorkOrders.getPartNumber(), inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getMasterBusinessUnit());
+        GItemMaster gItemMaster = itemDAO.getItemMaster(
+                gWorkOrders.getPartNumber(),
+                inspectionListingRequestDTO.getBusinessUnit(),
+                inspectionListingRequestDTO.getMasterBusinessUnit());
+
         if (gItemMaster != null) {
             inspectionResponseDTO.setPartGroup(gItemMaster.getPartGroup());
             inspectionResponseDTO.setCommRefNum(gItemMaster.getCommRefNum());
@@ -626,39 +673,41 @@ public class InspectionService {
             inspectionResponseDTO.setPartDesc(gItemMaster.getPartDesc());
         }
 
-        inspectionResponseDTO.setInspStatus("S");        
+        inspectionResponseDTO.setInspStatus("S");
         inspectionResponseDTO.setIpType("L");
         inspectionResponseDTO.setFromHost("F");
         inspectionResponseDTO.setSerializedFrmHst("F");
         inspectionResponseDTO.setIsLotControlled("F");
         inspectionResponseDTO.setLotResultMtsn(0L);
-        
+
         if (inspectionListingRequestDTO.getSerials().length > 0) {
-            inspectionListingRequestDTO.setLotQty(inspectionListingRequestDTO.getSerials().length);            
+            inspectionListingRequestDTO.setLotQty(inspectionListingRequestDTO.getSerials().length);
         }
         inspectionResponseDTO.setLotQty(inspectionListingRequestDTO.getLotQty());
         inspectionResponseDTO.setQtyAccepted(BigDecimal.ZERO);
         inspectionResponseDTO.setQtyMrb(BigDecimal.ZERO);
 
-        if (inspectionListingRequestDTO.getSerials() != null) {
-            if (inspectionListingRequestDTO.getSerials().length > 0){
-                inspectionResponseDTO.setIsSerialized("T");                
-            } else {
-                inspectionResponseDTO.setIsSerialized("F"); 
-            }
-        } else {
-            inspectionResponseDTO.setIsSerialized("F");
+        inspectionResponseDTO.setIsSerialized("F");
+        if (inspectionListingRequestDTO.getSerials() != null
+                && inspectionListingRequestDTO.getSerials().length > 0) {
+            inspectionResponseDTO.setIsSerialized("T");
         }
-
+        SerialDTO serialDTO = null;
         for (String serialNum : inspectionListingRequestDTO.getSerials()) {
-            SerialDTO serialDTO = new SerialDTO();
+            serialDTO = new SerialDTO();
             BeanUtils.copyProperties(serialDTO, inspectionResponseDTO);
             serialDTO.setSerialNum(serialNum);
             inspectionResponseDTO.getSerialList().add(serialDTO);
         }
 
         if (inspectionListingRequestDTO.getProcessCodes() != null) {
-            Collections.addAll(inspectionResponseDTO.getProcessCodeList(), inspectionListingRequestDTO.getProcessCodes());
+            /**
+             * TODO : This could be a problem since we are adding both the lists
+             * and not treating them as a Set to avoid duplicates.
+             */
+            Collections.addAll(
+                    inspectionResponseDTO.getProcessCodeList(),
+                    inspectionListingRequestDTO.getProcessCodes());
         }
         inspectionResponseDTO.setInspBy(inspectionListingRequestDTO.getLoginId());
         inspectionResponseDTO.setStartedBy(inspectionListingRequestDTO.getLoginId());
@@ -673,16 +722,38 @@ public class InspectionService {
         inspectionResponseDTO.setMrpStatus("O");
         inspectionResponseDTO.setDateInsp(dateUtils.getCurrentDBDate());
 
-        Long stepOrder = inspectionListingRequestDTO.getStepOrder() == null ? null : new Long(inspectionListingRequestDTO.getStepOrder());
-        Long subStepOrder = inspectionListingRequestDTO.getSubStepOrder() == null ? null : new Long(inspectionListingRequestDTO.getSubStepOrder());
-        
-        List<IpCriteriaIntfc> ipCriteriaList = inspectionDAO.getSpecificCriteria(inspectionListingRequestDTO.getProcessCodes(), inspectionResponseDTO.getLotQty(), inspectionListingRequestDTO.getBusinessUnit(), inspectionResponseDTO.getPartNumber(), inspectionResponseDTO.getOperation(), gWorkOrders.getCustomerId(),
-                stepOrder, subStepOrder, gWorkOrders.getPartRevision(), gWorkOrders.getHostOrganization(), inspectionListingRequestDTO.getMasterBusinessUnit(), inspectionListingRequestDTO.getLoginId(), ipSetup.getReqCritApproval(), ipSetup.getCleanDfltKeyValue());
+        Long stepOrder = ((inspectionListingRequestDTO.getStepOrder() == null)
+                ? null
+                : new Long(inspectionListingRequestDTO.getStepOrder()));
+        Long subStepOrder = ((inspectionListingRequestDTO.getSubStepOrder() == null)
+                ? null
+                : new Long(inspectionListingRequestDTO.getSubStepOrder()));
+
+        List<IpCriteriaIntfc> ipCriteriaList = inspectionDAO.getSpecificCriteria(
+                inspectionListingRequestDTO.getProcessCodes(),
+                inspectionResponseDTO.getLotQty(),
+                inspectionListingRequestDTO.getBusinessUnit(),
+                inspectionResponseDTO.getPartNumber(),
+                inspectionResponseDTO.getOperation(),
+                gWorkOrders.getCustomerId(),
+                stepOrder,
+                subStepOrder,
+                gWorkOrders.getPartRevision(),
+                gWorkOrders.getHostOrganization(),
+                inspectionListingRequestDTO.getMasterBusinessUnit(),
+                inspectionListingRequestDTO.getLoginId(),
+                ipSetup.getReqCritApproval(),
+                ipSetup.getCleanDfltKeyValue());
+
         criteriaDTOList = filterSpecificCriteria(ipCriteriaList, inspectionResponseDTO.getLotQty(), ipType);
 
-        //List<IpCommCritIntfc> ipCommonCriteria = new ArrayList();
+        
         for (CriteriaType criteriaType : CriteriaType.values()) {
             List<IpCommCritIntfc> criteriaFromThisPass = new ArrayList();
+            /**
+             * TODO - Get Common Criteria method in  inspectionDAO can be refactored to send one collection instead of two
+             * due to difference in parameters
+             */
             criteriaFromThisPass.addAll(inspectionDAO.getCommonCriteria(inspectionListingRequestDTO.getProcessCodes(), inspectionListingRequestDTO.getBusinessUnit(), inspectionResponseDTO.getOperation(),
                     inspectionListingRequestDTO.getMasterBusinessUnit(), ipSetup.getReqCritApproval(), criteriaType.name(), inspectionResponseDTO.getCommRefNum(),
                     inspectionResponseDTO.getPartGroup(), true));
@@ -691,13 +762,12 @@ public class InspectionService {
                     inspectionListingRequestDTO.getMasterBusinessUnit(), ipSetup.getReqCritApproval(), criteriaType.name(), inspectionResponseDTO.getCommRefNum(),
                     inspectionResponseDTO.getPartGroup()));
 
-            //ipCommonCriteria.addAll(criteriaFromThisPass);
             criteriaDTOList.addAll(loadCommonCriteria(criteriaFromThisPass, criteriaType, inspectionResponseDTO.getLotQty(), ipType));
         }
 
         if ((criteriaDTOList == null || criteriaDTOList.isEmpty()) && ("T".equals(ipType.getUseDefIfnoCrit()))) {
             List<IpCriteriaIntfc> defaultCriteriaList = new ArrayList();
-            String businessUnitForCriteria = new String();
+            String businessUnitForCriteria = null;
             if ((inspectionListingRequestDTO.getMasterBusinessUnit() == null) || (inspectionListingRequestDTO.getMasterBusinessUnit().trim().length() == 0)) {
                 businessUnitForCriteria = inspectionListingRequestDTO.getBusinessUnit();
             } else {
@@ -707,18 +777,14 @@ public class InspectionService {
             criteriaDTOList.addAll(loadDefaultCriteria(defaultCriteriaList, inspectionListingRequestDTO.getLotQty(), ipType));
         }
 
-        criteriaDTOList = removeDuplicates(criteriaDTOList);       
+        criteriaDTOList = removeDuplicates(criteriaDTOList);
         criteriaDTOList = sortCriteria(criteriaDTOList);
-        
-//        long rowOrder = 1;
-//        for(InspectionCriteriaDTO crit : criteriaDTOList){
-//            crit.setRowOrder(rowOrder++);
-//        }
-        
+
         inspectionResponseDTO.setSpecificCriteriaDTOList(criteriaDTOList);
 
         return inspectionResponseDTO;
     }
+    
 
     private List<InspectionCriteriaDTO> filterSpecificCriteria(List<IpCriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType) throws Exception {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCriteriaList.size());
@@ -1083,7 +1149,7 @@ public class InspectionService {
             RecordLockingResponseDTO recordUnlockDTO = recordLockingService.unLockRecord(saveInspectionRowRequestDTO.getIpsn(), "IP", saveInspectionRowRequestDTO.getWhoModified(), saveInspectionRowRequestDTO.getBusinessUnit());
             if (!recordUnlockDTO.isSuccess()) {
                 saveInspectionRowRequestDTO.setMessage(recordUnlockDTO.getMessage());
-                //throw new Exception(recordUnlockDTO.getMessage());
+                saveInspectionRowRequestDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
         }
     }
