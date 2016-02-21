@@ -58,14 +58,16 @@
     var ipInspectionPostMessage = {
         loginID: "yuuup",
         businessUnit: "ORA",
-        orderNum: "JMW012716-4",
+        orderNum: "JMW021916-10",
         operation: "INSP",
-        stepOrder: "42",
-        subStepOrder: "7",
+        stepOrder: "0035",
+        subStepOrder: "1",
+        serials: [    
+			"MK90003",
+				],
         ipType: "DEFAULT",
-
+        lotQty: "1",
         location: null,
-		lotQty: 50,
         factory: null,
         workCenter: null,
         drawingRev: null,
@@ -111,15 +113,7 @@
 "MK91052"
 			,"MK91053"
 			,"MK91054"
-        		
-*/		
 
-    var nonconformancePostMessage = {
-        atRework: "N",
-        businessUnit: "ORA",	
-        operation: "INSP",
-        orderNum: "JMW021816-1",
-        serials: [
 			"MK91120",
 			"MK91121",
 			"MK91122",
@@ -129,11 +123,18 @@
 			"MK91126",
 			"MK91127",
 			"MK91128",		
-			"MK91129"
-		],
+			"MK91129"        		
+*/		
+
+    var nonconformancePostMessage = {
+        atRework: "N",
+        businessUnit: "ORA",	
+        operation: "INSP",
+        orderNum: "JMW021916-10",
         stepOrder: "20",
-        subStepOrder: "1",		
-        lotQty: null,
+        subStepOrder: "1",	
+		serials:[ "MK91144","MK91145","MK91146"],
+        lotQty: 3,
         buyer: null,
         commodity: null,
         contract: null,
@@ -173,23 +174,12 @@
     };
 	 var woPostMessage = {
 		businessUnit: "ORA",
-      	orderNum: "JMW021816-1",
+      	orderNum: "JMW012716-4",
       	operation: "INSP",
-      	stepOrder: 20,
+      	stepOrder: 39,
       	subStepOrder: 1,
 		loginID: "yuuup",
-      	serials:[     
-			"MK91120",
-			"MK91121",
-			"MK91122",
-			"MK91123",
-			"MK91124",
-			"MK91125",
-			"MK91126",
-			"MK91127",
-			"MK91128",		
-			"MK91129"
-		],
+		lotQty: 3,
 		ncType: null,
       	ipType: null,
 		partNum: null,

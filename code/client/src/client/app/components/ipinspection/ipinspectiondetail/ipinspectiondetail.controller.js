@@ -202,7 +202,6 @@ class IpinspectiondetailController extends IpInspectionController {
             validationMessage = validationMessage.concat("Missing a measurement or attribute. ");
             someCriteriaFailed = true;
         }
-
         // -    pass + fail is not > sample size.
         failedCrit = this.specificCriteriaDTOList.filter(row => {
             return this.validatePassFail(row);
@@ -250,7 +249,15 @@ class IpinspectiondetailController extends IpInspectionController {
                 }                                            
             }
         }
-                    
+        if (this.isSerialized && this.data.ipTypeObj.requireSerialMeasurements === 'T') {
+            failedCrit = this.specificCriteriaDTOList.filter(row => {
+                return this.validateSerialNumberExists(row);        
+            });
+            if (failedCrit.length > 0) {
+                validationMessage = validationMessage.concat("Missing a Serial Number. ");
+                someCriteriaFailed = true;
+            }
+        }            
         if (someCriteriaFailed || someCriteriaHasWarning) {
             $log.info("One or more criteria failed validation for one or more of the following reasons: \n", validationMessage);            
             this.warningMessage = "One or more criteria failed validation for one or more of the following reasons: ".concat(validationMessage).
@@ -511,7 +518,7 @@ class IpinspectiondetailController extends IpInspectionController {
         newRow.serialNumber = ""; 
         //Auto fill serial number if serial count = 1.
         if (this.serialList) {
-            if (this.serialList.length === 1) {
+            if (this.serialList.length === 1 && this.data.ipTypeObj.requireSerialMeasurements === 'T') {
                 newRow.serialNumber = this.serialList[0].serialNum;    
             }            
         }
@@ -1191,7 +1198,7 @@ class IpinspectiondetailController extends IpInspectionController {
         if (doFilter === true) {            
             this.specificCriteriaDTOList.forEach(row =>{
                 row.failed = false;
-                if (this.data.isSerialized === 'T' && this.validateSerialNumberExists(row)) {
+                if (this.data.isSerialized === 'T' && this.data.ipTypeObj.requireSerialMeasurements === 'T' && this.validateSerialNumberExists(row)) {
                     row.failed = true; 
                 }
                 if ((this.validateMeasureRecorded(row) || this.validateOperationStatus(row))){
@@ -1408,9 +1415,13 @@ class IpinspectiondetailController extends IpInspectionController {
                     angular.element('#warningMess').modal('show');                            
                     
                 }
+                this.saveInspectionRowRequestDTO.inspStatus = data.inspStatus;
                 this.saveInspectionRowRequestDTO.ipsn = data.ipsn;
                 this.saveInspectionRowRequestDTO.whoModified = data.loginId;
                 this.saveInspectionRowRequestDTO.businessUnit = data.businessUnit;
+                this.saveInspectionRowRequestDTO.qtyAccepted = data.qtyAccepted;
+                this.saveInspectionRowRequestDTO.qtyRejected = data.qtyRejected;
+                this.saveInspectionRowRequestDTO.hostOrderNumber = data.hostOrderNumber;
 
                 this.data = data;
                 $log.info("Received IP Record data:", data);

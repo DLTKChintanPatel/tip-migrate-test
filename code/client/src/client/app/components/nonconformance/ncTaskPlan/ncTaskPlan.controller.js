@@ -251,7 +251,7 @@ class NcTaskPlanController extends NonConformanceController {
             onCellClick: this.onCellClick,
             onSelectionChanged: this.onSelectionChanged,
             onContentReady: this.onContentReady,
-            onRowUpdating: this.rowUpdating,
+            onRowUpdated: this.rowUpdated,
             onEditingStart: this.editingStart,
             onCellPrepared: this.onCellPrepared,
             paging: { pageSize: 5 },
@@ -276,23 +276,9 @@ class NcTaskPlanController extends NonConformanceController {
         $log.info('resultsMemoIsReadOnly', this.resultsMemoIsReadOnly);
         
         this.resultAttachSettings.isViewOnly = this.resultsMemoIsReadOnly;
-
-        // TODO: Attachment bar will update.
-        this.ncTaskPlanService.getMemoText(data.taskPlanMtsn)
-            .then(response => {
-                this.dispositionTaskInstructionsMemo = response.text;
-            });
-        // TODO: Attachment bar will update.
-        this.ncTaskPlanService.getMemoText(data.resultMtsn)
-            .then(response => {
-                this.resultsMemo = this.resultsMemoOriginal = response.text;
-                if (this.vm) {
-                    this.vm.resultsMemo = this.vm.resultsMemoOriginal = response.text;
-                }
-            });
     }
     
-    rowUpdating(e) {
+    rowUpdated(e) {
         $log.info('updating row');
         this.vm.isRowUpdated = true;        
     }
@@ -365,7 +351,7 @@ class NcTaskPlanController extends NonConformanceController {
                 if (hasSkillz) {
                     if (clickedCell.data.inspectCompleteBool) {
 
-                        clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.loginId;
+                        clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.userData.loginId;
                         clickedCell.data.inspectComplete = 'T';
                         clickedCell.data.updateDateInspected = true;
                     } else {
@@ -384,7 +370,7 @@ class NcTaskPlanController extends NonConformanceController {
             if (data.taskCompleteIsEditable) {
                 if (hasSkillz) {
                     if (clickedCell.data.taskCompleteBool) {
-                        clickedCell.data.completedBy = this.vm.$state.$current.locals.globals.userService.loginId;
+                        clickedCell.data.completedBy = this.vm.$state.$current.locals.globals.userService.userData.loginId;
                         clickedCell.data.taskComplete = 'T';
                     } else {
                         clickedCell.data.dateCompleted = '';
@@ -478,6 +464,18 @@ class NcTaskPlanController extends NonConformanceController {
                 this.vm.loadNonGridFieldsBasedOffOfRowData(e.component.getSelectedRowsData()[0]);
             }
         }
+        const data = this.selectedTaskPlan;
+        this.vm.ncTaskPlanService.getMemoText(data.taskPlanMtsn)
+            .then(response => {
+                this.dispositionTaskInstructionsMemo = response.text;
+            });
+        this.vm.ncTaskPlanService.getMemoText(data.resultMtsn)
+            .then(response => {
+                this.resultsMemo = this.resultsMemoOriginal = response.text;
+                if (this.vm) {
+                    this.vm.resultsMemo = this.vm.resultsMemoOriginal = response.text;
+                }
+            });                
         //$('#gridContainer').dxDataGrid('instance').columnOption("inspectCompleteBool", "allowEditing", this.selectedTaskPlan.inspectCompleteIsEditable);
         //$('#gridContainer').dxDataGrid('instance').columnOption("taskCompleteBool", "allowEditing", this.selectedTaskPlan.taskCompleteIsEditable);
         
@@ -499,7 +497,7 @@ class NcTaskPlanController extends NonConformanceController {
 
         return this.ncTaskPlanService.setNonconformanceTask(taskPlanDto, resultsText, resultsMemoOriginal)
             .then(responseData => {
-                $log.error('saveData Result [responseData, taskPlanDto]', [responseData, taskPlanDto]);
+                $log.info('saveData Result [responseData, taskPlanDto]', [responseData, taskPlanDto]);
                 taskPlanDto.tpsn = responseData.tpsn;
                 if (responseData.resultMtsn !== 0) {
                     taskPlanDto.resultMtsn = responseData.resultMtsn;

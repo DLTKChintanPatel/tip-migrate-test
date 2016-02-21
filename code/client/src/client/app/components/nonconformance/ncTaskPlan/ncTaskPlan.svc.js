@@ -107,23 +107,23 @@ class NcTaskPlanService {
         // changes from true to false but it can't do that right now so the client code doesn't
         // reflect that ability
 
+        request.completedBy = taskPlanDto.completedBy;
         // TASK COMPLETE
         // it's true, editable and has changed
         if (taskPlanDto.taskCompleteBool
             && taskPlanDto.taskCompleteIsEditable
             && taskPlanDto.taskCompleteOriginal !== taskPlanDto.taskComplete) {
-            request.completedBy = taskPlanDto.completedBy;
             request.updateDateCompleted = true;
         } else {
             request.updateDateCompleted = false;
         }
 
+        request.inspectedBy = taskPlanDto.inspectedBy;
         // INSPECT Complete
         // it's true, editable and has changed
         if (taskPlanDto.inspectCompleteBool
             && taskPlanDto.inspectCompleteIsEditable
             && taskPlanDto.inspectCompleteOriginal !== taskPlanDto.inspectComplete) {
-            request.inspectedBy = taskPlanDto.inspectedBy;
             request.updateDateInspected = true;
         } else {
             request.updateDateInspected = false;
