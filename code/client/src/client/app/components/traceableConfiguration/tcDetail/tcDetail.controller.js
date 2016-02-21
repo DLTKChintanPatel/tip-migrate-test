@@ -24,7 +24,8 @@ class TcDetailController extends TraceableConfigurationController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: 0
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         
         this.lowerLevelAttachSettings = {
@@ -35,7 +36,8 @@ class TcDetailController extends TraceableConfigurationController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: 0
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         
         this.allowDeleteRows = false;
@@ -391,18 +393,33 @@ class TcDetailController extends TraceableConfigurationController {
             this.$state.go("app.traceableconfiguration.tclist");                    
         }         
     }
+    
     saveUpperLevelAttach(attachmentGrp){
-        let baseData = this.traceConfig.getTcData();
-        this.isUlAttachmentRevised = true;
-        baseData.attachmentGrp = attachmentGrp;
-        this.applyChanges(false);      
+        $log.info('saveUpperLevelAttach');
+        // not needed for here like it is in Nc, not sure why viewing in SN doesn't run the save event but it does in NC.
+        // if (this.upperLevelAttachSettings.viewingDoc) {
+        //     this.upperLevelAttachSettings.viewingDoc = false;
+        // }
+        // else {
+            let baseData = this.traceConfig.getTcData();
+            this.isUlAttachmentRevised = true;
+            baseData.attachmentGrp = attachmentGrp;
+            this.applyChanges(false);      
+        // }
     }
     
     saveLowerLevelAttach(attachmentGrp){
-        let data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
-        data.attachmentGrp = attachmentGrp;
-        data.isModified = true;
-        this.applyChanges(false);    
+        $log.info('saveLowerLevelAttach');
+        // not needed for here like it is in Nc, not sure why viewing in SN doesn't run the save event but it does in NC.
+        // if (this.lowerLevelAttachSettings.viewingDoc) {
+        //     this.lowerLevelAttachSettings.viewingDoc = false;
+        // }
+        // else {
+            let data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
+            data.attachmentGrp = attachmentGrp;
+            data.isModified = true;
+            this.applyChanges(false);
+        // }    
     }
 
     applyChanges(isConfigComplete){

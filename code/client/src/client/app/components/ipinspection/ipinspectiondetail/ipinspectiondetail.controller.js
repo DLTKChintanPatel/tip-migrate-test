@@ -20,7 +20,8 @@ class IpinspectiondetailController extends IpInspectionController {
                     allowProprietary: false,
                     canShowProprietary: false,
                     businessUnit: "",
-                    attachmentGrp: 0
+                    attachmentGrp: 0,
+                    viewingDoc: false
         };
 
        this.resultRemarks = "";
@@ -33,7 +34,8 @@ class IpinspectiondetailController extends IpInspectionController {
                     allowProprietary: false,
                     canShowProprietary: false,
                     businessUnit: "",
-                    attachmentGrp: 0
+                    attachmentGrp: 0,
+                    viewingDoc: false
         };
 
         this.standardRemarkAttachSettings = {
@@ -44,7 +46,8 @@ class IpinspectiondetailController extends IpInspectionController {
                     allowProprietary: false,
                     canShowProprietary: false,
                     businessUnit: "",
-                    attachmentGrp: 0
+                    attachmentGrp: 0,
+                    viewingDoc: false
         };
 
         this.ipDetailService = ipDetailService;
@@ -144,12 +147,20 @@ class IpinspectiondetailController extends IpInspectionController {
 
     saveResultAttachments(attachmentGrp) {
         $log.info('saveResultAttachments');
-        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-        let updatedRow = rows[0];
+        // not needed for here like it is in Nc, not sure why viewing in IP doesn't run the save event but it does in NC.
+        // if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc || this.standardRemarkAttachSettings.viewingDoc) {
+        //     this.instructionAttachSettings.viewingDoc = false;
+        //     this.resultAttachSettings.viewingDoc = false;
+        //     this.standardRemarkAttachSettings.viewingDoc = false;
+        // }
+        // else {
+            let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+            let updatedRow = rows[0];
 
-        updatedRow.resultAttachmentGrp = attachmentGrp;
+            updatedRow.resultAttachmentGrp = attachmentGrp;
 
-        this.saveRow(updatedRow);
+            this.saveRow(updatedRow);
+        // }            
     }
 
     activate() {
@@ -332,7 +343,7 @@ class IpinspectiondetailController extends IpInspectionController {
     }
     //check that all criteria have been given a attribute or measurement
     validateMeasureRecorded(row){    
-        const hasMeasure = row.measure ? true : false;
+        const hasMeasure = angular.isNumber(row.measure);
         const hasAttribute = row.attribute ? true : false; 
         const validMeasure = ((row.measurementType != "V") || (row.measurementType === "V" && hasMeasure));
         const validAttribute = ((row.measurementType != "A") || (row.measurementType === "A" && hasAttribute));
@@ -949,8 +960,8 @@ class IpinspectiondetailController extends IpInspectionController {
     RowUpdating(e){
         this.isRowUpdated = true;
         let newAttribute = false;
-        if(e.newData.attribute) {
-            newAttribute = true;
+        if(angular.isDefined(e.newData.attribute)) {
+            newAttribute = true;            
             if (e.newData.attribute.toUpperCase() === 'PASS') {
                 if(!this.isSerialized && e.key.preloadQtyType === '1'){
                     e.key.measurePassQty = e.key.sampleSize;                            
@@ -979,18 +990,34 @@ class IpinspectiondetailController extends IpInspectionController {
                     e.key.measureFailQty = 1;                            
                 }
             }
+            if (e.newData.attribute === "") {
+                e.key.measurePassQty = 0;
+                e.key.measureFailQty = 0;
+                e.key.operationStatus = "";
+                e.newData.operationStatus = "";
+                e.key.defectCode = "";
+                e.newData.defectCode = "";                
+            }            
             if(!this.isSerialized && e.key.preloadQtyType === '1'){                    
                 e.key.passQty = e.key.measurePassQty;
                 e.key.failQty = e.key.measureFailQty;
             }                    
         }
         let newMeasure = false;
-        if(e.newData.measure){
+        if(angular.isDefined(e.newData.measure)){
             newMeasure = true;
-            let measurementPass = false;  //Is the measurement within tollerances?
-            measurementPass = this.isMeasurementPass(e.newData.measure, e.key.specMin, e.key.specMax, e.key.toleranceType);
-            e.key.measurePassQty = measurementPass ? 1 : 0;
-            e.key.measureFailQty = measurementPass ? 0 : 1;
+            if (e.newData.measure == null || e.newData.measure === "") {
+                e.key.measurePassQty = 0;
+                e.key.measureFailQty = 0;
+                e.key.operationStatus = "";
+                e.newData.operationStatus = "";
+                e.key.defectCode = "";
+                e.newData.defectCode = "";                
+            } else {            
+                let measurementPass = this.isMeasurementPass(e.newData.measure, e.key.specMin, e.key.specMax, e.key.toleranceType);
+                e.key.measurePassQty = measurementPass ? 1 : 0;
+                e.key.measureFailQty = measurementPass ? 0 : 1;
+            }
         }
         //JS Bug?  this doesn't work when one is undefined, which is all cases: if((e.newData.measure) || (e.newData.attribute)){
         if(newAttribute || newMeasure){
@@ -1021,9 +1048,17 @@ class IpinspectiondetailController extends IpInspectionController {
                     //are all the measurements recorded for this piece?
                     const allMeasurementsTaken = pieceCritList.every(r =>{
                         if(row.measurementType === 'V'){
-                            return angular.isNumber(r.measure) || (r.numResultSn === e.key.numResultSn);  //Else the row that was just updated. 
+                            if (r.numResultSn === e.key.numResultSn) {
+                                return angular.isNumber(e.newData.measure);  //the row that was just updated.                                 
+                            } else {
+                                return angular.isNumber(r.measure);   
+                            }
                         } else {
-                            return angular.isString(r.attribute) || (r.numResultSn === e.key.numResultSn);
+                            if (r.numResultSn === e.key.numResultSn) { 
+                                return e.newData.attribute != "";
+                            } else {
+                                return angular.isString(r.attribute) && r.attribute != "";
+                            }
                         }                    
                     });
                     
@@ -1059,10 +1094,18 @@ class IpinspectiondetailController extends IpInspectionController {
             //if all measurement taken and status (operationCode) is not set then set all these criteria rows to the this.data.ipTypeObj.dfltCritStatusOnPass value.
             const allMeasurementsTaken = critList.every(r =>{
                 if(r.measurementType === 'V'){
-                    return angular.isNumber(r.measure) || (r.numResultSn === e.key.numResultSn);  //Else the row that was just updated. 
+                    if (r.numResultSn === e.key.numResultSn) {
+                        return angular.isNumber(e.newData.measure);  //the row that was just updated.                                 
+                    } else {
+                        return angular.isNumber(r.measure);   
+                    }
                 } else {
-                    return angular.isDefined(r.attribute) || (r.numResultSn === e.key.numResultSn);
-                }                    
+                    if (r.numResultSn === e.key.numResultSn) { 
+                        return e.newData.attribute != "";
+                    } else {
+                        return angular.isString(r.attribute) && r.attribute != "";
+                    }
+                }                      
             });
             if (allMeasurementsTaken) {
                 if(!e.key.operationStatus && e.key.failQty == 0){
@@ -1329,7 +1372,8 @@ class IpinspectiondetailController extends IpInspectionController {
         // Lookup Data for drop downs
         var passFail = [
             {key: 'PASS', value: 'Pass'},  //Key must match database value, so must be uppercase PASS/FAIL.
-            {key: 'FAIL', value: 'Fail'}
+            {key: 'FAIL', value: 'Fail'},
+            {key: '', value: ''}
         ];
         
         // Configuration of the lookup datasource

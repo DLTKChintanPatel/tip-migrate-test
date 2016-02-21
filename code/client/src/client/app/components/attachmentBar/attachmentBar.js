@@ -296,6 +296,8 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
     $scope.downloadFile = function(aFile) {
         var url = API_BASE_URL + "downloadAttachment"; 
                    
+        $scope.settings.viewingDoc = true;
+        
         var form = document.createElement("form");
         form.method = "POST";
         form.action = url;

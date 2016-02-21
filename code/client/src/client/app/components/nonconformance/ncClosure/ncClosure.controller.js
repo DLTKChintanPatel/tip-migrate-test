@@ -37,7 +37,8 @@ class NcClosureController extends NonConformanceController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: 0
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         
        this.dispositionAttachSettings = {
@@ -48,7 +49,8 @@ class NcClosureController extends NonConformanceController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: 0
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         
        this.closureAttachSettings = {
@@ -59,7 +61,8 @@ class NcClosureController extends NonConformanceController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: 0
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         
         this.closureAttachDirty = false;
@@ -138,7 +141,12 @@ class NcClosureController extends NonConformanceController {
         nonconformCloseRequestDto.securityGroups = this.userData.securityGroups;
 
         this.ncClosureService.nonconformanceClosureGet(nonconformCloseRequestDto)
-            .then(response => {               
+            .then(response => {
+                if (response.message) {
+                   this.userMessage = response.message;
+	               angular.element('#userMessage').modal('show');
+                }               
+                
                 this.domain.setNonconformCloseResponseDto(response);
                 this.bindMainScreenData();
                 this.updateMemoFields();
@@ -162,8 +170,9 @@ class NcClosureController extends NonConformanceController {
                 return dataService.nonconformanceLock(request)
                     .then(lockResponse => {
                         $log.info('nonconformanceLock', lockResponse);
-                        this.recordIsViewOnly = !lockResponse.data.success;  
-                        this.closureAttachSettings.isViewOnly = this.recordIsViewOnly;
+                        this.recordIsViewOnly = !lockResponse.data.success;
+                        if (this.recordIsViewOnly)  
+                            this.closureAttachSettings.isViewOnly = true;
                         if (lockResponse.data.success) {
                             $log.info('nonconformanceLock success', lockResponse);
                         } else {
@@ -196,7 +205,7 @@ class NcClosureController extends NonConformanceController {
             this.ncNumber = this.domain.nonconformCloseResponseDto.ncnumber || '';
             this.ncQtyNc = this.domain.nonconformCloseResponseDto.ncQtyNc || '';
             this.ncStatus = this.domain.nonconformCloseResponseDto.ncStatus || '';
-            this.isSerialized = this.domain.nonconformCloseResponseDto.ncSerials === 'T';
+            this.isSerialized = this.domain.nonconformCloseResponseDto.serialNumbers && this.domain.nonconformCloseResponseDto.serialNumbers.length > 0;
 
             //If the Nonconformance is already closed, ncStatus = 'CLS' then disable the "Process" button.
             if (this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'cls') {
@@ -389,9 +398,13 @@ class NcClosureController extends NonConformanceController {
             
             var totalPhysicalQty = 0;
             
-            for (var line in this.lineLetters) {
-                totalPhysicalQty = line.physicalQty;    
-            }
+            this.lineLetters.forEach(line =>{
+                totalPhysicalQty += line.physicalQty;                    
+            });
+            
+            // for (var line in this.lineLetters) {
+            //     totalPhysicalQty = line.physicalQty;    
+            // }
             
             if (totalPhysicalQty != this.ncQtyNc) {
                 window.alert("Total closure quantity must be equal to quantity nonconforming.");
@@ -572,8 +585,15 @@ class NcClosureController extends NonConformanceController {
             }            
         }
         this.unloadHandler = (event) => {
-            $log.info("CAPTURED unload.");
-            this.clickSave(false);
+            $log.info("CAPTURED unload.", this);
+            if (this.dispositionAttachSettings.viewingDoc || this.closureAttachSettings.viewingDoc || this.descriptionAttachSettings.viewingDoc) {
+                this.dispositionAttachSettings.viewingDoc = false;
+                this.closureAttachSettings.viewingDoc = false;
+                this.descriptionAttachSettings.viewingDoc = false;
+            }
+            else {
+                this.clickSave(false);                
+            }            
         }
         if(window.addEventListener){
             window.addEventListener("message", this.messageHandler, false);
