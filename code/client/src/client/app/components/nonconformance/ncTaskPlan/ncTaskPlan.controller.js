@@ -41,6 +41,8 @@ class NcTaskPlanController extends NonConformanceController {
         this.isRowUpdated = false;
         this.currentRowIsReadOnly = false;
         
+        this.warningMessage = "";
+        
         this.instructionAttachSettings = {
             isViewOnly: true,
             moduleType: "NC",
@@ -456,7 +458,8 @@ class NcTaskPlanController extends NonConformanceController {
             this.vm.currentRowIsReadOnly = true;   
             this.vm.resultAttachSettings.isViewOnly = true;                                      
             $log.info('user does not have appropriate skill level', [this.selectedTaskPlan.skillLevel, this.vm.skillLevels]);
-            window.alert(`This ${this.selectedTaskPlan.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`);
+            this.warningMessage = `This ${this.selectedTaskPlan.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`;
+            angular.element('#warningMess').modal('show');             
         }
         
         $("#gridContainer").dxDataGrid('instance').saveEditData();
@@ -518,6 +521,9 @@ class NcTaskPlanController extends NonConformanceController {
                 }
             });
     }
+    clickHideMessage() {
+        angular.element('#warningMess').modal('hide');        
+    }     
 }
 
 export default NcTaskPlanController;

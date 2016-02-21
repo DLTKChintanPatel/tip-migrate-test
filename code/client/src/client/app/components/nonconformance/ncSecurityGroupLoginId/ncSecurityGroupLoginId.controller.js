@@ -96,8 +96,6 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
                     "businessUnit" : this.businessUnit,
                     "loginId" : this.loginId,
                     "ncsn" : this.ncData.ncsn
-                }).then(data=>{
-                 //window.alert(data.message);  //lock has been removed.    
                 });
                 if (this.navToIP){
                     this.navigateBackToIP(this.ipStateData);

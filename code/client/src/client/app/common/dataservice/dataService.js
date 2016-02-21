@@ -54,6 +54,7 @@ class DataService {
             this.updateReponses(hideLoadPanel);
             return data;                        
         }, response =>{            
+            $log.error('Server Request Error: ', response);
             this.updateReponses(hideLoadPanel);
             return Q.get(this).reject(response); 
         });

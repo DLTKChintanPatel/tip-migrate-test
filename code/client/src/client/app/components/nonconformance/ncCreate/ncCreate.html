@@ -83,18 +83,18 @@
             </div>
             <div class="row form-inline set-labelwidth-1">
                 <div class="col-sm-12">
-                    <div class="form-group">
+                    <div class="form-group" style="padding-left: 5px;">
                         <label class="control-label text-right">Defect Code</label>
                         <select class="form-control input-sm" ng-model="vm.defectCode" ng-options="n.defectCodes for n in vm.defectCodes" ng-disabled="vm.recordIsViewOnly"></select>
-                        <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.defectCode.defLongDesc" style="width: 322px;">
+                        <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.defectCode.defLongDesc" style="width: 340px;">
                     </div>
                 </div>
             </div>
             <div class="row form-inline set-labelwidth-1">
                 <div class="col-sm-12">
-                    <div class="form-group">
+                    <div class="form-group" style="padding-left: 5px;">
                         <label class="control-label text-right">Defect Location</label>
-                        <select class="form-control input-sm" style="width: 409px;" ng-model="vm.defectLocation" ng-options="n.defectLocation for n in vm.defectLocations" ng-disabled="vm.recordIsViewOnly"></select>
+                        <select class="form-control input-sm" style="width: 430px;" ng-model="vm.defectLocation" ng-options="n.defectLocation for n in vm.defectLocations" ng-disabled="vm.recordIsViewOnly"></select>
                     </div>
                 </div>
             </div>

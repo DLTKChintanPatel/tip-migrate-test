@@ -309,13 +309,15 @@ class NcClosureController extends NonConformanceController {
                         // There was an error
                         if (response.data.errorMessage) {
                             $log.error('nonconformanceClosureSave', response);
-                            window.alert(`Error message: ${response.data.errorMessage}`);
+                            this.userMessage = `Error message: ${response.data.errorMessage}`;
+                            angular.element('#userMessage').modal('show');                            
                             return deferred.resolve(false);
                         }
                         // As a bonus feature, sometimes the error message is in the message property!
                         if (response.data.message) {
                             $log.error('nonconformanceClosureSave', response);
-                            window.alert(`Error message: ${response.data.message}`);
+                            this.userMessage = `Error message: ${response.data.message}`;
+                            angular.element('#userMessage').modal('show');                            
                             return deferred.resolve(false);
                         }
 
@@ -407,7 +409,8 @@ class NcClosureController extends NonConformanceController {
             // }
             
             if (totalPhysicalQty != this.ncQtyNc) {
-                window.alert("Total closure quantity must be equal to quantity nonconforming.");
+                this.userMessage = "Total closure quantity must be equal to quantity nonconforming.";
+                angular.element('#userMessage').modal('show');                     
                 return;    
             }
             
@@ -433,7 +436,8 @@ class NcClosureController extends NonConformanceController {
                     } else {
                         message = response.data.message;
                     }
-                    window.alert(`Error Message from server: ${message}`);
+                    this.userMessage = `Error Message from server: ${message}`;
+                    angular.element('#userMessage').modal('show');                            
                 }
             });
         };

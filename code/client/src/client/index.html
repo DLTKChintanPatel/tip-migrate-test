@@ -16,13 +16,7 @@
         crossorigin="anonymous"></script>
 <link rel="stylesheet" href="styles/shell.css">
 <script>
-    var dummy = false;
 
-    function changeDummy() {
-        console.log("Dummy is ", dummy, " flipping");
-        dummy = !dummy;
-        console.log("Dummy is now ", dummy);
-    }
 /*
         orderNum: "1.14.16.6",
         serials: [
@@ -60,7 +54,7 @@
         businessUnit: "ORA",
         orderNum: "JMW021916-10",
         operation: "INSP",
-        stepOrder: "0036",
+        stepOrder: "0037",
         subStepOrder: "1",
         serials: [    
 			"MK90003",
@@ -130,7 +124,7 @@
         atRework: "N",
         businessUnit: "ORA",	
         operation: "INSP",
-        orderNum: "JMW021916-10",
+        orderNum: "JMW012816-1",
         stepOrder: "20",
         subStepOrder: "1",	
 		serials:[ "MK91144","MK91145","MK91146"],
@@ -173,13 +167,44 @@
         loginID: "jmw",
     };
 	 var woPostMessage = {
-		businessUnit: "ORA",
+        loginID: "yuuup",
+        businessUnit: "ORA",
+        orderNum: "JMW021916-10",
+        operation: "INSP",
+        stepOrder: "0037",
+        subStepOrder: "1",
+        serials: [    
+			"MK90003",
+				],	 
+	/*	businessUnit: "ORA",
       	orderNum: "JMW012716-4",
       	operation: "INSP",
       	stepOrder: 39,
       	subStepOrder: 1,
 		loginID: "yuuup",
 		lotQty: 3,
+		serials:[            "MK90001"
+            ,"MK90002"
+            ,"MK90003"
+            ,"MK90004"
+            ,"MK90005"
+            ,"MK90006"
+            ,"MK90007"
+            ,"MK90008"
+            ,"MK90009"
+            ,"MK90010"
+            ,"MK90011"
+			,"MK91037"
+			,"MK91038"
+			,"MK91039"			
+			,"MK91055"
+			,"MK91056"
+			,"MK91057"
+			,"MK91058"
+			,"MK91059"
+			,"MK91060"
+			,"MK91061"
+			,"MK91062"],*/
 		ncType: null,
       	ipType: null,
 		partNum: null,
@@ -529,8 +554,6 @@
         console.log("Sending Message");
         urlToNavigateTo = url;
 
-        data.dummyLogin = dummy;
-
         //get our stuff to sessionStorage first
         //the child will post back to us once it has the data so that we can navigate to the url
         win.postMessage(JSON.stringify(data), '*');
@@ -569,12 +592,6 @@
                     </li>
                     <li role="presentation">
                         <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus', woPostMessage)">WO Status</a>
-                    </li>
-                    <li>
-                      <!--  <button type="button" class="btn btn-primary active navbar-btn btn-dummy" data-toggle="button"
-                                aria-pressed="true" autocomplete="off" onclick="changeDummy()">
-                            DUMMY LOGIN
-                        </button> -->
                     </li>
                     <li role="presentation">
                         <a href="#" role="tab" data-toggle="tab" onclick="sendIframeClose()">Iframe Close</a>

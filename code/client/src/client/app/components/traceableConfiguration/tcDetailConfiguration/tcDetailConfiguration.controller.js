@@ -22,7 +22,10 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         };
 
         this.activate();
-    }        
+    }   
+    clickHideMessage() {
+        angular.element('#warningMess').modal('hide');        
+    }          
     activate(){
         //Call the server right away.
         this.getViewConfigurationData(this.isIncludeNonconformances);
@@ -37,7 +40,8 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         this.tcDetailService.getViewConfiguation(parms).then(result => { 
             $log.info('getViewConfiguation returned result:',  result);   
             if (result.message != null) {
-                alert(result.message);
+                this.warningMessage = result.message;
+                angular.element('#warningMess').modal('show');                   
             }
             this.gridData = result.viewConfigurationList;     
         });        
