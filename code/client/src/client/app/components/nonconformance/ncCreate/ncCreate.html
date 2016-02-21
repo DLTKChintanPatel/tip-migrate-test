@@ -59,11 +59,11 @@
                 </div>
                 <div class="col-sm-5">
                     <div class="form-inline">
-                        <div class="form-group">
+                        <div class="form-group" style="padding-left: 5px;">
                             <label for="">Letter</label>
                             <input type="text" readonly class="form-control input-sm input-width-xs" id="" placeholder="" ng-model="vm.ncLineItem.ncLetter">
                         </div>
-                        <div class="form-group">
+                        <div class="form-group" style="padding-left: 5px;">
                             <label for="">Highest Letter</label>
                             <input type="text" readonly class="input-sm form-control input-width-xs" id="" placeholder="" ng-model="vm.letterHighest">
                         </div>
@@ -83,7 +83,7 @@
             </div>
             <div class="row form-inline set-labelwidth-1">
                 <div class="col-sm-12">
-                    <div class="form-group" style="padding-left: 5px;">
+                    <div class="form-group">
                         <label class="control-label text-right">Defect Code</label>
                         <select class="form-control input-sm" ng-model="vm.defectCode" ng-options="n.defectCodes for n in vm.defectCodes" ng-disabled="vm.recordIsViewOnly"></select>
                         <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.defectCode.defLongDesc" style="width: 340px;">
@@ -92,9 +92,9 @@
             </div>
             <div class="row form-inline set-labelwidth-1">
                 <div class="col-sm-12">
-                    <div class="form-group" style="padding-left: 5px;">
+                    <div class="form-group">
                         <label class="control-label text-right">Defect Location</label>
-                        <select class="form-control input-sm" style="width: 430px;" ng-model="vm.defectLocation" ng-options="n.defectLocation for n in vm.defectLocations" ng-disabled="vm.recordIsViewOnly"></select>
+                        <select class="form-control input-sm" style="width: 435px;" ng-model="vm.defectLocation" ng-options="n.defectLocation for n in vm.defectLocations" ng-disabled="vm.recordIsViewOnly"></select>
                     </div>
                 </div>
             </div>
