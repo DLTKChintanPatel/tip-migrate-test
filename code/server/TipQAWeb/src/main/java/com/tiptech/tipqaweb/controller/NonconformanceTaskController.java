@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaweb.dto.NonconformanceTaskLoadRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceTaskLoadResponseDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceTaskSaveRequestDTO;
@@ -31,6 +32,7 @@ public class NonconformanceTaskController {
             logger.error(e.getMessage(), e);
             NonconformanceTaskLoadResponseDTO response = new NonconformanceTaskLoadResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
     }
@@ -44,6 +46,7 @@ public class NonconformanceTaskController {
             logger.error(e.getMessage(), e);
             NonconformanceTaskSaveResponseDTO response = new NonconformanceTaskSaveResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
     }
