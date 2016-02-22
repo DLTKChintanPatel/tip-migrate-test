@@ -97,6 +97,13 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         isopen: false
     };
     
+    $scope.onToggle = function(open) {
+        $scope.maintenanceMenuStatus.isopen = open;
+        if (!open) {
+            $scope.closeMaintenanceMenu();   
+        }
+    };
+    
     $scope.closeMaintenanceMenu = function() {
         $scope.maintenanceMenuStatus.isopen = false; 
         $scope.maintenanceType = "";   

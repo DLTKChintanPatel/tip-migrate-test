@@ -1,17 +1,17 @@
   <div class='well well-sm'>
-    <div uib-keyboard-nav uib-dropdown class="btn-group" auto-close="disabled" is-open="maintenanceMenuStatus.isopen">
+    <div uib-keyboard-nav uib-dropdown class="btn-group" auto-close="disabled" is-open="maintenanceMenuStatus.isopen" on-toggle="onToggle(open)">
       <button id="attachment-management" type="button" class='glyphicon glyphicon-paperclip noMargin' uib-dropdown-toggle title="Maintain Attachments" 
                 ng-disabled="settings.isViewOnly" ng-class="{'disabled': settings.isViewOnly, 'enabled': !settings.isViewOnly}">
       </button>
       <fieldset ng-show="!showDelete" class="uib-dropdown-menu" aria-labelledby="attachment-management">
         <div role="menuitem" class="padLeft">
-          <input type="radio" value="insert" ng-model="maintenanceType">
-          <label class="smallText padLeft">Insert File
+          <input type="radio" value="insert" ng-model="maintenanceType" id="insert">
+          <label class="smallText padLeft" for="insert">Insert File
           </label>
         </div>
         <div role="menuitem" class="padLeft">
-          <input type="radio" value="remove" ng-model="maintenanceType">
-          <label class="smallText padLeft">Remove Attachment
+          <input type="radio" value="remove" ng-model="maintenanceType" id="remove">
+          <label class="smallText padLeft" for="remove">Remove Attachment
           </label>
         </div>
         <div class="divider">
