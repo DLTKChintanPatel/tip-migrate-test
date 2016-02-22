@@ -53,12 +53,12 @@
         loginID: "jmw",
         businessUnit: "ORA",
         orderNum: "JMW022116-1",
+        stepOrder: "0020",		
         operation: "INSP",
-        stepOrder: "0020",
         subStepOrder: "1",
         serials: [
 			"MK91149",
-			"MK91150"
+			"MK91154"
 				],
         ipType: "DEFAULT",
         lotQty: "2",
@@ -168,11 +168,10 @@
     var nonconformancePostMessage = {
         atRework: "N",
         businessUnit: "ORA",	
+		stepOrder: 20,
         operation: "INSP",
-        orderNum: "JMW012816-1",
-        stepOrder: "20",
         subStepOrder: "1",	
-		serials:[ "MK91144","MK91145","MK91146"],
+		serials:[ "MK91144","MK91145","MK91146", "jmw333"],
         lotQty: 3,
         buyer: null,
         commodity: null,
@@ -206,18 +205,19 @@
     };
 	*/
     var tcPostMessage = {
-        "businessUnit": "ORA",
-        "orderNum": "JMW020816-2",
-        "serials": ["MK91092", "MK91093", "MK91094"],
-        loginID: "jmw",
+       "businessUnit": "ORA",
+       "orderNum": "JMW020816-2",	   
+       "serials": ["MK91092", "MK91093", "MK91094"],
+       loginID: "jmw",
     };
 	 var woPostMessage = {
-        loginID: "yuuup",
+		loginID: "yuuup",
         businessUnit: "ORA",
-        orderNum: "JMW021916-10",
+        orderNum: "JMW021916-10",		
         operation: "INSP",
         stepOrder: "0037",
         subStepOrder: "1",
+		lotQty: 1,
         serials: [    
 			"MK90003",
 				],	 

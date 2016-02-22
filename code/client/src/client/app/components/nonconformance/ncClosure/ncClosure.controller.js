@@ -177,7 +177,7 @@ class NcClosureController extends NonConformanceController {
                             $log.info('nonconformanceLock success', lockResponse);
                         } else {
                             $log.error('nonconformanceLock error', lockResponse);
-                            this.userMessage = `This Record has already been locked by \n${lockResponse.data.message}`;
+                            this.userMessage = lockResponse.data.message;
 		                    angular.element('#userMessage').modal('show');
                         }
                     });

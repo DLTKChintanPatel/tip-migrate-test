@@ -897,7 +897,7 @@ class TcDetailController extends TraceableConfigurationController {
                         if (!response.success) {
                             //Show message
                             $log.info(`Record Locked : ${response.message}`);
-                            this.warningMessage = `This Record has already been locked by \n${response.message}`;
+                            this.warningMessage = response.message;
                             angular.element('#warningMess').modal('show');
                         }
                         return this.setDataElements(data, queryData);                    

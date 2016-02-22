@@ -160,6 +160,9 @@ class NcListController extends NonConformanceController {
                 } else {
                     $log.warn('data.nonconformanceList is null');
                 }
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
                 var serialnumbersHost = lodash.uniq(this.dataservice.getUser().getSerials());
                 // set button
                 //7. If all serial numbers from the host are allocated on the Nonconformances listed then disable the NC Create button.
@@ -281,7 +284,7 @@ class NcListController extends NonConformanceController {
         } else { 
             this.navigateToQtySelect(); 
         }                            
-    }
+    }    
 }
 
 export default NcListController;
