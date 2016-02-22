@@ -104,11 +104,13 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
     };
     
     var doInsert = function() {
+        $scope.canDoUpload = false;
         $scope.closeMaintenanceMenu(); 
         
         $scope.$watch(function(scope) {return $scope.canDoUpload},
             function(newValue, oldValue) {
-                if (newValue) {
+                if (newValue && newValue != oldValue) {
+                    $scope.canDoUpload = false;                                       
                     convertToBase64();    
                 }
             }
@@ -147,6 +149,10 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
     $scope.uploadFileChecks = function() {
         var modalInstance = null;
         var modalSettings = {};
+        //User presses cancel on the file dialog the fileRef can be null. 
+        if (!fileRef) {
+            return;
+        }
         
         if (fileRef.size > $scope.settings.maxAttachmentSize * 1048576) {           
             
