@@ -43,7 +43,10 @@ let appModule = angular.module('app', [
         $logProvider.debuEnabled=true;
     })
     .config((restServiceProvider) => {
-        restServiceProvider.setBaseUrl('http://localhost:8080'); //http://localhost:8080
+		/**
+		 * For GE, remove the base URL and leave it blank
+		 */
+        restServiceProvider.setBaseUrl('http://localhost:8080'); 
         restServiceProvider.setApiPath('/TipQAWeb/');
     })
     .config(['$httpProvider', ConfigureHttpProvider])
