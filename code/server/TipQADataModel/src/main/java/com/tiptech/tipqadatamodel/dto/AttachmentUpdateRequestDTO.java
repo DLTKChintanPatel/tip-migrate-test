@@ -1,9 +1,6 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
-import java.math.BigDecimal;
-import java.sql.Blob;
-import java.sql.SQLException;
 
 /**
  *
