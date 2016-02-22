@@ -1,46 +1,36 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>TipTechQS</title>
+  <title>TipTechQA</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>
+
         function listener(event){
-            if (event.data === 'iframe_close') {
-              //ignore and let the message pass to other listeners.
-              console.log("Received iframe_close message.");
-            } else {
-                var data = JSON.parse(event.data);
-                if(data.command === undefined) {
-                    console.log("Storing data into localStorage ", data);
-                    localStorage.setItem('ngStorage-initialData', JSON.stringify(event.data));
-                    parent.postMessage('DataReceived', '*');
-                }else{
-                    console.log("garbage message");
-                    return;
-                }
+            var data = JSON.parse(event.data);
+            if(data.command === undefined) {
+                console.log("Storing data into localStorage " + JSON.stringify(event.data));
+                localStorage.setItem('ngStorage-initialData', JSON.stringify(event.data));
+                parent.postMessage('DataReceived', '*');
+            }else{
+                console.log("Unsupported message received");
+                return;
             }
         }
 
-        if (window.addEventListener) {
-            addEventListener("message", listener, false);
+        if (window.addEventListener){
+            addEventListener("message", listener, false)
         } else {
-            attachEvent("onmessage", listener);
+            attachEvent("onmessage", listener)
         }
+
     </script>
 
 </head>
-<body>
+<body class="dx-theme-generic dx-theme-generic-typography dx-color-scheme-light">
   <div id="app-container" class="well well-xsm">
-    <app>LOADING...
+    <app></app>
   </div>
-  <!-- build:js -->
-
-  <script src="jspm_packages/system.js"></script>
-  <script src="config.js"></script>
-  <script>
-    System.import('./bootstrap').catch(console.error.bind(console));
-  </script>
-  <!-- endbuild -->
+  <script src="app.js"></script>
 </body>
 </html>
