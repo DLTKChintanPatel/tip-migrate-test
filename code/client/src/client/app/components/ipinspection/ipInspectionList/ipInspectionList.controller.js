@@ -1,5 +1,6 @@
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import IpInspectionController from '../ipinspection.controller';
 
 class IpInspectionListController extends IpInspectionController {
@@ -79,14 +80,27 @@ class IpInspectionListController extends IpInspectionController {
                 $log.info('IpInspectionController::hasMoreThanOne() ', hasMoreThanOne);
                 let dataToAddToDomain = {};
                 if (hasMoreThanOne) {  //Need to determine if it's zero inspections or 1 or more than 1.
-                    //selecting row!
-                    //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
-                    $log.info('selecting row ', this.results.ipList[0]);
-                    this.gridInstance.selectRows(this.results.ipList[0]);
-                    dataToAddToDomain = this.results.ipList;
+                    let ipsnList = []; 
+                    this.results.ipList.forEach(row => {
+                        ipsnList.push(row.ipsn);
+                    });
+                    let uniqueIpsns = lodash.uniq(ipsnList);
+                    if (uniqueIpsns.length == 1) {
+                        if (this.isSerailized && !this.allSerialsHaveInspections) {
+                            return;
+                        }                        
+                        this.navToIpInspectionDetail(this.results.ipList[0]);                                                
+                    } else {
+                        $log.info('selecting row ', this.results.ipList[0]);
+                        this.gridInstance.selectRows(this.results.ipList[0]);
+                        dataToAddToDomain = this.results.ipList;
+                    }
                 } else {
                     dataToAddToDomain = this.results.ipList;
                     if (angular.isArray(this.results.ipList) && this.results.ipList.length > 0) {
+                        if (this.isSerailized && !this.allSerialsHaveInspections) {
+                            return;
+                        }                        
                         this.navToIpInspectionDetail(this.results.ipList[0]);                        
                     } else {
                         this.navToIpInspectionDetail(null);
@@ -114,11 +128,6 @@ class IpInspectionListController extends IpInspectionController {
     navToIpInspectionDetail(data) {
         let parms = {};
         if (angular.isObject(data)) {
-            if (this.isSerailized) {
-                if (!this.allSerialsHaveInspections) {
-                    return;
-                }
-            }
             parms = this.setQueryParms(data);
         } else {
             //parms = this.setQueryParms(this.results[0]);

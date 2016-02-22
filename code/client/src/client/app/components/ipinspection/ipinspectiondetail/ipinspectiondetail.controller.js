@@ -302,7 +302,7 @@ class IpinspectiondetailController extends IpInspectionController {
         return this.saveInspection().then(result =>{
             this.saveInspectionRowRequestDTO.isCompleting = false;
             var critList = this.specificCriteriaDTOList.filter(c =>{
-                return c.defectCode;
+                return c.defectCode && c.measureFailQty > 0;
             });
             var prevCrit = {};
             //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.

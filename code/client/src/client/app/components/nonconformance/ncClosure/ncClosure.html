@@ -70,7 +70,7 @@
                 <div class="col-sm-12">
                     <div class="form-group form-group-sm">
                         <label class="control-label text-right">Defect Location</label>
-                        <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.defectLocation" style="width: 300px;">
+                        <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.defectLocation" style="width: 315px;">
                     </div>
                 </div>
             </div>
@@ -157,17 +157,17 @@
                         <div class="col-sm-1">1</div>
                     </div>-->
                     <div class="form-group form-group-sm">
-                        <label class="col-sm-3 control-label text-right" for="">Disp Qty</label>
+                        <label class="col-sm-3 control-label form-group text-right" for="">Disp Qty</label>
                         <div class="col-sm-3">
                             <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.dispQty">
                         </div>
-                        <label class="col-sm-4 control-label text-right" for="">Cost of Quality</label>
-                        <div class="col-sm-2">
+                        <label class="col-sm-3 control-label form-group-sm text-right" for="" style="padding-left: 0px; padding-right: 0px;">Cost of Quality</label>
+                        <div class="col-sm-3">
                             <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.costOfQuality">
                         </div>
                     </div>
                     <div class="form-group form-group-sm">
-                        <label class="col-sm-3 control-label text-right" for="">Disposition</label>
+                        <label class="col-sm-3 control-label form-group text-right" for="">Disposition</label>
                         <div class="col-sm-3">
                             <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.dispositionCode">
                         </div>
@@ -176,7 +176,7 @@
                         </div>
                     </div>
                     <div class="form-group form-group-sm">
-                        <label class="col-sm-3 control-label text-right" for="">Cause</label>
+                        <label class="col-sm-3 control-label form-group text-right" for="">Cause</label>
                         <div class="col-sm-3">
                             <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.causeCode">
                         </div>
@@ -185,7 +185,7 @@
                         </div>
                     </div>
                     <div class="form-group form-group-sm">
-                        <label class="col-sm-5 control-label text-right" for="">Physical Quantity</label>
+                        <label class="col-sm-6 control-label form-group text-right" for="">Physical Quantity</label>
                         <div class="col-sm-3">
                             <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.physicalQuantity">
                         </div>
@@ -206,25 +206,25 @@
             </div>
             <!--close the right side split-->
 
-            <div class="form-group form-group-sm">
-                <label for="">Disposition Instructions</label>
-                <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-12 no-pad-left">
+                    <label for="">Disposition Instructions</label>
                     <textarea type="" class="form-control input-sm" rows="3" id="" placeholder="" readonly ng-model="vm.dispositionInstructions"></textarea>
                 </div>
             </div>
             <div class="row">
-                <div class="col-sm-12">
+                <div class="col-sm-12 no-pad-left">
                     <attachmentbar settings="vm.dispositionAttachSettings"></attachmentbar>
                 </div>
             </div>
-            <div class="form-group form-group-sm">
-                <label for="">Closure Comments</label>
-                <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-12 no-pad-left">
+                    <label for="">Closure Comments</label>
                     <textarea type="" class="form-control input-sm" rows="3" id="" placeholder="" ng-model="vm.closureComments" ng-readonly="vm.isClosureCommentsReadonly || vm.recordIsViewOnly"></textarea>
                 </div>
             </div>
             <div class="row">
-                <div class="col-sm-12">
+                <div class="col-sm-12 no-pad-left">
                     <attachmentbar class="dropup" settings="vm.closureAttachSettings" save-parent="vm.saveClosureAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>

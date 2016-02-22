@@ -38,6 +38,9 @@ ncclosure .custom-width {
     float: left;
 }
 
+ncclosure .no-pad-left {
+    padding-left: 0px !important;
+}
 ncclosure .custom-sized input {
     width: 100% !important;
 }
