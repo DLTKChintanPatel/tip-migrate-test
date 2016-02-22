@@ -599,7 +599,7 @@ class NcCreateController extends NonConformanceController {
     
     saveDescriptionAttach(attachmentGrp) {
         this.ncLineItem.attachmentGrp = attachmentGrp;
-        
+        this.writeToExistingLineItem(this.ncLineItem);
         this.saveExistingNCData(this.ncData);    
     }
     
@@ -734,6 +734,7 @@ class NcCreateController extends NonConformanceController {
                 }
             }
         }
+        this.descriptionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
     }
     
     validate(data) {
