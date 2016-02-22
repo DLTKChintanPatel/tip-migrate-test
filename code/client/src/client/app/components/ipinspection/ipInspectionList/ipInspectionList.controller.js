@@ -1,6 +1,5 @@
 'use strict';
 import $log from 'hlog';
-import lodash from 'lodash';
 import IpInspectionController from '../ipinspection.controller';
 
 class IpInspectionListController extends IpInspectionController {
@@ -84,7 +83,7 @@ class IpInspectionListController extends IpInspectionController {
                     this.results.ipList.forEach(row => {
                         ipsnList.push(row.ipsn);
                     });
-                    let uniqueIpsns = lodash.uniq(ipsnList);
+                    //let uniqueIpsns = lodash.uniq(ipsnList);
                     if (uniqueIpsns.length == 1) {
                         if (this.isSerailized && !this.allSerialsHaveInspections) {
                             return;
