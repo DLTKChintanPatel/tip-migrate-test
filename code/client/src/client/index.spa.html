@@ -31,6 +31,13 @@
   <div id="app-container" class="well well-xsm">
     <app></app>
   </div>
-  <script src="app.js"></script>
+  <!-- build:js -->
+
+  <script src="jspm_packages/system.js"></script>
+  <script src="config.js"></script>
+  <script>
+    System.import('./bootstrap').catch(console.error.bind(console));
+  </script>
+  <!-- endbuild -->
 </body>
 </html>
