@@ -9,12 +9,12 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import base64js from 'npm:base64-js@0.0.8/lib/b64.js';
+//import base64js from 'npm:base64-js@1.0.4/lib/b64.js';
 import RestServiceProvider from '../../common/dataservice/restServiceProvider';
 
 let attachmentBarModule = angular.module('attachmentBar', ['ui.router', 'ui.bootstrap']);
     
-attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $filter, $uibModal, $timeout, restService) {
+attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $filter, $uibModal, $timeout, restService, $log) {
     var API_BASE_URL = restService.getUrl();
     
     $scope.attachments = [];
@@ -220,9 +220,15 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         var reader = new FileReader();
         
         reader.onload = (function(evt) {
-                var bytes = new Int8Array(evt.target.result);
-                attachmentUploadDTO.attachment = base64js.fromByteArray(bytes);
-                uploadFile();    
+           var binary = '';
+           var bytes = new Uint8Array(evt.target.result);
+           var len = bytes.byteLength;     
+           for (var i = 0; i < len; i++) {
+                binary += String.fromCharCode( bytes[ i ] );
+            }
+                
+            attachmentUploadDTO.attachment = window.btoa( binary );//base64js.fromByteArray(bytes);
+            uploadFile();    
         });
         
         reader.readAsArrayBuffer(fileRef);      
@@ -238,7 +244,9 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         attachmentUploadDTO.dmsnBusinessUnit = $scope.settings.businessUnit;
         attachmentUploadDTO.docViewed = "F"
         
-        var jsonData = JSON.stringify(attachmentUploadDTO);
+        //var jsonData = JSON.stringify(attachmentUploadDTO);
+        var jsonData = angular.toJson(attachmentUploadDTO);
+        
         var url = API_BASE_URL + "updateAttachment"; 
         
         $http.put(url, jsonData)

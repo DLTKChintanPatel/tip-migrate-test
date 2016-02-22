@@ -24,6 +24,7 @@ System.config({
     "angular-ui-router": "github:angular-ui/ui-router@0.2.15",
     "babel": "npm:babel-core@5.8.34",
     "babel-runtime": "npm:babel-runtime@5.8.34",
+    "base64-js": "npm:base64-js@1.0.4",
     "bootstrap": "github:twbs/bootstrap@3.3.6",
     "capaj/jspm-hot-reloader": "github:capaj/systemjs-hot-reloader@0.3.0",
     "christopherthielen/ui-router-extras": "github:christopherthielen/ui-router-extras@0.1.0",
