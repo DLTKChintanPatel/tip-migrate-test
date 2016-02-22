@@ -16,7 +16,7 @@ class IpInspectionListController extends IpInspectionController {
         this.selectedDescription = null;
         this.allSerialsHaveInspections = null;
         
-        this.isSerailized = super.getUser().getIsSerialized();
+        this.isSerialized = super.getUser().getIsSerialized();
 
         this.activate();
     }
@@ -28,7 +28,7 @@ class IpInspectionListController extends IpInspectionController {
             },
             allowColumnReordering: true,
             allowColumnResizing: true,
-            columns: this.ipService.getIpInspectionListingColumnDefinitions(this.isSerailized),
+            columns: this.ipService.getIpInspectionListingColumnDefinitions(this.isSerialized),
             headerFilter: {
                 visible: true
             },
@@ -73,7 +73,7 @@ class IpInspectionListController extends IpInspectionController {
             },
             wordWrapEnabled: true
         };
-
+        
         this.getGridAndData()
             .then(hasMoreThanOne => {                
                 $log.info('IpInspectionController::hasMoreThanOne() ', hasMoreThanOne);
@@ -83,9 +83,12 @@ class IpInspectionListController extends IpInspectionController {
                     this.results.ipList.forEach(row => {
                         ipsnList.push(row.ipsn);
                     });
-                    //let uniqueIpsns = lodash.uniq(ipsnList);
+                    let uniqueIpsns = this.unique(ipsnList);
                     if (uniqueIpsns.length == 1) {
-                        if (this.isSerailized && !this.allSerialsHaveInspections) {
+                        $log.info("only one unique ipsn was found in the results list.");
+                        $log.info("serialized:", this.isSerialized, ",  allSerialsHaveInspections:", this.allSerialsHaveInspections);
+                        if (this.isSerialized && !this.allSerialsHaveInspections) {
+                            $log.info("Stay on list view because not all serial numbers are used in inspections.")
                             return;
                         }                        
                         this.navToIpInspectionDetail(this.results.ipList[0]);                                                
@@ -97,7 +100,7 @@ class IpInspectionListController extends IpInspectionController {
                 } else {
                     dataToAddToDomain = this.results.ipList;
                     if (angular.isArray(this.results.ipList) && this.results.ipList.length > 0) {
-                        if (this.isSerailized && !this.allSerialsHaveInspections) {
+                        if (this.isSerialized && !this.allSerialsHaveInspections) {
                             return;
                         }                        
                         this.navToIpInspectionDetail(this.results.ipList[0]);                        
@@ -161,7 +164,17 @@ class IpInspectionListController extends IpInspectionController {
         }
         return values;
     }
-
+    unique(aList) {  //#2 from http://jszen.com/best-way-to-get-unique-values-of-an-array-in-javascript.7.html   
+        let usedValues = {};
+        let uniqueList = [];
+        for(let i = 0; i < aList.length; i++) {
+            if (!usedValues[aList[i]]) {
+                usedValues[aList[i]] = true; 
+                uniqueList.push(aList[i]); 
+            }
+        }
+        return uniqueList;
+    };
 
 }
 
