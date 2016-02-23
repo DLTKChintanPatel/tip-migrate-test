@@ -15,7 +15,7 @@ System.config({
 
   map: {
     "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@0.9.3",
-    "DevExpress": "github:allensanborn/bower-devextreme@15.2.5",
+    "DevExpress": "github:tipqa/bower-devextreme@15.2.5.a",
     "angular": "github:angular/bower-angular@1.4.8",
     "angular-animate": "github:angular/bower-angular-animate@1.4.8",
     "angular-mocks": "npm:angular-mocks@1.4.8",
@@ -44,10 +44,6 @@ System.config({
     "toastr": "github:CodeSeven/toastr@2.1.2",
     "github:CodeSeven/toastr@2.1.2": {
       "css": "github:systemjs/plugin-css@0.1.20",
-      "jquery": "github:components/jquery@2.1.4"
-    },
-    "github:allensanborn/bower-devextreme@15.2.5": {
-      "globalize": "github:jquery/globalize@0.1.1",
       "jquery": "github:components/jquery@2.1.4"
     },
     "github:angular-ui/ui-router@0.2.15": {
@@ -104,6 +100,10 @@ System.config({
     },
     "github:necolas/normalize.css@3.0.3": {
       "css": "github:systemjs/plugin-css@0.1.20"
+    },
+    "github:tipqa/bower-devextreme@15.2.5.a": {
+      "jquery": "github:components/jquery@2.1.4",
+      "jquery/globalize": "github:jquery/globalize@0.1.1"
     },
     "github:twbs/bootstrap@3.3.6": {
       "jquery": "github:components/jquery@2.1.4"
