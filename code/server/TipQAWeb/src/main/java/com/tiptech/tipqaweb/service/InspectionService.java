@@ -380,8 +380,6 @@ public class InspectionService {
         if ("T".equals(gBusinessUnit.getActivateOutboundIpInspect()) && ("N".equals(gBusinessUnit.getIpTransType()) || "B".equals(gBusinessUnit.getIpTransType()))) {
             saveGHostTrans(inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), null);
         }
-
-        return inspectionResponseDTO;
     }
 
     private IpNumResult AppendMeasurement(InspectionCriteriaDTO dto, IpNumResult ipNumResult, String serial, long ipsn, int piece, long displayNum) throws Exception {
