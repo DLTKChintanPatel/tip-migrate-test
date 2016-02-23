@@ -612,7 +612,7 @@ public class InspectionDAO extends BaseDAO {
         return ipType;
     }
 
-    public IpType getLatestIpTypeRevision(String typeCode, String businessUnit) throws Exception {
+    public IpType retrieveLatestIpTypeRevision(String typeCode, String businessUnit) throws Exception {
         StringBuilder sql = new StringBuilder(256);
         sql.append(" select * ");
         sql.append(" from IP_TYPE A");
