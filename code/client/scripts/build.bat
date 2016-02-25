@@ -8,6 +8,9 @@ del /Q .\product\*
 rem rmdir .\build /s /q
 echo %time%
 call jspm bundle-sfx src/client/bootstrap product/app.js --skip-source-maps
+
+copy /Y .\src\client\app\app.bak.js .\src\client\app\app.js
+del .\src\client\app\app.bak.js
 REM --minify --skip-source-maps
 echo %time%
 FOR /F %%a in ('git rev-parse head') do set githash=%%a

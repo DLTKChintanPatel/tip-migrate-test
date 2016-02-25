@@ -106,7 +106,7 @@ class TcDetailService
                         var data = options.data.traceBySerialNumber;
                         $log.info('SerialNumber', options.data);
                         if (data == 'T' ) {
-                            container.css('background-color', '#0099FF');
+                            container.css('background-color', '#3693F8');
                             //container.addClass('ge-blue-background');  Gets overridden every even row.
                             // container.css('background-color', '#01FFFF');
                         }
@@ -120,7 +120,7 @@ class TcDetailService
                     cellTemplate: function (container, options) {
                         var data = options.data.traceByLotCode ;
                         if (data == 'T') {
-                            container.css('background-color', '#0099FF');
+                            container.css('background-color', '#3693F8');
                             //container.addClass('ge-blue-background');  Gets overridden every even row.
                             // container.css('background-color', '#01FFFF');
                         }
@@ -134,7 +134,7 @@ class TcDetailService
                     cellTemplate: function (container, options) {
                         var data = options.data.traceByHeatCode;
                         if(data == 'T'){
-                            container.css('background-color', '#0099FF');
+                            container.css('background-color', '#3693F8');
                             //container.addClass('ge-blue-background');  Gets overridden every even row.
                             // container.css('background-color', '#01FFFF');
                         }
