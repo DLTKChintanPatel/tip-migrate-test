@@ -6,11 +6,13 @@ powershell -command "& {(Get-Content .\src\client\app\app.js) | ForEach-Object {
 REM sed -i "s#restServiceProvider.setBaseUrl('http://localhost:8080');#restServiceProvider.setBaseUrl('');#" .\src\client\app\app.js
 del /Q .\product\*
 rem rmdir .\build /s /q
-call jspm bundle-sfx src/client/bootstrap product/app.js --minify --skip-source-maps
+echo %time%
+call jspm bundle-sfx src/client/bootstrap product/app.js --skip-source-maps
 REM --minify --skip-source-maps
+echo %time%
 FOR /F %%a in ('git rev-parse head') do set githash=%%a
 copy .\product\app.js .\product\temp.js
-echo /* Build Date: %date% %time% scm hash: %githash% */ > .\build\app.js
+echo /* Build Date: %date% %time% scm hash: %githash% */ > .\product\app.js
 type .\product\temp.js >> .\product\app.js
 del .\product\temp.js
 copy /Y product\app.js ..\source\TipQABase\TipQAWeb\src\main\webapp\views
