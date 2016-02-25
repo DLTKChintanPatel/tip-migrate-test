@@ -7,6 +7,7 @@
         <version>1.0.0</version>
     </parent>
     <artifactId>TipQADataModel</artifactId>
+    <version>1.0.0</version>
     <packaging>jar</packaging>
     <repositories>
         <repository>

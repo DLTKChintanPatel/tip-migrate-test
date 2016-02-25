@@ -9,6 +9,8 @@ import java.util.Date;
 import java.util.Objects;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,6 +22,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository
 @Transactional
 public class AgingDAO extends BaseDAO {
+    
+    @Autowired
+    private SessionFactory sessionFactory;    
   
     public Date getPreviousActionDate(String module, long sequenceNumber, String businessUnit) {
         String agingTableName = module + "_AGING";

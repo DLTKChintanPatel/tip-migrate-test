@@ -132,6 +132,9 @@ public class WOStatusDAO extends BaseDAO{
             sql.append("    AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder))))");
         }
 
+        if (partNum != null){
+            sql.append("AND N.NC_PN = :partNum \n");
+        }
         sql.append("AND N.BUSINESS_UNIT = :businessUnit AND N.NC_STATUS <> 'VD'  \n");
         sql.append("ORDER BY N.NCSN \n");
         //Get current session and create query:
@@ -144,7 +147,7 @@ public class WOStatusDAO extends BaseDAO{
             query.setParameter("operation", operation);            
             query.setParameter("stepOrder", stepOrder);
             query.setParameter("subStepOrder", subStepOrder);
-        }
+        } 
         if (partNum != null){
             query.setParameter("partNum", partNum);
         }

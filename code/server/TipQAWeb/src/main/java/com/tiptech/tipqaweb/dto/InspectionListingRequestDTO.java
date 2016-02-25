@@ -205,7 +205,7 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
     public boolean validate() throws Exception {
         
         boolean result = super.validate();
-        if (result) {
+        if (result && (ipsn == 0)) {
             /**
              * Login ID, Business Unit, order num, operation,
              * step order, sub step order, serials, lot quantity, and 
@@ -215,7 +215,7 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
              */
             if ((getBusinessUnit() == null) || (orderNum == null) || (operation == null)
                     || (stepOrder == null) || (subStepOrder == null) //|| (serials == null)
-                    || (lotQty == null) || (ipType == null)) {
+                    || (lotQty == null && serials == null) || (ipType == null)) {
                 StringBuffer message = new StringBuffer(500)
                         .append("IPInspection request expects a value for the following : ")
                         .append("\nReceived the values :")
