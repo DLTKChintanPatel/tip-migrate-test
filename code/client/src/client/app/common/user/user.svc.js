@@ -57,6 +57,17 @@ class UserService {
         $log.info('Login got ', angular.fromJson(this.userData));
        // $log.info('Login got ', JSON.stringify(this.userData));
 
+        angular.element('#userCountMessage').modal('show');
+        angular.element('#userCountMessage').find('#body').html(this.userData.message);
+        setTimeout(function() {
+            angular.element('#userCountMessage').modal('hide');
+        }, 5000);
+        // throw "User count exceeded.";
+
+        if (!this.userData.isAuthenticated) {
+            throw this.userData.message;
+        }
+
         if (!this.userData.isAuthenticated) {
             throw this.userData.message;
         }

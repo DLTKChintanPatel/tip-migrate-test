@@ -115,12 +115,14 @@ class IpinspectiondetailController extends IpInspectionController {
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
-                this.saveInspection();
+                super.handleFrameClosing();
+//                this.saveInspection();
             }            
         }
         this.unloadHandler = (event) => {
             $log.info("CAPTURED unload.");
-            this.saveInspection();
+            super.handleFrameClosing();
+            //this.saveInspection();
         }
         if(window.addEventListener){
             window.addEventListener("message", this.messageHandler, false);
@@ -140,7 +142,6 @@ class IpinspectiondetailController extends IpInspectionController {
             //     event.preventDefault();
             // }           
         });
-        
                 
         this.activate();
     }
@@ -391,7 +392,9 @@ class IpinspectiondetailController extends IpInspectionController {
         if (!ok) {row.failed = true} 
         return !ok;
     }
-
+    save() {
+        this.saveInspection();
+    }
     saveInspection() {
         $log.info('saveRecord');
         $('#gridContainer').dxDataGrid('instance').saveEditData();

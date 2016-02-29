@@ -118,6 +118,15 @@ class ComponentController {
         settings.businessUnit = userData.businessUnit;
         //settings.attachmentGrp = 0;
     }
+    handleFrameClosing(){
+        this.save();
+        this.logout();
+    };       
+    save() {};
+    logout() {
+        $log.info('Do Logout.');
+        //dataservice.logout();  //pass user.loginId?
+    };
 
 }
 
