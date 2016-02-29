@@ -1,6 +1,8 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
 public class SingleCommonCriteriaLookupRequestDTO extends BaseDTO{
     
     private String businessUnit;

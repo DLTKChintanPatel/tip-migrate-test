@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.WOTCRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WOIPRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WONCRecordsDTO;

@@ -1,5 +1,6 @@
 package com.tiptech.tipqaweb.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.io.Serializable;
 
 public class UserLoginRequestDTO extends BaseDTO implements Serializable {

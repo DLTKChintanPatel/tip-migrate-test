@@ -1,6 +1,7 @@
 
 package com.tiptech.tipqaweb.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.Date;
 
 public class NonconformanceTaskSaveResponseDTO extends BaseDTO{
