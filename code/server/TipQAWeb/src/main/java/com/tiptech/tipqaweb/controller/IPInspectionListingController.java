@@ -1,11 +1,10 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaweb.dto.InspectionListingResponseDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaweb.service.ReceivingInspectionListingService;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,10 +36,10 @@ public class IPInspectionListingController {
                                         req.getSerials());
             return response;
         } catch (Throwable e) {
-            e.printStackTrace();            
             logger.error(e.getMessage(), e);
             InspectionListingResponseDTO response = new InspectionListingResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
     }

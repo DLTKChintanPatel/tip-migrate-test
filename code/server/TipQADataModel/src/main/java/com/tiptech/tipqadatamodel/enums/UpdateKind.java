@@ -10,5 +10,5 @@ package com.tiptech.tipqadatamodel.enums;
  * @author rjw
  */
 public enum UpdateKind {
-    Insert, Update, Delete
+    Insert, Update, Delete, MoveGroup
 }

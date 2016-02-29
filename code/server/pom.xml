@@ -3,15 +3,18 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.tiptech</groupId>
     <artifactId>TipQABase</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0.0</version>
     <packaging>pom</packaging>
+    <organization>
+        <name>TIP Technologies, Inc.</name>
+    </organization>
     <properties>
+        <buildNumber>128</buildNumber>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <org.springframework-version>4.2.2.RELEASE</org.springframework-version>
         <spring-security-web-version>4.0.2.RELEASE</spring-security-web-version>
         <commons-dbcp2-version>2.0</commons-dbcp2-version>
-        <jcl.slf4j.version>1.7.12</jcl.slf4j.version>
-                        
+        <jcl.slf4j.version>1.7.12</jcl.slf4j.version>                        
         <!-- deploy stuff -->
         <!-- the user/password has to be in your tomcat.users.xml -->
         <!-- <user username="deploy" password="deploy#!" roles="standard,manager-script,manager-jmx"/>-->
@@ -25,7 +28,12 @@
         <maven.compiler.target>1.8</maven.compiler.target>
         <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.build.timestamp.format>yyyy.MMMMMMMMM.dd HH:mm z</maven.build.timestamp.format>        
     </properties>
+    <!--<scm>
+        <connection>scm:git:ssh://git@10.0.0.35:/~git/source.git</connection>
+        <developerConnection>scm:git:ssh://git@10.0.0.35:/~git/source.git</developerConnection>
+    </scm>-->
     <dependencies>
         <dependency>
             <groupId>org.apache.commons</groupId>
@@ -126,12 +134,39 @@
                     </compilerArguments>
                 </configuration>
             </plugin>
+          <!--  <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>buildnumber-maven-plugin</artifactId>
+            <version>1.4</version>
+            <executions>
+                <execution>
+                    <phase>validate</phase>
+                    <goals>
+                        <goal>create</goal>
+                    </goals>
+                </execution>
+            </executions>
+               <configuration>
+                   <format>1.0.{0, number}</format>
+                   <items>
+                       <item>buildNumber0</item>
+                   </items>                     
+                 <doCheck>false</doCheck>
+                 <doUpdate>false</doUpdate>
+                </configuration>
+            </plugin> -->          
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
                 <version>2.6</version>
                 <configuration>
                     <failOnMissingWebXml>false</failOnMissingWebXml>
+                    <archive>
+                        <manifestEntries>
+                            <Build-Date>${maven.build.timestamp}</Build-Date>
+                            <Build-Number>${buildNumber}</Build-Number>
+                        </manifestEntries>
+                    </archive>
                 </configuration>
             </plugin>
             <plugin>

@@ -4,6 +4,7 @@ package com.tiptech.tipqaweb.dto;
 import com.tiptech.tipqadatamodel.dto.WOTCRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WOIPRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WONCRecordsDTO;
+import java.util.ArrayList;
 import java.util.List;
 
 public class WOStatusResponseDTO extends BaseDTO{
@@ -11,6 +12,12 @@ public class WOStatusResponseDTO extends BaseDTO{
     private List<WONCRecordsDTO> nc;
     private List<WOTCRecordsDTO> tc;
 
+    public WOStatusResponseDTO() {
+        super();
+        this.ip = new ArrayList<>();
+        this.nc = new ArrayList<>();
+        this.tc = new ArrayList<>();
+    }
     public List<WOIPRecordsDTO> getIp() {
         return ip;
     }

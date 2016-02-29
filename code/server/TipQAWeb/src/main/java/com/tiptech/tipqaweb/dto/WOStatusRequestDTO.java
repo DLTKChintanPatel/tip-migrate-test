@@ -77,4 +77,28 @@ public class WOStatusRequestDTO extends BaseDTO{
     public void setPartNum(String partNum) {
         this.partNum = partNum;
     }
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result = super.validate();
+        if (result) {
+            /**
+             * Login ID, Business Unit and order num cannot be null. They are
+             * mandatory for WO status request. Login ID has already been
+             * validated
+             */
+            if ((businessUnit == null) || (orderNum == null)) {
+                StringBuffer message = new StringBuffer(500)
+                        .append("Work Order status functionality expects a value for Business Unit and WO number.")
+                        .append("\nReceived the values :")
+                        .append("\nBusiness Unit : " + businessUnit)
+                        .append("\nWO Number : " + orderNum);
+                throw new IllegalArgumentException(message.toString());
+
+            }
+            result = true;
+        }
+        return result;
+    }
+
 }

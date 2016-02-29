@@ -13,9 +13,10 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private String inspStatus;
     private BigDecimal qtyAccepted;
     private BigDecimal qtyRejected;
+    private BigDecimal qtyMrb;
     private String whoModified;
     private Date dateModified;
-    private long revision;
+    //private long revision;
     private String hostOrderNumber;
     private List<InspectionSaveCritDTO> ipCrit;
     private List<SerialNumberSaveDTO> serialNumbers;
@@ -92,13 +93,13 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
         this.dateModified = dateModified;
     }
 
-    public long getRevision() {
-        return revision;
-    }
-
-    public void setRevision(long revision) {
-        this.revision = revision;
-    }
+//    public long getRevision() {
+//        return revision;
+//    }
+//
+//    public void setRevision(long revision) {
+//        this.revision = revision;
+//    }
 
     public String getHostOrderNumber() {
         return hostOrderNumber;
@@ -123,5 +124,12 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     public void setSerialNumbers(List<SerialNumberSaveDTO> serialNumbers) {
         this.serialNumbers = serialNumbers;
     }
+    
+    public BigDecimal getQtyMrb() {
+        return qtyMrb;
+    }
 
+    public void setQtyMrb(BigDecimal qtyMrb) {
+        this.qtyMrb = qtyMrb;
+    }
 }

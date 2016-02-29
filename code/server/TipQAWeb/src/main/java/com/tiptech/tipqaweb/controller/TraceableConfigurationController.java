@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationGetRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationGetResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationPickListRequestDTO;
@@ -155,7 +156,7 @@ public class TraceableConfigurationController {
         try {
             return deviceApprovalService.getDeviceApproval(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             DeviceApprovalResponseDTO response = new DeviceApprovalResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
@@ -164,7 +165,7 @@ public class TraceableConfigurationController {
 
     @RequestMapping(value = "/approveDeviceApproval", method = RequestMethod.PUT)
     public @ResponseBody
-    DeviceApprovalResponseDTO approveDeviceApproval(@RequestBody DeviceApprovalRequestDTO req) {
+    DeviceApprovalResponseDTO approveDeviceApproval(@RequestBody ApproveDeviceApprovalRequestDTO req) {
         try {
             return deviceApprovalService.approveDeviceApproval(req);
         } catch (Exception e) {

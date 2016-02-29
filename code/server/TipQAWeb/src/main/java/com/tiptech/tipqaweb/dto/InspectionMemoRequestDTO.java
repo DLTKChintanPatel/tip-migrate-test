@@ -9,12 +9,13 @@ package com.tiptech.tipqaweb.dto;
  *
  * @author avmin
  */
-public class InspectionMemoRequestDTO  extends UserLoginResponseDTO{
+public class InspectionMemoRequestDTO {
     private String critType;
     private long critSN;
     private String critCode;
     private long critRev;
     private String businessUnit;
+    private String reqCritApproval;
     
     private MemoRequestDTO memoRequestDTO;
 
@@ -66,4 +67,11 @@ public class InspectionMemoRequestDTO  extends UserLoginResponseDTO{
         this.businessUnit = businessUnit;
     }
 
+    public String getReqCritApproval() {
+        return reqCritApproval;
+    }
+
+    public void setReqCritApproval(String reqCritApproval) {
+        this.reqCritApproval = reqCritApproval;
+    }
 }

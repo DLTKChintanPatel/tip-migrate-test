@@ -9,7 +9,7 @@ public class SingleCommonCriteriaLookupResponseDTO extends BaseDTO{
     private String critCode;
     private Long critRev;
     private String critDesc;
-    private String businessUnit;
+    private String originatingBusinessUnit;
     private Boolean measurementRequired;
     private BigDecimal specMin;
     private BigDecimal specMax;
@@ -31,7 +31,7 @@ public class SingleCommonCriteriaLookupResponseDTO extends BaseDTO{
         this.critCode = singleCriteria.getCritCode();
         this.critRev = singleCriteria.getCritRev();
         this.critDesc = singleCriteria.getCritDesc();
-        this.businessUnit = singleCriteria.getBusinessUnit();
+        this.originatingBusinessUnit = singleCriteria.getOriginatingBusinessUnit();
         this.measurementRequired = ("T".equals(singleCriteria.getMeasurementReq()));
         this.specMin = singleCriteria.getSpecMin();
         this.specMax = singleCriteria.getSpecMax();
@@ -71,12 +71,12 @@ public class SingleCommonCriteriaLookupResponseDTO extends BaseDTO{
         this.critDesc = critDesc;
     }
 
-    public String getBusinessUnit() {
-        return businessUnit;
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
     }
 
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
     }
 
     public Boolean getMeasurementRequired() {

@@ -28,12 +28,13 @@ public class NextIdGenerator {
         cr.setLockMode(LockMode.PESSIMISTIC_WRITE);
         ZNextId zNextId = (ZNextId)cr.uniqueResult();
         if (zNextId == null) {
-            SQLQuery query = session.createSQLQuery("Select max(z_next_id_pk) from z_next_id");
-            BigDecimal maxId = (BigDecimal) query.uniqueResult();
-            zNextId = new ZNextId(maxId.longValue(),tableName, fieldName, 0, businessUnit);
+            zNextId = new ZNextId(0, tableName, fieldName, 1, businessUnit);
+            session.save(zNextId);
+        } else {
+            Long nextId = zNextId.getNextId();
+            zNextId.setNextId(nextId + anIncrement);
+//            session.update(zNextId);
         }
-        Long nextId = zNextId.getNextId();
-        zNextId.setNextId(nextId + anIncrement);
         return zNextId;
     }
 }

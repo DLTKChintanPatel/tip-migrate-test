@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaweb.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqaweb.service.NonconformanceListService;
@@ -22,14 +23,17 @@ public class NonconformanceListController {
     
     @RequestMapping(value = "/getNonconformanceList", method = RequestMethod.PUT)
     public NonconformanceListResponseDTO getNonconformanceList(@RequestBody NonconformanceListRequestDTO request) {
+        NonconformanceListResponseDTO response = null;
         try {
-            NonconformanceListResponseDTO response = nonconformanceListService.getNonconformanceList(request);
-            return response;
+            if (request.validate()) {
+                response = nonconformanceListService.getNonconformanceList(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new NonconformanceListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-    }   
+        return response;
+    }
 }

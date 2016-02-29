@@ -32,14 +32,14 @@ public class BaseDAO {
         return getNext(tableName, businessUnit, fieldId, session, 1);
     }
     
-    public ZNextId getNext(String tableName, String businessUnit, String fieldId, Session session, long anIncrement) {
+    public synchronized ZNextId getNext(String tableName, String businessUnit, String fieldId, Session session, long anIncrement) {
         NextIdGenerator nextIdGenerator = nextIdGeneratorFactory.getNextIdGenerator(tableName, businessUnit, fieldId);
         ZNextId zNextId = nextIdGenerator.getNext(session, anIncrement);
         return zNextId;
     }
     
     public void saveNext(ZNextId zNextId, Session session) {
-        session.saveOrUpdate(zNextId);
+        //session.saveOrUpdate(zNextId);
     }
 
 }

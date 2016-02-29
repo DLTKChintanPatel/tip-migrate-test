@@ -51,7 +51,8 @@ public class MemosDAO extends BaseDAO {
 
         NextIdGenerator nidg = idFactory.getNextIdGenerator(tablename, businessUnit, "MTSN");
         Session session = sessionFactory.getCurrentSession();
-        return nidg.getNext(session, 1).getNextId();
+        long nextId = nidg.getNext(session, 1).getNextId();
+        return nextId;
     }
 
     public MemoTextIntfc getMemoText(String moduleType, String rStatus, String businessUnit, long mtsn) {
@@ -125,7 +126,7 @@ public class MemosDAO extends BaseDAO {
 
         long memoSN = 0;
 
-        if (!text.isEmpty()) {
+        if (text != null && !text.isEmpty()) {
             //Get a new memo sequence number
             memoSN = getMemoSN(moduleType, "", businessUnit);
             //Next insert the memo

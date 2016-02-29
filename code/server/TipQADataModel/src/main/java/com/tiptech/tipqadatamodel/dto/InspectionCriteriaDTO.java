@@ -17,6 +17,9 @@ public class InspectionCriteriaDTO {
     private String loginID;
     private String skillLevel;
     private Long sampleSize;
+    private BigDecimal aql;
+    private String planCode;
+    private Long percentQty;
     private boolean measurementRequired;
     private String toleranceType;
     private String measurementType;
@@ -35,7 +38,7 @@ public class InspectionCriteriaDTO {
     private String operationStatus;
     private String defectCode;
     private String result;
-    private Long resultMTSN;
+    private Long resultMtsn;
     private String instructions;
     private Long instructionsMTSN;
     private Long blankInstructionsMTSN;
@@ -54,7 +57,7 @@ public class InspectionCriteriaDTO {
     private long pk;
 
     public Long getCritSN() {
-        return critSN;
+        return critSN == null ? 0 : critSN;
     }
 
     public void setCritSN(Long critSN) {
@@ -293,12 +296,12 @@ public class InspectionCriteriaDTO {
         this.result = result;
     }
 
-    public Long getResultMTSN() {
-        return resultMTSN;
+    public Long getResultMtsn() {
+        return resultMtsn;
     }
 
-    public void setResultMTSN(Long resultMTSN) {
-        this.resultMTSN = resultMTSN;
+    public void setResultMtsn(Long resultMtsn) {
+        this.resultMtsn = resultMtsn;
     }
 
     public String getInstructions() {
@@ -342,7 +345,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getCritGroupOrder() {
-        return critGroupOrder;
+        return critGroupOrder == null ? 0 : critGroupOrder;
     }
 
     public void setCritGroupOrder(Long critGroupOrder) {
@@ -350,7 +353,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getCritCodeOrder() {
-        return critCodeOrder;
+        return critCodeOrder == null ? 0 : critCodeOrder;
     }
 
     public void setCritCodeOrder(Long critCodeOrder) {
@@ -429,4 +432,27 @@ public class InspectionCriteriaDTO {
         this.pk = pk;
     }
 
+    public BigDecimal getAql() {
+        return aql;
+    }
+
+    public void setAql(BigDecimal aql) {
+        this.aql = aql;
+    }
+
+    public String getPlanCode() {
+        return planCode;
+    }
+
+    public void setPlanCode(String planCode) {
+        this.planCode = planCode;
+    }
+
+    public Long getPercentQty() {
+        return percentQty;
+    }
+
+    public void setPercentQty(Long percentQty) {
+        this.percentQty = percentQty;
+    }
 }

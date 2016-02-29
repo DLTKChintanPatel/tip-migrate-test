@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import java.util.ArrayList;
@@ -99,6 +100,31 @@ public class PropertyHelperTest {
         assertEquals("T", result.getAllowCompleteBesidesAssign());
         assertEquals("2", result.getAllowTaskPlanWoSkill());
 
+    }
+
+    /**
+     * Test of checkPropertyValueByName method, of class PropertyHelper.
+     */
+    @Test
+    public void testCheckPropertyStringValueByName() {
+        System.out.println("checkPropertyStringValueByName");
+        
+        AcIds record = new AcIds();
+        
+        record.setReceiveNcEmail("T");
+        
+        
+        String aPropertyName = "receiveNCEmail";
+        String aValue = "T";
+        
+        boolean expResult = true;
+        boolean result = PropertyHelper.checkPropertyValueByName(record, aPropertyName, aValue);
+        assertEquals(expResult, result);
+        
+        aValue = "F";
+        expResult = false;
+        result = PropertyHelper.checkPropertyValueByName(record, aPropertyName, aValue);
+        assertEquals(expResult, result);
     }
     
 }

@@ -5,10 +5,12 @@ public class CommonCriteriaLookupDTO extends BaseDTO{
 
     private String critCode;
     private String critDesc;
+    private String businessUnit;
     
     public CommonCriteriaLookupDTO(Object[] queryResult){
         this.critCode = (String)queryResult[0];
         this.critDesc = (String)queryResult[1];
+        this.businessUnit = (String)queryResult[2];                
     }
 
     public String getCritCode() {
@@ -25,5 +27,13 @@ public class CommonCriteriaLookupDTO extends BaseDTO{
 
     public void setCritDesc(String critDesc) {
         this.critDesc = critDesc;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 }

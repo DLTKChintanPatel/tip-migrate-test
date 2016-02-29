@@ -19,6 +19,8 @@ import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.dto.NCTypeDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaweb.dto.BaseDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseResponseDTO;
@@ -74,7 +76,13 @@ public class NonconformanceClosureService {
     private SnProcService snProcService;
     
     @Autowired
-    private DateUtils dateUtils;    
+    private DateUtils dateUtils;  
+    
+    @Autowired
+    private AgingService agingService;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
         String businessUnit = request.getBusinessUnit();
@@ -134,11 +142,15 @@ public class NonconformanceClosureService {
             closeMtsn = memosDAO.updateMemo("NC", closureText, businessUnit, closeMtsn);
         }
         response.setCloseMtsn(closeMtsn);
-        response.setRevision(revision+1);
+        response.setRevision(revision+1);        
         boolean result = nonconformanceClosureDAO.updateNCLineCls(ncLineClsPk, closeMtsn, isTextRevised, revision, loginId, attachmentGrp);
         if (!result){
             response.setMessage("Memo failed to update.");
         }
+        Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
+        nonconformToUpdate.setNcWhoResp(request.getNcWhoResp());
+        nonconformanceClosureDAO.commitChanges(nonconformToUpdate);        
+        
         return response;
     }
     
@@ -176,6 +188,7 @@ public class NonconformanceClosureService {
         }
         //Get and update nonconform table row:
         Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
+        String originalStatus = nonconformToUpdate.getNcStatus();
         nonconformToUpdate.setNcStatus("CLS");
         nonconformToUpdate.setNcDateCls(dateUtils.getCurrentDBDate());
         nonconformToUpdate.setNcDeptResp(userDAO.getDeptForUser(businessUnit, loginId));
@@ -210,9 +223,11 @@ public class NonconformanceClosureService {
                         if ("T".equals(ipTypeParameters[0])){//Index 0 of list corresponds to createSnTransRecord.
                             BaseDTO snResponse = WriteSnTestInspectRecord(nonconformToUpdate, ipInspection, masterBusinessUnit,
                                     affectedSerial[0].toString(), affectedSerial[1].toString());
+                            
                             if (snResponse != null && snResponse.getMessage() != null) {                               
                                 response.setSuccess("F");
                                 response.setErrorMessage("WriteSnTestInspectRecord failed: " + snResponse.getMessage());
+                                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                                 return response;
                             }
                         }
@@ -230,7 +245,7 @@ public class NonconformanceClosureService {
                 }
                 //Commit any changed to ipInspection.
                 nonconformanceClosureDAO.commitChanges(ipInspection);
-                if (nonconformanceClosureDAO.queryRecordAudit(businessUnit, ncsn, revision) == null){
+                if (nonconformanceClosureDAO.queryRecordAudit(businessUnit, nonconformToUpdate.getModLinkSn(), ipInspection.getRevision()) == null){
                     nonconformanceClosureDAO.updateRecordAudit(ipInspection);
                 }
                 recordLockingService.unLockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
@@ -240,6 +255,11 @@ public class NonconformanceClosureService {
         nonconformToUpdate.setLastEscLoginid("");
         nonconformToUpdate.setEscsn(null);
         nonconformanceClosureDAO.commitChanges(nonconformToUpdate);
+        
+        agingService.saveAgingInfo("NC", nonconformToUpdate.getNcsn(), originalStatus, nonconformToUpdate.getNcStatus(), 
+                            nonconformToUpdate.getNcWhoResp(), nonconformToUpdate.getNcDeptResp(), nonconformToUpdate.getNcRev(),
+                            null, userInfo.getLoginId(), nonconformToUpdate.getBusinessUnit());
+        
         response.setSuccess("T");
         return response;
     }
@@ -306,37 +326,46 @@ public class NonconformanceClosureService {
     public void recordAgingInfo(){}//Stub to be implemented later.
     
     private void pushHeaderInfoToResponse(Nonconform nonconform, NonconformCloseResponseDTO response) throws Exception{
-        response.setNcnumber(nonconform.getNcnumber());
-        response.setNonconformPk(nonconform.getNonconformPk());
-        response.setNcsn(nonconform.getNcsn());
-        response.setNcPn(nonconform.getNcPn());
-        response.setNcStatus(nonconform.getNcStatus());
-        response.setNcWhoResp(nonconform.getNcWhoResp());
-        response.setNcSummary(nonconform.getNcSummary());
-        response.setNcInspector(nonconform.getNcInspector());
-        response.setNcQtyNc(nonconform.getNcQtyNc());
-        response.setNcLotQty(nonconform.getNcLotQty());
-        response.setNcQtyInsp(nonconform.getNcQtyInsp());
-        response.setOperationCode(nonconform.getOperationCode());
-        response.setStepOrder(nonconform.getStepOrder());
-        response.setStepOrderSub(nonconform.getStepOrderSub());
-        response.setNcCommodity(nonconform.getNcCommodity());
-        response.setNcPartCriticality(nonconform.getNcPartCriticality());
-        response.setNcLocation(nonconform.getNcLocation());
-        response.setWorkOrder(nonconform.getWorkOrder());
-        response.setNcFactoryCode(nonconform.getNcFactoryCode());
-        response.setNcProgramcode(nonconform.getNcProgramcode());
-        response.setBusinessUnit(nonconform.getBusinessUnit());
-        response.setWhoModified(nonconform.getWhoModified());
-        response.setDateModified(nonconform.getDateModified());
-        response.setNextEscDate(nonconform.getNextEscDate());
-        response.setLastEscLoginid(nonconform.getLastEscLoginid());
-        response.setRevision(nonconform.getRevision());
-        response.setTaskPlanComplete(nonconform.getTaskPlanComplete());
-        response.setNcLotControlled(nonconform.getNcLotControlled());
-        response.setEscsn(nonconform.getEscsn());
-        response.setNcDeptResp(nonconform.getNcDeptResp());
-        response.setModLinkFrom(nonconform.getModLinkFrom());
-        response.setModLInkSN(nonconform.getModLinkSn());
+        PropertyHelper.copyProperties(nonconform, response, PropertyHelper.getNullPropertyNames(nonconform));
+        
+        response.setNcPnDesc(nonconformanceService.getPartDescription(response.getNcPn(), response.getBusinessUnit()));
+//        response.setNcnumber(nonconform.getNcnumber());
+//        response.setNonconformPk(nonconform.getNonconformPk());
+//        response.setNcsn(nonconform.getNcsn());
+//        response.setNcPn(nonconform.getNcPn());
+//        response.setNcStatus(nonconform.getNcStatus());
+//        response.setNcWhoResp(nonconform.getNcWhoResp());
+//        response.setNcSummary(nonconform.getNcSummary());
+//        response.setNcInspector(nonconform.getNcInspector());
+//        response.setNcQtyNc(nonconform.getNcQtyNc());
+//        response.setNcLotQty(nonconform.getNcLotQty());
+//        response.setNcQtyInsp(nonconform.getNcQtyInsp());
+//        response.setOperationCode(nonconform.getOperationCode());
+//        response.setStepOrder(nonconform.getStepOrder());
+//        response.setStepOrderSub(nonconform.getStepOrderSub());
+//        response.setHoldOperationCode(nonconform.getHoldOperationCode());
+//        response.setHoldStepOrder(nonconform.getHoldStepOrder());
+//        response.setHoldStepOrderSub(nonconform.getHoldStepOrderSub());
+//        response.setReworkOperationCode(nonconform.getReworkOperationCode());
+//        response.setReworkStepOrder(nonconform.getReworkStepOrder());
+//        response.setReworkStepOrderSub(nonconform.getReworkStepOrderSub());
+//        response.setNcCommodity(nonconform.getNcCommodity());
+//        response.setNcPartCriticality(nonconform.getNcPartCriticality());
+//        response.setNcLocation(nonconform.getNcLocation());
+//        response.setWorkOrder(nonconform.getWorkOrder());
+//        response.setNcFactoryCode(nonconform.getNcFactoryCode());
+//        response.setNcProgramcode(nonconform.getNcProgramcode());
+//        response.setBusinessUnit(nonconform.getBusinessUnit());
+//        response.setWhoModified(nonconform.getWhoModified());
+//        response.setDateModified(nonconform.getDateModified());
+//        response.setNextEscDate(nonconform.getNextEscDate());
+//        response.setLastEscLoginid(nonconform.getLastEscLoginid());
+//        response.setRevision(nonconform.getRevision());
+//        response.setTaskPlanComplete(nonconform.getTaskPlanComplete());
+//        response.setNcLotControlled(nonconform.getNcLotControlled());
+//        response.setEscsn(nonconform.getEscsn());
+//        response.setNcDeptResp(nonconform.getNcDeptResp());
+//        response.setModLinkFrom(nonconform.getModLinkFrom());
+//        response.setModLInkSN(nonconform.getModLinkSn());
     }
 }

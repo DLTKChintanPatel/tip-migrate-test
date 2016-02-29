@@ -115,28 +115,21 @@ public class TransactionDAO extends BaseDAO {
         return scrapCount;
     }
 
-    public void saveIpTransact(IpRecord ipRecord, List<String> serialList) throws Exception {
+/*    
+    public void saveIpTransact(IpRecord ipRecord, List<IpTransact> serialList) throws Exception {
         Transaction tx = null;
         Session session = null;
-        for (String serial : serialList) {
+        for (IpTransact serial : serialList) {
             try {
                 session = sessionFactory.openSession();
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
-                IpTransact ipTransact = new IpTransact();
-                ipTransact.setIpsn(ipRecord.getIpsn());
-                ipTransact.setBusinessUnit(ipRecord.getBusinessUnit());
-                ipTransact.setQuantity(new BigDecimal(1L));
-                ipTransact.setSerialNum(serial);
-                ipTransact.setDateTransact(dateUtils.getCurrentDBDate());
-                ipTransact.setUidConfirmed("F");
-                ipTransact.setRStatus("A");
-                ipTransact.setMrpStatus("O");
 
                 ZNextId ipTransactNext = getNext("IP_TRANSACT", ipRecord.getBusinessUnit(), "IP_TRANSACT_SN", session);
-                ipTransact.setIpTransactSn(ipTransactNext.getNextId());
+                serial.setIpTransactSn(ipTransactNext.getNextId());
+                
                 saveNext(ipTransactNext, session);
-                session.save(ipTransact);
+                session.save(serial);
                 if (!tx.wasCommitted()) {
                     tx.commit();
                 }
@@ -149,7 +142,7 @@ public class TransactionDAO extends BaseDAO {
             }
         }
     }
-
+*/
     public void saveIpTransact(IpTransact ipTransact) throws Exception {
         Transaction tx = null;
         ZNextId ipTransactNext = null;

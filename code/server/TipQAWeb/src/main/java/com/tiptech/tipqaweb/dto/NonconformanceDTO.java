@@ -22,7 +22,6 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private NcType ncTypeObject; 
     private NcPwadmin ncPwadminObject;
 
-
     public List<TraceableElementDTO> getSerialMaster() {
         return serialMaster;
     }

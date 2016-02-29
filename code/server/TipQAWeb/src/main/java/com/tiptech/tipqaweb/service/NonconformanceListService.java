@@ -16,7 +16,8 @@ public class NonconformanceListService {
     @Autowired
     private NonconformanceListDAO nonconformanceListDAO;
     
-    public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{      
+    public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{   
+        String atRework = request.getAtRework();
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String orderNum = request.getOrderNum();
@@ -24,7 +25,7 @@ public class NonconformanceListService {
         String stepOrder = request.getStepOrder();
         String subStepOrder = request.getSubStepOrder();
         String partNum = request.getPartNum();
-        List<String> serialsList = request.getSerials();
+        List<String> serialsList = request.getSerialsList();
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) businessUnit = null;
         if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
@@ -33,6 +34,9 @@ public class NonconformanceListService {
         if ("".equals(stepOrder)) stepOrder = null;
         if ("".equals(subStepOrder)) subStepOrder = null;
         if ("".equals(partNum)) partNum = null;
+        if (serialsList != null){
+            if (serialsList.isEmpty()) serialsList = null;
+        }        
         //Convert serialsList to string format expected by DAO:
         String serials = "";
         if (serialsList != null){    
@@ -47,7 +51,7 @@ public class NonconformanceListService {
             serials = null;
         }
         NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
-        response.setNonconformanceList(nonconformanceListDAO.getNonconformanceList(businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum));
+        response.setNonconformanceList(nonconformanceListDAO.getNonconformanceList(atRework, businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum));
         return response;
     }
 }

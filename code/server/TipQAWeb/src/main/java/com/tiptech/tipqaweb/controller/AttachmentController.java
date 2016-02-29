@@ -3,6 +3,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqaweb.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaweb.service.AttachmentsService;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -101,6 +102,16 @@ public class AttachmentController {
             AttachmentResponseDTO response = new AttachmentResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
+        }
+    }
+    
+    @RequestMapping(value = "/copyAttachments", method = RequestMethod.PUT)
+    public @ResponseBody long copyAttachments(@RequestBody AttachmentCopyRequestDTO request) {
+        try {
+            return attachmentsService.copyAttachments(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            return 0;
         }
     }
     

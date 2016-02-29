@@ -2,24 +2,40 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.sql.Timestamp;
+import java.util.Arrays;
 import java.util.Date;
 
 public class WOTCRecordsDTO {
     
     private String ulSerialNumber;
+    private String ulPartNumber;
     private String isConfigComplete;
     private String deviceApproved;
     private String ulOperation;
     private Date dateModified;
     private String whoModified;
     
-    public WOTCRecordsDTO(Object[] queryResponse){
+    public WOTCRecordsDTO(){
+        super();
+    }
+    
+    public void updateObject(Object[] queryResponse) {
+        if ((queryResponse == null) || (queryResponse.length < 7)) {
+            StringBuffer message = new StringBuffer(500)
+                        .append("Expecting a non-null query response array with a length of 7.")
+                        .append("\nReceived the value :")
+                        .append("\n")
+                        .append(Arrays.toString(queryResponse));
+                        
+            throw new IllegalArgumentException(message.toString());
+        }
         this.ulSerialNumber = (String)queryResponse[0];
-        this.isConfigComplete = (String)queryResponse[1];
-        this.deviceApproved = (String)queryResponse[2];
-        this.ulOperation = (String)queryResponse[3];
-        this.dateModified = (Timestamp)queryResponse[4];
-        this.whoModified = (String)queryResponse[5];
+        this.ulPartNumber = (String) queryResponse[1];
+        this.isConfigComplete = (String)queryResponse[2];
+        this.deviceApproved = (String)queryResponse[3];
+        this.ulOperation = (String)queryResponse[4];
+        this.dateModified = (Timestamp)queryResponse[5];
+        this.whoModified = (String)queryResponse[6];
     }
 
     public String getUlSerialNumber() {
@@ -29,6 +45,14 @@ public class WOTCRecordsDTO {
     public void setUlSerialNumber(String ulSerialNumber) {
         this.ulSerialNumber = ulSerialNumber;
     }
+
+    public String getUlPartNumber() {
+        return ulPartNumber;
+    }
+
+    public void setUlPartNumber(String ulPartNumber) {
+        this.ulPartNumber = ulPartNumber;
+    }    
 
     public String getIsConfigComplete() {
         return isConfigComplete;

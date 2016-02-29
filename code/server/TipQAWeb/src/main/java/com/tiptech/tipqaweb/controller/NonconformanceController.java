@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaweb.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaweb.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaweb.dto.NcTypeRequestDTO;
@@ -52,7 +53,8 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             NonconformanceDTO response = new NonconformanceDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }        
     }
@@ -64,7 +66,8 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             NonconformanceDTO response = new NonconformanceDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }        
     }
@@ -76,7 +79,8 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             NonconformanceDTO response = new NonconformanceDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }        
     }
@@ -88,7 +92,8 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             NonconformanceDTO response = new NonconformanceDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }        
     }
@@ -100,7 +105,8 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             RecordLockingResponseDTO response = new RecordLockingResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }        
     }
@@ -112,7 +118,8 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             RecordLockingResponseDTO response = new RecordLockingResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }        
     }
@@ -124,7 +131,8 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             NonconformanceDTO response = new NonconformanceDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }        
     }
@@ -176,6 +184,7 @@ public class NonconformanceController {
             List<PortalNonconformanceResponseDTO> response = new ArrayList();
             response.add(new PortalNonconformanceResponseDTO());
             response.get(0).setMessage("Service failed due to unexpected exception.");
+            //response.get(0).setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
     }

@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaweb.dto.BusinessUnitDTO;
 import com.tiptech.tipqaweb.dto.LicenseRequestDTO;
@@ -212,11 +214,9 @@ public class UserService {
         Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);
         userLoginResponseDTO.setAllowDenyMap(allowDenyMap);
         
-        try {
-            BeanUtils.copyProperties(userInfo, userLoginResponseDTO);
-        } catch (IllegalAccessException | InvocationTargetException ex) {
-            throw new Exception (ex.getMessage());
-        }
+
+        copyProperties(userLoginResponseDTO, userInfo, getNullPropertyNames(userLoginResponseDTO));
+
         return userLoginResponseDTO;
     }
    

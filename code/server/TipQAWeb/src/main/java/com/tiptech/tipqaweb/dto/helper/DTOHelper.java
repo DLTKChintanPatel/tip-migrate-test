@@ -7,7 +7,9 @@ import java.math.BigDecimal;
 public class DTOHelper {
 
     // this is used to work-around a BeanUtils bug.
-    public static IpResult inspectionCriteriaDTOToIpResult(IpResult ipResult, InspectionCriteriaDTO inspectionCriteriaDTO) {
+    public static IpResult inspectionCriteriaDTOToIpResult(IpResult ipResult, InspectionCriteriaDTO inspectionCriteriaDTO) {       
+        inspectionCriteriaDTO.setAql(inspectionCriteriaDTO.getAql() == null? BigDecimal.ZERO : inspectionCriteriaDTO.getAql());
+        ipResult.setAql(inspectionCriteriaDTO.getAql());
         ipResult.setBlankCritDesc(inspectionCriteriaDTO.getBlankCritDesc());
         ipResult.setBusinessUnit(inspectionCriteriaDTO.getBusinessUnit());
         ipResult.setCritCode(inspectionCriteriaDTO.getCritCode());
@@ -23,8 +25,12 @@ public class DTOHelper {
         ipResult.setOperationStatus(inspectionCriteriaDTO.getOperationStatus());
         ipResult.setOriginatingBusinessUnit(inspectionCriteriaDTO.getOriginatingBusinessUnit());
         ipResult.setPassQty(new BigDecimal(inspectionCriteriaDTO.getPassQty()));
-        ipResult.setResultAttachmentGrp(inspectionCriteriaDTO.getResultAttachmentGrp() == null ? 0L : inspectionCriteriaDTO.getResultAttachmentGrp());
-        ipResult.setResultMtsn(inspectionCriteriaDTO.getResultMTSN());
+        ipResult.setPlanCode(inspectionCriteriaDTO.getPlanCode());
+        ipResult.setPercentQty(inspectionCriteriaDTO.getPercentQty());
+        inspectionCriteriaDTO.setResultAttachmentGrp(inspectionCriteriaDTO.getResultAttachmentGrp() == null ? 0L : inspectionCriteriaDTO.getResultAttachmentGrp());
+        ipResult.setResultAttachmentGrp(inspectionCriteriaDTO.getResultAttachmentGrp());
+        inspectionCriteriaDTO.setResultMtsn(inspectionCriteriaDTO.getResultMtsn() == null ? 0L : inspectionCriteriaDTO.getResultMtsn());
+        ipResult.setResultMtsn(inspectionCriteriaDTO.getResultMtsn());
         ipResult.setRevision(inspectionCriteriaDTO.getRevision());
         ipResult.setRevisionDate(inspectionCriteriaDTO.getRevisionDate());
         ipResult.setSampleSize(new BigDecimal(inspectionCriteriaDTO.getSampleSize()));

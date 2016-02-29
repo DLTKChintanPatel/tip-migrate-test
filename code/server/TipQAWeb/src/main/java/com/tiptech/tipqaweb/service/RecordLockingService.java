@@ -26,10 +26,11 @@ public class RecordLockingService {
             return recordLockingResponse;
         }
         else {
-            StringBuilder response = new StringBuilder();
+            StringBuilder response = new StringBuilder(150)
+                    .append("This Record has already been locked by :\n");
             response.append(lockedResponse[0]).append(": ").append(lockedResponse[2]).append(" locked on ").append(lockedResponse[1]);
             recordLockingResponse.setSuccess(false);
-            recordLockingResponse.setMessage(response.toString());//Temporary.
+            recordLockingResponse.setMessage(response.toString());
             return recordLockingResponse;
         }
     }

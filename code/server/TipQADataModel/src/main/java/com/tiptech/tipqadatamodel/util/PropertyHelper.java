@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.Set;
-import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.BeanWrapper;
 import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.beans.BeanUtils;
@@ -170,6 +169,24 @@ public final class PropertyHelper {
     
     public static void copyProperties(Object source, Object target, String[] ignoreProperties) {
         BeanUtils.copyProperties(source, target, ignoreProperties);
+    }
+    
+    //case insensitive compare of property names. if there is more than one property that differs only by case the first matched will be used.
+    public static <T> boolean checkPropertyValueByName(Object anObject, String aPropertyName, T aValue) {
+        final BeanWrapper src = new BeanWrapperImpl(anObject);
+        java.beans.PropertyDescriptor[] pds = src.getPropertyDescriptors();
+        String validName = "";
+        
+        for (java.beans.PropertyDescriptor pd : pds) {
+            if (pd.getName().equalsIgnoreCase(aPropertyName)) {
+                validName = pd.getName();
+                break;
+            }
+        }
+        
+        Object testValue = src.getPropertyValue(validName);
+        
+        return aValue.equals(testValue);
     }
     
 }

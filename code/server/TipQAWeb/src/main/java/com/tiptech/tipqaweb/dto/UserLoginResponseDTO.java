@@ -58,9 +58,6 @@ public class UserLoginResponseDTO extends BaseDTO {
     }
 
     public void setMasterBusinessUnit(String masterBusinessUnit) {
-        if (StringUtils.isEmpty(masterBusinessUnit)) {
-            masterBusinessUnit = null;
-        }
         this.masterBusinessUnit = masterBusinessUnit;
     }    
     

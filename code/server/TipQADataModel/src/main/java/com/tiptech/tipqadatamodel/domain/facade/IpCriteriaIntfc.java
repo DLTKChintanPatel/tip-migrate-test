@@ -124,6 +124,10 @@ public interface IpCriteriaIntfc {
     public Long getFrequency();
 
     public void setFrequency(Long frequency);
+    
+    public BigDecimal getAql();
+    
+    public void setAql(BigDecimal aql);
 
 }
 

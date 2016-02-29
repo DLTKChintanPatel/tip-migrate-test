@@ -19,6 +19,7 @@ public class TraceableConfigurationApplyChangesRequestDTO extends BaseDTO {
     private String businessUnit;
     private boolean completingConfig;
     private String loginId;
+    private boolean isRowDeleted;
     private List<LowerConfigurationDTO> lowerConfigurationList;
 
     public String getUlSerialNumber() {
@@ -141,4 +142,19 @@ public class TraceableConfigurationApplyChangesRequestDTO extends BaseDTO {
         this.lowerConfigurationList = lowerConfigurationDTOList;
     }
 
+    public long getUlConfigMtsn() {
+        return ulConfigMtsn;
+    }
+
+    public void setUlConfigMtsn(long ulConfigMtsn) {
+        this.ulConfigMtsn = ulConfigMtsn;
+    }
+
+    public boolean isIsRowDeleted() {
+        return isRowDeleted;
+    }
+
+    public void setIsRowDeleted(boolean isRowDeleted) {
+        this.isRowDeleted = isRowDeleted;
+    }
 }

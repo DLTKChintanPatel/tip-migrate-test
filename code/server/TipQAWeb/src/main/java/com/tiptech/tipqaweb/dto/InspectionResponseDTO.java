@@ -32,8 +32,8 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private String hostOrganization;
     private String customerNumber;
     private String operation;
-    private Integer stepOrder;
-    private Integer subStepOrder;
+    private Long stepOrder;
+    private Long subStepOrder;
     private List<SerialDTO> serialList;
     private String ipType;    //Inspection Type, ex. "L"
     private IpType ipTypeObj;
@@ -107,19 +107,19 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
         this.operation = operation;
     }
 
-    public Integer getStepOrder() {
+    public Long getStepOrder() {
         return stepOrder;
     }
 
-    public void setStepOrder(Integer stepOrder) {
+    public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
     }
 
-    public Integer getSubStepOrder() {
+    public Long getSubStepOrder() {
         return subStepOrder;
     }
 
-    public void setSubStepOrder(Integer subStepOrder) {
+    public void setSubStepOrder(Long subStepOrder) {
         this.subStepOrder = subStepOrder;
     }
 

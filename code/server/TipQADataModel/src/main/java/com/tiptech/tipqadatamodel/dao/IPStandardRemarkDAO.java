@@ -14,7 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class IPStandardRemarkDAO extends BaseDAO{
 
     public List<IPStandardRemarkDTO> getStandardRemarks(String businessUnit, String masterBusinessUnit) throws Exception{
-        if (businessUnit == null || masterBusinessUnit == null){
+        if (businessUnit == null){
             return null;//Malformed input.
         }
         //Build the query string:

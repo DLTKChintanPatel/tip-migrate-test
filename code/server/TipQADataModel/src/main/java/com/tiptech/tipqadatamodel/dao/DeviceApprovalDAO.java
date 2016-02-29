@@ -539,7 +539,7 @@ public class DeviceApprovalDAO {
                 if (useDeviceHistoryOnly) {
                    sb.append("and operation_code in (select OPERATION_CODE from g_operation ");
                    sb.append("     WHERE USE_AS_DEVHIST_REC = 'T' ");
-                   sb.append("     AND BUSINESS_UNIT = gwo.BUSINESS_UNIT)) ");
+                   sb.append("     AND BUSINESS_UNIT = gwo.BUSINESS_UNIT) ");
                 }
                 sb.append("order by STEP_ORDER, STEP_ORDER_SUB ");
 
