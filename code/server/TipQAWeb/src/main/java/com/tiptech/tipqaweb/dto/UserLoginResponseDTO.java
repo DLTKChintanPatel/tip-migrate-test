@@ -27,9 +27,19 @@ public class UserLoginResponseDTO extends BaseDTO {
     private BusinessUnitDTO businessUnitObj;
     private GSetup setupObj;
     
+    //mob: Added for license verification, a flag to indicate
+    // - true = there is an error in the licensing process and abort OR
+    // - false = just a warning and continue, the warning message will be in baseDTO.message
+    private boolean licenseError;
+    private int overageDelay;
     
+
     public UserLoginResponseDTO() {
         setIsAuthenticated(false);
+
+        //mob: Added for license verification
+        licenseError = false;
+        overageDelay = 0;
     }
     
     public String getBusinessUnit() {
@@ -186,6 +196,22 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setSetupObj(GSetup setupObj) {
         this.setupObj = setupObj;
+    }
+    
+    public boolean isLicenseError() {
+        return licenseError;
+    }
+
+    public void setLicenseError(boolean licenseError) {
+        this.licenseError = licenseError;
+    }
+
+    public int getOverageDelay() {
+        return overageDelay;
+    }
+
+    public void setOverageDelay(int overageDelay) {
+        this.overageDelay = overageDelay;
     }
     
 }

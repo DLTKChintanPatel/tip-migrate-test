@@ -27,6 +27,8 @@ public class DateUtils {
     //  hit the DB every time.
     
     // rjh 12/11/2015 : Added db date method getCurrentDBDate.
+
+    //mob 02/25/2016 : Added method getDateHour which returns the Date upto the hour.
     
     public Date getDateTime() {
         Calendar cal = Calendar.getInstance();
@@ -46,6 +48,18 @@ public class DateUtils {
     public Date getDate() {
         Calendar cal = Calendar.getInstance();
         cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        Date result = cal.getTime();
+        return result;
+    };
+    
+    /**
+     * @return the Date upto the hour stripping off min, sec, and mil-seconds.
+     */
+    public Date getDateHour() {
+        Calendar cal = Calendar.getInstance();
         cal.set(Calendar.MINUTE, 0);
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);

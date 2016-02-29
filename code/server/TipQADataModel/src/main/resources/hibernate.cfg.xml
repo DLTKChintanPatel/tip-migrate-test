@@ -76,5 +76,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnMemoText.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnMemoHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GDefectLocation.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GAudit.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

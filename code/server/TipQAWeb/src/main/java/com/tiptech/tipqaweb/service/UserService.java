@@ -11,13 +11,16 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaweb.dto.BusinessUnitDTO;
+import com.tiptech.tipqaweb.dto.LicenseRequestDTO;
 import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaweb.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaweb.dto.UserChangePasswordResponseDTO;
+import static com.tiptech.tipqaweb.service.LicenseService.TARGET_TIPQA_VERSION;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -52,6 +55,10 @@ public class UserService {
     
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private LicenseService licenseService;
+
     
     public List<GSkillsToEmp> getGSkillsToEmpList(String loginId, String businessUnit) {
         List<GSkillsToEmp> gSkillsToEmpList = userDAO.getGSkillsToEmpList( loginId,  businessUnit);
@@ -64,6 +71,7 @@ public class UserService {
         String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
+        String client = userLoginRequestDTO.getClient();  //mob: Added for license verification
         
         AcIds loginAlias = businessUnitDAO.getLoginAlias(loginId);
         if (loginAlias != null){
@@ -110,7 +118,32 @@ public class UserService {
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
 
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnitName);
-                
+        
+        //mob: Added license verification and update GAudit
+        LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
+        licenseRequestDTO.setClient(client);  /** @TODO Machine name needs to come from client */
+        licenseRequestDTO.setLoginId(loginId);
+        licenseRequestDTO.setBusinessUnit(businessUnitName);
+        licenseRequestDTO.setModuleId("USM");  //For iFrame, pbly we can set to USM for now
+
+        //** @TODO: verify the static import */
+        licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
+        LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO);
+        String resp = licenseResponseDTO.getMessage();
+
+        if (!StringHelper.isNullorEmpty(resp)) { 
+            userLoginResponseDTO.setMessage(resp);  /** @TODO is this the right message to set the feedback from license service */
+
+            userLoginResponseDTO.setLicenseError(licenseResponseDTO.isLicenseError());
+            //userLoginResponseDTO.setIsAuthenticated(false);
+
+            /** @TODO Need to set the overage delay count in the response */
+            userLoginResponseDTO.setOverageDelay(licenseResponseDTO.getOverageDelay());
+
+            System.out.println("License response message: " + resp);
+            return userLoginResponseDTO;
+        }
+
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
         // rjw: copyProperties doesn't seem to be copying blob.. not sure why
