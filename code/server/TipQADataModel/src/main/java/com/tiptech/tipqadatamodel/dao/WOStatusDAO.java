@@ -131,7 +131,7 @@ public class WOStatusDAO extends BaseDAO{
             sql.append("  (((REWORK_OPERATION_CODE IS NULL OR REWORK_OPERATION_CODE = '') AND (REWORK_STEP_ORDER IS NULL OR REWORK_STEP_ORDER = '') AND (REWORK_STEP_ORDER_SUB IS NULL OR REWORK_STEP_ORDER_SUB = '')) ");
             sql.append("    AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder))))");
         }
-
+        //JPC 2/25/16 ID#31994 Code was missing the NC_PN where clause. 
         if (partNum != null){
             sql.append("AND N.NC_PN = :partNum \n");
         }
