@@ -81,6 +81,17 @@ class TcDetailController extends ComponentController {
             this.applyChanges(false);
             this.unLockRecord();
         }
+<<<<<<< HEAD
+=======
+        if(window.addEventListener){
+            window.addEventListener("message", this.messageHandler, false);
+            window.addEventListener("beforeunload", this.unloadHandler, false);
+        }    
+        else{
+            attachEvent("onmessage", this.messageHandler);
+            attachEvent("onunload", this.unloadHandler);
+        }
+>>>>>>> 8c29ab7b4dfc5c9b494169ded1c69ba2e5a9b358
                
         this.clickDeviceApprovalQuestionCancel = () => {
             $log.info("clickDeviceApprovalQuestionCancel");
