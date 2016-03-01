@@ -1,8 +1,9 @@
 'use strict';
 import $log from 'hlog';
+import ComponentController from '../../components.controller';
 import NonConformanceController from '../nonconformance.controller';
 
-class NcCreateController extends NonConformanceController {
+class NcCreateController extends ComponentController {
     constructor($state, $stateParams, NCCreateService, dataService, $q, $scope) {
         super('nccreate', dataService, $state, $q);
         
@@ -274,17 +275,6 @@ class NcCreateController extends NonConformanceController {
             attachEvent("onmessage", this.messageHandler);
             attachEvent("onunload", this.unloadHandler);
         }
-        
-        // doesn't work.  $rootScope.$on('message', this.listener);
-        $scope.$on('$stateChangeStart', () => {
-            $log.info("CAPTURED StateChange.")
-            removeEventListener("message", this.messageHandler);
-            removeEventListener("beforeunload", this.unloadHandler);
-            // var answer = confirm("Are you sure you want to leave this page?");
-            // if (!answer) {
-            //     event.preventDefault();
-            // }           
-        });
     }
     
     clickReassign() {

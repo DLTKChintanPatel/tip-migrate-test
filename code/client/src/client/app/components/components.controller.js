@@ -176,9 +176,6 @@ class ComponentController {
         this.removeOrAddListeners(true);
     }
     
-     
->>>>>>> 32f81ebfaab624000342b396cb25136a5dd85faa
-
 }
 
 export default ComponentController;
