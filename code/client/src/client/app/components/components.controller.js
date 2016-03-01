@@ -1,20 +1,32 @@
 /**
- * Created by cmorton on 12/7/15.
+ * Base controller class
  */
 'use strict';
 import $log from 'hlog';
 
+/** Contains the USER information */
 const USER = new WeakMap();
 
 class ComponentController {
 
-    constructor(name, dataService, $state, $q){
+    constructor(name, dataService, $state, $q) {
         USER.set(this,dataService.getUser());
         this.$q = $q;
         this.name = name;
         this.$state = $state;
-
-
+        this.initialize();
+        
+        $scope.$on('$stateChangeStart', () => {
+            $log.info("CAPTURED StateChange.")
+            this.removeOrAddListeners(false);
+            this.logout();
+        });
+    }
+    
+    /**
+     * Perform initialization actions in this method
+     */
+    initialize() {
         // summary
         // http://js.devexpress.com/Documentation/Guide/UI_Widgets/Data_Grid/Summaries/?version=15_1#Custom_Aggregate_Functions
 
@@ -68,14 +80,14 @@ class ComponentController {
                 "custom": "custom"
             }
         };
-
     }
 
-    getUser(){
-        return USER.get(this);
-    }
+    
 
-    //TODO: Clean this up..
+    /**
+     * This is the function that validates the grid information returns from the server and
+     * returns true if there are more than 1 row returned and false otherwise
+     */
     hasMoreThanOneRow(data){
         let result = false;
         $log.info('ComponentController::hasMoreThanOneRow() ',data);
@@ -101,23 +113,71 @@ class ComponentController {
         return (result);
     }
 
-    //this used to be called from this constructor. but.. since we can't
-    //set stuff in child constructors before super, we have to have each child activate itself..
-    //we could maybe have the router do it?? via onEnter
-    activate(){}
-
+    /**
+     * This method is used to configure and setup attachment bars
+     */
     setupAttachBars(settings) {
         let user = this.getUser();
-        let userData = user.getUserData()
-        //settings.isViewOnly = false;
-        //settings.moduleType = "IP";
+        let userData = user.getUserData();
         settings.canInsertAttachment = (userData.businessUnitObj.attachmentInsert == "T");
         settings.maxAttachmentSize = userData.setupObj.maxAttachmentSize;
         settings.allowProprietary = (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
         settings.canShowProprietary = (userData.businessUnitObj.proprietaryAttachments == "T");
         settings.businessUnit = userData.businessUnit;
-        //settings.attachmentGrp = 0;
     }
+    
+    /**
+     * Simple getter method for the USER instance
+     */
+    getUser(){
+        return USER.get(this);
+    }
+
+    removeOrAddListeners(add) {
+        
+        removeEventListener("message", this.messageHandler);
+        removeEventListener("beforeunload", this.unloadHandler);
+        
+        if (add) {
+            if (window.addEventListener) {
+                window.addEventListener("message", this.messageHandler, false);
+                window.addEventListener("beforeunload", this.unloadHandler, false);
+            }
+            else {
+                attachEvent("onmessage", this.messageHandler);
+                attachEvent("onunload", this.unloadHandler);
+            }
+        }
+    }
+    
+    messageHandler(event){
+            if(event.data === 'iframe_close'){
+                $log.info("CAPTURED iframe_close.");
+               this.cleanup();
+            }            
+        }
+        unloadHandler(event) {
+            $log.info("CAPTURED unload.");
+            this.cleanup();
+        }
+    
+    logout() {
+        //Call logout service function
+         let user = this.getUser();
+        let userData = user.getUserData();
+        
+    }
+    
+    cleanup() {
+        this.removeOrAddListeners(false);
+        this.logout();
+    }
+    
+    activate() {
+        this.removeOrAddListeners(true);
+    }
+    
+     
 
 }
 

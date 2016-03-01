@@ -116,20 +116,15 @@ class IpinspectiondetailController extends IpInspectionController {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
                 this.saveInspection();
+                super.messageHandler(event);
             }            
         }
         this.unloadHandler = (event) => {
             $log.info("CAPTURED unload.");
             this.saveInspection();
+            super.messageHandler(event);
         }
-        if(window.addEventListener){
-            window.addEventListener("message", this.messageHandler, false);
-            window.addEventListener("beforeunload", this.unloadHandler, false);
-        }    
-        else{
-            attachEvent("onmessage", this.messageHandler);
-            attachEvent("onunload", this.unloadHandler);
-        }
+      /**  
         // doesn't work.  $rootScope.$on('message', this.listener);
         $scope.$on('$stateChangeStart', () => {
             $log.info("CAPTURED StateChange.")
@@ -140,7 +135,7 @@ class IpinspectiondetailController extends IpInspectionController {
             //     event.preventDefault();
             // }           
         });
-        
+        */
                 
         this.activate();
     }
@@ -164,6 +159,7 @@ class IpinspectiondetailController extends IpInspectionController {
     }
 
     activate() {
+        super.activate();
         //Do we need to check on three parms for this.
         if (angular.isObject(this.$stateParams.data)) {
             //make sure we have these
