@@ -1,10 +1,11 @@
 'use strict';
 import $log from 'hlog';
+import ComponentController from '../../components.controller';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 
-class TcDetailController extends TraceableConfigurationController {
+class TcDetailController extends ComponentController {
     constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig, $scope) {
-        super('tcDetail', dataService, $state, $stateParams, $q, traceConfig);
+        super('tcDetail', dataService, $state, $q);
         // 31166: Traceable Configuration screen – HTML
         
         this.$q = $q;
@@ -80,24 +81,6 @@ class TcDetailController extends TraceableConfigurationController {
             this.applyChanges(false);
             this.unLockRecord();
         }
-        if(window.addEventListener){
-            window.addEventListener("message", this.messageHandler, false);
-            window.addEventListener("beforeunload", this.unloadHandler, false);
-        }    
-        else{
-            attachEvent("onmessage", this.messageHandler);
-            attachEvent("onunload", this.unloadHandler);
-        }
-        // doesn't work.  $rootScope.$on('message', this.listener);
-        $scope.$on('$stateChangeStart', () => {
-            $log.info("CAPTURED StateChange.")
-            removeEventListener("message", this.messageHandler);
-            removeEventListener("beforeunload", this.unloadHandler);
-            // var answer = confirm("Are you sure you want to leave this page?");
-            // if (!answer) {
-            //     event.preventDefault();
-            // }           
-        });
                
         this.clickDeviceApprovalQuestionCancel = () => {
             $log.info("clickDeviceApprovalQuestionCancel");

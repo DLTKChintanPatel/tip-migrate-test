@@ -1,13 +1,14 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
+import ComponentController from '../../components.controller';
 import IpInspectionController from '../ipinspection.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
-class IpinspectiondetailController extends IpInspectionController {
+class IpinspectiondetailController extends ComponentController {
     constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection, $scope) {
-        super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true);
+        super('ipinspectiondetail', dataService, $state, $q);
 
         this.instructions = "";
         this.inpsectionImage = TRANSPARENT_IMAGE;
@@ -115,41 +116,15 @@ class IpinspectiondetailController extends IpInspectionController {
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
-<<<<<<< HEAD
-                super.handleFrameClosing();  //mob: Add logout
-//                this.saveInspection();
-=======
                 this.saveInspection();
                 super.messageHandler(event);
->>>>>>> 32f81ebfaab624000342b396cb25136a5dd85faa
             }            
         }
         this.unloadHandler = (event) => {
             $log.info("CAPTURED unload.");
-<<<<<<< HEAD
-            super.handleFrameClosing();  //mob: Add logout
-            //this.saveInspection();
-=======
             this.saveInspection();
             super.messageHandler(event);
->>>>>>> 32f81ebfaab624000342b396cb25136a5dd85faa
         }
-      /**  
-        // doesn't work.  $rootScope.$on('message', this.listener);
-        $scope.$on('$stateChangeStart', () => {
-            $log.info("CAPTURED StateChange.")
-            removeEventListener("message", this.messageHandler);
-            removeEventListener("beforeunload", this.unloadHandler);
-            // var answer = confirm("Are you sure you want to leave this page?");
-            // if (!answer) {
-            //     event.preventDefault();
-            // }           
-        });
-<<<<<<< HEAD
-=======
-        */
->>>>>>> 32f81ebfaab624000342b396cb25136a5dd85faa
-                
         this.activate();
     }
 
@@ -399,9 +374,6 @@ class IpinspectiondetailController extends IpInspectionController {
         if (row.serialNumber) {ok = true} 
         if (!ok) {row.failed = true} 
         return !ok;
-    }
-    save() {  //mob: Added for logout
-        this.saveInspection();
     }
     saveInspection() {
         $log.info('saveRecord');
