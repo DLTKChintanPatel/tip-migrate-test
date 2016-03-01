@@ -599,6 +599,8 @@ class NcClosureController extends ComponentController {
                 this.clickSave(false);                
             }            
         }
+        super.messageHandler();
+        super.unloadHandler();
     }
 }
 

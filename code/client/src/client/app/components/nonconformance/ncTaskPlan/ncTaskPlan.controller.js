@@ -117,6 +117,8 @@ class NcTaskPlanController extends ComponentController {
                 this.saveData(currentRow);                
             }
         }
+        super.messageHandler();
+        super.unloadHandler();
     }
     
     getNCTaskPlan() {

@@ -266,7 +266,8 @@ class NcCreateController extends ComponentController {
               this.clickSave(false);    
             }
         }
-        
+        super.messageHandler();
+        super.unloadHandler();
     }
     
     clickReassign() {

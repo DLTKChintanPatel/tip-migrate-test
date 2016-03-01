@@ -110,6 +110,8 @@ class TcDetailController extends ComponentController {
         this.gridConfiguration = this.RenderGrid();
 
         this.activate();
+        super.messageHandler();
+        super.unloadHandler();
     }
     
     clickDrillUp(){
