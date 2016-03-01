@@ -115,13 +115,13 @@ class IpinspectiondetailController extends IpInspectionController {
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
-                super.handleFrameClosing();
+                super.handleFrameClosing();  //mob: Add logout
 //                this.saveInspection();
             }            
         }
         this.unloadHandler = (event) => {
             $log.info("CAPTURED unload.");
-            super.handleFrameClosing();
+            super.handleFrameClosing();  //mob: Add logout
             //this.saveInspection();
         }
         if(window.addEventListener){
@@ -392,7 +392,7 @@ class IpinspectiondetailController extends IpInspectionController {
         if (!ok) {row.failed = true} 
         return !ok;
     }
-    save() {
+    save() {  //mob: Added for logout
         this.saveInspection();
     }
     saveInspection() {

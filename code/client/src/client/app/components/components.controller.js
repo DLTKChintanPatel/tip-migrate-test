@@ -118,6 +118,8 @@ class ComponentController {
         settings.businessUnit = userData.businessUnit;
         //settings.attachmentGrp = 0;
     }
+    
+    //mob: Add logout
     handleFrameClosing(){
         this.save();
         this.logout();
@@ -125,7 +127,7 @@ class ComponentController {
     save() {};
     logout() {
         $log.info('Do Logout.');
-        //dataservice.logout();  //pass user.loginId?
+        dataservice.logout();  //pass user.loginId?
     };
 
 }

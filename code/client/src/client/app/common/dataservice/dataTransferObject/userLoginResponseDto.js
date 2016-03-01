@@ -24,6 +24,7 @@ class UserLoginResponseDto extends BaseDto{
         this.restrictSupplierSite = null;
         this.securityGroups = [];   // private List securityGroups;
         this.setupObj = new GSetup();
+        this.overageDelay = 0;  //mob: Added for license verification
     }
 }
 
