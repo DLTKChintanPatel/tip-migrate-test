@@ -115,23 +115,26 @@ class IpinspectiondetailController extends IpInspectionController {
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
+<<<<<<< HEAD
                 super.handleFrameClosing();  //mob: Add logout
 //                this.saveInspection();
+=======
+                this.saveInspection();
+                super.messageHandler(event);
+>>>>>>> 32f81ebfaab624000342b396cb25136a5dd85faa
             }            
         }
         this.unloadHandler = (event) => {
             $log.info("CAPTURED unload.");
+<<<<<<< HEAD
             super.handleFrameClosing();  //mob: Add logout
             //this.saveInspection();
+=======
+            this.saveInspection();
+            super.messageHandler(event);
+>>>>>>> 32f81ebfaab624000342b396cb25136a5dd85faa
         }
-        if(window.addEventListener){
-            window.addEventListener("message", this.messageHandler, false);
-            window.addEventListener("beforeunload", this.unloadHandler, false);
-        }    
-        else{
-            attachEvent("onmessage", this.messageHandler);
-            attachEvent("onunload", this.unloadHandler);
-        }
+      /**  
         // doesn't work.  $rootScope.$on('message', this.listener);
         $scope.$on('$stateChangeStart', () => {
             $log.info("CAPTURED StateChange.")
@@ -142,6 +145,10 @@ class IpinspectiondetailController extends IpInspectionController {
             //     event.preventDefault();
             // }           
         });
+<<<<<<< HEAD
+=======
+        */
+>>>>>>> 32f81ebfaab624000342b396cb25136a5dd85faa
                 
         this.activate();
     }
@@ -165,6 +172,7 @@ class IpinspectiondetailController extends IpInspectionController {
     }
 
     activate() {
+        super.activate();
         //Do we need to check on three parms for this.
         if (angular.isObject(this.$stateParams.data)) {
             //make sure we have these
