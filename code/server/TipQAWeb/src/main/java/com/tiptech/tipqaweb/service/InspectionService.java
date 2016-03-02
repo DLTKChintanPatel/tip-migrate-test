@@ -173,6 +173,7 @@ public class InspectionService {
             DefectCodeDTO defectCodeDTO = new DefectCodeDTO();
             defectCodeDTO.setBusinessUnit(dto.getBusinessUnit());
             defectCodeDTO.setDefectCode(dto.getDefectCode());
+            defectCodeDTO.setDefLongDesc(dto.getDefLongDesc());
             defectCodeDTOList.add(defectCodeDTO);
         }
         inspectionResponseDTO.setDefectCodeList(defectCodeDTOList);

@@ -5,6 +5,7 @@ package com.tiptech.tipqaweb.dto;
 public class DefectCodeDTO {
     private String businessUnit;
     private String defectCode;
+    private String defLongDesc;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -22,5 +23,11 @@ public class DefectCodeDTO {
         this.defectCode = defectCode;
     }
     
-    
+    public String getDefLongDesc() {
+        return defLongDesc;
+    }
+
+    public void setDefLongDesc(String defLongDesc) {
+        this.defLongDesc = defLongDesc;
+    }
 }
