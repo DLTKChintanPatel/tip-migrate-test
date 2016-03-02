@@ -29,7 +29,7 @@ import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.enums.CriteriaType;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaweb.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqaweb.dto.DefectCodeDTO;
 import com.tiptech.tipqaweb.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;

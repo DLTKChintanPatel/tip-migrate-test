@@ -6,7 +6,7 @@ import java.util.Date;
  *
  * @author Rich Werning
  */
-public class SupplierCommodityResponseDTO extends BaseDTO{
+public class SupplierCommodityResponseDTO extends BaseDTO {
 
     private String siteCode;
     private String supplierStatus;
