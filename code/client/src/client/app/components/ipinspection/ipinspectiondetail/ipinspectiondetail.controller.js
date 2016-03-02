@@ -127,6 +127,7 @@ class IpinspectiondetailController extends ComponentController {
         }
         this.activate();
         super.messageHandler();
+        super.unloadHandler();
     }
 
     saveResultAttachments(attachmentGrp) {
