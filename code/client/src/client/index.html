@@ -57,8 +57,10 @@
         operation: "INSP",
         subStepOrder: "1",
         serials: [
-			"MK91149",
-			"MK91154"
+			"MK91153",
+			"MK91154",
+			"MK91155",
+			"MK91156"
 				],
         ipType: "DEFAULT",
         lotQty: "2",
@@ -167,6 +169,7 @@
 
     var nonconformancePostMessage = {
         atRework: "N",
+        orderNum: "JMW012816-1",
         businessUnit: "ORA",	
 		stepOrder: 20,
         operation: "INSP",
@@ -211,17 +214,18 @@
        loginID: "jmw",
     };
 	 var woPostMessage = {
-		loginID: "mob",
-        businessUnit: "DEM",
-        orderNum: "JMW021916-10",		
-        operation: "INSP",
-        stepOrder: "0037",
+		loginID: "yuuup",
+        serials: ["MK90003"],	 
+        businessUnit: "ORA",
+        orderNum: "JMW021916-10",	
         subStepOrder: "1",
+        stepOrder: "0037",
+        operation: "INSP",
+		partNum: "MK15000-1"
+	/*	ncType: null,
+      	ipType: null,
 		lotQty: 1,
-        serials: [    
-			"MK90003",
-				],	 
-	/*	businessUnit: "ORA",
+		businessUnit: "ORA",
       	orderNum: "JMW012716-4",
       	operation: "INSP",
       	stepOrder: 39,
@@ -250,9 +254,6 @@
 			,"MK91060"
 			,"MK91061"
 			,"MK91062"],*/
-		ncType: null,
-      	ipType: null,
-		partNum: null,
     }; 
 	
 	/*
