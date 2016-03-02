@@ -1353,6 +1353,33 @@ class IpinspectiondetailController extends ComponentController {
             },
             onEditorPreparing: (e) =>{
          //       $("#gridContainer").dxDataGrid('instance').selectRows(e.row.key, false); 
+                //JPC 3/1/16 ID#31950 Add defect description tool tip to defect code dropdown. 
+                if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
+                    e.editorOptions.itemTemplate = (itemData, itemIndex, itemElement) => {
+                        $('<div>')
+                        .appendTo(itemElement)
+                        .text(itemData['defectCode'])
+                        .attr('title', itemData['defLongDesc']);  
+                    }
+                }         
+            },
+            onCellPrepared: (e) => {
+                //JPC 3/1/16 ID#31950 Add defect description tool tip to defect code
+                e.cellElement.mousemove( () => {
+                    if (e.rowType == 'data' && e.column.dataField == 'defectCode') {
+                        let found = false;
+                        let tooltip = "";
+                        for (let i=0; i < e.column.lookup.dataSource.length && !found; i++) {
+                            found = e.column.lookup.dataSource[i].defectCode === e.displayValue; 
+                            if (found) {
+                                tooltip = e.column.lookup.dataSource[i].defLongDesc;
+                            }
+                        }
+                        if (found) {
+                            e.cellElement.attr('title', tooltip );
+                        } 
+                    }
+                })
             },
             selection: {mode: 'single'},
             wordWrapEnabled: false
