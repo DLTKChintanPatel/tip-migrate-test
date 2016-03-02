@@ -1,10 +1,11 @@
 'use strict';
 import $log from 'hlog';
+import ComponentController from '../../components.controller';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 
-class TcDetailController extends TraceableConfigurationController {
+class TcDetailController extends ComponentController {
     constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig, $scope) {
-        super('tcDetail', dataService, $state, $stateParams, $q, traceConfig);
+        super('tcDetail', dataService, $state, $q);
         // 31166: Traceable Configuration screen – HTML
         
         this.$q = $q;
@@ -80,6 +81,10 @@ class TcDetailController extends TraceableConfigurationController {
             this.applyChanges(false);
             this.unLockRecord();
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
         if(window.addEventListener){
             window.addEventListener("message", this.messageHandler, false);
             window.addEventListener("beforeunload", this.unloadHandler, false);
@@ -88,16 +93,8 @@ class TcDetailController extends TraceableConfigurationController {
             attachEvent("onmessage", this.messageHandler);
             attachEvent("onunload", this.unloadHandler);
         }
-        // doesn't work.  $rootScope.$on('message', this.listener);
-        $scope.$on('$stateChangeStart', () => {
-            $log.info("CAPTURED StateChange.")
-            removeEventListener("message", this.messageHandler);
-            removeEventListener("beforeunload", this.unloadHandler);
-            // var answer = confirm("Are you sure you want to leave this page?");
-            // if (!answer) {
-            //     event.preventDefault();
-            // }           
-        });
+>>>>>>> 8c29ab7b4dfc5c9b494169ded1c69ba2e5a9b358
+>>>>>>> e91ee5a1d38de93d43dc61f98529c8dec8840689
                
         this.clickDeviceApprovalQuestionCancel = () => {
             $log.info("clickDeviceApprovalQuestionCancel");
@@ -127,6 +124,8 @@ class TcDetailController extends TraceableConfigurationController {
         this.gridConfiguration = this.RenderGrid();
 
         this.activate();
+        super.messageHandler();
+        super.unloadHandler();
     }
     
     clickDrillUp(){

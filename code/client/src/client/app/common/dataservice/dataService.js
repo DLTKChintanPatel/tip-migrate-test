@@ -158,7 +158,8 @@ class DataService {
         return this.doPut('IPInspection/instructionslist', qryParms);
     }    
     login(loginId, businessUnit) {
-        return this.doPut('iframe/login', { "loginId": loginId, "businessUnit": businessUnit });
+        //mob: hardcoded client for now until find how to get the machine name on client or server using session info.
+        return this.doPut('iframe/login', { "loginId": loginId, "businessUnit": businessUnit, "client": loginId+"-web" });
     }
 
     // Start NonconformanceClosureController
@@ -345,6 +346,10 @@ class DataService {
     }
     unLockRecord(qryParms) {
         return this.doPut('unLockRecord', qryParms);                
+    }
+    //mob: Added logout
+    logout(qryParms) {
+        return this.doPut('logout', qryParms);                        
     }
     
     static factory($q, $http, restService) {

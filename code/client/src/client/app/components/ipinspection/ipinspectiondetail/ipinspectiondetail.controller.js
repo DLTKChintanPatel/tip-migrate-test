@@ -1,13 +1,14 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
+import ComponentController from '../../components.controller';
 import IpInspectionController from '../ipinspection.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
-class IpinspectiondetailController extends IpInspectionController {
+class IpinspectiondetailController extends ComponentController {
     constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection, $scope) {
-        super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true);
+        super('ipinspectiondetail', dataService, $state, $q);
 
         this.instructions = "";
         this.inpsectionImage = TRANSPARENT_IMAGE;
@@ -116,33 +117,16 @@ class IpinspectiondetailController extends IpInspectionController {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
                 this.saveInspection();
+                super.messageHandler(event);
             }            
         }
         this.unloadHandler = (event) => {
             $log.info("CAPTURED unload.");
             this.saveInspection();
+            super.messageHandler(event);
         }
-        if(window.addEventListener){
-            window.addEventListener("message", this.messageHandler, false);
-            window.addEventListener("beforeunload", this.unloadHandler, false);
-        }    
-        else{
-            attachEvent("onmessage", this.messageHandler);
-            attachEvent("onunload", this.unloadHandler);
-        }
-        // doesn't work.  $rootScope.$on('message', this.listener);
-        $scope.$on('$stateChangeStart', () => {
-            $log.info("CAPTURED StateChange.")
-            removeEventListener("message", this.messageHandler);
-            removeEventListener("beforeunload", this.unloadHandler);
-            // var answer = confirm("Are you sure you want to leave this page?");
-            // if (!answer) {
-            //     event.preventDefault();
-            // }           
-        });
-        
-                
         this.activate();
+        super.messageHandler();
     }
 
     saveResultAttachments(attachmentGrp) {
@@ -164,6 +148,7 @@ class IpinspectiondetailController extends IpInspectionController {
     }
 
     activate() {
+        super.activate();
         //Do we need to check on three parms for this.
         if (angular.isObject(this.$stateParams.data)) {
             //make sure we have these
@@ -391,7 +376,6 @@ class IpinspectiondetailController extends IpInspectionController {
         if (!ok) {row.failed = true} 
         return !ok;
     }
-
     saveInspection() {
         $log.info('saveRecord');
         $('#gridContainer').dxDataGrid('instance').saveEditData();

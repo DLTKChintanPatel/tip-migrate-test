@@ -10,7 +10,6 @@ class AppController {
         this.$scope = $scope;
 
         this.userService = userService;
-
         /*
         //bind the service to the incoming message
         this.$scope.$root.$on('$messageIncoming', (event, data) => {

@@ -1,10 +1,11 @@
 'use strict';
 import $log from 'hlog';
+import ComponentController from '../../components.controller';
 import NonConformanceController from '../nonconformance.controller';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
 import lodash from 'lodash';
 
-class NcTaskPlanController extends NonConformanceController {
+class NcTaskPlanController extends ComponentController {
     constructor(ncTaskPlanService, $stateParams, $state, dataService, $q, $scope) {
         $log.info('NcTaskPlanController::constructor');
         //Task Plan View Logic
@@ -116,6 +117,12 @@ class NcTaskPlanController extends NonConformanceController {
                 this.saveData(currentRow);                
             }
         }
+<<<<<<< HEAD
+        super.messageHandler();
+        super.unloadHandler();
+=======
+<<<<<<< HEAD
+=======
         if(window.addEventListener){
             window.addEventListener("message", this.messageHandler, false);
             window.addEventListener("beforeunload", this.unloadHandler, false);
@@ -124,16 +131,8 @@ class NcTaskPlanController extends NonConformanceController {
             attachEvent("onmessage", this.messageHandler);
             attachEvent("onunload", this.unloadHandler);
         }
-        // doesn't work.  $rootScope.$on('message', this.listener);
-        $scope.$on('$stateChangeStart', () => {
-            $log.info("CAPTURED StateChange.")
-            removeEventListener("message", this.messageHandler);
-            removeEventListener("beforeunload", this.unloadHandler);
-            // var answer = confirm("Are you sure you want to leave this page?");
-            // if (!answer) {
-            //     event.preventDefault();
-            // }           
-        });        
+>>>>>>> 8c29ab7b4dfc5c9b494169ded1c69ba2e5a9b358
+>>>>>>> e91ee5a1d38de93d43dc61f98529c8dec8840689
     }
     
     getNCTaskPlan() {

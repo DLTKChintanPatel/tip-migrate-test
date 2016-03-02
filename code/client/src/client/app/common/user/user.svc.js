@@ -57,6 +57,22 @@ class UserService {
         $log.info('Login got ', angular.fromJson(this.userData));
        // $log.info('Login got ', JSON.stringify(this.userData));
 
+        //mob: Quit on License Error
+        //License mismatch against Version, CompanyId, or Overdue expiration passed 30 days
+        //User Count Exceeded
+        if ((this.userData.message) && (this.userData.messageType == "ERROR")) {
+            throw this.userData.message;
+        }
+
+        //mob: A Warning with an overage delay that the license is expired within 30 days
+        if ((this.userData.message) && (this.userData.overageDelay > 0)) {
+            angular.element('#licenseVerificationMessage').modal('show');
+            angular.element('#licenseVerificationMessage').find('#body').html(this.userData.message);
+            setTimeout(function () {
+                angular.element('#licenseVerificationMessage').modal('hide');
+            }, (this.userData.overageDelay > 0 ? this.userData.overageDelay*1000 : 3000));
+        }
+
         if (!this.userData.isAuthenticated) {
             throw this.userData.message;
         }
