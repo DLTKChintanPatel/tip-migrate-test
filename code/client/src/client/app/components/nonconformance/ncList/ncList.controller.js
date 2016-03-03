@@ -4,8 +4,8 @@ import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
 
 class NcListController extends NonConformanceController {
-    constructor(dataService, ncListService, $state, $q, domain) {
-        super('ncList', dataService, $state, $q, domain);
+    constructor(dataService, ncListService, $state, $q, domain, $scope) {
+        super('ncList', dataService, $state, $q, $scope);
         this.ncListService = ncListService;
         this.dataservice = dataService;
         this.domain = domain;

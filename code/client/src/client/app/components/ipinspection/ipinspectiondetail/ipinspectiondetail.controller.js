@@ -1,15 +1,13 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import ComponentController from '../../components.controller';
 import IpInspectionController from '../ipinspection.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
-class IpinspectiondetailController extends ComponentController {
+class IpinspectiondetailController extends IpInspectionController {
     constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection, $scope) {
-        super('ipinspectiondetail', dataService, $state, $q);
-
+        super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true, $scope);
         this.instructions = "";
         this.inpsectionImage = TRANSPARENT_IMAGE;
 
@@ -126,8 +124,8 @@ class IpinspectiondetailController extends ComponentController {
             super.messageHandler(event);
         }
         this.activate();
-        super.messageHandler();
-        super.unloadHandler();
+        // super.messageHandler();
+        // super.unloadHandler();
     }
 
     saveResultAttachments(attachmentGrp) {
@@ -839,7 +837,7 @@ class IpinspectiondetailController extends ComponentController {
                     }
                 }                
             }
-
+            
             let userOnDifferentCriteria = this.getUserOnDifferentCriteria(rowData);
 
             // if(userOnDifferentCriteria)){

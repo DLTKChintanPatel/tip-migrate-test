@@ -9,8 +9,8 @@ const USER = new WeakMap();
 
 class ComponentController {
 
-    constructor(name, dataService, $state, $q) {
-        USER.set(this,dataService.getUser());
+    constructor(name, dataService, $state, $q, $scope) {
+        USER.set(this, dataService.getUser());
         this.$q = $q;
         this.name = name;
         this.$state = $state;
@@ -19,7 +19,7 @@ class ComponentController {
         $scope.$on('$stateChangeStart', () => {
             $log.info("CAPTURED StateChange.")
             this.removeOrAddListeners(false);
-            this.logout();
+            //this.logout();
         });
     }
     

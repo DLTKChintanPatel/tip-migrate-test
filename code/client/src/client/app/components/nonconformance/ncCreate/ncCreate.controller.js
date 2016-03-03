@@ -3,9 +3,9 @@ import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import NonConformanceController from '../nonconformance.controller';
 
-class NcCreateController extends ComponentController {
+class NcCreateController extends NonConformanceController {
     constructor($state, $stateParams, NCCreateService, dataService, $q, $scope) {
-        super('nccreate', dataService, $state, $q);
+        super('nccreate', dataService, $state, $q, $scope);
         
         this.descriptionAttachSettings = {
             isViewOnly: false,
@@ -266,8 +266,8 @@ class NcCreateController extends ComponentController {
               this.clickSave(false);    
             }
         }
-        super.messageHandler();
-        super.unloadHandler();
+        // super.messageHandler();
+        // super.unloadHandler();
     }
     
     clickReassign() {

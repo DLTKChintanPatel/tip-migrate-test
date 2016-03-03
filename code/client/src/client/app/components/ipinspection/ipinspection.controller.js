@@ -4,8 +4,8 @@ import ComponentController from '../components.controller';
 
 class IpInspectionController extends ComponentController{
 
-    constructor(name, dataService, $state, $stateParams, $q, ipInspection, doSync) {
-        super(name, dataService, $state, $q);
+    constructor(name, dataService, $state, $stateParams, $q, ipInspection, doSync, $scope) {
+        super(name, dataService, $state, $q, $scope);
         this.ipInspection = ipInspection;
         this.$stateParams = $stateParams;
         $log.info("IpInspection Constructor for[",name,"]");

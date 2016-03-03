@@ -3,8 +3,8 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class WostatusController extends ComponentController {
-    constructor (dataService, $state, $stateParams, $q, WOStatusService){
-        super('wostatus', dataService, $state, $q);
+    constructor (dataService, $state, $stateParams, $q, WOStatusService, $scope){
+        super('wostatus', dataService, $state, $q, $scope);
         
         $log.info('WOStatusService',WOStatusService);
         this.$stateParams = $stateParams;

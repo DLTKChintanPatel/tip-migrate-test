@@ -3,8 +3,8 @@ import $log from 'hlog';
 import IpInspectionController from '../ipinspection.controller';
 
 class IpInspectionListController extends IpInspectionController {
-    constructor(ipInspectionListService, dataService, $state, $stateParams, $q, ipInspection) {
-        super('ipinspectionlist', dataService, $state, $stateParams, $q, ipInspection, true);
+    constructor(ipInspectionListService, dataService, $state, $stateParams, $q, ipInspection, $scope) {
+        super('ipinspectionlist', dataService, $state, $stateParams, $q, ipInspection, true, $scope);
         this.hidden = true;
         this.allSerialsHaveInspections = true;
         this.ipService = ipInspectionListService;
