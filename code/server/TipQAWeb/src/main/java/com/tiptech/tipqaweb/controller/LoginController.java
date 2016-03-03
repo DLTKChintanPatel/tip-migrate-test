@@ -51,6 +51,20 @@ public class LoginController {
         }
    }
     
+    @RequestMapping(value = "/iframe/logout", method = RequestMethod.PUT)
+    public UserLoginResponseDTO iframeLogout(@RequestBody UserLoginRequestDTO userLoginRequestDTO) {
+        try {
+            UserLoginResponseDTO resp = userService.logout(userLoginRequestDTO);
+            return resp;
+        } catch (Throwable e) {
+            e.printStackTrace();
+            logger.error(e.getMessage(), e);
+            UserLoginResponseDTO response = new UserLoginResponseDTO();
+            response.setMessage("Service failed due to unexpected exception: " + e.getMessage());
+            return response;
+        }
+   }
+    
     @RequestMapping(value = "/changePassword", method = RequestMethod.PUT)
     public UserChangePasswordResponseDTO portalLogin(@RequestBody UserChangePasswordRequestDTO userChangePasswordRequestDTO) {
         try {

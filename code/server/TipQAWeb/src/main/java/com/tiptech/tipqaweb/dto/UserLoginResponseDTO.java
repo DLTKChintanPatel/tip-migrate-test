@@ -27,9 +27,6 @@ public class UserLoginResponseDTO extends BaseDTO {
     private BusinessUnitDTO businessUnitObj;
     private GSetup setupObj;
     
-    //mob: Added for license verification, a flag to indicate
-    // - true = there is an error in the licensing process and abort OR
-    // - false = just a warning and continue, the warning message will be in baseDTO.message
     private boolean licenseError;
     private int overageDelay;
     

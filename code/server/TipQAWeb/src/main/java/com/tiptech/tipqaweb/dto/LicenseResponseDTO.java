@@ -3,8 +3,9 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqadatamodel.dto;
+package com.tiptech.tipqaweb.dto;
 
+import com.tiptech.tipqaweb.dto.BaseDTO;
 import java.util.Date;
 
 /**
@@ -48,16 +49,10 @@ public class LicenseResponseDTO extends BaseDTO {
     private String serialNumber;
     private boolean isNamedUser;
     private int moduleSet;
-    
-    //A flag to indicate
-    // - true = there is an error in the licensing process and abort OR
-    // - false = just a warning and continue, the warning message will be in baseDTO.message
-    private boolean licenseError;
     private int overageDelay;
 
 
     public LicenseResponseDTO() {
-        licenseError = false;
         overageDelay = 0;
     }
     
@@ -349,14 +344,6 @@ public class LicenseResponseDTO extends BaseDTO {
         this.moduleSet = moduleSet;
     }
     
-    public boolean isLicenseError() {
-        return licenseError;
-    }
-
-    public void setLicenseError(boolean licenseError) {
-        this.licenseError = licenseError;
-    }
-
     public int getOverageDelay() {
         return overageDelay;
     }

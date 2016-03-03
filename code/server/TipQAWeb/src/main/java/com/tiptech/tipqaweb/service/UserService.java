@@ -11,7 +11,8 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
-import com.tiptech.tipqadatamodel.dto.LicenseResponseDTO;
+import com.tiptech.tipqaweb.dto.LicenseResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
@@ -133,15 +134,13 @@ public class UserService {
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO);
         String resp = licenseResponseDTO.getMessage();
 
+        userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        
         if (!StringHelper.isNullorEmpty(resp)) { 
-            userLoginResponseDTO.setMessage(resp);  /** @TODO is this the right message to set the feedback from license service */
-
-            userLoginResponseDTO.setLicenseError(licenseResponseDTO.isLicenseError());
-            //userLoginResponseDTO.setIsAuthenticated(false);
-
-            /** @TODO Need to set the overage delay count in the response */
+            //Message Type: ERROR OR Warning as INFO
+            userLoginResponseDTO.setMessageType(licenseResponseDTO.getMessageType());
+            userLoginResponseDTO.setMessage(resp);
             userLoginResponseDTO.setOverageDelay(licenseResponseDTO.getOverageDelay());
-
             System.out.println("License response message: " + resp);
             return userLoginResponseDTO;
         }
@@ -216,6 +215,67 @@ public class UserService {
         
 
         copyProperties(userLoginResponseDTO, userInfo, getNullPropertyNames(userLoginResponseDTO));
+
+        return userLoginResponseDTO;
+    }
+   
+    //mob: Added logout to remove GAudit for a loginId
+    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO) throws Exception {
+        UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
+        String loginId = userLoginRequestDTO.getLoginId();
+        String businessUnitName = userLoginRequestDTO.getBusinessUnit();
+        String client = userLoginRequestDTO.getClient();
+        
+        AcIds loginAlias = businessUnitDAO.getLoginAlias(loginId);
+        if (loginAlias != null){
+            loginId = loginAlias.getLoginid();
+        }
+        
+        AcIds acIds = businessUnitDAO.getAcIds(loginId);
+        if (acIds == null ) {
+            userLoginResponseDTO.setLoginId(loginId);
+            userLoginResponseDTO.setMessage("Invalid login id");  
+            return userLoginResponseDTO;
+        }        
+        
+        if (StringHelper.isNullorEmpty(businessUnitName)) {
+            businessUnitName = acIds.getDfltBusinessUnit();
+        }
+        
+        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
+        
+        if (Objects.isNull(acIdsBum)) {
+            userLoginResponseDTO.setLoginId(loginId);
+            userLoginResponseDTO.setMessage("User does not have access to business unit, " + businessUnitName + ".");
+            return userLoginResponseDTO;
+        }
+
+        userLoginResponseDTO.setIsAuthenticated(true);
+        userLoginResponseDTO.setLastName(acIds.getLastname());
+        userLoginResponseDTO.setFirstName(acIds.getFirstname());
+
+        //mob: Added license verification and update GAudit
+        LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
+        licenseRequestDTO.setClient(client);  /** @TODO Machine name needs to come from client */
+        licenseRequestDTO.setLoginId(loginId);
+        licenseRequestDTO.setBusinessUnit(businessUnitName);
+        licenseRequestDTO.setModuleId("USM");  //For iFrame, pbly we can set to USM for now
+        licenseRequestDTO.setIsLogout(true);
+
+        //** @TODO: verify the static import */
+        licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
+        LicenseResponseDTO licenseResponseDTO = licenseService.removeAudit(licenseRequestDTO);
+        String resp = licenseResponseDTO.getMessage();
+
+        userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        
+        if (!StringHelper.isNullorEmpty(resp)) { 
+            //Message Type: ERROR OR Warning as INFO
+            userLoginResponseDTO.setMessageType(licenseResponseDTO.getMessageType());
+            userLoginResponseDTO.setMessage(resp);
+            System.out.println("Logout response message: " + resp);
+            return userLoginResponseDTO;
+        }
 
         return userLoginResponseDTO;
     }

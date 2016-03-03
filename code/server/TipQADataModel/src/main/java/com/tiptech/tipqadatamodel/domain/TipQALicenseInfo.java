@@ -288,7 +288,7 @@ public class TipQALicenseInfo {
     }
     
     @JsonIgnore
-    public String verifyLicenseValidity(String qaVersion) {
+    public String verifyLicenseValidity(String qaVersion, boolean checkExpiration) {
         String resp = "";
         if (!qaLicense.version.equals(getNormalizedVersion(qaVersion))) {
             resp = "License version is invalid";
@@ -296,7 +296,7 @@ public class TipQALicenseInfo {
         else if (!companyId.equals(qaLicense.instanceID)) {
             resp = "Company Id is invalid";
         }
-        else if (isExpirationOverdue()) {
+        else if ((checkExpiration) && isExpirationOverdue()) {
             resp = "License is over due pased 30 days. License expiration date: " + qaLicense.expiration;
         } 
         //Also verify Modbit for pre-7.8 version since there is no encryption

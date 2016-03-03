@@ -147,25 +147,26 @@ public class LicenseDAO extends BaseDAO {
     }
     
     public long getOverageCount(int licenseCount) {
-        /** @TODO This is an Oracle version SQL, need to plug-in MsSql version below*/
-        //hibernate or hql
+        /** @TODO This is an Oracle version SQL, need to plug-in MsSql version below */
+        //* Couldn't figure out the common sql or hibernate/hql versions yet!
+        //
         //select * from GAuditHourlyCnt where trunc(dateHour) < trunc(current_date()-30)
         //if(fromDate!=null){
         //    criteria.add(Restrictions.sqlRestriction("TRUNC(COLUMN) >= TO_DATE('" + dataFrom + "','dd/mm/yyyy')"));
-        //}
+        //
         StringBuilder sql = new StringBuilder(2048);
         //Oracle
-        sql.append("SELECT COUNT(G.USER_COUNT) AS TimesLicenseCountExceeded ");
-        sql.append("FROM (SELECT TRUNC(DATE_HOUR) AS DAY, MAX(USER_COUNT) AS USER_COUNT ");
-        sql.append("FROM G_AUDIT_HOURLY_CNT WHERE BUSINESS_UNIT = :businessUnit ");
-        sql.append("AND DATE_HOUR >= TRUNC(SYSDATE - 30) GROUP BY TRUNC(DATE_HOUR)) G WHERE G.USER_COUNT > :licenseCount ");
+        sql.append("select count(g.userCount) as TimesLicenseCountExceeded ");
+        sql.append("from (select trunc(DATE_HOUR) as DAY, max(USER_COUNT) as userCount ");
+        sql.append("from G_AUDIT_HOURLY_CNT where BUSINESS_UNIT = :businessUnit ");
+        sql.append("and DATE_HOUR >= trunc(sysdate - 30) group by trunc(DATE_HOUR)) g where g.userCount > :licenseCount");
         
         //MsSql
-        //SELECT count(G.USER_COUNT) AS TimesLicenseCountExceeded
-        //  FROM (SELECT DATEADD(DD, DATEDIFF(DD, 0, DATE_HOUR), 0) AS DAY, MAX(USER_COUNT) as USER_COUNT
-        //  FROM G_AUDIT_HOURLY_CNT WHERE BUSINESS_UNIT = :businessUnit
-        //  AND DATE_HOUR >= DATEADD(DD, DATEDIFF(DD, 30, GETDATE()), 0)
-        //  GROUP BY DATEADD(DD, DATEDIFF(DD, 0, DATE_HOUR), 0)) G WHERE G.USER_COUNT > :licenseCount
+        //select count(g.userCount) AS TimesLicenseCountExceeded
+        //  from (select dateadd(DD, datediff(DD, 0, DATE_HOUR), 0) as DAY, MAX(userCount) as userCount
+        //  from G_AUDIT_HOURLY_CNT where BUSINESS_UNIT = :businessUnit
+        //  and DATE_HOUR >= dateadd(DD, datediff(DD, 30, getdate()), 0)
+        //  group by dateadd(DD, datediff(DD, 0, DATE_HOUR), 0)) g where g.userCount > :licenseCount
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -189,7 +190,6 @@ public class LicenseDAO extends BaseDAO {
      */
     public boolean syncAudit(String client, String moduleId, String loginId, String businessUnit, boolean isLogout) {
         try {
-            Boolean resp = false;
             String serverName = InetAddress.getLocalHost().getHostName();
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(GAudit.class);
@@ -222,8 +222,7 @@ public class LicenseDAO extends BaseDAO {
                     this.updateAudit(client, moduleId, loginId, businessUnit);
                     
                     //gAudit.setLastPingTime(dateUtils.getCurrentDBDate());
-                    
-////gAudit.setComments(dateUtils.getCurrentDBDate().toString());
+                    ////gAudit.setComments(dateUtils.getCurrentDBDate().toString());
                     //session.update(gAudit);
                 }
             }
@@ -302,7 +301,7 @@ public class LicenseDAO extends BaseDAO {
 //MS-SQL version            
 //merge into G_AUDIT target
 //using (select 'MOB-TIP' as MACHINE, 'USM' as MODULEID, 'mob1' as LOGINID, 'OR2' as BUSINESS_UNIT, 'MOB-TIP' as SERVER_NAME, 'T' as IS_LOGOUT) source
-//on (TARGET.MACHINE = SOURCE.MACHINE and TARGET.MODULEID = SOURCE.MODULEID and TARGET.LOGINID = SOURCE.LOGINID and TARGET.BUSINESS_UNIT = SOURCE.BUSINESS_UNIT and TARGET.SERVER_NAME = SOURCE.SERVER_NAME)
+//on (target.MACHINE = source.MACHINE and target.MODULEID = source.MODULEID and target.LOGINID = source.LOGINID and target.BUSINESS_UNIT = source.BUSINESS_UNIT and target.SERVER_NAME = source.SERVER_NAME)
 //when matched and SOURCE.IS_LOGOUT = 'F' then 
 //  update set target.LAST_PING_TIME = :currDate
 //when matched and source.IS_LOGOUT = 'T' then 

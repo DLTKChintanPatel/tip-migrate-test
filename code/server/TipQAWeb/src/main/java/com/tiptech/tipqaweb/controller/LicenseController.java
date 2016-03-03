@@ -5,7 +5,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.LicenseResponseDTO;
+import com.tiptech.tipqaweb.dto.LicenseResponseDTO;
 import com.tiptech.tipqaweb.dto.LicenseRequestDTO;
 import com.tiptech.tipqaweb.service.LicenseService;
 import org.apache.logging.log4j.Logger;
