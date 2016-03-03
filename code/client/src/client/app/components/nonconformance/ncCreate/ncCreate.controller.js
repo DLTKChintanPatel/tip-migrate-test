@@ -1,6 +1,5 @@
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
 import NonConformanceController from '../nonconformance.controller';
 
 class NcCreateController extends NonConformanceController {

@@ -1,11 +1,10 @@
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 
-class TcDetailController extends ComponentController {
+class TcDetailController extends TraceableConfigurationController {
     constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig, $scope) {
-        super('tcDetail', dataService, $state, $q);
+        super('tcDetail', dataService, $state, $q, $scope);
         // 31166: Traceable Configuration screen – HTML
         
         this.$q = $q;
@@ -110,8 +109,8 @@ class TcDetailController extends ComponentController {
         this.gridConfiguration = this.RenderGrid();
 
         this.activate();
-        super.messageHandler();
-        super.unloadHandler();
+        //super.messageHandler();
+        //super.unloadHandler();
     }
     
     clickDrillUp(){

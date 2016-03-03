@@ -14,7 +14,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import ComponentController from '../../components.controller';
 import NonConformanceController from '../nonconformance.controller';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
 import NonconformanceDto from '../../../common/dataservice/dataTransferObject/nonconformanceDto'
@@ -23,9 +22,9 @@ import NonconformProcessToCloseRequestDto from '../../../common/dataservice/data
 import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/NonconformanceGetRequestDto';
 import NonconformCloseSaveRequestDto from '../../../common/dataservice/dataTransferObject/nonconformCloseSaveRequestDto';
 
-class NcClosureController extends ComponentController {
+class NcClosureController extends NonConformanceController {
     constructor(dataService, $state, $q, domain, ncClosureService, $scope) {
-        super('ncclosure', dataService, $state, $q);
+        super('ncclosure', dataService, $state, $q, $scope);
         this.domain = domain;
         this.domain.dumpToLog();
 
@@ -599,8 +598,8 @@ class NcClosureController extends ComponentController {
                 this.clickSave(false);                
             }            
         }
-        super.messageHandler();
-        super.unloadHandler();
+        //super.messageHandler();
+        //super.unloadHandler();
     }
 }
 

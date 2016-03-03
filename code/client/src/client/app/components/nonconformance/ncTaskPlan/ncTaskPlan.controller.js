@@ -1,11 +1,10 @@
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
 import NonConformanceController from '../nonconformance.controller';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
 import lodash from 'lodash';
 
-class NcTaskPlanController extends ComponentController {
+class NcTaskPlanController extends NonConformanceController {
     constructor(ncTaskPlanService, $stateParams, $state, dataService, $q, $scope) {
         $log.info('NcTaskPlanController::constructor');
         //Task Plan View Logic
@@ -23,7 +22,7 @@ class NcTaskPlanController extends ComponentController {
         //"autoCloseAfterTaskPlan" values.
         //  nonconformCloseResponseDto.ncType.autoCloseAfterTaskPlan
 
-        super('ncTaskPlan', dataService, $state, $q);
+        super('ncTaskPlan', dataService, $state, $q, $scope);
         this.dataService = dataService;
         this.$state = $state;
 
@@ -117,8 +116,8 @@ class NcTaskPlanController extends ComponentController {
                 this.saveData(currentRow);                
             }
         }
-        super.messageHandler();
-        super.unloadHandler();
+        //super.messageHandler();
+        //super.unloadHandler();
     }
     
     getNCTaskPlan() {
