@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
 import java.math.BigDecimal;
 
@@ -27,7 +28,7 @@ public class SingleCommonCriteriaLookupResponseDTO extends BaseDTO{
     public SingleCommonCriteriaLookupResponseDTO(){}
     
     public SingleCommonCriteriaLookupResponseDTO(SingleCommonCriteriaLookupDTO singleCriteria, BigDecimal sampleSizeIn) throws Exception{
-        this.message = singleCriteria.getMessage();
+        setMessage(singleCriteria.getMessage());
         this.critCode = singleCriteria.getCritCode();
         this.critRev = singleCriteria.getCritRev();
         this.critDesc = singleCriteria.getCritDesc();

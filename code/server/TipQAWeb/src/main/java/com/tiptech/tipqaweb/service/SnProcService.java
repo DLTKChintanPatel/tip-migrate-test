@@ -15,7 +15,7 @@ import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqaweb.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqaweb.enums.ValidationType;
 import com.tiptech.tipqaweb.util.ResultAndMessage;
 import java.sql.SQLException;
