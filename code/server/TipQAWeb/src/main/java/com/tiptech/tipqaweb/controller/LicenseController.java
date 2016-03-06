@@ -8,6 +8,8 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqaweb.dto.LicenseResponseDTO;
 import com.tiptech.tipqaweb.dto.LicenseRequestDTO;
 import com.tiptech.tipqaweb.service.LicenseService;
+import java.net.InetAddress;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,14 +43,27 @@ public class LicenseController {
     }
 
     @RequestMapping(value = "/verifyLicenseTest", method = RequestMethod.PUT)
-    public LicenseResponseDTO getLicenseRequirement(@RequestBody LicenseRequestDTO licenseRequestDTO) {
+    public LicenseResponseDTO getLicenseRequirement(@RequestBody LicenseRequestDTO licenseRequestDTO, HttpServletRequest request) {
         try {
+            System.out.println("HttpServletRequest Host Name: " + request.getRemoteHost());
+            System.out.println("HttpServletRequest Host Address: " + request.getRemoteAddr());
+            System.out.println("HttpServletRequest Host User: " + request.getRemoteUser());
+            System.out.println("HttpServletRequest Requested Session ID: " + request.getRequestedSessionId());
+            System.out.println("HttpServletRequest Requested URL: " + request.getRequestURL().toString());
+            System.out.println("HttpServletRequest Protocol: " + request.getProtocol());
+            
+            InetAddress addr = InetAddress.getByName(request.getRemoteHost());
+            System.out.println("InetAddress Host Address: " + addr);
+            String hostName = addr.getHostName();
+            System.out.println("InetAddress Host Name: " + hostName);
+            System.out.println("InetAddress CanonicalHostName: " + addr.getCanonicalHostName());
+            licenseRequestDTO.setClient(request.getRemoteHost());
             LicenseResponseDTO resp = licenseService.verifyLicenseTest(licenseRequestDTO);
             return resp;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             LicenseResponseDTO response = new LicenseResponseDTO();
-            response.setMessage("License service failed due to unexpected exception: " + e.getMessage());
+            response.setMessage("Test license service failed due to unexpected exception: " + e.getMessage());
             return response;
         }
     }

@@ -2,7 +2,6 @@ package com.tiptech.tipqaweb.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import java.util.List;
 import java.util.Map;
@@ -27,16 +26,11 @@ public class UserLoginResponseDTO extends BaseDTO {
     private AcSecurityGroup consolidatedSecurityGroup;
     private BusinessUnitDTO businessUnitObj;
     private GSetup setupObj;
-    
-    private boolean licenseError;
-    private int overageDelay;
+    private int overageDelay;  //mob: added for license
     
 
     public UserLoginResponseDTO() {
         setIsAuthenticated(false);
-
-        //mob: Added for license verification
-        licenseError = false;
         overageDelay = 0;
     }
     
@@ -193,14 +187,6 @@ public class UserLoginResponseDTO extends BaseDTO {
         this.setupObj = setupObj;
     }
     
-    public boolean isLicenseError() {
-        return licenseError;
-    }
-
-    public void setLicenseError(boolean licenseError) {
-        this.licenseError = licenseError;
-    }
-
     public int getOverageDelay() {
         return overageDelay;
     }

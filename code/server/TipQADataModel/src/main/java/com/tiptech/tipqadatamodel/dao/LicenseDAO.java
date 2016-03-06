@@ -50,11 +50,11 @@ public class LicenseDAO extends BaseDAO {
         String licenseInString = "";
         TipQALicenseInfo licenseInfo;
         GSetup gSetup = gSetupDAO.getGSetup();
-        if (gSetup.getSerialNum() != null) {
+        if (gSetup.getSerialNum() != null) {  //For Global license
             licenseInString = gSetup.getSerialNum();
             System.out.println("Company Id = " + gSetup.getCompanyId() + "; Version = " + gSetup.getDbUpdateRev() + "; DB Type = " + gSetup.getDbType());
         }
-        else {
+        else {  //For Business Unit Level license, which is not setup currently, but will be when we're ready
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
             //if (gBusinessUnit.getSerialNum() != null) {
             //    licenseInString = gBusinessUnit.getSerialNum();
@@ -74,7 +74,9 @@ public class LicenseDAO extends BaseDAO {
                     gSetup.getNumUsers());
         }
         else {  //For 7.8.x and up
+            /** @TODO This is just for testing in 7.8x only, once we figure out encryption, will remove this. */
             licenseInString = "{\"TQALicense\":{\"Version\":\"7.8.0\",\"Expiration\":\"2017-10-12T00:00:00.000Z\",\"InstanceID\":\"TIP_TEST\",\"SiteName\":\"Licensed for Test\",\"Location\":\"Waukesha, WI\",\"ModSeats\":50,\"PSSeats\":10,\"SFESeats\":10,\"IsNamedUser\":false,\"ModuleSet\":67108799,\"AC\":false,\"AM\":true,\"CA\":true,\"CH\":true,\"DM\":true,\"GT\":true,\"IP\":true,\"MES\":true,\"NC\":true,\"PS\":true,\"RI\":true,\"SFE\":true,\"SN\":true,\"SPC\":true,\"SPR\":true,\"SR\":true,\"TI\":true,\"TM\":true,\"IDeltek\":true,\"IGeneric\":true,\"IInfor\":true,\"IManu\":true,\"IMSDAX\":true,\"IOracle\":true,\"ISAP\":true}}";
+            
             System.out.println("target license string:");
             System.out.println(licenseInString);
             ObjectMapper mapper = new ObjectMapper();
@@ -221,6 +223,8 @@ public class LicenseDAO extends BaseDAO {
                 else {  //update
                     this.updateAudit(client, moduleId, loginId, businessUnit);
                     
+                    //updating just the PingTime doesn't actually update the GAudit for some reason, couldn't figure out why, may be a bug in hibernate.
+                    //Updating PingTime along with another field (eg Comments) updates just fine.  So wrote a separate function updateAudit and called instead.
                     //gAudit.setLastPingTime(dateUtils.getCurrentDBDate());
                     ////gAudit.setComments(dateUtils.getCurrentDBDate().toString());
                     //session.update(gAudit);
@@ -268,7 +272,122 @@ public class LicenseDAO extends BaseDAO {
         }
     }
     
-    //Not being used currently. Its a single merge sql to handle insert/update/delete 
+    /**
+     * Hourly Audit Count (per Business Unit)
+     * The merge handles both Insert and Update
+     * 
+     * @return true/false
+     */
+    public boolean syncHourlyAudit() {
+        try {
+            StringBuilder sb = new StringBuilder(2048);
+            sb.append("merge into G_AUDIT_HOURLY_CNT target ");
+            sb.append("using (select GROUPED.USER_COUNT, GROUPED.BUSINESS_UNIT from G_AUDIT_HOURLY_CNT, ");
+            sb.append("         (select count(*) as USER_COUNT, BUSINESS_UNIT from ");
+            sb.append("           (select LOGINID, MACHINE, BUSINESS_UNIT from G_AUDIT ");
+            sb.append("            where (LOGINID <> 'ti_user') ");
+            sb.append("              and not (MODULEID in ('PS', 'SFE', 'MES')) ");
+            sb.append("              and (MODULEFROM is null or (not MODULEFROM in ('PS', 'SFE'))) ");
+            sb.append("            group by LOGINID, MACHINE, BUSINESS_UNIT) GROUPED_AUDIT ");
+            sb.append("          group by BUSINESS_UNIT) GROUPED ");
+            sb.append("          where G_AUDIT_HOURLY_CNT.DATE_HOUR = :dateHour ");
+            sb.append("            and G_AUDIT_HOURLY_CNT.BUSINESS_UNIT = GROUPED.BUSINESS_UNIT ");
+            sb.append("            and GROUPED.USER_COUNT > G_AUDIT_HOURLY_CNT.USER_COUNT ");
+            sb.append("      ) source ");
+            sb.append("on (target.DATE_HOUR = :dateHour and target.BUSINESS_UNIT = source.BUSINESS_UNIT) ");
+            sb.append("when matched then update set target.USER_COUNT = source.USER_COUNT ");
+            sb.append("when not matched then ");
+            sb.append("insert (DATE_HOUR, USER_COUNT, BUSINESS_UNIT) ");
+            sb.append("values (:dateHour, source.USER_COUNT, source.BUSINESS_UNIT)");
+            
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sb.toString());
+            query.setParameter("dateHour", dateUtils.getDateHour());
+            return (query.executeUpdate() >= 0);
+        } 
+        catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            return false;
+        }
+    }
+    
+    /**
+     * Aggregate Hourly Audit Count: Insert Default (tagged as !!!)
+     * Note: Used table G_HELP as a dummy table to inject the default values into the SQL.
+     * This serves a replacement of Oracle DUAL to have a common SQL for Oracle/MsSql.
+     * 
+     * @return true/false
+     */
+    private boolean insertDefaultAggregateHourlyAudit() {
+        try {
+            StringBuilder sb = new StringBuilder(2048);
+            sb.append("merge into G_AUDIT_HOURLY_CNT target ");
+            sb.append("using (select :dateHour as DATE_HOUR, 0 as USER_COUNT, '!!!' as BUSINESS_UNIT from G_HELP where G_HELP_PK = (select min(G_HELP_PK) from G_HELP)) source ");
+            sb.append("on (target.DATE_HOUR = :dateHour and target.BUSINESS_UNIT = '!!!') ");
+            sb.append("when not matched then ");
+            sb.append("insert (DATE_HOUR, USER_COUNT, BUSINESS_UNIT) ");
+            sb.append("values (source.DATE_HOUR, source.USER_COUNT, source.BUSINESS_UNIT)");
+
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sb.toString());
+            query.setParameter("dateHour", dateUtils.getDateHour());
+            return (query.executeUpdate() >= 0);
+        } 
+        catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            return false;
+        }
+    }
+    
+    /**
+     * Sync Aggregate Hourly Audit Count (tagged as !!!)
+     * Note: Used table G_HELP as a dummy table to inject the default values into the SQL.
+     * This serves a replacement of Oracle DUAL to have a common SQL for Oracle/MsSql.
+     * 
+     * @return true/false
+     */
+    public boolean syncAggregateHourlyAudit() {
+        try {
+            //Insert default: Couldn't figure out the insert into the same merge below yet, 
+            // so written a separate insert which is called before update.  It only executes if default doesn't exist already.
+            boolean resp = insertDefaultAggregateHourlyAudit();
+            
+            if (resp){
+                //Update
+                StringBuilder sb = new StringBuilder(2048);
+                sb.append("merge into G_AUDIT_HOURLY_CNT target ");
+                sb.append("using (select GROUPED.USER_COUNT, GROUPED.BUSINESS_UNIT from G_AUDIT_HOURLY_CNT, ");
+                sb.append("         (select count(*) as USER_COUNT, '!!!' as BUSINESS_UNIT from ");
+                sb.append("           (select LOGINID, MACHINE from G_AUDIT ");
+                sb.append("            where (LOGINID <> 'ti_user') ");
+                sb.append("              and not (MODULEID in ('PS', 'SFE', 'MES')) ");
+                sb.append("              and (MODULEFROM is null or (not MODULEFROM in ('PS', 'SFE'))) ");
+                sb.append("            group by LOGINID, MACHINE) GROUPED_AUDIT ");
+                sb.append("         ) GROUPED ");
+                sb.append("         where G_AUDIT_HOURLY_CNT.DATE_HOUR = :dateHour ");
+                sb.append("           and G_AUDIT_HOURLY_CNT.BUSINESS_UNIT = '!!!' ");
+                sb.append("           and GROUPED.USER_COUNT > G_AUDIT_HOURLY_CNT.USER_COUNT ");
+                sb.append("      ) source ");
+                sb.append("on (target.DATE_HOUR = :dateHour and target.BUSINESS_UNIT = source.BUSINESS_UNIT) ");
+                sb.append("when matched then update set target.USER_COUNT = source.USER_COUNT ");
+//            sb.append("when not matched then ");
+//            sb.append("insert (DATE_HOUR, USER_COUNT, BUSINESS_UNIT) ");
+//            sb.append("values (:dateHour, source.USER_COUNT, source.BUSINESS_UNIT)");
+
+                Session session = sessionFactory.getCurrentSession();
+                SQLQuery query = session.createSQLQuery(sb.toString());
+                query.setParameter("dateHour", dateUtils.getDateHour());
+                resp = (query.executeUpdate() >= 0);
+            }
+            return resp;
+        } 
+        catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            return false;
+        }
+    }
+    
+    //Not being used currently but preserving the code. Its a single merge sql to handle insert/update/delete 
     // but couldn't figure out the common sql for both oracle/sql. So written an alternative methods syncAudit/updateAudit above.
     public boolean mergeAudit(String client, String moduleId, String loginId, String businessUnit, boolean isLogout) {
         try {
@@ -325,123 +444,8 @@ public class LicenseDAO extends BaseDAO {
             return false;
         }
     }
-    
-    /**
-     * Hourly Audit Count (per Business Unit)
-     * The merge handles both Insert and Update
-     * 
-     * @return true/false
-     */
-    public boolean syncHourlyAudit() {
-        try {
-            StringBuilder sb = new StringBuilder(2048);
-            sb.append("merge into G_AUDIT_HOURLY_CNT target ");
-            sb.append("using (select GROUPED.USER_COUNT, GROUPED.BUSINESS_UNIT from G_AUDIT_HOURLY_CNT, ");
-            sb.append("         (select count(*) as USER_COUNT, BUSINESS_UNIT from ");
-            sb.append("           (select LOGINID, MACHINE, BUSINESS_UNIT from G_AUDIT ");
-            sb.append("            where (LOGINID <> 'ti_user') ");
-            sb.append("              and not (MODULEID in ('PS', 'SFE', 'MES')) ");
-            sb.append("              and (MODULEFROM is null or (not MODULEFROM in ('PS', 'SFE'))) ");
-            sb.append("            group by LOGINID, MACHINE, BUSINESS_UNIT) GROUPED_AUDIT ");
-            sb.append("          group by BUSINESS_UNIT) GROUPED ");
-            sb.append("          where G_AUDIT_HOURLY_CNT.DATE_HOUR = :dateHour ");
-            sb.append("            and G_AUDIT_HOURLY_CNT.BUSINESS_UNIT = GROUPED.BUSINESS_UNIT ");
-            sb.append("            and GROUPED.USER_COUNT > G_AUDIT_HOURLY_CNT.USER_COUNT ");
-            sb.append("      ) source ");
-            sb.append("on (target.DATE_HOUR = :dateHour and target.BUSINESS_UNIT = source.BUSINESS_UNIT) ");
-            sb.append("when matched then update set t   arget.USER_COUNT = source.USER_COUNT ");
-            sb.append("when not matched then ");
-            sb.append("insert (DATE_HOUR, USER_COUNT, BUSINESS_UNIT) ");
-            sb.append("values (:dateHour, source.USER_COUNT, source.BUSINESS_UNIT)");
-            
-            Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sb.toString());
-            query.setParameter("dateHour", dateUtils.getDateHour());
-            return query.executeUpdate() >= 0;
-        } 
-        catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return false;
-        }
-    }
-    
-    /**
-     * Aggregate Hourly Audit Count: Insert Default (tagged as !!!)
-     * Note: Used table G_HELP as a dummy table to inject the default values into the SQL.
-     * This serves a replacement of Oracle DUAL to have a common SQL for Oracle/MsSql.
-     * 
-     * @return true/false
-     */
-    private boolean insertDefaultAggregateHourlyAudit() {
-        try {
-            StringBuilder sb = new StringBuilder(2048);
-            sb.append("merge into G_AUDIT_HOURLY_CNT target ");
-            sb.append("using (select :dateHour as DATE_HOUR, 0 as USER_COUNT, '!!!' as BUSINESS_UNIT from G_HELP where G_HELP_PK = (select min(G_HELP_PK) from G_HELP)) source ");
-            sb.append("on (target.DATE_HOUR = :dateHour and target.BUSINESS_UNIT = '!!!') ");
-            sb.append("when not matched then ");
-            sb.append("insert (DATE_HOUR, USER_COUNT, BUSINESS_UNIT) ");
-            sb.append("values (source.DATE_HOUR, source.USER_COUNT, source.BUSINESS_UNIT)");
 
-            Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sb.toString());
-            query.setParameter("dateHour", dateUtils.getDateHour());
-            return query.executeUpdate() >= 0;
-        } 
-        catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return false;
-        }
-    }
-    
-    /**
-     * Sync Aggregate Hourly Audit Count (tagged as !!!)
-     * Note: Used table G_HELP as a dummy table to inject the default values into the SQL.
-     * This serves a replacement of Oracle DUAL to have a common SQL for Oracle/MsSql.
-     * 
-     * @return true/false
-     */
-    public boolean syncAggregateHourlyAudit() {
-        try {
-            //Insert default: Couldn't figure out the insert into the same merge below yet, 
-            // so written a separate insert which is called before update.  It only executes if default doesn't exist already.
-            boolean resp = insertDefaultAggregateHourlyAudit();
-            
-            if (resp){
-                //Update
-                StringBuilder sb = new StringBuilder(2048);
-                sb.append("merge into G_AUDIT_HOURLY_CNT target ");
-                sb.append("using (select GROUPED.USER_COUNT, GROUPED.BUSINESS_UNIT from G_AUDIT_HOURLY_CNT, ");
-                sb.append("         (select count(*) as USER_COUNT, '!!!' as BUSINESS_UNIT from ");
-                sb.append("           (select LOGINID, MACHINE from G_AUDIT ");
-                sb.append("            where (LOGINID <> 'ti_user') ");
-                sb.append("              and not (MODULEID in ('PS', 'SFE', 'MES')) ");
-                sb.append("              and (MODULEFROM is null or (not MODULEFROM in ('PS', 'SFE'))) ");
-                sb.append("            group by LOGINID, MACHINE) GROUPED_AUDIT ");
-                sb.append("         ) GROUPED ");
-                sb.append("         where G_AUDIT_HOURLY_CNT.DATE_HOUR = :dateHour ");
-                sb.append("           and G_AUDIT_HOURLY_CNT.BUSINESS_UNIT = '!!!' ");
-                sb.append("           and GROUPED.USER_COUNT > G_AUDIT_HOURLY_CNT.USER_COUNT ");
-                sb.append("      ) source ");
-                sb.append("on (target.DATE_HOUR = :dateHour and target.BUSINESS_UNIT = source.BUSINESS_UNIT) ");
-                sb.append("when matched then update set target.USER_COUNT = source.USER_COUNT ");
-//            sb.append("when not matched then ");
-//            sb.append("insert (DATE_HOUR, USER_COUNT, BUSINESS_UNIT) ");
-//            sb.append("values (:dateHour, source.USER_COUNT, source.BUSINESS_UNIT)");
-
-                Session session = sessionFactory.getCurrentSession();
-                SQLQuery query = session.createSQLQuery(sb.toString());
-                query.setParameter("dateHour", dateUtils.getDateHour());
-                resp = query.executeUpdate() >= 0;
-            }
-            return resp;
-        } 
-        catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return false;
-        }
-    }
-    
-    //not being used currently
+    //not being used currently but preserving the code
     public boolean syncHourly() {
         try {
             Session session = sessionFactory.getCurrentSession();

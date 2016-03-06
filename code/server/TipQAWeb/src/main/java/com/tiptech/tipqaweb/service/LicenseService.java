@@ -17,21 +17,20 @@ import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import sun.misc.BASE64Decoder;
-//import sun.misc.BASE64Encoder;
 import java.security.MessageDigest;
 
 
 /**
  *
  * @author mob
- * Not a singleton
- * Logic, communication back to controller after updating Model
+ * Communication back to controller after updating Model
  * DAO to return SN, SETUP, in-BU
  * Decrypt SN
  * Check for expiration
  * If expired, check for overdue (>30 days)
  * Check module(?) License
  * Calculate and update if delay needed
+ * Not a singleton
  */
 
 @Service
@@ -88,7 +87,6 @@ public class LicenseService {
 
         //Get Computer Count for a LoginId
         licenseInfo.setComputerCount(licenseDAO.getComputerCount(loginId, moduleId));
-        //sb.append("*Computer Count Exceeded?: ").append(licenseInfo.isComputerCountExceeded()).append(System.lineSeparator());
 
         //Get overgae count
         licenseInfo.setOverageCount(licenseDAO.getOverageCount((int)Math.round(licenseInfo.qaLicense.modSeats * 1.2)));  //20% buffer
@@ -286,21 +284,23 @@ public class LicenseService {
         
         //For pre-7.8
         if (qaVersion.compareTo(TipQALicenseInfo.TIPQA_VERSION_78) < 0) {
-            licenseResponseDTO.setSerialNumber(licenseInfo.qaLicense.licenseString1
-                    + licenseInfo.qaLicense.licenseString1
-                    + licenseInfo.qaLicense.licenseString2
-                    + licenseInfo.qaLicense.licenseString3
-                    + licenseInfo.qaLicense.licenseString4
-                    + licenseInfo.qaLicense.licenseString5);
+            //This is for debugging only, don't expose the licenseString otherwise!
+            //licenseResponseDTO.setSerialNumber(licenseInfo.qaLicense.licenseString1
+            //        + licenseInfo.qaLicense.licenseString1
+            //        + licenseInfo.qaLicense.licenseString2
+            //        + licenseInfo.qaLicense.licenseString3
+            //        + licenseInfo.qaLicense.licenseString4
+            //        + licenseInfo.qaLicense.licenseString5);
         }
         else {
             licenseResponseDTO.setIsNamedUser(licenseInfo.qaLicense.isNamedUser);
             licenseResponseDTO.setPsSeats(licenseInfo.qaLicense.psSeats);
             licenseResponseDTO.setSfeSeats(licenseInfo.qaLicense.sfeSeats);
 
-            ObjectMapper mapper = new ObjectMapper();
-            String licenseInString = mapper.writeValueAsString(licenseInfo);
-            licenseResponseDTO.setSerialNumber(licenseInString);
+            //This is for debugging only, don't expose the licenseString otherwise!
+            //ObjectMapper mapper = new ObjectMapper();
+            //String licenseInString = mapper.writeValueAsString(licenseInfo);
+            //licenseResponseDTO.setSerialNumber(licenseInString);
         }
 
         licenseResponseDTO.setMessage(sb.toString());

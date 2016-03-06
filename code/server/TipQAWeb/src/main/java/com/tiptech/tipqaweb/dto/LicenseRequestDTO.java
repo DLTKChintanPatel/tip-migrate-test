@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaweb.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
 /**
  *
  * @author mob

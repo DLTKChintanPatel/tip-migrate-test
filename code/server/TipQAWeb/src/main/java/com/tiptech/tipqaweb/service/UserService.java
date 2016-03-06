@@ -68,13 +68,12 @@ public class UserService {
         return gSkillsToEmpList;
     }
     
-    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal) throws Exception {
+    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String client) throws Exception {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
-        String client = userLoginRequestDTO.getClient();  //mob: Added for license verification
         
         AcIds loginAlias = businessUnitDAO.getLoginAlias(loginId);
         if (loginAlias != null){
@@ -124,12 +123,11 @@ public class UserService {
         
         //mob: Added license verification and update GAudit
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
-        licenseRequestDTO.setClient(client);  /** @TODO Machine name needs to come from client */
+        licenseRequestDTO.setClient(client);  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
         licenseRequestDTO.setModuleId("USM");  //For iFrame, pbly we can set to USM for now
 
-        //** @TODO: verify the static import */
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO);
         String resp = licenseResponseDTO.getMessage();
@@ -220,11 +218,10 @@ public class UserService {
     }
    
     //mob: Added logout to remove GAudit for a loginId
-    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO) throws Exception {
+    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client) throws Exception {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         String loginId = userLoginRequestDTO.getLoginId();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
-        String client = userLoginRequestDTO.getClient();
         
         AcIds loginAlias = businessUnitDAO.getLoginAlias(loginId);
         if (loginAlias != null){
@@ -256,13 +253,12 @@ public class UserService {
 
         //mob: Added license verification and update GAudit
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
-        licenseRequestDTO.setClient(client);  /** @TODO Machine name needs to come from client */
+        licenseRequestDTO.setClient(client);
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
         licenseRequestDTO.setModuleId("USM");  //For iFrame, pbly we can set to USM for now
         licenseRequestDTO.setIsLogout(true);
 
-        //** @TODO: verify the static import */
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         LicenseResponseDTO licenseResponseDTO = licenseService.removeAudit(licenseRequestDTO);
         String resp = licenseResponseDTO.getMessage();
