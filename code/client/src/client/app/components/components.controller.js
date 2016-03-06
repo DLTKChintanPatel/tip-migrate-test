@@ -17,12 +17,10 @@ class ComponentController {
 		this.dataService = dataService;
         this.initialize();
         
- 
- 
+
         $scope.$on('$stateChangeStart', () => {
             $log.info("CAPTURED StateChange.")
             this.removeOrAddListeners(false);
-            //this.logout();
         });
     }
     
@@ -165,17 +163,8 @@ class ComponentController {
         }
     
     logout() {
-        //Call logout service function
-         let user = this.getUser();
-        let userData = user.getUserData();
-        /**
-         * TODO ! Added for MOB
-         */
-        this.dataService.login(
-            userData.getLoginId(), 
-            userData.getBusinessUnit());
-
-        
+        let user = this.getUser();
+        this.dataService.logout(user.getLoginId(), user.getBusinessUnit());
     }
     
     cleanup() {

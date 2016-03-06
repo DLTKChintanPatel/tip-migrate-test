@@ -265,8 +265,6 @@ class NcCreateController extends NonConformanceController {
               this.clickSave(false);    
             }
         }
-        // super.messageHandler();
-        // super.unloadHandler();
     }
     
     clickReassign() {

@@ -116,8 +116,6 @@ class NcTaskPlanController extends NonConformanceController {
                 this.saveData(currentRow);                
             }
         }
-        //super.messageHandler();
-        //super.unloadHandler();
     }
     
     getNCTaskPlan() {

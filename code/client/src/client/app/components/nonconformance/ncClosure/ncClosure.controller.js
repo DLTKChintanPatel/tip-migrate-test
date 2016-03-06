@@ -598,8 +598,6 @@ class NcClosureController extends NonConformanceController {
                 this.clickSave(false);                
             }            
         }
-        //super.messageHandler();
-        //super.unloadHandler();
     }
 }
 

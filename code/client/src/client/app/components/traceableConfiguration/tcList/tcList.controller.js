@@ -3,8 +3,8 @@ import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 
 class TcListController extends TraceableConfigurationController {
-    constructor(tcListService, dataService, $state, $stateParams, $q, traceConfig) {
-        super('tcList', dataService, $state, $stateParams, $q, traceConfig);
+    constructor(tcListService, dataService, $state, $stateParams, $q, traceConfig, $scope) {
+        super('tcList', dataService, $state, $stateParams, $q, traceConfig, $scope);
         this.hidden = true;
         this.tcListService = tcListService;
 
@@ -21,10 +21,19 @@ class TcListController extends TraceableConfigurationController {
             this.ipSerials = angular.isDefined($stateParams.data.serials) ? $stateParams.data.serials : null;            
         }
         this.fromIP = this.ipStateData ? true : false; //this.$state.previousState.name === 'app.ipinspection.ipinspectiondetail';
+
+        this.messageHandler = (event) => {
+            if(event.data === 'iframe_close'){
+                $log.info("CAPTURED iframe_close.");
+                super.messageHandler(event);
+            }            
+        }
+
         this.activate();
     }
 
     activate() {
+        super.activate();
 
         this.gridConfiguration = {
             bindingOptions: {
