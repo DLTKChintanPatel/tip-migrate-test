@@ -1,0 +1,356 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.Date;
+import java.util.GregorianCalendar;
+import java.util.concurrent.TimeUnit;
+
+/**
+ *
+ * @author mob
+ */
+
+public class TipQALicenseInfo {
+
+    //Only used for conditional checks whether < 7.8 OR >= 7.8
+    @JsonIgnore
+    public static final String TIPQA_VERSION_78 = "7.8";
+    
+    @JsonProperty("TQALicense")
+    public TipQALicense qaLicense;
+    
+    @JsonIgnore
+    private String companyId;
+
+    @JsonIgnore
+    private int maxLoginComputers;  //MAX_LOGIN_COMPUTERS
+
+    @JsonIgnore
+    private long overageCount;
+    
+    //Computer count per login
+    @JsonIgnore
+    private int computerCount;
+
+    @JsonIgnore
+    private boolean userAlreadyLoggedIn;
+
+    //Total user count
+    @JsonIgnore
+    private int userCount;
+
+    public TipQALicenseInfo() {
+    }
+    
+    //For 7.7.x
+    //@JsonIgnore
+    public TipQALicenseInfo(String licenseString, String qaVersion, String companyId, String siteName, String location, long modSeats) {
+        this.companyId = companyId;
+        this.qaLicense = new TipQALicense(licenseString);
+        this.qaLicense.version = getNormalizedVersion(qaVersion);
+        this.qaLicense.instanceID = companyId;
+        this.qaLicense.siteName = siteName;
+        this.qaLicense.location = location;
+        this.qaLicense.modSeats = modSeats;
+        
+        setLicenseExpirationDate(qaVersion);
+    }
+    
+    //For 7.7.x: Check the Expiration date and set in qaLicense
+    private void setLicenseExpirationDate(String qaVersion) {
+        //Return base Seed Number from Company ID, QA Version and Seat count, this
+        // is used to affect value of the DateOffset
+        int serialSeed = getSerialSeed(qaVersion);
+
+        //For testing the checksum, we need ModBit to include the dateoffset
+        int dateOffset = Integer.parseInt(qaLicense.licenseString2, 16);  //HexString to int
+        
+        //Remove Seed for date when we're comparing and displaying it
+        int intDate = dateOffset - serialSeed;
+        System.out.println("intDate=" + intDate);
+
+        //Delphi's date as float is the number of days since Dec31'1899
+        Date dateOfExpiration = getDateSince1900(intDate);
+        System.out.println("Date Of Expiration: " + dateOfExpiration);
+        
+        qaLicense.expiration = dateOfExpiration;
+
+        if (dateOfExpiration.after(new Date())) {
+            System.out.println("License date is valid");
+        }
+    }
+
+    //Only For 7.7.x: Check the ModBit and set the moduleSet in qaLicense
+    private boolean isModBitValid(String qaVersion) {
+        //Return base Seed Number from Company ID, QA Version and Seat count, this
+        // is used to affect value of the DateOffset
+        int serialSeed = getSerialSeed(qaVersion);
+
+        // dateoffset used to encrypt includes the seed, so the seed needs to stay in
+        //  the offset for decrypting
+        int dateOffset = Integer.parseInt(qaLicense.licenseString2, 16);  //HexString to int
+
+        //ModBitCheck
+        int iMod = Integer.parseInt(qaLicense.licenseString4, 16);  //HexString to int
+        int modBitCheck = iMod - dateOffset;
+        qaLicense.moduleSet = modBitCheck;
+        
+        int chksum = getCheckSum(qaLicense.location, qaLicense.siteName, iMod, serialSeed);
+        
+        boolean resp = (chksum == Integer.parseInt(qaLicense.licenseString1, 16));
+        
+        if (resp) {
+            String specChk = Integer.toString(getCheckSum(qaLicense.licenseString3, "", 0, serialSeed));
+            resp = (qaLicense.licenseString5.equals(specChk.substring(specChk.length()-1)));
+        }
+        System.out.println("ModBitCheck=" + modBitCheck);
+        System.out.println(resp ? "License Is Valid!": "License is not Valid!!!");
+        
+        return resp;
+    }
+
+    //For 7.8.x and up, no constructor; use JSON mapper instead
+    public TipQALicense getQaLicense() {
+        return qaLicense;
+    }
+
+    //For 7.8.x and up, no constructor; use JSON mapper instead
+    public void setQaLicense(TipQALicense qaLicense) {
+        this.qaLicense = qaLicense;
+    }
+
+    @JsonIgnore
+    public String getCompanyId() {
+        return companyId;
+    }
+
+    @JsonIgnore
+    public void setCompanyId(String companyId) {
+        this.companyId = companyId;
+    }
+
+    @JsonIgnore
+    public int getMaxLoginComputers() {
+        return maxLoginComputers;
+    }
+
+    @JsonIgnore
+    public void setMaxLoginComputers(int maxLoginComputers) {
+        this.maxLoginComputers = maxLoginComputers;
+    }
+
+    @JsonIgnore
+    public long getOverageCount() {
+        return overageCount;
+    }
+
+    @JsonIgnore
+    public void setOverageCount(long overageCount) {
+        this.overageCount = overageCount;
+    }
+
+    @JsonIgnore
+    public int getComputerCount() {
+        return computerCount;
+    }
+
+    @JsonIgnore
+    public void setComputerCount(int computerCount) {
+        this.computerCount = computerCount;
+    }
+
+    @JsonIgnore
+    public boolean isUserAlreadyLoggedIn() {
+        return userAlreadyLoggedIn;
+    }
+
+    @JsonIgnore
+    public void setUserAlreadyLoggedIn(boolean userAlreadyLoggedIn) {
+        this.userAlreadyLoggedIn = userAlreadyLoggedIn;
+    }
+
+    @JsonIgnore
+    public int getUserCount() {
+        return userCount;
+    }
+
+    @JsonIgnore
+    public void setUserCount(int userCount) {
+        this.userCount = userCount;
+    }
+
+
+    //**** Helper functions ******************
+    
+    public int getSerialSeed(String qaVersion) {
+        int x = 0;
+        int seed = 0;
+
+        String version = getNormalizedVersion(qaVersion);
+
+        for (int i = 0; i < version.length(); i++) {
+            x += (int)version.charAt(i);  //casting w/ int gives ascii value of char
+        }
+
+        x += qaLicense.modSeats;
+
+        for (int i = 0; i < this.companyId.length(); i++) {
+            seed += (x * (int)this.companyId.charAt(i));
+        }
+        
+       return seed;
+    }
+    
+    public int getCheckSum(String string1, String string2, int iMod, int seed) {
+        int resp = 0;
+        
+        String s = string1 + string2;
+        for (int i = 0; i < s.length(); i++) {
+            resp += (int)s.charAt(i);  //casting w/ int gives ascii value of char
+        }
+        
+        resp += iMod + seed;
+        
+        return resp;
+    }
+    
+    //http://onjavadev.blogspot.com/2007/05/days-elapsed-since-december-31-1899.html
+    /**
+     * Accepts an integer value representing the number of days from 1899-12-31
+     * and converts it into a Date object.
+     *
+     * @param days
+     * @return dateSince1900
+     */
+    public static Date getDateSince1900(int days) {
+
+        Date floorDate = new GregorianCalendar(1899, 11, 31, 00, 00).getTime();
+        long floorAsMilliseconds = floorDate.getTime();
+
+        long millisecondsInDay = (1000 * 60 * 60 * 24);
+        long daysAsMilliseconds = days * millisecondsInDay;
+
+        Date dateSince1900 = new Date(floorAsMilliseconds + daysAsMilliseconds);
+
+        return dateSince1900;
+    }
+
+    /**
+     * Accepts a Date object from which the number of days from 1899-12-31 is
+     * then which select upon table columns containing dates stored with this
+     * value. The value in columns such as this is actually the number of days
+     * from 1899-12-31. This method of storing dates can improve database
+     * performance, however, during research or manual selection of records
+     * using a DB tool, the analyst must know to use values such as 38700
+     * instead of 2005-12-15 when formatting the SQL statement.
+     *
+     * @param date
+     * @return integer days
+     */
+    public static int getDaysSince1900(Date date) {
+
+        //Tested against the follwing SQL statement:
+        //select  date = DATEDIFF(day, '1899-12-31', '2005-12-15') = 38700
+        //Today's date at time of test was 2005-12-15 yielding 38700 as diff
+        Date floorDate = new GregorianCalendar(1899, 11, 31, 00, 00).getTime();
+        long diff = date.getTime() - floorDate.getTime();
+        long daysSince1900 = diff / (1000 * 60 * 60 * 24);
+
+        //Convert to int (Stored in db as int)
+        String ds = Long.toString(daysSince1900);
+        int days = Integer.parseInt(ds);
+        return days;
+    }
+    
+    @JsonIgnore
+    private String getNormalizedVersion(String version) {
+        String resp = version;
+        if (resp != null) {
+            String[] splitString = resp.split("\\.");
+            resp = splitString[0] + "." + splitString[1] + "." + "0";
+        }
+        return resp;
+    }
+
+    @JsonIgnore
+    public boolean isLicenseValid(String qaVersion) {
+        boolean resp = (qaLicense.version.equals(getNormalizedVersion(qaVersion)) && (companyId.equals(qaLicense.instanceID)) && (!isExpirationOverdue()));
+        if ((resp) && (qaVersion.compareTo(TIPQA_VERSION_78) < 0)) {
+            resp = isModBitValid(qaVersion);
+        }
+        return resp;
+    }
+    
+    @JsonIgnore
+    public String verifyLicenseValidity(String qaVersion, boolean checkExpiration) {
+        String resp = "";
+        if (!qaLicense.version.equals(getNormalizedVersion(qaVersion))) {
+            resp = "License version is invalid";
+        }
+        else if (!companyId.equals(qaLicense.instanceID)) {
+            resp = "Company Id is invalid";
+        }
+        else if ((checkExpiration) && isExpirationOverdue()) {
+            resp = "License is over due pased 30 days. License expiration date: " + qaLicense.expiration;
+        } 
+        //Also verify Modbit for pre-7.8 version since there is no encryption
+        else if ((qaVersion.compareTo(TIPQA_VERSION_78) < 0) && !isModBitValid(qaVersion)) {
+            resp = "Invalid license";
+        }
+        return resp;
+    }
+    
+    @JsonIgnore
+    private long getDiffInDays() {
+      return TimeUnit.DAYS.convert(((new Date()).getTime()- qaLicense.expiration.getTime()), TimeUnit.MILLISECONDS);
+    }
+
+    //1. The application shall warn user when license has reached the expiration date
+    @JsonIgnore
+    public boolean isExpired() {
+      return (getDiffInDays() > 0);
+    }
+
+    //2. The application shall terminate when license expiration date has reached 30 days overdue
+    @JsonIgnore
+    public boolean isExpirationOverdue() {
+      return (getDiffInDays() >= 30);
+    }
+    
+    @JsonIgnore
+    public boolean isComputerCountExceeded() {
+        return (maxLoginComputers > 0) && (computerCount >= maxLoginComputers) && (!userAlreadyLoggedIn);
+    }
+
+    @JsonIgnore
+    public boolean isOverageCountExceeded() {
+        return (overageCount > 3);
+    }
+
+    @JsonIgnore
+    public boolean isUserCountExceeded() {
+        return (userCount >= qaLicense.modSeats) && (!userAlreadyLoggedIn);
+    }
+    
+    @JsonIgnore
+    public int getOverageDelay() {
+        //modSeats is actually an integer but hibernate is setting as long in the class
+        int overage = Integer.max((this.userCount - (int)qaLicense.modSeats), 0) + 1;  //doesn't count current user, so +1 // sanity check to ensure it's not a negative
+        int buffer10p = (int)Math.round(qaLicense.modSeats * 1.1);  //10% buffer, how far you can go over with just a 3sec per delay, the rest are a 1 min per delay
+        if (this.userCount <= buffer10p) {
+            return (overage * 3);
+        }
+        else {
+            return ((overage - (int)qaLicense.modSeats) * 3)  //the number of users over in the 10% range get a 3 sec delay
+                    + ((overage - (overage - (int)qaLicense.modSeats)) * 60);  //the rest get a 1 min delay.
+        }
+    }
+
+}
+

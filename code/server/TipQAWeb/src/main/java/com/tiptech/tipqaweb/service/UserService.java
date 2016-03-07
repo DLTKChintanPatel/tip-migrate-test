@@ -11,15 +11,19 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqaweb.dto.LicenseResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaweb.dto.BusinessUnitDTO;
+import com.tiptech.tipqaweb.dto.LicenseRequestDTO;
 import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaweb.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaweb.dto.UserChangePasswordResponseDTO;
+import static com.tiptech.tipqaweb.service.LicenseService.TARGET_TIPQA_VERSION;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -54,13 +58,17 @@ public class UserService {
     
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private LicenseService licenseService;
+
     
     public List<GSkillsToEmp> getGSkillsToEmpList(String loginId, String businessUnit) {
         List<GSkillsToEmp> gSkillsToEmpList = userDAO.getGSkillsToEmpList( loginId,  businessUnit);
         return gSkillsToEmpList;
     }
     
-    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal) throws Exception {
+    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String client) throws Exception {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
@@ -112,7 +120,29 @@ public class UserService {
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
 
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnitName);
-                
+        
+        //mob: Added license verification and update GAudit
+        LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
+        licenseRequestDTO.setClient(client);  //host name/ip from client
+        licenseRequestDTO.setLoginId(loginId);
+        licenseRequestDTO.setBusinessUnit(businessUnitName);
+        licenseRequestDTO.setModuleId("USM");  //For iFrame, pbly we can set to USM for now
+
+        licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
+        LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO);
+        String resp = licenseResponseDTO.getMessage();
+
+        userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        
+        if (!StringHelper.isNullorEmpty(resp)) { 
+            //Message Type: ERROR OR Warning as INFO
+            userLoginResponseDTO.setMessageType(licenseResponseDTO.getMessageType());
+            userLoginResponseDTO.setMessage(resp);
+            userLoginResponseDTO.setOverageDelay(licenseResponseDTO.getOverageDelay());
+            System.out.println("License response message: " + resp);
+            return userLoginResponseDTO;
+        }
+
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
         // rjw: copyProperties doesn't seem to be copying blob.. not sure why
@@ -183,6 +213,65 @@ public class UserService {
         
 
         copyProperties(userLoginResponseDTO, userInfo, getNullPropertyNames(userLoginResponseDTO));
+
+        return userLoginResponseDTO;
+    }
+   
+    //mob: Added logout to remove GAudit for a loginId
+    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client) throws Exception {
+        UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
+        String loginId = userLoginRequestDTO.getLoginId();
+        String businessUnitName = userLoginRequestDTO.getBusinessUnit();
+        
+        AcIds loginAlias = businessUnitDAO.getLoginAlias(loginId);
+        if (loginAlias != null){
+            loginId = loginAlias.getLoginid();
+        }
+        
+        AcIds acIds = businessUnitDAO.getAcIds(loginId);
+        if (acIds == null ) {
+            userLoginResponseDTO.setLoginId(loginId);
+            userLoginResponseDTO.setMessage("Invalid login id");  
+            return userLoginResponseDTO;
+        }        
+        
+        if (StringHelper.isNullorEmpty(businessUnitName)) {
+            businessUnitName = acIds.getDfltBusinessUnit();
+        }
+        
+        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
+        
+        if (Objects.isNull(acIdsBum)) {
+            userLoginResponseDTO.setLoginId(loginId);
+            userLoginResponseDTO.setMessage("User does not have access to business unit, " + businessUnitName + ".");
+            return userLoginResponseDTO;
+        }
+
+        userLoginResponseDTO.setIsAuthenticated(true);
+        userLoginResponseDTO.setLastName(acIds.getLastname());
+        userLoginResponseDTO.setFirstName(acIds.getFirstname());
+
+        //mob: Added license verification and update GAudit
+        LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
+        licenseRequestDTO.setClient(client);
+        licenseRequestDTO.setLoginId(loginId);
+        licenseRequestDTO.setBusinessUnit(businessUnitName);
+        licenseRequestDTO.setModuleId("USM");  //For iFrame, pbly we can set to USM for now
+        licenseRequestDTO.setIsLogout(true);
+
+        licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
+        LicenseResponseDTO licenseResponseDTO = licenseService.removeAudit(licenseRequestDTO);
+        String resp = licenseResponseDTO.getMessage();
+
+        userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        
+        if (!StringHelper.isNullorEmpty(resp)) { 
+            //Message Type: ERROR OR Warning as INFO
+            userLoginResponseDTO.setMessageType(licenseResponseDTO.getMessageType());
+            userLoginResponseDTO.setMessage(resp);
+            System.out.println("Logout response message: " + resp);
+            return userLoginResponseDTO;
+        }
 
         return userLoginResponseDTO;
     }

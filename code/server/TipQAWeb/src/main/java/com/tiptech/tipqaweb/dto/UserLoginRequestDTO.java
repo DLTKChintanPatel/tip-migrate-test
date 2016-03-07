@@ -31,4 +31,5 @@ public class UserLoginRequestDTO extends BaseDTO implements Serializable {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
 }
