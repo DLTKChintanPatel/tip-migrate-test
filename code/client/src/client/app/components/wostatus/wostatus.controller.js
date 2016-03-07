@@ -46,7 +46,7 @@ class WostatusController extends ComponentController {
             },{
                 alignment: "center",
                 dataField: 'stepOrder',
-                caption: 'Step Order'
+                caption: 'Operation'
             },{
                 alignment: "center",
                 dataField: 'ncnumber',
@@ -123,7 +123,7 @@ class WostatusController extends ComponentController {
             },{
                 alignment: 'center',
                 dataField: 'stepOrder',
-                caption: 'Step Order'
+                caption: 'Operation'
             },{
                 alignment: 'center',
                 dataField: 'ipsn',

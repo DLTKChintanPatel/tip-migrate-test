@@ -90,7 +90,7 @@ class NcListController extends NonConformanceController {
                 }, {                    
                     alignment: 'center',
                     dataField: 'stepOrder',
-                    caption: 'Step Order'
+                    caption: 'Operation'
                 }, {
                     alignment: 'center',
                     dataField: 'operationCode',
