@@ -585,10 +585,16 @@ public class InspectionDAO extends BaseDAO {
         return ipSetup;
     }
 
-    public List<GOperationStatus> getGOperationStatus(String businessUnit, String allowIpUseCriteriaStatus) {
+    public List<GOperationStatus> getGOperationStatus(String businessUnit, String masterBusinessUnit, String allowIpUseCriteriaStatus) {
         Session session = sessionFactory.getCurrentSession();
+        
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(businessUnit);
+        businessUnitList.add(masterBusinessUnit);
+        
         Criteria cr = session.createCriteria(GOperationStatus.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnitList)); 
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
 
         if ("T".equals(allowIpUseCriteriaStatus)) {
             cr.add(Restrictions.eq("excludeCriteriaReportsIp", "F"));

@@ -53,6 +53,7 @@ public class InspectionCriteriaDTO {
     private Long attachmentGrpViewable;
     private String whoModified;
     private Date dateModified;
+    private String prvntIfPriorCritIncmp;
     private Long rowOrder;
     private long pk;
 
@@ -455,4 +456,12 @@ public class InspectionCriteriaDTO {
     public void setPercentQty(Long percentQty) {
         this.percentQty = percentQty;
     }
+
+    public String getPrvntIfPriorCritIncmp() {
+        return prvntIfPriorCritIncmp;
+    }
+
+    public void setPrvntIfPriorCritIncmp(String prvntIfPriorCritIncmp) {
+        this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
+    }    
 }
