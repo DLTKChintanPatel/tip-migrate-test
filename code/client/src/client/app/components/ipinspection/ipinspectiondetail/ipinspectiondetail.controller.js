@@ -373,6 +373,52 @@ class IpinspectiondetailController extends IpInspectionController {
         if (!ok) {row.failed = true} 
         return !ok;
     }
+    checkPriorOperationsComplete(rowData) {
+        //JPC 3/4/16 ID#31947 Check prior operations are complete.  Order is based on the rowOrder field. 
+        if (rowData.critCode != this.specificCriteriaDTOList[0].critCode) {  //Skip if on the first criteria. 
+            let currCritRow = rowData.rowOrder - 1;   
+            //get a unique list of criteria. Can't count each measurement row.    
+            let critList = [];
+            let prevCrit = {};
+            for (let i = 0; i < currCritRow; i++) {
+                var crit = {critCode: this.specificCriteriaDTOList[i].critCode, critSN: this.specificCriteriaDTOList[i].critSN, critType: this.specificCriteriaDTOList[i].critType};
+                var diff = !angular.equals(crit, prevCrit);
+                if (diff){
+                    prevCrit = crit;
+                    critList.push(this.specificCriteriaDTOList[i]);
+                }
+            }
+            
+            //Find all incomplete criteria prior to the currently selected criteria. Create a list of incomplete criteria. 
+            let incompleteCrit = [];
+            critList.forEach(row => {
+                if (row.prvntIfPriorCritIncmp === 'T' && (row.critType != 'X' && row.critType != 'I')) {
+                    if (this.validateOperationStatus(row)) {
+                        incompleteCrit.push(row.critCode);
+                    } else {
+                        let opCode = {};
+                        for (let j = 0; j < this.operationStatus.length-1; j++) {
+                            if (this.operationStatus[j].statusCode === row.operationStatus) {
+                                opCode = this.operationStatus[j];
+                                break;
+                            }
+                        }
+                        if (opCode && opCode.ipComplete === 'F') {
+                            incompleteCrit.push(row.critCode);                                
+                        }
+                    }
+                }
+            });
+            if (incompleteCrit.length > 0) {                    
+                this.currentRowIsReadOnly = true;   
+                this.resultAttachSettings.isViewOnly = true;  //TODO: Work around until Attachment bar uses ng-disable.                         
+                this.warningMessage = "Warning. Criteria ".concat(rowData.critCode).
+                    concat(" has other Criteria Code line item(s) which need to be completed first.  Criteria parameters are enabled for Criteria Code(s) ").
+                    concat(incompleteCrit.join(","));
+                angular.element('#warningMess').modal('show');
+            }
+        }          
+    }
     saveInspection() {
         $log.info('saveRecord');
         $('#gridContainer').dxDataGrid('instance').saveEditData();
@@ -833,7 +879,8 @@ class IpinspectiondetailController extends IpInspectionController {
                             //e.cancel = true;                           
                         }
                     }
-                }                
+                } 
+                this.checkPriorOperationsComplete(rowData);  //JPC 3/4/16 ID#31947
             }
             
             let userOnDifferentCriteria = this.getUserOnDifferentCriteria(rowData);
@@ -1300,7 +1347,6 @@ class IpinspectiondetailController extends IpInspectionController {
                 if (selectedRowKeys == undefined || selectedRowKeys.length == 0) {
                     e.component.selectRowsByIndexes(0);
                 }
-
             },
             onEditingStart: (e) => {
                 e.cancel = false;
@@ -1322,11 +1368,7 @@ class IpinspectiondetailController extends IpInspectionController {
                         if(e.data.measurementType === 'A'){
                             e.cancel = true;       
                         }
-                    }
-                    //Before Edit row validations:
-
-                    //  Check previous operation for completion. 
-                    
+                    }                    
                 }
             },
             onSelectionChanged: (e) => {
