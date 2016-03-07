@@ -129,5 +129,8 @@ public interface IpCriteriaIntfc {
     
     public void setAql(BigDecimal aql);
 
+    public String getPrvntIfPriorCritIncmp();
+
+    public void setPrvntIfPriorCritIncmp(String prvntIfPriorCritIncmp);
 }
 

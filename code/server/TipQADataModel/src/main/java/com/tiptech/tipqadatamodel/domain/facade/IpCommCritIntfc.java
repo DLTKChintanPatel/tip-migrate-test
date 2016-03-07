@@ -128,4 +128,8 @@ public interface IpCommCritIntfc {
     public BigDecimal getAql();
     
     public void setAql(BigDecimal aql);
+
+    public String getPrvntIfPriorCritIncmp();
+
+    public void setPrvntIfPriorCritIncmp(String prvntIfPriorCritIncmp);
 }

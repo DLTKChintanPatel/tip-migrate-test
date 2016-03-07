@@ -184,7 +184,9 @@ public class InspectionService {
         String allowIpUseCriteriaStatus = inspectionListingRequestDTO.getConsolidatedSecurityGroup().getAllowIpUseCriteriaStatus();
         List<GOperationStatus> gOperationStatusList
                 = inspectionDAO.getGOperationStatus(
-                        inspectionListingRequestDTO.getBusinessUnit(), allowIpUseCriteriaStatus);
+                        inspectionListingRequestDTO.getBusinessUnit(), 
+                        inspectionListingRequestDTO.getMasterBusinessUnit(),
+                        allowIpUseCriteriaStatus);
         inspectionResponseDTO.setgOperationStatusList(gOperationStatusList);
 
         return inspectionResponseDTO;
@@ -556,6 +558,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setPreloadQtyType(ipCriteria.getPreloadQtyType());
                     inspectionCriteriaDTO.setNumberRowsPerPiece(ipCriteria.getNumberRowsPerPiece());
                     inspectionCriteriaDTO.setAttachmentGrpViewable(ipCriteria.getAttachmentGrpViewable());
+                    inspectionCriteriaDTO.setPrvntIfPriorCritIncmp(ipCriteria.getPrvntIfPriorCritIncmp());
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
@@ -581,6 +584,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setPreloadQtyType(ipCommCrit.getPreloadQtyType());
                     inspectionCriteriaDTO.setNumberRowsPerPiece(ipCommCrit.getNumberRowsPerPiece());
                     inspectionCriteriaDTO.setAttachmentGrpViewable(ipCommCrit.getAttachmentGrpViewable());
+                    inspectionCriteriaDTO.setPrvntIfPriorCritIncmp(ipCommCrit.getPrvntIfPriorCritIncmp());
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCommCrit.getPlanCode(), ipCommCrit.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
