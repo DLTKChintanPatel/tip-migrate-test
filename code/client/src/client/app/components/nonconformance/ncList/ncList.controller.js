@@ -39,9 +39,20 @@ class NcListController extends NonConformanceController {
                     break;
             }
         };
+
+        this.messageHandler = (event) => {
+            if(event.data === 'iframe_close'){
+                $log.info("CAPTURED iframe_close.");
+                super.messageHandler(event);
+            }            
+        }
+
         this.activate();
     }
+    
     activate() {
+        super.activate();
+        
         this.gridConfig = {
             bindingOptions: {
                 dataSource: 'vm.results'

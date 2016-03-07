@@ -14,12 +14,13 @@ class ComponentController {
         this.$q = $q;
         this.name = name;
         this.$state = $state;
+		this.dataService = dataService;
         this.initialize();
         
+
         $scope.$on('$stateChangeStart', () => {
             $log.info("CAPTURED StateChange.")
             this.removeOrAddListeners(false);
-            //this.logout();
         });
     }
     
@@ -153,6 +154,7 @@ class ComponentController {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
                this.cleanup();
+               this.logout();
             }            
         }
         unloadHandler(event) {
@@ -161,15 +163,13 @@ class ComponentController {
         }
     
     logout() {
-        //Call logout service function
-         let user = this.getUser();
-        let userData = user.getUserData();
-        
+        let user = this.getUser();
+        this.dataService.logout(user.getLoginId(), user.getBusinessUnit());
     }
     
     cleanup() {
         this.removeOrAddListeners(false);
-        this.logout();
+        
     }
     
     activate() {

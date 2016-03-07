@@ -22,6 +22,15 @@ class WostatusController extends ComponentController {
         this.gridSourceTraceConfig = this.gridConfigurationTrace;
         
         this.toggleAllCurrent();
+
+        this.messageHandler = (event) => {
+            if(event.data === 'iframe_close'){
+                $log.info("CAPTURED iframe_close.");
+                super.messageHandler(event);
+            }            
+        }
+
+        super.activate();
      }
 
     get gridConfigurationNonconformance() {

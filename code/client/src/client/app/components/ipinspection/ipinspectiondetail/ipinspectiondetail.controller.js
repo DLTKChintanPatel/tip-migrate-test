@@ -124,8 +124,6 @@ class IpinspectiondetailController extends IpInspectionController {
             super.messageHandler(event);
         }
         this.activate();
-        // super.messageHandler();
-        // super.unloadHandler();
     }
 
     saveResultAttachments(attachmentGrp) {

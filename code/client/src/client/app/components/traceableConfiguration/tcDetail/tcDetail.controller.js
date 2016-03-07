@@ -109,8 +109,6 @@ class TcDetailController extends TraceableConfigurationController {
         this.gridConfiguration = this.RenderGrid();
 
         this.activate();
-        //super.messageHandler();
-        //super.unloadHandler();
     }
     
     clickDrillUp(){

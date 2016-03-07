@@ -6,19 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>
 
-        function listener(event){
-            var data = JSON.parse(event.data);
-            if(data.command === undefined) {
-                console.log("Storing data into localStorage " + JSON.stringify(event.data));
-                localStorage.setItem('ngStorage-initialData', JSON.stringify(event.data));
-                parent.postMessage('DataReceived', '*');
-            }else{
-                console.log("Unsupported message received");
-                return;
+        function listener(event) {
+            if (event.data === 'iframe_close') {
+              //ignore and let the message pass to other listeners.
+              console.log("Received iframe_close message.");
+            } else {
+                var data = JSON.parse(event.data);
+                if (data.command === undefined) {
+                    console.log("Storing data into localStorage " + JSON.stringify(event.data));
+                    localStorage.setItem('ngStorage-initialData', JSON.stringify(event.data));
+                    parent.postMessage('DataReceived', '*');
+                } else {
+                    console.log("Unsupported message received");
+                    return;
+                }
             }
-        }
+        }    
 
-        if (window.addEventListener){
+        if (window.addEventListener) {
             addEventListener("message", listener, false)
         } else {
             attachEvent("onmessage", listener)
