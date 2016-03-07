@@ -48,7 +48,7 @@ public class LicenseResponseDTO extends BaseDTO {
     private String version;
     private String serialNumber;
     private boolean isNamedUser;
-    private int moduleSet;
+    private long moduleSet;
     private int overageDelay;
 
 
@@ -336,11 +336,11 @@ public class LicenseResponseDTO extends BaseDTO {
         this.isNamedUser = isNamedUser;
     }
 
-    public int getModuleSet() {
+    public long getModuleSet() {
         return moduleSet;
     }
 
-    public void setModuleSet(int moduleSet) {
+    public void setModuleSet(long moduleSet) {
         this.moduleSet = moduleSet;
     }
     

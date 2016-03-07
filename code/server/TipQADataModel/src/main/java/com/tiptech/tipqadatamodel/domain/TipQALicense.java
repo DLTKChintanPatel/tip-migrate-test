@@ -33,7 +33,7 @@ public class TipQALicense {
     public long sfeSeats;
 
     public boolean isNamedUser;
-    public int moduleSet;
+    public long moduleSet;
 
     @JsonProperty("AC")
     public boolean ac;

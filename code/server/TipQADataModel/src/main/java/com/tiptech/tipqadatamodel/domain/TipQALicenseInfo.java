@@ -69,16 +69,16 @@ public class TipQALicenseInfo {
         int serialSeed = getSerialSeed(qaVersion);
 
         //For testing the checksum, we need ModBit to include the dateoffset
-        int dateOffset = Integer.parseInt(qaLicense.licenseString2, 16);  //HexString to int
+        long dateOffset = convertHexStringToLong(qaLicense.licenseString2);
         
         //Remove Seed for date when we're comparing and displaying it
-        int intDate = dateOffset - serialSeed;
-        System.out.println("intDate=" + intDate);
+        long longDate = dateOffset - serialSeed;
+        System.out.println("longDate=" + longDate);
 
         //Delphi's date as float is the number of days since Dec31'1899
-        Date dateOfExpiration = getDateSince1900(intDate);
+        Date dateOfExpiration = getDateSince1900(longDate);
         System.out.println("Date Of Expiration: " + dateOfExpiration);
-        
+
         qaLicense.expiration = dateOfExpiration;
 
         if (dateOfExpiration.after(new Date())) {
@@ -94,19 +94,19 @@ public class TipQALicenseInfo {
 
         // dateoffset used to encrypt includes the seed, so the seed needs to stay in
         //  the offset for decrypting
-        int dateOffset = Integer.parseInt(qaLicense.licenseString2, 16);  //HexString to int
+        long dateOffset = convertHexStringToLong(qaLicense.licenseString2);
 
         //ModBitCheck
-        int iMod = Integer.parseInt(qaLicense.licenseString4, 16);  //HexString to int
-        int modBitCheck = iMod - dateOffset;
+        long iMod = convertHexStringToLong(qaLicense.licenseString4);
+        long modBitCheck = iMod - dateOffset;
         qaLicense.moduleSet = modBitCheck;
         
-        int chksum = getCheckSum(qaLicense.location, qaLicense.siteName, iMod, serialSeed);
+        long chksum = getCheckSum(qaLicense.location, qaLicense.siteName, iMod, serialSeed);
         
-        boolean resp = (chksum == Integer.parseInt(qaLicense.licenseString1, 16));
+        boolean resp = (chksum == convertHexStringToLong(qaLicense.licenseString1));
         
         if (resp) {
-            String specChk = Integer.toString(getCheckSum(qaLicense.licenseString3, "", 0, serialSeed));
+            String specChk = Long.toString(getCheckSum(qaLicense.licenseString3, "", 0, serialSeed));
             resp = (qaLicense.licenseString5.equals(specChk.substring(specChk.length()-1)));
         }
         System.out.println("ModBitCheck=" + modBitCheck);
@@ -207,8 +207,8 @@ public class TipQALicenseInfo {
        return seed;
     }
     
-    public int getCheckSum(String string1, String string2, int iMod, int seed) {
-        int resp = 0;
+    public long getCheckSum(String string1, String string2, long iMod, int seed) {
+        long resp = 0;
         
         String s = string1 + string2;
         for (int i = 0; i < s.length(); i++) {
@@ -220,15 +220,19 @@ public class TipQALicenseInfo {
         return resp;
     }
     
+    private long convertHexStringToLong(String str) {
+        return Long.parseLong(str, 16); 
+    }
+    
     //http://onjavadev.blogspot.com/2007/05/days-elapsed-since-december-31-1899.html
     /**
-     * Accepts an integer value representing the number of days from 1899-12-31
+     * Accepts a long value representing the number of days from 1899-12-31
      * and converts it into a Date object.
      *
      * @param days
      * @return dateSince1900
      */
-    public static Date getDateSince1900(int days) {
+    public static Date getDateSince1900(long days) {
 
         Date floorDate = new GregorianCalendar(1899, 11, 31, 00, 00).getTime();
         long floorAsMilliseconds = floorDate.getTime();
