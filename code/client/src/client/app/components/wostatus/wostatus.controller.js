@@ -207,7 +207,7 @@ class WostatusController extends ComponentController {
             },{
                 alignment: "center",
                 dataField: 'ulOperation',
-                caption: 'Operation'
+                caption: 'Operation Code'
             },{
                 alignment: "center",
                 dataField: 'dateModified',

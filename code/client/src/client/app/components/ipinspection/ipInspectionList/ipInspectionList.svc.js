@@ -29,7 +29,7 @@ class IpInspectionListService
           },{
               alignment: "center",
               dataField: 'operationCode',
-              caption: 'Operation'
+              caption: 'Operation Code'
           },{
               alignment: "center",
               dataField: 'stepOrder',

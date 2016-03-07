@@ -20,7 +20,7 @@ class TCListService
             },{
                 alignment: "center",
                 dataField: 'ulOperation',
-                caption: 'Operation'
+                caption: 'Operation Code'
             },{
                 alignment: "center",
                 dataField: 'isConfigComplete',
