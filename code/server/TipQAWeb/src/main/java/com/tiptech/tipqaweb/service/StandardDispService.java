@@ -1,0 +1,31 @@
+package com.tiptech.tipqaweb.service;
+
+import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
+import com.tiptech.tipqadatamodel.dto.StandardDispDTO;
+import com.tiptech.tipqaweb.dto.StandardDispRequestDTO;
+import com.tiptech.tipqaweb.dto.StandardDispResponseDTO;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+@Service
+@Scope("singleton")
+public class StandardDispService {
+    
+    @Autowired
+    StandardDispDAO standardDispDAO;    
+    
+    public StandardDispResponseDTO getStandardDisp(StandardDispRequestDTO request) throws Exception{
+        StandardDispResponseDTO response = new StandardDispResponseDTO();
+        String businessUnit = request.getBusinessUnit();
+        String masterBusinessUnit = request.getMasterBusinessUnit();
+        boolean useNcFactoryRelationship = request.isUseNcFactoryRelationship();
+        String factoryCode = request.getFactoryCode();
+
+        response.setStandardDisp(standardDispDAO.getStandardDisp(businessUnit, masterBusinessUnit, useNcFactoryRelationship, factoryCode));
+        if (response.getStandardDisp()== null){
+            response.setMessage("Improperly formed request");
+        }
+        return response;
+    }    
+}
