@@ -123,8 +123,12 @@
                     </div>
                 </div>
             </div>
-            <!--end right well-->
-            <button class="btn center-block" ng-click="vm.clickAllocateDeallocate()" ng-show="vm.isSerialized" ng-disabled="vm.recordIsViewOnly">Allocate / Deallocate</button>
+            <!--end right well  center-block-->
+            <div class="well-padding-sm">
+                <button class="btn" data-toggle="modal" data-target="#standardDisp" ng-disabled="vm.recordIsViewOnly">Standard Disposition</button>
+                <button class="btn" ng-click="vm.clickAllocateDeallocate()" ng-show="vm.isSerialized" ng-disabled="vm.recordIsViewOnly">Allocate / Deallocate</button>
+            </div>
+                    
         </div>
         <!--end right main column-->
     </div>
@@ -155,6 +159,46 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" ng-click="vm.clickHideMessage()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Standard Disp modal -->
+<div class="modal fade" id="standardDisp" tabindex="-1" role="dialog" >
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">Standard Disposition</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="standardDispGridContainer" dx-data-grid="vm.standardDispGridConfiguration"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        Standard Disposition
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardDispModalValue"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar class="dropup" settings="vm.standardDispAttachSettings"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.clearStandardDispModalValue()">Cancel</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardDispModalValue()">OK</button>
             </div>
         </div>
     </div>

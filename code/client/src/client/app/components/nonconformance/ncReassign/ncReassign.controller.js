@@ -3,8 +3,8 @@ import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 
 class NcReassignController extends NonConformanceController {
-    constructor(ncReassignService, dataService, $state, $q, $stateParams, domain) {
-        super('ncReassign', dataService, $state, $q, domain);
+    constructor(ncReassignService, dataService, $state, $q, $stateParams, domain, $scope) {
+        super('ncReassign', dataService, $state, $q, domain, $scope);
         this.$stateParams = $stateParams;
         this.domain = domain;
 

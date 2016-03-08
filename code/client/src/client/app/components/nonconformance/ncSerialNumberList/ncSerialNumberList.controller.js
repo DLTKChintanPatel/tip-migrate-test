@@ -7,8 +7,8 @@ import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
 
 class NcSerialNumberListController extends NonConformanceController {
-    constructor($state, $stateParams, dataService, $q, domain) {
-        super(name, dataService, $state, $q, domain);
+    constructor($state, $stateParams, dataService, $q, domain, $scope) {
+        super(name, dataService, $state, $q, $scope);
         this.domain = domain;
         this.currentPage = 0;
         this.pageSize = 50;

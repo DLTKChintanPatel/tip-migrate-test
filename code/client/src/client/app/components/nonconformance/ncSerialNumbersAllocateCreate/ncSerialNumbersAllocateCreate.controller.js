@@ -3,8 +3,8 @@ import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 
 class NcSerialNumbersAllocateCreateController extends NonConformanceController {
-    constructor(dataService, $state, $q, $stateParams, domain) {
-        super('ncSerialNumbersAllocateCreate', dataService, $state, $q, domain);
+    constructor(dataService, $state, $q, $stateParams, domain, $scope) {
+        super('ncSerialNumbersAllocateCreate', dataService, $state, $q, $scope);
         this.$state = $state;
         this.$stateParams = $stateParams;
         this.currentPage = 0;

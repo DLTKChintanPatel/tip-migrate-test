@@ -4,8 +4,8 @@ import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
 
 class NcHeaderController extends NonConformanceController {
-    constructor(dataService, $state, $q, $stateParams, domain) {
-        super('ncHeader', dataService, $state, $q);
+    constructor(dataService, $state, $q, $stateParams, domain, $scope) {
+        super('ncHeader', dataService, $state, $q, $scope);
         this.name = 'ncHeader';
         this.$state = $state;
         this.$stateParams = $stateParams;

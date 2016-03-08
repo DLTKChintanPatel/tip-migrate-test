@@ -3,8 +3,8 @@ import $log from 'hlog';
 import IpInspectionController from '../ipinspection.controller';
 
 class IpshowheaderController extends IpInspectionController {
-    constructor(dataService, $state, $stateParams, $q, ipInspection){
-        super('ipshowheader', dataService, $state, $stateParams, $q, ipInspection, false);
+    constructor(dataService, $state, $stateParams, $q, ipInspection, $scope){
+        super('ipshowheader', dataService, $state, $stateParams, $q, ipInspection, false, $scope);
         this.isSerialized = super.getUser().getIsSerialized();
 	}
 

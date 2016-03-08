@@ -3,8 +3,8 @@ import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 
 class NcSecurityGroupLoginIdController extends NonConformanceController{
-    constructor($state, NCSecurityGroupLoginIdService, $stateParams, dataService, $q) {
-        super('ncSecurityGroupLoginId', dataService, $state, $q);
+    constructor($state, NCSecurityGroupLoginIdService, $stateParams, dataService, $q, $scope) {
+        super('ncSecurityGroupLoginId', dataService, $state, $q, $scope);
         this.dataService = dataService;
         this.name = 'ncSecurityGroupLoginId';
         this.$state = $state;

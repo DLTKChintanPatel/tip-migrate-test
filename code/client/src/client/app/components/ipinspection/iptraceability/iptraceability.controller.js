@@ -3,8 +3,8 @@ import $log from 'hlog';
 import IpInspectionController from '../ipinspection.controller';
 
 class IptraceabilityController extends IpInspectionController {
-    constructor(dataService, $state,$stateParams, $q, ipInspection) {
-        super('iptraceabilitycontroller', dataService, $state, $stateParams,$q, ipInspection, false);
+    constructor(dataService, $state,$stateParams, $q, ipInspection, $scope) {
+        super('iptraceabilitycontroller', dataService, $state, $stateParams,$q, ipInspection, false, $scope);
 
         this.currentPage = 0;
         this.pageSize = 50;

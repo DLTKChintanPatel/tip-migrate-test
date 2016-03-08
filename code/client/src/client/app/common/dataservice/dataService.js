@@ -150,9 +150,9 @@ class DataService {
         return this.doPut('getStandardRemarks', params);
     }
     getIpStandardRemarkMemo(qryParms) {
-        qryParms['businessUnit'] = this.getUser().getUserData()['businessUnit'];
+        //qryParms['businessUnit'] = this.getUser().getUserData()['businessUnit'];   //JPC 3/8/16 Standard Remarks can be lbu or mbu.
 
-        return this.doPut('memo', qryParms);
+        return this.doPut('memo', qryParms, true);
     }
     getIPInstructionsTextList(qryParms) {
         return this.doPut('IPInspection/instructionslist', qryParms);
@@ -348,6 +348,20 @@ class DataService {
     }
     unLockRecord(qryParms) {
         return this.doPut('unLockRecord', qryParms);                
+    }
+    //JPC 3/7/16 ID#31955 
+    getStandardDispData(useNcFactoryRelationship, factoryCode) {
+        const params = {
+            businessUnit: this.getUser().getUserData()['businessUnit'],
+            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit'],
+            useNcFactoryRelationship: useNcFactoryRelationship,
+            factoryCode: factoryCode
+        };
+        return this.doPut('getStandardDisp', params, true);
+    }
+    //JPC 3/7/16 ID#31955
+    getStandardDispMemo(qryParms) {
+        return this.doPut('memo', qryParms, true);
     }
     
     static factory($q, $http, restService) {

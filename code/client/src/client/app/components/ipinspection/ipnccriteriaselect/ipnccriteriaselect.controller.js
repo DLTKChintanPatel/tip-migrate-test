@@ -9,8 +9,8 @@ import lodash from 'lodash';
 class IpnccriteriaselectController extends NonConformanceController {
     // constructor(dataService, $state, $stateParams, $q, ipInspection) {
     //     super('ipnccriteriaselect', dataService, $state, $stateParams, $q, ipInspection, false);
-    constructor(dataService, $state, $stateParams, $q, domain) {
-        super('ipnccriteriaselect', dataService, $state, $q, domain);
+    constructor(dataService, $state, $stateParams, $q, domain, $scope) {
+        super('ipnccriteriaselect', dataService, $state, $q, $scope);
         this.dataService = dataService;
         this.entryStateParams = $stateParams.data;
         this.ipRecordData = $stateParams.data.ipRecordData;

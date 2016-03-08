@@ -62,6 +62,18 @@ class NCCreateService {
         // const url = REST.get(this).getUrl() + '/Nonconformances/ProcessToNextStatus';
         // return HTTP.get(this).put(url, data).then(result => result.data);
     }
+    getStandardDispData(useNcFactoryRelationship, factoryCode) {
+        return this.dataService.getStandardDispData(useNcFactoryRelationship, factoryCode).then(result => result.data);                
+    }
+    getStandardDispMemo(qryParms){
+        let parms = {
+            rStatus: 'A',
+            mtsn: qryParms.standardDispMtsn,
+            moduleType: 'NC',      // Standard Disp is in the NC module.
+            businessUnit: qryParms.businessUnit   //Each standard disp may be from the lbu or mbu. 
+        }
+        return this.dataService.getStandardDispMemo(parms).then(result => result.data);        
+    }
     static dataFactory (dataService) {
         $log.info('datafactory');
         return new NCCreateService(dataService);

@@ -4,8 +4,8 @@ import TraceableConfigurationController from '../traceableConfiguration.controll
 
 //31170: TC Device Approval screen
 class TcDeviceApprovalController extends TraceableConfigurationController {
-    constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig) {
-        super('tcdeviceapproval', dataService, $state, $stateParams, $q, traceConfig);    
+    constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig, $scope) {
+        super('tcdeviceapproval', dataService, $state, $stateParams, $q, traceConfig, $scope);    
         this.tcdata = this.traceConfig.getTcData();     
         this.tcDetailService = tcDetailService;   
 

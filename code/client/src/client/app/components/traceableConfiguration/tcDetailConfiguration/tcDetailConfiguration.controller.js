@@ -4,8 +4,8 @@ import TraceableConfigurationController from '../traceableConfiguration.controll
 
 //31168: View Traceable Configuration screen
 class TcDetailConfigurationController extends TraceableConfigurationController {
-    constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig) {
-        super('tcDetailConfiguration', dataService, $state, $stateParams, $q, traceConfig);
+    constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig, $scope) {
+        super('tcDetailConfiguration', dataService, $state, $stateParams, $q, traceConfig, $scope);
         this.tcDetailService = tcDetailService;
         this.tcdata = this.traceConfig.getTcData();   
         

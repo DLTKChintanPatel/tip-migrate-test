@@ -17,7 +17,19 @@ class NcCreateController extends NonConformanceController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-        
+        //JPC 3/7/16 ID#31955 attachment bar defaults.  Standard Disp is in the NC module. 
+        this.standardDispAttachSettings = {
+            isViewOnly: true,
+            moduleType: "NC",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+                
         this.isSerialized = false;
         
         if ($stateParams.ncCreateObj == null) {
@@ -51,7 +63,11 @@ class NcCreateController extends NonConformanceController {
                     this.isSerialized = this.ncSerial.length > 0;
                 }
             }
-            
+            //JPC 3/7/16 ID#31955
+            this.standardDispData = null;
+            this.standardDispGridConfiguration = null;
+            this.standardDispModalValue = null;
+                        
             this.currentNumber = 0;
             this.letterHighest = 'A';
             this.defectCode = {};
@@ -249,6 +265,9 @@ class NcCreateController extends NonConformanceController {
         
         this.setupAttachBars(this.descriptionAttachSettings); //lgh: not sure why there isn't an activate() method
         
+        //JPC 3/7/16 ID#31955 Standard Disposition setup attachment bar 
+        this.setupAttachBars(this.standardDispAttachSettings);
+              
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
@@ -486,6 +505,7 @@ class NcCreateController extends NonConformanceController {
                 angular.element('#userMessage').modal('show');                            
             }
             this.ncDataLoaded = true;
+            this.getStandardDispGridAndData(); //JPC 3/8/16 ID#31955 Load standard dispostion data one time when the NC loads.           
         });
     }
     
@@ -520,6 +540,8 @@ class NcCreateController extends NonConformanceController {
                 this.ncSerial.push({ "Selected": found, "SerialNumber": this.ncData.serialMaster[i].serialNumber });
             }
         }
+        //JPC 3/8/16 ID#31955 Load standard dispostion data one time when the NC loads. 
+        this.getStandardDispGridAndData();
 
         if (!this.objectIsEmpty(this.ncLineItem)) {
             this.currentNumber = 0;
@@ -769,6 +791,105 @@ class NcCreateController extends NonConformanceController {
     }
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');        
+    }    
+    //JPC 3/7/16 ID#31955 Setup standard disp grid
+    getStandardDispGridConfig(useFctryStdDsp) {
+        let useFactoryCode = useFctryStdDsp === 'T';
+        var gridConfig = {
+            bindingOptions: {
+                dataSource: 'vm.standardDispData'
+            },
+            columns: [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Factory Code',
+                dataField: 'factoryCode',
+                visible: useFactoryCode             
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Description',
+                dataField: 'shortDesc'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Business Unit',
+                dataField: 'businessUnit'
+            } ],
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            editing: {
+                mode: 'cell',
+                allowUpdating: false
+            },
+            paging: {pageSize: 3},
+            wordWrapEnabled: true,
+            selection: {mode: 'single'},
+            onSelectionChanged: (e) => {
+                if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                    this.getStandardDispMemo(e.selectedRowsData[0]);
+                }
+            }
+        };
+        return gridConfig;
+    }    
+    //JPC 3/7/16 ID#31955 get standard disp memo on row change in the modal
+    getStandardDispMemo(selectedRowData) {
+        $log.info('ncCreateController::getIpStandardDispMemo()', angular.toJson(selectedRowData));
+
+        this.ncCreateService.getStandardDispMemo(selectedRowData).then(data => {
+           this.standardDispModalValue = (data.text ? data.text : '');
+        });
+
+        this.standardDispAttachSettings.attachmentGrp = selectedRowData.attachmentGrp ? selectedRowData.attachmentGrp : 0;
+    }
+    //JPC 3/7/16 ID#31955  Append standard disp text and attachments to the NC
+    appendStandardDispModalValue(){  
+        this.ncLineItem.description = (this.ncLineItem.description ? this.ncLineItem.description : '') + '\n' + (this.standardDispModalValue ? this.standardDispModalValue : '');
+        // if(this.isRowUpdated === false){
+        //     this.isRowUpdated = (this.initialRemarks != this.resultRemarks)
+        // };
+        
+        if (this.standardDispAttachSettings.attachmentGrp != 0) {
+            var copyAttachmentsDTO = {
+                copyFromAttachmentDTO: {},
+                copyToAttachmentDTO: {}
+            };
+            
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardDispAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardDispAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardDispAttachSettings.attachmentGrp;
+            
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.descriptionAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.descriptionAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.descriptionAttachSettings.attachmentGrp;
+            
+            this.dataService.copyAttachments(copyAttachmentsDTO)
+                .then(result => {
+                    this.saveDescriptionAttach(result.data);
+                    this.descriptionAttachSettings.attachmentGrp = result.data;
+                });
+        }
+    }
+    //JPC 3/7/16 ID#31955 when the user presses cancel on the standard disp modal
+    clearStandardDispModalValue(){
+        this.standardDispModalValue=null;
+    }    
+    //JPC 3/7/16 ID#31955 called by activate to get the standard disp data one time.    
+    getStandardDispGridAndData(){
+        $log.info('ncCreateController::getStandardDispGridAndData()');
+        $log.info('ncTypeObject.useFctryStdDsp & ncFactoryCode: ', this.ncData.ncTypeObject.useFctryStdDsp, this.ncData.ncFactoryCode);
+        return this.ncCreateService.getStandardDispData(this.ncData.ncTypeObject.useFctryStdDsp === 'T', this.ncData.ncFactoryCode).then(data => {
+            $log.info('getStandardDispData():', data);
+            if(angular.isObject(data.standardDisp)) {
+                this.standardDispData = data.standardDisp;
+                this.standardDispGridConfiguration = this.getStandardDispGridConfig(this.ncData.ncTypeObject.useFctryStdDsp);
+            }
+        });
     }    
 }
 

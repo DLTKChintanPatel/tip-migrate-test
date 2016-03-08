@@ -4,8 +4,8 @@ import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
 
 class NcSerialNumbersAssignController extends NonConformanceController {
-    constructor(dataService, $state, $stateParams, $q, domain ) {
-        super('ncSerialNumbersAssign', dataService, $state, $q, domain);
+    constructor(dataService, $state, $stateParams, $q, domain, $scope) {
+        super('ncSerialNumbersAssign', dataService, $state, $q, $scope);
 
         this.currentPage = 0;
         this.pageSize = 50;
