@@ -85,8 +85,10 @@ class IpDetailService {
                 width: '57px',
                 cellTemplate: function (container, options) {
                     if (options.data.measurementType === 'V') {
-                        //container.css('background-color', '#3693F8');
+                        container.css('background-color', '#3693F8');
                         //container.addClass('ge-blue-background');  Gets overridden every even row.
+                    } else {
+                        container.css('background-color', '#D3D3D3');                        
                     }
                     container[0].innerText = options.data.measure;
                 }
@@ -97,11 +99,10 @@ class IpDetailService {
                 width: '63px',
                 cellTemplate: function (container, options) {
                     if (options.data.measurementType === 'A') {
-                        //container.css('background-color', '#3693F8');
+                        container.css('background-color', '#3693F8');
                         //container.addClass('ge-blue-background');  Gets overridden every even row.
-                        allowEditing: true;
                     } else {
-                        allowEditing: false;
+                        container.css('background-color', '#D3D3D3');                        
                     }
                     container[0].innerText = options.data.attribute;
                 } 

@@ -136,6 +136,21 @@ class NcListController extends NonConformanceController {
                 this.gridInstance = e.component;
                 //this.gridInstance.clearSelection();
             },
+            onSelectionChanged: (selectedItems) => {
+                // currently the rowclick is doing nav
+                var data = selectedItems.selectedRowsData[0];
+                this.selectedPartNumber = data.ncPn;
+                this.selectedDescription = data.partDesc;
+            },            
+            onCellPrepared: (e) => {
+                //JPC 3/9/16 ID#31952 Add NC Summary tool tip 
+                e.cellElement.mousemove( () => {
+                    if (e.rowType == 'data') {
+                        let tooltip = e.data.ncSummary;
+                        e.cellElement.attr('title', tooltip );
+                    }
+                })
+            },            
             selection: { mode: 'single' },
             // stateStoring: {
             //     enabled: true,
@@ -150,12 +165,6 @@ class NcListController extends NonConformanceController {
             //     showNavigationButtons: true,
             //     allowedPageSizes: [5, 10, 20]
             // },
-            onSelectionChanged: (selectedItems) => {
-                // currently the rowclick is doing nav
-                var data = selectedItems.selectedRowsData[0];
-                this.selectedPartNumber = data.ncPn;
-                this.selectedDescription = data.partDesc;
-            },
             wordWrapEnabled: true
         };
 

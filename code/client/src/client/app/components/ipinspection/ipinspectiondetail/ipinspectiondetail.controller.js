@@ -1429,23 +1429,23 @@ class IpinspectiondetailController extends IpInspectionController {
                     }
                 })
                 
-                //mob 3/9/16 #31964: Change the grid's cellElement color based on editable/read-only fields
-                if (e.rowType == 'data') {
-                    if (e.column.dataField === 'measure') {
-                        if (e.data.measurementType === 'V') { 
-                            e.cellElement.addClass('ge-blue-background');
-                        } else {
-                            e.cellElement.addClass('lightgray-background');
-                        }
-                    }    
-                    if (e.column.dataField === 'attribute') {
-                        if (e.data.measurementType === 'A') { 
-                            e.cellElement.addClass('ge-blue-background');
-                        } else {
-                            e.cellElement.addClass('lightgray-background');
-                        }
-                    }    
-                }    
+                // //mob 3/9/16 #31964: Change the grid's cellElement color based on editable/read-only fields
+                // if (e.rowType == 'data') {
+                //     if (e.column.dataField === 'measure') {
+                //         if (e.data.measurementType === 'V') { 
+                //             e.cellElement.addClass('ge-blue-background');
+                //         } else {
+                //             e.cellElement.addClass('lightgray-background');
+                //         }
+                //     }    
+                //     if (e.column.dataField === 'attribute') {
+                //         if (e.data.measurementType === 'A') { 
+                //             e.cellElement.addClass('ge-blue-background');
+                //         } else {
+                //             e.cellElement.addClass('lightgray-background');
+                //         }
+                //     }    
+                // }    
             },
             selection: {mode: 'single'},
             wordWrapEnabled: false
