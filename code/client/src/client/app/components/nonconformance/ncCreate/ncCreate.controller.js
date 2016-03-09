@@ -225,7 +225,7 @@ class NcCreateController extends NonConformanceController {
                                 this.defectCodes.push(data[i]);
                             }
                         }
-                        this.defectCode = this.defectCodes[0];
+                        this.defectCode = angular.merge({},this.defectCodes[0]);
                         this.defectCodesLoaded = true;
                     });
 
@@ -559,12 +559,12 @@ class NcCreateController extends NonConformanceController {
                         while (i < this.defectCodes.length && !found) {
                             if (this.defectCodes[i].defectCodes == this.ncLineItem.defectCode) {
                                 found = true;
-                                this.defectCode = this.defectCodes[i];
+                                this.defectCode = angular.merge({},this.defectCodes[i]);  //JPC 3/8/16 ID#31954 deep copy so the Defect Code list doesn't get altered.
                             }
                             i++;
                         }
                         if (!found) {
-                            this.defectCode = this.defectCodes[0];
+                            this.defectCode = angular.merge({},this.defectCodes[0]);  //JPC 3/8/16 ID#31954 deep copy so the Defect Code list doesn't get altered.
                         }
                     }
                 }
@@ -725,7 +725,7 @@ class NcCreateController extends NonConformanceController {
         if (this.defectCodes) {
             for (let i = 0; i < this.defectCodes.length; i++) {
                 if (this.defectCodes[i].defectCodes == this.ncLineItem.defectCode) {
-                    this.defectCode = this.defectCodes[i];
+                    this.defectCode = angular.merge({},this.defectCodes[i]);  //JPC 3/8/16 ID#31954 deep copy so the Defect Code list doesn't get altered.
                 }
             }
         }
@@ -890,6 +890,18 @@ class NcCreateController extends NonConformanceController {
                 this.standardDispGridConfiguration = this.getStandardDispGridConfig(this.ncData.ncTypeObject.useFctryStdDsp);
             }
         });
+    }
+	//JPC 3/8/16 ID#31954 lookup Defect Code description
+    updateDefectCodeFromSelect() {
+        $log.info("defect code", this.defectCode.defectCodes);
+        let defectDesc = "";
+        for(let i=0; i<this.defectCodes.length; i++) {
+            if (this.defectCodes[i].defectCodes === this.defectCode.defectCodes) {
+                defectDesc = this.defectCodes[i].defLongDesc;
+                break;
+            }
+        }
+        this.defectCode.defLongDesc = defectDesc;
     }    
 }
 

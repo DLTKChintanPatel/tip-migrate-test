@@ -85,7 +85,10 @@
                 <div class="col-sm-12">
                     <div class="form-group">
                         <label class="control-label text-right">Defect Code</label>
-                        <select class="form-control input-sm" ng-model="vm.defectCode" ng-options="n.defectCodes for n in vm.defectCodes" ng-disabled="vm.recordIsViewOnly"></select>
+                        <!--<select class="form-control input-sm" ng-model="vm.defectCode" ng-options="n.defectCodes for n in vm.defectCodes" ng-disabled="vm.recordIsViewOnly"></select>-->
+                        <select class="form-control input-sm" ng-model="vm.defectCode.defectCodes" ng-change="vm.updateDefectCodeFromSelect()"> 
+                            <option ng-repeat="option in vm.defectCodes" value="{{option.defectCodes}}" title="{{option.defLongDesc}}">{{option.defectCodes}}</option>
+                        </select>
                         <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.defectCode.defLongDesc" style="width: 340px;">
                     </div>
                 </div>
