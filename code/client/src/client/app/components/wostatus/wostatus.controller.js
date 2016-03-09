@@ -10,7 +10,6 @@ class WostatusController extends ComponentController {
         this.$stateParams = $stateParams;
         this.name = 'wostatus';
         this.wostatusservice = WOStatusService;
-        this.viewAll = true;  //Show All Operations
         
         this.isSerailized = super.getUser().getIsSerialized();
         // if ($stateParams.serials) {
@@ -21,8 +20,8 @@ class WostatusController extends ComponentController {
         this.gridNonconformanceConfig = this.gridConfigurationNonconformance;
         this.gridSourceTraceConfig = this.gridConfigurationTrace;
         
-        this.toggleAllCurrent();
-
+        this.setViewAllAndQuery(true);  //Show All Operations
+                    
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
@@ -306,18 +305,11 @@ class WostatusController extends ComponentController {
     setQueryParms(data) {
         return angular.merge( {}, super.getUser().getUserData(), data );
     }    
-    toggleAllCurrent(){
-        if (this.viewAll){
-            this.toggleButtonText = 'Show Current Operation';
-            this.toggleLabelText = 'Viewing all Operations';
-        } else{
-            this.toggleButtonText = 'Show All Operations';
-            this.toggleLabelText = 'Viewing Current Operations';
-        }
+    setViewAllAndQuery(viewAll) {
+        this.viewAll = viewAll;
         this.getWOStatus(this.viewAll);
-        this.viewAll = !this.viewAll;
-     }
-     getWOStatus(viewAll){
+    }
+    getWOStatus(viewAll){
          return this.wostatusservice.getWOStatus(viewAll).then(data => {
               if (data.message) {
                   $log.info('Looks like an exception occured during WO Status request processing', data.message);

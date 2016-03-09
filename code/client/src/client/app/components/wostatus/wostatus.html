@@ -2,8 +2,8 @@
     <div class="row">
         <div class="col-xs-7 margin2">IP Inspection</div>
         <div class="col-xs-5">
-            <div id="createIpInpsection" class="btn btn-default input-sm" ng-click="vm.toggleAllCurrent()">{{vm.toggleButtonText}}</div>
-            <label id='viewingLabel'>{{vm.toggleLabelText}}</label>
+            <button type="button" class="btn input-sm" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.viewAll]" ng-click="vm.setViewAllAndQuery(true)">View All Operations</button>
+            <button type="button" class="btn input-sm" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.viewAll]" ng-click="vm.setViewAllAndQuery(false)">View Current Operation</button>
         </div>
     </div>
     <div class="row">
