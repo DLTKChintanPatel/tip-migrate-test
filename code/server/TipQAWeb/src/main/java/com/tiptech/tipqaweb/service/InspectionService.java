@@ -786,7 +786,7 @@ public class InspectionService {
                 criteriaDTOList.addAll(loadDefaultCriteria(defaultCriteriaList, inspectionListingRequestDTO.getLotQty(), ipType));
             } else {
                 //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection. 
-                if (ipType.getNoCritCmnt1().concat(ipType.getNoCritCmnt2()).concat(ipType.getNoCritCmnt3()).length() > 0) {
+                if (ipType.getNoCritCmnt1() != null && ipType.getNoCritCmnt2() != null && ipType.getNoCritCmnt3() != null && ipType.getNoCritCmnt1().concat(ipType.getNoCritCmnt2()).concat(ipType.getNoCritCmnt3()).length() > 0) {
                     inspectionResponseDTO.setMessage(ipType.getNoCritCmnt1().concat("\n").concat(ipType.getNoCritCmnt2()).concat("\n").concat(ipType.getNoCritCmnt3()));
                 } else {
                     inspectionResponseDTO.setMessage("No Criteria on file.  Please contact your System Administrator.");
