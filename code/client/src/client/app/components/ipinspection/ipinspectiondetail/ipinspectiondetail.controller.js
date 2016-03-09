@@ -163,9 +163,13 @@ class IpinspectiondetailController extends IpInspectionController {
     }
 
     saveButtonClick() {
-        this.saveInspection().then(result =>{
-            this.NavToIpList();                
-        })       
+        if(!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
+            this.saveInspection().then(result =>{
+                this.NavToIpList();                
+            })
+        } else {
+            this.NavToIpList();                            
+        }       
     }
 
     inspectionCompleteClick() {
@@ -500,24 +504,30 @@ class IpinspectiondetailController extends IpInspectionController {
     }   
     navToShowHeader(){
         $log.info("navToShowHeader");
-        return this.saveInspection().then(result =>{            
-            this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
-        });        
+        this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
     }
     navToTCDetail(){
-        return this.saveInspection().then(result =>{   
-            let serials = [];
-            this.serialList.forEach(row => {
-                serials.push(row.serialNum);
-            });         
-            let params = {
-                ipStateData: this.entryStateParameters,
-                serials: serials
-            };
-            params = this.setQueryParms(params);
-            $log.info('navigateToTCList');        
-            this.$state.go('app.traceableconfiguration.tclist', { data: params } );
-        });      
+        if(!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
+            return this.saveInspection().then(result =>{
+                this.launchTcDetail();   
+            });
+        } else {
+            this.launchTcDetail();            
+        }      
+    }
+    launchTcDetail() {
+        let serials = [];
+        this.serialList.forEach(row => {
+            serials.push(row.serialNum);
+        });         
+        let params = {
+            ipStateData: this.entryStateParameters,
+            serials: serials
+        };
+        params = this.setQueryParms(params);
+        $log.info('navigateToTCList');        
+        this.$state.go('app.traceableconfiguration.tclist', { data: params } );
+        
     }
     NavToIpList() {
         $log.info("NavToIpInspection");
@@ -1466,13 +1476,19 @@ class IpinspectiondetailController extends IpInspectionController {
             .then(data => {
                 this.recordIsViewOnly = false; 
                 $log.info(`Message type received from server is : ${data.messageType}`);
-                if(data.message) {
+                if (data.message) {
                     if (data.messageType && data.messageType == "INFO") {
                         const errorMessage = "This Record has already been locked by";
                         if (data.message.substr(0, errorMessage.length) == errorMessage) {
                             $log.info(`Record Locked : ${data.message}`);
                             this.warningMessage = data.message;
                             this.recordIsViewOnly = true;
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            //JPC 3/8/16 ID#31948 If no criteria was loaded or any other server info/warning then display a message. 
+                            this.recordIsViewOnly = true;
+                            $log.info('Server INFO/Warning message:', data.message);
+                            this.warningMessage = data.message;
                             angular.element('#warningMess').modal('show');
                         }
                     } else if (data.messageType && data.messageType == "ERROR") {
