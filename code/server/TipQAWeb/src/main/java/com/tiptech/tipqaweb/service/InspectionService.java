@@ -205,183 +205,185 @@ public class InspectionService {
         Boolean isHistorical = null;
 
         createInspectionAndUpdateResponse(inspectionResponseDTO, inspectionListingRequestDTO, ipType);
+        //JPC 3/8/16 If no criteria have been generated then skip creation of the inspection. 
+        if (!inspectionResponseDTO.getSpecificCriteriaDTOList().isEmpty()) {
+            IpRecord ipRecord = new IpRecord();
+            BeanUtils.copyProperties(ipRecord, inspectionResponseDTO);
+            ipRecord.setWorkOrder(inspectionResponseDTO.getOrderNum());
+            ipRecord.setStepOrderSub((long) inspectionResponseDTO.getSubStepOrder());
+            ipRecord.setOperationCode(inspectionResponseDTO.getOperation() == null ? "N/A" : inspectionResponseDTO.getOperation());
+            ipRecord.setRStatus("A");
+            ipRecord.setQtyRejected(BigDecimal.ZERO);
+            ipRecord.setQtyScrap(BigDecimal.ZERO);
+            ipRecord.setAuditCommentsMtsn(0L);
+            ipRecord.setOrigLotQty(BigDecimal.ZERO);
+            ipRecord.setIsTextRevised("F");
+            ipRecord.setIsAttachmentRevised("F");
+            ipRecord.setIptype(inspectionResponseDTO.getIpType());  //should be copied by the bean copier. 
+            ipRecord.setRevision(1L);
+            ipRecord.setWhoModified(inspectionResponseDTO.getLoginId());
+            ipRecord.setDateModified(dateUtils.getCurrentDBDate());
 
-        IpRecord ipRecord = new IpRecord();
-        BeanUtils.copyProperties(ipRecord, inspectionResponseDTO);
-        ipRecord.setWorkOrder(inspectionResponseDTO.getOrderNum());
-        ipRecord.setStepOrderSub((long) inspectionResponseDTO.getSubStepOrder());
-        ipRecord.setOperationCode(inspectionResponseDTO.getOperation() == null ? "N/A" : inspectionResponseDTO.getOperation());
-        ipRecord.setRStatus("A");
-        ipRecord.setQtyRejected(BigDecimal.ZERO);
-        ipRecord.setQtyScrap(BigDecimal.ZERO);
-        ipRecord.setAuditCommentsMtsn(0L);
-        ipRecord.setOrigLotQty(BigDecimal.ZERO);
-        ipRecord.setIsTextRevised("F");
-        ipRecord.setIsAttachmentRevised("F");
-        ipRecord.setIptype(inspectionResponseDTO.getIpType());  //should be copied by the bean copier. 
-        ipRecord.setRevision(1L);
-        ipRecord.setWhoModified(inspectionResponseDTO.getLoginId());
-        ipRecord.setDateModified(dateUtils.getCurrentDBDate());
-
-        //JPC?  Make sure resultMtsn = 0 and remove this code. 
-        // TODO: RJH - This should all be done in one transaction boundary; however, hibernate is failing to work this way.  This is probably because the relationships in the tables below are not configured in hibernate.
-        for (InspectionCriteriaDTO dto : inspectionResponseDTO.getSpecificCriteriaDTOList()) {
-            if (!StringUtils.isEmpty(dto.getResult())) {
-                mtsn = memoService.saveMemo("IP", dto.getBusinessUnit(), dto.getResult(), 0L);
-                dto.setResultMtsn(mtsn);
+            //JPC?  Make sure resultMtsn = 0 and remove this code. 
+            // TODO: RJH - This should all be done in one transaction boundary; however, hibernate is failing to work this way.  This is probably because the relationships in the tables below are not configured in hibernate.
+            for (InspectionCriteriaDTO dto : inspectionResponseDTO.getSpecificCriteriaDTOList()) {
+                if (!StringUtils.isEmpty(dto.getResult())) {
+                    mtsn = memoService.saveMemo("IP", dto.getBusinessUnit(), dto.getResult(), 0L);
+                    dto.setResultMtsn(mtsn);
+                }
             }
-        }
 
-        inspectionDAO.saveIpRecord(ipRecord);
-        inspectionResponseDTO.setIpsn(ipRecord.getIpsn());  //Update the response with the newly created IPSN. 
+            inspectionDAO.saveIpRecord(ipRecord);
+            inspectionResponseDTO.setIpsn(ipRecord.getIpsn());  //Update the response with the newly created IPSN. 
 
-        IpTransact ipTransact = null;
-        for (SerialDTO serialDTO : inspectionResponseDTO.getSerialList()) {
-            serialDTO.setMrpStatus("O");
+            IpTransact ipTransact = null;
+            for (SerialDTO serialDTO : inspectionResponseDTO.getSerialList()) {
+                serialDTO.setMrpStatus("O");
 
-            ipTransact = new IpTransact();
-            ipTransact.setIpsn(ipRecord.getIpsn());
-            ipTransact.setBusinessUnit(ipRecord.getBusinessUnit());
-            ipTransact.setQuantity(new BigDecimal(1L));
-            ipTransact.setPartNumber(ipRecord.getPartNumber());
-            ipTransact.setSerialNum(serialDTO.getSerialNum());
-            ipTransact.setDateTransact(dateUtils.getCurrentDBDate());
-            ipTransact.setWhoResp(inspectionResponseDTO.getLoginId());
-            ipTransact.setUidConfirmed("F");
-            ipTransact.setRStatus("A");
-            ipTransact.setMrpStatus("O");
-            ipTransact.setIpTransactSn(0L);
+                ipTransact = new IpTransact();
+                ipTransact.setIpsn(ipRecord.getIpsn());
+                ipTransact.setBusinessUnit(ipRecord.getBusinessUnit());
+                ipTransact.setQuantity(new BigDecimal(1L));
+                ipTransact.setPartNumber(ipRecord.getPartNumber());
+                ipTransact.setSerialNum(serialDTO.getSerialNum());
+                ipTransact.setDateTransact(dateUtils.getCurrentDBDate());
+                ipTransact.setWhoResp(inspectionResponseDTO.getLoginId());
+                ipTransact.setUidConfirmed("F");
+                ipTransact.setRStatus("A");
+                ipTransact.setMrpStatus("O");
+                ipTransact.setIpTransactSn(0L);
 
-            transactionDAO.saveIpTransact(ipTransact);
+                transactionDAO.saveIpTransact(ipTransact);
 
-            serialDTO.setIpTransactSn(ipTransact.getIpTransactSn());
-        }
+                serialDTO.setIpTransactSn(ipTransact.getIpTransactSn());
+            }
 
-        inspectionDAO.saveIpRecordToProc(ipRecord, inspectionResponseDTO.getProcessCodeList());
+            inspectionDAO.saveIpRecordToProc(ipRecord, inspectionResponseDTO.getProcessCodeList());
 
-        List<InspectionCriteriaDTO> critList = new ArrayList();
+            List<InspectionCriteriaDTO> critList = new ArrayList();
 
-        long displayNum = 1;
-        for (InspectionCriteriaDTO dto : inspectionResponseDTO.getSpecificCriteriaDTOList()) {
-            IpResult ipResult = new IpResult();
-            ipResult = DTOHelper.inspectionCriteriaDTOToIpResult(ipResult, dto);
-            ipResult.setIpsn(ipRecord.getIpsn());
-            ipResult.setRevision(1);
-            ipResult.setLoginId(dto.getLoginID());
-            ipResult.setRevisionDate(null);
-            ipResult.setInstAttachmentGrp(dto.getAttachmentGrp());
-            ipResult.setResultAttachmentGrp(0L);
-            ipResult.setRejectQty(BigDecimal.ZERO);
-            ipResult.setFaiComplete("F");
-            ipResult.setCp(BigDecimal.ZERO);
-            ipResult.setCpk(BigDecimal.ZERO);
-            ipResult.setMean(BigDecimal.ZERO);
-            ipResult.setStddev(BigDecimal.ZERO);
-            ipResult.setBlankInstMtsn(0L);
-            ipResult.setIsTextRevised("F");
-            inspectionDAO.saveIpResult(ipResult);
+            long displayNum = 1;
+            for (InspectionCriteriaDTO dto : inspectionResponseDTO.getSpecificCriteriaDTOList()) {
+                IpResult ipResult = new IpResult();
+                ipResult = DTOHelper.inspectionCriteriaDTOToIpResult(ipResult, dto);
+                ipResult.setIpsn(ipRecord.getIpsn());
+                ipResult.setRevision(1);
+                ipResult.setLoginId(dto.getLoginID());
+                ipResult.setRevisionDate(null);
+                ipResult.setInstAttachmentGrp(dto.getAttachmentGrp());
+                ipResult.setResultAttachmentGrp(0L);
+                ipResult.setRejectQty(BigDecimal.ZERO);
+                ipResult.setFaiComplete("F");
+                ipResult.setCp(BigDecimal.ZERO);
+                ipResult.setCpk(BigDecimal.ZERO);
+                ipResult.setMean(BigDecimal.ZERO);
+                ipResult.setStddev(BigDecimal.ZERO);
+                ipResult.setBlankInstMtsn(0L);
+                ipResult.setIsTextRevised("F");
+                inspectionDAO.saveIpResult(ipResult);
 
-            if (("S".equals(ipResult.getCritType()) || "H".equals(ipResult.getCritType())) && (!"N".equals(dto.getPeriodType()))) {
-                Map criteriaMap = getInitialCriteria(ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev());
-                isHistorical = (Boolean) criteriaMap.get("isHistorical");
-                IpCriteriaIntfc ipCriteriaIntfc = null;
-                ipCriteriaIntfc = (IpCriteriaIntfc) criteriaMap.get("ipCriteriaIntfc");
-                if (ipCriteriaIntfc != null) {
-                    if ("S".equals(ipCriteriaIntfc.getPeriodType())) {
-                        if ("D".equals(ipCriteriaIntfc.getFrequencyType())) {
-                            periodDate = currentDate.plusDays(ipCriteriaIntfc.getFrequency());
-                        } else if ("W".equals(ipCriteriaIntfc.getFrequencyType())) {
-                            periodDate = currentDate.plusWeeks(ipCriteriaIntfc.getFrequency());
-                        } else if ("M".equals(ipCriteriaIntfc.getFrequencyType())) {
-                            periodDate = currentDate.plusMonths(ipCriteriaIntfc.getFrequency());
-                        } else if ("Y".equals(ipCriteriaIntfc.getFrequencyType())) {
-                            periodDate = currentDate.plusYears(ipCriteriaIntfc.getFrequency());
-                        }
-                    } else if ("Q".equals(ipCriteriaIntfc.getPeriodType())) {
-                        if ("P".equals(ipCriteriaIntfc.getQuantityType())) {
-                            quantityCount = ipCriteriaIntfc.getQuantityCount().add(ipRecord.getLotQty());
-                        } else if ("L".equals(ipCriteriaIntfc.getQuantityType())) {
-                            quantityCount = ipCriteriaIntfc.getQuantityCount().add(new BigDecimal(1L));
-                            int qtyCompare = quantityCount.compareTo(ipCriteriaIntfc.getQuantity());
-                            if (qtyCompare > 0) {
-                                quantityCount = new BigDecimal(0L);
+                if (("S".equals(ipResult.getCritType()) || "H".equals(ipResult.getCritType())) && (!"N".equals(dto.getPeriodType()))) {
+                    Map criteriaMap = getInitialCriteria(ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev());
+                    isHistorical = (Boolean) criteriaMap.get("isHistorical");
+                    IpCriteriaIntfc ipCriteriaIntfc = null;
+                    ipCriteriaIntfc = (IpCriteriaIntfc) criteriaMap.get("ipCriteriaIntfc");
+                    if (ipCriteriaIntfc != null) {
+                        if ("S".equals(ipCriteriaIntfc.getPeriodType())) {
+                            if ("D".equals(ipCriteriaIntfc.getFrequencyType())) {
+                                periodDate = currentDate.plusDays(ipCriteriaIntfc.getFrequency());
+                            } else if ("W".equals(ipCriteriaIntfc.getFrequencyType())) {
+                                periodDate = currentDate.plusWeeks(ipCriteriaIntfc.getFrequency());
+                            } else if ("M".equals(ipCriteriaIntfc.getFrequencyType())) {
+                                periodDate = currentDate.plusMonths(ipCriteriaIntfc.getFrequency());
+                            } else if ("Y".equals(ipCriteriaIntfc.getFrequencyType())) {
+                                periodDate = currentDate.plusYears(ipCriteriaIntfc.getFrequency());
                             }
-                        }
-                    } else if ("E".equals(ipCriteriaIntfc.getPeriodType())) {
-                        int qtyCompare = ipCriteriaIntfc.getQuantity().compareTo(new BigDecimal(0L));
-                        if (qtyCompare > 0) {
+                        } else if ("Q".equals(ipCriteriaIntfc.getPeriodType())) {
                             if ("P".equals(ipCriteriaIntfc.getQuantityType())) {
                                 quantityCount = ipCriteriaIntfc.getQuantityCount().add(ipRecord.getLotQty());
                             } else if ("L".equals(ipCriteriaIntfc.getQuantityType())) {
                                 quantityCount = ipCriteriaIntfc.getQuantityCount().add(new BigDecimal(1L));
+                                int qtyCompare = quantityCount.compareTo(ipCriteriaIntfc.getQuantity());
+                                if (qtyCompare > 0) {
+                                    quantityCount = new BigDecimal(0L);
+                                }
+                            }
+                        } else if ("E".equals(ipCriteriaIntfc.getPeriodType())) {
+                            int qtyCompare = ipCriteriaIntfc.getQuantity().compareTo(new BigDecimal(0L));
+                            if (qtyCompare > 0) {
+                                if ("P".equals(ipCriteriaIntfc.getQuantityType())) {
+                                    quantityCount = ipCriteriaIntfc.getQuantityCount().add(ipRecord.getLotQty());
+                                } else if ("L".equals(ipCriteriaIntfc.getQuantityType())) {
+                                    quantityCount = ipCriteriaIntfc.getQuantityCount().add(new BigDecimal(1L));
+                                }
                             }
                         }
-                    }
-                    ipCriteriaIntfc.setQuantityCount(quantityCount);
-                    Instant instant = periodDate.atZone(ZoneId.systemDefault()).toInstant();
-                    ipCriteriaIntfc.setDateNextLoad(Date.from(instant));
+                        ipCriteriaIntfc.setQuantityCount(quantityCount);
+                        Instant instant = periodDate.atZone(ZoneId.systemDefault()).toInstant();
+                        ipCriteriaIntfc.setDateNextLoad(Date.from(instant));
 
-                    if (isHistorical) {
-                        IpCriteriaHist ipCriteriaHist = new IpCriteriaHist();
-                        BeanUtils.copyProperties(ipCriteriaHist, ipCriteriaIntfc);
-                        inspectionDAO.saveIpCriteriaHist(ipCriteriaHist);
-                    } else {
-                        IpCriteria ipCriteria = new IpCriteria();
-                        BeanUtils.copyProperties(ipCriteria, ipCriteriaIntfc);
-                        inspectionDAO.saveIpCriteria(ipCriteria);
+                        if (isHistorical) {
+                            IpCriteriaHist ipCriteriaHist = new IpCriteriaHist();
+                            BeanUtils.copyProperties(ipCriteriaHist, ipCriteriaIntfc);
+                            inspectionDAO.saveIpCriteriaHist(ipCriteriaHist);
+                        } else {
+                            IpCriteria ipCriteria = new IpCriteria();
+                            BeanUtils.copyProperties(ipCriteria, ipCriteriaIntfc);
+                            inspectionDAO.saveIpCriteria(ipCriteria);
+                        }
+                        BeanUtils.copyProperties(dto, ipCriteriaIntfc);
                     }
-                    BeanUtils.copyProperties(dto, ipCriteriaIntfc);
                 }
-            }
-            //Loop based on number of samples. 
-            /*  “Piece” will start out a 001 and increment, 002, 003, 004, etc. as needed. If the inspection only has 
-             one serial number and the ipTypeDBObj value require_serial_measurements is set to 'T' then auto fill the serial number column with the Serial Number   
-             1)	If w/o is serialized and inspection qty is >1, then all criteria shall load with 1 row per sample size as a minimum.
-             2)	If w/o is serialized and inspection qty is >1, then all criteria with a “specified number of rows per piece” will add additional rows in addition to the rows above. (5 piece sample with 2 rows per = 10 rows total)
-             3)	If the w/o is non-serialized, then we load the criteria based on the “Preload Data Capture Grid” settings from the Criteria.            
-             */
-            long numRows = 1;
-            long sampleSize = dto.getSampleSize() == 0 ? 1 : dto.getSampleSize();
-            IpNumResult ipNumResult = null;
-            String serial = "";
-            if (inspectionListingRequestDTO.getSerials().length == 1 && "T".equalsIgnoreCase(ipType.getRequireSerialMeasurements())) {
-                serial = inspectionListingRequestDTO.getSerials()[0];
-            }
-            switch (dto.getPreloadQtyType()) {
-                case "1":
-                    //Per jmw there "1" can't work in WEB serialized, because we need the correlation between Serials and pass/fail. See above comment. 
-                    if (inspectionResponseDTO.getSerialList() != null && inspectionResponseDTO.getSerialList().size() > 0) {
-                        //Let case "M" run instead. 
-                    } else {
-                        ipNumResult = AppendMeasurement(dto, ipNumResult, serial, inspectionResponseDTO.getIpsn(), 1, displayNum++);
-                        critList.add(mergeBackIpNumResult(dto, ipNumResult));
-                        break;
-                    }
-                case "M":
-                    numRows = sampleSize;
-                    for (int i = 1; i <= numRows; i++) {
-                        ipNumResult = AppendMeasurement(dto, ipNumResult, serial, inspectionResponseDTO.getIpsn(), i, displayNum++);
-                        critList.add(mergeBackIpNumResult(dto, ipNumResult));
-                    }
-                    break;
-                case "S":
-                    numRows = dto.getNumberRowsPerPiece() == 0 ? 1 : dto.getNumberRowsPerPiece();
-                    for (int i = 1; i <= sampleSize; i++) {
-                        for (int j = 1; j <= numRows; j++) {
+                //Loop based on number of samples. 
+                /*  “Piece” will start out a 001 and increment, 002, 003, 004, etc. as needed. If the inspection only has 
+                 one serial number and the ipTypeDBObj value require_serial_measurements is set to 'T' then auto fill the serial number column with the Serial Number   
+                 1)	If w/o is serialized and inspection qty is >1, then all criteria shall load with 1 row per sample size as a minimum.
+                 2)	If w/o is serialized and inspection qty is >1, then all criteria with a “specified number of rows per piece” will add additional rows in addition to the rows above. (5 piece sample with 2 rows per = 10 rows total)
+                 3)	If the w/o is non-serialized, then we load the criteria based on the “Preload Data Capture Grid” settings from the Criteria.            
+                 */
+                long numRows = 1;
+                long sampleSize = dto.getSampleSize() == 0 ? 1 : dto.getSampleSize();
+                IpNumResult ipNumResult = null;
+                String serial = "";
+                if (inspectionListingRequestDTO.getSerials().length == 1 && "T".equalsIgnoreCase(ipType.getRequireSerialMeasurements())) {
+                    serial = inspectionListingRequestDTO.getSerials()[0];
+                }
+                switch (dto.getPreloadQtyType()) {
+                    case "1":
+                        //Per jmw there "1" can't work in WEB serialized, because we need the correlation between Serials and pass/fail. See above comment. 
+                        if (inspectionResponseDTO.getSerialList() != null && inspectionResponseDTO.getSerialList().size() > 0) {
+                            //Let case "M" run instead. 
+                        } else {
+                            ipNumResult = AppendMeasurement(dto, ipNumResult, serial, inspectionResponseDTO.getIpsn(), 1, displayNum++);
+                            critList.add(mergeBackIpNumResult(dto, ipNumResult));
+                            break;
+                        }
+                    case "M":
+                        numRows = sampleSize;
+                        for (int i = 1; i <= numRows; i++) {
                             ipNumResult = AppendMeasurement(dto, ipNumResult, serial, inspectionResponseDTO.getIpsn(), i, displayNum++);
                             critList.add(mergeBackIpNumResult(dto, ipNumResult));
                         }
-                    }
-                    break;
-                default:
-                    break;
+                        break;
+                    case "S":
+                        numRows = dto.getNumberRowsPerPiece() == 0 ? 1 : dto.getNumberRowsPerPiece();
+                        for (int i = 1; i <= sampleSize; i++) {
+                            for (int j = 1; j <= numRows; j++) {
+                                ipNumResult = AppendMeasurement(dto, ipNumResult, serial, inspectionResponseDTO.getIpsn(), i, displayNum++);
+                                critList.add(mergeBackIpNumResult(dto, ipNumResult));
+                            }
+                        }
+                        break;
+                    default:
+                        break;
+                }
             }
-        }
-        inspectionResponseDTO.setSpecificCriteriaDTOList(critList);
+            inspectionResponseDTO.setSpecificCriteriaDTOList(critList);
 
-        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(inspectionResponseDTO.getBusinessUnit());
-        if ("T".equals(gBusinessUnit.getActivateOutboundIpInspect()) && ("N".equals(gBusinessUnit.getIpTransType()) || "B".equals(gBusinessUnit.getIpTransType()))) {
-            saveGHostTrans(inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), null);
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(inspectionResponseDTO.getBusinessUnit());
+            if ("T".equals(gBusinessUnit.getActivateOutboundIpInspect()) && ("N".equals(gBusinessUnit.getIpTransType()) || "B".equals(gBusinessUnit.getIpTransType()))) {
+                saveGHostTrans(inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), null);
+            }
         }
     }
 
@@ -771,23 +773,32 @@ public class InspectionService {
             criteriaDTOList.addAll(loadCommonCriteria(criteriaFromThisPass, criteriaType, inspectionResponseDTO.getLotQty(), ipType));
         }
 
-        if ((criteriaDTOList == null || criteriaDTOList.isEmpty()) && ("T".equals(ipType.getUseDefIfnoCrit()))) {
-            List<IpCriteriaIntfc> defaultCriteriaList = new ArrayList();
-            String businessUnitForCriteria = null;
-            if ((inspectionListingRequestDTO.getMasterBusinessUnit() == null) || (inspectionListingRequestDTO.getMasterBusinessUnit().trim().length() == 0)) {
-                businessUnitForCriteria = inspectionListingRequestDTO.getBusinessUnit();
+        if ((criteriaDTOList == null || criteriaDTOList.isEmpty())) {
+            if ("T".equals(ipType.getUseDefIfnoCrit())) {
+                List<IpCriteriaIntfc> defaultCriteriaList = new ArrayList();
+                String businessUnitForCriteria = null;
+                if ((inspectionListingRequestDTO.getMasterBusinessUnit() == null) || (inspectionListingRequestDTO.getMasterBusinessUnit().trim().length() == 0)) {
+                    businessUnitForCriteria = inspectionListingRequestDTO.getBusinessUnit();
+                } else {
+                    businessUnitForCriteria = inspectionListingRequestDTO.getMasterBusinessUnit();
+                }
+                defaultCriteriaList = inspectionDAO.getDefaultCriteria(businessUnitForCriteria);
+                criteriaDTOList.addAll(loadDefaultCriteria(defaultCriteriaList, inspectionListingRequestDTO.getLotQty(), ipType));
             } else {
-                businessUnitForCriteria = inspectionListingRequestDTO.getMasterBusinessUnit();
+                //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection. 
+                if (ipType.getNoCritCmnt1().concat(ipType.getNoCritCmnt2()).concat(ipType.getNoCritCmnt3()).length() > 0) {
+                    inspectionResponseDTO.setMessage(ipType.getNoCritCmnt1().concat("\n").concat(ipType.getNoCritCmnt2()).concat("\n").concat(ipType.getNoCritCmnt3()));
+                } else {
+                    inspectionResponseDTO.setMessage("No Criteria on file.  Please contact your System Administrator.");
+                }
+                inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
-            defaultCriteriaList = inspectionDAO.getDefaultCriteria(businessUnitForCriteria);
-            criteriaDTOList.addAll(loadDefaultCriteria(defaultCriteriaList, inspectionListingRequestDTO.getLotQty(), ipType));
+        } else {
+            criteriaDTOList = removeDuplicates(criteriaDTOList);
+            criteriaDTOList = sortCriteria(criteriaDTOList);
         }
 
-        criteriaDTOList = removeDuplicates(criteriaDTOList);
-        criteriaDTOList = sortCriteria(criteriaDTOList);
-
         inspectionResponseDTO.setSpecificCriteriaDTOList(criteriaDTOList);
-
         return inspectionResponseDTO;
     }
 
