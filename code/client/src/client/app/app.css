@@ -14,6 +14,9 @@
 .ge-blue-background{
     background-color: #3693F8;
 }
+.lightgray-background{
+    background-color: lightgray;
+}
 #app-container{
   width:984px;
   height:465px;
