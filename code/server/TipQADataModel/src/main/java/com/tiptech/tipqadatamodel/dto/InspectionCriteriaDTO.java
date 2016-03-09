@@ -82,7 +82,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getCritRev() {
-        return critRev;
+        return critRev == null ? -1 : critRev;
     }
 
     public void setCritRev(Long critRev) {
@@ -122,7 +122,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getRevision() {
-        return revision;
+        return revision == null ? -1 : revision;
     }
 
     public void setRevision(Long revision) {
@@ -146,7 +146,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getSampleSize() {
-        return sampleSize;
+        return sampleSize == null ? -1 : sampleSize;
     }
 
     public void setSampleSize(Long sampleSize) {
@@ -186,7 +186,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getNumberRowsPerPiece() {
-        return numberRowsPerPiece;
+        return numberRowsPerPiece == null ? -1 : numberRowsPerPiece;
     }
 
     public void setNumberRowsPerPiece(Long numberRowsPerPiece) {
@@ -234,7 +234,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getNumResultSn() {
-        return numResultSn;
+        return numResultSn == null ? -1 : numResultSn;
     }
 
     public void setNumResultSn(Long numResultSn) {
@@ -298,7 +298,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getResultMtsn() {
-        return resultMtsn;
+        return resultMtsn == null ? -1 : resultMtsn;
     }
 
     public void setResultMtsn(Long resultMtsn) {
@@ -314,7 +314,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getInstructionsMTSN() {
-        return instructionsMTSN;
+        return instructionsMTSN == null ? -1 : instructionsMTSN;
     }
 
     public void setInstructionsMTSN(Long instructionsMTSN) {
@@ -322,7 +322,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getBlankInstructionsMTSN() {
-        return blankInstructionsMTSN;
+        return blankInstructionsMTSN == null ? -1 : blankInstructionsMTSN;
     }
 
     public void setBlankInstructionsMTSN(Long blankInstructionsMTSN) {
@@ -362,7 +362,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getAttachmentGrp() {
-        return attachmentGrp;
+        return attachmentGrp == null ? -1 : attachmentGrp;
     }
 
     public void setAttachmentGrp(Long attachmentGrp) {
@@ -386,7 +386,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getResultAttachmentGrp() {
-        return resultAttachmentGrp;
+        return resultAttachmentGrp == null ? -1 : resultAttachmentGrp;
     }
 
     public void setResultAttachmentGrp(Long resultAttachmentGrp) {
@@ -394,7 +394,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getAttachmentGrpViewable() {
-        return attachmentGrpViewable;
+        return attachmentGrpViewable == null ? -1 : attachmentGrpViewable;
     }
 
     public void setAttachmentGrpViewable(Long attachmentGrpViewable) {
@@ -418,7 +418,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getRowOrder() {
-        return rowOrder;
+        return rowOrder == null ? -1 : rowOrder;
     }
 
     public void setRowOrder(Long rowOrder) {
@@ -450,7 +450,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getPercentQty() {
-        return percentQty;
+        return percentQty == null ? 0 : percentQty;
     }
 
     public void setPercentQty(Long percentQty) {
