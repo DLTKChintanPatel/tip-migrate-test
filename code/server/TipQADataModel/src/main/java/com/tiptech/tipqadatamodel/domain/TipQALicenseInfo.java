@@ -10,6 +10,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.concurrent.TimeUnit;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  *
@@ -17,6 +19,8 @@ import java.util.concurrent.TimeUnit;
  */
 
 public class TipQALicenseInfo {
+
+    final static Logger logger = LogManager.getLogger(TipQALicenseInfo.class);
 
     //Only used for conditional checks whether < 7.8 OR >= 7.8
     @JsonIgnore
@@ -221,7 +225,14 @@ public class TipQALicenseInfo {
     }
     
     private long convertHexStringToLong(String str) {
-        return Long.parseLong(str, 16); 
+        long resp = -1;
+        try {
+            resp = Long.parseLong(str, 16);
+        }    
+        catch (NumberFormatException e) {
+            logger.error("convertHexStringToLong: Ivalid license HexString " + e.getMessage());
+        }
+        return resp;
     }
     
     //http://onjavadev.blogspot.com/2007/05/days-elapsed-since-december-31-1899.html
