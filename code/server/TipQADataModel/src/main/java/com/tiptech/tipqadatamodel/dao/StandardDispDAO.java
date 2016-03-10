@@ -30,7 +30,7 @@ public class StandardDispDAO extends BaseDAO {
             sql.append("SELECT G.SHORT_DESC, G.BUSINESS_UNIT, G.STAND_DISP_MTSN, G.ATTACHMENT_GRP, N.FACTORY_CODE ");
             sql.append("FROM G_STANDARD_DISP G, NC_STD_DSP_TO_FCT N ");
             sql.append("WHERE G.UNIQUESN = N.UNIQUESN AND N.FACTORY_CODE = :factoryCode ");
-            sql.append("AND N.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
+            sql.append("AND N.ORIG_BUSINESS_UNIT = G.BUSINESS_UNIT ");  //JPC 3/10/16 ID#31955 use ORIG_BUSINESS_UNIT as they key along with uniquesn.
             sql.append("AND G.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
             sql.append("ORDER BY N.FACTORY_CODE, G.SHORT_DESC");
             
