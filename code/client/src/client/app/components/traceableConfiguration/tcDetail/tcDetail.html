@@ -119,7 +119,7 @@
                 <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.allowInsertNewRows || vm.recordIsViewOnly" ng-click="vm.clickComponentPlus()">
                     <span class='glyphicon glyphicon-plus'></span>
                 </button>
-                <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.allowDeleteRows || vm.recordIsViewOnly" ng-click="vm.clickComponentMinus()">
+                <button class="btn btn-default btn-sm" ng-show="vm.showTCRemoveButton" ng-disabled="!vm.allowDeleteRows || vm.recordIsViewOnly" ng-click="vm.clickComponentMinus()">
                     <span class='glyphicon glyphicon-minus'></span>
                 </button>
             </div>

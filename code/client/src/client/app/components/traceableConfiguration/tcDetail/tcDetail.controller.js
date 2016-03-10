@@ -15,6 +15,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.fromIP = this.ipStateData ? true : false;   
         this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
         this.recordIsViewOnly = true;
+        this.showTCRemoveButton = true;
         
         this.upperLevelAttachSettings = {
             isViewOnly: false,
@@ -677,7 +678,9 @@ class TcDetailController extends TraceableConfigurationController {
         else{
             this.lowerLevelCommentsEditable = false;
             this.lowerLevelAttachSettings.isViewOnly = true;                        
-        } 
+        }
+        //mob 3/10/16 #31959: Hide the Remove button only if llComponentBomConfigId has a value which means its coming from host system.
+        this.showTCRemoveButton = ((data.llComponentBomConfigId == null || data.llComponentBomConfigId == 0) ? true : false);
     }
     
     validatePartNumber(partNumber){
