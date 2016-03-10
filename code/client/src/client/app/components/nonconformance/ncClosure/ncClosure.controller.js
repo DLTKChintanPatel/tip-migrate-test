@@ -72,6 +72,8 @@ class NcClosureController extends NonConformanceController {
         
         this.recordIsViewOnly = false; 
 
+        this.fromWOStatus = $state.previousState.name === 'app.wostatus';  //JPC 3/10/16 ID#31994 
+        
         // if an ncList is passed in than shove that into the domain
         if ($state.params.nonconformanceListDto) {
             this.domain.setNonconformanceListDto($state.params.nonconformanceListDto);
@@ -345,7 +347,11 @@ class NcClosureController extends NonConformanceController {
                         this.unlock()
                             .then(unlockResponse => {
                                 if (unlockResponse.data.success) {
-                                    this.navigateToList();
+                                    if(this.fromWOStatus) {  //JPC 3/10/16 ID#31994 
+                                        this.navigateBacktoWOStatus();            
+                                    } else {           
+                                        this.navigateToList();
+                                    }
                                 } else {
                                     $log.error(unlockResponse.data.message);
                                 }
@@ -419,7 +425,11 @@ class NcClosureController extends NonConformanceController {
                     // If success = 'T' then, Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
                     this.unlock().then(response => {
                         if (response.data.success) {
-                            this.navigateToList();
+                            if(this.fromWOStatus) {  //JPC 3/10/16 ID#31994 
+                                this.navigateBacktoWOStatus();            
+                            } else {                             
+                                this.navigateToList();
+                            }
                         } else {
                             const message = 'Failed to unlock nonconformance.';
                             $log.error(message, response);

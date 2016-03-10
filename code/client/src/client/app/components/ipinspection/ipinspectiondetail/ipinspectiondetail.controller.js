@@ -51,6 +51,8 @@ class IpinspectiondetailController extends IpInspectionController {
 
         this.ipDetailService = ipDetailService;
         this.dataService = dataService;
+        
+        this.fromWOStatus = $state.previousState.name === 'app.wostatus';  //JPC 3/10/16 ID#31994 
 
         this.operationStatus = [];
         this.defectCode = [];
@@ -165,10 +167,10 @@ class IpinspectiondetailController extends IpInspectionController {
     saveButtonClick() {
         if(!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
             this.saveInspection().then(result =>{
-                this.NavToIpList();                
+                this.NavBack();       //JPC 3/10/16 ID#31994            
             })
         } else {
-            this.NavToIpList();                            
+            this.NavBack();       //JPC 3/10/16 ID#31994                       
         }       
     }
 
@@ -330,7 +332,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 }
                 this.$state.go('app.ipinspection.ipnccriteriaselect', {data: param});        
             } else {
-                this.NavToIpList();                    
+                this.NavBack();    //JPC 3/10/16 ID#31994                 
             }            
         })
     }
@@ -529,9 +531,13 @@ class IpinspectiondetailController extends IpInspectionController {
         this.$state.go('app.traceableconfiguration.tclist', { data: params } );
         
     }
-    NavToIpList() {
-        $log.info("NavToIpInspection");
-        this.$state.go('app.ipinspection.ipinspectionlist',{data:this.entryStateParameters});
+    NavBack() {  //JPC 3/10/16 ID#31994 
+        $log.info("NavBack. From WoStatus:", this.fromWOStatus);
+        if (this.fromWOStatus) {
+            this.$state.go('app.wostatus');            
+        } else {
+            this.$state.go('app.ipinspection.ipinspectionlist',{data:this.entryStateParameters});            
+        }
     }
     setQueryParms(qryParms) {
         return angular.merge({},this.ipInspection,qryParms);
