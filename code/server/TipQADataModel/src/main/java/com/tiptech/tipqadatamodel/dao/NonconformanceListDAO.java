@@ -29,7 +29,7 @@ public class NonconformanceListDAO extends BaseDAO{
             sql.append("    SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
             sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC, \n");
-            sql.append(" N.NC_QTY_NC \n");
+            sql.append(" N.NC_QTY_NC, N.NC_SUMMARY \n");  //JPC 3/9/16 ID31952 Added NC_SUMMARY.
             if (serials != null ) {
                 sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S \n");
                 sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT \n");

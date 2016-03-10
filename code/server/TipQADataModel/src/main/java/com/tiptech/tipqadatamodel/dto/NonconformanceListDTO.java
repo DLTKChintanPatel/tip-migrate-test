@@ -20,6 +20,7 @@ public class NonconformanceListDTO {
     private String ncPn;
     private String partDesc;
     private Long ncQtyNc;
+    private String ncSummary;  //JPC 3/9/16 ID#31952 Added ncSummary.
 
     public NonconformanceListDTO(Object[] queryResponse){
         this.sn = (String)queryResponse[0];
@@ -37,6 +38,7 @@ public class NonconformanceListDTO {
         this.ncPn = (String)queryResponse[10];
         this.partDesc = (String)queryResponse[11];
         this.ncQtyNc = ((BigDecimal) queryResponse[12]).longValueExact();
+        this.ncSummary = (String)queryResponse[13];  //JPC 3/9/16 ID#31952
     }
 
     public String getSn() {
@@ -142,4 +144,12 @@ public class NonconformanceListDTO {
     public void setNcQtyNc(Long ncQtyNc) {
         this.ncQtyNc = ncQtyNc;
     }
+
+    public String getNcSummary() {
+        return ncSummary;
+    }
+
+    public void setNcSummary(String ncSummary) {
+        this.ncSummary = ncSummary;
+    }    
 }
