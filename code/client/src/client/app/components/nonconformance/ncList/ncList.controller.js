@@ -245,7 +245,8 @@ class NcListController extends NonConformanceController {
                     this.isDisabledCreateNonconformance = false;
                 }
 
-                // 8.
+                //JPC 3/10/16 ID#31944 Customer no longer wants auto-navigation from this screen. But lets keep the code just in case they want something different. 
+/*                // 8.
                 // If there is only 1 unique NC Number record returned from the server
                 //      that is inclusive of all serial numbers passed in from the host then,
                 // if the NC Status is "NEW",  navigate to the NC Create screen,
@@ -288,6 +289,7 @@ class NcListController extends NonConformanceController {
                     $log.info('If no rows are returned from the server query then the system creates a new NC record.');
                     this.NavToCreateNC(this.isSerailized, serialnumbersHost);  //if serialized user picks serial numbers. 
                 }
+*/                
             });
     }
     clickCreateNonconformance() {
