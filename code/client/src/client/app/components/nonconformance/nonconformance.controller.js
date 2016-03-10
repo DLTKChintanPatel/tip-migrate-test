@@ -33,6 +33,10 @@ class NonConformanceController extends ComponentController {
                 this.$state.go('app.ipinspection.ipnccriteriaselect', { data: data });                
             }
         };
+        this.navigateBacktoWOStatus = () => {  //JPC 3/10/16 ID#31994 
+            $log.info('navigateBackToWOStatus');
+            this.$state.go('app.wostatus');            
+        }
         this.navigateToReassign = (data) => {
             $log.info('navigateToReassign', data);
             this.$state.go('app.nonconformance.ncreassign', { data: data });

@@ -309,14 +309,20 @@ class NcCreateController extends NonConformanceController {
                     "loginId": this.loginId,
                     "ncsn": this.ncData.ncsn
                 });
-                if(this.fromIP){
-                    this.navigateBackToIP(this.ipStateData);
-                } else {
-                    this.navigateToList();            
-                }         
+                this.navBack();  //JPC 3/10/16 ID#31994 
             });
     }
-    
+    navBack() {  //JPC 3/10/16 ID#31994 
+        if(this.fromWOStatus) {
+            this.navigateBacktoWOStatus();            
+        } else {
+            if(this.fromIP){
+                this.navigateBackToIP(this.ipStateData);
+            } else {
+                this.navigateToList();            
+            }                             
+        }
+    }
     clickProcess() {
         $log.info('clickProcess');
         this.writeToExistingLineItem(this.ncLineItem);
@@ -330,7 +336,7 @@ class NcCreateController extends NonConformanceController {
                             //     "loginId": this.loginId,
                             //     "ncsn": this.ncData.ncsn
                             // });
-                            this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, ipStateData: this.ipStateData });
+                            this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, navToWOStatus: this.fromWOStatus, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus
                         });
                 });
         }

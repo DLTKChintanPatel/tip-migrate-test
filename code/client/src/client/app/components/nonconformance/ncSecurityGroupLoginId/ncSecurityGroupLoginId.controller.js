@@ -10,6 +10,7 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
         this.$state = $state;
         this.ncData = $stateParams.ncData;
         this.navToIP = $stateParams.navToIP;
+        this.navToWOStatus = $stateParams.navToWOStatus;  //JPC 3/10/16 ID#31994
         this.ipStateData = $stateParams.ipStateData; 
         this.ncSecurityGroupLoginIdService = NCSecurityGroupLoginIdService;
         this.selectedUserId = '';
@@ -97,14 +98,20 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
                     "loginId" : this.loginId,
                     "ncsn" : this.ncData.ncsn
                 });
-                if (this.navToIP){
-                    this.navigateBackToIP(this.ipStateData);
-                } else {
-                    this.navigateToList();            
-                }                             
-//               this.$state.go("app.nonconformance.nclist");        
+                this.navBack();      //JPC 3/10/16 ID#31994       
             });
         }
+    }
+    navBack() {  //JPC 3/10/16 ID#31994 
+        if(this.navToWOStatus) {
+            this.navigateBacktoWOStatus();            
+        } else {                
+            if (this.navToIP){
+                this.navigateBackToIP(this.ipStateData);
+            } else {
+                this.navigateToList();            
+            }
+        }             
     }
 
     onRowClick(e) {

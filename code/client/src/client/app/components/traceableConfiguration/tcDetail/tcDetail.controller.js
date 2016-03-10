@@ -370,10 +370,14 @@ class TcDetailController extends TraceableConfigurationController {
     };
     
     navBack() {
-        if (this.fromIP) {
-            this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData });
-        } else {
-            this.$state.go("app.traceableconfiguration.tclist");                    
+        if (this.fromWOStatus) {  //JPC 3/10/16 ID#31994
+            this.$state.go('app.wostatus');            
+        } else {        
+            if (this.fromIP) {
+                this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData });
+            } else {
+                this.$state.go("app.traceableconfiguration.tclist");                    
+            }
         }         
     }
     
