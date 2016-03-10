@@ -115,8 +115,8 @@ class NcListController extends NonConformanceController {
                     caption: 'Date Completed'
                 }, {
                     alignment: 'center',
-                    dataField: 'whoModified',
-                    caption: 'Revised By'
+                    dataField: 'ncWhoResp',
+                    caption: 'Assigned To'
                 }
             ],
             headerFilter: {
