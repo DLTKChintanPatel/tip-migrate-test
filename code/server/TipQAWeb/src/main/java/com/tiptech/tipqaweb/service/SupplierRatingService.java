@@ -23,7 +23,6 @@ public class SupplierRatingService {
     private SupplierRatingDAO supplierRatingDAO;
     
     /**
-     *
      * @param aRequest
      * @return
      */
