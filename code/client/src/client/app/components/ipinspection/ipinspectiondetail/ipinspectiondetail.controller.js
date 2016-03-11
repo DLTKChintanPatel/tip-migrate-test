@@ -141,6 +141,14 @@ class IpinspectiondetailController extends IpInspectionController {
             updatedRow.resultAttachmentGrp = attachmentGrp;
 
             this.saveRow(updatedRow, true);
+            
+            //JPC 3/11/16 Update all other rows for this criteria in memory.  No need to update the database. 
+            let critList = this.specificCriteriaDTOList.filter(c =>{
+                return (c.critCode === updatedRow.critCode) && (c.critSN === updatedRow.critSN) && (c.critType === updatedRow.critType);
+            });
+            critList.forEach(row => {
+                row.resultAttachmentGrp = attachmentGrp;
+            });
         // }            
     }
 
