@@ -272,7 +272,6 @@ class NcCreateController extends NonConformanceController {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
                 this.clickSave(false);
-                super.messageHandler(event);
             }            
         }
         
@@ -283,7 +282,6 @@ class NcCreateController extends NonConformanceController {
             }
             else {
               this.clickSave(false);    
-              super.messageHandler(event);
             }
         }
         super.activate();
