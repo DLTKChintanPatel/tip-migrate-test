@@ -24,6 +24,7 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
             searchItem: 0
         };        
         this.getResults();
+        super.activate();
     }// End of Constructor
 
 

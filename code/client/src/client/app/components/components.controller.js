@@ -22,6 +22,20 @@ class ComponentController {
             $log.info("CAPTURED StateChange.")
             this.removeOrAddListeners(false);
         });
+
+        this.messageHandler = (event) => {
+            if(event.data === 'iframe_close'){
+                $log.info("CAPTURED iframe_close.");
+                this.cleanup();
+                this.logout();
+            }            
+        }
+        
+        this.unloadHandler = (event) => {
+            $log.info("CAPTURED unload.");
+            this.cleanup();
+        }
+    
     }
     
     /**
@@ -149,18 +163,6 @@ class ComponentController {
             }
         }
     }
-    
-    messageHandler(event){
-            if(event.data === 'iframe_close'){
-                $log.info("CAPTURED iframe_close.");
-               this.cleanup();
-               this.logout();
-            }            
-        }
-        unloadHandler(event) {
-            $log.info("CAPTURED unload.");
-            this.cleanup();
-        }
     
     logout() {
         let user = this.getUser();

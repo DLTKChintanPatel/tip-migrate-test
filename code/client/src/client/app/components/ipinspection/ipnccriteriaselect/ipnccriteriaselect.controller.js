@@ -1,14 +1,10 @@
 /* global critCode */
 'use strict';
 import $log from 'hlog';
-//import IpInspectionController from '../ipinspection.controller';
 import NonConformanceController from '../../nonconformance/nonconformance.controller';
 import lodash from 'lodash';
 
-//class IpnccriteriaselectController extends IpInspectionController {
 class IpnccriteriaselectController extends NonConformanceController {
-    // constructor(dataService, $state, $stateParams, $q, ipInspection) {
-    //     super('ipnccriteriaselect', dataService, $state, $stateParams, $q, ipInspection, false);
     constructor(dataService, $state, $stateParams, $q, domain, $scope) {
         super('ipnccriteriaselect', dataService, $state, $q, $scope);
         this.dataService = dataService;
@@ -32,6 +28,8 @@ class IpnccriteriaselectController extends NonConformanceController {
             this.selectedCriteria = angular.merge([], this.failedCriteria);
             this.generateNC();
         }    
+
+        super.activate();
     }
     
     getGridConfiguration() {

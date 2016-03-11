@@ -22,13 +22,6 @@ class WostatusController extends ComponentController {
         
         this.setViewAllAndQuery(true);  //Show All Operations
                     
-        this.messageHandler = (event) => {
-            if(event.data === 'iframe_close'){
-                $log.info("CAPTURED iframe_close.");
-                super.messageHandler(event);
-            }            
-        }
-
         super.activate();
      }
 

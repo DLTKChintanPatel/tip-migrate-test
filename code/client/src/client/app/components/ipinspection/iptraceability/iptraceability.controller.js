@@ -10,6 +10,9 @@ class IptraceabilityController extends IpInspectionController {
         this.pageSize = 50;
 
         this.serialList = this.ipInspection.serialList;
+
+        super.activate();
+        
     }// end of constructor
 
     numberOfPages() {

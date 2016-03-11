@@ -18,13 +18,6 @@ class IpInspectionListController extends IpInspectionController {
         
         this.isSerialized = super.getUser().getIsSerialized();
 
-        this.messageHandler = (event) => {
-            if(event.data === 'iframe_close'){
-                $log.info("CAPTURED iframe_close.");
-                super.messageHandler(event);
-            }            
-        }
-        
         this.activate();
     }
     activate() {
