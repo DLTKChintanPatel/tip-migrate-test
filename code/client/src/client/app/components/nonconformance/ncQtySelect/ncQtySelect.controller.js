@@ -40,6 +40,7 @@ class NcQtySelectController extends NonConformanceController {
                     this.ncQty = user.ncQty;                
             }
         }
+        super.activate();
 	}
 
     onClickCancel() {

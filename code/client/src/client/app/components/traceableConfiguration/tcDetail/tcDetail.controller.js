@@ -840,6 +840,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
     
    activate() {
+        super.activate();
         //Do we need to check on three parms for this.
         if (angular.isObject(this.$stateParams.data)) {
             //make sure we have these

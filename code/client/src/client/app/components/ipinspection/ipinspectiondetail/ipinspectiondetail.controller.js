@@ -117,13 +117,11 @@ class IpinspectiondetailController extends IpInspectionController {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
                 this.saveInspection();
-                super.messageHandler(event);
             }            
         }
         this.unloadHandler = (event) => {
             $log.info("CAPTURED unload.");
             this.saveInspection();
-            super.messageHandler(event);
         }
         this.activate();
     }

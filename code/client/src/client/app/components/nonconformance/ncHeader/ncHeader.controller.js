@@ -62,6 +62,8 @@ class NcHeaderController extends NonConformanceController {
             this.navigateToList();
         }
         this.isSerialized = this.serialNumbers && this.serialNumbers.length > 0;
+
+        super.activate();
     }
     onclickReassign(selecteditems) {
         $log.info('Reassign Onclick');

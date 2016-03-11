@@ -22,13 +22,6 @@ class TcListController extends TraceableConfigurationController {
         }
         this.fromIP = this.ipStateData ? true : false; //this.$state.previousState.name === 'app.ipinspection.ipinspectiondetail';
 
-        this.messageHandler = (event) => {
-            if(event.data === 'iframe_close'){
-                $log.info("CAPTURED iframe_close.");
-                super.messageHandler(event);
-            }            
-        }
-
         this.activate();
     }
 
