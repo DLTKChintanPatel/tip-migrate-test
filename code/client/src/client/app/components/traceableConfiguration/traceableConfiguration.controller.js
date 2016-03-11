@@ -8,6 +8,7 @@ class TraceableConfigurationController extends ComponentController{
         super(name, dataService, $state, $q, $scope);
         this.traceConfig = traceConfig;
         this.$stateParams = $stateParams;
+        super.activate();
     }
 }
 
