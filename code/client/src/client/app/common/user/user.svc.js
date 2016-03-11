@@ -58,19 +58,24 @@ class UserService {
        // $log.info('Login got ', JSON.stringify(this.userData));
 
         //mob: Quit on License Error
-        //License mismatch against Version, CompanyId, or Overdue expiration passed 30 days
-        //User Count Exceeded
+        //License mismatch against Version, CompanyId, or Overdue expiration passed 30 days:
+        // - "License version is invalid"
+        // - "Company Id is invalid"
+        // - "License is over due pased 30 days. License expiration date"
+        // - "Invalid license"" based on Modbit in licenseString for pre-7.8 version since there is no encryption
         if ((this.userData.message) && (this.userData.messageType == "ERROR")) {
             throw this.userData.message;
         }
 
-        //mob: A Warning with an overage delay that the license is expired within 30 days
-        if ((this.userData.message) && (this.userData.overageDelay > 0)) {
+        //mob: A delayed Warning and continue
+        // - "License is expired with an Expiration date". Still within 30 days grace period without overageDelay (3 seconds hardcoded, overageDelayInSeconds = 0)
+        // - "Overage Count Exceeded" with an overage delay of 3 or more seconds (overageDelayInSeconds >= 3 seconds )
+        if ((this.userData.message) || (this.userData.overageDelayInSeconds > 0)) {
             angular.element('#licenseVerificationMessage').modal('show');
             angular.element('#licenseVerificationMessage').find('#body').html(this.userData.message);
             setTimeout(function () {
                 angular.element('#licenseVerificationMessage').modal('hide');
-            }, (this.userData.overageDelay > 0 ? this.userData.overageDelay*1000 : 3000));
+            }, (this.userData.overageDelayInSeconds > 0 ? this.userData.overageDelayInSeconds*1000 : 3000));
         }
 
         if (!this.userData.isAuthenticated) {
