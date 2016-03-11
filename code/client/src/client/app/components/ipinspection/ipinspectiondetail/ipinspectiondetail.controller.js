@@ -988,6 +988,7 @@ class IpinspectiondetailController extends IpInspectionController {
 
     isMeasurementPass(measure, specMin, specMax, toleranceType){
         let measurementPass = true;
+        if (toleranceType == null) toleranceType = "T";  //JPC 3/11/16 Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
         switch (toleranceType.toUpperCase()) {
             case "B":
             case "U":
