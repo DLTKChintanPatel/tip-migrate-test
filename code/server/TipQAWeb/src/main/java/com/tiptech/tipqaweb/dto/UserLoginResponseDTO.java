@@ -26,12 +26,12 @@ public class UserLoginResponseDTO extends BaseDTO {
     private AcSecurityGroup consolidatedSecurityGroup;
     private BusinessUnitDTO businessUnitObj;
     private GSetup setupObj;
-    private int overageDelay;  //mob: added for license
+    private int overageDelayInSeconds;  //mob: added for license
     
 
     public UserLoginResponseDTO() {
         setIsAuthenticated(false);
-        overageDelay = 0;
+        overageDelayInSeconds = 0;
     }
     
     public String getBusinessUnit() {
@@ -187,12 +187,12 @@ public class UserLoginResponseDTO extends BaseDTO {
         this.setupObj = setupObj;
     }
     
-    public int getOverageDelay() {
-        return overageDelay;
+    public int getOverageDelayInseconds() {
+        return overageDelayInSeconds;
     }
 
-    public void setOverageDelay(int overageDelay) {
-        this.overageDelay = overageDelay;
+    public void setOverageDelayInseconds(int overageDelayInSeconds) {
+        this.overageDelayInSeconds = overageDelayInSeconds;
     }
     
 }

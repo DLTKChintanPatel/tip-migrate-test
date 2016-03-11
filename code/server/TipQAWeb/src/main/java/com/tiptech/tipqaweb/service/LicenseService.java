@@ -98,7 +98,7 @@ public class LicenseService {
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
             resp = String.format("Overage Count Exceeded");
             licenseResponseDTO.setMessage(resp);
-            licenseResponseDTO.setOverageDelay(licenseInfo.getOverageDelay());
+            licenseResponseDTO.setOverageDelayInSeconds(licenseInfo.getOverageDelayInSeconds());
             //let it continue with warning and delay
         }
 
@@ -239,9 +239,9 @@ public class LicenseService {
         boolean overageCountExceeded = licenseInfo.isOverageCountExceeded();
         sb.append("*Overage Count Exceeded?: ").append(overageCountExceeded).append(System.lineSeparator());
         
-        int overageDelay = licenseInfo.getOverageDelay();
-        sb.append("*GetOverageDelay: ").append(overageDelay).append(System.lineSeparator());
-        sb.append("*Net overgage delay: ").append(overageCountExceeded ? overageDelay : 0).append(System.lineSeparator());
+        int overageDelayInSeconds = licenseInfo.getOverageDelayInSeconds();
+        sb.append("*GetOverageDelayInSeconds: ").append(overageDelayInSeconds).append(System.lineSeparator());
+        sb.append("*Net overgage delay in seconds: ").append(overageCountExceeded ? overageDelayInSeconds : 0).append(System.lineSeparator());
 
 //        boolean resp = licenseDAO.mergeAudit(client, moduleId, loginId, businessUnit, isLogout);
 //        sb.append("*Audit Update: ").append(resp ? "Successful" : "Failed!").append(System.lineSeparator());

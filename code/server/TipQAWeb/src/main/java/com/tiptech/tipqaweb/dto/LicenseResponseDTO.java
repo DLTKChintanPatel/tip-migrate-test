@@ -49,11 +49,11 @@ public class LicenseResponseDTO extends BaseDTO {
     private String serialNumber;
     private boolean isNamedUser;
     private long moduleSet;
-    private int overageDelay;
+    private int overageDelayInSeconds;
 
 
     public LicenseResponseDTO() {
-        overageDelay = 0;
+        overageDelayInSeconds = 0;
     }
     
     public long getModSeats() {
@@ -344,12 +344,12 @@ public class LicenseResponseDTO extends BaseDTO {
         this.moduleSet = moduleSet;
     }
     
-    public int getOverageDelay() {
-        return overageDelay;
+    public int getOverageDelayInSeconds() {
+        return overageDelayInSeconds;
     }
 
-    public void setOverageDelay(int overageDelay) {
-        this.overageDelay = overageDelay;
+    public void setOverageDelayInSeconds(int overageDelayInSeconds) {
+        this.overageDelayInSeconds = overageDelayInSeconds;
     }
 
 }

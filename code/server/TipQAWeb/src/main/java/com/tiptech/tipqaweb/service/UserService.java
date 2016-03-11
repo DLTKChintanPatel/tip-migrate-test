@@ -138,7 +138,7 @@ public class UserService {
             //Message Type: ERROR OR Warning as INFO
             userLoginResponseDTO.setMessageType(licenseResponseDTO.getMessageType());
             userLoginResponseDTO.setMessage(resp);
-            userLoginResponseDTO.setOverageDelay(licenseResponseDTO.getOverageDelay());
+            userLoginResponseDTO.setOverageDelayInseconds(licenseResponseDTO.getOverageDelayInSeconds());
             System.out.println("License response message: " + resp);
             return userLoginResponseDTO;
         }
