@@ -543,6 +543,8 @@ public class InspectionService {
                     inspectionCriteriaDTO.setBlankCritDesc(ipResult.getBlankCritDesc());
                     inspectionCriteriaDTO.setCritDesc(ipResult.getBlankCritDesc());
                 }
+                //JPC 3/11/16 Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
+                inspectionCriteriaDTO.setToleranceType("T");
             } else if ("S".equals(ipResult.getCritType()) || "D".equals(ipResult.getCritType())) {
                 ipCriteria = inspectionDAO.getCriteria(ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit());
                 if (ipCriteria == null) {
