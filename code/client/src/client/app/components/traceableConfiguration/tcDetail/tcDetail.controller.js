@@ -684,7 +684,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.lowerLevelAttachSettings.isViewOnly = true;                        
         }
         //mob 3/10/16 #31959: Hide the Remove button only if llComponentBomConfigId has a value which means its coming from host system.
-        this.showTCRemoveButton = ((data.llComponentBomConfigId == null || data.llComponentBomConfigId == 0) ? true : false);
+        this.showTCRemoveButton = (data.llComponentBomConfigId == null || data.llComponentBomConfigId == 0);
     }
     
     validatePartNumber(partNumber){
