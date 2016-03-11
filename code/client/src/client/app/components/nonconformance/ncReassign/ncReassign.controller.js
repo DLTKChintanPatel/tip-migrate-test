@@ -4,7 +4,7 @@ import NonConformanceController from '../nonconformance.controller';
 
 class NcReassignController extends NonConformanceController {
     constructor(ncReassignService, dataService, $state, $q, $stateParams, domain, $scope) {
-        super('ncReassign', dataService, $state, $q, domain, $scope);
+        super('ncReassign', dataService, $state, $q, $scope);
         this.$stateParams = $stateParams;
         this.domain = domain;
 
