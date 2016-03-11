@@ -267,11 +267,12 @@ class NcCreateController extends NonConformanceController {
         
         //JPC 3/7/16 ID#31955 Standard Disposition setup attachment bar 
         this.setupAttachBars(this.standardDispAttachSettings);
-              
+                                    
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
                 this.clickSave(false);
+                super.messageHandler(event);
             }            
         }
         
@@ -282,8 +283,10 @@ class NcCreateController extends NonConformanceController {
             }
             else {
               this.clickSave(false);    
+              super.messageHandler(event);
             }
         }
+        super.activate();
     }
     
     clickReassign() {
