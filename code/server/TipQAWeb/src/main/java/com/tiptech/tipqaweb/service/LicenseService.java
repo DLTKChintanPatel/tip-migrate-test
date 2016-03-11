@@ -5,7 +5,6 @@
  */
 package com.tiptech.tipqaweb.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.LicenseDAO;
 import com.tiptech.tipqadatamodel.domain.TipQALicenseInfo;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -16,8 +15,8 @@ import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import sun.misc.BASE64Decoder;
 import java.security.MessageDigest;
+import sun.misc.BASE64Decoder;
 
 
 /**
@@ -27,7 +26,7 @@ import java.security.MessageDigest;
  * DAO to return SN, SETUP, in-BU
  * Decrypt SN
  * Check for expiration
- * If expired, check for overdue (>30 days)
+ * If expired, check for overdue ( greater than 30 days)
  * Check module(?) License
  * Calculate and update if delay needed
  * Not a singleton
@@ -36,8 +35,8 @@ import java.security.MessageDigest;
 @Service
 public class LicenseService {
     
-    /** @TODO temporary hard code the version until it's coming from a manifest or some sort. */
-    public static final String TARGET_TIPQA_VERSION = "7.7.5"; 
+    /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
+    public static final String TARGET_TIPQA_VERSION = "7.7.6"; 
     //public static final String TARGET_TIPQA_VERSION = "7.8.1";
 
     @Autowired
