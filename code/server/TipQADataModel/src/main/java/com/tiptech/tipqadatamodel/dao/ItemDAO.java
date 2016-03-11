@@ -390,16 +390,13 @@ public class ItemDAO extends BaseDAO {
 
         Session session = sessionFactory.openSession();
         if (snUpperLevel.getUlsn()== 0) {
-            zNextIdSnUpperLevel = getNext("SN_UPPER_LEVEL", snUpperLevel.getBusinessUnit(), "ULSN", session);
+            zNextIdSnUpperLevel = getNext("SN_UPPER_LEVEL", snUpperLevel.getBusinessUnit(), "ULSN");
             snUpperLevel.setUlsn(zNextIdSnUpperLevel.getNextId());
         }
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(snUpperLevel);
-            if (zNextIdSnUpperLevel != null) {
-                saveNext(zNextIdSnUpperLevel, session);
-            }
             tx.commit();
             session.close();
         } catch (IllegalArgumentException e) {

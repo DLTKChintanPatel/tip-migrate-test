@@ -54,7 +54,7 @@ public class InspectionDAO extends BaseDAO {
 
         Session session = sessionFactory.openSession();
         if (ipRecord.getIpsn() == 0) {
-            zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN", session);
+            zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN");
             ipRecord.setIpsn(zNextIdIpRecord.getNextId());
         } 
         IpRecordAudit ipRecordAudit = new IpRecordAudit();
@@ -65,9 +65,7 @@ public class InspectionDAO extends BaseDAO {
             tx.setTimeout(1000);
             session.saveOrUpdate(ipRecord);
             session.save(ipRecordAudit);
-            if (zNextIdIpRecord != null) {
-                saveNext(zNextIdIpRecord, session);
-            }
+
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -228,9 +226,8 @@ public class InspectionDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         boolean newIpNumResult = ipNumResult.getNumResultSn() == 0;
         if (ipNumResult.getNumResultSn() == 0) {
-            ipNumResultNext = getNext("IP_NUM_RESULT", ipNumResult.getBusinessUnit(), "NUM_RESULT_SN", session);
+            ipNumResultNext = getNext("IP_NUM_RESULT", ipNumResult.getBusinessUnit(), "NUM_RESULT_SN");
             ipNumResult.setNumResultSn(ipNumResultNext.getNextId());
-            //saveNext(ipNumResultNext, session);
             logger.info("NEXT ID=" + ipNumResultNext.getNextId() + " PEICE="+ipNumResult.getPiece());
         }
         try {
@@ -280,9 +277,8 @@ public class InspectionDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (gHostTrans.getTransId() == 0) {
-                gHostTransNext = getNext("G_HOST_TRANS", gHostTrans.getBusinessUnit(), "TRANS_ID", session);
+                gHostTransNext = getNext("G_HOST_TRANS", gHostTrans.getBusinessUnit(), "TRANS_ID");
                 gHostTrans.setTransId(gHostTransNext.getNextId());
-                saveNext(gHostTransNext, session);
             }
 
             session.saveOrUpdate(gHostTrans);
@@ -311,9 +307,8 @@ public class InspectionDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (gHostTransDisp.getTransId() == 0) {
-                gHostTransDispNext = getNext("G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "TRANS_ID", session);
+                gHostTransDispNext = getNext("G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "TRANS_ID");
                 gHostTransDisp.setTransId(gHostTransDispNext.getNextId());
-                saveNext(gHostTransDispNext, session);
             }
             session.saveOrUpdate(gHostTransDisp);
             tx.commit();

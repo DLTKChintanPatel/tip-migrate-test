@@ -151,7 +151,7 @@ public class SnProcDAO extends BaseDAO {
         if (snTransCurr.getSpecInstOpPnWoPrRev()== null) {snTransCurr.setSpecInstOpPnWoPrRev(0L);}
 
         if (snTransCurr.getSnsn()== 0) {
-            zNextId = getNext("SN_TRANS_CURR", snTransCurr.getBusinessUnit(), "SNSN", session);
+            zNextId = getNext("SN_TRANS_CURR", snTransCurr.getBusinessUnit(), "SNSN");
             snTransCurr.setSnsn(zNextId.getNextId());
             snTransCurr.setRevision(1);
         } else {
@@ -164,9 +164,6 @@ public class SnProcDAO extends BaseDAO {
             PropertyHelper.copyProperties(snTransCurr, snTransCurrAudit);
             snTransCurrAudit.setSnTransCurrPk(snTransCurr.getSnTransCurrPk());
             session.save(snTransCurrAudit);   
-            if (zNextId != null) {
-                saveNext(zNextId, session);
-            }
             
             SnTransHist snTransHist = new SnTransHist();
             PropertyHelper.copyProperties(snTransCurr, snTransHist);
@@ -197,7 +194,7 @@ public class SnProcDAO extends BaseDAO {
         if (snTransHist.getEssSessionSn()== null) {snTransHist.setEssSessionSn(0L);}
         if (snTransHist.getCustomPopRevision()== null) {snTransHist.setCustomPopRevision(0L);}
         
-        ZNextId zNextId = getNext("SN_TRANS_HIST", snTransHist.getBusinessUnit(), "SNSN", session);
+        ZNextId zNextId = getNext("SN_TRANS_HIST", snTransHist.getBusinessUnit(), "SNSN");
         snTransHist.setSnsn(zNextId.getNextId());
 
         
@@ -207,7 +204,6 @@ public class SnProcDAO extends BaseDAO {
         try {
             session.save(snTransHist);            
             session.save(snTransHistAudit);
-            saveNext(zNextId, session);       
         } catch (Throwable e) {
             Exception exception = new Exception(e);
             throw exception;

@@ -10,6 +10,7 @@ import java.util.HashSet;
 import java.util.Set;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.StatelessSession;
 import org.springframework.beans.BeanWrapper;
 import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,18 +29,20 @@ public class BaseDAO {
     @Autowired
     ConnectionStats connectionStats;
     
-    public ZNextId getNext(String tableName, String businessUnit, String fieldId, Session session) {
-        return getNext(tableName, businessUnit, fieldId, session, 1);
+    public ZNextId getNext(String tableName, String businessUnit, String fieldId) {
+        return getNext(tableName, businessUnit, fieldId, 1);
     }
     
-    public synchronized ZNextId getNext(String tableName, String businessUnit, String fieldId, Session session, long anIncrement) {
+    public synchronized ZNextId getNext(String tableName, String businessUnit, String fieldId, long anIncrement) {
         NextIdGenerator nextIdGenerator = nextIdGeneratorFactory.getNextIdGenerator(tableName, businessUnit, fieldId);
-        ZNextId zNextId = nextIdGenerator.getNext(session, anIncrement);
+        StatelessSession mySession = sessionFactory.openStatelessSession();
+        ZNextId zNextId = nextIdGenerator.getNext(mySession, anIncrement);
         return zNextId;
     }
-    
+
+/*    
     public void saveNext(ZNextId zNextId, Session session) {
         //session.saveOrUpdate(zNextId);
     }
-
+*/
 }

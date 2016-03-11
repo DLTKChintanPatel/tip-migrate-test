@@ -152,9 +152,8 @@ public class TransactionDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (ipTransact.getIpTransactSn() == 0)  {
-                ipTransactNext = getNext("IP_TRANSACT", ipTransact.getBusinessUnit(), "IP_TRANSACT_SN", session);
+                ipTransactNext = getNext("IP_TRANSACT", ipTransact.getBusinessUnit(), "IP_TRANSACT_SN");
                 ipTransact.setIpTransactSn(ipTransactNext.getNextId());
-                saveNext(ipTransactNext, session);
             }
             session.saveOrUpdate(ipTransact);
             if (!tx.wasCommitted()) {

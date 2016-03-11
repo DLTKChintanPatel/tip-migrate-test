@@ -75,17 +75,15 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     }
     
     public long getLlsn(String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
         ZNextId zNextIdLlsn;
-        zNextIdLlsn = getNext("SN_LOWER_LEVEL", businessUnit, "LLSN", session);
+        zNextIdLlsn = getNext("SN_LOWER_LEVEL", businessUnit, "LLSN");
         long llsn = zNextIdLlsn.getNextId();
         return llsn;
     }
     
     public long getComponentId(String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
         ZNextId zNextIdComponentId;
-        zNextIdComponentId= getNext("SN_LOWER_LEVEL", businessUnit, "COMPONENT_ID", session);
+        zNextIdComponentId= getNext("SN_LOWER_LEVEL", businessUnit, "COMPONENT_ID");
         long componentId = zNextIdComponentId.getNextId();
         return componentId;
     }

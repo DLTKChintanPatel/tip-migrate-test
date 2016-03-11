@@ -51,16 +51,13 @@ public class EmailDAO extends BaseDAO {
         
         Session session = sessionFactory.openSession();
         if (anEmail.getMsgId() == 0) {
-            zNextIdGEmailMsg = getNext("G_EMAIL_MSG", anEmail.getBusinessUnit(), "MSG_ID", session);
+            zNextIdGEmailMsg = getNext("G_EMAIL_MSG", anEmail.getBusinessUnit(), "MSG_ID");
             anEmail.setMsgId(zNextIdGEmailMsg.getNextId());
         }
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(anEmail);
-            if (zNextIdGEmailMsg != null) {
-                saveNext(zNextIdGEmailMsg, session);
-            }
             tx.commit();
             session.close();
         } catch (IllegalArgumentException e) {

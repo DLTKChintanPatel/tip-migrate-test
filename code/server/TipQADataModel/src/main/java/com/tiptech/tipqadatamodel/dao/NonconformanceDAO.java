@@ -232,7 +232,7 @@ public class NonconformanceDAO extends BaseDAO {
         ZNextId zNextIdNonconform = null;
         
         if (isNewRecord) {
-            zNextIdNonconform = getNext("NONCONFORM", aNonconformance.getBusinessUnit(), "NCSN", session);
+            zNextIdNonconform = getNext("NONCONFORM", aNonconformance.getBusinessUnit(), "NCSN");
             aNonconformance.setNcsn(zNextIdNonconform.getNextId());
             
             String ncNumber = aNonconformance.getNcType() + getPaddedNcsn(aNonconformance.getNcsn());
@@ -251,10 +251,6 @@ public class NonconformanceDAO extends BaseDAO {
             BeanUtils.copyProperties(aNonconformance, ncHist); //lgh: copying after main table save
             session.save(ncHist);
           
-            if (isNewRecord && !isNull(zNextIdNonconform)) {
-                saveNext(zNextIdNonconform, session);
-            }
-            
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -371,9 +367,8 @@ public class NonconformanceDAO extends BaseDAO {
         
         try {
             if (isNewRecord) {
-                ZNextId transactNext = getNext("NC_SERIAL_MASTER", traceableElement.getBusinessUnit(), "NC_TRANSACT_SN", session);
+                ZNextId transactNext = getNext("NC_SERIAL_MASTER", traceableElement.getBusinessUnit(), "NC_TRANSACT_SN");
                 traceableElement.setNcTransactSn(transactNext.getNextId());
-                saveNext(transactNext, session);
                 
                 session.save(traceableElement);
             } else {
@@ -582,10 +577,9 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("LOCATION", aNonconformance.getNcLocation() == null ? "" : aNonconformance.getNcLocation());
         query.setParameter("TRANSTAT", "R");
         
-        ZNextId nextId = getNext("G_HOST_TRANS", aNonconformance.getBusinessUnit(), "TRANS_ID", session);
+        ZNextId nextId = getNext("G_HOST_TRANS", aNonconformance.getBusinessUnit(), "TRANS_ID");
         long aTransId = nextId.getNextId();
         query.setParameter("TRANS_ID", aTransId);
-        saveNext(nextId, session);
         
         query.setParameter("INSP_BY", aNonconformance.getNcInspector());
         query.setParameter("BUSINESS_UNIT", aNonconformance.getBusinessUnit());
@@ -693,9 +687,8 @@ public class NonconformanceDAO extends BaseDAO {
         
         StringBuilder sql = new StringBuilder(2048);
         
-        ZNextId nextId = getNext("G_HOST_TRANS_DISP", aNonconformance.getBusinessUnit(), "TRANS_ID", session, recordCount);
+        ZNextId nextId = getNext("G_HOST_TRANS_DISP", aNonconformance.getBusinessUnit(), "TRANS_ID", recordCount);
         Long firstId = nextId.getNextId() - recordCount;
-        saveNext(nextId, session);
         
         sql.append("insert into G_HOST_TRANS_DISP (TRANS_ID, BUSINESS_UNIT, MODULE_CODE, ");
         sql.append(" QA_ORDER_NUMBER, TRANSTAT, SERIAL_NUM, LOT_CODE, DATE_CODE, DISPOSITION, QUANTITY, ");

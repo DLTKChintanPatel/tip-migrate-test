@@ -18,6 +18,7 @@ import java.util.Map;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.StatelessSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -50,7 +51,7 @@ public class MemosDAO extends BaseDAO {
         //TODO: use the NextID functionality somehow?
 
         NextIdGenerator nidg = idFactory.getNextIdGenerator(tablename, businessUnit, "MTSN");
-        Session session = sessionFactory.getCurrentSession();
+        StatelessSession session = sessionFactory.openStatelessSession();
         long nextId = nidg.getNext(session, 1).getNextId();
         return nextId;
     }

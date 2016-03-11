@@ -22,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
 import org.hibernate.Query;
+import org.hibernate.StatelessSession;
 
 /**
  *
@@ -47,7 +48,7 @@ public class AttachmentsDAO {
 
     private long getNextId(String tableName, String businessUnit, String fieldName) {
         NextIdGenerator nidg = idFactory.getNextIdGenerator(tableName, businessUnit, fieldName);
-        Session session = sessionFactory.getCurrentSession();
+        StatelessSession session = sessionFactory.openStatelessSession();
         return nidg.getNext(session, 1).getNextId();
     }
 
