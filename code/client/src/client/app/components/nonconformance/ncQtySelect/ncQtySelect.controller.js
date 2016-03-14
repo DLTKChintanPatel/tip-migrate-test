@@ -4,7 +4,7 @@ import NonConformanceController from '../nonconformance.controller';
 
 class NcQtySelectController extends NonConformanceController {
     constructor(dataService, $state, $stateParams, $q, domain, $scope) {
-        super('ncQtySelect', dataService, $state, $q, domain, $scope);
+        super('ncQtySelect', dataService, $state, $q, $scope);
         
         //If this is called from IP's criteria select for generating an NC, pass along the create data from IP.
         this.nonconformanceListDto = $stateParams.nonconformanceListDto;
