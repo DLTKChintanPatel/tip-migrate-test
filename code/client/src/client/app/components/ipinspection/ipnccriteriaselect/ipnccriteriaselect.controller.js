@@ -30,6 +30,10 @@ class IpnccriteriaselectController extends NonConformanceController {
         }    
 
         super.activate();
+        setTimeout(()=>{
+            $("#gridContainer").dxDataGrid('instance').selectAll();                       
+        }, 250);             
+        
     }
     
     getGridConfiguration() {
@@ -78,7 +82,7 @@ class IpnccriteriaselectController extends NonConformanceController {
                 visible: true
             },
             onInitialized: (e) => {
-                e.component.selectAll();
+            //   e.component.selectAll();
             },
             paging: {
                 pageSize: 10
