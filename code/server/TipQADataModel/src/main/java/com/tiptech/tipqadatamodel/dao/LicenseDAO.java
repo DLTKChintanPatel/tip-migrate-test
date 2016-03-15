@@ -196,10 +196,10 @@ public class LicenseDAO extends BaseDAO {
      */
     public boolean syncAudit(String client, String moduleId, String loginId, String businessUnit, boolean isLogout) {
         Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
         try {
             String serverName = InetAddress.getLocalHost().getHostName();
+            Transaction tx = session.beginTransaction();
+            tx.setTimeout(10000);
             Criteria cr = session.createCriteria(GAudit.class);
             cr.add(Restrictions.eq("machine", client));
             cr.add(Restrictions.eq("moduleid", moduleId));
