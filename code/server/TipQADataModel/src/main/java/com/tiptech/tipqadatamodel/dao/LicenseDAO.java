@@ -28,6 +28,7 @@ import org.hibernate.criterion.Restrictions;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Projections;
 
 
@@ -194,9 +195,11 @@ public class LicenseDAO extends BaseDAO {
      * @return true/false
      */
     public boolean syncAudit(String client, String moduleId, String loginId, String businessUnit, boolean isLogout) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
         try {
             String serverName = InetAddress.getLocalHost().getHostName();
-            Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(GAudit.class);
             cr.add(Restrictions.eq("machine", client));
             cr.add(Restrictions.eq("moduleid", moduleId));
@@ -224,18 +227,22 @@ public class LicenseDAO extends BaseDAO {
                     session.delete(gAudit);
                 }
                 else {  //update
-                    this.updateAudit(client, moduleId, loginId, businessUnit);
+                    //this.updateAudit(client, moduleId, loginId, businessUnit);
                     
                     //updating just the PingTime doesn't actually update the GAudit for some reason, couldn't figure out why, may be a bug in hibernate.
                     //Updating PingTime along with another field (eg Comments) updates just fine.  So wrote a separate function updateAudit and called instead.
-                    //gAudit.setLastPingTime(dateUtils.getCurrentDBDate());
-                    ////gAudit.setComments(dateUtils.getCurrentDBDate().toString());
-                    //session.update(gAudit);
+                    gAudit.setLastPingTime(dateUtils.getCurrentDBDate());
+                    gAudit.setComments(dateUtils.getCurrentDBDate().toString());
+                    session.update(gAudit);
                 }
             }
+            tx.commit();
+            session.close();
             return true;
         } 
         catch (Exception e) {
+            tx.rollback();
+            session.close();
             logger.error(e.getMessage(), e);
             return false;
         }
