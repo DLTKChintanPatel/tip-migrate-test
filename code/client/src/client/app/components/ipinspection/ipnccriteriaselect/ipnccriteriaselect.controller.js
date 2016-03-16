@@ -30,6 +30,7 @@ class IpnccriteriaselectController extends NonConformanceController {
         }    
 
         super.activate();
+        //JPC 3/14/16 Had to use this timeout solution with dxdatagrid 15.2.5 and 15.2.7. With 15.2.4 the onInitialized event was used. 
         setTimeout(()=>{
             $("#gridContainer").dxDataGrid('instance').selectAll();                       
         }, 250);             
@@ -81,9 +82,10 @@ class IpnccriteriaselectController extends NonConformanceController {
             headerFilter: {
                 visible: true
             },
-            onInitialized: (e) => {
-            //   e.component.selectAll();
-            },
+            //Works for grid 15.2.4 but not in 15.2.5 and 7. Replaced with timeout in constructor above. 
+            // onInitialized: (e) => {
+            //    e.component.selectAll();
+            // },
             paging: {
                 pageSize: 10
             },

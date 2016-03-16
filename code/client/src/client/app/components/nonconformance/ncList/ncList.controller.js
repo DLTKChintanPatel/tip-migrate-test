@@ -230,7 +230,7 @@ class NcListController extends NonConformanceController {
                 // Rework Operation.  N
                 //      Not a rework.  Normal display or create functionality.
 
-                if (this.atRework === 'y' || (this.isSerailized && serialNumbersAreAllAllocated) || (!this.isSerailized)) {
+                if (this.atRework === 'y' || (this.isSerailized && serialNumbersAreAllAllocated) ) {  //|| (!this.isSerailized)
                     // button is disabled
                     this.isDisabledCreateNonconformance = true;
                 } else {
