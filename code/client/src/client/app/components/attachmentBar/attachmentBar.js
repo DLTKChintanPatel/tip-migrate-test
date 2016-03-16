@@ -135,6 +135,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
 //                $scope.$apply(function() {
                     fileRef = selectedFiles[0];
                     $scope.uploadFileChecks(); 
+                    evt.target.value = null;  //JPC 3/16/16 Joe found that inserting the same attachment again does nothing. 
 //                });
             }, false);
         };
