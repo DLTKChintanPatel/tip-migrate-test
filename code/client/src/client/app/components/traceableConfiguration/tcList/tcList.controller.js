@@ -127,6 +127,11 @@ class TcListController extends TraceableConfigurationController {
         this.$state.go("app.traceableconfiguration.tcdetail", {data: parms});
     }
 
+    navBackToIP() {
+        $log.info('navBackToIP');
+        this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData }); 
+    }
+    
     setQueryParms(data) {
         return angular.merge({},super.getUser().getUserData(),data);
     }
