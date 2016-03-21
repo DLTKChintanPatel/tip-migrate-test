@@ -30,12 +30,12 @@ public class AttachmentsService {
     }
 
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
-        
+        AttachmentResponseDTO response = attachmentsDAO.getAttachment(aRequest);;
         //lgh: kind of a way to get one attachment in an adhoc manner. implemented for the ip result image that displays inline.
         if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
             List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
             
-            if (responses != null) {
+            if (responses != null && responses.size() > 0) {
                 AttachmentResponseDTO attachmentDTO = responses.get(0);
                 AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
                 
@@ -47,11 +47,10 @@ public class AttachmentsService {
                 tempRequest.setModuleType(aRequest.getModuleType());
                 tempRequest.setrStatus(aRequest.getrStatus());
                 
-                return attachmentsDAO.getAttachment(tempRequest);
+                response = attachmentsDAO.getAttachment(tempRequest);
             } 
         }
-        
-        return attachmentsDAO.getAttachment(aRequest);
+        return response;
     }
     
     public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest) throws SQLException {
