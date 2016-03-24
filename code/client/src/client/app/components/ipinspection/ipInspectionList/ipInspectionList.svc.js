@@ -33,7 +33,7 @@ class IpInspectionListService
           },{
               alignment: "center",
               dataField: 'stepOrder',
-              caption: 'Step Order'
+              caption: 'Operation'
           },{
               alignment: "center",
               dataField: 'stepOrderSub',

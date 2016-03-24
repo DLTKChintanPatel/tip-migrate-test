@@ -15,8 +15,14 @@
         integrity="sha512-K1qjQ+NcF2TYO/eI3M6v8EiNYZfA95pQumfvcVrTHtwQVDG+aHRqLi/ETn2uB+1JqwYqVG3LIvdm9lj6imS/pQ=="
         crossorigin="anonymous"></script>
 <link rel="stylesheet" href="styles/shell.css">
-<script>
+<style>
 
+	.nav-pills>li.active>a,.nav-pills>li.active>a:focus,.nav-pills>li.active>a:hover {
+		background: #3693F8;
+		color: #ffffff;
+	}
+</style>
+<script>
 /*
         orderNum: "1.14.16.6",
         serials: [
@@ -72,7 +78,7 @@
         stepOrder: "0029",		
         operation: "INSP",
         subStepOrder: "1",
-        serials: ["MK0012","MK0013"],
+        serials: ["MK0012","MK0013", "MK00323"],
         ipType: "DEFAULT",
         lotQty: 2,
         location: null,
@@ -610,8 +616,9 @@
     }
 
     function setURL(url, data) {
-
-        console.log("Sending Message");
+        //console.log("Sending iframe_close because user pressed the module button");
+		//sendIframeClose();
+        console.log("Sending navigation Message");
         urlToNavigateTo = url;
 
         //get our stuff to sessionStorage first
