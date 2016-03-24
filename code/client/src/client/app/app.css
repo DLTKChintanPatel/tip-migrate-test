@@ -11,6 +11,11 @@
   lightTextColor = #F5F5F5
   darkTextColor = #212121
 */
+/* JPC 3/24/16 ID#31951 override the button selected background color to match the GE Blue */ 
+.btn-primary {
+    background: #3693F8;
+    color: #ffffff;
+}
 .ge-blue-background{
     background-color: #3693F8;
 }
