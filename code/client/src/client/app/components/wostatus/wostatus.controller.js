@@ -21,6 +21,8 @@ class WostatusController extends ComponentController {
         this.gridSourceTraceConfig = this.gridConfigurationTrace;
         
         this.setViewAllAndQuery(true);  //Show All Operations
+                    
+        super.activate();
      }
 
     get gridConfigurationNonconformance() {
