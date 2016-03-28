@@ -1037,8 +1037,8 @@ public class NonconformanceService {
     
     private String getNcSummary(String workOrder, String operationCode, String stepOrder, String partNumber) {
         return "W/O: " + workOrder
-                + "  Operation: " + operationCode 
-                + "  Step Order: " + stepOrder 
+                + "  Operation Code: " + operationCode 
+                + "  Operation: " + stepOrder 
                 + "  Part Number: " + partNumber;
     }
     
