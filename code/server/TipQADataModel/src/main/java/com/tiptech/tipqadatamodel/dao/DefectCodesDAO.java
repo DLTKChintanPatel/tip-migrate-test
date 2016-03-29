@@ -54,7 +54,7 @@ public class DefectCodesDAO {
 
         Criteria cr = session.createCriteria(GDefectCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("operationCode", defectCode));
+        cr.add(Restrictions.eq("defectCode", defectCode));
         cr.add(Restrictions.eq("RStatus", "A"));
         if ("NC".equals(moduleType)) {
             cr.add(Restrictions.eq("appliesToNc", "T"));

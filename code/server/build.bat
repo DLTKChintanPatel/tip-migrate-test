@@ -1,1 +1,1 @@
-mvn clean && cd TipQADataModel && mvn compile && mvn install && cd .. && mvn compile && mvn install
+call mvn clean && cd TipQADataModel && call mvn compile && call mvn install && cd .. && call mvn compile && call mvn install
