@@ -2,8 +2,8 @@
     <div class="row">
         <div class="col-xs-7 margin2">IP Inspection</div>
         <div class="col-xs-5">
-            <button type="button" class="btn input-sm" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.viewAll]" ng-click="vm.setViewAllAndQuery(true)">View All Operations</button>
-            <button type="button" class="btn input-sm" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.viewAll]" ng-click="vm.setViewAllAndQuery(false)">View Current Operation</button>
+            <button type="button" class="btn input-sm" id="viewAll" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.viewAll]" ng-click="vm.setViewAllAndQuery(true)">View All Operations</button>
+            <button type="button" class="btn input-sm" id="viewCurrent" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.viewAll]" ng-click="vm.setViewAllAndQuery(false)">View Current Operation</button>
         </div>
     </div>
     <div class="row">
