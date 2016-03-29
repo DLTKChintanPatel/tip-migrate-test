@@ -14,7 +14,7 @@ class IpInspectionListController extends IpInspectionController {
         this.gridInstance = null;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
-        this.allSerialsHaveInspections = null;
+//        this.allSerialsHaveInspections = null;
         
         this.isSerialized = super.getUser().getIsSerialized();
 
