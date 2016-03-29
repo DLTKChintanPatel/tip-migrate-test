@@ -12,7 +12,6 @@ class IpInspectionController extends ComponentController{
         if(doSync) {
             this.ipInspection.addIpData(dataService.getUser().getUserData());
         }
-        super.activate();
     }
 }
 

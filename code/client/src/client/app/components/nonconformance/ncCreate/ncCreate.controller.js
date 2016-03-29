@@ -281,9 +281,10 @@ class NcCreateController extends NonConformanceController {
                 this.descriptionAttachSettings.viewingDoc = false;
             }
             else {
-              this.clickSave(false);    
+                this.clickSave(false);    
             }
         }
+        
         super.activate();
     }
     
@@ -303,15 +304,15 @@ class NcCreateController extends NonConformanceController {
         if (this.currentNumber >= 0) {
             this.writeToExistingLineItem(this.ncLineItem);
         }
-        this.saveExistingNCData(this.ncData)
-            .then(data => {
-                this.unlockNC({
-                    "businessUnit": this.businessUnit,
-                    "loginId": this.loginId,
-                    "ncsn": this.ncData.ncsn
-                });
-                this.navBack();  //JPC 3/10/16 ID#31994 
-            });
+        this.saveExistingNCData(this.ncData);
+        //.then(data => {  //mob 3/29/16 #32173: Removed the lambda expression and wait for NCData save before unlocking the rec.
+        this.unlockNC({
+            "businessUnit": this.businessUnit,
+            "loginId": this.loginId,
+            "ncsn": this.ncData.ncsn
+        });
+        this.navBack();  //JPC 3/10/16 ID#31994 
+        //});
     }
     navBack() {  //JPC 3/10/16 ID#31994 
         if(this.fromWOStatus) {
