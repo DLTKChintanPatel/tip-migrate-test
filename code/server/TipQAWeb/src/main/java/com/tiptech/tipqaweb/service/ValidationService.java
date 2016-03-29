@@ -45,7 +45,9 @@ public class ValidationService {
     @Autowired
     private ItemDAO itemDAO;
 
+    @Autowired
     private DefectCodesDAO defectCodesDAO;
+
     @Autowired
     private FactoryDAO factoryDAO;
 
