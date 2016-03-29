@@ -299,6 +299,12 @@ class WostatusController extends ComponentController {
         return angular.merge( {}, super.getUser().getUserData(), data );
     }    
     setViewAllAndQuery(viewAll) {
+        //JPC 3/29/16 ID#31951 http://stackoverflow.com/questions/23443579/how-to-stop-buttons-from-staying-depressed-with-bootstrap-3
+        if (viewAll) {
+            $("#viewAll").blur();
+        } else {
+            $("#viewCurrent").blur();
+        }
         this.viewAll = viewAll;
         this.getWOStatus(this.viewAll);
     }
