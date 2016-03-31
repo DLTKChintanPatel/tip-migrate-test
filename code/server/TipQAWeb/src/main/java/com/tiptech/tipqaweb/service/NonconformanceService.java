@@ -471,6 +471,12 @@ public class NonconformanceService {
                 if (isNullorEmpty(nonconformance.getNcFactoryCode()) && nonNull(part.getFactoryCode())) {
                     nonconformance.setNcFactoryCode(part.getFactoryCode());
                 }
+                
+                //mob 3/31/16 #32187: Added validation
+                if (!validateNonconformanceData(aRequest, aRequest.getNcTypeObject())) {
+                    return aRequest;
+                }
+
             }
         }
         
@@ -512,9 +518,10 @@ public class NonconformanceService {
         setupNcType(aRequest);
         setupNcPwadmin(aRequest);
 
-        if (!validateNonconformanceData(aRequest, aRequest.getNcTypeObject())) {
-            return aRequest;
-        }
+        //mob 3/31/16 #32187: Moved the validation to createNonconformance.
+        //if (!validateNonconformanceData(aRequest, aRequest.getNcTypeObject())) {
+        //    return aRequest;
+        //}
         
         Nonconform updates = constructNonconformRecordFromDTO(aRequest);
         long revision = updateNonconformance(updates, PropertyHelper.getAllPropertyNames(aRequest));
@@ -878,9 +885,29 @@ public class NonconformanceService {
         result = resultPair.isSuccessful && result;
         tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
         
+        //mob 3/29/16 #32187: Validate location code, program code, part criticality, and work center
+        validation = ValidationType.fromString(aType.getLocationValidate());
+        resultPair = validationService.validateLocation(aNonconformance.getNcLocation(), aNonconformance.getBusinessUnit(), validation);
+        result = resultPair.isSuccessful && result;
+        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        
+        validation = ValidationType.fromString(aType.getProgramValidate());
+        resultPair = validationService.validateProgram(aNonconformance.getNcProgramcode(), aNonconformance.getBusinessUnit(), validation);
+        result = resultPair.isSuccessful && result;
+        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        
+        validation = ValidationType.fromString(aType.getPartCriticalityValidate());
+        resultPair = validationService.validatePartCriticality(aNonconformance.getNcPartCriticality(), aNonconformance.getBusinessUnit(), validation);
+        result = resultPair.isSuccessful && result;
+        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        
+        validation = ValidationType.fromString(aType.getWcValidate());
+        resultPair = validationService.validateWorkCenter(aNonconformance.getWorkCenter(), aNonconformance.getBusinessUnit(), validation);
+        result = resultPair.isSuccessful && result;
+        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        
         //TODO the rest of the validations
 
-        
         if (!result) {
            tempMessage = "Record not saved due to the following validation problems: " 
                    + System.lineSeparator() + tempMessage;

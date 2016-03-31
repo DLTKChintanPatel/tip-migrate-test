@@ -8,16 +8,24 @@ package com.tiptech.tipqaweb.service;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqaweb.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationGetRequestDTO;
 import com.tiptech.tipqaweb.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GPartCriticality;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqaweb.enums.ValidationType;
 import com.tiptech.tipqaweb.util.ResultAndMessage;
@@ -52,9 +60,23 @@ public class ValidationService {
     private FactoryDAO factoryDAO;
 
     @Autowired
+    private LocationDAO locationDAO;
+
+    @Autowired
+    private ProgramDAO programDAO;
+
+    @Autowired
+    private PartCriticalityDAO partCriticalityDAO;
+
+    @Autowired
+    private WorkCenterDAO workCenterDAO;
+
+    @Autowired
     private OperationDAO operationDAO;
+
     @Autowired
     private WorkOrderDAO workOrderDAO;
+
     @Autowired
     private UserService userService;
 
@@ -103,6 +125,74 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aFactoryRecord) && aFactory.equals(aFactoryRecord.getFactoryCode()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "factory code", aFactory);
+            }
+        }
+
+        return resultPair;
+    }
+
+    //mob 3/29/16 #32187
+    public ResultAndMessage validateLocation(String aLocation, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if (commonValidate(aLocation, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GLocationCodes aLocationRecord = locationDAO.getLocation(aLocation, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            resultPair.isSuccessful = (!isNull(aLocationRecord) && aLocation.equals(aLocationRecord.getLocateCode()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "location code", aLocation);
+            }
+        }
+
+        return resultPair;
+    }
+
+    //mob 3/29/16 #32187
+    public ResultAndMessage validateProgram(String aProgram, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if (commonValidate(aProgram, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GProgramCode aProgramRecord = programDAO.getProgram(aProgram, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            resultPair.isSuccessful = (!isNull(aProgramRecord) && aProgram.equals(aProgramRecord.getProgramCode()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "program code", aProgram);
+            }
+        }
+
+        return resultPair;
+    }
+
+    //mob 3/29/16 #32187
+    public ResultAndMessage validatePartCriticality(String aPartCriticality, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if (commonValidate(aPartCriticality, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GPartCriticality aPartCriticalityRecord = partCriticalityDAO.getPartCriticality(aPartCriticality, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            resultPair.isSuccessful = (!isNull(aPartCriticalityRecord) && aPartCriticality.equals(aPartCriticalityRecord.getPartCriticalityCode()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "part criticality code", aPartCriticality);
+            }
+        }
+
+        return resultPair;
+    }
+
+    //mob 3/29/16 #32187
+    public ResultAndMessage validateWorkCenter(String aWorkCenter, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if (commonValidate(aWorkCenter, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GWorkCenter aWorkCenterRecord = workCenterDAO.getWorkCenter(aWorkCenter, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            resultPair.isSuccessful = (!isNull(aWorkCenterRecord) && aWorkCenter.equals(aWorkCenterRecord.getWorkCenter()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "work center", aWorkCenter);
             }
         }
 
