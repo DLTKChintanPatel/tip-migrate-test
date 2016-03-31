@@ -523,11 +523,11 @@ class NcCreateController extends NonConformanceController {
             if (this.ncData.message) {
                 this.recordIsViewOnly = true; 
                 this.descriptionAttachSettings.isViewOnly = this.recordIsViewOnly;
-                this.userMessage = this.ncData.message;
-                angular.element('#userMessage').modal('show');                            
+                this.navBackMessage = this.ncData.message;
+                angular.element('#navBackMessage').modal('show');
             }
             this.ncDataLoaded = true;
-            this.getStandardDispGridAndData(); //JPC 3/8/16 ID#31955 Load standard dispostion data one time when the NC loads.           
+            this.getStandardDispGridAndData(); //JPC 3/8/16 ID#31955 Load standard dispostion data one time when the NC loads.
         });
     }
     
@@ -540,8 +540,8 @@ class NcCreateController extends NonConformanceController {
             //     "ncnumber" : this.ncData.ncnumber
             // });
             if (this.ncData.message) {
-                this.userMessage = this.ncData.message;
-                angular.element('#userMessage').modal('show');                            
+                this.navBackMessage = this.ncData.message;
+                angular.element('#navBackMessage').modal('show');                            
             }
             this.refreshViewAfterDataLoad();
             this.ncDataLoaded = true;
@@ -813,6 +813,13 @@ class NcCreateController extends NonConformanceController {
     }
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');        
+    }    
+    //mob 3/31/16 #32187
+    clickNavBackMessage() {
+        angular.element('#navBackMessage').modal('hide');
+        setTimeout(()=>{
+           this.navBack();
+        }, 400);
     }    
     //JPC 3/7/16 ID#31955 Setup standard disp grid
     getStandardDispGridConfig(useFctryStdDsp) {
