@@ -57,3 +57,9 @@ A link was added manually to
     
 
 a
+
+npm install jspm gulp eslint eslint-config-angular eslint-config-standard eslint-plugin-angular eslint-plugin-es6-recommended eslint-tool-summarize -g 
+npm install --save-dev
+npm install jspm --save-dev
+npm install --save-dev
+gulp serve-dev

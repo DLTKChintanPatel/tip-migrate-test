@@ -45,6 +45,7 @@ class BaseNonconformanceDto extends BaseDto {
         this.whoModified = null;
         this.workCenter = null;
         this.workOrder = null;
+        this.ncDateCreat = null;
     }
 }
 
