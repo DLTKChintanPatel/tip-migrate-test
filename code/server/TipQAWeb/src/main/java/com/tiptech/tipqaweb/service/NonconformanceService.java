@@ -362,7 +362,7 @@ public class NonconformanceService {
         Nonconform nonconformance = constructNonconformRecordFromDTO(aRequest);
         
         if (isNew) {
-            nonconformance.setNcDateCreat(dateUtils.getDateTime());
+            nonconformance.setNcDateCreat(dateUtils.getCurrentDBDate());
             nonconformance.setNcInspector(aRequest.getLoginId());
             nonconformance.setOriginatingWorkOrder(aRequest.getWorkOrder());
             nonconformance.setTypeSrClass(aRequest.getNcTypeObject().getTypeSrClass());
@@ -679,7 +679,7 @@ public class NonconformanceService {
     
     private Nonconform processToWaitingCorrectiveAction(Nonconform aNonconformance) throws Exception {       
         aNonconformance.setNcStatus("WCA");
-        aNonconformance.setNcDateCca(dateUtils.getDateTime());
+        aNonconformance.setNcDateCca(dateUtils.getCurrentDBDate());
         
         //TODO all other tasks to get to WCA
         
@@ -688,7 +688,7 @@ public class NonconformanceService {
     
     private Nonconform processToWaitingPreDisposition(Nonconform aNonconformance) throws Exception {
         aNonconformance.setNcStatus("WPD");
-        aNonconformance.setNcDatePre(dateUtils.getDateTime());
+        aNonconformance.setNcDatePre(dateUtils.getCurrentDBDate());
         
         //TODO all other tasks to get to WPD
 
@@ -831,7 +831,7 @@ public class NonconformanceService {
         
         nonconformance.setNcSerials(booleanToSimpleString(aRequest.isSeralized()));
   
-        nonconformance.setDateModified(dateUtils.getDateTime());
+        nonconformance.setDateModified(dateUtils.getCurrentDBDate());
         nonconformance.setStepOrder(Long.valueOf(aRequest.getStepOrder()));  //String to long. 
         nonconformance.setStepOrderSub(Long.valueOf(aRequest.getStepOrderSub()));
         
@@ -1044,7 +1044,7 @@ public class NonconformanceService {
                 continue;
             }
 
-            ncline.setNdate(dateUtils.getDateTime());
+            ncline.setNdate(dateUtils.getCurrentDBDate());
            
             if (isNew) {
                 ncline.setRevision(1);

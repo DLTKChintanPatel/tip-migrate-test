@@ -80,7 +80,7 @@ public class BusinessUnitDAO extends BaseDAO {
         sb.append(" where loginid=:loginid");
 
         Query query = session.createQuery(sb.toString());
-        query.setParameter("lastLoggedInDate", dateUtils.getDateTime());
+        query.setParameter("lastLoggedInDate", dateUtils.getCurrentDBDate());
         query.setParameter("failedLogins", 0L); // cast it to Long 
         query.setParameter("loginid", loginid);
         query.executeUpdate();

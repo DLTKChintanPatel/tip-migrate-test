@@ -271,7 +271,7 @@ public class LicenseDAO extends BaseDAO {
             sb.append(" where machine=:machine and moduleid=:moduleid and serverName=:serverName");
 
             Query query = session.createQuery(sb.toString());
-            query.setParameter("lastPingTime", dateUtils.getDateTime());
+            query.setParameter("lastPingTime", dateUtils.getCurrentDBDate());
             query.setParameter("businessUnit", businessUnit);
             query.setParameter("loginid", loginId);
             query.setParameter("machine", client);

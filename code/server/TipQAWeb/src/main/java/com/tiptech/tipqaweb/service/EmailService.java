@@ -203,7 +203,7 @@ public class EmailService {
         emailRecord.setMessageMtsn(mtsn);
         
         emailRecord.setRStatus("A");
-        emailRecord.setEnteredDate(dateUtils.getDateTime());
+        emailRecord.setEnteredDate(dateUtils.getCurrentDBDate());
         
         emailRecord.setSiteCode(siteCode);
         
@@ -268,7 +268,7 @@ public class EmailService {
         
         emailText = emailText + " ) ";
         
-        emailText = emailText + " on " + dateUtils.getDateTime().toString();
+        emailText = emailText + " on " + dateUtils.getCurrentDBDate().toString();
         
         if ((StringHelper.isNullorEmpty(memoText)) && mtsn == 0) {
             emailText = emailText + " without comment.";
