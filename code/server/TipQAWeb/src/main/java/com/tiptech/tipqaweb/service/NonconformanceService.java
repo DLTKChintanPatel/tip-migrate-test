@@ -496,7 +496,7 @@ public class NonconformanceService {
         
         copyProperties(nonconformance, aRequest, getNullPropertyNames(nonconformance));
         
-        saveNcLines(aRequest.getNcline(), aRequest.getNcsn());
+        saveNcLines(aRequest.getNcline(), aRequest.getNcsn(), aRequest.getLoginId());
         saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn(), aRequest.getBusinessUnit());
         
         doMrbUpdloadCreate(nonconformance);
@@ -524,13 +524,14 @@ public class NonconformanceService {
         //}
         
         Nonconform updates = constructNonconformRecordFromDTO(aRequest);
+        updates.setWhoModified(aRequest.getLoginId());  //mob 4/2/16 #32258 
         long revision = updateNonconformance(updates, PropertyHelper.getAllPropertyNames(aRequest));
         
         if (revision > -1) {
             aRequest.setRevision(revision);
         }
         
-        saveNcLines(aRequest.getNcline(), aRequest.getNcsn());
+        saveNcLines(aRequest.getNcline(), aRequest.getNcsn(), aRequest.getLoginId());
         saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn(), aRequest.getBusinessUnit());
         
         aRequest.setNcPnDesc(getPartDescription(aRequest.getNcPn(), aRequest.getBusinessUnit()));
@@ -1001,7 +1002,7 @@ public class NonconformanceService {
         }   
     }
     
-     private List<NcLineDTO> saveNcLines(List<NcLineDTO> dtos, long aNcsn) throws Exception {
+     private List<NcLineDTO> saveNcLines(List<NcLineDTO> dtos, long aNcsn, String loginId) throws Exception {
         for (NcLineDTO dto: dtos) {
             dto.setNcsn(aNcsn);
             Ncline ncline;
@@ -1025,6 +1026,7 @@ public class NonconformanceService {
             updatesNcline.setIsInvestAttachmentRevised("F");
             updatesNcline.setIsInvestTextRevised("F");
             updatesNcline.setInvestigationMtsn(0L);
+            updatesNcline.setLoginid(loginId);  //mob 4/2/16 #32258
             
             String[] excludedProperties = {"nclinePk", "popupComplete", "isPopupRevised", "isAttachmentRevised",
                                             "detailTaskPlanReq", "isLetterDeleted", "attachmentGrpInvestigation",
