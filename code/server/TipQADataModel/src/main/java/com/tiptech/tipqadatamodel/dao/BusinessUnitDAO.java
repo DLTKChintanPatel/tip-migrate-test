@@ -70,7 +70,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return children;
     }
     
-    public void setLoginSuccess(String loginid) {
+    public void setLoginSuccess(String loginid) throws Exception {
 
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);

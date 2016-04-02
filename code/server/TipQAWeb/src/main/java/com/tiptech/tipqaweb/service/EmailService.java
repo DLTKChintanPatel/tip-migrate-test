@@ -240,7 +240,7 @@ public class EmailService {
     
     private String generateNcEmailText(String documentNumber, String value, BigDecimal qtyNc, String status, String businessUnit, 
                                         String whoResp, String whoRespFormattedName, String whoRespEmail, String loginId, String whoByFormattedName,
-                                        String whoByEmail, String memoText, long mtsn) {
+                                        String whoByEmail, String memoText, long mtsn) throws Exception {
         String emailText = "NC document" + " " + documentNumber;
         
         if (!StringHelper.isNullorEmpty(value)) {
