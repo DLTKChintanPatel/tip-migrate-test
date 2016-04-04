@@ -33,6 +33,12 @@ class NcHeaderController extends NonConformanceController {
             this.serialNumbers = temp.serialNumbers;
         } else if (this.fromNcCreate) {
             this.data = this.ncCreateObj.ncData;
+            
+            //mob 4/3/16 #32246: Convert from long to string display format
+            var tempDate = new Date(this.data.ncDateCreat);
+            var strDate = tempDate.getMonth() + 1 + '/' + tempDate.getDate() + '/' +  tempDate.getFullYear();
+            this.data.ncDateCreatDisplay = strDate;
+            
             this.ncStatus = this.ncCreateObj.ncData.ncStatus;
             this.serialNumbers = lodash.map(this.ncCreateObj.ncData.serialMaster, function(serial) {
                 return serial.serialNumber;
