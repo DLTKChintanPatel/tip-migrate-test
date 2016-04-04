@@ -11,6 +11,7 @@ class NcSerialNumbersAssignController extends NonConformanceController {
         this.pageSize = 50;
         this.allSelected = false;
         let serialNumbers = null;
+        this.allowSubmit = false;
         if (angular.isObject($stateParams.data)) {
             serialNumbers = $stateParams.data;
         } else {
@@ -43,10 +44,20 @@ class NcSerialNumbersAssignController extends NonConformanceController {
     }
     clickSubmit() {
         $log.info('Create NC Cancel Onclick');
-        const selectedSerialNumbers = lodash.filter(
-            this.serialNumberList,
-            function(serialNumber) { return serialNumber.Selected });
-        this.navigateToCreate(null, null, selectedSerialNumbers, null);
+        if (this.allowSubmit) {  //mob 4/1/16 #32255: Create NC only if SN selected
+            const selectedSerialNumbers = lodash.filter(
+                this.serialNumberList,
+                function (serialNumber) { return serialNumber.Selected });
+            this.navigateToCreate(null, null, selectedSerialNumbers, null);
+        }
+    }
+    clickSNSelected() {  //mob 4/1/16 #32255
+        this.allowSubmit = false;
+        this.serialNumberList.forEach(function(element) {
+            if (element.Selected) {
+                this.allowSubmit = true;
+            }    
+        }, this);
     }
 }
 

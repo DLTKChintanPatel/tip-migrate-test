@@ -71,7 +71,85 @@
 		"JMW022116-1",
 		
 		*/	
-    var ipInspectionPostMessage = {
+    
+        var ipInspectionPostMessage = {
+        loginID: "testjdj",
+        businessUnit: "ORA",
+        orderNum: "JDJ033116-1",
+		partNum: "JDJ2000-1",
+        operation: "ASSY",
+        stepOrder: "0010",
+        subStepOrder: "1",
+        serials: ["JJ0026", "JJ0027", "JJ0028"],
+        ipType: "DEFAULT",
+        lotQty: "3",
+        location: "NEW ONE",
+        factory: "MAIN",
+        workCenter: "27760",
+        drawingRev: null,
+        releaseNum: null,
+        warehouse: null,
+        programCode: "MBU CODE 2",
+        processCodes: null
+    };		
+
+    var nonconformancePostMessage = {
+        atRework: "N",
+        businessUnit: "ORA",	
+        operation: "ASSY",
+        orderNum: "JDJ033116-1",
+        stepOrder: "10",
+        subStepOrder: "1",	
+        serials: ["JJ0026", "JJ0027", "JJ0028"],
+        lotQty: "3",
+        buyer: null,
+        commodity: null,
+        contract: null,
+        customerNum: null,
+        drawingNum: null,
+        drawingRev: null,
+        factory: "MAIN",
+        inspectionQty: null,
+        location: "NEW ONE",
+        loginID: "testjdj",
+        ncQty: null,
+        ncType: 'PD',
+        partCost: null,
+        partNum: null,
+        partRev: null,
+        planner: null,
+        priority: null,
+        programCode: "MBU CODE 2",
+        project: null,
+        summary: null,
+        supplierPart: null,
+        workCenter: "27760"
+    };
+
+/*
+    var ipInspectionPostMessageBak = {
+        loginID: "mjk",
+        businessUnit: "MK1",
+        orderNum: "16.3.22.9",
+        operation: "ASSY",
+        stepOrder: "102",
+        subStepOrder: "1",
+         serials: [
+			"5121", "5122"
+				],
+        ipType: "DEFAULT",
+        lotQty: "2",
+        location: null,
+        factory: null,
+        workCenter: null,
+        drawingRev: null,
+        releaseNum: null,
+        warehouse: null,
+        programCode: null,
+        processCodes: null
+    };	
+*/ 
+    var ipInspectionPostMessagex = {
         loginID: "yuuup",
         businessUnit: "ORA",
         orderNum: "JDJ031516-1",  
@@ -184,7 +262,7 @@
 			"MK91129"        		
 */		
 
-    var nonconformancePostMessage = {
+    var nonconformancePostMessageBak = {
         atRework: "N",
         orderNum: "JMW012816-1",
         businessUnit: "ORA",	
@@ -199,9 +277,9 @@
         customerNum: null,
         drawingNum: null,
         drawingRev: null,
-        factory: null,
+        factory: "MAIN",
         inspectionQty: null,
-        location: null,
+        location: "NEW ONE",
         loginID: "yuuup",
         ncQty: null,
         ncType: 'PD',
@@ -210,11 +288,11 @@
         partRev: null,
         planner: null,
         priority: null,
-        programCode: null,
+        programCode: "MBU CODE 2",
         project: null,
         summary: null,
         supplierPart: null,
-        workCenter: null
+        workCenter: "27760"
     };
 
 /*    var tcPostMessage = {

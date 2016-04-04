@@ -315,6 +315,7 @@ class NcCreateController extends NonConformanceController {
 
     clickSave() {
         $log.info('showclickSaveHeader');
+        $log.info(this.ncData.ncDateCreat);
         if (this.currentNumber >= 0) {
             this.writeToExistingLineItem(this.ncLineItem);
         }
