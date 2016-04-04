@@ -36,6 +36,7 @@ class NcSerialNumbersAssignController extends NonConformanceController {
         this.allSelected = toggle;
         this.serialNumberList.forEach(function(element) {
             element.Selected = toggle;
+            this.allowSubmit = toggle;
         }, this);
     }
     clickCancel() {
