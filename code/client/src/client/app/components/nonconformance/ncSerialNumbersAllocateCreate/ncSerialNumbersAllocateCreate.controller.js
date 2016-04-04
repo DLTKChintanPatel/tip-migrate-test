@@ -10,9 +10,11 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
         this.currentPage = 0;
         this.pageSize = 50;
         this.allSelected = false;
+        this.allowSubmit = false;        
         this.ncCreateObj = this.$stateParams.ncCreateObj;
         this.serialNumberList = this.ncCreateObj.ncSerial;
         this.setUpSerialSelections();
+        this.clickSNSelected();  //Set allowsubmit after selected serials have been highlighted. 
     } // end of constructor
     numberOfPages() {
         $log.info('number of pages called');
@@ -21,74 +23,80 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
     onclickAllSerialNumbers() {
         $log.info('Select All Numbers Onclick');
         this.allSelected = !this.allSelected;
+        this.allowSubmit = this.allSelected;        
         this.serialNumberList.forEach(function(element) {
             element.Selected = this.allSelected;
         }, this);
     }
+    clickSNSelected() {  //jpc 4/4/16 #32255
+        this.allowSubmit = this.serialNumberList.some(element => element.Selected);
+    }    
     onclickCancel() {
         $log.info('Cancel Onclick');
         this.navigateToCreate(this.ncCreateObj, null, this.ncCreateObj.ncSerial, null);
     }
     onclickCreateNC(selecteditems) {
         $log.info('Create SN Onclick');
-        for (let i = 0; i < this.serialNumberList.length; i++) {
-            if (!this.serialNumberList[i].Selected) {
-                //add to selected list to create Noncon.
-                if (this.ncCreateObj.ncData.serialCreate) {
-                    for (let x = this.ncCreateObj.ncData.serialCreate.length - 1; x >= 0; x--) {
-                        if (this.ncCreateObj.ncData.serialCreate[x].ncLetter == this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber)) {
-                            if (this.ncCreateObj.ncData.serialCreate[x].serialNumber == this.serialNumberList[i].SerialNumber) {
-                                this.ncCreateObj.ncData.serialCreate.splice(x, 1);
-                                let index = this.ncCreateObj.getNCLineIndex(this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber));
-                                if (index >= 0) {
-                                    for (let y = this.ncCreateObj.ncData.ncline[index].serials.length - 1; y >= 0; y--) {
-                                        if (this.ncCreateObj.ncData.ncline[index].serials[y] === this.serialNumberList[i].SerialNumber) {
-                                            this.ncCreateObj.ncData.ncline[index].serials.splice(y, 1);
-                                            this.ncCreateObj.ncLineItem.serials.splice(y, 1);
+        if (this.allowSubmit) {  //jpc 4/4/16 #32255: Create NC only if SN selected
+            for (let i = 0; i < this.serialNumberList.length; i++) {
+                if (!this.serialNumberList[i].Selected) {
+                    //add to selected list to create Noncon.
+                    if (this.ncCreateObj.ncData.serialCreate) {
+                        for (let x = this.ncCreateObj.ncData.serialCreate.length - 1; x >= 0; x--) {
+                            if (this.ncCreateObj.ncData.serialCreate[x].ncLetter == this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber)) {
+                                if (this.ncCreateObj.ncData.serialCreate[x].serialNumber == this.serialNumberList[i].SerialNumber) {
+                                    this.ncCreateObj.ncData.serialCreate.splice(x, 1);
+                                    let index = this.ncCreateObj.getNCLineIndex(this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber));
+                                    if (index >= 0) {
+                                        for (let y = this.ncCreateObj.ncData.ncline[index].serials.length - 1; y >= 0; y--) {
+                                            if (this.ncCreateObj.ncData.ncline[index].serials[y] === this.serialNumberList[i].SerialNumber) {
+                                                this.ncCreateObj.ncData.ncline[index].serials.splice(y, 1);
+                                                this.ncCreateObj.ncLineItem.serials.splice(y, 1);
+                                            }
                                         }
                                     }
                                 }
                             }
                         }
                     }
-                }
-            } else {
-                let found = false;
-                if (this.ncCreateObj.ncData.serialCreate) {
-                    for (let x = 0; x < this.ncCreateObj.ncData.serialCreate.length; x++) {
-                        if (this.ncCreateObj.ncData.serialCreate[x].ncLetter == this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber)) {
-                            if (this.ncCreateObj.ncData.serialCreate[x].serialNumber == this.serialNumberList[i].SerialNumber) {
-                                found = true;
+                } else {
+                    let found = false;
+                    if (this.ncCreateObj.ncData.serialCreate) {
+                        for (let x = 0; x < this.ncCreateObj.ncData.serialCreate.length; x++) {
+                            if (this.ncCreateObj.ncData.serialCreate[x].ncLetter == this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber)) {
+                                if (this.ncCreateObj.ncData.serialCreate[x].serialNumber == this.serialNumberList[i].SerialNumber) {
+                                    found = true;
+                                }
                             }
                         }
                     }
-                }
-                if (!found) {
-                    let transactSN = -1;
-                    for (let x = 0; x < this.ncCreateObj.ncData.serialMaster.length; x++) {
-                        if (this.ncCreateObj.ncData.serialMaster[x].serialNumber == this.serialNumberList[i].SerialNumber) {
-                            transactSN = this.ncCreateObj.ncData.serialMaster[x].transactSn;
+                    if (!found) {
+                        let transactSN = -1;
+                        for (let x = 0; x < this.ncCreateObj.ncData.serialMaster.length; x++) {
+                            if (this.ncCreateObj.ncData.serialMaster[x].serialNumber == this.serialNumberList[i].SerialNumber) {
+                                transactSN = this.ncCreateObj.ncData.serialMaster[x].transactSn;
+                            }
                         }
-                    }
-                    this.ncCreateObj.ncData.serialCreate.push(
-                    {
-                        "ncsn": 1,
-                        "ncLetter": this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber),
-                        "ncTransactSN": transactSN,
-                        "businessUnit": this.ncCreateObj.ncData.businessUnit,
-                        "quantity": 1,
-                        "serialNumber": this.serialNumberList[i].SerialNumber
-                    });
-                    let index = this.ncCreateObj.getNCLineIndex(this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber));
-                    if (index >= 0) {
-                        this.ncCreateObj.ncData.ncline[index].serials.push(this.serialNumberList[i].SerialNumber);
-                        this.ncCreateObj.ncLineItem.serials.push(this.serialNumberList[i].SerialNumber);
+                        this.ncCreateObj.ncData.serialCreate.push(
+                        {
+                            "ncsn": 1,
+                            "ncLetter": this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber),
+                            "ncTransactSN": transactSN,
+                            "businessUnit": this.ncCreateObj.ncData.businessUnit,
+                            "quantity": 1,
+                            "serialNumber": this.serialNumberList[i].SerialNumber
+                        });
+                        let index = this.ncCreateObj.getNCLineIndex(this.ncCreateObj.getLetterFromNumber(this.ncCreateObj.currentNumber));
+                        if (index >= 0) {
+                            this.ncCreateObj.ncData.ncline[index].serials.push(this.serialNumberList[i].SerialNumber);
+                            this.ncCreateObj.ncLineItem.serials.push(this.serialNumberList[i].SerialNumber);
+                        }
                     }
                 }
             }
+            this.ncCreateObj.updateNCValues();
+            this.navigateToCreate(this.ncCreateObj, null, this.ncCreateObj.ncSerial, null);
         }
-        this.ncCreateObj.updateNCValues();
-        this.navigateToCreate(this.ncCreateObj, null, this.ncCreateObj.ncSerial, null);
     }
     setUpSerialSelections() {
         if (this.serialNumberList && this.serialNumberList.length > 0) {

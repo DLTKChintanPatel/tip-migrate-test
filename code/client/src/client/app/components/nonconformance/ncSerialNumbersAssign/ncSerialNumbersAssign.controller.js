@@ -34,9 +34,9 @@ class NcSerialNumbersAssignController extends NonConformanceController {
         $log.info('Select All Numbers Onclick');
         var toggle = !this.allSelected;
         this.allSelected = toggle;
+        this.allowSubmit = toggle;
         this.serialNumberList.forEach(function(element) {
             element.Selected = toggle;
-            this.allowSubmit = toggle;
         }, this);
     }
     clickCancel() {
