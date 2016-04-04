@@ -387,9 +387,9 @@ class IpinspectiondetailController extends IpInspectionController {
     }
     checkPriorOperationsComplete(rowData) {
         //JPC 3/4/16 ID#31947 Check prior operations are complete.  Order is based on the rowOrder field. 
-        if (rowData.critCode != this.specificCriteriaDTOList[0].critCode) {  //Skip if on the first criteria. 
+        if (rowData.critCode != this.specificCriteriaDTOList[0].critCode) {  //Skip checking if on the first criteria. 
             let currCritRow = rowData.rowOrder - 1;   
-            //get a unique list of criteria. Can't count each measurement row.    
+            //get a unique list of criteria, from the first criteria to previous of selected. Can't count each measurement row.   
             let critList = [];
             let prevCrit = {};
             for (let i = 0; i < currCritRow; i++) {
@@ -409,6 +409,7 @@ class IpinspectiondetailController extends IpInspectionController {
                         incompleteCrit.push(row.critCode);
                     } else {
                         let opCode = {};
+                        //Find operation code record by operation code. 
                         for (let j = 0; j < this.operationStatus.length-1; j++) {
                             if (this.operationStatus[j].statusCode === row.operationStatus) {
                                 opCode = this.operationStatus[j];
