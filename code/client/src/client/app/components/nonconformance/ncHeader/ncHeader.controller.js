@@ -35,6 +35,7 @@ class NcHeaderController extends NonConformanceController {
             this.data = this.ncCreateObj.ncData;
             
             //mob 4/3/16 #32246: Convert from long to string display format
+            //Note that getMonth() returns the month number zero based (0-11) therefore a +1 is needed.
             var tempDate = new Date(this.data.ncDateCreat);
             var strDate = tempDate.getMonth() + 1 + '/' + tempDate.getDate() + '/' +  tempDate.getFullYear();
             this.data.ncDateCreatDisplay = strDate;
