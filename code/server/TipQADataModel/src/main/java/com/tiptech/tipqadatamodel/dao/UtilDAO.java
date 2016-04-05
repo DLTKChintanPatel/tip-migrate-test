@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -33,13 +34,14 @@ public class UtilDAO extends BaseDAO {
     
     public Date getDBCurrentDate() throws SQLException {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT MAX(AC_IDS_PK), cast(current_timestamp as Date) C FROM AC_IDS");
+        sql.append(" SELECT TO_CHAR(systimestamp, 'YYYY-MM-DD HH24:MI:SS') FROM DUAL ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        Object[] resultArr = (Object[])query.uniqueResult();
-        Timestamp ts = (Timestamp)resultArr[1];
+	
+        String tsString  = (String)query.uniqueResult();
+        //String tsString = ((String)resultArr[0]);
+        Timestamp ts = Timestamp.valueOf((tsString));
         Date currentDate = new Date(ts.getTime());
         return currentDate;
     }
-    
 }
