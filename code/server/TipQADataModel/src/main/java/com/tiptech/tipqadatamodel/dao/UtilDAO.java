@@ -33,10 +33,10 @@ public class UtilDAO extends BaseDAO {
     
     public Date getDBCurrentDate() throws SQLException {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append(" SELECT MAX(AC_IDS_PK), CURRENT_TIMESTAMP FROM AC_IDS ");
+        sql.append("SELECT MAX(AC_IDS_PK), cast(current_timestamp as Date) C FROM AC_IDS");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        Object[] resultArr  = (Object[])query.uniqueResult();
+        Object[] resultArr = (Object[])query.uniqueResult();
         Timestamp ts = (Timestamp)resultArr[1];
         Date currentDate = new Date(ts.getTime());
         return currentDate;
