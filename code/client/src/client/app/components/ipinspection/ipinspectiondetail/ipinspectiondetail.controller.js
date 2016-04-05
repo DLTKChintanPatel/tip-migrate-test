@@ -326,6 +326,9 @@ class IpinspectiondetailController extends IpInspectionController {
                         businessUnit: this.data.businessUnit,
                         loginId: this.data.loginId,  
                         ipsn: this.data.ipsn,
+                        ipSetup: {    //JPC 4/4/16 ID#32281 make sure it picks up the correct memo.
+                            reqCritApproval: this.data.ipSetup.reqCritApproval
+                        },
                         ipTypeObj: {
                             critRmrkToNc: this.data.ipTypeObj.critRmrkToNc,
                             critInstToNc: this.data.ipTypeObj.critInstToNc,
