@@ -60,7 +60,7 @@ public class BaseNonconformanceDTO extends BaseDTO {
     private String reworkOperationCode;//Added for issue 31427.
     private Long reworkStepOrder;//Added for issue 31427.
     private Long reworkStepOrderSub;//Added for issue 31427. 
-    private Long ncDateCreat;
+    private Date ncDateCreat;
     private String ncInspector;
     
     public long getNcsn() {
@@ -431,12 +431,12 @@ public class BaseNonconformanceDTO extends BaseDTO {
         this.reworkStepOrderSub = reworkStepOrderSub;
     }
 
-    public Long getNcDateCreat() {
+    public Date getNcDateCreat() {
         return ncDateCreat;
     }
 
     public void setNcDateCreat(Date ncDateCreat) {
-        this.ncDateCreat = ncDateCreat.getTime();  //mob 4/3/16 #32246: Convert to long to prevent the time portion cut-off on the data transfer back to client.
+        this.ncDateCreat = ncDateCreat;
     }
 
     public String getNcInspector() {
