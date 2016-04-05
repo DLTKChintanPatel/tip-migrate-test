@@ -549,6 +549,15 @@ class IpinspectiondetailController extends IpInspectionController {
             this.$state.go('app.ipinspection.ipinspectionlist',{data:this.entryStateParameters});            
         }
     }
+    WarnAndNavToList() {  //JPC 4/5/16 ID#31948 If no criteria on file, only naivgate the user back to IP List if there were other inspections.
+        $log.info("WarnAndNavToList");
+        angular.element('#warnAndGoToList').modal('hide');
+        if (!this.entryStateParameters.autoNavigated) {
+            setTimeout(() => {  //Cannot hide a modal and navigate in the same javascript event.
+                this.NavBack();            
+            }, 250);
+        }                
+    }
     setQueryParms(qryParms) {
         return angular.merge({},this.ipInspection,qryParms);
     }
@@ -1524,7 +1533,7 @@ class IpinspectiondetailController extends IpInspectionController {
                             this.recordIsViewOnly = true;
                             $log.info('Server INFO/Warning message:', data.message);
                             this.warningMessage = data.message;
-                            angular.element('#warningMess').modal('show');
+                            angular.element('#warnAndGoToList').modal('show');
                         }
                     } else if (data.messageType && data.messageType == "ERROR") {
                         this.$state.go('error', { data: data.message });

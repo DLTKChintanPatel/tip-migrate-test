@@ -35,7 +35,7 @@ class IpInspectionListController extends IpInspectionController {
             },
             rowAlternationEnabled: true,
             onRowClick: (e) => {
-                this.navToIpInspectionDetail(e.data);
+                this.navToIpInspectionDetail(e.data, false);
             },
             onContentReady: (e) => {
                 e.component.selectRowsByIndexes(0);
@@ -92,7 +92,7 @@ class IpInspectionListController extends IpInspectionController {
                             $log.info("Stay on list view because not all serial numbers are used in inspections.")
                             return;
                         }                        
-                        this.navToIpInspectionDetail(this.results.ipList[0]);                                                
+                        this.navToIpInspectionDetail(this.results.ipList[0], true);                                                
                     } else {
                         $log.info('selecting row ', this.results.ipList[0]);
                         this.gridInstance.selectRows(this.results.ipList[0]);
@@ -104,9 +104,9 @@ class IpInspectionListController extends IpInspectionController {
                         if (this.isSerialized && !this.allSerialsHaveInspections) {
                             return;
                         }                        
-                        this.navToIpInspectionDetail(this.results.ipList[0]);                        
+                        this.navToIpInspectionDetail(this.results.ipList[0], true);                        
                     } else {
-                        this.navToIpInspectionDetail(null);
+                        this.navToIpInspectionDetail(null, true);
                     }
                 }
                 //add the ipdata
@@ -128,7 +128,7 @@ class IpInspectionListController extends IpInspectionController {
                 return (this.hasMoreThanOneRow(data.ipList));
             });
     }
-    navToIpInspectionDetail(data) {
+    navToIpInspectionDetail(data, autoNavigated) {
         let parms = {};
         if (angular.isObject(data)) {
             parms = this.setQueryParms(data);
@@ -141,6 +141,7 @@ class IpInspectionListController extends IpInspectionController {
             parms['serials'] = this.results.availableSerials;
         }
         $log.info('navToIpInspectionDetail');
+        parms.autoNavigated = autoNavigated;   //JPC 4/5/16 ID#31948 Tell IP Detail the navigation state
         this.$state.go('app.ipinspection.ipinspectiondetail', { data: parms });
     }
     setQueryParms(data) {
