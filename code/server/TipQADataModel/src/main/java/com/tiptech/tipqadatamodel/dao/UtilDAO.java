@@ -37,8 +37,9 @@ public class UtilDAO extends BaseDAO {
         sql.append(" SELECT TO_CHAR(systimestamp, 'YYYY-MM-DD HH24:MI:SS') FROM DUAL ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-		Object[] resultArr  = (Object[])query.uniqueResult();
-        String tsString = ((String)resultArr[0]);
+	
+        String tsString  = (String)query.uniqueResult();
+        //String tsString = ((String)resultArr[0]);
         Timestamp ts = Timestamp.valueOf((tsString));
         Date currentDate = new Date(ts.getTime());
         return currentDate;
