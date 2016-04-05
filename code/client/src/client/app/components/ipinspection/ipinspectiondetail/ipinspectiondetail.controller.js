@@ -397,8 +397,8 @@ class IpinspectiondetailController extends IpInspectionController {
             let prevCrit = {};
             for (let i = 0; i < currCritRow; i++) {
                 var crit = {critCode: this.specificCriteriaDTOList[i].critCode, critSN: this.specificCriteriaDTOList[i].critSN, critType: this.specificCriteriaDTOList[i].critType};
-                var diff = !angular.equals(crit, prevCrit);
-                if (diff){
+                var diff = !angular.equals(crit, prevCrit); 
+                if (diff && rowData.critCode != crit.critCode) {  //JPC 4/5/16 ID#32192 Don't include the selected criteria.
                     prevCrit = crit;
                     critList.push(this.specificCriteriaDTOList[i]);
                 }
