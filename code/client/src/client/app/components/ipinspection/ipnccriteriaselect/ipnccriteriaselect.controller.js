@@ -261,7 +261,7 @@ class IpnccriteriaselectController extends NonConformanceController {
             if (row.measurementType === 'V'){
 //                serials = row.serials;
                 critHeader = "Criteria Code: ".concat(row.critCode).concat(" | Criteria Description: ")
-                    .concat(row.critDesc).concat(" | Min: ").concat(row.spec_min).concat(" | Target: ").concat(row.target)
+                    .concat(row.critDesc).concat(" | Min: ").concat(row.specMin).concat(" | Target: ").concat(row.target)
                     .concat(" | Max: ").concat(row.specMax).concat("\n");
                 let measurements = this.measurementRows.filter( c => {
                     return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;                    
