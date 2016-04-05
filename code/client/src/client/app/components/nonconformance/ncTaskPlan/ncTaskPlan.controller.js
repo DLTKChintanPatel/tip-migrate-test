@@ -42,6 +42,7 @@ class NcTaskPlanController extends NonConformanceController {
         this.currentRowIsReadOnly = false;
         
         this.warningMessage = "";
+        this.selectTask = false;
         
         this.instructionAttachSettings = {
             isViewOnly: true,
@@ -310,6 +311,7 @@ class NcTaskPlanController extends NonConformanceController {
         }        
     }
     onCellClick(clickedCell) {
+        this.vm.selectTask = true;
         $log.info('NcTaskPlanController::onCellClick', clickedCell);
         var currentRow = clickedCell.component.getSelectedRowKeys()[0];
 
@@ -337,7 +339,8 @@ class NcTaskPlanController extends NonConformanceController {
 
         $log.info('clickedCell: dataField, data ', [dataField, data]);
 
-        const hasSkillz = data.skillLevel == null || (this.vm.skillLevels.indexOf(data.skillLevel) > 0);
+        //mob 4/5/16 # 32249: Should return valid skills and not the expired ones.
+        const hasSkillz = (data.skillLevel != null) && (this.vm.skillLevels.indexOf(data.skillLevel) >= 0);
 
         if (angular.equals(dataField, 'inspectCompleteBool')) {
             if (data.inspectCompleteIsEditable) {
@@ -433,16 +436,19 @@ class NcTaskPlanController extends NonConformanceController {
         $log.info('NcTaskPlanController::onSelectionChanged e', e);        
         this.selectedTaskPlan = e.selectedRowsData[0];
         
-        const hasSkillz = this.selectedTaskPlan.skillLevel == null || (this.vm.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) > 0);
+        //mob 4/5/16 # 32249: Should return valid skills and not the expired ones.
+        const hasSkillz = (this.selectedTaskPlan.skillLevel != null) && (this.vm.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) >= 0);
 
         if (hasSkillz) {
             $log.info('user has appropriate skill level');
         } else {
             this.vm.currentRowIsReadOnly = true;   
             this.vm.resultAttachSettings.isViewOnly = true;                                      
-            $log.info('user does not have appropriate skill level', [this.selectedTaskPlan.skillLevel, this.vm.skillLevels]);
-            this.warningMessage = `This ${this.selectedTaskPlan.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`;
-            angular.element('#warningMess').modal('show');             
+            if (this.vm.selectTask) {  //mob 4/5/16 # 32249: Only show the message on row select in the grid and not during page load.
+                $log.info('user does not have appropriate skill level', [this.selectedTaskPlan.skillLevel, this.vm.skillLevels]);
+                this.vm.warningMessage = `This ${this.selectedTaskPlan.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`;
+                angular.element('#warningMess').modal('show');
+            }
         }
         
         $("#gridContainer").dxDataGrid('instance').saveEditData();
