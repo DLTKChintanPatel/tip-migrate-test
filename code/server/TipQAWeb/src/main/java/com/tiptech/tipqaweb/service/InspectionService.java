@@ -151,6 +151,9 @@ public class InspectionService {
             //If ipTypeDBObj == null return error. 
             inspectionResponseDTO.setIpTypeObj(ipTypeDBObj);
 
+            IpSetup ipSetup = inspectionDAO.getIpSetup(inspectionListingRequestDTO.getBusinessUnit());
+            inspectionResponseDTO.setIpSetup(ipSetup);
+            
             inspectionResponseDTO = getInspectionRecord(inspectionResponseDTO,
                     inspectionListingRequestDTO,
                     ipTypeDBObj);
@@ -177,9 +180,6 @@ public class InspectionService {
             defectCodeDTOList.add(defectCodeDTO);
         }
         inspectionResponseDTO.setDefectCodeList(defectCodeDTOList);
-
-        IpSetup ipSetup = inspectionDAO.getIpSetup(inspectionListingRequestDTO.getBusinessUnit());
-        inspectionResponseDTO.setIpSetup(ipSetup);
 
         String allowIpUseCriteriaStatus = inspectionListingRequestDTO.getConsolidatedSecurityGroup().getAllowIpUseCriteriaStatus();
         List<GOperationStatus> gOperationStatusList
@@ -500,12 +500,12 @@ public class InspectionService {
 
         // load existing ip criteria
         List<IpResult> ipResultList = inspectionDAO.getIpResultList(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
-        inspectionResponseDTO.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipType, inspectionResponseDTO.getLotQty()));
+        inspectionResponseDTO.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipType, inspectionResponseDTO.getLotQty(), inspectionResponseDTO.getIpSetup()));
 
         return inspectionResponseDTO;
     }
 
-    private List<InspectionCriteriaDTO> transformIpResults(List<IpResult> ipResultList, IpType ipType, Integer lotQty) throws IllegalAccessException, InvocationTargetException {
+    private List<InspectionCriteriaDTO> transformIpResults(List<IpResult> ipResultList, IpType ipType, Integer lotQty, IpSetup ipSetup) throws IllegalAccessException, InvocationTargetException {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList();
         for (IpResult ipResult : ipResultList) {
             InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
@@ -546,7 +546,10 @@ public class InspectionService {
                 //JPC 3/11/16 Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
                 inspectionCriteriaDTO.setToleranceType("T");
             } else if ("S".equals(ipResult.getCritType()) || "D".equals(ipResult.getCritType())) {
-                ipCriteria = inspectionDAO.getCriteria(ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit());
+                ipCriteria = null;  //JPC 4/4/16 ID#32281 If criteria approval is enabled then pull criteria info from history.  If a Default criteria, pull from current. 
+                if (!"T".equalsIgnoreCase(ipSetup.getReqCritApproval()) || "D".equals(ipResult.getCritType())) {
+                    ipCriteria = inspectionDAO.getCriteria(ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit());
+                }
                 if (ipCriteria == null) {
                     ipCriteria = inspectionDAO.getCriteria(ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit(), true);
                 }
@@ -572,7 +575,10 @@ public class InspectionService {
                 }
 
             } else {  //Common Criteria. 
-                ipCommCrit = inspectionDAO.getCriteria(ipResult.getCritCode(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit());
+                ipCommCrit = null;  //JPC 4/4/16 ID#32281 If criteria approval is enabled then pull criteria info from history.
+                if (!"T".equalsIgnoreCase(ipSetup.getReqCritApproval())) {
+                    ipCommCrit = inspectionDAO.getCriteria(ipResult.getCritCode(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit());
+                }
                 if (ipCommCrit == null) {
                     ipCommCrit = inspectionDAO.getCriteria(ipResult.getCritCode(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit(), true);
                 }
