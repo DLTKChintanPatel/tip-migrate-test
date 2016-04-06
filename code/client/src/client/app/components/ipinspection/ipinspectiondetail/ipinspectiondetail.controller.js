@@ -1223,9 +1223,9 @@ class IpinspectiondetailController extends IpInspectionController {
                     });                        
                     if(critList.length > 0){
                         let qty = 1;
-                        if (!this.isSerialized && (row.measurementType === 'V' && row.preloadQtyType === '1')) {
-                            qty = row.sampleSize;
-                        }
+                        // if (!this.isSerialized && (row.measurementType === 'V' && row.preloadQtyType === '1')) {
+                        //     qty = row.sampleSize;
+                        // }
                         const oneFailed = critList.some(r => r.measureFailQty > 0);
                         if(oneFailed){
                             qtyMrb += qty;
@@ -1605,6 +1605,10 @@ class IpinspectiondetailController extends IpInspectionController {
                 
                 //Calculate measurement pass/fail qtys since they are not stored in the database.
                 this.specificCriteriaDTOList.forEach( row => {
+                    if(row.numResultSn <= 0) {
+                        alert('NumResult <= 0');
+                        $log.error('Numresult error', row);
+                    }
                     if(row.measurementType ==='V'){
                         if(row.measure){
                             const measurementPassed = this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.toleranceType);
