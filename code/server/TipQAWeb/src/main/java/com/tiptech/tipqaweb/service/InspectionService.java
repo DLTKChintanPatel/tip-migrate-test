@@ -776,7 +776,7 @@ public class InspectionService {
                 ipSetup.getReqCritApproval(),
                 ipSetup.getCleanDfltKeyValue());
 
-        criteriaDTOList = filterSpecificCriteria(ipCriteriaList, inspectionResponseDTO.getLotQty(), ipType);
+        criteriaDTOList = filterSpecificCriteria(ipCriteriaList, inspectionResponseDTO.getLotQty(), ipType, inspectionListingRequestDTO.getBusinessUnit());
 
         for (CriteriaType criteriaType : CriteriaType.values()) {
             List<IpCommCritIntfc> criteriaFromThisPass = new ArrayList();
@@ -793,7 +793,7 @@ public class InspectionService {
                     inspectionListingRequestDTO.getMasterBusinessUnit(), ipSetup.getReqCritApproval(), criteriaType.name(), inspectionResponseDTO.getCommRefNum(),
                     inspectionResponseDTO.getPartGroup()));
 
-            criteriaDTOList.addAll(loadCommonCriteria(criteriaFromThisPass, criteriaType, inspectionResponseDTO.getLotQty(), ipType));
+            criteriaDTOList.addAll(loadCommonCriteria(criteriaFromThisPass, criteriaType, inspectionResponseDTO.getLotQty(), ipType, inspectionListingRequestDTO.getBusinessUnit()));
         }
 
         if ((criteriaDTOList == null || criteriaDTOList.isEmpty())) {
@@ -806,7 +806,7 @@ public class InspectionService {
                     businessUnitForCriteria = inspectionListingRequestDTO.getMasterBusinessUnit();
                 }
                 defaultCriteriaList = inspectionDAO.getDefaultCriteria(businessUnitForCriteria);
-                criteriaDTOList.addAll(loadDefaultCriteria(defaultCriteriaList, inspectionListingRequestDTO.getLotQty(), ipType));
+                criteriaDTOList.addAll(loadDefaultCriteria(defaultCriteriaList, inspectionListingRequestDTO.getLotQty(), ipType, inspectionListingRequestDTO.getBusinessUnit()));
             } else {
                 //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection. 
                 if (ipType.getNoCritCmnt1() != null && ipType.getNoCritCmnt2() != null && ipType.getNoCritCmnt3() != null && ipType.getNoCritCmnt1().concat(ipType.getNoCritCmnt2()).concat(ipType.getNoCritCmnt3()).length() > 0) {
@@ -825,7 +825,7 @@ public class InspectionService {
         return inspectionResponseDTO;
     }
 
-    private List<InspectionCriteriaDTO> filterSpecificCriteria(List<IpCriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType) throws Exception {
+    private List<InspectionCriteriaDTO> filterSpecificCriteria(List<IpCriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType, String businessUnit) throws Exception {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCriteriaList.size());
         for (IpCriteriaIntfc ipCriteria : ipCriteriaList) {
 //            assert (ipCriteria != null) : "Unexpected Scenario - ipCriteria is NULL";
@@ -871,13 +871,13 @@ public class InspectionService {
             }
 
             if (loadThisCrit) {
-                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, loadCritHidden, ipType, lotQty);
+                loadSpecificCriteriaDTO(inspectionCriteriaDTOList, ipCriteria, loadCritHidden, ipType, lotQty, businessUnit);
             }
         }
         return inspectionCriteriaDTOList;
     }
 
-    private List<InspectionCriteriaDTO> loadSpecificCriteriaDTO(List<InspectionCriteriaDTO> specificCriteriaDTOList, IpCriteriaIntfc ipCriteria, boolean isHidden, IpType ipType, Integer lotQty) throws Exception {
+    private List<InspectionCriteriaDTO> loadSpecificCriteriaDTO(List<InspectionCriteriaDTO> specificCriteriaDTOList, IpCriteriaIntfc ipCriteria, boolean isHidden, IpType ipType, Integer lotQty, String businessUnit) throws Exception {
         InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
         BeanUtils.copyProperties(inspectionCriteriaDTO, ipCriteria);
 
@@ -890,6 +890,7 @@ public class InspectionService {
         }
 
         inspectionCriteriaDTO.setOriginatingBusinessUnit(ipCriteria.getBusinessUnit());
+        inspectionCriteriaDTO.setBusinessUnit(businessUnit);  //JPC 4/6/16 ID#31948 Override with the current logged in business unit.
         if ("Y".equals(ipCriteria.getMeasurementReq())) {
             inspectionCriteriaDTO.setMeasurementRequired(true);
         } else {
@@ -911,16 +912,16 @@ public class InspectionService {
         return specificCriteriaDTOList;
     }
 
-    private List<InspectionCriteriaDTO> loadCommonCriteria(List<IpCommCritIntfc> ipCommonCriteriaList, CriteriaType criteriaType, Integer lotQty, IpType ipType) throws Exception {
+    private List<InspectionCriteriaDTO> loadCommonCriteria(List<IpCommCritIntfc> ipCommonCriteriaList, CriteriaType criteriaType, Integer lotQty, IpType ipType, String businessUnit) throws Exception {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCommonCriteriaList.size());
         for (IpCommCritIntfc ipCommCritIntfc : ipCommonCriteriaList) {
             InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
 
             BeanUtils.copyProperties(inspectionCriteriaDTO, ipCommCritIntfc);
 
-            //inspectionCriteriaDTO.setCritSN(ipCommCritIntfc.getPk());  //Crit SN is zero for common criteria. 
             inspectionCriteriaDTO.setCritSN(0L);
             inspectionCriteriaDTO.setOriginatingBusinessUnit(ipCommCritIntfc.getBusinessUnit());
+            inspectionCriteriaDTO.setBusinessUnit(businessUnit);  //JPC 4/6/16 ID#31948 Override with the current logged in business unit.
             inspectionCriteriaDTO.setCritType(criteriaType.name());
             inspectionCriteriaDTO.setMeasurementRequired(ipCommCritIntfc.getMeasurementReq().equals("Y") ? true : false);
 
@@ -945,15 +946,16 @@ public class InspectionService {
         return inspectionCriteriaDTOList;
     }
 
-    private List<InspectionCriteriaDTO> loadDefaultCriteria(List<IpCriteriaIntfc> ipDefaultCriteriaList, Integer lotQty, IpType ipType) throws Exception {
+    private List<InspectionCriteriaDTO> loadDefaultCriteria(List<IpCriteriaIntfc> ipDefaultCriteriaList, Integer lotQty, IpType ipType, String businessUnit) throws Exception {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipDefaultCriteriaList.size());
         for (IpCriteriaIntfc ipCriteriaIntfc : ipDefaultCriteriaList) {
             InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
 
             BeanUtils.copyProperties(inspectionCriteriaDTO, ipCriteriaIntfc);
 
-            inspectionCriteriaDTO.setCritSN(ipCriteriaIntfc.getPk());
+            inspectionCriteriaDTO.setCritSN(ipCriteriaIntfc.getCritSn());
             inspectionCriteriaDTO.setOriginatingBusinessUnit(ipCriteriaIntfc.getBusinessUnit());
+            inspectionCriteriaDTO.setBusinessUnit(businessUnit);  //JPC 4/6/16 ID#31948 Override with the current logged in business unit.
             inspectionCriteriaDTO.setCritType("D");
             inspectionCriteriaDTO.setMeasurementRequired(ipCriteriaIntfc.getMeasurementReq().equals("Y") ? true : false);
 

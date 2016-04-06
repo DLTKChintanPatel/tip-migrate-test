@@ -494,7 +494,7 @@ public class NonconformanceService {
         
         copyProperties(nonconformance, aRequest, getNullPropertyNames(nonconformance));
         
-        saveNcLines(aRequest.getNcline(), aRequest.getNcsn(), aRequest.getLoginId());
+        saveNcLines(aRequest.getNcline(), aRequest.getNcsn(), aRequest.getLoginId(), aRequest.getBusinessUnit());
         saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn(), aRequest.getBusinessUnit());
         
         doMrbUpdloadCreate(nonconformance);
@@ -536,7 +536,7 @@ public class NonconformanceService {
             aRequest.setRevision(revision);
         }
         
-        saveNcLines(aRequest.getNcline(), aRequest.getNcsn(), aRequest.getLoginId());
+        saveNcLines(aRequest.getNcline(), aRequest.getNcsn(), aRequest.getLoginId(), aRequest.getBusinessUnit());
         saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn(), aRequest.getBusinessUnit());
         
         aRequest.setNcPnDesc(getPartDescription(aRequest.getNcPn(), aRequest.getBusinessUnit()));
@@ -1003,11 +1003,34 @@ public class NonconformanceService {
         }   
     }
     
-     private List<NcLineDTO> saveNcLines(List<NcLineDTO> dtos, long aNcsn, String loginId) throws Exception {
+     private List<NcLineDTO> saveNcLines(List<NcLineDTO> dtos, long aNcsn, String loginId, String businessUnit) throws Exception {
+        //JPC 4/5/16 ID#32239 Check for deleted NC Lines
+        //Get list of all NC Lines
+        //Loop though and compare with dtos. 
+        //Any nclines not in dtos will get deleted.
+        List<Ncline> ncLines = nonconformanceDAO.getNclines(aNcsn, businessUnit);
+        ncLines.forEach((ncl) -> {
+            boolean found = false;
+            for(int i = 0; i < dtos.size() && !found; i++) {
+                found = dtos.get(i).getNcLetter().equals(ncl.getNcLetter());
+            }
+            if (!found) {
+                nonconformanceDAO.deleteNcLetter(ncl);
+            }
+        });
+        
         for (NcLineDTO dto: dtos) {
+            Ncline ncline = null;
+            Ncline fetchedNcline = null;
             dto.setNcsn(aNcsn);
-            Ncline ncline;
-            Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+            //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+            boolean found = false;
+            for(int i = 0; i < ncLines.size() && !found; i++) {
+                if (ncLines.get(i).getNcLetter().equals(dto.getNcLetter())) {
+                    fetchedNcline = ncLines.get(i);
+                    found = true; 
+                }
+            }
             
             boolean isNew = isNull(fetchedNcline);
             boolean canSave = false;

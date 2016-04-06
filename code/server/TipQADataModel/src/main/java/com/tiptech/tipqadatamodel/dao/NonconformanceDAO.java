@@ -30,6 +30,7 @@ import java.util.Calendar;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
+import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -323,6 +324,32 @@ public class NonconformanceDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+    
+    //JPC 4/5/16 ID#32239 Delete NC Letter and related serial create records. 
+    public void deleteNcLetter(Ncline ncl) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            //Delete child ncSerialCreate records 
+            Query query = session.createQuery("delete NcSerialCreate where ncsn = :ncsn and ncLetter = :ncLetter and businessUnit = :businessUnit");
+            query.setParameter("ncsn", ncl.getNcsn());
+            query.setParameter("ncLetter", ncl.getNcLetter());
+            query.setParameter("businessUnit", ncl.getBusinessUnit());            
+            query.executeUpdate();
+            
+            session.delete(ncl);
+
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }   
     }
     
     public List<NcSerialMaster> getNcSerialMasters(long ncsn, String aBusinessUnit) {

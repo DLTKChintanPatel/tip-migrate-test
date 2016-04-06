@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
+import com.tiptech.tipqadatamodel.domain.NclineCls;
+import com.tiptech.tipqadatamodel.domain.NclineClsHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -171,27 +173,37 @@ public class NonconformanceClosureDAO extends BaseDAO{
     }
     
     public Boolean updateNCLineCls(long ncLineClsPk, Long closeMtsn, String isTextRevised, long revision, String loginId, long attachmentGrp) throws Exception{
-        if (isTextRevised == null || loginId == null){
-            return false;//Malformed input.
+        boolean updateResult = false;
+        
+        if (isTextRevised != null && loginId != null) {
+            
+           /** Retrieve the appropriate NCLINE_CLS record */
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(NclineCls.class);
+            cr.add(Restrictions.eq("nclineClsPk", ncLineClsPk));
+            NclineCls ncLineClsRecord = (NclineCls)cr.uniqueResult();
+            
+            /** Update the appropriate NCLINE_CLS record with the passed values in memory and database */
+            ncLineClsRecord.setCloseMtsn(closeMtsn);
+            ncLineClsRecord.setAttachmentGrp(attachmentGrp);
+            ncLineClsRecord.setIsTextRevised(isTextRevised);
+            ncLineClsRecord.setRevision(revision);
+            ncLineClsRecord.setLoginid(loginId);
+            
+            updateResult = commitChanges(ncLineClsRecord);
+            if(updateResult) {
+                /** Update Audit Trail */
+                NclineClsHist auditTrailRecord = new NclineClsHist();
+                BeanUtils.copyProperties(auditTrailRecord, ncLineClsRecord);
+                /** 
+                 * NOTE : If the audit trail record commit fails, we are not panicking and throwing an exception
+                 * or changing the return value to false. This is due to the way we have architected the legacy product  - We do our
+                 * best to update Audit Trail record and if the update fails, we move on.
+                 */
+                commitChanges(auditTrailRecord);
+            }
         }
-        //Build the query string:
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("UPDATE NCLINE_CLS \n");
-        sql.append("SET CLOSE_MTSN = :closeMtsn, IS_TEXT_REVISED = :isTextRevised, REVISION = :revision, LOGINID = :loginId, ATTACHMENT_GRP = :attachmentGrp \n");
-        sql.append("WHERE NCLINE_CLS_PK = :ncLineClsPk \n");
-        //Get current session and create query:
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        //Add parameters in:
-        query.setParameter("ncLineClsPk", ncLineClsPk);
-        query.setParameter("closeMtsn", closeMtsn);
-        query.setParameter("isTextRevised", isTextRevised);
-        query.setParameter("revision", revision);
-        query.setParameter("loginId", loginId);
-        query.setParameter("attachmentGrp", attachmentGrp);
-        //Execute query and get response:
-        int result = query.executeUpdate();
-        return result > 0;
+        return updateResult;
     }
     
     public Boolean isTaskPlanComplete(String businessUnit, String masterBusinessUnit, Long ncsn) throws Exception{
