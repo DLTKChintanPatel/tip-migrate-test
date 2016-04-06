@@ -938,7 +938,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 if (attachmentGrpViewable > 0) {
                     var attachRequest = {
                         moduleType: "IP",
-                        businessUnit: rowData.businessUnit,
+                        businessUnit: rowData.originatingBusinessUnit,
                         attachmentGrp: attachmentGrpViewable,
                         atSn: 0,
                         atRev: 0,
@@ -963,7 +963,7 @@ class IpinspectiondetailController extends IpInspectionController {
                     critSN: rowData.critSN,
                     critCode: rowData.critCode,
                     critRev: rowData.critRev,
-                    businessUnit: rowData.businessUnit,
+                    businessUnit: rowData.originatingBusinessUnit,
                     reqCritApproval: this.data.ipSetup.reqCritApproval,
                     memoRequestDTO: {
                         rStatus: 'A',

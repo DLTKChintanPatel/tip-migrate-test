@@ -180,7 +180,7 @@ class IpnccriteriaselectController extends NonConformanceController {
                         critSN: row.critSN,
                         critCode: row.critCode,
                         critRev: row.critRev,
-                        businessUnit: row.businessUnit,
+                        businessUnit: row.originatingBusinessUnit,
                         reqCritApproval: this.ipRecordData.ipSetup.reqCritApproval,
                         memoRequestDTO: {
                             rStatus: 'A',
