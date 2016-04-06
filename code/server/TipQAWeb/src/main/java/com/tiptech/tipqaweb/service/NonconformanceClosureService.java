@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.dto.NCTypeDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
@@ -31,6 +32,7 @@ import com.tiptech.tipqaweb.dto.NonconformProcessToCloseResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.commons.beanutils.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -147,10 +149,22 @@ public class NonconformanceClosureService {
         if (!result){
             response.setMessage("Memo failed to update.");
         }
+        
         Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
         nonconformToUpdate.setNcWhoResp(request.getNcWhoResp());
-        nonconformanceClosureDAO.commitChanges(nonconformToUpdate);        
-        
+        result = nonconformanceClosureDAO.commitChanges(nonconformToUpdate);
+        if(result) {
+            /**Save Audit Trail */
+            /**
+             * TODO : The correct way to save audit trail is based on the setting in GBUsiness Unit. 
+             * This setting says whether to write to NonConformHist or not. The setting is ->activateNcAudit.
+             * 
+             */
+            NonconformHist auditTrailRecord = new NonconformHist();
+            BeanUtils.copyProperties(auditTrailRecord, nonconformToUpdate);
+            nonconformanceClosureDAO.commitChanges(auditTrailRecord);
+            
+        }
         return response;
     }
     
