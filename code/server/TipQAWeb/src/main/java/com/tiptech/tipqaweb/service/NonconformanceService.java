@@ -66,6 +66,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import java.util.Arrays;
 
 @Service
 @Scope("singleton")
@@ -524,8 +525,15 @@ public class NonconformanceService {
         //}
         
         Nonconform updates = constructNonconformRecordFromDTO(aRequest);
-        updates.setWhoModified(aRequest.getLoginId());  //mob 4/2/16 #32258 
-        long revision = updateNonconformance(updates, PropertyHelper.getAllPropertyNames(aRequest));
+        updates.setWhoModified(aRequest.getLoginId());  //mob 4/2/16 #32258
+        
+        //mob 4/5/16 #32246: Exclude ncDateCreat during update; it doesn't need to be updated and causes data loss.
+        String[] properties = PropertyHelper.getAllPropertyNames(aRequest);
+        List<String> list = new ArrayList<String>(Arrays.asList(properties));
+        list.remove("ncDateCreat");
+        properties = list.toArray(new String[0]);
+
+        long revision = updateNonconformance(updates, properties);
         
         if (revision > -1) {
             aRequest.setRevision(revision);
