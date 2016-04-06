@@ -334,19 +334,14 @@ public class NonconformanceDAO extends BaseDAO {
         
         try {
             //Delete child ncSerialCreate records 
-            Query query = session.createQuery("delete NcSerialCreate where ncsn = :ncsn and businessUnit = :businessUnit");
+            Query query = session.createQuery("delete NcSerialCreate where ncsn = :ncsn and ncLetter = :ncLetter and businessUnit = :businessUnit");
             query.setParameter("ncsn", ncl.getNcsn());
+            query.setParameter("ncLetter", ncl.getNcLetter());
             query.setParameter("businessUnit", ncl.getBusinessUnit());            
             query.executeUpdate();
             
             session.delete(ncl);
 
-//            StringBuilder sql = new StringBuilder(2048);
-//            sql.append("DELETE FROM ");
-//            NCSN, NC_TRANSACT_SN, NC_LETTER, BUSINESS_UNIT
-//            SQLQuery query = session.createSQLQuery(sql.toString());
-//            query.setParameter("BUSINESS_UNIT", businessUnit);
-//            query.executeUpdate();            
 
             tx.commit();
             session.close();

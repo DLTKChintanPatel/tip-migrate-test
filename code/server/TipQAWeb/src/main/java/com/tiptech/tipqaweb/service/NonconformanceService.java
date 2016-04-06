@@ -1026,9 +1026,9 @@ public class NonconformanceService {
             }
         });
         
-        Ncline ncline = null;
-        Ncline fetchedNcline = null;
         for (NcLineDTO dto: dtos) {
+            Ncline ncline = null;
+            Ncline fetchedNcline = null;
             dto.setNcsn(aNcsn);
             //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
             boolean found = false;
