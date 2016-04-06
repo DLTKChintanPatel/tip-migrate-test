@@ -180,7 +180,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
            /** Retrieve the appropriate NCLINE_CLS record */
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(NclineCls.class);
-            cr.add(Restrictions.eq("ncLineClsPk", ncLineClsPk));
+            cr.add(Restrictions.eq("nclineClsPk", ncLineClsPk));
             NclineCls ncLineClsRecord = (NclineCls)cr.uniqueResult();
             
             /** Update the appropriate NCLINE_CLS record with the passed values in memory and database */
