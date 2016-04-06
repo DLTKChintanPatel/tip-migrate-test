@@ -47,6 +47,7 @@ import com.tiptech.tipqaweb.util.CalculationHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaweb.dto.IPInstructionsListRequestDTO;
 import com.tiptech.tipqaweb.dto.IPInstructionsListResponseDTO;
 import java.lang.reflect.InvocationTargetException;
@@ -61,6 +62,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import static java.util.Objects.nonNull;
 import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Criteria;
 import org.hibernate.criterion.Restrictions;
@@ -108,7 +110,7 @@ public class InspectionService {
     public InspectionResponseDTO getInspectionDTO(InspectionListingRequestDTO inspectionListingRequestDTO) throws Exception {
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
         BeanUtils.copyProperties(inspectionResponseDTO, inspectionListingRequestDTO);
-
+        
         IpType ipTypeDBObj = null;
 
         if (inspectionListingRequestDTO.getIpsn() == 0) {
@@ -677,6 +679,13 @@ public class InspectionService {
         inspectionResponseDTO.setPartPlanner(gWorkOrders.getPlanner());
         inspectionResponseDTO.setCustomerNumber(gWorkOrders.getCustomerId());
 
+        //mob 4/6/16 #32300: We don't want the FactoryCode to be populated from WorkOrder; fallback is ItemMaster
+        inspectionResponseDTO.setFactoryCode(inspectionListingRequestDTO.getFactory());
+        //mob 4/6/16 #32300: For warehouse, fallback is WorkOrder
+        if (isNullorEmpty(gWorkOrders.getWarehouse()) && nonNull(inspectionListingRequestDTO.getWarehouse())) {
+            inspectionResponseDTO.setWarehouse(inspectionListingRequestDTO.getWarehouse());
+        }
+        
         GItemMaster gItemMaster = itemDAO.getItemMaster(
                 gWorkOrders.getPartNumber(),
                 inspectionListingRequestDTO.getBusinessUnit(),
@@ -687,8 +696,14 @@ public class InspectionService {
             inspectionResponseDTO.setCommRefNum(gItemMaster.getCommRefNum());
             inspectionResponseDTO.setPartCriticalityCode(gItemMaster.getPartCriticalityCode());
             inspectionResponseDTO.setPartDesc(gItemMaster.getPartDesc());
+
+            //mob 4/6/16 #32300: Added missing assignment; for FactoryCode, fallback is ItemMaster
+            if (isNullorEmpty(inspectionResponseDTO.getFactoryCode()) && nonNull(gItemMaster.getFactoryCode())) {
+                inspectionResponseDTO.setFactoryCode(gItemMaster.getFactoryCode());
+            }
         }
 
+        
         inspectionResponseDTO.setInspStatus("S");
         inspectionResponseDTO.setIpType("L");
         inspectionResponseDTO.setFromHost("F");
