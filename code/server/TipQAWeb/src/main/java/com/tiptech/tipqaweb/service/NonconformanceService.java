@@ -877,46 +877,46 @@ public class NonconformanceService {
     private String validateNonconformanceData(Nonconform aNonconformance, NcType aType) {
         ResultAndMessage resultPair;
         boolean pass = true;
-        StringBuffer tempMessage = new StringBuffer();
+        String tempMessage = "";
 
         //Validate part number
         ValidationType validation = ValidationType.fromString(aType.getPnValidate());
         resultPair = validationService.validatePart(aNonconformance.getNcPn(), aNonconformance.getBusinessUnit(), validation);
         pass = resultPair.isSuccessful && pass;
-        tempMessage.append(System.lineSeparator()).append(resultPair.message);
+        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
 
         //Validate factory code
         validation = ValidationType.fromString(aType.getFactryCdValidate());
         resultPair = validationService.validateFactory(aNonconformance.getNcFactoryCode(), aNonconformance.getBusinessUnit(), validation);
         pass = resultPair.isSuccessful && pass;
-        tempMessage.append(System.lineSeparator()).append(resultPair.message);
+        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
         
         //mob 3/29/16 #32187: Validate location code, program code, part criticality, and work center
         validation = ValidationType.fromString(aType.getLocationValidate());
         resultPair = validationService.validateLocation(aNonconformance.getNcLocation(), aNonconformance.getBusinessUnit(), validation);
         pass = resultPair.isSuccessful && pass;
-        tempMessage.append(System.lineSeparator()).append(resultPair.message);
+        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
         
         validation = ValidationType.fromString(aType.getProgramValidate());
         resultPair = validationService.validateProgram(aNonconformance.getNcProgramcode(), aNonconformance.getBusinessUnit(), validation);
         pass = resultPair.isSuccessful && pass;
-        tempMessage.append(System.lineSeparator()).append(resultPair.message);
+        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
         
         validation = ValidationType.fromString(aType.getPartCriticalityValidate());
         resultPair = validationService.validatePartCriticality(aNonconformance.getNcPartCriticality(), aNonconformance.getBusinessUnit(), validation);
         pass = resultPair.isSuccessful && pass;
-        tempMessage.append(System.lineSeparator()).append(resultPair.message);
+        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
         
         validation = ValidationType.fromString(aType.getWcValidate());
         resultPair = validationService.validateWorkCenter(aNonconformance.getWorkCenter(), aNonconformance.getBusinessUnit(), validation);
         pass = resultPair.isSuccessful && pass;
-        tempMessage.append(System.lineSeparator()).append(resultPair.message);
         
         if (!pass) {
-           tempMessage.insert(0, ("Record not saved due to the following validation problems: ").concat(System.lineSeparator()));
+           tempMessage = "Record not saved due to the following validation problems: " 
+                   + System.lineSeparator() + tempMessage;
         }
         
-        return tempMessage.toString();
+        return tempMessage.trim();
     }
     
     private void saveTraceableElements(List<NcLineDTO> nclines, List<TraceableElementDTO> elements, List<NcSerialCreateDTO> createRecords, long ncsn, String businessUnit) throws Exception {       
