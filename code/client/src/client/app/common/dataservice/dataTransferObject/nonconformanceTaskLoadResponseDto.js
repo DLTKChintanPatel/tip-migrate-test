@@ -4,7 +4,7 @@ import BaseDto from './baseDto';
 
 class NonconformanceTaskLoadResponseDto extends BaseDto{
     constructor() {
-        this.skillLevels = []; // List<String>
+        this.expiredSkillLevels = []; // List<String>
         this.taskPlanData = []; // List<TaskPlanDataDTO>
         this.approvalGroups = []; // List<String>
     }
