@@ -299,7 +299,7 @@ class NcClosureController extends NonConformanceController {
                 nonconformCloseSaveRequestDto.loginId = this.userData.loginId;
                 nonconformCloseSaveRequestDto.ncLineClsPk = this.currentLineLetter.ncLineClsPk;
                 nonconformCloseSaveRequestDto.ncsn = this.domain.nonconformCloseResponseDto.ncsn;
-                nonconformCloseSaveRequestDto.revision = this.domain.nonconformCloseResponseDto.revision;
+                nonconformCloseSaveRequestDto.revision = this.currentLineLetter.revision;  //this.domain.nonconformCloseResponseDto.revision;
                 nonconformCloseSaveRequestDto.ncWhoResp = this.domain.nonconformCloseResponseDto.ncWhoResp;
 
                 dataService.nonconformanceClosureSave(nonconformCloseSaveRequestDto)
@@ -530,6 +530,7 @@ class NcClosureController extends NonConformanceController {
             this.descriptionAttachSettings.attachmentGrp = this.currentLineLetter.nclineAttachmentGrp;
             this.dispQty = this.currentLineLetter.dispQty;
             this.currentLineLetterSerials = this.currentLineLetter.serialNumbers;
+            
             //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
             // TODO this needs to be updated when the nc line letter changes
             if (this.currentLineLetter.detailTaskPlanReq.toLowerCase() === 'f' || this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'cls') {
