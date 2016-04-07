@@ -41,7 +41,7 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private Long typeRev;     //IP Type Rev. 
     private Integer lotQty;
     private String location;
-    private String factory;
+    private String factoryCode;
     private String workCenter;
     private String drawingRev;
     private Integer releaseNum;
@@ -167,12 +167,12 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
         this.location = location;
     }
 
-    public String getFactory() {
-        return factory;
+    public String getFactoryCode() {
+        return factoryCode;
     }
 
-    public void setFactory(String factory) {
-        this.factory = factory;
+    public void setFactoryCode(String factoryCode) {
+        this.factoryCode = factoryCode;
     }
 
     public String getWorkCenter() {

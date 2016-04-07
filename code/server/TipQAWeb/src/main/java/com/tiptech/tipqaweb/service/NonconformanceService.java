@@ -319,11 +319,6 @@ public class NonconformanceService {
         NcType ncType = setupNcType(aRequest);
         setupNcPwadmin(aRequest);
 
-        //Evaluate if we need this for Proficy Web, else move it to AFTER we get the Part Number from the Work Order on a NEW NC. 
-//        if (!validateNonconformanceData(aRequest, aRequest.getNcTypeObject())) {
-//            return aRequest;
-//        }
-        
         //TODO ?? Populate fields that can get data from other sources, for example work orders
        
         if (isNew) {
@@ -474,7 +469,9 @@ public class NonconformanceService {
                 }
                 
                 //mob 3/31/16 #32187: Added validation
-                if (!validateNonconformanceData(aRequest, aRequest.getNcTypeObject())) {
+                String resp = validateNonconformanceData(nonconformance, aRequest.getNcTypeObject());
+                if (!resp.equals("")) {
+                    aRequest.setMessage(resp);
                     return aRequest;
                 }
 
@@ -877,53 +874,49 @@ public class NonconformanceService {
         return nonconformance;
     }
     
-    private boolean validateNonconformanceData(NonconformanceDTO aNonconformance, NcType aType) {
+    private String validateNonconformanceData(Nonconform aNonconformance, NcType aType) {
         ResultAndMessage resultPair;
-        boolean result = true;
+        boolean pass = true;
         String tempMessage = "";
-        
+
         //Validate part number
         ValidationType validation = ValidationType.fromString(aType.getPnValidate());
         resultPair = validationService.validatePart(aNonconformance.getNcPn(), aNonconformance.getBusinessUnit(), validation);
-        result = resultPair.isSuccessful && result;
+        pass = resultPair.isSuccessful && pass;
         tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
 
         //Validate factory code
         validation = ValidationType.fromString(aType.getFactryCdValidate());
         resultPair = validationService.validateFactory(aNonconformance.getNcFactoryCode(), aNonconformance.getBusinessUnit(), validation);
-        result = resultPair.isSuccessful && result;
+        pass = resultPair.isSuccessful && pass;
         tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
         
         //mob 3/29/16 #32187: Validate location code, program code, part criticality, and work center
         validation = ValidationType.fromString(aType.getLocationValidate());
         resultPair = validationService.validateLocation(aNonconformance.getNcLocation(), aNonconformance.getBusinessUnit(), validation);
-        result = resultPair.isSuccessful && result;
+        pass = resultPair.isSuccessful && pass;
         tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
         
         validation = ValidationType.fromString(aType.getProgramValidate());
         resultPair = validationService.validateProgram(aNonconformance.getNcProgramcode(), aNonconformance.getBusinessUnit(), validation);
-        result = resultPair.isSuccessful && result;
+        pass = resultPair.isSuccessful && pass;
         tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
         
         validation = ValidationType.fromString(aType.getPartCriticalityValidate());
         resultPair = validationService.validatePartCriticality(aNonconformance.getNcPartCriticality(), aNonconformance.getBusinessUnit(), validation);
-        result = resultPair.isSuccessful && result;
+        pass = resultPair.isSuccessful && pass;
         tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
         
         validation = ValidationType.fromString(aType.getWcValidate());
         resultPair = validationService.validateWorkCenter(aNonconformance.getWorkCenter(), aNonconformance.getBusinessUnit(), validation);
-        result = resultPair.isSuccessful && result;
-        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        pass = resultPair.isSuccessful && pass;
         
-        //TODO the rest of the validations
-
-        if (!result) {
+        if (!pass) {
            tempMessage = "Record not saved due to the following validation problems: " 
                    + System.lineSeparator() + tempMessage;
-           aNonconformance.setMessage(tempMessage);
         }
         
-        return result;
+        return tempMessage.trim();
     }
     
     private void saveTraceableElements(List<NcLineDTO> nclines, List<TraceableElementDTO> elements, List<NcSerialCreateDTO> createRecords, long ncsn, String businessUnit) throws Exception {       
