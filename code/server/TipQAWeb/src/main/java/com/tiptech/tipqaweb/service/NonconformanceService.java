@@ -552,7 +552,7 @@ public class NonconformanceService {
             String previousStatus = fetched.getNcStatus();
             String[] ignorePropertiesArr = PropertyHelper.getNullPropertyNames(updates);
             //mob 4/5/16 #32246: Exclude ncDateCreat during update; it doesn't need to be updated and causes data loss.
-            if (fetched.getRevision() > 1) {
+            if (fetched.getRevision() > 0) {
                 ignorePropertiesArr = (String[])ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(updates), new String[]{"ncDateCreat"});
             }
 
