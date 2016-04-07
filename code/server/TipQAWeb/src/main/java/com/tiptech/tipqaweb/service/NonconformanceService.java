@@ -524,13 +524,7 @@ public class NonconformanceService {
         Nonconform updates = constructNonconformRecordFromDTO(aRequest);
         updates.setWhoModified(aRequest.getLoginId());  //mob 4/2/16 #32258
         
-        //mob 4/5/16 #32246: Exclude ncDateCreat during update; it doesn't need to be updated and causes data loss.
-        String[] properties = PropertyHelper.getAllPropertyNames(aRequest);
-        List<String> list = new ArrayList<String>(Arrays.asList(properties));
-        list.remove("ncDateCreat");
-        properties = list.toArray(new String[0]);
-
-        long revision = updateNonconformance(updates, properties);
+        long revision = updateNonconformance(updates, PropertyHelper.getAllPropertyNames(aRequest));
         
         if (revision > -1) {
             aRequest.setRevision(revision);
@@ -556,8 +550,13 @@ public class NonconformanceService {
             
             String previousResp = fetched.getNcWhoResp();
             String previousStatus = fetched.getNcStatus();
-            
-            BeanUtils.copyProperties(updates, fetched, PropertyHelper.getNullPropertyNames(updates));
+            String[] ignorePropertiesArr = PropertyHelper.getNullPropertyNames(updates);
+            //mob 4/5/16 #32246: Exclude ncDateCreat during update; it doesn't need to be updated and causes data loss.
+            if (fetched.getRevision() > 1) {
+                ignorePropertiesArr = (String[])ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(updates), new String[]{"ncDateCreat"});
+            }
+
+            BeanUtils.copyProperties(updates, fetched, ignorePropertiesArr);
 
             fetched.setRevision(revision);
 
