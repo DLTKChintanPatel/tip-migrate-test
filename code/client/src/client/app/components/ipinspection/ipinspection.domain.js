@@ -51,6 +51,10 @@ class IpInspectionDomain {
     get stepOrder(){
         return this.getIpData()['stepOrder'];
     }
+    
+    get subStepOrder(){
+        return this.getIpData()['subStepOrder'];
+    }
 
     get operationCode(){
         return this.getIpData()['operation'];
