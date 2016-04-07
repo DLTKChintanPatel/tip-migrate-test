@@ -16,7 +16,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class NonconformanceTaskDAO extends BaseDAO{
     
-    public List<String> getLoginSkillLevels(String businessUnit, String loginId) throws Exception{
+    //mob 4/7/16 #32249/32250: These are actually expired skill levels.
+    // Renamed the method from getLoginSkillLevels to getLoginExpiredSkillLevels
+    public List<String> getLoginExpiredSkillLevels(String businessUnit, String loginId) throws Exception{
         if (businessUnit == null || loginId == null){
             return null;//Malformed input.
         }
@@ -30,10 +32,10 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append(" AND ((DATE_SKILL_OBTAINED IS NULL) \n");
         sql.append("    OR ((DATE_SKILL_EXPIRES IS NOT NULL) \n");
         sql.append("        AND (DATE_EXTENDED IS NULL) \n");
-        sql.append("        AND (DATE_SKILL_EXPIRES >= CURRENT_DATE)) \n");  //mob 4/5/16 # 32249: Should return valid skills and the expired ones.
+        sql.append("        AND (DATE_SKILL_EXPIRES < CURRENT_DATE)) \n");
         sql.append("    OR ((DATE_SKILL_EXPIRES IS NOT NULL) \n");
         sql.append("        AND (DATE_EXTENDED IS NOT NULL) \n");
-        sql.append("        AND (DATE_EXTENDED >= CURRENT_DATE))) \n");  //mob 4/5/16 # 32249: Should return valid skills and not the expired ones.
+        sql.append("        AND (DATE_EXTENDED < CURRENT_DATE))) \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
