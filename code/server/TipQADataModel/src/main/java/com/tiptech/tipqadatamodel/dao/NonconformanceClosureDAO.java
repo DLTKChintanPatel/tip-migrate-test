@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Criteria;
@@ -45,7 +46,15 @@ public class NonconformanceClosureDAO extends BaseDAO{
         }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT NCL.NC_LETTER, NCL.LINE_QTY, NCL.DEFECT_QTY, NCL.DEFECT_CODE, GDFC.DEF_LONG_DESC, NCL.PROCESS_CODE, GPC.PROCESS_DESC, NCL.DEFECT_LOCATION, NCD.DISP_PN, NCD.DISP_PN_SN, NCD.REFERENCE_DESIGNATOR, NCD.CHILD_DOC_NCSN, NCD.LINE_QTY AS NCD_LINE_QTY, NCD.COST_OF_QUALITY, NCD.DISPOSITION, GDC.DIS_LONG_DESC, NCD.CAUSE_CODE, GCC.CAUSE_LONG_DESC, NCD.DETAIL_TASK_PLAN_REQ, NCLS.PHYSICAL_QTY, NCD.DISP_MTSN, NCLS.CLOSE_MTSN, NCLS.ATTACHMENT_GRP, NCLS.NCLINE_CLS_PK, NCLS.LINE_NUMBER, NCL.NCLINE_MTSN, NCL.ATTACHMENT_GRP as NCLINE_ATTACHMENT_GRP, NCD.ATTACHMENT_GRP as NCLINED_ATTACHMENT_GRP, (SELECT NC_STATUS FROM NONCONFORM N WHERE N.NCSN = NCD.CHILD_DOC_NCSN AND N.BUSINESS_UNIT = NCD.BUSINESS_UNIT) AS CHILD_STATUS\n");
+        sql.append("SELECT NCL.NC_LETTER, NCL.LINE_QTY, NCL.DEFECT_QTY, NCL.DEFECT_CODE, GDFC.DEF_LONG_DESC, ");
+        sql.append("NCL.PROCESS_CODE, GPC.PROCESS_DESC, NCL.DEFECT_LOCATION, NCD.DISP_PN, NCD.DISP_PN_SN, ");
+        sql.append("NCD.REFERENCE_DESIGNATOR, NCD.CHILD_DOC_NCSN, NCD.LINE_QTY AS NCD_LINE_QTY, NCD.COST_OF_QUALITY, ");
+        sql.append("NCD.DISPOSITION, GDC.DIS_LONG_DESC, NCD.CAUSE_CODE, GCC.CAUSE_LONG_DESC, NCD.DETAIL_TASK_PLAN_REQ, ");
+        sql.append("NCLS.PHYSICAL_QTY, NCD.DISP_MTSN, NCLS.CLOSE_MTSN, NCLS.ATTACHMENT_GRP, NCLS.NCLINE_CLS_PK, ");
+        sql.append("NCLS.LINE_NUMBER, NCL.NCLINE_MTSN, NCL.ATTACHMENT_GRP as NCLINE_ATTACHMENT_GRP, ");
+        sql.append("NCD.ATTACHMENT_GRP as NCLINED_ATTACHMENT_GRP, ");
+        sql.append("(SELECT NC_STATUS FROM NONCONFORM N WHERE N.NCSN = NCD.CHILD_DOC_NCSN AND N.BUSINESS_UNIT = NCD.BUSINESS_UNIT) AS CHILD_STATUS, ");
+        sql.append("NCLS.REVISION \n");
         sql.append("FROM NCLINE NCL \n");
         sql.append("LEFT OUTER JOIN G_DEFECT_CODES GDFC \n");
         sql.append("  ON (GDFC.DEFECT_CODE = NCL.DEFECT_CODE) \n");
@@ -172,7 +181,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         return result;
     }
     
-    public Boolean updateNCLineCls(long ncLineClsPk, Long closeMtsn, String isTextRevised, long revision, String loginId, long attachmentGrp) throws Exception{
+    public Boolean updateNCLineCls(long ncLineClsPk, Long closeMtsn, String isTextRevised, long revision, String loginId, long attachmentGrp, Date dateRevised) throws Exception{
         boolean updateResult = false;
         
         if (isTextRevised != null && loginId != null) {
@@ -189,6 +198,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
             ncLineClsRecord.setIsTextRevised(isTextRevised);
             ncLineClsRecord.setRevision(revision);
             ncLineClsRecord.setLoginid(loginId);
+            ncLineClsRecord.setNdate(dateRevised);
             
             updateResult = commitChanges(ncLineClsRecord);
             if(updateResult) {

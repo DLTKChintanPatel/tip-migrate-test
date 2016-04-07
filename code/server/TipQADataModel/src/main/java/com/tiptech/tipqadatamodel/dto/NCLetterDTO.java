@@ -36,6 +36,7 @@ public class NCLetterDTO {
     private Long nclineAttachmentGrp;//Added NCLetter query update.
     private Long nclinedAttachmentGroup;//Added NCLetter query update.
     private String childStatus;//Added NCLetter query update.
+    private Long revision;  //JPC 4/6/16 nc letter revision. 
 
     public NCLetterDTO(Object[] queryResult){
         this.ncLetter = (String)queryResult[0];
@@ -82,6 +83,8 @@ public class NCLetterDTO {
         if (queryResult[27] != null)
             this.nclinedAttachmentGroup = ((BigDecimal)queryResult[27]).longValue();//Added NCLetter query update.
         this.childStatus = (String)queryResult[28];//Added NCLetter query update.
+        if (queryResult[29] != null)
+            this.revision = ((BigDecimal)queryResult[29]).longValue();   //JPC 4/6/16 
     }
     
     public String getNcLetter() {
@@ -324,4 +327,11 @@ public class NCLetterDTO {
         this.childStatus = childStatus;
     }
 
+    public Long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(Long revision) {
+        this.revision = revision;
+    }
 }
