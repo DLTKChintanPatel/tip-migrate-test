@@ -31,6 +31,7 @@ import com.tiptech.tipqaweb.dto.NonconformProcessToCloseRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformProcessToCloseResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import org.apache.commons.beanutils.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -144,8 +145,10 @@ public class NonconformanceClosureService {
             closeMtsn = memosDAO.updateMemo("NC", closureText, businessUnit, closeMtsn);
         }
         response.setCloseMtsn(closeMtsn);
-        response.setRevision(revision+1);        
-        boolean result = nonconformanceClosureDAO.updateNCLineCls(ncLineClsPk, closeMtsn, isTextRevised, revision, loginId, attachmentGrp);
+        revision++;  //JPC 4/6/16
+        response.setRevision(revision);   
+        Date dateRevised = dateUtils.getCurrentDBDate();  //JPC 4/6/16 
+        boolean result = nonconformanceClosureDAO.updateNCLineCls(ncLineClsPk, closeMtsn, isTextRevised, revision, loginId, attachmentGrp, dateRevised);
         if (!result){
             response.setMessage("Memo failed to update.");
         }
