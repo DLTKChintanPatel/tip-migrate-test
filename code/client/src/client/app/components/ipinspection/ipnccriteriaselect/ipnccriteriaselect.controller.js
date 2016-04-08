@@ -23,18 +23,19 @@ class IpnccriteriaselectController extends NonConformanceController {
         this.isSerialized = this.ipRecordData.isSerialized; //view is not shown if isSerialized is false. 
 
         this.gridConfiguration = this.getGridConfiguration();    
+
+        super.activate();
+
         if (!this.isSerialized) {  //For Non-serialized W/O all criteria are used to generate the NC. 
             this.entryStateParams.allCriteriaUsed = true;
             this.selectedCriteria = angular.merge([], this.failedCriteria);
             this.generateNC();
-        }    
-
-        super.activate();
-        //JPC 3/14/16 ID#32159 Had to use this timeout solution with dxdatagrid version 15.2.5 and 15.2.7. With 15.2.4 the onInitialized event was used. 
-        setTimeout(()=>{
-            $("#gridContainer").dxDataGrid('instance').selectAll();                       
-        }, 250);             
-        
+        } else {
+            //JPC 3/14/16 ID#32159 Had to use this timeout solution with dxdatagrid version 15.2.5 and 15.2.7. With 15.2.4 the onInitialized event was used. 
+            setTimeout(()=>{
+                $("#gridContainer").dxDataGrid('instance').selectAll();                       
+            }, 250);             
+        }   
     }
     
     getGridConfiguration() {
@@ -92,6 +93,7 @@ class IpnccriteriaselectController extends NonConformanceController {
             onSelectionChanged: (e) => {
                 $log.info(e);
                 this.hasSelected = e.selectedRowsData.length > 0;
+                this.selectAllRelated(e);  //JPC 4/7/16 ID#31949
             },
             rowAlternationEnabled: true,
             selection: { mode: 'multiple' },
@@ -100,7 +102,66 @@ class IpnccriteriaselectController extends NonConformanceController {
 
         return result;
     }
-
+    selectAllRelated(e) {  //JPC 4/7/16 ID#31949 select all criteria and serials related to the currently selected or deselected.
+        var keyList = [];
+        //Create a list of keys and tracked if used in the relation.
+        this.failedCriteria.forEach(row =>{
+            let key = {
+                serialNumber: row.serialNumber,
+                critCode: row.critCode,
+                marked: false
+            }
+            keyList.push(key);
+        });
+        if (e.currentSelectedRowKeys.length > 0) {
+            this.searchRelations(keyList, e.currentSelectedRowKeys);
+            let keys = [];
+            keyList.filter(row => {
+                if (row.marked) {
+                    keys.push(row.serialNumber);
+                }
+            })
+            $("#gridContainer").dxDataGrid('instance').selectRows(keys, true);
+        } else {
+            this.searchRelations(keyList, e.currentDeselectedRowKeys);
+            let keys = [];
+            keyList.filter(row => {
+                if (row.marked) {
+                    keys.push(row.serialNumber);
+                }
+            })
+            $("#gridContainer").dxDataGrid('instance').deselectRows(keys, true);                    
+        }
+    }
+    searchRelations(keyList, snList) {  //JPC 4/7/16 ID#31949 recurse through all relations.
+        let allDone = true;  
+        let critList = []; 
+        snList.forEach(sn =>{
+            keyList.forEach(row =>{
+                if (!row.marked && row.serialNumber === sn) {
+                    critList.push(row.critCode);
+                    row.marked = true;
+                    allDone = false;  
+                }
+            })
+        })
+        snList = [];
+        if (!allDone) {
+            allDone = true; 
+            critList.forEach(critCode =>{
+                keyList.forEach(row =>{
+                    if (!row.marked && row.critCode === critCode) {
+                        snList.push(row.serialNumber);
+                        row.marked = true; 
+                        allDone = false;  
+                    }
+                });
+            });
+        }
+        if (!allDone) {
+           this.searchRelations(keyList, snList); 
+        }        
+    }
     onclickCreateNC() {
         $log.info('Create NC Onclick');
         let selectedKeys = $('#gridContainer').dxDataGrid('instance').getSelectedRowKeys();  //Only gives the Key row. 
@@ -205,6 +266,13 @@ class IpnccriteriaselectController extends NonConformanceController {
         }
     }    
     createNC(uniqueCriteriaList, instructionsList){
+        //JPC 4/7/16 ID#31949 If all criteria are used then complete the IP.  Nonserialized is handled in ncQtySelect.
+        if (this.isSerialized && this.entryStateParams.allCriteriaUsed) {
+            this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
+            this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;                   
+            this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
+            this.dataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.    
+        }        
         let serials = [];
         this.selectedCriteria.forEach(row =>{
             if(row.serialNumber){
@@ -305,6 +373,9 @@ class IpnccriteriaselectController extends NonConformanceController {
             this.navigateToQtySelect(nonconformanceListDto, this.entryStateParams); 
         }
     }
+    onclickCancel() {  //JPC 4/7/16 ID#31949
+        this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.entryStateParams.ipDetailEntryStateParameters });  
+    }    
     clickHideWarning(){
         $log.info('clickHideWarning');
         angular.element('#warningMess').modal('hide');

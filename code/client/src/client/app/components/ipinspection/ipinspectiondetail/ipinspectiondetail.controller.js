@@ -291,59 +291,83 @@ class IpinspectiondetailController extends IpInspectionController {
         angular.element('#InspectionCompleteConfirm').modal('hide');
     }
     doInspectionComplete() {
-        //Tell Server Inspection Complete. 
-        this.saveInspectionRowRequestDTO.isCompleting = true;
-        return this.saveInspection().then(result =>{
-            this.saveInspectionRowRequestDTO.isCompleting = false;
-            var critList = this.specificCriteriaDTOList.filter(c =>{
-                return c.defectCode && c.measureFailQty > 0;
-            });
-            var prevCrit = {};
-            //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
-            critList.forEach(c => {   
-                var crit = {
-                    critCode: c.critCode, 
-                    critSN: c.critSN, 
-                    critType: c.critType,
-                    critSerial: c.serialNumber
-                };
-                var diff = !angular.equals(crit, prevCrit);
-                if (diff){
-                    prevCrit = crit;
-                    c.consumed = false;   //Mark criteria as not yet used in a NC. 
-                    this.failedCriteria.push(c); 
-                }             
-            });
-            
-            $log.info("NavToNcCriteriaSelect");
-            if(this.failedCriteria.length > 0){
-                const param = { 
-                    failedCriteria: this.failedCriteria,
-                    ipRecordData: {
-                        serialList: this.data.serialList,
-                        isSerialized: this.isSerialized,
-                        lotQty: this.data.lotQty,
-                        businessUnit: this.data.businessUnit,
-                        loginId: this.data.loginId,  
-                        ipsn: this.data.ipsn,
-                        ipSetup: {    //JPC 4/4/16 ID#32281 make sure it picks up the correct memo.
-                            reqCritApproval: this.data.ipSetup.reqCritApproval
-                        },
-                        ipTypeObj: {
-                            critRmrkToNc: this.data.ipTypeObj.critRmrkToNc,
-                            critInstToNc: this.data.ipTypeObj.critInstToNc,
-                            critInstHeaderToNc: this.data.ipTypeObj.critInstHeaderToNc,
-                            critRmrkHeaderToNc: this.data.ipTypeObj.critRmrkHeaderToNc 
-                        }
-                    },
-                    measurementRows: critList,
-                    allCriteriaUsed: false 
+        //Create list of all failed criteria not already used in a NC.  
+        var critList = this.specificCriteriaDTOList.filter(c =>{
+            let serialAvailable = false;
+            //if serialized then find the criteria's serial number in seriallist 
+            if (this.isSerialized) {
+                // if the serial number doesn't have a childncsn then the criteria can be used for nc generation.
+                let childNcsn = 0;
+                let found = false;
+                for (let i=0; i < this.serialList.length && !found; i++) {                    
+                    if (found = this.serialList[i].serialNum === c.serialNumber) {
+                        childNcsn = this.serialList[i].childNcsn;
+                    } 
                 }
-                this.$state.go('app.ipinspection.ipnccriteriaselect', {data: param});        
-            } else {
-                this.NavBack();    //JPC 3/10/16 ID#31994                 
-            }            
-        })
+                serialAvailable = childNcsn <= 0;
+            }
+            let criteriaHasNoChildNcsn = angular.isUndefined(c.childNcsn) || c.childNcsn == null || c.childNcsn <= 0; 
+            return c.defectCode && c.measureFailQty > 0 && (criteriaHasNoChildNcsn || serialAvailable);  //JPC 4/6/16 ID#31949
+        });
+        var prevCrit = {};
+        //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
+        critList.forEach(c => {   
+            var crit = {
+                critCode: c.critCode, 
+                critSN: c.critSN, 
+                critType: c.critType,
+                critSerial: c.serialNumber
+            };
+            var diff = !angular.equals(crit, prevCrit);
+            if (diff){
+                prevCrit = crit;
+                c.consumed = false;   //Mark criteria as not yet used in a NC. 
+                this.failedCriteria.push(c); 
+            }             
+        });
+        
+        $log.info("Failed criteria available for NC generation. NavToNcCriteriaSelect");
+        if(this.failedCriteria.length > 0){
+            const param = { 
+                ipDetailEntryStateParameters: this.entryStateParameters,
+                saveInspectionRowRequestDTO: null,
+                failedCriteria: this.failedCriteria,
+                ipRecordData: {
+                    serialList: this.data.serialList,
+                    isSerialized: this.isSerialized,
+                    lotQty: this.data.lotQty,
+                    businessUnit: this.data.businessUnit,
+                    loginId: this.data.loginId,  
+                    ipsn: this.data.ipsn,
+                    ipSetup: {    //JPC 4/4/16 ID#32281 make sure it picks up the correct memo.
+                        reqCritApproval: this.data.ipSetup.reqCritApproval
+                    },
+                    ipTypeObj: {
+                        critRmrkToNc: this.data.ipTypeObj.critRmrkToNc,
+                        critInstToNc: this.data.ipTypeObj.critInstToNc,
+                        critInstHeaderToNc: this.data.ipTypeObj.critInstHeaderToNc,
+                        critRmrkHeaderToNc: this.data.ipTypeObj.critRmrkHeaderToNc 
+                    }
+                },
+                measurementRows: critList,
+                allCriteriaUsed: false 
+            }
+            return this.saveInspection().then(result =>{  //Save any row data pending before generating NC just in case.
+                //Pass save object without criteria so that when NC generation is done ipnccriteriaselect can complete the inspection. 
+                this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
+                this.saveInspectionRowRequestDTO.ipCrit = [];
+                param.saveInspectionRowRequestDTO = this.saveInspectionRowRequestDTO;
+                this.$state.go('app.ipinspection.ipnccriteriaselect', {data: param}); 
+            });       
+        } else {  //No Failed Criteria!  And no unused failed criteria. 
+            //Tell Server Inspection Complete. 
+            $log.info('IP Complete: No failed criteria or all failed criteria have been used in NC(s). Complete the IP.');
+            this.saveInspectionRowRequestDTO.isCompleting = true;
+            return this.saveInspection().then(result =>{
+                this.saveInspectionRowRequestDTO.isCompleting = false;            
+                this.NavBack();    //JPC 3/10/16 ID#31994
+            });                 
+        }            
     }
     //check that all criteria have been given a attribute or measurement
     validateMeasureRecorded(row){    
