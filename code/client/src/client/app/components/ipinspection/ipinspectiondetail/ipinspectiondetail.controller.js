@@ -464,6 +464,8 @@ class IpinspectiondetailController extends IpInspectionController {
         $('#gridContainer').dxDataGrid('instance').saveEditData();
         let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
 
+        this.calculateInspectionPassAndNcrQtysFromCriteria();  //JPC 4/8/16 ID#32175 recalculate pass/ncr on save. Serials are sometimes added after measurements. 
+        
         this.saveInspectionRowRequestDTO.serialNumbers = this.serialList;
         this.saveInspectionRowRequestDTO.qtyAccepted = this.data.qtyAccepted;
         this.saveInspectionRowRequestDTO.qtyMrb = this.data.qtyMrb;
@@ -1209,62 +1211,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 }                
             }
              
-            //Update inspection qtys.  Organize criteria by serial number
-            let qtyAcc = 0;
-            let qtyMrb = 0;
-            $log.info("Count pass/fail");
-            if (this.isSerialized) {
-                $log.info(this.serialList);
-                this.serialList.forEach(serial =>{
-                    critList = this.specificCriteriaDTOList.filter(c =>{
-                        return (c.serialNumber === serial.serialNum)  
-                    });                        
-                    if(critList.length > 0){
-                        const oneFailed = critList.some(r => r.measureFailQty > 0);
-                        if(oneFailed){
-                            qtyMrb += 1;
-                            serial.mrpStatus = "N";
-                        } else {
-                            const allPassed = critList.every(r => r.measurePassQty > 0);
-                            if(allPassed) {
-                                qtyAcc += 1;
-                                serial.mrpStatus = "A";                                   
-                            } 
-                        }
-                    }
-                });                 
-            } else {  //NON serialized
-                //make a unique list of pieces.
-                let pieceList = []; 
-                this.specificCriteriaDTOList.forEach(row =>{
-                    pieceList.push(row.piece);
-                });
-                pieceList = lodash.uniq(pieceList);
-                //loop through the same way as serials. 
-                pieceList.forEach(row =>{
-                    critList = this.specificCriteriaDTOList.filter(c =>{
-                        return (c.piece === row)  
-                    });                        
-                    if(critList.length > 0){
-                        let qty = 1;
-                        // if (!this.isSerialized && (row.measurementType === 'V' && row.preloadQtyType === '1')) {
-                        //     qty = row.sampleSize;
-                        // }
-                        const oneFailed = critList.some(r => r.measureFailQty > 0);
-                        if(oneFailed){
-                            qtyMrb += qty;
-                        } else {
-                            const allPassed = critList.every(r => r.measurePassQty > 0);
-                            if(allPassed) {
-                                qtyAcc += qty;
-                            } 
-                        }
-                    }                    
-                })                
-            }
-            this.data.qtyAccepted = qtyAcc;
-            this.data.qtyMrb = qtyMrb;
-            this.ipInspection.addIpData(this.data);
+        //JPC 4/8/16 ID#32175   this.calculateInspectionPassAndNcrQtysFromCriteria();
         };
         //IF Operation status or Defect Code was changed, then update all of this criteria's rows. 
         if(angular.isDefined(e.newData.operationStatus) || angular.isDefined(e.newData.defectCode)){
@@ -1311,7 +1258,66 @@ class IpinspectiondetailController extends IpInspectionController {
         } else {
             $("#gridContainer").dxDataGrid('instance').clearFilter();       
         }
-    }   
+    }
+    calculateInspectionPassAndNcrQtysFromCriteria() {  //JPC 4/8/16 ID#32175 
+        //Update inspection qtys.  Organize criteria by serial number
+        let critList = [];
+        let qtyAcc = 0;
+        let qtyMrb = 0;
+        $log.info("Count pass/fail");
+        if (this.isSerialized) {
+            $log.info(this.serialList);
+            this.serialList.forEach(serial =>{
+                critList = this.specificCriteriaDTOList.filter(c =>{
+                    return (c.serialNumber === serial.serialNum)  
+                });                        
+                if(critList.length > 0){
+                    const oneFailed = critList.some(r => r.measureFailQty > 0);
+                    if(oneFailed){
+                        qtyMrb += 1;
+                        serial.mrpStatus = "N";
+                    } else {
+                        const allPassed = critList.every(r => r.measurePassQty > 0);
+                        if(allPassed) {
+                            qtyAcc += 1;
+                            serial.mrpStatus = "A";                                   
+                        } 
+                    }
+                }
+            });                 
+        } else {  //NON serialized
+            //make a unique list of pieces.
+            let pieceList = []; 
+            this.specificCriteriaDTOList.forEach(row =>{
+                pieceList.push(row.piece);
+            });
+            pieceList = lodash.uniq(pieceList);
+            //loop through the same way as serials. 
+            pieceList.forEach(row =>{
+                critList = this.specificCriteriaDTOList.filter(c =>{
+                    return (c.piece === row)  
+                });                        
+                if(critList.length > 0){
+                    let qty = 1;
+                    // if (!this.isSerialized && (row.measurementType === 'V' && row.preloadQtyType === '1')) {
+                    //     qty = row.sampleSize;
+                    // }
+                    const oneFailed = critList.some(r => r.measureFailQty > 0);
+                    if(oneFailed){
+                        qtyMrb += qty;
+                    } else {
+                        const allPassed = critList.every(r => r.measurePassQty > 0);
+                        if(allPassed) {
+                            qtyAcc += qty;
+                        } 
+                    }
+                }                    
+            })                
+        }
+        this.data.qtyAccepted = qtyAcc;
+        this.data.qtyMrb = qtyMrb;
+        this.ipInspection.addIpData(this.data);
+    }       
     getIpStandardRemarkMemo(selectedRowData) {
         $log.info('IpInspectionDetailController::getIpStandardRemarkMemo()', angular.toJson(selectedRowData));
 
@@ -1442,8 +1448,11 @@ class IpinspectiondetailController extends IpInspectionController {
             onRowUpdated: (e) => {  //Fires after onSelectionChanged. 
                 // this.isRowUpdated = true;
                 // angular.merge(this.rowDelta, e.data);
-                // this.changedRow = e.key;  //Since the key is the entire row. 
-                
+                // this.changedRow = e.key;  //Since the key is the entire row.
+                //JPC 4/8/16 ID#32175 if these fields are updated then calculate inspection qtys.  
+                if (angular.isDefined(e.data.serialNumber) || angular.isDefined(e.data.attribute) || angular.isDefined(e.data.measure)) {
+                    this.calculateInspectionPassAndNcrQtysFromCriteria();
+                }                 
             },
             onRowUpdating: (e) => {
                 $log.info('updating row');
