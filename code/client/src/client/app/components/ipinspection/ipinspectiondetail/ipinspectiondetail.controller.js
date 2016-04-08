@@ -294,9 +294,9 @@ class IpinspectiondetailController extends IpInspectionController {
         //Create list of all failed criteria not already used in a NC.  
         var critList = this.specificCriteriaDTOList.filter(c =>{
             let serialAvailable = false;
-            //if serialized then find the criteria's serial number in seriallist 
+            //JPC 4/7/16 ID#31949 if serialized then find the criteria's serial number in seriallist 
             if (this.isSerialized) {
-                // if the serial number doesn't have a childncsn then the criteria can be used for nc generation.
+                //if the serial number doesn't have a childncsn then the criteria can be used for nc generation.
                 let childNcsn = 0;
                 let found = false;
                 for (let i=0; i < this.serialList.length && !found; i++) {                    
@@ -352,7 +352,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 measurementRows: critList,
                 allCriteriaUsed: false 
             }
-            return this.saveInspection().then(result =>{  //Save any row data pending before generating NC just in case.
+            return this.saveInspection().then(result =>{  //JPC 4/7/16 ID#31949 Save any row data pending before generating NC just in case.
                 //Pass save object without criteria so that when NC generation is done ipnccriteriaselect can complete the inspection. 
                 this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
                 this.saveInspectionRowRequestDTO.ipCrit = [];

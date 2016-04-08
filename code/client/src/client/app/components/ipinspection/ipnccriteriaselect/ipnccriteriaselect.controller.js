@@ -205,6 +205,8 @@ class IpnccriteriaselectController extends NonConformanceController {
         //Get each criteria as a NC Defect letter. Serialized may have multiple rows per criteria/defect
         let prevCrit = {};
         var uniqueCriteriaList = [];
+        //JPC 4/8/16 ID#31949 Sort criteria by critCode, critSn, and critType so finding unique list works.
+        this.sortSelectedByCriteria();
         this.selectedCriteria.forEach(row => {   
             var crit = {
                 critCode: row.critCode, 
@@ -228,6 +230,7 @@ class IpnccriteriaselectController extends NonConformanceController {
                 uniqueCriteriaList.push(row);                     
             }             
         });
+        $log.info('GenerateNC, unique Criteria selected: ', uniqueCriteriaList);
         if (this.ipRecordData.ipTypeObj.critInstToNc === 'T') {
             //Get instructions for each unique criteria.
             let insturctionsListRequest = {
@@ -379,7 +382,33 @@ class IpnccriteriaselectController extends NonConformanceController {
     clickHideWarning(){
         $log.info('clickHideWarning');
         angular.element('#warningMess').modal('hide');
-    }        
+    }  
+    sortSelectedByCriteria() {  //JPC 4/6/16 ID#31949
+        this.selectedCriteria.sort((a,b) =>{
+            let v1 = 0;
+            if (a.critCode > b.critCode){
+                v1 = 1;
+            }
+            if (a.critCode < b.critCode){
+                v1 = -1;
+            }
+            if (v1 === 0) {
+                let v2 = a.critSN - b.critSN;
+                if (v2 === 0) {
+                    if(a.critType > b.critType){
+                        return 1;
+                    }
+                    if (a.critType < b.critType){
+                        return -1;
+                    }
+                    return 0;
+                } else {
+                    return v2;
+                }
+            } 
+            return v1;
+        });                  
+    }      
 }
 
 export default IpnccriteriaselectController;
