@@ -332,6 +332,8 @@ public class NonconformanceDAO extends BaseDAO {
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
         
+        NclineHist nclineHist = new NclineHist();
+
         try {
             //Delete child ncSerialCreate records 
             Query query = session.createQuery("delete NcSerialCreate where ncsn = :ncsn and ncLetter = :ncLetter and businessUnit = :businessUnit");
@@ -341,7 +343,10 @@ public class NonconformanceDAO extends BaseDAO {
             query.executeUpdate();
             
             session.delete(ncl);
-
+            //JPC 4/8/16 ID#32239 mark letter as deleted in audit trail.
+            BeanUtils.copyProperties(ncl, nclineHist);
+            nclineHist.setIsLetterDeleted("T");
+            session.save(nclineHist);            
 
             tx.commit();
             session.close();
