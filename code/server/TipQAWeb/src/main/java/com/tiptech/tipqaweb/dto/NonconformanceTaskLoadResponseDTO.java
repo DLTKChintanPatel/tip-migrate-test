@@ -7,16 +7,16 @@ import java.util.List;
 
 public class NonconformanceTaskLoadResponseDTO extends BaseDTO{
     
-    private List<String> expiredSkillLevels;
+    private List<String> skillLevels;
     private List<TaskPlanDataDTO> taskPlanData;
     private List<String> approvalGroups;
     
-    public List<String> getExpiredSkillLevels() {
-        return expiredSkillLevels;
+    public List<String> getSkillLevels() {
+        return skillLevels;
     }
 
-    public void setExpiredSkillLevels(List<String> expiredSkillLevels) {
-        this.expiredSkillLevels = expiredSkillLevels;
+    public void setSkillLevels(List<String> skillLevels) {
+        this.skillLevels = skillLevels;
     }
     
     public List<TaskPlanDataDTO> getTaskPlanData() {
