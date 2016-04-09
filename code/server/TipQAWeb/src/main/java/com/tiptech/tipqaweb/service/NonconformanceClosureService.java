@@ -155,6 +155,7 @@ public class NonconformanceClosureService {
         
         Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
         nonconformToUpdate.setNcWhoResp(request.getNcWhoResp());
+        nonconformToUpdate.setRevision(nonconformToUpdate.getRevision() + 1); //lgh - 4/9/2016 - 32305
         result = nonconformanceClosureDAO.commitChanges(nonconformToUpdate);
         if(result) {
             /**Save Audit Trail */
