@@ -216,6 +216,10 @@ class NcCreateController extends NonConformanceController {
                             "modLinkFrom": null
                         });
                     }
+                    if (!this.isSerialized && this.ncData.ncQtyNc == 1){  //JPC 4/9/16 ID#32317 per jmw if non-serialized qty of 1 then auto set new letter qtys. 
+                        this.ncLineItem.lineQty = 1;
+                        this.ncLineItem.defectQty = 1;
+                    }
                     this.createNCData(this.ncData);
                 }
                 if (!this.fromIP) {  //Codes are already loaded in refresh method after NC generation from IP. 
@@ -461,6 +465,11 @@ class NcCreateController extends NonConformanceController {
                 "serialNumber": this.ncSerial[0].SerialNumber
             });
         }
+        if (!this.isSerialized && this.ncData.ncQtyNc == 1){  //JPC 4/9/16 ID#32317 per jmw if non-serialized qty of 1 then auto set new letter qtys. 
+            this.ncLineItem.lineQty = 1;
+            this.ncLineItem.defectQty = 1;
+        }
+        
         this.ncData.ncline.push(jQuery.extend(true, {}, this.ncLineItem));
         this.letterHighest = this.ncLineItem.ncLetter;
         this.updateNCValues();
