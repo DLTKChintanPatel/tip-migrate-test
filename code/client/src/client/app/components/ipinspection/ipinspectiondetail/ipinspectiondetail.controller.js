@@ -74,6 +74,8 @@ class IpinspectiondetailController extends IpInspectionController {
         this.currentRowIsReadOnly = false;
         this.isCollapsed = true;  //Insert Criteria insert instructions box. 
         
+        this.StopNav = false;
+        
         //Current criteria row selected.  Master criteria records vs child measurement records.
         this.currentCriteria = {
             critCode: "",
@@ -173,11 +175,15 @@ class IpinspectiondetailController extends IpInspectionController {
     saveButtonClick() {
         if(!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
             this.saveInspection().then(result =>{
-                this.NavBack();       //JPC 3/10/16 ID#31994            
+                if(!this.StopNav){
+                    this.NavBack();       //JPC 3/10/16 ID#31994 
+                } else{
+                    this.StopNav = false;
+                }              
             })
         } else {
-            this.NavBack();       //JPC 3/10/16 ID#31994                       
-        }       
+            this.NavBack();       //JPC 3/10/16 ID#31994
+        }
     }
 
     inspectionCompleteClick() {
@@ -534,11 +540,15 @@ class IpinspectiondetailController extends IpInspectionController {
         //this.entryStateParameters.ipsn = this.ipInspection.ipsn;
         if(!this.ipInspection.isIpClosed() && !this.recordIsViewOnly){   //Don't save a completed inspection.   
             this.saveInspection().then(result =>{
-        		this.navToShowHeader();                
+                if(!this.StopNav){
+                    this.navToShowHeader();
+                } else{
+                    this.StopNav = false;
+                }                    
             })
         } else {
-      		this.navToShowHeader();                
-        }
+            this.navToShowHeader();
+       }
     }   
     navToShowHeader(){
         $log.info("navToShowHeader");
@@ -1233,6 +1243,8 @@ class IpinspectiondetailController extends IpInspectionController {
         //Validate user has entered in a Defect Code.
         var currentDefectCode = e.newData.defectCode ? e.newData.defectCode : e.oldData.defectCode ? e.oldData.defectCode : "";   
         if (e.key.measureFailQty > 0 && currentDefectCode.length == 0) {
+            //Set StopNav to true so we don't try to navigate off the screen while a modal message is displayed
+            this.StopNav = true;
             this.warningMessage = "A Defect Code is required for this Criteria.";
             $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
             angular.element('#warningMess').modal('show');                        
@@ -1450,7 +1462,8 @@ class IpinspectiondetailController extends IpInspectionController {
                 // angular.merge(this.rowDelta, e.data);
                 // this.changedRow = e.key;  //Since the key is the entire row.
                 //JPC 4/8/16 ID#32175 if these fields are updated then calculate inspection qtys.  
-                if (angular.isDefined(e.data.serialNumber) || angular.isDefined(e.data.attribute) || angular.isDefined(e.data.measure)) {
+                //mwi 4/9/16 ID#32323 added piece to the list of fields to check
+                if (angular.isDefined(e.data.serialNumber) || angular.isDefined(e.data.attribute) || angular.isDefined(e.data.measure) || angular.isDefined(e.data.piece)) {
                     this.calculateInspectionPassAndNcrQtysFromCriteria();
                 }                 
             },
@@ -1707,6 +1720,7 @@ class IpinspectiondetailController extends IpInspectionController {
     clickHideWarning(){
         $log.info('clickHideWarning');
         angular.element('#warningMess').modal('hide');
+        this.StopNav = false;
     }    
 }
 
