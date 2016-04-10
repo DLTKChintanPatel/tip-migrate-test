@@ -86,7 +86,7 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
     onclickSelectLogin() {
         $log.info('Assigned User: ' + this.selectedUserId);
         if(this.ncData != null){
-            this.ncData.loginId = this.selectedUserId;
+            //this.ncData.loginId = this.selectedUserId; //lgh - 4/10/2016 - 32320: shouldn't assign to loginId. Used on the server to set whoModified.
             if(this.ncData.ncWhoResp != this.selectedUserId){
                 this.ncData.lastEscLoginid = "";
                 this.ncData.escsn = 0;
