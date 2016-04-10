@@ -67,6 +67,46 @@ class NcCreateController extends NonConformanceController {
             this.standardDispData = null;
             this.standardDispGridConfiguration = null;
             this.standardDispModalValue = null;
+            
+            //JPC 4/10/16 ID#31953 red-borders
+            this.focusId = "";
+            this.validations = {
+                lineQty: {
+                    required: true,
+                    invalid: false,
+                    tooltip: ""
+                },
+                defectQty: {
+                    required: true,
+                    invalid: false,
+                    tooltip: ""
+                },
+                defectLocation: {
+                    required: false,
+                    invalid: false,
+                    tooltip: ""
+                },
+                defectCode: {
+                    required: true,
+                    invalid: false,
+                    tooltip: ""
+                },    
+                ncDescription: {
+                    required: true,
+                    invalid: false,
+                    tooltip: ""  
+                },     
+                referenceDesignator: {
+                    required: true,
+                    invalid: false,
+                    tooltip: ""
+                },   
+                allocateDeallocate: {
+                    required: true,
+                    invalid: false,
+                    tooltip: ""
+                }            
+            }
                         
             this.currentNumber = 0;
             this.letterHighest = 'A';
@@ -542,6 +582,7 @@ class NcCreateController extends NonConformanceController {
             }
             this.ncDataLoaded = true;
             this.getStandardDispGridAndData(); //JPC 3/8/16 ID#31955 Load standard dispostion data one time when the NC loads.
+            this.setupRedborders();  //JPC 4/10/16 ID#31953 Setup red-border validations.
         });
     }
     
@@ -578,6 +619,8 @@ class NcCreateController extends NonConformanceController {
         }
         //JPC 3/8/16 ID#31955 Load standard dispostion data one time when the NC loads. 
         this.getStandardDispGridAndData();
+        //JPC 4/10/16 ID#31953 Setup red-border validations. 
+        this.setupRedborders();
 
         if (!this.objectIsEmpty(this.ncLineItem)) {
             this.currentNumber = 0;
@@ -777,6 +820,11 @@ class NcCreateController extends NonConformanceController {
     
     validate(data) {
         let message = '';
+        //JPC 4/10/16 ID#31953 reset validation state. 
+        for (var obj in this.validations) {
+            this.validations[obj].invalid = false;
+            this.validations[obj].tooltip = ""
+        };
         for (let i = 0; i < data.serialMaster.length; i++) {
             let found = false;
             for (let x = 0; x < data.serialCreate.length && !found; x++) {
@@ -786,6 +834,9 @@ class NcCreateController extends NonConformanceController {
             }
             if (!found) {
                 message = message.concat(`You have not allocated ${data.serialMaster[i].serialNumber} to a letter yet.\n`);
+                this.validations.allocateDeallocate.invalid = true;
+                this.validations.allocateDeallocate.tooltip = "Please allocate remaining serial numbers to a Letter.";
+                this.focusId = "allocateDeallocate"; 
             }
         }
         let sumLineQty = 0;
@@ -793,30 +844,57 @@ class NcCreateController extends NonConformanceController {
             sumLineQty += data.ncline[i].lineQty;
             if (!data.ncline[i].defectCode) {
                 message = message.concat(`Defect code is blank for letter ${data.ncline[i].ncLetter}\n`);
+                this.validations.defectCode.invalid = true; 
+                this.validations.defectCode.tooltip = "Enter a Defect Code.";
+                this.focusId = "defectCode";
             }
-            if (!data.ncline[i].defectLocation) {
+            //JPC 4/9/16 ID#31953 only validate defect location based on nctype param. 
+            let param = this.ncData.ncTypeObject.defLocValidate;
+            let defLocValidate = (param == "V") || (param == "L"); 
+            if (defLocValidate && !data.ncline[i].defectLocation) {
                 message = message.concat(`Defect location is blank for letter ${data.ncline[i].ncLetter}\n`);
+                this.validations.defectLocation.invalid = true; 
+                this.validations.defectLocation.tooltip = "Enter a Defect Location.";
+                this.focusId = "defectLocation";
             }
             if (!data.ncline[i].description) {
                 message = message.concat(`Nonconformance description is blank for letter ${data.ncline[i].ncLetter}\n`);
-            }           
+                this.validations.ncDescription.invalid = true; 
+                this.validations.ncDescription.tooltip = "Enter a nonconformance description.";
+                this.focusId = "ncDescription";
+            } 
             if (this.isSerialized && data.ncline[i].serials.length < 1) {
                 message = message.concat(`You have not allocated any serials for letter ${data.ncline[i].ncLetter}\n`);
-            }            
+                this.validations.allocateDeallocate.invalid = true;
+                this.validations.allocateDeallocate.tooltip = "Please allocate a serial number to this Letter.";
+                this.focusId = "allocateDeallocate"; 
+            }
             if (data.ncline[i].defectQty < data.ncline[i].lineQty) {
                 message = message.concat(`Defect Quantity must be greater than or equal to Quantity for letter ${data.ncline[i].ncLetter}\n`);                
+                this.validations.defectQty.invalid = true; 
+                this.validations.defectQty.tooltip = "Enter a Defect Quantity.";
+                this.focusId = "defectQty";
             }
             if (!this.isSerialized) {
                 if (data.ncline[i].lineQty <= 0) {
                     message = message.concat(`Quantity must be greater than zero for letter ${data.ncline[i].ncLetter}\n`);                                    
+                    this.validations.lineQty.invalid = true; 
+                    this.validations.lineQty.tooltip = "Enter a Quantity.";
+                    this.focusId = "lineQty";
                 }    
                 if (data.ncline[i].lineQty > this.ncData.ncQtyNc) {
                     message = message.concat(`Quantity must be equal to or less than the quantity Nonconforming (${data.ncQtyNc}) for letter ${data.ncline[i].ncLetter}\n`);                                    
+                    this.validations.lineQty.invalid = true; 
+                    this.validations.lineQty.tooltip = "Enter a Quantity.";
+                    this.focusId = "lineQty";
                 }    
             } 
         }
         if (sumLineQty < this.ncData.ncQtyNc) {
             message = message.concat(`The Sum Quantity of all the lettered line items (Item A, Item B, etc.) must be greater than or equal to the Quantity Nonconforming.\n`);                                                
+            this.validations.lineQty.invalid = true; 
+            this.validations.lineQty.tooltip = "Enter a Quantity.";
+            this.focusId = "lineQty";
         }
         
         if (message != '') {
@@ -826,7 +904,11 @@ class NcCreateController extends NonConformanceController {
         return message == '';
     }
     clickHideMessage() {
-        angular.element('#userMessage').modal('hide');        
+        angular.element('#userMessage').modal('hide');
+        if (this.focusId) {        
+            $('#'+this.focusId).focus();
+            this.focusId = "";
+        }
     }    
     //mob 3/31/16 #32187
     clickNavBackMessage() {
@@ -945,6 +1027,19 @@ class NcCreateController extends NonConformanceController {
             }
         }
         this.defectCode.defLongDesc = defectDesc;
+    }
+    //JPC 4/10/16 ID#31953 set red-borders on required fields using types/setup parameters and business rules. 
+    setupRedborders() {
+        let canEdit = !this.recordIsViewOnly;
+        
+        this.validations.lineQty.required = !this.isSerialized && canEdit;
+        this.validations.defectQty.required = true && canEdit;
+        this.validations.defectCode.required = true && canEdit;
+        let r = this.ncData.ncTypeObject.defLocValidate == "V" || this.ncData.ncTypeObject.defLocValidate == "L";
+        this.validations.defectLocation.required = r && canEdit;
+        this.validations.ncDescription.requried = true && canEdit;
+        this.validations.referenceDesignator.required = this.ncData.ncTypeObject.forceReferenceDesig == "T" && canEdit; 
+        this.validations.allocateDeallocate.required = this.isSerialized && canEdit && this.ncSerial.length > 1;
     }    
 }
 

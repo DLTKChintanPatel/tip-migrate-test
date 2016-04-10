@@ -22,6 +22,15 @@
 .lightgray-background{
     background-color: lightgray;
 }
+/* JPC 4/10/16 ID#31953 red boarder and validation styles.*/
+.required-field {
+  border-color: red !important;
+  border-width: 1px !important;    
+}
+.invalid-label {
+    color: red;
+}
+
 #app-container{
   width:984px;
   height:465px;
