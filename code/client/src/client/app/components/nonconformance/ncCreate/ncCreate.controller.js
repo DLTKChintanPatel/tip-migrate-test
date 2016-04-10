@@ -265,11 +265,6 @@ class NcCreateController extends NonConformanceController {
                 this[obj] = $stateParams.ncCreateObj[obj];
             }
             this.ncCreateService = NCCreateService;
-            
-            //mob 4/10/16 #32260: When coming back to the page again after being rerouted (such as from ncHeader or ncSerialNumbersAllocateCreat)
-            // with the copy of ncCreateObj, we need to bind the events and services to the new object.  
-            this.dataService = dataService;
-            this.standardDispGridConfiguration = this.getStandardDispGridConfig(this.ncData.ncTypeObject.useFctryStdDsp);
         }
         
         this.setupAttachBars(this.descriptionAttachSettings); //lgh: not sure why there isn't an activate() method
