@@ -54,8 +54,8 @@
         </div>
         <div class='col-sm-4'>
           <input type="text" style="width:65px;" readonly class="form-control input-sm" id="txtStepOrder" ng-model="vm.ipInspection.stepOrder">
-          <label for="txtOperationCode" class='input-sm '>Operation Code:</label>
-          <input type="text" style="width:65px;" readonly class="form-control input-sm" id="txtOperationCode" ng-model="vm.ipInspection.operationCode">
+          <label for="txtSubStepOrder" class='input-sm '>Sub Step Order:</label>
+          <input type="text" style="width:65px;" readonly class="form-control input-sm" id="txtSubStepOrder" ng-model="vm.ipInspection.subStepOrder">
         </div>
         <div class='col-sm-2 text-right'>
           <label for="txtDrawingRev" class='input-sm '>Drawing Revision:</label>
@@ -66,10 +66,10 @@
       </div>
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtCommodityCode" class='input-sm '>Commodity Code:</label>
+          <label for="txtOperationCode" class='input-sm '>Operation Code:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtCommodityCode" ng-model="vm.ipInspection.commRefNumber">
+          <input type="text" style="width:65px;" readonly class="form-control input-sm" id="txtOperationCode" ng-model="vm.ipInspection.operationCode">
         </div>
         <div class='col-sm-2 text-right'>
           <label for="txtInspectionStyle" class='input-sm '>Inspection Style:</label>
@@ -80,10 +80,10 @@
       </div>
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtPartyCriticality" class='input-sm '>Part Criticality Code:</label>
+          <label for="txtCommodityCode" class='input-sm '>Commodity Code:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtPartyCriticality" ng-model="vm.ipInspection.partCriticalityCode">
+          <input type="text" readonly class="form-control input-sm" id="txtCommodityCode" ng-model="vm.ipInspection.commRefNumber">
         </div>
         <div class='col-sm-2 text-right'>
           <label for="txtInspectionType" class='input-sm '>Inspection Type:</label>
@@ -94,10 +94,10 @@
       </div>
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtLocationCode" class='input-sm '>Location Code:</label>
+          <label for="txtPartyCriticality" class='input-sm '>Part Criticality Code:</label>
         </div>
         <div class='col-sm-3'>
-          <input type="text" readonly class="form-control input-sm" id="txtLocationCode" ng-model="vm.ipInspection.location">
+          <input type="text" readonly class="form-control input-sm" id="txtPartyCriticality" ng-model="vm.ipInspection.partCriticalityCode">
         </div>
         <div class='col-sm-3 text-right'>
           <label for="txtInspectionStarted" class='input-sm '>Date Inspection Started:</label>
@@ -108,10 +108,10 @@
       </div>
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtWarehouse" class='input-sm '>Warehouse:</label>
+          <label for="txtLocationCode" class='input-sm '>Location Code:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtWarehouse" ng-model="vm.ipInspection.warehouse">
+          <input type="text" readonly class="form-control input-sm" id="txtLocationCode" ng-model="vm.ipInspection.location">
         </div>
         <div class='col-sm-2 text-right'>
           <label for="txtStartedBy" class='input-sm '>Started By:</label>
@@ -122,10 +122,10 @@
       </div>
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtProgramCode" class='input-sm '>Program Code:</label>
+          <label for="txtWarehouse" class='input-sm '>Warehouse:</label>
         </div>
         <div class='col-sm-4'>
-          <input type="text" readonly class="form-control input-sm" id="txtProgramCode" ng-model="vm.ipInspection.programCode">
+          <input type="text" readonly class="form-control input-sm" id="txtWarehouse" ng-model="vm.ipInspection.warehouse">
         </div>
         <div class='col-sm-2 text-right'>
           <label for="txtFactoryCode" class='input-sm '>Factory Code:</label>
@@ -135,7 +135,13 @@
         </div>
       </div>
       <div class="row">
-        <div class='col-sm-8 text-right'>
+        <div class='col-sm-2 text-right'>
+          <label for="txtProgramCode" class='input-sm '>Program Code:</label>
+        </div>
+        <div class='col-sm-4'>
+          <input type="text" readonly class="form-control input-sm" id="txtProgramCode" ng-model="vm.ipInspection.programCode">
+        </div>  
+        <div class='col-sm-2 text-right'>
           <label></label>
         </div>
         <div class='col-sm-4'>

@@ -339,8 +339,10 @@ class NcTaskPlanController extends NonConformanceController {
 
         $log.info('clickedCell: dataField, data ', [dataField, data]);
 
-        //mob 4/5/16 # 32249: Should return valid skills and not the expired ones.
-        const hasSkillz = (data.skillLevel != null) && (this.vm.skillLevels.indexOf(data.skillLevel) >= 0);
+        //mob 4/5/16 # 32249/32250: skillLevels is the list of valid Skill Levels (obtained, non-expired).
+        //if selectedTaskPlan.skillLevel is null, it means user doesn't need be check for any expired skills.
+        //if selectedTaskPlan.skillLevel is NOT null, then it should be one of the skill in skillLevels to be considered as valid.
+        const hasSkillz = (data.skillLevel == null) || (this.vm.skillLevels.indexOf(data.skillLevel) >= 0);
 
         if (angular.equals(dataField, 'inspectCompleteBool')) {
             if (data.inspectCompleteIsEditable) {
@@ -436,15 +438,17 @@ class NcTaskPlanController extends NonConformanceController {
         $log.info('NcTaskPlanController::onSelectionChanged e', e);        
         this.selectedTaskPlan = e.selectedRowsData[0];
         
-        //mob 4/5/16 # 32249: Should return valid skills and not the expired ones.
-        const hasSkillz = (this.selectedTaskPlan.skillLevel != null) && (this.vm.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) >= 0);
+        //mob 4/5/16 # 32249/32250: skillLevels is the list of valid Skill Levels (obtained, non-expired).
+        //if selectedTaskPlan.skillLevel is null, it means user doesn't need be check for any expired skills.
+        //if selectedTaskPlan.skillLevel is NOT null, then it should be one of the skill in skillLevels to be considered as valid.
+        const hasSkillz = (this.selectedTaskPlan.skillLevel == null) || (this.vm.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) >= 0);
 
         if (hasSkillz) {
             $log.info('user has appropriate skill level');
         } else {
             this.vm.currentRowIsReadOnly = true;   
             this.vm.resultAttachSettings.isViewOnly = true;                                      
-            if (this.vm.selectTask) {  //mob 4/5/16 # 32249: Only show the message on row select in the grid and not during page load.
+            if (this.vm.selectTask) {  //mob 4/5/16 # 32249: Only show the message on row select in the grid and not during initial page load (constructor).
                 $log.info('user does not have appropriate skill level', [this.selectedTaskPlan.skillLevel, this.vm.skillLevels]);
                 this.vm.warningMessage = `This ${this.selectedTaskPlan.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`;
                 angular.element('#warningMess').modal('show');

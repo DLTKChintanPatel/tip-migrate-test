@@ -323,6 +323,8 @@ class NcClosureController extends NonConformanceController {
                         }
 
                         if (response.data && response.data.closeMtsn && response.data.revision) {
+                            this.currentLineLetter.revision = response.data.revision;
+                            this.currentLineLetter.closeMtsn = response.data.closeMtsn;                            
                             deferred.resolve(true);
                         } else {
                             $log.error('Success was false but there was no error. This is something to look into...', response);

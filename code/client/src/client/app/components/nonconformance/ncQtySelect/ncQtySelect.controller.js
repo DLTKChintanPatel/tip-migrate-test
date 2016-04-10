@@ -7,6 +7,7 @@ class NcQtySelectController extends NonConformanceController {
         super('ncQtySelect', dataService, $state, $q, $scope);
         
         //If this is called from IP's criteria select for generating an NC, pass along the create data from IP.
+        this.entryStateParams = $stateParams;
         this.nonconformanceListDto = $stateParams.nonconformanceListDto;
         this.ipStateData = $stateParams.ipStateData;
         this.fromIP = $stateParams.ipStateData != null;
@@ -45,7 +46,11 @@ class NcQtySelectController extends NonConformanceController {
 
     onClickCancel() {
         $log.info('Cancel Onclick');
-        this.navigateToList();
+        if (this.fromIP) {  //JPC 4/7/16 ID#31949 go back to ip detail.
+            this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData.ipDetailEntryStateParameters });
+        } else {
+            this.navigateToList();
+        }
     }
     onClickCreateNc() {
         $log.info('Create NC Onclick');
@@ -72,7 +77,10 @@ class NcQtySelectController extends NonConformanceController {
                     inspectionQty: this.inspectionQty,
                     ncQty: this.ncQty
                 };
-            }            
+            }   
+            if (this.fromIP && this.canCompleteIP()) {  //JPC 4/7/16 ID#31949 
+                this.completeIP();
+            }         
             this.navigateToCreate(null, this.nonconformanceListDto, null, this.ipStateData);
         } else {
             angular.element('#errorMess').modal('show');        
@@ -81,7 +89,15 @@ class NcQtySelectController extends NonConformanceController {
     clickHideError() {
         angular.element('#errorMess').modal('hide');        
     }
-
+    canCompleteIP() {  //JPC 4/7/16 ID#31949
+        return this.ipStateData.allCriteriaUsed;        
+    }
+    completeIP() {  //JPC 4/7/16 ID#31949
+        this.ipStateData.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
+        this.ipStateData.saveInspectionRowRequestDTO.isSaving = true;                   
+        this.ipStateData.saveInspectionRowRequestDTO.isCompleting = true;
+        this.dataService.saveInspection(this.ipStateData.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.            
+    }
 }
 
 export default NcQtySelectController;
