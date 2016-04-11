@@ -424,7 +424,12 @@ class NcTaskPlanController extends NonConformanceController {
                     }
                 });
         }else{
-            this.navigateToClosure();
+            var isCompleteAndAutoClose = this.ncTaskPlanService.isTaskPlanComplete(this.gridDataSourceConfiguration, this.isAutoCloseAfterTaskPlan);
+            if (isCompleteAndAutoClose) {
+                this.navigateToClosure(null, true);
+            } else {
+               this.navigateToClosure();
+            }
         }        
     }
     
