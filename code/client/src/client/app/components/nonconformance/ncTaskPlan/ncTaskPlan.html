@@ -41,7 +41,7 @@
         <div class="col-xs-6">
             <form>
                 <div class="form-group margin2">
-                    <h5 class="margin2"> Disposition Task Instructions</h5>
+                    <h5 class="margin2">Disposition Task Instructions</h5>
                     <textarea class="form-control" rows="3" readonly id="inputDispositionTaskInstructions" ng-model="vm.dispositionTaskInstructionsMemo"></textarea>
                 </div>
             </form>
@@ -49,8 +49,9 @@
         <div class="col-xs-6">
             <form>
                 <div class="form-group margin2">
-                    <h5 class="margin2">Results</h5>
-                    <textarea class="form-control" ng-readonly="vm.resultsMemoIsReadOnly" rows="3" id="inputResults" ng-model="vm.resultsMemo" ng-change="vm.isRowUpdated = true"></textarea>
+                    <h5 class="margin2" ng-class="{'invalid-label': vm.validations.resultsMemo.invalid}">Results</h5>
+                    <textarea class="form-control" ng-class="{'required-field': vm.validations.resultsMemo.required}" ng-readonly="vm.resultsMemoIsReadOnly" rows="3" id="resultsMemo" 
+                        ng-model="vm.resultsMemo" ng-change="vm.isRowUpdated = true" ng-attr-title="{{vm.validations.resultsMemo.tooltip}}"></textarea>
                 </div>
             </form>
         </div>

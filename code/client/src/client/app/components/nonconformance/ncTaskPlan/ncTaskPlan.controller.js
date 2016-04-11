@@ -97,8 +97,19 @@ class NcTaskPlanController extends NonConformanceController {
         this.ncTaskPlanService = ncTaskPlanService;
         this.ncGridConfiguration = null;
         this.gridDataSourceConfiguration = null;
-        this.getNCTaskPlan();
         
+        //JPC 4/10/16 ID#31953 red-borders
+        this.focusId = "";
+        this.validations = {
+            resultsMemo: {
+                required: false,
+                invalid: false,
+                tooltip: ""
+            }
+        }        
+        
+        this.getNCTaskPlan();
+                
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
@@ -127,6 +138,7 @@ class NcTaskPlanController extends NonConformanceController {
                 this.skillLevels = nonconformanceTaskLoadResponseDtoData.skillLevels;
                 this.gridDataSourceConfiguration = nonconformanceTaskLoadResponseDtoData.taskPlanData;
                 this.ncGridConfiguration = this.gridConfiguration;
+                this.setupRedborders();  //JPC 4/11/16 ID#31953 Setup red-border validations.
             });
     }
     
@@ -409,7 +421,7 @@ class NcTaskPlanController extends NonConformanceController {
         // If all rows pass this condition then the Task Plan is complete and
         // return back to the calling form (NC Closure screen) that the Task Plan is complete. �(i.e. taskPlanComplete = true).
         //mwi 4/11/2016 #32251 We need to check that the row has been updated before we try to save.  If no changes have been made,
-        //there is no reason to save.  This causes unneeded revision changes and causes the completed/inspected dates to clear out. 
+        //there is no reason to save.  This causes unneeded revision changes and causes the completed/inspected dates to clear out.         
         if(this.isRowUpdated){
             const currentRow = this.getCurrentlySelectedRow();
             this.saveData(currentRow)
@@ -432,7 +444,7 @@ class NcTaskPlanController extends NonConformanceController {
             }
         }        
     }
-    
+        
     onContentReady(e) {
         $log.info('NcTaskPlanController::onContentReady', e);
         const selectedRowKeys = e.component.getSelectedRowKeys();
@@ -445,6 +457,26 @@ class NcTaskPlanController extends NonConformanceController {
     }
     
     onSelectionChanged(e) {
+        //JPC 4/11/16 ID#31953 reset validation state. 
+        for (var obj in this.vm.validations) {
+            this.vm.validations[obj].invalid = false;
+            this.vm.validations[obj].tooltip = ""
+        };
+        //After Edit validations:
+        if (!this.vm.recordIsViewOnly && (e.currentDeselectedRowKeys.length > 0)) { 
+            let prevKey = e.currentDeselectedRowKeys[0];
+            if (this.vm.nonconformCloseResponseDto.ncType.mustEnterTaskResults != "N") {
+                if (!this.vm.resultsMemo && (prevKey.taskCompleteBool || prevKey.inspectCompleteBool)) {
+                    this.vm.validations.resultsMemo.invalid = true;
+                    this.vm.validations.resultsMemo.tooltip = "Please enter in a Results Comment.";
+                    this.vm.focusId = "resultsMemo";
+                    this.vm.warningMessage = "Please enter in a Results Comment for Task Code ".concat(prevKey.taskCode);
+                    angular.element('#warningMess').modal('show');   
+                    //$("#gridContainer").dxDataGrid('instance').selectRows(prevKey, false);                        
+                }
+            }
+        }
+
         this.vm.currentRowIsReadOnly = false;
         $log.info('NcTaskPlanController::onSelectionChanged e', e);        
         this.selectedTaskPlan = e.selectedRowsData[0];
@@ -525,8 +557,19 @@ class NcTaskPlanController extends NonConformanceController {
                 }
             });
     }
+    //JPC 4/11/16 ID#31953 set red-borders on required fields using types/setup parameters and business rules. 
+    setupRedborders() {
+        let canEdit = !this.recordIsViewOnly;
+
+        let r = this.nonconformCloseResponseDto.ncType.mustEnterTaskResults != "N";
+        this.validations.resultsMemo.required = r && canEdit;
+    }      
     clickHideMessage() {
-        angular.element('#warningMess').modal('hide');        
+        angular.element('#warningMess').modal('hide'); 
+        if (this.focusId) { //JPC 4/11/16 ID#31953 set focus for validation.        
+            $('#'+this.focusId).focus();
+            this.focusId = "";
+        }              
     }     
 }
 

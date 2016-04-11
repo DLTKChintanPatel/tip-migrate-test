@@ -131,6 +131,16 @@ class NcClosureController extends NonConformanceController {
         this.isReassignDisabled = false;
         this.isProcessDisabled = false;
         this.isSerialized = false;
+        
+        //JPC 4/11/16 ID#31953 red-borders
+        this.focusId = "";
+        this.validations = {
+            closureComments: {
+                required: false,
+                invalid: false,
+                tooltip: ""
+            }
+        }        
 
         var nonconformCloseRequestDto = new NonconformCloseRequestDto();
 
@@ -148,7 +158,7 @@ class NcClosureController extends NonConformanceController {
 	               angular.element('#userMessage').modal('show');
                 }               
                 
-                this.domain.setNonconformCloseResponseDto(response);
+                this.domain.setNonconformCloseResponseDto(response);                
                 this.bindMainScreenData();
                 this.updateMemoFields();
                 $log.info('autoprocess check');
@@ -190,6 +200,8 @@ class NcClosureController extends NonConformanceController {
             //The listing screen passes over the ncNumber and businessUnit of the selected row.
             //Using that data and the loginId & security groups from the current logged in user,
             //call the getNonconformanceClosureInfo server service and use the NonconformCloseResponseDTO to populate the screen .
+
+            this.setupRedborders();  //JPC 4/11/16 ID#31953 Setup red-border validations.
 
             this.setupAttachBars(this.dispositionAttachSettings);
             this.setupAttachBars(this.closureAttachSettings);            
@@ -405,6 +417,39 @@ class NcClosureController extends NonConformanceController {
         this.clickProcess = () => {
             $log.info('clickProcess');
             
+            //JPC 4/11/16 ID#31953 reset validation state. 
+            for (var obj in this.validations) {
+                this.validations[obj].invalid = false;
+                this.validations[obj].tooltip = "";
+            };
+            this.userMessage = "";
+            
+            this.lineLetters.forEach(line =>{
+                if (this.domain.nonconformCloseResponseDto.ncType.mustEnterClosureComment != "N") {
+                    let fail = false;
+                    if ((line.ncLetter + line.lineNumber) === this.letterCurrent) {
+                        if (!this.closureComments) {
+                            fail = true;
+                        }     
+                    } else {
+                        if (line.closeMtsn <= 0) {
+                            fail = true;
+                        }
+                    }
+                    if (fail) {
+                        this.validations.closureComments.invalid = true; 
+                        this.focusId = "closureComments";                        
+                        if (this.domain.nonconformCloseResponseDto.ncType.mustEnterClosureComment === "M") {
+                            this.validations.closureComments.tooltip = "Missing closure comment";
+                            this.userMessage = "Warning: A closure comment is missing for letter ".concat(line.ncLetter).concat(line.lineNumber).concat(" \n");
+                        } else if (this.domain.nonconformCloseResponseDto.ncType.mustEnterClosureComment === "P") {
+                            this.validations.closureComments.tooltip = "A closure comment is required";
+                            this.userMessage = "A closure comment is required for letter ".concat(line.ncLetter).concat(line.lineNumber).concat(" \n");
+                        }
+                    }    
+                }                
+            });
+                    
             var totalPhysicalQty = 0;
             
             this.lineLetters.forEach(line =>{
@@ -417,8 +462,10 @@ class NcClosureController extends NonConformanceController {
             
             if (totalPhysicalQty != this.ncQtyNc) {
                 this.userMessage = "Total closure quantity must be equal to quantity nonconforming.";
+            }
+            if (this.userMessage) {
                 angular.element('#userMessage').modal('show');                     
-                return;    
+                return;                    
             }
             
             this.processNonconformance().then(response => {
@@ -592,8 +639,18 @@ class NcClosureController extends NonConformanceController {
         };
         this.clickHideMessage = () => {
             angular.element('#userMessage').modal('hide');   
+            if (this.focusId) { //JPC 4/11/16 ID#31953 set focus for validation.        
+                $('#'+this.focusId).focus();
+                this.focusId = "";
+            }
         }  
-        
+        //JPC 4/11/16 ID#31953 set red-borders on required fields using types/setup parameters and business rules. 
+        this.setupRedborders = () => {
+            let canEdit = !this.recordIsViewOnly; 
+            
+            let r = this.domain.nonconformCloseResponseDto.ncType.mustEnterClosureComment != "N" != "N";
+            this.validations.closureComments.required = r && canEdit;
+        }          
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");

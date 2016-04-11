@@ -219,8 +219,10 @@
             </div>
             <div class="row">
                 <div class="col-sm-12 no-pad-left">
-                    <label for="">Closure Comments</label>
-                    <textarea type="" class="form-control input-sm" rows="3" id="" placeholder="" ng-model="vm.closureComments" ng-readonly="vm.isClosureCommentsReadonly || vm.recordIsViewOnly"></textarea>
+                    <label for="" ng-class="{'invalid-label': vm.validations.closureComments.invalid}">Closure Comments</label>
+                    <textarea type="" class="form-control input-sm" rows="3" id="closureComments" placeholder="" ng-model="vm.closureComments" 
+                        ng-class="{'required-field': vm.validations.closureComments.required}" ng-readonly="vm.isClosureCommentsReadonly || vm.recordIsViewOnly"
+                        ng-attr-title="{{vm.validations.closureComments.tooltip}}"></textarea>
                 </div>
             </div>
             <div class="row">

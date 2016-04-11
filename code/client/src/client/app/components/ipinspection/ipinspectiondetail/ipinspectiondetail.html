@@ -78,13 +78,15 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-sm-12">
-                    <span>Result Remarks</span>
+                <div class="col-sm-12" ng-class="{'invalid-label': vm.validations.resultRemarks.invalid}">
+                    <span >Result Remarks</span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-9" id="resultRemarksContainer">
-                    <textarea id="resultsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly" ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly"></textarea>
+                    <textarea id="resultsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks" ng-class="{'required-field': vm.validations.resultRemarks.required}" 
+                        ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly" ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly"
+                        ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                 </div>
                 <div class="col-sm-3">
                     <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark" ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly"> Standard Remark</button>

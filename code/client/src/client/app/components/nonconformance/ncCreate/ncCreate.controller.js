@@ -560,9 +560,9 @@ class NcCreateController extends NonConformanceController {
                         //Do Nothing
                     }
             }
+            this.isSerialized = data.seralized;
             this.refreshViewAfterDataLoad();
             this.ncDataLoaded = true;
-            this.isSerialized = data.seralized;
         });
     }
     
@@ -842,22 +842,20 @@ class NcCreateController extends NonConformanceController {
         let sumLineQty = 0;
         for (let i = 0; i < data.ncline.length; i++) {
             sumLineQty += data.ncline[i].lineQty;
-            if (!data.ncline[i].defectCode) {
+            if (this.validations.defectCode.required && !data.ncline[i].defectCode) {
                 message = message.concat(`Defect code is blank for letter ${data.ncline[i].ncLetter}\n`);
                 this.validations.defectCode.invalid = true; 
                 this.validations.defectCode.tooltip = "Enter a Defect Code.";
                 this.focusId = "defectCode";
             }
             //JPC 4/9/16 ID#31953 only validate defect location based on nctype param. 
-            let param = this.ncData.ncTypeObject.defLocValidate;
-            let defLocValidate = (param == "V") || (param == "L"); 
-            if (defLocValidate && !data.ncline[i].defectLocation) {
+            if (this.validations.defectLocation.required && !data.ncline[i].defectLocation) {
                 message = message.concat(`Defect location is blank for letter ${data.ncline[i].ncLetter}\n`);
                 this.validations.defectLocation.invalid = true; 
                 this.validations.defectLocation.tooltip = "Enter a Defect Location.";
                 this.focusId = "defectLocation";
             }
-            if (!data.ncline[i].description) {
+            if (this.ncData.ncTypeObject.mustEnterNonconformDesc === "P" && !data.ncline[i].description) {
                 message = message.concat(`Nonconformance description is blank for letter ${data.ncline[i].ncLetter}\n`);
                 this.validations.ncDescription.invalid = true; 
                 this.validations.ncDescription.tooltip = "Enter a nonconformance description.";
@@ -869,7 +867,7 @@ class NcCreateController extends NonConformanceController {
                 this.validations.allocateDeallocate.tooltip = "Please allocate a serial number to this Letter.";
                 this.focusId = "allocateDeallocate"; 
             }
-            if (data.ncline[i].defectQty < data.ncline[i].lineQty) {
+            if (this.validations.defectQty.required && (data.ncline[i].defectQty < data.ncline[i].lineQty)) {
                 message = message.concat(`Defect Quantity must be greater than or equal to Quantity for letter ${data.ncline[i].ncLetter}\n`);                
                 this.validations.defectQty.invalid = true; 
                 this.validations.defectQty.tooltip = "Enter a Defect Quantity.";
@@ -905,7 +903,7 @@ class NcCreateController extends NonConformanceController {
     }
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');
-        if (this.focusId) {        
+        if (this.focusId) { //JPC 4/10/16 ID#31953 set focus for validation.        
             $('#'+this.focusId).focus();
             this.focusId = "";
         }
@@ -1033,12 +1031,20 @@ class NcCreateController extends NonConformanceController {
         let canEdit = !this.recordIsViewOnly;
         
         this.validations.lineQty.required = !this.isSerialized && canEdit;
-        this.validations.defectQty.required = true && canEdit;
-        this.validations.defectCode.required = true && canEdit;
-        let r = this.ncData.ncTypeObject.defLocValidate == "V" || this.ncData.ncTypeObject.defLocValidate == "L";
+
+        this.validations.defectQty.required = this.ncData.ncTypeObject.forceDefectQty === "T" && canEdit;
+
+        let r = this.ncData.ncTypeObject.fillDefNew === "V" || this.ncData.ncTypeObject.fillDefNew === "L";
+        this.validations.defectCode.required = r && canEdit;
+
+        r = this.ncData.ncTypeObject.defLocValidate === "V" || this.ncData.ncTypeObject.defLocValidate === "L";
         this.validations.defectLocation.required = r && canEdit;
-        this.validations.ncDescription.requried = true && canEdit;
-        this.validations.referenceDesignator.required = this.ncData.ncTypeObject.forceReferenceDesig == "T" && canEdit; 
+
+        r = this.ncData.ncTypeObject.mustEnterNonconformDesc != "N";
+        this.validations.ncDescription.requried = r && canEdit;
+        
+        this.validations.referenceDesignator.required = this.ncData.ncTypeObject.forceReferenceDesig === "T" && canEdit; 
+
         this.validations.allocateDeallocate.required = this.isSerialized && canEdit && this.ncSerial.length > 1;
     }    
 }

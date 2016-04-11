@@ -115,6 +115,16 @@ class IpinspectiondetailController extends IpInspectionController {
             newInstructions: ""
         }
         
+        //JPC 4/11/16 ID#31953 red-borders
+        this.focusId = "";
+        this.validations = {
+            resultRemarks: {
+                required: false,
+                invalid: false,
+                tooltip: ""
+            }
+        }
+                    
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
@@ -188,6 +198,11 @@ class IpinspectiondetailController extends IpInspectionController {
 
     inspectionCompleteClick() {
         $("#gridContainer").dxDataGrid('instance').saveEditData();
+        if (this.isRowUpdated) {  //Memo may be updated only. 
+            let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+            let currentRow = rows[0];
+            this.processResultsRemarks(currentRow);
+        }                                
         //Validations.
         // IP complete validations: 
         // -	check that all criteria have been given a attribute or measurement
@@ -196,6 +211,11 @@ class IpinspectiondetailController extends IpInspectionController {
         // -	all failed criteria have a defect code        
         // -    based on security, make sure result text has been entered. 
         // -    A user can complete an inspection when the IP PwAdmin Security value allowCompleteInspection = ‘T’
+        //JPC 4/11/16 ID#31953 reset validation state. 
+        for (var obj in this.validations) {
+            this.validations[obj].invalid = false;
+            this.validations[obj].tooltip = ""
+        };        
         var validationMessage = "";
         var someCriteriaFailed = false;
         var someCriteriaHasWarning = false;
@@ -246,14 +266,18 @@ class IpinspectiondetailController extends IpInspectionController {
                 return !ok;                           
             });
             if (failedCrit.length > 0) {
+                this.validations.resultRemarks.invalid = true;
+                this.focusId = "resultsMemo"; 
                 switch (this.data.ipTypeObj.reqResultText.toUpperCase()) {
                     case "P":     
                         validationMessage = validationMessage.concat("A Result Description must be entered.");           
                         someCriteriaFailed = true;
+                        this.validations.resultRemarks.tooltip = "A Result Description must be entered.";
                     break;
                     case "M":
                         validationMessage = validationMessage.concat("Warning: A Result Description must be entered.");
                         someCriteriaHasWarning = true;           
+                        this.validations.resultRemarks.tooltip = "Warning: A Result Description must be entered.";
                     break;
                     default:
                         $log.warn("Unknown ipTypeObj.reqResultText type when evaluating criteria.");
@@ -295,6 +319,10 @@ class IpinspectiondetailController extends IpInspectionController {
     clickInspectionCompleteConfirmCancel() {
         $log.info('clickInspectionCompleteConfirmCancel');
         angular.element('#InspectionCompleteConfirm').modal('hide');
+        if (this.focusId) { //JPC 4/11/16 ID#31953 set focus for validation.        
+            $('#'+this.focusId).focus();
+            this.focusId = "";
+        }        
     }
     doInspectionComplete() {
         //Create list of all failed criteria not already used in a NC.  
@@ -500,18 +528,7 @@ class IpinspectiondetailController extends IpInspectionController {
         if (!rowData.isBlankInstRevised)
             rowData.isBlankInstRevised = false;
             
-        if (this.initialRemarks != this.resultRemarks) {
-            rowData.isTextRevised = true;
-            rowData.result = this.resultRemarks;
-            //set text to all other criteria lines?  Work around for master/detail issue. 
-            var critList = this.specificCriteriaDTOList.filter(c =>{
-                return (c.critCode === rowData.critCode) && (c.critSN === rowData.critSN) && (c.critType === rowData.critType);
-            });
-            critList.forEach(e => {
-                e.result = this.resultRemarks;
-            });
-           
-        }
+        this.processResultsRemarks(rowData); 
 
         this.saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
@@ -533,7 +550,19 @@ class IpinspectiondetailController extends IpInspectionController {
             angular.merge(rowData, saveChecks);  //Reset criteria save state.             
         });
     }
-
+    processResultsRemarks(rowData) {
+        if (this.initialRemarks != this.resultRemarks) {
+            rowData.isTextRevised = true;
+            rowData.result = this.resultRemarks;
+            //set text to all other criteria lines?  Work around for master/detail issue. 
+            var critList = this.specificCriteriaDTOList.filter(c =>{
+                return (c.critCode === rowData.critCode) && (c.critSN === rowData.critSN) && (c.critType === rowData.critType);
+            });
+            critList.forEach(e => {
+                e.result = this.resultRemarks;
+            });
+        }        
+    }
     showHeaderClick() {
         $log.info("showHeaderClick");
 //		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
@@ -1690,6 +1719,8 @@ class IpinspectiondetailController extends IpInspectionController {
                 this.gridCanEdit = !this.ipInspection.isIpClosed() && !this.recordIsViewOnly;
                 this.gridCols = this.setGridColumns();
                 //return this.gridConfiguration;
+                
+                this.setupRedborders();  //JPC 4/11/16 ID#31953 Setup red-border validations.
             });
 
     }
@@ -1717,10 +1748,21 @@ class IpinspectiondetailController extends IpInspectionController {
             }
         })
     }
+    //JPC 4/10/16 ID#31953 set red-borders on required fields using types/setup parameters and business rules. 
+    setupRedborders() {
+        let canEdit = this.gridCanEdit;
+        
+        let r = this.data.ipTypeObj.reqResultText != "N";
+        this.validations.resultRemarks.required = r && canEdit;
+    }       
     clickHideWarning(){
         $log.info('clickHideWarning');
         angular.element('#warningMess').modal('hide');
         this.StopNav = false;
+        if (this.focusId) { //JPC 4/11/16 ID#31953 set focus for validation.        
+            $('#'+this.focusId).focus();
+            this.focusId = "";
+        }           
     }    
 }
 
