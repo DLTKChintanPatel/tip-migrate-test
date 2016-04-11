@@ -94,7 +94,7 @@
   "jspm": {
     "dependencies": {
       "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@^0.9.3",
-      "DevExpress": "github:tipqa/bower-devextreme@^15.2.5.a",
+      "DevExpress": "github:TIPTechnologies/bower-devextreme@^15.2.9.a",
       "angular": "github:angular/bower-angular@^1.4.8",
       "angular-animate": "github:angular/bower-angular-animate@^1.4.8",
       "angular-mocks": "npm:angular-mocks@^1.4.8",
@@ -135,7 +135,7 @@
           "exports": "Globalize"
         }
       },
-      "github:tipqa/bower-devextreme@15.2.5.a": {
+      "github:TIPTechnologies/bower-devextreme@15.2.9.a": {
         "dependencies": {
           "jquery": "github:components/jquery",
           "jquery/globalize": "github:jquery/globalize@0.1.1"
