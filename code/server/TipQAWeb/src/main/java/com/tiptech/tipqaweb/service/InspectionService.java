@@ -502,6 +502,7 @@ public class InspectionService {
             serialDTO.setIpTransactSn(ipTransact.getIpTransactSn());
             serialDTO.setMrpStatus(ipTransact.getMrpStatus());
             serialDTO.setSerialNum(ipTransact.getSerialNum());
+            serialDTO.setChildNcsn(ipTransact.getChildNcsn());  //JPC 4/6/16 ID#31949
             inspectionResponseDTO.getSerialList().add(serialDTO);
         }
 

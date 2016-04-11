@@ -22,18 +22,31 @@ public class NonconformanceTaskDAO extends BaseDAO{
         }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
+
+        //mob 4/7/16 #32249/32250: These are valid non-expred skill levels now, they were being returned as expired skills before.
         sql.append("SELECT SKILL_LEVEL \n");
         sql.append("FROM G_SKILLS_TO_EMP \n");
         sql.append("WHERE (LOGINID = :loginId) \n");
-        sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
-        sql.append("AND (R_STATUS = 'A') \n");
-        sql.append(" AND ((DATE_SKILL_OBTAINED IS NULL) \n");
-        sql.append("    OR ((DATE_SKILL_EXPIRES IS NOT NULL) \n");
-        sql.append("        AND (DATE_EXTENDED IS NULL) \n");
-        sql.append("        AND (DATE_SKILL_EXPIRES >= CURRENT_DATE)) \n");  //mob 4/5/16 # 32249: Should return valid skills and the expired ones.
-        sql.append("    OR ((DATE_SKILL_EXPIRES IS NOT NULL) \n");
-        sql.append("        AND (DATE_EXTENDED IS NOT NULL) \n");
-        sql.append("        AND (DATE_EXTENDED >= CURRENT_DATE))) \n");  //mob 4/5/16 # 32249: Should return valid skills and not the expired ones.
+        sql.append(" AND (BUSINESS_UNIT = :businessUnit) \n");
+        sql.append(" AND (R_STATUS = 'A') \n");
+        sql.append(" AND (DATE_SKILL_OBTAINED IS NOT NULL) \n");
+        sql.append(" AND ((DATE_SKILL_EXPIRES IS NULL) \n");
+        sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_SKILL_EXPIRES >= CURRENT_DATE)) \n");
+        sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_EXTENDED IS NOT NULL) AND (DATE_EXTENDED >= CURRENT_DATE))) \n");
+
+//        sql.append("SELECT SKILL_LEVEL \n");
+//        sql.append("FROM G_SKILLS_TO_EMP \n");
+//        sql.append("WHERE (LOGINID = :loginId) \n");
+//        sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
+//        sql.append("AND (R_STATUS = 'A') \n");
+//        sql.append(" AND ((DATE_SKILL_OBTAINED IS NULL) \n");
+//        sql.append("    OR ((DATE_SKILL_EXPIRES IS NOT NULL) \n");
+//        sql.append("        AND (DATE_EXTENDED IS NULL) \n");
+//        sql.append("        AND (DATE_SKILL_EXPIRES < CURRENT_DATE)) \n");
+//        sql.append("    OR ((DATE_SKILL_EXPIRES IS NOT NULL) \n");
+//        sql.append("        AND (DATE_EXTENDED IS NOT NULL) \n");
+//        sql.append("        AND (DATE_EXTENDED < CURRENT_DATE))) \n");
+
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

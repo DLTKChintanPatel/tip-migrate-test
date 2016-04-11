@@ -39,7 +39,7 @@ public class NonconformanceListDTO {
         this.whoModified = (String)queryResponse[9];
         this.ncPn = (String)queryResponse[10];
         this.partDesc = (String)queryResponse[11];
-        this.ncQtyNc = ((BigDecimal) queryResponse[12]).longValueExact();
+        this.ncQtyNc = ((BigDecimal) queryResponse[12]).longValue();
         this.ncSummary = (String)queryResponse[13];  //JPC 3/9/16 ID#31952
         this.ncWhoResp = (String)queryResponse[14];
     }

@@ -37,6 +37,7 @@ public class InspectionCriteriaDTO {
     private Long failQty;
     private String operationStatus;
     private String defectCode;
+    private Long childNcsn;
     private String result;
     private Long resultMtsn;
     private String instructions;
@@ -289,6 +290,14 @@ public class InspectionCriteriaDTO {
         this.defectCode = defectCode;
     }
 
+    public Long getChildNcsn() {
+        return childNcsn;
+    }
+
+    public void setChildNcsn(Long childNcsn) {
+        this.childNcsn = childNcsn;
+    }
+    
     public String getResult() {
         return result;
     }

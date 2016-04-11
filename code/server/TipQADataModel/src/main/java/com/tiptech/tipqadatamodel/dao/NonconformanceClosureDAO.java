@@ -194,6 +194,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
             
             /** Update the appropriate NCLINE_CLS record with the passed values in memory and database */
             ncLineClsRecord.setCloseMtsn(closeMtsn);
+            ncLineClsRecord.setIsAttachmentRevised(ncLineClsRecord.getAttachmentGrp() != attachmentGrp ? "T" : "F");  //JPC 4/8/16 ID#32305 
             ncLineClsRecord.setAttachmentGrp(attachmentGrp);
             ncLineClsRecord.setIsTextRevised(isTextRevised);
             ncLineClsRecord.setRevision(revision);

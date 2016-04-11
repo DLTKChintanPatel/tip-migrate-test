@@ -45,7 +45,7 @@ public class SingleCommonCriteriaLookupResponseDTO extends BaseDTO{
         this.preloadQtyType = singleCriteria.getPreloadQtyType();
         this.numberRowsPerPiece = singleCriteria.getNumberRowsPerPiece();
         this.attachmentGrpViewable = singleCriteria.getAttachmentGrpViewable();
-        this.sampleSize = sampleSizeIn.longValueExact();
+        this.sampleSize = sampleSizeIn.longValue();
     }
     
     public String getCritCode() {

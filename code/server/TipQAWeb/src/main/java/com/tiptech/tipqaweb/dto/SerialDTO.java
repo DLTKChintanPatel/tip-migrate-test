@@ -17,6 +17,7 @@ public class SerialDTO extends BaseDTO{
     private String mrpStatus;
     private Date dateTransact;
     private Long ipTransactSn;
+    private Long childNcsn;
 
     public String getSerialNum() {
         return serialNum;
@@ -49,5 +50,12 @@ public class SerialDTO extends BaseDTO{
     public void setIpTransactSn(Long ipTransactSn) {
         this.ipTransactSn = ipTransactSn;
     }
-    
+
+    public Long getChildNcsn() {
+        return childNcsn;
+    }
+
+    public void setChildNcsn(Long childNcsn) {
+        this.childNcsn = childNcsn;
+    }    
 }
