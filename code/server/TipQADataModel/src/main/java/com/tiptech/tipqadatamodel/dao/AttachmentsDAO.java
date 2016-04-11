@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.IpGrpToAttach;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import java.math.BigDecimal;
 import java.sql.Blob;
@@ -160,48 +161,48 @@ public class AttachmentsDAO {
         return responseDTO;
     }
     
-    public AttachmentResponseDTO getDMAttachment(AttachmentRequestDTO aRequest) throws SQLException {
-        StringBuilder sql = new StringBuilder(200);
+    public AttachmentResponseDTO getDMAttachment(
+            DMAttachmentRequestDTO aRequest) throws SQLException {
+        StringBuilder sql = new StringBuilder(1000);
         
-        sql.append("select ''F'' as store_file, r.filename, s.document as Attachment, d.dm_status, r.doc_superseded ");
-        sql.append("from dm_released r, dm_document_hist d, dm_type t, dm_repository s ");
-        sql.append("where r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev ");
-        sql.append("and d.revision = (select max(revision) from dm_document_hist x where ");
-        sql.append("x.doc_rev = r.doc_rev and x.dmsn = d.dmsn and x.business_unit = d.business_unit) ");
-        if(aRequest.getAtRev() != 0){
-            sql.append("and ((t.alw_view_obs_doc <> ''P'') or (d.dm_status <> ''VD'')) "); 
-            sql.append("and ((t.alw_view_exp_review_date_doc <> ''P'') or (d.doc_review_date < :NOW)) ");
-            sql.append("and ((t.alw_view_superseded_doc <> ''P'') or (d.doc_superseded = ''F'')) ");
-        }else{
-            sql.append("and r.doc_rev_index = (select max(doc_rev_index) from dm_released x where ");
-            sql.append("x.dmsn = r.dmsn and x.business_unit = r.business_unit) ");
-            sql.append("and t.dm_type_code = d.dm_type_code and t.business_unit in (:BU, :MBU) ");
-            sql.append("and s.dmrsn = r.dmrsn and s.business_unit = r.business_unit ");
-            sql.append("and d.dm_type_code not in (select dm_type_code from g_sec_to_dm_type where ");
-            sql.append("security_group in (select security_group from ac_id_secgrp_rel where ");
-            sql.append("loginid = :LOGINID and business_unit = d.business_unit) ");
-            sql.append("and business_unit = d.business_unit and deny_view_edit = ''T'') ");
-            sql.append("and ((t.alw_view_obs_doc <> ''P'') or (d.dm_status <> ''OBS'') or (d.dm_status <> ''VD'')) ");
-            sql.append("and ((t.alw_view_exp_review_date_doc <> ''P'') or (d.doc_review_date < :NOW)) ");
-            sql.append("and ((t.alw_view_superseded_doc <> ''P'') or (d.doc_superseded = ''F'')) ");
-            sql.append("and r.doc_rev = :DOC_REV ");
+        sql.append(" SELECT S.DOCUMENT AS ATTACHMENT,D.DM_STATUS, R.FILENAME,R.DOC_SUPERSEDED ");
+        sql.append(" FROM DM_RELEASED R, DM_DOCUMENT_HIST D, DM_TYPE T, DM_REPOSITORY S ");
+        sql.append(" WHERE R.DMSN = D.DMSN AND R.BUSINESS_UNIT = D.BUSINESS_UNIT ");
+        sql.append(" AND R.DOC_REV = D.DOC_REV AND ");
+        sql.append(" D.REVISION = ( SELECT MAX(REVISION) FROM DM_DOCUMENT_HIST X "
+                + "WHERE X.DOC_REV = R.DOC_REV AND X.DMSN = D.DMSN "
+                + "AND X.BUSINESS_UNIT = D.BUSINESS_UNIT) ");
+        if (aRequest.getAtRev() != 0) {
+            sql.append(" AND ((T.ALW_VIEW_OBS_DOC <> 'P') OR (D.DM_STATUS <> 'VD'))  ");
+            sql.append(" AND ((T.ALW_VIEW_EXP_REVIEW_DATE_DOC <> 'P') OR "
+                    + "(D.DOC_REVIEW_DATE < CURRENT_TIMESTAMP)) ");
+            sql.append(" AND ((T.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (D.DOC_SUPERSEDED = 'F')) ");
+        } else {
+            sql.append(" AND R.DOC_REV_INDEX = ( SELECT MAX(DOC_REV_INDEX) FROM "
+                    + "DM_RELEASED X WHERE X.DMSN = R.DMSN AND X.BUSINESS_UNIT = R.BUSINESS_UNIT ) ");
+            sql.append(" AND T.DM_TYPE_CODE = D.DM_TYPE_CODE AND T.BUSINESS_UNIT IN (:BU, :MBU) "
+                    + "AND S.DMRSN = R.DMRSN AND S.BUSINESS_UNIT = R.BUSINESS_UNIT ");
+            sql.append(" AND D.DM_TYPE_CODE NOT IN ( SELECT DM_TYPE_CODE FROM G_SEC_TO_DM_TYPE "
+                    + "WHERE SECURITY_GROUP IN ( SELECT SECURITY_GROUP FROM AC_ID_SECGRP_REL "
+                    + "WHERE LOGINID = :LOGINID AND BUSINESS_UNIT = D.BUSINESS_UNIT ) "
+                    + "AND BUSINESS_UNIT = D.BUSINESS_UNIT AND DENY_VIEW_EDIT = 'T' ) ");
+            sql.append(" AND ((T.ALW_VIEW_OBS_DOC <> 'P') OR (D.DM_STATUS <> 'OBS') "
+                    + "OR (D.DM_STATUS <> 'VD')) AND ((T.ALW_VIEW_EXP_REVIEW_DATE_DOC <> 'P') "
+                    + "OR (D.DOC_REVIEW_DATE < CURRENT_TIMESTAMP)) AND "
+                    + "((T.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (D.DOC_SUPERSEDED = 'F')) AND R.DOC_REV = :DOC_REV ");
         }
-        sql.append("and r.dmsn =:DMSN and r.filename = :FILENAME ");
-        sql.append("and r.business_unit in (:BU, :MBU) ");
-                
+        sql.append(" AND R.DMSN =:DMSN AND R.FILENAME = :FILENAME AND R.BUSINESS_UNIT IN (:BU, :MBU) ");
+        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("DMSN", aRequest.getAtSn());
-        //query.setParameter("FILENAME", aRequest.getFilename());
-        query.setParameter("BU", aRequest.getBusinessUnit());
-        //query.setParameter("MBU", aRequest.getMasterBusinessUnit());
-        //query.setParameter("NOW", aRequest.GetCurrentDate());
-        if(aRequest.getAtRev() != 0){
-            query.setParameter("AT_REV", aRequest.getAtRev());
-        }else{
-        //  query.setParameter("LOGINID", aRequest.getUser());    
-        }
         
+        query.setParameter("BU", aRequest.getBusinessUnit());
+        query.setParameter("MBU", aRequest.getMasterBusinessUnit());
+        query.setParameter("LOGINID", aRequest.getLoginId());
+        query.setParameter("DOC_REV", aRequest.getDocRev());
+        query.setParameter("DMSN", aRequest.getAtSn());
+        query.setParameter("FILENAME", aRequest.getFileName());
+
         List<Object[]> resultList = query.list();
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
         if (resultList.size() != 0) {

@@ -4,7 +4,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author rjw
  */
-public class AttachmentRequestDTO {
+public class AttachmentRequestDTO implements Cloneable {
     private String moduleType;
     private String rStatus;
     private String businessUnit;
@@ -60,4 +60,17 @@ public class AttachmentRequestDTO {
         this.rStatus = rStatus;
     }
 
+    
+    public AttachmentRequestDTO clone() {
+        AttachmentRequestDTO clone = new AttachmentRequestDTO();
+        clone.setAtRev(this.getAtRev());
+        clone.setAtSn(this.getAtSn());
+        clone.setAttachmentGrp(this.getAttachmentGrp());
+        clone.setBusinessUnit(this.getBusinessUnit());
+        clone.setModuleType(this.getModuleType());
+        clone.setrStatus(this.getrStatus());
+        return clone;
+    }
+
+    
 }

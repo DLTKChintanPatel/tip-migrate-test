@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.enums.CriteriaType;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqaweb.dto.DefectCodeDTO;
 import com.tiptech.tipqaweb.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
@@ -829,27 +830,45 @@ public class InspectionService {
             criteriaDTOList = removeDuplicates(criteriaDTOList);
             criteriaDTOList = sortCriteria(criteriaDTOList);
         }
-
-        criteriaDTOList = processDMTemplates(criteriaDTOList);
-
+        
         inspectionResponseDTO.setSpecificCriteriaDTOList(criteriaDTOList);
-                
+        //processDMTemplatesAndUpdateCriteriaDTOList(inspectionResponseDTO);
         return inspectionResponseDTO;
     }
 
-    private List<InspectionCriteriaDTO> processDMTemplates(List<InspectionCriteriaDTO> updatedCriteriaList) throws Exception {
-        long resultAttachmentGrp = 0L;
-        for (InspectionCriteriaDTO inspectionCriteriaDTO : updatedCriteriaList) {
+    private void processDMTemplatesAndUpdateCriteriaDTOList(
+            InspectionResponseDTO responseDTO) throws Exception {
+        
+        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
+        AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
+        AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
+        copyFromRequestDTO.setModuleType("IP");
+        copyFromRequestDTO.setrStatus("A");
+
+        for (InspectionCriteriaDTO inspectionCriteriaDTO : responseDTO.getSpecificCriteriaDTOList()) {
             if (inspectionCriteriaDTO.getAttachmentGrpTemplate() > 0) {
-                AttachmentCopyRequestDTO attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
-                resultAttachmentGrp = copyDMTemplatesToIP(attachmentCopyRequestDTO);
+                
+                copyFromRequestDTO.setBusinessUnit(inspectionCriteriaDTO.getOriginatingBusinessUnit());
+                copyFromRequestDTO.setAttachmentGrp(inspectionCriteriaDTO.getAttachmentGrpTemplate());
+                
+                attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
+                attachmentCopyRequestDTO.setCopyFromAttachmentDTO(copyFromRequestDTO);
+                
+                BeanUtils.copyProperties(copyToRequestDTO, copyFromRequestDTO);
+                copyToRequestDTO.setBusinessUnit(responseDTO.getBusinessUnit());
+                attachmentCopyRequestDTO.setCopyToAttachmentDTO(copyToRequestDTO);
+
+                long resultAttachmentGrp = 
+                        copyDMTemplatesToIP(
+                                attachmentCopyRequestDTO, 
+                                responseDTO.getMasterBusinessUnit(),
+                                responseDTO.getLoginId());
+                
                 if (resultAttachmentGrp > 0) {
-                    //attachmentCopyRequestDTO.setAttachmentGrp(resultAttachmentGrp);
+                    inspectionCriteriaDTO.setAttachmentGrp(resultAttachmentGrp);
                 }
             }
         }
-
-        return updatedCriteriaList;
     }
         
     private List<InspectionCriteriaDTO> filterSpecificCriteria(List<IpCriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType, String businessUnit) throws Exception {
@@ -1454,30 +1473,36 @@ public class InspectionService {
     }
     
     //31945 begin
-    public long copyDMTemplatesToIP(AttachmentCopyRequestDTO request) throws SQLException {
+    public long copyDMTemplatesToIP(
+            AttachmentCopyRequestDTO request,
+            String masterBusinessUnit,
+            String loginID) throws SQLException {
         long attachGrp;
         
         AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
-        
-        AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
-        List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(fromCopy);
-        
-        
         AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
         PropertyHelper.copyProperties(attachmentTo, updateRequest, PropertyHelper.getNullPropertyNames(attachmentTo));
         updateRequest.setUpdateKind(UpdateKind.MoveGroup);
         
+        /**
+         * Moving the existing DM template attachments to a new attachment group in
+         * DM_GRP_TO_ATTACH table
+         */
         AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest);
-
         attachGrp = moveGroupResponse.getAttachmentGrp();
         
-        AttachmentRequestDTO dto = new AttachmentRequestDTO();
+        AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
+        List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(fromCopy);
+        DMAttachmentRequestDTO dto = null;
         for (AttachmentResponseDTO attachmentFrom : attachmentsFrom) {
+            
+            dto = new DMAttachmentRequestDTO();
             PropertyHelper.copyProperties(attachmentFrom, dto, PropertyHelper.getNullPropertyNames(attachmentFrom));
             dto.setModuleType(fromCopy.getModuleType());
             dto.setrStatus(fromCopy.getrStatus());
+            dto.setMasterBusinessUnit(masterBusinessUnit);
+            dto.setLoginId(loginID);
             
-            //
             AttachmentResponseDTO attachment = attachmentsDAO.getDMAttachment(dto); 
             
             PropertyHelper.copyProperties(attachment, updateRequest, PropertyHelper.getNullPropertyNames(attachment));
@@ -1488,7 +1513,6 @@ public class InspectionService {
             updateRequest.setStoreDoc("F");
             updateRequest.setDmsn(0L);
             updateRequest.setStoreFile("T");
-            updateRequest.setStoreDoc("F");
             
             attachmentsDAO.updateAttachment(updateRequest, attachGrp);
         }
