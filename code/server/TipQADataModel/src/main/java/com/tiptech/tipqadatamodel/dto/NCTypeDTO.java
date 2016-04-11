@@ -8,6 +8,7 @@ public class NCTypeDTO {
     private String autoCloseAfterTaskPlan;
     private String restrictCls;
     private String notifyAuthorWhenCls;
+    private String mustEnterTaskResults;
 
     public NCTypeDTO(NcType ncType){
         if (ncType != null){
@@ -15,6 +16,7 @@ public class NCTypeDTO {
             this.autoCloseAfterTaskPlan = ncType.getAutoCloseAfterTaskPlan();
             this.restrictCls = ncType.getRestrictCls();
             this.notifyAuthorWhenCls = ncType.getNotifyAuthorWhenCls();
+            this.mustEnterTaskResults = ncType.getMustEnterTaskResults();
         }
     }
     
@@ -48,5 +50,13 @@ public class NCTypeDTO {
 
     public void setNotifyAuthorWhenCls(String notifyAuthorWhenCls) {
         this.notifyAuthorWhenCls = notifyAuthorWhenCls;
+    }
+
+    public String getMustEnterTaskResults() {
+        return mustEnterTaskResults;
+    }
+
+    public void setMustEnterTaskResults(String mustEnterTaskResults) {
+        this.mustEnterTaskResults = mustEnterTaskResults;
     }
 }
