@@ -165,7 +165,7 @@ public class AttachmentsDAO {
             DMAttachmentRequestDTO aRequest) throws SQLException {
         StringBuilder sql = new StringBuilder(1000);
         
-        sql.append(" SELECT S.DOCUMENT AS ATTACHMENT,D.DM_STATUS, R.FILENAME,R.DOC_SUPERSEDED ");
+        sql.append(" SELECT S.DOCUMENT AS ATTACHMENT ");
         sql.append(" FROM DM_RELEASED R, DM_DOCUMENT_HIST D, DM_TYPE T, DM_REPOSITORY S ");
         sql.append(" WHERE R.DMSN = D.DMSN AND R.BUSINESS_UNIT = D.BUSINESS_UNIT ");
         sql.append(" AND R.DOC_REV = D.DOC_REV AND ");
@@ -205,23 +205,10 @@ public class AttachmentsDAO {
 
         List<Object[]> resultList = query.list();
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
-        if (resultList.size() != 0) {
+        if (!resultList.isEmpty()) {
             Object[] attachment = resultList.get(0);
-            responseDTO.setAtSn((BigDecimal) attachment[0]);
-            responseDTO.setAtRev((BigDecimal) attachment[1]);
-            responseDTO.setFilename((String) attachment[2]);
-            responseDTO.setStoreFile((String) attachment[3]);
-            responseDTO.setAttachment((Blob) attachment[4]);
-            responseDTO.setBusinessUnit((String) attachment[5]);
-            responseDTO.setStoreDoc((String) attachment[6]);
-            responseDTO.setDmsn((BigDecimal) attachment[7]);
-            responseDTO.setProprietary((String) attachment[8]);
-            responseDTO.setDmsnBusinessUnit((String) attachment[9]);
-            responseDTO.setDocRev((String) attachment[10]);
-            responseDTO.setDocViewed((String) attachment[11]);
-            responseDTO.setCritAttachPk((BigDecimal) attachment[12]);
+            responseDTO.setAttachment((Blob) attachment[0]);
             responseDTO.setMessage("Success: ");
-            return responseDTO;
         } else {
             responseDTO.setMessage("Failure: Attachment not found");
         }

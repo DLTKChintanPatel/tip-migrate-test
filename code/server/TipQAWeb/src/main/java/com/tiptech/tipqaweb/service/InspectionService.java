@@ -832,7 +832,7 @@ public class InspectionService {
         }
         
         inspectionResponseDTO.setSpecificCriteriaDTOList(criteriaDTOList);
-        //processDMTemplatesAndUpdateCriteriaDTOList(inspectionResponseDTO);
+        processDMTemplatesAndUpdateCriteriaDTOList(inspectionResponseDTO);
         return inspectionResponseDTO;
     }
 
@@ -1504,8 +1504,8 @@ public class InspectionService {
             dto.setLoginId(loginID);
             
             AttachmentResponseDTO attachment = attachmentsDAO.getDMAttachment(dto); 
-            
-            PropertyHelper.copyProperties(attachment, updateRequest, PropertyHelper.getNullPropertyNames(attachment));
+            PropertyHelper.copyProperties(dto, updateRequest, PropertyHelper.getNullPropertyNames(dto));
+            updateRequest.setAttachment(attachment.getAttachment());
             updateRequest.setUpdateKind(UpdateKind.Insert);
             updateRequest.setModuleType(attachmentTo.getModuleType());
             
