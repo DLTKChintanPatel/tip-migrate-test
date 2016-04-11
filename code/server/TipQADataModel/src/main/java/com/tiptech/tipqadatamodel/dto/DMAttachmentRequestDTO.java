@@ -14,7 +14,24 @@ public class DMAttachmentRequestDTO extends AttachmentRequestDTO {
     private String masterBusinessUnit;
     private String loginId;
     private String docRev;
-    private String fileName;
+    private String filename;
+    private Long dmsn;
+
+    public Long getDmsn() {
+        return dmsn;
+    }
+
+    public void setDmsn(Long dmsn) {
+        this.dmsn = dmsn;
+    }
+    
+    public String getFilename() {
+        return filename;
+    }
+
+    public void setFilename(String filename) {
+        this.filename = filename;
+    }
 
     public String getMasterBusinessUnit() {
         return masterBusinessUnit;
@@ -38,13 +55,5 @@ public class DMAttachmentRequestDTO extends AttachmentRequestDTO {
 
     public void setDocRev(String docRev) {
         this.docRev = docRev;
-    }
-
-    public String getFileName() {
-        return fileName;
-    }
-
-    public void setFileName(String fileName) {
-        this.fileName = fileName;
     }
 }

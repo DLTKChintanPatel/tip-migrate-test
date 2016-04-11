@@ -189,7 +189,8 @@ public class AttachmentsDAO {
             sql.append(" AND ((T.ALW_VIEW_OBS_DOC <> 'P') OR (D.DM_STATUS <> 'OBS') "
                     + "OR (D.DM_STATUS <> 'VD')) AND ((T.ALW_VIEW_EXP_REVIEW_DATE_DOC <> 'P') "
                     + "OR (D.DOC_REVIEW_DATE < CURRENT_TIMESTAMP)) AND "
-                    + "((T.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (D.DOC_SUPERSEDED = 'F')) AND R.DOC_REV = :DOC_REV ");
+                    + "((T.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (D.DOC_SUPERSEDED = 'F')) ");
+            //AND R.DOC_REV = :DOC_REV 
         }
         sql.append(" AND R.DMSN =:DMSN AND R.FILENAME = :FILENAME AND R.BUSINESS_UNIT IN (:BU, :MBU) ");
         
@@ -199,15 +200,16 @@ public class AttachmentsDAO {
         query.setParameter("BU", aRequest.getBusinessUnit());
         query.setParameter("MBU", aRequest.getMasterBusinessUnit());
         query.setParameter("LOGINID", aRequest.getLoginId());
-        query.setParameter("DOC_REV", aRequest.getDocRev());
-        query.setParameter("DMSN", aRequest.getAtSn());
-        query.setParameter("FILENAME", aRequest.getFileName());
+        //query.setParameter("DOC_REV", aRequest.getDocRev());
+        query.setParameter("DMSN", aRequest.getDmsn());
+        query.setParameter("FILENAME", aRequest.getFilename());
 
-        List<Object[]> resultList = query.list();
+        List<Object> resultList = query.list();
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
         if (!resultList.isEmpty()) {
-            Object[] attachment = resultList.get(0);
-            responseDTO.setAttachment((Blob) attachment[0]);
+            //Object[] attachment = resultList.get(0);
+            //responseDTO.setAttachment((Blob) attachment[0]);
+            responseDTO.setAttachment((Blob) resultList.get(0));
             responseDTO.setMessage("Success: ");
         } else {
             responseDTO.setMessage("Failure: Attachment not found");

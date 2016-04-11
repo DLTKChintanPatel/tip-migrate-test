@@ -58,7 +58,6 @@ import com.tiptech.tipqaweb.dto.IPInstructionsListRequestDTO;
 import com.tiptech.tipqaweb.dto.IPInstructionsListResponseDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
-import java.sql.SQLException;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -1476,47 +1475,52 @@ public class InspectionService {
     public long copyDMTemplatesToIP(
             AttachmentCopyRequestDTO request,
             String masterBusinessUnit,
-            String loginID) throws SQLException {
-        long attachGrp;
-        
-        AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
-        AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
-        PropertyHelper.copyProperties(attachmentTo, updateRequest, PropertyHelper.getNullPropertyNames(attachmentTo));
-        updateRequest.setUpdateKind(UpdateKind.MoveGroup);
-        
-        /**
-         * Moving the existing DM template attachments to a new attachment group in
-         * DM_GRP_TO_ATTACH table
-         */
-        AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest);
-        attachGrp = moveGroupResponse.getAttachmentGrp();
-        
-        AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
-        List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(fromCopy);
-        DMAttachmentRequestDTO dto = null;
-        for (AttachmentResponseDTO attachmentFrom : attachmentsFrom) {
-            
-            dto = new DMAttachmentRequestDTO();
-            PropertyHelper.copyProperties(attachmentFrom, dto, PropertyHelper.getNullPropertyNames(attachmentFrom));
-            dto.setModuleType(fromCopy.getModuleType());
-            dto.setrStatus(fromCopy.getrStatus());
-            dto.setMasterBusinessUnit(masterBusinessUnit);
-            dto.setLoginId(loginID);
-            
-            AttachmentResponseDTO attachment = attachmentsDAO.getDMAttachment(dto); 
-            PropertyHelper.copyProperties(dto, updateRequest, PropertyHelper.getNullPropertyNames(dto));
-            updateRequest.setAttachment(attachment.getAttachment());
-            updateRequest.setUpdateKind(UpdateKind.Insert);
-            updateRequest.setModuleType(attachmentTo.getModuleType());
-            
-            //updateRequest.setAttachmentGrp(0);
-            updateRequest.setStoreDoc("F");
-            updateRequest.setDmsn(0L);
-            updateRequest.setStoreFile("T");
-            
-            attachmentsDAO.updateAttachment(updateRequest, attachGrp);
+            String loginID) throws Exception {
+        long attachGrp = Long.MIN_VALUE;
+        try {
+            AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
+            AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
+            PropertyHelper.copyProperties(attachmentTo, updateRequest, PropertyHelper.getNullPropertyNames(attachmentTo));
+            updateRequest.setUpdateKind(UpdateKind.MoveGroup);
+
+            /**
+             * Moving the existing DM template attachments to a new attachment
+             * group in DM_GRP_TO_ATTACH table
+             */
+            AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest);
+            attachGrp = moveGroupResponse.getAttachmentGrp();
+
+            AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
+            List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(fromCopy);
+            DMAttachmentRequestDTO dto = null;
+            for (AttachmentResponseDTO attachmentFrom : attachmentsFrom) {
+
+                dto = new DMAttachmentRequestDTO();
+                PropertyHelper.copyProperties(attachmentFrom, dto, PropertyHelper.getNullPropertyNames(attachmentFrom));
+                dto.setModuleType(fromCopy.getModuleType());
+                dto.setrStatus(fromCopy.getrStatus());
+                dto.setMasterBusinessUnit(masterBusinessUnit);
+                dto.setLoginId(loginID);
+                //dto.setDm(attachmentFrom.getDmsn());
+                AttachmentResponseDTO attachment = attachmentsDAO.getDMAttachment(dto);
+                PropertyHelper.copyProperties(dto, updateRequest, PropertyHelper.getNullPropertyNames(dto));
+                updateRequest.setAttachment(attachment.getAttachment());
+                updateRequest.setUpdateKind(UpdateKind.Update);
+                updateRequest.setModuleType(attachmentTo.getModuleType());
+
+                //updateRequest.setAttachmentGrp(0);
+                updateRequest.setStoreDoc("F");
+                updateRequest.setDmsn(0L);
+                updateRequest.setStoreFile("T");
+
+                attachmentsDAO.updateAttachment(updateRequest, attachGrp);
+            }
+        } catch (Exception ex) {
+            logger.error("Error occured while copying DM Templates to IP", ex);
+            ex.printStackTrace();
+            throw ex;
         }
-        
+
         return attachGrp;
     }
     //31945 ends
