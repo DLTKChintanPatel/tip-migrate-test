@@ -132,4 +132,8 @@ public interface IpCommCritIntfc {
     public String getPrvntIfPriorCritIncmp();
 
     public void setPrvntIfPriorCritIncmp(String prvntIfPriorCritIncmp);
+
+    public long getAttachmentGrpTemplate();
+
+    public void setAttachmentGrpTemplate(long attachmentGrpTemplate);
 }

@@ -110,6 +110,9 @@ public class InspectionService {
     @Autowired
     private SnProcService snProcService;
 
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
+
     final static Logger logger = LogManager.getLogger(InspectionService.class);
 
     public InspectionResponseDTO getInspectionDTO(InspectionListingRequestDTO inspectionListingRequestDTO) throws Exception {
@@ -827,10 +830,28 @@ public class InspectionService {
             criteriaDTOList = sortCriteria(criteriaDTOList);
         }
 
+        criteriaDTOList = processDMTemplates(criteriaDTOList);
+
         inspectionResponseDTO.setSpecificCriteriaDTOList(criteriaDTOList);
+                
         return inspectionResponseDTO;
     }
 
+    private List<InspectionCriteriaDTO> processDMTemplates(List<InspectionCriteriaDTO> updatedCriteriaList) throws Exception {
+        long resultAttachmentGrp = 0L;
+        for (InspectionCriteriaDTO inspectionCriteriaDTO : updatedCriteriaList) {
+            if (inspectionCriteriaDTO.getAttachmentGrpTemplate() > 0) {
+                AttachmentCopyRequestDTO attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
+                resultAttachmentGrp = copyDMTemplatesToIP(attachmentCopyRequestDTO);
+                if (resultAttachmentGrp > 0) {
+                    //attachmentCopyRequestDTO.setAttachmentGrp(resultAttachmentGrp);
+                }
+            }
+        }
+
+        return updatedCriteriaList;
+    }
+        
     private List<InspectionCriteriaDTO> filterSpecificCriteria(List<IpCriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType, String businessUnit) throws Exception {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCriteriaList.size());
         for (IpCriteriaIntfc ipCriteria : ipCriteriaList) {
@@ -1431,8 +1452,9 @@ public class InspectionService {
         }
         return response;
     }
-    //31945 ends
-     public long copyDMTemplatesToIP(AttachmentCopyRequestDTO request) throws SQLException {
+    
+    //31945 begin
+    public long copyDMTemplatesToIP(AttachmentCopyRequestDTO request) throws SQLException {
         long attachGrp;
         
         AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
@@ -1441,7 +1463,7 @@ public class InspectionService {
         List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(fromCopy);
         
         
-         AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
+        AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
         PropertyHelper.copyProperties(attachmentTo, updateRequest, PropertyHelper.getNullPropertyNames(attachmentTo));
         updateRequest.setUpdateKind(UpdateKind.MoveGroup);
         
@@ -1455,18 +1477,23 @@ public class InspectionService {
             dto.setModuleType(fromCopy.getModuleType());
             dto.setrStatus(fromCopy.getrStatus());
             
-            AttachmentResponseDTO attachment = attachmentsDAO.getAttachment(dto); 
+            //
+            AttachmentResponseDTO attachment = attachmentsDAO.getDMAttachment(dto); 
             
             PropertyHelper.copyProperties(attachment, updateRequest, PropertyHelper.getNullPropertyNames(attachment));
             updateRequest.setUpdateKind(UpdateKind.Insert);
             updateRequest.setModuleType(attachmentTo.getModuleType());
-            updateRequest.setAttachmentGrp(0);
+            
+            //updateRequest.setAttachmentGrp(0);
+            updateRequest.setStoreDoc("F");
+            updateRequest.setDmsn(0L);
+            updateRequest.setStoreFile("T");
+            updateRequest.setStoreDoc("F");
+            
             attachmentsDAO.updateAttachment(updateRequest, attachGrp);
         }
         
         return attachGrp;
     }
-      @Autowired
-    private AttachmentsDAO attachmentsDAO;
-      //31945 ends
+    //31945 ends
 }

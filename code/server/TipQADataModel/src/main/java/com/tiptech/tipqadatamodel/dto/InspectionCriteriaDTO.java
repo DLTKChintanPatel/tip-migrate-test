@@ -57,6 +57,7 @@ public class InspectionCriteriaDTO {
     private String prvntIfPriorCritIncmp;
     private Long rowOrder;
     private long pk;
+    private long attachmentGrpTemplate;
 
     public Long getCritSN() {
         return critSN == null ? 0 : critSN;
@@ -473,4 +474,13 @@ public class InspectionCriteriaDTO {
     public void setPrvntIfPriorCritIncmp(String prvntIfPriorCritIncmp) {
         this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
     }    
+
+    public long getAttachmentGrpTemplate() {
+        return attachmentGrpTemplate;
+    }
+
+    public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
+    }
+
 }
