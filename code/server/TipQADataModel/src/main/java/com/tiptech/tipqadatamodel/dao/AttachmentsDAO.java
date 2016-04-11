@@ -160,6 +160,73 @@ public class AttachmentsDAO {
         return responseDTO;
     }
     
+    public AttachmentResponseDTO getDMAttachment(AttachmentRequestDTO aRequest) throws SQLException {
+        StringBuilder sql = new StringBuilder(200);
+        
+        sql.append("select ''F'' as store_file, r.filename, s.document as Attachment, d.dm_status, r.doc_superseded ");
+        sql.append("from dm_released r, dm_document_hist d, dm_type t, dm_repository s ");
+        sql.append("where r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev ");
+        sql.append("and d.revision = (select max(revision) from dm_document_hist x where ");
+        sql.append("x.doc_rev = r.doc_rev and x.dmsn = d.dmsn and x.business_unit = d.business_unit) ");
+        if(aRequest.getAtRev() != 0){
+            sql.append("and ((t.alw_view_obs_doc <> ''P'') or (d.dm_status <> ''VD'')) "); 
+            sql.append("and ((t.alw_view_exp_review_date_doc <> ''P'') or (d.doc_review_date < :NOW)) ");
+            sql.append("and ((t.alw_view_superseded_doc <> ''P'') or (d.doc_superseded = ''F'')) ");
+        }else{
+            sql.append("and r.doc_rev_index = (select max(doc_rev_index) from dm_released x where ");
+            sql.append("x.dmsn = r.dmsn and x.business_unit = r.business_unit) ");
+            sql.append("and t.dm_type_code = d.dm_type_code and t.business_unit in (:BU, :MBU) ");
+            sql.append("and s.dmrsn = r.dmrsn and s.business_unit = r.business_unit ");
+            sql.append("and d.dm_type_code not in (select dm_type_code from g_sec_to_dm_type where ");
+            sql.append("security_group in (select security_group from ac_id_secgrp_rel where ");
+            sql.append("loginid = :LOGINID and business_unit = d.business_unit) ");
+            sql.append("and business_unit = d.business_unit and deny_view_edit = ''T'') ");
+            sql.append("and ((t.alw_view_obs_doc <> ''P'') or (d.dm_status <> ''OBS'') or (d.dm_status <> ''VD'')) ");
+            sql.append("and ((t.alw_view_exp_review_date_doc <> ''P'') or (d.doc_review_date < :NOW)) ");
+            sql.append("and ((t.alw_view_superseded_doc <> ''P'') or (d.doc_superseded = ''F'')) ");
+            sql.append("and r.doc_rev = :DOC_REV ");
+        }
+        sql.append("and r.dmsn =:DMSN and r.filename = :FILENAME ");
+        sql.append("and r.business_unit in (:BU, :MBU) ");
+                
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("DMSN", aRequest.getAtSn());
+        //query.setParameter("FILENAME", aRequest.getFilename());
+        query.setParameter("BU", aRequest.getBusinessUnit());
+        //query.setParameter("MBU", aRequest.getMasterBusinessUnit());
+        //query.setParameter("NOW", aRequest.GetCurrentDate());
+        if(aRequest.getAtRev() != 0){
+            query.setParameter("AT_REV", aRequest.getAtRev());
+        }else{
+        //  query.setParameter("LOGINID", aRequest.getUser());    
+        }
+        
+        List<Object[]> resultList = query.list();
+        AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
+        if (resultList.size() != 0) {
+            Object[] attachment = resultList.get(0);
+            responseDTO.setAtSn((BigDecimal) attachment[0]);
+            responseDTO.setAtRev((BigDecimal) attachment[1]);
+            responseDTO.setFilename((String) attachment[2]);
+            responseDTO.setStoreFile((String) attachment[3]);
+            responseDTO.setAttachment((Blob) attachment[4]);
+            responseDTO.setBusinessUnit((String) attachment[5]);
+            responseDTO.setStoreDoc((String) attachment[6]);
+            responseDTO.setDmsn((BigDecimal) attachment[7]);
+            responseDTO.setProprietary((String) attachment[8]);
+            responseDTO.setDmsnBusinessUnit((String) attachment[9]);
+            responseDTO.setDocRev((String) attachment[10]);
+            responseDTO.setDocViewed((String) attachment[11]);
+            responseDTO.setCritAttachPk((BigDecimal) attachment[12]);
+            responseDTO.setMessage("Success: ");
+            return responseDTO;
+        } else {
+            responseDTO.setMessage("Failure: Attachment not found");
+        }
+        return responseDTO;
+    }
+    
     public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest) throws SQLException {
         return updateAttachment(aRequest, 0);
     }
