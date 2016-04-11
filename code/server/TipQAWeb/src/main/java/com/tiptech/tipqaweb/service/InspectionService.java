@@ -1,5 +1,6 @@
 package com.tiptech.tipqaweb.service;
 
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -24,6 +25,9 @@ import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.enums.CriteriaType;
@@ -48,10 +52,12 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaweb.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaweb.dto.IPInstructionsListRequestDTO;
 import com.tiptech.tipqaweb.dto.IPInstructionsListResponseDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -64,13 +70,12 @@ import java.util.Map;
 import java.util.Objects;
 import static java.util.Objects.nonNull;
 import org.apache.commons.beanutils.BeanUtils;
-import org.hibernate.Criteria;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
-
+import com.tiptech.tipqadatamodel.enums.UpdateKind;
+        
 @Service
 @Scope("singleton")
 public class InspectionService {
@@ -1426,4 +1431,42 @@ public class InspectionService {
         }
         return response;
     }
+    //31945 ends
+     public long copyDMTemplatesToIP(AttachmentCopyRequestDTO request) throws SQLException {
+        long attachGrp;
+        
+        AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
+        
+        AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
+        List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(fromCopy);
+        
+        
+         AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
+        PropertyHelper.copyProperties(attachmentTo, updateRequest, PropertyHelper.getNullPropertyNames(attachmentTo));
+        updateRequest.setUpdateKind(UpdateKind.MoveGroup);
+        
+        AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest);
+
+        attachGrp = moveGroupResponse.getAttachmentGrp();
+        
+        AttachmentRequestDTO dto = new AttachmentRequestDTO();
+        for (AttachmentResponseDTO attachmentFrom : attachmentsFrom) {
+            PropertyHelper.copyProperties(attachmentFrom, dto, PropertyHelper.getNullPropertyNames(attachmentFrom));
+            dto.setModuleType(fromCopy.getModuleType());
+            dto.setrStatus(fromCopy.getrStatus());
+            
+            AttachmentResponseDTO attachment = attachmentsDAO.getAttachment(dto); 
+            
+            PropertyHelper.copyProperties(attachment, updateRequest, PropertyHelper.getNullPropertyNames(attachment));
+            updateRequest.setUpdateKind(UpdateKind.Insert);
+            updateRequest.setModuleType(attachmentTo.getModuleType());
+            updateRequest.setAttachmentGrp(0);
+            attachmentsDAO.updateAttachment(updateRequest, attachGrp);
+        }
+        
+        return attachGrp;
+    }
+      @Autowired
+    private AttachmentsDAO attachmentsDAO;
+      //31945 ends
 }
