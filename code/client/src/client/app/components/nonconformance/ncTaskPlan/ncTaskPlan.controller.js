@@ -408,18 +408,24 @@ class NcTaskPlanController extends NonConformanceController {
 
         // If all rows pass this condition then the Task Plan is complete and
         // return back to the calling form (NC Closure screen) that the Task Plan is complete. �(i.e. taskPlanComplete = true).
-        const currentRow = this.getCurrentlySelectedRow();
-        this.saveData(currentRow)
-            .then(response => {
-                var isCompleteAndAutoClose = this.ncTaskPlanService.isTaskPlanComplete(this.gridDataSourceConfiguration, this.isAutoCloseAfterTaskPlan);
-                return isCompleteAndAutoClose;
-            }).then(isCompleteAndAutoClose => {
-                if (isCompleteAndAutoClose) {
-                    this.navigateToClosure(null, true);
-                } else {
-                    this.navigateToClosure();
-                }
-            });
+        //mwi 4/11/2016 #32251 We need to check that the row has been updated before we try to save.  If no changes have been made,
+        //there is no reason to save.  This causes unneeded revision changes and causes the completed/inspected dates to clear out. 
+        if(this.isRowUpdated){
+            const currentRow = this.getCurrentlySelectedRow();
+            this.saveData(currentRow)
+                .then(response => {
+                    var isCompleteAndAutoClose = this.ncTaskPlanService.isTaskPlanComplete(this.gridDataSourceConfiguration, this.isAutoCloseAfterTaskPlan);
+                    return isCompleteAndAutoClose;
+                }).then(isCompleteAndAutoClose => {
+                    if (isCompleteAndAutoClose) {
+                        this.navigateToClosure(null, true);
+                    } else {
+                        this.navigateToClosure();
+                    }
+                });
+        }else{
+            this.navigateToClosure();
+        }        
     }
     
     onContentReady(e) {
