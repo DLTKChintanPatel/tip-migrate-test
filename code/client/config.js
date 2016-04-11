@@ -106,7 +106,6 @@ System.config({
       "jquery": "github:components/jquery@2.1.4",
       "jquery/globalize": "github:jquery/globalize@0.1.1"
     },
-	"github:twbs/bootstrap@3.3.6": {
       "jquery": "github:components/jquery@2.1.4"
     },
     "npm:amdefine@1.0.0": {
