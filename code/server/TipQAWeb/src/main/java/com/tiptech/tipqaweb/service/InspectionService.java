@@ -1476,19 +1476,18 @@ public class InspectionService {
             AttachmentCopyRequestDTO request,
             String masterBusinessUnit,
             String loginID) throws Exception {
-        long attachGrp = Long.MIN_VALUE;
+        long attachGrp = 0L; //Long.MIN_VALUE;
         try {
             AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
             AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
             PropertyHelper.copyProperties(attachmentTo, updateRequest, PropertyHelper.getNullPropertyNames(attachmentTo));
-            updateRequest.setUpdateKind(UpdateKind.MoveGroup);
-
+            //updateRequest.setUpdateKind(UpdateKind.MoveGroup);
             /**
              * Moving the existing DM template attachments to a new attachment
              * group in DM_GRP_TO_ATTACH table
              */
-            AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest);
-            attachGrp = moveGroupResponse.getAttachmentGrp();
+            //AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest);
+            //attachGrp = moveGroupResponse.getAttachmentGrp();
 
             AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
             List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(fromCopy);
@@ -1517,7 +1516,8 @@ public class InspectionService {
                 updateRequest.setDocRev("");
                 updateRequest.setDocViewed("F");
         
-                attachmentsDAO.updateAttachment(updateRequest, attachGrp);
+                AttachmentResponseDTO newInserted = attachmentsDAO.updateAttachment(updateRequest, attachGrp);
+                attachGrp = newInserted.getAttachmentGrp();  //First call to updateAttachment will get the new group and we will reuse that group for the next dm template. 
             }
         } catch (Exception ex) {
             logger.error("Error occured while copying DM Templates to IP", ex);
