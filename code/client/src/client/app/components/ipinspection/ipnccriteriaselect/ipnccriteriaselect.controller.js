@@ -368,7 +368,16 @@ class IpnccriteriaselectController extends NonConformanceController {
             lotQty: this.ipRecordData.lotQty,
             ncType: "PD",
             traceableElements: traceableElements,
-            defects: defects
+            defects: defects,
+            factoryCode: this.ipRecordData.factoryCode, //JPC 4/12/16 ID#32343 use IP fields to create NC.
+            location: this.ipRecordData.location,
+            programCode: this.ipRecordData.programCode,
+            workCenter: this.ipRecordData.workCenter,
+            contract: this.ipRecordData.contract,
+            commRefNum: this.ipRecordData.commRefNum,
+            project: this.ipRecordData.project,
+            partCriticalityCode: this.ipRecordData.partCriticalityCode,
+            drawingRev: this.ipRecordData.drawingRev
         }
         if (this.isSerialized) {
             this.navigateToCreate(null, nonconformanceListDto, null, this.entryStateParams);                                    

@@ -200,7 +200,15 @@ class NcCreateController extends NonConformanceController {
                     this.ncData.ncType = this.ncParam.ncType; 
                     this.ncData.traceableElements = this.ncParam.traceableElements;
                     this.ncData.defects = this.ncParam.defects;
-                    
+                    this.ncData.ncFactoryCode = this.ncParam.factoryCode; //JPC 4/12/16 ID#32343 use IP fields to create NC.
+                    this.ncData.ncLocation = this.ncParam.location;
+                    this.ncData.ncProgramcode = this.ncParam.programCode;
+                    this.ncData.workCenter = this.ncParam.workCenter;
+                    this.ncData.ncContract = this.ncParam.contract;
+                    this.ncData.ncCommodity = this.ncParam.commRefNum;
+                    this.ncData.ncProject = this.ncParam.project;
+                    this.ncData.ncPartCriticality = this.ncParam.partCriticalityCode;
+                    this.ncData.ncDrawRev = this.ncParam.drawingRev;
                     this.createNCDataFromLinked(this.ncData);
                 } else if (this.fromNCSerial || this.fromNcQtySelect) {
                     this.ncData.serialCreate = [];
