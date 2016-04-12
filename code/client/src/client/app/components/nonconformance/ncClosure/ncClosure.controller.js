@@ -648,7 +648,7 @@ class NcClosureController extends NonConformanceController {
         this.setupRedborders = () => {
             let canEdit = !this.recordIsViewOnly; 
             
-            let r = this.domain.nonconformCloseResponseDto.ncType.mustEnterClosureComment != "N" != "N";
+            let r = this.domain.nonconformCloseResponseDto.ncType.mustEnterClosureComment != "N";
             this.validations.closureComments.required = r && canEdit;
         }          
         this.messageHandler = (event) => {
