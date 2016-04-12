@@ -118,7 +118,7 @@ class NcTaskPlanService {
             request.updateDateCompleted = true;
             request.modifyDateCompleted = true;
         } else {
-            if(taskPlanDto.taskCompleteBool){
+            if(taskPlanDto.taskCompleteBool || !taskPlanDto.taskCompleteIsEditable){
                 request.modifyDateCompleted = false
             }else{
                 request.modifyDateCompleted = true;
@@ -137,7 +137,7 @@ class NcTaskPlanService {
             request.updateDateInspected = true;
             request.modifyDateInspected = true;
         } else {
-            if(taskPlanDto.inspectCompleteBool){
+            if(taskPlanDto.inspectCompleteBool || !taskPlanDto.inspectCompleteIsEditable){
                 request.modifyDateInspected = false;
             }else{
                 request.modifyDateInspected = true;
