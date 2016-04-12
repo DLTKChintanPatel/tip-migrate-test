@@ -48,7 +48,9 @@ public class NonconformanceTaskService {
         String businessUnit = request.getBusinessUnit();
         String resultsText = request.getResultsText();
         Boolean updateDateCompleted = request.getUpdateDateCompleted();
+        Boolean modifyDateCompleted = request.getModifyDateCompleted();
         Boolean updateDateInspected = request.getUpdateDateInspected();
+        Boolean modifyDateInspected = request.getModifyDateInspected();
         String isResultTextRevised = request.getIsResultTextRevised();
         String taskComplete = request.getTaskComplete();
         String completedBy = request.getCompletedBy();
@@ -62,7 +64,7 @@ public class NonconformanceTaskService {
         Long attachGrpResult = request.getAttachGrpResult();
         
         
-        int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, userInfo.getLoginId(), updateDateCompleted, updateDateInspected, resultMtsn, attachGrpResult);
+        int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, userInfo.getLoginId(), updateDateCompleted, updateDateInspected, resultMtsn, attachGrpResult, modifyDateCompleted, modifyDateInspected);
         if (recordsUpdated < 1){
             response.setMessage("There was an error updating the task plan records.");
             return response;
