@@ -864,7 +864,7 @@ public class InspectionService {
                                 responseDTO.getLoginId());
                 
                 if (resultAttachmentGrp > 0) {
-                    inspectionCriteriaDTO.setAttachmentGrp(resultAttachmentGrp);
+                    inspectionCriteriaDTO.setResultAttachmentGrp(resultAttachmentGrp);
                 }
             }
         }
@@ -1505,14 +1505,18 @@ public class InspectionService {
                 AttachmentResponseDTO attachment = attachmentsDAO.getDMAttachment(dto);
                 PropertyHelper.copyProperties(dto, updateRequest, PropertyHelper.getNullPropertyNames(dto));
                 updateRequest.setAttachment(attachment.getAttachment());
-                updateRequest.setUpdateKind(UpdateKind.Update);
+                updateRequest.setUpdateKind(UpdateKind.Insert);
                 updateRequest.setModuleType(attachmentTo.getModuleType());
 
-                //updateRequest.setAttachmentGrp(0);
+                updateRequest.setAttachmentGrp(0);
                 updateRequest.setStoreDoc("F");
                 updateRequest.setDmsn(0L);
                 updateRequest.setStoreFile("T");
-
+                updateRequest.setProprietary("F");
+                updateRequest.setDmsnBusinessUnit("");
+                updateRequest.setDocRev("");
+                updateRequest.setDocViewed("F");
+        
                 attachmentsDAO.updateAttachment(updateRequest, attachGrp);
             }
         } catch (Exception ex) {
