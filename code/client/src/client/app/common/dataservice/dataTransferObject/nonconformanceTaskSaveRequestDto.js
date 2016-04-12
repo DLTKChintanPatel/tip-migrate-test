@@ -18,6 +18,8 @@ class NonconformanceTaskSaveRequestDto extends BaseDto{
         this.updateDateCompleted = null;
         this.updateDateInspected = null;
         this.attachGrpResult = 0;
+        this.modifyDateCompleted = null;
+        this.modifyDateInspected = null;
     }
 }
 
