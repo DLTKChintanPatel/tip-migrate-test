@@ -547,7 +547,12 @@ class NcClosureController extends NonConformanceController {
 
         this.clickTaskPlan = () => {
             $log.info('clickTaskPlan');
-            this.navigateToTaskPlan(this.domain.nonconformCloseResponseDto, this.domain.nonconformanceListDto, this.recordIsViewOnly);
+            this.saveNonconformance()
+                .then(isSaved => {
+                    if (isSaved) {
+                        this.navigateToTaskPlan(this.domain.nonconformCloseResponseDto, this.domain.nonconformanceListDto, this.recordIsViewOnly);
+                    }
+                });
         };
 
         this.updateLineLetter = (index) => {
