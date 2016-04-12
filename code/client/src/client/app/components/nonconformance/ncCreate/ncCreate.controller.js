@@ -1034,7 +1034,7 @@ class NcCreateController extends NonConformanceController {
 
         this.validations.defectQty.required = this.ncData.ncTypeObject.forceDefectQty === "T" && canEdit;
 
-        let r = this.ncData.ncTypeObject.fillDefNew === "V" || this.ncData.ncTypeObject.fillDefNew === "L";
+        let r = this.ncData.ncTypeObject.fillDefNew === "T";
         this.validations.defectCode.required = r && canEdit;
 
         r = this.ncData.ncTypeObject.defLocValidate === "V" || this.ncData.ncTypeObject.defLocValidate === "L";

@@ -166,7 +166,7 @@ class NcClosureController extends NonConformanceController {
                 if (this.taskPlanComplete && this.domain.nonconformCloseResponseDto.ncType.autoCloseAfterTaskPlan) {
                     //If the task are completed and autoCloseAfterTaskPlan = 'T' then process the noconformance to close by executing the actions when the user presses the "Process" button.
                     $log.warn('The tasks are completed and autoCloseAfterTaskPlan = T. Processing the nonconformance to close by executing the actions when the user presses the Process button.');
-                    this.clickProcess();
+                    this.clickProcess(true);
                 }
                 //var loginId = this.user.getLoginId();
                 //var data = this.domain.nonconformCloseResponseDto;
@@ -414,7 +414,7 @@ class NcClosureController extends NonConformanceController {
             return dataService.nonconformanceUnlock(request);
         };
 
-        this.clickProcess = () => {
+        this.clickProcess = (taskPlanComplete) => {
             $log.info('clickProcess');
             
             //JPC 4/11/16 ID#31953 reset validation state. 
@@ -427,7 +427,7 @@ class NcClosureController extends NonConformanceController {
             this.lineLetters.forEach(line =>{
                 if (this.domain.nonconformCloseResponseDto.ncType.mustEnterClosureComment != "N") {
                     let fail = false;
-                    if ((line.ncLetter + line.lineNumber) === this.letterCurrent) {
+                    if (!taskPlanComplete && (line.ncLetter + line.lineNumber) === this.letterCurrent) {  //If coming back from Task Plan and it's completed, the closure memo may not have loaded yet. 
                         if (!this.closureComments) {
                             fail = true;
                         }     
