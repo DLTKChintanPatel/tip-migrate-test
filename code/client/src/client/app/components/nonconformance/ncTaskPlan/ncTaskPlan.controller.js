@@ -514,7 +514,7 @@ class NcTaskPlanController extends NonConformanceController {
         const data = this.selectedTaskPlan;
         this.vm.ncTaskPlanService.getMemoText(data.taskPlanMtsn)
             .then(response => {
-                this.dispositionTaskInstructionsMemo = response.text;
+                this.vm.dispositionTaskInstructionsMemo = response.text;
             });
         this.vm.ncTaskPlanService.getMemoText(data.resultMtsn)
             .then(response => {
