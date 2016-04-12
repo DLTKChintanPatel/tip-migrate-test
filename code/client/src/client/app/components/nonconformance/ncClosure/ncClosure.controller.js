@@ -585,10 +585,10 @@ class NcClosureController extends NonConformanceController {
             this.dispQty = this.currentLineLetter.dispQty;
             this.currentLineLetterSerials = this.currentLineLetter.serialNumbers;
             
-            //Hide the "Task Plan" button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'
+            //Hide the "Task Plan" button if detailTaskPlanReq = 'F' 
             // TODO this needs to be updated when the nc line letter changes
-            if (this.currentLineLetter.detailTaskPlanReq.toLowerCase() === 'f' || this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'cls') {
-                $log.info("Hide the 'Task Plan' button if detailTaskPlanReq = 'F' or if ncStatus = 'CLS'", [this.currentLineLetter.detailTaskPlanReq.toLowerCase(), this.domain.nonconformCloseResponseDto.ncStatus]);
+            if (this.currentLineLetter.detailTaskPlanReq.toLowerCase() === 'f' ) {
+                $log.info("Hide the 'Task Plan' button if detailTaskPlanReq = 'F'", [this.currentLineLetter.detailTaskPlanReq.toLowerCase()]);
                 this.isTaskPlanHidden = true;
             } else {
                 this.isTaskPlanHidden = false;
