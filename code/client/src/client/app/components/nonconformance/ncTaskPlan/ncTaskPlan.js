@@ -22,7 +22,9 @@ let ncTaskPlanModule = angular.module('ncTaskPlan', [
                 params: {
                     nonconformCloseResponseDto: null,
                     nonconformanceListDto: null,
-                    isViewOnly: false
+                    isViewOnly: false,
+                    closureComments: null, 
+                    originalClosureComments: null
                 }
             });
     })

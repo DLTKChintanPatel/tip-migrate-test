@@ -8,9 +8,13 @@ class NonConformanceController extends ComponentController {
 
         $log.info('NonConformanceController Constructor for[', name, ']');
 
-        this.navigateToClosure = (nonconformanceListDto, taskPlanComplete) => {
-            $log.info('navigateToClosure: nonconformanceListDto, taskPlanComplete', [nonconformanceListDto, taskPlanComplete]);
-            this.$state.go('app.nonconformance.ncclosure', { nonconformanceListDto: nonconformanceListDto, taskPlanComplete: taskPlanComplete });
+        this.navigateToClosure = (nonconformanceListDto, taskPlanComplete, closureComments, originalClosureComments) => {
+            $log.info('navigateToClosure: ', [nonconformanceListDto, taskPlanComplete, closureComments, originalClosureComments]);
+            this.$state.go('app.nonconformance.ncclosure', { 
+                nonconformanceListDto: nonconformanceListDto, 
+                taskPlanComplete: taskPlanComplete, 
+                closureComments: closureComments, 
+                originalClosureComments: originalClosureComments });
         };
         this.navigateToCreate = (ncCreateObj, nonconformanceListDto, ncSerial, ipStateData) => {
             var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData };
@@ -58,8 +62,15 @@ class NonConformanceController extends ComponentController {
             $log.info('navigateToSerialNumbersAssign', data);
             this.$state.go('app.nonconformance.ncserialnumbersassign', { data: data });
         };
-        this.navigateToTaskPlan = (nonconformCloseResponseDto, nonconformanceListDto, isViewOnly) => {
-            var param = { nonconformCloseResponseDto: nonconformCloseResponseDto, nonconformanceListDto: nonconformanceListDto, isViewOnly: isViewOnly };
+        this.navigateToTaskPlan = (nonconformCloseResponseDto, nonconformanceListDto, isViewOnly, closureComments, originalClosureComments) => {
+            var param = { 
+                nonconformCloseResponseDto: nonconformCloseResponseDto, 
+                nonconformanceListDto: nonconformanceListDto, 
+                isViewOnly: isViewOnly,
+                closureComments: closureComments, 
+                originalClosureComments: originalClosureComments
+            };
+            
             $log.info('navigateToTaskPlan', param);
             this.$state.go('app.nonconformance.nctaskplan', param);
         };
