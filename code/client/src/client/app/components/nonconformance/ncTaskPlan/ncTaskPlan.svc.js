@@ -110,22 +110,38 @@ class NcTaskPlanService {
         request.completedBy = taskPlanDto.completedBy;
         // TASK COMPLETE
         // it's true, editable and has changed
+        //mwi 4/11/2016 32251 - added modifyDateCompleted.  If we didn't update the field, but it is checked,
+        //we don't want to modify the saved date.  
         if (taskPlanDto.taskCompleteBool
             && taskPlanDto.taskCompleteIsEditable
             && taskPlanDto.taskCompleteOriginal !== taskPlanDto.taskComplete) {
             request.updateDateCompleted = true;
+            request.modifyDateCompleted = true;
         } else {
+            if(taskPlanDto.taskCompleteBool || !taskPlanDto.taskCompleteIsEditable){
+                request.modifyDateCompleted = false
+            }else{
+                request.modifyDateCompleted = true;
+            }
             request.updateDateCompleted = false;
         }
 
         request.inspectedBy = taskPlanDto.inspectedBy;
         // INSPECT Complete
         // it's true, editable and has changed
+        //mwi 4/11/2016 32251 - added modifyDateInspected.  If we didn't update the field, but it is checked,
+        //we don't want to modify the saved date.
         if (taskPlanDto.inspectCompleteBool
             && taskPlanDto.inspectCompleteIsEditable
             && taskPlanDto.inspectCompleteOriginal !== taskPlanDto.inspectComplete) {
             request.updateDateInspected = true;
+            request.modifyDateInspected = true;
         } else {
+            if(taskPlanDto.inspectCompleteBool || !taskPlanDto.inspectCompleteIsEditable){
+                request.modifyDateInspected = false;
+            }else{
+                request.modifyDateInspected = true;
+            }
             request.updateDateInspected = false;
         }
         $log.info('setNonconformanceTask: request', request);
