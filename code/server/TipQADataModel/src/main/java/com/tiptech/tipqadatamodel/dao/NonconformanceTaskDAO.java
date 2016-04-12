@@ -172,7 +172,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public int updateTaskPlan(Long ncTaskPlanPk, String isResultTextRevised, String taskComplete, String completedBy, String inspectComplete, String inspectedBy, String whoModified, Boolean updateDateCompleted, Boolean updateDateInspected, long resultMtsn, long attachGrpResult) throws SQLException{
+    public int updateTaskPlan(Long ncTaskPlanPk, String isResultTextRevised, String taskComplete, String completedBy, String inspectComplete, String inspectedBy, String whoModified, Boolean updateDateCompleted, Boolean updateDateInspected, long resultMtsn, long attachGrpResult, Boolean modifyDateCompleted, Boolean modifyDateInspected) throws SQLException{
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("UPDATE NC_TASK_PLAN ");
@@ -185,16 +185,24 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("DATE_MODIFIED = :DATE_MODIFIED ");
         if("T".equals(isResultTextRevised)){
             sql.append(", RESULT_MTSN = :RESULT_MTSN ");
-        }                   
-        if (updateDateCompleted){
+        }  
+        //mwi 4/11/2016 32251 - added modifyDateCompleted.  If we didn't update the field, but it is checked,
+        //we don't want to modify the saved date.                 
+        if (updateDateCompleted && modifyDateCompleted){
             sql.append(", DATE_COMPLETED = :DATE_COMPLETED ");
         } else {
-            sql.append(", DATE_COMPLETED = null ");
+            if(modifyDateCompleted){
+                sql.append(", DATE_COMPLETED = null ");
+            }    
         }
-        if (updateDateInspected){
+        //mwi 4/11/2016 32251 - added modifyDateInspected.  If we didn't update the field, but it is checked,
+        //we don't want to modify the saved date. 
+        if (updateDateInspected && modifyDateInspected){
             sql.append(", DATE_INSPECTED = :DATE_INSPECTED ");
         } else {
-            sql.append(", DATE_INSPECTED = null ");
+            if(modifyDateInspected){
+                sql.append(", DATE_INSPECTED = null ");    
+            }
         }
         
         sql.append(", ATTACH_GRP_RESULT = :ATTACH_GRP_RESULT ");
@@ -214,10 +222,14 @@ public class NonconformanceTaskDAO extends BaseDAO{
         if("T".equals(isResultTextRevised)){
             query.setParameter("RESULT_MTSN", resultMtsn);
         }
-        if (updateDateCompleted){
+        //mwi 4/11/2016 32251 - added modifyDateCompleted.  If we didn't update the field, but it is checked,
+        //we don't want to modify the saved date.
+        if (updateDateCompleted && modifyDateCompleted){
             query.setParameter("DATE_COMPLETED", date);
         }
-        if (updateDateInspected){
+        //mwi 4/11/2016 32251 - added modifyDateInspected.  If we didn't update the field, but it is checked,
+        //we don't want to modify the saved date. 
+        if (updateDateInspected && modifyDateInspected){
             query.setParameter("DATE_INSPECTED", date);
         }
 

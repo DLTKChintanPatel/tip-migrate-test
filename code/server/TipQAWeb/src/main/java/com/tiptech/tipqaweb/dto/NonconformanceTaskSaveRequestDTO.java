@@ -18,6 +18,8 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
     private String inspectComplete;
     private String inspectedBy;
     private Long attachGrpResult;
+    private Boolean modifyDateCompleted;
+    private Boolean modifyDateInspected;
 
     public Long getTpsn() {
         return tpsn;
@@ -66,6 +68,14 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
     public void setUpdateDateCompleted(Boolean updateDateCompleted) {
         this.updateDateCompleted = updateDateCompleted;
     }
+    
+    public Boolean getModifyDateCompleted() {
+        return modifyDateCompleted;
+    }
+
+    public void setModifyDateCompleted(Boolean modifyDateCompleted) {
+        this.modifyDateCompleted = modifyDateCompleted;
+    }
 
     public Boolean getUpdateDateInspected() {
         return updateDateInspected;
@@ -73,6 +83,14 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
 
     public void setUpdateDateInspected(Boolean updateDateInspected) {
         this.updateDateInspected = updateDateInspected;
+    }
+    
+    public Boolean getModifyDateInspected() {
+        return modifyDateInspected;
+    }
+
+    public void setModifyDateInspected(Boolean modifyDateInspected) {
+        this.modifyDateInspected = modifyDateInspected;
     }
 
     public String getIsResultTextRevised() {
