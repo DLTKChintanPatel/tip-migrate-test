@@ -349,7 +349,8 @@ public class InspectionService {
                  one serial number and the ipTypeDBObj value require_serial_measurements is set to 'T' then auto fill the serial number column with the Serial Number   
                  1)	If w/o is serialized and inspection qty is >1, then all criteria shall load with 1 row per sample size as a minimum.
                  2)	If w/o is serialized and inspection qty is >1, then all criteria with a “specified number of rows per piece” will add additional rows in addition to the rows above. (5 piece sample with 2 rows per = 10 rows total)
-                 3)	If the w/o is non-serialized, then we load the criteria based on the “Preload Data Capture Grid” settings from the Criteria.            
+                 3)	If the w/o is non-serialized, then we load the criteria based on the “Preload Data Capture Grid” settings from the Criteria.    
+                 4)     IF the w/o is non-serialized, then when the criteria Preload Type is 1, do not populate the piece field. 
                  */
                 long numRows = 1;
                 long sampleSize = dto.getSampleSize() == 0 ? 1 : dto.getSampleSize();
@@ -364,7 +365,7 @@ public class InspectionService {
                         if (inspectionResponseDTO.getSerialList() != null && inspectionResponseDTO.getSerialList().size() > 0) {
                             //Let case "M" run instead. 
                         } else {
-                            ipNumResult = AppendMeasurement(dto, ipNumResult, serial, inspectionResponseDTO.getIpsn(), 1, displayNum++);
+                            ipNumResult = AppendMeasurement(dto, ipNumResult, serial, inspectionResponseDTO.getIpsn(), 0, displayNum++);
                             critList.add(mergeBackIpNumResult(dto, ipNumResult));
                             break;
                         }
@@ -405,7 +406,11 @@ public class InspectionService {
         ipNumResult.setCritType(dto.getCritType());
         ipNumResult.setCritSn(dto.getCritSN());
         ipNumResult.setBusinessUnit(dto.getBusinessUnit());
-        ipNumResult.setPiece(String.format("%03d", piece));
+        if (piece > 0) {
+            ipNumResult.setPiece(String.format("%03d", piece));
+        } else {
+            ipNumResult.setPiece("");
+        }
         ipNumResult.setMeasurementType(dto.getMeasurementType());
         ipNumResult.setDisplayNumber(displayNum);
         if (serial != null && serial != "") {
@@ -1338,6 +1343,7 @@ public class InspectionService {
              1)	If w/o is serialized and inspection qty is >1, then all criteria shall load with 1 row per sample size as a minimum.
              2)	If w/o is serialized and inspection qty is >1, then all criteria with a “specified number of rows per piece” will add additional rows in addition to the rows above. (5 piece sample with 2 rows per = 10 rows total)
              3)	If the w/o is non-serialized, then we load the criteria based on the “Preload Data Capture Grid” settings from the Criteria.            
+             4) IF the w/o is non-serialized, then when the criteria Preload Type is 1, do not populate the piece field. 
              */
             long numRows = 1;
             long displayNum = inspectionSaveCritDTO.getRowOrder() == 0 ? 1 : inspectionSaveCritDTO.getRowOrder();
@@ -1355,7 +1361,7 @@ public class InspectionService {
                     if (saveInspectionRowRequestDTO.getSerialNumbers().size() > 0) {
                         //Let case "M" run instead. 
                     } else {
-                        ipNumResult = AppendMeasurement(dto, ipNumResult, serial, saveInspectionRowRequestDTO.getIpsn(), 1, displayNum++);
+                        ipNumResult = AppendMeasurement(dto, ipNumResult, serial, saveInspectionRowRequestDTO.getIpsn(), 0, displayNum++);
                         InspectionSaveCritDTO c = new InspectionSaveCritDTO();
                         BeanUtils.copyProperties(c, dto);
                         BeanUtils.copyProperties(c, ipNumResult);
