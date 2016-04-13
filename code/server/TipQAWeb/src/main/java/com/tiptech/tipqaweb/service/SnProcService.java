@@ -60,11 +60,13 @@ public class SnProcService {
     public BaseDTO executeSnProc(SnProcRequestDTO aRequest) throws SQLException {        
         BaseDTO responseDTO = new BaseDTO();
         initializeSetup(aRequest);
-        
-        if (!validateSnProcData(aRequest)) {
-            responseDTO.setMessage(aRequest.getMessage());
-            return responseDTO;
-        }
+
+        //JPC 4/13/16 ID#32344 Per review with jmw at this point there is nothing the web user can do if a validation fails here.  
+        // Plus all this data that is checked except defect code from NC is from Proficy. 
+//        if (!validateSnProcData(aRequest)) {
+//            responseDTO.setMessage(aRequest.getMessage());
+//            return responseDTO;
+//        }
         
         insertOutBoundSnHeader(aRequest);
         

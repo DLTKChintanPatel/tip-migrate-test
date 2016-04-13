@@ -323,7 +323,7 @@ public class NonconformanceClosureService {
                     snProcRequestDTO.setNcnumber(nonconform.getNcnumber());
                     snProcRequestDTO.setNcsn(ncsn);
                     snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
-                    snProcRequestDTO.setDefectCode(dispCode);
+                    snProcRequestDTO.setDefectCode(ncLetter.getDefectCode());
                     response = snProcService.executeSnProc(snProcRequestDTO);
                 }
             } else {
