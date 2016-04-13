@@ -44,13 +44,13 @@
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.showHeaderClick()">Show Header</button>
             <button class="btn btn-default btn-sm" type="submit" ng-show="vm.isSerialized" ng-click="vm.navToTCDetail()">IP Configuration</button>
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows" 
-                ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly || (vm.changedRow.measurementType === 'A'  && vm.changedRow.preloadQtyType === '1')">Manage Rows</button>
+                ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly || (!vm.isSerialized && (!vm.changedRow.preloadQtyType || (vm.changedRow.preloadQtyType === '1'))) || (vm.changedRow.measurementType === 'A' && vm.changedRow.preloadQtyType === '1')"> Manage Rows</button>
 
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" 
                 ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly" ng-click="vm.setupInsertCriteriaClick()">Insert Criteria</button>
         </div>
         <div class="col-sm-3">
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()" ng-disabled="vm.ipInspection.isIpClosed()">Save</button>
+            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()">Save</button>
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly">IP Complete</button>
         </div>
     </div>
@@ -303,7 +303,7 @@
 <div class="modal fade" id="InspectionCompleteConfirm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <div class="modal-body">
+            <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">

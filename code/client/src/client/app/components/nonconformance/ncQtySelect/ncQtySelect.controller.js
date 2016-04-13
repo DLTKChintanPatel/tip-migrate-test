@@ -93,6 +93,8 @@ class NcQtySelectController extends NonConformanceController {
         return this.ipStateData.allCriteriaUsed;        
     }
     completeIP() {  //JPC 4/7/16 ID#31949
+        this.ipStateData.saveInspectionRowRequestDTO.qtyAccepted = this.lotQty - this.ncQty;  //JPC 4/13/16 ID#32326 set IP qtys
+        this.ipStateData.saveInspectionRowRequestDTO.qtyMrb = this.ncQty;  //JPC 4/13/16 ID#32326
         this.ipStateData.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
         this.ipStateData.saveInspectionRowRequestDTO.isSaving = true;                   
         this.ipStateData.saveInspectionRowRequestDTO.isCompleting = true;
