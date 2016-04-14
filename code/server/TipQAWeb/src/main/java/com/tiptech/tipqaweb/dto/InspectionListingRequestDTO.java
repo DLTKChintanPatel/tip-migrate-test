@@ -212,10 +212,11 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
              * ip type cannot be null.
              * They are mandatory for IP Inspection request. 
              * Login ID has already been validated.
+             * Lot Qty must be populated if there are no serial numbers. 
              */
             if ((getBusinessUnit() == null) || (orderNum == null) || (operation == null)
                     || (stepOrder == null) || (subStepOrder == null) //|| (serials == null)
-                    || (lotQty == null && serials == null) || (ipType == null)) {
+                    || (lotQty == null && (serials == null || serials.length == 0)) || (ipType == null)) {
                 StringBuffer message = new StringBuffer(500)
                         .append("IPInspection request expects a value for the following : ")
                         .append("\nReceived the values :")
