@@ -546,6 +546,8 @@ class NcTaskPlanController extends NonConformanceController {
             .then(responseData => {
                 $log.info('saveData Result [responseData, taskPlanDto]', [responseData, taskPlanDto]);
                 taskPlanDto.tpsn = responseData.tpsn;
+                taskPlanDto.taskCompleteOriginal = taskPlanDto.taskComplete;       //JPC 4/14/16 ID#32374 Set original values after save.
+                taskPlanDto.inspectCompleteOriginal = taskPlanDto.inspectComplete;
                 if (responseData.resultMtsn !== 0) {
                     taskPlanDto.resultMtsn = responseData.resultMtsn;
                 }
