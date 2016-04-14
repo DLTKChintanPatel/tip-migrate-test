@@ -24,11 +24,11 @@ class UserService {
         if(!this.postMessageData){
             throw("NoPostMessageData");
         }
-        if (angular.isUndefined(this.postMessageData.serials) || (angular.isArray(this.postMessageData.serials) && this.postMessageData.serials.length === 0)) {  //Check for non-serialized.
-            if (angular.isUndefined(this.postMessageData.lotQty) ||  (angular.isDefined(this.postMessageData.lotQty) && (this.postMessageData.lotQty === 0 || this.postMessageData.lotQty === null))){  //Check if the Lot Qty is set > 0. 
-                throw "The Lot Quantity value was not found or is equal to zero.  A non-serialized Work Order requires the Lot Quantity (lotQty) value to be greater than zero.";
-            }                    
-        }                
+        // if (angular.isUndefined(this.postMessageData.serials) || (angular.isArray(this.postMessageData.serials) && this.postMessageData.serials.length === 0)) {  //Check for non-serialized.
+        //     if (angular.isUndefined(this.postMessageData.lotQty) ||  (angular.isDefined(this.postMessageData.lotQty) && (this.postMessageData.lotQty === 0 || this.postMessageData.lotQty === null))){  //Check if the Lot Qty is set > 0. 
+        //         throw "The Lot Quantity value was not found or is equal to zero.  A non-serialized Work Order requires the Lot Quantity (lotQty) value to be greater than zero.";
+        //     }                    
+        // }                
         
         this.loginId = this.postMessageData.loginID;  //GE Alias.
         this.businessUnit = this.postMessageData.businessUnit; 

@@ -1572,7 +1572,12 @@ class IpinspectiondetailController extends IpInspectionController {
                         if(e.data.measurementType === 'A'){
                             e.cancel = true;       
                         }
-                    }                    
+                    }  
+                    if ((e.column.dataField === 'measurePassQty') || (e.column.dataField === 'measureFailQty')) {  //JPC 4/14/16 ID#32326 pas/fail only editable on non-serialized preload type 1.
+                        if (this.isSerialized || e.data.preloadQtyType != "1") {
+                            e.cancel = true; 
+                        }
+                    }                  
                 }
             },
             onSelectionChanged: (e) => {
@@ -1862,6 +1867,5 @@ class IpinspectiondetailController extends IpInspectionController {
         }           
     }    
 }
-
 
 export default IpinspectiondetailController;
