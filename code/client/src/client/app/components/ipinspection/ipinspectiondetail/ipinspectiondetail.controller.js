@@ -241,6 +241,14 @@ class IpinspectiondetailController extends IpInspectionController {
             validationMessage = validationMessage.concat("Pass + Fail quantities are less than the Sample Size. \n");
             someCriteriaFailed = true;
         }
+        //JPC 4/15/16 ID#32326 Pass + Fail can't be more than the Lot Qty. 
+        failedCrit = this.specificCriteriaDTOList.filter(row => {
+            return this.validatePassFailForLotQty(row);
+        });
+        if (failedCrit.length > 0){
+            validationMessage = validationMessage.concat("Pass + Fail quantities are greater than the Inspection's Lot Quantity. \n");
+            someCriteriaFailed = true;
+        }        
         //JPC 4/13/16 ID#32326 Attribute or Measurement is failed, but failed qty is not > 0.
         failedCrit = this.specificCriteriaDTOList.filter(row => {
             return this.validateMeasurementFailQty(row);
@@ -442,6 +450,12 @@ class IpinspectiondetailController extends IpInspectionController {
         if (!ok) {row.failed = true} 
         return !ok;
     }
+    //JPC 4/15/16 ID#32326 pass + fail is not <= Lot Qty.
+    validatePassFailForLotQty(row){
+        let ok = (row.measurePassQty + row.measureFailQty) <= this.data.lotQty;
+        if (!ok) {row.failed = true} 
+        return !ok;
+    }    
     //JPC 4/13/16 ID#32326 validate failed qty for failed measurement. Returns True if the validation failed. 
     criteriaMeasureAttributeIsFail(row) {
         return ((row.measurementType === 'A') && (row.attribute === "FAIL") || 
@@ -1368,18 +1382,22 @@ class IpinspectiondetailController extends IpInspectionController {
                     } else {
                         if (this.validatePassFail(row)) {  //JPC 4/13/16 ID#32326
                             row.failed = true; 
-                        } else {
-                            if (this.validateMeasurementFailQty(row)) {
+                        } else {                            
+                            if (this.validatePassFailForLotQty(row)) {  //JPC 4/15/16 ID#32326
                                 row.failed = true;
                             } else {
-                                if (this.validateDefectCode(row)) {
-                                    row.failed = true;                                 
+                                if (this.validateMeasurementFailQty(row)) {
+                                    row.failed = true;
                                 } else {
-                                    if (!row.result) {
-                                        row.failed = true;
+                                    if (this.validateDefectCode(row)) {
+                                        row.failed = true;                                 
                                     } else {
-                                        if (row.result.length < 1) {
-                                            row.failed = true; 
+                                        if (!row.result) {
+                                            row.failed = true;
+                                        } else {
+                                            if (row.result.length < 1) {
+                                                row.failed = true; 
+                                            }
                                         }
                                     }
                                 }

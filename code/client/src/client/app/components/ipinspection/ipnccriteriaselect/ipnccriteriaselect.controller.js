@@ -382,6 +382,18 @@ class IpnccriteriaselectController extends NonConformanceController {
         if (this.isSerialized) {
             this.navigateToCreate(null, nonconformanceListDto, null, this.entryStateParams);                                    
         } else {
+            //JPC 4/15/16 ID#32326 If non-serialized then 
+            // for a single criteria fail, the nc's qty nc is the fail qty of the single criteria. 
+            if (nonconformanceListDto.defects.length == 1) {
+                nonconformanceListDto.ncQty = nonconformanceListDto.defects[0].failQty;
+            } else { //For lot qty > 1, if any failed criteria has failed the entire lot, then the NC's qty NC will be the lot qty. 
+                let failedFullQty = nonconformanceListDto.defects.some(defect =>{
+                    return defect.failQty == this.ipRecordData.lotQty;                     
+                });
+                if (failedFullQty) {
+                    nonconformanceListDto.ncQty = this.ipRecordData.lotQty;
+                }
+            }
             this.navigateToQtySelect(nonconformanceListDto, this.entryStateParams); 
         }
     }

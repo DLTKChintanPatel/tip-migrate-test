@@ -19,7 +19,11 @@ class NcQtySelectController extends NonConformanceController {
         this.ncQty = 0;
         if (this.nonconformanceListDto && this.nonconformanceListDto.lotQty) {
             $log.info("using Lot Qty from IP record.");
-            this.lotQty = this.nonconformanceListDto.lotQty;            
+            this.lotQty = this.nonconformanceListDto.lotQty;     
+            if (this.nonconformanceListDto.ncQty) {
+                $log.info("using NC Qty from IP record.");
+                this.ncQty = this.nonconformanceListDto.ncQty;
+            }       
         } else {
             if (user.lotQty){
                 $log.info("using Lot Qty from postmessage");
@@ -31,7 +35,7 @@ class NcQtySelectController extends NonConformanceController {
             $log.info("Lot Qty = 1 so skipping the quantity select screen.");
             this.ncQty = 1;
         } else {
-            if (!this.ipStateData) {
+            if (!this.ipStateData) {  //nonconformanceListDto won't have lotQty or ncQty if not generating from IP.
                 if (user.inspectionQty)    
                     this.inspectionQty = user.inspectionQty;
 
