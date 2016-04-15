@@ -1787,32 +1787,32 @@ class IpinspectiondetailController extends IpInspectionController {
                         $log.error('Numresult error', row);
                     }
                     if(row.measurementType ==='V') {
-                        if(row.measure) {
-                            const measurementPassed = this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.toleranceType);
-                            if (row.preloadQtyType === '1') {
-                                row.measurePassQty = row.passQty;
-                                row.measureFailQty = row.failQty;
-                            } else {
+                        if (!this.serialized && row.preloadQtyType === '1') {
+                            row.measurePassQty = row.passQty;
+                            row.measureFailQty = row.failQty;
+                        } else {
+                            if(row.measure) {
+                                const measurementPassed = this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.toleranceType);
                                 row.measurePassQty = measurementPassed ? 1 : 0;
                                 row.measureFailQty = measurementPassed ? 0 : 1;                                
-                           }                            
-                        } else {
-                            row.measurePassQty = 0;
-                            row.measureFailQty = 0;                            
-                        }
+                            } else {
+                                row.measurePassQty = 0;
+                                row.measureFailQty = 0;                            
+                            }
+                        }                            
                     }   
                     if(row.measurementType ==='A') {
-                        if(row.attribute) {
-                            if(!this.isSerialized && row.preloadQtyType === '1') {
-                                row.measurePassQty = row.passQty;
-                                row.measureFailQty = row.failQty;                                                                
-                            } else {
+                        if(!this.isSerialized && row.preloadQtyType === '1') {
+                            row.measurePassQty = row.passQty;
+                            row.measureFailQty = row.failQty;                                                                
+                        } else {
+                            if(row.attribute) {
                                 row.measurePassQty = row.attribute.toUpperCase() === 'PASS' ? 1 : 0;
                                 row.measureFailQty = row.attribute.toUpperCase() === 'FAIL' ? 1 : 0;                                
+                            } else {
+                                row.measurePassQty = 0;
+                                row.measureFailQty = 0;
                             }
-                        } else {
-                            row.measurePassQty = 0;
-                            row.measureFailQty = 0;
                         }
                     }                 
                 })

@@ -29,9 +29,7 @@ class NcQtySelectController extends NonConformanceController {
             
         if (this.lotQty == 1){
             $log.info("Lot Qty = 1 so skipping the quantity select screen.");
-            this.inspectionQty = 1;
             this.ncQty = 1;
-            this.onClickCreateNc();                        
         } else {
             if (!this.ipStateData) {
                 if (user.inspectionQty)    
@@ -41,6 +39,7 @@ class NcQtySelectController extends NonConformanceController {
                     this.ncQty = user.ncQty;                
             }
         }
+        this.inspectionQty = this.lotQty; //JPC 4/14/16 ID#32326 
         super.activate();
 	}
 
