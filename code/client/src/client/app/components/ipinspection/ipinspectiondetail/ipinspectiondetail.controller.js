@@ -1442,6 +1442,13 @@ class IpinspectiondetailController extends IpInspectionController {
             });                 
         } else { //JPC 4/13/16 ID#32326 Non serialized qtys are all pass or entered by user on NC generation.
             //NON serialized
+            //mwi 4/18/2016 #32322 when we complete a non-serialized inspection, our qtys are getting overwritten with
+            //zero since we call this calculation on save.  We need to set the quantities for non-serialized inspections
+            //to what we have already set in the completion.
+            if (this.saveInspectionRowRequestDTO.isCompleting){
+                qtyAcc = this.saveInspectionRowRequestDTO.qtyAccepted;
+                qtyMrb = this.saveInspectionRowRequestDTO.qtyMrb;
+            }    
             // //make a unique list of pieces.
             // let pieceList = []; 
             // this.specificCriteriaDTOList.forEach(row =>{
