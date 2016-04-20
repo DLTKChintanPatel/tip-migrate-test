@@ -286,7 +286,9 @@ public class NonconformanceClosureService {
         BaseDTO response = null;
         String businessUnit = nonconform.getBusinessUnit();
         long ncsn = nonconform.getNcsn();
-        
+        //FOr MOnte
+        //InspectionService.WriteSnTestInspectRecord(ipRecord, null);
+        //
         SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
         snProcRequestDTO.setSerialnum(serialNum);
         snProcRequestDTO.setBusinessUnit(businessUnit);
