@@ -17,6 +17,7 @@ import org.springframework.http.MediaType;
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -60,15 +61,17 @@ public class AttachmentController {
         }
     }
     
+    //JPC 4/15/16 ID#32377 Changed this method to use a ModelAttribute for the form data instead of RequestParams. http://stackoverflow.com/questions/32769203/spring-mvc-map-json-or-encoded-parameters-to-requestparam    
+//    public ResponseEntity<byte[]> downloadAttachment(@RequestParam String moduleType, @RequestParam long atSn, 
+//                @RequestParam long atRev, @RequestParam String businessUnit) {    
     @RequestMapping(value="/downloadAttachment", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadAttachment(@RequestParam String moduleType, @RequestParam long atSn, 
-                @RequestParam long atRev, @RequestParam String businessUnit) {
+    public ResponseEntity<byte[]> downloadAttachment(@ModelAttribute AttachmentRequestDTO req) {
         try {
-            AttachmentRequestDTO req = new AttachmentRequestDTO();
-            req.setModuleType(moduleType);
-            req.setAtSn(atSn);
-            req.setAtRev(atRev);
-            req.setBusinessUnit(businessUnit);
+//            AttachmentRequestDTO req = new AttachmentRequestDTO();
+//            req.setModuleType(moduleType);
+//            req.setAtSn(atSn);
+//            req.setAtRev(atRev);
+//            req.setBusinessUnit(businessUnit);
             
             AttachmentResponseDTO attachment = attachmentsService.getAttachment(req);
             
