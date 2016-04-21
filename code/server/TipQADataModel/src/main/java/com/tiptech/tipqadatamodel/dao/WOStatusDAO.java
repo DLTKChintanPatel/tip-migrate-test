@@ -47,6 +47,7 @@ public class WOStatusDAO extends BaseDAO{
                 sql.append(")");
             }
             sql.append("WHERE IP.WORK_ORDER = :orderNum \n");
+            sql.append("AND IP.R_STATUS = 'A' \n");
             if (operation != null){
                 sql.append("AND IP.OPERATION_CODE = :operation \n");
             }
