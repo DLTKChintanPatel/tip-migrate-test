@@ -13,6 +13,7 @@ public class OperationStepDTO {
     private Long stepOrderSub;
 
     public OperationStepDTO(Object[] queryResult){
+        super();
         this.stepSn = ((BigDecimal) queryResult[0]).longValue();
         this.operationCode = (String) queryResult[1];
         this.stepOrder = ((BigDecimal) queryResult[2]).longValue();
@@ -20,10 +21,11 @@ public class OperationStepDTO {
     }
 
     public OperationStepDTO() {
+        super();
         this.stepSn = null;
         this.operationCode = null;
-        this.stepOrder = null;
-        this.stepOrderSub = null;
+        this.stepOrder = new Long(0);
+        this.stepOrderSub = new Long(0);
     }
 
     public long getStepSn() {

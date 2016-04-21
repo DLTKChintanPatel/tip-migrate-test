@@ -98,51 +98,46 @@ public class TraceableConfigurationListService {
     public TraceableConfigurationSetupResponseDTO getTraceableConfigurationSetup(TraceableConfigurationSetupRequestDTO reqDTO) {
         TraceableConfigurationSetupResponseDTO respDTO = new TraceableConfigurationSetupResponseDTO();
         SnSetup snSetup = itemDAO.getSnSetup(reqDTO.getBusinessUnit());
-        respDTO.setLockULConfgCmnt(snSetup.getLockUlConfgCmnt());
-        respDTO.setSubstWorkOrder(snSetup.getSubstWorkOrder());
-
-//        List<Map> securityGroupMapList = new ArrayList(reqDTO.getSecurityGroupMap().values());
-//        List<String> securityGroupList = new ArrayList(securityGroupMapList.size());
-//        for (Map securityGroupMap : securityGroupMapList) {
-//            String securityGroup = (String) securityGroupMap.get("securityGroup");
-//            securityGroupList.add(securityGroup);
-//        }
-        if(reqDTO.getSecurityGroups() != null){
-            respDTO = setSecurityFlags(reqDTO.getSecurityGroups(), reqDTO, respDTO);
+        if(snSetup != null) {
+            respDTO.setLockULConfgCmnt(snSetup.getLockUlConfgCmnt());
+            respDTO.setSubstWorkOrder(snSetup.getSubstWorkOrder());
         }
-
+        setSecurityFlags(reqDTO, respDTO);
         return respDTO;
     }
 
-    private TraceableConfigurationSetupResponseDTO setSecurityFlags(List securityGroupList, TraceableConfigurationSetupRequestDTO reqDTO, TraceableConfigurationSetupResponseDTO respDTO) {
-        List<SnPwadmin> snPwadminList = securityDAO.getSnPwadminList(securityGroupList, reqDTO.getBusinessUnit());
-        respDTO.setAllowChangeNontraceFields("F");
-        respDTO.setAllowLowerConfigInsert("F");
-        respDTO.setAllowConfigComplete("F");
-        respDTO.setAllowDeviceApprConfig("F");
-        respDTO.setAllowDevhistPriorConfig("F");
+    private void setSecurityFlags(TraceableConfigurationSetupRequestDTO reqDTO, 
+            TraceableConfigurationSetupResponseDTO respDTO) {
+        if (reqDTO.getSecurityGroups() != null) {
+            
+            List<SnPwadmin> snPwadminList = securityDAO.getSnPwadminList(reqDTO.getSecurityGroups(), reqDTO.getBusinessUnit());
+            respDTO.setAllowChangeNontraceFields("F");
+            respDTO.setAllowLowerConfigInsert("F");
+            respDTO.setAllowConfigComplete("F");
+            respDTO.setAllowDeviceApprConfig("F");
+            respDTO.setAllowDevhistPriorConfig("F");
 
-        for (SnPwadmin snPwadmin : snPwadminList) {
-            if ("T".equals(snPwadmin.getAllowChangeNontraceFields())) {
-                respDTO.setAllowChangeNontraceFields("T");
-            }
-            if ("T".equals(snPwadmin.getAllowLowerConfigInsert())) {
-                respDTO.setAllowLowerConfigInsert("T");
-            }
-            if ("T".equals(snPwadmin.getAllowConfigComplete())) {
-                respDTO.setAllowConfigComplete("T");
-            }
-            if ("T".equals(snPwadmin.getAllowDeviceApprConfig())) {
-                respDTO.setAllowDeviceApprConfig("T");
-            }
-            if ("T".equals(snPwadmin.getAllowDevhistPriorConfig())) {
-                respDTO.setAllowDevhistPriorConfig("T");
-            }
-            if ("T".equals(snPwadmin.getLowerConfigDel())) {
-                respDTO.setLowerConfigDel("T");
+            for (SnPwadmin snPwadmin : snPwadminList) {
+                if ("T".equals(snPwadmin.getAllowChangeNontraceFields())) {
+                    respDTO.setAllowChangeNontraceFields("T");
+                }
+                if ("T".equals(snPwadmin.getAllowLowerConfigInsert())) {
+                    respDTO.setAllowLowerConfigInsert("T");
+                }
+                if ("T".equals(snPwadmin.getAllowConfigComplete())) {
+                    respDTO.setAllowConfigComplete("T");
+                }
+                if ("T".equals(snPwadmin.getAllowDeviceApprConfig())) {
+                    respDTO.setAllowDeviceApprConfig("T");
+                }
+                if ("T".equals(snPwadmin.getAllowDevhistPriorConfig())) {
+                    respDTO.setAllowDevhistPriorConfig("T");
+                }
+                if ("T".equals(snPwadmin.getLowerConfigDel())) {
+                    respDTO.setLowerConfigDel("T");
+                }
             }
         }
-        return respDTO;
     }
 
     public TraceableConfigurationGetResponseDTO getTraceableConfiguration(TraceableConfigurationGetRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException {

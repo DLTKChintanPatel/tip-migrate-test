@@ -22,6 +22,9 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Query;
 import org.hibernate.StatelessSession;
 
@@ -42,6 +45,8 @@ public class AttachmentsDAO {
 
     private Map<String, Class> attachTableMap = new HashMap();
 
+    final static Logger logger = LogManager.getLogger(AttachmentsDAO.class);
+    
     public AttachmentsDAO() {
         attachTableMap.put("IP_GRP_TO_ATTACH", IpGrpToAttach.class);
         attachTableMap.put("IP_CRIT_ATTACH", IpCritAttach.class);
@@ -136,9 +141,12 @@ public class AttachmentsDAO {
         query.setParameter("AT_SN", aRequest.getAtSn());
         query.setParameter("AT_REV", aRequest.getAtRev());
         
+        logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
+        logger.log(Level.DEBUG, 
+                " BUSINESS_UNIT ==>" + aRequest.getBusinessUnit() + " AT_SN ==>" + aRequest.getAtSn() + " AT_REV==>"+ aRequest.getAtRev());
         List<Object[]> resultList = query.list();
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
-        if (resultList.size() != 0) {
+        if (!resultList.isEmpty()) {
             Object[] attachment = resultList.get(0);
             responseDTO.setAtSn((BigDecimal) attachment[0]);
             responseDTO.setAtRev((BigDecimal) attachment[1]);

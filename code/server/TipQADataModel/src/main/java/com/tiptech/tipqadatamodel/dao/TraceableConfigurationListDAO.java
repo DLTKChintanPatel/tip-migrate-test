@@ -6,6 +6,9 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -17,11 +20,13 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository
 @Transactional
 public class TraceableConfigurationListDAO extends BaseDAO{
+    final static Logger logger = LogManager.getLogger(TraceableConfigurationListDAO.class);
     
     public List<TraceableConfigurationListDTO> getTraceableConfigurationList(String businessUnit, String masterBusinessUnit, String orderNum, String serials) throws Exception{
         if (businessUnit == null || orderNum == null || serials == null){
             return null;//Malformed input.
         }
+        masterBusinessUnit = ((masterBusinessUnit == null) ? "" : masterBusinessUnit);
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT SN_UPPER_LEVEL.UL_SERIAL_NUMBER, SN_UPPER_LEVEL.UL_OPERATION, SN_UPPER_LEVEL.IS_CONFIG_COMPLETE, SN_UPPER_LEVEL.DEVICE_APPROVED, SN_UPPER_LEVEL.DATE_MODIFIED, SN_UPPER_LEVEL.WHO_MODIFIED, SN_UPPER_LEVEL.UL_PART_NUMBER, G_ITEM_MASTER.PART_DESC \n");
@@ -38,8 +43,13 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit == null ? "" : masterBusinessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
         query.setParameter("orderNum", orderNum);
+        
+        logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
+        logger.log(Level.DEBUG, 
+                " BUSINESS_UNIT ==>" + businessUnit + " MBU ==>" + masterBusinessUnit + " orderNum ==>"+ orderNum);
+        
         List<Object[]> queryResponse = query.list();
         List<TraceableConfigurationListDTO> response = new ArrayList();
         for (Object[] record : queryResponse){
