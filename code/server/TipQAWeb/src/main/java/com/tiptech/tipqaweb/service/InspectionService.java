@@ -1420,7 +1420,7 @@ public class InspectionService {
         }
     }
 
-    public static BaseDTO WriteSnTestInspectRecord(IpRecord ipRecord, IpTransact ipTransact) throws Exception {
+    public BaseDTO WriteSnTestInspectRecord(IpRecord ipRecord, IpTransact ipTransact) throws Exception {
         BaseDTO response = null;
         String businessUnit = ipRecord.getBusinessUnit();
 //        long ncsn = nonconform.getNcsn();
