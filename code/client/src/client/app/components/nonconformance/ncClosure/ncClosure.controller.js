@@ -129,7 +129,6 @@ class NcClosureController extends NonConformanceController {
         this.isProcessButtonDisabled = false;
         this.isTaskPlanHidden = false;
         this.isReassignDisabled = false;
-        this.isProcessDisabled = false;
         this.isSerialized = false;
         
         //JPC 4/11/16 ID#31953 red-borders
@@ -163,7 +162,8 @@ class NcClosureController extends NonConformanceController {
                 this.updateMemoFields();
                 $log.info('autoprocess check');
                 //When the user clicks the Task Plan button, completes the Tasks and navigates back to this screen, the Task Plan screen returns a value indicating if the Tasks were completed (e.x. taskPlanComplete = true).
-                if (this.taskPlanComplete && this.domain.nonconformCloseResponseDto.ncType.autoCloseAfterTaskPlan) {
+                //mwi 4/21/2016 #32403 - added isProcessButtonDisabled.  If the user is not allowed to click the button, we should not allow them to close the NC by completing the task plan.
+                if (this.taskPlanComplete && this.domain.nonconformCloseResponseDto.ncType.autoCloseAfterTaskPlan && !this.isProcessButtonDisabled) {
                     //If the task are completed and autoCloseAfterTaskPlan = 'T' then process the noconformance to close by executing the actions when the user presses the "Process" button.
                     $log.warn('The tasks are completed and autoCloseAfterTaskPlan = T. Processing the nonconformance to close by executing the actions when the user presses the Process button.');
                     this.clickProcess(true);
@@ -255,15 +255,17 @@ class NcClosureController extends NonConformanceController {
             }
 
             //The "Process" button is enabled if the same conditions are met and if allowProcWcl = 'T'.
+            //mwi 4/21/2016 #32403 - Added isProcessButtonDisabled check in case we set it earlier.  Also removed the isProcessDisabled variable and replaced it with isProcessButtonDisabled.
             if (this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl'
                 && this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f'
                 //TODO talk to jim && lodash.includes(this.domain.nonconformCloseResponseDto.secApprGroups, this.domain.nonconformCloseResponseDto.ncWhoResp)
-                && this.domain.nonconformCloseResponseDto.allowProcWcl.toLowerCase() === 't') {
+                && this.domain.nonconformCloseResponseDto.allowProcWcl.toLowerCase() === 't'
+                && !this.isProcessButtonDisabled) {
                 $log.info('The Process button is enabled');
-                this.isProcessDisabled = false;
+                this.isProcessButtonDisabled = false;
             } else {
                 $log.info('The Process button is NOT enabled');
-                this.isProcessDisabled = true;
+                this.isProcessButtonDisabled = true;
             }
 
         };
