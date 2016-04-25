@@ -273,6 +273,30 @@ class IpinspectiondetailController extends IpInspectionController {
             validationMessage = validationMessage.concat("Missing a Defect Code. \n");
             someCriteriaFailed = true;
         }
+        if (this.isSerialized){ 
+             // -	mwi 4/25/2016 #32414 serial number is assigned to only one piece       
+            failedCrit = this.specificCriteriaDTOList.filter(row => {
+                return this.validateOnePiecePerSerial(row);        
+            });
+            if (failedCrit.length > 0) {
+                validationMessage = validationMessage.concat("Serial number is assigned to multiple pieces. \n");
+                someCriteriaFailed = true;
+            }
+            // -	mwi 4/25/2016 #32414 piece only uses one serial number        
+            failedCrit = this.specificCriteriaDTOList.filter(row => {
+                return this.validateOneSerialPerPiece(row);        
+            });
+            if (failedCrit.length > 0) {
+                validationMessage = validationMessage.concat("Piece contains more than one serial number. \n");
+                someCriteriaFailed = true;
+            }
+            // -	mwi 4/25/2016 #32414 all serial numbers have been used        
+            failedCrit = this.validateAllSerialNumbersUsed();     
+            if (failedCrit) {
+                validationMessage = validationMessage.concat("One or more serial numbers have not been used. \n");
+                someCriteriaFailed = true;
+            }
+        }    
         // -    based on security, make sure result text has been entered. 
         if (this.data.ipTypeObj.reqResultText.toUpperCase() != "N") {
             failedCrit = this.specificCriteriaDTOList.filter(row => {
@@ -493,6 +517,43 @@ class IpinspectiondetailController extends IpInspectionController {
         let ok = false;
         if (row.serialNumber) {ok = true} 
         if (!ok) {row.failed = true} 
+        return !ok;
+    }
+    // mwi 4/25/2016 #32414 - check to see if the serial number is on more than one piece
+    validateOnePiecePerSerial(row){
+        let ok = true;
+        this.specificCriteriaDTOList.forEach(c =>{
+            if (row.serialNumber === c.serialNumber && ok && c.piece != row.piece){
+                ok = false;
+            }
+        });
+        return !ok;
+    }
+    // mwi 4/25/2016 #32414 - check to see if the piece only has one serial number
+    validateOneSerialPerPiece(row){
+        let ok = true;
+        this.specificCriteriaDTOList.forEach(c =>{
+            if (c.piece === row.piece && ok && row.serialNumber != c.serialNumber){
+                ok = false;
+            }
+        });
+        return !ok;
+    }
+    // mwi 4/25/2016 #32414 - check to see if the all of the serial numbers have been used
+    validateAllSerialNumbersUsed(){
+        let ok = true;
+        let serialFound = false;
+        this.serialDisplayList.forEach(serialRow =>{
+            if (serialRow.serialNum != ''){
+                serialFound = false;
+                this.specificCriteriaDTOList.forEach(c =>{
+                    if (serialRow.serialNum === c.serialNumber){
+                        serialFound = true;
+                    }
+                });
+                ok = ok && serialFound;
+            }    
+        });    
         return !ok;
     }
     checkPriorOperationsComplete(rowData) {
@@ -1392,17 +1453,25 @@ class IpinspectiondetailController extends IpInspectionController {
                                     if (this.validateDefectCode(row)) {
                                         row.failed = true;                                 
                                     } else {
-                                        if (!row.result) {
+                                        if (this.validateOneSerialPerPiece) {
                                             row.failed = true;
                                         } else {
-                                            if (row.result.length < 1) {
-                                                row.failed = true; 
+                                            if (this.validateOnePiecePerSerial) {
+                                                row.failed = true;
+                                            } else {
+                                                if (!row.result) {
+                                                    row.failed = true;
+                                                } else {
+                                                    if (row.result.length < 1) {
+                                                        row.failed = true; 
+                                                    }
+                                                }
                                             }
                                         }
-                                    }
+                                    }                                
                                 }
-                            }                                
-                        }
+                            }
+                        }                    
                     }    
                 }
             });        
