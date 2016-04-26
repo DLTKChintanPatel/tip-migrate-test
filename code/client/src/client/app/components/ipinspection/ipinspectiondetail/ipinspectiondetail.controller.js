@@ -338,6 +338,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 concat("\nPlease review and correct before attempting a completion.");
             //Filter grid for failed columns.
             $("#Incomplete").prop("checked", true);
+            this.setCriteriaFilterByIncomplete(true);
             $("#gridContainer").dxDataGrid('instance').filter(["failed", "=", true]);      
             setTimeout(()=>{
                 $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes([0]);                       
