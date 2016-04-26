@@ -1454,10 +1454,10 @@ class IpinspectiondetailController extends IpInspectionController {
                                     if (this.validateDefectCode(row)) {
                                         row.failed = true;                                 
                                     } else {
-                                        if (this.validateOneSerialPerPiece(row)) {
+                                        if (this.isSerialized && this.validateOneSerialPerPiece(row)) {
                                             row.failed = true;
                                         } else {
-                                            if (this.validateOnePiecePerSerial(row)) {
+                                            if (this.isSerialized && this.validateOnePiecePerSerial(row)) {
                                                 row.failed = true;
                                             } else {
                                                 if (!row.result) {
