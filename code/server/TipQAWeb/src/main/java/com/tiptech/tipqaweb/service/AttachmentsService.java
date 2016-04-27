@@ -30,7 +30,7 @@ public class AttachmentsService {
     }
 
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
-        AttachmentResponseDTO response = attachmentsDAO.getAttachment(aRequest);;
+        AttachmentResponseDTO response = attachmentsDAO.getAttachment(aRequest);
         //lgh: kind of a way to get one attachment in an adhoc manner. implemented for the ip result image that displays inline.
         if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
             List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
