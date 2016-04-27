@@ -224,6 +224,8 @@ public class SnProcService {
         if (snTransCurr.getNcsn() == 0){
             snTransCurr.setNcnumber("");
         }
+        snTransCurr.setStepOrder(aRequest.getStepOrder() == null ? 0 : aRequest.getStepOrder());
+        snTransCurr.setStepOrderSub(aRequest.getStepOrderSub() == null ? 0 : aRequest.getStepOrderSub());
         
         try {
             snProcDAO.saveSnTransCurr(snTransCurr, aRequest);
