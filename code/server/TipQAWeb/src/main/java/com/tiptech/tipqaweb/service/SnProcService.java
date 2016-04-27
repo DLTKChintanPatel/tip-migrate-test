@@ -223,6 +223,8 @@ public class SnProcService {
         //mwi 4/27/2016 #32380 - if we set the Ncsn to 0, we need to clear the Ncnumber as well
         if (snTransCurr.getNcsn() == 0){
             snTransCurr.setNcnumber("");
+        }else{
+            snTransCurr.setNcnumber(aRequest.getNcnumber());
         }
         snTransCurr.setStepOrder(aRequest.getStepOrder() == null ? 0 : aRequest.getStepOrder());
         snTransCurr.setStepOrderSub(aRequest.getStepOrderSub() == null ? 0 : aRequest.getStepOrderSub());
