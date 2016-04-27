@@ -206,8 +206,8 @@ public class SnProcService {
 
         snTransCurr.setLastOperation(aRequest.getOperationCode());
         snTransCurr.setNextOperation(nextOp.getOperationCode());
-        snTransCurr.setNextOperationStepOrder(nextOp.getStepOrder());
-        snTransCurr.setNextOperationStepOrderSub(nextOp.getStepOrderSub());
+        snTransCurr.setNextOperationStepOrder(nextOp.getOperationCode().equals("NOOP FOUND") ? 0: nextOp.getStepOrder());
+        snTransCurr.setNextOperationStepOrderSub(nextOp.getOperationCode().equals("NOOP FOUND") ? 0: nextOp.getStepOrderSub());
         if (Objects.equals(true, aRequest.getAccepted())) {
             snTransCurr.setAccepted("T");
         } else {
@@ -220,6 +220,10 @@ public class SnProcService {
         }
         snTransCurr.setLineQty(aRequest.getNcQtyNc());
         snTransCurr.setNcsn(aRequest.getNcsn() == null ? 0: aRequest.getNcsn());
+        //mwi 4/27/2016 #32380 - if we set the Ncsn to 0, we need to clear the Ncnumber as well
+        if (snTransCurr.getNcsn() == 0){
+            snTransCurr.setNcnumber("");
+        }
         
         try {
             snProcDAO.saveSnTransCurr(snTransCurr, aRequest);

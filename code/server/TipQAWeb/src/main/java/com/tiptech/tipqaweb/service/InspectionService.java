@@ -1148,7 +1148,9 @@ public class InspectionService {
                 ipTransact.setMrpStatus(serialNumberSaveDTO.getMrpStatus());
                 ipTransact.setUidConfirmed("F");
                 transactionDAO.saveIpTransact(ipTransact);
-                if (saveInspectionRowRequestDTO.isIsCompleting()) {
+                //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
+                //SnTrans record when the NC is completed.
+                if (saveInspectionRowRequestDTO.isIsCompleting() && !"N".equals(ipTransact.getMrpStatus())) {
                     BaseDTO response = WriteSnTestInspectRecord(ipRecord, ipTransact);
                 }
             }
@@ -1432,7 +1434,10 @@ public class InspectionService {
         snProcRequestDTO.setWorkOrder(ipRecord.getWorkOrder());
         snProcRequestDTO.setOperationCode(ipRecord.getOperationCode());
         snProcRequestDTO.setWorkCenter(ipRecord.getWorkCenter());
-        snProcRequestDTO.setReinspect("T".equals(ipRecord.getReinspect()));
+        //mwi 4/26/2016 #32380 added check for Child NCSN.  For failed crit rows, we will write the SnTrans record 
+        //out when the NC is completed at which point the reinspect is True for the SnTrans record.  The IpRecord 
+        //should not be updated.
+        snProcRequestDTO.setReinspect("T".equals(ipRecord.getReinspect()) || ipTransact.getChildNcsn() != null);
         snProcRequestDTO.setStepOrder(ipRecord.getStepOrder());
         snProcRequestDTO.setStepOrderSub(ipRecord.getStepOrderSub());
         if (ipRecord.getQtyAccepted().compareTo(BigDecimal.ZERO) == 1) {

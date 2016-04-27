@@ -135,14 +135,22 @@ public class AcIds  implements java.io.Serializable {
         this.dfltBusinessUnit = dfltBusinessUnit;
     }
     public String getFirstname() {
-        return this.firstname;
+        if (this.firstname == null){
+            return "";
+        }else{
+            return this.firstname;
+        }
     }
     
     public void setFirstname(String firstname) {
         this.firstname = firstname;
     }
     public String getLastname() {
-        return this.lastname;
+        if (this.lastname == null){
+            return "";
+        }else{
+            return this.lastname;
+        }
     }
     
     public void setLastname(String lastname) {

@@ -169,7 +169,9 @@ public class SnProcDAO extends BaseDAO {
             PropertyHelper.copyProperties(snTransCurr, snTransHist);
             snTransHist.setOperation(snTransCurr.getLastOperation());
             snTransHist.setDefectnum(aRequest.getDefectCode());
-            snTransHist.setRetestInsp("F");            
+            snTransHist.setDefectQty(aRequest.getDefectQty());
+            snTransHist.setRetestInsp(aRequest.getReinspect() ? "T" : "F");
+            
             saveSnTransHist(snTransHist);
             
         } catch (Throwable e) {

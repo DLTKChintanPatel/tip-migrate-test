@@ -87,6 +87,9 @@ public class NonconformanceClosureService {
     @Autowired
     private UserInfo userInfo;
     
+    @Autowired
+    private InspectionService inspectionService;
+        
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
@@ -256,7 +259,7 @@ public class NonconformanceClosureService {
                     //Update the previously aquired IP Inspection:
                     ipInspection.setQtyAccepted(ipInspection.getQtyAccepted().add(new BigDecimal(accept)));//Update accepted qty.
                     ipInspection.setQtyScrap(ipInspection.getQtyScrap().add(new BigDecimal(scrap)));//Update scrap qty.
-                    ipInspection.setQtyMrb(ipInspection.getQtyMrb().add(new BigDecimal(mrb)));//Update mrb qty.
+                    ipInspection.setQtyMrb(ipInspection.getQtyMrb().subtract(new BigDecimal(mrb)));//Update mrb qty.
                     ipInspection.setRevision(ipInspection.getRevision()+1);//Increment revision.
                     ipInspection.setWhoModified(loginId);
                     ipInspection.setDateModified(utilDAO.getDBCurrentDate());
@@ -286,11 +289,8 @@ public class NonconformanceClosureService {
         BaseDTO response = null;
         String businessUnit = nonconform.getBusinessUnit();
         long ncsn = nonconform.getNcsn();
-        //FOr MOnte
-        //InspectionService.WriteSnTestInspectRecord(ipRecord, null);
-        //
+        
         SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
-        snProcRequestDTO.setSerialnum(serialNum);
         snProcRequestDTO.setBusinessUnit(businessUnit);
         snProcRequestDTO.setPartNumber(nonconform.getNcPn());
 //        snProcRequestDTO.setPartRevision(nonconform.getNcPnRev());
@@ -318,6 +318,7 @@ public class NonconformanceClosureService {
             snProcRequestDTO.setDateCodeQuantity(ipTransact.getQuantity());
             snProcRequestDTO.setOperator(ipTransact.getWhoResp());
             snProcRequestDTO.setOperationCode(ipRecord.getOperationCode());
+            snProcRequestDTO.setSerialnum(ipTransact.getSerialNum());
             
             if ("N".equals(ipTransact.getMrpStatus())) {
                 List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnit, masterBusinessUnit, ncsn);
@@ -326,6 +327,7 @@ public class NonconformanceClosureService {
                     snProcRequestDTO.setNcsn(ncsn);
                     snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
                     snProcRequestDTO.setDefectCode(ncLetter.getDefectCode());
+                    snProcRequestDTO.setDefectQty(ipTransact.getQuantity());
                     response = snProcService.executeSnProc(snProcRequestDTO);
                 }
             } else {
@@ -336,6 +338,14 @@ public class NonconformanceClosureService {
                 }
                 response = snProcService.executeSnProc(snProcRequestDTO);
             }
+            
+            //If the dispCode is M set the mrpStatus to N otherwise set it to the dispCode
+            ipTransact.setMrpStatus("M".equals(dispCode) ? "N" : dispCode);
+            
+            nonconformanceClosureDAO.commitChanges(ipTransact);
+            
+            inspectionService.WriteSnTestInspectRecord(ipRecord, ipTransact);
+            
         }
         if (response == null) {
             response = new BaseDTO();
