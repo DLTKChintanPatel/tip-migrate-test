@@ -103,7 +103,8 @@ class IpinspectiondetailController extends IpInspectionController {
                 dateModified: 0,
                 hostOrderNumber: 0,
                 ipCrit: [],
-                serialNumbers: []
+                serialNumbers: [],
+                inspBy: ""
         };
         
         this.insertCriteria = {
@@ -1834,6 +1835,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 this.saveInspectionRowRequestDTO.qtyAccepted = data.qtyAccepted;
                 this.saveInspectionRowRequestDTO.qtyRejected = data.qtyRejected;
                 this.saveInspectionRowRequestDTO.hostOrderNumber = data.hostOrderNumber;
+                this.saveInspectionRowRequestDTO.inspBy = data.loginId;
 
                 this.data = data;
                 $log.info("Received IP Record data:", data);
