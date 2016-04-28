@@ -1130,6 +1130,7 @@ public class InspectionService {
             ipRecord.setQtyMrb(saveInspectionRowRequestDTO.getQtyMrb());
             ipRecord.setQtyRejected(saveInspectionRowRequestDTO.getQtyRejected());  //not used at this time. 
             ipRecord.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
+            ipRecord.setInspBy(saveInspectionRowRequestDTO.getInspBy());
             ipRecord.setDateModified(currentDBDate);
             if (saveInspectionRowRequestDTO.isIsCompleting()) {
                 ipRecord.setDateCompleted(currentDBDate);

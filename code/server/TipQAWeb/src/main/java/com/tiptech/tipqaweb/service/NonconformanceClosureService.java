@@ -262,6 +262,7 @@ public class NonconformanceClosureService {
                     ipInspection.setQtyMrb(ipInspection.getQtyMrb().subtract(new BigDecimal(mrb)));//Update mrb qty.
                     ipInspection.setRevision(ipInspection.getRevision()+1);//Increment revision.
                     ipInspection.setWhoModified(loginId);
+                    ipInspection.setInspBy(loginId);
                     ipInspection.setDateModified(utilDAO.getDBCurrentDate());
                 }
                 //Commit any changed to ipInspection.

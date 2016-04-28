@@ -20,6 +20,7 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private String hostOrderNumber;
     private List<InspectionSaveCritDTO> ipCrit;
     private List<SerialNumberSaveDTO> serialNumbers;
+    private String inspBy;
 
     public long getIpsn() {
         return ipsn;
@@ -131,5 +132,13 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
 
     public void setQtyMrb(BigDecimal qtyMrb) {
         this.qtyMrb = qtyMrb;
+    }
+    
+    public String getInspBy() {
+        return inspBy;
+    }
+
+    public void setInspBy(String inspBy) {
+        this.inspBy = inspBy;
     }
 }
