@@ -1425,12 +1425,22 @@ class IpinspectiondetailController extends IpInspectionController {
         if (e.key.measureFailQty > 0 && currentDefectCode.length == 0) {
             //Set StopNav to true so we don't try to navigate off the screen while a modal message is displayed
             this.StopNav = true;
+            this.isRowUpdated = false;
             this.warningMessage = "A Defect Code is required for this Criteria.";
             $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
             angular.element('#warningMess').modal('show');                        
         }
         $log.info("Changed Row data", e.key);
         this.changedRow = e.key;  //Since the key is the entire row.
+    }
+    validateDefectCodeEntry() {
+            let dataGrid = $('#gridContainer').dxDataGrid('instance');
+            let rows = dataGrid.getSelectedRowsData();
+            let selectedRow = rows[0];
+            var currentDefectCode = selectedRow.defectCode ? selectedRow.defectCode : "";
+ 
+            $log.info("Validating defect code for Row data", selectedRow);
+        return  ((selectedRow.measureFailQty > 0 && currentDefectCode.length > 0) || (selectedRow.measureFailQty == 0));
     }
     setCriteriaFilterByIncomplete(doFilter){
         if (doFilter === true) {            
@@ -1676,7 +1686,11 @@ class IpinspectiondetailController extends IpInspectionController {
                 }
             },
             onSelectionChanged: (e) => {
-                this.changeRow(e.selectedRowsData[0]);
+                //if (this.validateDefectCodeEntry()) {
+                    this.changeRow(e.selectedRowsData[0]);
+                //} else {
+                  //  e.component.deselectRows(e.currentSelectedRowKeys);
+                //}
                 //var index = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey(e.selectedRowsData[0]);
                 //$("#gridContainer").dxDataGrid('instance').editRow(index);                
              },
