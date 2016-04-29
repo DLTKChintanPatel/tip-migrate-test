@@ -776,7 +776,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.gridInstance = e.component;
             },
             editing: {
-                mode: 'cell'
+                mode: 'batch'  //mwi 4/29/2016 #32430 - changed from cell to batch so we don't lose changes when moving between grid pages
             },
             onSelectionChanged: (e) => {
                 this.rowSelectionChanged(e);
