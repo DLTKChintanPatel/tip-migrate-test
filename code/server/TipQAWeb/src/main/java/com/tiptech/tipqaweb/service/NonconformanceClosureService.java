@@ -264,6 +264,13 @@ public class NonconformanceClosureService {
                     ipInspection.setWhoModified(loginId);
                     ipInspection.setInspBy(loginId);
                     ipInspection.setDateModified(utilDAO.getDBCurrentDate());
+                }else{
+                    //mwi 5/1/2016 #32450 - we need to update the inspected by and related
+                    //record modification fields for linked non-serialized inspections.
+                    ipInspection.setRevision(ipInspection.getRevision()+1);//Increment revision.
+                    ipInspection.setWhoModified(loginId);
+                    ipInspection.setInspBy(loginId);
+                    ipInspection.setDateModified(utilDAO.getDBCurrentDate());      
                 }
                 //Commit any changed to ipInspection.
                 nonconformanceClosureDAO.commitChanges(ipInspection);
