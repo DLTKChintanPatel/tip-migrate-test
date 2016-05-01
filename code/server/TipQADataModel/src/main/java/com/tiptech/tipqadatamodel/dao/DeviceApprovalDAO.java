@@ -464,7 +464,11 @@ public class DeviceApprovalDAO {
            sb.append("     WHERE USE_AS_DEVHIST_REC = 'T' ");
            sb.append("     AND BUSINESS_UNIT = SN.BUSINESS_UNIT)) ");
         }
-        sb.append("order by STEP_ORDER asc, STEP_ORDER_SUB asc, opdatetime desc");
+        //mwi 5/1/2016 #32455 - changed to use SN_TRANS_HIST_PK instead of OPDATETIME
+        //We are writing records in under a second, so the OPDATETIME field may be the 
+        //same for the fail and accept rows in SN_TRANS_HIST.  We need to order by something
+        //that is unique
+        sb.append("order by STEP_ORDER asc, STEP_ORDER_SUB asc, SN_TRANS_HIST_PK desc");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());

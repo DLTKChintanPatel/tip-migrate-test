@@ -588,6 +588,11 @@ public class DeviceApprovalService {
             sameOp = Objects.equals(snTransHist.getOperation(), operation) &&
                     Objects.equals(snTransHist.getStepOrder(), stepOrder) &&
                     Objects.equals(snTransHist.getStepOrderSub(), stepOrderSub);
+            
+            //mwi 4/29/2016 #32455 - we need to set these values after doing the compare above
+            operation = (snTransHist.getOperation() == null ? "" : snTransHist.getOperation());
+            stepOrder = (snTransHist.getStepOrder() == null ? 0 : snTransHist.getStepOrder());
+            stepOrderSub = (snTransHist.getStepOrderSub() == null ? 0 : snTransHist.getStepOrderSub());
 
             if (showFullReport || (!sameOp && ("Reject".equals(defectStatus)))) {
                 if (("Reject".equals(defectStatus)) && (!Objects.equals(snTransHist.getOperation(), operation))) {
