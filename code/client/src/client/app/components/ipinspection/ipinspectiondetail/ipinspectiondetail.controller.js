@@ -1428,7 +1428,9 @@ class IpinspectiondetailController extends IpInspectionController {
             this.StopNav = true;
             this.isRowUpdated = false;
             this.warningMessage = "A Defect Code is required for this Criteria.";
-            $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
+            setTimeout(()=>{  //This allows the first change row to finish before changing rows again.  
+                $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
+            }, 100);
             angular.element('#warningMess').modal('show');                        
         }
         $log.info("Changed Row data", e.key);
