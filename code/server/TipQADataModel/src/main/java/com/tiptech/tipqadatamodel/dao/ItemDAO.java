@@ -232,7 +232,7 @@ public class ItemDAO extends BaseDAO {
         return gItemMaster;
     }
 
-    public Long getSnUpperLevelSumUlQuantity(String workOrder, String businessUnit) {
+    public BigDecimal getSnUpperLevelSumUlQuantity(String workOrder, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT SUM(UL_QUANTITY)  ");
         sb.append("from SN_UPPER_LEVEL  ");
@@ -245,11 +245,8 @@ public class ItemDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
-        Long configCount = (Long) query.uniqueResult();
+        BigDecimal configCount = (BigDecimal) query.uniqueResult();
 
-        if (configCount == null) {
-            configCount = 0L;
-        }
         return configCount;
     }
 

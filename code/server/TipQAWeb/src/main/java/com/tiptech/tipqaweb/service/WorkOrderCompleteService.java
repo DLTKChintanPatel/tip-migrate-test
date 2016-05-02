@@ -82,15 +82,15 @@ public class WorkOrderCompleteService {
         }
         // Check for missing configurations associated to the work order
         if ((gBusinessUnit.getPrvntWoCloseMissingConfig().equals("T")) && (gItemMaster.getPrvntWoCloseMissingConfig().equals("T"))) {
-            Long configCount = itemDAO.getSnUpperLevelSumUlQuantity(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
-            if (0 == configCount) {
+            BigDecimal configCount =  itemDAO.getSnUpperLevelSumUlQuantity(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
+            if (configCount == null || configCount.longValue() == 0) {
                 BigDecimal scrapCount = itemDAO.getSnUpperLevelConfigScrapCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, "", "");
                 if (0 == scrapCount.compareTo(new BigDecimal(0))) {
                     workOrderCompleteResponse.setCanClose("N");
                     workOrderCompleteResponse.getResults().add("The Part Number associated to the Work Order requires a Traceable Configuration and none is on file");
                 }
             } else {
-                if (configCount < orderQty.longValue()) {
+                if (configCount.longValue() < orderQty.longValue()) {
                     workOrderCompleteResponse.setCanClose("N");
                     workOrderCompleteResponse.getResults().add("The Part Number associated to the Work Order requires a Traceable Configuration and none is on file");
                 }
