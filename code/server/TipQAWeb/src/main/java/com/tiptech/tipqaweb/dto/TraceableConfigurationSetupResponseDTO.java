@@ -10,6 +10,7 @@ public class TraceableConfigurationSetupResponseDTO extends UserLoginResponseDTO
     private String allowConfigComplete;
     private String allowDeviceApprConfig;
     private String allowDevhistPriorConfig;
+    private String useDevHistRecsOnly; 
 
     public String getLockULConfgCmnt() {
         return lockULConfgCmnt;
@@ -75,4 +76,11 @@ public class TraceableConfigurationSetupResponseDTO extends UserLoginResponseDTO
         this.allowDevhistPriorConfig = allowDevhistPriorConfig;
     }
 
+    public String getUseDevHistRecsOnly() {
+        return useDevHistRecsOnly;
+    }
+
+    public void setUseDevHistRecsOnly(String useDevHistRecsOnly) {
+        this.useDevHistRecsOnly = useDevHistRecsOnly;
+    }
 }
