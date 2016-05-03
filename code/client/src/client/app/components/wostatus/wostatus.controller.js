@@ -129,7 +129,7 @@ class WostatusController extends ComponentController {
                 dataType: 'string'
             },{
                 alignment: 'center',
-                dataField: 'DateStarted',
+                dataField: 'dateInsp',
                 caption: 'Date Started',
                 dataType: 'date'//,
                 //format: 'MM/dd/yyyy'
