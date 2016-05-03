@@ -167,6 +167,7 @@ class TcDetailController extends TraceableConfigurationController {
             $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0].isDeleted = true;
             //angular.merge(this.rowDelta, theKey);  
             dataGrid.deleteRow(indices[0]);
+            dataGrid.saveEditData();
      };
      
      onGridContentReady(){
@@ -655,6 +656,8 @@ class TcDetailController extends TraceableConfigurationController {
     
     rowSelectionChanged(selectedItems){
         $log.info('onSelectionChanged', selectedItems);
+        $("#gridContainer").dxDataGrid('instance').saveEditData(); 
+                       
         var data = selectedItems.selectedRowsData[0];
         if (angular.isObject(data)){
             this.lowerLevelAttachSettings.isViewOnly = false  || this.recordIsViewOnly;
