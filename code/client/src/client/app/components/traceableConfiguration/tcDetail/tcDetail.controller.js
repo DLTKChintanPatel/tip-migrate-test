@@ -860,6 +860,7 @@ class TcDetailController extends TraceableConfigurationController {
                     temp.allowChangeNontraceFields = data.allowChangeNontraceFields;
                     temp.allowLowerConfigInsert = data.allowLowerConfigInsert;
                     temp.deviceApprSkillLevel = data.deviceApprSkillLevel;
+                    temp.useDevHistRecsOnly = data.useDevHistRecsOnly;  //JPC 5/3/16 ID#32538
                     this.traceConfig.addTcData(temp);
 
                     this.getGridAndData(this.$stateParams.data);   

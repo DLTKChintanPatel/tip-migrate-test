@@ -10,7 +10,7 @@ class TcDeviceApprovalController extends TraceableConfigurationController {
         this.tcDetailService = tcDetailService;   
 
         this.exceptionTxt = '';
-        this.useDeviceHistoryRecordsOnly = false; 
+        this.useDeviceHistoryRecordsOnly = this.tcdata.useDevHistRecsOnly === 'T'; //JPC 5/3/16 ID#32538
         this.deviceApproved = this.tcdata.deviceApproved === 'T';
         this.approveDeviceHistoryButtonDisabled = !this.deviceApproved; //If approved then enable it so it can be disapproved. 
         this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
