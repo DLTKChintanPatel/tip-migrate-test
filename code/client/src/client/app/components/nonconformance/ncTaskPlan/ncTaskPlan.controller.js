@@ -293,8 +293,9 @@ class NcTaskPlanController extends NonConformanceController {
         e.cancel = true;
         if (this.vm.currentRowIsReadOnly) {
             e.cancel = true;
-        } else {            
-            if (this.vm.ncStatus === 'WCL' && this.vm.allowEditKeyTaskData == 'T' && !this.vm.recordIsViewOnly) {
+        } else {         
+            //mwi 5/3/2016 #32488 - changed the handling for allowEditKeyTaskdata. It is used to allow editting when the status is not WCL.  
+            if ((this.vm.ncStatus === 'WCL' || this.vm.allowEditKeyTaskData == 'T') && !this.vm.recordIsViewOnly) {
                 if (e.column.dataField === 'inspectCompleteBool' && e.data.inspectCompleteIsEditable) {
                     e.cancel = false;
                 }
@@ -342,7 +343,8 @@ class NcTaskPlanController extends NonConformanceController {
         //http://js.devexpress.com/Documentation/ApiReference/UI_Widgets/dxDataGrid/Events/?version=15_2&approach=AngularJS#cellClick
         $log.info('onCellClick', clickedCell);
 
-        if (this.vm.ncStatus !== 'WCL' || this.vm.allowEditKeyTaskData !== 'T' || this.vm.recordIsViewOnly) {
+        //mwi 5/3/2016 #32488 - changed the handling for allowEditKeyTaskdata. It is used to allow editting when the status is not WCL. 
+        if ((this.vm.ncStatus !== 'WCL' && this.vm.allowEditKeyTaskData !== 'T') || this.vm.recordIsViewOnly) {
             $log.info('checkboxes are NOT editable');
             return;
         } else {
