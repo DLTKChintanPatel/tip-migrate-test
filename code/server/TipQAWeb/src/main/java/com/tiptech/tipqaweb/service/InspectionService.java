@@ -1214,30 +1214,43 @@ public class InspectionService {
                 inspectionSaveCritDTO.setInternalCritType(ipResult.getIntCritType());
                 inspectionDAO.saveIpResult(ipResult);
 
-                IpNumResult ipNumResult;
-                if (inspectionSaveCritDTO.isIsNewMeasurement()) {
-                    ipNumResult = new IpNumResult();
+                if (inspectionSaveCritDTO.isIsSuppressedCriteriaClearing()) {  //JPC 5/3/16 ID#32409 clear all measurement rows for this suppressed criteria
+                    List<IpNumResult> ipNumResultList = inspectionDAO.getIpNumResultByCrit(ipResult.getIpsn(), ipResult.getBusinessUnit(), ipResult.getCritCode(), ipResult.getCritSn(), ipResult.getCritType());
+                    for (IpNumResult ipr : ipNumResultList) {
+                        ipr.setAttribute(inspectionSaveCritDTO.getAttribute());
+                        ipr.setMeasure(inspectionSaveCritDTO.getMeasure());
+                        ipr.setPiece(inspectionSaveCritDTO.getPiece());
+                        ipr.setSerialNum(inspectionSaveCritDTO.getSerialNumber());
+                        ipr.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
+                        ipr.setDateModified(currentDBDate);
+                        inspectionDAO.saveIpNumResult(ipr);                       
+                    }                    
                 } else {
-                    ipNumResult = inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSn(), inspectionSaveCritDTO.getBusinessUnit());
-                    if (ipNumResult == null) {
+                    IpNumResult ipNumResult;
+                    if (inspectionSaveCritDTO.isIsNewMeasurement()) {
                         ipNumResult = new IpNumResult();
+                    } else {                    
+                        ipNumResult = inspectionDAO.getIpNumResult(inspectionSaveCritDTO.getNumResultSn(), inspectionSaveCritDTO.getBusinessUnit());
+                        if (ipNumResult == null) {
+                            ipNumResult = new IpNumResult();
+                        }
                     }
+                    //todo: if serials, attribute, measure, piece change then:
+                    ipNumResult.setDateModified(currentDBDate);
+                    BeanUtils.copyProperties(ipNumResult, inspectionSaveCritDTO);
+                    if (inspectionSaveCritDTO.isIsNewMeasurement()) {
+                        ipNumResult.setNumResultSn(0);
+                        ipNumResult.setCritSn(inspectionSaveCritDTO.getCritSN());
+                        ipNumResult.setDisplayNumber(inspectionSaveCritDTO.getRowOrder());
+                        ipNumResult.setIpsn(saveInspectionRowRequestDTO.getIpsn());
+                    }
+                    ipNumResult.setSerialNum(inspectionSaveCritDTO.getSerialNumber());
+                    ipNumResult.setRStatus("A");
+                    ipNumResult.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
+                    ipNumResult.setDateModified(currentDBDate);
+                    long numResultSn = inspectionDAO.saveIpNumResult(ipNumResult);
+                    inspectionSaveCritDTO.setNumResultSn(numResultSn);                    
                 }
-                //todo: if serials, attribute, measure, piece change then:
-                ipNumResult.setDateModified(currentDBDate);
-                BeanUtils.copyProperties(ipNumResult, inspectionSaveCritDTO);
-                if (inspectionSaveCritDTO.isIsNewMeasurement()) {
-                    ipNumResult.setNumResultSn(0);
-                    ipNumResult.setCritSn(inspectionSaveCritDTO.getCritSN());
-                    ipNumResult.setDisplayNumber(inspectionSaveCritDTO.getRowOrder());
-                    ipNumResult.setIpsn(saveInspectionRowRequestDTO.getIpsn());
-                }
-                ipNumResult.setSerialNum(inspectionSaveCritDTO.getSerialNumber());
-                ipNumResult.setRStatus("A");
-                ipNumResult.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
-                ipNumResult.setDateModified(currentDBDate);
-                long numResultSn = inspectionDAO.saveIpNumResult(ipNumResult);
-                inspectionSaveCritDTO.setNumResultSn(numResultSn);
             }
         }
         if (saveInspectionRowRequestDTO.isIsCompleting() || saveInspectionRowRequestDTO.isIsSaving()) {

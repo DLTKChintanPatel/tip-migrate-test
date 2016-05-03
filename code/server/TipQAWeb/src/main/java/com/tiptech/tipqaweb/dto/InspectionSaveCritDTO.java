@@ -10,6 +10,7 @@ public class InspectionSaveCritDTO extends InspectionCriteriaDTO {
     private boolean isNewMeasurement;
     private boolean isTextRevised;
     private boolean isBlankInstRevised;
+    private boolean isSuppressedCriteriaClearing;
 //    private long critSN;
 //    private String critCode;
 //    private String critType;
@@ -79,6 +80,13 @@ public class InspectionSaveCritDTO extends InspectionCriteriaDTO {
         this.isBlankInstRevised = isBlankInstRevised;
     }
 
+    public boolean isIsSuppressedCriteriaClearing() {
+        return isSuppressedCriteriaClearing;
+    }
+
+    public void setIsSuppressedCriteriaClearing(boolean isSuppressedCriteriaClearing) {
+        this.isSuppressedCriteriaClearing = isSuppressedCriteriaClearing;
+    }
 //    public long getCritSN() {
 //        return critSN;
 //    }
