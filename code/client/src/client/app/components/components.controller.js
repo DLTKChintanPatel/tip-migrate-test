@@ -128,6 +128,30 @@ class ComponentController {
         return (result);
     }
 
+    //JPC 5/3/16 ID#32401 Disable the Up/Down Keys in text edit cells like IP Variable Criteria (measurement) entry.
+    // https://www.devexpress.com/Support/Center/Question/Details/T275412 
+    disableUpDownKeysInGrid(e){
+        if (e.parentType !== 'dataRow') {
+            return;
+        }
+
+        e.editorElement[e.editorName]('instance').on('keyDown', function (arg) {
+            var gridComponent = e.component;
+            var event = arg.jQueryEvent;
+            if (event.keyCode === 38) {
+                if (e.editorName == "dxNumberBox" ) {
+                    event.stopPropagation();
+                event.preventDefault();
+                }
+            } else if (event.keyCode === 40) {
+                if (e.editorName == "dxNumberBox" ) {
+                    event.stopPropagation();
+                event.preventDefault();
+                }
+            }
+        });               
+    }
+    
     /**
      * This method is used to configure and setup attachment bars
      */
@@ -146,7 +170,7 @@ class ComponentController {
     getUser(){
         return USER.get(this);
     }
-
+    
     removeOrAddListeners(add) {
         
         removeEventListener("message", this.messageHandler);

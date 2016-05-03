@@ -1829,6 +1829,9 @@ class IpinspectiondetailController extends IpInspectionController {
                     }
                 }         
             },
+            onEditorPrepared: (e) => {
+                super.disableUpDownKeysInGrid(e);
+            },
             onCellPrepared: (e) => {
                 //JPC 3/1/16 ID#31950 Add defect description tool tip to defect code
                 e.cellElement.mousemove( () => {
