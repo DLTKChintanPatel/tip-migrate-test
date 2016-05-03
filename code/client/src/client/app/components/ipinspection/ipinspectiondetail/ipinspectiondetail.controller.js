@@ -661,7 +661,8 @@ class IpinspectiondetailController extends IpInspectionController {
             isNewCriteriaRow: false,
             isNewMeasurement: false,
             isTextRevised: false,
-            isBlankInstRevised: false
+            isBlankInstRevised: false,
+            isSuppressedCriteriaClearing: false
         }
         if (!rowData.isNewCriteriaRow)
             rowData.isNewCriteriaRow = false;
@@ -671,15 +672,16 @@ class IpinspectiondetailController extends IpInspectionController {
             rowData.isTextRevised = false;
         if (!rowData.isBlankInstRevised)
             rowData.isBlankInstRevised = false;
+        if (!rowData.isSuppressedCriteriaClearing) 
+            rowData.isSuppressedCriteriaClearing = false; 
             
         this.processResultsRemarks(rowData); 
 
         this.saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
         //rowData = angular.merge({}, saveChecks, rowData);  //set some defaults. 
-        this.saveInspectionRowRequestDTO.ipCrit = [];  //DO we need the array?  maybe later for insert criteria?
+        this.saveInspectionRowRequestDTO.ipCrit = [];  //DO we need the array?  
         this.saveInspectionRowRequestDTO.ipCrit.push(rowData);
-
 
         $log.info('this.saveInspectionRowRequestDTO', this.saveInspectionRowRequestDTO);
         //$log.info('this.rowDelta', this.rowDelta); //could be useful
@@ -692,6 +694,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 angular.merge(rowData, result.ipCrit[0])                
             }  
             angular.merge(rowData, saveChecks);  //Reset criteria save state.             
+            rowData.isSuppressedCriteriaClearing = false;
         });
     }
     processResultsRemarks(rowData) {
@@ -1375,10 +1378,12 @@ class IpinspectiondetailController extends IpInspectionController {
             });     
             //Make sure this list is sorted by piece. (else use lodash.KeyBy to get groups of pieces?)              
             critList.sort((a,b) =>{
-                if(a.piece.toUpperCase() > b.piece.toUpperCase()){
+                const ap = a.piece || "";
+                const bp = b.piece || "";
+                if(ap.toUpperCase() > bp.toUpperCase()){
                     return 1;
                 }
-                if (a.piece.toUpperCase() < b.piece.toUpperCase()){
+                if (ap.toUpperCase() < bp.toUpperCase()){
                     return -1;
                 }
                 return 0;
@@ -1491,6 +1496,7 @@ class IpinspectiondetailController extends IpInspectionController {
                         row.measurePassQty = qty;
                         this.resultRemarks = ""; 
                         this.resultsRemarksChanged();
+                        row.isSuppressedCriteriaClearing = true; 
                     } else {
                         if (this.serialList && this.serialList.length === 1) {
                             if (this.data.ipTypeObj.requireSerialMeasurements === 'T') {
