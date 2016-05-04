@@ -1871,8 +1871,8 @@ class IpinspectiondetailController extends IpInspectionController {
     setGridColumns(){
         // Lookup Data for drop downs
         var passFail = [
-            {key: 'PASS', value: 'Pass'},  //Key must match database value, so must be uppercase PASS/FAIL.
-            {key: 'FAIL', value: 'Fail'},
+            {key: 'PASS', value: 'PASS'},  //Key must match database value, so must be uppercase PASS/FAIL.
+            {key: 'FAIL', value: 'FAIL'},
             {key: '', value: ''}
         ];
         
