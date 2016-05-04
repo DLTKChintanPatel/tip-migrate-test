@@ -39,7 +39,8 @@ class NcTaskPlanController extends NonConformanceController {
         this.nonconformCloseResponseDto = $stateParams.nonconformCloseResponseDto;
         this.nonconformanceListDto = $stateParams.nonconformanceListDto;
         this.recordIsViewOnly = $stateParams.isViewOnly;   //Parent form indicates we are in a read-only state. e.x. nc close record lock failure. 
-        
+        this.ncLetter = $stateParams.ncLetter;
+                
         this.isRowUpdated = false;
         this.currentRowIsReadOnly = false;
         
@@ -136,7 +137,7 @@ class NcTaskPlanController extends NonConformanceController {
     
     getNCTaskPlan() {
         $log.info('NcTaskPlanController::getNCTaskPlan');
-        this.ncTaskPlanService.getNonconformanceTask(this.nonconformCloseResponseDto)
+        this.ncTaskPlanService.getNonconformanceTask(this.nonconformCloseResponseDto, this.ncLetter)
             .then(nonconformanceTaskLoadResponseDtoData => {
                 this.skillLevels = nonconformanceTaskLoadResponseDtoData.skillLevels;
                 this.gridDataSourceConfiguration = nonconformanceTaskLoadResponseDtoData.taskPlanData;
@@ -431,24 +432,23 @@ class NcTaskPlanController extends NonConformanceController {
         //there is no reason to save.  This causes unneeded revision changes and causes the completed/inspected dates to clear out.         
         if(this.isRowUpdated){
             const currentRow = this.getCurrentlySelectedRow();
-            this.saveData(currentRow)
-                .then(response => {
-                    var isCompleteAndAutoClose = this.ncTaskPlanService.isTaskPlanComplete(this.gridDataSourceConfiguration, this.isAutoCloseAfterTaskPlan);
-                    return isCompleteAndAutoClose;
-                }).then(isCompleteAndAutoClose => {
-                    if (isCompleteAndAutoClose) {
+            this.saveData(currentRow).then(response => {
+                this.ncTaskPlanService.isTaskPlanComplete(this.gridDataSourceConfiguration, this.isAutoCloseAfterTaskPlan, this.nonconformCloseResponseDto).then(planComplete => {
+                    if (planComplete) {
                         this.navigateToClosure(null, true);
                     } else {
                         this.navigateToClosure();
                     }
-                });
+                })
+            })
         }else{
-            var isCompleteAndAutoClose = this.ncTaskPlanService.isTaskPlanComplete(this.gridDataSourceConfiguration, this.isAutoCloseAfterTaskPlan);
-            if (isCompleteAndAutoClose) {
-                this.navigateToClosure(null, true);
-            } else {
-               this.navigateToClosure();
-            }
+            this.ncTaskPlanService.isTaskPlanComplete(this.gridDataSourceConfiguration, this.isAutoCloseAfterTaskPlan, this.nonconformCloseResponseDto).then(planComplete => {
+                if (planComplete) {
+                    this.navigateToClosure(null, true);
+                } else {
+                   this.navigateToClosure();
+                }
+            })  
         }        
     }
         

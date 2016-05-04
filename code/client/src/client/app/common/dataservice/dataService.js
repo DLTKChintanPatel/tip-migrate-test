@@ -301,6 +301,15 @@ class DataService {
     nonconformanceTaskSave(nonconformanceTaskSaveRequestDto) {
         return this.doPut('saveNonconformanceTask', nonconformanceTaskSaveRequestDto);
     }
+    
+    nonconformanceCheckTaskIsComplete(ncsn) {
+        const params = {
+            businessUnit: this.getUser().getUserData()['businessUnit'],
+            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit'],
+            ncsn: ncsn
+        };
+        return this.doPut('nonconformanceCheckTaskIsComplete', params);
+    }
 
     // Stop NonconformanceTaskController
 

@@ -6,6 +6,7 @@ class NonconformanceTaskLoadRequestDto {
         this.masterBusinessUnit = null;
         this.loginId = null;
         this.ncsn = null;
+        this.ncLetter = null;
     }
 }
 
