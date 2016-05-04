@@ -21,6 +21,8 @@ class NcTaskPlanController extends NonConformanceController {
         //  nonconformCloseResponseDto.
         //"autoCloseAfterTaskPlan" values.
         //  nonconformCloseResponseDto.ncType.autoCloseAfterTaskPlan
+        //"allowTaskPlanWoSkill"
+        //  nonconformCloseResponseDto.allowTaskPlanWoSkill
 
         super('ncTaskPlan', dataService, $state, $q, $scope);
         this.dataService = dataService;
@@ -89,6 +91,7 @@ class NcTaskPlanController extends NonConformanceController {
 
         this.allowEditKeyTaskData = this.nonconformCloseResponseDto.allowEditKeyTaskData;
         this.isAllowEditKeyTaskData = this.nonconformCloseResponseDto.allowEditKeyTaskData.toLowerCase() === 't';
+        this.allowTaskPlanWoSkill = this.nonconformCloseResponseDto.allowTaskPlanWoSkill;
 
         this.isAutoCloseAfterTaskPlan = this.nonconformCloseResponseDto.ncType.autoCloseAfterTaskPlan.toLowerCase() === 't';
         this.results = null;
@@ -344,7 +347,7 @@ class NcTaskPlanController extends NonConformanceController {
         $log.info('onCellClick', clickedCell);
 
         //mwi 5/3/2016 #32488 - changed the handling for allowEditKeyTaskdata. It is used to allow editting when the status is not WCL. 
-        if ((this.vm.ncStatus !== 'WCL' && this.vm.allowEditKeyTaskData !== 'T') || this.vm.recordIsViewOnly) {
+        if ((this.vm.ncStatus !== 'WCL' && this.vm.allowEditKeyTaskData !== 'T') || this.vm.recordIsViewOnly || this.vm.currentRowIsReadOnly) {
             $log.info('checkboxes are NOT editable');
             return;
         } else {
@@ -360,7 +363,8 @@ class NcTaskPlanController extends NonConformanceController {
 
         if (angular.equals(dataField, 'inspectCompleteBool')) {
             if (data.inspectCompleteIsEditable) {
-                if (hasSkillz) {
+                //mwi 5/3/2016 #32488 - allowTaskPlanWoSkill of 2 indicates the user does not need the task plan skill to be able to edit task plan
+                if (hasSkillz || this.vm.allowTaskPlanWoSkill == '2') {
                     if (clickedCell.data.inspectCompleteBool) {
 
                         clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.userData.loginId;
@@ -380,7 +384,8 @@ class NcTaskPlanController extends NonConformanceController {
             }
         } else if (angular.equals(dataField, 'taskCompleteBool')) {
             if (data.taskCompleteIsEditable) {
-                if (hasSkillz) {
+                //mwi 5/3/2016 #32488 - allowTaskPlanWoSkill of 2 indicates the user does not need the task plan skill to be able to edit task plan
+                if (hasSkillz || this.vm.allowTaskPlanWoSkill == '2') {
                     if (clickedCell.data.taskCompleteBool) {
                         clickedCell.data.completedBy = this.vm.$state.$current.locals.globals.userService.userData.loginId;
                         clickedCell.data.taskComplete = 'T';
@@ -487,8 +492,9 @@ class NcTaskPlanController extends NonConformanceController {
         //if selectedTaskPlan.skillLevel is null, it means user doesn't need be check for any expired skills.
         //if selectedTaskPlan.skillLevel is NOT null, then it should be one of the skill in skillLevels to be considered as valid.
         const hasSkillz = (this.selectedTaskPlan.skillLevel == null) || (this.vm.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) >= 0);
-
-        if (hasSkillz) {
+        
+        //mwi 5/3/2016 #32488 - allowTaskPlanWoSkill of 2 indicates the user does not need the task plan skill to be able to edit task plan
+        if (hasSkillz  || this.vm.allowTaskPlanWoSkill == '2') {
             $log.info('user has appropriate skill level');
         } else {
             this.vm.currentRowIsReadOnly = true;   

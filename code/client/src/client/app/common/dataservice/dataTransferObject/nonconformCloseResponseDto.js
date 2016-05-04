@@ -8,6 +8,7 @@ class NonconformCloseResponseDto extends BaseDto {
 
         this.allowDocumentCreation = null;
         this.allowEditKeyTaskData = null;
+        this.allowTaskPlanWoSkill = null;
         this.allowProcWcl = null;
         this.alwReassign = null;
         this.businessUnit = null;
