@@ -1423,7 +1423,7 @@ class IpinspectiondetailController extends IpInspectionController {
                         if(failedPiece){  //If just one measurement failed, then the part is bad.
                             fail += qty;  //increment fail qty. 
                             if(this.data.ipTypeObj){
-                                if(!e.key.operationStatus){
+                                if(!e.key.operationStatus && !e.newData.operationStatus){
                                     e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
                                     e.newData.operationStatus = e.key.operationStatus;
                                 }
@@ -1460,7 +1460,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 }                      
             });
             if (allMeasurementsTaken) {
-                if(!e.key.operationStatus && e.key.failQty == 0){
+                if(!e.key.operationStatus && !e.newData.operationStatus && e.key.failQty == 0){
                     e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
                     e.newData.operationStatus = e.key.operationStatus;
                 }                
@@ -1475,9 +1475,19 @@ class IpinspectiondetailController extends IpInspectionController {
             });
             if(angular.isDefined(e.newData.operationStatus)){
                 let suppressCriteriaValidation = !this.allowCriteriaValidationFromOperationStatus(e.newData.operationStatus); //JPC 5/2/16 32409
+                let oldStatusDidSuppress = angular.isDefined(e.oldData.operationStatus) && !this.allowCriteriaValidationFromOperationStatus(e.oldData.operationStatus);  //JPC 5/2/16 ID#32575
                 let qty = 1;
                 if (!this.isSerialized && e.key.preloadQtyType === '1') {
                     qty = e.key.sampleSize;      
+                }
+                //Clear newly added values 
+                if (suppressCriteriaValidation) {
+                    if (e.newData.measure) {
+                        e.newData.measure = "";
+                    }
+                    if (e.newData.attribute) {
+                        e.newData.attribute = ""
+                    }
                 }
                 
                 critList.forEach(row => {
@@ -1498,14 +1508,16 @@ class IpinspectiondetailController extends IpInspectionController {
                         this.resultsRemarksChanged();
                         row.isSuppressedCriteriaClearing = true; 
                     } else {
-                        if (this.serialList && this.serialList.length === 1) {
-                            if (this.data.ipTypeObj.requireSerialMeasurements === 'T') {
-                                row.serialNumber = this.serialList[0].serialNum;    
+                        if (oldStatusDidSuppress) {  //JPC 5/2/16 ID#32575 only reset the values if previous operation suppressed.
+                            if (this.serialList && this.serialList.length === 1) {
+                                if (this.data.ipTypeObj.requireSerialMeasurements === 'T') {
+                                    row.serialNumber = this.serialList[0].serialNum;    
+                                }
+                                row.piece = "001";            
                             }
-                            row.piece = "001";            
-                        }
-                        row.passQty = 0;
-                        row.measurePassQty = 0; 
+                            row.passQty = 0;
+                            row.measurePassQty = 0;
+                        } 
                     }
                 });
             }
