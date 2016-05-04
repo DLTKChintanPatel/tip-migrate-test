@@ -350,6 +350,8 @@ public class NonconformanceClosureService {
             
             //If the dispCode is M set the mrpStatus to N otherwise set it to the dispCode
             ipTransact.setMrpStatus("M".equals(dispCode) ? "N" : dispCode);
+            ipTransact.setWhoResp(userInfo.getLoginId());
+            ipTransact.setDateTransact(dateUtils.getCurrentDBDate());
             
             nonconformanceClosureDAO.commitChanges(ipTransact);
             

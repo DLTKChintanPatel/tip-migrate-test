@@ -1147,6 +1147,7 @@ public class InspectionService {
                 BeanUtils.copyProperties(ipTransact, serialNumberSaveDTO);
                 ipTransact.setDateTransact(currentDBDate);
                 ipTransact.setMrpStatus(serialNumberSaveDTO.getMrpStatus());
+                ipTransact.setWhoResp(saveInspectionRowRequestDTO.getInspBy());
                 ipTransact.setUidConfirmed("F");
                 transactionDAO.saveIpTransact(ipTransact);
                 //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
