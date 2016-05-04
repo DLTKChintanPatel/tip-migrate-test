@@ -151,6 +151,7 @@ class TcDetailController extends TraceableConfigurationController {
             $('#gridContainer').dxDataGrid('instance').addRow();
             this.lowerLevelMemo = "";
             this.jumpToPage = true;
+            $('#gridContainer').dxDataGrid('instance').saveEditData();  //23430
     };
     
     clickComponentMinus(){
@@ -687,7 +688,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.lowerLevelAttachSettings.isViewOnly = true;                        
         }
         //mob 3/10/16 #31959: Hide the Remove button only if llComponentBomConfigId has a value which means its coming from host system.
-        this.showTCRemoveButton = (data.llComponentBomConfigId == null || data.llComponentBomConfigId == 0);
+        this.showTCRemoveButton = !data || (data && (data.llComponentBomConfigId == null || data.llComponentBomConfigId == 0));
     }
     
     validatePartNumber(partNumber){
