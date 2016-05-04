@@ -2000,7 +2000,7 @@ class IpinspectiondetailController extends IpInspectionController {
                         $log.error('Numresult error', row);
                     }
                     if(row.measurementType ==='V') {
-                        if (!this.serialized && row.preloadQtyType === '1') {
+                        if (!this.isSerialized && row.preloadQtyType === '1') {
                             row.measurePassQty = row.passQty;
                             row.measureFailQty = row.failQty;
                         } else {
