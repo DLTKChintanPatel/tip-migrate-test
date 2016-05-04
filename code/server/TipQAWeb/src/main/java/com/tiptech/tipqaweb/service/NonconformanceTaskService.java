@@ -30,12 +30,14 @@ public class NonconformanceTaskService {
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String loginId = request.getLoginId();
         Long ncsn = request.getNcsn();
+        String ncLetter = request.getNcLetter();
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) businessUnit = null;
         if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
         if ("".equals(loginId)) loginId = null;
+        if ("".equals(ncLetter)) ncLetter = null;
         response.setSkillLevels(nonconformanceTaskDAO.getLoginSkillLevels(businessUnit, loginId));
-        response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanData(businessUnit, masterBusinessUnit, ncsn));
+        response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanData(businessUnit, masterBusinessUnit, ncsn, ncLetter));
         response.setApprovalGroups(nonconformanceTaskDAO.getUsersApprGrps(businessUnit, loginId));
         return response;
     }

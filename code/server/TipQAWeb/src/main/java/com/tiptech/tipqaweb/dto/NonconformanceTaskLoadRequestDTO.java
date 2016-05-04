@@ -6,6 +6,7 @@ public class NonconformanceTaskLoadRequestDTO {
     private String masterBusinessUnit;
     private String loginId;
     private Long ncsn;
+    private String ncLetter;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -37,5 +38,13 @@ public class NonconformanceTaskLoadRequestDTO {
 
     public void setNcsn(Long ncsn) {
         this.ncsn = ncsn;
+    }
+    
+    public String getNcLetter() {
+        return ncLetter;
+    }
+
+    public void setNcLetter(String ncLetter) {
+        this.ncLetter = ncLetter;
     }
 }

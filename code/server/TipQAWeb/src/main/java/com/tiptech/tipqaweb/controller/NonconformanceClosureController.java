@@ -62,4 +62,16 @@ public class NonconformanceClosureController {
             return response;
         }
     }
+    
+    @RequestMapping(value = "/nonconformanceCheckTaskIsComplete", method = RequestMethod.PUT)
+    public boolean nonconformanceCheckTaskIsComplete(@RequestBody NonconformProcessToCloseRequestDTO params){
+        boolean response = false;
+        try{
+            response = nonconformanceClosureService.nonconformanceCheckTaskIsComplete(params);
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
 }

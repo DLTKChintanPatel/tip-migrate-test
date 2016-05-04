@@ -409,4 +409,11 @@ public class NonconformanceClosureService {
 //        response.setModLinkFrom(nonconform.getModLinkFrom());
 //        response.setModLInkSN(nonconform.getModLinkSn());
     }
+
+    public boolean nonconformanceCheckTaskIsComplete(NonconformProcessToCloseRequestDTO params) throws Exception {
+        String businessUnit = params.getBusinessUnit();
+        String masterBusinessUnit = params.getMasterBusinessUnit();
+        Long ncsn = params.getNcsn();
+        return nonconformanceClosureDAO.isTaskPlanComplete(businessUnit, masterBusinessUnit, ncsn);
+    }
 }

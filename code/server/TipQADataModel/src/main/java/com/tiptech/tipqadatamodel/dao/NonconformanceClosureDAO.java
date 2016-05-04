@@ -226,7 +226,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         sql.append("SELECT COUNT(*) \n");
         sql.append("FROM NC_TASK_PLAN, NC_TASK_CODE \n");
         sql.append("WHERE NC_TASK_PLAN.TASK_CODE = NC_TASK_CODE.TASK_CODE \n");
-        sql.append("AND NC_TASK_PLAN.BUSINESS_UNIT = NC_TASK_CODE.BUSINESS_UNIT \n");
+        sql.append("AND NC_TASK_CODE.BUSINESS_UNIT IN (NC_TASK_PLAN.BUSINESS_UNIT, :masterBusinessUnit) \n");
         sql.append("AND (((NC_TASK_PLAN.TASK_COMPLETE = 'F') \n");
         sql.append("  AND ((NC_TASK_CODE.TASK_PLAN_TYPE = 'T') \n");
         sql.append("    OR (NC_TASK_CODE.TASK_PLAN_TYPE = 'B'))) \n");
