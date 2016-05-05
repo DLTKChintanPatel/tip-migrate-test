@@ -14,7 +14,6 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -38,6 +37,9 @@ public class WorkOrderCompleteService {
 
     @Autowired
     TransactionDAO transactionDAO;
+    
+    private static final String TRUE_FLAG = "T";
+
 
     public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest workOrderCompleteRequest) {
         String defaultScrapOperation = new String();
@@ -65,7 +67,7 @@ public class WorkOrderCompleteService {
         gItemMaster = itemDAO.getItemMasterWithMatchingWorkOrder(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
 
         // Check for open NCs 
-        if ((gBusinessUnit.getPrvntWoCloseOpenNc().equals("T")) && (gItemMaster.getPrvntWoCloseOpenNc().equals("T"))) {
+        if ((gBusinessUnit.getPrvntWoCloseOpenNc().equals(TRUE_FLAG)) && (gItemMaster.getPrvntWoCloseOpenNc().equals(TRUE_FLAG))) {
             BigDecimal openNcCount = inspectionDAO.getNonConformCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
             if (openNcCount.compareTo(new BigDecimal(0)) == 1) {
                 workOrderCompleteResponse.setCanClose("N");
@@ -73,7 +75,7 @@ public class WorkOrderCompleteService {
             }
         }
         // Check for open IPs
-        if ((gBusinessUnit.getPrvntWoCloseOpenIp().equals("T")) && (gItemMaster.getPrvntWoCloseOpenIp().equals("T"))) {
+        if ((gBusinessUnit.getPrvntWoCloseOpenIp().equals(TRUE_FLAG)) && (gItemMaster.getPrvntWoCloseOpenIp().equals(TRUE_FLAG))) {
             int inspectionsInProgress = inspectionDAO.getOpenInspectionCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
             if (inspectionsInProgress > 0) {
                 workOrderCompleteResponse.setCanClose("N");
@@ -81,7 +83,10 @@ public class WorkOrderCompleteService {
             }
         }
         // Check for missing configurations associated to the work order
-        if ((gBusinessUnit.getPrvntWoCloseMissingConfig().equals("T")) && (gItemMaster.getPrvntWoCloseMissingConfig().equals("T"))) {
+        if ((gBusinessUnit.getPrvntWoCloseMissingConfig().equals(TRUE_FLAG)) && 
+                (gItemMaster.getPrvntWoCloseMissingConfig().equals(TRUE_FLAG)) &&
+                (TRUE_FLAG.equals(gItemMaster.getConfigurationRequired()))) {
+            
             BigDecimal configCount =  itemDAO.getSnUpperLevelSumUlQuantity(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
             if (configCount == null || configCount.longValue() == 0) {
                 BigDecimal scrapCount = itemDAO.getSnUpperLevelConfigScrapCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, "", "");
@@ -98,7 +103,7 @@ public class WorkOrderCompleteService {
         }
 
         // Check for incomplete configurations associated to the work order
-        if ((gBusinessUnit.getPrvntWoCloseIncompConfig().equals("T")) && (gItemMaster.getPrvntWoCloseIncompConfig().equals("T"))) {
+        if ((gBusinessUnit.getPrvntWoCloseIncompConfig().equals(TRUE_FLAG)) && (gItemMaster.getPrvntWoCloseIncompConfig().equals(TRUE_FLAG))) {
             //First check and see if any non-serialized configuration have been created for this work order that are not marked complete
             BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), "F", "");
             if (configCount.longValue() == 0) {
@@ -113,7 +118,7 @@ public class WorkOrderCompleteService {
         }
 
         // Check for non device approved non-serialized configurations associated to the work order
-        if ((gBusinessUnit.getPrvntWoCloseDeviceConfig().equals("T")) && (gItemMaster.getPrvntWoCloseDeviceConfig().equals("T"))) {
+        if ((gBusinessUnit.getPrvntWoCloseDeviceConfig().equals(TRUE_FLAG)) && (gItemMaster.getPrvntWoCloseDeviceConfig().equals(TRUE_FLAG))) {
             BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), "", "F");
             if (configCount.longValue() == 0) {
                 configCount = itemDAO.getSnUpperLevelConfigScrapCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gItemMaster.getPartNumber(), defaultScrapOperation, "", "F");
@@ -125,7 +130,7 @@ public class WorkOrderCompleteService {
         }
 
         // Check for Routed Operations do not have full Order Quantity completed
-        if ((gBusinessUnit.getPrvntWoCloseRoutedQty().equals("T")) && (gItemMaster.getPrvntWoCloseRoutedQty().equals("T")) && (routeRev > 0)) {
+        if ((gBusinessUnit.getPrvntWoCloseRoutedQty().equals(TRUE_FLAG)) && (gItemMaster.getPrvntWoCloseRoutedQty().equals(TRUE_FLAG)) && (routeRev > 0)) {
             List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), routeRev);
             for (GWorkOrderOperationSteps gWorkOrderOperationSteps : gWorkOrderOperationStepsList) {
                 orderQtySN = new BigDecimal(0L);
