@@ -197,7 +197,7 @@ public class DeviceApprovalDAO {
             responseDTO.setNcStatus((String) nonconform[10]);
             responseDTO.setNcWhoResp((String) nonconform[11]);
             responseDTO.setBusinessUnit((String) nonconform[12]);
-            responseDTO.setNcOpenNotUnique((char) nonconform[13]);
+            responseDTO.setNcOpenNotUnique((String)nonconform[13]);
             responseDTO.setAutoAllocateSnAtWcl((String) nonconform[14]);
             return responseDTO;
         }).forEach((responseDTO) -> {
