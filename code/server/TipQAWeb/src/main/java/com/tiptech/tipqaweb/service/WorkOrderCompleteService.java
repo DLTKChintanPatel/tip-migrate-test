@@ -15,7 +15,6 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.logging.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -172,7 +171,7 @@ public class WorkOrderCompleteService {
         if (workOrderCompleteResponse.getCanClose().equals("N")) {
             workOrderCompleteResponse.getResults().add(0, "Cannot Close This Work Order due to the following reasons:");
         }
-        logger.log(Level.DEBUG, "WorkOrderCompleteResponse : " + workOrderCompleteResponse);
+        logger.debug("WorkOrderCompleteResponse : " + workOrderCompleteResponse);
         return workOrderCompleteResponse;
     }
 }
