@@ -26,6 +26,9 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -45,6 +48,8 @@ public class DeviceApprovalService {
     private TraceableConfigurationListDAO traceableConfigurationListDAO;
     @Autowired
     private DateUtils dateUtils;
+    
+    final static Logger logger = LogManager.getLogger(DeviceApprovalService.class);
     
     private int indentLevel = 1;
     private SnSetup snSetup;
@@ -130,6 +135,9 @@ public class DeviceApprovalService {
     }
 
     public DeviceApprovalResponseDTO getDeviceApproval(DeviceApprovalRequestDTO aRequest) throws SQLException {
+        logger.log(Level.DEBUG, 
+                " BUSINESS_UNIT ==>" + aRequest.getBusinessUnit() + " ORDER_NUM ==>" + aRequest.getOrderNum() + 
+                " PART_NUMBER ==>" + aRequest.getPartNumber() + " SERIAL_NUMBER ==>" + aRequest.getSerialNumber());
         String businessUnit = aRequest.getBusinessUnit();        
         SnUpperLevel snUpperLevel = deviceApprovalDAO.getSnUpperLevel(aRequest, false);
         exceptionsFound = false;
@@ -160,6 +168,7 @@ public class DeviceApprovalService {
         DeviceApprovalResponseDTO responseDTO = new DeviceApprovalResponseDTO();
         responseDTO.setCanApprove(Boolean.FALSE);
         if (snUpperLevel == null) {
+            logger.log(Level.DEBUG, "snUpperLevel is null");
             responseDTO.setDeviceApproved(Boolean.FALSE);
             responseDTO.setIsConfigComplete(Boolean.FALSE);
             responseDTO.setDeviceHistoryExists(Boolean.FALSE);
@@ -167,11 +176,13 @@ public class DeviceApprovalService {
             resultList.add(sbDeviceInfo.toString());
             responseDTO.setResults(resultList);
             return responseDTO;
-        } else {            
+        } else {   
+            logger.log(Level.DEBUG, "snUpperLevel is not null");
             responseDTO.setDeviceApproved(snUpperLevel.getDeviceApproved().equalsIgnoreCase("T"));
             responseDTO.setIsConfigComplete(snUpperLevel.getIsConfigComplete().equalsIgnoreCase("T"));
             responseDTO.setDeviceHistoryExists(Boolean.TRUE);
             if (aRequest.getCheckException() && responseDTO.getDeviceApproved()) {
+                logger.log(Level.DEBUG, "Device History was already approved");
                 resultList.add("*** DEVICE HISTORY WAS ALREADY APPROVED ***");            
                 resultList.add(sbDeviceInfo.toString());
                 responseDTO.setResults(resultList);
@@ -190,23 +201,29 @@ public class DeviceApprovalService {
             useDeviceHistoryOnly = Objects.equals(Boolean.TRUE, aRequest.getUseDeviceHistoryRecordsOnly());
             showFullReport = Objects.equals(Boolean.FALSE, aRequest.getCheckException());            
                     
+            logger.log(Level.DEBUG, "Load Device History");
             List<String> resultHist = loadDeviceHistory(snUpperLevel, null, aRequest);
             
             if (showFullReport) {
+                logger.log(Level.DEBUG, "Show Full Report is true");
                 resultList.add("*** DEVICE HISTORY FOUND ***");
                 resultList.add("");
             } else {
                 if (exceptionsFound) {
+                    logger.log(Level.DEBUG, "Show Full Report is false and there are exceptions");
                     resultList.add("*** DEVICE HISTORY EXCEPTIONS WERE FOUND - CANNOT APPROVE ***");
                     resultList.add("");
                 } else {
+                    logger.log(Level.DEBUG, "Show Full Report is false and there are no exceptions");
                     resultList.add("*** NO DEVICE HISTORY EXCEPTIONS WERE FOUND - READY FOR APPROVAL ***");
                     responseDTO.setCanApprove(Boolean.TRUE);
                     resultList.add("");
                 }
             }
             
+            logger.log(Level.DEBUG, "Adding exceptions to the result list");
             resultList.addAll(resultHist);
+            logger.log(Level.DEBUG, "Setting results list");
             responseDTO.setResults(resultList);                        
         }
         return responseDTO;
@@ -294,8 +311,10 @@ public class DeviceApprovalService {
             resultList.add(getExcept(indentLevel, "DEVICE NOT APPROVED: The matching Upper Level Traceable Configuration has not been Device Approved"));
         }
         if (snLowerLevel != null) {
+            logger.log(Level.DEBUG, "Checking Lower Level Exceptions");
             resultList.addAll(checkLlExceptions(snLowerLevel));
         }
+        logger.log(Level.DEBUG, "Checking Upper Level Exceptions");
         resultList.addAll(checkUlExceptions(snUpperLevel));
         
         for (SnLowerLevel newSnLowerLevel : snLowerLevelList){
@@ -321,7 +340,9 @@ public class DeviceApprovalService {
                 lowerUpperLevel = convertLowerToUpper(newSnLowerLevel);
                 resultList.add("");
                 resultList.add(getLineMessage(lowerUpperLevel));
+                logger.log(Level.DEBUG, "Processing Lower Level records - checking Lower Level Exceptions");
                 resultList.addAll(checkLlExceptions(newSnLowerLevel));
+                logger.log(Level.DEBUG, "Processing Lower Level records - checking Upper Level Exceptions");
                 resultList.addAll(checkUlExceptions(lowerUpperLevel));
             } else {
                 checkList = loadDeviceHistory(lowerUpperLevel, newSnLowerLevel, newRequest);
@@ -354,9 +375,13 @@ public class DeviceApprovalService {
     private List<String> checkUlExceptions(SnUpperLevel snUpperLevel) throws SQLException {
         List<String> checkList = new ArrayList(); // = new ArrayList();
 
+        logger.log(Level.DEBUG, "Check Nonconformances");
         checkList.addAll(checkNonconforms(snUpperLevel));
+        logger.log(Level.DEBUG, "Check Receivers");
         checkList.addAll(checkReceivers(snUpperLevel));
+        logger.log(Level.DEBUG, "Check Inspections");
         checkList.addAll(checkInspections(snUpperLevel));
+        logger.log(Level.DEBUG, "Check Test Inspections");
         checkList.addAll(checkTestInspections(snUpperLevel));
         return checkList;
     }
@@ -440,6 +465,7 @@ public class DeviceApprovalService {
     private List<String> checkCorrects(DeviceApprovalNonconformDTO nonconform) throws SQLException {
         List<String> resultList = new ArrayList();
         if (showFullReport) {
+            logger.log(Level.DEBUG, "Check Corrective Actions");
             List<DeviceApprovalCorrectDTO> correctList = deviceApprovalDAO.getCorrectInfo(nonconform.getNcsn(), nonconform.getBusinessUnit());
             StringBuilder sbMsg = new StringBuilder(200);
 
@@ -564,6 +590,7 @@ public class DeviceApprovalService {
                     .append(" Sub Step Order: ")
                     .append(operationStep.getStepOrderSub());
             opMap.put(sbMsg.toString(), null);
+            logger.log(Level.DEBUG, "Added Work Order Operation Step " + sbMsg.toString());
         }
 
         List<SnTransHist> snTransHistList = deviceApprovalDAO.getSnTransHists(snUpperLevel, 
@@ -578,6 +605,7 @@ public class DeviceApprovalService {
                     .append(snTransHist.getStepOrderSub());
             temp = sbMsg.toString();
             opMap.remove(temp);
+            logger.log(Level.DEBUG, "Removed Work Order Operation Step " + sbMsg.toString());
             
             if (nullOrEmpty(snTransHist.getDefectnum()) || ("0".equals(snTransHist.getDefectnum()))) {
                 defectStatus = "Accept";
@@ -594,8 +622,11 @@ public class DeviceApprovalService {
             stepOrder = (snTransHist.getStepOrder() == null ? 0 : snTransHist.getStepOrder());
             stepOrderSub = (snTransHist.getStepOrderSub() == null ? 0 : snTransHist.getStepOrderSub());
 
+            logger.log(Level.DEBUG, "Check for Failed T/I Operation");
             if (showFullReport || (!sameOp && ("Reject".equals(defectStatus)))) {
+                logger.log(Level.DEBUG, "Failed T/I Operation Found");
                 if (("Reject".equals(defectStatus)) && (!Objects.equals(snTransHist.getOperation(), operation))) {
+                    logger.log(Level.DEBUG, "Add Failed T/I Operation Found");
                     resultList.add(getExcept(indentLevel, "FAILED T/I OPERATION"));
                 }
                 sbMsg.setLength(0);
@@ -612,7 +643,9 @@ public class DeviceApprovalService {
                 resultList.add(sbMsg.toString());
             }
         }
+        logger.log(Level.DEBUG, "Check for Missing T/I Operation");
         if (!opMap.isEmpty()) {
+            logger.log(Level.DEBUG, "Missing T/I Operation found");
             sbMsg.setLength(0);
             Set keyset = opMap.keySet();
             resultList.add(getExcept(indentLevel, "MISSING T/I OPERATION: ") + keyset);
