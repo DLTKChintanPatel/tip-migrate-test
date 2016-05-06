@@ -92,10 +92,11 @@ public class DeviceApprovalService {
         DeviceApprovalRequestDTO snUpperRequest = new DeviceApprovalRequestDTO(); 
         BeanUtils.copyProperties(snUpperRequest, aRequest);
         SnUpperLevel oldSnUpperLevel = deviceApprovalDAO.getSnUpperLevel(snUpperRequest, false);
-        String approvalStatus = aRequest.getApproved() == true ? "T" : "F";
-        String checkStatus = aRequest.getApproved() == true ? "F" : "T";
+        String approvalStatus = ((aRequest.getApproved()) ? "T" : "F");
+        String checkStatus = ((aRequest.getApproved()) ? "F" : "T");
         if (oldSnUpperLevel != null){
-            if ("T".equalsIgnoreCase(oldSnUpperLevel.getIsConfigComplete()) && checkStatus.equalsIgnoreCase(oldSnUpperLevel.getDeviceApproved())){
+            if ("T".equalsIgnoreCase(oldSnUpperLevel.getIsConfigComplete()) && 
+                    checkStatus.equalsIgnoreCase(oldSnUpperLevel.getDeviceApproved())){
                 oldSnUpperLevel.setRStatus("I");
                 itemDAO.saveSnUpperLevel(oldSnUpperLevel);
 
@@ -112,10 +113,11 @@ public class DeviceApprovalService {
                 itemDAO.saveSnUpperLevel(newSnUpperLevel);
                 
                 //Update ULRev to newULRev on all lower rows and write audit trail. 
-                List<SnLowerLevel> snLowerLevelList = deviceApprovalDAO.getSnLowerLevel(oldSnUpperLevel);        
+                List<SnLowerLevel> snLowerLevelList = deviceApprovalDAO.getSnLowerLevel(oldSnUpperLevel); 
+                SnLowerLevel newSnLowerLevel = null;
                 for (SnLowerLevel aSnLowerLevel : snLowerLevelList){
                     long llsn = traceableConfigurationListDAO.getLlsn(aRequest.getBusinessUnit());
-                    SnLowerLevel newSnLowerLevel = new SnLowerLevel();
+                    newSnLowerLevel = new SnLowerLevel();
                     BeanUtils.copyProperties(newSnLowerLevel, aSnLowerLevel);
                     newSnLowerLevel.setUlRev(newULRev);
                     newSnLowerLevel.setLlsn(llsn);
@@ -202,7 +204,8 @@ public class DeviceApprovalService {
         
         // If we're still here we need to start looking for the details and see
         //  if this can be approved or there are warnings
-        if (responseDTO.getDeviceHistoryExists() && !responseDTO.getDeviceApproved()) {
+        if (responseDTO.getDeviceHistoryExists() && 
+                !responseDTO.getDeviceApproved()) {
             snSetup = deviceApprovalDAO.getSnSetup(businessUnit);
             snUniquePartSerial = Objects.equals(snSetup.getSnUniqueOrSnPn(), "P");
             invokeTrace = Objects.equals(snSetup.getInvokeTraceControlDevice(), "T");
@@ -393,6 +396,7 @@ public class DeviceApprovalService {
         checkList.addAll(checkInspections(snUpperLevel));
         logger.log(Level.DEBUG, "Check Test Inspections");
         checkList.addAll(checkTestInspections(snUpperLevel));
+        logger.log(Level.DEBUG, "The UL Exceptions are : "+checkList.toString());
         return checkList;
     }
     
