@@ -51,6 +51,7 @@ class TcDeviceApprovalController extends TraceableConfigurationController {
             // private Boolean isConfigComplete;
             
             this.exceptionTxt = response.results.join("\n");
+            $log.info('Exception Text:', this.exceptionTxt);
             this.approveDeviceHistoryButtonDisabled = !response.canApprove;
         });
         //this.exceptionTxt = '*** DEVICE HISTORY EXCEPTIONS WERE FOUND - CANNOT APPROVE ***';
