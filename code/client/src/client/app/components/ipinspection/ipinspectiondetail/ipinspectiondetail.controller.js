@@ -130,12 +130,18 @@ class IpinspectiondetailController extends IpInspectionController {
         this.messageHandler = (event) => {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
-                this.saveInspection();
+                $log.info("IP is closed or locked =", this.ipInspection.isIpClosed() || this.recordIsViewOnly);
+                if (!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
+                    this.saveInspection();
+                }
             }            
         }
         this.unloadHandler = (event) => {
             $log.info("CAPTURED unload.");
-            this.saveInspection();
+            $log.info("IP is closed or locked =", this.ipInspection.isIpClosed() || this.recordIsViewOnly);
+            if (!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
+                this.saveInspection();
+            }
         }
         this.activate();
     }
