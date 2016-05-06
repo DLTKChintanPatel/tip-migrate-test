@@ -92,8 +92,6 @@ class NcClosureController extends NonConformanceController {
         this.currentLineLetterIndex = null;
         this.lineLetters = [];
 
-        //this.ncWhoRespIsDirty = false;
-
         this.user = dataService.getUser();
         this.userData = this.user.getUserData();
 
@@ -335,8 +333,9 @@ class NcClosureController extends NonConformanceController {
                             angular.element('#userMessage').modal('show');                            
                             return deferred.resolve(false);
                         }
+                        this.ncWhoRespIsDirty = false;
 
-                        if (response.data && response.data.closeMtsn && response.data.revision) {
+                        if (response.data && angular.isDefined(response.data.closeMtsn) && response.data.revision) {
                             this.currentLineLetter.revision = response.data.revision;
                             this.currentLineLetter.closeMtsn = response.data.closeMtsn;                            
                             deferred.resolve(true);

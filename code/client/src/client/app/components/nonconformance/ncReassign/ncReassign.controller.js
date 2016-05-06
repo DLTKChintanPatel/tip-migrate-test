@@ -17,7 +17,13 @@ class NcReassignController extends NonConformanceController {
         this.inputApprovalGroup = '';
         this.inputApprovalGroupDescription = '';
         this.searchContent = 'person';
-        this.currentlyAssignedTo = super.getUser().getLoginId();
+        if (this.domain.nonconformCloseResponseDto) {
+            this.currentlyAssignedTo = this.domain.nonconformCloseResponseDto.ncWhoResp;
+        } else {
+            if (this.$stateParams.ncCreateObj.ncData.ncWhoResp) {
+                this.currentlyAssignedTo = this.$stateParams.ncCreateObj.ncData.ncWhoResp;            
+            }
+        }
 
         this.resultParameters = {};
         this.gridConfiguration = {};

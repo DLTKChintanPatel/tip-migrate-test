@@ -14,10 +14,10 @@ class NcClosureService {
 
     nonconformanceClosureGet(nonconformCloseRequestDto) {
         var deferred = this.$q.defer();
-		//JPC 4/6/16 cache scheme not needed. causes memo text to get lost. 
-        // if (this.domain.nonconformCloseResponseDto) {
-        //     deferred.resolve(this.domain.nonconformCloseResponseDto);
-        // }
+		//JPC 4/6/16 cache scheme not needed. causes memo text to get lost.  But if coming back from NC Reassign, don't reload 
+        if (this.domain.nonconformCloseResponseDto && this.domain.nonconformCloseResponseDto.ncWhoRespIsDirty) {
+            deferred.resolve(this.domain.nonconformCloseResponseDto);
+        }
         this.dataService.nonconformanceClosureGet(nonconformCloseRequestDto)
             .then(response => {
                 // todo do some error checking...
