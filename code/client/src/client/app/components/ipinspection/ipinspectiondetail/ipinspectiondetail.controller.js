@@ -1534,7 +1534,7 @@ class IpinspectiondetailController extends IpInspectionController {
             if (e.key.measureFailQty > 0 && currentDefectCode.length == 0) {
                 //Set StopNav to true so we don't try to navigate off the screen while a modal message is displayed
                 this.StopNav = true;
-                this.isRowUpdated = false;
+                this.isRowUpdated = true;
                 this.warningMessage = "A Defect Code is required for this Criteria.";
                 setTimeout(()=>{  //This allows the first change row to finish before changing rows again.  
                     $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
