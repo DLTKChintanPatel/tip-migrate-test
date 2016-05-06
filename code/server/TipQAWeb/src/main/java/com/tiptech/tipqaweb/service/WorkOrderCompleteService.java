@@ -15,6 +15,9 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.logging.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -40,8 +43,10 @@ public class WorkOrderCompleteService {
     
     private static final String TRUE_FLAG = "T";
 
-
+    final static Logger logger = LogManager.getLogger(WorkOrderCompleteService.class);
+    
     public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest workOrderCompleteRequest) {
+        
         String defaultScrapOperation = new String();
         Long routeRev = 0L;
         BigDecimal orderQty = new BigDecimal(0L);
@@ -130,9 +135,18 @@ public class WorkOrderCompleteService {
         }
 
         // Check for Routed Operations do not have full Order Quantity completed
-        if ((gBusinessUnit.getPrvntWoCloseRoutedQty().equals(TRUE_FLAG)) && (gItemMaster.getPrvntWoCloseRoutedQty().equals(TRUE_FLAG)) && (routeRev > 0)) {
-            List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), routeRev);
+        if ((gBusinessUnit.getPrvntWoCloseRoutedQty().equals(TRUE_FLAG)) && 
+                (gItemMaster.getPrvntWoCloseRoutedQty().equals(TRUE_FLAG)) && 
+                (routeRev > 0)) {
+            logger.debug("WO NUM : "+workOrderCompleteRequest.getOrderNum() +", BUSINESS UNIT : "+workOrderCompleteRequest.getBusinessUnit() +", ROUTE_REV : "+routeRev);
+            List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList
+                    = workOrderDAO.getGWorkOrderOperationSteps(
+                            workOrderCompleteRequest.getOrderNum(),
+                            workOrderCompleteRequest.getBusinessUnit(),
+                            routeRev);
+            
             for (GWorkOrderOperationSteps gWorkOrderOperationSteps : gWorkOrderOperationStepsList) {
+                
                 orderQtySN = new BigDecimal(0L);
                 orderQtySNScrapped = new BigDecimal(0L);
                 orderQtyIP = new BigDecimal(0L);
@@ -158,6 +172,7 @@ public class WorkOrderCompleteService {
         if (workOrderCompleteResponse.getCanClose().equals("N")) {
             workOrderCompleteResponse.getResults().add(0, "Cannot Close This Work Order due to the following reasons:");
         }
+        logger.log(Level.DEBUG, "WorkOrderCompleteResponse : " + workOrderCompleteResponse);
         return workOrderCompleteResponse;
     }
 }
