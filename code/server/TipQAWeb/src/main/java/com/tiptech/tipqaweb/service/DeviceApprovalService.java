@@ -135,38 +135,48 @@ public class DeviceApprovalService {
     }
 
     public DeviceApprovalResponseDTO getDeviceApproval(DeviceApprovalRequestDTO aRequest) throws SQLException {
-        logger.log(Level.DEBUG, 
-                " BUSINESS_UNIT ==>" + aRequest.getBusinessUnit() + " ORDER_NUM ==>" + aRequest.getOrderNum() + 
-                " PART_NUMBER ==>" + aRequest.getPartNumber() + " SERIAL_NUMBER ==>" + aRequest.getSerialNumber());
+        logger.log(Level.DEBUG, aRequest);
+        
         String businessUnit = aRequest.getBusinessUnit();        
         SnUpperLevel snUpperLevel = deviceApprovalDAO.getSnUpperLevel(aRequest, false);
         exceptionsFound = false;
         indentLevel = 1;
         
         StringBuilder sbDeviceInfo = new StringBuilder(200);
-        sbDeviceInfo.append("Part Number ").append(aRequest.getPartNumber());
+        sbDeviceInfo.append("Part Number ");
+        if (!nullOrEmpty(aRequest.getPartNumber())) {
+            sbDeviceInfo.append(aRequest.getPartNumber());
+        }
+        sbDeviceInfo.append(" / Serial Number ");
         if (!nullOrEmpty(aRequest.getSerialNumber())) {
-            sbDeviceInfo.append(" / Serial Number ").append(aRequest.getSerialNumber());            
+            sbDeviceInfo.append(aRequest.getSerialNumber());            
         }
+        sbDeviceInfo.append(" / Lot Code ");
         if (!nullOrEmpty(aRequest.getLotCode())) {
-            sbDeviceInfo.append(" / Lot Code ").append(aRequest.getLotCode());            
+            sbDeviceInfo.append(aRequest.getLotCode());            
         }
+        sbDeviceInfo.append(" / Date Code ");
         if (!nullOrEmpty(aRequest.getDateCode())) {
-            sbDeviceInfo.append(" / Date Code ").append(aRequest.getDateCode());            
+            sbDeviceInfo.append(aRequest.getDateCode());            
         }
+        sbDeviceInfo.append(" / Heat Code ");
         if (!nullOrEmpty(aRequest.getHeatCode())) {
-            sbDeviceInfo.append(" / Heat Code ").append(aRequest.getHeatCode());            
+           sbDeviceInfo .append(aRequest.getHeatCode());            
         }
+        sbDeviceInfo.append(" / Trace Code ");
         if (!nullOrEmpty(aRequest.getTraceCode())) {
-            sbDeviceInfo.append(" / Trace Code ").append(aRequest.getTraceCode());            
+            sbDeviceInfo.append(aRequest.getTraceCode());            
         }
+        sbDeviceInfo.append(" / Work Order ");
         if (!nullOrEmpty(aRequest.getOrderNum())) {
-            sbDeviceInfo.append(" / Work Order ").append(aRequest.getOrderNum());            
+            sbDeviceInfo.append(aRequest.getOrderNum());            
         }
         
-        List<String> resultList = new ArrayList();
         DeviceApprovalResponseDTO responseDTO = new DeviceApprovalResponseDTO();
         responseDTO.setCanApprove(Boolean.FALSE);
+        
+        List<String> resultList = new ArrayList();
+        
         if (snUpperLevel == null) {
             logger.log(Level.DEBUG, "snUpperLevel is null");
             responseDTO.setDeviceApproved(Boolean.FALSE);
@@ -221,9 +231,9 @@ public class DeviceApprovalService {
                 }
             }
             
-            logger.log(Level.DEBUG, "Adding exceptions to the result list");
+            logger.log(Level.DEBUG, "Adding exceptions to the result list : "+resultHist.toString());
             resultList.addAll(resultHist);
-            logger.log(Level.DEBUG, "Setting results list");
+            logger.log(Level.DEBUG, "Setting results list : "+resultList.toString());
             responseDTO.setResults(resultList);                        
         }
         return responseDTO;

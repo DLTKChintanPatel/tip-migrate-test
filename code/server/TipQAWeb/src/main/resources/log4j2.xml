@@ -17,7 +17,7 @@
     <Loggers>
         <Root level="ALL">
             <AppenderRef ref="Console" level="DEBUG"/>
-            <AppenderRef ref="RollingFile" level="WARN"/>
+            <AppenderRef ref="RollingFile" level="DEBUG"/>
         </Root>
     </Loggers>
 </Configuration>

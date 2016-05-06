@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.dto;
 
+
 /**
  *
  * @author rjw
@@ -113,4 +114,57 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
     public void setMasterBusinessUnit(String masterBusinessUnit) {
         this.masterBusinessUnit = masterBusinessUnit;
     }
+
+    @Override
+    public String toString() {
+        StringBuffer strBuff = new StringBuffer(200)
+                .append(this.getClass().getSimpleName().toUpperCase())
+                .append("\n")
+                .append("MESSAGE : ")
+                .append((message != null) ? message : "")
+                .append("\n")
+                .append("MESSAGE TYPE : ")
+                .append(getMessageType().toString())
+                .append("\n")
+                .append("loginId : ")
+                .append((loginId != null) ? loginId : "")
+                .append("\n")
+                .append("businessUnit : ")
+                .append((businessUnit != null) ? businessUnit : "")
+                .append("\n")
+                .append("masterBusinessUnit : ")
+                .append((masterBusinessUnit != null) ? masterBusinessUnit : "")
+                .append("\n")
+                .append("orderNum : ")
+                .append((orderNum != null) ? orderNum : "")
+                .append("\n")
+                .append("partNumber : ")
+                .append((partNumber != null) ? partNumber : "")
+                .append("\n")
+                .append("serialNumber : ")
+                .append((serialNumber != null) ? serialNumber : "")
+                .append("\n")
+                .append("dateCode : ")
+                .append((dateCode != null) ? dateCode : "")
+                .append("\n")
+                .append("heatCode : ")
+                .append((heatCode != null) ? heatCode : "")
+                .append("\n")
+                .append("lotCode : ")
+                .append((lotCode != null) ? lotCode : "")
+                .append("\n")
+                .append("traceCode : ")
+                .append((traceCode != null) ? traceCode : "")
+                .append("\n")
+                .append("checkException : ")
+                .append((checkException != null) ? checkException : "FALSE")
+                .append("\n")
+                .append("useDeviceHistoryRecordsOnly : ")
+                .append((useDeviceHistoryRecordsOnly != null) ? useDeviceHistoryRecordsOnly : "FALSE")
+                .append("\n");
+
+        return strBuff.toString();
+    }
+    
+    
 }
