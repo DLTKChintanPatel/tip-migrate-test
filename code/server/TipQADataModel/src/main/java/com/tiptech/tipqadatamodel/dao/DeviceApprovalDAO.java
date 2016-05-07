@@ -139,11 +139,11 @@ public class DeviceApprovalDAO {
         sql.append("SELECT ncsn, operation_code, step_order, step_order_sub, ");
         sql.append("nc_type, nc_type_rev, work_order, nc_date_cls, nc_pn, ");
         sql.append("ncnumber, nc_status, nc_who_resp, business_unit, ");
-        if (nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
-            sql.append("'T' as NC_OPEN_NOT_UNIQUE, ");
-        } else {
-            sql.append("'F' as NC_OPEN_NOT_UNIQUE, ");            
-        }
+//        if (nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
+//            sql.append("'T' as NC_OPEN_NOT_UNIQUE, ");
+//        } else {
+//            sql.append("'F' as NC_OPEN_NOT_UNIQUE, ");            
+//        }
         sql.append("(select AUTO_ALLOCATE_SN_AT_WCL from NC_TYPE_HIST nth ");
         sql.append("  where nth.TYPE_CODE = n.NC_TYPE ");
         sql.append("  and nth.TYPE_REV = n.NC_TYPE_REV ");
@@ -168,8 +168,8 @@ public class DeviceApprovalDAO {
             if (snUniquePartSerial) {
                 sql.append("and (nc_pn = :NC_PN) ");
             }                    
-            query = session.createSQLQuery(sql.toString())
-                .addScalar("NC_OPEN_NOT_UNIQUE", StringType.INSTANCE);
+            query = session.createSQLQuery(sql.toString());
+                //.addScalar("NC_OPEN_NOT_UNIQUE", StringType.INSTANCE);
             query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
             query.setParameter("SN", snUpperLevel.getUlSerialNumber());
             query.setParameter("NC_STATUS", "VD");
@@ -199,8 +199,12 @@ public class DeviceApprovalDAO {
             responseDTO.setNcStatus((String) nonconform[10]);
             responseDTO.setNcWhoResp((String) nonconform[11]);
             responseDTO.setBusinessUnit((String) nonconform[12]);
-            responseDTO.setNcOpenNotUnique((String)nonconform[13]);
-            responseDTO.setAutoAllocateSnAtWcl((String) nonconform[14]);
+            responseDTO.setAutoAllocateSnAtWcl((String) nonconform[13]);
+            if (nullOrEmpty(snUpperLevel.getUlSerialNumber())) {            
+                responseDTO.setNcOpenNotUnique("T");
+            } else {
+                responseDTO.setNcOpenNotUnique("F");                
+            }
             return responseDTO;
         }).forEach((responseDTO) -> {
             responseList.add(responseDTO);
