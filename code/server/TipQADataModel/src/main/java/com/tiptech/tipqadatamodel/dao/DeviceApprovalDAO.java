@@ -24,6 +24,7 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.transform.Transformers;
+import org.hibernate.type.StringType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -167,7 +168,8 @@ public class DeviceApprovalDAO {
             if (snUniquePartSerial) {
                 sql.append("and (nc_pn = :NC_PN) ");
             }                    
-            query = session.createSQLQuery(sql.toString());
+            query = session.createSQLQuery(sql.toString())
+                .addScalar("NC_OPEN_NOT_UNIQUE", StringType.INSTANCE);
             query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
             query.setParameter("SN", snUpperLevel.getUlSerialNumber());
             query.setParameter("NC_STATUS", "VD");
