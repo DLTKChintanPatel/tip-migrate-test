@@ -15,6 +15,10 @@ REM --minify --skip-source-maps
 rem echo %time%
 copy /Y .\src\client\app\app.bak.js .\src\client\app\app.js
 del .\src\client\app\app.bak.js
+copy .\product\app.js .\product\temp.js
+echo /* Build Date: %date% %time% */ > .\product\app.js
+type .\product\temp.js >> .\product\app.js
+del .\product\temp.js
 
 rem FOR /F %%a in ('git rev-parse head') do set githash=%%a
 rem copy .\product\app.js .\product\temp.js
