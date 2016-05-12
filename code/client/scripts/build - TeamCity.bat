@@ -2,6 +2,7 @@ REM build iframe app.js file and copy to source views folder for packaging in th
 rem echo off
 REM cd ..
 Echo "TeamCity Build 5/12/16."
+npm install
 copy /Y .\src\client\app\app.js .\src\client\app\app.bak.js
 powershell -command "& {(Get-Content .\src\client\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setBaseUrl\(''http://localhost:8080''\)', 'restServiceProvider.setBaseUrl('''')'} | Set-Content .\src\client\app\app.js}"
 REM sed -i "s#restServiceProvider.setBaseUrl('http://localhost:8080');#restServiceProvider.setBaseUrl('');#" .\src\client\app\app.js
