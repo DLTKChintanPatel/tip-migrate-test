@@ -2,7 +2,7 @@ Last update 5.13.16 by jpc.
 
 Web Install steps:
 
-Make sure GIT is installed.  Many of the programs like Java, Tomcat, etc. are in the dependencies repository in GIT.
+Make sure GIT is installed.  Many of the programs like Java, Tomcat, node, etc. are in the dependencies repository in GIT.
 
 Install Java8 JDK 1.8u60.  Make sure this is the version of Java that is default on the system.
 
@@ -55,11 +55,11 @@ Fix Netbeans Tomcat setup issue in catalina.bat.
 	:noJuliManager
 	set JAVA_OPTS=%JAVA_OPTS% %LOGGING_MANAGER%
 	
-Download and install Visual Studio Code for Windows.  https://code.visualstudio.com/Download
+Download and install Visual Studio Code for Windows.  
 
 Install cmder mini. http://cmder.net/ unzip into folder c:\tools\cmder\ and create desktop shortcut.  Then set short cut to run as administrator.  When cmder runs then open another terminal, this terminal will be in administrator mode.  If cmder is started, stop it.
 
-install Node.js LTS windows 64bit msi.  https://nodejs.org/en/download/
+install Node.js LTS windows 64bit msi.  
 
 restart cmder.
 Use cmder in administrator mode for the following actions:
@@ -78,9 +78,9 @@ Navigate to the iframe folder.
 	
 Install Node and JSPM modules:
 npm install -g jspm
+jspm registry config github.  tipqa/Tiptech123
 npm install -g gulp
 npm install
-	At this point you may need to enter in TIPQA GitHub credientals: tipqa/Tiptech123
 jspm install
 
 
