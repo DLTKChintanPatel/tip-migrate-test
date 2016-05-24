@@ -62,7 +62,7 @@ public class MemoService {
                 String text = document.getText(0, document.getLength());
                 if (text.length() == 0) {
                     StringWriter w = new StringWriter();
-                    IOUtils.copy(memoTextIntfc.getMemoText().getAsciiStream(), w);
+                    IOUtils.copy(memoTextIntfc.getMemoText().getCharacterStream(), w);
                     text = w.toString(); 
                 }
                 memoResponseDTO.setText(text);
