@@ -26,6 +26,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         if (businessUnit == null || orderNum == null || serials == null){
             return null;//Malformed input.
         }
+        serials = serials.trim();
         masterBusinessUnit = ((masterBusinessUnit == null) ? "" : masterBusinessUnit);
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
@@ -35,7 +36,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append("AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) \n");
         sql.append("AND (SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit) \n");
         sql.append("AND (SN_UPPER_LEVEL.WORK_ORDER = :orderNum) \n");
-        sql.append("AND (SN_UPPER_LEVEL.UL_SERIAL_NUMBER IN (").append(serials).append("))");
+        if (serials.length() > 0) { 
+            sql.append("AND (SN_UPPER_LEVEL.UL_SERIAL_NUMBER IN (").append(serials).append("))");
+        }  
         sql.append("AND (SN_UPPER_LEVEL.R_STATUS = 'A')");
         sql.append("ORDER BY SN_UPPER_LEVEL.UL_PART_NUMBER, SN_UPPER_LEVEL.UL_SERIAL_NUMBER");
         //Get current session and create query:

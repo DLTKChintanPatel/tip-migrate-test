@@ -4,6 +4,9 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
@@ -12,6 +15,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository
 @Transactional
 public class NonconformanceListDAO extends BaseDAO{
+    
+    final static Logger logger = LogManager.getLogger(NonconformanceListDAO.class);
     
     public List<NonconformanceListDTO> getNonconformanceList(String atRework, String businessUnit, String masterBusinessUnit, String serials, String orderNum, String operation, String stepOrder, String subStepOrder, String partNum) throws Exception{
         List<NonconformanceListDTO> response = new ArrayList();
@@ -91,6 +96,11 @@ public class NonconformanceListDAO extends BaseDAO{
             if (partNum != null){
                 query.setParameter("partNum", partNum);
             }
+            
+            logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
+            logger.log(Level.DEBUG, 
+                " BUSINESS_UNIT=" + businessUnit + " MBU=" + masterBusinessUnit + " orderNum="+ orderNum + "operation=" + operation + " stepOrder=" + stepOrder + "subStepOrder=" + subStepOrder);
+            
             List<Object[]> queryResponse = query.list();
             for (Object[] record : queryResponse){
                 response.add(new NonconformanceListDTO(record));
