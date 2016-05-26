@@ -1118,13 +1118,16 @@ public class InspectionService {
 
     public void saveInspectionRow(SaveInspectionRowRequestDTO saveInspectionRowRequestDTO) throws IllegalAccessException, InvocationTargetException, Exception {
         Date currentDBDate = dateUtils.getCurrentDBDate();
+        logger.debug("Start saveInspection:  Business Unit =>" + saveInspectionRowRequestDTO.getBusinessUnit() + ", IPSN =>" + saveInspectionRowRequestDTO.getIpsn());
         IpRecord ipRecord = inspectionDAO.getIpRecord(saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getIpsn());
         if (ipRecord == null) {
+            logger.debug("saveInspection: Did not find IP Record.");                   
             ipRecord = new IpRecord();
         }
         if (saveInspectionRowRequestDTO.isIsCompleting() || saveInspectionRowRequestDTO.isIsSaving()) {
+            logger.debug("saveInspection: Updating IP Record.  isCompleting =>" + saveInspectionRowRequestDTO.isIsCompleting()+", isSaving =>" + saveInspectionRowRequestDTO.isIsSaving() + ", Revision =>" +ipRecord.getRevision());            
             ipRecord.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
-            ipRecord.setRevision(ipRecord.getRevision() + 1L);
+            ipRecord.setRevision(ipRecord.getRevision() + 1);
             ipRecord.setInspStatus(saveInspectionRowRequestDTO.getInspStatus());
             ipRecord.setQtyAccepted(saveInspectionRowRequestDTO.getQtyAccepted());
             ipRecord.setQtyMrb(saveInspectionRowRequestDTO.getQtyMrb());
@@ -1153,7 +1156,7 @@ public class InspectionService {
                 //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
                 //SnTrans record when the NC is completed.
                 if (saveInspectionRowRequestDTO.isIsCompleting() && !"N".equals(ipTransact.getMrpStatus())) {
-                    BaseDTO response = WriteSnTestInspectRecord(ipRecord, ipTransact);
+                    WriteSnTestInspectRecord(ipRecord, ipTransact);
                 }
             }
 
