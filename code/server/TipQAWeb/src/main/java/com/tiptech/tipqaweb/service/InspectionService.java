@@ -75,6 +75,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import org.apache.logging.log4j.Level;
         
 @Service
 @Scope("singleton")
@@ -433,6 +434,7 @@ public class InspectionService {
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
         BeanUtils.copyProperties(gHostTrans, inspectionResponseDTO);
+        logger.log(Level.DEBUG, "set gHostTrans data");
         gHostTrans.setTranstat("R");
         gHostTrans.setModuleCode("IP");
         gHostTrans.setQaOrderNumber(inspectionResponseDTO.getOrderNum());
@@ -452,6 +454,7 @@ public class InspectionService {
 
         }
         gHostTrans.setInspBy(inspectionResponseDTO.getInspBy());
+        logger.log(Level.DEBUG, "save gHostTrans data");
         long gHostTransPk = inspectionDAO.saveGHostTrans(gHostTrans);
 
         for (SerialDTO serialDTO : inspectionResponseDTO.getSerialList()) {
@@ -460,6 +463,7 @@ public class InspectionService {
             //if (gHostTransDisp == null) {
             gHostTransDisp = new GHostTransDisp();
             //}
+            logger.log(Level.DEBUG, "set gHostTransDisp data");
             gHostTransDisp.setTranstat("R");
             gHostTransDisp.setModuleCode("IP");
             gHostTransDisp.setinspId(ipsn);
@@ -471,6 +475,7 @@ public class InspectionService {
             gHostTransDisp.setHostOrderNumber(hostOrderNumber);
             gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
             gHostTransDisp.setgHostTransPk(gHostTransPk);
+            logger.log(Level.DEBUG, "save gHostTransDisp data");
             inspectionDAO.saveGHostTransDisp(gHostTransDisp);
         }
     }
@@ -1117,11 +1122,13 @@ public class InspectionService {
     }
 
     public void saveInspectionRow(SaveInspectionRowRequestDTO saveInspectionRowRequestDTO) throws IllegalAccessException, InvocationTargetException, Exception {
+        logger.log(Level.DEBUG, "saveInspectionRow Business Unit=" + saveInspectionRowRequestDTO.getBusinessUnit() + " IPSN="+saveInspectionRowRequestDTO.getIpsn());
         Date currentDBDate = dateUtils.getCurrentDBDate();
         IpRecord ipRecord = inspectionDAO.getIpRecord(saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getIpsn());
         if (ipRecord == null) {
             ipRecord = new IpRecord();
         }
+        logger.log(Level.DEBUG, "saveInspectionRow IsCompleting=" + saveInspectionRowRequestDTO.isIsCompleting() + " IsSaving="+saveInspectionRowRequestDTO.isIsSaving());
         if (saveInspectionRowRequestDTO.isIsCompleting() || saveInspectionRowRequestDTO.isIsSaving()) {
             ipRecord.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
             ipRecord.setRevision(ipRecord.getRevision() + 1L);
@@ -1132,12 +1139,14 @@ public class InspectionService {
             ipRecord.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
             ipRecord.setInspBy(saveInspectionRowRequestDTO.getInspBy());
             ipRecord.setDateModified(currentDBDate);
+            logger.log(Level.DEBUG, "setInspStatus IsCompleting=" + saveInspectionRowRequestDTO.isIsCompleting());
             if (saveInspectionRowRequestDTO.isIsCompleting()) {
                 ipRecord.setDateCompleted(currentDBDate);
                 ipRecord.setInspStatus("C");
             }
             inspectionDAO.saveIpRecord(ipRecord);
 
+            logger.log(Level.DEBUG, "UpdateIpTransact");
             for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
                 IpTransact ipTransact = transactionDAO.getIpTransact(saveInspectionRowRequestDTO.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn());
                 if (ipTransact == null) {
@@ -1153,13 +1162,16 @@ public class InspectionService {
                 //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
                 //SnTrans record when the NC is completed.
                 if (saveInspectionRowRequestDTO.isIsCompleting() && !"N".equals(ipTransact.getMrpStatus())) {
+                    logger.log(Level.DEBUG, "WriteSnTestInspectRecord");
                     BaseDTO response = WriteSnTestInspectRecord(ipRecord, ipTransact);
                 }
             }
 
+            logger.log(Level.DEBUG, "prepSaveGHostTrans IsCompleting=" + saveInspectionRowRequestDTO.isIsCompleting());
             if (saveInspectionRowRequestDTO.isIsCompleting()) {
-
+                logger.log(Level.DEBUG, "gBusinessUnit BusinessUnit=" + saveInspectionRowRequestDTO.getBusinessUnit());
                 GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
+                logger.log(Level.DEBUG, "gBusinessUnit ActivateOutboundIpInspect=" + gBusinessUnit.getActivateOutboundIpInspect() + " IpTransType=" + gBusinessUnit.getIpTransType());
                 if ("T".equals(gBusinessUnit.getActivateOutboundIpInspect()) && ("C".equals(gBusinessUnit.getIpTransType()) || "B".equals(gBusinessUnit.getIpTransType()))) {
                     saveGHostTrans(saveInspectionRowRequestDTO, ipRecord);
                 }
@@ -1266,6 +1278,7 @@ public class InspectionService {
 
     // TODO: rjh - this should be refactored to reuse the other 'saveGhostTrans'. 
     private void saveGHostTrans(SaveInspectionRowRequestDTO saveInspectionRowRequestDTO, IpRecord ipRecord) throws IllegalAccessException, InvocationTargetException, Exception {
+        logger.log(Level.DEBUG, "saveGHostTrans");
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
         BeanUtils.copyProperties(inspectionResponseDTO, saveInspectionRowRequestDTO);
         BeanUtils.copyProperties(inspectionResponseDTO, ipRecord);
@@ -1274,6 +1287,7 @@ public class InspectionService {
         inspectionResponseDTO.setSubStepOrder(ipRecord.getStepOrderSub());
         List<SerialDTO> snList = new ArrayList();
         SerialDTO sn;
+        logger.log(Level.DEBUG, "saveGHostTrans getSerialNumbers");
         for (SerialNumberSaveDTO serialDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
             sn = new SerialDTO();
             sn.setSerialNum(serialDTO.getSerialNum());
@@ -1283,6 +1297,7 @@ public class InspectionService {
         }
         inspectionResponseDTO.setSerialList(snList);
 
+        logger.log(Level.DEBUG, "callsaveGHostTrans");
         saveGHostTrans(inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
 
         /*        GHostTrans gHostTrans = null;
