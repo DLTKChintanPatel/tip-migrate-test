@@ -19,7 +19,7 @@ class ComponentController {
         
 
         $scope.$on('$stateChangeStart', () => {
-            $log.info("CAPTURED StateChange.")
+            $log.info("CAPTURED StateChange.");
             this.removeOrAddListeners(false);
         });
 
@@ -31,7 +31,7 @@ class ComponentController {
             }            
         }
         
-        this.unloadHandler = (event) => {
+        this.unloadHandler = () => {
             $log.info("CAPTURED unload.");
             this.cleanup();
         }

@@ -133,6 +133,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 $log.info("IP is closed or locked =", this.ipInspection.isIpClosed() || this.recordIsViewOnly);
                 if (!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
                     this.saveInspection();
+                    super.removeOrAddListeners(false);
                 }
             }            
         }
@@ -141,6 +142,7 @@ class IpinspectiondetailController extends IpInspectionController {
             $log.info("IP is closed or locked =", this.ipInspection.isIpClosed() || this.recordIsViewOnly);
             if (!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
                 this.saveInspection();
+                super.removeOrAddListeners(false);
             }
         }
         this.activate();
