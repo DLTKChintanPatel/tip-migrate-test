@@ -57,15 +57,11 @@ public class InspectionDAO extends BaseDAO {
             zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN");
             ipRecord.setIpsn(zNextIdIpRecord.getNextId());
         } 
-        IpRecordAudit ipRecordAudit = new IpRecordAudit();
-        BeanUtils.copyProperties(ipRecordAudit, ipRecord);
 
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(ipRecord);
-            session.save(ipRecordAudit);
-
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -74,6 +70,29 @@ public class InspectionDAO extends BaseDAO {
             }
             session.close();
             throw e;
+        }
+        IpRecordAudit ipRecordAudit = new IpRecordAudit();        
+        BeanUtils.copyProperties(ipRecordAudit, ipRecord);
+        IpRecordAudit auditCheck = getIpRecordAudit(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getRevision());        
+        boolean saveAuditTrail = auditCheck == null;
+        if (!saveAuditTrail) {
+            logger.error("IP Audit Trail revision " + ipRecord.getRevision() + " for ipsn " + ipRecord.getIpsn() + " BU: " + ipRecord.getBusinessUnit() + " already exists in the database.");
+        } else {
+            session = sessionFactory.openSession();
+            try {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+                session.save(ipRecordAudit);
+
+                tx.commit();
+                session.close();
+            } catch (Exception e) {
+                if (tx != null) {
+                    tx.rollback();
+                }
+                session.close();
+                logger.error("Error saving IP Record Audit trail.", e);
+            }        
         }
 
     }
@@ -350,19 +369,13 @@ public class InspectionDAO extends BaseDAO {
         return ipRecord;
     }
 
-    public IpRecordAudit getIpRecordAudit(String businessUnit, long ipsn) {
-        IpRecordAudit ipRecordAudit = null;
+    public IpRecordAudit getIpRecordAudit(String businessUnit, long ipsn, long revision) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpRecordAudit.class);
         cr.add(Restrictions.eq("ipsn", ipsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Order.desc("revision"));
-        List<IpRecordAudit> ipRecordAuditList = cr.list();
-        if (ipRecordAuditList == null) {
-            ipRecordAudit = new IpRecordAudit();
-        } else {
-            ipRecordAudit = ipRecordAuditList.get(0);
-        }
+        cr.add(Restrictions.eq("revision", revision));
+        IpRecordAudit ipRecordAudit = (IpRecordAudit) cr.uniqueResult();
         return ipRecordAudit;
     }
 

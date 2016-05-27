@@ -1122,17 +1122,16 @@ public class InspectionService {
     }
 
     public void saveInspectionRow(SaveInspectionRowRequestDTO saveInspectionRowRequestDTO) throws IllegalAccessException, InvocationTargetException, Exception {
-        logger.log(Level.DEBUG, "saveInspectionRow Business Unit=" + saveInspectionRowRequestDTO.getBusinessUnit() + " IPSN="+saveInspectionRowRequestDTO.getIpsn());
+        logger.log(Level.DEBUG, "saveInspectionRow Start. Business Unit=" + saveInspectionRowRequestDTO.getBusinessUnit() + " IPSN="+saveInspectionRowRequestDTO.getIpsn());
         Date currentDBDate = dateUtils.getCurrentDBDate();
-        logger.debug("Start saveInspection:  Business Unit =>" + saveInspectionRowRequestDTO.getBusinessUnit() + ", IPSN =>" + saveInspectionRowRequestDTO.getIpsn());
         IpRecord ipRecord = inspectionDAO.getIpRecord(saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getIpsn());
         if (ipRecord == null) {
-            logger.debug("saveInspection: Did not find IP Record.");                   
+            logger.debug("saveInspectionRow, Did not find IP Record.");                   
             ipRecord = new IpRecord();
         }
         logger.log(Level.DEBUG, "saveInspectionRow IsCompleting=" + saveInspectionRowRequestDTO.isIsCompleting() + " IsSaving="+saveInspectionRowRequestDTO.isIsSaving());
         if (saveInspectionRowRequestDTO.isIsCompleting() || saveInspectionRowRequestDTO.isIsSaving()) {
-            logger.debug("saveInspection: Updating IP Record.  isCompleting =>" + saveInspectionRowRequestDTO.isIsCompleting()+", isSaving =>" + saveInspectionRowRequestDTO.isIsSaving() + ", Revision =>" +ipRecord.getRevision());            
+            logger.debug("saveInspectionRow Updating IP Record. IP Revision =>" + ipRecord.getRevision());            
             ipRecord.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
             ipRecord.setRevision(ipRecord.getRevision() + 1);
             ipRecord.setInspStatus(saveInspectionRowRequestDTO.getInspStatus());
@@ -1142,14 +1141,14 @@ public class InspectionService {
             ipRecord.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
             ipRecord.setInspBy(saveInspectionRowRequestDTO.getInspBy());
             ipRecord.setDateModified(currentDBDate);
-            logger.log(Level.DEBUG, "setInspStatus IsCompleting=" + saveInspectionRowRequestDTO.isIsCompleting());
+            logger.log(Level.DEBUG, "saveInspectionRow setInspStatus IsCompleting=" + saveInspectionRowRequestDTO.isIsCompleting());
             if (saveInspectionRowRequestDTO.isIsCompleting()) {
                 ipRecord.setDateCompleted(currentDBDate);
                 ipRecord.setInspStatus("C");
             }
             inspectionDAO.saveIpRecord(ipRecord);
 
-            logger.log(Level.DEBUG, "UpdateIpTransact");
+            logger.log(Level.DEBUG, "saveInspectionRow UpdateIpTransact");
             for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
                 IpTransact ipTransact = transactionDAO.getIpTransact(saveInspectionRowRequestDTO.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn());
                 if (ipTransact == null) {
@@ -1165,15 +1164,16 @@ public class InspectionService {
                 //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
                 //SnTrans record when the NC is completed.
                 if (saveInspectionRowRequestDTO.isIsCompleting() && !"N".equals(ipTransact.getMrpStatus())) {
-                    logger.log(Level.DEBUG, "WriteSnTestInspectRecord");
+                    logger.log(Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord");
+                    WriteSnTestInspectRecord(ipRecord, ipTransact);
                 }
             }
 
-            logger.log(Level.DEBUG, "prepSaveGHostTrans IsCompleting=" + saveInspectionRowRequestDTO.isIsCompleting());
+            logger.log(Level.DEBUG, "saveInspectionRow prepSaveGHostTrans IsCompleting=" + saveInspectionRowRequestDTO.isIsCompleting());
             if (saveInspectionRowRequestDTO.isIsCompleting()) {
-                logger.log(Level.DEBUG, "gBusinessUnit BusinessUnit=" + saveInspectionRowRequestDTO.getBusinessUnit());
+                logger.log(Level.DEBUG, "saveInspectionRow gBusinessUnit BusinessUnit=" + saveInspectionRowRequestDTO.getBusinessUnit());
                 GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
-                logger.log(Level.DEBUG, "gBusinessUnit ActivateOutboundIpInspect=" + gBusinessUnit.getActivateOutboundIpInspect() + " IpTransType=" + gBusinessUnit.getIpTransType());
+                logger.log(Level.DEBUG, "saveInspectionRow gBusinessUnit ActivateOutboundIpInspect=" + gBusinessUnit.getActivateOutboundIpInspect() + " IpTransType=" + gBusinessUnit.getIpTransType());
                 if ("T".equals(gBusinessUnit.getActivateOutboundIpInspect()) && ("C".equals(gBusinessUnit.getIpTransType()) || "B".equals(gBusinessUnit.getIpTransType()))) {
                     saveGHostTrans(saveInspectionRowRequestDTO, ipRecord);
                 }
@@ -1269,13 +1269,14 @@ public class InspectionService {
             }
         }
         if (saveInspectionRowRequestDTO.isIsCompleting() || saveInspectionRowRequestDTO.isIsSaving()) {
-            logger.info("Attempting to release the record lock in IP");
+            logger.debug("saveInspectionRow Attempting to release the record lock in IP");
             RecordLockingResponseDTO recordUnlockDTO = recordLockingService.unLockRecord(saveInspectionRowRequestDTO.getIpsn(), "IP", saveInspectionRowRequestDTO.getWhoModified(), saveInspectionRowRequestDTO.getBusinessUnit());
             if (!recordUnlockDTO.isSuccess()) {
                 saveInspectionRowRequestDTO.setMessage(recordUnlockDTO.getMessage());
                 saveInspectionRowRequestDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
         }
+        logger.debug("saveInspectionRow End.");
     }
 
     // TODO: rjh - this should be refactored to reuse the other 'saveGhostTrans'. 
