@@ -323,27 +323,29 @@ class NcCreateController extends NonConformanceController {
         
         //JPC 3/7/16 ID#31955 Standard Disposition setup attachment bar 
         this.setupAttachBars(this.standardDispAttachSettings);
-                                    
-        this.messageHandler = (event) => {
-            if(event.data === 'iframe_close'){
-                $log.info("CAPTURED iframe_close.");
-                this.saveNCData();
-            }            
-        }
-        
-        this.unloadHandler = (event) => {
-            $log.info("CAPTURED unload.", this);
-            if (this.descriptionAttachSettings.viewingDoc) {
-                this.descriptionAttachSettings.viewingDoc = false;
-            }
-            else {
-                this.saveNCData();    
-            }
-        }
-        
+                                           
         super.activate();
     }
     
+    cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "messageHandler") {
+            super.cleanup();
+            this.saveNCData();            
+        }
+        if (eventType === "unloadHandler") {
+            if (this.descriptionAttachSettings.viewingDoc) {
+                this.descriptionAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+                this.saveNCData();    
+            }
+        }        
+        return doLogout;        
+    }
     clickReassign() {
         $log.info('clickReassign');
         this.$state.go('app.nonconformance.ncreassign', { ncCreateObj: this });

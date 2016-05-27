@@ -114,25 +114,30 @@ class NcTaskPlanController extends NonConformanceController {
         
         this.getNCTaskPlan();
                 
-        this.messageHandler = (event) => {
-            if(event.data === 'iframe_close'){
-                $log.info("CAPTURED iframe_close.");
-                const currentRow = this.getCurrentlySelectedRow();
-                this.saveData(currentRow)
-            }            
+        super.activate();
+    }
+    
+    cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "messageHandler") {
+            super.cleanup();
+            const currentRow = this.getCurrentlySelectedRow();
+            this.saveData(currentRow)                     
         }
-        this.unloadHandler = (event) => {
-            $log.info("CAPTURED unload.", this);
+        if (eventType === "unloadHandler") {
             if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc) {
                 this.instructionAttachSettings.viewingDoc = false;
                 this.resultAttachSettings.viewingDoc = false;
-            } 
-            else {
-                const currentRow = this.getCurrentlySelectedRow();
-                this.saveData(currentRow);                
+                doLogout = false;
             }
-        }
-        super.activate();
+            else {
+                super.cleanup();
+                const currentRow = this.getCurrentlySelectedRow();
+                this.saveData(currentRow);    
+            }               
+        }        
+        return doLogout;        
     }
     
     getNCTaskPlan() {

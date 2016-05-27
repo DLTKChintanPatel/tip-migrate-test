@@ -68,19 +68,6 @@ class TcDetailController extends TraceableConfigurationController {
         this.warningMessage = "";
         this.successCheck = "F";
         this.lowerLevelCommentsEditable = false;
-         
-        this.messageHandler = (event) => {
-            if(event.data === 'iframe_close'){
-                $log.info("CAPTURED iframe_close.");
-                this.applyChanges(false);
-                this.unLockRecord();
-            }            
-        }
-        this.unloadHandler = (event) => {
-            $log.info("CAPTURED unload.");
-            this.applyChanges(false);
-            this.unLockRecord();
-        }
                
         this.clickDeviceApprovalQuestionCancel = () => {
             $log.info("clickDeviceApprovalQuestionCancel");
@@ -111,7 +98,27 @@ class TcDetailController extends TraceableConfigurationController {
 
         this.activate();
     }
-    
+    cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "messageHandler") {
+            super.cleanup();
+            this.applyChanges(false);
+            this.unLockRecord();   
+        }
+        if (eventType === "unloadHandler") {
+            if (this.upperLevelAttachSettings.viewingDoc) {
+                this.upperLevelAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+                this.applyChanges(false);
+                this.unLockRecord();   
+            }
+        }        
+        return doLogout;            
+    }
     clickDrillUp(){
         $log.info("clickDrillUp",this.$stateParams.data);
         let queryData = {};

@@ -657,25 +657,29 @@ class NcClosureController extends NonConformanceController {
             let r = this.domain.nonconformCloseResponseDto.ncType.mustEnterClosureComment != "N";
             this.validations.closureComments.required = r && canEdit;
         }          
-        this.messageHandler = (event) => {
-            if(event.data === 'iframe_close'){
-                $log.info("CAPTURED iframe_close.");
-                this.clickSave(false);
-            }            
+       
+        super.activate();
+    }
+    cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "messageHandler") {
+            super.cleanup();
+            this.clickSave(false);                        
         }
-        this.unloadHandler = (event) => {
-            $log.info("CAPTURED unload.", this);
+        if (eventType === "unloadHandler") {
             if (this.dispositionAttachSettings.viewingDoc || this.closureAttachSettings.viewingDoc || this.descriptionAttachSettings.viewingDoc) {
                 this.dispositionAttachSettings.viewingDoc = false;
                 this.closureAttachSettings.viewingDoc = false;
                 this.descriptionAttachSettings.viewingDoc = false;
+                doLogout = false;
             }
             else {
-                this.clickSave(false);                
-            }            
-        }
-        
-        super.activate();
+                super.cleanup();
+                this.clickSave(false);
+            }               
+        }        
+        return doLogout;
     }
 }
 

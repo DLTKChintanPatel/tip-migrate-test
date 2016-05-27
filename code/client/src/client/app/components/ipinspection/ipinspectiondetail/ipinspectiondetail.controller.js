@@ -126,28 +126,38 @@ class IpinspectiondetailController extends IpInspectionController {
                 tooltip: ""
             }
         }
-                    
-        this.messageHandler = (event) => {
-            if(event.data === 'iframe_close'){
-                $log.info("CAPTURED iframe_close.");
-                $log.info("IP is closed or locked =", this.ipInspection.isIpClosed() || this.recordIsViewOnly);
-                if (!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
-                    this.saveInspection();
-                    super.removeOrAddListeners(false);
-                }
-            }            
-        }
-        this.unloadHandler = (event) => {
-            $log.info("CAPTURED unload.");
+
+        this.activate();
+    }
+    
+    cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout     
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "messageHandler") {
+            super.cleanup();
             $log.info("IP is closed or locked =", this.ipInspection.isIpClosed() || this.recordIsViewOnly);
             if (!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
                 this.saveInspection();
-                super.removeOrAddListeners(false);
             }
         }
-        this.activate();
+        if (eventType === "unloadHandler") {
+            if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc || this.standardRemarkAttachSettings.viewingDoc) {
+                this.instructionAttachSettings.viewingDoc = false;
+                this.resultAttachSettings.viewingDoc = false;
+                this.standardRemarkAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+                $log.info("IP is closed or locked =", this.ipInspection.isIpClosed() || this.recordIsViewOnly);
+                if (!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
+                    this.saveInspection();
+                }
+            }
+        }        
+        return doLogout;            
     }
-
+    
     saveResultAttachments(attachmentGrp) {
         $log.info('saveResultAttachments');
         // not needed for here like it is in Nc, not sure why viewing in IP doesn't run the save event but it does in NC.
