@@ -24,6 +24,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -44,6 +46,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class SnProcDAO extends BaseDAO {    
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    final static Logger logger = LogManager.getLogger(AttachmentsDAO.class);    
 
     public SnSetup getSnSetup(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -160,11 +164,18 @@ public class SnProcDAO extends BaseDAO {
 
         try {
             session.saveOrUpdate(snTransCurr);         
+        } catch (Throwable e) {            
+            throw e;
+        }
+        try {
             SnTransCurrAudit snTransCurrAudit = new SnTransCurrAudit();
             PropertyHelper.copyProperties(snTransCurr, snTransCurrAudit);
             snTransCurrAudit.setSnTransCurrPk(snTransCurr.getSnTransCurrPk());
             session.save(snTransCurrAudit);   
-            
+        } catch (Throwable e) {
+            logger.error("Error saving Sn Trans Curr audit trail", e);
+        }
+        try {    
             SnTransHist snTransHist = new SnTransHist();
             PropertyHelper.copyProperties(snTransCurr, snTransHist);
             snTransHist.setOperation(snTransCurr.getLastOperation());
@@ -175,8 +186,7 @@ public class SnProcDAO extends BaseDAO {
             saveSnTransHist(snTransHist);
             
         } catch (Throwable e) {
-            Exception exception = new Exception(e);
-            throw exception;
+            throw e;
         }
     }
 
@@ -205,10 +215,13 @@ public class SnProcDAO extends BaseDAO {
 
         try {
             session.save(snTransHist);            
+        } catch (Throwable e) {
+            throw e;
+        }        
+        try {
             session.save(snTransHistAudit);
         } catch (Throwable e) {
-            Exception exception = new Exception(e);
-            throw exception;
+            logger.error("Error saving Sn Trans Hist audit trail", e);
         }        
     }
     
