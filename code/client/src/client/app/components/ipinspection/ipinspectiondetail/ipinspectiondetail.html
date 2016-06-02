@@ -1,63 +1,63 @@
 <div class="container-fluid" id="ip-inspection-container">
     <!--inspection status and buttons-->
-    <div class="row">
-        <div class="col-sm-3">
-            <h5 class="pull-left">Inspection Status</h5>
-            <div class="dropdown pull-left">
-                <button id="dLabel" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn">
-                    {{vm.ipInspection.inspStatus}}
-                    <span class="caret"></span>
-                </button>
-                <ul class="dropdown-menu" aria-labelledby="dLabel">
-                    <li>
-                        <form class="form-horizontal" id="ISDropDown">
-                            <div class="form-group form-group-sm">
-                                <label class="col-sm-6 control-label" for="ISDropDown_InspectionStatus">Inspection Status</label>
-                                <div class="col-sm-6">
-                                    <input class="form-control" type="text" id="ISDropDown_InspectionStatus" placeholder="Inspection Status" ng-model="vm.ipInspection.inspStatus" readonly>
+    <div ng-hide="vm.upper">  <!-- bk 1/6/16 ID#32570--> 
+        <div class="row">
+            <div class="col-sm-3">
+                <h5 class="pull-left">Inspection Status</h5>
+                <div class="dropdown pull-left">
+                    <button id="dLabel" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn">
+                        {{vm.ipInspection.inspStatus}}
+                        <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dLabel">
+                        <li>
+                            <form class="form-horizontal" id="ISDropDown">
+                                <div class="form-group form-group-sm">
+                                    <label class="col-sm-6 control-label" for="ISDropDown_InspectionStatus">Inspection Status</label>
+                                    <div class="col-sm-6">
+                                        <input class="form-control" type="text" id="ISDropDown_InspectionStatus" placeholder="Inspection Status" ng-model="vm.ipInspection.inspStatus" readonly>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="form-group form-group-sm">
-                                <label class="col-sm-6 control-label" for="ISDropDown_OpenQuantity">Open Qty</label>
-                                <div class="col-sm-6">
-                                    <input class="form-control" type="text" id="ISDropDown_OpenQuantity" placeholder="Open Qty" ng-model="vm.ipInspection.openQty" readonly>
+                                <div class="form-group form-group-sm">
+                                    <label class="col-sm-6 control-label" for="ISDropDown_OpenQuantity">Open Qty</label>
+                                    <div class="col-sm-6">
+                                        <input class="form-control" type="text" id="ISDropDown_OpenQuantity" placeholder="Open Qty" ng-model="vm.ipInspection.openQty" readonly>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="form-group form-group-sm">
-                                <label class="col-sm-6 control-label" for="ISDropDown_AcceptQuantity">Accept Qty</label>
-                                <div class="col-sm-6">
-                                    <input class="form-control" type="text" id="ISDropDown_AcceptQuantity" placeholder="Accept Qty" ng-model="vm.ipInspection.qtyAccepted" readonly>
+                                <div class="form-group form-group-sm">
+                                    <label class="col-sm-6 control-label" for="ISDropDown_AcceptQuantity">Accept Qty</label>
+                                    <div class="col-sm-6">
+                                        <input class="form-control" type="text" id="ISDropDown_AcceptQuantity" placeholder="Accept Qty" ng-model="vm.ipInspection.qtyAccepted" readonly>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="form-group form-group-sm">
-                                <label class="col-sm-6 control-label" for="ISDropDown_NCRQuantity">NCR Qty</label>
-                                <div class="col-sm-6">
-                                    <input class="form-control" type="text" id="ISDropDown_NCRQuantity" placeholder="NCR Qty" ng-model="vm.ipInspection.qtyMrb" readonly>
+                                <div class="form-group form-group-sm">
+                                    <label class="col-sm-6 control-label" for="ISDropDown_NCRQuantity">NCR Qty</label>
+                                    <div class="col-sm-6">
+                                        <input class="form-control" type="text" id="ISDropDown_NCRQuantity" placeholder="NCR Qty" ng-model="vm.ipInspection.qtyMrb" readonly>
+                                    </div>
                                 </div>
-                            </div>
-                        </form>
-                    </li>
-                </ul>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </div>
-        <div class="col-sm-6">
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.showHeaderClick()">Show Header</button>
-            <button class="btn btn-default btn-sm" type="submit" ng-show="vm.isSerialized" ng-click="vm.navToTCDetail()">IP Configuration</button>
-            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows" 
-                ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria || (!vm.isSerialized && (!vm.changedRow.preloadQtyType || (vm.changedRow.preloadQtyType === '1'))) || (vm.changedRow.measurementType === 'A' && vm.changedRow.preloadQtyType === '1')"> Manage Rows</button>
+            <div class="col-sm-6">
+                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.showHeaderClick()">Show Header</button>
+                <button class="btn btn-default btn-sm" type="submit" ng-show="vm.isSerialized" ng-click="vm.navToTCDetail()">IP Configuration</button>
+                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows" 
+                    ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria || (!vm.isSerialized && (!vm.changedRow.preloadQtyType || (vm.changedRow.preloadQtyType === '1'))) || (vm.changedRow.measurementType === 'A' && vm.changedRow.preloadQtyType === '1')"> Manage Rows</button>
 
-            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" 
-                ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly" ng-click="vm.setupInsertCriteriaClick()">Insert Criteria</button>
-        </div>
-        <div class="col-sm-3">
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()">Save</button>
-            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly">IP Complete</button>
-            <button class="btn btn-default btn-sm" type="button" ng-hide="vm.upper" style="width:52px;" ng-click="vm.upper=true; vm.setGridSize(vm.upper)">Full</button> <!-- bk 1/6/16 ID#32570-->
-            <button class="btn btn-default btn-sm" type="button" ng-show="vm.upper" style="width:52px;" ng-click="vm.upper=false; vm.setGridSize(vm.upper)">Lower</button> <!-- bk 1/6/16 ID#32570--> 
-         </div>
-    </div>
-    <!--image and text boxes-->
-    <div ng-hide="vm.upper">
+                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" 
+                    ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly" ng-click="vm.setupInsertCriteriaClick()">Insert Criteria</button>
+            </div>
+            <div class="col-sm-3">
+                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()">Save</button>
+                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly">IP Complete</button>
+                <button class="btn btn-default btn-sm" type="button" style="width:52px;" ng-click="vm.upper=true; vm.setGridSize(vm.upper)">Full</button> <!-- bk 1/6/16 ID#32570-->
+            </div> 
+        </div>     
+        
+        <!--image and text boxes-->
         <div class="row">
             <!-- left column-->
             <div class="col-sm-6">
@@ -102,7 +102,12 @@
                 </div>
             </div>
         </div>
-    </div>        
+    </div>
+    <div class="row" ng-show="vm.upper">
+        <div class="col-sm-12">
+            <button class="btn btn-default btn-sm" type="button" style="width:52px;float:right;" ng-click="vm.upper=false; vm.setGridSize(vm.upper)">Lower</button> <!-- bk 1/6/16 ID#32570--> 
+        </div>
+    </div>               
     <!--grid container-->
     <div class="row">
         <div class="col-sm-12">
