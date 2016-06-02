@@ -5,7 +5,7 @@ import IpInspectionController from '../ipinspection.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
-class IpinspectiondetailController extends gridconfiguration{
+class IpinspectiondetailController extends IpInspectionController{
     constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection, $scope) {
         super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true, $scope);
         this.instructions = "";
@@ -61,7 +61,7 @@ class IpinspectiondetailController extends gridconfiguration{
         this.recordIsViewOnly = false; 
         this.gridCols = null;
         this.gridCanEdit = null;
-        this.gridConfiguration() = this.setGridConifg();
+        this.gridConfiguration = this.setGridConifg();
         
         this.specificCriteriaDTOList = null;
         this.entryStateParameters = null;
@@ -76,7 +76,7 @@ class IpinspectiondetailController extends gridconfiguration{
         this.isCollapsed = true;  //Insert Criteria insert instructions box. 
         
         this.StopNav = false;
-        
+        this.upper = false;
         //Current criteria row selected.  Master criteria records vs child measurement records.
         this.currentCriteria = {
             critCode: "",
@@ -1777,8 +1777,8 @@ class IpinspectiondetailController extends gridconfiguration{
             columnAutoWidth: false,
             editing: {mode: 'batch'},
             pager: {visible: true},
-          //  paging: {pageSize: 5},
-            paging: {pageSize: 0},   //bk 6/2/2016 ID#32570        
+            paging: {pageSize: 5},
+            //paging: {pageSize: 0},   //bk 6/2/2016 ID#32570        
             rowAlternationEnabled: true,
             onContentReady: (e) => {          
                 e.component.element().find(".dx-datagrid-header-panel").hide();    
@@ -1885,6 +1885,19 @@ class IpinspectiondetailController extends gridconfiguration{
             wordWrapEnabled: false
         };
         return gridConfig;
+    }
+    
+    setGridSize(upper) {
+        $log.info('Set Grid Size, upper=', upper);
+        if (upper) {
+            $('#gridContainer').dxDataGrid('instance').option('pager.visible', false);
+            $('#gridContainer').dxDataGrid('instance').option('paging.pageSize', 0);
+            $('#gridContainer').dxDataGrid('instance').option('height', 400);
+       } else {
+            $('#gridContainer').dxDataGrid('instance').option('pager.visible', true);
+            $('#gridContainer').dxDataGrid('instance').option('paging.pageSize', 5);
+            $('#gridContainer').dxDataGrid('instance').option('height', 199);
+        }
     }
     
     setGridColumns(){

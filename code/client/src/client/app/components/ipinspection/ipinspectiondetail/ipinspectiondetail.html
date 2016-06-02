@@ -52,8 +52,8 @@
         <div class="col-sm-3">
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()">Save</button>
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly">IP Complete</button>
-            <button class="btn btn-default btn-sm" type="button" ng-hide="upper" style="width:135px; margin-top:3px;" ng-click="upper=true">Show Full Grid</button> <!-- bk 1/6/16 ID#32570-->
-            <button class="btn btn-default btn-sm" type="button" ng-show="upper" style="width:135px; margin-top:3px;" ng-click="upper=false">Show Lower Grid</button> <!-- bk 1/6/16 ID#32570--> 
+            <button class="btn btn-default btn-sm" type="button" ng-hide="upper" style="width:52px;" ng-click="upper=true; vm.setGridSize(upper)">Full</button> <!-- bk 1/6/16 ID#32570-->
+            <button class="btn btn-default btn-sm" type="button" ng-show="upper" style="width:52px;" ng-click="upper=false; vm.setGridSize(upper)">Lower</button> <!-- bk 1/6/16 ID#32570--> 
          </div>
     </div>
     <!--image and text boxes-->
@@ -102,12 +102,14 @@
                 </div>
             </div>
         </div>
-        <!--grid container-->
-        <div class="row">
-            <div class="col-sm-12">
-                <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
-            </div>
+    </div>        
+    <!--grid container-->
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
         </div>
+    </div>
+    <div ng-hide="upper">        
         <!--radio button filters-->
         <div class="row">
         <div class="col-sm-3">  
@@ -132,15 +134,7 @@
             </form>
         </div>
     </div>
-   </div>
-   <div ng-show="true">
-    <!--LARGE grid container-->
-    <div class="row">
-        <div class="col-sm-12">
-            <div id="gridContainer" dx-data-grid="vm.gridConfiguration()"></div>
-        </div>
-    </div>       
-   </div>
+   </div>   
 </div>
 <!-- end of container-->
 
