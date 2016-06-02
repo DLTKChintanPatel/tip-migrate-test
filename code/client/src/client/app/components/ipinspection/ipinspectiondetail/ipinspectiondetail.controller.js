@@ -26,7 +26,7 @@ class IpinspectiondetailController extends gridconfiguration{
        this.resultRemarks = "";
        this.initialRemarks = "";
        this.resultAttachSettings = {
-                    isViewsetgriOnly: false,
+                    isViewOnly: false,
                     moduleType: "IP",
                     canInsertAttachment: false,
                     maxAttachmentSize: 0,
