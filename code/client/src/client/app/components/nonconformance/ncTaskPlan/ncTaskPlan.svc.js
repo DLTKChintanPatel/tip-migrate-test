@@ -3,6 +3,7 @@ import $log from 'hlog';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
 import NonconformanceTaskLoadRequestDto from '../../../common/dataservice/dataTransferObject/nonconformanceTaskLoadRequestDto';
 import NonconformanceTaskSaveRequestDto from '../../../common/dataservice/dataTransferObject/nonconformanceTaskSaveRequestDto';
+import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/NonconformanceGetRequestDto';
 import lodash from 'lodash';
 
 class NcTaskPlanService {
@@ -197,6 +198,15 @@ class NcTaskPlanService {
         }
         return deferred.promise;
     }
+    unlock(nonconformCloseResponseDto) {
+        const request = new NonconformanceGetRequestDto();
+        request.ncsn = nonconformCloseResponseDto.ncsn;
+        request.ncnumber = nonconformCloseResponseDto.ncnumber;  //Not needed.
+        request.loginId = this.userData.loginId;
+        request.businessUnit = this.userData.businessUnit;
+        $log.info('nonconformanceUnlock request', request);
+        return this.dataService.nonconformanceUnlock(request);
+    }    
     static factory (dataService, $q) {
         return new NcTaskPlanService(dataService, $q);
     }

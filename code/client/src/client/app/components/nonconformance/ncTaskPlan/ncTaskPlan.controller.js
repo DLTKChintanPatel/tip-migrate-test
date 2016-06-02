@@ -123,7 +123,8 @@ class NcTaskPlanController extends NonConformanceController {
         if (eventType === "messageHandler") {
             super.cleanup();
             const currentRow = this.getCurrentlySelectedRow();
-            this.saveData(currentRow)                     
+            this.saveData(currentRow);
+            this.ncTaskPlanService.unlock(this.nonconformCloseResponseDto);             
         }
         if (eventType === "unloadHandler") {
             if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc) {
@@ -134,12 +135,13 @@ class NcTaskPlanController extends NonConformanceController {
             else {
                 super.cleanup();
                 const currentRow = this.getCurrentlySelectedRow();
-                this.saveData(currentRow);    
+                this.saveData(currentRow);   
+                this.ncTaskPlanService.unlock(this.nonconformCloseResponseDto); 
             }               
         }        
         return doLogout;        
     }
-    
+        
     getNCTaskPlan() {
         $log.info('NcTaskPlanController::getNCTaskPlan');
         this.ncTaskPlanService.getNonconformanceTask(this.nonconformCloseResponseDto, this.ncLetter)
