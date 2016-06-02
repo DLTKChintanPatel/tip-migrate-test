@@ -5,7 +5,7 @@ import IpInspectionController from '../ipinspection.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
-class IpinspectiondetailController extends IpInspectionController {
+class IpinspectiondetailController extends gridconfiguration{
     constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection, $scope) {
         super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true, $scope);
         this.instructions = "";
@@ -26,7 +26,7 @@ class IpinspectiondetailController extends IpInspectionController {
        this.resultRemarks = "";
        this.initialRemarks = "";
        this.resultAttachSettings = {
-                    isViewOnly: false,
+                    isViewsetgriOnly: false,
                     moduleType: "IP",
                     canInsertAttachment: false,
                     maxAttachmentSize: 0,
@@ -61,7 +61,7 @@ class IpinspectiondetailController extends IpInspectionController {
         this.recordIsViewOnly = false; 
         this.gridCols = null;
         this.gridCanEdit = null;
-        this.gridConfiguration = this.setGridConifg();
+        this.gridConfiguration() = this.setGridConifg();
         
         this.specificCriteriaDTOList = null;
         this.entryStateParameters = null;
@@ -1777,7 +1777,8 @@ class IpinspectiondetailController extends IpInspectionController {
             columnAutoWidth: false,
             editing: {mode: 'batch'},
             pager: {visible: true},
-            paging: {pageSize: 5},
+          //  paging: {pageSize: 5},
+            paging: {pageSize: 0},   //bk 6/2/2016 ID#32570        
             rowAlternationEnabled: true,
             onContentReady: (e) => {          
                 e.component.element().find(".dx-datagrid-header-panel").hide();    

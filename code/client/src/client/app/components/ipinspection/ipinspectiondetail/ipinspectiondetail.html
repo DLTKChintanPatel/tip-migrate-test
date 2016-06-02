@@ -52,61 +52,64 @@
         <div class="col-sm-3">
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()">Save</button>
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly">IP Complete</button>
-        </div>
+            <button class="btn btn-default btn-sm" type="button" ng-hide="upper" style="width:135px; margin-top:3px;" ng-click="upper=true">Show Full Grid</button> <!-- bk 1/6/16 ID#32570-->
+            <button class="btn btn-default btn-sm" type="button" ng-show="upper" style="width:135px; margin-top:3px;" ng-click="upper=false">Show Lower Grid</button> <!-- bk 1/6/16 ID#32570--> 
+         </div>
     </div>
     <!--image and text boxes-->
-    <div class="row">
-        <!-- left column-->
-        <div class="col-sm-6">
-            <img ng-src="data:image/*;base64,{{vm.inpsectionImage}}" id="ip-inspection-image" />
+    <div ng-hide="upper">
+        <div class="row">
+            <!-- left column-->
+            <div class="col-sm-6">
+                <img ng-src="data:image/*;base64,{{vm.inpsectionImage}}" id="ip-inspection-image" />
+            </div>
+            <!-- right column-->
+            <div class="col-sm-6">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <span>Instructions</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea id="instructionsMemo" class="textarea-smaller form-control form-control-static" rows="3" readonly ng-model="vm.instructions"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar settings="vm.instructionAttachSettings" save-parent="vm.saveInstructionAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" ng-class="{'invalid-label': vm.validations.resultRemarks.invalid}">
+                        <span >Result Remarks</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-9" id="resultRemarksContainer">
+                        <textarea id="resultsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks" ng-class="{'required-field': vm.validations.resultRemarks.required}" 
+                            ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly" ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly || vm.suppressCriteria"
+                            ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                    </div>
+                    <div class="col-sm-3">
+                        <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark" ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Standard Remark</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"></attachmentbar>
+                    </div>           
+                </div>
+            </div>
         </div>
-        <!-- right column-->
-        <div class="col-sm-6">
-            <div class="row">
-                <div class="col-sm-12">
-                    <span>Instructions</span>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-sm-12">
-                    <textarea id="instructionsMemo" class="textarea-smaller form-control form-control-static" rows="3" readonly ng-model="vm.instructions"></textarea>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-sm-12">
-                    <attachmentbar settings="vm.instructionAttachSettings" save-parent="vm.saveInstructionAttachments(attachmentGrp)"></attachmentbar>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-sm-12" ng-class="{'invalid-label': vm.validations.resultRemarks.invalid}">
-                    <span >Result Remarks</span>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-sm-9" id="resultRemarksContainer">
-                    <textarea id="resultsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks" ng-class="{'required-field': vm.validations.resultRemarks.required}" 
-                        ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly" ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly || vm.suppressCriteria"
-                        ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
-                </div>
-                <div class="col-sm-3">
-                    <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark" ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Standard Remark</button>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-sm-12">
-                    <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.ipInspection.isIpClosed() || vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"></attachmentbar>
-                </div>           
+        <!--grid container-->
+        <div class="row">
+            <div class="col-sm-12">
+                <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
             </div>
         </div>
-    </div>
-    <!--grid container-->
-    <div class="row">
-        <div class="col-sm-12">
-            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
-        </div>
-    </div>
-    <!--radio button filters-->
-    <div class="row">
+        <!--radio button filters-->
+        <div class="row">
         <div class="col-sm-3">  
             <form class="criteriaFilterRow padLeft">
                 <div style="margin-top: 5px">Criteria Filter:&nbsp
@@ -129,7 +132,15 @@
             </form>
         </div>
     </div>
- 
+   </div>
+   <div ng-show="true">
+    <!--LARGE grid container-->
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="gridContainer" dx-data-grid="vm.gridConfiguration()"></div>
+        </div>
+    </div>       
+   </div>
 </div>
 <!-- end of container-->
 
