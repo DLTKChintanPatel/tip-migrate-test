@@ -52,12 +52,12 @@
         <div class="col-sm-3">
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()">Save</button>
             <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly">IP Complete</button>
-            <button class="btn btn-default btn-sm" type="button" ng-hide="upper" style="width:52px;" ng-click="upper=true; vm.setGridSize(upper)">Full</button> <!-- bk 1/6/16 ID#32570-->
-            <button class="btn btn-default btn-sm" type="button" ng-show="upper" style="width:52px;" ng-click="upper=false; vm.setGridSize(upper)">Lower</button> <!-- bk 1/6/16 ID#32570--> 
+            <button class="btn btn-default btn-sm" type="button" ng-hide="vm.upper" style="width:52px;" ng-click="vm.upper=true; vm.setGridSize(vm.upper)">Full</button> <!-- bk 1/6/16 ID#32570-->
+            <button class="btn btn-default btn-sm" type="button" ng-show="vm.upper" style="width:52px;" ng-click="vm.upper=false; vm.setGridSize(vm.upper)">Lower</button> <!-- bk 1/6/16 ID#32570--> 
          </div>
     </div>
     <!--image and text boxes-->
-    <div ng-hide="upper">
+    <div ng-hide="vm.upper">
         <div class="row">
             <!-- left column-->
             <div class="col-sm-6">
@@ -109,7 +109,7 @@
             <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
         </div>
     </div>
-    <div ng-hide="upper">        
+    <div ng-hide="vm.upper">        
         <!--radio button filters-->
         <div class="row">
         <div class="col-sm-3">  
