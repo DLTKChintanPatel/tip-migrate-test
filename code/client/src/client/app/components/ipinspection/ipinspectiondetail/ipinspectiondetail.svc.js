@@ -72,11 +72,24 @@ class IpDetailService {
                 dataField: 'serialNumber',
                 lookup: lookups.serialNumber,
                 width: '143px',
-                visible: isSerialized
+                visible: isSerialized,
+                cellTemplate: function (container, options) {
+                    if (options.data.serialAutoPop) {
+                        //container.css('background-color', '#D3D3D3');
+                        container.addClass('readonly'); 
+                    }                       
+                    container[0].innerText = options.data.serialNumber;
+                }                
             }, {
                 caption: 'Piece',
                 dataField: 'piece',
-                width: '57px'
+                width: '57px',
+                cellTemplate: function (container, options) {
+                    if (options.data.serialAutoPop) {
+                        container.addClass('readonly'); 
+                    }
+                    container[0].innerText = options.data.piece;
+                }                
             }, {
                 caption: 'Variable Actual',
                 dataField: 'measure',
@@ -85,10 +98,11 @@ class IpDetailService {
                 width: '57px',
                 cellTemplate: function (container, options) {
                     if (options.data.measurementType === 'V') {
-                        container.css('background-color', '#3693F8');
-                        //container.addClass('ge-blue-background');  Gets overridden every even row.
+                        //container.css('background-color', '#3693F8');
+                        container.addClass('ge-blue-background');  //Gets overridden every even row.
                     } else {
-                        container.css('background-color', '#D3D3D3');                        
+                        container.addClass('readonly'); 
+                        //container.css('background-color', '#D3D3D3');                        
                     }
                     container[0].innerText = options.data.measure;
                 }
@@ -99,10 +113,11 @@ class IpDetailService {
                 width: '63px',
                 cellTemplate: function (container, options) {
                     if (options.data.measurementType === 'A') {
-                        container.css('background-color', '#3693F8');
-                        //container.addClass('ge-blue-background');  Gets overridden every even row.
+                        //container.css('background-color', '#3693F8');
+                        container.addClass('ge-blue-background');  //Gets overridden every even row.
                     } else {
-                        container.css('background-color', '#D3D3D3');                        
+                        container.addClass('readonly'); 
+                        //container.css('background-color', '#D3D3D3');                        
                     }
                     container[0].innerText = options.data.attribute;
                 } 

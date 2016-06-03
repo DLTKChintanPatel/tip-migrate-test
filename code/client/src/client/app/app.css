@@ -17,7 +17,9 @@
     color: #ffffff;
 }
 .ge-blue-background{
-    background-color: #3693F8;
+    background-color: #3693F8 !important;
+    border-bottom: 1px solid #3693F8 !important;
+    border-top: 1px solid #3693F8 !important;    
 }
 .lightgray-background{
     background-color: lightgray;
