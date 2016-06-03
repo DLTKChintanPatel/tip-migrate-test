@@ -818,7 +818,7 @@ class IpinspectiondetailController extends IpInspectionController{
         newRow.measure = null;
         newRow.measurePassQty = 0;
         newRow.measureFailQty = 0;
-        newRow.serialNumber = ""; 
+        //newRow.serialNumber = ""; 
         //Auto fill serial number if serial count = 1.
         if (this.serialList) {
             if (this.serialList.length === 1 && this.data.ipTypeObj.requireSerialMeasurements === 'T') {
@@ -922,16 +922,20 @@ class IpinspectiondetailController extends IpInspectionController{
             lotQty: this.data.lotQty
         };
         return this.ipDetailService.getSingleCommonCriteriaLookup(critReq).then(data => {
-            this.setNewCriteria(newCrit);        
+            this.setNewCriteria(newCrit);
             angular.merge(newCrit, data);
             newCrit.critType = "I";
-            this.saveInspectionRowRequestDTO.ipCrit = [];  
-            this.saveInspectionRowRequestDTO.ipCrit.push(newCrit);
+            //this.saveInspectionRowRequestDTO.ipCrit = [];  
+            //this.saveInspectionRowRequestDTO.ipCrit.push(newCrit);
+            this.saveInspectionRowRequestDTO.ipCrit = newCrit;
             this.saveInspectionRowRequestDTO.serialNumbers = this.serialList;
+            this.saveInspectionRowRequestDTO.lotQty = this.data.lotQty;
+            this.saveInspectionRowRequestDTO.requireSerialMeasurements = this.data.ipTypeObj.requireSerialMeasurements;
             this.ipDetailService.setInsertCommonCriteria(this.saveInspectionRowRequestDTO).then(data =>{
                 data.ipCrit.forEach(row =>{
                     row.measurePassQty = 0;
-                    row.measureFailQty = 0;                    
+                    row.measureFailQty = 0;
+                    row.serialAutoPop = this.isCriteriaSerialAutoPop(row);  //JPC 6/2/16 ID#32728 Mark row to grey serial and piece cells.                    
                     this.specificCriteriaDTOList.splice(rowIndex++, 0, row);                            
                 });
                 this.sortCriteria();
@@ -1121,6 +1125,10 @@ class IpinspectiondetailController extends IpInspectionController{
         for(let i=0; i < this.specificCriteriaDTOList.length; i++) {
             this.specificCriteriaDTOList[i].rowOrder = i+1;
         }              
+    }
+    isCriteriaSerialAutoPop(row) {  //JPC 6/2/16 ID#32728 Determine if serial was auto populated.
+        return (this.isSerialized && this.data.ipTypeObj.requireSerialMeasurements === 'T') 
+            && (this.serialList.length == 1 || (this.serialList.length > 1 && row.sampleSize == this.data.lotQty));  //JPC 6/2/16 ID#32728 Mark row to grey serial and piece cells.                    
     }
     getOperationStatusRecordFromCode(operationStatus) { //JPC 5/2/16 ID#32409
         //Find operation code record by operation code.
@@ -1816,7 +1824,12 @@ class IpinspectiondetailController extends IpInspectionController{
                             if (this.isSerialized || e.data.preloadQtyType != "1") {
                                 e.cancel = true; 
                             }
-                        }                  
+                        }     
+                        if (e.column.dataField === 'serialNumber' || e.column.dataField === 'piece') {
+                            if (this.isSerialized && e.data.sampleSize == this.data.lotQty) {
+                                e.cancel = true;
+                            }                            
+                        }             
                     } else {  //JPC 5/2/16 ID#32409 this is a measurement suppressed criteria, only can edit operationStatus. 
                         e.cancel = e.column.dataField != 'operationStatus';
                     }
@@ -2091,8 +2104,9 @@ class IpinspectiondetailController extends IpInspectionController{
                                 }                            
                             }
                         }
-                    }                 
-                })
+                    } 
+                    row.serialAutoPop = this.isCriteriaSerialAutoPop(row);  //JPC 6/2/16 ID#32728 Mark row to grey serial and piece cells.                    
+                });
 
                 //Update grid configuration now that the inspection is loaded. 
                 this.gridCanEdit = !this.ipInspection.isIpClosed() && !this.recordIsViewOnly;
