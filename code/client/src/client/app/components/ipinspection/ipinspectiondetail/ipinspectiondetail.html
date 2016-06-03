@@ -53,7 +53,6 @@
             <div class="col-sm-3">
                 <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()">Save</button>
                 <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly">IP Complete</button>
-                <button class="btn btn-default btn-sm" type="button" style="width:52px;" ng-click="vm.upper=true; vm.setGridSize(vm.upper)">Full</button> <!-- bk 1/6/16 ID#32570-->
             </div> 
         </div>     
         
@@ -103,12 +102,7 @@
             </div>
         </div>
     </div>
-    <div class="row" ng-show="vm.upper">
-        <div class="col-sm-12">
-            <button class="btn btn-default btn-sm" type="button" style="width:52px;float:right;" ng-click="vm.upper=false; vm.setGridSize(vm.upper)">Lower</button> <!-- bk 1/6/16 ID#32570--> 
-        </div>
-    </div>               
-    <!--grid container-->
+     <!--grid container-->
     <div class="row">
         <div class="col-sm-12">
             <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
@@ -135,11 +129,17 @@
                     <input type="text" readonly class="form-control input-sm" id="passQty" style="width: 35px" ng-model="vm.changedRow.passQty">
                     &nbsp Fail:                            
                     <input type="text" readonly class="form-control input-sm" id="failQty" style="width: 35px" ng-model="vm.changedRow.failQty">
+                    <button class="btn btn-default btn-sm" type="button" style="margin-left: 25px"  ng-click="vm.upper=true; vm.setGridSize(vm.upper)"><span class='glyphicon glyphicon-arrow-up'></span></button> <!-- bk 6/3/16 ID#32570-->
                 </div>
             </form>
         </div>
     </div>
-   </div>   
+   </div>  
+     <div class="row" ng-show="vm.upper">  <!-- bk 6/3/16 ID#32570-->
+        <div class="col-sm-12">
+            <button class="btn btn-default btn-sm" type="button" style="margin-top: 2px;margin-left: 406px" ng-click="vm.upper=false; vm.setGridSize(vm.upper)"><span class='glyphicon glyphicon-arrow-down'></span></button> <!-- bk 1/6/16 ID#32570-->
+        </div>
+    </div>               
 </div>
 <!-- end of container-->
 

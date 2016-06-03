@@ -1906,7 +1906,7 @@ class IpinspectiondetailController extends IpInspectionController{
             var ourRow = this.rememberSelectedCritRow(); 
             $('#gridContainer').dxDataGrid('instance').option('pager.visible', false);
             $('#gridContainer').dxDataGrid('instance').option('paging.pageSize', 0);
-            $('#gridContainer').dxDataGrid('instance').option('height', 400);
+            $('#gridContainer').dxDataGrid('instance').option('height', 420);
             setTimeout(() => {
                 $("#gridContainer").dxDataGrid('instance').selectRows(ourRow.currentRow);                       
             }, 250);
