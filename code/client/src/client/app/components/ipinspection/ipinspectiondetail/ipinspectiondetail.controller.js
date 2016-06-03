@@ -1890,14 +1890,36 @@ class IpinspectiondetailController extends IpInspectionController{
     setGridSize(upper) {
         $log.info('Set Grid Size, upper=', upper);
         if (upper) {
+            var ourRow = this.rememberSelectedCritRow(); 
             $('#gridContainer').dxDataGrid('instance').option('pager.visible', false);
             $('#gridContainer').dxDataGrid('instance').option('paging.pageSize', 0);
             $('#gridContainer').dxDataGrid('instance').option('height', 400);
+            setTimeout(() => {
+                $("#gridContainer").dxDataGrid('instance').selectRows(ourRow.currentRow);                       
+            }, 250);
        } else {
+            var ourRow = this.rememberSelectedCritRow(); 
             $('#gridContainer').dxDataGrid('instance').option('pager.visible', true);
             $('#gridContainer').dxDataGrid('instance').option('paging.pageSize', 5);
             $('#gridContainer').dxDataGrid('instance').option('height', 199);
+            var pageNo = Math.floor(ourRow.rowIndex / 5);
+            $log.info('Setting grid page # to', pageNo);            
+            setTimeout(() => {
+                $('#gridContainer').dxDataGrid('instance').pageIndex(pageNo);        
+                $("#gridContainer").dxDataGrid('instance').selectRows(ourRow.currentRow);                       
+            }, 250);
         }
+        if(!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
+             this.saveInspection()
+        }   //bk 6/03/16 ID#32570     
+    }
+    //bk 6/03/16 ID#32570 
+    rememberSelectedCritRow(){
+        //Find selected current row
+        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let currentRow = rows[0];
+        let rowIndex = $('#gridContainer').dxDataGrid('instance').getRowIndexByKey(currentRow);
+        return {rowIndex: rowIndex, currentRow: currentRow};        
     }
     
     setGridColumns(){
