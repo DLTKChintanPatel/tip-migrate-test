@@ -5,6 +5,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaweb.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.dto.IPInstructionsListRequestDTO;
 import com.tiptech.tipqaweb.dto.IPInstructionsListResponseDTO;
+import com.tiptech.tipqaweb.dto.InsertCommonCriteriaRequestDTO;
+import com.tiptech.tipqaweb.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionResponseDTO;
@@ -105,15 +107,17 @@ public class IPInspectionController {
     }
 
     @RequestMapping(value = "/IPInspection/insertcommoncriteria", method = RequestMethod.PUT)
-    public SaveInspectionRowRequestDTO ipInspectionInsertCommonCriteria(@RequestBody SaveInspectionRowRequestDTO req){
+    public InsertCommonCriteriaResponseDTO ipInspectionInsertCommonCriteria(@RequestBody InsertCommonCriteriaRequestDTO req){
+        InsertCommonCriteriaResponseDTO resp;
         try {
-            inspectionService.insertCommonCriteria(req);
+            resp = inspectionService.insertCommonCriteria(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
-            req.setMessage("Service failed due to unexpected exception."); 
-            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            resp = new InsertCommonCriteriaResponseDTO();
+            resp.setMessage("Service failed due to unexpected exception."); 
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        return req;
+        return resp;
     }
 
 }
