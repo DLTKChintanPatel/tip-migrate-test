@@ -253,7 +253,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         attachmentUploadDTO.filename = fileRef.name;
         attachmentUploadDTO.attachmentGrp = $scope.settings.attachmentGrp;
         attachmentUploadDTO.storeFile = "T";
-        attachmentUploadDTO.storeDoc= "T";
+        attachmentUploadDTO.storeDoc= "F";
         attachmentUploadDTO.businessUnit = $scope.settings.businessUnit;
         attachmentUploadDTO.dmsnBusinessUnit = $scope.settings.businessUnit;
         attachmentUploadDTO.docViewed = "F"
