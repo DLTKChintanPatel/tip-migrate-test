@@ -71,7 +71,7 @@ public class DateUtils {
     public Date addDay(Date date, int days) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
-        cal.add(Calendar.DATE, days);
+        cal.add(Calendar.DAY_OF_YEAR, days);
         Date result = cal.getTime();
         return result;        
     }
