@@ -52,8 +52,10 @@ import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaweb.dto.SimpleCodeRequestDTO;
 import com.tiptech.tipqaweb.enums.NonconformanceStatus;
 import com.tiptech.tipqaweb.enums.ValidationType;
+import com.tiptech.tipqaweb.util.NextDateInRange;
 import com.tiptech.tipqaweb.util.ResultAndMessage;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -67,6 +69,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.Arrays;
+import java.util.Date;
 
 @Service
 @Scope("singleton")
@@ -125,6 +128,9 @@ public class NonconformanceService {
     
     @Autowired
     private InspectionDAO inspectionDAO;    
+    
+    @Autowired
+    private NextDateInRange nextDateInRange;
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -1221,4 +1227,80 @@ public class NonconformanceService {
         return response;
     }
     
+    public void setNCEscalationInfo(NcType ncType, Nonconform nonconform) throws SQLException {
+        nonconform.setLastEscLoginid("");
+        nonconform.setEscsn(null);
+
+        Integer escDelay;
+
+        NonconformanceStatus currStatus = NonconformanceStatus.valueOf(nonconform.getNcStatus().toUpperCase());
+        
+        switch (currStatus) {
+            case NEW:
+                if (ncType.getEscNotifyNew() > 0) {
+                    escDelay = ncType.getEscNotifyNew();
+                } else {
+                    escDelay = ncType.getEscOverdueNew();
+                }
+                break;
+            case SPR:
+                if (ncType.getEscNotifySpr()> 0) {
+                    escDelay = ncType.getEscNotifySpr();
+                } else {
+                    escDelay = ncType.getEscOverdueSpr();
+                }
+                break;
+            case WCA: 
+                if (ncType.getEscNotifyWca()> 0) {
+                    escDelay = ncType.getEscNotifyWca();
+                } else {
+                    escDelay = ncType.getEscOverdueWca();
+                }
+                break;
+            case WPD:
+                if (ncType.getEscNotifyWpd()> 0) {
+                    escDelay = ncType.getEscNotifyWpd();
+                } else {
+                    escDelay = ncType.getEscOverdueWpd();
+                }
+                break;
+            case WD:
+                if (ncType.getEscNotifyWd()> 0) {
+                    escDelay = ncType.getEscNotifyWd();
+                } else {
+                    escDelay = ncType.getEscOverdueWd();
+                }
+                break;
+            case WA: 
+                if (ncType.getEscNotifyWa()> 0) {
+                    escDelay = ncType.getEscNotifyWa();
+                } else {
+                    escDelay = ncType.getEscOverdueWa();
+                }
+                break;
+            case WCL: 
+                if (ncType.getEscNotifyWcl()> 0) {
+                    escDelay = ncType.getEscNotifyWcl();
+                } else {
+                    escDelay = ncType.getEscOverdueWcl();
+                }
+                break;
+            default: 
+                escDelay = 0;
+                break;
+        }   
+        
+        if (escDelay > 0) {
+            Date escDate = dateUtils.getCurrentDBDate();
+            Date tempEscDate = nextDateInRange.getNextDateInRange(escDate, escDelay, nonconform.getBusinessUnit());
+            if (tempEscDate.compareTo(escDate) == 0) {
+                escDate = dateUtils.addDay(escDate, escDelay);
+                nonconform.setNextEscDate(escDate);
+            } else {
+                nonconform.setNextEscDate(tempEscDate);
+            }
+        } else {
+            nonconform.setNextEscDate(null);
+        }
+    }
 }

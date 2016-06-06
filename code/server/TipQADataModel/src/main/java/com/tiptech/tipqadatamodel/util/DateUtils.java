@@ -67,6 +67,15 @@ public class DateUtils {
         return result;
     };
     
+    //Add a number of Days to a Date.
+    public Date addDay(Date date, int days) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.add(Calendar.DATE, days);
+        Date result = cal.getTime();
+        return result;        
+    }
+    
     public Date getCurrentDBDate() throws SQLException {
         Date currentDBDate = utilDAO.getDBCurrentDate();
         return currentDBDate;
