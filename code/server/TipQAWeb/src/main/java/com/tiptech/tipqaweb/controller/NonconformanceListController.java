@@ -36,4 +36,18 @@ public class NonconformanceListController {
         }
         return response;
     }
+    //mwi 6/6/2016 #31965
+    @RequestMapping(value = "/getOpenNcData", method = RequestMethod.PUT)
+    public NonconformanceListResponseDTO getOpenNcData(@RequestBody NonconformanceListRequestDTO request) {
+        NonconformanceListResponseDTO response = null;
+        try {
+            response = nonconformanceListService.getOpenNcData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NonconformanceListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

@@ -14,6 +14,7 @@ public class NonconformanceListRequestDTO extends BaseDTO {
     private String stepOrder;
     private String subStepOrder;
     private String partNum;
+    private Long ipsn;
     private List<String> serialsList;
 
     public String getAtRework() {
@@ -86,6 +87,14 @@ public class NonconformanceListRequestDTO extends BaseDTO {
 
     public void setSerialsList(List<String> serialsList) {
         this.serialsList = serialsList;
+    }
+    
+    public Long getIpsn() {
+        return ipsn;
+    }
+
+    public void setIpsn(Long ipsn) {
+        this.ipsn = ipsn;
     }
 
     @Override

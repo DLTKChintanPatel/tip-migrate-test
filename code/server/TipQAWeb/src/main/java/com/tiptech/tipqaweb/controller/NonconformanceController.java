@@ -188,5 +188,28 @@ public class NonconformanceController {
             return response;
         }
     }
-    
+    //mwi 6/6/2016 #31965
+    @RequestMapping(value = "/reverseNonconformance", method = RequestMethod.PUT)
+    public @ResponseBody boolean reverseNonconformance(@RequestBody NonconformanceGetRequestDTO params){
+        boolean response = false;
+        try {
+            response = nonconformanceService.reverseNonconformance(params);
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    //mwi 6/6/2016 #31965
+    @RequestMapping(value = "/appendToNonconformance", method = RequestMethod.PUT)
+    public @ResponseBody boolean appendToNonconformance(@RequestBody NonconformanceLinkedCreateRequestDTO params) {
+        boolean response = false;
+        try {
+            response = nonconformanceService.appendToNonconformance(params);
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error(e.getMessage(), e);
+        }   
+        return response;
+    }
 }

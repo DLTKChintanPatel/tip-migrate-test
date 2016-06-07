@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
@@ -131,6 +132,10 @@ public class NonconformanceService {
     
     @Autowired
     private NextDateInRange nextDateInRange;
+    
+    @Autowired
+    private UserDAO userDAO;
+    
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -285,7 +290,7 @@ public class NonconformanceService {
         }
                 
         ncResponse.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));
-        ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit()));//, ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getNcSummary()));
+        ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), "", null));//, ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getNcSummary()));
         ncResponse.setSerialMaster(aRequest.getTraceableElements());
         ncResponse.setSerialCreate(getSerialCreateRecords(ncResponse.getNcline(), ncResponse.getSerialMaster())); //TODO lgh: reevaluate
         ncResponse.setLotControlled(false);
@@ -1117,10 +1122,18 @@ public class NonconformanceService {
         }
         
     }
-    
-    private List<NcLineDTO> getNcLines(List<DefectDTO> defects, String aBusinessUnit) {
+    //mwi 6/6/2016 #31965 - added currentLineLetter and currentLines
+    private List<NcLineDTO> getNcLines(List<DefectDTO> defects, String aBusinessUnit, String currentLineLetter, List<NcLineDTO> currentLines) {
         List<NcLineDTO> nclines = new ArrayList();
+        //mwi 6/6/2016 #31965 - if we have existing NC lines, use them as the nclines array
+        if(!isNull(currentLines)){
+            nclines = currentLines;
+        }
         String ncLetter = "";
+        //mwi 6/6/2016 #31965 - if we have existing NC lines, set the ncLetter equal to the existing NC line letter
+        if(!isNullorEmpty(currentLineLetter)){
+            ncLetter = currentLineLetter;
+        }
         String nl = System.lineSeparator();
         String tempDescription;
         
@@ -1226,7 +1239,94 @@ public class NonconformanceService {
         
         return response;
     }
-    
+    //mwi 6/6/2016 #31965 - created method
+    public boolean reverseNonconformance(NonconformanceGetRequestDTO params) throws Exception {
+        String businessUnit = params.getBusinessUnit();
+        String ncNumber = params.getncnumber();
+        //mwi 6/6/2016 #31965 - get the current nonconformance and update the values to for moving it back to status NEW
+        Nonconform fetched = nonconformanceDAO.getNonconformance(ncNumber, businessUnit);
+        
+        String previousStatus = fetched.getNcStatus();
+        
+        String newNcRev = StringHelper.IncRevLetter(fetched.getNcRev());
+                
+        fetched.setNcStatus("NEW");
+        fetched.setNcRev(newNcRev); 
+        fetched.setNcWhoResp(userInfo.getLoginId());
+        fetched.setNcDeptResp(userDAO.getDeptForUser(businessUnit, userInfo.getLoginId()));
+        fetched.setReworkOperationCode(null);
+        fetched.setReworkStepOrder(null);
+        fetched.setReworkStepOrderSub(null);
+        fetched.setHoldOperationCode(fetched.getOperationCode());
+        fetched.setHoldStepOrder(fetched.getStepOrder());
+        fetched.setHoldStepOrderSub(fetched.getStepOrderSub());
+        fetched.setNcDateCls(null);
+        fetched.setNcDateAppr(null);
+        fetched.setNcDateDis(null);
+        fetched.setNcDateCca(null);
+        fetched.setNcDatePre(null);
+                
+        nonconformanceDAO.updateNonconformance(fetched);
+        //mwi 6/6/2016 #31965 - write out the G_HOST_TRANS records
+        doMrbUploadHold(fetched);
+        //mwi 6/6/2016 #31965 - update the NC Aging data
+        agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(), 
+                                fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(), 
+                                null, userInfo.getLoginId(), fetched.getBusinessUnit());
+        
+        NcType ncType = ncTypeDAO.getNcType(fetched.getNcType(), fetched.getNcTypeRev(), fetched.getBusinessUnit());
+        //mwi 6/6/2016 #31965 - update the NC Escalation data
+        setNCEscalationInfo(ncType, fetched);
+        
+        return true;               
+    }
+    //mwi 6/6/2016 #31965 - created method
+    public boolean appendToNonconformance(NonconformanceLinkedCreateRequestDTO params) throws Exception {
+        String businessUnit = params.getBusinessUnit();
+        String ncNumber = params.getNcnumber();
+        NonconformanceDTO ncResponse = new NonconformanceDTO();
+        
+        //mwi 6/6/2016 #31965 - get the current nonconformance, current NC Line data, and the highest line letter on the NC
+        Nonconform fetched = nonconformanceDAO.getNonconformance(ncNumber, businessUnit);
+        List<NcLineDTO> nclines = getNclineDTOs(fetched.getNcsn(), fetched.getBusinessUnit());
+        String currentLineLetter = nonconformanceDAO.getCurrentLineLetter(fetched.getNcsn(), fetched.getBusinessUnit());
+        ncResponse.setNcline(getNcLines(params.getDefects(), businessUnit, currentLineLetter, nclines));
+        //mwi 6/6/2016 #31965 - create and save the NC Line data
+        saveNcLines(ncResponse.getNcline(), fetched.getNcsn(), userInfo.getLoginId(), businessUnit);
+        
+        if("T".equals(fetched.getNcSerials())){
+            //mwi 6/6/2016 #31965 - save new serial numbers and update the NC Qty for serialized records 
+            saveTraceableElements(params.getTraceableElements(), fetched.getNcsn());
+            BigDecimal ncQty = new BigDecimal(nonconformanceDAO.getNcSerialMasterCount(fetched.getNcsn(), businessUnit));
+            fetched.setNcQtyNc(ncQty);
+            nonconformanceDAO.updateNonconformance(fetched);
+            //mwi 6/6/2016 #31965 - update the IP Transact and IP Result data - for serialized records
+            ncResponse.setNcsn(fetched.getNcsn());
+            updateIpForNewNc(ncResponse, params);
+        }
+                
+        return true;               
+    }
+    //mwi 6/6/2016 #31965 - created method
+    private void saveTraceableElements(List<TraceableElementDTO> elements, long ncsn) throws Exception {       
+        for (TraceableElementDTO element: elements) {
+            NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(ncsn, element.getSerialNumber(), element.getBusinessUnit());
+            
+            if (isNull(serialRecord)) {
+                serialRecord = new NcSerialMaster();
+                serialRecord.setBusinessUnit(element.getBusinessUnit());
+                serialRecord.setNcsn(ncsn);
+                serialRecord.setModLinkFrom(element.getModLinkFrom());
+                serialRecord.setModLinkTransactSn(element.getModLinkTransactSn());
+                serialRecord.setSn(element.getSerialNumber());
+                serialRecord.setQuantity(element.getQuantity());
+            
+                nonconformanceDAO.saveNcSerialMaster(serialRecord);
+            }
+            
+        }
+    }
+    //jpc 6/6/2016 #31965 - new method
     public void setNCEscalationInfo(NcType ncType, Nonconform nonconform) throws SQLException {
         nonconform.setLastEscLoginid("");
         nonconform.setEscsn(null);
@@ -1304,3 +1404,4 @@ public class NonconformanceService {
         }
     }
 }
+                

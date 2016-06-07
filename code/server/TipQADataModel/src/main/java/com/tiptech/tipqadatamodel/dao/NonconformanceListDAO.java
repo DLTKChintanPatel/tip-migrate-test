@@ -108,4 +108,45 @@ public class NonconformanceListDAO extends BaseDAO{
         }
         return response;
     }
+    //mwi 6/6/2016 #31965 - returns a list of open (have not been closed or voided) nonconformances
+    public List<NonconformanceListDTO> getOpenNcData(Long ipsn, String businessUnit, String masterBusinessUnit) throws Exception{
+        List<NonconformanceListDTO> response = new ArrayList();
+
+        if (businessUnit != null && ipsn != null) {
+            //Build the query string:
+            StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT ");
+            sql.append("S.SN, N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, \n");
+            sql.append("    (SELECT PART_DESC \n");
+            sql.append("    FROM G_ITEM_MASTER \n");
+            sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC, \n");
+            sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP \n");  
+            sql.append("FROM NONCONFORM N \n");
+            sql.append("LEFT OUTER JOIN NC_SERIAL_MASTER S \n");
+            sql.append("  ON S.NCSN = N.NCSN \n");
+            sql.append("  AND S.BUSINESS_UNIT = N.BUSINESS_UNIT \n");            
+            sql.append("WHERE N.BUSINESS_UNIT = :businessUnit \n");
+            sql.append("AND N.MOD_LINK_FROM = 'IP' \n");
+            sql.append("AND N.MOD_LINK_SN = :ipsn \n");
+            sql.append("AND N.NC_STATUS NOT IN ('CLS', 'VD')");
+            sql.append("ORDER BY N.NCSN \n");
+            //Get current session and create query:
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            //Add parameters in:
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("ipsn", ipsn);
+            query.setParameter("masterBusinessUnit", masterBusinessUnit);
+                        
+            logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
+            logger.log(Level.DEBUG, 
+                " IPSN=" + ipsn + " BUSINESS_UNIT=" + businessUnit + " MASTER_BUSINESS_UNIT =" + masterBusinessUnit);
+            
+            List<Object[]> queryResponse = query.list();
+            for (Object[] record : queryResponse){
+                response.add(new NonconformanceListDTO(record));
+            }
+        }
+        return response;
+    }
 }

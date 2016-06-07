@@ -385,6 +385,17 @@ public class NonconformanceDAO extends BaseDAO {
         return record;
     }
     
+    //mwi 6/7/2016 #31965
+    public NcSerialMaster getNcSerialMaster(long ncsn, String serialNumber, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("sn", serialNumber));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        NcSerialMaster record = (NcSerialMaster) cr.uniqueResult();
+        return record;
+    }
+    
     public void saveNcSerialMaster(NcSerialMaster traceableElement) throws IllegalAccessException, InvocationTargetException {
         writeNcSerialMaster(traceableElement, true);
     }
@@ -792,6 +803,22 @@ public class NonconformanceDAO extends BaseDAO {
         String paddedNcsn = "00000000".substring(ncsn.length()) + ncsn;
         
         return paddedNcsn;
+    }
+    //mwi 6/6/2016 #31965 - returns the highest Line Letter for a nonconformance
+    public String getCurrentLineLetter(Long ncsn, String businessUnit){
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("select MAX(NC_LETTER) ");
+        sql.append(" from NCLINE ");
+        sql.append(" where NCSN = :NCSN ");
+        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
+                
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        return (String)query.uniqueResult();    
     }
 }
 

@@ -54,4 +54,15 @@ public class NonconformanceListService {
         response.setNonconformanceList(nonconformanceListDAO.getNonconformanceList(atRework, businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum));
         return response;
     }
+    //mwi 6/6/2016 #31965 - returns a list of open (have not been closed or voided) nonconformances
+    public NonconformanceListResponseDTO getOpenNcData(NonconformanceListRequestDTO request) throws Exception{   
+        Long ipsn = request.getIpsn();
+        String businessUnit = request.getBusinessUnit();
+        String masterBusinessUnit = request.getMasterBusinessUnit();
+        //DAO expects null, not empty strings.
+        if ("".equals(businessUnit)) businessUnit = null;
+        NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
+        response.setNonconformanceList(nonconformanceListDAO.getOpenNcData(ipsn, businessUnit, masterBusinessUnit));
+        return response;
+    }
 }
