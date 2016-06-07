@@ -392,7 +392,7 @@ class IpnccriteriaselectController extends NonConformanceController {
         if (this.isSerialized) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
             if(this.processMode == "update"){
-                this.updateNC(defects, traceableElements, nonconformanceListDto);
+                super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.ipRecordData.businessUnit, this.ipRecordData.ipsn, this.entryStateParams);
             } else{
                 this.navigateToCreate(null, nonconformanceListDto, null, this.entryStateParams);
             }                                    
@@ -409,33 +409,10 @@ class IpnccriteriaselectController extends NonConformanceController {
                     nonconformanceListDto.ncQty = this.ipRecordData.lotQty;
                 }
             }
-            //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the Qty Select Screen
-            if(this.processMode == "update"){
-                this.updateNC(defects, null, nonconformanceListDto);
-            } else{
-                this.navigateToQtySelect(nonconformanceListDto, this.entryStateParams);
-            } 
+            this.entryStateParams.businessUnit = this.ipRecordData.businessUnit; 
+            this.entryStateParams.ipsn = this.ipRecordData.ipsn; 
+            this.navigateToQtySelect(nonconformanceListDto, this.entryStateParams);
         }
-    }
-    //mwi 6/6/2016
-    updateNC(defects, traceableElements, nonconformanceListDto){
-        if(this.ncStatus == "NEW"){
-            //mwi 6/6/2016 #31965 - if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
-            this.dataService.appendToNonconformance(this.ncNumber, this.ipRecordData.businessUnit, this.ipRecordData.ipsn, defects, traceableElements).then(response =>{
-                if(response){
-                    this.navigateToCreate(null, nonconformanceListDto, null, this.entryStateParams); 
-                }
-            })
-        } else{
-            //mwi 6/6/2016 #31965 - if we are updating a non-NEW NC, we need to reverse the NC to status NEW, then add the new defects and serial, then opent the NC Create screen
-            this.dataService.reverseNonconformance(this.ncNumber, this.ipRecordData.businessUnit).then(response =>{
-                if(response){
-                     this.dataService.appendToNonconformance(this.ncNumber, this.ipRecordData.businessUnit, this.ipRecordData.ipsn, defects, traceableElements).then(response =>{
-                         this.navigateToCreate(null, nonconformanceListDto, null, this.entryStateParams);    
-                     })
-                }
-            })
-        }    
     }
     onclickCancel() {  //JPC 4/7/16 ID#31949
         this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.entryStateParams.ipDetailEntryStateParameters });  

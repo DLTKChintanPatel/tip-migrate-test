@@ -12,6 +12,11 @@ class NcQtySelectController extends NonConformanceController {
         this.ipStateData = $stateParams.ipStateData;
         this.fromIP = $stateParams.ipStateData != null;
         
+        //mwi 6/7/2016 #31965 - change the Create NC label caption to Update Nc if we are updating an existing nonconformance
+        if(this.ipStateData.processMode == "update"){
+            document.getElementById('createOrUpdateNc').textContent = "Update Nc";
+        }
+        
         this.errorMessage = "";
         let user = super.getUser().getUserData();
         this.lotQty = 0;
@@ -84,8 +89,13 @@ class NcQtySelectController extends NonConformanceController {
             //mwi 6/6/2106 #31965 - added check for saveMode - we only want to run this code if we are trying to complete the inspection
             if (this.fromIP && this.canCompleteIP() && this.ipStateData.saveMode == "complete") {  //JPC 4/7/16 ID#31949 
                 this.completeIP();
-            }         
-            this.navigateToCreate(null, this.nonconformanceListDto, null, this.ipStateData);
+            }  
+            //mwi 6/7/2016 #31965 - call updateNC to update an existing Nc if we are in update mode
+            if(this.ipStateData.processMode == "update"){
+                super.updateNC(this.nonconformanceListDto.defects, this.nonconformanceListDto.traceableElements, this.nonconformanceListDto, this.ipStateData.ncStatus, this.ipStateData.ncNumber, this.ipStateData.businessUnit, this.ipStateData.ipsn, this.ipStateData);    
+            } else{       
+                this.navigateToCreate(null, this.nonconformanceListDto, null, this.ipStateData);
+            }
         } else {
             angular.element('#errorMess').modal('show');        
         }

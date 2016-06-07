@@ -80,6 +80,27 @@ class NonConformanceController extends ComponentController {
             this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData });
         };
     }
+    
+    //mwi 6/6/2016
+    updateNC(defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, ipsn, entryStateParams){
+        if(ncStatus == "NEW"){
+            //mwi 6/6/2016 #31965 - if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
+            this.dataService.appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements).then(response =>{
+                if(response){
+                    this.navigateToCreate(null, nonconformanceListDto, null, entryStateParams); 
+                }
+            })
+        } else{
+            //mwi 6/6/2016 #31965 - if we are updating a non-NEW NC, we need to reverse the NC to status NEW, then add the new defects and serial, then opent the NC Create screen
+            this.dataService.reverseNonconformance(ncNumber, businessUnit).then(response =>{
+                if(response){
+                     this.dataService.appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements).then(response =>{
+                         this.navigateToCreate(null, nonconformanceListDto, null, entryStateParams);    
+                     })
+                }
+            })
+        }    
+    }
 }
 
 export default NonConformanceController;
