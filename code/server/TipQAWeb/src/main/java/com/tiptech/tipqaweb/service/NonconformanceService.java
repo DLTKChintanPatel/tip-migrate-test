@@ -1300,10 +1300,11 @@ public class NonconformanceService {
             BigDecimal ncQty = new BigDecimal(nonconformanceDAO.getNcSerialMasterCount(fetched.getNcsn(), businessUnit));
             fetched.setNcQtyNc(ncQty);
             nonconformanceDAO.updateNonconformance(fetched);
-            //mwi 6/6/2016 #31965 - update the IP Transact and IP Result data - for serialized records
-            ncResponse.setNcsn(fetched.getNcsn());
-            updateIpForNewNc(ncResponse, params);
         }
+        
+        //mwi 6/6/2016 #31965 - update the IP Transact and IP Result data - for serialized records
+        ncResponse.setNcsn(fetched.getNcsn());
+        updateIpForNewNc(ncResponse, params);
                 
         return true;               
     }
