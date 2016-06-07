@@ -84,7 +84,13 @@ class IpinspectiondetailController extends IpInspectionController{
             critType: ""
         };   
         this.failedCriteria = [];
-        
+        //mwi 6/6/2016 #31965
+        this.failedCritList = [];
+        this.ncExists = false;
+        this.openNcData = null;
+        this.createNcPromptGridConfiguration = null;
+        this.saveMode = null;
+                
         //standard remarks
         this.standardRemarkData = null;
         //this.standardRemark = null;
@@ -126,10 +132,10 @@ class IpinspectiondetailController extends IpInspectionController{
                 tooltip: ""
             }
         }
-
+        
         this.activate();
-    }
-    
+	}
+     
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout     
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
@@ -204,12 +210,22 @@ class IpinspectiondetailController extends IpInspectionController{
 
     saveButtonClick() {
         if(!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
-            this.saveInspection().then(result =>{
-                if(!this.StopNav){
-                    this.NavBack();       //JPC 3/10/16 ID#31994 
-                } else{
-                    this.StopNav = false;
-                }              
+            this.saveInspection().then(result => {
+                //mwi 6/62016 #31965 - after we save the record, check to see
+                //if we have any valid criteria with defect codes assigned.
+                //if so, ask the user if they want t create a nonconformance.
+                this.validateCriteria();
+                this.getAvailableNcCriteria();
+                if(this.failedCriteria.length > 0){
+                    angular.element('#CreateNcQuestion').modal('show');              
+                }
+                else{
+                    if(!this.StopNav){
+                        this.NavBack();       //JPC 3/10/16 ID#31994 
+                    } else{
+                        this.StopNav = false;
+                    }              
+                }
             })
         } else {
             this.NavBack();       //JPC 3/10/16 ID#31994
@@ -423,6 +439,91 @@ class IpinspectiondetailController extends IpInspectionController{
         }        
     }
     doInspectionComplete() {
+        this.getAvailableNcCriteria(); //mwi 6/6/2016 #31965 - added a new method so the functionality could be called from multiple places
+        $log.info("Failed criteria available for NC generation. NavToNcCriteriaSelect");
+        if(this.failedCriteria.length > 0){
+            //mwi 6/6/2016 #31965 - if we have failed criteria and a nonconformance exists, check to see if it is open.
+            //If so, prompt the user to update the existing NC.  If no NC exists, open the IpNcCriteriaSelect screen without prompting the user.
+            if(this.ncExists){
+                this.ipDetailService.getOpenNcData(this.data.ipsn, this.data.businessUnit).then(result => {
+                    if(result.nonconformanceList.length > 0){
+                        this.openNcData = result.nonconformanceList;
+                        this.promptForNcCreation("complete");
+                    } else{
+                        setTimeout(()=>{
+                            this.openIpNcCriteriaSelect("save", null, null, "complete");
+                        }, 250);     
+                    }
+                })
+            } else {
+                this.openIpNcCriteriaSelect("save", null, null, "complete");
+            }       
+        } else {  //No Failed Criteria!  And no unused failed criteria. 
+            //Tell Server Inspection Complete. 
+            $log.info('IP Complete: No failed criteria or all failed criteria have been used in NC(s). Complete the IP.');
+            this.saveInspectionRowRequestDTO.isCompleting = true;
+            this.saveInspectionRowRequestDTO.qtyAccepted = this.data.lotQty;  //JPC 4/13/16 32326 set IP qtys
+            this.saveInspectionRowRequestDTO.qtyMrb = 0;                    //JPC 4/13/16 32326 set IP qtys
+            return this.saveInspection().then(result =>{
+                this.saveInspectionRowRequestDTO.isCompleting = false;            
+                this.NavBack();    //JPC 3/10/16 ID#31994
+            });                 
+        }            
+    }
+    //mwi 6/6/2016 #31965 - Broke out from doInspectionComplete, so the code could be called from multiple places.
+    //Added the parameters - processMode (can be save or update - update indicates we want to update an existing NC),
+    //ncStatus is the status of the NC we want to update, ncNumber is the number of the NC we want to update, and saveMode
+    //is used to indicate if we are saving the inspection or trying to complete the inspection.
+    openIpNcCriteriaSelect(processMode, ncStatus, ncNumber, saveMode){
+        const param = { 
+            ipDetailEntryStateParameters: this.entryStateParameters,
+            saveInspectionRowRequestDTO: null,
+            failedCriteria: this.failedCriteria,
+            ipRecordData: {
+                serialList: this.data.serialList,
+                isSerialized: this.isSerialized,
+                lotQty: this.data.lotQty,
+                businessUnit: this.data.businessUnit,
+                loginId: this.data.loginId,  
+                ipsn: this.data.ipsn,
+                factoryCode: this.data.factoryCode, //JPC 4/12/16 ID#32343 use IP fields to create NC.
+                location: this.data.location,
+                programCode: this.data.programCode,
+                workCenter: this.data.workCenter,
+                contract: this.data.contract,
+                commRefNum: this.data.commRefNum,
+                project: this.data.project,
+                partCriticalityCode: this.data.partCriticalityCode,
+                drawingRev: this.data.drawingRev,
+                ipSetup: {    //JPC 4/4/16 ID#32281 make sure it picks up the correct memo.
+                    reqCritApproval: this.data.ipSetup.reqCritApproval
+                },
+                ipTypeObj: {
+                    critRmrkToNc: this.data.ipTypeObj.critRmrkToNc,
+                    critInstToNc: this.data.ipTypeObj.critInstToNc,
+                    critInstHeaderToNc: this.data.ipTypeObj.critInstHeaderToNc,
+                    critRmrkHeaderToNc: this.data.ipTypeObj.critRmrkHeaderToNc 
+                }
+            },
+            measurementRows: this.failedCritList,
+            allCriteriaUsed: false,
+            //mwi 6/6/2016 - added new parameters for use in ipnccriteriaselect
+            processMode: processMode,
+            ncStatus: ncStatus,
+            ncNumber: ncNumber,
+            saveMode: saveMode 
+        }
+        return this.saveInspection().then(result =>{  //JPC 4/7/16 ID#31949 Save any row data pending before generating NC just in case.
+            //Pass save object without criteria so that when NC generation is done ipnccriteriaselect can complete the inspection. 
+            this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
+            this.saveInspectionRowRequestDTO.ipCrit = [];
+            param.saveInspectionRowRequestDTO = this.saveInspectionRowRequestDTO;
+            this.$state.go('app.ipinspection.ipnccriteriaselect', {data: param}); 
+        });
+    }
+    //mwi 6/6/2016 - broke out from doInspectionComplete so the code could be called from multiple places
+    getAvailableNcCriteria(){
+        this.ncExists = false;
         //Create list of all failed criteria not already used in a NC.  
         var critList = this.specificCriteriaDTOList.filter(c =>{
             let serialAvailable = false;
@@ -438,9 +539,14 @@ class IpinspectiondetailController extends IpInspectionController{
                 }
                 serialAvailable = childNcsn <= 0;
             }
+            //mwi 6/6/2016 - set ncExists parameter to true if there is a NC associated to the criteria
+            if(c.childNcsn > 0){
+                this.ncExists = true;
+            }
             let criteriaHasNoChildNcsn = angular.isUndefined(c.childNcsn) || c.childNcsn == null || c.childNcsn <= 0; 
-            return c.defectCode && c.measureFailQty > 0 && (criteriaHasNoChildNcsn || serialAvailable);  //JPC 4/6/16 ID#31949
+            return c.defectCode && c.measureFailQty > 0 && (criteriaHasNoChildNcsn || serialAvailable) && !c.failed;  //JPC 4/6/16 ID#31949
         });
+        this.failedCritList = critList;
         var prevCrit = {};
         //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
         critList.forEach(c => {   
@@ -456,61 +562,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 c.consumed = false;   //Mark criteria as not yet used in a NC. 
                 this.failedCriteria.push(c); 
             }             
-        });
-        
-        $log.info("Failed criteria available for NC generation. NavToNcCriteriaSelect");
-        if(this.failedCriteria.length > 0){
-            const param = { 
-                ipDetailEntryStateParameters: this.entryStateParameters,
-                saveInspectionRowRequestDTO: null,
-                failedCriteria: this.failedCriteria,
-                ipRecordData: {
-                    serialList: this.data.serialList,
-                    isSerialized: this.isSerialized,
-                    lotQty: this.data.lotQty,
-                    businessUnit: this.data.businessUnit,
-                    loginId: this.data.loginId,  
-                    ipsn: this.data.ipsn,
-                    factoryCode: this.data.factoryCode, //JPC 4/12/16 ID#32343 use IP fields to create NC.
-                    location: this.data.location,
-                    programCode: this.data.programCode,
-                    workCenter: this.data.workCenter,
-                    contract: this.data.contract,
-                    commRefNum: this.data.commRefNum,
-                    project: this.data.project,
-                    partCriticalityCode: this.data.partCriticalityCode,
-                    drawingRev: this.data.drawingRev,
-                    ipSetup: {    //JPC 4/4/16 ID#32281 make sure it picks up the correct memo.
-                        reqCritApproval: this.data.ipSetup.reqCritApproval
-                    },
-                    ipTypeObj: {
-                        critRmrkToNc: this.data.ipTypeObj.critRmrkToNc,
-                        critInstToNc: this.data.ipTypeObj.critInstToNc,
-                        critInstHeaderToNc: this.data.ipTypeObj.critInstHeaderToNc,
-                        critRmrkHeaderToNc: this.data.ipTypeObj.critRmrkHeaderToNc 
-                    }
-                },
-                measurementRows: critList,
-                allCriteriaUsed: false 
-            }
-            return this.saveInspection().then(result =>{  //JPC 4/7/16 ID#31949 Save any row data pending before generating NC just in case.
-                //Pass save object without criteria so that when NC generation is done ipnccriteriaselect can complete the inspection. 
-                this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
-                this.saveInspectionRowRequestDTO.ipCrit = [];
-                param.saveInspectionRowRequestDTO = this.saveInspectionRowRequestDTO;
-                this.$state.go('app.ipinspection.ipnccriteriaselect', {data: param}); 
-            });       
-        } else {  //No Failed Criteria!  And no unused failed criteria. 
-            //Tell Server Inspection Complete. 
-            $log.info('IP Complete: No failed criteria or all failed criteria have been used in NC(s). Complete the IP.');
-            this.saveInspectionRowRequestDTO.isCompleting = true;
-            this.saveInspectionRowRequestDTO.qtyAccepted = this.data.lotQty;  //JPC 4/13/16 32326 set IP qtys
-            this.saveInspectionRowRequestDTO.qtyMrb = 0;                    //JPC 4/13/16 32326 set IP qtys
-            return this.saveInspection().then(result =>{
-                this.saveInspectionRowRequestDTO.isCompleting = false;            
-                this.NavBack();    //JPC 3/10/16 ID#31994
-            });                 
-        }            
+        });        
     }
     //check that all criteria have been given a attribute or measurement
     validateMeasureRecorded(row){    
@@ -1582,6 +1634,17 @@ class IpinspectiondetailController extends IpInspectionController{
     }
     setCriteriaFilterByIncomplete(doFilter){
         if (doFilter === true) {            
+            this.validateCriteria(); //mwi 6/6/2016 #31965   
+            $("#gridContainer").dxDataGrid('instance').filter(["failed", "=", true]);       
+            setTimeout(()=>{
+                $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes([0]);                       
+            }, 0);
+        } else {
+            $("#gridContainer").dxDataGrid('instance').clearFilter();       
+        }
+    }
+    //mwi 6/6/2016 - broke out from setCriteriaFilterByIncomplete so the code could be called from multiple places
+    validateCriteria(){
             this.specificCriteriaDTOList.forEach(row =>{
                 row.failed = false;
                 if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {  //JPC 5/2/16 ID#32409
@@ -1626,14 +1689,7 @@ class IpinspectiondetailController extends IpInspectionController{
                     }
                 }
             });        
-            $("#gridContainer").dxDataGrid('instance').filter(["failed", "=", true]);       
-            setTimeout(()=>{
-                $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes([0]);                       
-            }, 0);
-        } else {
-            $("#gridContainer").dxDataGrid('instance').clearFilter();       
         }
-    }
     calculateInspectionPassAndNcrQtysFromCriteria() {  //JPC 4/8/16 ID#32175 
         //Update inspection qtys.  Organize criteria by serial number
         let critList = [];
@@ -2141,6 +2197,104 @@ class IpinspectiondetailController extends IpInspectionController{
             }
         })
     }
+    //mwi 6/6/2016 #31965 - if there are existing open nonconformances associated to the inspection, prompt the user
+    //to add the new failed criteria to an existing nonconformance.
+    promptForNcCreation(saveMode){
+        $log.info('IpInspectionDetailController::promptForNcCreation()');
+        
+        this.saveMode = saveMode;
+
+        this.createNcPromptGridConfiguration = this.renderCreateNcPromptGrid();
+        setTimeout(()=>{
+            $("#CreateNcPromptGridContainer").dxDataGrid('instance').selectRowsByIndexes(0);  
+        }, 250); 
+        angular.element('#CreateNcPrompt').modal('show');
+    }
+    //mwi 6/6/2016 #31965 - if the user clicks the add to existing button on the promptForNcCreation popup, 
+    //get the NC data for the selected row and opent the ipnccriteriaselect screen in update mode
+    addToExistingNc(){
+        angular.element('#CreateNcPrompt').modal('hide');
+        let rows = $('#CreateNcPromptGridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let currentRow = rows[0];
+        setTimeout(()=>{
+            this.openIpNcCriteriaSelect("update", currentRow.ncStatus, currentRow.ncnumber, this.saveMode);
+        }, 250);
+            
+    }
+    //mwi 6/6/2016 #31965 - if the user clicks cancel on the promptForNcCreation popup, just save the inspection
+    createNcPromptCancelClick(){
+        $log.info("createNcPromptCancelClick");
+        angular.element('#CreateNcPrompt').modal('hide');
+        setTimeout(()=>{
+            this.saveInspection().then(result =>{
+                if(!this.StopNav){
+                    this.NavBack();        
+                } else{
+                    this.StopNav = false;
+                }              
+            })      
+        }, 250);
+              
+    }
+    //mwi 6/6/2016 #31965 - if the user is saving the inspection and chooses not to create a nonconformance, just hide the popup window and refresh the inspection
+    clickCreateNcQuestionCancel() {
+        $log.info("clickCreateNcQuestionCancel");
+        angular.element('#CreateNcQuestion').modal('hide');
+        setTimeout(()=>{
+            this.saveInspection().then(result =>{
+                if(!this.StopNav){
+                    this.NavBack();        
+                } else{
+                    this.StopNav = false;
+                }              
+            })      
+        }, 250);
+    }
+    //mwi 6/6/2016 #31965 - if the user is saving the inspection and chooses to create a nonconformance, if an NC is associated to the 
+    //inspection get the information for any open NCs and prompt the user to select on to add the failed criteria to.
+    //If there are no associated NCs then just open the ipnccriteriaselect screen so the user can create a new nonconformance.     
+    clickCreateNcQuestionOk() {
+        $log.info("clickCreateNcQuestionOk");
+        angular.element('#CreateNcQuestion').modal('hide');
+        if(this.ncExists){
+          this.ipDetailService.getOpenNcData(this.data.ipsn, this.data.businessUnit).then(result => {
+              if(result.nonconformanceList.length > 0){
+                   this.openNcData = result.nonconformanceList;
+                   this.promptForNcCreation("save");    
+              } else{
+                    setTimeout(()=>{
+                        this.openIpNcCriteriaSelect("save", null, null, "save");
+                    }, 250);    
+              }              
+          })    
+        } else {
+            setTimeout(()=>{
+                this.openIpNcCriteriaSelect("save", null, null, "save");
+            }, 250);
+        }
+    }
+    //mwi 6/6/2016 #31965 - get the grid setup information for the CreateNcPrompt popup.
+    renderCreateNcPromptGrid() {
+
+        var gridConfig = {
+            bindingOptions: {
+                dataSource: 'vm.openNcData'
+            },
+            columns: this.ipDetailService.getCreateNcPromptColumns(),
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            editing: {
+                mode: 'cell',
+                allowUpdating: false
+            },
+            paging: {pageSize: 5},
+            wordWrapEnabled: true,
+            selection: {mode: 'single'},
+        };
+        return gridConfig;
+    }
+    
     //JPC 4/10/16 ID#31953 set red-borders on required fields using types/setup parameters and business rules. 
     setupRedborders() {
         let canEdit = this.gridCanEdit;

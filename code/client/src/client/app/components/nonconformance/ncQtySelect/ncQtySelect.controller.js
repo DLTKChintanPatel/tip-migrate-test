@@ -80,8 +80,9 @@ class NcQtySelectController extends NonConformanceController {
                     inspectionQty: this.inspectionQty,
                     ncQty: this.ncQty
                 };
-            }   
-            if (this.fromIP && this.canCompleteIP()) {  //JPC 4/7/16 ID#31949 
+            }  
+            //mwi 6/6/2106 #31965 - added check for saveMode - we only want to run this code if we are trying to complete the inspection
+            if (this.fromIP && this.canCompleteIP() && this.ipStateData.saveMode == "complete") {  //JPC 4/7/16 ID#31949 
                 this.completeIP();
             }         
             this.navigateToCreate(null, this.nonconformanceListDto, null, this.ipStateData);

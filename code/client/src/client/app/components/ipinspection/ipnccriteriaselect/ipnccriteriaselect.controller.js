@@ -12,6 +12,15 @@ class IpnccriteriaselectController extends NonConformanceController {
         this.ipRecordData = $stateParams.data.ipRecordData;
         this.measurementRows = $stateParams.data.measurementRows;
         this.failedCriteria = $stateParams.data.failedCriteria;
+        //mwi 6/6/2016 #31965 - added new parameters
+        this.processMode = $stateParams.data.processMode;
+        this.ncStatus = $stateParams.data.ncStatus;
+        this.ncNumber = $stateParams.data.ncNumber; 
+        this.saveMode = $stateParams.data.saveMode;
+        //mwi 6/6/2016 #31965 - if we are in update mode, change the caption of the Create Nc button
+        if(this.processMode == "update"){
+            document.getElementById('createOrUpdateNc').textContent = "Update Nc";    
+        }
         //If we are looping back from NC Create, exculde NCs already used. 
         let unUsed = this.failedCriteria.filter(row =>{
             return row.consumed === false;
@@ -261,16 +270,17 @@ class IpnccriteriaselectController extends NonConformanceController {
                     this.warningMessage = response.message;
                     angular.element('#warningMess').modal('show');                    
                 } else {
-                    this.createNC(uniqueCriteriaList, response.data);                    
+                    this.createNC(uniqueCriteriaList, response.data);                        
                 }
             });                                
         } else {
-            this.createNC(uniqueCriteriaList, null);                
+            this.createNC(uniqueCriteriaList, null);
         }
     }    
     createNC(uniqueCriteriaList, instructionsList){
         //JPC 4/7/16 ID#31949 If all criteria are used then complete the IP.  Nonserialized is handled in ncQtySelect.
-        if (this.isSerialized && this.entryStateParams.allCriteriaUsed) {
+        //mwi 6/6/2106 #31965 - added check for saveMode - we only want to run this code if we are trying to complete the inspection
+        if (this.isSerialized && this.entryStateParams.allCriteriaUsed && this.saveMode == "complete") {
             this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
             this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;                   
             this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
@@ -380,7 +390,12 @@ class IpnccriteriaselectController extends NonConformanceController {
             drawingRev: this.ipRecordData.drawingRev
         }
         if (this.isSerialized) {
-            this.navigateToCreate(null, nonconformanceListDto, null, this.entryStateParams);                                    
+            //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
+            if(this.processMode == "update"){
+                this.updateNC(defects, traceableElements, nonconformanceListDto);
+            } else{
+                this.navigateToCreate(null, nonconformanceListDto, null, this.entryStateParams);
+            }                                    
         } else {
             //JPC 4/15/16 ID#32326 If non-serialized then 
             // for a single criteria fail, the nc's qty nc is the fail qty of the single criteria. 
@@ -394,8 +409,33 @@ class IpnccriteriaselectController extends NonConformanceController {
                     nonconformanceListDto.ncQty = this.ipRecordData.lotQty;
                 }
             }
-            this.navigateToQtySelect(nonconformanceListDto, this.entryStateParams); 
+            //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the Qty Select Screen
+            if(this.processMode == "update"){
+                this.updateNC(defects, null, nonconformanceListDto);
+            } else{
+                this.navigateToQtySelect(nonconformanceListDto, this.entryStateParams);
+            } 
         }
+    }
+    //mwi 6/6/2016
+    updateNC(defects, traceableElements, nonconformanceListDto){
+        if(this.ncStatus == "NEW"){
+            //mwi 6/6/2016 #31965 - if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
+            this.dataService.appendToNonconformance(this.ncNumber, this.ipRecordData.businessUnit, this.ipRecordData.ipsn, defects, traceableElements).then(response =>{
+                if(response){
+                    this.navigateToCreate(null, nonconformanceListDto, null, this.entryStateParams); 
+                }
+            })
+        } else{
+            //mwi 6/6/2016 #31965 - if we are updating a non-NEW NC, we need to reverse the NC to status NEW, then add the new defects and serial, then opent the NC Create screen
+            this.dataService.reverseNonconformance(this.ncNumber, this.ipRecordData.businessUnit).then(response =>{
+                if(response){
+                     this.dataService.appendToNonconformance(this.ncNumber, this.ipRecordData.businessUnit, this.ipRecordData.ipsn, defects, traceableElements).then(response =>{
+                         this.navigateToCreate(null, nonconformanceListDto, null, this.entryStateParams);    
+                     })
+                }
+            })
+        }    
     }
     onclickCancel() {  //JPC 4/7/16 ID#31949
         this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.entryStateParams.ipDetailEntryStateParameters });  

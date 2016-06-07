@@ -2,8 +2,9 @@
 import $log from 'hlog';
 
 class IpDetailService {
-    constructor(dataService) {
+    constructor(dataService, $q) {
         this.dataService = dataService;
+        this.$q = $q;
     }
     saveInspection(saveRequest, hideLoadPanel) {
         return this.dataService.saveInspection(saveRequest, hideLoadPanel).then(result => result.data);   
@@ -178,12 +179,46 @@ class IpDetailService {
             }
         ];
     }
+    //mwi 6/6/2016 #31965 - get the nc list information for any open NCs associated to the inspection
+    getOpenNcData(ipsn, businessUnit){
+        var deferred = this.$q.defer();
+        this.dataService.getOpenNcData(ipsn, businessUnit).then(response => {
+            deferred.resolve(response.data);
+        });
+        return deferred.promise;
+    }
+    //mwi 6/6/2016 #31965 - setup the columns for the CreateNcPrompt popup grid
+    getCreateNcPromptColumns(){
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Serial Number',
+                dataField: 'sn'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'NC Number',
+                dataField: 'ncnumber'
+            },{
+                alignment: "center",
+                allowEditing: false,
+                caption: 'NC Summary',
+                dataField: 'ncSummary'
+            },{
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Status',
+                dataField: 'ncStatus'
+            }
+        ];
+    }
 
-    static factory(dataService) {
-        return new IpDetailService(dataService);
+    static factory(dataService, $q) {
+        return new IpDetailService(dataService, $q);
     }
 }
 
-IpDetailService.factory.$inject = ['dataService'];
+IpDetailService.factory.$inject = ['dataService', '$q'];
 
 export default IpDetailService;
