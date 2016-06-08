@@ -2134,7 +2134,7 @@ class IpinspectiondetailController extends IpInspectionController{
                             row.measurePassQty = row.passQty;
                             row.measureFailQty = row.failQty;
                         } else {
-                            if(row.measure) {
+                            if(angular.isNumber(row.measure)) {
                                 const measurementPassed = this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.toleranceType);
                                 row.measurePassQty = measurementPassed ? 1 : 0;
                                 row.measureFailQty = measurementPassed ? 0 : 1;                                
