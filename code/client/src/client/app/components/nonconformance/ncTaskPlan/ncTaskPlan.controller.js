@@ -234,7 +234,8 @@ class NcTaskPlanController extends NonConformanceController {
                 dataField: 'dateExtended',
                 allowEditing: false,
                 cssClass: 'readonly',
-                caption: 'Date Extended'
+                caption: 'Date Extended',
+                dataType: 'date'
             }, {
                 alignment: 'center',
                 dataField: 'dateCompleted',
