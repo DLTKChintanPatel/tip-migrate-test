@@ -32,7 +32,7 @@ class NonConformanceController extends ComponentController {
         this.navigateBackToIP = (data) => {
             $log.info('navigateBackToIP', data);
             if (angular.isDefined(data.allCriteriaUsed) && data.allCriteriaUsed === true){
-                this.$state.go('app.ipinspection.ipinspectionlist', { data: data });                
+                this.$state.go('app.ipinspection.ipinspectiondetail', { data: data.ipDetailEntryStateParameters });                
             } else {
                 this.$state.go('app.ipinspection.ipnccriteriaselect', { data: data });                
             }
