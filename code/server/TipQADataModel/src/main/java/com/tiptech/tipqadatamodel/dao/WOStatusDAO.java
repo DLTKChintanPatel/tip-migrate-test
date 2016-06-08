@@ -34,7 +34,7 @@ public class WOStatusDAO extends BaseDAO{
             sql.append("    FROM G_ITEM_MASTER \n");
             sql.append("    WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
             sql.append("    AND BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit)) \n");
-            sql.append("    AS PART_DESC, N.NCNUMBER, N.NC_STATUS \n");
+            sql.append("    AS PART_DESC, N.NCNUMBER, N.NC_STATUS, IP.TYPE_CODE \n");
             sql.append("FROM IP_RECORD IP \n");
             if (serials != null){
                 sql.append("INNER JOIN IP_TRANSACT T ON (IP.IPSN = T.IPSN AND IP.BUSINESS_UNIT = T.BUSINESS_UNIT) \n");

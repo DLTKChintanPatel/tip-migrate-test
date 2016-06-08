@@ -22,6 +22,7 @@ public class WOIPRecordsDTO {
     private String partDesc;
     private String ncNumber;
     private String ncStatus;
+    private String ipType;
     
     public WOIPRecordsDTO() {
         super();
@@ -60,6 +61,7 @@ public class WOIPRecordsDTO {
         this.partDesc = (String)queryResponse[11];
         this.ncNumber = (String)queryResponse[12];
         this.ncStatus = (String)queryResponse[13];
+        this.ipType = (String)queryResponse[14];
     }
 
     public String getSerialNum() {
@@ -172,5 +174,13 @@ public class WOIPRecordsDTO {
 
     public void setNcStatus(String ncStatus) {
         this.ncStatus = ncStatus;
+    }
+    
+    public String getipType() {
+        return ipType;
+    }
+
+    public void setIPType(String ipType) {
+        this.ipType = ipType;
     }
 }
