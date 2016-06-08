@@ -2295,7 +2295,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 mode: 'cell',
                 allowUpdating: false
             },
-            paging: {pageSize: 5},
+            paging: {pageSize: 3},
             wordWrapEnabled: true,
             selection: {mode: 'single'},
         };
