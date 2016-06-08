@@ -373,6 +373,37 @@ class DataService {
         return this.doPut('memo', qryParms, true);
     }
     
+    //mwi 6/6/2016 #31965 - returns a list of open Nonconformances linked to the inspection
+    getOpenNcData(ipsn, businessUnit){
+        const request = new NonconformanceListRequestDto();
+        request.ipsn = ipsn;
+        request.businessUnit = businessUnit;
+        request.masterBusinessUnit = this.getUser().getUserData()['masterBusinessUnit']; 
+        
+        return this.doPut('getOpenNcData', request, true);    
+    }
+    
+    //mwi 6/6/2016 #31965
+    reverseNonconformance(ncNumber, businessUnit){
+        const params = {
+            ncnumber: ncNumber,
+            businessUnit: businessUnit
+        };
+        return this.doPut('reverseNonconformance', params, true);
+    }
+    
+    //mwi 6/6/2016 #31965    
+    appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements){
+        const params = {
+            ncnumber: ncNumber,
+            businessUnit: businessUnit,
+            modLinkSn: ipsn, 
+            defects: defects,
+            traceableElements: traceableElements
+        };
+        return this.doPut('appendToNonconformance', params, true);
+    }
+    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

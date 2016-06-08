@@ -137,8 +137,9 @@ class NcCreateController extends NonConformanceController {
                 "serials": [],
                 "isTextRevised": 'F'
             };
-            
-            if (!this.fromNCList && !this.fromWOStatus) {
+            //mwi 6/6/2016 #31965 - added processMode check.  If we are trying to update an existing NC, we do not need
+            //to populate all of the NC creation fields.
+            if (!this.fromNCList && !this.fromWOStatus && !(this.ipStateData.processMode == "update")) {
                 //Only some fields need to be filled in.  The server create method populates many.
                 this.ncData.businessUnit = this.businessUnit;
                 this.ncData.ncType = this.hostData.ncType;
@@ -298,10 +299,12 @@ class NcCreateController extends NonConformanceController {
                 //     "ncnumber" : this.ncParam.ncnumber
                 // }).then(data =>{
                 //     if(data.success){
+                //mwi 6/6/2016 #31965 - populate the ncnumber based on where we have the value    
+                var ncnumber = this.ncParam.ncnumber == null ? this.ipStateData.ncNumber : this.ncParam.ncnumber;     
                 this.getNCData({
                     "businessUnit": this.businessUnit,
                     "loginId": this.loginId,
-                    "ncnumber": this.ncParam.ncnumber
+                    "ncnumber": ncnumber
                 }).then(data => {
                     this.isLoaded = true;
                 });
