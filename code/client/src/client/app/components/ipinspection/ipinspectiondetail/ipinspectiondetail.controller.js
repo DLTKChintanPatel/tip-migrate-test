@@ -211,20 +211,24 @@ class IpinspectiondetailController extends IpInspectionController{
     saveButtonClick() {
         if(!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
             this.saveInspection().then(result => {
-                //mwi 6/62016 #31965 - after we save the record, check to see
-                //if we have any valid criteria with defect codes assigned.
-                //if so, ask the user if they want t create a nonconformance.
-                this.validateCriteria();
-                this.getAvailableNcCriteria();
-                if(this.failedCriteria.length > 0){
-                    angular.element('#CreateNcQuestion').modal('show');              
-                }
-                else{
-                    if(!this.StopNav){
-                        this.NavBack();       //JPC 3/10/16 ID#31994 
-                    } else{
-                        this.StopNav = false;
-                    }              
+                //mwi 6/7/2016 #31965 - check to see if we are already displaying a modal.  
+                //We don't want to display another modal or navigate the screen if a modal is already showing
+                if(!(angular.element('#warningMess').data('bs.modal') || {}).isShown){
+                    //mwi 6/6/2016 #31965 - after we save the record, check to see
+                    //if we have any valid criteria with defect codes assigned.
+                    //if so, ask the user if they want t create a nonconformance.
+                    this.validateCriteria();
+                    this.getAvailableNcCriteria();
+                    if(this.failedCriteria.length > 0){
+                        angular.element('#CreateNcQuestion').modal('show');              
+                    }
+                    else{
+                        if(!this.StopNav){
+                            this.NavBack();       //JPC 3/10/16 ID#31994 
+                        } else{
+                            this.StopNav = false;
+                        }              
+                    }
                 }
             })
         } else {
@@ -1703,12 +1707,15 @@ class IpinspectiondetailController extends IpInspectionController{
                     return (c.serialNumber === serial.serialNum)  
                 });                        
                 if(critList.length > 0){
-                    const oneFailed = critList.some(r => r.measureFailQty > 0);
+                    //mwi 6/7/2016 #31965 - added check for childNcsn and mrpStatus.  If we have already completed an NC with an
+                    //Accepted status, we don't want to set the NCR qty back unless there are additional fails without an Accepted NC
+                    const oneFailed = critList.some(r => r.measureFailQty > 0 && !(r.childNcsn > 0 && serial.mrpStatus == "A"));
                     if(oneFailed){
                         qtyMrb += 1;
                         serial.mrpStatus = "N";
                     } else {
-                        const allPassed = critList.every(r => r.measurePassQty > 0);
+                        //mwi 6/7/2016 #31965 - added check for mepStatus.  If we have already accepted the serial, keep it accepted (don't set it back to Open)
+                        const allPassed = critList.every(r => r.measurePassQty > 0 || serial.mrpStatus == "A");
                         if(allPassed) {
                             qtyAcc += 1;
                             serial.mrpStatus = "A";                                   
