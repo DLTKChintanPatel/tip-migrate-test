@@ -9,7 +9,7 @@
         <name>TIP Technologies, Inc.</name>
     </organization>
     <properties>
-        <buildNumber>10.0.0-iFrame.01</buildNumber>
+        <buildNumber>10.0.0-iFrame.02</buildNumber>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <org.springframework-version>4.2.2.RELEASE</org.springframework-version>
         <spring-security-web-version>4.0.2.RELEASE</spring-security-web-version>
@@ -134,7 +134,7 @@
                     </compilerArguments>
                 </configuration>
             </plugin>
-          <!--  <plugin>
+            <!-- <plugin>
             <groupId>org.codehaus.mojo</groupId>
             <artifactId>buildnumber-maven-plugin</artifactId>
             <version>1.4</version>
@@ -147,14 +147,14 @@
                 </execution>
             </executions>
                <configuration>
-                   <format>1.0.{0, number}</format>
+                   <format>10.0.0-iFrame.{0,number}</format>
                    <items>
-                       <item>buildNumber0</item>
+                       <item>buildNumber</item>
                    </items>                     
                  <doCheck>false</doCheck>
                  <doUpdate>false</doUpdate>
                 </configuration>
-            </plugin> -->          
+            </plugin>  -->          
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
