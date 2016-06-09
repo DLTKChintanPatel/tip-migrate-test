@@ -55,6 +55,7 @@ class NcCreateController extends NonConformanceController {
             this.fromNcQtySelect = this.$state.previousState.name === 'app.nonconformance.ncqtyselect'; 
             this.ipStateData = this.$stateParams.ipStateData;  
             this.fromIP = this.ipStateData ? true : false;  //this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
+            this.processMode = this.ipStateData ? this.ipStateData.processMode : ""; //mwi 6/9/2016 #31965
             this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
             if (this.fromIP) {
                 this.isSerialized = this.ncParam.isSerialized;
@@ -139,7 +140,7 @@ class NcCreateController extends NonConformanceController {
             };
             //mwi 6/6/2016 #31965 - added processMode check.  If we are trying to update an existing NC, we do not need
             //to populate all of the NC creation fields.
-            if (!this.fromNCList && !this.fromWOStatus && !(this.ipStateData.processMode == "update")) {
+            if (!this.fromNCList && !this.fromWOStatus && !(this.processMode == "update")) {
                 //Only some fields need to be filled in.  The server create method populates many.
                 this.ncData.businessUnit = this.businessUnit;
                 this.ncData.ncType = this.hostData.ncType;
