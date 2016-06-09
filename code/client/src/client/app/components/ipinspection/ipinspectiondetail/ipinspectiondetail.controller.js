@@ -479,6 +479,11 @@ class IpinspectiondetailController extends IpInspectionController{
     //ncStatus is the status of the NC we want to update, ncNumber is the number of the NC we want to update, and saveMode
     //is used to indicate if we are saving the inspection or trying to complete the inspection.
     openIpNcCriteriaSelect(processMode, ncStatus, ncNumber, saveMode){
+        //mwi 6/8/2016 #31965 - check to see if there are any criteria that have not passed validation 
+        let critList = [];
+        critList = this.specificCriteriaDTOList.filter(c =>{
+            return (c.failed == true);
+        });
         const param = { 
             ipDetailEntryStateParameters: this.entryStateParameters,
             saveInspectionRowRequestDTO: null,
@@ -511,6 +516,9 @@ class IpinspectiondetailController extends IpInspectionController{
             },
             measurementRows: this.failedCritList,
             allCriteriaUsed: false,
+            //mwi 6/8/2016 #31965 - used in the nc create screens to determine if we can complete the inspection
+            //we do not want to complete the inspection if we have not processed all of the criteria
+            allCriteriaProcessed: critList.length == 0, 
             //mwi 6/6/2016 - added new parameters for use in ipnccriteriaselect
             processMode: processMode,
             ncStatus: ncStatus,

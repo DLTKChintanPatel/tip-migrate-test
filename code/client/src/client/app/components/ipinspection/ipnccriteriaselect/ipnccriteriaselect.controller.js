@@ -35,8 +35,8 @@ class IpnccriteriaselectController extends NonConformanceController {
 
         super.activate();
 
-        if (!this.isSerialized) {  //For Non-serialized W/O all criteria are used to generate the NC. 
-            this.entryStateParams.allCriteriaUsed = true;
+        if (!this.isSerialized) {  //For Non-serialized W/O all criteria are used to generate the NC.
+            this.entryStateParams.allCriteriaUsed = true; 
             this.selectedCriteria = angular.merge([], this.failedCriteria);
             this.generateNC();
         } else {
@@ -279,8 +279,8 @@ class IpnccriteriaselectController extends NonConformanceController {
     }    
     createNC(uniqueCriteriaList, instructionsList){
         //JPC 4/7/16 ID#31949 If all criteria are used then complete the IP.  Nonserialized is handled in ncQtySelect.
-        //mwi 6/6/2106 #31965 - added check for saveMode - we only want to run this code if we are trying to complete the inspection
-        if (this.isSerialized && this.entryStateParams.allCriteriaUsed && this.saveMode == "complete") {
+        //mwi 6/6/2106 #31965 - added check for allCriteriaProcessed - we only want to run this code if we have populated all the criteria in the inspection
+        if (this.isSerialized && this.entryStateParams.allCriteriaUsed && this.entryStateParams.allCriteriaProcessed) {
             this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
             this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;                   
             this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;

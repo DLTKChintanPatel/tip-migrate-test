@@ -86,8 +86,8 @@ class NcQtySelectController extends NonConformanceController {
                     ncQty: this.ncQty
                 };
             }  
-            //mwi 6/6/2106 #31965 - added check for saveMode - we only want to run this code if we are trying to complete the inspection
-            if (this.fromIP && this.canCompleteIP() && this.ipStateData.saveMode == "complete") {  //JPC 4/7/16 ID#31949 
+            //mwi 6/6/2106 #31965 - added check for allCriteriaProcessed - we only want to run this code if we have populated all the criteria in the inspection
+            if (this.fromIP && this.canCompleteIP() && this.ipStateData.allCriteriaProcessed) {  //JPC 4/7/16 ID#31949 
                 this.completeIP();
             }  
             //mwi 6/7/2016 #31965 - call updateNC to update an existing Nc if we are in update mode
