@@ -310,7 +310,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT CREATE_SN_TRANS_RECORD, CREATE_TRACEABLE_TRANS_RECORD, CREATE_WORKORDER_TRANS_RECORD \n");
+        sql.append("SELECT CREATE_SN_TRANS_RECORD, CREATE_TRACEABLE_TRANS_RECORD, CREATE_WORKORDER_TRANS_RECORD, REQ_RESULT_TEXT \n");
         sql.append("FROM IP_TYPE \n");
         sql.append("WHERE TYPE_CODE = ( \n");
         sql.append("  SELECT TYPE_CODE \n");
@@ -380,6 +380,34 @@ public class NonconformanceClosureDAO extends BaseDAO{
             Exception exception = new Exception(e);
             throw exception;
         }
+    }
+    
+    //mwi 6/9/2015 #31965 - check to see if there are criteria that have not been completed.
+    public BigDecimal getOpenCriteriaCount(Long ipsn, String businessUnit, String reqResultText){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("Select count(*) ");
+        sql.append("From IP_RESULT ");
+        sql.append("Where IPSN = :IPSN ");
+        sql.append("  and BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append("  and CRIT_CODE Not In (Select CRIT_CODE ");
+        sql.append("  From IP_RESULT ");
+        sql.append("  Where IPSN = :IPSN ");
+        sql.append("  and BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append("  and ((PASS_QTY > 0 ) ");
+        sql.append("  or (FAIL_QTY > 0 and CHILD_NCSN is not null)) ");
+        if(!"N".equals(reqResultText)){
+            sql.append(" and RESULT_MTSN > 0)");
+        } else{
+            sql.append(")");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("IPSN", ipsn);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        BigDecimal count = (BigDecimal) query.uniqueResult();
+        return count;
+                
     }
 
 }
