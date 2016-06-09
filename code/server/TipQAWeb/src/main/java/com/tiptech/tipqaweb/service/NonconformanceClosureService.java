@@ -29,6 +29,9 @@ import com.tiptech.tipqaweb.dto.NonconformCloseSaveRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseSaveResponseDTO;
 import com.tiptech.tipqaweb.dto.NonconformProcessToCloseRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformProcessToCloseResponseDTO;
+import com.tiptech.tipqaweb.dto.SaveInspectionRowRequestDTO;
+import com.tiptech.tipqaweb.dto.SerialDTO;
+import com.tiptech.tipqaweb.dto.SerialNumberSaveDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -192,6 +195,7 @@ public class NonconformanceClosureService {
         String notifyAuthorWhenCls = request.getNotifyAuthorWhenCls();
         String ncWhoResp = request.getNcWhoResp();
         String ncInspector = request.getNcInspector();
+        boolean canCloseIP = false;
         //If task plan is not complete, we can not continue.
         if (!nonconformanceClosureDAO.isTaskPlanComplete(businessUnit, masterBusinessUnit, ncsn)){
             response.setSuccess("F");
@@ -225,6 +229,13 @@ public class NonconformanceClosureService {
                 //Lock the record:
                 recordLockingService.lockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
                 IpRecord ipInspection = inspectionDAO.getIpRecord(businessUnit, nonconformToUpdate.getModLinkSn());
+                //mwi 6/9/2015 #31965 - If the inspection is not already completed, check to see if we can complete it
+                if(!"C".equals(ipInspection.getInspStatus())){
+                    BigDecimal openNcCount = nonconformanceClosureDAO.getOpenCriteriaCount(nonconformToUpdate.getModLinkSn(), businessUnit, ipTypeParameters[3]);
+                    if(openNcCount.compareTo(new BigDecimal(0)) == 0){
+                        canCloseIP = true;
+                    }
+                }
                 if ("T".equals(ipInspection.getIsSerialized())){
                     List<String[]> affectedSerials = nonconformanceClosureDAO.getAffectedNCSerials(businessUnit, masterBusinessUnit, ncsn);
                     long scrap = 0, accept = 0, mrb = 0;
@@ -273,6 +284,11 @@ public class NonconformanceClosureService {
                     ipInspection.setInspBy(loginId);
                     ipInspection.setDateModified(utilDAO.getDBCurrentDate());      
                 }
+                //mwi 6/9/2016 #31965 - if we can complete the inspection, set the Date Completed and the Inspection Status
+                if(canCloseIP){
+                    ipInspection.setDateCompleted(utilDAO.getDBCurrentDate());
+                    ipInspection.setInspStatus("C");
+                }
                 //Commit any changed to ipInspection.
                 nonconformanceClosureDAO.commitChanges(ipInspection);
                 if (nonconformanceClosureDAO.queryRecordAudit(businessUnit, nonconformToUpdate.getModLinkSn(), ipInspection.getRevision()) == null){
@@ -280,6 +296,35 @@ public class NonconformanceClosureService {
                 }
                 recordLockingService.unLockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
                 recordAgingInfo();//Unimplemented stub.
+                
+                //mwi 6/9/2016 #31965 - if we can complete the inspection, set up the data objects and write out a G_HOST_TRANS/DISP record.
+                if(canCloseIP){
+                    SaveInspectionRowRequestDTO inspectionRow = new SaveInspectionRowRequestDTO();
+                    List<IpTransact> ipTransacts = inspectionDAO.getIpTransactsByMRP(ipInspection.getIpsn(), ipInspection.getBusinessUnit(), "");
+                    List<SerialNumberSaveDTO> snList = new ArrayList();
+                    for (IpTransact ipTransact: ipTransacts) {
+                        SerialNumberSaveDTO serialNumberDto = new SerialNumberSaveDTO();
+                        serialNumberDto.setSerialNum(ipTransact.getSerialNum());
+                        serialNumberDto.setMrpStatus(ipTransact.getMrpStatus());
+                        serialNumberDto.setIpTransactSn(ipTransact.getIpTransactSn());
+                        snList.add(serialNumberDto);
+                    }
+                    inspectionRow.setIpsn(ipInspection.getIpsn());
+                    inspectionRow.setIsCompleting(true);
+                    inspectionRow.setIsSaving(true);
+                    inspectionRow.setIsCriteriaRowSaving(false);
+                    inspectionRow.setInspStatus(ipInspection.getInspStatus());
+                    inspectionRow.setQtyAccepted(ipInspection.getQtyAccepted());
+                    inspectionRow.setQtyRejected(ipInspection.getQtyRejected());
+                    inspectionRow.setQtyMrb(ipInspection.getQtyMrb());
+                    inspectionRow.setWhoModified(ipInspection.getWhoModified());
+                    inspectionRow.setDateModified(ipInspection.getDateModified());
+                    inspectionRow.setHostOrderNumber(ipInspection.getHostOrderNumber());
+                    inspectionRow.setInspBy(ipInspection.getInspBy());
+                    inspectionRow.setSerialNumbers(snList);
+       
+                    inspectionService.saveGHostTrans(inspectionRow, ipInspection);
+                }
             }       
         }
         nonconformToUpdate.setLastEscLoginid("");
