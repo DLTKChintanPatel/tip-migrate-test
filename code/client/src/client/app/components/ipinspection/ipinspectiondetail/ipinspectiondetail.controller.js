@@ -1815,7 +1815,10 @@ class IpinspectiondetailController extends IpInspectionController{
     }
 
     clearStandardRemarkModalValue(){
-        this.standardRemarkModalValue=null;
+      //  this.standardRemarkModalValue=null; //bk 6/10/16 ID#32272
+    }
+    setupFirstRowHighlightClick(){
+        $("#standardRemarkGridContainer").dxDataGrid('instance').selectRowsByIndexes(0); //bk 6/10/16 ID#32272
     }
 
     renderStandardRemarkGrid() {
@@ -1831,6 +1834,9 @@ class IpinspectiondetailController extends IpInspectionController{
             editing: {
                 mode: 'cell',
                 allowUpdating: false
+            },
+             onContentReady: (e) => {      
+                 e.component.selectRowsByIndexes(0);
             },
             paging: {pageSize: 3},
             wordWrapEnabled: true,
