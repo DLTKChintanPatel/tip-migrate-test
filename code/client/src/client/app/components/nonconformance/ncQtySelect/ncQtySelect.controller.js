@@ -10,10 +10,11 @@ class NcQtySelectController extends NonConformanceController {
         this.entryStateParams = $stateParams;
         this.nonconformanceListDto = $stateParams.nonconformanceListDto;
         this.ipStateData = $stateParams.ipStateData;
+        this.processMode = this.ipStateData ? this.ipStateData.processMode : ""; // bk 6/10/2016 ID#32845
         this.fromIP = $stateParams.ipStateData != null;
         
         //mwi 6/7/2016 #31965 - change the Create NC label caption to Update Nc if we are updating an existing nonconformance
-        if(this.ipStateData.processMode == "update"){
+        if(this.processMode == "update"){
             document.getElementById('createOrUpdateNc').textContent = "Update Nc";
         }
         
@@ -91,7 +92,7 @@ class NcQtySelectController extends NonConformanceController {
                 this.completeIP();
             }  
             //mwi 6/7/2016 #31965 - call updateNC to update an existing Nc if we are in update mode
-            if(this.ipStateData.processMode == "update"){
+            if(this.processMode == "update"){
                 super.updateNC(this.nonconformanceListDto.defects, this.nonconformanceListDto.traceableElements, this.nonconformanceListDto, this.ipStateData.ncStatus, this.ipStateData.ncNumber, this.ipStateData.businessUnit, this.ipStateData.ipsn, this.ipStateData);    
             } else{       
                 this.navigateToCreate(null, this.nonconformanceListDto, null, this.ipStateData);
