@@ -247,6 +247,25 @@ public class InspectionService {
             }
 
             inspectionDAO.saveIpRecord(ipRecord);
+            
+            //mwi 6/14/2016 #32816 - lock the inspection when we create it
+            boolean recordLockOk = true;
+            String errorMessage = "";
+
+            RecordLockingResponseDTO recordLockingResponseDTO
+                    = recordLockingService.lockRecord(
+                            ipRecord.getIpsn(),
+                            "IP",
+                            inspectionListingRequestDTO.getLoginId(),
+                            inspectionListingRequestDTO.getBusinessUnit());
+
+            recordLockOk = recordLockingResponseDTO.isSuccess();
+            if (!recordLockOk) {
+                errorMessage = recordLockingResponseDTO.getMessage();
+                inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+            inspectionResponseDTO.setMessage(errorMessage);
+            
             inspectionResponseDTO.setIpsn(ipRecord.getIpsn());  //Update the response with the newly created IPSN. 
 
             IpTransact ipTransact = null;
