@@ -306,18 +306,24 @@ class TcDetailController extends TraceableConfigurationController {
     clickApproval(){
         $log.info("clickApproval");
         $("#gridContainer").dxDataGrid('instance').saveEditData();        
-        if (this.validateChanges()){
+        if (this.validateChanges()) {
             this.applyChanges(false);
-             //TODO need to finish ****************************************************************************************
-             //if ("SomeSkill" === this.traceConfig.getTcData().deviceApprSkillLevel){
+            if (this.traceConfig.getTcData().deviceApprSkillLevel) {
+                var hasSkill = this.traceConfig.getTcData().gSkillsToEmpList.some(skill =>{
+                    return skill.skillLevel === this.traceConfig.getTcData().deviceApprSkillLevel;
+                });
+            } else {
+                hasSkill = true;
+            }
+
+            if (hasSkill) {
                 this.$state.go("app.traceableconfiguration.tcdeviceapproval");
-             //}
-            //  else{
-            //     this.warningMessage = "You do not have the correct skill to complete this configuration.";
-            //     $("#gridContainer").dxDataGrid('instance').selectRows(itemFound.id, false);                
-            //     angular.element('#warningMess').modal('show');         
-            //  }
-       }
+            } else {
+               //  this.warningMessage = "You do not have the correct skill to complete this configuration.";
+                 this.warningMessage = "This Device Approval is not allowed. The Skill Level is not obtained or Skill is expired."; //bk 6/16/2016 ID# 32839//
+                 angular.element('#warningMess').modal('show');         
+            }
+        }
     };     
       
     clickComplete(){
@@ -871,6 +877,7 @@ class TcDetailController extends TraceableConfigurationController {
                     temp.allowChangeNontraceFields = data.allowChangeNontraceFields;
                     temp.allowLowerConfigInsert = data.allowLowerConfigInsert;
                     temp.deviceApprSkillLevel = data.deviceApprSkillLevel;
+                    temp.gSkillsToEmpList = data.gSkillsToEmpList; //bk 6/16/2016 
                     temp.useDevHistRecsOnly = data.useDevHistRecsOnly;  //JPC 5/3/16 ID#32538
                     this.traceConfig.addTcData(temp);
 
