@@ -2319,9 +2319,10 @@ class IpinspectiondetailController extends IpInspectionController{
     //JPC 4/10/16 ID#31953 set red-borders on required fields using types/setup parameters and business rules. 
     setupRedborders() {
         let canEdit = this.gridCanEdit;
-        
-        let r = this.data.ipTypeObj.reqResultText != "N";
-        this.validations.resultRemarks.required = r && canEdit;
+        if (this.data.ipTypeObj) {
+            let r = this.data.ipTypeObj.reqResultText != "N";
+            this.validations.resultRemarks.required = r && canEdit;
+        }
     }       
     clickHideWarning(){
         $log.info('clickHideWarning');
