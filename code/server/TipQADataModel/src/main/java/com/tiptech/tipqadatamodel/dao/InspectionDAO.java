@@ -663,7 +663,8 @@ public class InspectionDAO extends BaseDAO {
             String masterBusinessUnit, 
             String loginId, 
             String reqCritApproval,
-            String dfltKeyValue) throws Exception {
+            String dfltKeyValue,
+            String inspectionType) throws Exception {
         
         List<IpCriteriaIntfc> specificCriteriaDTOList = new ArrayList();
         String tableName = new String();
@@ -683,7 +684,8 @@ public class InspectionDAO extends BaseDAO {
                         processCodes, 
                         reqCritApproval, 
                         stepOrder,
-                        subStepOrder));
+                        subStepOrder,
+                        inspectionType));
 
         SQLQuery query = session.createSQLQuery(sql.toString());
 
@@ -705,7 +707,7 @@ public class InspectionDAO extends BaseDAO {
     }
 
     private String buildQueryCriteriaForSpecificCriteria(String[] processCodes, String reqCritApproval, Long stepOrder,
-            Long stepOrderSub) {
+            Long stepOrderSub, String inspectionType) {
 
         StringBuilder sb = new StringBuilder(1024);
 
@@ -747,7 +749,22 @@ public class InspectionDAO extends BaseDAO {
         }
 
         sb.append(" AND BUSINESS_UNIT in (:BUSINESS_UNIT, :MBU) ");
-        sb.append(" AND LOT_BY_LOT = 'T' ");
+        switch (inspectionType) {  //JPC 6/16/16  ID#32853
+            case "L": 
+                sb.append(" AND LOT_BY_LOT = 'T' ");
+                break;
+            case "E": 
+                sb.append(" AND ENGINEERING = 'T' ");
+                break;
+            case "R": 
+                sb.append(" AND REWORK = 'T' ");
+                break;
+            default: 
+                sb.append(" AND LOT_BY_LOT = 'T' ");
+                logger.error("InspectionType is not L, E, or R in get Specific Criteria.");
+                break;
+        }
+        
         sb.append(" order by DISPLAY_ORDER ");
 
         return sb.toString();
@@ -797,7 +814,8 @@ public class InspectionDAO extends BaseDAO {
             String reqCritApproval, 
             String criteriaType,
             String commRefNum, 
-            String partGroup) {
+            String partGroup,
+            String inspectionType) {
 
         return getCommonCriteria(
                 processCodes, 
@@ -808,7 +826,8 @@ public class InspectionDAO extends BaseDAO {
                 criteriaType,
                 commRefNum, 
                 partGroup, 
-                false);
+                false, 
+                inspectionType);
 
     }
 
@@ -821,7 +840,8 @@ public class InspectionDAO extends BaseDAO {
             String criteriaType,
             String commRefNum, 
             String partGroup, 
-            boolean processUsesOperationCode) {
+            boolean processUsesOperationCode,
+            String inspectionType) {
 
         List<IpCommCritIntfc> commonCriteriaList = new ArrayList();
         String tableName = new String();
@@ -836,7 +856,8 @@ public class InspectionDAO extends BaseDAO {
                 tableName, 
                 criteriaType, 
                 processUsesOperationCode, 
-                reqCritApproval);
+                reqCritApproval, 
+                inspectionType);
         
         SQLQuery query = session.createSQLQuery(sql);
 
@@ -865,7 +886,8 @@ public class InspectionDAO extends BaseDAO {
             String tableName, 
             String criteriaType, 
             boolean processUsesOperationCode, 
-            String reqCritApproval) {
+            String reqCritApproval,
+            String inspectionType) {
         
         StringBuilder sb = new StringBuilder(1024);
 
@@ -930,7 +952,22 @@ public class InspectionDAO extends BaseDAO {
             sb.append("                                  WHERE E.CRIT_CODE = c.CRIT_CODE  ");
             sb.append("                                    AND E.BUSINESS_UNIT = c.BUSINESS_UNIT )   ");
         }
-        sb.append("  AND c.LOT_BY_LOT = 'T' ");
+
+        switch (inspectionType) {  //JPC 6/16/16  ID#32853
+            case "L": 
+                sb.append(" AND c.LOT_BY_LOT = 'T' ");
+                break;
+            case "E": 
+                sb.append(" AND c.ENGINEERING = 'T' ");
+                break;
+            case "R": 
+                sb.append(" AND c.REWORK = 'T' ");
+                break;
+            default: 
+                sb.append(" AND c.LOT_BY_LOT = 'T' ");
+                logger.error("InspectionType is not L, E, or R in get Common Criteria.");
+                break;
+        }
 
         return sb.toString();
     }
@@ -982,15 +1019,30 @@ public class InspectionDAO extends BaseDAO {
         return query;
     }
 
-    public List<IpCriteriaIntfc> getDefaultCriteria(String businessUnit) {
+    public List<IpCriteriaIntfc> getDefaultCriteria(String businessUnit, String inspectionType) {
         List<IpCriteriaIntfc> criteriaList = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpCriteria.class);
         
         cr.add(Restrictions.eq("critCode", "DFLT"));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("lotByLot", "T"));
-
+        
+        switch (inspectionType) {  //JPC 6/16/16  ID#32853
+            case "L": 
+                cr.add(Restrictions.eq("lotByLot", "T"));
+                break;
+            case "E": 
+                cr.add(Restrictions.eq("engineering", "T"));
+                break;
+            case "R": 
+                cr.add(Restrictions.eq("rework", "T"));
+                break;
+            default: 
+                cr.add(Restrictions.eq("lotByLot", "T"));
+                logger.error("InspectionType is not L, E, or R in get Default Criteria.");
+                break;
+        }        
+        
         criteriaList = cr.list();
         return criteriaList;
     }

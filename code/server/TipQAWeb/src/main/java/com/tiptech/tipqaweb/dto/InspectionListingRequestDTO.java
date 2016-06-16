@@ -26,6 +26,7 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
     private String commRefNum;
     private String partGroup;
     private String attribute;
+    private String inspectionType;
 
     public InspectionListingRequestDTO() {
         super();
@@ -201,6 +202,14 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
         this.attribute = attribute;
     }
 
+    public String getInspectionType() {
+        return inspectionType;
+    }
+
+    public void setInspectionType(String inspectionType) {
+        this.inspectionType = inspectionType;
+    }
+    
     @Override
     public boolean validate() throws Exception {
         
@@ -213,10 +222,12 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
              * They are mandatory for IP Inspection request. 
              * Login ID has already been validated.
              * Lot Qty must be populated if there are no serial numbers. 
+             * InspectionType can be either blank, null, "L", "R", or "E".  First Article "F" is not supported. 
              */
             if ((getBusinessUnit() == null) || (orderNum == null) || (operation == null)
                     || (stepOrder == null) || (subStepOrder == null) //|| (serials == null)
-                    || (lotQty == null && (serials == null || serials.length == 0)) || (ipType == null)) {
+                    || (lotQty == null && (serials == null || serials.length == 0)) || (ipType == null)
+                    || ((inspectionType != null) && (!"".equalsIgnoreCase(inspectionType)) && (!"L".equalsIgnoreCase(inspectionType)) && (!"E".equalsIgnoreCase(inspectionType)) && (!"R".equalsIgnoreCase(inspectionType)))) {
                 StringBuffer message = new StringBuffer(500)
                         .append("IPInspection request expects a value for the following : ")
                         .append("\nReceived the values :")
@@ -227,7 +238,9 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
                         .append("\nSub-step order : " + subStepOrder)
                         //.append("\nSerials : " + ((serials != null) ? Arrays.toString(serials) : "null"))
                         .append("\nLot Quantity : " + lotQty)
-                        .append("\nIP Type : " + ipType);
+                        .append("\nIP Type : " + ipType)
+                        .append("\nInspection Type : " + inspectionType + ".  Accepted Inspection Type values are L, E, R, null or blank.");
+                
                 
                 throw new IllegalArgumentException(message.toString());
 
