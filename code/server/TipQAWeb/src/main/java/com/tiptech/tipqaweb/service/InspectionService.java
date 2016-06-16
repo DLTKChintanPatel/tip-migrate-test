@@ -247,6 +247,25 @@ public class InspectionService {
             }
 
             inspectionDAO.saveIpRecord(ipRecord);
+            
+            //mwi 6/14/2016 #32816 - lock the inspection when we create it
+            boolean recordLockOk = true;
+            String errorMessage = "";
+
+            RecordLockingResponseDTO recordLockingResponseDTO
+                    = recordLockingService.lockRecord(
+                            ipRecord.getIpsn(),
+                            "IP",
+                            inspectionListingRequestDTO.getLoginId(),
+                            inspectionListingRequestDTO.getBusinessUnit());
+
+            recordLockOk = recordLockingResponseDTO.isSuccess();
+            if (!recordLockOk) {
+                errorMessage = recordLockingResponseDTO.getMessage();
+                inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+            inspectionResponseDTO.setMessage(errorMessage);
+            
             inspectionResponseDTO.setIpsn(ipRecord.getIpsn());  //Update the response with the newly created IPSN. 
 
             IpTransact ipTransact = null;
@@ -749,7 +768,6 @@ public class InspectionService {
 
         
         inspectionResponseDTO.setInspStatus("S");
-        inspectionResponseDTO.setIpType("L");
         inspectionResponseDTO.setFromHost("F");
         inspectionResponseDTO.setSerializedFrmHst("F");
         inspectionResponseDTO.setIsLotControlled("F");
@@ -804,6 +822,20 @@ public class InspectionService {
                 ? null
                 : new Long(inspectionListingRequestDTO.getSubStepOrder()));
 
+        //JPC 6/16/16 ID#32853 determine the inspection type. 
+        String inspectionType = inspectionListingRequestDTO.getInspectionType();
+        if (StringUtils.isEmpty(inspectionType)) {
+            if (ipType != null) {
+                logger.debug("No inspection Type was set on request, so using IP Type default of " + ipType.getDfltNewInspType());
+                inspectionType = ipType.getDfltNewInspType();                
+            } else {
+                logger.error("ipType Object is null, setting Inspection Type to 'L' for criteria load.");
+                inspectionType = "L";
+            }
+        }
+        inspectionType = inspectionType.toUpperCase();
+        inspectionResponseDTO.setIpType(inspectionType);
+        
         List<IpCriteriaIntfc> ipCriteriaList = inspectionDAO.getSpecificCriteria(
                 inspectionListingRequestDTO.getProcessCodes(),
                 inspectionResponseDTO.getLotQty(),
@@ -818,7 +850,8 @@ public class InspectionService {
                 inspectionListingRequestDTO.getMasterBusinessUnit(),
                 inspectionListingRequestDTO.getLoginId(),
                 ipSetup.getReqCritApproval(),
-                ipSetup.getCleanDfltKeyValue());
+                ipSetup.getCleanDfltKeyValue(),
+                inspectionType);
 
         criteriaDTOList = filterSpecificCriteria(ipCriteriaList, inspectionResponseDTO.getLotQty(), ipType, inspectionListingRequestDTO.getBusinessUnit());
 
@@ -831,11 +864,11 @@ public class InspectionService {
              */
             criteriaFromThisPass.addAll(inspectionDAO.getCommonCriteria(inspectionListingRequestDTO.getProcessCodes(), inspectionListingRequestDTO.getBusinessUnit(), inspectionResponseDTO.getOperation(),
                     inspectionListingRequestDTO.getMasterBusinessUnit(), ipSetup.getReqCritApproval(), criteriaType.name(), inspectionResponseDTO.getCommRefNum(),
-                    inspectionResponseDTO.getPartGroup(), true));
+                    inspectionResponseDTO.getPartGroup(), true, inspectionType));
 
             criteriaFromThisPass.addAll(inspectionDAO.getCommonCriteria(inspectionListingRequestDTO.getProcessCodes(), inspectionListingRequestDTO.getBusinessUnit(), null,
                     inspectionListingRequestDTO.getMasterBusinessUnit(), ipSetup.getReqCritApproval(), criteriaType.name(), inspectionResponseDTO.getCommRefNum(),
-                    inspectionResponseDTO.getPartGroup()));
+                    inspectionResponseDTO.getPartGroup(), inspectionType));
 
             criteriaDTOList.addAll(loadCommonCriteria(criteriaFromThisPass, criteriaType, inspectionResponseDTO.getLotQty(), ipType, inspectionListingRequestDTO.getBusinessUnit()));
         }
@@ -849,7 +882,7 @@ public class InspectionService {
                 } else {
                     businessUnitForCriteria = inspectionListingRequestDTO.getMasterBusinessUnit();
                 }
-                defaultCriteriaList = inspectionDAO.getDefaultCriteria(businessUnitForCriteria);
+                defaultCriteriaList = inspectionDAO.getDefaultCriteria(businessUnitForCriteria, inspectionType);
                 criteriaDTOList.addAll(loadDefaultCriteria(defaultCriteriaList, inspectionListingRequestDTO.getLotQty(), ipType, inspectionListingRequestDTO.getBusinessUnit()));
             } else {
                 //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection. 
