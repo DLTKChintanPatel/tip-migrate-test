@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
@@ -43,6 +44,9 @@ import org.springframework.stereotype.Service;
 @Service
 @Scope("singleton")
 public class TraceableConfigurationListService {
+    
+    @Autowired
+    private UserService userService;
 
     @Autowired
     private TraceableConfigurationListDAO traceableConfigurationListDAO;
@@ -102,7 +106,15 @@ public class TraceableConfigurationListService {
             respDTO.setLockULConfgCmnt(snSetup.getLockUlConfgCmnt());
             respDTO.setSubstWorkOrder(snSetup.getSubstWorkOrder());
             respDTO.setUseDevHistRecsOnly(snSetup.getUseDevHistRecsOnly());  //JPC 5/3/16 ID#32538  
+            respDTO.setdeviceApprSkillLevel(snSetup.getdeviceApprSkillLevel());//bk 6/16/2016 ID#32839//
         }
+        List<GSkillsToEmp> gSkillsToEmpList
+                = userService.getGSkillsToEmpList(
+                        reqDTO.getLoginId(),
+                        reqDTO.getBusinessUnit());
+        respDTO.setgSkillsToEmpList(gSkillsToEmpList);
+
+     
         setSecurityFlags(reqDTO, respDTO);
         return respDTO;
     }

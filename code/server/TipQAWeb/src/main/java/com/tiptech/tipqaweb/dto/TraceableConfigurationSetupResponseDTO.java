@@ -1,5 +1,8 @@
 package com.tiptech.tipqaweb.dto;
 
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import java.util.List;
+
 public class TraceableConfigurationSetupResponseDTO extends UserLoginResponseDTO {
 
     private String lockULConfgCmnt;
@@ -11,7 +14,10 @@ public class TraceableConfigurationSetupResponseDTO extends UserLoginResponseDTO
     private String allowDeviceApprConfig;
     private String allowDevhistPriorConfig;
     private String useDevHistRecsOnly; 
-
+    private String deviceApprSkillLevel; //vk 6/16/2016 id#32839//
+    
+    private List<GSkillsToEmp> gSkillsToEmpList;// bk 6/16/2016 id#32839//
+ 
     public String getLockULConfgCmnt() {
         return lockULConfgCmnt;
     }
@@ -83,4 +89,21 @@ public class TraceableConfigurationSetupResponseDTO extends UserLoginResponseDTO
     public void setUseDevHistRecsOnly(String useDevHistRecsOnly) {
         this.useDevHistRecsOnly = useDevHistRecsOnly;
     }
+    
+   public String getdeviceApprSkillLevel() {        //bk 6/16/2016 id#32839//
+        return deviceApprSkillLevel;
+    }
+
+    public void setdeviceApprSkillLevel(String deviceApprSkillLevel) {
+        this.deviceApprSkillLevel = deviceApprSkillLevel;
+    }
+    
+     public List<GSkillsToEmp> getgSkillsToEmpList() {
+        return gSkillsToEmpList;
+    }
+
+    public void setgSkillsToEmpList(List<GSkillsToEmp> gSkillsToEmpList) {
+        this.gSkillsToEmpList = gSkillsToEmpList;
+    }    
+  
 }

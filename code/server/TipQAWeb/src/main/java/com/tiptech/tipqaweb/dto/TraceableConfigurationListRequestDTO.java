@@ -10,7 +10,6 @@ public class TraceableConfigurationListRequestDTO extends BaseDTO{
     private String masterBusinessUnit;
     private String orderNum;
     private List<String> serials;
-
     public String getBusinessUnit() {
         return businessUnit;
     }
