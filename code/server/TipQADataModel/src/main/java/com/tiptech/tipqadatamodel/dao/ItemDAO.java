@@ -32,7 +32,6 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", itemApprovalRequest.getBusinessUnit()));
         cr.add(Restrictions.eq("workOrder", itemApprovalRequest.getOrderNum()));
-        cr.add(Restrictions.eq("ulPartNumber", itemApprovalRequest.getPartNum()));
         cr.add(Restrictions.in("ulSerialNumber", itemApprovalRequest.getSerials()));
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("deviceApproved", "T"));
