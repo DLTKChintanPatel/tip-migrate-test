@@ -313,7 +313,8 @@ public class ValidationService {
                 
                 duplicateCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber());
                 if (duplicateCount != null) {
-                    if (duplicateCount.longValue() < gItemMaster.getAllowDupLlForQty()) {
+                    //mwi 6/16/2016 #32861 - changed the comparison to match the thick client.
+                    if (gItemMaster.getAllowDupLlForQty() < (duplicateCount.longValue() + 1)) {
                         ulLlDupCheckResponseDTO.setResult(true);
                     } else {
                         ulLlDupCheckResponseDTO.setResult(false);
