@@ -620,6 +620,9 @@ class TcDetailController extends TraceableConfigurationController {
         $log.info("checkDoubles", e);
         var data = {};
         $("#gridContainer").dxDataGrid('instance').byKey(e.key).then(result => {data = result;});
+        //mwi 6/17/2016 #32861 - added these variables to use in the message that is displayed below.
+        var llSerialNumber = data.llSerialNumber;
+        var llPartNumber = data.llPartNumber; 
         let qryParms = {};
         qryParms.ulsn = data.llUlsn,
         qryParms.partNumber = data.llPartNumber,
@@ -631,8 +634,8 @@ class TcDetailController extends TraceableConfigurationController {
             .then( data => {
                 if (data.result)
                 {
-                    this.dupMessage = "This serial number / part number already exists in the configuration identified by: <br>Serial number: " +
-                    e.key.llSerialNumber + "<br>Part number: " + e.key.llPartNumber + "<br>Revision: " + data.ulRev;
+                    this.dupMessage = "This serial number / part number already exists in the configuration identified by: Serial number: " +
+                    llSerialNumber + " Part number: " + llPartNumber + " Revision: " + data.ulRev;
                     this.curEditRow = e.key;
                     angular.element('#validDup').modal('show');
                 } 
