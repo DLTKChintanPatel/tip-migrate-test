@@ -49,11 +49,11 @@ public class EmailDAO extends BaseDAO {
         Transaction tx = null;
         ZNextId zNextIdGEmailMsg = null;
         
-        Session session = sessionFactory.openSession();
         if (anEmail.getMsgId() == 0) {
             zNextIdGEmailMsg = getNext("G_EMAIL_MSG", anEmail.getBusinessUnit(), "MSG_ID");
             anEmail.setMsgId(zNextIdGEmailMsg.getNextId());
         }
+        Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);

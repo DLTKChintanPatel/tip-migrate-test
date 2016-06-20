@@ -52,12 +52,12 @@ public class InspectionDAO extends BaseDAO {
         Transaction tx = null;
         ZNextId zNextIdIpRecord = null;
 
-        Session session = sessionFactory.openSession();
         if (ipRecord.getIpsn() == 0) {
             zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN");
             ipRecord.setIpsn(zNextIdIpRecord.getNextId());
         } 
 
+        Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -242,13 +242,13 @@ public class InspectionDAO extends BaseDAO {
     public long saveIpNumResult(IpNumResult ipNumResult) throws Exception {
         Transaction tx = null;
         ZNextId ipNumResultNext = null;
-        Session session = sessionFactory.openSession();
         boolean newIpNumResult = ipNumResult.getNumResultSn() == 0;
         if (ipNumResult.getNumResultSn() == 0) {
             ipNumResultNext = getNext("IP_NUM_RESULT", ipNumResult.getBusinessUnit(), "NUM_RESULT_SN");
             ipNumResult.setNumResultSn(ipNumResultNext.getNextId());
             logger.info("NEXT ID=" + ipNumResultNext.getNextId() + " PEICE="+ipNumResult.getPiece());
         }
+        Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);

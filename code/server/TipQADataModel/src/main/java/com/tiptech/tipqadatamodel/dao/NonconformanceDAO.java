@@ -227,9 +227,6 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     private void writeNonconformance(Nonconform aNonconformance, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
         ZNextId zNextIdNonconform = null;
         
         if (isNewRecord) {
@@ -241,6 +238,10 @@ public class NonconformanceDAO extends BaseDAO {
         }
         
         NonconformHist ncHist = new NonconformHist();
+        
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
         
         try {
             if (isNewRecord) {
@@ -407,9 +408,8 @@ public class NonconformanceDAO extends BaseDAO {
     private void writeNcSerialMaster(NcSerialMaster traceableElement, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-        
         try {
+            tx.setTimeout(10000);
             if (isNewRecord) {
                 ZNextId transactNext = getNext("NC_SERIAL_MASTER", traceableElement.getBusinessUnit(), "NC_TRANSACT_SN");
                 traceableElement.setNcTransactSn(transactNext.getNextId());

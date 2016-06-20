@@ -384,11 +384,11 @@ public class ItemDAO extends BaseDAO {
         Transaction tx = null;
         ZNextId zNextIdSnUpperLevel = null;
 
-        Session session = sessionFactory.openSession();
         if (snUpperLevel.getUlsn()== 0) {
             zNextIdSnUpperLevel = getNext("SN_UPPER_LEVEL", snUpperLevel.getBusinessUnit(), "ULSN");
             snUpperLevel.setUlsn(zNextIdSnUpperLevel.getNextId());
         }
+        Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
