@@ -33,7 +33,7 @@ class TCListService
                 alignment: "center",
                 dataField: 'dateModified',
                 caption: 'Date Revised',
-                dataType: 'date'
+                dataType: 'string'
             },{
                 alignment: "center",
                 dataField: 'whoModified',

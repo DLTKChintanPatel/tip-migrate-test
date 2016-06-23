@@ -228,28 +228,28 @@ class NcTaskPlanController extends NonConformanceController {
                 caption: 'Date Action Due',
                 allowEditing: false,
                 cssClass: 'readonly',
-                dataType: 'date'
+                dataType: 'string'
             }, {
                 alignment: 'center',
                 dataField: 'dateExtended',
                 allowEditing: false,
                 cssClass: 'readonly',
                 caption: 'Date Extended',
-                dataType: 'date'
+                dataType: 'string'
             }, {
                 alignment: 'center',
                 dataField: 'dateCompleted',
                 caption: 'Date Completed',
                 allowEditing: false,
                 cssClass: 'readonly',
-                dataType: 'date'
+                dataType: 'string'
             }, {
                 alignment: 'center',
                 dataField: 'dateInspected',
                 caption: 'Date Inspected',
                 allowEditing: false,
                 cssClass: 'readonly',
-                dataType: 'date'
+                dataType: 'string'
             }, {
                 alignment: 'center',
                 dataField: 'inspectedBy',
@@ -568,10 +568,10 @@ class NcTaskPlanController extends NonConformanceController {
                     taskPlanDto.resultMtsn = responseData.resultMtsn;
                 }
                 if (responseData.dateCompleted) {
-                    taskPlanDto.dateCompleted = new Date(responseData.dateCompleted);
+                    taskPlanDto.dateCompleted = responseData.dateCompleted;
                 }
                 if (responseData.dateInspected) {
-                    taskPlanDto.dateInspected = new Date(responseData.dateInspected);
+                    taskPlanDto.dateInspected = responseData.dateInspected;
                 }
             });
     }

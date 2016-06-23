@@ -42,7 +42,7 @@ class IpInspectionListService
               alignment: "center",
               dataField: 'dateInsp',
               caption: 'Date Started',
-              dataType: 'date'
+              dataType: 'string'
           },{
               alignment: "center",
               dataField: 'startedBy',
@@ -51,7 +51,7 @@ class IpInspectionListService
               alignment: "center",
               dataField: 'dateCompleted',
               caption: 'Date Completed',
-              dataType: 'date'
+              dataType: 'string'
           },{
               alignment: "center",
               dataField: 'inspBy',

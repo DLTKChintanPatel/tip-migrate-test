@@ -95,7 +95,7 @@ class NcListController extends NonConformanceController {
                 }, {
                     alignment: 'center',
                     dataField: 'ncDateCreat',
-                    dataType: 'date',
+                    dataType: 'string',
                     caption: 'Date Started'
                 }, {
                     alignment: 'center',
@@ -104,7 +104,7 @@ class NcListController extends NonConformanceController {
                 }, {
                     alignment: 'center',
                     dataField: 'ncDateCls',
-                    dataType: 'date',
+                    dataType: 'string',
                     caption: 'Date Completed'
                 }, {
                     alignment: 'center',

@@ -107,7 +107,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 qtyAccepted: 0,
                 qtyRejected: 0,
                 whoModified: "",
-                dateModified: 0,
+                dateModified: null,
                 hostOrderNumber: 0,
                 ipCrit: [],
                 serialNumbers: [],

@@ -9,7 +9,7 @@ class IpInspectionDomain {
     constructor(){
         IP.set(this,{});
 
-        this.dateInspectedAsDate = null;
+        //this.dateInspectedAsDate = null;
     }
 
     /* MUST BE JSON/OBJECT */
@@ -18,7 +18,7 @@ class IpInspectionDomain {
 
         if(this.dateInspected){
             $log.info('dateINspected set on ipDomain');
-            this.dateInspectedAsDate = new Date(this.dateInspected);
+            //this.dateInspectedAsDate = new Date(this.dateInspected);
         }
 
         this.dumpToLog();

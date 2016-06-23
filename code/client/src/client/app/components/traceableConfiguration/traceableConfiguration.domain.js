@@ -9,7 +9,6 @@ class TraceableConfigurationDomain {
     constructor(){
         TC.set(this,{});
 
-        this.dateInspectedAsDate = null;
     }
 
     addTcData(tcData){
@@ -17,7 +16,6 @@ class TraceableConfigurationDomain {
 
         if(this.dateInspected){
             $log.info('dateINspected set on tcDomain');
-            this.dateInspectedAsDate = new Date(this.dateInspected);
         }
 
         this.dumpToLog();

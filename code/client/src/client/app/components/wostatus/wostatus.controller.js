@@ -51,8 +51,8 @@ class WostatusController extends ComponentController {
                 alignment: "center",
                 dataField: 'ncDateCreat',
                 caption: 'Date Started',
-                dataType: 'date'//,
-                //format: 'MM/dd/yyyy'
+                dataType: 'string'//,
+                //format: 'MM/dd/yyyy HH:mm'
             },{
                 alignment: "center",
                 dataField: 'ncInspector',
@@ -61,7 +61,7 @@ class WostatusController extends ComponentController {
                 alignment: "center",
                 dataField: 'ncDateCls',
                 caption: 'Date Completed',
-                dataType: 'date'//,
+                dataType: 'string'//,
                 //format: 'MM/dd/yyyy'
             },{
                 alignment: "center",
@@ -131,8 +131,8 @@ class WostatusController extends ComponentController {
                 alignment: 'center',
                 dataField: 'dateInsp',
                 caption: 'Date Started',
-                dataType: 'date'//,
-                //format: 'MM/dd/yyyy'
+                dataType: 'string'//,
+                //format: 'MM/dd/yyyy HH:mm:ss'
             },{
                 alignment: 'center',
                 dataField: 'startedBy',
@@ -141,7 +141,7 @@ class WostatusController extends ComponentController {
                 alignment: 'center',
                 dataField: 'dateCompleted',
                 caption: 'Date Completed',
-                dataType: 'date'//,
+                dataType: 'string'//,
                 //format: 'MM/dd/yyyy'
             },{
                 alignment: 'center',
@@ -208,7 +208,7 @@ class WostatusController extends ComponentController {
                 alignment: "center",
                 dataField: 'dateModified',
                 caption: 'Date Revised',
-                dataType: 'date'//,
+                dataType: 'string'//,
                 //format: 'MM/dd/yyyy'
             },{
                 alignment: "center",
