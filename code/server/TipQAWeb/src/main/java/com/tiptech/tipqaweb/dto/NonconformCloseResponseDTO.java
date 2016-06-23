@@ -1,9 +1,13 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.dto.NCTypeDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -34,7 +38,11 @@ public class NonconformCloseResponseDTO extends BaseDTO{
     private String highestLetter;
     private String businessUnit;
     private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date nextEscDate;
     private String lastEscLoginid;
     private long revision;
@@ -59,6 +67,8 @@ public class NonconformCloseResponseDTO extends BaseDTO{
     private String reworkOperationCode;//Added for issue 31427.
     private Long reworkStepOrder;//Added for issue 31427.
     private Long reworkStepOrderSub;//Added for issue 31427.
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date ncDateCreat;
     private String ncDrawRev;
     

@@ -1,6 +1,10 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.sql.Timestamp;
 import java.util.Date;
 
@@ -10,6 +14,8 @@ public class TraceableConfigurationListDTO {
     private String ulOperation;
     private String isConfigComplete;
     private String deviceApproved;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String ulPartNumber;

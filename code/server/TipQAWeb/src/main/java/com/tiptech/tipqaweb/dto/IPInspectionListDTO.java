@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqaweb.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -19,8 +23,12 @@ public class IPInspectionListDTO {
     private String operationCode;
     private Long stepOrder;
     private Long stepOrderSub;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)   
     private Date dateInsp;
     private String startedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)    
     private Date dateCompleted;
     private String inspBy;
     private String partNumber;

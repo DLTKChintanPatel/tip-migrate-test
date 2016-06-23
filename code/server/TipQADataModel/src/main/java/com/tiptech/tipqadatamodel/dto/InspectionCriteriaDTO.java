@@ -1,5 +1,9 @@
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -44,6 +48,8 @@ public class InspectionCriteriaDTO {
     private Long instructionsMTSN;
     private Long blankInstructionsMTSN;
     private String blankInstructions;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date revisionDate;
     private Long critGroupOrder;
     private Long critCodeOrder;
@@ -53,6 +59,8 @@ public class InspectionCriteriaDTO {
     private Long resultAttachmentGrp;
     private Long attachmentGrpViewable;
     private String whoModified;
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
     private Date dateModified;
     private String prvntIfPriorCritIncmp;
     private Long rowOrder;

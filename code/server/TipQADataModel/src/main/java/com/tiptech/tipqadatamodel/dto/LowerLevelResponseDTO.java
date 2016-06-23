@@ -1,5 +1,9 @@
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -32,6 +36,8 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String traceByHeatCode;
     private String traceByTraceCode;
     private String uidConfirmed;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateConfirmed;
     private String whoConfirmed;
     private String storedUid;
@@ -41,9 +47,15 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private Long llComponentLnNumber;
     private String llComponentType;
     private String llMakeBuy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date llEffectStartDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date llEffectEndDate;
     private String llComponentRelease;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date llComponentReleaseDate;
     private String llComponentBomConfigId;
     private String traceByUid;

@@ -1,5 +1,9 @@
 package com.tiptech.tipqaweb.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -15,6 +19,8 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private BigDecimal qtyRejected;
     private BigDecimal qtyMrb;
     private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     //private long revision;
     private String hostOrderNumber;

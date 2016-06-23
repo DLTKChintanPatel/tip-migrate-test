@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqaweb.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.Date;
@@ -20,6 +24,8 @@ public class BusinessUnitDTO {
      private String businessUnitDesc;
      private String administrator;
      private String revisedBy;
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
      private Date dateRevised;
      private String businessName;
      private String businessAdd1;

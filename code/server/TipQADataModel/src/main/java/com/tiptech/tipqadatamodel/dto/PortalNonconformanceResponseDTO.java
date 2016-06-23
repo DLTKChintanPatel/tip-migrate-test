@@ -1,6 +1,10 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 public class PortalNonconformanceResponseDTO extends BaseDTO{
@@ -10,7 +14,11 @@ public class PortalNonconformanceResponseDTO extends BaseDTO{
     private String ncType;
     private String ncStatus;
     private String ncPn;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date ncDateCreat;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date ncDateCls;
     private String ncLocation;
     private String ncProgramCode;
