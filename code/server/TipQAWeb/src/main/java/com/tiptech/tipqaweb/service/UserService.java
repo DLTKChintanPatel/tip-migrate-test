@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaweb.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -33,6 +34,7 @@ import java.util.Objects;
 import java.util.logging.Level;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.security.authentication.encoding.ShaPasswordEncoder;
@@ -61,7 +63,11 @@ public class UserService {
 
     @Autowired
     private LicenseService licenseService;
+    
+    @Autowired
+    private ConnectionStats connectionStats;
 
+    final static Logger logger = LogManager.getLogger(InspectionService.class);
     
     public List<GSkillsToEmp> getGSkillsToEmpList(String loginId, String businessUnit) {
         List<GSkillsToEmp> gSkillsToEmpList = userDAO.getGSkillsToEmpList( loginId,  businessUnit);
@@ -69,6 +75,7 @@ public class UserService {
     }
     
     public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String client) throws Exception {
+        logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();

@@ -1,26 +1,25 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.tiptech.tipqadatamodel.util;
 
-//JPC 1/11/16 no longer using dbcp, using Tomcat's JDBC JNDI provider. 
-//import org.apache.commons.dbcp2.BasicDataSource;
-//import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
+import org.apache.tomcat.dbcp.dbcp2.BasicDataSource;
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
 
-/**
- *
- * @author jpc
- */
-@Repository
+@Component
+@Scope("singleton")
 public class ConnectionStats {
     
-//    @Autowired
-//    BasicDataSource dataSource;
-    
-    public int getOpenConnections(){
-        return 0;  //dataSource.getMaxTotal() - dataSource.getNumActive();
+    public String getConnectionStats() throws NamingException {
+        InitialContext ctx = new InitialContext();
+        BasicDataSource ds = (BasicDataSource)ctx.lookup("java:comp/env/jdbc/tipqa");
+        String response = 
+            "JDBC URL: " + ds.getUrl() +
+            "  JDBC User: " + ds.getUsername() +
+            "  Pool initial size: " + ds.getInitialSize() +
+            "  Pool max active: " + ds.getMaxTotal() +
+            "  Number of active connections: " + ds.getNumActive() +
+            "  Number of idle connections: " + ds.getNumIdle();
+        return response;
     }
 }

@@ -1,0 +1,19 @@
+package com.tiptech.tipqaweb.service;
+
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import javax.naming.NamingException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+@Service
+@Scope("singleton")
+public class ApplicationHealthService {
+  
+    @Autowired
+    ConnectionStats connectionStats;
+    
+    public String getDatabaseConnectionStats() throws NamingException {
+        return connectionStats.getConnectionStats();
+    }
+}
