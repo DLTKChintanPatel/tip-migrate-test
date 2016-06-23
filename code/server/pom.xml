@@ -13,7 +13,6 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <org.springframework-version>4.2.2.RELEASE</org.springframework-version>
         <spring-security-web-version>4.0.2.RELEASE</spring-security-web-version>
-        <commons-dbcp2-version>2.0</commons-dbcp2-version>
         <jcl.slf4j.version>1.7.12</jcl.slf4j.version>                        
         <!-- deploy stuff -->
         <!-- the user/password has to be in your tomcat.users.xml -->
@@ -36,9 +35,9 @@
     </scm>-->
     <dependencies>
         <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-dbcp2</artifactId>
-            <version>${commons-dbcp2-version}</version>
+            <groupId>org.apache.tomcat</groupId>
+            <artifactId>tomcat-dbcp</artifactId>
+            <version>8.0.5</version>
         </dependency>
         <dependency>
             <groupId>commons-lang</groupId>
