@@ -6,9 +6,15 @@ class IpDetailService {
         this.dataService = dataService;
         this.$q = $q;
     }
+    unlock(qryParms) {
+        return this.dataService.inspectionUnlock(qryParms).then(result => result.data);
+        // const url = REST.get(this).getUrl() + '/Nonconformances/Unlock';
+        // return HTTP.get(this).put(url, data).then(result => result.data);
+    }
     saveInspection(saveRequest, hideLoadPanel) {
         return this.dataService.saveInspection(saveRequest, hideLoadPanel).then(result => result.data);   
     }
+    
     deleteInspectionRow(deleteRequest) {
         return this.dataService.deleteInspectionRow(deleteRequest).then(result => result.data);           
     }

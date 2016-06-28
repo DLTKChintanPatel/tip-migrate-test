@@ -329,6 +329,9 @@ class DataService {
     applyChangesToTcConfiguration (saveRequest) {
         return this.doPut('traceableConfiguration/configurationApplyChanges', saveRequest);
     }
+    inspectionUnlock(qryParms) {
+        return this.doPut('Inspection/Unlock', qryParms, true);
+    }   
     getWOStatus(viewAll) {
         const userData = this.getUser().getUserData();
         const operationCode = viewAll == true ? null : userData.operation;

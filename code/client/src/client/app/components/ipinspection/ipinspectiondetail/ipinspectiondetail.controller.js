@@ -71,6 +71,7 @@ class IpinspectiondetailController extends IpInspectionController{
         this.changedRow = null;
         this.warningMessage = "";
         this.isRowUpdated = false;
+       // this.isUnload = false;       
         this.currentRowIsReadOnly = false;
         this.suppressCriteria = false;  //JPC 5/2/16 ID#32409 for suppressed Criteria via operation status, this signals the results text is read only.         
         this.isCollapsed = true;  //Insert Criteria insert instructions box. 
@@ -135,7 +136,10 @@ class IpinspectiondetailController extends IpInspectionController{
         
         this.activate();
 	}
-     
+     unlockIP(data) {
+        this.ipDetailService.unlock(data); // bk 6/28/2016 ID# 32994//
+    }
+    
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout     
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
@@ -156,6 +160,12 @@ class IpinspectiondetailController extends IpInspectionController{
             else {
                 super.cleanup();
                 $log.info("IP is closed or locked =", this.ipInspection.isIpClosed() || this.recordIsViewOnly);
+               // this.isUnload = true;
+                this.unlockIP({
+                "businessUnit": this.data.businessUnit,
+                "loginId": this.data.loginId,
+                "ipsn": this.data.ipsn
+                });      // bk 6/28/2016 ID# 32994//
                 if (!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
                     this.saveInspection();
                 }
@@ -719,7 +729,7 @@ class IpinspectiondetailController extends IpInspectionController{
             }
         }          
     }
-    saveInspection() {
+  saveInspection() {
         $log.info('saveRecord');
         $('#gridContainer').dxDataGrid('instance').saveEditData();
         let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
@@ -735,8 +745,8 @@ class IpinspectiondetailController extends IpInspectionController{
         return this.saveRow(rows[0]).then(result =>{
             this.saveInspectionRowRequestDTO.isSaving = false;                    
         });        
-    }
-    
+    } 
+
     saveRow(rowData, hideLoadPanel) {
         $log.info('saveRow');
         var saveChecks = {
@@ -1215,8 +1225,8 @@ class IpinspectiondetailController extends IpInspectionController{
     }
     changeRow(rowData) {
         $log.info('changeRow');
-        //$log.info(angular.toJson(rowData));
-        
+      //$log.info(angular.toJson(rowData));
+      
         $("#gridContainer").dxDataGrid('instance').saveEditData();
         this.currentRowIsReadOnly = false;
         this.suppressCriteria = false;                           
