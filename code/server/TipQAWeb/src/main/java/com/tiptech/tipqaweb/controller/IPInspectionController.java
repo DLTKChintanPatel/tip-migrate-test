@@ -20,6 +20,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
+import com.tiptech.tipqaweb.service.RecordLockingService;
+import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 @RestController
 public class IPInspectionController {
@@ -29,6 +32,9 @@ public class IPInspectionController {
     @Autowired
     InspectionService inspectionService;
 
+    @Autowired
+    private RecordLockingService recordLockingService;
+ 
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
     public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req){
         InspectionResponseDTO inspectionResponseDTO = null;
@@ -100,11 +106,28 @@ public class IPInspectionController {
             inspectionService.saveInspectionRow(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
+            th.printStackTrace();
             req.setMessage("Service failed due to unexpected exception."); 
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return req;
     }
+    
+    @RequestMapping(value = "/Inspection/Unlock", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockingResponseDTO unlockInspection(@RequestBody SaveInspectionRowRequestDTO aRequest) {
+        try {
+            logger.debug("Lock has been removed succesfully on closing the Browser."); 
+            return recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
+             
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }        
+    }
+
 
     @RequestMapping(value = "/IPInspection/insertcommoncriteria", method = RequestMethod.PUT)
     public InsertCommonCriteriaResponseDTO ipInspectionInsertCommonCriteria(@RequestBody InsertCommonCriteriaRequestDTO req){
