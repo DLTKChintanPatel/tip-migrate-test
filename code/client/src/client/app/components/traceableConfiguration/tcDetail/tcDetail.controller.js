@@ -233,7 +233,12 @@ class TcDetailController extends TraceableConfigurationController {
             $log.info("onChange Filter");
               $("#gridContainer").dxDataGrid('instance').filter(["Part Number", "startswith", this.componentPartNumberFilter]);
     }
-    
+
+	//Merge in the work order, business unit and master business unit. 
+    mergeWithCommonData(data) {
+        return angular.merge({}, super.getUser().getUserData(), data);
+    }
+
     // Upper level navigation buttons.  First, Last, Next, Previous
     clickFirst(){
         $log.info("clickFirst");
@@ -241,7 +246,8 @@ class TcDetailController extends TraceableConfigurationController {
         let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
         if (curIndex != 0){
             this.unLockRecord();
-            this.getGridAndData(data[0]); 
+            const row = this.mergeWithCommonData(data[0]);
+            this.getGridAndData(row); 
         }
     };
     
@@ -252,7 +258,8 @@ class TcDetailController extends TraceableConfigurationController {
         let newIndex = curIndex-1;
         if (newIndex >= 0){
             this.unLockRecord();
-            this.getGridAndData(data[newIndex]); 
+            const row = this.mergeWithCommonData(data[newIndex]);
+            this.getGridAndData(row); 
         }
     };
     
@@ -263,7 +270,8 @@ class TcDetailController extends TraceableConfigurationController {
         let newIndex = curIndex+1;
         if (newIndex < data.length){
             this.unLockRecord();
-            this.getGridAndData(data[newIndex]); 
+            const row = this.mergeWithCommonData(data[newIndex]);
+            this.getGridAndData(row); 
         }
     };
     
@@ -273,7 +281,8 @@ class TcDetailController extends TraceableConfigurationController {
         let curIndex = data.map(function(x) {return x.ulSerialNumber; }).indexOf(this.serialNumber);
         if (curIndex != data.length-1){
             this.unLockRecord();
-            this.getGridAndData(data[data.length-1]); 
+            const row = this.mergeWithCommonData(data[data.length-1]);
+            this.getGridAndData(row); 
        }
     };
 
@@ -345,7 +354,7 @@ class TcDetailController extends TraceableConfigurationController {
             parms.businessUnit = this.$stateParams.data.businessUnit;
             parms.partNumber = this.partNumber;
             parms.serialNumber = this.serialNumber;
-            parms.workOrder =  this.$stateParams.data.orderNum;
+            parms.workOrder = this.$stateParams.data.orderNum;
             parms.includeNCs = false;
             this.tcDetailService.getViewConfiguation(parms).then(result => { 
                 $log.info('clickComplete:returned result',  result);
