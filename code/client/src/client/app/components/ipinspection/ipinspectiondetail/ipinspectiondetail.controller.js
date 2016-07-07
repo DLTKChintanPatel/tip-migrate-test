@@ -1231,7 +1231,8 @@ class IpinspectiondetailController extends IpInspectionController{
     changeRow(rowData) {
         $log.info('changeRow');
       //$log.info(angular.toJson(rowData));
-      
+        $('#instructionsMemo').scrollTop(0); //bk 7/6/2016 ID#32731 
+        $('#resultsMemo').scrollTop(0); //bk 7/6/2016 ID#32731  
         $("#gridContainer").dxDataGrid('instance').saveEditData();
         this.currentRowIsReadOnly = false;
         this.suppressCriteria = false;                           
