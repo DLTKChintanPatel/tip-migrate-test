@@ -464,6 +464,11 @@ class TcDetailController extends TraceableConfigurationController {
                 this.data.ulConfigMtsn = result.ulConfigMtsn;
                 this.data.lowerConfigurationList = result.lowerConfigurationList;
                 this.lowerConfigurationList = result.lowerConfigurationList;
+                if(isConfigComplete && result.success === 'T'){  //Set flags for completed configuration.
+                    this.data.isConfigComplete = true;
+                    this.isComplete = true;  //Set completed flag. 
+                    this.completable = false;  //Set complete button to disabled.   
+                }                
                 this.traceConfig.addTcData(this.data);
                 // let queryData = {};
                 // queryData.businessUnit = baseData.businessUnit;
@@ -867,7 +872,7 @@ class TcDetailController extends TraceableConfigurationController {
             loginId: this.data.loginId,
             businessUnit: this.$stateParams.data.businessUnit
         };
-        this.tcDetailService.unLockRecord(params, sync);        
+        return this.tcDetailService.unLockRecord(params, sync);        
     }
     
    activate() {

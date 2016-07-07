@@ -412,7 +412,7 @@ class DataService {
     }
     unLockRecord(qryParms, sync) {
         if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            this.doSyncPut('unLockRecord', qryParms);
+            return this.doSyncPut('unLockRecord', qryParms);
         } else {
             return this.doPut('unLockRecord', qryParms);
         }                

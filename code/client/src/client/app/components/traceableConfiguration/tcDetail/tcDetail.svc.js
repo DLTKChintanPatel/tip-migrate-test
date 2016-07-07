@@ -211,7 +211,7 @@ class TcDetailService
            moduleCode: "SN",
            loginId: qryParms.loginId,
            businessUnit: qryParms.businessUnit 
-        }
+        };
         return this.dataService.lockRecord(qryParms).then(result => result.data);
     }
     unLockRecord(qryParms, sync) {
@@ -220,8 +220,8 @@ class TcDetailService
            moduleCode: "SN",
            loginId: qryParms.loginId,
            businessUnit: qryParms.businessUnit
-        }
-        this.dataService.unLockRecord(qryParms, sync).then(result => result.data);        
+        };
+        return this.dataService.unLockRecord(qryParms, sync).then(result => result.data);        
     }
     
     static factory (dataService) {
