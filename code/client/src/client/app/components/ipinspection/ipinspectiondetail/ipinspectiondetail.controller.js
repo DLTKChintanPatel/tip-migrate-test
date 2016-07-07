@@ -1422,13 +1422,16 @@ class IpinspectiondetailController extends IpInspectionController{
         let newMeasure = false;
         if(angular.isDefined(e.newData.measure)){
             newMeasure = true;
-            if (e.newData.measure == null || e.newData.measure === "") {
+            if (e.newData.measure == null || e.newData.measure === "" || isNaN(e.newData.measure)) {
                 e.key.measurePassQty = 0;
                 e.key.measureFailQty = 0;
                 e.key.operationStatus = "";
                 e.newData.operationStatus = "";
                 e.key.defectCode = "";
-                e.newData.defectCode = "";                
+                e.newData.defectCode = "";     
+                if (isNaN(e.newData.measure)) {  //Clear the NaN from the measurement.
+                    e.newData.measure = "";                
+                }           
             } else {            
                 let measurementPass = this.isMeasurementPass(e.newData.measure, e.key.specMin, e.key.specMax, e.key.toleranceType);
                 if (!this.isSerialized && e.key.preloadQtyType === '1') {  //JPC 4/13/16 ID#32326Nonserialized variable/attribute preloadQtyType 1 criteria special case. 
