@@ -14,11 +14,16 @@ import com.tiptech.tipqaweb.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
 import com.tiptech.tipqaweb.dto.PartNumberValidationResponseDTO;
+import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationApplyChangesResponseDTO;
 import com.tiptech.tipqaweb.dto.UlLlDupCheckResponseDTO;
+import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaweb.service.DeviceApprovalService;
+import com.tiptech.tipqaweb.service.RecordLockingService;
+import com.tiptech.tipqaweb.service.UserService;
 import com.tiptech.tipqaweb.service.ValidationService;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -43,6 +48,12 @@ public class TraceableConfigurationController {
     @Autowired
     ValidationService validationService;
 
+    @Autowired
+    private UserService userService;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
+    
     @RequestMapping(value = "/getTraceableConfigurationList", method = RequestMethod.PUT)
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(@RequestBody TraceableConfigurationListRequestDTO request) throws Exception {
         try {
@@ -135,7 +146,6 @@ public class TraceableConfigurationController {
         }
     }
 
-
     @RequestMapping(value = "/traceableConfiguration/configurationApplyChanges", method = RequestMethod.PUT)
     public TraceableConfigurationApplyChangesResponseDTO configurationApplyChanges(@RequestBody TraceableConfigurationApplyChangesRequestDTO requestDTO) throws Exception {
         try {
@@ -148,7 +158,37 @@ public class TraceableConfigurationController {
             return responseDTO;
         }
     }
-
+    
+    @RequestMapping(value = "/traceableConfiguration/cleanup", method = RequestMethod.PUT)
+    public TraceableConfigurationApplyChangesResponseDTO configurationCleanup(@RequestBody TraceableConfigurationApplyChangesRequestDTO requestDTO, HttpServletRequest request){
+        TraceableConfigurationApplyChangesResponseDTO responseDTO = null;
+        try {
+            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+            userLoginRequestDTO.setLoginId(requestDTO.getLoginId());
+            userLoginRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost());
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            th.printStackTrace();
+        }
+        try {
+            responseDTO = traceableConfigurationListService.configurationApplyChanges(requestDTO);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            th.printStackTrace();
+        }
+        try {
+            Long lockSN = requestDTO.getUlsn();
+            String moduleCode = "SN";
+            String loginId = requestDTO.getLoginId();
+            String businessUnit = requestDTO.getBusinessUnit();
+            recordLockingService.unLockRecord(lockSN, moduleCode, loginId, businessUnit);       
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            th.printStackTrace();
+        }
+        return responseDTO;
+    }    
     
     @RequestMapping(value = "/checkDeviceApproval", method = RequestMethod.PUT)
     public @ResponseBody

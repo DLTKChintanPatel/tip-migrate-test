@@ -1,13 +1,18 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaweb.dto.NonconformCloseRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseResponseDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseSaveRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformCloseSaveResponseDTO;
 import com.tiptech.tipqaweb.dto.NonconformProcessToCloseRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformProcessToCloseResponseDTO;
+import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaweb.service.NonconformanceClosureService;
+import com.tiptech.tipqaweb.service.RecordLockingService;
+import com.tiptech.tipqaweb.service.UserService;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +28,12 @@ public class NonconformanceClosureController {
 
     @Autowired
     private NonconformanceClosureService nonconformanceClosureService;
+    
+    @Autowired
+    private UserService userService;    
+    
+    @Autowired
+    private RecordLockingService recordLockingService;    
 
     @RequestMapping(value = "/getNonconformanceClosureInfo", method = RequestMethod.PUT)
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(@RequestBody NonconformCloseRequestDTO request){
@@ -49,7 +60,37 @@ public class NonconformanceClosureController {
             return response;
         }
     }
-    
+
+    @RequestMapping(value = "/nonconformanceClosureCleanup", method = RequestMethod.PUT)
+    public NonconformCloseSaveResponseDTO nonconformanceClosureCleanup(@RequestBody NonconformCloseSaveRequestDTO aRequest, HttpServletRequest request){
+        NonconformCloseSaveResponseDTO response = new NonconformCloseSaveResponseDTO();
+        try {
+            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } 
+        try{
+            response = nonconformanceClosureService.nonconformanceClosureSave(aRequest);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        try {
+            recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }          
+        return response;
+    }
+        
     @RequestMapping(value = "/processToClose", method = RequestMethod.PUT)
     public NonconformProcessToCloseResponseDTO processToClose(@RequestBody NonconformProcessToCloseRequestDTO request){
         try{

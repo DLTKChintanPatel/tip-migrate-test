@@ -20,6 +20,7 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
     private Long attachGrpResult;
     private Boolean modifyDateCompleted;
     private Boolean modifyDateInspected;
+    private String loginId;
 
     public Long getTpsn() {
         return tpsn;
@@ -141,4 +142,11 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
         this.attachGrpResult = attachGrpResult;
     }
 
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
 }

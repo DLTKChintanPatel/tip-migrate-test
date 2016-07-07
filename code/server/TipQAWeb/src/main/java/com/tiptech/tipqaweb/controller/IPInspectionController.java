@@ -22,6 +22,9 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaweb.service.RecordLockingService;
 import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaweb.service.UserService;
+import javax.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 @RestController
@@ -34,6 +37,9 @@ public class IPInspectionController {
 
     @Autowired
     private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private UserService userService;
  
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
     public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req){
@@ -102,6 +108,30 @@ public class IPInspectionController {
 
     @RequestMapping(value = "/IPInspection/save", method = RequestMethod.PUT)
     public SaveInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveInspectionRowRequestDTO req){
+        try {
+            inspectionService.saveInspectionRow(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            th.printStackTrace();
+            req.setMessage("Service failed due to unexpected exception."); 
+            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return req;
+    }
+    
+    @RequestMapping(value = "/IPInspection/cleanup", method = RequestMethod.PUT)
+    public SaveInspectionRowRequestDTO ipInspectionCleanup(@RequestBody SaveInspectionRowRequestDTO req, HttpServletRequest request){
+        try {
+            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+            userLoginRequestDTO.setLoginId(req.getLoginId());
+            userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost());
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            th.printStackTrace();
+            req.setMessage("Service failed due to unexpected exception."); 
+            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         try {
             inspectionService.saveInspectionRow(req);
         } catch (Throwable th) {

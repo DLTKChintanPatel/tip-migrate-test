@@ -17,10 +17,13 @@ import com.tiptech.tipqaweb.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaweb.dto.NonconformanceLinkedCreateRequestDTO;
 import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaweb.dto.SimpleCodeRequestDTO;
+import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaweb.service.NonconformanceService;
 import com.tiptech.tipqaweb.service.RecordLockingService;
+import com.tiptech.tipqaweb.service.UserService;
 import java.util.ArrayList;
 import java.util.List;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,6 +48,9 @@ public class NonconformanceController {
     
     @Autowired
     private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private UserService userService;
     
     @RequestMapping(value = "/Nonconformances/CreateFromLinked", method = RequestMethod.PUT)
     public @ResponseBody NonconformanceDTO createNonconformanceFromLinked(@RequestBody NonconformanceLinkedCreateRequestDTO aRequest) {
@@ -85,6 +91,36 @@ public class NonconformanceController {
         }        
     }
     
+    @RequestMapping(value = "/Nonconformances/cleanup", method = RequestMethod.PUT)
+    public @ResponseBody NonconformanceDTO cleanup(@RequestBody NonconformanceDTO aRequest, HttpServletRequest request) {
+        NonconformanceDTO response = new NonconformanceDTO(); 
+        try {
+            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }        
+        try {
+            response = nonconformanceService.updateNonconformance(aRequest);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        try {
+            recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }         
+        return response;
+    }    
+    
     @RequestMapping(value = "/Nonconformances/Get", method = RequestMethod.PUT)
     public @ResponseBody NonconformanceDTO getNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
         try {
@@ -101,7 +137,7 @@ public class NonconformanceController {
     @RequestMapping(value = "/Nonconformances/Lock", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO lockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
         try {
-                return recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            return recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             RecordLockingResponseDTO response = new RecordLockingResponseDTO();
@@ -114,7 +150,7 @@ public class NonconformanceController {
     @RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO unlockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
         try {
-                return recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            return recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             RecordLockingResponseDTO response = new RecordLockingResponseDTO();
@@ -140,7 +176,7 @@ public class NonconformanceController {
     @RequestMapping(value = "/Nonconformances/getNcType", method = RequestMethod.PUT)
     public @ResponseBody NcType getNcType(@RequestBody NcTypeRequestDTO aRequest) {
         try {
-                return nonconformanceService.getNcType(aRequest);
+            return nonconformanceService.getNcType(aRequest);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             //NcType response = new NcType();
@@ -152,7 +188,7 @@ public class NonconformanceController {
     @RequestMapping(value = "/Nonconformances/DefectCodes", method = RequestMethod.PUT)
     public @ResponseBody List<DefectCodeResponseDTO> getDefectCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
         try {
-                return nonconformanceService.getNcDefectCodes(aRequest);
+            return nonconformanceService.getNcDefectCodes(aRequest);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             List<DefectCodeResponseDTO> response = new ArrayList();
@@ -165,7 +201,7 @@ public class NonconformanceController {
     @RequestMapping(value = "/Nonconformances/DefectLocations", method = RequestMethod.PUT)
     public @ResponseBody List<DefectLocationResponseDTO> getDefectLocations(@RequestBody SimpleCodeRequestDTO aRequest) {
         try {
-                return nonconformanceService.getNcDefectLocations(aRequest);
+            return nonconformanceService.getNcDefectLocations(aRequest);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             List<DefectLocationResponseDTO> response = new ArrayList();

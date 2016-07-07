@@ -67,7 +67,7 @@ public class UserService {
     @Autowired
     private ConnectionStats connectionStats;
 
-    final static Logger logger = LogManager.getLogger(InspectionService.class);
+    final static Logger logger = LogManager.getLogger(UserService.class);
     
     public List<GSkillsToEmp> getGSkillsToEmpList(String loginId, String businessUnit) {
         List<GSkillsToEmp> gSkillsToEmpList = userDAO.getGSkillsToEmpList( loginId,  businessUnit);
