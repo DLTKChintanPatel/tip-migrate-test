@@ -345,7 +345,9 @@ class NcCreateController extends NonConformanceController {
             }
             else {
                 super.cleanup();
-                this.saveNCData();    
+                //There can be only one call to the server, so the unlock and logout will be done with the saveNCData call. 
+                this.saveNCData(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event. 
+                doLogout = false;
             }
         }        
         return doLogout;        
@@ -362,16 +364,18 @@ class NcCreateController extends NonConformanceController {
     }
     
     //mob 3/29/16 #32173: Created another method just for message handlers
-    saveNCData() {
+    saveNCData(cleanup) {
         if (this.currentNumber >= 0) {
             this.writeToExistingLineItem(this.ncLineItem);
         }
-        this.saveExistingNCData(this.ncData);
-        this.unlockNC({
-            "businessUnit": this.businessUnit,
-            "loginId": this.loginId,
-            "ncsn": this.ncData.ncsn
-        });
+        this.saveExistingNCData(this.ncData, cleanup);
+        if (!cleanup) {
+            this.unlockNC({
+                "businessUnit": this.businessUnit,
+                "loginId": this.loginId,
+                "ncsn": this.ncData.ncsn
+            });
+        }
         this.navBack();  //JPC 3/10/16 ID#31994 
     }
 
@@ -698,9 +702,9 @@ class NcCreateController extends NonConformanceController {
         this.saveExistingNCData(this.ncData);    
     }
     
-    saveExistingNCData(data) {
+    saveExistingNCData(data, cleanup) {
         $log.info('saveExistingNCData: beginning', data);
-        return this.ncCreateService.saveExistingNonConformance(data)
+        return this.ncCreateService.saveExistingNonConformance(data, cleanup)
             .then(data => {
                 $log.info('saveExistingNCData: end', data);
                 // todo deal with errors

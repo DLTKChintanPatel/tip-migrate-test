@@ -7,9 +7,9 @@ class TcDetailService
       this.dataService = dataService;
   }
   
- applyChangesToTcConfiguration(qryParms) {
+ applyChangesToTcConfiguration(qryParms, sync) {
         $log.info('applyChangesToTcConfiguration()', qryParms);
-        return this.dataService.applyChangesToTcConfiguration(qryParms).then(result => result.data);
+        return this.dataService.applyChangesToTcConfiguration(qryParms, sync).then(result => result.data);
  }
 
  getTcMemo(qryParms) {
@@ -214,14 +214,14 @@ class TcDetailService
         }
         return this.dataService.lockRecord(qryParms).then(result => result.data);
     }
-    unLockRecord(qryParms) {
+    unLockRecord(qryParms, sync) {
         qryParms = {
            lockSN: qryParms.lockSN,
            moduleCode: "SN",
            loginId: qryParms.loginId,
-           businessUnit: qryParms.businessUnit 
+           businessUnit: qryParms.businessUnit
         }
-        return this.dataService.unLockRecord(qryParms).then(result => result.data);        
+        this.dataService.unLockRecord(qryParms, sync).then(result => result.data);        
     }
     
     static factory (dataService) {

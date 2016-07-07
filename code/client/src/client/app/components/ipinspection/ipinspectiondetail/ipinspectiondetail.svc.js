@@ -11,8 +11,8 @@ class IpDetailService {
         // const url = REST.get(this).getUrl() + '/Nonconformances/Unlock';
         // return HTTP.get(this).put(url, data).then(result => result.data);
     }
-    saveInspection(saveRequest, hideLoadPanel) {
-        return this.dataService.saveInspection(saveRequest, hideLoadPanel).then(result => result.data);   
+    saveInspection(saveRequest, hideLoadPanel, sync) {
+        return this.dataService.saveInspection(saveRequest, hideLoadPanel, sync).then(result => result.data);   
     }
     
     deleteInspectionRow(deleteRequest) {

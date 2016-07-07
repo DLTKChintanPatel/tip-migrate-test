@@ -90,7 +90,7 @@ class NcTaskPlanService {
             return false;
         }
     }
-    setNonconformanceTask(taskPlanDto, resultsText, originalResultsText) {
+    setNonconformanceTask(taskPlanDto, resultsText, originalResultsText, cleanup) {
         $log.info('NcTaskPlanService::setNonconformanceTask [taskPlanDto, resultsText, originalResultsText]', [taskPlanDto, resultsText, originalResultsText]);
 
         const request = new NonconformanceTaskSaveRequestDto();
@@ -148,8 +148,9 @@ class NcTaskPlanService {
             }
             request.updateDateInspected = false;
         }
+        request.loginId = this.userData.loginId;
         $log.info('setNonconformanceTask: request', request);
-        return this.dataService.nonconformanceTaskSave(request)
+        return this.dataService.nonconformanceTaskSave(request, cleanup)
             .then(response => {
 
                 // TODO do some error checking

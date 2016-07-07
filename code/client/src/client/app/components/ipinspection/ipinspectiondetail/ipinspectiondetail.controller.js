@@ -136,9 +136,6 @@ class IpinspectiondetailController extends IpInspectionController{
         
         this.activate();
 	}
-     unlockIP(data) {
-        this.ipDetailService.unlock(data); // bk 6/28/2016 ID# 32994//
-    }
     
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout     
         $log.info("cleanup eventType =" + eventType);
@@ -160,14 +157,10 @@ class IpinspectiondetailController extends IpInspectionController{
             else {
                 super.cleanup();
                 $log.info("IP is closed or locked =", this.ipInspection.isIpClosed() || this.recordIsViewOnly);
-               // this.isUnload = true;
-                this.unlockIP({
-                "businessUnit": this.data.businessUnit,
-                "loginId": this.data.loginId,
-                "ipsn": this.data.ipsn
-                });      // bk 6/28/2016 ID# 32994//
                 if (!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
-                    this.saveInspection();
+                    //There can be only one call to the server, so the unlock and logout will be done with the saveInspection call. 
+                    this.saveInspection(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+                    doLogout = false;
                 }
             }
         }        
@@ -729,10 +722,17 @@ class IpinspectiondetailController extends IpInspectionController{
             }
         }          
     }
-  saveInspection() {
+    saveInspection(sync) {
         $log.info('saveRecord');
-        $('#gridContainer').dxDataGrid('instance').saveEditData();
-        let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let row = null;
+        try {
+            $('#gridContainer').dxDataGrid('instance').saveEditData();
+            let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+            row = rows[0];
+
+        } catch (e) {
+            $log.error('saveInspection: Error getting current grid row. ',e);
+        }
 
         this.calculateInspectionPassAndNcrQtysFromCriteria();  //JPC 4/8/16 ID#32175 recalculate pass/ncr on save. Serials are sometimes added after measurements. 
         
@@ -741,51 +741,56 @@ class IpinspectiondetailController extends IpInspectionController{
         this.saveInspectionRowRequestDTO.qtyMrb = this.data.qtyMrb;
 
         this.saveInspectionRowRequestDTO.isSaving = true;
-
-        return this.saveRow(rows[0]).then(result =>{
+        const hideLoadPanel = false;
+        return this.saveRow(row, hideLoadPanel, sync).then(result =>{
             this.saveInspectionRowRequestDTO.isSaving = false;                    
         });        
     } 
 
-    saveRow(rowData, hideLoadPanel) {
+    saveRow(rowData, hideLoadPanel, sync) {
         $log.info('saveRow');
-        var saveChecks = {
-            isNewCriteriaRow: false,
-            isNewMeasurement: false,
-            isTextRevised: false,
-            isBlankInstRevised: false,
-            isSuppressedCriteriaClearing: false
-        }
-        if (!rowData.isNewCriteriaRow)
-            rowData.isNewCriteriaRow = false;
-        if (!rowData.isNewMeasurement)
-            rowData.isNewMeasurement = false;
-        if (!rowData.isTextRevised)
-            rowData.isTextRevised = false;
-        if (!rowData.isBlankInstRevised)
-            rowData.isBlankInstRevised = false;
-        if (!rowData.isSuppressedCriteriaClearing) 
-            rowData.isSuppressedCriteriaClearing = false; 
-            
-        this.processResultsRemarks(rowData); 
 
-        this.saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
-
-        //rowData = angular.merge({}, saveChecks, rowData);  //set some defaults. 
         this.saveInspectionRowRequestDTO.ipCrit = [];  //DO we need the array?  
-        this.saveInspectionRowRequestDTO.ipCrit.push(rowData);
+        this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+        if (rowData) {
+            var saveChecks = {
+                isNewCriteriaRow: false,
+                isNewMeasurement: false,
+                isTextRevised: false,
+                isBlankInstRevised: false,
+                isSuppressedCriteriaClearing: false
+            }
+            if (!rowData.isNewCriteriaRow)
+                rowData.isNewCriteriaRow = false;
+            if (!rowData.isNewMeasurement)
+                rowData.isNewMeasurement = false;
+            if (!rowData.isTextRevised)
+                rowData.isTextRevised = false;
+            if (!rowData.isBlankInstRevised)
+                rowData.isBlankInstRevised = false;
+            if (!rowData.isSuppressedCriteriaClearing) 
+                rowData.isSuppressedCriteriaClearing = false; 
+                
+            this.processResultsRemarks(rowData); 
 
+            this.saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+
+            //rowData = angular.merge({}, saveChecks, rowData);  //set some defaults. 
+            this.saveInspectionRowRequestDTO.ipCrit.push(rowData);
+        }
         $log.info('this.saveInspectionRowRequestDTO', this.saveInspectionRowRequestDTO);
         //$log.info('this.rowDelta', this.rowDelta); //could be useful
 
         this.changedRow = null; 
         this.isRowUpdated = false; 
-        return this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO, hideLoadPanel).then(result =>{
+        return this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO, hideLoadPanel, sync).then(result =>{
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
-            if(angular.isArray(result.ipCrit)) {
-                angular.merge(rowData, result.ipCrit[0])                
-            }  
-            angular.merge(rowData, saveChecks);  //Reset criteria save state.             
+            if (rowData) {
+                if(angular.isArray(result.ipCrit)) {
+                    angular.merge(rowData, result.ipCrit[0])                
+                }  
+                angular.merge(rowData, saveChecks);  //Reset criteria save state.
+            }             
             rowData.isSuppressedCriteriaClearing = false;
         });
     }
@@ -2086,6 +2091,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 }
                 this.saveInspectionRowRequestDTO.inspStatus = data.inspStatus;
                 this.saveInspectionRowRequestDTO.ipsn = data.ipsn;
+                this.saveInspectionRowRequestDTO.loginId = data.loginId;
                 this.saveInspectionRowRequestDTO.whoModified = data.loginId;
                 this.saveInspectionRowRequestDTO.businessUnit = data.businessUnit;
                 this.saveInspectionRowRequestDTO.qtyAccepted = data.qtyAccepted;

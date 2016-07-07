@@ -45,6 +45,34 @@ class DataService {
             }
         }                    
     }
+    //Make the put a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+    doSyncPut(api, queryData, hideLoadPanel) {
+        const url = this.API_BASE_URL + api;
+        const queryJson = angular.toJson(queryData);
+        $log.info('DataService::doSyncPut Url and parameters: ', [url, queryData]);
+        this.updateRequests(hideLoadPanel);
+
+        $.ajax({
+            type: 'PUT',
+            async: false,
+            url: url,
+            dataType: 'json',
+            headers: { 
+                'Accept': 'application/json',
+                'Content-Type': 'application/json' 
+            },            
+            data: queryJson,
+            success: () => {
+                this.updateReponses(hideLoadPanel);
+                //return data;                                        
+            },
+            error: (xhr, status, error) => {
+                $log.error('Server Request Error: ', error);
+                this.updateReponses(hideLoadPanel);  
+                return error;              
+            }
+        });
+    }
     doPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
@@ -160,8 +188,12 @@ class DataService {
     login(loginId, businessUnit) {
         return this.doPut('iframe/login', { "loginId": loginId, "businessUnit": businessUnit });
     }
-    logout(loginId, businessUnit) {
-        return this.doPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit });
+    logout(loginId, businessUnit, sync) {
+        if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit });
+        } else {
+            return this.doPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit });
+        }
     }
 
     // Start NonconformanceClosureController
@@ -182,8 +214,12 @@ class DataService {
 
     //@RequestMapping(value = "/nonconformanceClosureSave", method = RequestMethod.PUT)
     //public NonconformCloseSaveResponseDTO nonconformanceClosureSave(@RequestBody NonconformCloseSaveRequestDTO request){
-    nonconformanceClosureSave(nonconformCloseSaveRequestDto) {
-        return this.doPut('nonconformanceClosureSave', nonconformCloseSaveRequestDto);
+    nonconformanceClosureSave(nonconformCloseSaveRequestDto, cleanup) {
+        if (cleanup) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('nonconformanceClosureCleanup', nonconformCloseSaveRequestDto);  //cleanup performs closureSave, unlock and logout.
+        } else {
+            return this.doPut('nonconformanceClosureSave', nonconformCloseSaveRequestDto);
+        }
     }
 
     //@RequestMapping(value = "/processToClose", method = RequestMethod.PUT)
@@ -209,8 +245,12 @@ class DataService {
 
     //@RequestMapping(value = "/Nonconformances/Update", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO updateNonconformance(@RequestBody NonconformanceDTO aRequest) {
-    nonconformanceUpdate(request) {
-        return this.doPut('Nonconformances/Update', request);
+    nonconformanceUpdate(request, cleanup) {
+        if (cleanup) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('Nonconformances/cleanup', request);  //cleanup performs save (update), unlock and logout.
+        } else {
+            return this.doPut('Nonconformances/Update', request);
+        }
     }
 
     //@RequestMapping(value = "/Nonconformances/Get", method = RequestMethod.PUT)
@@ -298,8 +338,12 @@ class DataService {
 
     //@RequestMapping(value = "/saveNonconformanceTask", method = RequestMethod.PUT)
     //public NonconformanceTaskSaveResponseDTO saveNonconformanceTask(@RequestBody NonconformanceTaskSaveRequestDTO request){
-    nonconformanceTaskSave(nonconformanceTaskSaveRequestDto) {
-        return this.doPut('saveNonconformanceTask', nonconformanceTaskSaveRequestDto);
+    nonconformanceTaskSave(nonconformanceTaskSaveRequestDto, cleanup) {
+        if (cleanup) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('nonconformanceTaskCleanup', nonconformanceTaskSaveRequestDto);  //cleanup performs save, unlock and logout.
+        } else {
+            return this.doPut('saveNonconformanceTask', nonconformanceTaskSaveRequestDto);
+        }
     }
     
     nonconformanceCheckTaskIsComplete(ncsn) {
@@ -316,9 +360,13 @@ class DataService {
     // Stop nonconformance
     getAdhocAttachment(attachmentRequest) {
         return this.doPut('getAttachment', attachmentRequest, true);
-    }
-    saveInspection(saveRequest, hideLoadPanel) {
-        return this.doPut('IPInspection/save', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. 
+    }    
+    saveInspection(saveRequest, hideLoadPanel, sync) {
+        if (sync) {   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('IPInspection/cleanup', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.   
+        } else {
+            return this.doPut('IPInspection/save', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving.            
+        } 
     }
     deleteInspectionRow(saveRequest) {
         return this.doPut('IPInspection/delete', saveRequest);
@@ -326,11 +374,15 @@ class DataService {
     setInsertCommonCriteria(qryParms) {
         return this.doPut('IPInspection/insertcommoncriteria', qryParms);        
     }    
-    applyChangesToTcConfiguration (saveRequest) {
-        return this.doPut('traceableConfiguration/configurationApplyChanges', saveRequest);
+    applyChangesToTcConfiguration (saveRequest, sync) {
+        if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('traceableConfiguration/cleanup', saveRequest);  //cleanup performs apply changes, unlock and logout. 
+        } else {
+            return this.doPut('traceableConfiguration/configurationApplyChanges', saveRequest);
+        }
     }
     inspectionUnlock(qryParms) {
-        return this.doPut('Inspection/Unlock', qryParms, true);
+        return this.doSyncPut('Inspection/Unlock', qryParms, true);
     }   
     getWOStatus(viewAll) {
         const userData = this.getUser().getUserData();
@@ -358,8 +410,12 @@ class DataService {
     lockRecord(qryParms) {
         return this.doPut('lockRecord', qryParms);         
     }
-    unLockRecord(qryParms) {
-        return this.doPut('unLockRecord', qryParms);                
+    unLockRecord(qryParms, sync) {
+        if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            this.doSyncPut('unLockRecord', qryParms);
+        } else {
+            return this.doPut('unLockRecord', qryParms);
+        }                
     }
     //JPC 3/7/16 ID#31955 
     getStandardDispData(useNcFactoryRelationship, factoryCode) {

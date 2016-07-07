@@ -27,16 +27,16 @@ class ComponentController {
             if(event.data === 'iframe_close'){
                 $log.info("CAPTURED iframe_close.");
                 this.cleanup("messageHandler");
-                this.logout();
+                this.logout(false);
             }            
-        }
+        };
         
         this.unloadHandler = () => {
             $log.info("CAPTURED unload.");
             if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide. 
-                this.logout(); 
+                this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             }
-        }
+        };
     
     }
     
@@ -190,10 +190,10 @@ class ComponentController {
         }
     }
     
-    logout() {
+    logout(sync) {
         let user = this.getUser();
         $log.info("Logout");
-        this.dataService.logout(user.getLoginId(), user.getBusinessUnit());
+        this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), sync);
     }
     
     cleanup(eventType) {

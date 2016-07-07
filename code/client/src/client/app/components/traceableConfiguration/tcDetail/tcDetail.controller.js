@@ -103,6 +103,11 @@ class TcDetailController extends TraceableConfigurationController {
         var doLogout = true;
         if (eventType === "messageHandler") {
             super.cleanup();
+            try {
+                $('#gridContainer').dxDataGrid('instance').saveEditData();
+            } catch (e) {
+                $log.error('cleanup messageHandler: Error comitting grid change.',e);
+            }              
             this.applyChanges(false);
             this.unLockRecord();   
         }
@@ -113,8 +118,14 @@ class TcDetailController extends TraceableConfigurationController {
             }
             else {
                 super.cleanup();
-                this.applyChanges(false);
-                this.unLockRecord();   
+                try {
+                    $('#gridContainer').dxDataGrid('instance').saveEditData();
+                } catch (e) {
+                    $log.error('cleanup unloadHandler: Error comitting grid change.',e);
+                }                
+                //There can be only one call to the server, so the unlock and logout will be done with the applyChanges call. 
+                this.applyChanges(false, true);  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+                doLogout = false;
             }
         }        
         return doLogout;            
@@ -424,7 +435,7 @@ class TcDetailController extends TraceableConfigurationController {
         // }    
     }
 
-    applyChanges(isConfigComplete){
+    applyChanges(isConfigComplete, sync){
         let baseData = this.traceConfig.getTcData();
         var saveObj = {};
         saveObj.message = null;
@@ -445,7 +456,7 @@ class TcDetailController extends TraceableConfigurationController {
         saveObj.isRowDeleted = this.rowWasDeleted;
         saveObj.lowerConfigurationList = this.store._array;
         $log.info('clickApplyChanges:Save Parms',  saveObj);
-        return this.tcDetailService.applyChangesToTcConfiguration(saveObj)
+        return this.tcDetailService.applyChangesToTcConfiguration(saveObj, sync)
             .then(result => { 
                 $log.info('clickApplyChanges:returned result',  result);
                 this.rowWasDeleted = false;
@@ -850,13 +861,13 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
-    unLockRecord() {
+    unLockRecord(sync) {
         let params = {            
             lockSN: this.data.ulsn,
             loginId: this.data.loginId,
-            businessUnit: this.$stateParams.data.businessUnit 
+            businessUnit: this.$stateParams.data.businessUnit
         };
-        return this.tcDetailService.unLockRecord(params);        
+        this.tcDetailService.unLockRecord(params, sync);        
     }
     
    activate() {

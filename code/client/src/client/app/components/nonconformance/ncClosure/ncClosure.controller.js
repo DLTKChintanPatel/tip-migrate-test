@@ -151,8 +151,8 @@ class NcClosureController extends NonConformanceController {
         this.ncClosureService.nonconformanceClosureGet(nonconformCloseRequestDto)
             .then(response => {
                 if (response.message) {
-                   this.userMessage = response.message;
-	               angular.element('#userMessage').modal('show');
+                    this.userMessage = response.message;
+                    angular.element('#userMessage').modal('show');
                 }               
                 
                 this.domain.setNonconformCloseResponseDto(response);                
@@ -293,7 +293,7 @@ class NcClosureController extends NonConformanceController {
                 });       
         };
 
-        this.saveNonconformance = () => {
+        this.saveNonconformance = (cleanup) => {
             //  When the user presses the "Save" button or navigates to another NC Letter using the navigation arrows,
             //      any pending changes to the Closure Comments text area need to be saved and
             //      the Nonconformance unlocked.
@@ -314,7 +314,7 @@ class NcClosureController extends NonConformanceController {
                 nonconformCloseSaveRequestDto.revision = this.currentLineLetter.revision;  //this.domain.nonconformCloseResponseDto.revision;
                 nonconformCloseSaveRequestDto.ncWhoResp = this.domain.nonconformCloseResponseDto.ncWhoResp;
 
-                dataService.nonconformanceClosureSave(nonconformCloseSaveRequestDto)
+                dataService.nonconformanceClosureSave(nonconformCloseSaveRequestDto, cleanup)
                     .then(response => {
                         //  Call the NonconformanceCloseSave server method.
                         //  update the Closure Comments text area using the closeMtsn return value.
@@ -676,7 +676,9 @@ class NcClosureController extends NonConformanceController {
             }
             else {
                 super.cleanup();
-                this.clickSave(false);
+                //There can be only one call to the server, so the unlock and logout will be done with the saveNonconformance call.
+                this.saveNonconformance(true);  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+                doLogout = false;
             }               
         }        
         return doLogout;

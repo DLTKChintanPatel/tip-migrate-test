@@ -20,6 +20,7 @@ class NonconformanceTaskSaveRequestDto extends BaseDto{
         this.attachGrpResult = 0;
         this.modifyDateCompleted = null;
         this.modifyDateInspected = null;
+        this.loginId = null;
     }
 }
 

@@ -135,8 +135,9 @@ class NcTaskPlanController extends NonConformanceController {
             else {
                 super.cleanup();
                 const currentRow = this.getCurrentlySelectedRow();
-                this.saveData(currentRow);   
-                this.ncTaskPlanService.unlock(this.nonconformCloseResponseDto); 
+                //There can be only one call to the server, so the unlock and logout will be done with the saveData call.
+                this.saveData(currentRow, true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event. 
+                doLogout = false;
             }               
         }        
         return doLogout;        
@@ -416,10 +417,15 @@ class NcTaskPlanController extends NonConformanceController {
     }
     
     getCurrentlySelectedRow() {
-        const rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-        var row;
+        var row = null;
+        let rows = null;
+        try {
+            rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();      
+        } catch (e) {
+            $log.error('saveInspection: Error getting current grid row. ',e);
+        }
         if (!rows || rows.length === 0) {
-            throw 'there should always be a selected row';
+            $log.error('there should always be a selected row');
         } else {
             row = rows[0];
         }
@@ -553,12 +559,12 @@ class NcTaskPlanController extends NonConformanceController {
         this.isRowUpdated = false;
     }
     
-    saveData(taskPlanDto) {
+    saveData(taskPlanDto, cleanup) {
         $log.info('NcTaskPlanController::saveData taskPlanDto', taskPlanDto);
         const resultsText = this.resultsMemo;
         const resultsMemoOriginal = this.resultsMemoOriginal;
 
-        return this.ncTaskPlanService.setNonconformanceTask(taskPlanDto, resultsText, resultsMemoOriginal)
+        return this.ncTaskPlanService.setNonconformanceTask(taskPlanDto, resultsText, resultsMemoOriginal, cleanup)
             .then(responseData => {
                 $log.info('saveData Result [responseData, taskPlanDto]', [responseData, taskPlanDto]);
                 taskPlanDto.tpsn = responseData.tpsn;
