@@ -316,7 +316,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getResultMtsn() {
-        return resultMtsn == null ? -1 : resultMtsn;
+        return resultMtsn == null ? 0 : resultMtsn;
     }
 
     public void setResultMtsn(Long resultMtsn) {
@@ -332,7 +332,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getInstructionsMTSN() {
-        return instructionsMTSN == null ? -1 : instructionsMTSN;
+        return instructionsMTSN == null ? 0 : instructionsMTSN;
     }
 
     public void setInstructionsMTSN(Long instructionsMTSN) {
@@ -340,7 +340,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getBlankInstructionsMTSN() {
-        return blankInstructionsMTSN == null ? -1 : blankInstructionsMTSN;
+        return blankInstructionsMTSN == null ? 0 : blankInstructionsMTSN;
     }
 
     public void setBlankInstructionsMTSN(Long blankInstructionsMTSN) {

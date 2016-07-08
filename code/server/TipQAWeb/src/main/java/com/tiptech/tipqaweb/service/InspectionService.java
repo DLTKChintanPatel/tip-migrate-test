@@ -236,18 +236,8 @@ public class InspectionService {
             ipRecord.setRevision(1L);
             ipRecord.setWhoModified(inspectionResponseDTO.getLoginId());
             ipRecord.setDateModified(dateUtils.getCurrentDBDate());
-
-            //JPC?  Make sure resultMtsn = 0 and remove this code. 
-            // TODO: RJH - This should all be done in one transaction boundary; however, hibernate is failing to work this way.  This is probably because the relationships in the tables below are not configured in hibernate.
-            for (InspectionCriteriaDTO dto : inspectionResponseDTO.getSpecificCriteriaDTOList()) {
-                if (!StringUtils.isEmpty(dto.getResult())) {
-                    mtsn = memoService.saveMemo("IP", dto.getBusinessUnit(), dto.getResult(), 0L);
-                    dto.setResultMtsn(mtsn);
-                }
-            }
-
             inspectionDAO.saveIpRecord(ipRecord);
-            
+           
             //mwi 6/14/2016 #32816 - lock the inspection when we create it
             boolean recordLockOk = true;
             String errorMessage = "";
@@ -263,11 +253,11 @@ public class InspectionService {
             if (!recordLockOk) {
                 errorMessage = recordLockingResponseDTO.getMessage();
                 inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }
+            }            
             inspectionResponseDTO.setMessage(errorMessage);
             
             inspectionResponseDTO.setIpsn(ipRecord.getIpsn());  //Update the response with the newly created IPSN. 
-
+            
             IpTransact ipTransact = null;
             for (SerialDTO serialDTO : inspectionResponseDTO.getSerialList()) {
                 serialDTO.setMrpStatus("O");
@@ -312,6 +302,7 @@ public class InspectionService {
                 ipResult.setStddev(BigDecimal.ZERO);
                 ipResult.setBlankInstMtsn(0L);
                 ipResult.setIsTextRevised("F");
+                ipResult.setResultMtsn(0L);
                 inspectionDAO.saveIpResult(ipResult);
 
                 if (("S".equals(ipResult.getCritType()) || "H".equals(ipResult.getCritType())) && (!"N".equals(dto.getPeriodType()))) {
@@ -1018,6 +1009,7 @@ public class InspectionService {
         inspectionCriteriaDTO.setInternalCritType("N");
         inspectionCriteriaDTO.setSampleSize(CalculationHelper.calculateSamplingValues(ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), lotQty.longValue()).longValue());
         inspectionCriteriaDTO.setInstructionsMTSN(ipCriteria.getInstMtsn());
+        inspectionCriteriaDTO.setResultMtsn(0L);
         inspectionCriteriaDTO.setResultAttachmentGrp(0L);
 
         specificCriteriaDTOList.add(inspectionCriteriaDTO);
@@ -1051,6 +1043,7 @@ public class InspectionService {
             inspectionCriteriaDTO.setSampleSize(CalculationHelper.calculateSamplingValues(ipCommCritIntfc.getPlanCode(), ipCommCritIntfc.getPercentQty(), lotQty.longValue()).longValue());
 
             inspectionCriteriaDTO.setInstructionsMTSN(ipCommCritIntfc.getInstMtsn());
+            inspectionCriteriaDTO.setResultMtsn(0L);
             inspectionCriteriaDTO.setResultAttachmentGrp(0L);
 
             inspectionCriteriaDTOList.add(inspectionCriteriaDTO);
@@ -1083,6 +1076,7 @@ public class InspectionService {
             inspectionCriteriaDTO.setSampleSize(CalculationHelper.calculateSamplingValues(ipCriteriaIntfc.getPlanCode(), ipCriteriaIntfc.getPercentQty(), lotQty.longValue()).longValue());
 
             inspectionCriteriaDTO.setInstructionsMTSN(ipCriteriaIntfc.getInstMtsn());
+            inspectionCriteriaDTO.setResultMtsn(0L);
             inspectionCriteriaDTO.setResultAttachmentGrp(0L);
 
             inspectionCriteriaDTOList.add(inspectionCriteriaDTO);
