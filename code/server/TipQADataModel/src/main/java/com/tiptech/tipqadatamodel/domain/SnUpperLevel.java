@@ -193,9 +193,12 @@ public class SnUpperLevel  implements java.io.Serializable {
         this.attachmentGrp = attachmentGrp;
     }
     public Long getUlConfigMtsn() {
-        return this.ulConfigMtsn;
-    }
-    
+        if (this.ulConfigMtsn != null) {
+            return this.ulConfigMtsn;
+        } else {
+            return 0L;
+        }
+    }    
     public void setUlConfigMtsn(Long ulConfigMtsn) {
         this.ulConfigMtsn = ulConfigMtsn;
     }
