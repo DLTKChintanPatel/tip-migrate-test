@@ -850,7 +850,7 @@ class TcDetailController extends TraceableConfigurationController {
     getLevelComments(mtsnValue) {
         $log.info('getLevelComments', mtsnValue);
         if (angular.isDefined(mtsnValue) && mtsnValue > 0) {
-            $log.info('ip memo()', mtsnValue);
+            $log.info('SN memo()', mtsnValue);
             let parms = {
                 businessUnit: this.$stateParams.data.businessUnit,
                 moduleType: "SN",
