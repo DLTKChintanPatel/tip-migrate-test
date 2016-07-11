@@ -40,7 +40,7 @@ public class UtilDAO extends BaseDAO {
 	
         String tsString  = (String)query.uniqueResult();
         //String tsString = ((String)resultArr[0]);
-        Timestamp ts = Timestamp.valueOf((tsString));
+        Timestamp ts = Timestamp.valueOf(tsString);
         Date currentDate = new Date(ts.getTime());
         return currentDate;
     }
