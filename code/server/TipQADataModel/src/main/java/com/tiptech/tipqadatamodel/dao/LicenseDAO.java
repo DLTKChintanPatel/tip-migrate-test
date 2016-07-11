@@ -29,6 +29,7 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 
 
@@ -207,7 +208,12 @@ public class LicenseDAO extends BaseDAO {
             cr.add(Restrictions.eq("loginid", loginId));
             cr.add(Restrictions.eq("businessUnit", businessUnit));
             cr.add(Restrictions.eq("serverName", serverName));
-            GAudit gAudit = (GAudit) cr.uniqueResult();
+            cr.addOrder(Order.desc("lastPingTime"));
+            List<GAudit> gAuditList = cr.list();
+            GAudit gAudit = null;
+            if (!gAuditList.isEmpty()) {
+                gAudit = gAuditList.get(0);
+            }
             if (gAudit == null) {  //insert
                 if (!isLogout) {
                     GAudit gNewAudit = new GAudit();
@@ -225,16 +231,24 @@ public class LicenseDAO extends BaseDAO {
             } 
             else {
                 if (isLogout) {  //delete
-                    session.delete(gAudit);
+                    //Delete all rows for this user/bu/machine/server.  Do not prevent logout if this has an error.
+                    gAuditList.stream().forEach((ga) -> {
+                        session.delete(ga);
+                    });
                 }
                 else {  //update
                     //this.updateAudit(client, moduleId, loginId, businessUnit);
-                    
                     //updating just the PingTime doesn't actually update the GAudit for some reason, couldn't figure out why, may be a bug in hibernate.
                     //Updating PingTime along with another field (eg Comments) updates just fine.  So wrote a separate function updateAudit and called instead.
                     gAudit.setLastPingTime(dateUtils.getCurrentDBDate());
                     gAudit.setComments(dateUtils.getCurrentDBDate().toString());
                     session.update(gAudit);
+                    //Delete any duplicate rows in G_AUDIT.  Do not prevent login if this has an error.
+                    if (gAuditList.size() > 1) {
+                        for(int i=1; i<gAuditList.size(); i++) {
+                            session.delete(gAuditList.get(i));
+                        }
+                    }
                 }
             }
             tx.commit();
@@ -245,8 +259,8 @@ public class LicenseDAO extends BaseDAO {
             if (tx != null) 
                 tx.rollback();
             session.close();
-            logger.error(e.getMessage(), e);
-            return false;
+            logger.error("syncAudit: "+e.getMessage(), e);
+            return true;  //Error here should not prevent login/logout.
         }
     }
     
