@@ -14,7 +14,7 @@
         <comment>SPR Sequence Number: The sequence number of the Software Problem Report.</comment>
       </column>
     </property>
-    <property name="actionDate" type="date">
+    <property name="actionDate" type="timestamp">
       <column length="7" name="ACTION_DATE">
         <comment>Date/Time that the specified transaction occurred.</comment>
       </column>
@@ -49,7 +49,7 @@
         <comment>Revision: Numerical revision of the document.</comment>
       </column>
     </property>
-    <property name="prevActionDate" type="date">
+    <property name="prevActionDate" type="timestamp">
       <column length="7" name="PREV_ACTION_DATE">
         <comment>Date/Time the document was last processed/reversed/reassigned</comment>
       </column>

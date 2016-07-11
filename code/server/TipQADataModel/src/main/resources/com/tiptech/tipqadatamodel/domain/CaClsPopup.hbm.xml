@@ -37,7 +37,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="mfgDate" type="date">
+    <property name="mfgDate" type="timestamp">
       <column length="7" name="MFG_DATE">
         <comment>Custom Popup Field</comment>
       </column>
@@ -47,7 +47,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="inspDate" type="date">
+    <property name="inspDate" type="timestamp">
       <column length="7" name="INSP_DATE">
         <comment>Custom Popup Field</comment>
       </column>
@@ -57,7 +57,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="LICDate" type="date">
+    <property name="LICDate" type="timestamp">
       <column length="7" name="L_I_C_DATE">
         <comment>Custom Popup Field</comment>
       </column>
@@ -75,7 +75,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="pbmDate" type="date">
+    <property name="pbmDate" type="timestamp">
       <column length="7" name="PBM_DATE">
         <comment>Custom Popup Field</comment>
       </column>

@@ -45,7 +45,7 @@
         <comment>The reason the Vendor status was changed.</comment>
       </column>
     </property>
-    <property name="CDatetime" type="date">
+    <property name="CDatetime" type="timestamp">
       <column length="7" name="C_DATETIME" not-null="true">
         <comment>Date/Time that the Vendor Status was changed</comment>
       </column>

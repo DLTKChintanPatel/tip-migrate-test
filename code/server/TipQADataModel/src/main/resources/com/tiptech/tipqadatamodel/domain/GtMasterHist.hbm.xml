@@ -34,7 +34,7 @@
         <comment>Certification Number: A user-defined field that can contain alpha numeric values.</comment>
       </column>
     </property>
-    <property name="lastActivityDate" type="date">
+    <property name="lastActivityDate" type="timestamp">
       <column length="7" name="LAST_ACTIVITY_DATE">
         <comment>Date Last Activity: The date of last activity for this item / action.</comment>
       </column>
@@ -92,12 +92,12 @@
                 tools and allow them to be applied to individual tools using this screen.</comment>
       </column>
     </property>
-    <property name="lastCalDate" type="date">
+    <property name="lastCalDate" type="timestamp">
       <column length="7" name="LAST_CAL_DATE">
         <comment>Date Last Calibration: The date the last calibration was completed</comment>
       </column>
     </property>
-    <property name="calDueDate" type="date">
+    <property name="calDueDate" type="timestamp">
       <column length="7" name="CAL_DUE_DATE">
         <comment>Date Next Calibration: The date the next calibration is due.</comment>
       </column>
@@ -172,17 +172,17 @@
         <comment>Delinquent Notice Sent Check-Box: When checked (true), this parameter indicates that a notice was sent</comment>
       </column>
     </property>
-    <property name="statusCodeDate" type="date">
+    <property name="statusCodeDate" type="timestamp">
       <column length="7" name="STATUS_CODE_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
     </property>
-    <property name="delinqNoticeDate" type="date">
+    <property name="delinqNoticeDate" type="timestamp">
       <column length="7" name="DELINQ_NOTICE_DATE">
         <comment>Date Delinquency Notice Sent: The date the delinquency notice was sent.</comment>
       </column>
     </property>
-    <property name="purchaseDate" type="date">
+    <property name="purchaseDate" type="timestamp">
       <column length="7" name="PURCHASE_DATE">
         <comment>The date the Tool was purchased</comment>
       </column>
@@ -259,7 +259,7 @@
         <comment>Use as a Test Station</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -288,12 +288,12 @@
         <comment>Use Automatic Frequency Adjustment: When checked, Auto Frequency Adjustment will be used in calbration / inspection.</comment>
       </column>
     </property>
-    <property name="freqChangeDate" type="date">
+    <property name="freqChangeDate" type="timestamp">
       <column length="7" name="FREQ_CHANGE_DATE">
         <comment>The Date/Time the calibration frequency was last changed by the GT Frequency Adjustment Cron</comment>
       </column>
     </property>
-    <property name="escCalibDate" type="date">
+    <property name="escCalibDate" type="timestamp">
       <column length="7" name="ESC_CALIB_DATE">
         <comment>Date Due: The date(s) the item / action is due.</comment>
       </column>
@@ -303,7 +303,7 @@
         <comment>Last Escalation ID</comment>
       </column>
     </property>
-    <property name="escTransDate" type="date">
+    <property name="escTransDate" type="timestamp">
       <column length="7" name="ESC_TRANS_DATE">
         <comment>Date Due: The date(s) the item / action is due.</comment>
       </column>
@@ -340,22 +340,22 @@
     <property name="contractAuthDoc" type="string">
       <column length="20" name="CONTRACT_AUTH_DOC"/>
     </property>
-    <property name="contractAuthDate" type="date">
+    <property name="contractAuthDate" type="timestamp">
       <column length="7" name="CONTRACT_AUTH_DATE"/>
     </property>
-    <property name="contractPostDate" type="date">
+    <property name="contractPostDate" type="timestamp">
       <column length="7" name="CONTRACT_POST_DATE"/>
     </property>
-    <property name="invDate" type="date">
+    <property name="invDate" type="timestamp">
       <column length="7" name="INV_DATE"/>
     </property>
     <property name="invRefDoc" type="string">
       <column length="20" name="INV_REF_DOC"/>
     </property>
-    <property name="invRefDocDate" type="date">
+    <property name="invRefDocDate" type="timestamp">
       <column length="7" name="INV_REF_DOC_DATE"/>
     </property>
-    <property name="invPostDate" type="date">
+    <property name="invPostDate" type="timestamp">
       <column length="7" name="INV_POST_DATE"/>
     </property>
     <property name="toolClass" type="string">
@@ -449,7 +449,7 @@
         <comment>Location Code: An alpha numeric user-defined field for the purpose of providing visibility as to where an individual is located.</comment>
       </column>
     </property>
-    <property name="dateService" type="date">
+    <property name="dateService" type="timestamp">
       <column length="7" name="DATE_SERVICE">
         <comment>The Date the tool was put into operation.</comment>
       </column>
@@ -490,7 +490,7 @@
     <property name="transOutDisplayMessage" type="string">
       <column name="TRANS_OUT_DISPLAY_MESSAGE"/>
     </property>
-    <property name="dueDate" type="date">
+    <property name="dueDate" type="timestamp">
       <column length="7" name="DUE_DATE">
         <comment>Date Due: The date scheduled for this field / item to be completed or returned.</comment>
       </column>
@@ -506,7 +506,7 @@
     <property name="siteCode" type="string">
       <column length="15" name="SITE_CODE"/>
     </property>
-    <property name="recalcCalStatusDate" type="date">
+    <property name="recalcCalStatusDate" type="timestamp">
       <column length="7" name="RECALC_CAL_STATUS_DATE"/>
     </property>
     <property name="passFail" type="string">
@@ -530,7 +530,7 @@
     <property name="uidConfirmed" type="string">
       <column length="1" name="UID_CONFIRMED" not-null="true"/>
     </property>
-    <property name="dateConfirmed" type="date">
+    <property name="dateConfirmed" type="timestamp">
       <column length="7" name="DATE_CONFIRMED"/>
     </property>
     <property name="whoConfirmed" type="string">

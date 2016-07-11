@@ -22,7 +22,7 @@
                 recorded.</comment>
       </column>
     </property>
-    <property name="calcDate" type="date">
+    <property name="calcDate" type="timestamp">
       <column length="7" name="CALC_DATE">
         <comment>Date Calculated: The date / time of calculation.</comment>
       </column>

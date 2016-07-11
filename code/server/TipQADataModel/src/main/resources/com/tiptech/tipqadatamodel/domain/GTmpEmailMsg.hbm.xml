@@ -8,7 +8,7 @@
       <column name="G_TMP_EMAIL_MSG_PK" precision="10" scale="0"/>
       <generator class="assigned"/>
     </id>
-    <version name="timestamp" type="date">
+    <version name="timestamp" type="timestamp">
       <column length="7" name="TIMESTAMP" not-null="true">
         <comment>The Date/Time the email transaction was created</comment>
       </column>

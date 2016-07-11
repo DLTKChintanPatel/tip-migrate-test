@@ -43,7 +43,7 @@
         <comment>Skip _ Lots: Number of lots to be skipped.</comment>
       </column>
     </property>
-    <property name="lastSkipDate" type="date">
+    <property name="lastSkipDate" type="timestamp">
       <column length="7" name="LAST_SKIP_DATE">
         <comment>Date Last Lot Skipped: The date the last lot was skipped.</comment>
       </column>
@@ -53,7 +53,7 @@
         <comment>The internal id of the last insepction that was skipped.</comment>
       </column>
     </property>
-    <property name="lastInspection" type="date">
+    <property name="lastInspection" type="timestamp">
       <column length="7" name="LAST_INSPECTION">
         <comment>Date Last Inspection: The date of the last inspection.</comment>
       </column>
@@ -84,7 +84,7 @@
         <comment>Record used in First Receipt Checking: If checked (true), this record will be used in First Receipt Checking.</comment>
       </column>
     </property>
-    <property name="firstDate" type="date">
+    <property name="firstDate" type="timestamp">
       <column length="7" name="FIRST_DATE">
         <comment>Date First Receipt: The date the combination was first known to the system.</comment>
       </column>
@@ -119,7 +119,7 @@
         <comment>Change Identification: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="changeDate" type="date">
+    <property name="changeDate" type="timestamp">
       <column length="7" name="CHANGE_DATE">
         <comment>Date Revised (IP&gt;Admin&gt;Auto Sampling&gt;Adjustment Level and RI&gt;Admin&gt;General&gt;Master Relationship&gt;Auto Sampling): Date the current level
                 is changed via the Auto Sampling Background Process or manually updating the Auto Sampling record.</comment>
@@ -174,7 +174,7 @@
         <comment>Change Identification: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="z14ChngDate" type="date">
+    <property name="z14ChngDate" type="timestamp">
       <column length="7" name="Z14_CHNG_DATE">
         <comment>Z1.4 Change Event Date: The date that a change event occured. A chage event occurs when the sampling level is changed by the Cron.</comment>
       </column>
@@ -200,13 +200,13 @@
         <comment>Discontinue Z1.4 Sampling: When checked (true), Z1.4 Sampling will discontinue on this record's relation.</comment>
       </column>
     </property>
-    <property name="z14ChngEvent" type="date">
+    <property name="z14ChngEvent" type="timestamp">
       <column length="7" name="Z14_CHNG_EVENT"/>
     </property>
     <property name="skipWhoMod" type="string">
       <column length="8" name="SKIP_WHO_MOD"/>
     </property>
-    <property name="skipDateMod" type="date">
+    <property name="skipDateMod" type="timestamp">
       <column length="7" name="SKIP_DATE_MOD">
         <comment>Skip Date Modified: The date the revision was posted to the system.</comment>
       </column>
@@ -217,7 +217,7 @@
     <property name="frstRcptWhoMod" type="string">
       <column length="8" name="FRST_RCPT_WHO_MOD"/>
     </property>
-    <property name="frstRcptDateMod" type="date">
+    <property name="frstRcptDateMod" type="timestamp">
       <column length="7" name="FRST_RCPT_DATE_MOD"/>
     </property>
     <property name="frstRcptRev" type="java.lang.Long">

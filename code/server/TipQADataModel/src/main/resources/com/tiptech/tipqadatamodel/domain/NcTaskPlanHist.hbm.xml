@@ -59,7 +59,7 @@
     <property name="taskComplete" type="string">
       <column length="1" name="TASK_COMPLETE" not-null="true"/>
     </property>
-    <property name="dateCompleted" type="date">
+    <property name="dateCompleted" type="timestamp">
       <column length="7" name="DATE_COMPLETED">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>
@@ -74,7 +74,7 @@
         <comment>A (T)rue or (F)alse field which indicates if the Completed Task has been inspected.</comment>
       </column>
     </property>
-    <property name="dateInspected" type="date">
+    <property name="dateInspected" type="timestamp">
       <column length="7" name="DATE_INSPECTED">
         <comment>The Date the record was Inspected.</comment>
       </column>
@@ -94,7 +94,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -114,10 +114,10 @@
     <property name="assignTo" type="string">
       <column length="8" name="ASSIGN_TO"/>
     </property>
-    <property name="dateActionDue" type="date">
+    <property name="dateActionDue" type="timestamp">
       <column length="7" name="DATE_ACTION_DUE"/>
     </property>
-    <property name="dateExtended" type="date">
+    <property name="dateExtended" type="timestamp">
       <column length="7" name="DATE_EXTENDED">
         <comment>The Date to which the Expiration date is extended.</comment>
       </column>
@@ -125,7 +125,7 @@
     <property name="extendedBy" type="string">
       <column length="8" name="EXTENDED_BY"/>
     </property>
-    <property name="nextEscDate" type="date">
+    <property name="nextEscDate" type="timestamp">
       <column length="7" name="NEXT_ESC_DATE">
         <comment>Date Next Escalation: The next date the system will send either a Warn the User email or a Supervisory Overdue Action email.</comment>
       </column>

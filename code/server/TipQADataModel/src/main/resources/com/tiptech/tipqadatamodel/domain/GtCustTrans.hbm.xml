@@ -25,19 +25,19 @@
     <property name="contractAuthDoc" type="string">
       <column length="20" name="CONTRACT_AUTH_DOC"/>
     </property>
-    <property name="contractAuthDate" type="date">
+    <property name="contractAuthDate" type="timestamp">
       <column length="7" name="CONTRACT_AUTH_DATE"/>
     </property>
     <property name="shipperNumber" type="string">
       <column length="20" name="SHIPPER_NUMBER"/>
     </property>
-    <property name="shipperDate" type="date">
+    <property name="shipperDate" type="timestamp">
       <column length="7" name="SHIPPER_DATE"/>
     </property>
     <property name="shipperAuthDoc" type="string">
       <column length="20" name="SHIPPER_AUTH_DOC"/>
     </property>
-    <property name="shipperAuthDate" type="date">
+    <property name="shipperAuthDate" type="timestamp">
       <column length="7" name="SHIPPER_AUTH_DATE"/>
     </property>
     <property name="shipperDd250" type="string">
@@ -61,13 +61,13 @@
     <property name="inEmployee" type="string">
       <column length="8" name="IN_EMPLOYEE"/>
     </property>
-    <property name="outDate" type="date">
+    <property name="outDate" type="timestamp">
       <column length="7" name="OUT_DATE"/>
     </property>
-    <property name="inDate" type="date">
+    <property name="inDate" type="timestamp">
       <column length="7" name="IN_DATE"/>
     </property>
-    <property name="dueDate" type="date">
+    <property name="dueDate" type="timestamp">
       <column length="7" name="DUE_DATE"/>
     </property>
     <property name="custUseInMtsn" type="java.lang.Long">
@@ -112,7 +112,7 @@
     <property name="programCode" type="string">
       <column length="20" name="PROGRAM_CODE"/>
     </property>
-    <property name="contractDate" type="date">
+    <property name="contractDate" type="timestamp">
       <column length="7" name="CONTRACT_DATE"/>
     </property>
     <property name="sendProgramNotification" type="string">

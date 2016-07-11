@@ -10,7 +10,7 @@
     <version name="version" type="string">
       <column length="8" name="VERSION" not-null="true" unique="true"/>
     </version>
-    <property name="versionDate" type="date">
+    <property name="versionDate" type="timestamp">
       <column length="7" name="VERSION_DATE" not-null="true"/>
     </property>
     <property name="updateDatabase" type="string">

@@ -28,7 +28,7 @@
     <property name="whoModified" type="string">
       <column length="8" name="WHO_MODIFIED"/>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED"/>
     </property>
     <property name="totalCostIncurred" type="big_decimal">
@@ -52,7 +52,7 @@
     <property name="siteCode" type="string">
       <column length="15" name="SITE_CODE"/>
     </property>
-    <property name="dateCompleted" type="date">
+    <property name="dateCompleted" type="timestamp">
       <column length="7" name="DATE_COMPLETED"/>
     </property>
     <property name="totalLabor" type="big_decimal">

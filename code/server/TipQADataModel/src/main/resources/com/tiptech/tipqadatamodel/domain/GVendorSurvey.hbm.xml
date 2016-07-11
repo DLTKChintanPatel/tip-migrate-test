@@ -22,12 +22,12 @@
                 system.</comment>
       </column>
     </property>
-    <property name="surveyLast" type="date">
+    <property name="surveyLast" type="timestamp">
       <column length="7" name="SURVEY_LAST">
         <comment>Date Last Surveyed: The date the last survey was completed</comment>
       </column>
     </property>
-    <property name="surveyNext" type="date">
+    <property name="surveyNext" type="timestamp">
       <column length="7" name="SURVEY_NEXT">
         <comment>Date Survey Due: The date of the next scheduled survey.</comment>
       </column>
@@ -47,12 +47,12 @@
         <comment>Survey By: Name of person completing last survey</comment>
       </column>
     </property>
-    <property name="SFollowDue" type="date">
+    <property name="SFollowDue" type="timestamp">
       <column length="7" name="S_FOLLOW_DUE">
         <comment>Date Due: The date(s) the item / action is due.</comment>
       </column>
     </property>
-    <property name="SFollowDone" type="date">
+    <property name="SFollowDone" type="timestamp">
       <column length="7" name="S_FOLLOW_DONE">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>

@@ -26,7 +26,7 @@
         <comment>Login ID: Login ID is a unique identification assigned by a System Administrator for the person(s) requiring access to the quality system.</comment>
       </column>
     </property>
-    <property name="changeDate" type="date">
+    <property name="changeDate" type="timestamp">
       <column length="7" name="CHANGE_DATE">
         <comment>Date Revised (IP&gt;Admin&gt;Auto Sampling&gt;Adjustment Level and RI&gt;Admin&gt;General&gt;Master Relationship&gt;Auto Sampling): Date the current level
                 is changed via the Auto Sampling Background Process or manually updating the Auto Sampling record.</comment>

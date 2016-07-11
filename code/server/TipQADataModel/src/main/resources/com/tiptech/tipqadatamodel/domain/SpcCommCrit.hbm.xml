@@ -41,7 +41,7 @@
                 in automatically when measurements are recorded as part of the planning criteria unless overridden at the criteria level.</comment>
       </column>
     </property>
-    <property name="critDate" type="date">
+    <property name="critDate" type="timestamp">
       <column length="7" name="CRIT_DATE">
         <comment>Date Revised: The date the criteria revision was posted to the system.</comment>
       </column>

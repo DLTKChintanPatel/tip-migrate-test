@@ -31,7 +31,7 @@
     <property name="partNumber" type="string">
       <column length="50" name="PART_NUMBER"/>
     </property>
-    <property name="dateUsed" type="date">
+    <property name="dateUsed" type="timestamp">
       <column length="7" name="DATE_USED"/>
     </property>
     <property name="loginid" type="string">

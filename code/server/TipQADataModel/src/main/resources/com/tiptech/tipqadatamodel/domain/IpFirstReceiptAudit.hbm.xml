@@ -22,7 +22,7 @@
                 recorded.</comment>
       </column>
     </property>
-    <property name="firstDate" type="date">
+    <property name="firstDate" type="timestamp">
       <column length="7" name="FIRST_DATE">
         <comment>Date First Receipt: The date the combination was first known to the system.</comment>
       </column>
@@ -53,7 +53,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -89,7 +89,7 @@
         <comment>Reviewed By. Name of the person from the organization who approved FAI report.</comment>
       </column>
     </property>
-    <property name="reviewDate" type="date">
+    <property name="reviewDate" type="timestamp">
       <column length="7" name="REVIEW_DATE">
         <comment>Date Reviewed. Date when the FAI report is approved.</comment>
       </column>
@@ -114,7 +114,7 @@
         <comment>Completed By: The Login ID of the person who completed the record.</comment>
       </column>
     </property>
-    <property name="dateCompleted" type="date">
+    <property name="dateCompleted" type="timestamp">
       <column length="7" name="DATE_COMPLETED">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>
@@ -153,7 +153,7 @@
     <property name="isFaiAttachmentRevised" type="string">
       <column length="1" name="IS_FAI_ATTACHMENT_REVISED" not-null="true"/>
     </property>
-    <property name="configEffectiveDate" type="date">
+    <property name="configEffectiveDate" type="timestamp">
       <column length="7" name="CONFIG_EFFECTIVE_DATE"/>
     </property>
     <property name="designChange" type="string">

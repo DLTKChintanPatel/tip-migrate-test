@@ -23,7 +23,7 @@
         <comment>A numerical value used to reference the Message Of The Day (MOTD) memo field.</comment>
       </column>
     </property>
-    <property name="expireDate" type="date">
+    <property name="expireDate" type="timestamp">
       <column length="7" name="EXPIRE_DATE">
         <comment>Date MOTD Expires: The date in the Message of The Day expires.</comment>
       </column>

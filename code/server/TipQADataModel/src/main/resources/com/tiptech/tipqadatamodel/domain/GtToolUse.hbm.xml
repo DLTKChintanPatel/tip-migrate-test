@@ -33,17 +33,17 @@
         <comment>The user that checked/transferred the Tool/Consumable in</comment>
       </column>
     </property>
-    <property name="outDate" type="date">
+    <property name="outDate" type="timestamp">
       <column length="7" name="OUT_DATE">
         <comment>The Date/Time that the Tool/Consumable is checked/transferred in</comment>
       </column>
     </property>
-    <property name="inDate" type="date">
+    <property name="inDate" type="timestamp">
       <column length="7" name="IN_DATE">
         <comment>The Date/Time that the Tool/Consumable is checked/transferred in</comment>
       </column>
     </property>
-    <property name="dueDate" type="date">
+    <property name="dueDate" type="timestamp">
       <column length="7" name="DUE_DATE">
         <comment>Date Due: The date scheduled for this field / item to be completed or returned.</comment>
       </column>

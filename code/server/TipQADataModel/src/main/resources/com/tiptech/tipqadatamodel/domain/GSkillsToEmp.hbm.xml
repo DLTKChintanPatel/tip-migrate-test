@@ -24,12 +24,12 @@
                 system.</comment>
       </column>
     </property>
-    <property name="dateSkillObtained" type="date">
+    <property name="dateSkillObtained" type="timestamp">
       <column length="7" name="DATE_SKILL_OBTAINED">
         <comment>Date Skill Obtained: The Date at which the Employee obtained the Skill.</comment>
       </column>
     </property>
-    <property name="dateSkillExpires" type="date">
+    <property name="dateSkillExpires" type="timestamp">
       <column length="7" name="DATE_SKILL_EXPIRES">
         <comment>Date Skill Expires: The date at which the Skill expires.</comment>
       </column>
@@ -42,7 +42,7 @@
         <comment>Revision: Numerical revision of the document.</comment>
       </column>
     </property>
-    <property name="dateExtended" type="date">
+    <property name="dateExtended" type="timestamp">
       <column length="7" name="DATE_EXTENDED">
         <comment>The Date to which the Expiration date is extended.</comment>
       </column>
@@ -52,7 +52,7 @@
         <comment>No Longer Used</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -67,7 +67,7 @@
         <comment>An employess test score for a particular class.</comment>
       </column>
     </property>
-    <property name="dateTested" type="date">
+    <property name="dateTested" type="timestamp">
       <column length="7" name="DATE_TESTED">
         <comment>Date the employee was texted for a particular class.</comment>
       </column>
@@ -85,7 +85,7 @@
         <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
       </column>
     </property>
-    <property name="nextEscDate" type="date">
+    <property name="nextEscDate" type="timestamp">
       <column length="7" name="NEXT_ESC_DATE">
         <comment>Date Next Escalation: The next date the system will send either a Warn the User email or a Supervisory Overdue Action email.</comment>
       </column>

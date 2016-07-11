@@ -26,7 +26,7 @@
                 parameter unchecked (false), a record for Part A and Part A Rev 2B would be treated as the same part.</comment>
       </column>
     </property>
-    <property name="revisionDate" type="date">
+    <property name="revisionDate" type="timestamp">
       <column length="7" name="REVISION_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -170,7 +170,7 @@
                 automatic sampling is not used then no value is required. If automatic sampling is utilized, a value is required for the system perform properly.</comment>
       </column>
     </property>
-    <property name="autoSampRunDate" type="date">
+    <property name="autoSampRunDate" type="timestamp">
       <column length="7" name="AUTO_SAMP_RUN_DATE">
         <comment>Date Last Successful Cron Run: The Last Successful Cron Run Date displays the last time the Automatic Sampling background process was successfully run.
                 The background process must be run in order for automatic sampling to work correctly.</comment>

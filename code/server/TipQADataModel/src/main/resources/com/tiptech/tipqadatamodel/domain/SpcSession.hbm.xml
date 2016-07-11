@@ -13,7 +13,7 @@
         <comment>Session Sequence Number: The system generated sequence number for each Session started within TIPQA(TM).</comment>
       </column>
     </property>
-    <property name="sessionDate" type="date">
+    <property name="sessionDate" type="timestamp">
       <column length="7" name="SESSION_DATE">
         <comment>The Date/Time of the SPC Session Transaction</comment>
       </column>

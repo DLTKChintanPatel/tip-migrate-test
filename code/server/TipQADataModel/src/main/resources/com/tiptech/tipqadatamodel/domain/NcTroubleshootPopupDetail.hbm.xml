@@ -43,7 +43,7 @@
     <property name="whoModifiedTrouble" type="string">
       <column length="8" name="WHO_MODIFIED_TROUBLE"/>
     </property>
-    <property name="dateModifiedTrouble" type="date">
+    <property name="dateModifiedTrouble" type="timestamp">
       <column length="7" name="DATE_MODIFIED_TROUBLE"/>
     </property>
     <property name="partNumber" type="string">
@@ -60,7 +60,7 @@
     <property name="whoModifiedRemoval" type="string">
       <column length="8" name="WHO_MODIFIED_REMOVAL"/>
     </property>
-    <property name="dateModifiedRemoval" type="date">
+    <property name="dateModifiedRemoval" type="timestamp">
       <column length="7" name="DATE_MODIFIED_REMOVAL"/>
     </property>
   </class>

@@ -36,7 +36,7 @@
         <comment>Change Identification: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="changeDate" type="date">
+    <property name="changeDate" type="timestamp">
       <column length="7" name="CHANGE_DATE">
         <comment>Date Revised (IP&gt;Admin&gt;Auto Sampling&gt;Adjustment Level and RI&gt;Admin&gt;General&gt;Master Relationship&gt;Auto Sampling): Date the current level
                 is changed via the Auto Sampling Background Process or manually updating the Auto Sampling record.</comment>
@@ -64,17 +64,17 @@
                 RR00000456 would show a 456.</comment>
       </column>
     </property>
-    <property name="ncStartDate" type="date">
+    <property name="ncStartDate" type="timestamp">
       <column length="7" name="NC_START_DATE" not-null="true">
         <comment>The Date/Time the last Nonconformance was created that was used for the Automatic Sample Adjustment calculations</comment>
       </column>
     </property>
-    <property name="ipStartDate" type="date">
+    <property name="ipStartDate" type="timestamp">
       <column length="7" name="IP_START_DATE" not-null="true">
         <comment>The Date/Time the last Inspection was completed that was used for the Automatic Sample Adjustment calculations</comment>
       </column>
     </property>
-    <property name="scrStartDate" type="date">
+    <property name="scrStartDate" type="timestamp">
       <column length="7" name="SCR_START_DATE" not-null="true">
         <comment>The Date/Time the last Scrap Inspection was completed that was used for the Automatic Sample Adjustment calculations</comment>
       </column>
@@ -114,7 +114,7 @@
         <comment>Change Identification: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="z14ChngDate" type="date">
+    <property name="z14ChngDate" type="timestamp">
       <column length="7" name="Z14_CHNG_DATE">
         <comment>Z1.4 Change Event Date: The date that a change event occured. A chage event occurs when the sampling level is changed by the Cron.</comment>
       </column>
@@ -140,7 +140,7 @@
         <comment>Discontinue Z1.4 Sampling: When checked (true), Z1.4 Sampling will discontinue on this record's relation.</comment>
       </column>
     </property>
-    <property name="z14ChngEvent" type="date">
+    <property name="z14ChngEvent" type="timestamp">
       <column length="7" name="Z14_CHNG_EVENT"/>
     </property>
   </class>

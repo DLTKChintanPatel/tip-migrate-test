@@ -74,7 +74,7 @@
         <comment>PO Line Number: The number of the line item on the purchase order associated with a material receipt (Purchase Order Line Number from Host).</comment>
       </column>
     </property>
-    <property name="purchaseDate" type="date">
+    <property name="purchaseDate" type="timestamp">
       <column length="7" name="PURCHASE_DATE">
         <comment>The date the Tool was purchased</comment>
       </column>
@@ -106,7 +106,7 @@
                 is passed over to TIPQA(TM) as part of the Item Master from the interface with the host MRP/ERP system.</comment>
       </column>
     </property>
-    <property name="lastCalDate" type="date">
+    <property name="lastCalDate" type="timestamp">
       <column length="7" name="LAST_CAL_DATE">
         <comment>Date Last Calibration: The date the last calibration was completed</comment>
       </column>
@@ -116,7 +116,7 @@
         <comment>The Login ID of the user that performed the last calibration on this tool.</comment>
       </column>
     </property>
-    <property name="calDueDate" type="date">
+    <property name="calDueDate" type="timestamp">
       <column length="7" name="CAL_DUE_DATE">
         <comment>Date Next Calibration: The date the next calibration is due.</comment>
       </column>
@@ -138,7 +138,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="statusCodeDate" type="date">
+    <property name="statusCodeDate" type="timestamp">
       <column length="7" name="STATUS_CODE_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -160,7 +160,7 @@
         <comment>Model Number: The manufacturer's Model Number of the item</comment>
       </column>
     </property>
-    <property name="lastActivityDate" type="date">
+    <property name="lastActivityDate" type="timestamp">
       <column length="7" name="LAST_ACTIVITY_DATE">
         <comment>Date Last Activity: The date of last activity for this item / action.</comment>
       </column>
@@ -201,7 +201,7 @@
         <comment>Use as a Test Station</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

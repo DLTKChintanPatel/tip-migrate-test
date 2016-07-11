@@ -98,22 +98,22 @@
         <comment>Audited or Inspectd By: Login ID or initials of the person that triggered the Audit or Inspection Complete button</comment>
       </column>
     </property>
-    <property name="dateRec" type="date">
+    <property name="dateRec" type="timestamp">
       <column length="7" name="DATE_REC">
         <comment>Date Received: The date the item was received.</comment>
       </column>
     </property>
-    <property name="dateInsp" type="date">
+    <property name="dateInsp" type="timestamp">
       <column length="7" name="DATE_INSP">
         <comment>Date Started: The date the inspection specified was started.</comment>
       </column>
     </property>
-    <property name="dateCompleted" type="date">
+    <property name="dateCompleted" type="timestamp">
       <column length="7" name="DATE_COMPLETED">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>
     </property>
-    <property name="dueDate" type="date">
+    <property name="dueDate" type="timestamp">
       <column length="7" name="DUE_DATE">
         <comment>Date Due: The date scheduled for this field / item to be completed or returned.</comment>
       </column>
@@ -177,7 +177,7 @@
         <comment>Priority: A Predefined Priority Rating Number Assigned to the Contract and Project Number (from host system).</comment>
       </column>
     </property>
-    <property name="shelfLifeExpire" type="date">
+    <property name="shelfLifeExpire" type="timestamp">
       <column length="7" name="SHELF_LIFE_EXPIRE">
         <comment>Date Shelf Life Expiration: The date, according to the Shelf Life Expiration in Days, a product will expire.</comment>
       </column>
@@ -241,7 +241,7 @@
         <comment>Source Inspection ID.</comment>
       </column>
     </property>
-    <property name="srcDateInserted" type="date">
+    <property name="srcDateInserted" type="timestamp">
       <column length="7" name="SRC_DATE_INSERTED">
         <comment>The Date/Time the source inspection was created</comment>
       </column>
@@ -304,7 +304,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -478,7 +478,7 @@
         <comment>Field to identify qualifying country as per Defense Federal Acquisition Regulation Supplement (DFARS) requirement.</comment>
       </column>
     </property>
-    <property name="dateCreated" type="date">
+    <property name="dateCreated" type="timestamp">
       <column length="7" name="DATE_CREATED"/>
     </property>
     <property name="supplierPartNumber" type="string">
@@ -527,7 +527,7 @@
         <comment>Host MRP Type. This contains the name of the MRP system related for the current record.</comment>
       </column>
     </property>
-    <property name="hostLastImportDate" type="date">
+    <property name="hostLastImportDate" type="timestamp">
       <column length="7" name="HOST_LAST_IMPORT_DATE">
         <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
       </column>

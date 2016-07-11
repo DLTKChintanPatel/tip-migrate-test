@@ -13,10 +13,10 @@
     <property name="uidLoginId" type="string">
       <column length="8" name="UID_LOGIN_ID" not-null="true"/>
     </property>
-    <property name="uidPrepDate" type="date">
+    <property name="uidPrepDate" type="timestamp">
       <column length="7" name="UID_PREP_DATE"/>
     </property>
-    <property name="uidTransmitDate" type="date">
+    <property name="uidTransmitDate" type="timestamp">
       <column length="7" name="UID_TRANSMIT_DATE"/>
     </property>
     <property name="RStatus" type="string">
@@ -64,7 +64,7 @@
     <property name="whoModified" type="string">
       <column length="8" name="WHO_MODIFIED" not-null="true"/>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED" not-null="true"/>
     </property>
     <property name="revision" type="long">

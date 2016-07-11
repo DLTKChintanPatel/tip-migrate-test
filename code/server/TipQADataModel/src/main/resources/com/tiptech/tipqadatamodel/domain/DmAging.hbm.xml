@@ -14,7 +14,7 @@
         <comment>Sequence Number: The system generated sequence number for each Document contained within TIPQA(TM).</comment>
       </column>
     </property>
-    <property name="actionDate" type="date">
+    <property name="actionDate" type="timestamp">
       <column length="7" name="ACTION_DATE">
         <comment>Date/Time that the specified transaction occurred.</comment>
       </column>
@@ -47,7 +47,7 @@
     <property name="docRev" type="string">
       <column length="5" name="DOC_REV" not-null="true"/>
     </property>
-    <property name="prevActionDate" type="date">
+    <property name="prevActionDate" type="timestamp">
       <column length="7" name="PREV_ACTION_DATE">
         <comment>Date/Time the document was last processed/reversed/reassigned</comment>
       </column>

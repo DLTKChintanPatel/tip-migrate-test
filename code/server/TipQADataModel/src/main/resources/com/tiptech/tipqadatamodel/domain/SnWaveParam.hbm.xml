@@ -11,7 +11,7 @@
     <property name="partNumber" type="string">
       <column length="50" name="PART_NUMBER" not-null="true"/>
     </property>
-    <property name="revdate" type="date">
+    <property name="revdate" type="timestamp">
       <column length="7" name="REVDATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

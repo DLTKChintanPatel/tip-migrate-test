@@ -40,7 +40,7 @@
         <comment>Quantity On-Hand: The number of parts in stock.</comment>
       </column>
     </property>
-    <property name="lastActivity" type="date">
+    <property name="lastActivity" type="timestamp">
       <column length="7" name="LAST_ACTIVITY">
         <comment>Date Last Activity: The date of last activity for this item / action.</comment>
       </column>
@@ -70,7 +70,7 @@
                 system.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

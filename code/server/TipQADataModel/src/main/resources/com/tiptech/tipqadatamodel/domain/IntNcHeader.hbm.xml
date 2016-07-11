@@ -60,7 +60,7 @@
         <comment>Quantity Inspected: The actual number of parts inspected within a given lot..</comment>
       </column>
     </property>
-    <property name="ncDateCreat" type="date">
+    <property name="ncDateCreat" type="timestamp">
       <column length="7" name="NC_DATE_CREAT">
         <comment>Date Created: The date(s) used to limit the query on when records were created.</comment>
       </column>

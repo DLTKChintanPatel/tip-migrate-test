@@ -22,7 +22,7 @@
         <comment>Revision: An alpha character denoting the number of times the type has been revised from one or more statuses and reprocessed in the system.</comment>
       </column>
     </property>
-    <property name="dateRevised" type="date">
+    <property name="dateRevised" type="timestamp">
       <column length="7" name="DATE_REVISED">
         <comment>Date/Time the record has been modified by a user or system.</comment>
       </column>

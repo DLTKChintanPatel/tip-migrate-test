@@ -44,12 +44,12 @@
         <comment>1 character code denoting the export type - Values are (P)ermanent Export, (T)emporary Export, Temporary (I)mport</comment>
       </column>
     </property>
-    <property name="exportDatePrepared" type="date">
+    <property name="exportDatePrepared" type="timestamp">
       <column length="7" name="EXPORT_DATE_PREPARED">
         <comment>Date the export license was prepared</comment>
       </column>
     </property>
-    <property name="exportDateValid" type="date">
+    <property name="exportDateValid" type="timestamp">
       <column length="7" name="EXPORT_DATE_VALID">
         <comment>Date up until which the export license is valid</comment>
       </column>
@@ -59,7 +59,7 @@
         <comment>10 Character PM/DDTC Applicant/Registrant Code</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

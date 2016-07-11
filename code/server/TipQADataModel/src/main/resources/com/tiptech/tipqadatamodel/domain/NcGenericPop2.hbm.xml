@@ -128,52 +128,52 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="userDate1" type="date">
+    <property name="userDate1" type="timestamp">
       <column length="7" name="USER_DATE_1">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="userDate2" type="date">
+    <property name="userDate2" type="timestamp">
       <column length="7" name="USER_DATE_2">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="userDate3" type="date">
+    <property name="userDate3" type="timestamp">
       <column length="7" name="USER_DATE_3">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="userDate4" type="date">
+    <property name="userDate4" type="timestamp">
       <column length="7" name="USER_DATE_4">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="userDate5" type="date">
+    <property name="userDate5" type="timestamp">
       <column length="7" name="USER_DATE_5">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="userDate6" type="date">
+    <property name="userDate6" type="timestamp">
       <column length="7" name="USER_DATE_6">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="userDate7" type="date">
+    <property name="userDate7" type="timestamp">
       <column length="7" name="USER_DATE_7">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="userDate8" type="date">
+    <property name="userDate8" type="timestamp">
       <column length="7" name="USER_DATE_8">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="userDate9" type="date">
+    <property name="userDate9" type="timestamp">
       <column length="7" name="USER_DATE_9">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="userDate10" type="date">
+    <property name="userDate10" type="timestamp">
       <column length="7" name="USER_DATE_10">
         <comment>Custom Popup Field</comment>
       </column>

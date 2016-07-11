@@ -139,7 +139,7 @@
     <property name="upperQuantity" type="big_decimal">
       <column name="UPPER_QUANTITY" precision="14" scale="4"/>
     </property>
-    <property name="upperConfigEffDate" type="date">
+    <property name="upperConfigEffDate" type="timestamp">
       <column length="7" name="UPPER_CONFIG_EFF_DATE"/>
     </property>
     <property name="upperConfigMtsn" type="java.lang.Long">
@@ -181,13 +181,13 @@
     <property name="lowerMakeBuy" type="string">
       <column length="1" name="LOWER_MAKE_BUY"/>
     </property>
-    <property name="lowerEffectStartDate" type="date">
+    <property name="lowerEffectStartDate" type="timestamp">
       <column length="7" name="LOWER_EFFECT_START_DATE"/>
     </property>
-    <property name="lowerEffectEndDate" type="date">
+    <property name="lowerEffectEndDate" type="timestamp">
       <column length="7" name="LOWER_EFFECT_END_DATE"/>
     </property>
-    <property name="lowerComponentReleaseDate" type="date">
+    <property name="lowerComponentReleaseDate" type="timestamp">
       <column length="7" name="LOWER_COMPONENT_RELEASE_DATE"/>
     </property>
     <property name="lowerComponentBomConfigId" type="string">

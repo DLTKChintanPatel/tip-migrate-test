@@ -46,12 +46,12 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="enteredDate" type="date">
+    <property name="enteredDate" type="timestamp">
       <column length="7" name="ENTERED_DATE">
         <comment>The Date/Time the email transaction was created</comment>
       </column>
     </property>
-    <property name="sentDate" type="date">
+    <property name="sentDate" type="timestamp">
       <column length="7" name="SENT_DATE">
         <comment>The Date/Time the email transaction was sent</comment>
       </column>

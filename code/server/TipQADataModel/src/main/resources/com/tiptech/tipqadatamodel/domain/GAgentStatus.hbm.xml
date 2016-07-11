@@ -22,10 +22,10 @@
     <property name="agentStatus" type="string">
       <column length="25" name="AGENT_STATUS" not-null="true"/>
     </property>
-    <property name="nextStartTime" type="date">
+    <property name="nextStartTime" type="timestamp">
       <column length="7" name="NEXT_START_TIME"/>
     </property>
-    <property name="lastRunTime" type="date">
+    <property name="lastRunTime" type="timestamp">
       <column length="7" name="LAST_RUN_TIME"/>
     </property>
   </class>

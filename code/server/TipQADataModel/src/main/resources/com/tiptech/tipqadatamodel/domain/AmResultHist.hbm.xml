@@ -37,7 +37,7 @@
         <comment>Flag to denote the type of inspection criteria:S - SpecificD - DefaultP - Part Group RelationC - Commodity Relation</comment>
       </column>
     </property>
-    <property name="revisionDate" type="date">
+    <property name="revisionDate" type="timestamp">
       <column length="7" name="REVISION_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

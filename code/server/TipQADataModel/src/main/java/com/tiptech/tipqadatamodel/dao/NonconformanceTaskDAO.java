@@ -222,7 +222,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         query.setParameter("COMPLETED_BY", completedBy);
         query.setParameter("INSPECT_COMPLETE", inspectComplete);
         query.setParameter("INSPECTED_BY", inspectedBy);
-        java.sql.Date date = dateUtils.getCurrentSQLDate();
+        Date date = dateUtils.getCurrentDBDate();
         query.setParameter("WHO_MODIFIED", whoModified); 
         query.setParameter("DATE_MODIFIED", date);
         if("T".equals(isResultTextRevised)){

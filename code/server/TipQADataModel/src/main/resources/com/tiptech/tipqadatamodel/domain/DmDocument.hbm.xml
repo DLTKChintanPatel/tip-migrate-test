@@ -49,7 +49,7 @@
     <property name="dmTypeCode" type="string">
       <column length="30" name="DM_TYPE_CODE"/>
     </property>
-    <property name="dateCheckedout" type="date">
+    <property name="dateCheckedout" type="timestamp">
       <column length="7" name="DATE_CHECKEDOUT"/>
     </property>
     <property name="checkedoutBy" type="string">
@@ -80,7 +80,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -88,13 +88,13 @@
     <property name="revSupersedesPreRev" type="string">
       <column length="1" name="REV_SUPERSEDES_PRE_REV" not-null="true"/>
     </property>
-    <property name="dateVerified" type="date">
+    <property name="dateVerified" type="timestamp">
       <column length="7" name="DATE_VERIFIED"/>
     </property>
     <property name="verifiedBy" type="string">
       <column length="8" name="VERIFIED_BY"/>
     </property>
-    <property name="docReviewDate" type="date">
+    <property name="docReviewDate" type="timestamp">
       <column length="7" name="DOC_REVIEW_DATE"/>
     </property>
     <property name="isVerified" type="string">
@@ -121,7 +121,7 @@
         <comment>A numerical value used to reference the Approval attachment information</comment>
       </column>
     </property>
-    <property name="nextEscDate" type="date">
+    <property name="nextEscDate" type="timestamp">
       <column length="7" name="NEXT_ESC_DATE">
         <comment>Date Next Escalation: The next date the system will send either a Warn the User email or a Supervisory Overdue Action email.</comment>
       </column>
@@ -146,7 +146,7 @@
         <comment>Document Superseded: When set (T)rue, the document has been superseded by a later revision.</comment>
       </column>
     </property>
-    <property name="dateReleased" type="date">
+    <property name="dateReleased" type="timestamp">
       <column length="7" name="DATE_RELEASED">
         <comment>Date Released: Date the record was processed to the status of REL (released)</comment>
       </column>
@@ -221,7 +221,7 @@
         <comment>PO Number: Purchase Order Line Number (from Host).</comment>
       </column>
     </property>
-    <property name="dateCreate" type="date">
+    <property name="dateCreate" type="timestamp">
       <column length="7" name="DATE_CREATE">
         <comment>Date and Time the Document was created in the system.</comment>
       </column>
@@ -272,19 +272,19 @@
     <property name="whoModifiedSecondary" type="string">
       <column length="8" name="WHO_MODIFIED_SECONDARY"/>
     </property>
-    <property name="dateModifiedSecondary" type="date">
+    <property name="dateModifiedSecondary" type="timestamp">
       <column length="7" name="DATE_MODIFIED_SECONDARY"/>
     </property>
-    <property name="dateCreateSecondary" type="date">
+    <property name="dateCreateSecondary" type="timestamp">
       <column length="7" name="DATE_CREATE_SECONDARY"/>
     </property>
     <property name="filenameSecondary" type="string">
       <column name="FILENAME_SECONDARY"/>
     </property>
-    <property name="dateFileModifiedPrimary" type="date">
+    <property name="dateFileModifiedPrimary" type="timestamp">
       <column length="7" name="DATE_FILE_MODIFIED_PRIMARY"/>
     </property>
-    <property name="dateFileModifiedSecondary" type="date">
+    <property name="dateFileModifiedSecondary" type="timestamp">
       <column length="7" name="DATE_FILE_MODIFIED_SECONDARY"/>
     </property>
     <property name="statusSecondary" type="string">
@@ -302,7 +302,7 @@
     <property name="alwEditPeriodicReviewC" type="string">
       <column length="1" name="ALW_EDIT_PERIODIC_REVIEW_C" not-null="true"/>
     </property>
-    <property name="dateCheckedin" type="date">
+    <property name="dateCheckedin" type="timestamp">
       <column length="7" name="DATE_CHECKEDIN"/>
     </property>
     <property name="checkedinBy" type="string">

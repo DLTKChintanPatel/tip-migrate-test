@@ -44,7 +44,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -104,7 +104,7 @@
         <comment>When Confirm button is pressed Stored_Uid and scanned UID matched than UID_Confirmed would be true.</comment>
       </column>
     </property>
-    <property name="dateConfirmed" type="date">
+    <property name="dateConfirmed" type="timestamp">
       <column length="7" name="DATE_CONFIRMED">
         <comment>Date the UID was confirmed.</comment>
       </column>
@@ -124,7 +124,7 @@
         <comment>Upper Level Quantity: The number of parts in the Upper Level configuration.</comment>
       </column>
     </property>
-    <property name="configEffDate" type="date">
+    <property name="configEffDate" type="timestamp">
       <column length="7" name="CONFIG_EFF_DATE">
         <comment>Date Configuration Effectve.</comment>
       </column>

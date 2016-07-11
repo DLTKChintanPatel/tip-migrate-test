@@ -8,7 +8,7 @@
       <column name="NC_ACTIVITY_LOG_PK" precision="10" scale="0"/>
       <generator class="assigned"/>
     </id>
-    <property name="activityDate" type="date">
+    <property name="activityDate" type="timestamp">
       <column length="7" name="ACTIVITY_DATE" not-null="true">
         <comment>The Date that the Nonconformance Activity Log is record for.</comment>
       </column>

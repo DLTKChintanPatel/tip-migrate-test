@@ -163,7 +163,7 @@
                 the Report format being printed.When checked (true), the Process Report Setup parameter for Title takes precedence over this title</comment>
       </column>
     </property>
-    <property name="revDate" type="date">
+    <property name="revDate" type="timestamp">
       <column length="7" name="REV_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

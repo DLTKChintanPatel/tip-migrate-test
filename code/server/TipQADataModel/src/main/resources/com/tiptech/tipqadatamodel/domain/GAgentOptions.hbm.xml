@@ -13,7 +13,7 @@
     <property name="revisedBy" type="string">
       <column length="60" name="REVISED_BY"/>
     </property>
-    <property name="dateRevised" type="date">
+    <property name="dateRevised" type="timestamp">
       <column length="7" name="DATE_REVISED"/>
     </property>
     <set fetch="select" inverse="true" lazy="true" name="GAgentStatusesForInterfaceOptionsPk" table="G_AGENT_STATUS">

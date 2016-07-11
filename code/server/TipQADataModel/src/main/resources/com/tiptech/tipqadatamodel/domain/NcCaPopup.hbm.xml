@@ -33,7 +33,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="mfgPurchDate" type="date">
+    <property name="mfgPurchDate" type="timestamp">
       <column length="7" name="MFG_PURCH_DATE">
         <comment>Custom Popup Field</comment>
       </column>
@@ -43,7 +43,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="qaSupvrDate" type="date">
+    <property name="qaSupvrDate" type="timestamp">
       <column length="7" name="QA_SUPVR_DATE">
         <comment>Custom Popup Field</comment>
       </column>

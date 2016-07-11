@@ -59,7 +59,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="buyersDate" type="date">
+    <property name="buyersDate" type="timestamp">
       <column length="7" name="BUYERS_DATE">
         <comment>Custom Popup Field</comment>
       </column>

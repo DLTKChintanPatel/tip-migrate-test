@@ -24,10 +24,10 @@ import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Date;
 import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Query;
@@ -681,7 +681,7 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("OP_CONTROL_MANUFACTURING", opControlManufacturing);
         query.setParameter("OP_CONTROL_OSP", opControlOsp);
         query.setParameter("HOLD_STATUS", holdStatus);  //JPC 12/27/15
-        java.sql.Date currentDate = dateUtils.getCurrentSQLDate();
+        Date currentDate = dateUtils.getCurrentDBDate();
         query.setParameter("DATE_MODIFIED", currentDate);  //JPC 12/27/15
        
         query.executeUpdate();    

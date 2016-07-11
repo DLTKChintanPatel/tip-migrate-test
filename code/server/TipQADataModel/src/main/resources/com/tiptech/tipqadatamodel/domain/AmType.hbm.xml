@@ -68,7 +68,7 @@
 
     <property
         name="revDate"
-	    type="date"
+	    type="timestamp"
     >
 <column name="REV_DATE" length="7" >
 <comment>Date Revised:  The date the revision was posted to the system. </comment>

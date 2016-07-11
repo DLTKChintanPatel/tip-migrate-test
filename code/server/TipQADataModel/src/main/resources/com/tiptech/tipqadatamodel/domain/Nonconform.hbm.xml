@@ -39,7 +39,7 @@
         <comment>Supplier: The number denoting the Supplier associated with a material receipt</comment>
       </column>
     </property>
-    <property name="ncDateDis" type="date">
+    <property name="ncDateDis" type="timestamp">
       <column length="7" name="NC_DATE_DIS">
         <comment>The Date/Time the Nonconformance was processed past the status of WD</comment>
       </column>
@@ -90,7 +90,7 @@
         <comment>Quantity Inspected: The actual number of parts inspected within a given lot..</comment>
       </column>
     </property>
-    <property name="ncDateCreat" type="date">
+    <property name="ncDateCreat" type="timestamp">
       <column length="7" name="NC_DATE_CREAT">
         <comment>Date Created: The date(s) used to limit the query on when records were created.</comment>
       </column>
@@ -131,12 +131,12 @@
         <comment>Drawing Revision: Drawing revision of that part number.</comment>
       </column>
     </property>
-    <property name="ncDatePre" type="date">
+    <property name="ncDatePre" type="timestamp">
       <column length="7" name="NC_DATE_PRE">
         <comment>The Date/Time the Nonconformance was processed past the status of WPD</comment>
       </column>
     </property>
-    <property name="ncDateCls" type="date">
+    <property name="ncDateCls" type="timestamp">
       <column length="7" name="NC_DATE_CLS">
         <comment>The Date/Time the Nonconformance was processed past the status of WCL</comment>
       </column>
@@ -195,7 +195,7 @@
         <comment>SN Pattern Format: The serialized pattern format position, alpha</comment>
       </column>
     </property>
-    <property name="ncDateCca" type="date">
+    <property name="ncDateCca" type="timestamp">
       <column length="7" name="NC_DATE_CCA">
         <comment>The Date/Time the Nonconformance was processed past the status of WCA</comment>
       </column>
@@ -246,7 +246,7 @@
                 serial numbers are from another module or host system</comment>
       </column>
     </property>
-    <property name="ncDateAppr" type="date">
+    <property name="ncDateAppr" type="timestamp">
       <column length="7" name="NC_DATE_APPR">
         <comment>The Date/Time the Nonconformance was processed past the status of WA</comment>
       </column>
@@ -256,7 +256,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -279,7 +279,7 @@
                 a Nonconformance or Generating a Nonconformance for greater than the quantity NCR (in the inspeciton module) will cause this field to be set to TRUE.</comment>
       </column>
     </property>
-    <property name="dueDate" type="date">
+    <property name="dueDate" type="timestamp">
       <column length="7" name="DUE_DATE">
         <comment>Date Due: The date scheduled for this field / item to be completed or returned.</comment>
       </column>
@@ -289,7 +289,7 @@
         <comment>Flag (True/False) to denote whether the associated popup is complete and processing can continue.</comment>
       </column>
     </property>
-    <property name="nextEscDate" type="date">
+    <property name="nextEscDate" type="timestamp">
       <column length="7" name="NEXT_ESC_DATE">
         <comment>Date Next Escalation: The next date the system will send either a Warn the User email or a Supervisory Overdue Action email.</comment>
       </column>
@@ -458,13 +458,13 @@
                 IP and CH.</comment>
       </column>
     </property>
-    <property name="dateCheckedIn" type="date">
+    <property name="dateCheckedIn" type="timestamp">
       <column length="7" name="DATE_CHECKED_IN"/>
     </property>
-    <property name="dateCheckedOut" type="date">
+    <property name="dateCheckedOut" type="timestamp">
       <column length="7" name="DATE_CHECKED_OUT"/>
     </property>
-    <property name="dateReleased" type="date">
+    <property name="dateReleased" type="timestamp">
       <column length="7" name="DATE_RELEASED">
         <comment>Date Released: Date the record was processed to the status of REL (released)</comment>
       </column>

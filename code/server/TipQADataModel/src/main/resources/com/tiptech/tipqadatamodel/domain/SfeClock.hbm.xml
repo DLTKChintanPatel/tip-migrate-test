@@ -28,7 +28,7 @@
     <property name="workCenter" type="string">
       <column length="30" name="WORK_CENTER"/>
     </property>
-    <property name="clockInOutTime" type="date">
+    <property name="clockInOutTime" type="timestamp">
       <column length="7" name="CLOCK_IN_OUT_TIME" not-null="true"/>
     </property>
     <property name="businessUnit" type="string">

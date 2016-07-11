@@ -44,7 +44,7 @@
         <comment>Allow Numeric Values Only: Does not permit use of alpha or other special characters</comment>
       </column>
     </property>
-    <property name="critDate" type="date">
+    <property name="critDate" type="timestamp">
       <column length="7" name="CRIT_DATE">
         <comment>Date Revised: The date the criteria revision was posted to the system.</comment>
       </column>

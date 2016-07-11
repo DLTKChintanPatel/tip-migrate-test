@@ -36,13 +36,13 @@
         <comment>Supplier: The number denoting the Supplier associated with a material receipt</comment>
       </column>
     </property>
-    <property name="scheduleDate" type="date">
+    <property name="scheduleDate" type="timestamp">
       <column length="7" name="SCHEDULE_DATE">
         <comment>The date the material is scheduled to be received. This is the date agreed to by the Supplier and Procurement personnel and may be different than the
                 Original Promise Date if the delivery has been rescheduled for any reason.</comment>
       </column>
     </property>
-    <property name="dateOrgPromised" type="date">
+    <property name="dateOrgPromised" type="timestamp">
       <column length="7" name="DATE_ORG_PROMISED">
         <comment>Date the Vendor Originally Promised Materials to be Delivered</comment>
       </column>

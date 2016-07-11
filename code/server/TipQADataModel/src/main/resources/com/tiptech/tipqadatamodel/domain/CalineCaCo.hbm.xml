@@ -42,7 +42,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="revisedDate" type="date">
+    <property name="revisedDate" type="timestamp">
       <column length="7" name="REVISED_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -134,7 +134,7 @@
         <comment>Loginid of the user who performed the D4 Root Cause Analysis (TOPS 8D).</comment>
       </column>
     </property>
-    <property name="dateRcaDefined" type="date">
+    <property name="dateRcaDefined" type="timestamp">
       <column length="7" name="DATE_RCA_DEFINED">
         <comment>Date fo when the D4 Root Cause Analysis was defined (TOPS 8D).</comment>
       </column>
@@ -149,7 +149,7 @@
         <comment>Loginid of the user who performed the D5 Permanent Corrective Action (TOPS 8D).</comment>
       </column>
     </property>
-    <property name="datePcaDefined" type="date">
+    <property name="datePcaDefined" type="timestamp">
       <column length="7" name="DATE_PCA_DEFINED">
         <comment>Date fo when the D5 Permanent Corrective Action was defined (TOPS 8D).</comment>
       </column>
@@ -171,7 +171,7 @@
         <comment>CORRECTIVE_ACTION: True / False field indicating if CA document is a Corrective Action.</comment>
       </column>
     </property>
-    <property name="actionDueDate" type="date">
+    <property name="actionDueDate" type="timestamp">
       <column length="7" name="ACTION_DUE_DATE">
         <comment>A date indicating when a specific Action is due.</comment>
       </column>
@@ -186,7 +186,7 @@
         <comment>Values are (U)ndefined, (A)ccepted and (R)ejected</comment>
       </column>
     </property>
-    <property name="firstPassApprovalDate" type="date">
+    <property name="firstPassApprovalDate" type="timestamp">
       <column length="7" name="FIRST_PASS_APPROVAL_DATE">
         <comment>Optional date field when First Pass was accepted or rejected.</comment>
       </column>

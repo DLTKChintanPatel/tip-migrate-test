@@ -36,7 +36,7 @@
                 in automatically when measurements are recorded as part of the planning criteria unless overridden at the criteria level.</comment>
       </column>
     </property>
-    <property name="critDate" type="date">
+    <property name="critDate" type="timestamp">
       <column length="7" name="CRIT_DATE">
         <comment>Date Revised: The date the criteria revision was posted to the system.</comment>
       </column>
@@ -162,7 +162,7 @@
         <comment>Approved By: Loginid that Approved this document.</comment>
       </column>
     </property>
-    <property name="dateApproved" type="date">
+    <property name="dateApproved" type="timestamp">
       <column length="7" name="DATE_APPROVED">
         <comment>Date Approved: The date the Inspection Criteria was reviewed and approved.</comment>
       </column>
@@ -245,7 +245,7 @@
         <comment>Completed By: The Login ID of the person who completed the record.</comment>
       </column>
     </property>
-    <property name="dateCompleted" type="date">
+    <property name="dateCompleted" type="timestamp">
       <column length="7" name="DATE_COMPLETED">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>

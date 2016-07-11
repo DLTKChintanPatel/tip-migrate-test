@@ -24,7 +24,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -34,7 +34,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="usFdaDateReportable" type="date">
+    <property name="usFdaDateReportable" type="timestamp">
       <column length="7" name="US_FDA_DATE_REPORTABLE">
         <comment>Custom Popup Field</comment>
       </column>
@@ -54,7 +54,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="euMdvDateReportable" type="date">
+    <property name="euMdvDateReportable" type="timestamp">
       <column length="7" name="EU_MDV_DATE_REPORTABLE">
         <comment>Custom Popup Field</comment>
       </column>
@@ -74,7 +74,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="canadaDateReportable" type="date">
+    <property name="canadaDateReportable" type="timestamp">
       <column length="7" name="CANADA_DATE_REPORTABLE">
         <comment>Custom Popup Field</comment>
       </column>
@@ -89,7 +89,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="japanDateReportable" type="date">
+    <property name="japanDateReportable" type="timestamp">
       <column length="7" name="JAPAN_DATE_REPORTABLE">
         <comment>Custom Popup Field</comment>
       </column>
@@ -104,7 +104,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="australiaDateReportable" type="date">
+    <property name="australiaDateReportable" type="timestamp">
       <column length="7" name="AUSTRALIA_DATE_REPORTABLE">
         <comment>Custom Popup Field</comment>
       </column>

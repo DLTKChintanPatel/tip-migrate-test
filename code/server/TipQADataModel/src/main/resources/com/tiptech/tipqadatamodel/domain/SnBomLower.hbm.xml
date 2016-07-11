@@ -152,12 +152,12 @@
         <comment>(M) Make or (B) Buy Item.</comment>
       </column>
     </property>
-    <property name="llEffectStartDate" type="date">
+    <property name="llEffectStartDate" type="timestamp">
       <column length="7" name="LL_EFFECT_START_DATE">
         <comment>Component Effectve Start Date.</comment>
       </column>
     </property>
-    <property name="llEffectEndDate" type="date">
+    <property name="llEffectEndDate" type="timestamp">
       <column length="7" name="LL_EFFECT_END_DATE">
         <comment>Component Effectve End Date.</comment>
       </column>
@@ -167,7 +167,7 @@
         <comment>Component Release flag to denote that the component has been released. Default is 'T'.</comment>
       </column>
     </property>
-    <property name="llComponentReleaseDate" type="date">
+    <property name="llComponentReleaseDate" type="timestamp">
       <column length="7" name="LL_COMPONENT_RELEASE_DATE">
         <comment>Component Release Date.</comment>
       </column>

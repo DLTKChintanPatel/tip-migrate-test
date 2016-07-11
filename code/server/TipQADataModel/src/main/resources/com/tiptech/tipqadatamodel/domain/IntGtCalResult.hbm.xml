@@ -69,7 +69,7 @@
         <comment>A numerical value used to reference the Calibration Criteria Results memo field.</comment>
       </column>
     </property>
-    <property name="revisionDate" type="date">
+    <property name="revisionDate" type="timestamp">
       <column length="7" name="REVISION_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

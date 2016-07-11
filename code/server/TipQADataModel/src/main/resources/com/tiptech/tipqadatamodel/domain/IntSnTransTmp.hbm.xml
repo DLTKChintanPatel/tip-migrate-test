@@ -26,7 +26,7 @@
                 recorded.</comment>
       </column>
     </property>
-    <property name="opdatetime" type="date">
+    <property name="opdatetime" type="timestamp">
       <column length="7" name="OPDATETIME">
         <comment>Date Operation: The date the Test or Inspection was Performed.</comment>
       </column>
@@ -157,7 +157,7 @@
         <comment>Serial Number: System generated record serial number. This is not the part serial number.</comment>
       </column>
     </property>
-    <property name="essTestdate" type="date">
+    <property name="essTestdate" type="timestamp">
       <column length="7" name="ESS_TESTDATE">
         <comment>The Date/Time of the ESS Test</comment>
       </column>
@@ -547,7 +547,7 @@
     <property name="hostOrganization" type="string">
       <column length="10" name="HOST_ORGANIZATION"/>
     </property>
-    <property name="hostLastImportDate" type="date">
+    <property name="hostLastImportDate" type="timestamp">
       <column length="7" name="HOST_LAST_IMPORT_DATE">
         <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
       </column>

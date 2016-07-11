@@ -39,7 +39,7 @@
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
-    <property name="changeDate" type="date">
+    <property name="changeDate" type="timestamp">
       <column length="7" name="CHANGE_DATE">
         <comment>Date Revised (IP&gt;Admin&gt;Auto Sampling&gt;Adjustment Level and RI&gt;Admin&gt;General&gt;Master Relationship&gt;Auto Sampling): Date the current level
                 is changed via the Auto Sampling Background Process or manually updating the Auto Sampling record.</comment>

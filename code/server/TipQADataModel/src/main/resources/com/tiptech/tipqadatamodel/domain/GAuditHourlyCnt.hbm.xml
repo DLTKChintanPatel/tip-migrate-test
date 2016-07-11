@@ -8,7 +8,7 @@
       <column name="G_AUDIT_HOURLY_CNT_PK" precision="10" scale="0"/>
       <generator class="assigned"/>
     </id>
-    <property name="dateHour" type="date">
+    <property name="dateHour" type="timestamp">
       <column length="7" name="DATE_HOUR" not-null="true">
         <comment>The Date/Time for the license audit statistics.</comment>
       </column>

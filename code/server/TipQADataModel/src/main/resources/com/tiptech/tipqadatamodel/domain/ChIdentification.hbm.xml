@@ -51,12 +51,12 @@
         <comment>Author: The default name or ID of the person that wrote the document. This may or may not be the person who created the document.</comment>
       </column>
     </property>
-    <property name="chDateCreat" type="date">
+    <property name="chDateCreat" type="timestamp">
       <column length="7" name="CH_DATE_CREAT">
         <comment>Date Created: Indicates when Complaint was created.</comment>
       </column>
     </property>
-    <property name="chDateAware" type="date">
+    <property name="chDateAware" type="timestamp">
       <column length="7" name="CH_DATE_AWARE">
         <comment>Date Aware: The date first aware of the complaint/problem.</comment>
       </column>
@@ -117,42 +117,42 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
     </property>
-    <property name="processDateNew" type="date">
+    <property name="processDateNew" type="timestamp">
       <column length="7" name="PROCESS_DATE_NEW">
         <comment>The Date/Time the Complaint was processed past a status of NEW</comment>
       </column>
     </property>
-    <property name="processDateWc" type="date">
+    <property name="processDateWc" type="timestamp">
       <column length="7" name="PROCESS_DATE_WC">
         <comment>The Date/Time the Complaint was processed past a status of WC</comment>
       </column>
     </property>
-    <property name="processDateWe" type="date">
+    <property name="processDateWe" type="timestamp">
       <column length="7" name="PROCESS_DATE_WE">
         <comment>The Date/Time the Complaint was processed past a status of WE</comment>
       </column>
     </property>
-    <property name="processDateWa" type="date">
+    <property name="processDateWa" type="timestamp">
       <column length="7" name="PROCESS_DATE_WA">
         <comment>The Date/Time the Complaint was processed past a status of WA</comment>
       </column>
     </property>
-    <property name="processDateWca" type="date">
+    <property name="processDateWca" type="timestamp">
       <column length="7" name="PROCESS_DATE_WCA">
         <comment>The Date/Time the Complaint was processed past a status of WCA</comment>
       </column>
     </property>
-    <property name="processDateWcl" type="date">
+    <property name="processDateWcl" type="timestamp">
       <column length="7" name="PROCESS_DATE_WCL">
         <comment>The Date/Time the Complaint was processed past a status of WCL</comment>
       </column>
     </property>
-    <property name="nextEscDate" type="date">
+    <property name="nextEscDate" type="timestamp">
       <column length="7" name="NEXT_ESC_DATE">
         <comment>Date Next Escalation: The next date the system will send either a Warn the User email or a Supervisory Overdue Action email.</comment>
       </column>

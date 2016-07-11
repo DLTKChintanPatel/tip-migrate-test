@@ -31,7 +31,7 @@
         <comment>Operator: Login Id of Person Who Performed the Test or Inspection</comment>
       </column>
     </property>
-    <property name="opdatetime" type="date">
+    <property name="opdatetime" type="timestamp">
       <column length="7" name="OPDATETIME">
         <comment>Date Operation: The date the Test or Inspection was Performed.</comment>
       </column>

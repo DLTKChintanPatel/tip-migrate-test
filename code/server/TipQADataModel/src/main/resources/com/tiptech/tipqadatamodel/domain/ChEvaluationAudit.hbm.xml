@@ -29,7 +29,7 @@
         <comment>Complaint Code: A unique user defined code used to describe the Complaint being documented.</comment>
       </column>
     </property>
-    <property name="dateActualReturn" type="date">
+    <property name="dateActualReturn" type="timestamp">
       <column length="7" name="DATE_ACTUAL_RETURN"/>
     </property>
     <property name="ncsn" type="java.lang.Long">
@@ -47,7 +47,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

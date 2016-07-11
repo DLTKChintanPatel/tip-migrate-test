@@ -28,7 +28,7 @@
                 NC_LETTER_ORD=65NC_LETTER=B, then NC_LETTER_ORD=66NC_LETTER=AA, then NC_LETTER_ORD=6565NC_LETTER=AZ, then NC_LETTER_ORD=6590</comment>
       </column>
     </property>
-    <property name="ncmDateCreated" type="date">
+    <property name="ncmDateCreated" type="timestamp">
       <column length="7" name="NCM_DATE_CREATED"/>
     </property>
     <property name="ncNumber" type="string">
@@ -66,7 +66,7 @@
     <property name="escape8hourDelay" type="string">
       <column length="1" name="ESCAPE_8HOUR_DELAY" not-null="true"/>
     </property>
-    <property name="triageCompletionDate" type="date">
+    <property name="triageCompletionDate" type="timestamp">
       <column length="7" name="TRIAGE_COMPLETION_DATE"/>
     </property>
     <property name="qeApprovalSig" type="string">
@@ -77,7 +77,7 @@
         <comment>Revision: Numerical revision of the document.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

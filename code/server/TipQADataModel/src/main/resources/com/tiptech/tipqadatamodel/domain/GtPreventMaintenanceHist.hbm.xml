@@ -35,12 +35,12 @@
         <comment>Preventative Maintenance Internal External: Two types of Preventative Maintenance may be specified:I = InternalE = External</comment>
       </column>
     </property>
-    <property name="lastPmDate" type="date">
+    <property name="lastPmDate" type="timestamp">
       <column length="7" name="LAST_PM_DATE">
         <comment>Date Last Prevenative Maintenance: The date the last PM was completed</comment>
       </column>
     </property>
-    <property name="pmDueDate" type="date">
+    <property name="pmDueDate" type="timestamp">
       <column length="7" name="PM_DUE_DATE">
         <comment>Date Next Preventative Maintenace: The date the next Preventative Maintenace is due.</comment>
       </column>
@@ -55,12 +55,12 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
     </property>
-    <property name="escPmDate" type="date">
+    <property name="escPmDate" type="timestamp">
       <column length="7" name="ESC_PM_DATE">
         <comment>Date Due: The date(s) the item / action is due for the Preventative Maintenance.</comment>
       </column>
@@ -81,7 +81,7 @@
         <comment>Flag to denote whether the Preventative Maintenance has been completed or not.</comment>
       </column>
     </property>
-    <property name="completeDate" type="date">
+    <property name="completeDate" type="timestamp">
       <column length="7" name="COMPLETE_DATE">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>
@@ -96,7 +96,7 @@
         <comment>Internal id for Gage calibrations</comment>
       </column>
     </property>
-    <property name="nextPmDate" type="date">
+    <property name="nextPmDate" type="timestamp">
       <column length="7" name="NEXT_PM_DATE">
         <comment>The date the item / action is NEXT due for the Preventative Maintenance.</comment>
       </column>

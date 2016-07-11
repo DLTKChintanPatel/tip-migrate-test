@@ -69,7 +69,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -95,7 +95,7 @@
         <comment>The Quantity of nonconformances charged against this Sampling Override relation.</comment>
       </column>
     </property>
-    <property name="lastInspection" type="date">
+    <property name="lastInspection" type="timestamp">
       <column length="7" name="LAST_INSPECTION">
         <comment>Date Last Inspection: The date of the last inspection.</comment>
       </column>

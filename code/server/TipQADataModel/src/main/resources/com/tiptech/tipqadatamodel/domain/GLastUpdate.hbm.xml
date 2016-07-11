@@ -13,7 +13,7 @@
         <comment>Internal Name of Process</comment>
       </column>
     </property>
-    <property name="lastUpdate" type="date">
+    <property name="lastUpdate" type="timestamp">
       <column length="7" name="LAST_UPDATE" not-null="true">
         <comment>Last Product Update: The date the product was last updated for a new product release or product patch. This date is automatically updated when the new
                 version(s) is installed.</comment>

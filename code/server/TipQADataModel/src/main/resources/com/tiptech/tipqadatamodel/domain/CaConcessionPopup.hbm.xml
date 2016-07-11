@@ -52,7 +52,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateModifiedReason" type="date">
+    <property name="dateModifiedReason" type="timestamp">
       <column length="7" name="DATE_MODIFIED_REASON">
         <comment>Custom Popup Field</comment>
       </column>
@@ -92,7 +92,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateModifiedAdverse" type="date">
+    <property name="dateModifiedAdverse" type="timestamp">
       <column length="7" name="DATE_MODIFIED_ADVERSE">
         <comment>Custom Popup Field</comment>
       </column>
@@ -112,7 +112,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateModifiedEffect" type="date">
+    <property name="dateModifiedEffect" type="timestamp">
       <column length="7" name="DATE_MODIFIED_EFFECT">
         <comment>Custom Popup Field</comment>
       </column>

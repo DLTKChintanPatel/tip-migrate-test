@@ -23,12 +23,12 @@
         <comment>Module Name. Used for internal version checking and sorting</comment>
       </column>
     </property>
-    <property name="loginTime" type="date">
+    <property name="loginTime" type="timestamp">
       <column length="7" name="LOGIN_TIME">
         <comment>The Date/Time the user logged into the system</comment>
       </column>
     </property>
-    <property name="logoutTime" type="date">
+    <property name="logoutTime" type="timestamp">
       <column length="7" name="LOGOUT_TIME">
         <comment>The Date/Time the user logged out of the system</comment>
       </column>
@@ -49,7 +49,7 @@
                 system.</comment>
       </column>
     </property>
-    <property name="lastPingTime" type="date">
+    <property name="lastPingTime" type="timestamp">
       <column length="7" name="LAST_PING_TIME"/>
     </property>
     <property name="modulefrom" type="string">

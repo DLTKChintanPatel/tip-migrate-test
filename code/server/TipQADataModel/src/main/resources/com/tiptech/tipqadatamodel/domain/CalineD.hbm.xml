@@ -27,7 +27,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="revisedDate" type="date">
+    <property name="revisedDate" type="timestamp">
       <column length="7" name="REVISED_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -95,7 +95,7 @@
         <comment>ERA_PERFORMED_BY: The Login ID of the person who performed the Emeregency Response Action.</comment>
       </column>
     </property>
-    <property name="dateEraComplete" type="date">
+    <property name="dateEraComplete" type="timestamp">
       <column length="7" name="DATE_ERA_COMPLETE">
         <comment>DATE_ERA_COMPLETE: The date the Emeregency Response Action was completed.</comment>
       </column>
@@ -130,7 +130,7 @@
         <comment>Contain Performed By: The Login ID of the person who performed the Containment Action.</comment>
       </column>
     </property>
-    <property name="dateContainComplete" type="date">
+    <property name="dateContainComplete" type="timestamp">
       <column length="7" name="DATE_CONTAIN_COMPLETE">
         <comment>Date Contain Complete: The date the Containment Action was completed.</comment>
       </column>
@@ -160,7 +160,7 @@
         <comment>(T)rue/(F)alse field indicating if the D2 Problem has been defined (TOPS 8D)</comment>
       </column>
     </property>
-    <property name="dateContainmentDue" type="date">
+    <property name="dateContainmentDue" type="timestamp">
       <column length="7" name="DATE_CONTAINMENT_DUE">
         <comment>The date the CA Line Item D3 Containment is due.</comment>
       </column>
@@ -179,7 +179,7 @@
     <property name="riskCompletedBy" type="string">
       <column length="8" name="RISK_COMPLETED_BY"/>
     </property>
-    <property name="dateRiskCompleted" type="date">
+    <property name="dateRiskCompleted" type="timestamp">
       <column length="7" name="DATE_RISK_COMPLETED"/>
     </property>
     <property name="riskMtsn" type="java.lang.Long">

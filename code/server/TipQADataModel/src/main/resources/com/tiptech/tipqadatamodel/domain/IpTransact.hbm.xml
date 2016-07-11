@@ -40,7 +40,7 @@
         <comment>Nonconformance number associated to specified serial numbers</comment>
       </column>
     </property>
-    <property name="dateTransact" type="date">
+    <property name="dateTransact" type="timestamp">
       <column length="7" name="DATE_TRANSACT">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -61,7 +61,7 @@
         <comment>When Confirm button is pressed Stored_Uid and scanned UID matched than UID_Confirmed would be true.</comment>
       </column>
     </property>
-    <property name="dateConfirmed" type="date">
+    <property name="dateConfirmed" type="timestamp">
       <column length="7" name="DATE_CONFIRMED">
         <comment>Date the UID was confirmed.</comment>
       </column>

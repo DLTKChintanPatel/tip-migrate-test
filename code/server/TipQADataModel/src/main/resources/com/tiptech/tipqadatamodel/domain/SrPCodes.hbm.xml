@@ -19,7 +19,7 @@
         <comment>Supplier: The number denoting the Supplier associated with a material receipt</comment>
       </column>
     </property>
-    <property name="addDate" type="date">
+    <property name="addDate" type="timestamp">
       <column length="7" name="ADD_DATE">
         <comment>Date/Time that the Supplier to Process Code relationship was last maintained.</comment>
       </column>

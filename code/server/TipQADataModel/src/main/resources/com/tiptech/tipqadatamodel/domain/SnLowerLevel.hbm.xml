@@ -138,7 +138,7 @@
         <comment>When Confirm button is pressed Stored_Uid and scanned UID matched than UID_Confirmed would be true.</comment>
       </column>
     </property>
-    <property name="dateConfirmed" type="date">
+    <property name="dateConfirmed" type="timestamp">
       <column length="7" name="DATE_CONFIRMED">
         <comment>Date the UID was confirmed.</comment>
       </column>
@@ -183,12 +183,12 @@
         <comment>(M) Make or (B) Buy Item.</comment>
       </column>
     </property>
-    <property name="llEffectStartDate" type="date">
+    <property name="llEffectStartDate" type="timestamp">
       <column length="7" name="LL_EFFECT_START_DATE">
         <comment>Component Effectve Start Date.</comment>
       </column>
     </property>
-    <property name="llEffectEndDate" type="date">
+    <property name="llEffectEndDate" type="timestamp">
       <column length="7" name="LL_EFFECT_END_DATE">
         <comment>Component Effectve End Date.</comment>
       </column>
@@ -198,7 +198,7 @@
         <comment>Component Release flag to denote that the component has been released. Default is 'T'.</comment>
       </column>
     </property>
-    <property name="llComponentReleaseDate" type="date">
+    <property name="llComponentReleaseDate" type="timestamp">
       <column length="7" name="LL_COMPONENT_RELEASE_DATE">
         <comment>Component Release Date.</comment>
       </column>
@@ -283,7 +283,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED" not-null="true">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -291,7 +291,7 @@
     <property name="qaConfirmed" type="string">
       <column length="1" name="QA_CONFIRMED" not-null="true"/>
     </property>
-    <property name="dateQaConfirmed" type="date">
+    <property name="dateQaConfirmed" type="timestamp">
       <column length="7" name="DATE_QA_CONFIRMED"/>
     </property>
     <property name="whoQaConfirmed" type="string">

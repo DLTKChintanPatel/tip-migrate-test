@@ -23,22 +23,22 @@
         <comment>FM : Fiscal Month is a user-defined field to describe a fiscal period.</comment>
       </column>
     </property>
-    <property name="fmfd" type="date">
+    <property name="fmfd" type="timestamp">
       <column length="7" name="FMFD">
         <comment>Fiscal Start Date: The date the Fiscal period is started.</comment>
       </column>
     </property>
-    <property name="fmld" type="date">
+    <property name="fmld" type="timestamp">
       <column length="7" name="FMLD">
         <comment>Fiscal End Date: The date the Fiscal period ends.</comment>
       </column>
     </property>
-    <property name="cmfd" type="date">
+    <property name="cmfd" type="timestamp">
       <column length="7" name="CMFD">
         <comment>CMFD : The calendar start date.</comment>
       </column>
     </property>
-    <property name="cmld" type="date">
+    <property name="cmld" type="timestamp">
       <column length="7" name="CMLD">
         <comment>CMLD : The calendar end date.</comment>
       </column>

@@ -27,7 +27,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="revisedDate" type="date">
+    <property name="revisedDate" type="timestamp">
       <column length="7" name="REVISED_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -74,7 +74,7 @@
         <comment>Team Recognized By: The Login ID of the person who recognized the Team.</comment>
       </column>
     </property>
-    <property name="dateTeamRecognized" type="date">
+    <property name="dateTeamRecognized" type="timestamp">
       <column length="7" name="DATE_TEAM_RECOGNIZED">
         <comment>Date Team Recognized: The date the Team was recognized.</comment>
       </column>

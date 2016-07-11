@@ -18,17 +18,17 @@
         <comment>Audit Type: The user-defined code for a specific type of audit</comment>
       </column>
     </property>
-    <property name="scheduledDate" type="date">
+    <property name="scheduledDate" type="timestamp">
       <column length="7" name="SCHEDULED_DATE">
         <comment>Date Next Audit: The date of the next scheduled audit.</comment>
       </column>
     </property>
-    <property name="dateStarted" type="date">
+    <property name="dateStarted" type="timestamp">
       <column length="7" name="DATE_STARTED">
         <comment>Date Started: The date the item / action specified for this field was started.</comment>
       </column>
     </property>
-    <property name="dateCompleted" type="date">
+    <property name="dateCompleted" type="timestamp">
       <column length="7" name="DATE_COMPLETED">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>
@@ -153,7 +153,7 @@
         <comment>Flag to denote whether the User/Group that is to be Audited has been notified via email that the Audit is due.</comment>
       </column>
     </property>
-    <property name="nextEscDate" type="date">
+    <property name="nextEscDate" type="timestamp">
       <column length="7" name="NEXT_ESC_DATE">
         <comment>Date Next Escalation: The next date the system will send either a Warn the User email or a Supervisory Overdue Action email.</comment>
       </column>
@@ -177,7 +177,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -242,7 +242,7 @@
     <property name="whoApproved" type="string">
       <column length="8" name="WHO_APPROVED"/>
     </property>
-    <property name="dateApproved" type="date">
+    <property name="dateApproved" type="timestamp">
       <column length="7" name="DATE_APPROVED">
         <comment>Date Approved: The date the Inspection Criteria was reviewed and approved.</comment>
       </column>

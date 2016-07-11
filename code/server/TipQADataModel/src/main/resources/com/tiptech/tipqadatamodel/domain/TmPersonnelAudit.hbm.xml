@@ -67,12 +67,12 @@
         <comment>Personnel Class: Personnel's Status such as Full time, part time, contract, etc.</comment>
       </column>
     </property>
-    <property name="dateHired" type="date">
+    <property name="dateHired" type="timestamp">
       <column length="7" name="DATE_HIRED">
         <comment>Date Hired: Date first hired</comment>
       </column>
     </property>
-    <property name="dateAssigned" type="date">
+    <property name="dateAssigned" type="timestamp">
       <column length="7" name="DATE_ASSIGNED">
         <comment>Date Assigned: Date the individual was assigned the Job Code.</comment>
       </column>
@@ -103,12 +103,12 @@
         <comment>Assesssed By: Name of the assessor that performed the skill requirement / training needs assessment for the individual.</comment>
       </column>
     </property>
-    <property name="dateAssessed" type="date">
+    <property name="dateAssessed" type="timestamp">
       <column length="7" name="DATE_ASSESSED">
         <comment>Date Assessed: The last Date when Skill / Training needs were assessed.</comment>
       </column>
     </property>
-    <property name="nextAssessmentDate" type="date">
+    <property name="nextAssessmentDate" type="timestamp">
       <column length="7" name="NEXT_ASSESSMENT_DATE">
         <comment>Next Assessment Date: The next projected Date to reassess Skill / Training needs for the individual.</comment>
       </column>
@@ -123,7 +123,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

@@ -39,12 +39,12 @@
                 stored.</comment>
       </column>
     </property>
-    <property name="passwordChgDate" type="date">
+    <property name="passwordChgDate" type="timestamp">
       <column length="7" name="PASSWORD_CHG_DATE">
         <comment>Date/Time the users password was last changed.</comment>
       </column>
     </property>
-    <property name="passwdExpireDate" type="date">
+    <property name="passwdExpireDate" type="timestamp">
       <column length="7" name="PASSWD_EXPIRE_DATE">
         <comment>Date the users password is set to expire</comment>
       </column>
@@ -108,10 +108,10 @@
     <property name="receiveTmEmail" type="string">
       <column length="1" name="RECEIVE_TM_EMAIL" not-null="true"/>
     </property>
-    <property name="lastLoggedInDate" type="date">
+    <property name="lastLoggedInDate" type="timestamp">
       <column length="7" name="LAST_LOGGED_IN_DATE"/>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

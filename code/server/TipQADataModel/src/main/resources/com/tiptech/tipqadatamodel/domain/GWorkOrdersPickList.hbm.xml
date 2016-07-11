@@ -99,7 +99,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -120,7 +120,7 @@
     <property name="hostOrganization" type="string">
       <column length="10" name="HOST_ORGANIZATION"/>
     </property>
-    <property name="hostLastImportDate" type="date">
+    <property name="hostLastImportDate" type="timestamp">
       <column length="7" name="HOST_LAST_IMPORT_DATE">
         <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
       </column>

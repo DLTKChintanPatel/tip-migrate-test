@@ -16,13 +16,13 @@
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true"/>
     </property>
-    <property name="dateAdded" type="date">
+    <property name="dateAdded" type="timestamp">
       <column length="7" name="DATE_ADDED"/>
     </property>
     <property name="addedBy" type="string">
       <column length="8" name="ADDED_BY"/>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED"/>
     </property>
     <property name="whoModified" type="string">

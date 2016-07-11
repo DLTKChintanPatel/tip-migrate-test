@@ -28,7 +28,7 @@
     <property name="keyValue" type="string">
       <column name="KEY_VALUE" not-null="true"/>
     </property>
-    <property name="importDate" type="date">
+    <property name="importDate" type="timestamp">
       <column length="7" name="IMPORT_DATE"/>
     </property>
     <property name="RStatus" type="string">

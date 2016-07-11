@@ -16,7 +16,7 @@
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true"/>
     </property>
-    <property name="dateUsed" type="date">
+    <property name="dateUsed" type="timestamp">
       <column length="7" name="DATE_USED"/>
     </property>
     <property name="autoLoad" type="string">
@@ -28,7 +28,7 @@
     <property name="whoModified" type="string">
       <column length="8" name="WHO_MODIFIED"/>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED"/>
     </property>
     <property name="gtCalStdUsedPk" type="java.lang.Long">

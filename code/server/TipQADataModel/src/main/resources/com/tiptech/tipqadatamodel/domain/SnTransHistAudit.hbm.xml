@@ -24,7 +24,7 @@
                 recorded.</comment>
       </column>
     </property>
-    <property name="opdatetime" type="date">
+    <property name="opdatetime" type="timestamp">
       <column length="7" name="OPDATETIME">
         <comment>Date Operation: The date the Test or Inspection was Performed.</comment>
       </column>
@@ -125,7 +125,7 @@
         <comment>Serial Number: System generated record serial number. This is not the part serial number.</comment>
       </column>
     </property>
-    <property name="essTestdate" type="date">
+    <property name="essTestdate" type="timestamp">
       <column length="7" name="ESS_TESTDATE">
         <comment>The Date/Time of the ESS Test</comment>
       </column>
@@ -234,7 +234,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -318,7 +318,7 @@
     <property name="hostOrganization" type="string">
       <column length="10" name="HOST_ORGANIZATION"/>
     </property>
-    <property name="hostLastImportDate" type="date">
+    <property name="hostLastImportDate" type="timestamp">
       <column length="7" name="HOST_LAST_IMPORT_DATE">
         <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
       </column>
@@ -356,7 +356,7 @@
     <property name="uidConfirmed" type="string">
       <column length="1" name="UID_CONFIRMED" not-null="true"/>
     </property>
-    <property name="dateUidConfirmed" type="date">
+    <property name="dateUidConfirmed" type="timestamp">
       <column length="7" name="DATE_UID_CONFIRMED"/>
     </property>
     <property name="whoUidConfirmed" type="string">

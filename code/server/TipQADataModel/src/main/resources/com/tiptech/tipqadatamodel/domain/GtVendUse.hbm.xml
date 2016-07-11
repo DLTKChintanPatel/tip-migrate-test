@@ -43,7 +43,7 @@
         <comment>The user that checked/transferred the Tool/Consumable out</comment>
       </column>
     </property>
-    <property name="outDate" type="date">
+    <property name="outDate" type="timestamp">
       <column length="7" name="OUT_DATE">
         <comment>The Date/Time that the Tool/Consumable is checked/transferred in</comment>
       </column>
@@ -64,7 +64,7 @@
         <comment>The user that checked/transferred the Tool/Consumable in</comment>
       </column>
     </property>
-    <property name="inDate" type="date">
+    <property name="inDate" type="timestamp">
       <column length="7" name="IN_DATE">
         <comment>The Date/Time that the Tool/Consumable is checked/transferred in</comment>
       </column>
@@ -80,7 +80,7 @@
                 TIPQA(TM) is not passed over from any MRP/ERP host system. Rather, it is a unique identifier within TIPQA(TM).</comment>
       </column>
     </property>
-    <property name="dueDate" type="date">
+    <property name="dueDate" type="timestamp">
       <column length="7" name="DUE_DATE">
         <comment>Date Due: The date scheduled for this field / item to be completed or returned.</comment>
       </column>
@@ -99,13 +99,13 @@
     <property name="shipperNumber" type="string">
       <column length="20" name="SHIPPER_NUMBER"/>
     </property>
-    <property name="shipperDate" type="date">
+    <property name="shipperDate" type="timestamp">
       <column length="7" name="SHIPPER_DATE"/>
     </property>
     <property name="supplierAuthDoc" type="string">
       <column length="20" name="SUPPLIER_AUTH_DOC"/>
     </property>
-    <property name="supplierAuthDate" type="date">
+    <property name="supplierAuthDate" type="timestamp">
       <column length="7" name="SUPPLIER_AUTH_DATE"/>
     </property>
     <property name="vendUseSn" type="long">
@@ -116,7 +116,7 @@
         <comment>Parent Tool Number will define parent/child relationships in GT_TOOL_US</comment>
       </column>
     </property>
-    <property name="inDateCompleted" type="date">
+    <property name="inDateCompleted" type="timestamp">
       <column length="7" name="IN_DATE_COMPLETED"/>
     </property>
     <property name="siteCode" type="string">

@@ -21,12 +21,12 @@
         <comment>Subjob Number: A unique field provided for a specific customer's use. Data element is not used for any type of validation within TIPQA(TM)</comment>
       </column>
     </property>
-    <property name="adddate" type="date">
+    <property name="adddate" type="timestamp">
       <column length="7" name="ADDDATE">
         <comment>Date Added to System: The date this field requirement was added to the system.</comment>
       </column>
     </property>
-    <property name="jobdate" type="date">
+    <property name="jobdate" type="timestamp">
       <column length="7" name="JOBDATE">
         <comment>Date Released: The date item to be released.</comment>
       </column>
@@ -54,7 +54,7 @@
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
-    <property name="schCompleteDate" type="date">
+    <property name="schCompleteDate" type="timestamp">
       <column length="7" name="SCH_COMPLETE_DATE">
         <comment>Date Completion Scheduled: The date scheduled for this field / item to be completed.</comment>
       </column>
@@ -102,7 +102,7 @@
         <comment>Defines what the type of Work Order. Possible values are: 'P' for Production Work Orders. 'S' for Service Work Orders.</comment>
       </column>
     </property>
-    <property name="configEffDate" type="date">
+    <property name="configEffDate" type="timestamp">
       <column length="7" name="CONFIG_EFF_DATE">
         <comment>Date Configuration Effectve.</comment>
       </column>
@@ -147,7 +147,7 @@
     <property name="whoModifiedRouting" type="string">
       <column length="8" name="WHO_MODIFIED_ROUTING"/>
     </property>
-    <property name="dateModifiedRouting" type="date">
+    <property name="dateModifiedRouting" type="timestamp">
       <column length="7" name="DATE_MODIFIED_ROUTING"/>
     </property>
     <property name="routeRev" type="java.lang.Long">
@@ -175,7 +175,7 @@
     <property name="hostOrganization" type="string">
       <column length="10" name="HOST_ORGANIZATION"/>
     </property>
-    <property name="hostLastImportDate" type="date">
+    <property name="hostLastImportDate" type="timestamp">
       <column length="7" name="HOST_LAST_IMPORT_DATE">
         <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
       </column>

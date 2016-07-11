@@ -24,7 +24,7 @@
         <comment>Revision: Numerical revision of the document.</comment>
       </column>
     </property>
-    <property name="datetimeAppr" type="date">
+    <property name="datetimeAppr" type="timestamp">
       <column length="7" name="DATETIME_APPR">
         <comment>Date/Time that approval was given on the document.</comment>
       </column>

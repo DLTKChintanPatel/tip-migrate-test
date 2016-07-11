@@ -12,10 +12,10 @@
         <comment>SPR Sequence Number: The sequence number of the Software Problem Report.</comment>
       </column>
     </property>
-    <property name="releaseSchedDate" type="date">
+    <property name="releaseSchedDate" type="timestamp">
       <column length="7" name="RELEASE_SCHED_DATE"/>
     </property>
-    <property name="releasedDate" type="date">
+    <property name="releasedDate" type="timestamp">
       <column length="7" name="RELEASED_DATE"/>
     </property>
     <property name="releasedVersion" type="string">
@@ -49,7 +49,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="revisedDate" type="date">
+    <property name="revisedDate" type="timestamp">
       <column length="7" name="REVISED_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

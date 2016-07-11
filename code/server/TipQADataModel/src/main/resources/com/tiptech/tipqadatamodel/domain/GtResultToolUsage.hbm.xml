@@ -38,7 +38,7 @@
         <comment>Login ID: Login ID is a unique identification assigned by a System Administrator for the person(s) requiring access to the quality system.</comment>
       </column>
     </property>
-    <property name="dateUsed" type="date">
+    <property name="dateUsed" type="timestamp">
       <column length="7" name="DATE_USED"/>
     </property>
     <property name="businessUnit" type="string">

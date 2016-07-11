@@ -263,7 +263,7 @@
                 tracking features are disabled.</comment>
       </column>
     </property>
-    <property name="revisionDate" type="date">
+    <property name="revisionDate" type="timestamp">
       <column length="7" name="REVISION_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -442,7 +442,7 @@
                 Sampling\Build Adjustments Screen in order to place a qualifying record into automatic sampling.</comment>
       </column>
     </property>
-    <property name="autoSampRunDate" type="date">
+    <property name="autoSampRunDate" type="timestamp">
       <column length="7" name="AUTO_SAMP_RUN_DATE">
         <comment>Date Last Successful Cron Run: The Last Successful Cron Run Date displays the last time the Automatic Sampling background process was successfully run.
                 The background process must be run in order for automatic sampling to work correctly.</comment>
@@ -558,7 +558,7 @@
         <comment>Applies to Source Inspection: When checked (ture), denotes whether the Factory validation can apply to source inspections.</comment>
       </column>
     </property>
-    <property name="skipLotRunDate" type="date">
+    <property name="skipLotRunDate" type="timestamp">
       <column length="7" name="SKIP_LOT_RUN_DATE">
         <comment>Date Last Successful Cron Run: The Last Successful Cron Run Date displays the last time the Automatic Sampling background process was successfully run.
                 The background process must be run in order for automatic sampling to work correctly.</comment>

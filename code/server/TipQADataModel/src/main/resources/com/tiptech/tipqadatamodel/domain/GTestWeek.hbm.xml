@@ -18,12 +18,12 @@
         <comment>Test Year: The year (YYYY) of the test</comment>
       </column>
     </property>
-    <property name="twfd" type="date">
+    <property name="twfd" type="timestamp">
       <column length="7" name="TWFD">
         <comment>Date Week Starts: The date on which the reporting week number will start.</comment>
       </column>
     </property>
-    <property name="twld" type="date">
+    <property name="twld" type="timestamp">
       <column length="7" name="TWLD">
         <comment>Date Week Ends: The date on which the reporting week will end.</comment>
       </column>

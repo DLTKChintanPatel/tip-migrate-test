@@ -79,17 +79,17 @@
         <comment>Inspection Quantity: The actual number of parts inspected within a given lot.</comment>
       </column>
     </property>
-    <property name="dateRec" type="date">
+    <property name="dateRec" type="timestamp">
       <column length="7" name="DATE_REC">
         <comment>Date Received: The date the item was received.</comment>
       </column>
     </property>
-    <property name="dueDate" type="date">
+    <property name="dueDate" type="timestamp">
       <column length="7" name="DUE_DATE">
         <comment>Date Due: The date scheduled for this field / item to be completed or returned.</comment>
       </column>
     </property>
-    <property name="shelfLifeExpire" type="date">
+    <property name="shelfLifeExpire" type="timestamp">
       <column length="7" name="SHELF_LIFE_EXPIRE">
         <comment>Date Shelf Life Expiration: The date, according to the Shelf Life Expiration in Days, a product will expire.</comment>
       </column>
@@ -128,7 +128,7 @@
                 validation.</comment>
       </column>
     </property>
-    <property name="dateCompleted" type="date">
+    <property name="dateCompleted" type="timestamp">
       <column length="7" name="DATE_COMPLETED">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>

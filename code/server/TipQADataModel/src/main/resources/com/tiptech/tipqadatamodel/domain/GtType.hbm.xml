@@ -178,7 +178,7 @@
         <comment>Revision: An alpha character denoting the number of times the type has been revised from one or more statuses and reprocessed in the system.</comment>
       </column>
     </property>
-    <property name="revDate" type="date">
+    <property name="revDate" type="timestamp">
       <column length="7" name="REV_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

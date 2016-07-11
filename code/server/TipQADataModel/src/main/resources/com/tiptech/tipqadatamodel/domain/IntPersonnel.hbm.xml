@@ -80,12 +80,12 @@
         <comment>Personnel Class: Personnel's Status such as Full time, part time, contract, etc.</comment>
       </column>
     </property>
-    <property name="dateHired" type="date">
+    <property name="dateHired" type="timestamp">
       <column length="7" name="DATE_HIRED">
         <comment>Date Hired: Date first hired</comment>
       </column>
     </property>
-    <property name="dateAssigned" type="date">
+    <property name="dateAssigned" type="timestamp">
       <column length="7" name="DATE_ASSIGNED">
         <comment>Date Assigned: Date the individual was assigned the Job Code.</comment>
       </column>

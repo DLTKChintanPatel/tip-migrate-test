@@ -14,12 +14,12 @@
                 RR00000456 would show a 456.</comment>
       </column>
     </property>
-    <property name="startDateTime" type="date">
+    <property name="startDateTime" type="timestamp">
       <column length="7" name="START_DATE_TIME">
         <comment>The Date/Time the inspection transaction was started</comment>
       </column>
     </property>
-    <property name="endDateTime" type="date">
+    <property name="endDateTime" type="timestamp">
       <column length="7" name="END_DATE_TIME">
         <comment>The Date/Time the inspection transaction was completed</comment>
       </column>

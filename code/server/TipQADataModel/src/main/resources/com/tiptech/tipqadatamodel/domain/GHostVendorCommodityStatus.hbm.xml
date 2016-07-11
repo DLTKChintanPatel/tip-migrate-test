@@ -45,7 +45,7 @@
     <property name="hostOrganizationAsl" type="string">
       <column length="10" name="HOST_ORGANIZATION_ASL"/>
     </property>
-    <property name="hostTransDate" type="date">
+    <property name="hostTransDate" type="timestamp">
       <column length="7" name="HOST_TRANS_DATE"/>
     </property>
     <property name="transtat" type="string">

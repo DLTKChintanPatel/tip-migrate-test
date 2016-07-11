@@ -22,7 +22,7 @@
         <comment>Drawing Revision: Drawing revision of that part number.</comment>
       </column>
     </property>
-    <property name="orderDate" type="date">
+    <property name="orderDate" type="timestamp">
       <column length="7" name="ORDER_DATE">
         <comment>Date Released: The date item to be released.</comment>
       </column>
@@ -32,7 +32,7 @@
         <comment>Supplier: The number denoting the Supplier associated with a material receipt</comment>
       </column>
     </property>
-    <property name="dateInsp" type="date">
+    <property name="dateInsp" type="timestamp">
       <column length="7" name="DATE_INSP">
         <comment>Date Started: The date the inspection specified was started.</comment>
       </column>
@@ -105,12 +105,12 @@
                 validation.</comment>
       </column>
     </property>
-    <property name="dueDate" type="date">
+    <property name="dueDate" type="timestamp">
       <column length="7" name="DUE_DATE">
         <comment>Date Due: The date scheduled for this field / item to be completed or returned.</comment>
       </column>
     </property>
-    <property name="dateCompleted" type="date">
+    <property name="dateCompleted" type="timestamp">
       <column length="7" name="DATE_COMPLETED">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>
@@ -245,7 +245,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

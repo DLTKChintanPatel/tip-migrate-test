@@ -24,12 +24,12 @@
                 system.</comment>
       </column>
     </property>
-    <property name="dateSkillObtained" type="date">
+    <property name="dateSkillObtained" type="timestamp">
       <column length="7" name="DATE_SKILL_OBTAINED">
         <comment>Date Skill Obtained: The Date at which the Employee obtained the Skill.</comment>
       </column>
     </property>
-    <property name="dateSkillExpires" type="date">
+    <property name="dateSkillExpires" type="timestamp">
       <column length="7" name="DATE_SKILL_EXPIRES">
         <comment>Date Skill Expires: The date at which the Skill expires.</comment>
       </column>
@@ -42,7 +42,7 @@
         <comment>Revision: Numerical revision of the document.</comment>
       </column>
     </property>
-    <property name="dateExtended" type="date">
+    <property name="dateExtended" type="timestamp">
       <column length="7" name="DATE_EXTENDED">
         <comment>The Date to which the Expiration date is extended.</comment>
       </column>
@@ -52,7 +52,7 @@
         <comment>No Longer Used</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

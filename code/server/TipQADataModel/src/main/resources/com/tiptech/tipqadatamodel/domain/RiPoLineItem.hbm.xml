@@ -37,13 +37,13 @@
         <comment>Supplier: The number denoting the Supplier associated with a material receipt</comment>
       </column>
     </property>
-    <property name="scheduleDate" type="date">
+    <property name="scheduleDate" type="timestamp">
       <column length="7" name="SCHEDULE_DATE">
         <comment>The date the material is scheduled to be received. This is the date agreed to by the Supplier and Procurement personnel and may be different than the
                 Original Promise Date if the delivery has been rescheduled for any reason.</comment>
       </column>
     </property>
-    <property name="dateOrgPromised" type="date">
+    <property name="dateOrgPromised" type="timestamp">
       <column length="7" name="DATE_ORG_PROMISED">
         <comment>Date the Vendor Originally Promised Materials to be Delivered</comment>
       </column>
@@ -58,7 +58,7 @@
         <comment>Inspection Required: Choices are:Checked (true) indicates an inspection is requiredUnchecked (false) indicates an inspection is not required</comment>
       </column>
     </property>
-    <property name="processDate" type="date">
+    <property name="processDate" type="timestamp">
       <column length="7" name="PROCESS_DATE">
         <comment>The date the background process updated each specific PO Line item.</comment>
       </column>
@@ -96,7 +96,7 @@
         <comment>Purchase Contract Line Item.</comment>
       </column>
     </property>
-    <property name="riroutingLastRunDate" type="date">
+    <property name="riroutingLastRunDate" type="timestamp">
       <column length="7" name="RIROUTING_LAST_RUN_DATE">
         <comment>Used to store the last date/time that the RIROUTING cron agent evaluated this PO/Line.</comment>
       </column>
@@ -119,7 +119,7 @@
         <comment>Revision: Numerical revision of the document.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED" not-null="true">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -144,7 +144,7 @@
     <property name="hostOrganization" type="string">
       <column length="10" name="HOST_ORGANIZATION"/>
     </property>
-    <property name="hostLastImportDate" type="date">
+    <property name="hostLastImportDate" type="timestamp">
       <column length="7" name="HOST_LAST_IMPORT_DATE"/>
     </property>
     <property name="altMatNum" type="string">

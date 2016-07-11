@@ -29,7 +29,7 @@
         <comment>Quantity: Quantity applicable to this field</comment>
       </column>
     </property>
-    <property name="transDate" type="date">
+    <property name="transDate" type="timestamp">
       <column length="7" name="TRANS_DATE">
         <comment>Date Transacted: The date(s) the transaction occurred.</comment>
       </column>

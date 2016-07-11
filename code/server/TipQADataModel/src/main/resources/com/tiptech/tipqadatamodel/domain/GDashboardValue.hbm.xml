@@ -18,7 +18,7 @@
         <comment>Period. Quantity of units before executing this record.</comment>
       </column>
     </property>
-    <property name="snapshotDatetime" type="date">
+    <property name="snapshotDatetime" type="timestamp">
       <column length="7" name="SNAPSHOT_DATETIME" not-null="true">
         <comment>The date and time when this record was created.</comment>
       </column>

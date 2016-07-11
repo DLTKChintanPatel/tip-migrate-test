@@ -31,7 +31,7 @@
     <property name="whoModified" type="string">
       <column length="8" name="WHO_MODIFIED"/>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED"/>
     </property>
     <property name="supplier" type="string">
@@ -43,7 +43,7 @@
     <property name="referenceDocument" type="string">
       <column length="50" name="REFERENCE_DOCUMENT"/>
     </property>
-    <property name="dateAdded" type="date">
+    <property name="dateAdded" type="timestamp">
       <column length="7" name="DATE_ADDED"/>
     </property>
     <property name="documentType" type="string">
@@ -79,7 +79,7 @@
     <property name="processedBy" type="string">
       <column length="8" name="PROCESSED_BY"/>
     </property>
-    <property name="dateProcessed" type="date">
+    <property name="dateProcessed" type="timestamp">
       <column length="7" name="DATE_PROCESSED"/>
     </property>
     <property name="itemMtsn" type="java.lang.Long">

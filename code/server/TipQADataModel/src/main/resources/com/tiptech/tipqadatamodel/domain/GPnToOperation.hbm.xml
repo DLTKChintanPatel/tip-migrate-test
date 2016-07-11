@@ -27,7 +27,7 @@
         <comment>Login ID: Login ID is a unique identification assigned by a System Administrator for the person(s) requiring access to the quality system.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -37,7 +37,7 @@
         <comment>Calculation Group Size: Number of parts (SN/Serial number combinations) to be included in one group.</comment>
       </column>
     </property>
-    <property name="lastCalcDate" type="date">
+    <property name="lastCalcDate" type="timestamp">
       <column length="7" name="LAST_CALC_DATE">
         <comment>The last Date/Time the Defects Per Million Opportunities calculation was calculated for this reocrd</comment>
       </column>

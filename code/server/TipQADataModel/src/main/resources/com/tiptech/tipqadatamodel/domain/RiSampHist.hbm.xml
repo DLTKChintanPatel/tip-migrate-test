@@ -42,7 +42,7 @@
         <comment>Change Identification: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="changeDate" type="date">
+    <property name="changeDate" type="timestamp">
       <column length="7" name="CHANGE_DATE">
         <comment>Date Revised (IP&gt;Admin&gt;Auto Sampling&gt;Adjustment Level and RI&gt;Admin&gt;General&gt;Master Relationship&gt;Auto Sampling): Date the current level
                 is changed via the Auto Sampling Background Process or manually updating the Auto Sampling record.</comment>
@@ -94,7 +94,7 @@
         <comment>Change Identification: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="z14ChngDate" type="date">
+    <property name="z14ChngDate" type="timestamp">
       <column length="7" name="Z14_CHNG_DATE">
         <comment>Z1.4 Change Event Date: The date that a change event occured. A chage event occurs when the sampling level is changed by the Cron.</comment>
       </column>
@@ -120,7 +120,7 @@
         <comment>Discontinue Z1.4 Sampling: When checked (true), Z1.4 Sampling will discontinue on this record's relation.</comment>
       </column>
     </property>
-    <property name="z14ChngEvent" type="date">
+    <property name="z14ChngEvent" type="timestamp">
       <column length="7" name="Z14_CHNG_EVENT"/>
     </property>
     <property name="useAsAutoSamp" type="string">

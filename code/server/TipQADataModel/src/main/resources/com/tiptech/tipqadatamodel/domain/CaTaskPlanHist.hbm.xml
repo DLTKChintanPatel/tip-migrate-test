@@ -59,10 +59,10 @@
     <property name="daysRequired" type="java.lang.Short">
       <column name="DAYS_REQUIRED" precision="4" scale="0"/>
     </property>
-    <property name="dateActionDue" type="date">
+    <property name="dateActionDue" type="timestamp">
       <column length="7" name="DATE_ACTION_DUE"/>
     </property>
-    <property name="dateExtended" type="date">
+    <property name="dateExtended" type="timestamp">
       <column length="7" name="DATE_EXTENDED">
         <comment>The Date to which the Expiration date is extended.</comment>
       </column>
@@ -70,13 +70,13 @@
     <property name="extendedBy" type="string">
       <column length="8" name="EXTENDED_BY"/>
     </property>
-    <property name="dateVerified" type="date">
+    <property name="dateVerified" type="timestamp">
       <column length="7" name="DATE_VERIFIED"/>
     </property>
     <property name="verifiedBy" type="string">
       <column length="8" name="VERIFIED_BY"/>
     </property>
-    <property name="nextEscDate" type="date">
+    <property name="nextEscDate" type="timestamp">
       <column length="7" name="NEXT_ESC_DATE">
         <comment>Date Next Escalation: The next date the system will send either a Warn the User email or a Supervisory Overdue Action email.</comment>
       </column>
@@ -96,7 +96,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

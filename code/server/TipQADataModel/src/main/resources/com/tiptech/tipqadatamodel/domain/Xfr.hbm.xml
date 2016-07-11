@@ -53,17 +53,17 @@
         <comment>Transaction Status:U - UnsentS - SentC - CompletedE - Error</comment>
       </column>
     </property>
-    <property name="timeEntered" type="date">
+    <property name="timeEntered" type="timestamp">
       <column length="7" name="TIME_ENTERED">
         <comment>The Date/Time the transaction was entered by TIPQA Application</comment>
       </column>
     </property>
-    <property name="timeSent" type="date">
+    <property name="timeSent" type="timestamp">
       <column length="7" name="TIME_SENT">
         <comment>The Date/Time the transaction was sent to host system</comment>
       </column>
     </property>
-    <property name="timeConfirmed" type="date">
+    <property name="timeConfirmed" type="timestamp">
       <column length="7" name="TIME_CONFIRMED">
         <comment>The Date/Time the transaction was confirmed by host system</comment>
       </column>

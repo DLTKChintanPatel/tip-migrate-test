@@ -122,7 +122,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="shortByDate" type="date">
+    <property name="shortByDate" type="timestamp">
       <column length="7" name="SHORT_BY_DATE">
         <comment>Custom Popup Field</comment>
       </column>

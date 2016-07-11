@@ -54,7 +54,7 @@
                 time periods would continue to increase to time periods greater than the tool life itself.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -84,7 +84,7 @@
                 their calibration due date.</comment>
       </column>
     </property>
-    <property name="gtCronRunDate" type="date">
+    <property name="gtCronRunDate" type="timestamp">
       <column length="7" name="GT_CRON_RUN_DATE">
         <comment>Date Last Successful Cron Run: The Last Successful Cron Run Date displays the last time the Automatic Sampling background process was successfully run.
                 The background process must be run in order for automatic sampling to work correctly.</comment>

@@ -20,10 +20,10 @@
     <property name="modification" type="string">
       <column length="20" name="MODIFICATION" not-null="true"/>
     </property>
-    <property name="dateApplied" type="date">
+    <property name="dateApplied" type="timestamp">
       <column length="7" name="DATE_APPLIED"/>
     </property>
-    <property name="dateRemoved" type="date">
+    <property name="dateRemoved" type="timestamp">
       <column length="7" name="DATE_REMOVED"/>
     </property>
     <property name="modType" type="string">

@@ -13,7 +13,7 @@
         <comment>Tool Number: The tool number selected during the original query or tool maintenance operation.</comment>
       </column>
     </property>
-    <property name="repairStartDate" type="date">
+    <property name="repairStartDate" type="timestamp">
       <column length="7" name="REPAIR_START_DATE">
         <comment>The Date/Time the Tool repair was started</comment>
       </column>
@@ -23,7 +23,7 @@
         <comment>The number of hours it took to repair the Tool</comment>
       </column>
     </property>
-    <property name="repairEndDate" type="date">
+    <property name="repairEndDate" type="timestamp">
       <column length="7" name="REPAIR_END_DATE">
         <comment>The Date/Time the Tool repair was finished</comment>
       </column>

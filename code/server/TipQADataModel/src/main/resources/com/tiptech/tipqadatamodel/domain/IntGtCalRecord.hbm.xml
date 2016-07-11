@@ -17,22 +17,22 @@
         <comment>Tool Number: The tool number selected during the original query or tool maintenance operation.</comment>
       </column>
     </property>
-    <property name="startDate" type="date">
+    <property name="startDate" type="timestamp">
       <column length="7" name="START_DATE">
         <comment>Date Started: The date the item / action specified for this field was started.</comment>
       </column>
     </property>
-    <property name="completeDate" type="date">
+    <property name="completeDate" type="timestamp">
       <column length="7" name="COMPLETE_DATE">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>
     </property>
-    <property name="calDueDate" type="date">
+    <property name="calDueDate" type="timestamp">
       <column length="7" name="CAL_DUE_DATE">
         <comment>Date Next Calibration: The date the next calibration is due.</comment>
       </column>
     </property>
-    <property name="nextCalDate" type="date">
+    <property name="nextCalDate" type="timestamp">
       <column length="7" name="NEXT_CAL_DATE">
         <comment>Date Next Calibration: The date the next calibration is due.</comment>
       </column>
@@ -97,7 +97,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

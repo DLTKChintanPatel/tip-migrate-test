@@ -21,7 +21,7 @@
         <comment>PO Line Number: The number of the line item on the purchase order associated with a material receipt (Purchase Order Line Number from Host).</comment>
       </column>
     </property>
-    <property name="dateAdded" type="date">
+    <property name="dateAdded" type="timestamp">
       <column length="7" name="DATE_ADDED">
         <comment>Date Added to System: The date this field requirement was added to the system.</comment>
       </column>
@@ -31,12 +31,12 @@
         <comment>Added By: Login ID of Person Who Added Date</comment>
       </column>
     </property>
-    <property name="clearDate" type="date">
+    <property name="clearDate" type="timestamp">
       <column length="7" name="CLEAR_DATE">
         <comment>Date Priority Ends</comment>
       </column>
     </property>
-    <property name="editDate" type="date">
+    <property name="editDate" type="timestamp">
       <column length="7" name="EDIT_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

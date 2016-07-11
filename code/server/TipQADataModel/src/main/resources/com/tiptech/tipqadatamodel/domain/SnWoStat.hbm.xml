@@ -51,7 +51,7 @@
         <comment>The number of work hours needed to complete the remaining quantity</comment>
       </column>
     </property>
-    <property name="operationDueDate" type="date">
+    <property name="operationDueDate" type="timestamp">
       <column length="7" name="OPERATION_DUE_DATE">
         <comment>The Date the operation is scheduled to be completed by for the assembly to be shipped on time</comment>
       </column>

@@ -50,7 +50,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="revisedDate" type="date">
+    <property name="revisedDate" type="timestamp">
       <column length="7" name="REVISED_DATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

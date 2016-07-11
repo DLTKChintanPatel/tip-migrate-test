@@ -29,7 +29,7 @@
         <comment>Error message from Host system.</comment>
       </column>
     </property>
-    <property name="transactionDate" type="date">
+    <property name="transactionDate" type="timestamp">
       <column length="7" name="TRANSACTION_DATE">
         <comment>Date/Time the Error transaction occurred.</comment>
       </column>

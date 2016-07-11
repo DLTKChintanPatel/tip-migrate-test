@@ -93,7 +93,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="operDateFailure" type="date">
+    <property name="operDateFailure" type="timestamp">
       <column length="7" name="OPER_DATE_FAILURE">
         <comment>Custom Popup Field</comment>
       </column>
@@ -103,7 +103,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="qualDateFailure" type="date">
+    <property name="qualDateFailure" type="timestamp">
       <column length="7" name="QUAL_DATE_FAILURE">
         <comment>Custom Popup Field</comment>
       </column>
@@ -138,7 +138,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="operDateRemove" type="date">
+    <property name="operDateRemove" type="timestamp">
       <column length="7" name="OPER_DATE_REMOVE">
         <comment>Custom Popup Field</comment>
       </column>
@@ -148,12 +148,12 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="qualDateRemove" type="date">
+    <property name="qualDateRemove" type="timestamp">
       <column length="7" name="QUAL_DATE_REMOVE">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="testTechDate" type="date">
+    <property name="testTechDate" type="timestamp">
       <column length="7" name="TEST_TECH_DATE">
         <comment>Custom Popup Field</comment>
       </column>

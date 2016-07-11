@@ -55,7 +55,7 @@
                 in automatically when measurements are recorded as part of the planning criteria unless overridden at the criteria level.</comment>
       </column>
     </property>
-    <property name="critDate" type="date">
+    <property name="critDate" type="timestamp">
       <column length="7" name="CRIT_DATE">
         <comment>Date Revised: The date the criteria revision was posted to the system.</comment>
       </column>
@@ -206,13 +206,13 @@
                 or Lots.</comment>
       </column>
     </property>
-    <property name="dateExpires" type="date">
+    <property name="dateExpires" type="timestamp">
       <column length="7" name="DATE_EXPIRES">
         <comment>Date Expires: This field indicates the date of expiration. When used in conjunction with Specific Criteria, the date indicates the last day the Specific
                 Criteria may be used in an inspection.</comment>
       </column>
     </property>
-    <property name="dateNextLoad" type="date">
+    <property name="dateNextLoad" type="timestamp">
       <column length="7" name="DATE_NEXT_LOAD">
         <comment>The next date an item will load. When used in conjunction with Specific Criteria, this field indicates when the criteria may be used again in an
                 inspection.</comment>
@@ -239,7 +239,7 @@
         <comment>Approved By: Loginid that Approved this document.</comment>
       </column>
     </property>
-    <property name="dateApproved" type="date">
+    <property name="dateApproved" type="timestamp">
       <column length="7" name="DATE_APPROVED">
         <comment>Date Approved: The date the Inspection Criteria was reviewed and approved.</comment>
       </column>
@@ -325,7 +325,7 @@
         <comment>Completed By: The Login ID of the person who completed the record.</comment>
       </column>
     </property>
-    <property name="dateCompleted" type="date">
+    <property name="dateCompleted" type="timestamp">
       <column length="7" name="DATE_COMPLETED">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>
@@ -338,7 +338,7 @@
         <comment>Host MRP Type. This contains the name of the MRP system related for the current record.</comment>
       </column>
     </property>
-    <property name="hostLastImportDate" type="date">
+    <property name="hostLastImportDate" type="timestamp">
       <column length="7" name="HOST_LAST_IMPORT_DATE">
         <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
       </column>

@@ -58,17 +58,17 @@
         <comment>Unique identification number for the instructor with Name of the Instructor that will be conducting the training/class.</comment>
       </column>
     </property>
-    <property name="plannedStartDate" type="date">
+    <property name="plannedStartDate" type="timestamp">
       <column length="7" name="PLANNED_START_DATE">
         <comment>The anticipated start date of the training/class.</comment>
       </column>
     </property>
-    <property name="plannedEndDate" type="date">
+    <property name="plannedEndDate" type="timestamp">
       <column length="7" name="PLANNED_END_DATE">
         <comment>The anticipated end date of the training/class.</comment>
       </column>
     </property>
-    <property name="dateCompleted" type="date">
+    <property name="dateCompleted" type="timestamp">
       <column length="7" name="DATE_COMPLETED">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>
@@ -152,7 +152,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

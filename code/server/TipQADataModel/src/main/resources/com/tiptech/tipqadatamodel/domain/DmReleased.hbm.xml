@@ -26,7 +26,7 @@
         <comment>Path and Filename of the linked attachment file.</comment>
       </column>
     </property>
-    <property name="dateReleased" type="date">
+    <property name="dateReleased" type="timestamp">
       <column length="7" name="DATE_RELEASED">
         <comment>Date Released: Date the record was processed to the status of REL (released)</comment>
       </column>

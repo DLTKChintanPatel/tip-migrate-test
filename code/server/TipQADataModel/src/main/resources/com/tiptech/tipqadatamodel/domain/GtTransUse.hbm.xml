@@ -28,7 +28,7 @@
         <comment>The user that checked/transferred the Tool/Consumable out</comment>
       </column>
     </property>
-    <property name="outDate" type="date">
+    <property name="outDate" type="timestamp">
       <column length="7" name="OUT_DATE">
         <comment>The Date/Time that the Tool/Consumable is checked/transferred in</comment>
       </column>
@@ -59,7 +59,7 @@
         <comment>The user that checked/transferred the Tool/Consumable in</comment>
       </column>
     </property>
-    <property name="inDate" type="date">
+    <property name="inDate" type="timestamp">
       <column length="7" name="IN_DATE">
         <comment>The Date/Time that the Tool/Consumable is checked/transferred in</comment>
       </column>

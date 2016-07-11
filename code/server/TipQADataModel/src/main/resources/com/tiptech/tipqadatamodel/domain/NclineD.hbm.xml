@@ -55,7 +55,7 @@
         <comment>No Longer Used</comment>
       </column>
     </property>
-    <property name="ndate" type="date">
+    <property name="ndate" type="timestamp">
       <column length="7" name="NDATE">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>

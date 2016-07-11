@@ -76,7 +76,7 @@
         <comment>Criteria Description: an explanation of the Criteria Code.</comment>
       </column>
     </property>
-    <property name="dateExpires" type="date">
+    <property name="dateExpires" type="timestamp">
       <column length="7" name="DATE_EXPIRES">
         <comment>Date Expires: This field indicates the date of expiration. When used in conjunction with Specific Criteria, the date indicates the last day the Specific
                 Criteria may be used in an inspection.</comment>

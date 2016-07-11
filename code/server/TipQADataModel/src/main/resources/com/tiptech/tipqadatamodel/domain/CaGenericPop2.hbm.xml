@@ -22,17 +22,17 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateFound" type="date">
+    <property name="dateFound" type="timestamp">
       <column length="7" name="DATE_FOUND">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateRespCmplt" type="date">
+    <property name="dateRespCmplt" type="timestamp">
       <column length="7" name="DATE_RESP_CMPLT">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateFlwupCmplt" type="date">
+    <property name="dateFlwupCmplt" type="timestamp">
       <column length="7" name="DATE_FLWUP_CMPLT">
         <comment>Custom Popup Field</comment>
       </column>
@@ -62,12 +62,12 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateReqRelease" type="date">
+    <property name="dateReqRelease" type="timestamp">
       <column length="7" name="DATE_REQ_RELEASE">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateMfgRelease" type="date">
+    <property name="dateMfgRelease" type="timestamp">
       <column length="7" name="DATE_MFG_RELEASE">
         <comment>Custom Popup Field</comment>
       </column>
@@ -77,32 +77,32 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateEngApproval" type="date">
+    <property name="dateEngApproval" type="timestamp">
       <column length="7" name="DATE_ENG_APPROVAL">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateCustSubmit" type="date">
+    <property name="dateCustSubmit" type="timestamp">
       <column length="7" name="DATE_CUST_SUBMIT">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateCustDisp" type="date">
+    <property name="dateCustDisp" type="timestamp">
       <column length="7" name="DATE_CUST_DISP">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateDraftSubmit" type="date">
+    <property name="dateDraftSubmit" type="timestamp">
       <column length="7" name="DATE_DRAFT_SUBMIT">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateAdvRelease" type="date">
+    <property name="dateAdvRelease" type="timestamp">
       <column length="7" name="DATE_ADV_RELEASE">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateAttachment" type="date">
+    <property name="dateAttachment" type="timestamp">
       <column length="7" name="DATE_ATTACHMENT">
         <comment>Custom Popup Field</comment>
       </column>
@@ -127,7 +127,7 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="dateChngDocCmplt" type="date">
+    <property name="dateChngDocCmplt" type="timestamp">
       <column length="7" name="DATE_CHNG_DOC_CMPLT">
         <comment>Custom Popup Field</comment>
       </column>
@@ -143,12 +143,12 @@
                 system.</comment>
       </column>
     </property>
-    <property name="changeDocStartDate" type="date">
+    <property name="changeDocStartDate" type="timestamp">
       <column length="7" name="CHANGE_DOC_START_DATE">
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="plannedDateEngApproval" type="date">
+    <property name="plannedDateEngApproval" type="timestamp">
       <column length="7" name="PLANNED_DATE_ENG_APPROVAL"/>
     </property>
     <property name="caLetterOrd" type="java.lang.Long">

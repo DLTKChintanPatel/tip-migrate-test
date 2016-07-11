@@ -42,18 +42,18 @@
     <property name="summary" type="string">
       <column name="SUMMARY"/>
     </property>
-    <property name="dateCreated" type="date">
+    <property name="dateCreated" type="timestamp">
       <column length="7" name="DATE_CREATED"/>
     </property>
-    <property name="dateIdentified" type="date">
+    <property name="dateIdentified" type="timestamp">
       <column length="7" name="DATE_IDENTIFIED">
         <comment>Date Identified: The date in which the item was found and identified.</comment>
       </column>
     </property>
-    <property name="dateActionDue" type="date">
+    <property name="dateActionDue" type="timestamp">
       <column length="7" name="DATE_ACTION_DUE"/>
     </property>
-    <property name="nextEscDate" type="date">
+    <property name="nextEscDate" type="timestamp">
       <column length="7" name="NEXT_ESC_DATE">
         <comment>Date Next Escalation: The next date the system will send either a Warn the User email or a Supervisory Overdue Action email.</comment>
       </column>
@@ -66,7 +66,7 @@
     <property name="sprInspector" type="string">
       <column length="8" name="SPR_INSPECTOR"/>
     </property>
-    <property name="dateCompleted" type="date">
+    <property name="dateCompleted" type="timestamp">
       <column length="7" name="DATE_COMPLETED">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>
@@ -105,29 +105,29 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
     </property>
-    <property name="processDateProb" type="date">
+    <property name="processDateProb" type="timestamp">
       <column length="7" name="PROCESS_DATE_PROB"/>
     </property>
-    <property name="processDateWar" type="date">
+    <property name="processDateWar" type="timestamp">
       <column length="7" name="PROCESS_DATE_WAR"/>
     </property>
-    <property name="processDateAppr" type="date">
+    <property name="processDateAppr" type="timestamp">
       <column length="7" name="PROCESS_DATE_APPR">
         <comment>The Date/Time the Corrective Action was processed past a status of WA</comment>
       </column>
     </property>
-    <property name="processDateProg" type="date">
+    <property name="processDateProg" type="timestamp">
       <column length="7" name="PROCESS_DATE_PROG"/>
     </property>
-    <property name="processDateTest" type="date">
+    <property name="processDateTest" type="timestamp">
       <column length="7" name="PROCESS_DATE_TEST"/>
     </property>
-    <property name="processDateRel" type="date">
+    <property name="processDateRel" type="timestamp">
       <column length="7" name="PROCESS_DATE_REL"/>
     </property>
     <property name="businessUnit" type="string">

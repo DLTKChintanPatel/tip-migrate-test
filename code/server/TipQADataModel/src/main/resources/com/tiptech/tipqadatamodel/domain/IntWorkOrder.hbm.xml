@@ -36,10 +36,10 @@
         <comment>Project: Project that the product is ordered for (from host system).</comment>
       </column>
     </property>
-    <property name="jobDate" type="date">
+    <property name="jobDate" type="timestamp">
       <column length="7" name="JOB_DATE"/>
     </property>
-    <property name="schCompleteDate" type="date">
+    <property name="schCompleteDate" type="timestamp">
       <column length="7" name="SCH_COMPLETE_DATE">
         <comment>Date Completion Scheduled: The date scheduled for this field / item to be completed.</comment>
       </column>
@@ -68,7 +68,7 @@
                 Item Master level.</comment>
       </column>
     </property>
-    <property name="configEffDate" type="date">
+    <property name="configEffDate" type="timestamp">
       <column length="7" name="CONFIG_EFF_DATE">
         <comment>Date Configuration Effectve.</comment>
       </column>

@@ -146,7 +146,7 @@
         <comment>Work Center: List of valid areas where Quality related activities can occur and where area level reporting is desired.</comment>
       </column>
     </property>
-    <property name="mfgOperDate" type="date">
+    <property name="mfgOperDate" type="timestamp">
       <column length="7" name="MFG_OPER_DATE">
         <comment>Custom Popup Field</comment>
       </column>

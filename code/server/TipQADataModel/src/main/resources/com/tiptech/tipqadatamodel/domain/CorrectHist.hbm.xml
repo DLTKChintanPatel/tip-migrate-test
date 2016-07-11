@@ -70,7 +70,7 @@
         <comment>Quantity Inspected: The actual number of parts inspected within a given lot..</comment>
       </column>
     </property>
-    <property name="caDateCreat" type="date">
+    <property name="caDateCreat" type="timestamp">
       <column length="7" name="CA_DATE_CREAT">
         <comment>Date Created : The date the document was created.</comment>
       </column>
@@ -111,22 +111,22 @@
         <comment>Drawing Revision: Drawing revision of that part number.</comment>
       </column>
     </property>
-    <property name="caDateReq" type="date">
+    <property name="caDateReq" type="timestamp">
       <column length="7" name="CA_DATE_REQ">
         <comment>Date Response Due: The date a response is due.</comment>
       </column>
     </property>
-    <property name="caDateEff" type="date">
+    <property name="caDateEff" type="timestamp">
       <column length="7" name="CA_DATE_EFF">
         <comment>Date Effective: The date the corrective action is scheduled to be effective.</comment>
       </column>
     </property>
-    <property name="caDAnswer" type="date">
+    <property name="caDAnswer" type="timestamp">
       <column length="7" name="CA_D_ANSWER">
         <comment>No Longer Used</comment>
       </column>
     </property>
-    <property name="caFlwActionDue" type="date">
+    <property name="caFlwActionDue" type="timestamp">
       <column length="7" name="CA_FLW_ACTION_DUE"/>
     </property>
     <property name="caType" type="string">
@@ -183,12 +183,12 @@
                 number.</comment>
       </column>
     </property>
-    <property name="caActionBy" type="date">
+    <property name="caActionBy" type="timestamp">
       <column length="7" name="CA_ACTION_BY">
         <comment>No Longer Used</comment>
       </column>
     </property>
-    <property name="caEffectivity" type="date">
+    <property name="caEffectivity" type="timestamp">
       <column length="7" name="CA_EFFECTIVITY">
         <comment>No Longer Used</comment>
       </column>
@@ -223,7 +223,7 @@
         <comment>Flag to denote whether the Corrective Action Follow-up was verified</comment>
       </column>
     </property>
-    <property name="caFlwDate" type="date">
+    <property name="caFlwDate" type="timestamp">
       <column length="7" name="CA_FLW_DATE">
         <comment>Date/Time the Corrective Action Follow-up was verified</comment>
       </column>
@@ -238,7 +238,7 @@
         <comment>A numerical value used to reference the historical Follow-up Comments memo field.</comment>
       </column>
     </property>
-    <property name="caExtension" type="date">
+    <property name="caExtension" type="timestamp">
       <column length="7" name="CA_EXTENSION">
         <comment>Date Extension: The new date approved for receipt of response or corrective action</comment>
       </column>
@@ -287,7 +287,7 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
-    <property name="dateModified" type="date">
+    <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
@@ -297,32 +297,32 @@
         <comment>The Login ID of the person who made the revision to the Follow Up Information.</comment>
       </column>
     </property>
-    <property name="flwDateModified" type="date">
+    <property name="flwDateModified" type="timestamp">
       <column length="7" name="FLW_DATE_MODIFIED">
         <comment>The Date/Time the Follow Up Information was modified</comment>
       </column>
     </property>
-    <property name="processDateDis" type="date">
+    <property name="processDateDis" type="timestamp">
       <column length="7" name="PROCESS_DATE_DIS">
         <comment>The Date/Time the Corrective Action was processed past a status of NEW</comment>
       </column>
     </property>
-    <property name="processDateCca" type="date">
+    <property name="processDateCca" type="timestamp">
       <column length="7" name="PROCESS_DATE_CCA">
         <comment>The Date/Time the Corrective Action was processed past a status of WCA</comment>
       </column>
     </property>
-    <property name="processDateAppr" type="date">
+    <property name="processDateAppr" type="timestamp">
       <column length="7" name="PROCESS_DATE_APPR">
         <comment>The Date/Time the Corrective Action was processed past a status of WA</comment>
       </column>
     </property>
-    <property name="processDateFlw" type="date">
+    <property name="processDateFlw" type="timestamp">
       <column length="7" name="PROCESS_DATE_FLW">
         <comment>The Date/Time the Corrective Action was processed past a status of WFL</comment>
       </column>
     </property>
-    <property name="processDateCls" type="date">
+    <property name="processDateCls" type="timestamp">
       <column length="7" name="PROCESS_DATE_CLS">
         <comment>The Date/Time the Corrective Action was processed past a status of CLS</comment>
       </column>
@@ -337,7 +337,7 @@
         <comment>Module Link Sequence Number: Denotes the module sequence number from which the CA or NC was generated.</comment>
       </column>
     </property>
-    <property name="nextEscDate" type="date">
+    <property name="nextEscDate" type="timestamp">
       <column length="7" name="NEXT_ESC_DATE">
         <comment>Date Next Escalation: The next date the system will send either a Warn the User email or a Supervisory Overdue Action email.</comment>
       </column>
@@ -367,7 +367,7 @@
         <comment>Flag (True/False) to denote whether the associated popup is complete and processing can continue.</comment>
       </column>
     </property>
-    <property name="dateIdentified" type="date">
+    <property name="dateIdentified" type="timestamp">
       <column length="7" name="DATE_IDENTIFIED">
         <comment>Date Identified: The date in which the item was found and identified.</comment>
       </column>
@@ -437,7 +437,7 @@
                 purposes.</comment>
       </column>
     </property>
-    <property name="dateResponseReceived" type="date">
+    <property name="dateResponseReceived" type="timestamp">
       <column length="7" name="DATE_RESPONSE_RECEIVED">
         <comment>DATE_RESPONSE_RECEIVED: This field will be used in determining if a Supplier/assignee is late in responding to a CA for the Supplier Rating Calculations.
                 When calculating if the Supplier is late in responding to their Cause/CA information the system will use the Date Response Received field, to determine if the
@@ -474,7 +474,7 @@
         <comment>PCA Verified By: The Login ID of the person who verified the Permanent Corrective Action Effectivity.</comment>
       </column>
     </property>
-    <property name="datePcaVerified" type="date">
+    <property name="datePcaVerified" type="timestamp">
       <column length="7" name="DATE_PCA_VERIFIED">
         <comment>Date PCA Verified: The date the Permanent Corrective Action Effectivity was verified.</comment>
       </column>
@@ -489,7 +489,7 @@
         <comment>Effect Verified By: The Login ID of the person who verified the Effectiveness.</comment>
       </column>
     </property>
-    <property name="dateEffectVerified" type="date">
+    <property name="dateEffectVerified" type="timestamp">
       <column length="7" name="DATE_EFFECT_VERIFIED">
         <comment>Date Effect Verified: The date the Effectiveness was verified.</comment>
       </column>
@@ -542,10 +542,10 @@
         <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="customerDueDate" type="date">
+    <property name="customerDueDate" type="timestamp">
       <column length="7" name="CUSTOMER_DUE_DATE"/>
     </property>
-    <property name="dateSubmitToCust" type="date">
+    <property name="dateSubmitToCust" type="timestamp">
       <column length="7" name="DATE_SUBMIT_TO_CUST"/>
     </property>
     <property name="productGroup" type="string">
@@ -562,7 +562,7 @@
         <comment>Values are (U)ndefined, (A)ccepted and (R)ejected</comment>
       </column>
     </property>
-    <property name="firstPassApprovalDate" type="date">
+    <property name="firstPassApprovalDate" type="timestamp">
       <column length="7" name="FIRST_PASS_APPROVAL_DATE">
         <comment>Optional date field when First Pass was accepted or rejected.</comment>
       </column>

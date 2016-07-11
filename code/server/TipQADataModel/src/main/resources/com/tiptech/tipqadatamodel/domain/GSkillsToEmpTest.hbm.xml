@@ -34,7 +34,7 @@
         <comment>Unique identification code for the course offered.</comment>
       </column>
     </property>
-    <property name="dateClassTaken" type="date">
+    <property name="dateClassTaken" type="timestamp">
       <column length="7" name="DATE_CLASS_TAKEN">
         <comment>Date the employee completed a particular class.</comment>
       </column>
@@ -44,7 +44,7 @@
         <comment>Unique identification number for the instructor with Name of the Instructor that will be conducting the training/class.</comment>
       </column>
     </property>
-    <property name="dateTestResultEntered" type="date">
+    <property name="dateTestResultEntered" type="timestamp">
       <column length="7" name="DATE_TEST_RESULT_ENTERED"/>
     </property>
     <property name="whoEnteredTestResult" type="string">
@@ -63,7 +63,7 @@
         <comment>An employess test score for a particular class.</comment>
       </column>
     </property>
-    <property name="dateTested" type="date">
+    <property name="dateTested" type="timestamp">
       <column length="7" name="DATE_TESTED">
         <comment>Date the employee was texted for a particular class.</comment>
       </column>
