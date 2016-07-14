@@ -11,6 +11,7 @@ class NonconformanceDomain {
         this.setNcCreateObj(null);
         this.setNonconformCloseResponseDto(null);
         this.setNonconformanceListDto(null);
+        this.setFromWOStatus(false);  //mob 7/14/16 #32597
     }
 
     addNcData(ndData) {
@@ -57,10 +58,28 @@ class NonconformanceDomain {
         }
         return val;
     }
+
     setNonconformanceListDto(dto) {
         this.addNcData({ nonconformanceListDto: null });
         this.addNcData({ nonconformanceListDto: dto });
         $log.info('ncDomain::nonconformanceListDto', dto);
+    }
+
+    //mob 7/14/16 #32597
+    get fromWOStatus() {
+        let val = this.getNcData()['fromWOStatus'];
+        if (!val) {
+            this.addNcData({ fromWOStatus: false });
+            val = this.getNcData()['fromWOStatus'];
+        }
+        return val;
+    }
+    
+    //mob 7/14/16 #32597
+    setFromWOStatus(woStatus) {
+        this.addNcData({ fromWOStatus: false });
+        this.addNcData({ fromWOStatus: woStatus });
+        $log.info('ncDomain::fromWOStatus', woStatus);
     }
 
     dumpToLog() {

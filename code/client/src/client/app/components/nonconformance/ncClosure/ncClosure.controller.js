@@ -72,8 +72,19 @@ class NcClosureController extends NonConformanceController {
         
         this.recordIsViewOnly = false; 
 
-        this.fromWOStatus = $state.previousState.name === 'app.wostatus';  //JPC 3/10/16 ID#31994 
-        
+        //mob 7/14/16 #32597: Use the domain object to hold the original location of the page it came from.
+        if (!this.domain.fromWOStatus) {
+            this.fromWOStatus = $state.previousState.name === 'app.wostatus';  //JPC 3/10/16 ID#31994 
+            this.domain.setFromWOStatus(this.fromWOStatus);
+        } else {
+            if ($state.previousState.name === 'app.nonconformance.ncList') {
+                this.fromWOStatus = false;
+                this.domain.setFromWOStatus(this.fromWOStatus);
+            } else {
+                this.fromWOStatus = this.domain.fromWOStatus;
+            }
+        }
+
         // if an ncList is passed in than shove that into the domain
         if ($state.params.nonconformanceListDto) {
             this.domain.setNonconformanceListDto($state.params.nonconformanceListDto);
