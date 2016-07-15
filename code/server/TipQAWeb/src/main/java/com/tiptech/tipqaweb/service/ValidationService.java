@@ -307,8 +307,10 @@ public class ValidationService {
             ulLlDupCheckResponseDTO.setUlRev(snUpperLevel.getUlRev());
 
             GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
-            if (gItemMaster != null && gItemMaster.getAllowDupLlForQty() != null && (gItemMaster.getAllowDupLlForQty() > 0)) {
-                ulLlDupCheckResponseDTO.setAllowDupLlForAQty("T");
+            
+            //mob 7/15/16 #32909: I believe we should check AllowDupLlForAQty flag first
+            if (gItemMaster != null && (gItemMaster.getAllowDupLlForAQty().equals("T")) && (gItemMaster.getAllowDupLlForQty() != null && gItemMaster.getAllowDupLlForQty() > 0)) {
+                ulLlDupCheckResponseDTO.setAllowDupLlForAQty(gItemMaster.getAllowDupLlForAQty());  //mob 7/15/16 #32909: Not sure why it was hardcoded earlier //setAllowDupLlForAQty("T")
                 ulLlDupCheckResponseDTO.setAllowDupLlForQty(gItemMaster.getAllowDupLlForQty());           
                 
                 duplicateCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber());
