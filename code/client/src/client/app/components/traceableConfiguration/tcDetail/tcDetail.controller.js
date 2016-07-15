@@ -326,54 +326,58 @@ class TcDetailController extends TraceableConfigurationController {
     clickApproval(){
         $log.info("clickApproval");
         $("#gridContainer").dxDataGrid('instance').saveEditData();        
-        if (this.validateChanges()) {
-            this.applyChanges(false);
-            if (this.traceConfig.getTcData().deviceApprSkillLevel) {
-                var hasSkill = this.traceConfig.getTcData().gSkillsToEmpList.some(skill =>{
-                    return skill.skillLevel === this.traceConfig.getTcData().deviceApprSkillLevel;
-                });
-            } else {
-                hasSkill = true;
-            }
+        this.validateChanges().then(result =>{  //mob 7/15/16 #32909
+            if (result) {
+                this.applyChanges(false);
+                if (this.traceConfig.getTcData().deviceApprSkillLevel) {
+                    var hasSkill = this.traceConfig.getTcData().gSkillsToEmpList.some(skill =>{
+                        return skill.skillLevel === this.traceConfig.getTcData().deviceApprSkillLevel;
+                    });
+                } else {
+                    hasSkill = true;
+                }
 
-            if (hasSkill) {
-                this.$state.go("app.traceableconfiguration.tcdeviceapproval");
-            } else {
-               //  this.warningMessage = "You do not have the correct skill to complete this configuration.";
-                 this.warningMessage = "This Device Approval is not allowed. The Skill Level is not obtained or Skill is expired."; //bk 6/16/2016 ID# 32839//
-                 angular.element('#warningMess').modal('show');         
+                if (hasSkill) {
+                    this.$state.go("app.traceableconfiguration.tcdeviceapproval");
+                } else {
+                //  this.warningMessage = "You do not have the correct skill to complete this configuration.";
+                    this.warningMessage = "This Device Approval is not allowed. The Skill Level is not obtained or Skill is expired."; //bk 6/16/2016 ID# 32839//
+                    angular.element('#warningMess').modal('show');         
+                }
             }
-        }
+        })
     };     
       
     clickComplete(){
         $log.info("clickComplete");
         $("#gridContainer").dxDataGrid('instance').saveEditData();        
-         if (this.validateChanges(true)){
-            let parms = {};
-            parms.businessUnit = this.$stateParams.data.businessUnit;
-            parms.partNumber = this.partNumber;
-            parms.serialNumber = this.serialNumber;
-            parms.workOrder = this.$stateParams.data.orderNum;
-            parms.includeNCs = false;
-            this.tcDetailService.getViewConfiguation(parms).then(result => { 
-                $log.info('clickComplete:returned result',  result);
-                
-                //VieConfiguration will return NULL in isConfigComplete if the lower is not an upper
-                // The null will be treated as a "T" or N/A.  Verified this is how the Delphi Client also works. 
-                //TODO: change the function to return "N/A" or "T" and make the functionality cleaner than it was in client/server. 
-                let res = result.viewConfigurationList.filter((el) => {
-                    return el.ulsn != this.data.ulsn &&
-                    el.isConfigComplete === 'F';
+        this.validateChanges(true).then(result =>{  //mob 7/15/16 #32909
+            if (result) {
+                let parms = {};
+                parms.businessUnit = this.$stateParams.data.businessUnit;
+                parms.partNumber = this.partNumber;
+                parms.serialNumber = this.serialNumber;
+                parms.workOrder = this.$stateParams.data.orderNum;
+                parms.includeNCs = false;
+                this.tcDetailService.getViewConfiguation(parms).then(result => { 
+                    $log.info('clickComplete:returned result',  result);
+                    
+                    //VieConfiguration will return NULL in isConfigComplete if the lower is not an upper
+                    // The null will be treated as a "T" or N/A.  Verified this is how the Delphi Client also works. 
+                    //TODO: change the function to return "N/A" or "T" and make the functionality cleaner than it was in client/server. 
+                    let res = result.viewConfigurationList.filter((el) => {
+                        return el.ulsn != this.data.ulsn &&
+                        el.isConfigComplete === 'F';
+                    });
+                    if (res.length > 0){
+                        angular.element('#completeAnyway').modal('show');      
+                    }
+                    else{
+                        this.applyChanges(true);
+                    }
                 });
-                if (res.length > 0){
-                    angular.element('#completeAnyway').modal('show');      
-                }
-                else{
-                    this.applyChanges(true);
-                }
-            });
-       }
+            }
+       })
     };
     
     clickSave(){
@@ -382,22 +386,26 @@ class TcDetailController extends TraceableConfigurationController {
             this.navBack();
         } else {
             $("#gridContainer").dxDataGrid('instance').saveEditData();        
-            if (this.validateChanges()){
-                this.applyChanges(false).then(result =>{
-                    this.unLockRecord().then(result=>{                    
-                        this.navBack();
+            this.validateChanges().then(result =>{  //mob 7/15/16 #32909
+                if (result) {
+                    this.applyChanges(false).then(result =>{
+                        this.unLockRecord().then(result=>{                    
+                            this.navBack();
+                        })
                     })
-                })
-            }
+                }
+            })
         }
     };
     
     clickApplyChanges(){
         $log.info("clickApplyChanges");
         $("#gridContainer").dxDataGrid('instance').saveEditData();        
-        if (this.validateChanges()){
-            this.applyChanges(false);       
-        } 
+        this.validateChanges().then(result =>{  //mob 7/15/16 #32909
+            if (result) { 
+                this.applyChanges(false);
+            }
+        })
         // else{
         //      this.warningMessage = "An error occured while saving changes.";
         //      angular.element('#warningMess').modal('show'); 
@@ -491,6 +499,8 @@ class TcDetailController extends TraceableConfigurationController {
     }
     
     validateChanges(validateAll){
+        var deferred = this.$q.defer();  //mob 7/15/16 #32909
+ 
         let cont = true;
         //check if TraceBy match given info
         cont = this.checkTraceByValues(validateAll);
@@ -511,7 +521,8 @@ class TcDetailController extends TraceableConfigurationController {
                                         this.warningMessage = "Please enter a valid Part Number before continuing. Invalid Part Number:" + element.llPartNumber;
                                         $("#gridContainer").dxDataGrid('instance').selectRows(element.id, false);   
                                         angular.element('#warningMess').modal('show'); 
-                                        cont = false;    
+                                        cont = false;
+                                        deferred.resolve(cont);    
                                     }                                    
                                 });
                         }
@@ -521,14 +532,17 @@ class TcDetailController extends TraceableConfigurationController {
                                     cont = rtnObj.result;                    
                                     if (cont){
                                         cont = this.checkDupCount(rtnObj, element);
+                                        deferred.resolve(cont);    
                                     }
                                 });
                         }
                     }                    
                 }
             }, this);
-            return cont;            
+            deferred.resolve(cont);    
+            //return cont;            
         }
+        return deferred.promise;
     }
     
     checkTraceByValues(validateAll){
