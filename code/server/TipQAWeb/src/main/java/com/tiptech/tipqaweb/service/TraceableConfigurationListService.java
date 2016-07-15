@@ -333,6 +333,7 @@ public class TraceableConfigurationListService {
                         if (lowerConfigurationDTO.isIsTextRevised()){
                             newSnLowerLevel.setLlCustMtsn(memosDAO.updateMemo("SN", lowerConfigurationDTO.getLlcustText(), requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn()));                    
                         }
+                        newSnLowerLevel.setWhoModified(requestDTO.getLoginId());  //mob 7/15/16 #33126: Added missing assignment.
                         newSnLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
                         traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
                         BeanUtils.copyProperties(responseConfig, newSnLowerLevel);                
