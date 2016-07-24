@@ -86,5 +86,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/NclineCls.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NclineClsHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GOperation.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpPwadmin.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

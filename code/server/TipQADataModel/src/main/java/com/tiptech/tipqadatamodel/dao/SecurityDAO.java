@@ -3,8 +3,10 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -33,6 +35,20 @@ public class SecurityDAO extends BaseDAO {
         return snPwadminList;
     }
     
+    public List<IpPwadmin> getIpPwadminList(List securityGroupList, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpPwadmin.class);
+        cr.add(Restrictions.in("securityGroup", securityGroupList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<IpPwadmin>  IpPwadminList = cr.list();
+        return IpPwadminList;
+    }
+    
+    public IpPwadmin getIpPwadmin(List securityGroupList, String businessUnit) throws Exception {
+        List<IpPwadmin> IpPwadminList = getIpPwadminList(securityGroupList, businessUnit);
+        IpPwadmin consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(IpPwadminList, IpPwadmin.class);
+        return consolidatedAdmin;        
+    }
     
     public List<AcSecurityGroup> getSecurityGroups(String loginId, String businessUnit) {
 

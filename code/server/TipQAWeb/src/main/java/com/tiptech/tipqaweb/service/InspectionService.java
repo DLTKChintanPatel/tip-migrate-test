@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -17,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
+import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
@@ -88,6 +90,9 @@ public class InspectionService {
 
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private SecurityDAO securityDAO;
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
@@ -121,8 +126,17 @@ public class InspectionService {
     public InspectionResponseDTO getInspectionDTO(InspectionListingRequestDTO inspectionListingRequestDTO) throws Exception {
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
         BeanUtils.copyProperties(inspectionResponseDTO, inspectionListingRequestDTO);
+        inspectionResponseDTO.setMessage("");
         
         IpType ipTypeDBObj = null;
+
+        IpPwadmin ipPwadmin = securityDAO.getIpPwadmin(inspectionListingRequestDTO.getSecurityGroups(), inspectionListingRequestDTO.getBusinessUnit());
+        inspectionResponseDTO.setIpPwadmin(ipPwadmin);
+        if (ipPwadmin == null) {
+            logger.error("Could not load IP Pwadmin data. Security groups= "+inspectionListingRequestDTO.getSecurityGroups().toString() + ". BU = "+inspectionListingRequestDTO.getBusinessUnit());
+            inspectionResponseDTO.setMessage("Could not load IP Pwadmin data.");
+            inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);            
+        }
 
         if (inspectionListingRequestDTO.getIpsn() == 0) {
             ipTypeDBObj = inspectionDAO.retrieveLatestIpTypeRevision(
@@ -143,8 +157,7 @@ public class InspectionService {
             boolean recordLockOk = true;
             String errorMessage = "";
 
-            if (!"C".equals(ipRecord.getInspStatus())) {
-
+            if (!"C".equals(ipRecord.getInspStatus()) || (ipPwadmin != null && "T".equals(ipPwadmin.getEditClosedInsp()) && "C".equals(ipRecord.getInspStatus()))) {
                 RecordLockingResponseDTO recordLockingResponseDTO
                         = recordLockingService.lockRecord(
                                 inspectionListingRequestDTO.getIpsn(),
@@ -158,7 +171,10 @@ public class InspectionService {
                     inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
             }
-            inspectionResponseDTO.setMessage(errorMessage);
+            
+            if (errorMessage != "") {
+                inspectionResponseDTO.setMessage(inspectionResponseDTO.getMessage() + ". " + errorMessage);
+            }
             BeanUtils.copyProperties(inspectionResponseDTO, ipRecord);
             inspectionResponseDTO.setIpType(ipRecord.getIptype()); //ipRecord iptype is all lower case and doesn't copy. 
             //If ipTypeDBObj == null return error. 
@@ -171,7 +187,7 @@ public class InspectionService {
                     inspectionListingRequestDTO,
                     ipTypeDBObj);
         }
-
+        
         List<GSkillsToEmp> gSkillsToEmpList
                 = userService.getGSkillsToEmpList(
                         inspectionListingRequestDTO.getLoginId(),
@@ -201,7 +217,7 @@ public class InspectionService {
                         inspectionListingRequestDTO.getMasterBusinessUnit(),
                         allowIpUseCriteriaStatus);
         inspectionResponseDTO.setgOperationStatusList(gOperationStatusList);
-
+              
         return inspectionResponseDTO;
     }
 

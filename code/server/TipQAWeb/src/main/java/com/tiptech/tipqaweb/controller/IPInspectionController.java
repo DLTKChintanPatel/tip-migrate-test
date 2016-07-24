@@ -51,7 +51,7 @@ public class IPInspectionController {
         } catch (Throwable th) {
             logger.error("Exception Occured : " + th.getMessage(), th);
             inspectionResponseDTO = new InspectionResponseDTO();
-            inspectionResponseDTO.setMessage(th.getMessage());
+            inspectionResponseDTO.setMessage("Exception Occured: " + th.getMessage());
             inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             /**
             if (th.getMessage() != null && th.getMessage().startsWith("USETHISMESSAGE:")) {

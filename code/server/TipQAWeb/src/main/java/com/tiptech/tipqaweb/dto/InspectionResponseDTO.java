@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
@@ -90,6 +91,7 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private List defectCodeList;
     private BigDecimal qtyMrb;
     private BigDecimal qtyAccepted;
+    private IpPwadmin ipPwadmin;
 
     public InspectionResponseDTO() {
         gOperationStatusList = new ArrayList();
@@ -623,4 +625,11 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
         this.ipsn = ipsn;
     }
 
+    public IpPwadmin getIpPwadmin() {
+        return ipPwadmin;
+    }
+
+    public void setIpPwadmin(IpPwadmin ipPwadmin) {
+        this.ipPwadmin = ipPwadmin;
+    }
 }
