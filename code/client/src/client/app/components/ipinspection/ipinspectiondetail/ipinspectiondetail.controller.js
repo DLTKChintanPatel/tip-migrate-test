@@ -59,6 +59,7 @@ class IpinspectiondetailController extends IpInspectionController{
 
         this.isSerialized = super.getUser().getIsSerialized();
         this.recordIsViewOnly = false; 
+        this.recordIsLocked = false; 
         this.gridCols = null;
         this.gridCanEdit = null;
         this.gridConfiguration = this.setGridConifg();
@@ -142,8 +143,8 @@ class IpinspectiondetailController extends IpInspectionController{
         var doLogout = true;
         if (eventType === "messageHandler") {
             super.cleanup();
-            $log.info("IP is closed or locked =", this.ipInspection.isIpClosed() || this.recordIsViewOnly);
-            if (!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
+            $log.info("IP is closed or locked =", this.recordIsViewOnly);
+            if (!this.recordIsViewOnly) {
                 this.saveInspection();
             }
         }
@@ -156,8 +157,8 @@ class IpinspectiondetailController extends IpInspectionController{
             }
             else {
                 super.cleanup();
-                $log.info("IP is closed or locked =", this.ipInspection.isIpClosed() || this.recordIsViewOnly);
-                if (!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
+                $log.info("IP is closed or locked =", this.recordIsViewOnly);
+                if (!this.recordIsViewOnly) {
                     //There can be only one call to the server, so the unlock and logout will be done with the saveInspection call. 
                     this.saveInspection(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
                     doLogout = false;
@@ -212,7 +213,7 @@ class IpinspectiondetailController extends IpInspectionController{
     }
 
     saveButtonClick() {
-        if(!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
+        if(!this.recordIsViewOnly) {
             this.saveInspection().then(result => {
                 //mwi 6/7/2016 #31965 - check to see if we are already displaying a modal.  
                 //We don't want to display another modal or navigate the screen if a modal is already showing
@@ -811,7 +812,7 @@ class IpinspectiondetailController extends IpInspectionController{
         $log.info("showHeaderClick");
 //		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
         //this.entryStateParameters.ipsn = this.ipInspection.ipsn;
-        if(!this.ipInspection.isIpClosed() && !this.recordIsViewOnly){   //Don't save a completed inspection.   
+        if(!this.recordIsViewOnly){   //Don't save a completed inspection.   
             this.saveInspection().then(result =>{
                 if(!this.StopNav){
                     this.navToShowHeader();
@@ -828,8 +829,8 @@ class IpinspectiondetailController extends IpInspectionController{
         this.$state.go('app.ipinspection.ipshowheader', {data: this.entryStateParameters});
     }
     navToTCDetail(){
-        if(!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
-            return this.saveInspection().then(result =>{
+        if(!this.recordIsViewOnly) {
+            return this.saveInspection().then(() =>{
                 this.launchTcDetail();   
             });
         } else {
@@ -1236,11 +1237,11 @@ class IpinspectiondetailController extends IpInspectionController{
         $("#gridContainer").dxDataGrid('instance').saveEditData();
         this.currentRowIsReadOnly = false;
         this.suppressCriteria = false;                           
-        this.resultAttachSettings.isViewOnly = this.ipInspection.isIpClosed() || this.recordIsViewOnly;  //TODO: Work around until Attachment bar uses ng-disable.        
+        this.resultAttachSettings.isViewOnly = this.recordIsViewOnly;  //TODO: Work around until Attachment bar uses ng-disable.        
                 
         if (angular.isObject(rowData)) {
             //Check skill Level. Need to check on every row change because of the Results Remarks textarea.         
-            if (!this.ipInspection.isIpClosed() && !this.recordIsViewOnly){  //Don't do validations on a closed IP or a locked IP. 
+            if (!this.recordIsViewOnly){  //Don't do validations on a closed IP or a locked IP. 
                 if (rowData.skillLevel) {
                     if (rowData.skillLevel != ""){
                         var hasSkill = this.data.gSkillsToEmpList.some(skill =>{
@@ -1896,38 +1897,48 @@ class IpinspectiondetailController extends IpInspectionController{
             },
             onEditingStart: (e) => {
                 e.cancel = false;
-                $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false); 
-                if (this.currentRowIsReadOnly) {
-                    var crit = {critCode: e.key.critCode, critSN: e.key.critSN, critType: e.key.critType};
-                    var diff = !angular.equals(crit, this.currentCriteria);        
-                    if(!diff) {            
-                        e.cancel = true;
-                    }
-                } else {
-                    //Read only cells.
-                    if (this.allowCriteriaValidationFromOperationStatus(e.data.operationStatus)) {  //JPC 5/2/16 ID#32409
-                        if(e.column.dataField === 'attribute'){
-                            if(e.data.measurementType === 'V'){
-                                e.cancel = true;       
-                            }
+                $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
+                let osCodeIpComplete = (this.getOperationStatusRecordFromCode(e.key.operationStatus).ipComplete === 'T') || false; 
+                if (osCodeIpComplete && this.ipInspection.isIpClosed() && this.data.ipPwadmin.allowEditClsInspCrit.toUpperCase() == "F") {
+                    e.cancel = true;
+                    this.currentRowIsReadOnly = true;   
+                    this.resultAttachSettings.isViewOnly = true;  //TODO: Work around until Attachment bar uses ng-disable.                                             
+                    $log.info('You do not have the security authorization to edit inspection lines with a Criteria Status considered Complete');
+                    this.warningMessage = 'You do not have the security authorization to edit inspection lines with a Criteria Status considered Complete. Please contact your System Administrator.';
+                    angular.element('#warningMess').modal('show');                    
+                } else { 
+                    if (this.currentRowIsReadOnly) {
+                        var crit = {critCode: e.key.critCode, critSN: e.key.critSN, critType: e.key.critType};
+                        var diff = !angular.equals(crit, this.currentCriteria);        
+                        if(!diff) {            
+                            e.cancel = true;
                         }
-                        if(e.column.dataField === 'measure'){
-                            if(e.data.measurementType === 'A'){
-                                e.cancel = true;       
+                    } else {
+                        //Read only cells.
+                        if (this.allowCriteriaValidationFromOperationStatus(e.data.operationStatus)) {  //JPC 5/2/16 ID#32409
+                            if(e.column.dataField === 'attribute'){
+                                if(e.data.measurementType === 'V'){
+                                    e.cancel = true;       
+                                }
                             }
-                        }  
-                        if ((e.column.dataField === 'measurePassQty') || (e.column.dataField === 'measureFailQty')) {  //JPC 4/14/16 ID#32326 pass/fail only editable on non-serialized preload type 1.
-                            if (this.isSerialized || e.data.preloadQtyType != "1") {
-                                e.cancel = true; 
-                            }
-                        }     
-                        if (e.column.dataField === 'serialNumber' || e.column.dataField === 'piece') {
-                            if (this.isSerialized && e.data.sampleSize == this.data.lotQty) {
-                                e.cancel = true;
-                            }                            
-                        }             
-                    } else {  //JPC 5/2/16 ID#32409 this is a measurement suppressed criteria, only can edit operationStatus. 
-                        e.cancel = e.column.dataField != 'operationStatus';
+                            if(e.column.dataField === 'measure'){
+                                if(e.data.measurementType === 'A'){
+                                    e.cancel = true;       
+                                }
+                            }  
+                            if ((e.column.dataField === 'measurePassQty') || (e.column.dataField === 'measureFailQty')) {  //JPC 4/14/16 ID#32326 pass/fail only editable on non-serialized preload type 1.
+                                if (this.isSerialized || e.data.preloadQtyType != "1") {
+                                    e.cancel = true; 
+                                }
+                            }     
+                            if (e.column.dataField === 'serialNumber' || e.column.dataField === 'piece') {
+                                if (this.isSerialized && e.data.sampleSize == this.data.lotQty) {
+                                    e.cancel = true;
+                                }                            
+                            }             
+                        } else {  //JPC 5/2/16 ID#32409 this is a measurement suppressed criteria, only can edit operationStatus. 
+                            e.cancel = e.column.dataField != 'operationStatus';
+                        }
                     }
                 }
             },
@@ -2018,7 +2029,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 $("#gridContainer").dxDataGrid('instance').selectRows(ourRow.currentRow);                       
             }, 250);
         }
-        if(!this.ipInspection.isIpClosed() && !this.recordIsViewOnly) {
+        if(!this.recordIsViewOnly) {
              this.saveInspection()
         }   //bk 6/03/16 ID#32570     
     }
@@ -2070,7 +2081,7 @@ class IpinspectiondetailController extends IpInspectionController{
 
         return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
             .then(data => {
-                this.recordIsViewOnly = false; 
+                this.recordIsLocked = false; 
                 $log.info(`Message type received from server is : ${data.messageType}`);
                 if (data.message) {
                     if (data.messageType && data.messageType == "INFO") {
@@ -2078,11 +2089,11 @@ class IpinspectiondetailController extends IpInspectionController{
                         if (data.message.substr(0, errorMessage.length) == errorMessage) {
                             $log.info(`Record Locked : ${data.message}`);
                             this.warningMessage = data.message;
-                            this.recordIsViewOnly = true;
+                            this.recordIsLocked = true;
                             angular.element('#warningMess').modal('show');
                         } else {
                             //JPC 3/8/16 ID#31948 If no criteria was loaded or any other server info/warning then display a message. 
-                            this.recordIsViewOnly = true;
+                            this.recordIsLocked = true;
                             $log.info('Server INFO/Warning message:', data.message);
                             this.warningMessage = data.message;
                             angular.element('#warnAndGoToList').modal('show');
@@ -2111,6 +2122,13 @@ class IpinspectiondetailController extends IpInspectionController{
                 //add to ipDataObject
                 this.ipInspection.addIpData(this.data);
 
+                this.recordIsViewOnly = this.recordIsLocked || (this.ipInspection.isIpClosed() && (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F"));
+                if (this.ipInspection.isIpClosed() && (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F")) {
+                    $log.info('You do not have the security authorization to edit closed inspections.');
+                    this.warningMessage = 'You do not have the security authorization to edit closed inspections. Please contact your System Administrator.';
+                    angular.element('#warnAndGoToList').modal('show');                    
+                }
+
                 //Set the list of possible serial numbers on the inpsection.
                 this.serialList = data.serialList;
                 this.serialDisplayList = [];
@@ -2126,8 +2144,8 @@ class IpinspectiondetailController extends IpInspectionController{
                 }
                 this.operationStatus.push({
                     statusCode: "",
-                    statusCodeDesc: "",
-                })                    
+                    statusCodeDesc: ""
+                });                    
 
                 //Set the Defect Code dropdown items list
                 this.defectCode = data.defectCodeList;
@@ -2155,7 +2173,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 //If the inspection was created update the state data. 
                 this.entryStateParameters.ipsn = data.ipsn;
                 
-                this.resultAttachSettings.isViewOnly = this.ipInspection.isIpClosed() || this.recordIsViewOnly;
+                this.resultAttachSettings.isViewOnly = this.recordIsViewOnly;
                 
                 //Calculate measurement pass/fail qtys since they are not stored in the database.
                 this.specificCriteriaDTOList.forEach( row => {
@@ -2206,7 +2224,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 });
 
                 //Update grid configuration now that the inspection is loaded. 
-                this.gridCanEdit = !this.ipInspection.isIpClosed() && !this.recordIsViewOnly;
+                this.gridCanEdit = !this.recordIsViewOnly;
                 this.gridCols = this.setGridColumns();
                 //return this.gridConfiguration;
                 
