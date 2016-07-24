@@ -119,10 +119,10 @@ public class TraceableConfigurationListService {
         return respDTO;
     }
 
+    //TODO: convert this to use PropertyHelper.consolidateSecurityProperties 
     private void setSecurityFlags(TraceableConfigurationSetupRequestDTO reqDTO, 
-            TraceableConfigurationSetupResponseDTO respDTO) {
+        TraceableConfigurationSetupResponseDTO respDTO) {
         if (reqDTO.getSecurityGroups() != null) {
-            
             List<SnPwadmin> snPwadminList = securityDAO.getSnPwadminList(reqDTO.getSecurityGroups(), reqDTO.getBusinessUnit());
             respDTO.setAllowChangeNontraceFields("F");
             respDTO.setAllowLowerConfigInsert("F");
