@@ -268,8 +268,9 @@ public class TraceableConfigurationListService {
 
             newSnUpperLevel.setUlRev(UlRev);
             newSnUpperLevel.setWhoModified(requestDTO.getLoginId());
-            
-            newSnUpperLevel.setDateConfirmed(dateUtils.getCurrentDBDate());
+            Date now = dateUtils.getCurrentDBDate();
+            newSnUpperLevel.setDateConfirmed(now);
+            newSnUpperLevel.setDateModified(now);  //JPC 7/24/16 ID#33126
             newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.                    
             itemDAO.saveSnUpperLevel(newSnUpperLevel);
 
