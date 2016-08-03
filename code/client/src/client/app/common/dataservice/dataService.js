@@ -170,6 +170,9 @@ class DataService {
     checkPartNumber (qryParms) {
         return this.doPut('traceableConfiguration/validatePartNumber ', qryParms);
     }
+    validateLowerLevel(qryParms) {
+        return this.doPut('traceableConfiguration/validateLowerLevel', qryParms);
+    }
     getIpStandardRemarkData() {
         const params = {
             businessUnit: this.getUser().getUserData()['businessUnit'],

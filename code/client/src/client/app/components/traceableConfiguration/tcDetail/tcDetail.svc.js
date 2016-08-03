@@ -17,9 +17,9 @@ class TcDetailService
         return this.dataService.getMemo(qryParms).then(result => result.data);
  }
     
-  getDrillUpDetails (queryData) {
+  getDrillUpDetails (queryData) {      
         $log.info('getDrillUpDetails()', queryData);
-   return this.dataService.getDrillUpDetails(queryData).then(result => result.data);
+        return this.dataService.getDrillUpDetails(queryData).then(result => result.data);
   }
 
   getTcSetup (queryData) {
@@ -61,6 +61,10 @@ class TcDetailService
   checkPartNumber(qryParms){
       $log.info('checkPartNumber()', qryParms);
         return this.dataService.checkPartNumber(qryParms).then(result => result.data);            
+  }
+  validateLowerLevel(qryParms){
+      $log.info('validateLowerLevel()', qryParms)
+      return this.dataService.validateLowerLevel(qryParms).then(result => result.data);
   }
 
   getTcNewDataRowObjDefaults(data){

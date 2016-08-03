@@ -166,8 +166,13 @@
                 {{vm.dupMessage}}
             </div>
             <div class="modal-footer">
-<!--                <button type="button" class="btn btn-default" ng-click="vm.clickValidDup()">Yes</button>  -->
-                <button type="button" class="btn btn-primary" ng-click="vm.clickNotValidDup()">OK</button> 
+<!--                <div ng-show="vm.allowDupLl"> 
+                    <button type="button" class="btn btn-default" ng-click="vm.clickValidDup()">Yes</button> 
+                    <button type="button" class="btn btn-default" ng-click="vm.clickNotValidDup()">No</button> 
+                </div>
+                <div ng-show="!vm.allowDupLl">  -->
+                    <button type="button" class="btn btn-primary" ng-click="vm.clickNotValidDup()">OK</button>
+<!--                </div>  --> 
             </div>
         </div>
     </div>

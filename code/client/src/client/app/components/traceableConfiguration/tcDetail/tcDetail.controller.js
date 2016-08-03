@@ -68,6 +68,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.warningMessage = "";
         this.successCheck = "F";
         this.lowerLevelCommentsEditable = false;
+        this.skipRowValidation = false;   //Flag to skip the duplicate sn/pn check on row change.
                
         this.clickDeviceApprovalQuestionCancel = () => {
             $log.info("clickDeviceApprovalQuestionCancel");
@@ -131,8 +132,8 @@ class TcDetailController extends TraceableConfigurationController {
         return doLogout;            
     }
     clickDrillUp(){
-        $log.info("clickDrillUp",this.$stateParams.data);
-        let queryData = {};
+        $log.info("clickDrillUp", this.$stateParams.data);
+        let queryData = this.dataService.getUser().getUserData();  //Pass down login data and it will come back up in the response. 
         queryData.serialNumber = this.serialNumber;
         queryData.partNumber = this.partNumber;
         queryData.workOrder = this.$stateParams.data.orderNum;
@@ -141,13 +142,13 @@ class TcDetailController extends TraceableConfigurationController {
         queryData.traceBySerialNumber = "F";
         $log.info("clickDrillUp:parms", queryData);
 
-        return this.tcDetailService.getDrillUpDetails(queryData)
+        this.tcDetailService.getDrillUpDetails(queryData)
             .then(data => {
                 $log.info("clickDrillUp:return data", data);
                 if (data.ulsn > 0) {
                     this.unLockRecord();                    
+                    this.setDataElements(data, queryData);    //Only set dataElements if there is valid data.
                 }
-                return this.setDataElements(data, queryData);
             });
     };
     
@@ -286,14 +287,13 @@ class TcDetailController extends TraceableConfigurationController {
        }
     };
 
-    //Not used anymore.     
-    // clickValidDup(){  
-    //     $log.info('clickValidDup');
-    //     angular.element('#validDup').modal('hide');  
+    clickValidDup(){  
+        $log.info('clickValidDup');
+        angular.element('#validDup').modal('hide');  
         
-    //     // this.curEditRow.isModified = true;
-    //     // angular.merge(this.rowDelta, curEditRow);
-    // }
+        this.curEditRow.isModified = true;
+        angular.merge(this.rowDelta, this.curEditRow);
+    }
     
     clickNotValidDup(){
         $log.info('clickNotValidDup');
@@ -325,32 +325,32 @@ class TcDetailController extends TraceableConfigurationController {
     
     clickApproval(){
         $log.info("clickApproval");
-        $("#gridContainer").dxDataGrid('instance').saveEditData();        
+        this.commitRowChangesForValidate();
         this.validateChanges().then(result =>{  //mob 7/15/16 #32909
             if (result) {
-                this.applyChanges(false);
-                if (this.traceConfig.getTcData().deviceApprSkillLevel) {
-                    var hasSkill = this.traceConfig.getTcData().gSkillsToEmpList.some(skill =>{
-                        return skill.skillLevel === this.traceConfig.getTcData().deviceApprSkillLevel;
-                    });
-                } else {
-                    hasSkill = true;
-                }
+	            this.applyChanges(false);
+	            if (this.traceConfig.getTcData().deviceApprSkillLevel) {
+	                var hasSkill = this.traceConfig.getTcData().gSkillsToEmpList.some(skill =>{
+	                    return skill.skillLevel === this.traceConfig.getTcData().deviceApprSkillLevel;
+	                });
+	            } else {
+	                hasSkill = true;
+	            }
 
-                if (hasSkill) {
-                    this.$state.go("app.traceableconfiguration.tcdeviceapproval");
-                } else {
-                //  this.warningMessage = "You do not have the correct skill to complete this configuration.";
-                    this.warningMessage = "This Device Approval is not allowed. The Skill Level is not obtained or Skill is expired."; //bk 6/16/2016 ID# 32839//
-                    angular.element('#warningMess').modal('show');         
-                }
-            }
+	            if (hasSkill) {
+	                this.$state.go("app.traceableconfiguration.tcdeviceapproval");
+	            } else {
+	            //  this.warningMessage = "You do not have the correct skill to complete this configuration.";
+	                this.warningMessage = "This Device Approval is not allowed. The Skill Level is not obtained or Skill is expired."; //bk 6/16/2016 ID# 32839//
+	                angular.element('#warningMess').modal('show');         
+	            }
+	        }
         })
-    };     
+    };    
       
     clickComplete(){
         $log.info("clickComplete");
-        $("#gridContainer").dxDataGrid('instance').saveEditData();        
+        this.commitRowChangesForValidate();
         this.validateChanges(true).then(result =>{  //mob 7/15/16 #32909
             if (result) {
                 let parms = {};
@@ -385,7 +385,7 @@ class TcDetailController extends TraceableConfigurationController {
         if (this.recordIsViewOnly) {
             this.navBack();
         } else {
-            $("#gridContainer").dxDataGrid('instance').saveEditData();        
+            this.commitRowChangesForValidate();
             this.validateChanges().then(result =>{  //mob 7/15/16 #32909
                 if (result) {
                     this.applyChanges(false).then(result =>{
@@ -394,13 +394,13 @@ class TcDetailController extends TraceableConfigurationController {
                         })
                     })
                 }
-            })
+            });
         }
-    };
+    }
     
     clickApplyChanges(){
         $log.info("clickApplyChanges");
-        $("#gridContainer").dxDataGrid('instance').saveEditData();        
+        this.commitRowChangesForValidate();
         this.validateChanges().then(result =>{  //mob 7/15/16 #32909
             if (result) { 
                 this.applyChanges(false);
@@ -410,8 +410,15 @@ class TcDetailController extends TraceableConfigurationController {
         //      this.warningMessage = "An error occured while saving changes.";
         //      angular.element('#warningMess').modal('show'); 
         // }
-    };
+    }
     
+    commitRowChangesForValidate() {
+        this.skipRowValidation = true;  //Skip duplicate sn/pn check on row change.
+        $("#gridContainer").dxDataGrid('instance').saveEditData().then(()=>{
+            this.skipRowValidation = false;
+        });          
+    }
+
     navBack() {
         if (this.fromWOStatus) {  //JPC 3/10/16 ID#31994
             this.$state.go('app.wostatus');            
@@ -508,43 +515,36 @@ class TcDetailController extends TraceableConfigurationController {
             cont = this.matchSnPartNumFromLlToUl();
         }
         if (cont){
-            let e = {};
-            let cont = true;
+            let rows = [];
             this.store._array.forEach(function(element) {
                 if (element.isInserted || element.isModified || validateAll){
-                    e.key = element.id;
-                    if (cont){
-                        if (element.isInserted || element.llComponentBomConfigId === 0){
-                            this.validatePartNumber(element.llPartNumber)
-                                .then(rtn => {
-                                    if (!rtn.isValid){
-                                        this.warningMessage = "Please enter a valid Part Number before continuing. Invalid Part Number:" + element.llPartNumber;
-                                        $("#gridContainer").dxDataGrid('instance').selectRows(element.id, false);   
-                                        angular.element('#warningMess').modal('show'); 
-                                        cont = false;
-                                        deferred.resolve(cont);    
-                                    }                                    
-                                });
-                        }
-                        if (cont){
-                            this.checkDoubles(e)
-                                .then(rtnObj => {
-                                    cont = rtnObj.result;                    
-                                    if (cont){
-                                        cont = this.checkDupCount(rtnObj, element);
-                                        deferred.resolve(cont);    
-                                    }
-                                });
-                        }
-                    }                    
+                    rows.push(element);
                 }
             }, this);
-            deferred.resolve(cont);    
-            //return cont;            
+            //JPC 7/29/16 ID#32909 call server(rows)  validateLowerLevel() Pass down the rows that need to be validated.
+            let qryParms = {lowerConfigurationList: rows};
+            qryParms = this.mergeWithCommonData(qryParms);
+            this.tcDetailService.validateLowerLevel(qryParms).then(result =>{  
+                if (result.partNumberValidationResponseDTO && result.partNumberValidationResponseDTO.isValid == false) {
+                    cont = false;
+                    this.warningMessage = "Please enter a valid Part Number before continuing. Invalid Part Number:" + result.llPartNumber;
+                    //$("#gridContainer").dxDataGrid('instance').selectRows(element.id, false);   
+                    angular.element('#warningMess').modal('show'); 
+                } else {
+                    if (result.llCheckRows) {
+                        result.llCheckRows.forEach(row =>{
+                            cont = this.checkDupCount(row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord);
+                        });                        
+                    }
+                }
+                deferred.resolve(cont);
+            });
+        } else {
+            deferred.resolve(cont);
         }
         return deferred.promise;
     }
-    
+
     checkTraceByValues(validateAll){
          $log.info('checkTraceByValues');
         let errorObj = {};
@@ -655,13 +655,8 @@ class TcDetailController extends TraceableConfigurationController {
         this.stopNav = true;
     }
     
-    checkDoubles(e){
-        $log.info("checkDoubles", e);
-        var data = {};
-        $("#gridContainer").dxDataGrid('instance').byKey(e.key).then(result => {data = result;});
-        //mwi 6/17/2016 #32861 - added these variables to use in the message that is displayed below.
-        var llSerialNumber = data.llSerialNumber;
-        var llPartNumber = data.llPartNumber; 
+    checkDoubles(data){
+        $log.info("checkDoubles", data);
         let qryParms = {};
         qryParms.ulsn = data.llUlsn,
         qryParms.partNumber = data.llPartNumber,
@@ -671,43 +666,42 @@ class TcDetailController extends TraceableConfigurationController {
         $log.info("checkDoubles:qryParms", qryParms);
         let rtn = this.tcDetailService.checkTcLlDups(qryParms)
             .then( data => {
-                if (data.result)
-                {
-                    this.dupMessage = "This serial number / part number already exists in the configuration identified by: Serial number: " +
-                    llSerialNumber + " Part number: " + llPartNumber + " Revision: " + data.ulRev;
-                    this.curEditRow = e.key;
-                    angular.element('#validDup').modal('show');
-                } 
                 return data;
             });
-         return rtn;
+        return rtn;
     }
     
+    //Given the server side database query for duplicates results (dupCheckCount) and the current row data, complete the validation of sn/pn duplicates.
     checkDupCount(dupCheckCount, rowdata){
-        var data = {};
-        $("#gridContainer").dxDataGrid('instance').byKey(rowdata.key).then(result => {data = result;});        
         let cont = true;
-        let maxDups = 1;        
         let dups = this.store._array.filter((el) =>{
-            return el.llSerialNumber == data.llSerialNumber &&
-                    el.llPartNumber == data.llPartNumber;
+            return el.llSerialNumber == rowdata.llSerialNumber &&
+                    el.llPartNumber == rowdata.llPartNumber;
         });
         
+        let maxDups = 1;        
         if (dupCheckCount.allowDupLlForAQty == 'T'){
             maxDups = dupCheckCount.allowDupLlForQty;
         }
-        if (dups.length + dupCheckCount.duplicateCount > maxDups){
-            this.dupMessage = "This serial number / part number combination exceeded the maximum allowed (".concat(maxDups).concat(")");
+        if (dups.length + dupCheckCount.duplicateCount > maxDups){   
+            this.dupMessage = '';
+            if (dupCheckCount.ulSerialNumber || dupCheckCount.ulPartNumber) {
+                this.dupMessage = "This serial number / part number already exists in the configuration identified by: Serial number: ".concat(
+                    dupCheckCount.ulSerialNumber).concat(" Part number: ").concat(dupCheckCount.ulPartNumber).concat(" Revision: ").concat(dupCheckCount.ulRev).
+                    concat(".  \n");
+            }
+            this.dupMessage = this.dupMessage.concat("This serial number ").concat(rowdata.llSerialNumber).concat(" / part number ").concat(rowdata.llPartNumber).
+                concat(" combination exceeded the maximum allowed of ").concat(maxDups);
             
-            this.curEditRow = rowdata.key;
             angular.element('#validDup').modal('show');
-            //Doesn't work well enough but here it is just incase
-            let row = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey(rowdata.key);
-            $("#gridContainer").dxDataGrid('instance').editCell(row, 'llSerialNumber');
-            //$("#gridContainer").dxDataGrid('instance').cellValue(row, 'llPartNumber', '');
+
+            let grid = $("#gridContainer").dxDataGrid('instance');
+            let key = grid.keyOf(rowdata);            
+            this.curEditRow = key;
 
             cont = false;
         }
+        return cont;
     }
     
     rowSelectionChanged(selectedItems){
@@ -783,6 +777,9 @@ class TcDetailController extends TraceableConfigurationController {
          if (e.newData.llPartNumber){
              e.newData.llPartNumber = angular.uppercase(e.newData.llPartNumber);
              $log.info('rowUpdating:$stateParams', this.$stateParams);
+             if(!e.oldData.isInserted){
+                 e.oldData.isModified = true;
+             }
              this.validatePartNumber(e.newData.llPartNumber)
                 .then(data => {
                     if (data.isValid){
@@ -790,9 +787,6 @@ class TcDetailController extends TraceableConfigurationController {
                         e.oldData.traceByLotCode = data.traceByLotCode;
                         e.oldData.traceByHeatCode = data.traceByHeatCode;
                         e.oldData.partDesc = data.partDesc;
-                        if(!e.oldData.isInserted){
-                            e.oldData.isModified = true;
-                        }
                     }
                     else {
                         e.cancel = true;
@@ -815,6 +809,9 @@ class TcDetailController extends TraceableConfigurationController {
          }
          if (e.newData.llRefDesignator){
              e.newData.llRefDesignator = angular.uppercase(e.newData.llRefDesignator);
+             if(!e.oldData.isInserted){
+                e.oldData.isModified = true;
+            }             
          }
     }
     
@@ -850,9 +847,15 @@ class TcDetailController extends TraceableConfigurationController {
                 this.rowUpdating(e);
             },
             onRowUpdated: (e) => {
-                this.checkDoubles(e).then(rtn =>{
-                    this.checkDupCount(rtn, e);                    
-                })
+                if (!this.skipRowValidation) {
+                    var rowdata = {};
+                    $("#gridContainer").dxDataGrid('instance').byKey(e.key).then(result => {rowdata = result;});
+                    if (rowdata.llSerialNumber.trim()) {  //JPC 8/2/16 ID#32909
+                        this.checkDoubles(rowdata).then(rtn =>{
+                            this.checkDupCount(rtn, rowdata);                    
+                        });
+                    }
+                }
             }, 
             onContentReady: ()=> {
                 this.onGridContentReady()
@@ -912,7 +915,7 @@ class TcDetailController extends TraceableConfigurationController {
                     let temp = {};
                     temp.substWorkOrder = data.substWorkOrder;
                     temp.allowDeviceApprConfig = data.allowDeviceApprConfig;
-                    temp.allowDevhistPriorConfig = data.allowDevhistPriorConfig
+                    temp.allowDevhistPriorConfig = data.allowDevhistPriorConfig;
                     temp.allowConfigComplete = data.allowConfigComplete;
                     temp.lockULConfgCmnt = data.lockULConfgCmnt;
                     temp.lowerConfigDel = data.lowerConfigDel;
@@ -921,6 +924,7 @@ class TcDetailController extends TraceableConfigurationController {
                     temp.deviceApprSkillLevel = data.deviceApprSkillLevel;
                     temp.gSkillsToEmpList = data.gSkillsToEmpList; //bk 6/16/2016 
                     temp.useDevHistRecsOnly = data.useDevHistRecsOnly;  //JPC 5/3/16 ID#32538
+                    temp.allowDupLl = data.allowDupLl;  //JPC 8/2/16 ID#32909
                     this.traceConfig.addTcData(temp);
 
                     this.getGridAndData(this.$stateParams.data);   
@@ -1011,6 +1015,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.baseAllowDeleteRows = this.allowDeleteRows;
             this.completable = (data.isConfigComplete === 'F' && setupData.allowConfigComplete === 'T');
             this.approvalAllowed = (setupData.allowDeviceApprConfig === 'T' && (data.isConfigComplete === 'T' || setupData.allowDevhistPriorConfig === 'T'));
+            this.allowDupLl = setupData.allowDupLl;  //JPC 8/2/16 ID#32909
             this.serialNumber = data.ulSerialNumber;
             this.operation = data.ulOperation;
             this.partNumber = data.ulPartNumber;
