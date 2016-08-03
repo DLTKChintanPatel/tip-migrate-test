@@ -1,0 +1,56 @@
+package com.tiptech.tipqaweb.dto;
+
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
+
+public class ValidateLowerLevelResponseDTO extends BaseDTO {
+    
+    static public class LlCheckRows {
+        UlLlDupCheckResponseDTO ulLlDupCheckResponseDTO;
+        LowerConfigurationDTO lowerConfigurationRecord;
+        
+        public UlLlDupCheckResponseDTO getUlLlDupCheckResponseDTO() {
+            return ulLlDupCheckResponseDTO;
+        }
+
+        public void setUlLlDupCheckResponseDTO(UlLlDupCheckResponseDTO ulLlDupCheckResponseDTO) {
+            this.ulLlDupCheckResponseDTO = ulLlDupCheckResponseDTO;
+        }
+
+        public LowerConfigurationDTO getLowerConfigurationRecord() {
+            return lowerConfigurationRecord;
+        }
+
+        public void setLowerConfigurationRecord(LowerConfigurationDTO lowerConfigurationRecord) {
+            this.lowerConfigurationRecord = lowerConfigurationRecord;
+        }
+    }
+    
+    PartNumberValidationResponseDTO partNumberValidationResponseDTO;
+    String llPartNumber; 
+    List<LlCheckRows> llCheckRows;
+
+    public PartNumberValidationResponseDTO getPartNumberValidationResponseDTO() {
+        return partNumberValidationResponseDTO;
+    }
+
+    public void setPartNumberValidationResponseDTO(PartNumberValidationResponseDTO partNumberValidationResponseDTO) {
+        this.partNumberValidationResponseDTO = partNumberValidationResponseDTO;
+    }
+    
+    public String getLlPartNumber() {
+        return llPartNumber;
+    }
+
+    public void setLlPartNumber(String llPartNumber) {
+        this.llPartNumber = llPartNumber;
+    }
+    
+    public List<LlCheckRows> getLlCheckRows() {
+        return llCheckRows;
+    }
+
+    public void setLlCheckRows(List<LlCheckRows> llCheckRows) {
+        this.llCheckRows = llCheckRows;
+    }    
+}

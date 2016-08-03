@@ -359,7 +359,7 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevelList;
     }
 
-    public BigDecimal getUlLlDupCount(String serialNumber, String businessUnit, String partNumber) {
+    public BigDecimal getUlLlDupCount(String serialNumber, String businessUnit, String partNumber, long ulsn) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT COUNT(*) AS QTY ");
         sb.append(" FROM SN_UPPER_LEVEL U, SN_LOWER_LEVEL L  ");
@@ -370,12 +370,14 @@ public class ItemDAO extends BaseDAO {
         sb.append("  AND (U.BUSINESS_UNIT = :businessUnit)  ");
         sb.append("  AND (U.R_STATUS = 'A')  ");
         sb.append("  AND (LL_PART_NUMBER = :llPartNumber) ");
+        sb.append("  AND (U.ULSN <> :ulsn) ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("llSerialNumber", serialNumber);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("llPartNumber", partNumber);
+        query.setParameter("ulsn", ulsn);
         BigDecimal dupCount = (BigDecimal) query.uniqueResult();
 
         return dupCount;

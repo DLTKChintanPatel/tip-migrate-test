@@ -13,21 +13,26 @@ import com.tiptech.tipqaweb.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaweb.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
+import com.tiptech.tipqaweb.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaweb.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaweb.dto.TraceableConfigurationApplyChangesResponseDTO;
 import com.tiptech.tipqaweb.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaweb.dto.ValidateLowerLevelRequestDTO;
+import com.tiptech.tipqaweb.dto.ValidateLowerLevelResponseDTO;
 import com.tiptech.tipqaweb.service.DeviceApprovalService;
 import com.tiptech.tipqaweb.service.RecordLockingService;
 import com.tiptech.tipqaweb.service.UserService;
 import com.tiptech.tipqaweb.service.ValidationService;
+import java.util.ArrayList;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -145,6 +150,51 @@ public class TraceableConfigurationController {
             return responseDTO;
         }
     }
+    
+    //Check part numbers and duplicate SN/PN for groups of lower levels.
+    @RequestMapping(value = "/traceableConfiguration/validateLowerLevel", method = RequestMethod.PUT)
+    public ValidateLowerLevelResponseDTO validateLowerLevel(@RequestBody ValidateLowerLevelRequestDTO requestDTO) throws Exception {
+        try {
+            ValidateLowerLevelResponseDTO responseDTO = new ValidateLowerLevelResponseDTO();
+            responseDTO.setLlCheckRows(new ArrayList());
+            boolean done = false;
+            
+            for (int i=0; i < requestDTO.getLowerConfigurationList().size() && !done; i++) {                
+                LowerConfigurationDTO lowerRec = requestDTO.getLowerConfigurationList().get(i);
+                
+                if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
+                   //Part Number validation.
+                   PartNumberValidationResponseDTO pnValidateResponse = validationService.validatePartNumber(lowerRec.getLlPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit()); 
+                   done = !pnValidateResponse.isIsValid();  //Stop checking if the part is not valid. 
+                   if (done) {
+                       responseDTO.setPartNumberValidationResponseDTO(pnValidateResponse);
+                       responseDTO.setLlPartNumber(lowerRec.getLlPartNumber());
+                   }
+                }                
+                if (!done && !StringUtils.isEmpty(lowerRec.getLlSerialNumber())) {
+                    ValidateLowerLevelResponseDTO.LlCheckRows llCheckRow = new ValidateLowerLevelResponseDTO.LlCheckRows();
+                    llCheckRow.setLowerConfigurationRecord(lowerRec);
+
+                    //Duplicate UL/LL check.
+                    TraceableConfigurationGetRequestDTO dupCheckRequest = new TraceableConfigurationGetRequestDTO();
+                    dupCheckRequest.setUlsn(lowerRec.getLlUlsn());
+                    dupCheckRequest.setPartNumber(lowerRec.getLlPartNumber());
+                    dupCheckRequest.setSerialNumber(lowerRec.getLlSerialNumber());
+                    dupCheckRequest.setBusinessUnit(requestDTO.getBusinessUnit());
+                    dupCheckRequest.setMasterBusinessUnit(requestDTO.getMasterBusinessUnit());
+                    UlLlDupCheckResponseDTO dupCheckResponse = validationService.upperLevelLowerLevelDupCheck(dupCheckRequest);
+                    llCheckRow.setUlLlDupCheckResponseDTO(dupCheckResponse);
+                    responseDTO.getLlCheckRows().add(llCheckRow);
+                }                
+            }
+            return responseDTO;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            ValidateLowerLevelResponseDTO responseDTO = new ValidateLowerLevelResponseDTO();
+            responseDTO.setMessage("Service failed due to unexpected exception.");
+            return responseDTO;
+        }
+    }    
 
     @RequestMapping(value = "/traceableConfiguration/configurationApplyChanges", method = RequestMethod.PUT)
     public TraceableConfigurationApplyChangesResponseDTO configurationApplyChanges(@RequestBody TraceableConfigurationApplyChangesRequestDTO requestDTO) throws Exception {

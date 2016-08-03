@@ -15,7 +15,8 @@ public class TraceableConfigurationSetupResponseDTO extends UserLoginResponseDTO
     private String allowDevhistPriorConfig;
     private String useDevHistRecsOnly; 
     private String deviceApprSkillLevel; //vk 6/16/2016 id#32839//
-    
+    private String allowDupLl; //JPC 8/2/16 ID#32909
+
     private List<GSkillsToEmp> gSkillsToEmpList;// bk 6/16/2016 id#32839//
  
     public String getLockULConfgCmnt() {
@@ -106,4 +107,11 @@ public class TraceableConfigurationSetupResponseDTO extends UserLoginResponseDTO
         this.gSkillsToEmpList = gSkillsToEmpList;
     }    
   
-}
+    public String getAllowDupLl() {
+        return allowDupLl;
+    }
+
+    public void setAllowDupLl(String allowDupLl) {
+        this.allowDupLl = allowDupLl;
+    }
+ }

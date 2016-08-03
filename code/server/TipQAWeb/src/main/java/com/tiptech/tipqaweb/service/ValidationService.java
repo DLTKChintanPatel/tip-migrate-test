@@ -305,15 +305,16 @@ public class ValidationService {
             ulLlDupCheckResponseDTO.setUlPartNumber(snUpperLevel.getUlPartNumber());
             ulLlDupCheckResponseDTO.setUlSerialNumber(snUpperLevel.getUlSerialNumber());
             ulLlDupCheckResponseDTO.setUlRev(snUpperLevel.getUlRev());
+            ulLlDupCheckResponseDTO.setDuplicateCount(1L);  //At least one at this point. If the Item Master duplicate parameter is not enabled then a count of one to indicate a duplicate is all we need.
 
             GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
             
             //mob 7/15/16 #32909: I believe we should check AllowDupLlForAQty flag first
-            if (gItemMaster != null && (gItemMaster.getAllowDupLlForAQty().equals("T")) && (gItemMaster.getAllowDupLlForQty() != null && gItemMaster.getAllowDupLlForQty() > 0)) {
+            if (gItemMaster != null && ("T".equals(gItemMaster.getAllowDupLlForAQty())) && (gItemMaster.getAllowDupLlForQty() != null && gItemMaster.getAllowDupLlForQty() > 0)) {
                 ulLlDupCheckResponseDTO.setAllowDupLlForAQty(gItemMaster.getAllowDupLlForAQty());  //mob 7/15/16 #32909: Not sure why it was hardcoded earlier //setAllowDupLlForAQty("T")
                 ulLlDupCheckResponseDTO.setAllowDupLlForQty(gItemMaster.getAllowDupLlForQty());           
                 
-                duplicateCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber());
+                duplicateCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getUlsn());
                 if (duplicateCount != null) {
                     //mwi 6/16/2016 #32861 - changed the comparison to match the thick client.
                     if (gItemMaster.getAllowDupLlForQty() < (duplicateCount.longValue() + 1)) {
