@@ -120,18 +120,28 @@ class NcReassignController extends NonConformanceController {
         } else {
             ncWhoResp = this.resultParameters.approvalGroup;
         }
-
-        if (this.$state.previousState.name === 'app.nonconformance.nccreate') {
-            this.$stateParams.ncCreateObj.ncData.ncWhoResp = ncWhoResp;
-            // TODO
-            this.$state.go(this.$state.previousState.name, { ncCreateObj: this.$stateParams.ncCreateObj });
+        if (ncWhoResp) {
+            if (this.$state.previousState.name === 'app.nonconformance.nccreate') {
+                this.$stateParams.ncCreateObj.ncData.ncWhoResp = ncWhoResp;
+                // TODO
+                this.$state.go(this.$state.previousState.name, { ncCreateObj: this.$stateParams.ncCreateObj });
+            } else {
+                var temp = this.domain.nonconformCloseResponseDto;
+                temp.ncWhoResp = ncWhoResp;
+                temp.ncWhoRespIsDirty = true;
+                this.domain.setNonconformCloseResponseDto(temp);
+                //(nonconformanceListDto, taskPlanComplete)
+                this.navigateToClosure(null, null);
+            }
         } else {
-            var temp = this.domain.nonconformCloseResponseDto;
-            temp.ncWhoResp = ncWhoResp;
-            temp.ncWhoRespIsDirty = true;
-            this.domain.setNonconformCloseResponseDto(temp);
-            //(nonconformanceListDto, taskPlanComplete)
-            this.navigateToClosure(null, null);
+            let entity = 'an Approval Group';
+            if (this.isPerson()) {
+                entity = 'a Person';
+            }
+            var message = 'Please choose ' + entity + ' before continuing.'; 
+            $log.info(message);
+            this.warningMessage = message;
+            angular.element('#warningMess').modal('show');    
         }
     }
     onClickResultListCancel() {
@@ -146,7 +156,10 @@ class NcReassignController extends NonConformanceController {
         $log.info('onClickSearchOnGroup()');
         this.dataSource = [];
     }
-
+    clickHideWarning() {
+        $log.info('clickHideWarning');
+        angular.element('#warningMess').modal('hide');
+    }
 }
 
 

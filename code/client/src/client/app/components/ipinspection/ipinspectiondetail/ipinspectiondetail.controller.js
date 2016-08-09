@@ -134,6 +134,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 tooltip: ""
             }
         }
+        this.MAX_MEASUREMENT = 9999999;  //number(13,6)
         
         this.activate();
 	}
@@ -1433,7 +1434,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 if (isNaN(e.newData.measure)) {  //Clear the NaN from the measurement.
                     e.newData.measure = "";                
                 }           
-            } else {            
+            } else {
                 let measurementPass = this.isMeasurementPass(e.newData.measure, e.key.specMin, e.key.specMax, e.key.toleranceType);
                 if (!this.isSerialized && e.key.preloadQtyType === '1') {  //JPC 4/13/16 ID#32326Nonserialized variable/attribute preloadQtyType 1 criteria special case. 
                     if (measurementPass) {
@@ -1596,7 +1597,7 @@ class IpinspectiondetailController extends IpInspectionController{
                         e.newData.measure = "";
                     }
                     if (e.newData.attribute) {
-                        e.newData.attribute = ""
+                        e.newData.attribute = "";
                     }
                 }
                 
@@ -1977,8 +1978,12 @@ class IpinspectiondetailController extends IpInspectionController{
                         .appendTo(itemElement)
                         .text(itemData['defectCode'])
                         .attr('title', itemData['defLongDesc']);  
-                    }
-                }         
+                    };
+                }
+                if (e.parentType == 'dataRow' && e.dataField == 'measure') {                                
+                    e.editorOptions.min = -this.MAX_MEASUREMENT;  
+                    e.editorOptions.max = this.MAX_MEASUREMENT;
+                }                
             },
             onEditorPrepared: (e) => {
                 super.disableUpDownKeysInGrid(e);
