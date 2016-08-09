@@ -99,7 +99,7 @@ public class NonconformanceListDAO extends BaseDAO{
             
             logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
             logger.log(Level.DEBUG, 
-                " BUSINESS_UNIT=" + businessUnit + " MBU=" + masterBusinessUnit + " orderNum="+ orderNum + "operation=" + operation + " stepOrder=" + stepOrder + "subStepOrder=" + subStepOrder);
+                " BUSINESS_UNIT=" + businessUnit + " MBU=" + masterBusinessUnit + " orderNum="+ orderNum + "operation=" + operation + " stepOrder=" + stepOrder + " subStepOrder=" + subStepOrder);
             
             List<Object[]> queryResponse = query.list();
             for (Object[] record : queryResponse){

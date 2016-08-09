@@ -149,10 +149,10 @@ public class IPInspectionController {
             logger.debug("Lock has been removed succesfully on closing the Browser."); 
             return recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
              
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch (Exception th) {
+            logger.error(th.getMessage(), th);
             RecordLockingResponseDTO response = new RecordLockingResponseDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessage("Service failed due to unexpected exception : \n"+ th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }        

@@ -47,7 +47,7 @@ public class RecordLockingController {
             RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.unLockRecord(lockSN, moduleCode, loginId, businessUnit);
             return recordLockingResponseDTO;
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             RecordLockingResponseDTO response = new RecordLockingResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;

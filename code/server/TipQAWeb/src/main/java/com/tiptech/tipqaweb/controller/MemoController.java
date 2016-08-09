@@ -41,7 +41,7 @@ public class MemoController {
             MemoResponseDTO response = memoService.getMemoHistText(request);
             return response;
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             MemoResponseDTO response = new MemoResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;

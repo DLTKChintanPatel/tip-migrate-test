@@ -41,7 +41,7 @@ public class AttachmentController {
         try {
             return attachmentsService.getAttachmentList(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             List<AttachmentResponseDTO> response = new ArrayList();
             response.add(new AttachmentResponseDTO());
             response.get(0).setMessage("Service failed due to unexpected exception.");
@@ -101,7 +101,7 @@ public class AttachmentController {
         try {
             return attachmentsService.updateAttachment(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             AttachmentResponseDTO response = new AttachmentResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
@@ -113,7 +113,7 @@ public class AttachmentController {
         try {
             return attachmentsService.copyAttachments(request);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             return 0;
         }
     }

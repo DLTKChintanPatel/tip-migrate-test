@@ -259,7 +259,7 @@ public class TraceableConfigurationController {
         try {
             return deviceApprovalService.approveDeviceApproval(req);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             DeviceApprovalResponseDTO response = new DeviceApprovalResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
