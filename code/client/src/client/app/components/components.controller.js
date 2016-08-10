@@ -32,11 +32,18 @@ class ComponentController {
         };
         
         this.unloadHandler = () => {
-            $log.info("CAPTURED unload.");
+            $log.info("CAPTURED unload via unload event.");
             if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide. 
                 this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             }
         };
+
+        this.beforeunloadHandler = () => {
+            $log.info("CAPTURED unload via beforeUnload event.")
+            if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide. 
+                this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            }
+        }
     
     }
     
@@ -176,16 +183,19 @@ class ComponentController {
     removeOrAddListeners(add) {
         
         removeEventListener("message", this.messageHandler);
-        removeEventListener("beforeunload", this.unloadHandler);
+        removeEventListener("beforeunload", this.beforeunloadHandler);
+        removeEventListener("unload", this.unloadHandler);
         
         if (add) {
             if (window.addEventListener) {
                 window.addEventListener("message", this.messageHandler, false);
-                window.addEventListener("beforeunload", this.unloadHandler, false);
+                window.addEventListener("beforeunload", this.beforeunloadHandler, false);
+                window.addEventListener("unload", this.unloadHandler, false);
             }
             else {
                 attachEvent("onmessage", this.messageHandler);
                 attachEvent("onunload", this.unloadHandler);
+                attachEvent("onbeforeunload", this.beforeunloadHandler);
             }
         }
     }
