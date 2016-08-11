@@ -31,6 +31,7 @@ class ComponentController {
             }            
         };
         
+        //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
         this.unloadHandler = () => {
             $log.info("CAPTURED unload via unload event.");
             if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide. 
@@ -190,7 +191,7 @@ class ComponentController {
             if (window.addEventListener) {
                 window.addEventListener("message", this.messageHandler, false);
                 window.addEventListener("beforeunload", this.beforeunloadHandler, false);
-                window.addEventListener("unload", this.unloadHandler, false);
+                window.addEventListener("unload", this.unloadHandler, false);  //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
             }
             else {
                 attachEvent("onmessage", this.messageHandler);
