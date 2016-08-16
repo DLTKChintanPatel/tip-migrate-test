@@ -9,7 +9,7 @@
         <name>TIP Technologies, Inc.</name>
     </organization>
     <properties>
-        <buildNumber>10.0.0-iFrame.05</buildNumber>
+        <buildNumber>10.0.0-iFrame.06</buildNumber>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <org.springframework-version>4.2.2.RELEASE</org.springframework-version>
         <spring-security-web-version>4.0.2.RELEASE</spring-security-web-version>
