@@ -1,0 +1,32 @@
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.springframework.transaction.annotation.Transactional;
+
+@Transactional
+public class ItemMasterHoldDAO extends BaseDAO {
+    
+    public GItemMasterHold getItemMasterOnHold(String partNumber, String businessUnit, String masterBusinessUnit ) {
+
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("select * from G_ITEM_MASTER_HOLD where ");
+        sb.append("and (BUSINESS_UNIT in (:CBU, :MBU)) ");
+        sb.append("and HOLDSN = (Select Max(HOLDSN) from G_ITEM_MASTER_HOLD ");
+        sb.append("where (PART_NUMBER = :partNumber) and (BUSINESS_UNIT in (:CBU, :MBU))) ");
+        sb.append("and PART_NUMBER = (select PART_NUMBER from G_ITEM_MASTER ");
+        sb.append("where (PART_NUMBER = :partNumber) and (BUSINESS_UNIT in (:CBU, :MBU)) ");
+        sb.append("and (PART_IS_ON_HOLD = 'T'))");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(GItemMasterHold.class);
+        query.setParameter("partNumber", partNumber);        
+        query.setParameter("CBU", businessUnit);        
+        query.setParameter("MBU", masterBusinessUnit);        
+      
+        GItemMasterHold gItemMasterHold = (GItemMasterHold) query.uniqueResult();
+        return gItemMasterHold;
+    }    
+}

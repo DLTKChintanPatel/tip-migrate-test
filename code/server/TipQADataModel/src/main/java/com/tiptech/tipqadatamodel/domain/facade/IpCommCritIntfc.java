@@ -136,4 +136,6 @@ public interface IpCommCritIntfc {
     public long getAttachmentGrpTemplate();
 
     public void setAttachmentGrpTemplate(long attachmentGrpTemplate);
+    public String getToolNumbersRequired();
+    public void setToolNumbersRequired(String toolNumbersRequired);
 }

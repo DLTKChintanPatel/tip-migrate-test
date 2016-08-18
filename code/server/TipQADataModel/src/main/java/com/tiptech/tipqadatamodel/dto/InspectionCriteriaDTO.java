@@ -66,6 +66,7 @@ public class InspectionCriteriaDTO {
     private Long rowOrder;
     private long pk;
     private long attachmentGrpTemplate;
+    private String toolNumbersRequired;
 
     public Long getCritSN() {
         return critSN == null ? 0 : critSN;
@@ -490,5 +491,11 @@ public class InspectionCriteriaDTO {
     public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
         this.attachmentGrpTemplate = attachmentGrpTemplate;
     }
+    public String getToolNumbersRequired() {
+        return toolNumbersRequired;
+    }
 
+    public void setToolNumbersRequired(String toolNumbersRequired) {
+        this.toolNumbersRequired = toolNumbersRequired;
+    }
 }

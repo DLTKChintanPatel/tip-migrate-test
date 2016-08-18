@@ -1,0 +1,33 @@
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaweb.dto.ItemMasterHoldRequestDTO;
+import com.tiptech.tipqaweb.dto.ItemMasterHoldResponseDTO;
+import com.tiptech.tipqaweb.service.ItemMasterHoldService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+@Controller
+public class ItemMasterHoldController {
+    final static Logger logger = LogManager.getLogger(ItemMasterHoldController.class);
+    
+    @Autowired
+    ItemMasterHoldService itemMasterHoldService;
+
+    @RequestMapping(value = "/getItemMasterOnHold", method = RequestMethod.PUT)
+    public @ResponseBody ItemMasterHoldResponseDTO getItemMasterOnHold(@RequestBody ItemMasterHoldRequestDTO req){
+        try {
+            return itemMasterHoldService.getItemMasterOnHold(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            ItemMasterHoldResponseDTO response = new ItemMasterHoldResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }    
+}
