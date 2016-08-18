@@ -10,9 +10,11 @@ import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 //mwi 4/14/16 ID#31946 IP Tool Usage.
+@Repository
 @Transactional
 public class IpToolUsageDAO extends BaseDAO {
 
