@@ -29,7 +29,10 @@ public class IpToolUsageDAO extends BaseDAO {
         SQLQuery query;
         List<IpToolUsageDTO> response = new ArrayList();
         
-        sql.append("SELECT IP.TOOL_NUM, GT.TOOL_NUM_DESC, IP.BUSINESS_UNIT, IP.CRIT_CODE, IP.IPSN ");
+        sql.append("SELECT IP.USAGE_SN, IP.IPSN, IP.TOOL_NUM, IP.CRIT_CODE, ");
+        sql.append("IP.CRIT_TYPE, IP.CRIT_SN, IP.LOGINID, IP.DATE_USED, ");
+        sql.append("IP.BUSINESS_UNIT, IP.REVISION, IP.REASON_MODIFIED, ");
+        sql.append("IP.IP_RESULT_TOOL_USAGE_PK, GT.TOOL_NUM_DESC ");
         sql.append("FROM IP_RESULT_TOOL_USAGE IP, GT_MASTER GT ");
         sql.append("WHERE IP.IPSN = :ipsn AND IP.CRIT_CODE = :critCode ");
         sql.append("AND IP.BUSINESS_UNIT = :businessUnit ");

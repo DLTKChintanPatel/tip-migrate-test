@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -27,15 +28,27 @@ import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtStatus;
+import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaweb.dto.ToolNumberEnteredValidateRequestDTO;
+import com.tiptech.tipqaweb.dto.ToolNumberEnteredValidateResponseDTO;
 import com.tiptech.tipqaweb.enums.ValidationType;
 import com.tiptech.tipqaweb.util.ResultAndMessage;
 import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 /**
  *
@@ -45,6 +58,8 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class ValidationService {
 
+    final static Logger logger = LogManager.getLogger(ValidationService.class);
+    
     private static final String WARNING = "WARNING: ";
     private static final String ERROR = "ERROR: ";
     private static final String NOT_FOUND = "The %s, %s, could not be found.";
@@ -79,6 +94,12 @@ public class ValidationService {
 
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private ToolDAO toolDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
     private boolean commonValidate(String value, ValidationType aValidationType) {
         if (aValidationType.equals(ValidationType.Off)) {
@@ -268,6 +289,22 @@ public class ValidationService {
 
         return resultPair;
     }
+    
+    public ResultAndMessage validateToolNumber(String aToolNumber, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if (commonValidate(aToolNumber, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GtMaster toolRecord = toolDAO.getToolNumber(aToolNumber, aBusinessUnit);
+            resultPair.isSuccessful = (!isNull(toolRecord) && aToolNumber.equals(toolRecord.getToolNum()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Tool Number", aToolNumber);
+            }
+        }
+
+        return resultPair;            
+    }
 
     private String constructFailMessage(ValidationType aValidationType, String aField, String aValue) {
         String result;
@@ -329,4 +366,60 @@ public class ValidationService {
         return ulLlDupCheckResponseDTO;
     }
 
+    public ToolNumberEnteredValidateResponseDTO validateToolNumberEntered(ToolNumberEnteredValidateRequestDTO req) throws SQLException {
+        ToolNumberEnteredValidateResponseDTO response = new ToolNumberEnteredValidateResponseDTO();
+        response.setAskToContinue(false);
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        
+        if (StringUtils.isEmpty(req.getToolNum())) {  //Blanks are not allowed despite any null allow validation setting. 
+            response.setMessage("Please enter a valid Tool Number.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);               
+        } else {
+            ValidationType gageValidate = ValidationType.fromString(req.getGageValidate());
+            ResultAndMessage rep = validateToolNumber(req.getToolNum(), req.getBusinessUnit(), gageValidate);
+            if (rep.isSuccessful == false) {
+                response.setMessage(rep.message);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);               
+            } else {
+                //Get tool record
+                GtMaster toolRecord = toolDAO.getToolNumber(req.getToolNum(), req.getBusinessUnit());
+                Date currentDBDate = dateUtils.getCurrentDBDate(); 
+                //Over due for calibration
+                boolean done = false;
+                if (toolRecord.getCalDueDate().before(currentDBDate)) {
+                    if (gageValidate.equals(ValidationType.Lookup)) {
+                        response.setMessage("This tool is overdue for calibration.  Do you wish to continue?");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                   
+                        response.setAskToContinue(true);
+                    } else if (gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
+                        response.setMessage("Cannot use a tool that is overdue for calibration.");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                            
+                        done = true;
+                    }
+                }
+                if (!done) {
+                    //Get tool status record.
+                    GtStatus gtToolStatusRecord = toolDAO.getToolStatus(req.getToolNum(), req.getBusinessUnit());
+                    //Check Prevent mod usage
+                    if("T".equalsIgnoreCase(gtToolStatusRecord.getPreventModUsage())) {
+                        response.setMessage(response.getMessage().concat(String.format("Tool %s is currently set to a Status which is marked as Prevent Usage. Cannot Record the tool.", req.getToolNum())));
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                            
+                    } else {
+                        //Failed Calibration ref. #24195
+                        GtType gtTypeRecord = toolDAO.getGtType(toolRecord.getGtype(), req.getBusinessUnit());
+                        if ("F".equalsIgnoreCase(toolRecord.getPassFail()) && "F".equalsIgnoreCase(gtTypeRecord.getAlwRecToolIfCalFail())) {
+                            response.setMessage(response.getMessage().concat(String.format("The Tool Number %s have failed calibration inspection. Due to GT Type setup, the Record Tool(s) Usage cannot be done at this time", req.getToolNum())));
+                            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                     
+                        }
+                        //todo: Skill level
+                        
+                    }
+                }
+            }
+        }
+        return response;
+    }
+    
+    
+    
 }

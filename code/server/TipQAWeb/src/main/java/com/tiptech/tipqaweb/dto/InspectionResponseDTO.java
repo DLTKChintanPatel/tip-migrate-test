@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
@@ -92,6 +93,7 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private BigDecimal qtyMrb;
     private BigDecimal qtyAccepted;
     private IpPwadmin ipPwadmin;
+    private List<IpToolUsageDTO> ipToolUsageData;
 
     public InspectionResponseDTO() {
         gOperationStatusList = new ArrayList();
@@ -631,5 +633,13 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
 
     public void setIpPwadmin(IpPwadmin ipPwadmin) {
         this.ipPwadmin = ipPwadmin;
+    }
+
+    public List<IpToolUsageDTO> getIpToolUsageData() {
+        return ipToolUsageData;
+    }
+
+    public void setIpToolUsageData(List<IpToolUsageDTO> ipToolUsageData) {
+        this.ipToolUsageData = ipToolUsageData;
     }
 }

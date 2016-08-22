@@ -1,0 +1,33 @@
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaweb.dto.ToolNumberEnteredValidateRequestDTO;
+import com.tiptech.tipqaweb.dto.ToolNumberEnteredValidateResponseDTO;
+import com.tiptech.tipqaweb.service.ValidationService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class ToolController {
+    final static Logger logger = LogManager.getLogger(ToolController.class);
+    
+    @Autowired
+    ValidationService validationService;
+    
+    @RequestMapping(value = "/tools/validateToolNumberEntered", method = RequestMethod.PUT)
+    public ToolNumberEnteredValidateResponseDTO validateToolNumberEntered(@RequestBody ToolNumberEnteredValidateRequestDTO requestDTO) throws Exception {
+        ToolNumberEnteredValidateResponseDTO responseDTO = null;
+        try {
+            responseDTO = validationService.validateToolNumberEntered(requestDTO);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new ToolNumberEnteredValidateResponseDTO();
+            responseDTO.setMessage("Service failed due to unexpected exception.");
+        }
+        return responseDTO;
+    }    
+}

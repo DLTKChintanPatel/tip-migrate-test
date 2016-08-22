@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqaweb.dto.DefectCodeDTO;
 import com.tiptech.tipqaweb.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
@@ -221,6 +222,10 @@ public class InspectionService {
                         inspectionListingRequestDTO.getMasterBusinessUnit(),
                         allowIpUseCriteriaStatus);
         inspectionResponseDTO.setgOperationStatusList(gOperationStatusList);
+        
+        //JPC 8/18/16 ID#33332 IP Record Tools. 
+        List<IpToolUsageDTO> toolUsageList = ipToolUsageDAO.getIpToolUsage(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getMasterBusinessUnit(), inspectionResponseDTO.getIpsn());
+        inspectionResponseDTO.setIpToolUsageData(toolUsageList);
               
         return inspectionResponseDTO;
     }
