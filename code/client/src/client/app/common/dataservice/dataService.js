@@ -188,6 +188,15 @@ class DataService {
     getIPInstructionsTextList(qryParms) {
         return this.doPut('IPInspection/instructionslist', qryParms);
     }    
+    //mwi 4/14/16 ID#31946 
+    getIpToolUsage(ipsn, critCode) {
+        const params = {
+            businessUnit: this.getUser().getUserData()['businessUnit'],
+            ipsn: ipsn,
+            critCode: critCode
+        };
+        return this.doPut('getIpToolUsage', params, true);
+    }   
     login(loginId, businessUnit) {
         return this.doPut('iframe/login', { "loginId": loginId, "businessUnit": businessUnit });
     }

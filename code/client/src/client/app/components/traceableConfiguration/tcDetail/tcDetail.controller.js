@@ -338,6 +338,8 @@ class TcDetailController extends TraceableConfigurationController {
 	            }
 
 	            if (hasSkill) {
+                    //Check for Part Number on Hold. 
+                    // Provide messages like the client does. 
 	                this.$state.go("app.traceableconfiguration.tcdeviceapproval");
 	            } else {
 	            //  this.warningMessage = "You do not have the correct skill to complete this configuration.";

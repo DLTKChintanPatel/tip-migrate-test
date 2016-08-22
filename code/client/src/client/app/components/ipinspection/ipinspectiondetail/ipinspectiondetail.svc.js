@@ -219,6 +219,24 @@ class IpDetailService {
             }
         ];
     }
+    getIpToolUsage(ipsn, critCode){
+        return this.dataService.getIpToolUsage(ipsn, critCode).then(result => result.data);
+    }
+    getIpToolUsageColumns(){
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Tool Number',
+                dataField: 'toolNum'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Description',
+                dataField: 'toolNumDesc'
+            }
+        ];
+    }
 
     static factory(dataService, $q) {
         return new IpDetailService(dataService, $q);

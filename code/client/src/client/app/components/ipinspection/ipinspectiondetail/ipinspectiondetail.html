@@ -91,7 +91,10 @@
                             ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                     </div>
                     <div class="col-sm-3">
-                        <button class="btn btn-default btn-wordwrap col-sm-12" data-toggle="modal" data-target="#standardRemark" ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Standard Remark</button>
+                    <span>
+                        <button class="btn btn-default btn-wordwrap btn-sm" style="height: 44px" data-toggle="modal" data-target="#standardRemark" ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Standard Remark</button>
+                        <button class="btn btn-default btn-sm" style="height: 26px; width: 92.25px" data-toggle="modal" data-target="#ipRecordTools" ng-click="vm.ipRecordToolsClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
+                    </span>
                     </div>
                 </div>
                 <div class="row">
@@ -370,6 +373,41 @@
                 <button type="button" class="btn btn-default" ng-click="vm.clickCreateNcQuestionCancel()">No</button>
                 <button type="button" class="btn btn-primary" ng-click="vm.clickCreateNcQuestionOk()">Yes</button>
             </div>
+        </div>
+    </div>
+</div>
+<!-- Record Tools Modal -->
+<div class="modal fade" id="ipRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <h5 class="modal-title text-left">Tool Usage Entry</h5>
+                    </div>   
+                    <div class="col-sm-7"> 
+                        <button type="button" class="btn-sm" data-dismiss="modal" ng-click="">Delete Selected Tools</button>
+                        <button type="button" class="btn-sm" data-dismiss="modal" ng-click="">IP Inspection</button>
+                    </div>
+                </div>          
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label for="txtToolNumber">Tool Number:</label>
+                        <input type="text" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry">
+                    </div>
+                </div>    
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="ipToolUsageGridContainer" dx-data-grid="vm.ipToolUsageGridConfiguration"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+           </div>
         </div>
     </div>
 </div>

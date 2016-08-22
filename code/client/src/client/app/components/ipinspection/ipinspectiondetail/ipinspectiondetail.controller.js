@@ -79,6 +79,11 @@ class IpinspectiondetailController extends IpInspectionController{
         
         this.StopNav = false;
         this.upper = false;
+        this.isRecordToolsHidden = true;
+        this.ipToolUsageData = [];
+        this.toolNumEntry = "";
+        this.criteriaToolUsageData = [];
+        this.ipToolUsageGridConfiguration = null;
         //Current criteria row selected.  Master criteria records vs child measurement records.
         this.currentCriteria = {
             critCode: "",
@@ -210,6 +215,7 @@ class IpinspectiondetailController extends IpInspectionController{
             this.getGridAndData();
             this.getStandardRemarkGridAndData();
             this.getCommonCriteriaLookup();
+            this.getIPRecordToolsGridSettings();
         }
     }
 
@@ -1130,6 +1136,7 @@ class IpinspectiondetailController extends IpInspectionController{
         newCrit.preloadQtyType = "1";  //Inserted are always 1. 
         newCrit.numberRowsPerPiece = 0;
         newCrit.isNewCriteriaRow = true; //First one is a new criteria row. 
+        newCrit.isRecordToolsHidden = true; 
     }
     getMeasurementQtyRows(criteria) {
         let preLoad = "";
@@ -1329,6 +1336,11 @@ class IpinspectiondetailController extends IpInspectionController{
                 }
                 this.resultRemarks = rowData.result;
                 this.initialRemarks = this.resultRemarks;
+                if (rowData.toolNumbersRequired === "T") {
+                    this.isRecordToolsHidden = false;
+                } else {
+                    this.isRecordToolsHidden = true;                    
+            }            
             }            
         }
         else {
@@ -1899,7 +1911,11 @@ class IpinspectiondetailController extends IpInspectionController{
             onEditingStart: (e) => {
                 e.cancel = false;
                 $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
-                let osCodeIpComplete = (this.getOperationStatusRecordFromCode(e.key.operationStatus).ipComplete === 'T') || false; 
+                let osCode = this.getOperationStatusRecordFromCode(e.key.operationStatus);
+                let osCodeIpComplete = false;
+                if (osCode){
+                    osCodeIpComplete = (osCode.ipComplete === 'T') || false;
+                } 
                 if (osCodeIpComplete && this.ipInspection.isIpClosed() && this.data.ipPwadmin.allowEditClsInspCrit.toUpperCase() == "F") {
                     e.cancel = true;
                     this.currentRowIsReadOnly = true;   
@@ -2228,6 +2244,9 @@ class IpinspectiondetailController extends IpInspectionController{
                     row.serialAutoPop = this.isCriteriaSerialAutoPop(row);  //JPC 6/2/16 ID#32728 Mark row to grey serial and piece cells.                    
                 });
 
+                //JPC 8/18/16 ID#31946 IP Record Tools
+                this.ipToolUsageData = data.ipToolUsageData;
+
                 //Update grid configuration now that the inspection is loaded. 
                 this.gridCanEdit = !this.recordIsViewOnly;
                 this.gridCols = this.setGridColumns();
@@ -2376,6 +2395,75 @@ class IpinspectiondetailController extends IpInspectionController{
             this.focusId = "";
         }           
     }    
-}
+    ipRecordToolsClick() {  
+        //JPC 8/18/16 ID#31946
+        //Filter by current criteria.
+        let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let currRow = rows[0];
+        this.criteriaToolUsageData = this.ipToolUsageData.filter(row => {
+            return (row.critCode === currRow.critCode) && (row.critSn === currRow.critSN) && (row.critType === currRow.critType);
+        });
+        //modal is already launched by button click.
+    }    
+    getIPRecordToolsGridSettings(){
+        $log.info('IpInspectionDetailController.getIPRecordToolsGridSettings()');
 
+        this.ipToolUsageGridConfiguration = this.renderIPRecordToolsGrid();
+        //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
+        //focus on the window is shown instead of using auto focus in the html
+        $('#ipRecordTools').on('shown.bs.modal', function () {
+           $('#txtToolNumber').focus();
+        });
+        //mwi 4/15/2016 #31946 - if we are in the tool number text box, we want to tab (keyCode 9) and enter (keyCode 13)
+        //keys to process the tool number entered in the text box
+        $(document).delegate('#txtToolNumber', 'keydown', (e) => {
+            var keyCode = e.keyCode || e.which;
+            if (keyCode == 9 || keyCode == 13) {
+                e.preventDefault(); //stops the tab key from moving to the next field
+                //Validate entered Tool Number and save.
+                if (this.toolNumEntry) {
+                    let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+                    let currRow = rows[0];
+                    let newTool = {
+                        useageSn: 0,
+                        ipsn: this.data.ipsn,
+                        toolNum: this.toolNumEntry,
+                        critCode: currRow.critCode,
+                        critType: currRow.critType,
+                        critSn: currRow.critSN,
+                        loginid: this.data.loginId,
+                        businessUnit: this.data.businessUnit,
+                        revision: 1,
+                        reasonModified: "ADDED",
+                        ipResultToolUsagePK: 0                     
+                    }; 
+                    $log.info('New Tool entered. ', newTool);
+                    this.ipToolUsageData.push(newTool);
+                    this.criteriaToolUsageData.push(newTool);
+                    this.toolNumEntry = "";
+                    angular.element('#gridContainer').dxDataGrid('instance').refresh();
+                }
+            }
+        });
+    }
+    renderIPRecordToolsGrid() {
+        var gridConfig = {
+            bindingOptions: {
+                dataSource: 'vm.criteriaToolUsageData'
+            },
+            columns: this.ipDetailService.getIpToolUsageColumns(),
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            editing: {
+                mode: 'cell',
+                allowUpdating: false
+            },
+            paging: {pageSize: 7},
+            wordWrapEnabled: true,
+            selection: {mode: 'single'},
+        };
+        return gridConfig;
+    }    
+}
 export default IpinspectiondetailController;
