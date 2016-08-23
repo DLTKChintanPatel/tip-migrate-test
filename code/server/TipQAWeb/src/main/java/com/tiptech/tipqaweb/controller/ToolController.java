@@ -1,8 +1,8 @@
-package com.tiptech.tipqaweb.controller;
+package com.tiptech.tipqaservices.controller;
 
-import com.tiptech.tipqaweb.dto.ToolNumberEnteredValidateRequestDTO;
-import com.tiptech.tipqaweb.dto.ToolNumberEnteredValidateResponseDTO;
-import com.tiptech.tipqaweb.service.ValidationService;
+import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
+import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
+import com.tiptech.tipqaservices.service.ValidationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

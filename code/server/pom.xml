@@ -9,7 +9,6 @@
         <name>TIP Technologies, Inc.</name>
     </organization>
     <properties>
-        <buildNumber>10.0.0-iFrame.06</buildNumber>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <org.springframework-version>4.2.2.RELEASE</org.springframework-version>
         <spring-security-web-version>4.0.2.RELEASE</spring-security-web-version>
@@ -118,6 +117,8 @@
     <modules>
         <module>TipQAWeb</module>
         <module>TipQADataModel</module>
+        <module>TipQAServices</module>
+        <module>TipQAPortal</module>
     </modules>
     <build>
         <plugins>

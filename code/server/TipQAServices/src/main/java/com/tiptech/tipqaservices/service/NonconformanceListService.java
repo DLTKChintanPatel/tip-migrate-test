@@ -1,0 +1,68 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
+import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+@Service
+@Scope("singleton")
+public class NonconformanceListService {
+    
+    @Autowired
+    private NonconformanceListDAO nonconformanceListDAO;
+    
+    public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{      
+        String atRework = request.getAtRework();
+        String businessUnit = request.getBusinessUnit();
+        String masterBusinessUnit = request.getMasterBusinessUnit();
+        String orderNum = request.getOrderNum();
+        String operation = request.getOperation();
+        String stepOrder = request.getStepOrder();
+        String subStepOrder = request.getSubStepOrder();
+        String partNum = request.getPartNum();
+        List<String> serialsList = request.getSerialsList();
+        //DAO expects null, not empty strings.
+        if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
+        if ("".equals(orderNum)) orderNum = null;
+        if ("".equals(operation)) operation = null;
+        if ("".equals(stepOrder)) stepOrder = null;
+        if ("".equals(subStepOrder)) subStepOrder = null;
+        if ("".equals(partNum)) partNum = null;
+        if (serialsList != null){
+            if (serialsList.isEmpty()) serialsList = null;
+        }        
+        //Convert serialsList to string format expected by DAO:
+        String serials = "";
+        if (serialsList != null){    
+            for (int i=0; i<serialsList.size(); i++){
+                if (i<serialsList.size()-1){
+                    serials = serials+"'"+serialsList.get(i)+"', ";
+                } else {
+                    serials = serials+"'"+serialsList.get(i)+"'";
+                }
+            }
+        } else {
+            serials = null;
+        }
+        NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
+        response.setNonconformanceList(nonconformanceListDAO.getNonconformanceList(atRework, businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum));
+        return response;
+    }
+    //mwi 6/6/2016 #31965 - returns a list of open (have not been closed or voided) nonconformances
+    public NonconformanceListResponseDTO getOpenNcData(NonconformanceListRequestDTO request) throws Exception{   
+        Long ipsn = request.getIpsn();
+        String businessUnit = request.getBusinessUnit();
+        String masterBusinessUnit = request.getMasterBusinessUnit();
+        //DAO expects null, not empty strings.
+        if ("".equals(businessUnit)) businessUnit = null;
+        NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
+        response.setNonconformanceList(nonconformanceListDAO.getOpenNcData(ipsn, businessUnit, masterBusinessUnit));
+        return response;
+    }
+}

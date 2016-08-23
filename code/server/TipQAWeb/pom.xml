@@ -19,6 +19,7 @@
         </finalName>
     </build>
     <properties>
+        <buildNumber>10.0.0-iFrame.06</buildNumber>        
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <tomcat-version>7.0.65</tomcat-version>
         <hibernate-validator-version>4.3.2.Final</hibernate-validator-version>
@@ -37,10 +38,11 @@
             <version>${hibernate-validator-version}</version>
         </dependency>
         <dependency>
-            <groupId>com.tiptech</groupId>
-            <artifactId>TipQADataModel</artifactId>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>TipQAServices</artifactId>
             <version>1.0.0</version>
-        </dependency>
+            <type>jar</type>
+        </dependency>        
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-web</artifactId>

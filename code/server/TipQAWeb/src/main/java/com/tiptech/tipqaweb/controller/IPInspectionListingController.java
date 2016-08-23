@@ -2,9 +2,9 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaweb.dto.InspectionListingResponseDTO;
-import com.tiptech.tipqaweb.dto.InspectionListingRequestDTO;
-import com.tiptech.tipqaweb.service.ReceivingInspectionListingService;
+import com.tiptech.tipqaservices.dto.InspectionListingResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
+import com.tiptech.tipqaservices.service.ReceivingInspectionListingService;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;

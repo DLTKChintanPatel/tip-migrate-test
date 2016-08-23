@@ -3,8 +3,8 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqaweb.dto.AttachmentCopyRequestDTO;
-import com.tiptech.tipqaweb.service.AttachmentsService;
+import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
+import com.tiptech.tipqaservices.service.AttachmentsService;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -96,6 +96,33 @@ public class AttachmentController {
         }
     }
     
+    @RequestMapping(value="/downloadDMDocument", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadDMDocument(@RequestParam long dmsn, @RequestParam String docRev, @RequestParam String fileName, @RequestParam String businessUnit) {
+        try {
+
+            AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit);
+            
+            byte[] contents = attachment.getAttachment();
+            
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM); //lgh: need a good way to detect type based on file extension or stream
+            String filename = attachment.getFilename();
+
+            headers.setContentDispositionFormData("attachment", filename);
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
     @RequestMapping(value = "/updateAttachment", method = RequestMethod.PUT)
     public @ResponseBody AttachmentResponseDTO updateAttachment(@RequestBody AttachmentUpdateRequestDTO req){
         try {

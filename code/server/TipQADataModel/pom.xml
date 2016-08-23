@@ -61,6 +61,13 @@
             <artifactId>ojdbc7</artifactId>
             <version>SNAPSHOT</version>
         </dependency>
+	<!-- Microsoft JDBC Driver 6.0 (Preview),  4.2 for SQL Server, a Type 4 JDBC driver that provides database connectivity through the standard JDBC application program interfaces (APIs) available in Java Platform, Enterprise Edition 5, 6, 7, and 8. -->
+        <dependency>
+            <groupId>com.microsoft.sqlserver</groupId>
+            <artifactId>sqljdbc_6.0</artifactId>
+            <version>4.2</version>
+            <scope>runtime</scope>
+        </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>

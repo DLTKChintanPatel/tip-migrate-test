@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import java.sql.SQLException;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Query;
@@ -70,19 +71,30 @@ public class BusinessUnitDAO extends BaseDAO {
         return children;
     }
     
-    public void setLoginSuccess(String loginid) throws Exception {
+    public void setLoginSuccess(String loginid, Boolean success) throws SQLException {
 
         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sb = new StringBuilder(200);
-
-        sb.append("update AcIds");
-        sb.append(" set lastLoggedInDate=:lastLoggedInDate, failedLogins=:failedLogins ");
-        sb.append(" where loginid=:loginid");
-
-        Query query = session.createQuery(sb.toString());
-        query.setParameter("lastLoggedInDate", dateUtils.getCurrentDBDate());
-        query.setParameter("failedLogins", 0L); // cast it to Long 
-        query.setParameter("loginid", loginid);
-        query.executeUpdate();
+        Criteria cr = session.createCriteria(AcIds.class);
+        cr.add(Restrictions.eq("loginid", loginid));
+        AcIds acIds = (AcIds) cr.uniqueResult();
+        if (success) {
+            acIds.setFailedLogins(0L);
+            acIds.setLastLoggedInDate(dateUtils.getCurrentDBDate());
+        } else {
+            acIds.setFailedLogins(acIds.getFailedLogins() + 1);
+        }
+        session.update(acIds);
+//        Session session = sessionFactory.getCurrentSession();
+//        StringBuilder sb = new StringBuilder(200);
+//
+//        sb.append("update AcIds");
+//        sb.append(" set lastLoggedInDate=:lastLoggedInDate, failedLogins=:failedLogins ");
+//        sb.append(" where loginid=:loginid");
+//
+//        Query query = session.createQuery(sb.toString());
+//        query.setParameter("lastLoggedInDate", dateUtils.getDateTime());
+//        query.setParameter("failedLogins", 0L); // cast it to Long 
+//        query.setParameter("loginid", loginid);
+//        query.executeUpdate();
     }
 }

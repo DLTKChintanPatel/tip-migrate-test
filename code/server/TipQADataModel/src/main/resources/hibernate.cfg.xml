@@ -2,8 +2,8 @@
 <!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
 <hibernate-configuration>
   <session-factory>
-    <property name="hibernate.dialect">org.hibernate.dialect.Oracle10gDialect</property>
     <property name="hibernate.show_sql">false</property>
+    <property name="hibernate.dialect_resolvers">com.tiptech.tipqadatamodel.util.TipCustomDialectResolver</property>
     <!--<property name="hibernate.default_schema"></property> -->
     <!-- enable second level cache and query cache -->
     <!--
@@ -90,5 +90,8 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpResultToolUsage.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpResultToolUsageHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterHold.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GUserSettings.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcExportLicenseDetail.hbm.xml"/>        
+    <mapping resource="com/tiptech/tipqadatamodel/domain/DmRepository.hbm.xml"/>    
   </session-factory>
 </hibernate-configuration>

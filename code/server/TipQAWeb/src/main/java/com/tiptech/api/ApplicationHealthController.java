@@ -1,6 +1,6 @@
 package com.tiptech.api;
 
-import com.tiptech.tipqaweb.service.ApplicationHealthService;
+import com.tiptech.tipqaservices.service.ApplicationHealthService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

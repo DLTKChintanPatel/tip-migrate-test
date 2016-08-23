@@ -25,6 +25,11 @@ public class SupplierAssociatedDocumentsResponseDTO extends BaseDTO{
     private String docAuthor;
     private String owner;
     private String businessUnit;
+    private Date docReviewDate;
+    private boolean docSuperseded;
+    private String alwViewObsDoc;
+    private String alwViewExpReviewDateDoc;
+    private String alwViewSupersededDoc;
 
     public String getSiteCode() {
         return siteCode;
@@ -121,4 +126,44 @@ public class SupplierAssociatedDocumentsResponseDTO extends BaseDTO{
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+    public Date getDocReviewDate() {
+        return docReviewDate;
+    }
+
+    public void setDocReviewDate(Date docReviewDate) {
+        this.docReviewDate = docReviewDate;
+    }
+
+    public boolean isDocSuperseded() {
+        return docSuperseded;
+    }
+
+    public void setDocSuperseded(boolean docSuperseded) {
+        this.docSuperseded = docSuperseded;
+    }
+
+    public String getAlwViewObsDoc() {
+        return alwViewObsDoc;
+    }
+
+    public void setAlwViewObsDoc(String alwViewObsDoc) {
+        this.alwViewObsDoc = alwViewObsDoc;
+    }
+
+    public String getAlwViewExpReviewDateDoc() {
+        return alwViewExpReviewDateDoc;
+    }
+
+    public void setAlwViewExpReviewDateDoc(String alwViewExpReviewDateDoc) {
+        this.alwViewExpReviewDateDoc = alwViewExpReviewDateDoc;
+    }
+
+    public String getAlwViewSupersededDoc() {
+        return alwViewSupersededDoc;
+    }
+
+    public void setAlwViewSupersededDoc(String alwViewSupersededDoc) {
+        this.alwViewSupersededDoc = alwViewSupersededDoc;
+    }
+
 }

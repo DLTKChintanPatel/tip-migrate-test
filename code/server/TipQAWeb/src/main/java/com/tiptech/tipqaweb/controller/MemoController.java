@@ -1,8 +1,8 @@
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqaweb.dto.MemoRequestDTO;
-import com.tiptech.tipqaweb.dto.MemoResponseDTO;
-import com.tiptech.tipqaweb.service.MemoService;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.service.MemoService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

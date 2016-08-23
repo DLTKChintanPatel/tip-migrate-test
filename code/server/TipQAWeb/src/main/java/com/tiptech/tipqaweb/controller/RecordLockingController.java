@@ -1,9 +1,9 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqaweb.dto.RecordLockingRequestDTO;
-import com.tiptech.tipqaweb.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaweb.service.RecordLockingService;
+import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.service.RecordLockingService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

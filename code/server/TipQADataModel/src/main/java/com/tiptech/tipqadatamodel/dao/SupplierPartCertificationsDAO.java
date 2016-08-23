@@ -30,7 +30,7 @@ public class SupplierPartCertificationsDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<SupplierPartCertificationsResponseDTO> getPartCertifications(PortalRequestDTO aPartCertificationsRequest) { 
+    public List<SrPnCert> getPartCertifications(PortalRequestDTO aPartCertificationsRequest) { 
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(SrPnCert.class);
@@ -47,21 +47,22 @@ public class SupplierPartCertificationsDAO {
         if ((aPartCertificationsRequest.getActivateSupplierBySiteCode()) && (aPartCertificationsRequest.getSiteCode() != null))
             cr.add(Restrictions.eq("siteCode", aPartCertificationsRequest.getSiteCode()));
        
-        List<SrPnCert> pnCerts = cr.list();
-        
-        List<SupplierPartCertificationsResponseDTO> partCertifications = new ArrayList(pnCerts.size());
-        for (SrPnCert pnCert: pnCerts){
-            SupplierPartCertificationsResponseDTO responseDTO = new SupplierPartCertificationsResponseDTO();
-            responseDTO.setSiteCode(pnCert.getSiteCode());
-            responseDTO.setBusinessUnit(pnCert.getBusinessUnit());
-            responseDTO.setPartNumber(pnCert.getPartNumber());
-            responseDTO.setCertified((pnCert.getCertificationFlag().equals("T")));
-            responseDTO.setLoginId(pnCert.getLoginId());
-            responseDTO.setChangeDate(pnCert.getChangeDate());
-            partCertifications.add(responseDTO);
-        }
-        
-        return partCertifications;
+        List pnCerts = cr.list();
+        return pnCerts;        
+//        List<SrPnCert> pnCerts = cr.list();        
+//        List<SupplierPartCertificationsResponseDTO> partCertifications = new ArrayList(pnCerts.size());
+//        for (SrPnCert pnCert: pnCerts){
+//            SupplierPartCertificationsResponseDTO responseDTO = new SupplierPartCertificationsResponseDTO();
+//            responseDTO.setSiteCode(pnCert.getSiteCode());
+//            responseDTO.setBusinessUnit(pnCert.getBusinessUnit());
+//            responseDTO.setPartNumber(pnCert.getPartNumber());
+//            responseDTO.setCertified((pnCert.getCertificationFlag().equals("T")));
+//            responseDTO.setLoginId(pnCert.getLoginId());
+//            responseDTO.setChangeDate(pnCert.getChangeDate());
+//            partCertifications.add(responseDTO);
+//        }
+//        
+//        return partCertifications;
     }
     
 }

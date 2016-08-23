@@ -1,10 +1,10 @@
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
-import com.tiptech.tipqaweb.dto.UserLoginResponseDTO;
-import com.tiptech.tipqaweb.dto.UserChangePasswordRequestDTO;
-import com.tiptech.tipqaweb.dto.UserChangePasswordResponseDTO;
-import com.tiptech.tipqaweb.service.UserService;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
+import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
+import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
+import com.tiptech.tipqaservices.service.UserService;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;

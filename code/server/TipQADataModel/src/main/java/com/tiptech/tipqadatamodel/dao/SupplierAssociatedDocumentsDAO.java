@@ -158,7 +158,11 @@ public class SupplierAssociatedDocumentsDAO {
             documentsDTO.setDocAuthor((String)results[9]);
             documentsDTO.setOwner((String)results[10]);
             documentsDTO.setDmStatus((String)results[11]);
-//            documentsDTO.setDocSuperseded((String)results[12]);
+            documentsDTO.setDocSuperseded((boolean)"T".equals(results[12]));
+            documentsDTO.setDocReviewDate((Date)results[13]);
+            documentsDTO.setAlwViewObsDoc((String)results[14]);
+            documentsDTO.setAlwViewSupersededDoc((String)results[15]);
+            documentsDTO.setAlwViewExpReviewDateDoc((String)results[16]);
 
             associatedDocuments.add(documentsDTO);
         }

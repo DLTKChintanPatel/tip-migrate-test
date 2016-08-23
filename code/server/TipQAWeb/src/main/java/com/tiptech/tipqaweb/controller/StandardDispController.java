@@ -1,12 +1,9 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import static com.tiptech.tipqaweb.controller.IPStandardRemarkController.logger;
-import com.tiptech.tipqaweb.dto.IPStandardRemarkRequestDTO;
-import com.tiptech.tipqaweb.dto.IPStandardRemarkResponseDTO;
-import com.tiptech.tipqaweb.dto.StandardDispRequestDTO;
-import com.tiptech.tipqaweb.dto.StandardDispResponseDTO;
-import com.tiptech.tipqaweb.service.StandardDispService;
+import com.tiptech.tipqaservices.dto.StandardDispRequestDTO;
+import com.tiptech.tipqaservices.dto.StandardDispResponseDTO;
+import com.tiptech.tipqaservices.service.StandardDispService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

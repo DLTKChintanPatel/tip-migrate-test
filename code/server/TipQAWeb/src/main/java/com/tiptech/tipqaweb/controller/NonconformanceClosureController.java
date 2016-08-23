@@ -2,16 +2,16 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaweb.dto.NonconformCloseRequestDTO;
-import com.tiptech.tipqaweb.dto.NonconformCloseResponseDTO;
-import com.tiptech.tipqaweb.dto.NonconformCloseSaveRequestDTO;
-import com.tiptech.tipqaweb.dto.NonconformCloseSaveResponseDTO;
-import com.tiptech.tipqaweb.dto.NonconformProcessToCloseRequestDTO;
-import com.tiptech.tipqaweb.dto.NonconformProcessToCloseResponseDTO;
-import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
-import com.tiptech.tipqaweb.service.NonconformanceClosureService;
-import com.tiptech.tipqaweb.service.RecordLockingService;
-import com.tiptech.tipqaweb.service.UserService;
+import com.tiptech.tipqaservices.dto.NonconformCloseRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformCloseSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformCloseSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformProcessToCloseRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformProcessToCloseResponseDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.service.NonconformanceClosureService;
+import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.UserService;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

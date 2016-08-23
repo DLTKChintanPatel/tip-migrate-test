@@ -1,9 +1,9 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqaweb.dto.ViewConfigurationRequestDTO;
-import com.tiptech.tipqaweb.dto.ViewConfigurationResponseDTO;
-import com.tiptech.tipqaweb.service.VeiwConfigurationService;
+import com.tiptech.tipqaservices.dto.ViewConfigurationRequestDTO;
+import com.tiptech.tipqaservices.dto.ViewConfigurationResponseDTO;
+import com.tiptech.tipqaservices.service.VeiwConfigurationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

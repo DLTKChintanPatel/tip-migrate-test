@@ -35,7 +35,7 @@ public class CorrectiveActionDAO {
                     + "c.CA_SUPPLIER, c.CA_WHO_RESP, c.CA_DEPT_RESP, c.CA_SUMMARY, c.CA_PN_COST, "
                     + "c.CA_QTY_NC, c.CA_LOT_QTY, c.CA_QTY_INSP, c.CA_DATE_CREAT, c.CA_PO, c.CA_LN, "
                     + "c.CA_REC_NUM, c.CA_INSPECTOR, c.CA_SUP_PN, c.CA_DRAW_NUM, c.CA_DRAW_REV, "
-                    + "NVL(c.CA_EXTENSION, c.CA_DATE_REQ) as CA_DATE_REQ, c.CA_DATE_EFF, c.CA_D_ANSWER, "
+                    + "COALESCE(c.CA_EXTENSION, c.CA_DATE_REQ) as CA_DATE_REQ, c.CA_DATE_EFF, c.CA_D_ANSWER, "
                     + "c.CA_FLW_ACTION_DUE, c.CA_TYPE, c.CA_ACTION_REQ, c.CA_BUYER, c.CA_COMMODITY, "
                     + "c.CA_CONTRACT, c.CA_PROJECT, c.CA_PRIORITY, c.CA_PO_OR_MO, c.CA_REV, c.CA_REF_NCR, "
                     + "c.CA_ACTION_BY, c.CA_EFFECTIVITY, c.CA_EFFECT_UNIT, c.CA_EFFECT_QTY, c.CA_REIN_OH, c.CA_REIN_ACC, "
@@ -97,7 +97,7 @@ public class CorrectiveActionDAO {
                     sql.append(" AND (NOT(c.CA_STATUS IN ('CLS','VD'))) ");
                     break;
                 case ClosedInLast365:
-                    sql.append(" AND (c.CA_STATUS = 'CLS') AND (NC_DATE_CLS >= :DATE) ");
+                    sql.append(" AND (c.CA_STATUS = 'CLS') AND (PROCESS_DATE_CLS >= :DATE) ");
                     break;
                 case All:
                     sql.append(" AND (NOT c.CA_STATUS = 'VD') ");

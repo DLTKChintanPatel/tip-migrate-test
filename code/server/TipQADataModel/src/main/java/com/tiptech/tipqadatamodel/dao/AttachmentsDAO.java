@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.IpCritAttach;
 import com.tiptech.tipqadatamodel.domain.IpGrpToAttach;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -225,6 +226,37 @@ public class AttachmentsDAO {
         return responseDTO;
     }
     
+    public AttachmentResponseDTO getDMDocumentFile(long dmsn, String businessUnit) throws SQLException {
+        StringBuilder sql = new StringBuilder(200);
+        
+        sql.append("select * ");
+        sql.append(" from DM_REPOSITORY ");
+        sql.append(" where (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where DMSN = :DMSN and BUSINESS_UNIT = :BUSINESS_UNIT)) "); 
+        sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(DmRepository.class);
+        query.setParameter("DMSN", dmsn);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+                
+        List<DmRepository> resultList = query.list();
+        AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
+        if (resultList.size() != 0) {
+            DmRepository row = resultList.get(0);
+            responseDTO.setFilename(row.getFilename());
+            responseDTO.setAttachment(row.getDocument());                
+            responseDTO.setBusinessUnit(businessUnit);
+            responseDTO.setDmsn(dmsn);
+            responseDTO.setDmsnBusinessUnit(businessUnit);
+
+            return responseDTO;
+        } else {
+            responseDTO.setMessage("Failure: Attachment not found");
+        }
+        return responseDTO;
+    }
+		
     public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest) throws SQLException {
         return updateAttachment(aRequest, 0);
     }

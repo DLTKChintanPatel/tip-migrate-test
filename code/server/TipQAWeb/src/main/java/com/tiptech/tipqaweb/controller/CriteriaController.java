@@ -1,11 +1,11 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqaweb.dto.CommonCriteriaLookupRequestDTO;
-import com.tiptech.tipqaweb.dto.CommonCriteriaLookupResponseDTO;
-import com.tiptech.tipqaweb.dto.SingleCommonCriteriaLookupRequestDTO;
-import com.tiptech.tipqaweb.dto.SingleCommonCriteriaLookupResponseDTO;
-import com.tiptech.tipqaweb.service.CriteriaService;
+import com.tiptech.tipqaservices.dto.CommonCriteriaLookupRequestDTO;
+import com.tiptech.tipqaservices.dto.CommonCriteriaLookupResponseDTO;
+import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupRequestDTO;
+import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupResponseDTO;
+import com.tiptech.tipqaservices.service.CriteriaService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

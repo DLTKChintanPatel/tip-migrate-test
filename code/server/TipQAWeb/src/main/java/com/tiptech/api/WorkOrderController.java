@@ -7,7 +7,7 @@ package com.tiptech.api;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
-import com.tiptech.tipqaweb.service.WorkOrderCompleteService;
+import com.tiptech.tipqaservices.service.WorkOrderCompleteService;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;

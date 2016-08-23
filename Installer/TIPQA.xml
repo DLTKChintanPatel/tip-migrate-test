@@ -1,0 +1,818 @@
+<project>
+    <shortName>TIPQAWeb</shortName>
+    <fullName>TIPQA Web</fullName>
+    <version>7.9.3</version>
+    <splashImage>tiplogomain.png</splashImage>
+    <componentList>
+        <component>
+            <name>TIPQA</name>
+            <description>TIPQA</description>
+            <canBeEdited>1</canBeEdited>
+            <selected>1</selected>
+            <show>1</show>
+            <folderList>
+                <folder>
+                    <description>Program Files</description>
+                    <destination>${installdir}</destination>
+                    <name>programfiles</name>
+                    <platforms>all</platforms>
+                    <shortcutList>
+                        <shortcut>
+                            <comment>Uninstall</comment>
+                            <exec>${installdir}/${uninstallerName}</exec>
+                            <icon></icon>
+                            <name>Uninstall ${product_fullname}</name>
+                            <path>${installdir}</path>
+                            <platforms>all</platforms>
+                            <runAsAdmin>0</runAsAdmin>
+                            <runInTerminal>0</runInTerminal>
+                            <windowsExec>${installdir}/${uninstallerName}.exe</windowsExec>
+                            <windowsExecArgs></windowsExecArgs>
+                            <windowsIcon>${installdir}/icon/TIPQA.ico</windowsIcon>
+                            <windowsPath>${installdir}</windowsPath>
+                        </shortcut>
+                    </shortcutList>
+                </folder>
+                <folder>
+                    <description>Program Files</description>
+                    <destination>${installdir}</destination>
+                    <name>programfileslinux</name>
+                    <platforms>linux</platforms>
+                </folder>
+                <folder>
+                    <description>Program Files</description>
+                    <destination>${installdir}</destination>
+                    <name>programfileswindows</name>
+                    <platforms>windows</platforms>
+                    <distributionFileList>
+                        <distributionFile>
+                            <origin>installation_root/apache-tomcat-8.0.26-windows-x64.zip</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>../product/TipQAPortal.war</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>installation_root/README.txt</origin>
+                        </distributionFile>
+                    </distributionFileList>
+                </folder>
+                <folder>
+                    <description>Program Files</description>
+                    <destination>${installdir}</destination>
+                    <name>programfilesosx</name>
+                    <platforms>osx</platforms>
+                </folder>
+            </folderList>
+            <startMenuShortcutList>
+                <startMenuShortcut>
+                    <comment>Uninstall ${product_fullname}</comment>
+                    <name>Uninstall ${product_fullname}</name>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <windowsExec>${installdir}/${uninstallerName}.exe</windowsExec>
+                    <windowsExecArgs></windowsExecArgs>
+                    <windowsIcon>${installdir}/icon/TIPQA.ico</windowsIcon>
+                    <windowsPath>${installdir}/</windowsPath>
+                </startMenuShortcut>
+            </startMenuShortcutList>
+        </component>
+    </componentList>
+    <initializationActionList>
+        <setInstallerVariable>
+            <name>default_tomcat_directory</name>
+            <value>apache-tomcat-8.0.26</value>
+        </setInstallerVariable>
+    </initializationActionList>
+    <preInstallationActionList>
+        <autodetectJava>
+            <explanation>Java is required to be installed.</explanation>
+            <promptUser>0</promptUser>
+            <showMessageOnError>0</showMessageOnError>
+            <onErrorActionList>
+                <showWarning>
+                    <text>Java is required to run TIPQA Web.  An existing installation of Java cannot be found on this system.  Please install Java 8 update 60 or higher. </text>
+                </showWarning>
+                <exit>
+                    <exitCode>1</exitCode>
+                </exit>
+            </onErrorActionList>
+            <validVersionList>
+                <validVersion>
+                    <bitness>64</bitness>
+                    <maxVersion>1.8</maxVersion>
+                    <minVersion>1.8.0_60</minVersion>
+                    <requireJDK>0</requireJDK>
+                    <vendor>sun</vendor>
+                </validVersion>
+            </validVersionList>
+        </autodetectJava>
+        <setInstallerVariable>
+            <name>previousInstallDetected</name>
+            <value>No</value>
+        </setInstallerVariable>
+        <registryGet>
+            <key>HKEY_LOCAL_MACHINE\Software\${project.windowsSoftwareRegistryPrefix}</key>
+            <name>Location</name>
+            <variable>pre_installdir</variable>
+            <ruleList>
+                <platformTest type="windows"/>
+            </ruleList>
+        </registryGet>
+        <setInstallerVariable>
+            <name>previousInstallDetected</name>
+            <value>Yes</value>
+            <ruleList>
+                <fileExists>
+                    <path>${pre_installdir}\uninstall.exe</path>
+                </fileExists>
+            </ruleList>
+        </setInstallerVariable>
+        <showQuestion>
+            <default>yes</default>
+            <text>A previous installation of TIPQA Web has been detected.  It will be uninstalled before installing this version of TIPQA Web.  Do you wish to continue?  No will abort this installation process.</text>
+            <variable>uninstallPreviousVersion</variable>
+            <ruleList>
+                <isTrue>
+                    <value>${previousInstallDetected}</value>
+                </isTrue>
+            </ruleList>
+        </showQuestion>
+        <runProgram program="${pre_installdir}\uninstall.exe">
+            <programArguments>--mode unattended</programArguments>
+            <ruleList>
+                <isTrue>
+                    <value>${uninstallPreviousVersion}</value>
+                </isTrue>
+            </ruleList>
+        </runProgram>
+        <exit>
+            <exitCode>1</exitCode>
+            <ruleList>
+                <isFalse>
+                    <value>${uninstallPreviousVersion}</value>
+                </isFalse>
+                <isTrue>
+                    <value>${previousInstallDetected}</value>
+                </isTrue>
+            </ruleList>
+        </exit>
+    </preInstallationActionList>
+    <readyToInstallActionList>
+        <setInstallerVariable>
+            <name>tomcatDir</name>
+            <value>${installdir}\${default_tomcat_directory}</value>
+            <ruleList>
+                <compareTextLength>
+                    <length>0</length>
+                    <logic>equals</logic>
+                    <text>${tomcatDir}</text>
+                </compareTextLength>
+            </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>catalinaDir</name>
+            <value>${tomcatDir}\conf\Catalina\localhost</value>
+        </setInstallerVariable>
+        <dirName path="${java_executable}" variable="java_bin_dir"/>
+        <dirName path="${java_bin_dir}" variable="java_home"/>
+    </readyToInstallActionList>
+    <postInstallationActionList>
+        <addEnvironmentVariable>
+            <name>JRE_HOME</name>
+            <scope>system</scope>
+            <value>${java_home}</value>
+            <ruleList>
+                <isTrue>
+                    <value>${autoInstall}</value>
+                </isTrue>
+                <compareTextLength>
+                    <length>0</length>
+                    <logic>less_or_equal</logic>
+                    <text>${env(JRE_HOME)}</text>
+                </compareTextLength>
+            </ruleList>
+        </addEnvironmentVariable>
+        <unzip>
+            <destinationDirectory>${installdir}</destinationDirectory>
+            <explanation>Unzipping Tomcat</explanation>
+            <zipFile>${installdir}\apache-tomcat-8.0.26-windows-x64.zip</zipFile>
+            <ruleList>
+                <isTrue>
+                    <value>${autoInstall}</value>
+                </isTrue>
+            </ruleList>
+        </unzip>
+        <deleteFile>
+            <path>${installdir}\apache-tomcat-8.0.26-windows-x64.zip</path>
+        </deleteFile>
+        <createDirectory>
+            <path>${catalinaDir}</path>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <isTrue>
+                            <value>${autoInstall}</value>
+                        </isTrue>
+                        <isTrue>
+                            <value>${useExistingTomcat}</value>
+                        </isTrue>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </createDirectory>
+        <deleteFile>
+            <path>${catalinaDir}\TipQAPortal.xml</path>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <isTrue>
+                            <value>${autoInstall}</value>
+                        </isTrue>
+                        <isTrue>
+                            <value>${useExistingTomcat}</value>
+                        </isTrue>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </deleteFile>
+        <addTextToFile>
+            <file>${catalinaDir}\TipQAPortal.xml</file>
+            <insertAt>beginning</insertAt>
+            <text>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;Context docBase="${installdir}\TipQAPortal" path="/TipQAPortal"&gt;
+	&lt;Resource name="jdbc/tipqaportal"
+		auth="Container"
+		type="javax.sql.DataSource"
+		driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+		url="jdbc:${dbType}://${dbServer}:1433;databaseName=${dbName}"
+		username="${dbUsername}"
+		password="${dbPassword}"
+		maxTotal="50"
+		maxIdle="10"
+		maxWaitMillis="10000"
+		logAbandoned="true"
+		removeAbandonedOnBorrow="true"
+		removeAbandonedTimeout="300" 
+		/&gt;
+&lt;/Context&gt;</text>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>${dbType}</value1>
+                    <value2>sqlserver</value2>
+                </compareValues>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <isTrue>
+                            <value>${autoInstall}</value>
+                        </isTrue>
+                        <isTrue>
+                            <value>${useExistingTomcat}</value>
+                        </isTrue>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </addTextToFile>
+        <addTextToFile>
+            <file>${catalinaDir}\TipQAPortal.xml</file>
+            <insertAt>beginning</insertAt>
+            <text>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;Context docBase="${installdir}\TipQAPortal" path="/TipQAPortal"&gt;
+	&lt;Resource name="jdbc/tipqaportal"
+		auth="Container"
+		type="javax.sql.DataSource"
+		driverClassName="oracle.jdbc.driver.OracleDriver"
+		url="jdbc:${dbType}:thin:@${dbServer}:1521:${dbName}"
+		username="${dbUsername}"
+		password="${dbPassword}"
+		maxTotal="50"
+		maxIdle="10"
+		maxWaitMillis="10000"
+		logAbandoned="true"
+		removeAbandonedOnBorrow="true"
+		removeAbandonedTimeout="300" 
+		/&gt;
+&lt;/Context&gt;
+</text>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>${dbType}</value1>
+                    <value2>oracle</value2>
+                </compareValues>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <isTrue>
+                            <value>${autoInstall}</value>
+                        </isTrue>
+                        <isTrue>
+                            <value>${useExistingTomcat}</value>
+                        </isTrue>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </addTextToFile>
+        <getProcessUsingPort>
+            <port>80</port>
+            <variable>whatison80</variable>
+        </getProcessUsingPort>
+        <setInstallerVariable>
+            <name>tomcatPort</name>
+            <value>80</value>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>tomcatPort</name>
+            <value>8080</value>
+            <ruleList>
+                <portTest>
+                    <condition>cannot_bind</condition>
+                    <port>80</port>
+                </portTest>
+                <compareTextLength>
+                    <length>0</length>
+                    <logic>greater</logic>
+                    <text>${whatison80}</text>
+                </compareTextLength>
+            </ruleList>
+        </setInstallerVariable>
+        <showInfo>
+            <text>The installer cannot install the TIPQA Tomcat server on Port 80.  The installer will continue, but use Port 8080 instead.   
+Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat Administrator to change the port if requried after installation is completed.</text>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <text>${tomcatPort}</text>
+                    <value>80</value>
+                </compareText>
+                <isFalse>
+                    <value>${useHttps}</value>
+                </isFalse>
+            </ruleList>
+        </showInfo>
+        <substitute>
+            <explanation>Set Tomcat Port</explanation>
+            <files>${tomcatDir}\conf\server.xml</files>
+            <type>regexp</type>
+            <ruleList>
+                <isTrue>
+                    <value>${autoInstall}</value>
+                </isTrue>
+                <isFalse>
+                    <value>${useHttps}</value>
+                </isFalse>
+            </ruleList>
+            <substitutionList>
+                <substitution>
+                    <pattern>port="8080"</pattern>
+                    <value>port="${tomcatPort}"</value>
+                </substitution>
+            </substitutionList>
+        </substitute>
+        <substitute>
+            <explanation>Setup Tomcat for HTTPS/SSL</explanation>
+            <files>${tomcatDir}\conf\server.xml</files>
+            <type>regexp</type>
+            <onErrorActionList>
+                <showInfo>
+                    <text>Error setting up HTTPS on Tomcat.</text>
+                </showInfo>
+            </onErrorActionList>
+            <ruleList>
+                <isTrue>
+                    <value>${useHttps}</value>
+                </isTrue>
+                <isTrue>
+                    <value>${autoInstall}</value>
+                </isTrue>
+            </ruleList>
+            <substitutionList>
+                <substitution>
+                    <pattern>port="8080" protocol="HTTP/1.1"</pattern>
+                    <value>port="${sslPort}" protocol="org.apache.coyote.http11.Http11NioProtocol" maxThreads="150" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" keystoreFile="${sslKeyStorePath}" keystoreType="JKS" keystorePass="${keyStorePassword}"</value>
+                </substitution>
+                <substitution>
+                    <pattern>connectionTimeout="20000"</pattern>
+                    <value></value>
+                </substitution>
+                <substitution>
+                    <pattern>redirectPort="8443"</pattern>
+                    <value></value>
+                </substitution>
+            </substitutionList>
+        </substitute>
+        <runProgram>
+            <program>${tomcatDir}\bin\service.bat</program>
+            <programArguments>install TIPQAWebAppServer</programArguments>
+            <runAs>administrator</runAs>
+            <ruleList>
+                <isTrue>
+                    <value>${autoInstall}</value>
+                </isTrue>
+            </ruleList>
+        </runProgram>
+        <startWindowsService>
+            <delay>15000</delay>
+            <displayName></displayName>
+            <serviceName>TIPQAWebAppServer</serviceName>
+            <onErrorActionList>
+                <showWarning>
+                    <text>The TIPQA Web Portal windows service could not start.   Please verify the Java 8 installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
+
+Environment Variable JRE_HOME = ${env(JRE_HOME)}
+Environment Variable JAVA_HOME = ${env(JAVA_HOME)}
+The installer found Java at = ${javaw_executable}</text>
+                </showWarning>
+                <exit>
+                    <exitCode>2</exitCode>
+                </exit>
+            </onErrorActionList>
+            <ruleList>
+                <isTrue>
+                    <value>${autoInstall}</value>
+                </isTrue>
+            </ruleList>
+        </startWindowsService>
+        <actionGroup>
+            <explanation>Just Dump the War File</explanation>
+            <actionList>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\TipQAPortal.war</origin>
+                </copyFile>
+                <deleteFile>
+                    <path>${installDir}</path>
+                </deleteFile>
+                <showInfo>
+                    <text>The TipQAPortal.war file has been placed in the ${warFileDumpPath} folder.</text>
+                </showInfo>
+                <exit/>
+            </actionList>
+            <ruleList>
+                <isFalse>
+                    <value>${autoInstall}</value>
+                </isFalse>
+                <isFalse>
+                    <value>${useExistingTomcat}</value>
+                </isFalse>
+            </ruleList>
+        </actionGroup>
+    </postInstallationActionList>
+    <preUninstallationActionList>
+        <stopWindowsService>
+            <delay>15000</delay>
+            <displayName>TIPQAWebAppServer</displayName>
+            <serviceName>TIPQAWebAppServer</serviceName>
+            <ruleList>
+                <windowsServiceTest>
+                    <condition>exists</condition>
+                    <service>TIPQAWebAppServer</service>
+                </windowsServiceTest>
+            </ruleList>
+        </stopWindowsService>
+        <deleteWindowsService>
+            <displayName>TIPQAWebAppServer</displayName>
+            <serviceName>TIPQAWebAppServer</serviceName>
+            <ruleList>
+                <windowsServiceTest>
+                    <condition>exists</condition>
+                    <service>TIPQAWebAppServer</service>
+                </windowsServiceTest>
+            </ruleList>
+        </deleteWindowsService>
+    </preUninstallationActionList>
+    <postUninstallationActionList>
+        <deleteFile>
+            <path>${catalinaDir}\TipQAPortal.xml</path>
+        </deleteFile>
+        <deleteFile>
+            <path>${tomcatDir}\webapps\TipQAPortal</path>
+        </deleteFile>
+        <deleteFile>
+            <path>${installDir}</path>
+        </deleteFile>
+    </postUninstallationActionList>
+    <enableDebugger>1</enableDebugger>
+    <enableRollback>1</enableRollback>
+    <enableTimestamp>1</enableTimestamp>
+    <productDisplayIcon>installation_root/icon/TIPQA.ico</productDisplayIcon>
+    <requireInstallationByRootUser>1</requireInstallationByRootUser>
+    <saveRelativePaths>1</saveRelativePaths>
+    <vendor>TIP Technologies, Inc.</vendor>
+    <windows64bitMode>1</windows64bitMode>
+    <windowsExecutableIcon>installation_root/icon/TIPQA.ico</windowsExecutableIcon>
+    <windowsUninstallerExecutableIcon>installation_root/icon/TIPQA.ico</windowsUninstallerExecutableIcon>
+    <finalPageActionList>
+        <showText>
+            <progressText>How to Launch TIPQA Web Portal</progressText>
+            <text>TIPQA Web has been installed.  To start TIPQA Web on this computer use this URL:  https://localhost:${sslPort}/TipQAPortal/</text>
+            <title>Run TIPQA Web</title>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <text>443</text>
+                    <value>${sslPort}</value>
+                </compareText>
+                <isTrue>
+                    <value>${useHttps}</value>
+                </isTrue>
+            </ruleList>
+        </showText>
+        <showText>
+            <progressText>How to Launch TIPQA Web Portal</progressText>
+            <text>TIPQA Web has been installed.  To start TIPQA Web on this computer use this URL:  https://localhost/TipQAPortal/</text>
+            <title>Run TIPQA Web</title>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <text>443</text>
+                    <value>${sslPort}</value>
+                </compareText>
+                <isTrue>
+                    <value>${useHttps}</value>
+                </isTrue>
+            </ruleList>
+        </showText>
+        <showText>
+            <progressText>How to Launch TIPQA Web Portal</progressText>
+            <text>TIPQA Web has been installed.  To start TIPQA Web on this computer use this URL:  http://localhost/TipQAPortal/</text>
+            <title>Run TIPQA Web</title>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <text>80</text>
+                    <value>${tomcatPort}</value>
+                </compareText>
+                <isFalse>
+                    <value>${useHttps}</value>
+                </isFalse>
+            </ruleList>
+        </showText>
+        <showText>
+            <progressText>How to Launch TIPQA Web Portal</progressText>
+            <text>TIPQA Web has been installed.  To start TIPQA Web on this computer use this URL:  http://localhost:${tomcatPort}/TipQAPortal/</text>
+            <title>Run TIPQA Web</title>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <text>80</text>
+                    <value>${tomcatPort}</value>
+                </compareText>
+                <isFalse>
+                    <value>${useHttps}</value>
+                </isFalse>
+            </ruleList>
+        </showText>
+    </finalPageActionList>
+    <parameterList>
+        <booleanParameter>
+            <name>autoInstall</name>
+            <title>Installation Method</title>
+            <description>Choose Yes to do an normal installation of TIPQA Web.  
+
+Choose No to do a manual install.  Choose this if you want to install TIPQA Web in your existing Tomcat server or just want the WAR file.</description>
+            <explanation></explanation>
+            <value>True</value>
+            <default>True</default>
+        </booleanParameter>
+        <booleanParameter>
+            <name>useExistingTomcat</name>
+            <title>Manual Installation</title>
+            <description>Choose to install TIPQA Web into your existing Tomcat Server or to just place the WAR file in a folder.
+
+Choose Yes to install TIPQA Web into your existing Tomcat Server.
+
+Choose No to have the installer place the TipQAPortal.war file in a folder of your choosing.</description>
+            <explanation></explanation>
+            <value>True</value>
+            <default>True</default>
+            <insertAfter>autoInstall</insertAfter>
+            <ruleList>
+                <isFalse>
+                    <value>${autoInstall}</value>
+                </isFalse>
+            </ruleList>
+        </booleanParameter>
+        <directoryParameter>
+            <name>tomcatDir</name>
+            <title>Choose Tomcat directory</title>
+            <description>Tomcat Directory</description>
+            <explanation>Please choose an existing Tomcat directory.</explanation>
+            <value></value>
+            <default></default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <insertAfter>useExistingTomcat</insertAfter>
+            <mustBeWritable>1</mustBeWritable>
+            <mustExist>1</mustExist>
+            <width>40</width>
+            <ruleList>
+                <isTrue>
+                    <value>${useExistingTomcat}</value>
+                </isTrue>
+                <isFalse>
+                    <value>${autoInstall}</value>
+                </isFalse>
+            </ruleList>
+        </directoryParameter>
+        <directoryParameter>
+            <name>warFileDumpPath</name>
+            <title>Choose a folder</title>
+            <description>Choose a folder to dump the WAR file.</description>
+            <explanation></explanation>
+            <value></value>
+            <default>${windows_folder_desktopdirectory}</default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <insertAfter>useExistingTomcat</insertAfter>
+            <mustBeWritable>1</mustBeWritable>
+            <mustExist>1</mustExist>
+            <width>40</width>
+            <ruleList>
+                <isFalse>
+                    <value>${autoInstall}</value>
+                </isFalse>
+                <isFalse>
+                    <value>${useExistingTomcat}</value>
+                </isFalse>
+            </ruleList>
+        </directoryParameter>
+        <directoryParameter>
+            <name>installdir</name>
+            <description>Installer.Parameter.installdir.description</description>
+            <explanation>Installer.Parameter.installdir.explanation</explanation>
+            <value></value>
+            <default>${platform_install_prefix}/TIP Technologies, Inc/${product_shortname}</default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <cliOptionName>prefix</cliOptionName>
+            <insertAfter>useExistingTomcat</insertAfter>
+            <mustBeWritable>1</mustBeWritable>
+            <mustExist>0</mustExist>
+            <width>40</width>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <isTrue>
+                            <value>${autoInstall}</value>
+                        </isTrue>
+                        <isTrue>
+                            <value>${useExistingTomcat}</value>
+                        </isTrue>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </directoryParameter>
+        <parameterGroup>
+            <name>DatabaseSetup</name>
+            <title>Database Options</title>
+            <explanation>Please enter the connection credentials to your TIPQA Database.</explanation>
+            <value></value>
+            <default></default>
+            <parameterList>
+                <choiceParameter>
+                    <name>dbType</name>
+                    <description>Database Type</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <displayType>combobox</displayType>
+                    <ordering>default</ordering>
+                    <width>40</width>
+                    <optionList>
+                        <option>
+                            <description></description>
+                            <image></image>
+                            <text>SQL Server</text>
+                            <value>sqlserver</value>
+                        </option>
+                        <option>
+                            <description></description>
+                            <image></image>
+                            <text>Oracle</text>
+                            <value>oracle</value>
+                        </option>
+                    </optionList>
+                </choiceParameter>
+                <stringParameter>
+                    <name>dbServer</name>
+                    <description>Database Server</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+                <stringParameter>
+                    <name>dbName</name>
+                    <description>Database Name</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+                <stringParameter>
+                    <name>dbUsername</name>
+                    <description>Database User</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+                <passwordParameter>
+                    <name>dbPassword</name>
+                    <description>Database Password</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>0</allowEmptyValue>
+                    <askForConfirmation>0</askForConfirmation>
+                    <descriptionRetype></descriptionRetype>
+                    <width>20</width>
+                </passwordParameter>
+            </parameterList>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <isTrue>
+                            <value>${autoInstall}</value>
+                        </isTrue>
+                        <isTrue>
+                            <value>${useExistingTomcat}</value>
+                        </isTrue>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </parameterGroup>
+        <booleanParameter>
+            <name>useHttps</name>
+            <title>Use HTTPS Access?</title>
+            <description>Please choose if you want to setup HTTPS access</description>
+            <explanation></explanation>
+            <value></value>
+            <default>False</default>
+            <ruleList>
+                <isTrue>
+                    <value>${autoInstall}</value>
+                </isTrue>
+            </ruleList>
+        </booleanParameter>
+        <parameterGroup>
+            <name>sslSetup</name>
+            <title>HTTPS (SSL) Setup Parameters</title>
+            <explanation></explanation>
+            <value></value>
+            <default></default>
+            <parameterList>
+                <stringParameter>
+                    <name>sslPort</name>
+                    <title>HTTPS Port</title>
+                    <description>HTTPS Port Number</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default>443</default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>20</width>
+                </stringParameter>
+                <passwordParameter>
+                    <name>keyStorePassword</name>
+                    <title>Keystore Password</title>
+                    <description>Password for the SSL Certification Key Store</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>0</allowEmptyValue>
+                    <askForConfirmation>0</askForConfirmation>
+                    <descriptionRetype></descriptionRetype>
+                    <width>20</width>
+                </passwordParameter>
+                <fileParameter>
+                    <name>sslKeyStorePath</name>
+                    <title>Certification Key Store</title>
+                    <description>Location of the Certification Key Store</description>
+                    <explanation>The Key Store is used by Tomcat to setup SSL (HTTPS) Certificates for TIPQA Web</explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>0</allowEmptyValue>
+                    <mustBeWritable>0</mustBeWritable>
+                    <mustExist>1</mustExist>
+                    <width>20</width>
+                </fileParameter>
+            </parameterList>
+            <ruleList>
+                <isTrue>
+                    <value>${useHttps}</value>
+                </isTrue>
+            </ruleList>
+        </parameterGroup>
+    </parameterList>
+</project>
+

@@ -60,7 +60,7 @@ public class NonconformanceDAO extends BaseDAO {
     private MemosDAO memosDAO;
     
     //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
-    public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) throws Exception {
+    public List<Nonconform> getPortalNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) throws Exception {
         //Base query:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT distinct n.* "
@@ -179,25 +179,27 @@ public class NonconformanceDAO extends BaseDAO {
             query.setParameter("DATE", calendar.getTime());
         }
 
-        List<Nonconform> results = query.list();
-        List<PortalNonconformanceResponseDTO> nonconformances = new ArrayList(results.size());
-        for (Nonconform nonconformance: results){
-            PortalNonconformanceResponseDTO response = new PortalNonconformanceResponseDTO();
-            response.setSiteCode(nonconformance.getSiteCode());
-            response.setBusinessUnit(nonconformance.getBusinessUnit());
-            response.setNcNumber(nonconformance.getNcnumber());
-            response.setNcStatus(nonconformance.getNcStatus());
-            response.setNcPn(nonconformance.getNcPn());
-            response.setNcDateCreat(nonconformance.getNcDateCreat());
-            response.setNcDateCls(nonconformance.getNcDateCls());
-            response.setNcSummary(nonconformance.getNcSummary());
-            response.setNcLocation(nonconformance.getNcLocation());
-            response.setNcProgramCode(nonconformance.getNcProgramcode());
-
-            nonconformances.add(response);                
-        }
-
-        return nonconformances;
+        List nonconform = query.list();
+        return nonconform;
+//        List<Nonconform> results = query.list();
+//        List<PortalNonconformanceResponseDTO> nonconformances = new ArrayList(results.size());
+//        for (Nonconform nonconformance: results){
+//            PortalNonconformanceResponseDTO response = new PortalNonconformanceResponseDTO();
+//            response.setSiteCode(nonconformance.getSiteCode());
+//            response.setBusinessUnit(nonconformance.getBusinessUnit());
+//            response.setNcNumber(nonconformance.getNcnumber());
+//            response.setNcStatus(nonconformance.getNcStatus());
+//            response.setNcPn(nonconformance.getNcPn());
+//            response.setNcDateCreat(nonconformance.getNcDateCreat());
+//            response.setNcDateCls(nonconformance.getNcDateCls());
+//            response.setNcSummary(nonconformance.getNcSummary());
+//            response.setNcLocation(nonconformance.getNcLocation());
+//            response.setNcProgramCode(nonconformance.getNcProgramcode());
+//
+//            nonconformances.add(response);                
+//        }
+//
+//        return nonconformances;
     }
     
     public Nonconform getNonconformance(String ncnumber, String businessUnit) {

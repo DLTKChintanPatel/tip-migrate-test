@@ -1,10 +1,10 @@
 //Matthew P Menze - Saturn Systems - 2015
-package com.tiptech.tipqaweb.controller;
+package com.tiptech.tipqaservices.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaweb.dto.WOStatusRequestDTO;
-import com.tiptech.tipqaweb.dto.WOStatusResponseDTO;
-import com.tiptech.tipqaweb.service.WOStatusService;
+import com.tiptech.tipqaservices.dto.WOStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.WOStatusResponseDTO;
+import com.tiptech.tipqaservices.service.WOStatusService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -2,7 +2,7 @@ package com.tiptech.api;
 
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalResponse;
-import com.tiptech.tipqaweb.service.ItemApprovalService;
+import com.tiptech.tipqaservices.service.ItemApprovalService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;

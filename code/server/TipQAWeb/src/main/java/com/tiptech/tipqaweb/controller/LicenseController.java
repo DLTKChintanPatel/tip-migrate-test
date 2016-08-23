@@ -5,9 +5,9 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqaweb.dto.LicenseResponseDTO;
-import com.tiptech.tipqaweb.dto.LicenseRequestDTO;
-import com.tiptech.tipqaweb.service.LicenseService;
+import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
+import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
+import com.tiptech.tipqaservices.service.LicenseService;
 import java.net.InetAddress;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.Logger;

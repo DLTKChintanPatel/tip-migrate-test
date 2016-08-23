@@ -1,0 +1,199 @@
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.GSetup;
+import java.util.List;
+import java.util.Map;
+import org.springframework.util.StringUtils;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
+public class UserLoginResponseDTO extends BaseDTO {
+
+    private boolean isAuthenticated;
+    private String businessUnit;
+    private String masterBusinessUnit;
+    private String restrictCustomer;
+    private String restrictSupplier;
+    private String restrictSupplierSite;
+    private boolean activateSupplierBySiteCode;
+    private String loginId;
+    private String lastName;
+    private String firstName;
+    private Map securityGroupMap; //deprecated
+    private Map menuAccessMap;
+    private Map allowDenyMap;
+    private List securityGroups;
+    private AcSecurityGroup consolidatedSecurityGroup;
+    private BusinessUnitDTO businessUnitObj;
+    private GSetup setupObj;
+    private int overageDelayInSeconds;  //mob: added for license
+    
+    
+    public UserLoginResponseDTO() {
+        setIsAuthenticated(false);
+        overageDelayInSeconds = 0;
+    }
+    
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        if (StringUtils.isEmpty(businessUnit)) {
+            businessUnit = null;
+        }
+        this.businessUnit = businessUnit;
+    }
+
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+//        if (StringUtils.isEmpty(masterBusinessUnit)) {
+//            masterBusinessUnit = null;
+//        }
+        this.masterBusinessUnit = masterBusinessUnit;
+    }    
+    
+    public String getRestrictCustomer() {
+        return restrictCustomer;
+    }
+
+    public void setRestrictCustomer(String restrictCustomer) {
+        if (StringUtils.isEmpty(restrictCustomer)) {
+            restrictCustomer = null;
+        }
+        this.restrictCustomer = restrictCustomer;
+    }
+
+    public String getRestrictSupplier() {
+        return restrictSupplier;
+    }
+
+    public void setRestrictSupplier(String restrictSupplier) {
+        if (StringUtils.isEmpty(restrictSupplier)) {
+            restrictSupplier = null;
+        }
+        this.restrictSupplier = restrictSupplier;
+    }
+
+    public String getRestrictSupplierSite() {
+        return restrictSupplierSite;
+    }
+
+    public void setRestrictSupplierSite(String restrictSupplierSite) {
+        if (StringUtils.isEmpty(restrictSupplierSite)){
+            restrictSupplierSite = null;
+        }
+        this.restrictSupplierSite = restrictSupplierSite;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        if (StringUtils.isEmpty(loginId)) {
+            loginId = null;
+        }
+        this.loginId = loginId;
+    }
+    
+    @Deprecated
+    public Map getSecurityGroupMap() {
+        return securityGroupMap;
+    }
+
+    @Deprecated
+    public void setSecurityGroupMap(Map securityGroupMap) {
+        this.securityGroupMap = securityGroupMap;
+    }
+
+    public Map getMenuAccessMap() {
+        return menuAccessMap;
+    }
+
+    public void setMenuAccessMap(Map menuAccessMap) {
+        this.menuAccessMap = menuAccessMap;
+    }
+
+    public boolean isIsAuthenticated() {
+        return isAuthenticated;
+    }
+
+    public void setIsAuthenticated(boolean isAuthenticated) {
+        this.isAuthenticated = isAuthenticated;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public Map getAllowDenyMap() {
+        return allowDenyMap;
+    }
+
+    public void setAllowDenyMap(Map allowDenyMap) {
+        this.allowDenyMap = allowDenyMap;
+    }
+
+    public boolean isActivateSupplierBySiteCode() {
+        return activateSupplierBySiteCode;
+    }
+
+    public void setActivateSupplierBySiteCode(boolean activateSupplierBySiteCode) {
+        this.activateSupplierBySiteCode = activateSupplierBySiteCode;
+    }
+
+    public List getSecurityGroups() {
+        return securityGroups;
+    }
+
+    public void setSecurityGroups(List securityGroups) {
+        this.securityGroups = securityGroups;
+    }
+
+    public AcSecurityGroup getConsolidatedSecurityGroup() {
+        return consolidatedSecurityGroup;
+    }
+
+    public void setConsolidatedSecurityGroup(AcSecurityGroup consolidatedSecurityGroup) {
+        this.consolidatedSecurityGroup = consolidatedSecurityGroup;
+    }
+
+    public BusinessUnitDTO getBusinessUnitObj() {
+        return businessUnitObj;
+    }
+
+    public void setBusinessUnitObj(BusinessUnitDTO businessUnitObj) {
+        this.businessUnitObj = businessUnitObj;
+    }
+
+    public GSetup getSetupObj() {
+        return setupObj;
+    }
+
+    public void setSetupObj(GSetup setupObj) {
+        this.setupObj = setupObj;
+    }
+    
+    public int getOverageDelayInseconds() {
+        return overageDelayInSeconds;
+    }
+    public void setOverageDelayInseconds(int overageDelayInSeconds) {
+        this.overageDelayInSeconds = overageDelayInSeconds;
+    }
+}

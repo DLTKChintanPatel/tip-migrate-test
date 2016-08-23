@@ -2,14 +2,14 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaweb.dto.NonconformanceTaskLoadRequestDTO;
-import com.tiptech.tipqaweb.dto.NonconformanceTaskLoadResponseDTO;
-import com.tiptech.tipqaweb.dto.NonconformanceTaskSaveRequestDTO;
-import com.tiptech.tipqaweb.dto.NonconformanceTaskSaveResponseDTO;
-import com.tiptech.tipqaweb.dto.UserLoginRequestDTO;
-import com.tiptech.tipqaweb.service.NonconformanceTaskService;
-import com.tiptech.tipqaweb.service.RecordLockingService;
-import com.tiptech.tipqaweb.service.UserService;
+import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.service.NonconformanceTaskService;
+import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.UserService;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

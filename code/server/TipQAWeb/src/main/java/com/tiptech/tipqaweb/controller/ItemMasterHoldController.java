@@ -1,8 +1,8 @@
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqaweb.dto.ItemMasterHoldRequestDTO;
-import com.tiptech.tipqaweb.dto.ItemMasterHoldResponseDTO;
-import com.tiptech.tipqaweb.service.ItemMasterHoldService;
+import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
+import com.tiptech.tipqaservices.service.ItemMasterHoldService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.apache.logging.log4j.LogManager;

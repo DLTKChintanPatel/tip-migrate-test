@@ -2,9 +2,9 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaweb.dto.NonconformanceListRequestDTO;
-import com.tiptech.tipqaweb.dto.NonconformanceListResponseDTO;
-import com.tiptech.tipqaweb.service.NonconformanceListService;
+import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
+import com.tiptech.tipqaservices.service.NonconformanceListService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

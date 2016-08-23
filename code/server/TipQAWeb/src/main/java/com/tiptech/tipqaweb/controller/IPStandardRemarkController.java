@@ -1,9 +1,9 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqaweb.dto.IPStandardRemarkRequestDTO;
-import com.tiptech.tipqaweb.dto.IPStandardRemarkResponseDTO;
-import com.tiptech.tipqaweb.service.IPStandardRemarkService;
+import com.tiptech.tipqaservices.dto.IPStandardRemarkRequestDTO;
+import com.tiptech.tipqaservices.dto.IPStandardRemarkResponseDTO;
+import com.tiptech.tipqaservices.service.IPStandardRemarkService;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;

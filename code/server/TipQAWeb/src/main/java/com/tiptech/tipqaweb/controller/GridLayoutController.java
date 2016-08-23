@@ -1,10 +1,10 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqaweb.dto.GetGridLayoutRequestDTO;
-import com.tiptech.tipqaweb.dto.GridLayoutDTO;
-import com.tiptech.tipqaweb.dto.SetGridLayoutResponseDTO;
-import com.tiptech.tipqaweb.service.GridLayoutService;
+import com.tiptech.tipqaservices.dto.GetGridLayoutRequestDTO;
+import com.tiptech.tipqaservices.dto.GridLayoutDTO;
+import com.tiptech.tipqaservices.dto.SetGridLayoutResponseDTO;
+import com.tiptech.tipqaservices.service.GridLayoutService;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
