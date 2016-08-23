@@ -1,5 +1,5 @@
 echo on
-cd ..\..\TipQABase
+cd TipQABase
 call mvn clean && call mvn compile && call mvn install
 
 rem cd TipQaBase
