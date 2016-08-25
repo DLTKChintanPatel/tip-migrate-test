@@ -52,7 +52,7 @@
                             <origin>../product/TipQAPortal.war</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>installation_root/README.txt</origin>
+                            <origin>installation_root/TIPQA Web Portal Installation Guide.pdf</origin>
                         </distributionFile>
                     </distributionFileList>
                 </folder>
@@ -625,7 +625,7 @@ Choose No to have the installer place the TipQAPortal.war file in a folder of yo
         <directoryParameter>
             <name>warFileDumpPath</name>
             <title>Choose a folder</title>
-            <description>Choose a folder to dump the WAR file.</description>
+            <description>Choose a folder to save the WAR file.</description>
             <explanation></explanation>
             <value></value>
             <default>${windows_folder_desktopdirectory}</default>
