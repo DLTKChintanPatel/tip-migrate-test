@@ -19,7 +19,7 @@
         </finalName>
     </build>
     <properties>
-        <buildNumber>7.9.3.2</buildNumber>        
+        <buildNumber>${BUILD_NUMBER}</buildNumber>        
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <tomcat-version>7.0.65</tomcat-version>
         <hibernate-validator-version>4.3.2.Final</hibernate-validator-version>
