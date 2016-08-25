@@ -85,12 +85,14 @@
     </initializationActionList>
     <preInstallationActionList>
         <autodetectJava>
-            <explanation>Java is required to be installed.</explanation>
+            <explanation>Java 8 Update 60 or higher is required to be installed.</explanation>
             <promptUser>0</promptUser>
-            <showMessageOnError>0</showMessageOnError>
+            <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
-                    <text>Java is required to run TIPQA Web.  An existing installation of Java cannot be found on this system.  Please install Java 8 update 60 or higher. </text>
+                    <text>Java is required to run TIPQA Web.  An existing installation of Java cannot be found on this system. 
+Please install Java Runtime Environment (JRE) Version - 1.8 update 60 or higher. 
+If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
                 <exit>
                     <exitCode>1</exitCode>
