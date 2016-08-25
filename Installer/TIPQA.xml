@@ -52,7 +52,7 @@
                             <origin>../product/TipQAPortal.war</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>installation_root/README.txt</origin>
+                            <origin>installation_root/TIPQAWebInstallationGuide.pdf</origin>
                         </distributionFile>
                     </distributionFileList>
                 </folder>
@@ -576,16 +576,16 @@ The installer found Java at = ${javaw_executable}</text>
         <booleanParameter>
             <name>autoInstall</name>
             <title>Installation Method</title>
-            <description>Choose Yes to do an normal installation of TIPQA Web.  
+            <description>Choose Yes to do an complete installation of TIPQA Web.  
 
-Choose No to do a manual install.  Choose this if you want to install TIPQA Web in your existing Tomcat server or just want the WAR file.</description>
+Choose No to do a custom install.  Choose this if you want to install TIPQA Web in your existing Tomcat server or just want the WAR file.</description>
             <explanation></explanation>
             <value>True</value>
             <default>True</default>
         </booleanParameter>
         <booleanParameter>
             <name>useExistingTomcat</name>
-            <title>Manual Installation</title>
+            <title>Custom Installation</title>
             <description>Choose to install TIPQA Web into your existing Tomcat Server or to just place the WAR file in a folder.
 
 Choose Yes to install TIPQA Web into your existing Tomcat Server.
@@ -625,7 +625,7 @@ Choose No to have the installer place the TipQAPortal.war file in a folder of yo
         <directoryParameter>
             <name>warFileDumpPath</name>
             <title>Choose a folder</title>
-            <description>Choose a folder to dump the WAR file.</description>
+            <description>Choose a folder to save the WAR file.</description>
             <explanation></explanation>
             <value></value>
             <default>${windows_folder_desktopdirectory}</default>
