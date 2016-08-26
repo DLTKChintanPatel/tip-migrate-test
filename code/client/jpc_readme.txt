@@ -4,7 +4,7 @@ Web Install steps:
 
 Make sure GIT is installed.  Many of the programs like Java, Tomcat, node, etc. are in the dependencies repository in GIT.
 
-Install Java8 JDK 1.8u60.  Make sure this is the version of Java that is default on the system.
+Install Java8 JDK 1.8u60 from the dependencies repository in GIT.  The path is \SOUP\java\1.8\jdk-8u60-windows-x64.exe.  Make sure this is the version of Java that is default on the system.
 
 Next set these environment variables:
 	Set JAVA_HOME to the JDK 1.8u60 folder. Ex: C:\Program Files\Java\jdk1.8.0_60
