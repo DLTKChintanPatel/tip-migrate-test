@@ -624,8 +624,8 @@ Choose No to have the installer place the TipQAPortal.war file in a folder of yo
         </directoryParameter>
         <directoryParameter>
             <name>warFileDumpPath</name>
-            <title>Choose a folder</title>
-            <description>Choose a folder to save the WAR file.</description>
+            <title>Choose a folder to save the WAR file.</title>
+            <description></description>
             <explanation></explanation>
             <value></value>
             <default>${windows_folder_desktopdirectory}</default>
