@@ -172,8 +172,11 @@ public class UserService {
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
         // rjw: copyProperties doesn't seem to be copying blob.. not sure why
         if (isPortal) { //JPC only load for portal at this point.  please don't load this for iFrame. 
-            businessUnitDTO.setReportHeaderImage(gBusinessUnit.getReportHeaderImage());        
+            businessUnitDTO.setReportHeaderImageFromBlob(gBusinessUnit.getReportHeaderImage());        
+        } else {
+            businessUnitDTO.setReportHeaderImage(null);  //Ensure null for iframe.
         }
+            
         userLoginResponseDTO.setBusinessUnitObj(businessUnitDTO);
         
         // rjw: don't pass the serial num back to client, security issue

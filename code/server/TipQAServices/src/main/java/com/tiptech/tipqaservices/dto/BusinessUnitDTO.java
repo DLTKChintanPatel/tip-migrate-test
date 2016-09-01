@@ -766,17 +766,19 @@ public class BusinessUnitDTO {
         return reportHeaderImage;
     }
 
-//    public void setReportHeaderImage(byte[] reportHeaderImage) {
-//        this.reportHeaderImage = reportHeaderImage;
-//    }
+    public void setReportHeaderImage(byte[] reportHeaderImage) {
+        this.reportHeaderImage = reportHeaderImage;
+    }
 
-    public void setReportHeaderImage(Blob reportHeaderImage) throws SQLException {
+    public void setReportHeaderImageFromBlob(Blob reportHeaderImage) throws SQLException {
         if (reportHeaderImage != null){            
             if (reportHeaderImage.length() == 0 ) {
                 this.reportHeaderImage = null;
             } else  {
                 this.reportHeaderImage = reportHeaderImage.getBytes(1, (int)reportHeaderImage.length());
             }
+        } else {
+            this.reportHeaderImage = null;
         }
     }
 	
