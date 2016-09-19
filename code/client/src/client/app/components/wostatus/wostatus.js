@@ -8,9 +8,10 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import WOStatusService from './wostatus.svc';
+import Grid from '../grid/grid';
 
 let wostatusModule = angular.module('wostatus', [
-    'ui.router', 'ui.bootstrap', 'app.common'
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
+import GridController from '../../grid/grid.controller';
 import lodash from 'lodash';
 
 class NcTaskPlanController extends NonConformanceController {
@@ -260,24 +261,38 @@ class NcTaskPlanController extends NonConformanceController {
                 dataType: 'string'
             }
         ];
-        const result = {
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            columnAutoWidth: true,
-            columns: gridColumns,
-            dataSource: this.gridDataSourceConfiguration,
-            editing: { mode: 'cell', allowUpdating: !this.recordIsViewOnly },
-            onCellClick: this.onCellClick,
-            onSelectionChanged: this.onSelectionChanged,
-            onContentReady: this.onContentReady,
-            onRowUpdated: this.rowUpdated,
-            onEditingStart: this.editingStart,
-            onCellPrepared: this.onCellPrepared,
-            paging: { pageSize: 5 },
-            //rowAlternationEnabled: true,
-            selection: { mode: 'single' },
-            wordWrapEnabled: true
-        };
+        let result = new GridController().getGridDefaultConfig();
+        result['columnAutoWidth'] = true;
+        result['columns'] = gridColumns;
+        result['columnAutoWidth'] = true;
+        result['dataSource'] = this.gridDataSourceConfiguration;
+        result['editing'] = { mode: 'cell', allowUpdating: !this.recordIsViewOnly };
+        result['onCellClick'] = this.onCellClick;
+        result['onSelectionChanged'] = this.onSelectionChanged;
+        result['onContentReady'] = this.onContentReady;
+        result['onRowUpdated'] = this.rowUpdated;
+        result['onEditingStart'] = this.editingStart;
+        result['onCellPrepared'] = this.onCellPrepared;
+        result['paging'] = { pageSize: 5 };
+        result['selection'] = { mode: 'single' };
+        // const result = {
+        //     allowColumnReordering: true,
+        //     allowColumnResizing: true,
+        //     columnAutoWidth: true,
+        //     columns: gridColumns,
+        //     dataSource: this.gridDataSourceConfiguration,
+        //     editing: { mode: 'cell', allowUpdating: !this.recordIsViewOnly },
+        //     onCellClick: this.onCellClick,
+        //     onSelectionChanged: this.onSelectionChanged,
+        //     onContentReady: this.onContentReady,
+        //     onRowUpdated: this.rowUpdated,
+        //     onEditingStart: this.editingStart,
+        //     onCellPrepared: this.onCellPrepared,
+        //     paging: { pageSize: 5 },
+        //     //rowAlternationEnabled: true,
+        //     selection: { mode: 'single' },
+        //     wordWrapEnabled: true
+        // };
         return result;
     }
     

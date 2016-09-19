@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import NonConformanceController from '../../nonconformance/nonconformance.controller';
 import lodash from 'lodash';
+import GridController from '../../grid/grid.controller';
 
 class IpnccriteriaselectController extends NonConformanceController {
     constructor(dataService, $state, $stateParams, $q, domain, $scope) {
@@ -82,32 +83,49 @@ class IpnccriteriaselectController extends NonConformanceController {
             data: this.failedCriteria,
             key: this.isSerialized ? "serialNumber" : "critCode"
         });
-        
-        let result = {
-            columns: gridColumns,
-            dataSource: this.store,
-            allowColumnResizing: true,
-            allowColumnReordering: true,
-            columnAutoWidth: false,
-            headerFilter: {
-                visible: true
-            },
-            ////JPC 3/14/16 ID#32159 Works for grid version 15.2.4 but not in 15.2.5 and 7. Replaced with timeout in constructor above. 
-            // onInitialized: (e) => {
-            //    e.component.selectAll();
-            // },
-            paging: {
-                pageSize: 10
-            },
-            onSelectionChanged: (e) => {
-                $log.info(e);
-                this.hasSelected = e.selectedRowsData.length > 0;
-                this.selectAllRelated(e);  //JPC 4/7/16 ID#31949
-            },
-            rowAlternationEnabled: true,
-            selection: { mode: 'multiple' },
-            wordWrapEnabled: false
+        let result = new GridController().getGridDefaultConfig();
+        result['columns'] = gridColumns;
+        result['dataSource'] = this.store;
+        result['columnAutoWidth'] = false;
+        result['headerFilter'] = {
+            visible: true
         };
+        result['paging'] = {
+            pageSize: 10
+        };
+        result['onSelectionChanged'] = (e) => {
+            $log.info(e);
+            this.hasSelected = e.selectedRowsData.length > 0;
+            this.selectAllRelated(e);  //JPC 4/7/16 ID#31949
+        }
+        result['rowAlternationEnabled'] = true;
+        result['selection'] = { mode: 'multiple' };
+        result['wordWrapEnabled'] =  false;
+        // let result = {
+        //     columns: gridColumns,
+        //     dataSource: this.store,
+        //     allowColumnResizing: true,
+        //     allowColumnReordering: true,
+        //     columnAutoWidth: false,
+        //     headerFilter: {
+        //         visible: true
+        //     },
+        //     ////JPC 3/14/16 ID#32159 Works for grid version 15.2.4 but not in 15.2.5 and 7. Replaced with timeout in constructor above. 
+        //     // onInitialized: (e) => {
+        //     //    e.component.selectAll();
+        //     // },
+        //     paging: {
+        //         pageSize: 10
+        //     },
+        //     onSelectionChanged: (e) => {
+        //         $log.info(e);
+        //         this.hasSelected = e.selectedRowsData.length > 0;
+        //         this.selectAllRelated(e);  //JPC 4/7/16 ID#31949
+        //     },
+        //     rowAlternationEnabled: true,
+        //     selection: { mode: 'multiple' },
+        //     wordWrapEnabled: false
+        // };
 
         return result;
     }

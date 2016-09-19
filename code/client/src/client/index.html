@@ -28,18 +28,13 @@
 </style>
 <script>
     var ipInspectionPostMessage = {
-        loginID: "jpc",
-        businessUnit: "PRD",
-        orderNum: "MPWO0002501",
+        loginID: "admin",
+        businessUnit: "ORA",
+        orderNum: "62171",
         operation: "INSP",
         stepOrder: "10",
-        subStepOrder: "3",
-        serials: [
-			"MK92255"
-			/*,"MK92256"
-			,"MK92257"
-			,"MK92258"  */
-				], 
+        subStepOrder: "1",
+        serials: ["A001", "A002", "A003", "A004", "A005", "A006", "A007"], 
         ipType: "DEFAULT",
 		inspectionType: "L",
         lotQty: 1,
@@ -56,36 +51,36 @@
 	//JPC
     var nonconformancePostMessage = {
         atRework: "N",
-        loginID: "jpc",
-        businessUnit: "PRD",
-        orderNum: "MPWO0002501",
-        operation: "INSP",
-        stepOrder: "OUTPUT",
-        subStepOrder: 1,
-        serials: [],
+        orderNum: "JMW090616-1",
+        businessUnit: "ORA",	
+		stepOrder: 10,
+        operation: "ASSY",
+        subStepOrder: "1",	
+		serials:["JMW1001","JMW1002","JMW1003","JMW1004","JMW1005","JMW1006","JMW1007","JMW1008"],
         lotQty: 1,
-        ncType: "PD",
-        partNum: null,
-        partRev: null,
-        inspectionQty: null,
-        ncQty: null,
-        drawingNum: null,
-        drawingRev: null,
-        supplierPart: null,
         buyer: null,
-        summary: null,
-        customerNum: null,
         commodity: null,
         contract: null,
-        project: null,
-        priority: null,
-        programCode: "PROGRAM",
-        planner: null,
-        location: "TEST",
+        customerNum: null,
+        drawingNum: null,
+        drawingRev: null,
+        inspectionQty: null,
+        loginID: "admin",
+        ncQty: null,
+        ncType: "PD",
         partCost: null,
+        partNum: null,
+        partRev: null,
+        planner: null,
+        priority: null,
+        project: null,
+        summary: null,
+        supplierPart: null,
+        location: "TEST",
         factory: "MAIN",
         workCenter: "27760",
-		};
+        programCode: "PROGRAM"		
+    };
 			
 	//JPC
     var tcPostMessageJPC = {
@@ -97,10 +92,10 @@
 
 	//Local ora database. 
 	var tcPostMessage = {
-       "businessUnit": "PRD",
-       "orderNum": "MPWO0002501",	   
-       "serials": ["A1", "A2", "A3"],
-       loginID: "jeff",
+        loginID: "admin",
+        businessUnit: "ORA",
+        orderNum: "9.1.16.3",
+        serials: ["PL0011", "PL0018"]
     };
     var tcPostMessageDecimalLotTest = {
         businessUnit: "ORA",
@@ -139,22 +134,14 @@
     };
 	
 	var woPostMessage = {
-		loginID: "testjdj",
-		businessUnit: "ORA",
-      	orderNum: "JPC040616-1",
-		serials: ["MK92255","00059", 
-			"00060", 
-			"00061", 
-			"00062", 
-			"00063", 
-			"00064", 
-			"00065", 
-			"00066" ],
-		operation: "INSP",
-      	stepOrder: "49",
-      	subStepOrder: "3",
-        ipType: "DEFAULT",
-	};
+		loginID: "admin",
+        serials: ["JMW1001","JMW1002","JMW1003","JMW1004","JMW1005","JMW1006","JMW1007","JMW1008"],	 
+        businessUnit: "ORA",
+        orderNum: "JMW090616-1",	
+        subStepOrder: "1",
+        stepOrder: "10",
+        operation: "ASSY",
+    }; 
 	
 	 var woPostMessagejpc = {
 		ncType: null,

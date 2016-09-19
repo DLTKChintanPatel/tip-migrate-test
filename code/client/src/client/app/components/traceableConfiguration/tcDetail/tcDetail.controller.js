@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
+import GridController from '../../grid/grid.controller';
 
 class TcDetailController extends TraceableConfigurationController {
     constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig, $scope) {
@@ -817,52 +818,97 @@ class TcDetailController extends TraceableConfigurationController {
          }
     }
     
-    RenderGrid(){                           
-        let result = {
-            allowColumnResizing: true,
-            rowAlternationEnabled:true,
-            wordWrapEnabled: false,
-            bindingOptions: {
-                dataSource: 'vm.store',
-                'editing.allowUpdating': '!vm.isComplete && !vm.recordIsViewOnly'
-            },
-            columns:this.tcDetailService.getTcDetailsColumns(),
-            selection: {mode: 'single'},
-            paging:{pageSize:4},
-            onInitialized: (e) => {
-                $log.warn('Setting tc detail gridInstance to ', e.component);
-                this.gridInstance = e.component;
-            },
-            editing: {
-                mode: 'batch'  //mwi 4/29/2016 #32430 - changed from cell to batch so we don't lose changes when moving between grid pages
-            },
-            onSelectionChanged: (e) => {
-                this.rowSelectionChanged(e);
-            },
-            onEditorPreparing: (e) => {
-                this.setDropdowns(e);
-            },
-            onInitNewRow: (e) => {
-                this.setNewRowValues(e);
-            },
-            onRowUpdating: (e) =>{
-                this.rowUpdating(e);
-            },
-            onRowUpdated: (e) => {
-                if (!this.skipRowValidation) {
-                    var rowdata = {};
-                    $("#gridContainer").dxDataGrid('instance').byKey(e.key).then(result => {rowdata = result;});
-                    if (rowdata.llSerialNumber.trim()) {  //JPC 8/2/16 ID#32909
-                        this.checkDoubles(rowdata).then(rtn =>{
-                            this.checkDupCount(rtn, rowdata);                    
-                        });
-                    }
+    RenderGrid(){
+        let result = new GridController().getGridDefaultConfig();
+        result['wordWrapEnabled'] = false; 
+        result['bindingOptions'] = {
+            dataSource: 'vm.store',
+            'editing.allowUpdating': '!vm.isComplete && !vm.recordIsViewOnly'
+        }
+        result['columns'] = this.tcDetailService.getTcDetailsColumns();
+        result['selection'] = {mode: 'single'}               
+        result['paging'] = {pageSize:4}
+        result['onInitialized'] = (e) => {
+            $log.warn('Setting tc detail gridInstance to ', e.component);
+            this.gridInstance = e.component;
+        }
+        result['headerFilter'] = {
+                visible: false
+        }
+        result['editing'] = {
+            mode: 'batch'  //mwi 4/29/2016 #32430 - changed from cell to batch so we don't lose changes when moving between grid pages
+        }
+        result['onSelectionChanged'] = (e) => {
+            this.rowSelectionChanged(e);
+        }
+        result['onEditorPreparing'] = (e) => {
+            this.setDropdowns(e);
+        }
+        result['onInitNewRow'] = (e) => {
+            this.setNewRowValues(e);
+        }
+        result['onRowUpdating'] = (e) => {
+            this.rowUpdating(e);
+        }
+        result['onRowUpdated'] = (e) => {
+            if (!this.skipRowValidation) {
+                var rowdata = {};
+                $("#gridContainer").dxDataGrid('instance').byKey(e.key).then(result => {rowdata = result;});
+                if (rowdata.llSerialNumber.trim()) {  //JPC 8/2/16 ID#32909
+                    this.checkDoubles(rowdata).then(rtn =>{
+                        this.checkDupCount(rtn, rowdata);                    
+                    });
                 }
-            }, 
-            onContentReady: ()=> {
-                this.onGridContentReady()
             }
-        };
+        }
+        result['onContentReady'] = () => {
+            this.onGridContentReady()
+        }
+        // let result = {
+        //     allowColumnResizing: true,
+        //     rowAlternationEnabled:true,
+        //     wordWrapEnabled: false,
+        //     bindingOptions: {
+        //         dataSource: 'vm.store',
+        //         'editing.allowUpdating': '!vm.isComplete && !vm.recordIsViewOnly'
+        //     },
+        //     columns:this.tcDetailService.getTcDetailsColumns(),
+        //     selection: {mode: 'single'},
+        //     paging:{pageSize:4},
+        //     onInitialized: (e) => {
+        //         $log.warn('Setting tc detail gridInstance to ', e.component);
+        //         this.gridInstance = e.component;
+        //     },
+        //     editing: {
+        //         mode: 'batch'  //mwi 4/29/2016 #32430 - changed from cell to batch so we don't lose changes when moving between grid pages
+        //     },
+        //     onSelectionChanged: (e) => {
+        //         this.rowSelectionChanged(e);
+        //     },
+        //     onEditorPreparing: (e) => {
+        //         this.setDropdowns(e);
+        //     },
+        //     onInitNewRow: (e) => {
+        //         this.setNewRowValues(e);
+        //     },
+        //     onRowUpdating: (e) =>{
+        //         this.rowUpdating(e);
+        //     },
+        //     onRowUpdated: (e) => {
+        //         if (!this.skipRowValidation) {
+        //             var rowdata = {};
+        //             $("#gridContainer").dxDataGrid('instance').byKey(e.key).then(result => {rowdata = result;});
+        //             if (rowdata.llSerialNumber.trim()) {  //JPC 8/2/16 ID#32909
+        //                 this.checkDoubles(rowdata).then(rtn =>{
+        //                     this.checkDupCount(rtn, rowdata);                    
+        //                 });
+        //             }
+        //         }
+        //     }, 
+        //     onContentReady: ()=> {
+        //         this.onGridContentReady()
+        //     }
+        // };
         return result;
     }
         

@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 
 import ipInspectionListComponent from './ipinspectionlist.component';
 import ipInspectionListService from './ipInspectionList.svc';
+import Grid from '../../grid/grid';
 
 let ipInspectionListModule = angular.module('ipinspectionlist', [
-	'ui.router','dx','ngSanitize','app.common'
+	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

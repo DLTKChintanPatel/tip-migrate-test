@@ -1,6 +1,6 @@
 <div class="container">
     <div class="row">
-        <div class="col-xs-9 h2 margin2">Nonconformance Status</div>
+        <div class="col-xs-9 h2 margin2">{{ vm.pingPong }} Nonconformance Status</div>
         <div class="col-xs-3">
             <div id="createNC" class="btn btn-default" ng-click="vm.clickCreateNonconformance()" ng-disabled="vm.isDisabledCreateNonconformance">Create NC</div>
         </div>
@@ -29,7 +29,8 @@
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <div id="gridContainer" dx-data-grid="vm.gridConfig"></div>
+            <!--<div id="gridContainer" dx-data-grid="vm.gridConfig"></div>-->
+            <tipgrid gridconfig="vm.gridConfig" results="vm.results"></tipgrid>       <!--Injecting Grid Directive-->
         </div>
     </div>
 </div>

@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
+import GridController from '../../grid/grid.controller';
 
 class NcReassignController extends NonConformanceController {
     constructor(ncReassignService, dataService, $state, $q, $stateParams, domain, $scope) {
@@ -37,16 +38,13 @@ class NcReassignController extends NonConformanceController {
         this.activate();
     }
     activate() {
-        this.gridConfiguration = {
-            bindingOptions: {
-                dataSource: 'vm.queryResults',
-                columns: 'vm.queryResultsColumns'
-            },
-
-            wordWrapEnabled: true,
-            rowAlternationEnabled: true,
-            onRowClick: function(selectedItems) {
-                $log.info('onRowClick', selectedItems);
+        this.gridConfiguration = new GridController().getGridDefaultConfig();
+        this.gridConfiguration['bindingOptions'] = {
+            dataSource: 'vm.queryResults' ,
+            columns: 'vm.queryResultsColumns'
+        }
+        this.gridConfiguration['onRowClick'] = (selectedItems) => {
+            $log.info('onRowClick', selectedItems);
                 const data = selectedItems.data;
                 if (angular.isDefined(data)) {
                     this.vm.resultParameters = {
@@ -55,19 +53,48 @@ class NcReassignController extends NonConformanceController {
                         approvalGroup: data.approvalGroup
                     };
                 }
-            },
-            selection: { mode: 'single' },
-            headerFilter: {
-                visible: true
-            },
-            paging: {
-                pageSize: 10
-            },
-            pager: {
-                showNavigationButtons: true,
-                allowedPageSizes: [10]
-            }
-        };
+        }
+        this.gridConfiguration['paging'] = {
+            pageSize: 10
+        }
+        this.gridConfiguration['pager'] = {
+            showNavigationButtons: true,
+            allowedPageSizes: [10]
+        }
+        this.gridConfiguration['headerFilter'] = {
+            visible: true
+        }
+        // this.gridConfiguration = {
+        //     bindingOptions: {
+        //         dataSource: 'vm.queryResults',
+        //         columns: 'vm.queryResultsColumns'
+        //     },
+
+        //     wordWrapEnabled: true,
+        //     rowAlternationEnabled: true,
+        //     onRowClick: function(selectedItems) {
+        //         $log.info('onRowClick', selectedItems);
+        //         const data = selectedItems.data;
+        //         if (angular.isDefined(data)) {
+        //             this.vm.resultParameters = {
+        //                 department: data.department,
+        //                 loginId: data.loginId,
+        //                 approvalGroup: data.approvalGroup
+        //             };
+        //         }
+        //     },
+        //     selection: { mode: 'single' },
+        //     headerFilter: {
+        //         visible: true
+        //     },
+        //     paging: {
+        //         pageSize: 10
+        //     },
+        //     pager: {
+        //         showNavigationButtons: true,
+        //         allowedPageSizes: [10]
+        //     }
+        // };
     }
     isPerson() {
         return angular.equals(this.searchContent, 'person');

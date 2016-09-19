@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+import GridController from '../grid/grid.controller';
 
 class WostatusController extends ComponentController {
     constructor (dataService, $state, $stateParams, $q, WOStatusService, $scope){
@@ -68,37 +69,53 @@ class WostatusController extends ComponentController {
                 dataField: 'whoModified',
                 caption: 'Revised By'
             }];
-
-            let result = {
-                bindingOptions: {
+            let result = new GridController().getGridDefaultConfig();
+            result['bindingOptions'] = {
                     dataSource: 'vm.gridDataSourceNonconformance' 
-                },
-                allowColumnReordering: true,
-                allowColumnResizing: true,
-                columns: gridColumns,
-                //dataSource: this.gridDataSourceNonconformance,
-                headerFilter: {
-                    visible: true
-                },
-                rowAlternationEnabled: true,
-                onRowClick: (e) => {
-                    this.clickNonconformance(e.data)
-                },
-                selection: { mode: 'single' },
-                // stateStoring: {
-                //     enabled: true,
-                //     type: 'localStorage',
-                //     storageKey: 'wo_noncon'
-                // },
-                pager: {
-                    showNavigationButtons: false,
-                    visible: true                
-                },
-                paging: {
+                }
+                result['columns'] = gridColumns;
+                result['onRowClick'] = (e) => {
+                    this.clickNonconformance(e.data);
+                }
+                result['pager'] = {
+                     showNavigationButtons: false,
+                     visible: true 
+                }
+                result['paging'] = {
                     pageSize: this.isSerailized == true ? 2 : 4
-                },
-                wordWrapEnabled: false
-            };
+                }
+                result['wordWrapEnabled'] = false;
+                
+            // let result = {
+            //     bindingOptions: {
+            //         dataSource: 'vm.gridDataSourceNonconformance' 
+            //     },
+            //     allowColumnReordering: true,
+            //     allowColumnResizing: true,
+            //     columns: gridColumns,
+            //     //dataSource: this.gridDataSourceNonconformance,
+            //     headerFilter: {
+            //         visible: true
+            //     },
+            //     rowAlternationEnabled: true,
+            //     onRowClick: (e) => {
+            //         this.clickNonconformance(e.data)
+            //     },
+            //     selection: { mode: 'single' },
+            //     // stateStoring: {
+            //     //     enabled: true,
+            //     //     type: 'localStorage',
+            //     //     storageKey: 'wo_noncon'
+            //     // },
+            //     pager: {
+            //         showNavigationButtons: false,
+            //         visible: true                
+            //     },
+            //     paging: {
+            //         pageSize: this.isSerailized == true ? 2 : 4
+            //     },
+            //     wordWrapEnabled: false
+            // };
             return result;
     }
 
@@ -157,31 +174,47 @@ class WostatusController extends ComponentController {
                 caption: 'NC Status'
             }
         ];
-        let result = {
-            bindingOptions: {
+            let result = new GridController().getGridDefaultConfig();
+            result['bindingOptions'] = {
                 dataSource: 'vm.gridDataSourceInspections' 
-            },            
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            columns: gridColumns,
-            headerFilter: { visible: true },
-            rowAlternationEnabled: true,
-            onRowClick: (e) => {
-                this.clickIPInspection(e.data)
-            },
-            selection: { mode: 'single' },
-            // stateStoring: { enabled: true,
-            //                 type: 'localStorage',
-            //                 storageKey: 'wo_insp' },
-            paging: { 
-                pageSize: this.isSerailized == true ? 2 : 4 
-            },
-            pager: {
-                showNavigationButtons: false,
-                visible: true                
-            },
-            wordWrapEnabled: false
-        };
+            }
+            result['columns'] = gridColumns;
+            result['onRowClick'] = (e) => {
+                this.clickIPInspection(e.data);
+            }
+            result['pager'] = {
+                    showNavigationButtons: false,
+                    visible: true 
+            }
+            result['paging'] = {
+                pageSize: this.isSerailized == true ? 2 : 4
+            }
+            result['wordWrapEnabled'] = false;
+        // let result = {
+        //     bindingOptions: {
+        //         dataSource: 'vm.gridDataSourceInspections' 
+        //     },            
+        //     allowColumnReordering: true,
+        //     allowColumnResizing: true,
+        //     columns: gridColumns,
+        //     headerFilter: { visible: true },
+        //     rowAlternationEnabled: true,
+        //     onRowClick: (e) => {
+        //         this.clickIPInspection(e.data)
+        //     },
+        //     selection: { mode: 'single' },
+        //     // stateStoring: { enabled: true,
+        //     //                 type: 'localStorage',
+        //     //                 storageKey: 'wo_insp' },
+        //     paging: { 
+        //         pageSize: this.isSerailized == true ? 2 : 4 
+        //     },
+        //     pager: {
+        //         showNavigationButtons: false,
+        //         visible: true                
+        //     },
+        //     wordWrapEnabled: false
+        // };
 
         return result;
     }
@@ -220,35 +253,51 @@ class WostatusController extends ComponentController {
                 visible: false                
             }
         ];
-        let result = {
-            bindingOptions: {
+            let result = new GridController().getGridDefaultConfig();
+            result['bindingOptions'] = {
                 dataSource: 'vm.gridDataSourceTrace' 
-            }, 
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            columns: gridColumns,
-            headerFilter: {
-                visible: true
-            },
-            rowAlternationEnabled: true,
-            onRowClick: (e) => {
-                this.clickTraceableConfig(e.data)
-            },
-            selection: { mode: 'single' },
-            // stateStoring: {
-            //     enabled: true,
-            //     type: 'localStorage',
-            //     storageKey: 'wo_trace'
-            // },
-            pager: {
-                showNavigationButtons: false,
-                visible: true                                       
-            },
-            paging: {
+            }
+            result['columns'] = gridColumns;
+            result['onRowClick'] = (e) => {
+                this.clickTraceableConfig(e.data);
+            }
+            result['pager'] = {
+                    showNavigationButtons: false,
+                    visible: true 
+            }
+            result['paging'] = {
                 pageSize: 2
-            },
-            wordWrapEnabled: false
-        };
+            }
+            result['wordWrapEnabled'] = false;
+        // let result = {
+        //     bindingOptions: {
+        //         dataSource: 'vm.gridDataSourceTrace' 
+        //     }, 
+        //     allowColumnReordering: true,
+        //     allowColumnResizing: true,
+        //     columns: gridColumns,
+        //     headerFilter: {
+        //         visible: true
+        //     },
+        //     rowAlternationEnabled: true,
+        //     onRowClick: (e) => {
+        //         this.clickTraceableConfig(e.data)
+        //     },
+        //     selection: { mode: 'single' },
+        //     // stateStoring: {
+        //     //     enabled: true,
+        //     //     type: 'localStorage',
+        //     //     storageKey: 'wo_trace'
+        //     // },
+        //     pager: {
+        //         showNavigationButtons: false,
+        //         visible: true                                       
+        //     },
+        //     paging: {
+        //         pageSize: 2
+        //     },
+        //     wordWrapEnabled: false
+        // };
 
         return result;
     }
