@@ -32,6 +32,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.logging.Level;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
@@ -74,8 +75,18 @@ public class UserService {
     @Autowired
     private ExportLicenseDAO exportLicenseDAO;
     
-	
+    private final AtomicLong loginSession = new AtomicLong(0);
+    
     final static Logger logger = LogManager.getLogger(UserService.class);
+    
+    private long getAndIncrementSession() {
+        long l = loginSession.getAndIncrement();
+        if (l < 0) {  //long increment will wrap around to MIN_VALUE which is less than 0. 
+            l = 0L;
+            loginSession.set(l); 
+        }
+        return l;             
+    }
     
     public List<GSkillsToEmp> getGSkillsToEmpList(String loginId, String businessUnit) {
         List<GSkillsToEmp> gSkillsToEmpList = userDAO.getGSkillsToEmpList( loginId,  businessUnit);
@@ -92,7 +103,7 @@ public class UserService {
 //            return userLoginResponseDTO;
 //        }
         
-        AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
+        AcIdSupplierRel acIdSupplierRel = null ;//new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
@@ -147,6 +158,11 @@ public class UserService {
         userLoginResponseDTO.setIsAuthenticated(true);
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
+        
+        //Log the successful login, generate a session and pass it to the client.
+        long currentSession = getAndIncrementSession();
+        userLoginResponseDTO.setLoginSessionID(currentSession);
+        logger.info(String.format("Log In: User = %s, Business Unit = %s, Machine = %s, Session = %s.", loginId, businessUnitName, client, currentSession));
 
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnitName);
                 
@@ -165,7 +181,7 @@ public class UserService {
             userLoginResponseDTO.setMessageType(licenseResponseDTO.getMessageType());
             userLoginResponseDTO.setMessage(resp);
             userLoginResponseDTO.setOverageDelayInseconds(licenseResponseDTO.getOverageDelayInSeconds());
-            System.out.println("License response message: " + resp);
+            logger.debug("License response message: " + resp);
             return userLoginResponseDTO;
         }
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
@@ -220,8 +236,8 @@ public class UserService {
         userLoginResponseDTO.setMasterBusinessUnit(gBusinessUnit.getParentBu() == null ? "" : gBusinessUnit.getParentBu());
         userLoginResponseDTO.setRestrictCustomer(acIdsBum.getRestrictCustomer());
         if(acIdSupplierRel != null) {
-        userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
-        userLoginResponseDTO.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
+            userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
+            userLoginResponseDTO.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
         }
         userLoginResponseDTO.setLoginId(loginId);
         
@@ -244,26 +260,28 @@ public class UserService {
             throw new Exception (ex.getMessage());
         }
         
-        // Initialize Export License
-        exportLicense.setLoginId(loginId);
-        exportLicense.setBusinessUnit(gBusinessUnit.getBusinessUnit());
-        exportLicense.setMasterBusinessUnit(gBusinessUnit.getParentBu());        
-        exportLicense.setActivateExportControl("T".equals(gSetup.getActivateExportControl()));
-        List<String> countryCodes = exportLicenseDAO.getLoginCountryCodes(loginId);
-        
-        List exportDetails = exportLicenseDAO.getLicenseDetails(gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
-        exportLicense.setLicenseDetails(exportDetails);
-                
-        Map<String, Boolean> countryMap = new HashMap();
-        for (String code : countryCodes) {
-            countryMap.put(code, true);
+        if (isPortal) { 
+            // Initialize Export License
+            exportLicense.setLoginId(loginId);
+            exportLicense.setBusinessUnit(gBusinessUnit.getBusinessUnit());
+            exportLicense.setMasterBusinessUnit(gBusinessUnit.getParentBu());        
+            exportLicense.setActivateExportControl("T".equals(gSetup.getActivateExportControl()));
+            List<String> countryCodes = exportLicenseDAO.getLoginCountryCodes(loginId);
+
+            List exportDetails = exportLicenseDAO.getLicenseDetails(gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
+            exportLicense.setLicenseDetails(exportDetails);
+
+            Map<String, Boolean> countryMap = new HashMap();
+            for (String code : countryCodes) {
+                countryMap.put(code, true);
+            }
+            exportLicense.setCountryCodeMap(countryMap);
+
+            Boolean propAttach = exportLicenseDAO.getAllowPropAttachments(loginId, gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
+            exportLicense.setAllowProprietary(propAttach);
+            Map<String, Boolean> partMap = new HashMap();
+            exportLicense.setPartNumberMap(partMap);
         }
-        exportLicense.setCountryCodeMap(countryMap);
-        
-        Boolean propAttach = exportLicenseDAO.getAllowPropAttachments(loginId, gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
-        exportLicense.setAllowProprietary(propAttach);
-        Map<String, Boolean> partMap = new HashMap();
-        exportLicense.setPartNumberMap(partMap);
                  
         return userLoginResponseDTO;
     }
@@ -302,6 +320,9 @@ public class UserService {
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
 
+        //Log the logout including the session id. 
+        logger.info(String.format("Log Out: User = %s, Business Unit = %s, Machine = %s, Session = %s.", loginId, businessUnitName, client, userLoginRequestDTO.getLoginSessionID()));       
+
         //mob: Added license verification and update GAudit
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
         licenseRequestDTO.setClient(client);
@@ -320,7 +341,7 @@ public class UserService {
             //Message Type: ERROR OR Warning as INFO
             userLoginResponseDTO.setMessageType(licenseResponseDTO.getMessageType());
             userLoginResponseDTO.setMessage(resp);
-            System.out.println("Logout response message: " + resp);
+            logger.debug("Logout response message: " + resp);
             return userLoginResponseDTO;
         }
 

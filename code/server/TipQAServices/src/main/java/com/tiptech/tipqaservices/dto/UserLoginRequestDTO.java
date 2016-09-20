@@ -7,6 +7,7 @@ public class UserLoginRequestDTO extends BaseDTO implements Serializable {
     private String loginId;
     private String password;
     private String businessUnit;
+    private String loginSessionID;
 
     public String getLoginId() {
         return loginId;
@@ -30,5 +31,13 @@ public class UserLoginRequestDTO extends BaseDTO implements Serializable {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getLoginSessionID() {
+        return loginSessionID;
+    }
+
+    public void setLoginSessionID(String loginSessionID) {
+        this.loginSessionID = loginSessionID;
     }
 }

@@ -16,6 +16,8 @@ import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.security.MessageDigest;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import sun.misc.BASE64Decoder;
 
 
@@ -38,7 +40,9 @@ public class LicenseService {
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
     public static final String TARGET_TIPQA_VERSION = "7.7.6"; 
     //public static final String TARGET_TIPQA_VERSION = "7.8.1";
-
+    
+    final static Logger logger = LogManager.getLogger(LicenseService.class);    
+    
     @Autowired
     private LicenseDAO licenseDAO;
 
@@ -152,8 +156,7 @@ public class LicenseService {
         Cipher cipher = Cipher.getInstance("Blowfish/ECB/NoPadding");  //ECB/PKCS5Padding
         cipher.init(Cipher.DECRYPT_MODE, secretKeySpec);
         byte[] b = new BASE64Decoder().decodeBuffer(licenseString);
-        System.out.println("BASE64Decoder=");
-        System.out.println((new String(b)));
+        logger.debug("BASE64Decoder=" + (new String(b)));
         byte[] c = cipher.doFinal(b);  //error is on cipher.doFinal
         return new String(c);
     }
@@ -260,7 +263,7 @@ public class LicenseService {
         resp = licenseDAO.syncAggregateHourlyAudit();
         sb.append("*Sync Aggregate Hourly Audit Counts: ").append(resp ? "Successful" : "Failed!").append(System.lineSeparator());
 
-        System.out.println(sb.toString());
+        logger.debug(sb.toString());
 
         //For debugging only---
         //str = sb + licenseInString + System.lineSeparator();

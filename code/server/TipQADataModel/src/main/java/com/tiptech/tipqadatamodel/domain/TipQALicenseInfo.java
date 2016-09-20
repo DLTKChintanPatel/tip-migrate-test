@@ -77,16 +77,16 @@ public class TipQALicenseInfo {
         
         //Remove Seed for date when we're comparing and displaying it
         long longDate = dateOffset - serialSeed;
-        System.out.println("longDate=" + longDate);
+        logger.debug("longDate=" + longDate);
 
         //Delphi's date as float is the number of days since Dec31'1899
         Date dateOfExpiration = getDateSince1900(longDate);
-        System.out.println("Date Of Expiration: " + dateOfExpiration);
+        logger.debug("Date Of Expiration: " + dateOfExpiration);
 
         qaLicense.expiration = dateOfExpiration;
 
         if (dateOfExpiration.after(new Date())) {
-            System.out.println("License date is valid");
+            logger.debug("License date is valid");
         }
     }
 
@@ -113,8 +113,8 @@ public class TipQALicenseInfo {
             String specChk = Long.toString(getCheckSum(qaLicense.licenseString3, "", 0, serialSeed));
             resp = (qaLicense.licenseString5.equals(specChk.substring(specChk.length()-1)));
         }
-        System.out.println("ModBitCheck=" + modBitCheck);
-        System.out.println(resp ? "License Is Valid!": "License is not Valid!!!");
+        logger.debug("ModBitCheck=" + modBitCheck);
+        logger.debug(resp ? "License Is Valid!": "License is not Valid!!!");
         
         return resp;
     }
