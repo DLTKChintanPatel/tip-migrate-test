@@ -200,11 +200,11 @@ class DataService {
     login(loginId, businessUnit) {
         return this.doPut('iframe/login', { "loginId": loginId, "businessUnit": businessUnit });
     }
-    logout(loginId, businessUnit, sync) {
+    logout(loginId, businessUnit, loginSessionID, sync) {
         if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            return this.doSyncPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit });
+            return this.doSyncPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
         } else {
-            return this.doPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit });
+            return this.doPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
         }
     }
 

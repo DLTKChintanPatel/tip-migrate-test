@@ -204,7 +204,7 @@ class ComponentController {
     logout(sync) {
         let user = this.getUser();
         $log.info("Logout");
-        this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), sync);
+        this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), sync);
     }
     
     cleanup(eventType) {
