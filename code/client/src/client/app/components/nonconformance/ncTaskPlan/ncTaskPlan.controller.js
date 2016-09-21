@@ -102,7 +102,7 @@ class NcTaskPlanController extends NonConformanceController {
         this.ncTaskPlanService = ncTaskPlanService;
         this.ncGridConfiguration = null;
         this.gridDataSourceConfiguration = null;
-        
+        this.gridContainer = 'gridContainer';
         //JPC 4/10/16 ID#31953 red-borders
         this.focusId = "";
         this.validations = {
@@ -261,38 +261,38 @@ class NcTaskPlanController extends NonConformanceController {
                 dataType: 'string'
             }
         ];
-        let result = new GridController().getGridDefaultConfig();
-        result['columnAutoWidth'] = true;
-        result['columns'] = gridColumns;
-        result['columnAutoWidth'] = true;
-        result['dataSource'] = this.gridDataSourceConfiguration;
-        result['editing'] = { mode: 'cell', allowUpdating: !this.recordIsViewOnly };
-        result['onCellClick'] = this.onCellClick;
-        result['onSelectionChanged'] = this.onSelectionChanged;
-        result['onContentReady'] = this.onContentReady;
-        result['onRowUpdated'] = this.rowUpdated;
-        result['onEditingStart'] = this.editingStart;
-        result['onCellPrepared'] = this.onCellPrepared;
-        result['paging'] = { pageSize: 5 };
-        result['selection'] = { mode: 'single' };
-        // const result = {
-        //     allowColumnReordering: true,
-        //     allowColumnResizing: true,
-        //     columnAutoWidth: true,
-        //     columns: gridColumns,
-        //     dataSource: this.gridDataSourceConfiguration,
-        //     editing: { mode: 'cell', allowUpdating: !this.recordIsViewOnly },
-        //     onCellClick: this.onCellClick,
-        //     onSelectionChanged: this.onSelectionChanged,
-        //     onContentReady: this.onContentReady,
-        //     onRowUpdated: this.rowUpdated,
-        //     onEditingStart: this.editingStart,
-        //     onCellPrepared: this.onCellPrepared,
-        //     paging: { pageSize: 5 },
-        //     //rowAlternationEnabled: true,
-        //     selection: { mode: 'single' },
-        //     wordWrapEnabled: true
-        // };
+        // let result = new GridController().getGridDefaultConfig();
+        // result['columnAutoWidth'] = true;
+        // result['columns'] = gridColumns;
+        // result['columnAutoWidth'] = true;
+        // result['dataSource'] = this.gridDataSourceConfiguration;
+        // result['editing'] = { mode: 'cell', allowUpdating: !this.recordIsViewOnly };
+        // result['onCellClick'] = this.onCellClick;
+        // result['onSelectionChanged'] = this.onSelectionChanged;
+        // result['onContentReady'] = this.onContentReady;
+        // result['onRowUpdated'] = this.rowUpdated;
+        // result['onEditingStart'] = this.editingStart;
+        // result['onCellPrepared'] = this.onCellPrepared;
+        // result['paging'] = { pageSize: 5 };
+        // result['selection'] = { mode: 'single' };
+        const result = {
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            columns: gridColumns,
+            dataSource: this.gridDataSourceConfiguration,
+            editing: { mode: 'cell', allowUpdating: !this.recordIsViewOnly },
+            onCellClick: this.onCellClick,
+            onSelectionChanged: this.onSelectionChanged,
+            onContentReady: this.onContentReady,
+            onRowUpdated: this.rowUpdated,
+            onEditingStart: this.editingStart,
+            onCellPrepared: this.onCellPrepared,
+            paging: { pageSize: 5 },
+            //rowAlternationEnabled: true,
+            selection: { mode: 'single' },
+            wordWrapEnabled: true
+        };
         return result;
     }
     

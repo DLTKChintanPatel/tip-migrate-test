@@ -4,10 +4,12 @@ import $log from 'hlog';
 import NonConformanceController from '../../nonconformance/nonconformance.controller';
 import lodash from 'lodash';
 import GridController from '../../grid/grid.controller';
+import { gridSelectRows ,gridSelectAll, gridDeselectRows, gridGetSelectedRowKeys} from '../../grid/grid.controller';
 
 class IpnccriteriaselectController extends NonConformanceController {
     constructor(dataService, $state, $stateParams, $q, domain, $scope) {
         super('ipnccriteriaselect', dataService, $state, $q, $scope);
+		this.gridContainer = 'gridContainer';
         this.dataService = dataService;
         this.entryStateParams = $stateParams.data;
         this.ipRecordData = $stateParams.data.ipRecordData;
@@ -43,7 +45,8 @@ class IpnccriteriaselectController extends NonConformanceController {
         } else {
             //JPC 3/14/16 ID#32159 Had to use this timeout solution with dxdatagrid version 15.2.5 and 15.2.7. With 15.2.4 the onInitialized event was used. 
             setTimeout(()=>{
-                $("#gridContainer").dxDataGrid('instance').selectAll();                       
+                gridSelectAll(this.gridContainer);
+                // $("#gridContainer").dxDataGrid('instance').selectAll();                       
             }, 250);             
         }   
     }
@@ -148,7 +151,8 @@ class IpnccriteriaselectController extends NonConformanceController {
                     keys.push(row.serialNumber);
                 }
             })
-            $("#gridContainer").dxDataGrid('instance').selectRows(keys, true);
+            gridSelectRows(this.gridContainer, keys, true);
+            // $("#gridContainer").dxDataGrid('instance').selectRows(keys, true);
         } else {
             this.searchRelations(keyList, e.currentDeselectedRowKeys);
             let keys = [];
@@ -157,7 +161,8 @@ class IpnccriteriaselectController extends NonConformanceController {
                     keys.push(row.serialNumber);
                 }
             })
-            $("#gridContainer").dxDataGrid('instance').deselectRows(keys, true);                    
+            gridDeselectRows(this.gridContainer, keys, true);
+            // $("#gridContainer").dxDataGrid('instance').deselectRows(keys, true);                    
         }
     }
     searchRelations(keyList, snList) {  //JPC 4/7/16 ID#31949 recurse through all relations.
@@ -191,7 +196,8 @@ class IpnccriteriaselectController extends NonConformanceController {
     }
     onclickCreateNC() {
         $log.info('Create NC Onclick');
-        let selectedKeys = $('#gridContainer').dxDataGrid('instance').getSelectedRowKeys();  //Only gives the Key row. 
+        let selectedKeys = gridGetSelectedRowKeys(this.gridContainer);  //Only gives the Key row. 
+        // let selectedKeys = $('#gridContainer').dxDataGrid('instance').getSelectedRowKeys();  //Only gives the Key row. 
         $log.info('Selected key row: ', selectedKeys);
         if (selectedKeys.length > 0) {            
             //Get the rest of the criteria rows from the serial key.

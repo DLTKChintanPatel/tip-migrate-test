@@ -10,8 +10,11 @@ let gridComponent = function(){
 		restrict: 'E',
 		controllerAs: 'vm',
 		scope: {
+			gridcontainer: '=',
 			gridconfig: '=',
-			results: '='
+			results: '=',
+			gridcolumns: '=',
+			gridcanedit: '='
 		},
 		bindToController: true
 	};

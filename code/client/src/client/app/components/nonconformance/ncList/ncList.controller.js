@@ -11,7 +11,7 @@ class NcListController extends NonConformanceController {
         this.dataservice = dataService;
         this.domain = domain;
         this.domain.clear();
-
+        this.gridContainer = 'gridContainer';
         this.results = null;
         this.gridInstance = null;
         this.selectedPartNumber = null;

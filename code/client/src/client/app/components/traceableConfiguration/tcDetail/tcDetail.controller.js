@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import GridController from '../../grid/grid.controller';
+import { gridOption, gridSaveEditData, gridGetSelectedRowsData, gridAddRow, getGridInstance, gridFilter, gridSelectRows, gridGetRowIndexByKey, gridByKey, gridEditCell} from '../../grid/grid.controller';
 
 class TcDetailController extends TraceableConfigurationController {
     constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig, $scope) {
@@ -17,7 +18,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
         this.recordIsViewOnly = true;
         this.showTCRemoveButton = true;
-        
+        this.gridContainer = 'gridContainer' //#33521
         this.upperLevelAttachSettings = {
             isViewOnly: false,
             moduleType: "SN",
@@ -106,7 +107,8 @@ class TcDetailController extends TraceableConfigurationController {
         if (eventType === "messageHandler") {
             super.cleanup();
             try {
-                $('#gridContainer').dxDataGrid('instance').saveEditData();
+                gridSaveEditData(this.gridContainer);
+                // $('#gridContainer').dxDataGrid('instance').saveEditData();
             } catch (e) {
                 $log.error('cleanup messageHandler: Error comitting grid change.',e);
             }              
@@ -121,7 +123,8 @@ class TcDetailController extends TraceableConfigurationController {
             else {
                 super.cleanup();
                 try {
-                    $('#gridContainer').dxDataGrid('instance').saveEditData();
+                    gridSaveEditData(this.gridContainer);
+                    // $('#gridContainer').dxDataGrid('instance').saveEditData();
                 } catch (e) {
                     $log.error('cleanup unloadHandler: Error comitting grid change.',e);
                 }                
@@ -155,7 +158,8 @@ class TcDetailController extends TraceableConfigurationController {
     
     clickDrillDown(){
         $log.info("clickDrillDown");
-        let queryData = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0];
+        // let queryData = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0];
+        let queryData = gridGetSelectedRowsData(this.gridContainer);
         if (angular.isObject(queryData)){                
             $log.info("clickDrillDown:queryData", queryData);
             this.unLockRecord();
@@ -168,24 +172,27 @@ class TcDetailController extends TraceableConfigurationController {
         
     clickComponentPlus(){
             $log.info("clickComponentPlus");
-            $('#gridContainer').dxDataGrid('instance').addRow();
+            // $('#gridContainer').dxDataGrid('instance').addRow();
+            gridAddRow(this.gridContainer);
             this.lowerLevelMemo = "";
             this.jumpToPage = true;
-            $('#gridContainer').dxDataGrid('instance').saveEditData();  //23430
+            // $('#gridContainer').dxDataGrid('instance').saveEditData();  //23430
+            gridSaveEditData(this.gridContainer);
     };
     
     clickComponentMinus(){
             $log.info("clickComponentMinus");
             this.rowWasDeleted = true;
             this.stopNav = true;
-            let dataGrid = $('#gridContainer').dxDataGrid('instance');
+            let dataGrid = getGridInstance(this.gridContainer);
+            // let dataGrid = $('#gridContainer').dxDataGrid('instance');
             let theKey = null;
             let indices = dataGrid.getSelectedRowKeys().map(function(key){
                 theKey = key;
                 return dataGrid.getRowIndexByKey(key);
             });
-            
-            $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0].isDeleted = true;
+            gridGetSelectedRowsData(this.gridContainer).isDeleted = true;
+            // $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0].isDeleted = true;
             //angular.merge(this.rowDelta, theKey);  
             dataGrid.deleteRow(indices[0]);
             dataGrid.saveEditData();
@@ -194,7 +201,8 @@ class TcDetailController extends TraceableConfigurationController {
      onGridContentReady(){
         $log.info("onGridContentReady");
         if (this.jumpToPage) {
-            let dataGrid = $('#gridContainer').dxDataGrid('instance');
+            let dataGrid = getGridInstance(this.gridContainer);
+            // let dataGrid = $('#gridContainer').dxDataGrid('instance');
             this.jumpToPage = false;
             let totalCount = dataGrid.totalCount() +1;
             let pageSize = dataGrid.pageSize();
@@ -208,10 +216,12 @@ class TcDetailController extends TraceableConfigurationController {
     traceToggle(e){
             $log.info("traceToggle Filter:e", e);
             if (e == 'Missing'){
-              $("#gridContainer").dxDataGrid('instance').filter(["Missing", "=", true]);
+              gridFilter(this.gridContainer, ["Missing", "=", true]);
+            //   $("#gridContainer").dxDataGrid('instance').filter(["Missing", "=", true]);
             }
             else{
-              $("#gridContainer").dxDataGrid('instance').filter(["Part Number", "startswith", this.componentPartNumberFilter]);                
+                gridFilter(this.gridContainer, ["Part Number", "startswith", this.componentPartNumberFilter]);
+            //   $("#gridContainer").dxDataGrid('instance').filter(["Part Number", "startswith", this.componentPartNumberFilter]);                
             }
     }
     
@@ -224,7 +234,8 @@ class TcDetailController extends TraceableConfigurationController {
     onLlCommentsChange(){
         $log.info("onLlCommentsChange");
         this.stopNav = true;
-        var data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
+        var data = gridGetSelectedRowsData(this.gridContainer);
+        // var data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
         $log.info("onLlCommentsChange:data", data);
         data.llcustText = this.lowerLevelMemo;
         data.isTextRevised = true;
@@ -233,7 +244,8 @@ class TcDetailController extends TraceableConfigurationController {
      
     onChange(){
             $log.info("onChange Filter");
-              $("#gridContainer").dxDataGrid('instance').filter(["Part Number", "startswith", this.componentPartNumberFilter]);
+            gridFilter(this.gridContainer, ["Part Number", "startswith", this.componentPartNumberFilter]);
+            //   $("#gridContainer").dxDataGrid('instance').filter(["Part Number", "startswith", this.componentPartNumberFilter]);
     }
 
 	//Merge in the work order, business unit and master business unit. 
@@ -299,8 +311,8 @@ class TcDetailController extends TraceableConfigurationController {
     clickNotValidDup(){
         $log.info('clickNotValidDup');
         angular.element('#validDup').modal('hide');
-        
-        $("#gridContainer").dxDataGrid('instance').selectRows(this.curEditRow, false);                
+        gridSelectRows(this.gridContainer, this.curEditRow, false);
+        // $("#gridContainer").dxDataGrid('instance').selectRows(this.curEditRow, false);                
     }
     
     clickContinueSave(){
@@ -416,10 +428,16 @@ class TcDetailController extends TraceableConfigurationController {
     }
     
     commitRowChangesForValidate() {
+        $log.info('commitRowChangesForValidate');
         this.skipRowValidation = true;  //Skip duplicate sn/pn check on row change.
-        $("#gridContainer").dxDataGrid('instance').saveEditData().then(()=>{
+        gridSaveEditData(this.gridContainer).then(()=>{
+            $log.info('gridSaveEditData: promise');
             this.skipRowValidation = false;
-        });          
+        });
+        // $("#gridContainer").dxDataGrid('instance').saveEditData().then(()=>{
+        //     console.log('result return');
+        //     this.skipRowValidation = false;
+        // });          
     }
 
     navBack() {
@@ -455,7 +473,8 @@ class TcDetailController extends TraceableConfigurationController {
         //     this.lowerLevelAttachSettings.viewingDoc = false;
         // }
         // else {
-            let data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
+            let data = gridGetSelectedRowsData(this.gridContainer);
+            // let data = $("#gridContainer").dxDataGrid('instance').getSelectedRowsData()[0];
             data.attachmentGrp = attachmentGrp;
             data.isModified = true;
             this.applyChanges(false);
@@ -572,7 +591,8 @@ class TcDetailController extends TraceableConfigurationController {
             }
         }, this);
         if (!cont){
-            $("#gridContainer").dxDataGrid('instance').selectRows(errorObj.id, false);                
+            gridSelectRows(this.gridContainer, errorObj.id, false);
+            // $("#gridContainer").dxDataGrid('instance').selectRows(errorObj.id, false);                
             angular.element('#warningMess').modal('show');
             this.successCheck = "F";                
         }
@@ -593,7 +613,8 @@ class TcDetailController extends TraceableConfigurationController {
         if (found){
             this.warningMessage = "You cannot have the upper level serial number and part number as a lower level serial number and part number.";
             this.successCheck = "F";
-            $("#gridContainer").dxDataGrid('instance').selectRows(itemFound.id, false);                
+            gridSelectRows(this.gridContainer, itemFound.id, false);
+            // $("#gridContainer").dxDataGrid('instance').selectRows(itemFound.id, false);                
             angular.element('#warningMess').modal('show');                 
         }
         return !found;
@@ -648,7 +669,8 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             }
         }
-        $("#gridContainer").dxDataGrid('instance').selectRows(e.row.key, false);                
+        gridSelectRows(this.gridContainer, e.row.key, false);
+        // $("#gridContainer").dxDataGrid('instance').selectRows(e.row.key, false);                
     }
     
     setNewRowValues(e){
@@ -697,8 +719,8 @@ class TcDetailController extends TraceableConfigurationController {
                 concat(" combination exceeded the maximum allowed of ").concat(maxDups);
             
             angular.element('#validDup').modal('show');
-
-            let grid = $("#gridContainer").dxDataGrid('instance');
+            let grid = getGridInstance(this.gridContainer);
+            // let grid = $("#gridContainer").dxDataGrid('instance');
             let key = grid.keyOf(rowdata);            
             this.curEditRow = key;
 
@@ -709,7 +731,8 @@ class TcDetailController extends TraceableConfigurationController {
     
     rowSelectionChanged(selectedItems){
         $log.info('onSelectionChanged', selectedItems);
-        $("#gridContainer").dxDataGrid('instance').saveEditData(); 
+        gridSaveEditData(this.gridContainer);
+        // $("#gridContainer").dxDataGrid('instance').saveEditData(); 
                        
         var data = selectedItems.selectedRowsData[0];
         if (angular.isObject(data)){
@@ -795,10 +818,13 @@ class TcDetailController extends TraceableConfigurationController {
                         e.cancel = true;
                         this.warningMessage = "Please enter a valid Part Number before continuing. Invalid Part Number:" + e.newData.llPartNumber;
                         this.successCheck = "F";
-                        angular.element('#warningMess').modal('show');                 
-                        $("#gridContainer").dxDataGrid('instance').selectRows(e.oldData.id, false);
-                        let row = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey(e.oldData.id);
-                        $("#gridContainer").dxDataGrid('instance').editCell(row, 'llPartNumber');
+                        angular.element('#warningMess').modal('show');
+                        gridSelectRows(this.gridContainer, e.oldData.id, false);
+                        // $("#gridContainer").dxDataGrid('instance').selectRows(e.oldData.id, false);
+                        let row = gridGetRowIndexByKey(this.gridContainer, e.oldData.id);
+                        // let row = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey(e.oldData.id);
+                        gridEditCell(this.gridContainer, row, 'llPartNumber');
+                        // $("#gridContainer").dxDataGrid('instance').editCell(row, 'llPartNumber');
                         //$("#gridContainer").dxDataGrid('instance').cellValue(row, 'llPartNumber', '');
                         
                         // this sort of works     
@@ -822,7 +848,8 @@ class TcDetailController extends TraceableConfigurationController {
         let result = new GridController().getGridDefaultConfig();
         result['wordWrapEnabled'] = false; 
         result['bindingOptions'] = {
-            dataSource: 'vm.store',
+            // dataSource: 'vm.store',  
+            dataSource: 'vm.results',   
             'editing.allowUpdating': '!vm.isComplete && !vm.recordIsViewOnly'
         }
         result['columns'] = this.tcDetailService.getTcDetailsColumns();
@@ -853,7 +880,8 @@ class TcDetailController extends TraceableConfigurationController {
         result['onRowUpdated'] = (e) => {
             if (!this.skipRowValidation) {
                 var rowdata = {};
-                $("#gridContainer").dxDataGrid('instance').byKey(e.key).then(result => {rowdata = result;});
+                gridByKey(this.gridContainer, e.key).then(result => {rowdata = result;});
+                // $("#gridContainer").dxDataGrid('instance').byKey(e.key).then(result => {rowdata = result;});
                 if (rowdata.llSerialNumber.trim()) {  //JPC 8/2/16 ID#32909
                     this.checkDoubles(rowdata).then(rtn =>{
                         this.checkDupCount(rtn, rowdata);                    
@@ -1078,7 +1106,8 @@ class TcDetailController extends TraceableConfigurationController {
                 key: "id"
             });
             //This is a hack.
-            $('#gridContainer').dxDataGrid('instance').option('dataSource', this.store);
+            gridOption(this.gridContainer, 'dataSource', this.store)
+            // $('#gridContainer').dxDataGrid('instance').option('dataSource', this.store);
 
             //$log.warn('data', data);
             this.getLevelComments(data.ulConfigMtsn) 

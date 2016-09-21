@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-
+import { gridOption } from '../grid/grid.controller';
 class WostatusController extends ComponentController {
     constructor (dataService, $state, $stateParams, $q, WOStatusService, $scope){
         super('wostatus', dataService, $state, $q, $scope);
@@ -20,6 +20,9 @@ class WostatusController extends ComponentController {
         this.gridIpInspectConfig = this.gridConfigurationInspections;
         this.gridNonconformanceConfig = this.gridConfigurationNonconformance;
         this.gridSourceTraceConfig = this.gridConfigurationTrace;
+        this.gridContainerInsp = 'gridContainerInsp';
+        this.gridContainerNC = 'gridContainerNC';
+        this.gridContainerTrace = 'gridContainerTrace';
         
         this.setViewAllAndQuery(true);  //Show All Operations
                     
@@ -71,7 +74,7 @@ class WostatusController extends ComponentController {
             }];
             let result = new GridController().getGridDefaultConfig();
             result['bindingOptions'] = {
-                    dataSource: 'vm.gridDataSourceNonconformance' 
+                    dataSource: 'vm.results' 
                 }
                 result['columns'] = gridColumns;
                 result['onRowClick'] = (e) => {
@@ -176,7 +179,7 @@ class WostatusController extends ComponentController {
         ];
             let result = new GridController().getGridDefaultConfig();
             result['bindingOptions'] = {
-                dataSource: 'vm.gridDataSourceInspections' 
+                dataSource: 'vm.results' 
             }
             result['columns'] = gridColumns;
             result['onRowClick'] = (e) => {
@@ -255,7 +258,7 @@ class WostatusController extends ComponentController {
         ];
             let result = new GridController().getGridDefaultConfig();
             result['bindingOptions'] = {
-                dataSource: 'vm.gridDataSourceTrace' 
+                dataSource: 'vm.results' 
             }
             result['columns'] = gridColumns;
             result['onRowClick'] = (e) => {
@@ -373,13 +376,17 @@ class WostatusController extends ComponentController {
              this.gridDataSourceTrace = {store: data.tc};
              
              if (angular.isArray(data.ip) && data.ip.length < 2) {
-                 $("#gridContainerInsp").dxDataGrid("instance").option('height', 120);                              
+                 //ID#33521
+                 gridOption(this.gridContainerInsp , 'height', 120);
+                //  $("#gridContainerInsp").dxDataGrid("instance").option('height', 120);                              
              }
              if (angular.isArray(data.nc) && data.nc.length < 2) {
-                 $("#gridContainerNC").dxDataGrid("instance").option('height', 120);                              
+                 gridOption(this.gridContainerNC, 'height', 120);
+                //  $("#gridContainerNC").dxDataGrid("instance").option('height', 120);                              
              }
              if (angular.isArray(data.tc) && data.tc.length < 2) {
-                 $("#gridContainerTrace").dxDataGrid("instance").option('height', 120);                              
+                gridOption(this.gridContainerTrace , 'height', 120);
+                //  $("#gridContainerTrace").dxDataGrid("instance").option('height', 120);                              
              }
          });
      }

@@ -939,7 +939,8 @@ class NcCreateController extends NonConformanceController {
         let useFactoryCode = useFctryStdDsp === 'T';
         var gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.standardDispData'
+            // dataSource: 'vm.standardDispData'
+            dataSource: 'vm.results'
         };
         gridConfig['columns'] = [
             {

@@ -34,13 +34,14 @@ class NcReassignController extends NonConformanceController {
         this.ncReassignService = ncReassignService;
         this.queryListTabActive = true;
         this.resultListTabActive = false;
-
+        this.gridContainer = 'gridContainer'
         this.activate();
     }
     activate() {
         this.gridConfiguration = new GridController().getGridDefaultConfig();
         this.gridConfiguration['bindingOptions'] = {
-            dataSource: 'vm.queryResults' ,
+            // dataSource: 'vm.queryResults' ,
+            dataSource: 'vm.results',
             columns: 'vm.queryResultsColumns'
         }
         this.gridConfiguration['onRowClick'] = (selectedItems) => {

@@ -11,15 +11,6 @@ import * as dx from 'DevExpress';
 let gridModule = angular.module('grid', [
     'ui.router', 'ui.bootstrap', 'app.common'
 ])
-    .config(($stateProvider, $urlRouterProvider)=>{
-        $urlRouterProvider.otherwise('/');
-
-        $stateProvider
-            .state('app.grid', {
-                url: '/grid',
-                template: '<grid></grid>'
-            });
-    })
-    .directive('tipgrid', gridComponent);
+.directive('tipgrid', gridComponent);
 
 export default gridModule;

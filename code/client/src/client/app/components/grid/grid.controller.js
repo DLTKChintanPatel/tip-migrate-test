@@ -27,4 +27,101 @@ class GridController{
     }
 }
 
+export function gridOption(containerName, gridProperty, gridPropertyValue) {
+    getGridInstance(containerName).option(gridProperty, gridPropertyValue);    
+};
+
+export function gridSaveEditData(containerName) {
+    $log.info('gridSaveEditData');
+    return getGridInstance(containerName).saveEditData();    
+};
+
+export function gridGetRow(containerName) {
+    return getGridInstance(containerName).saveEditData();    
+};
+
+export function gridGetSelectedRowsData(containerName) {
+    $log.info('gridGetSelectedRowsData');
+    return getGridInstance(containerName).getSelectedRowsData()[0];    
+};
+
+export function gridGetSelectedRowsDataAll(containerName) {
+    $log.info('gridGetSelectedRowsDataAll :'+getGridInstance(containerName).getSelectedRowsData());
+    return getGridInstance(containerName).getSelectedRowsData();    
+};
+
+export function gridAddRow(containerName) {
+    $log.info('gridAddRow');
+    getGridInstance(containerName).addRow();    
+};
+
+export function getGridInstance(containerName) {
+    $log.info('getGridInstance');
+    return $('#'+containerName).dxDataGrid('instance');    
+};
+
+export function gridFilter(containerName, filterCriteria) {
+    $log.info('gridFilter');
+    getGridInstance(containerName).filter(filterCriteria);    
+};
+
+export function gridClearFilter(containerName) {
+    $log.info('gridClearFilter');
+    getGridInstance(containerName).clearFilter();    
+};
+
+export function gridSelectRows(containerName, property, propertyValue) {
+    $log.info('gridSelectRows');
+    getGridInstance(containerName).selectRows(property, propertyValue);  
+};
+
+export function gridSelectRows2(containerName, property) {
+    $log.info('gridSelectRows2');
+    getGridInstance(containerName).selectRows(property);  
+};
+
+export function gridDeselectRows(containerName, property, propertyValue) {
+    $log.info('gridDeselectRows');
+    getGridInstance(containerName).deselectRows(property, propertyValue);  
+};
+
+export function gridGetSelectedRowKeys(containerName) {
+    $log.info('gridGetSelectedRowKeys');
+    return getGridInstance(containerName).getSelectedRowKeys();  
+};
+
+export function gridByKey(containerName, property) {
+    $log.info('gridByKey');
+    return getGridInstance(containerName).byKey(property);  
+};
+
+export function gridEditCell(containerName, property, propertyValue) {
+    $log.info('gridEditCell');
+    getGridInstance(containerName).editCell(property, propertyValue);
+};
+export function gridSelectAll(containerName) {
+    $log.info('gridSelectAll');
+    getGridInstance(containerName).selectAll();
+};
+export function gridSelectRowsByIndexes(containerName) {
+    $log.info('gridSelectRowsByIndexes');
+    getGridInstance(containerName).selectRowsByIndexes([0]);
+};
+export function gridPageIndex(containerName, pageNo) {
+    $log.info('gridPageIndex');
+    getGridInstance(containerName).pageIndex(pageNo);
+};
+
+export function gridGetRowIndexByKey(containerName, currentRow) {
+    $log.info('gridGetRowIndexByKey');
+    return getGridInstance(containerName).getRowIndexByKey(currentRow);
+};
+export function gridRefresh(containerName) {
+    $log.info('gridRefresh');
+    getGridInstance(containerName).refresh();
+};
+
+export function hideGridHeader(containerName) {
+    $('#'+containerName).find(".dx-datagrid-header-panel").hide();
+}
 export default GridController;

@@ -24,6 +24,7 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
             masterBusinessUnit: super.getUser().getUserData().masterBusinessUnit,
             searchItem: 0
         };        
+        this.gridContainer = 'gridContainer';
         this.getResults();
         super.activate();
     }// End of Constructor
@@ -55,7 +56,8 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
             ];
             let result = new GridController().getGridDefaultConfig();
             result['bindingOptions'] = {
-                dataSource: 'vm.queryResults' 
+                // dataSource: 'vm.queryResults'
+                dataSource: 'vm.results'  
             }
             result['columns'] = resultGridColumnDefinitions;
             result['paging'] = {

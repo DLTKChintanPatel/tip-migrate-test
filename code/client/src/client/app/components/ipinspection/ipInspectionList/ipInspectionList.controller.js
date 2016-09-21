@@ -9,7 +9,7 @@ class IpInspectionListController extends IpInspectionController {
         this.hidden = true;
         this.allSerialsHaveInspections = true;
         this.ipService = ipInspectionListService;
-
+        this.gridContainer = 'gridContainer';
         this.gridConfiguration = null;
         this.results = null;
         this.gridInstance = null;
@@ -25,7 +25,8 @@ class IpInspectionListController extends IpInspectionController {
         super.activate();
         this.gridConfiguration = new GridController().getGridDefaultConfig();
         this.gridConfiguration['bindingOptions'] = {
-            dataSource: 'vm.results.ipList' 
+            // dataSource: 'vm.results.ipList' 
+            dataSource: 'vm.results'
         }
         this.gridConfiguration['columns'] = this.ipService.getIpInspectionListingColumnDefinitions(this.isSerialized);
         this.gridConfiguration['onRowClick'] = (e) => {
@@ -38,7 +39,7 @@ class IpInspectionListController extends IpInspectionController {
                 $log.info('Setting gridInstance to ', e.component);
             this.gridInstance = e.component;
         }
-        this.gridConfiguration['onSelectionChanged'] = (selectedItemse) => {
+        this.gridConfiguration['onSelectionChanged'] = (selectedItems) => {
                 $log.info('onSelectionChanged');
             var data = selectedItems.selectedRowsData[0];
             this.selectedPartNumber = data.partNumber;

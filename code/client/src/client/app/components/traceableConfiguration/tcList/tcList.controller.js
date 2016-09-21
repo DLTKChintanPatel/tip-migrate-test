@@ -10,6 +10,7 @@ class TcListController extends TraceableConfigurationController {
         this.tcListService = tcListService;
 
         $log.info('tcList controller', $state.current);
+        this.gridContainer = 'gridContainer';
         this.gridConfiguration = null;
         this.results = null;
         this.gridInstance = null;
@@ -30,7 +31,8 @@ class TcListController extends TraceableConfigurationController {
         super.activate();
         this.gridConfiguration = new GridController().getGridDefaultConfig();
         this.gridConfiguration['bindingOptions'] = {
-            dataSource: 'vm.results.tclist'
+            // dataSource: 'vm.results.tclist'  //without tipgrid
+            dataSource: 'vm.results'    //with tipgrid
         }
         this.gridConfiguration['columns'] = this.tcListService.getTcListingColumnDefinitions()
         this.gridConfiguration['onRowClick'] = (e) => {
