@@ -3,7 +3,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import IpInspectionController from '../ipinspection.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowsDataAll, gridClearFilter, gridFilter, gridSelectRowsByIndexes, gridSaveEditData, getGridInstance, gridSelectRows, gridSelectRows2, gridOption, gridGetRowIndexByKey, gridRefresh, hideGridHeader, gridPageIndex} from '../../grid/grid.controller';
+import { gridGetSelectedRowsDataAll, gridClearFilter, gridFilter, gridSelectRowsByIndexes, gridSaveEditData, getGridInstance, gridSelectRows, gridSelectRowsNoPreserve, gridOption, gridGetRowIndexByKey, gridRefresh, hideGridHeader, gridPageIndex, gridDeleteRow} from '../../grid/grid.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -13,7 +13,7 @@ class IpinspectiondetailController extends IpInspectionController{
         this.instructions = "";
         this.inpsectionImage = TRANSPARENT_IMAGE;
         this.gridContainer = 'gridContainer';
-        this.CreateNcPromptGridContainer = 'CreateNcPromptGridContainer';
+        this.createNcPromptGridContainer = 'createNcPromptGridContainer';
         this.standardRemarkGridContainer = 'standardRemarkGridContainer';
         this.ipToolUsageGridContainer = 'ipToolUsageGridContainer';
         this.instructionAttachSettings = {
@@ -932,9 +932,8 @@ class IpinspectiondetailController extends IpInspectionController{
     deleteMeasurement() {
         //Calculate the minium number of rows for this currently selected criteria. if serialized skip preload type 1.
         //Find current row
-        let dataGrid = getGridInstance(this.gridContainer);
         // let dataGrid = $('#gridContainer').dxDataGrid('instance');
-        let rows = dataGrid.getSelectedRowsData();
+        let rows = gridGetSelectedRowsDataAll(this.gridContainer); //dataGrid.getSelectedRowsData();
         let selectedRow = rows[0];
         let numRows = this.getMeasurementQtyRows(selectedRow).numRows;
         let measurementRows = 0;
@@ -957,15 +956,14 @@ class IpinspectiondetailController extends IpInspectionController{
             };
             this.ipDetailService.deleteInspectionRow(deleteRequest);
 
-            let rowIndex = dataGrid.getRowIndexByKey(selectedRow);            
-            dataGrid.deleteRow(rowIndex);
-            dataGrid.saveEditData();
+            let rowIndex = gridGetRowIndexByKey(this.gridContainer, selectedRow); //dataGrid.getRowIndexByKey(selectedRow);            
+            gridDeleteRow(this.gridContainer, rowIndex);  //dataGrid.deleteRow(rowIndex);
+            gridSaveEditData(this.gridContainer);  //dataGrid.saveEditData();
             let indexes = [];
             indexes.push(rowIndex-1);
-            this.recalculateRowOrder();                      
-            dataGrid.refresh();
-            dataGrid.selectRowsByIndexes(indexes); 
-            
+            this.recalculateRowOrder();
+            gridRefresh(this.gridContainer);  //dataGrid.refresh();
+            gridSelectRowsByIndexes(this.gridContainer, indexes);  //dataGrid.selectRowsByIndexes(indexes);            
         } else {
             this.warningMessage = "The row cannot be deleted.";
             angular.element('#warningMess').modal('show');            
@@ -1679,7 +1677,8 @@ class IpinspectiondetailController extends IpInspectionController{
                 this.isRowUpdated = true;
                 this.warningMessage = "A Defect Code is required for this Criteria.";
                 setTimeout(()=>{  //This allows the first change row to finish before changing rows again.  
-                    $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
+                    gridSelectRows(this.gridContainer, e.key, false);
+                    //$("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
                 }, 100);
                 angular.element('#warningMess').modal('show');                        
             }
@@ -1688,9 +1687,8 @@ class IpinspectiondetailController extends IpInspectionController{
         this.changedRow = e.key;  //Since the key is the entire row.
     }
     validateDefectCodeEntry() {
-            let dataGrid = getGridInstance(this.gridContainer);
             // let dataGrid = $('#gridContainer').dxDataGrid('instance');
-            let rows = dataGrid.getSelectedRowsData();
+            let rows = gridGetSelectedRowsDataAll(this.gridContainer); //dataGrid.getSelectedRowsData();
             let selectedRow = rows[0];
             var currentDefectCode = selectedRow.defectCode ? selectedRow.defectCode : "";
  
@@ -2227,7 +2225,7 @@ class IpinspectiondetailController extends IpInspectionController{
             gridOption(this.gridContainer,'height', 420); 
             // $('#gridContainer').dxDataGrid('instance').option('height', 420);
             setTimeout(() => {
-                gridSelectRows2(this.gridContainer, ourRow.currentRow);
+                gridSelectRowsNoPreserve(this.gridContainer, ourRow.currentRow);
                 // $("#gridContainer").dxDataGrid('instance').selectRows(ourRow.currentRow);                       
             }, 250);
        } else {
@@ -2243,7 +2241,7 @@ class IpinspectiondetailController extends IpInspectionController{
             setTimeout(() => {
                 gridPageIndex(this.gridContainer, pageNo);
                 // $('#gridContainer').dxDataGrid('instance').pageIndex(pageNo);  
-                gridSelectRows2(this.gridContainer, ourRow.currentRow);      
+                gridSelectRowsNoPreserve(this.gridContainer, ourRow.currentRow);      
                 // $("#gridContainer").dxDataGrid('instance').selectRows(ourRow.currentRow);                       
             }, 250);
         }
@@ -2488,7 +2486,7 @@ class IpinspectiondetailController extends IpInspectionController{
 
         this.createNcPromptGridConfiguration = this.renderCreateNcPromptGrid();
         setTimeout(()=>{
-            gridSelectRowsByIndexes(this.CreateNcPromptGridContainer);
+            gridSelectRowsByIndexes(this.createNcPromptGridContainer);
             // $("#CreateNcPromptGridContainer").dxDataGrid('instance').selectRowsByIndexes(0);  
         }, 250); 
         angular.element('#CreateNcPrompt').modal('show');
@@ -2497,7 +2495,7 @@ class IpinspectiondetailController extends IpInspectionController{
     //get the NC data for the selected row and opent the ipnccriteriaselect screen in update mode
     addToExistingNc(){
         angular.element('#CreateNcPrompt').modal('hide');
-        let rows = gridGetSelectedRowsDataAll(this.CreateNcPromptGridContainer);
+        let rows = gridGetSelectedRowsDataAll(this.createNcPromptGridContainer);
         // let rows = $('#CreateNcPromptGridContainer').dxDataGrid('instance').getSelectedRowsData();
         let currentRow = rows[0];
         setTimeout(()=>{
@@ -2666,10 +2664,9 @@ class IpinspectiondetailController extends IpInspectionController{
     renderIPRecordToolsGrid() {
         var gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['bindingOptions'] = {
-            // dataSource: 'vm.standardRemarkData'
             dataSource: 'vm.results'
         }
-        gridConfig['columns'] = this.ipDetailService.getCreateNcPromptColumns();
+        gridConfig['columns'] = this.ipDetailService.getIpToolUsageColumns();
         gridConfig['columnAutoWidth'] = true;
         gridConfig['editing'] = {
             mode: 'cell',
@@ -2680,7 +2677,6 @@ class IpinspectiondetailController extends IpInspectionController{
         // var gridConfig = {
         //     bindingOptions: {
         //         // dataSource: 'vm.criteriaToolUsageData'
-        //         dataSource: 'vm.results'
         //     },
         //     columns: this.ipDetailService.getIpToolUsageColumns(),
         //     allowColumnReordering: true,

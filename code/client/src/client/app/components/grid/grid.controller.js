@@ -70,14 +70,14 @@ export function gridClearFilter(containerName) {
     getGridInstance(containerName).clearFilter();    
 };
 
-export function gridSelectRows(containerName, property, propertyValue) {
+export function gridSelectRows(containerName, keys, preserve) {
     $log.info('gridSelectRows');
-    getGridInstance(containerName).selectRows(property, propertyValue);  
+    getGridInstance(containerName).selectRows(keys, preserve);  
 };
 
-export function gridSelectRows2(containerName, property) {
-    $log.info('gridSelectRows2');
-    getGridInstance(containerName).selectRows(property);  
+export function gridSelectRowsNoPreserve(containerName, keys) {
+    $log.info('gridSelectRowsNoPreserve');
+    getGridInstance(containerName).selectRows(keys);  
 };
 
 export function gridDeselectRows(containerName, property, propertyValue) {
@@ -123,5 +123,9 @@ export function gridRefresh(containerName) {
 
 export function hideGridHeader(containerName) {
     $('#'+containerName).find(".dx-datagrid-header-panel").hide();
+}
+
+export function gridDeleteRow(containerName, rowIndex) {
+    getGridInstance(containerName).deleteRow(rowIndex);
 }
 export default GridController;
