@@ -52,7 +52,7 @@ public class ReceivingInspectionListingService {
             List<Object[]> receivingInspectionListings = inspectionDAO.getReceivingInspectionListingRecords(businessUnit, masterBusinessUnit, OrderNum, operation, stepOrder, subStepOrder, ipType, serialsStr.toString());
             List<IPInspectionListDTO> ipList = new ArrayList(receivingInspectionListings.size());
             for (Object[] inspection: receivingInspectionListings){
-                if (!exportLicenseSvc.exportRestricted((String)inspection[10], "", true)) {
+                if (!exportLicenseSvc.exportRestricted((String)inspection[10], "", false)) {
                     IPInspectionListDTO ipInspectionListDTO = new IPInspectionListDTO();
                     ipInspectionListDTO.setSerialNum((String)inspection[0]);
                     ipInspectionListDTO.setIspn((BigDecimal)inspection[1]);
