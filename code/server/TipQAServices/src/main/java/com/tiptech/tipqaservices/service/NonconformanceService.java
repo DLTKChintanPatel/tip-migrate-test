@@ -149,7 +149,7 @@ public class NonconformanceService {
         List<Nonconform> results = nonconformanceDAO.getPortalNonconformances(aPortalRequest, ncTypes);        
         List<PortalNonconformanceResponseDTO> nonconformanceList = new ArrayList(results.size());
         for (Nonconform nonconformance: results){
-            if (!exportLicenseSvc.exportRestricted(nonconformance.getNcPn(), "")) {            
+            if (!exportLicenseSvc.exportRestricted(nonconformance.getNcPn(), "", true)) {            
                 PortalNonconformanceResponseDTO response = new PortalNonconformanceResponseDTO();
                 response.setSiteCode(nonconformance.getSiteCode());
                 response.setBusinessUnit(nonconformance.getBusinessUnit());

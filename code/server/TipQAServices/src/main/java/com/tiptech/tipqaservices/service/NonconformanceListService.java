@@ -2,8 +2,10 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
+import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -15,6 +17,9 @@ public class NonconformanceListService {
     
     @Autowired
     private NonconformanceListDAO nonconformanceListDAO;
+    
+    @Autowired
+    private ExportLicenseService exportLicenseSvc;
     
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{      
         String atRework = request.getAtRework();
@@ -51,7 +56,15 @@ public class NonconformanceListService {
             serials = null;
         }
         NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
-        response.setNonconformanceList(nonconformanceListDAO.getNonconformanceList(atRework, businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum));
+//        response.setNonconformanceList(nonconformanceListDAO.getNonconformanceList(atRework, businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum));
+        List<NonconformanceListDTO> nonconformanceTempList = nonconformanceListDAO.getNonconformanceList(atRework, businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum);
+        List<NonconformanceListDTO> nonconformanceList = new ArrayList();
+        for(NonconformanceListDTO nonconformanceItem: nonconformanceTempList){
+            if (!exportLicenseSvc.exportRestricted(nonconformanceItem.getNcPn(), "", false)) {
+                nonconformanceList.add(nonconformanceItem);
+            }
+        }
+        response.setNonconformanceList(nonconformanceList); 
         return response;
     }
     //mwi 6/6/2016 #31965 - returns a list of open (have not been closed or voided) nonconformances

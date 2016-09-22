@@ -41,7 +41,7 @@ public class CorrectiveActionService {
         List<Correct> receivingCorrectiveActions = correctiveActionDAO.getPortalCorrectiveActions(dto, caTypes);
         List<PortalCorrectiveActionResponseDTO> receivingCorrectiveActionResponseDTOList = new ArrayList(receivingCorrectiveActions.size());
         for (Correct correct : receivingCorrectiveActions) {
-            if (!exportLicenseSvc.exportRestricted(correct.getCaPn(), "")) {
+            if (!exportLicenseSvc.exportRestricted(correct.getCaPn(), "", true)) {
                 PortalCorrectiveActionResponseDTO receivingCorrectiveActionResponseDTO = new PortalCorrectiveActionResponseDTO();
                 BeanUtils.copyProperties(receivingCorrectiveActionResponseDTO, correct);
                 receivingCorrectiveActionResponseDTOList.add(receivingCorrectiveActionResponseDTO);
