@@ -34,7 +34,7 @@ public class SupplierPartCertificationsService {
 
         List<SupplierPartCertificationsResponseDTO> partCertifications = new ArrayList(results.size());
         for (SrPnCert pnCert: results){
-            if (!exportLicenseSvc.exportRestricted(pnCert.getPartNumber(), "")) {            
+            if (!exportLicenseSvc.exportRestricted(pnCert.getPartNumber(), "", true)) {            
                 SupplierPartCertificationsResponseDTO responseDTO = new SupplierPartCertificationsResponseDTO();
                 responseDTO.setSiteCode(pnCert.getSiteCode());
                 responseDTO.setBusinessUnit(pnCert.getBusinessUnit());

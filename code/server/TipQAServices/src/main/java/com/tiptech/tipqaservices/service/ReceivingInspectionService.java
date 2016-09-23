@@ -49,7 +49,7 @@ public class ReceivingInspectionService {
                 recordStatus);
         List<ReceivingInspectionDTO> receivingInspectionDTOList = new ArrayList(receivingInspection.size());
         for (RiRecord rirecord : receivingInspection) {
-            if (!exportLicenseSvc.exportRestricted(rirecord.getPartNumber(), "")) {
+            if (!exportLicenseSvc.exportRestricted(rirecord.getPartNumber(), "", true)) {
                 ReceivingInspectionDTO receivingInspectionDTO = new ReceivingInspectionDTO();
                 BeanUtils.copyProperties(receivingInspectionDTO, rirecord);
                 receivingInspectionDTOList.add(receivingInspectionDTO);
