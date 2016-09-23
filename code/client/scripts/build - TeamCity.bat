@@ -8,6 +8,7 @@ REM sed -i "s#restServiceProvider.setBaseUrl('http://localhost:8080');#restServi
 del /Q .\product\*
 rem rmdir .\build /s /q
 rem echo %time%
+call node-sass --output-style compressed src/client/app/sass/app.scss > /src/client/app/app.css
 call jspm bundle-sfx src/client/bootstrap product/app.js --skip-source-maps
 REM run uglify for concatenation. 
 REM --minify --skip-source-maps
