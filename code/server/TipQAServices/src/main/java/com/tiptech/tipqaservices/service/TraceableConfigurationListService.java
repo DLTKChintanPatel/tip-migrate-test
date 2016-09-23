@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
@@ -65,6 +66,9 @@ public class TraceableConfigurationListService {
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private ExportLicenseService exportLicenseSvc;
 
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(TraceableConfigurationListRequestDTO request) throws Exception {
         String businessUnit = request.getBusinessUnit();
@@ -95,7 +99,15 @@ public class TraceableConfigurationListService {
             serials = null;
         }
         TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
-        response.setTCList(traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials));
+        //response.setTCList(traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials));
+        List<TraceableConfigurationListDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials);
+        List<TraceableConfigurationListDTO> tcList = new ArrayList();
+        for(TraceableConfigurationListDTO traceableConfigurationItem: tcTempList){
+            if (!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", false)) {
+                tcList.add(traceableConfigurationItem);
+            }
+        }
+        response.setTCList(tcList);
         return response;
     }
 

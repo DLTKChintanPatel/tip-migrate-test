@@ -2,9 +2,13 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
+import com.tiptech.tipqadatamodel.dto.WOIPRecordsDTO;
+import com.tiptech.tipqadatamodel.dto.WONCRecordsDTO;
+import com.tiptech.tipqadatamodel.dto.WOTCRecordsDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.WOStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WOStatusResponseDTO;
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -16,6 +20,9 @@ public class WOStatusService {
     
     @Autowired
     private WOStatusDAO woStatusDAO;
+    
+    @Autowired
+    private ExportLicenseService exportLicenseSvc;
     
     public WOStatusResponseDTO getWOStatus(WOStatusRequestDTO request) throws Exception{
         
@@ -76,9 +83,35 @@ public class WOStatusService {
         }
         //Build response DTO:
         WOStatusResponseDTO response = new WOStatusResponseDTO();
-        response.setIp(woStatusDAO.getWOIPRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));
-        response.setNc(woStatusDAO.getWONCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));
-        response.setTc(woStatusDAO.getWOTCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));
+        List<WOIPRecordsDTO> woIpTempList = woStatusDAO.getWOIPRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum);
+        List<WONCRecordsDTO> woNcTempList = woStatusDAO.getWONCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum);
+        List<WOTCRecordsDTO> woTcTempList = woStatusDAO.getWOTCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum);
+
+        
+        List<WOIPRecordsDTO> woIpList = new ArrayList();
+        List<WONCRecordsDTO> woNcList = new ArrayList();
+        List<WOTCRecordsDTO> woTcList = new ArrayList();
+        for(WOIPRecordsDTO woIpItem: woIpTempList){
+            if (!exportLicenseSvc.exportRestricted(woIpItem.getPartNumber(), "", false)) {
+                woIpList.add(woIpItem);
+            }
+        }
+
+        for(WONCRecordsDTO woNcItem: woNcTempList){
+            if (!exportLicenseSvc.exportRestricted(woNcItem.getNcPartNumber(), "", false)) {
+                woNcList.add(woNcItem);
+            }
+        }
+        
+        for(WOTCRecordsDTO woTcItem: woTcTempList){
+            if (!exportLicenseSvc.exportRestricted(woTcItem.getUlPartNumber(), "", false)) {
+                woTcList.add(woTcItem);
+            }
+        }
+        
+        response.setIp(woIpList);
+        response.setNc(woNcList);
+        response.setTc(woTcList);
         
         return response;
     }

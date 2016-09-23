@@ -25,6 +25,7 @@ public class WONCRecordsDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date ncDateCls;
     private String whoModified;
+    private String partNumber;
     
     public WONCRecordsDTO(){
        super();
@@ -123,5 +124,13 @@ public class WONCRecordsDTO {
 
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
+    }
+    
+    public void setNcPartNumber(String partNumber){
+        this.partNumber = partNumber;
+    }
+    
+    public String getNcPartNumber() {
+        return partNumber;
     }
 }
