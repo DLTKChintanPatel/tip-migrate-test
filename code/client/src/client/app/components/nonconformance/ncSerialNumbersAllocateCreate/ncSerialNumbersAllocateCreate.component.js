@@ -2,7 +2,6 @@
 
 import template from './ncSerialNumbersAllocateCreate.html!text';
 import controller from './ncSerialNumbersAllocateCreate.controller';
-import './ncSerialNumbersAllocateCreate.css!';
 
 let ncSerialNumbersAllocateCreateComponent = function(){
 	return {

@@ -2,7 +2,6 @@
 
 import template from './tcDeviceApproval.html!text';
 import controller from './tcDeviceApproval.controller';
-import './tcDeviceApproval.css!';
 
 let tcDeviceApprovalComponent = function(){
 	return {

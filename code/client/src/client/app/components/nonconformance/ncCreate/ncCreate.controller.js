@@ -1,11 +1,13 @@
 'use strict';
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
+const REST = new WeakMap();
 
 class NcCreateController extends NonConformanceController {
     constructor($state, $stateParams, NCCreateService, dataService, $q, $scope) {
         super('nccreate', dataService, $state, $q, $scope);
         
+        REST.set(this, dataService);   
         this.descriptionAttachSettings = {
             isViewOnly: false,
             moduleType: "NC",
@@ -329,6 +331,9 @@ class NcCreateController extends NonConformanceController {
         this.setupAttachBars(this.standardDispAttachSettings);
                                            
         super.activate();
+        this.vari;
+        this.vari = REST.get(this).returnLanguage();
+        // console.log(this.vari[0]); 
     }
     
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout

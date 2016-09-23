@@ -1,9 +1,9 @@
 <div class="container-fluid">
     <div class="row">
-        <div class="col-xs-8 h2 margin2">NC Letter Allocate/Unallocate Serial Numbers</div>
+        <div class="col-xs-8 h2 margin2" ng-attr-title="{{vm.vari[0].NC_LETTER_ALLOCATE_OR_UNALLOCATE_SERIAL_NUMBERS }}"><div class="fixed-length" style="width: 800px;">{{ vm.vari[0].NC_LETTER_ALLOCATE_OR_UNALLOCATE_SERIAL_NUMBERS }}</div></div>
         <div class="col-xs-4">
-            <button class="btn btn-default" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbers()">
-                All Serial Numbers
+            <button class="btn btn-default" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbers()" ng-attr-title="{{vm.vari[0].ALL_SERIAL_NUMBERS }}">
+                <div class="fixed-length" style="width: 120px;">{{ vm.vari[0].ALL_SERIAL_NUMBERS}}</div>
             </button>
         </div>
     </div>
@@ -25,15 +25,15 @@
         <div class='col-xs-7'>
         </div>
         <div class='col-xs-2'>
-            <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1">Previous</button>
+            <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1" ng-attr-title="{{vm.vari[0].PREVIOUS }}"><div class="fixed-length" style="width: 40px;">{{ vm.vari[0].PREVIOUS }}</div></button>
             {{vm.currentPage+1}}/{{vm.numberOfPages()}}
-            <button ng-disabled="vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1">
-                Next
+            <button ng-disabled="vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1" ng-attr-title="{{vm.vari[0].NEXT }}">
+                <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].NEXT }}</div>
             </button>
         </div>
         <div class='col-xs-3'>
-            <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]" ng-click="vm.onclickCancel()">Cancel</button>
-            <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]" ng-click="vm.onclickCreateNC()">Submit</button>
+            <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]" ng-click="vm.onclickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+            <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]" ng-click="vm.onclickCreateNC()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 70px;">{{ vm.vari[0].SUBMIT }}</div></button>
         </div>
     </div>
 </div>

@@ -21,10 +21,15 @@ import NonconformCloseRequestDto from '../../../common/dataservice/dataTransferO
 import NonconformProcessToCloseRequestDto from '../../../common/dataservice/dataTransferObject/NonconformProcessToCloseRequestDto';
 import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/NonconformanceGetRequestDto';
 import NonconformCloseSaveRequestDto from '../../../common/dataservice/dataTransferObject/nonconformCloseSaveRequestDto';
+const REST = new WeakMap();
 
 class NcClosureController extends NonConformanceController {
     constructor(dataService, $state, $q, domain, ncClosureService, $scope) {
         super('ncclosure', dataService, $state, $q, $scope);
+
+        REST.set(this, dataService); 
+        this.vari = REST.get(this).returnLanguage();
+        // console.log(this.vari[0]); 
         this.domain = domain;
         this.domain.dumpToLog();
 

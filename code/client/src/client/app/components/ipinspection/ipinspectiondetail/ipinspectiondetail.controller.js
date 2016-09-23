@@ -2,12 +2,15 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import IpInspectionController from '../ipinspection.controller';
-
+const REST = new WeakMap();
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 class IpinspectiondetailController extends IpInspectionController{
     constructor(ipDetailService, dataService, $state, $stateParams, $q, ipInspection, $scope) {
         super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true, $scope);
+
+        REST.set(this, dataService);
+        this.vari;
         this.instructions = "";
         this.inpsectionImage = TRANSPARENT_IMAGE;
 
@@ -2253,6 +2256,9 @@ class IpinspectiondetailController extends IpInspectionController{
                 //return this.gridConfiguration;
                 
                 this.setupRedborders();  //JPC 4/11/16 ID#31953 Setup red-border validations.
+                 
+                this.vari = REST.get(this).returnLanguage();
+                console.log(this.vari[0]); 
             });
 
     }

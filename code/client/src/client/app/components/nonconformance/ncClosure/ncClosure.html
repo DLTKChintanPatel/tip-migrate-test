@@ -1,19 +1,19 @@
 <div class="container">
     <div class="row form-inline first-row">
         <div class="col-sm-12">
-            <label for="">NC Number</label>
-            <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.ncNumber">
-            <label for="">NC Qty</label>
-            <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.ncQtyNc">
-            <label for="">NC Status</label>
-            <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.ncStatus">
+            <label for="" ng-attr-title="{{vm.vari[0].NC_NUMBER }}" style="margin-left:-0.5%;"><div class="ncNumber-fixed-length-label">{{ vm.vari[0].NC_NUMBER }}</div></label>
+            <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.ncNumber" ng-attr-title="{{vm.vari[0].NC_NUMBER }}">
+            <label for="" ng-attr-title="{{vm.vari[0].NC_QTY }}"><div class="ncQty-fixed-length-label">{{ vm.vari[0].NC_QTY }}</div></label>
+            <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.ncQtyNc" ng-attr-title="{{vm.vari[0].NC_QTY }}">
+            <label for="" ng-attr-title="{{vm.vari[0].NC_STATUS }}"><div class="ncStatus-fixed-length-label">{{ vm.vari[0].NC_STATUS }}</div></label>
+            <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.ncStatus" ng-attr-title="{{vm.vari[0].NC_STATUS }}">
             <div class="well">
-                <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.assignedTo">
-                <button class="btn" ng-click="vm.clickReassign()" ng-disabled="vm.isReassignDisabled || vm.recordIsViewOnly">Reassign</button>
+                <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.assignedTo" ng-attr-title="{{vm.vari[0].REASSIGN }}">
+                <button class="btn" ng-click="vm.clickReassign()" ng-disabled="vm.isReassignDisabled || vm.recordIsViewOnly" ng-attr-title="{{vm.vari[0].REASSIGN }}"><div class="reassign-fixed-length-label">{{ vm.vari[0].REASSIGN }}</div></button>
             </div>
-            <button class="btn" ng-click="vm.clickShowHeader()">Show Header</button>
-            <button class="btn" ng-click="vm.clickSave()">Save</button>
-            <button class="btn" ng-click="vm.clickProcess()" ng-disabled="vm.isProcessButtonDisabled || vm.recordIsViewOnly">Process</button>
+            <button class="btn" ng-click="vm.clickShowHeader()" ng-attr-title="{{vm.vari[0].SHOW_HEADER }}"><div class="showHeader-fixed-length-label">{{ vm.vari[0].SHOW_HEADER }}</div></button>
+            <button class="btn" ng-click="vm.clickSave()" ng-attr-title="{{vm.vari[0].SAVE }}"><div class="save-fixed-length-label">{{ vm.vari[0].SAVE }}</div></button>
+            <button class="btn" ng-click="vm.clickProcess()" ng-disabled="vm.isProcessButtonDisabled || vm.recordIsViewOnly" ng-attr-title="{{vm.vari[0].PROCESS }}"><div class="process-fixed-length-label">{{ vm.vari[0].PROCESS}}</div></button>
         </div>
     </div>
     <hr>
@@ -37,12 +37,12 @@
                 <div class="col-sm-7">
                     <div class="form-inline">
                         <div class="form-group form-group-sm">
-                            <label for="">Letter</label>
-                            <input readonly type="text" class="form-control input-sm input-width-xs" id="" placeholder="" ng-model="vm.letterCurrent">
+                            <label for="" ng-attr-title="{{vm.vari[0].LETTER }}"><div class="letter-fixed-length-label">{{ vm.vari[0].LETTER }}</div></label>
+                            <input readonly type="text" class="form-control input-sm input-width-xs" id="" placeholder="" ng-model="vm.letterCurrent" ng-attr-title="{{vm.vari[0].LETTER }}">
                         </div>
                         <div class="form-group form-group-sm">
-                            <label for="">Highest Letter</label>
-                            <input readonly type="text" class="input-sm form-control input-width-xs" id="" placeholder="" ng-model="vm.letterHighest">
+                            <label for="" ng-attr-title="{{vm.vari[0].HIGHEST_LETTER }}"><div class="highestLetter-fixed-length-label">{{ vm.vari[0].HIGHEST_LETTER }}</div></label>
+                            <input readonly type="text" class="input-sm form-control input-width-xs" id="" placeholder="" ng-model="vm.letterHighest" g-attr-title="{{vm.vari[0].HIGHEST_LETTER }}">
                         </div>
                     </div>
                 </div>
@@ -50,35 +50,35 @@
             <div class="row form-inline set-labelwidth-1">
                 <div class="col-sm-12">
                     <div class="form-group form-group-sm">
-                        <label class="control-label text-right">Quantity</label>
-                        <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.lhQuantity" style="width: 50px;">
-                        <label class="control-label text-right">Defect Quantity</label>
-                        <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.defectQuantity" style="width: 50px;">
+                        <label class="control-label text-right" ng-attr-title="{{vm.vari[0].QUANTITY }}"><div class="quantity-fixed-length-label">{{ vm.vari[0].QUANTITY }}</div></label>
+                        <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.lhQuantity" style="width: 50px;" ng-attr-title="{{vm.vari[0].QUANTITY }}">
+                        <label class="control-label text-right" ng-attr-title="{{vm.vari[0].DEFECT_QUANTITY }}"><div class="defectQuantity-fixed-length-label">{{ vm.vari[0].DEFECT_QUANTITY }}</div></label>
+                        <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.defectQuantity" style="width: 50px;" ng-attr-title="{{vm.vari[0].DEFECT_QUANTITY }}">
                     </div>
                 </div>
             </div>
             <div class="row form-inline set-labelwidth-1">
                 <div class="col-sm-12">
                     <div class="form-group form-group-sm">
-                        <label class="control-label text-right">Defect Code</label>
-                        <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.defectCode" style="width: 65px;">
-                        <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.defectCodeDescription" style="width: 246px;">
+                        <label class="control-label text-right " ng-attr-title="{{vm.vari[0].DEFECT_CODE }}"><div class="defectCode-fixed-length-label">{{ vm.vari[0].DEFECT_CODE }}</div></label>
+                        <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.defectCode" style="width: 65px;" ng-attr-title="{{vm.vari[0].DEFECT_CODE }}">
+                        <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.defectCodeDescription" style="width: 246px;" ng-attr-title="{{vm.vari[0].DEFECT_CODE }}">
                     </div>
                 </div>
             </div>
             <div class="row form-inline set-labelwidth-1">
                 <div class="col-sm-12">
                     <div class="form-group form-group-sm">
-                        <label class="control-label text-right">Defect Location</label>
-                        <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.defectLocation" style="width: 315px;">
+                        <label class="control-label text-right" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION }}"><div class="defectLocation-fixed-length-label">{{ vm.vari[0].DEFECT_LOCATION }}</div></label>
+                        <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.defectLocation" style="width: 315px;" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION }}">
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
                     <div class="form-group form-group-sm">
-                        <label for="">Nonconformance Description</label>
-                        <textarea type="" class="form-control input-sm" rows="2" id="" placeholder="" readonly ng-model="vm.ncDescription"></textarea>
+                        <label for="" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_DESCRIPTION }}"><div class="ncDescription-fixed-length-label">{{ vm.vari[0].NONCONFORMANCE_DESCRIPTION }}</div></label>
+                        <textarea type="" class="form-control input-sm" rows="2" id="" placeholder="" readonly ng-model="vm.ncDescription" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_DESCRIPTION }}"></textarea>
                     </div>
                 </div>
             </div>
@@ -92,32 +92,32 @@
                     <div class="well well-padding-sm">
                         <div class="form-horizontal">
                             <div class="form-group form-group-sm">
-                                <label class="col-sm-4 control-label">Component Part</label>
+                                <label class="col-sm-4 control-label" ng-attr-title="{{vm.vari[0].COMPONENT_PART }}"><div class="componentPart-fixed-length-label">{{ vm.vari[0].COMPONENT_PART }}</div></label>
                                 <div class="col-sm-8">
-                                    <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.componentPart">
+                                    <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.componentPart" ng-attr-title="{{vm.vari[0].COMPONENT_PART }}">
                                 </div>
                             </div>
                             <div class="form-group form-group-sm">
-                                <label class="col-sm-4 control-label">Component S/N</label>
+                                <label class="col-sm-4 control-label" ng-attr-title="{{vm.vari[0].COMPONENT_SN }}"><div class="componentSN-fixed-length-label">{{ vm.vari[0].COMPONENT_SN }}</div></label>
                                 <div class="col-sm-8">
-                                    <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.componentSerialNumber">
+                                    <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.componentSerialNumber" ng-attr-title="{{vm.vari[0].COMPONENT_SN }}">
                                 </div>
                             </div>
                             <div class="form-group form-group-sm">
-                                <label class="col-sm-4 control-label">Ref Designator</label>
+                                <label class="col-sm-4 control-label" ng-attr-title="{{vm.vari[0].REF_DESIGNATOR }}"><div class="rfDesignator-fixed-length-label">{{ vm.vari[0].REF_DESIGNATOR }}</div></label>
                                 <div class="col-sm-8">
-                                    <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.referenceDesignator">
+                                    <input readonly type="text" class="form-control input-sm" id="" placeholder="" ng-model="vm.referenceDesignator" ng-attr-title="{{vm.vari[0].REF_DESIGNATOR }}">
                                 </div>
                             </div>
 
                             <div class="form-group form-group-sm">
-                                <label class="col-sm-4 control-label" for="">NC Child</label>
+                                <label class="col-sm-4 control-label" for="" ng-attr-title="{{vm.vari[0].NC_CHILD }}"><div class="ncChild-fixed-length-label">{{ vm.vari[0].NC_CHILD}}</div></label>
                                 <div class="col-sm-3">
-                                    <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.ncChild">
+                                    <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.ncChild" ng-attr-title="{{vm.vari[0].NC_CHILD }}">
                                 </div>
-                                <label class="col-sm-2 control-label" for="">Status</label>
+                                <label class="col-sm-2 control-label" for="" ng-attr-title="{{vm.vari[0].STATUS }}"><div class="status-fixed-length-label">{{ vm.vari[0].STATUS }}</div></label>
                                 <div class="col-sm-3">
-                                    <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.status">
+                                    <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.status" ng-attr-title="{{vm.vari[0].STATUS }}">
                                 </div>
                             </div>
                         </div>
@@ -157,49 +157,49 @@
                         <div class="col-sm-1">1</div>
                     </div>-->
                     <div class="form-group form-group-sm">
-                        <label class="col-sm-3 control-label form-group text-right" for="">Disp Qty</label>
+                        <label class="col-sm-3 control-label form-group text-right" for="" ng-attr-title="{{vm.vari[0].DISP_QTY }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].DISP_QTY }}</div></label>
                         <div class="col-sm-3">
-                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.dispQty">
+                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.dispQty" ng-attr-title="{{vm.vari[0].DISP_QTY }}">
                         </div>
-                        <label class="col-sm-3 control-label form-group-sm text-right" for="" style="padding-left: 0px; padding-right: 0px;">Cost of Quality</label>
+                        <label class="col-sm-3 control-label form-group-sm text-right" for="" style="padding-left: 0px; padding-right: 0px;" ng-attr-title="{{vm.vari[0].COST_OF_QUALITY }}"><div class="fixed-length" style="width: 100px;">{{ vm.vari[0].COST_OF_QUALITY }}</div></label>
                         <div class="col-sm-3">
-                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.costOfQuality">
+                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.costOfQuality" ng-attr-title="{{vm.vari[0].COST_OF_QUALITY }}">
                         </div>
                     </div>
                     <div class="form-group form-group-sm">
-                        <label class="col-sm-3 control-label form-group text-right" for="">Disposition</label>
+                        <label class="col-sm-3 control-label form-group text-right" for="" ng-attr-title="{{vm.vari[0].DISPOSITION }}"><div class="fixed-length" style="width: 65px;">{{ vm.vari[0].DISPOSITION }}</div></label>
                         <div class="col-sm-3">
-                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.dispositionCode">
+                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.dispositionCode" ng-attr-title="{{vm.vari[0].DISPOSITION }}">
                         </div>
                         <div class="col-sm-6">
-                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.dispositionCauseDescription">
+                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.dispositionCauseDescription" ng-attr-title="{{vm.vari[0].DISPOSITION }}">
                         </div>
                     </div>
                     <div class="form-group form-group-sm">
-                        <label class="col-sm-3 control-label form-group text-right" for="">Cause</label>
+                        <label class="col-sm-3 control-label form-group text-right" for="" ng-attr-title="{{vm.vari[0].CAUSE }}"><div class="fixed-length" style="width: 35px;">{{ vm.vari[0].CAUSE }}</div></label>
                         <div class="col-sm-3">
-                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.causeCode">
+                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.causeCode" ng-attr-title="{{vm.vari[0].CAUSE }}">
                         </div>
                         <div class="col-sm-5">
-                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.causeDescription">
+                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.causeDescription" ng-attr-title="{{vm.vari[0].CAUSE }}">
                         </div>
                     </div>
                     <div class="form-group form-group-sm">
-                        <label class="col-sm-6 control-label form-group text-right" for="">Physical Quantity</label>
+                        <label class="col-sm-6 control-label form-group text-right" for="" ng-attr-title="{{vm.vari[0].PHYSICAL_QUANTITY }}"><div class="fixed-length" style="width: 100px; margin-left: 22%;">{{ vm.vari[0].PHYSICAL_QUANTITY}}</div></label>
                         <div class="col-sm-3">
-                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.physicalQuantity">
+                            <input readonly class="form-control" type="text" id="" placeholder="" ng-model="vm.physicalQuantity" ng-attr-title="{{vm.vari[0].PHYSICAL_QUANTITY }}">
                         </div>
                     </div>
                 </div>
                 <div class="col-sm-3">
                     <div class="row">
                         <div class="col-sm12">
-                            <button class="btn btn-wordwrap" ng-click="vm.clickSerialNumber()" style="width: 100px" ng-show="vm.isSerialized">Serial Numbers</button>
+                            <button class="btn btn-wordwrap" ng-click="vm.clickSerialNumber()" style="width: 117px" ng-show="vm.isSerialized" ng-attr-title="{{vm.vari[0].SERIAL_NUMBERS }}"><div class="fixed-length" style="width: 100px;">{{ vm.vari[0].SERIAL_NUMBERS }}</div></button>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm12">
-                            <button class="btn" ng-click="vm.clickTaskPlan()" ng-hide="vm.isTaskPlanHidden">Task Plan</button>
+                            <button class="btn" ng-click="vm.clickTaskPlan()" ng-hide="vm.isTaskPlanHidden" ng-attr-title="{{vm.vari[0].TASK_PLAN }}"><div class="fixed-length" style="width: 70px;">{{ vm.vari[0].TASK_PLAN }}</div></button>
                         </div>
                     </div>
                 </div>
@@ -208,8 +208,8 @@
 
             <div class="row">
                 <div class="col-sm-12 no-pad-left">
-                    <label for="">Disposition Instructions</label>
-                    <textarea type="" class="form-control input-sm" rows="3" id="" placeholder="" readonly ng-model="vm.dispositionInstructions"></textarea>
+                    <label for="" ng-attr-title="{{vm.vari[0].DISPOSITION_INSTRUCTIONS }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].DISPOSITION_INSTRUCTIONS }}</div></label>
+                    <textarea type="" class="form-control input-sm" rows="3" id="" placeholder="" readonly ng-model="vm.dispositionInstructions" ng-attr-title="{{vm.vari[0].DISPOSITION_INSTRUCTIONS }}"></textarea>
                 </div>
             </div>
             <div class="row">
@@ -219,7 +219,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12 no-pad-left">
-                    <label for="" ng-class="{'invalid-label': vm.validations.closureComments.invalid}">Closure Comments</label>
+                    <label for="" ng-class="{'invalid-label': vm.validations.closureComments.invalid}" ng-attr-title="{{vm.vari[0].CLOSURE_COMMENTS }}"><div class="fixed-length" style="width: 110px;">{{ vm.vari[0].CLOSURE_COMMENTS }}</div></label>
                     <textarea type="" class="form-control input-sm" rows="3" id="closureComments" placeholder="" ng-model="vm.closureComments" 
                         ng-class="{'required-field': vm.validations.closureComments.required}" ng-readonly="vm.isClosureCommentsReadonly || vm.recordIsViewOnly"
                         ng-attr-title="{{vm.validations.closureComments.tooltip}}"></textarea>
@@ -241,7 +241,7 @@
                 {{vm.userMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.clickHideMessage()">OK</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideMessage()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width:30px;">OK</div></button>
             </div>
         </div>
     </div>

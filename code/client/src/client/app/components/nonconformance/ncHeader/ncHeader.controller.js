@@ -2,10 +2,13 @@
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
+const REST = new WeakMap();
 
 class NcHeaderController extends NonConformanceController {
     constructor(dataService, $state, $q, $stateParams, domain, $scope) {
         super('ncHeader', dataService, $state, $q, $scope);
+
+        REST.set(this, dataService);   
         this.name = 'ncHeader';
         this.$state = $state;
         this.$stateParams = $stateParams;
@@ -64,6 +67,9 @@ class NcHeaderController extends NonConformanceController {
         this.isSerialized = this.serialNumbers && this.serialNumbers.length > 0;
 
         super.activate();
+
+        this.vari = REST.get(this).returnLanguage();
+        // console.log(this.vari[0]); 
     }
     onclickReassign(selecteditems) {
         $log.info('Reassign Onclick');

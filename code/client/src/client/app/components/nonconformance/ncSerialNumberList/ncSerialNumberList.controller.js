@@ -5,10 +5,13 @@
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
+const REST = new WeakMap();
 
 class NcSerialNumberListController extends NonConformanceController {
     constructor($state, $stateParams, dataService, $q, domain, $scope) {
         super(name, dataService, $state, $q, $scope);
+
+        REST.set(this, dataService); 
         this.domain = domain;
         this.currentPage = 0;
         this.pageSize = 50;
@@ -21,6 +24,8 @@ class NcSerialNumberListController extends NonConformanceController {
         this.ncCreateObj = $stateParams.ncCreateObj;
         this.ncStatus = $stateParams.ncStatus.toLowerCase();
         $log.info('NcSerialNumberListController: [serialNumberList, ncStatus]', [this.serialNumberList, this.ncStatus]);
+        this.vari = REST.get(this).returnLanguage();
+        // console.log(this.vari[0]); 
     }
     numberOfPages() {
         $log.info('number of pages called');

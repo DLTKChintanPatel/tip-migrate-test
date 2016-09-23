@@ -3,17 +3,17 @@
         <div class="col-sm-6">
             <form class="form-horizontal">
                 <div class="form-group form-group-sm">
-                    <label for="" class="col-sm-3 control-label">Serial Number</label>
+                    <label for="" class="col-sm-3 control-label" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER }}"><div class="fixed-length" style="width: 90px;">{{ vm.vari[0].SERIAL_NUMBER }}:</div></label>
                     <div class="col-sm-4">
                         <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.serialNumber">
                     </div>
-                    <label for="" class="col-sm-2 control-label">Operation Code</label>
+                    <label for="" class="col-sm-2 control-label" ng-attr-title="{{vm.vari[0].OPERATION_CODE }}"><div class="fixed-length" style="width: 95px;margin-left:-30%;">{{ vm.vari[0].OPERATION_CODE }}</div></label>
                     <div class="col-sm-3">
                         <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.operation">
                     </div>
                 </div>
                 <div class="form-group form-group-sm">
-                    <label for="" class="col-sm-3 control-label">Part Number</label>
+                    <label for="" class="col-sm-3 control-label" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length" style="width: 80px;">{{ vm.vari[0].PART_NUMBER }}</div></label>
                     <div class="col-sm-9">
                         <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.partNumber">
                     </div>
@@ -21,13 +21,13 @@
             </form>
         </div>
         <div class="col-sm-6">
-            <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickViewConfiguration()">View Configuration</button>
+            <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickViewConfiguration()" ng-attr-title="{{vm.vari[0].VIEW_CONFIGURATION }}"><div class="fixed-length" style="width: 120px;">{{ vm.vari[0].VIEW_CONFIGURATION }}</div></button>
             <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickFirst()"><span class='glyphicon glyphicon-step-backward '></span></button>
             <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickPrevious()"><span class='glyphicon glyphicon-backward '></span></button>
             <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickNext()"><span class='glyphicon glyphicon-forward '></span></button>
             <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickLast()"><span class='glyphicon glyphicon-step-forward '></span></button>
 
-            <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickSave()">Save</button>
+            <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickSave()" ng-attr-title="{{vm.vari[0].SAVE }}"><div class="fixed-length" style="width: 35px;">{{ vm.vari[0].SAVE }}</div></button>
         </div>
     </div>
     <hr>
@@ -39,7 +39,7 @@
                         <div class="col-sm-12">
                             <form>
                                 <div class="form-group form-group-sm">
-                                    <label for="">Upper Level Comments</label>
+                                    <label for="" ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].UPPER_LEVEL_COMMENTS }}</div></label>
                                     <textarea type="text" class="form-control" id="" placeholder="" rows="2" ng-disabled="vm.isComplete || vm.recordIsViewOnly" 
                                         ng-change="vm.onUlCommentsChange()" ng-model="vm.upperLevelComments"></textarea>
                                 </div>
@@ -56,12 +56,12 @@
                     <div class="row">
                         <div class="col-sm-7">
                             <div id="traceabilityFilter">
-                                <label>Traceability Filter</label>
-                                <label class="radio-inline">
-                                    <input type="radio" name="inlineRadioOptions" id="missing" value="Missing" ng-click="vm.traceToggle('Missing')" > Missing
+                                <label ng-attr-title="{{vm.vari[0].TRACEABILITY_FILTER }}"><div class="fixed-length" style="width: 102px;">{{ vm.vari[0].TRACEABILITY_FILTER }}</div></label>
+                                <label class="radio-inline" ng-attr-title="{{vm.vari[0].MISSING }}">
+                                    <input type="radio" name="inlineRadioOptions" id="missing" value="Missing" ng-click="vm.traceToggle('Missing')" ><div class="fixed-length" style="width: 50px;"> {{ vm.vari[0].MISSING }}</div>
                                 </label>
-                                <label class="radio-inline">
-                                    <input type="radio" name="inlineRadioOptions" id="allRows" value="AllRows" ng-click="vm.traceToggle('All')" checked> All Rows
+                                <label class="radio-inline" ng-attr-title="{{vm.vari[0].ALL_ROWS }}">
+                                    <input type="radio" name="inlineRadioOptions" id="allRows" value="AllRows" ng-click="vm.traceToggle('All')" checked > <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].ALL_ROWS}}</div>
                                 </label>
                             </div>
                         </div>
@@ -70,23 +70,23 @@
                                 <div class="row">
                                     <div class="col-sm-12">
                                         <div class="checkbox-inline readonly">
-                                            <label>
-                                                <input type="checkbox" value="" disabled ng-model="vm.isComplete">
-                                                Complete
+                                            <label ng-attr-title="{{vm.vari[0].COMPLETE }}">
+                                                <input type="checkbox" value="" disabled ng-model="vm.isComplete" >
+                                                <div class="fixed-length" style="width: 56px;display:inline">{{ vm.vari[0].COMPLETE }}</div>
                                             </label>
                                         </div>
                                         <div class="checkbox-inline readonly">
-                                            <label>
-                                                <input type="checkbox" value="" disabled ng-model="vm.isDeviceApproval">
-                                                Device Approval
+                                            <label ng-attr-title="{{vm.vari[0].DEVICE_APPROVAL }}">
+                                                <input type="checkbox" value="" disabled ng-model="vm.isDeviceApproval" >
+                                                <div class="fixed-length" style="width: 95px;">{{ vm.vari[0].DEVICE_APPROVAL }}</div>
                                             </label>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-12">
-                                        <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.completable || vm.recordIsViewOnly" data-toggle="modal" data-target="#myModal" ng-click="vm.clickComplete()">Complete</button>
-                                        <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.approvalAllowed || vm.recordIsViewOnly" ng-click="vm.clickApproval()">Approval</button>
+                                        <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.completable || vm.recordIsViewOnly" data-toggle="modal" data-target="#myModal" ng-click="vm.clickComplete()" ng-attr-title="{{vm.vari[0].COMPLETE  }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].COMPLETE }}</div></button>
+                                        <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.approvalAllowed || vm.recordIsViewOnly" ng-click="vm.clickApproval()" ng-attr-title="{{vm.vari[0].APPROVAL }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].APPROVAL }}</div></button>
                                     </div>
                                 </div>
                             </div>
@@ -109,13 +109,13 @@
             </form>
         </div>
         <div class="col-sm-4">
-            <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickDrillUp()">Drill Up</button>
-            <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickDrillDown()">Drill Down</button>
-            <button type="button" class="btn btn-default btn-sm btn-wordwrap" ng-disabled="!vm.stopNav || vm.recordIsViewOnly" ng-click="vm.clickApplyChanges()">Apply Changes</button>
+            <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickDrillUp()" ng-attr-title="{{vm.vari[0].DRILL_UP }}"><div class="fixed-length" style="width: 65px;">{{ vm.vari[0].DRILL_UP }}</div></button>
+            <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickDrillDown()" ng-attr-title="{{vm.vari[0].DRILL_DOWN }}"><div class="fixed-length" style="width: 70px;">{{ vm.vari[0].DRILL_DOWN }}</div></button>
+            <button type="button" class="btn btn-default btn-sm btn-wordwrap" ng-disabled="!vm.stopNav || vm.recordIsViewOnly" ng-click="vm.clickApplyChanges()" ng-attr-title="{{vm.vari[0].APPLY_CHANGES }}"><div class="fixed-length" style="width: 85px;">{{ vm.vari[0].APPLY_CHANGES }}</div></button>
         </div>
         <div class="col-sm-4">
             <div class="well">
-                <span>Component: Add/Remove</span>
+                <span ><div class="fixed-length" style="width: 70px;display:inline" ng-attr-title="{{vm.vari[0].COMPONENT }}">{{ vm.vari[0].COMPONENT }}:</div> <div class="fixed-length" style="width: 95px;display:inline" ng-attr-title="{{vm.vari[0].ADD_OR_REMOVE  }}">{{ vm.vari[0].ADD_OR_REMOVE }}</div></span>
                 <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.allowInsertNewRows || vm.recordIsViewOnly" ng-click="vm.clickComponentPlus()">
                     <span class='glyphicon glyphicon-plus'></span>
                 </button>
@@ -132,7 +132,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <label for="">Lower Level Comments</label>
+            <label for="" ng-attr-title="{{vm.vari[0].LOWER_LEVEL_COMMENTS }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].LOWER_LEVEL_COMMENTS }}</div></label>
             <textarea class="form-control" rows="1"  ng-disabled="!vm.lowerLevelCommentsEditable || vm.isComplete || vm.recordIsViewOnly"  ng-model="vm.lowerLevelMemo" ng-change="vm.onLlCommentsChange()"></textarea>
         </div>
     </div>
@@ -147,12 +147,12 @@
 <div class="modal fade" id="DeviceApprovalQuestion" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <div class="modal-body">
-                The Configuration has been Completed. Do you wish to Approve the Device History?
+            <div class="modal-body" >
+                <div class="fixed-length" style="width: 750px;" ng-attr-title="{{vm.vari[0].THE_CONFIGURATION_HAS_BEEN_COMPLETED_._DO_YOU_WISH_TO_APPROVE_THE_DEVICE_HISTORY }}">{{ vm.vari[0].THE_CONFIGURATION_HAS_BEEN_COMPLETED_._DO_YOU_WISH_TO_APPROVE_THE_DEVICE_HISTORY }}</div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.clickDeviceApprovalQuestionCancel()">No</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.clickDeviceApprovalQuestionOk()">Yes</button>
+                <button type="button" class="btn btn-default" ng-click="vm.clickDeviceApprovalQuestionCancel()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].NO }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickDeviceApprovalQuestionOk()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 35px;">{{ vm.vari[0].YES }}</div></button>
             </div>
         </div>
     </div>
@@ -171,7 +171,7 @@
                     <button type="button" class="btn btn-default" ng-click="vm.clickNotValidDup()">No</button> 
                 </div>
                 <div ng-show="!vm.allowDupLl">  -->
-                    <button type="button" class="btn btn-primary" ng-click="vm.clickNotValidDup()">OK</button>
+                    <button type="button" class="btn btn-primary" ng-click="vm.clickNotValidDup()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
 <!--                </div>  --> 
             </div>
         </div>
@@ -186,8 +186,8 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.clickContinueSave()">Yes</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.clickStopSave()">No</button>
+                <button type="button" class="btn btn-default" ng-click="vm.clickContinueSave()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 35px;">{{ vm.vari[0].YES }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickStopSave()" ng-attr-title="{{vm.vari[0].NO  }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].NO }}</div></button>
             </div>
         </div>
     </div>
@@ -201,7 +201,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()">OK</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -212,12 +212,12 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body">
-                There is at least one lower level record of this Traceable Configuration that is also an upper level Traceable Configuration record, and it is not completed.<br><br>
-                Do you wish to continue and complete this Traceable Configuration regardless of incomplete lower level Traceable Configurations?
+                <div class="fixed-length" style="width: 250px;" ng-attr-title="{{vm.vari[0].MODAL_CONFIGURATION_INFO_LAST }}">{{ vm.vari[0].MODAL_CONFIGURATION_INFO_LAST }}</div><br><br>
+                <div class="fixed-length" style="width: 320px;" ng-attr-title="{{vm.vari[0].MODAL_CONFIGURATION_INFO_CONFIRMATION  }}">{{ vm.vari[0].MODAL_CONFIGURATION_INFO_CONFIRMATION }}</div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.clickCompleteAnywayCancel()">No</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.clickCompleteAnywayOk()">Yes</button>
+                <button type="button" class="btn btn-default" ng-click="vm.clickCompleteAnywayCancel()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].NO }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickCompleteAnywayOk()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 35px;">{{ vm.vari[0].YES }}</div></button>
             </div>
         </div>
     </div>

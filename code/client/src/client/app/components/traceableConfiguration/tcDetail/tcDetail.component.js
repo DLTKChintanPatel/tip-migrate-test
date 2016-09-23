@@ -2,7 +2,6 @@
 
 import template from './tcDetail.html!text';
 import controller from './tcDetail.controller';
-import './tcDetail.css!';
 
 let tcDetailComponent = function(){
 	return {

@@ -1,12 +1,12 @@
 <div class="container-fluid">
     <div class="row">
-        <div class="col-xs-8 h2 margin2">IP Inspection - Serial Numbers</div>
+        <div class="col-xs-8 h2 margin2" ng-attr-title="{{vm.vari[0].IP_INSPECTION_SERIAL_NUMBERS }}"><div class="fixed-length" style="width: 420px;">{{ vm.vari[0].IP_INSPECTION_SERIAL_NUMBERS }}</div></div>
         <div class="col-xs-4">
-            <button class="btn btn-default" ng-click="vm.onclickShowHeader()">
-                Show Header
+            <button class="btn btn-default" ng-click="vm.onclickShowHeader()" ng-attr-title="{{vm.vari[0].SHOW_HEADER }}">
+               <div class="fixed-length" style="width:90px;"> {{ vm.vari[0].SHOW_HEADER }}</div>
             </button>
-            <button class="btn btn-default" ng-click="vm.onclickIpInsp()">
-                IP Inspection
+            <button class="btn btn-default" ng-click="vm.onclickIpInsp()" ng-attr-title="{{vm.vari[0].IP_INSPECTION }}">
+               <div class="fixed-length" style="width: 100px;"> {{ vm.vari[0].IP_INSPECTION }}</div>
             </button>
         </div>
     </div>
@@ -25,12 +25,12 @@
         </div>
     </div>
     <div class='row'>
-        <div class='col-xs-10'></div>
-        <div class='col-xs-2'>
-            <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1">Previous</button>
+        <div class='col-xs-9'></div>
+        <div class='col-xs-3'>
+            <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1" ng-attr-title="{{vm.vari[0].PREVIOUS }}"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].PREVIOUS }}</div></button>
             {{vm.currentPage+1}}/{{vm.numberOfPages()}}
-            <button ng-disabled="vm.currentPage >= vm.numberOfPages()" ng-click="vm.currentPage=vm.currentPage+1">
-                Next
+            <button ng-disabled="vm.currentPage >= vm.numberOfPages()" ng-click="vm.currentPage=vm.currentPage+1" ng-attr-title="{{vm.vari[0].NEXT }}">
+                <div class="fixed-length" style="width: 45px;">{{ vm.vari[0].NEXT }}</div>
             </button>
         </div>
     </div>

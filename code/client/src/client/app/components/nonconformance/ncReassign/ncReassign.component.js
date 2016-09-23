@@ -2,7 +2,6 @@
 
 import template from './ncReassign.html!text';
 import controller from './ncReassign.controller';
-import './ncReassign.css!';
 
 let ncReassignComponent = function(){
 	return {

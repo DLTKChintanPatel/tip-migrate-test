@@ -3,10 +3,13 @@
 import $log from 'hlog';
 import NonConformanceController from '../../nonconformance/nonconformance.controller';
 import lodash from 'lodash';
+const REST = new WeakMap();
 
 class IpnccriteriaselectController extends NonConformanceController {
     constructor(dataService, $state, $stateParams, $q, domain, $scope) {
         super('ipnccriteriaselect', dataService, $state, $q, $scope);
+
+        REST.set(this, dataService);  
         this.dataService = dataService;
         this.entryStateParams = $stateParams.data;
         this.ipRecordData = $stateParams.data.ipRecordData;
@@ -45,6 +48,9 @@ class IpnccriteriaselectController extends NonConformanceController {
                 $("#gridContainer").dxDataGrid('instance').selectAll();                       
             }, 250);             
         }   
+        this.vari = REST.get(this).returnLanguage();
+        // console.log(this.vari[0]); 
+         
     }
     
     getGridConfiguration() {

@@ -1,12 +1,14 @@
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
+const REST = new WeakMap();
 
 class TcListController extends TraceableConfigurationController {
     constructor(tcListService, dataService, $state, $stateParams, $q, traceConfig, $scope) {
         super('tcList', dataService, $state, $stateParams, $q, traceConfig, $scope);
         this.hidden = true;
         this.tcListService = tcListService;
+        REST.set(this, dataService); 
 
         $log.info('tcList controller', $state.current);
         this.gridConfiguration = null;
@@ -23,6 +25,7 @@ class TcListController extends TraceableConfigurationController {
         this.fromIP = this.ipStateData ? true : false; //this.$state.previousState.name === 'app.ipinspection.ipinspectiondetail';
 
         this.activate();
+        this.vari;
     }
 
     activate() {
@@ -99,6 +102,8 @@ class TcListController extends TraceableConfigurationController {
                         }
                     }
                 }
+               this.vari = REST.get(this).returnLanguage();
+            //    console.log(this.vari[0]);
             });
     }
 

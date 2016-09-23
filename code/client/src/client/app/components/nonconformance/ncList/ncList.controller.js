@@ -2,10 +2,13 @@
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
+const REST = new WeakMap();
 
 class NcListController extends NonConformanceController {
     constructor(dataService, ncListService, $state, $q, domain, $scope) {
         super('ncList', dataService, $state, $q, $scope);
+
+        REST.set(this, dataService); 
         this.ncListService = ncListService;
         this.dataservice = dataService;
         this.domain = domain;
@@ -40,6 +43,7 @@ class NcListController extends NonConformanceController {
             }
         };
 
+        this.vari;
         this.activate();
     }
     
@@ -161,10 +165,10 @@ class NcListController extends NonConformanceController {
             wordWrapEnabled: true
         };
 
-        this.getGridAndData();
+        this.getGridAndData();       
     }
 
-    getGridAndData() {
+    getGridAndData() { 
         return this.ncListService.getData()
             .then(data => {
                 $log.info('Received: ', data);
@@ -199,6 +203,8 @@ class NcListController extends NonConformanceController {
                     // button is enabled
                     this.isDisabledCreateNonconformance = false;
                 }
+                this.vari = REST.get(this).returnLanguage();
+                // console.log(this.vari);
             });
     }
     

@@ -1,8 +1,8 @@
 <div class="container">
     <div class="row">
-        <div class="col-xs-9 h2 margin2">Nonconformance Status</div>
+        <div class=" col-xs-9 h2 margin2" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_STATUS }}"><p class="fixed-length-header">{{ vm.vari[0].NONCONFORMANCE_STATUS }}</p></div>
         <div class="col-xs-3">
-            <div id="createNC" class="btn btn-default" ng-click="vm.clickCreateNonconformance()" ng-disabled="vm.isDisabledCreateNonconformance">Create NC</div>
+            <div id="createNC" class="btn btn-default" ng-click="vm.clickCreateNonconformance()" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}"><div class="fixed-length" style="width: 65px;">{{ vm.vari[0].CREATE_NC }}</div></div>
         </div>
     </div>
     <div class="row">
@@ -13,11 +13,11 @@
     <div class='row'>
         <div class="form-inline" id="staticDataHeader">
             <div class='col-sm-6'>
-                <label for="txtPartNumber">Part Number:</label>
+                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length-label">{{ vm.vari[0].PART_NUMBER }}</div></label>
                 <input type="text" class="form-control" readonly id="txtPartNumber" ng-model="vm.selectedPartNumber">
             </div>
             <div class='col-sm-6'>
-                <label for="txtDescription">Description:</label>
+                <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="fixed-length-label">{{ vm.vari[0].DESCRIPTION }}</div></label>
                 <input type="text" class="form-control" readonly id="txtDescription" ng-model="vm.selectedDescription">
             </div>
         </div>

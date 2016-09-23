@@ -1,11 +1,15 @@
 'use strict';
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
+const REST = new WeakMap();
 
 class NcQtySelectController extends NonConformanceController {
     constructor(dataService, $state, $stateParams, $q, domain, $scope) {
         super('ncQtySelect', dataService, $state, $q, $scope);
         
+        REST.set(this, dataService);
+        this.vari = REST.get(this).returnLanguage();
+        // console.log(this.vari[0]); 
         //If this is called from IP's criteria select for generating an NC, pass along the create data from IP.
         this.entryStateParams = $stateParams;
         this.nonconformanceListDto = $stateParams.nonconformanceListDto;

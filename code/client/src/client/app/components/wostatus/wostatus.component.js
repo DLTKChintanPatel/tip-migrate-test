@@ -1,7 +1,6 @@
 'use strict';
 import template from './wostatus.html!text';
 import controller from './wostatus.controller';
-import './wostatus.css!';
 
 let wostatusComponent = function(){
 	return {

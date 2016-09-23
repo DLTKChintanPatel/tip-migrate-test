@@ -1,11 +1,13 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+const REST = new WeakMap();
 
 class WostatusController extends ComponentController {
     constructor (dataService, $state, $stateParams, $q, WOStatusService, $scope){
         super('wostatus', dataService, $state, $q, $scope);
         
+        REST.set(this, dataService);   
         $log.info('WOStatusService',WOStatusService);
         this.$stateParams = $stateParams;
         this.name = 'wostatus';
@@ -23,6 +25,7 @@ class WostatusController extends ComponentController {
         this.setViewAllAndQuery(true);  //Show All Operations
                     
         super.activate();
+        this.vari;        
      }
 
     get gridConfigurationNonconformance() {
@@ -332,6 +335,8 @@ class WostatusController extends ComponentController {
              if (angular.isArray(data.tc) && data.tc.length < 2) {
                  $("#gridContainerTrace").dxDataGrid("instance").option('height', 120);                              
              }
+            this.vari = REST.get(this).returnLanguage();
+        //    console.log(this.vari[0]); 
          });
      }
 }

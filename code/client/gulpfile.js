@@ -8,6 +8,7 @@ var gulp = require('gulp');
 var $ = require('gulp-load-plugins')({DEBUG:false});
 var path = require('path');
 var jspm = require('jspm');
+var sass = require('gulp-sass');
 var rimraf      = require('rimraf');
 var gutil   = require('gulp-util');
 var Builder = require('systemjs-builder');
@@ -79,6 +80,15 @@ gulp.task('styles', ['clean-styles'], function() {
         .on('error', errorLogger) // more verbose and dupe output. requires emit.
         .pipe($.autoprefixer({browsers: ['last 2 version', '> 5%']}))
         .pipe(gulp.dest(config.temp));
+});
+
+
+/* ddd: compiles scss to csss :)
+*/
+gulp.task('sass', function () {
+  gulp.src('./src/client/app/sass/**/*.scss')
+    .pipe(sass().on('error', sass.logError))
+    .pipe(gulp.dest('./src/client/app/css'));
 });
 
 /**
@@ -447,6 +457,17 @@ function serve(isDev, specRunner) {
     var debugMode = '--debug';
     var nodeOptions = getNodeOptions(isDev);
 
+    /* 
+    ddd 9/14/2016: to dynamicaly create the app/app.css from app/sass/app.scss 
+    See following link for more info:
+    
+    http://stackoverflow.com/questions/31448114/how-to-transpile-compile-sass-scss-with-node-sass-and-gulp-sass-based-on-libsas
+
+    PlugIn link: https://www.npmjs.com/package/gulp-sass
+    */
+    gulp.src('./src/client/app/sass/**/*.scss')
+            .pipe(sass().on('error', sass.logError))
+            .pipe(gulp.dest('./src/client/app'));
     nodeOptions.nodeArgs = [debugMode + '=5858'];
 
     if (args.verbose) {
@@ -454,7 +475,7 @@ function serve(isDev, specRunner) {
     }
 
     return $.nodemon(nodeOptions)
-        .on('restart', ['vet'], function(ev) {
+        .on('restart', ['vet'], function(ev) {           
             log('*** nodemon restarted');
             log('files changed:\n' + ev);
             setTimeout(function() {

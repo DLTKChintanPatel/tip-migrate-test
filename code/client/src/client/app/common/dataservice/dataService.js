@@ -14,6 +14,7 @@ class DataService {
 
         HTTP.set(this, $http);
         this.xhr = 0;
+        this.languageObject = null;
     }
     isUndefinedOrNull(obj) {
         return !angular.isDefined(obj) || obj === null;
@@ -29,6 +30,17 @@ class DataService {
     getUser() {
         return USER.get(this);
     }
+    setLanguage(lang){
+        // alert("ds  "+lang);
+        this.languageObject = lang;
+    }
+    returnLanguage(){
+        return this.languageObject;    
+    }
+    getLanguage(){
+        return this.doPut('iframe/getLangProps',{});
+    }
+
     updateRequests(hideLoadPanel) {
         if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
             this.xhr++;
@@ -206,9 +218,7 @@ class DataService {
         } else {
             return this.doPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit });
         }
-    }
-
-    // Start NonconformanceClosureController
+    }    // Start NonconformanceClosureController
 
     //@RequestMapping(value = "/getNonconformanceClosureInfo", method = RequestMethod.PUT)
     //public NonconformCloseResponseDTO getNonconformanceClosureInfo(@RequestBody NonconformCloseRequestDTO request){

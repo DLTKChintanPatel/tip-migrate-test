@@ -2,14 +2,14 @@
   <div class="row">
     <div class="form-inline">
       <div class='col-sm-12'>
-        <label for="txtInspSeqNum" class='input-sm'>Inspection Sequence Number:</label>
+        <label for="txtInspSeqNum" class='input-sm' ng-attr-title="{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER }}"><div class="fixed-length" style="width: 170px;">{{ vm.vari[0].INSPECTION_SEQUENCE_NUMBER }}:</div></label>
         <input type="text" class="form-control input-sm " readonly id="txtInspSeqNum" ng-model="vm.ipInspection.ipsn">
-        <label for="txtInspStatus" class='input-sm '>Inspection Status:</label>
+        <label for="txtInspStatus" class='input-sm ' ng-attr-title="{{vm.vari[0].INSPECTION_STATUS }}"><div class="fixed-length" style="width: 100px;">{{ vm.vari[0].INSPECTION_STATUS }}:</div></label>
         <input type="text" style="width:40px;" class="form-control input-sm " readonly id="txtInspStatus" ng-model="vm.ipInspection.inspStatus">
-        <label for="txtInspQty" class='input-sm '>Inspection Qty:</label>
+        <label for="txtInspQty" class='input-sm ' ng-attr-title="{{vm.vari[0].INSPECTION_QTY }}"><div class="fixed-length" style="width: 90px;">{{ vm.vari[0].INSPECTION_QTY }}:</div></label>
         <input type="text" style="width:65px;" class="form-control input-sm " readonly id="txtInspQty" ng-model="vm.ipInspection.lotQty">
-        <button class="btn btn-default" ng-show="vm.isSerialized" ng-click="vm.onclickTrace()">Serial Numbers</button>
-        <button class="btn btn-default" ng-click="vm.onclickIpInsp()">IP Inspection</button>
+        <button class="btn btn-default" ng-show="vm.isSerialized" ng-click="vm.onclickTrace()" ng-attr-title="{{vm.vari[0].SERIAL_NUMBERS }}"><div class="fixed-length" style="width: 105px;">{{ vm.vari[0].SERIAL_NUMBERS }}</div></button>
+        <button class="btn btn-default" ng-click="vm.onclickIpInsp()" ng-attr-title="{{vm.vari[0].IP_INSPECTION }}"><div class="fixed-length" style="width: 85px;">{{ vm.vari[0].IP_INSPECTION }}</div></button>
       </div>
     </div>
   </div>
@@ -22,13 +22,13 @@
     <div class="form-inline">
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtPartNum" class='input-sm '>Part Number:</label>
+          <label for="txtPartNum" class='input-sm ' ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length" style="width: 90px;">{{ vm.vari[0].PART_NUMBER }}</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" style="width:300px;" readonly class="form-control input-sm" id="txtPartNum" ng-model="vm.ipInspection.partNumber">
         </div>
         <div class='col-sm-2 text-right'>
-          <label for="txtWorkOrder" class='input-sm '>Work Order:</label>
+          <label for="txtWorkOrder" class='input-sm ' ng-attr-title="{{vm.vari[0].WORK_ORDER }}"><div class="fixed-length" style="width: 85px;">{{ vm.vari[0].WORK_ORDER }}</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" class="form-control input-sm" readonly id="txtWorkOrder" ng-model="vm.ipInspection.workOrder">
@@ -36,13 +36,13 @@
       </div>
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtDescription" class='input-sm '>Description:</label>
+          <label for="txtDescription" class='input-sm ' ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="fixed-length" style="width: 80px;">{{ vm.vari[0].DESCRIPTION }}</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" style="width:300px;" class="form-control input-sm" readonly id="txtDescription" ng-model="vm.ipInspection.partDescription">
         </div>
         <div class='col-sm-2 text-right'>
-          <label for="txtHostOrder" class='input-sm '>Host Order Number:</label>
+          <label for="txtHostOrder" class='input-sm ' ng-attr-title="{{vm.vari[0].HOST_ORDER_NUMBER }}"><div class="fixed-length" style="width: 120px;">{{ vm.vari[0].HOST_ORDER_NUMBER }}:</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" class="form-control input-sm" readonly id="txtHostOrder" ng-model="vm.ipInspection.hostOrderNumber">
@@ -50,15 +50,15 @@
       </div>
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtStepOrder" class='input-sm '>Operation:</label>
+          <label for="txtStepOrder" class='input-sm ' ng-attr-title="{{vm.vari[0].OPERATION }}"><div class="fixed-length" style="width: 65px;">{{ vm.vari[0].OPERATION }}</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" style="width:65px;" readonly class="form-control input-sm" id="txtStepOrder" ng-model="vm.ipInspection.stepOrder">
-          <label for="txtSubStepOrder" class='input-sm '>Sub Step Order:</label>
+          <label for="txtSubStepOrder" class='input-sm ' ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER }}"><div class="fixed-length" style="width: 85px;">{{ vm.vari[0].SUB_STEP_ORDER }}:</div></label>
           <input type="text" style="width:65px;" readonly class="form-control input-sm" id="txtSubStepOrder" ng-model="vm.ipInspection.subStepOrder">
         </div>
         <div class='col-sm-2 text-right'>
-          <label for="txtDrawingRev" class='input-sm '>Drawing Revision:</label>
+          <label for="txtDrawingRev" class='input-sm' ng-attr-title="{{vm.vari[0].DRAWING_REVISION }}"><div class="fixed-length" style="width: 110px;">{{ vm.vari[0].DRAWING_REVISION }}</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" readonly class="form-control input-sm" id="txtDrawingRev" ng-model="vm.ipInspection.drawingRev">
@@ -66,13 +66,13 @@
       </div>
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtOperationCode" class='input-sm '>Operation Code:</label>
+          <label for="txtOperationCode" class='input-sm ' ng-attr-title="{{vm.vari[0].OPERATION_CODE }}"><div class="fixed-length" style="width: 95px;">{{ vm.vari[0].OPERATION_CODE }}</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" style="width:65px;" readonly class="form-control input-sm" id="txtOperationCode" ng-model="vm.ipInspection.operationCode">
         </div>
         <div class='col-sm-2 text-right'>
-          <label for="txtInspectionStyle" class='input-sm '>Inspection Style:</label>
+          <label for="txtInspectionStyle" class='input-sm ' ng-attr-title="{{vm.vari[0].INSPECTION_STYLE }}"><div class="fixed-length" style="width: 120px;">{{ vm.vari[0].INSPECTION_STYLE }}:</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" readonly class="form-control input-sm" id="txtInspectionStyle" ng-model="vm.ipInspection.ipType">
@@ -80,13 +80,13 @@
       </div>
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtCommodityCode" class='input-sm '>Commodity Code:</label>
+          <label for="txtCommodityCode" class='input-sm ' ng-attr-title="{{vm.vari[0].COMMODITY_CODE }}"><div class="fixed-length" style="width: 110px;">{{ vm.vari[0].COMMODITY_CODE }}</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" readonly class="form-control input-sm" id="txtCommodityCode" ng-model="vm.ipInspection.commRefNumber">
         </div>
         <div class='col-sm-2 text-right'>
-          <label for="txtInspectionType" class='input-sm '>Inspection Type:</label>
+          <label for="txtInspectionType" class='input-sm ' ng-attr-title="{{vm.vari[0].INSPECTION_TYPE }}"><div class="fixed-length" style="width: 95px;">{{ vm.vari[0].INSPECTION_TYPE }}:</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" readonly class="form-control input-sm" id="txtInspectionType" ng-model="vm.ipInspection.typeCode">
@@ -94,13 +94,13 @@
       </div>
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtPartyCriticality" class='input-sm '>Part Criticality Code:</label>
+          <label for="txtPartyCriticality" class='input-sm ' ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE }}"><div class="fixed-length" style="width: 120px;">{{ vm.vari[0].PART_CRITICALITY_CODE }}</div></label>
         </div>
         <div class='col-sm-3'>
           <input type="text" readonly class="form-control input-sm" id="txtPartyCriticality" ng-model="vm.ipInspection.partCriticalityCode">
         </div>
         <div class='col-sm-3 text-right'>
-          <label for="txtInspectionStarted" class='input-sm '>Date Inspection Started:</label>
+          <label for="txtInspectionStarted" class='input-sm ' ng-attr-title="{{vm.vari[0].DATE_INSPECTION_STARTED }}"><div class="fixed-length" style="width: 150px;">{{ vm.vari[0].DATE_INSPECTION_STARTED }}:</div></label>
         </div>
         <div class='col-sm-4'>
           <input readonly class="form-control input-sm" id="txtInspectionStarted" ng-model="vm.ipInspection.dateInspected"/>
@@ -108,13 +108,13 @@
       </div>
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtLocationCode" class='input-sm '>Location Code:</label>
+          <label for="txtLocationCode" class='input-sm ' ng-attr-title="{{vm.vari[0].LOCATION_CODE }}"><div class="fixed-length" style="width: 85px;">{{ vm.vari[0].LOCATION_CODE }}</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" readonly class="form-control input-sm" id="txtLocationCode" ng-model="vm.ipInspection.location">
         </div>
         <div class='col-sm-2 text-right'>
-          <label for="txtStartedBy" class='input-sm '>Started By:</label>
+          <label for="txtStartedBy" class='input-sm ' ng-attr-title="{{vm.vari[0].STARTED_BY }}"><div class="fixed-length" style="width: 85px;">{{ vm.vari[0].STARTED_BY }}:</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" readonly class="form-control input-sm" id="txtStartedBy" ng-model="vm.ipInspection.startedBy">
@@ -122,13 +122,13 @@
       </div>
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtWarehouse" class='input-sm '>Warehouse:</label>
+          <label for="txtWarehouse" class='input-sm ' ng-attr-title="{{vm.vari[0].WAREHOUSE }}"><div class="fixed-length" style="width: 70px;">{{ vm.vari[0].WAREHOUSE }}:</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" readonly class="form-control input-sm" id="txtWarehouse" ng-model="vm.ipInspection.warehouse">
         </div>
         <div class='col-sm-2 text-right'>
-          <label for="txtFactoryCode" class='input-sm '>Factory Code:</label>
+          <label for="txtFactoryCode" class='input-sm ' ng-attr-title="{{vm.vari[0].FACTORY_CODE }}"><div class="fixed-length" style="width: 110px;">{{ vm.vari[0].FACTORY_CODE }}</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" readonly class="form-control input-sm" id="txtFactoryCode" ng-model="vm.ipInspection.factoryCode">
@@ -136,7 +136,7 @@
       </div>
       <div class="row">
         <div class='col-sm-2 text-right'>
-          <label for="txtProgramCode" class='input-sm '>Program Code:</label>
+          <label for="txtProgramCode" class='input-sm ' ng-attr-title="{{vm.vari[0].PROGRAM_CODE }}"><div class="fixed-length" style="width: 95px;">{{ vm.vari[0].PROGRAM_CODE }}</div></label>
         </div>
         <div class='col-sm-4'>
           <input type="text" readonly class="form-control input-sm" id="txtProgramCode" ng-model="vm.ipInspection.programCode">
@@ -146,7 +146,7 @@
         </div>
         <div class='col-sm-4'>
           <input type="checkbox" class="form-control input-sm" disabled id="cbxReinspection" title='Reinspection' ng-model="vm.ipInspection.reinspect" ng-true-value="'T'" ng-false-value="'F'">
-          <label for="cbxReinspection">Reinspection</label>
+          <label for="cbxReinspection" ng-attr-title="{{vm.vari[0].REINSPECTION }}"><div class="fixed-length" style="width: 80px;">{{ vm.vari[0].REINSPECTION }}</div></label>
         </div>
       </div>
     </div>

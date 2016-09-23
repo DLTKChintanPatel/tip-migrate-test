@@ -1,10 +1,13 @@
 'use strict';
 import $log from 'hlog';
 import IpInspectionController from '../ipinspection.controller';
+const REST = new WeakMap();
 
 class IpInspectionListController extends IpInspectionController {
     constructor(ipInspectionListService, dataService, $state, $stateParams, $q, ipInspection, $scope) {
         super('ipinspectionlist', dataService, $state, $stateParams, $q, ipInspection, true, $scope);
+
+        REST.set(this, dataService);  
         this.hidden = true;
         this.allSerialsHaveInspections = true;
         this.ipService = ipInspectionListService;
@@ -17,12 +20,12 @@ class IpInspectionListController extends IpInspectionController {
 //        this.allSerialsHaveInspections = null;
         
         this.isSerialized = super.getUser().getIsSerialized();
-
+        this.vari;
         this.activate();
     }
+
     activate() {
         super.activate();
-
         this.gridConfiguration = {
             bindingOptions: {
                 dataSource: 'vm.results.ipList'
@@ -112,6 +115,7 @@ class IpInspectionListController extends IpInspectionController {
                 //add the ipdata
                 this.ipInspection.addIpData(dataToAddToDomain);
             });
+
     }
     getGridAndData() {
         return this.ipService.getIpInspectionListing()
@@ -124,6 +128,9 @@ class IpInspectionListController extends IpInspectionController {
                         this.allSerialsHaveInspections = false;
                     }
                 }
+
+                  this.vari = REST.get(this).returnLanguage();
+                //   console.log(this.vari);
 
                 return (this.hasMoreThanOneRow(data.ipList));
             });

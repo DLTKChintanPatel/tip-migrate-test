@@ -3,6 +3,7 @@ import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
 import lodash from 'lodash';
+const REST = new WeakMap();
 
 class NcTaskPlanController extends NonConformanceController {
     constructor(ncTaskPlanService, $stateParams, $state, dataService, $q, $scope) {
@@ -25,6 +26,9 @@ class NcTaskPlanController extends NonConformanceController {
         //  nonconformCloseResponseDto.allowTaskPlanWoSkill
 
         super('ncTaskPlan', dataService, $state, $q, $scope);
+        REST.set(this, dataService);   
+        this.vari = REST.get(this).returnLanguage();
+        //console.log(this.vari[0]); 
         this.dataService = dataService;
         this.$state = $state;
 

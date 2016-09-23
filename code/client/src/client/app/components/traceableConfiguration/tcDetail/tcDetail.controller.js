@@ -1,12 +1,14 @@
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
+const REST = new WeakMap();
 
 class TcDetailController extends TraceableConfigurationController {
     constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig, $scope) {
         super('tcDetail', dataService, $state, $stateParams, $q, traceConfig, $scope);
         // 31166: Traceable Configuration screen – HTML
         
+        REST.set(this, dataService); 
         this.$q = $q;
         this.$state = $state;
         $log.info("TcDetailController!");
@@ -96,7 +98,7 @@ class TcDetailController extends TraceableConfigurationController {
 
         //load grid
         this.gridConfiguration = this.RenderGrid();
-
+        this.vari; 
         this.activate();
     }
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout
@@ -930,6 +932,9 @@ class TcDetailController extends TraceableConfigurationController {
                     this.traceConfig.addTcData(temp);
 
                     this.getGridAndData(this.$stateParams.data);   
+
+                    this.vari = REST.get(this).returnLanguage();
+                    // console.log(this.vari[0]); 
                 });
                 
             this.setupAttachBars(this.upperLevelAttachSettings);

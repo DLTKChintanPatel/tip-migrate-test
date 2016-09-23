@@ -1,10 +1,12 @@
 'use strict';
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
+const REST = new WeakMap();
 
 class NcSerialNumbersAllocateCreateController extends NonConformanceController {
     constructor(dataService, $state, $q, $stateParams, domain, $scope) {
         super('ncSerialNumbersAllocateCreate', dataService, $state, $q, $scope);
+        REST.set(this, dataService);   
         this.$state = $state;
         this.$stateParams = $stateParams;
         this.currentPage = 0;
@@ -15,7 +17,10 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
         this.serialNumberList = this.ncCreateObj.ncSerial;
         this.setUpSerialSelections();
         this.clickSNSelected();  //Set allowsubmit after selected serials have been highlighted. 
+        this.vari = REST.get(this).returnLanguage();
+        // console.log(this.vari[0]); 
     } // end of constructor
+    
     numberOfPages() {
         $log.info('number of pages called');
         return Math.ceil(this.serialNumberList.length / this.pageSize);

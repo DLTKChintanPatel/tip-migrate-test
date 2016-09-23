@@ -2,7 +2,6 @@
 
 import template from './ncTaskPlan.html!text';
 import controller from './ncTaskPlan.controller';
-import './ncTaskPlan.css!';
 
 let ncTaskPlanComponent = function(){
 	return {

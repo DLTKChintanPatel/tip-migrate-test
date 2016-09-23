@@ -2,7 +2,6 @@
 
 import template from './ncCreate.html!text';
 import controller from './ncCreate.controller';
-import './ncCreate.css!';
 
 let ncCreateComponent = function(){
 	return {

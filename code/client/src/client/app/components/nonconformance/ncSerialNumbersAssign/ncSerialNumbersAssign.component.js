@@ -2,7 +2,6 @@
 
 import template from './ncSerialNumbersAssign.html!text';
 import controller from './ncSerialNumbersAssign.controller';
-import './ncSerialNumbersAssign.css!';
 
 let ncSerialNumbersAssignComponent = function(){
 	return {

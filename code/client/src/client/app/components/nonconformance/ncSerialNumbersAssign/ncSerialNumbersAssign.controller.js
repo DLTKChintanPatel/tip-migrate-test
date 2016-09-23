@@ -2,16 +2,19 @@
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
+const REST = new WeakMap();
 
 class NcSerialNumbersAssignController extends NonConformanceController {
     constructor(dataService, $state, $stateParams, $q, domain, $scope) {
         super('ncSerialNumbersAssign', dataService, $state, $q, $scope);
 
+        REST.set(this, dataService);
         this.currentPage = 0;
         this.pageSize = 50;
         this.allSelected = false;
         let serialNumbers = null;
         this.allowSubmit = false;
+        this.vari; 
         if (angular.isObject($stateParams.data)) {
             serialNumbers = $stateParams.data;
         } else {
@@ -24,7 +27,11 @@ class NcSerialNumbersAssignController extends NonConformanceController {
         if (serialNumbers && angular.isArray(serialNumbers) && serialNumbers.length == 1) {
             this.onclickAllSerialNumbers();
             this.clickSubmit();    
-        }            
+
+        }   
+        this.vari = REST.get(this).returnLanguage();
+        //console.log(this.vari[0]); 
+
     } // end of constructor
     numberOfPages() {
         $log.info('number of pages called');

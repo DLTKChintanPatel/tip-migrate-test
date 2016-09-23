@@ -1,11 +1,14 @@
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
+const REST = new WeakMap();
 
 //31168: View Traceable Configuration screen
 class TcDetailConfigurationController extends TraceableConfigurationController {
     constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig, $scope) {
         super('tcDetailConfiguration', dataService, $state, $stateParams, $q, traceConfig, $scope);
+
+        REST.set(this, dataService); 
         this.tcDetailService = tcDetailService;
         this.tcdata = this.traceConfig.getTcData();   
         
@@ -22,6 +25,7 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         };
 
         this.activate();
+        this.vari;
     }   
     clickHideMessage() {
         angular.element('#warningMess').modal('hide');        
@@ -43,7 +47,9 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
                 this.warningMessage = result.message;
                 angular.element('#warningMess').modal('show');                   
             }
-            this.gridData = result.viewConfigurationList;     
+            this.gridData = result.viewConfigurationList;  
+            this.vari = REST.get(this).returnLanguage();
+            // console.log(this.vari[0]);   
         });        
     }
     getGridConfiguration(){

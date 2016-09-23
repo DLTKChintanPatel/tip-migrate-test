@@ -3,7 +3,7 @@
     <div ng-hide="vm.upper">  <!-- bk 1/6/16 ID#32570--> 
         <div class="row">
             <div class="col-sm-3">
-                <h5 class="pull-left">Inspection Status</h5>
+                <h5 class="pull-left" ng-attr-title="{{vm.vari[0].INSPECTION_STATUS }}"><div class="fixed-length" style="width: 120px;">{{ vm.vari[0].INSPECTION_STATUS }}</div></h5>
                 <div class="dropdown pull-left">
                     <button id="dLabel" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn">
                         {{vm.ipInspection.inspStatus}}
@@ -13,25 +13,25 @@
                         <li>
                             <form class="form-horizontal" id="ISDropDown">
                                 <div class="form-group form-group-sm">
-                                    <label class="col-sm-6 control-label" for="ISDropDown_InspectionStatus">Inspection Status</label>
+                                    <label class="col-sm-6 control-label" for="ISDropDown_InspectionStatus" ng-attr-title="{{vm.vari[0].INSPECTION_STATUS }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].INSPECTION_STATUS }}</div></label>
                                     <div class="col-sm-6">
                                         <input class="form-control" type="text" id="ISDropDown_InspectionStatus" placeholder="Inspection Status" ng-model="vm.ipInspection.inspStatus" readonly>
                                     </div>
                                 </div>
                                 <div class="form-group form-group-sm">
-                                    <label class="col-sm-6 control-label" for="ISDropDown_OpenQuantity">Open Qty</label>
+                                    <label class="col-sm-6 control-label" for="ISDropDown_OpenQuantity" ng-attr-title="{{vm.vari[0].OPEN_QTY }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].OPEN_QTY }}</div></label>
                                     <div class="col-sm-6">
                                         <input class="form-control" type="text" id="ISDropDown_OpenQuantity" placeholder="Open Qty" ng-model="vm.ipInspection.openQty" readonly>
                                     </div>
                                 </div>
                                 <div class="form-group form-group-sm">
-                                    <label class="col-sm-6 control-label" for="ISDropDown_AcceptQuantity">Accept Qty</label>
+                                    <label class="col-sm-6 control-label" for="ISDropDown_AcceptQuantity" ng-attr-title="{{vm.vari[0].ACCEPT_QTY }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].ACCEPT_QTY }}</div></label>
                                     <div class="col-sm-6">
                                         <input class="form-control" type="text" id="ISDropDown_AcceptQuantity" placeholder="Accept Qty" ng-model="vm.ipInspection.qtyAccepted" readonly>
                                     </div>
                                 </div>
                                 <div class="form-group form-group-sm">
-                                    <label class="col-sm-6 control-label" for="ISDropDown_NCRQuantity">NCR Qty</label>
+                                    <label class="col-sm-6 control-label" for="ISDropDown_NCRQuantity" ng-attr-title="{{vm.vari[0].NCR_QTY }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].NCR_QTY }}</div></label>
                                     <div class="col-sm-6">
                                         <input class="form-control" type="text" id="ISDropDown_NCRQuantity" placeholder="NCR Qty" ng-model="vm.ipInspection.qtyMrb" readonly>
                                     </div>
@@ -42,17 +42,17 @@
                 </div>
             </div>
             <div class="col-sm-6">
-                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.showHeaderClick()">Show Header</button>
-                <button class="btn btn-default btn-sm" type="submit" ng-show="vm.isSerialized" ng-click="vm.navToTCDetail()">IP Configuration</button>
+                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.showHeaderClick()" ng-attr-title="{{vm.vari[0].SHOW_HEADER }}"><div class="fixed-length" style="width: 80px;">{{ vm.vari[0].SHOW_HEADER }}</div></button>
+                <button class="btn btn-default btn-sm" type="submit" ng-show="vm.isSerialized" ng-click="vm.navToTCDetail()" ng-attr-title="{{vm.vari[0].IP_CONFIGURATION }}"><div class="fixed-length" style="width: 100px;">{{ vm.vari[0].IP_CONFIGURATION }}</div></button>
                 <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#manageRows" 
-                    ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria || (!vm.isSerialized && (!vm.changedRow.preloadQtyType || (vm.changedRow.preloadQtyType === '1'))) || (vm.changedRow.measurementType === 'A' && vm.changedRow.preloadQtyType === '1')"> Manage Rows</button>
+                    ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria || (!vm.isSerialized && (!vm.changedRow.preloadQtyType || (vm.changedRow.preloadQtyType === '1'))) || (vm.changedRow.measurementType === 'A' && vm.changedRow.preloadQtyType === '1')" ng-attr-title="{{vm.vari[0].MANAGE_ROWS }}"> <div class="fixed-length" style="width: 80px;">{{ vm.vari[0].MANAGE_ROWS }}</div></button>
 
                 <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#insertCriteria" 
-                    ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.data.ipPwadmin.insertCriteria != 'T'" ng-click="vm.setupInsertCriteriaClick()">Insert Criteria</button>
+                    ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.data.ipPwadmin.insertCriteria != 'T'" ng-click="vm.setupInsertCriteriaClick()" ng-attr-title="{{vm.vari[0].INSERT_CRITERIA }}"><div class="fixed-length" style="width: 90px;">{{ vm.vari[0].INSERT_CRITERIA }}</div></button>
             </div>
             <div class="col-sm-3">
-                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()">Save</button>
-                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly || vm.data.ipPwadmin.allowCompleteInspection != 'T'">IP Complete</button>
+                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()" ng-attr-title="{{vm.vari[0].SAVE }}"><div class="fixed-length" style="width: 40px;">{{ vm.vari[0].SAVE }}</div></button>
+                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly || vm.data.ipPwadmin.allowCompleteInspection != 'T'" ng-attr-title="{{vm.vari[0].IP_COMPLETE }}"><div class="fixed-length" style="width: 80px;">{{ vm.vari[0].IP_COMPLETE }}</div></button>
             </div> 
         </div>     
         
@@ -66,7 +66,7 @@
             <div class="col-sm-6">
                 <div class="row">
                     <div class="col-sm-12">
-                        <span>Instructions</span>
+                        <span ng-attr-title="{{vm.vari[0].INSTRUCTION }}"><div class="fixed-length" style="width: 80px;">{{ vm.vari[0].INSTRUCTION }}</div></span>
                     </div>
                 </div>
                 <div class="row">
@@ -81,7 +81,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" ng-class="{'invalid-label': vm.validations.resultRemarks.invalid}">
-                        <span >Result Remarks</span>
+                        <span ng-attr-title="{{vm.vari[0].RESULT_REMARKS }}"><div class="fixed-length" style="width: 90px;">{{ vm.vari[0].RESULT_REMARKS }}</div></span>
                     </div>
                 </div>
                 <div class="row">
@@ -92,8 +92,8 @@
                     </div>
                     <div class="col-sm-3">
                     <span>
-                        <button class="btn btn-default btn-wordwrap btn-sm" style="height: 44px" data-toggle="modal" data-target="#standardRemark" ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Standard Remark</button>
-                        <button class="btn btn-default btn-sm" style="height: 26px; width: 92.25px" data-toggle="modal" data-target="#ipRecordTools" ng-click="vm.ipRecordToolsClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
+                        <button class="btn btn-default btn-wordwrap btn-sm" style="height: 44px; width: 105px;" data-toggle="modal" data-target="#standardRemark" ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria" ng-attr-title="{{vm.vari[0].STANDARD_REMARK }}"> <div class="fixed-length" style="width: 94px;margin-left:-8%;">{{ vm.vari[0].STANDARD_REMARK }}</div></button>
+                        <button class="btn btn-default btn-sm" style="height: 26px; width: 92.25px" data-toggle="modal" data-target="#ipRecordTools" ng-click="vm.ipRecordToolsClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden" ng-attr-title="{{vm.vari[0].RECORD_TOOLS }}"><div class="fixed-length" style="width: 100px;">{{ vm.vari[0].RECORD_TOOLS }}</div></button>
                     </span>
                     </div>
                 </div>
@@ -116,21 +116,21 @@
         <div class="row">
         <div class="col-sm-3">  
             <form class="criteriaFilterRow padLeft">
-                <div style="margin-top: 5px">Criteria Filter:&nbsp
+                <div style="margin-top: 5px" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length" style="width: 110px;">{{ vm.vari[0].CRITERIA_FILTER }}:&nbsp</div>
                     <label class="radio-inline" style="margin-top: -5px">
-                        <input type="radio" name="inlineRadioOptions" ng-click="vm.setCriteriaFilterByIncomplete(true)" id="Incomplete" value="Incomplete"> Incomplete
+                        <input type="radio" name="inlineRadioOptions" ng-click="vm.setCriteriaFilterByIncomplete(true)" id="Incomplete" value="Incomplete" ng-attr-title="{{vm.vari[0].INCOMPLETE }}"><div class="fixed-length" style="width: 80px;"> {{ vm.vari[0].INCOMPLETE }}</div>
                     </label>
                     <label class="radio-inline" style="margin-top: -5px">
-                        <input type="radio" name="inlineRadioOptions" ng-click="vm.setCriteriaFilterByIncomplete(false)" id="All" checked="checked" value="All"> All
+                        <input type="radio" name="inlineRadioOptions" ng-click="vm.setCriteriaFilterByIncomplete(false)" id="All" checked="checked" value="All" ng-attr-title="{{vm.vari[0].ALL }}"> <div class="fixed-length" style="width: 40px;">{{ vm.vari[0].ALL }}</div>
                     </label>
                 </div>
             </form>
         </div>
         <div class="col-sm-3">
             <form class="criteriaFilterRow form-inline padLeft">
-                <div>Pass:
-                    <input type="text" readonly class="form-control input-sm" id="passQty" style="width: 35px" ng-model="vm.changedRow.passQty">
-                    &nbsp Fail:                            
+                <div ng-attr-title="{{vm.vari[0].PASS }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].PASS }}:</div>
+                    <input type="text" readonly class="form-control input-sm" id="passQty" style="width: 35px" ng-model="vm.changedRow.passQty" ng-attr-title="{{vm.vari[0].FAIL }}"><div class="fixed-length" style="width: 50px;">
+                    &nbsp {{ vm.vari[0].FAIL }}: </div>                           
                     <input type="text" readonly class="form-control input-sm" id="failQty" style="width: 35px" ng-model="vm.changedRow.failQty">
                     <button class="btn btn-default btn-sm" type="button" style="margin-left: 25px"  ng-click="vm.upper=true; vm.setGridSize(vm.upper)"><span class='glyphicon glyphicon-arrow-up'></span></button> <!-- bk 6/3/16 ID#32570-->
                 </div>
@@ -152,26 +152,26 @@
         <div class="modal-content">
             <div class="modal-header">
 
-                <h4 class="modal-title text-center">Mangage Rows to Record </h4>
+                <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MANAGE_ROWS_TO_RECORD }}"><div class="fixed-length" style="width: 160px;">{{ vm.vari[0].MANAGE_ROWS_TO_RECORD }}</div> </h4>
 
-                <h4 class="modal-title text-center">Variable Data</h4>
+                <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].VARIABLE_DATA }}"><div class="fixed-length" style="width: 110px;">{{ vm.vari[0].VARIABLE_DATA }}</div></h4>
 
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <button class="btn btn-default center-block" type="submit" ng-click="vm.addMeasurement()" data-dismiss="modal">Add Additional Row</button>
+                        <button class="btn btn-default center-block" type="submit" ng-click="vm.addMeasurement()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD_ADDITIONAL_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].ADD_ADDITIONAL_ROW}}</div></button>
                     </div>
                 </div>
                 </br>
                 <div class="row">
                     <div class="col-sm-12">
-                        <button class="btn btn-default center-block" type="submit" ng-click="vm.deleteMeasurement()" data-dismiss="modal">Remove Added Row</button>
+                        <button class="btn btn-default center-block" type="submit" ng-click="vm.deleteMeasurement()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].REMOVE_ADDED_ROW }}"><div class="fixed-length" style="width: 110px;">{{ vm.vari[0].REMOVE_ADDED_ROW }}</div></button>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default center-block" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-default center-block" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
             </div>
         </div>
     </div>
@@ -182,7 +182,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title text-center">Maintain unplanned insertion of additional criteria</h4>
+                <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA }}"><div class="fixed-length" style="width: 400px;">{{ vm.vari[0].MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA }}</div></h4>
             </div>
             <div class="modal-body">
                 <div>
@@ -191,13 +191,13 @@
                     <ul class="nav nav-pills" role="tablist">
                         <!--<li role="presentation"><a href="#isblank" aria-controls="isblank" role="tab" data-toggle="tab">asdf</a></li>-->
                         <li role="presentation"><a href="#insertBlank" aria-controls="insertBlank" role="tab" data-toggle="tab" 
-                            ng-click="vm.insertCriteria.insertCriteriaSelection='insertblank'">Insert Blank</a></li>
+                            ng-click="vm.insertCriteria.insertCriteriaSelection='insertblank'" ng-attr-title="{{vm.vari[0].INSERT_BLANK }}"><div class="fixed-length" style="width: 70px;">{{ vm.vari[0].INSERT_BLANK }}</div></a></li>
                         <li role="presentation"><a href="#insertCommon" aria-controls="insertCommon" role="tab" data-toggle="tab" 
-                            ng-click="vm.insertCriteria.insertCriteriaSelection='insertcommon'">Insert Common</a></li>
+                            ng-click="vm.insertCriteria.insertCriteriaSelection='insertcommon'" ng-attr-title="{{vm.vari[0].INSERT_COMMON }}"><div class="fixed-length" style="width: 80px;">{{ vm.vari[0].INSERT_COMMON }}</div></a></li>
                         <li role="presentation"><a href="#editInserted" aria-controls="editInserted" role="tab" data-toggle="tab" 
-                            ng-click="vm.insertCriteria.insertCriteriaSelection='edit'" ng-show="vm.changedRow.critType === 'X'">Edit Inserted</a></li>
+                            ng-click="vm.insertCriteria.insertCriteriaSelection='edit'" ng-show="vm.changedRow.critType === 'X'" ng-attr-title="{{vm.vari[0].EDIT_INSERTED }}"><div class="fixed-length" style="width: 80px;"><div class="fixed-length" style="width: 95px;">{{ vm.vari[0].EDIT_INSERTED }}</div></a></li>
                         <li role="presentation"><a href="#deleteInserted" aria-controls="deleteInserted" role="tab" data-toggle="tab" 
-                            ng-click="vm.insertCriteria.insertCriteriaSelection='delete'" ng-show="vm.changedRow.critType === 'X' || vm.changedRow.critType === 'I'">Delete Inserted</a></li>
+                            ng-click="vm.insertCriteria.insertCriteriaSelection='delete'" ng-show="vm.changedRow.critType === 'X' || vm.changedRow.critType === 'I'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}"><div class="fixed-length" style="width: 110px;">{{ vm.vari[0].DELETE_INSERTED}}</div></a></li>
                     </ul>
 
                     <!-- Tab panes -->
@@ -205,7 +205,7 @@
                         <div role="tabpanel" class="tab-pane" id="insertBlank">
                             <form class="form-horizontal">
                                 <div class="form-group">
-                                    <label class="control-label col-sm-3">Description</label>
+                                    <label class="control-label col-sm-3" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="fixed-length" style="width: 80px;">{{ vm.vari[0].DESCRIPTION }}</div></label>
                                     <div class="col-sm-9">
                                         <input type="<tex></tex>t" class="form-control" ng-model="vm.insertCriteria.insertDescription"></input>
                                     </div>
@@ -215,7 +215,7 @@
                         <div role="tabpanel" class="tab-pane" id="insertCommon">
                             <form class="form-horizontal">
                                 <div class="form-group">
-                                    <label class="control-label col-sm-3">Common Criteria</label>
+                                    <label class="control-label col-sm-3" ng-attr-title="{{vm.vari[0].COMMON_CRITERIA }}"><div class="fixed-length" style="width: 110px;">{{ vm.vari[0].COMMON_CRITERIA }}</div></label>
                                     <div class="col-sm-3">
                                         <select class="form-control" ng-model="vm.insertCriteria.selectedCommonCriteria" 
                                             ng-options="option.critCode for option in vm.insertCriteria.commonCriteriaList track by option.critCode">
@@ -230,7 +230,7 @@
                         <div role="tabpanel" class="tab-pane" id="editInserted">
                             <form class="form-horizontal">
                                 <div class="form-group">
-                                    <label class="control-label col-sm-3">Description</label>
+                                    <label class="control-label col-sm-3" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="fixed-length" style="width: 80px;">{{ vm.vari[0].DESCRIPTION }}</div></label>
                                     <div class="col-sm-9">
                                         <input type="text" class="form-control" ng-disabled="vm.changedRow.critType != 'X'" ng-model="vm.insertCriteria.editDescription"></input>
                                     </div>
@@ -244,9 +244,9 @@
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" ng-click="vm.isCollapsed = !vm.isCollapsed" 
-                        ng-show="(vm.insertCriteria.insertCriteriaSelection==='edit' || vm.insertCriteria.insertCriteriaSelection==='insertblank')">Insert Criteria Instruction</button>
-                    <button type="button" class="btn btn-default" ng-click="vm.isCollapsed = true" data-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.isCollapsed = true; vm.insertCriteriaOkClick()">Done</button>
+                        ng-show="(vm.insertCriteria.insertCriteriaSelection==='edit' || vm.insertCriteria.insertCriteriaSelection==='insertblank')" ng-attr-title="{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}"><div class="fixed-length" style="width: 170px;">{{ vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}</div></button>
+                    <button type="button" class="btn btn-default" ng-click="vm.isCollapsed = true" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.isCollapsed = true; vm.insertCriteriaOkClick()" ng-attr-title="{{vm.vari[0].DONE }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].DONE }}</div></button>
                 </div>
                 <div collapse="vm.isCollapsed">
                     <div class="">
@@ -264,7 +264,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">Standard Remark</h5>
+                <h5 class="modal-title text-center" ng-attr-title="{{vm.vari[0].STANDARD_REMARK }}"><div class="fixed-length" style="width: 130px;">{{ vm.vari[0].STANDARD_REMARK}}</div></h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -278,7 +278,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        Standard Remark
+                       <div class="fixed-length" style="width: 110px;" ng-attr-title="{{vm.vari[0].STANDARD_REMARK }}"> {{ vm.vari[0].STANDARD_REMARK }}</div>
                     </div>
                 </div>
                 <div class="row">
@@ -294,8 +294,8 @@
 
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.clearStandardRemarkModalValue()">Cancel</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardRemarkModalValue()">OK</button>
+                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.clearStandardRemarkModalValue()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardRemarkModalValue()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -305,7 +305,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">Existing Nonconformances</h5>
+                <h5 class="modal-title text-center" ng-attr-title="{{vm.vari[0].EXISTING_NONCONFORMANCES }}"><div class="fixed-length" style="width: 120px;">{{ vm.vari[0].EXISTING_NONCONFORMANCES }}</div></h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -319,8 +319,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.createNcPromptCancelClick()">Cancel</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addToExistingNc()">Add to Exisiting</button>
+                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.createNcPromptCancelClick()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addToExistingNc()" ng-attr-title="{{vm.vari[0].ADD_TO_EXISTING }}"><div class="fixed-length" style="width: 110px;">{{ vm.vari[0].ADD_TO_EXISTING}}</div></button>
             </div>
         </div>
     </div>
@@ -333,7 +333,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()">OK</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -345,8 +345,8 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.clickInspectionCompleteConfirmCancel()">Cancel</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.clickInspectionCompleteConfirmOk()">OK</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickInspectionCompleteConfirmCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickInspectionCompleteConfirmOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -358,7 +358,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.WarnAndNavToList()">OK</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.WarnAndNavToList()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -366,12 +366,12 @@
 <div class="modal fade" id="CreateNcQuestion" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <div class="modal-body">
-                There are available defect criteria, would you like to create a Nonconformance?
+            <div class="modal-body" ng-attr-title="{{vm.vari[0].THERE_ARE_AVAILABLE_DEFECT_CRITERIA_WOULD_YOU_LIKE_TO_CREATE_A_NONCONFORMANCE }}">
+                <div class="fixed-length" style="width: 600px;">{{ vm.vari[0].THERE_ARE_AVAILABLE_DEFECT_CRITERIA_WOULD_YOU_LIKE_TO_CREATE_A_NONCONFORMANCE }}</div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.clickCreateNcQuestionCancel()">No</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.clickCreateNcQuestionOk()">Yes</button>
+                <button type="button" class="btn btn-default" ng-click="vm.clickCreateNcQuestionCancel()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].NO }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickCreateNcQuestionOk()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 40px;">{{ vm.vari[0].YES }}</div></button>
             </div>
         </div>
     </div>
@@ -383,18 +383,18 @@
             <div class="modal-header">
                 <div class="row">
                     <div class="col-sm-5">
-                        <h5 class="modal-title text-left">Tool Usage Entry</h5>
+                        <h5 class="modal-title text-left" ng-attr-title="{{vm.vari[0].TOOL_USAGE_ENTRY }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].TOOL_USAGE_ENTRY }}</div></h5>
                     </div>   
                     <div class="col-sm-7"> 
-                        <button type="button" class="btn-sm" data-dismiss="modal" ng-click="">Delete Selected Tools</button>
-                        <button type="button" class="btn-sm" data-dismiss="modal" ng-click="">IP Inspection</button>
+                        <button type="button" class="btn-sm" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].DELETE_SELECTED_TOOLS }}"><div class="fixed-length" style="width: 150px;">{{ vm.vari[0].DELETE_SELECTED_TOOLS }}</div></button>
+                        <button type="button" class="btn-sm" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].IP_INSPECTION }}"><div class="fixed-length" style="width: 95px;">{{ vm.vari[0].IP_INSPECTION }}</div></button>
                     </div>
                 </div>          
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <label for="txtToolNumber">Tool Number:</label>
+                        <label for="txtToolNumber" ng-attr-title="{{vm.vari[0].TOOL_NUMBER }}"><div class="fixed-length" style="width: 80px;">{{ vm.vari[0].TOOL_NUMBER }}:</div></label>
                         <input type="text" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry">
                     </div>
                 </div>    

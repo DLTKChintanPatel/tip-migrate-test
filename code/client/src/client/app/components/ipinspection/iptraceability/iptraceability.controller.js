@@ -1,18 +1,21 @@
 'use strict';
 import $log from 'hlog';
 import IpInspectionController from '../ipinspection.controller';
+const REST = new WeakMap();
 
 class IptraceabilityController extends IpInspectionController {
     constructor(dataService, $state,$stateParams, $q, ipInspection, $scope) {
         super('iptraceabilitycontroller', dataService, $state, $stateParams,$q, ipInspection, false, $scope);
 
+        REST.set(this, dataService); 
         this.currentPage = 0;
         this.pageSize = 50;
 
         this.serialList = this.ipInspection.serialList;
 
         super.activate();
-        
+        this.vari = REST.get(this).returnLanguage();
+        // console.log(this.vari[0]); 
     }// end of constructor
 
     numberOfPages() {

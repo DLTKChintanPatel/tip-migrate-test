@@ -1,19 +1,19 @@
 <div class="container">
     <div class="row">
-        <div class="col-sm-9 h2 margin2">Traceable Configuration Status</div>
+        <div class="col-sm-9 h2 margin2" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_STATUS }}"><div class="fixed-length" style="width: 500px;">{{ vm.vari[0].TRACEABLE_CONFIGURATION_STATUS }}</div></div>
         <div class="col-sm-3">
-            <div id="BackToIP" class="btn btn-default" ng-click="vm.navBackToIP()" ng-show="vm.fromIP">Back</div>            
+            <div id="BackToIP" class="btn btn-default" ng-click="vm.navBackToIP()" ng-show="vm.fromIP" ng-attr-title="{{vm.vari[0].BACK }}"><div class="fixed-length" style="width: 45px;">{{ vm.vari[0].BACK }}</div></div>            
         </div>
     </div>
     <hr>
     <div class='row'>
         <div class="form-inline" id="staticDataHeader">
             <div class='col-sm-6'>
-                <label for="txtPartNumber">Part Number:</label>
+                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length" style="width: 80px;">{{ vm.vari[0].PART_NUMBER }}</div></label>
                 <input type="text" class="form-control" readonly id="txtPartNumber" value="{{vm.selectedPartNumber}}">
             </div>
             <div class='col-sm-6'>
-                <label for="txtDescription">Description:</label>
+                <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="fixed-length" style="width: 70px;">{{ vm.vari[0].DESCRIPTION }}</div></label>
                 <input type="text" class="form-control" readonly id="txtDescription" value="{{vm.selectedDescription}}">
             </div>
         </div>

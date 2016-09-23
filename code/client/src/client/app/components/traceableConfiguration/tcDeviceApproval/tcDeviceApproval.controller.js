@@ -1,11 +1,14 @@
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
+const REST = new WeakMap();
 
 //31170: TC Device Approval screen
 class TcDeviceApprovalController extends TraceableConfigurationController {
     constructor(tcDetailService, dataService, $state, $stateParams, $q, traceConfig, $scope) {
-        super('tcdeviceapproval', dataService, $state, $stateParams, $q, traceConfig, $scope);    
+        super('tcdeviceapproval', dataService, $state, $stateParams, $q, traceConfig, $scope);   
+
+        REST.set(this, dataService);  
         this.tcdata = this.traceConfig.getTcData();     
         this.tcDetailService = tcDetailService;   
 
@@ -15,6 +18,8 @@ class TcDeviceApprovalController extends TraceableConfigurationController {
         this.approveDeviceHistoryButtonDisabled = !this.deviceApproved; //If approved then enable it so it can be disapproved. 
         this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
         super.activate();
+        this.vari = REST.get(this).returnLanguage();
+        // console.log(this.vari[0]); 
     }
     setApproveDeviceHistoryButtonLabel(deviceApproved) {
         if (deviceApproved) {

@@ -4,7 +4,6 @@ import 'angular-ui';
 import 'angular-ui-router';
 import template from './attachmentBar.html!text';
 //import controller from './attachmentBar.controller';
-import './attachmentBar.css!';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -14,9 +13,10 @@ import RestServiceProvider from '../../common/dataservice/restServiceProvider';
 
 let attachmentBarModule = angular.module('attachmentBar', ['ui.router', 'ui.bootstrap']);
     
-attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $filter, $uibModal, $timeout, restService, $log) {
+attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $filter, $uibModal, $timeout, restService, $log, dataService) {
     var API_BASE_URL = restService.getUrl();
     
+    $scope.vari = dataService.returnLanguage();
     $scope.attachments = [];
     
     $scope.hasAttachments = false;

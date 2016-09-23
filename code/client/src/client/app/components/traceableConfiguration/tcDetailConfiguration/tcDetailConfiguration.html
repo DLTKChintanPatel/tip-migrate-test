@@ -1,7 +1,7 @@
 <div class="container">
     <div class="row">
         <div class="col-sm-12">
-            <h1>Traceable Configuration - Fully Indentured View</h1>
+            <h1><div class="fixed-length" style="width: 580px;" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_FULLY_INDENTURED_VIEW }}">{{ vm.vari[0].TRACEABLE_CONFIGURATION_FULLY_INDENTURED_VIEW }}</div></h1>
         </div>
     </div>
     <hr />
@@ -11,17 +11,17 @@
                 <div class="col-sm-6">
                     <form class="form-horizontal">
                         <div class="form-group">
-                            <label for="" class="col-sm-3 control-label">Serial Number</label>
+                            <label for="" class="col-sm-3 control-label" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER }}"><div class="fixed-length" style="width: 95px;">{{ vm.vari[0].SERIAL_NUMBER }}</div></label>
                             <div class="col-sm-4">
                                 <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.serialNumber">
                             </div>
-                            <label for="" class="col-sm-2 control-label">Operation Code</label>
+                            <label for="" class="col-sm-2 control-label" ng-attr-title="{{vm.vari[0].OPERATION_CODE }}"><div class="fixed-length" style="width: 100px;margin-left:-30%;">{{ vm.vari[0].OPERATION_CODE}}</div></label>
                             <div class="col-sm-3">
                                 <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.operation">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="" class="col-sm-3 control-label">Part Number</label>
+                            <label for="" class="col-sm-3 control-label" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length" style="width: 80px;">{{ vm.vari[0].PART_NUMBER }}</div></label>
                             <div class="col-sm-9">
                                 <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.partNumber">
                             </div>
@@ -30,16 +30,16 @@
                 </div>
                 <div class="col-sm-3">
                     <div class="well">
-                        <label class="radio-inline">
-                            <input type="radio" name="inlineRadioOptions" id="inlineRadio1" ng-value="true" ng-model="vm.isIncludeNonconformances" ng-click="vm.getViewConfigurationData(true)"> Include NCs
+                        <label class="radio-inline" ng-attr-title="{{vm.vari[0].INCLUDE_NCS }}">
+                            <input type="radio" name="inlineRadioOptions" id="inlineRadio1" ng-value="true" ng-model="vm.isIncludeNonconformances" ng-click="vm.getViewConfigurationData(true)"> <div class="fixed-length" style="width: 80px;display:inline">{{ vm.vari[0].INCLUDE_NCS}}</div>
                         </label>
-                        <label class="radio-inline">
-                            <input type="radio" name="inlineRadioOptions" id="inlineRadio2" ng-value="false" ng-model="vm.isIncludeNonconformances" ng-click="vm.getViewConfigurationData(false)"> Exclude NCs
+                        <label class="radio-inline" ng-attr-title="{{vm.vari[0].EXCLUDE_NCS }}">
+                            <input type="radio" name="inlineRadioOptions" id="inlineRadio2" ng-value="false" ng-model="vm.isIncludeNonconformances" ng-click="vm.getViewConfigurationData(false)"><div class="fixed-length" style="width: 80px;"> {{ vm.vari[0].EXCLUDE_NCS }}</div>
                         </label>
                     </div>
                 </div>
                 <div class="col-sm-2">
-                    <button class="btn btn-default" type="submit" ng-click="vm.clickOk()">OK</button>
+                    <button class="btn btn-default" type="submit" ng-click="vm.clickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
                 </div>
             </div>
         </div>
@@ -58,7 +58,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.clickHideMessage()">OK</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideMessage()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

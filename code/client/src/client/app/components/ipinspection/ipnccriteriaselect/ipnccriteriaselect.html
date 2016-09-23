@@ -1,9 +1,9 @@
 <div class="container-fluid" ng-show="vm.isSerialized">
     <div class="row">
-        <div class="col-xs-12 h1 margin2 text-center">Select Transactions to Assign to NC</div>
+        <div class="col-xs-12 h1 margin2 text-center" ng-attr-title="{{vm.vari[0].SELECT_TRANSACTIONS_TO_ASSIGN_TO_NC }}"><div class="fixed-length" style="width: 600px;margin-left:20%;">{{ vm.vari[0].SELECT_TRANSACTIONS_TO_ASSIGN_TO_NC }}</div></div>
     </div>
     <div class="row">
-        <div class="col-xs-12 margin2 text-center">Select the unassigned transactions that should be included in the Nonconformance you are about to create</div>
+        <div class="col-xs-12 margin2 text-center" ng-attr-title="{{vm.vari[0].SELECT_THE_UNASSIGNED_TRANSACTIONS_THAT_SHOULD_BE_INCLUDED_IN_THE_NONCONFORMANCE_YOU_ARE_ABOUT_TO_CREATE }}"><div class="fixed-length" style="width: 800px;margin-left:10%;">{{ vm.vari[0].SELECT_THE_UNASSIGNED_TRANSACTIONS_THAT_SHOULD_BE_INCLUDED_IN_THE_NONCONFORMANCE_YOU_ARE_ABOUT_TO_CREATE }}</div></div>
     </div>
     <div class="row">
         <div class='col-xs-12'>
@@ -12,8 +12,8 @@
     </div>
     <div class="row">        
         <div class="col-xs-4 col-xs-offset-8">
-            <button class="btn btn-default" ng-click="vm.onclickCancel()">Cancel</button>
-            <button id="createOrUpdateNc" class="btn btn-primary" ng-click="vm.onclickCreateNC()" ng-disabled="!vm.hasSelected">Create NC</button>
+            <button class="btn btn-default" ng-click="vm.onclickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+            <button id="createOrUpdateNc" class="btn btn-primary" ng-click="vm.onclickCreateNC()" ng-disabled="!vm.hasSelected" ng-attr-title="{{vm.vari[0].CREATE_NC }}"><div class="fixed-length" style="width: 70px;">{{ vm.vari[0].CREATE_NC }}</div></button>
         </div>
     </div>
 </div>
@@ -24,7 +24,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()">OK</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

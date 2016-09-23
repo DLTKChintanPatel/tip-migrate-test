@@ -1,10 +1,12 @@
 'use strict';
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
+const REST = new WeakMap();
 
 class NcSecurityGroupLoginIdController extends NonConformanceController{
     constructor($state, NCSecurityGroupLoginIdService, $stateParams, dataService, $q, $scope) {
         super('ncSecurityGroupLoginId', dataService, $state, $q, $scope);
+        REST.set(this, dataService); 
         this.dataService = dataService;
         this.name = 'ncSecurityGroupLoginId';
         this.$state = $state;
@@ -25,6 +27,8 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
         };        
         this.getResults();
         super.activate();
+        this.vari = REST.get(this).returnLanguage();
+        //console.log(this.vari[0]);
     }// End of Constructor
 
 

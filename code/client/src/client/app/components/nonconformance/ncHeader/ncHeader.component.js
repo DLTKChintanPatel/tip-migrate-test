@@ -2,7 +2,6 @@
 
 import template from './ncHeader.html!text';
 import controller from './ncHeader.controller';
-import './ncHeader.css!';
 
 let ncHeaderComponent = function(){
 	return {

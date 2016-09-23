@@ -14,6 +14,7 @@ class UserService {
         this.userData = {};
         this.user = {};
         this.$localStorage = $localStorage;
+        this.language;
     }
 
 
@@ -88,6 +89,12 @@ class UserService {
 
         this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
 
+        REST.get(this).getLanguage().then(result => {
+            this.language = result.data;
+            REST.get(this).setLanguage(this.language);
+            // alert("usersvc",this.language);
+            // console.log(this.language);
+        });         
         //flush storage
         this.$localStorage.$reset();
 
@@ -99,6 +106,7 @@ class UserService {
 
         return this.user;
     }
+
 
     static factory(dataService, $localStorage) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -2,7 +2,7 @@
 
 import template from './iptraceability.html!text';
 import controller from './iptraceability.controller';
-import './iptraceability.css!';
+
 
 let iptraceabilityComponent = function(){
 	return {

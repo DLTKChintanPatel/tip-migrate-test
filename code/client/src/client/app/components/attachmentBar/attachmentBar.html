@@ -6,30 +6,30 @@
       <fieldset ng-show="!showDelete" class="uib-dropdown-menu" aria-labelledby="attachment-management">
         <div role="menuitem" class="padLeft">
           <input type="radio" value="insert" ng-model="maintenanceType" id="insert">
-          <label class="smallText padLeft" for="insert">Insert File
+          <label class="smallText padLeft" for="insert">{{vari[0].INSERT_FILE }}
           </label>
         </div>
         <div role="menuitem" class="padLeft">
           <input type="radio" value="remove" ng-model="maintenanceType" id="remove">
-          <label class="smallText padLeft" for="remove">Remove Attachment
+          <label class="smallText padLeft" for="remove">{{ vari[0].REMOVE_ATTACHMENT}}
           </label>
         </div>
         <div class="divider">
         </div>
         <span class="padLeft">
           <button class="smallText" ng-disabled="maintenanceType == '' " ng-class="{'disabled': maintenanceType == '', 'enabled': !maintenanceType == ''}"
-                    ng-click="okMaintenanceMenu()">OK
+                    ng-click="okMaintenanceMenu()">{{ vari[0].OK}}
           </button>
         </span>
-        <button class="smallText enabled" ng-click="closeMaintenanceMenu()">Cancel
+        <button class="smallText enabled" ng-click="closeMaintenanceMenu()">{{ vari[0].CANCEL}}
         </button>
       </fieldset>
       <div ng-show="showDelete" class="uib-dropdown-menu" aria-labelledby="attachment-management">
         <table>
           <tr role="menuitem">
-            <th class="smallText smallPadding">Filename
+            <th class="smallText smallPadding">{{ vari[0].FILE_NAME}}
             </th>
-            <th class="smallText smallPadding">Proprietary
+            <th class="smallText smallPadding">{{ vari[0].PROPRIETARY}}
             </th>
           </tr>
           <tr role="menuitem" ng-repeat="attachment in attachments">
@@ -41,10 +41,10 @@
         <div class="divider">
         </div>
         <span class="padLeft">
-          <button class="smallText enabled" ng-click="deleteFile()">OK
+          <button class="smallText enabled" ng-click="deleteFile()">{{ vari[0].OK}}
           </button>
         </span>
-        <button class="smallText enabled" ng-click="closeMaintenanceMenu()">Cancel
+        <button class="smallText enabled" ng-click="closeMaintenanceMenu()">{{ vari[0].CANCEL}}
         </button>
       </div>
     </div>
@@ -54,9 +54,9 @@
       </button>
       <table class="uib-dropdown-menu" aria-labelledby="attachment-list">
         <tr role="menuitem">
-          <th class="smallText smallPadding">Filename
+          <th class="smallText smallPadding">{{ vari[0].FILE_NAME}}
           </th>
-          <th class="smallText smallPadding">Proprietary
+          <th class="smallText smallPadding">{{ vari[0].PROPRIETARY}}
           </th>
         </tr>
         <tr role="menuitem" ng-repeat="attachment in attachments">
