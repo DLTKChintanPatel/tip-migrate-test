@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
+import GridController from '../../grid/grid.controller';
 import lodash from 'lodash';
 const REST = new WeakMap();
 
@@ -13,7 +14,7 @@ class NcListController extends NonConformanceController {
         this.dataservice = dataService;
         this.domain = domain;
         this.domain.clear();
-
+        this.gridContainer = 'gridContainer';
         this.results = null;
         this.gridInstance = null;
         this.selectedPartNumber = null;
@@ -24,7 +25,6 @@ class NcListController extends NonConformanceController {
         this.unallocatedSerialNumbers = null;
         this.atRework = null;
         this.isSerailized = super.getUser().getIsSerialized();
-
         this.navigateBasedOnStatus = (nonconformanceListDto) => {
             var status = nonconformanceListDto.ncStatus.toLowerCase();
             switch (status) {
@@ -49,16 +49,11 @@ class NcListController extends NonConformanceController {
     
     activate() {
         super.activate();
-        
-        this.gridConfig = {
-            bindingOptions: {
+        this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
+        this.gridConfig['bindingOptions'] = {       //Set uncommon properties in Grid Config
                 dataSource: 'vm.results'
-            },
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            //cellClick: (e) => {
-            //},
-            columns: [
+            };
+        this.gridConfig['columns'] = [
                 {
                     alignment: 'center',
                     dataField: 'sn',
@@ -68,14 +63,6 @@ class NcListController extends NonConformanceController {
                     alignment: 'center',
                     dataField: 'ncnumber',
                     caption: 'NC Number'
-                    //,
-                    //cellTemplate: function (container, options) {
-                    //    var text = options.displayValue;
-                    //    container[0].innerHTML = "<span class='ncnumber'>"
-                    //        + text
-                    //        + "</span><button type='button' class='btn btn-default btn-xs'><span class='glyphicon glyphicon-search' aria-hidden='true'></span></button>";
-                    //},
-                    //width:125
                 }, {
                     alignment: 'center',
                     dataField: 'ncStatus',
@@ -115,56 +102,37 @@ class NcListController extends NonConformanceController {
                     dataField: 'ncWhoResp',
                     caption: 'Assigned To'
                 }
-            ],
-            headerFilter: {
-                visible: true
-            },
-            rowAlternationEnabled: true,
-            onContentReady: (e) => {
-                e.component.selectRowsByIndexes(0);
-                var selectedRowKey = e.component.getKeyByRowIndex(0);
-                $log.info('Selected row keys are : ', selectedRowKey);
-            },
-            onRowClick: (e) => {
-                this.navigateBasedOnStatus(e.data);
-            },
-            onInitialized: (e) => {
-                $log.info('Setting gridInstance to ', e.component);
-                this.gridInstance = e.component;
-                //this.gridInstance.clearSelection();
-            },
-            onSelectionChanged: (selectedItems) => {
-                // currently the rowclick is doing nav
-                var data = selectedItems.selectedRowsData[0];
-                this.selectedPartNumber = data.ncPn;
-                this.selectedDescription = data.partDesc;
-            },            
-            onCellPrepared: (e) => {
-                //JPC 3/9/16 ID#31952 Add NC Summary tool tip 
-                e.cellElement.mousemove( () => {
-                    if (e.rowType == 'data') {
-                        let tooltip = e.data.ncSummary;
-                        e.cellElement.attr('title', tooltip );
-                    }
-                })
-            },            
-            selection: { mode: 'single' },
-            // stateStoring: {
-            //     enabled: true,
-            //     type: 'localStorage',
-            //     storageKey: 'ncListingStorage'
-            // },
-            paging: {
-                pageSize: 10
-            },
-            // pager: {
-            //     showPageSizeSelector: true,
-            //     showNavigationButtons: true,
-            //     allowedPageSizes: [5, 10, 20]
-            // },
-            wordWrapEnabled: true
-        };
-
+            ];
+        this.gridConfig['onRowClick'] = (e) => {
+            this.navigateBasedOnStatus(e.data);
+        }, 
+        this.gridConfig['onContentReady'] = (e) => {
+            e.component.selectRowsByIndexes(0);
+            var selectedRowKey = e.component.getKeyByRowIndex(0);
+            $log.info('Selected row keys are : ', selectedRowKey);
+            }
+        this.gridConfig['onRowClick'] = (e) => {
+            this.navigateBasedOnStatus(e.data);
+        }
+        this.gridConfig['onInitialized'] = (e) => {
+            $log.info('Setting gridInstance to ', e.component);
+            this.gridInstance = e.component;
+        }
+        this.gridConfig['onSelectionChanged'] = (selectedItems) => {
+            // currently the rowclick is doing nav
+            var data = selectedItems.selectedRowsData[0];
+            this.selectedPartNumber = data.ncPn;
+            this.selectedDescription = data.partDesc;
+        }
+        this.gridConfig['onCellPrepared'] = (e) => {
+           //JPC 3/9/16 ID#31952 Add NC Summary tool tip 
+            e.cellElement.mousemove( () => {
+                if (e.rowType == 'data') {
+                    let tooltip = e.data.ncSummary;
+                    e.cellElement.attr('title', tooltip );
+                }
+            })
+        }
         this.getGridAndData();       
     }
 

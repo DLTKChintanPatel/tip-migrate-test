@@ -196,7 +196,9 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <div id="standardDispGridContainer" dx-data-grid="vm.standardDispGridConfiguration"></div>
+                                <!--<div id="standardDispGridContainer" dx-data-grid="vm.standardDispGridConfiguration"></div>-->
+                                <!--Injecting Grid Directive-->
+                                <tipgrid gridcontainer="vm.standardDispGridContainer" gridconfig="vm.standardDispGridConfiguration" results="vm.standardDispData"></tipgrid>     
                             </div>
                         </div>
                     </div>

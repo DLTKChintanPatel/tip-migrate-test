@@ -10,9 +10,10 @@ import * as dx from 'DevExpress';
 
 import ncListComponent from './ncList.component';
 import ncListService from './ncList.service';
+import Grid from '../../grid/grid';
 
 let ncListModule = angular.module('ncList', [
-        'ui.router', 'ui.bootstrap'
+        'ui.router', 'ui.bootstrap', 'grid'
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

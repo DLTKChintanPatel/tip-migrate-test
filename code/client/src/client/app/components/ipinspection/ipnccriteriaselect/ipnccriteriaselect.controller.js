@@ -3,11 +3,14 @@
 import $log from 'hlog';
 import NonConformanceController from '../../nonconformance/nonconformance.controller';
 import lodash from 'lodash';
+import GridController from '../../grid/grid.controller';
+import { gridSelectRows ,gridSelectAll, gridDeselectRows, gridGetSelectedRowKeys} from '../../grid/grid.controller';
 const REST = new WeakMap();
 
 class IpnccriteriaselectController extends NonConformanceController {
     constructor(dataService, $state, $stateParams, $q, domain, $scope) {
         super('ipnccriteriaselect', dataService, $state, $q, $scope);
+		this.gridContainer = 'gridContainer';
 
         REST.set(this, dataService);  
         this.dataService = dataService;
@@ -45,7 +48,8 @@ class IpnccriteriaselectController extends NonConformanceController {
         } else {
             //JPC 3/14/16 ID#32159 Had to use this timeout solution with dxdatagrid version 15.2.5 and 15.2.7. With 15.2.4 the onInitialized event was used. 
             setTimeout(()=>{
-                $("#gridContainer").dxDataGrid('instance').selectAll();                       
+                gridSelectAll(this.gridContainer);
+                // $("#gridContainer").dxDataGrid('instance').selectAll();                       
             }, 250);             
         }   
         this.vari = REST.get(this).returnLanguage();
@@ -88,32 +92,49 @@ class IpnccriteriaselectController extends NonConformanceController {
             data: this.failedCriteria,
             key: this.isSerialized ? "serialNumber" : "critCode"
         });
-        
-        let result = {
-            columns: gridColumns,
-            dataSource: this.store,
-            allowColumnResizing: true,
-            allowColumnReordering: true,
-            columnAutoWidth: false,
-            headerFilter: {
-                visible: true
-            },
-            ////JPC 3/14/16 ID#32159 Works for grid version 15.2.4 but not in 15.2.5 and 7. Replaced with timeout in constructor above. 
-            // onInitialized: (e) => {
-            //    e.component.selectAll();
-            // },
-            paging: {
-                pageSize: 10
-            },
-            onSelectionChanged: (e) => {
-                $log.info(e);
-                this.hasSelected = e.selectedRowsData.length > 0;
-                this.selectAllRelated(e);  //JPC 4/7/16 ID#31949
-            },
-            rowAlternationEnabled: true,
-            selection: { mode: 'multiple' },
-            wordWrapEnabled: false
+        let result = new GridController().getGridDefaultConfig();
+        result['columns'] = gridColumns;
+        result['dataSource'] = this.store;
+        result['columnAutoWidth'] = false;
+        result['headerFilter'] = {
+            visible: true
         };
+        result['paging'] = {
+            pageSize: 10
+        };
+        result['onSelectionChanged'] = (e) => {
+            $log.info(e);
+            this.hasSelected = e.selectedRowsData.length > 0;
+            this.selectAllRelated(e);  //JPC 4/7/16 ID#31949
+        }
+        result['rowAlternationEnabled'] = true;
+        result['selection'] = { mode: 'multiple' };
+        result['wordWrapEnabled'] =  false;
+        // let result = {
+        //     columns: gridColumns,
+        //     dataSource: this.store,
+        //     allowColumnResizing: true,
+        //     allowColumnReordering: true,
+        //     columnAutoWidth: false,
+        //     headerFilter: {
+        //         visible: true
+        //     },
+        //     ////JPC 3/14/16 ID#32159 Works for grid version 15.2.4 but not in 15.2.5 and 7. Replaced with timeout in constructor above. 
+        //     // onInitialized: (e) => {
+        //     //    e.component.selectAll();
+        //     // },
+        //     paging: {
+        //         pageSize: 10
+        //     },
+        //     onSelectionChanged: (e) => {
+        //         $log.info(e);
+        //         this.hasSelected = e.selectedRowsData.length > 0;
+        //         this.selectAllRelated(e);  //JPC 4/7/16 ID#31949
+        //     },
+        //     rowAlternationEnabled: true,
+        //     selection: { mode: 'multiple' },
+        //     wordWrapEnabled: false
+        // };
 
         return result;
     }
@@ -136,7 +157,8 @@ class IpnccriteriaselectController extends NonConformanceController {
                     keys.push(row.serialNumber);
                 }
             })
-            $("#gridContainer").dxDataGrid('instance').selectRows(keys, true);
+            gridSelectRows(this.gridContainer, keys, true);
+            // $("#gridContainer").dxDataGrid('instance').selectRows(keys, true);
         } else {
             this.searchRelations(keyList, e.currentDeselectedRowKeys);
             let keys = [];
@@ -145,7 +167,8 @@ class IpnccriteriaselectController extends NonConformanceController {
                     keys.push(row.serialNumber);
                 }
             })
-            $("#gridContainer").dxDataGrid('instance').deselectRows(keys, true);                    
+            gridDeselectRows(this.gridContainer, keys, true);
+            // $("#gridContainer").dxDataGrid('instance').deselectRows(keys, true);                    
         }
     }
     searchRelations(keyList, snList) {  //JPC 4/7/16 ID#31949 recurse through all relations.
@@ -179,7 +202,8 @@ class IpnccriteriaselectController extends NonConformanceController {
     }
     onclickCreateNC() {
         $log.info('Create NC Onclick');
-        let selectedKeys = $('#gridContainer').dxDataGrid('instance').getSelectedRowKeys();  //Only gives the Key row. 
+        let selectedKeys = gridGetSelectedRowKeys(this.gridContainer);  //Only gives the Key row. 
+        // let selectedKeys = $('#gridContainer').dxDataGrid('instance').getSelectedRowKeys();  //Only gives the Key row. 
         $log.info('Selected key row: ', selectedKeys);
         if (selectedKeys.length > 0) {            
             //Get the rest of the criteria rows from the serial key.

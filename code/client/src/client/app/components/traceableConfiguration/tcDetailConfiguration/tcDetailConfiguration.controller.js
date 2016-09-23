@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
+import GridController from '../../grid/grid.controller';
 const REST = new WeakMap();
 
 //31168: View Traceable Configuration screen
@@ -18,7 +19,7 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         this.isIncludeNonconformances = false;
         this.gridData = null;
         this.gridConfiguration = this.getGridConfiguration();
-        
+        this.gridContainer = 'gridContainer';
         this.clickOk = () =>{
             $log.info("clickOk");
             $state.go("app.traceableconfiguration.tcdetail", { data: this.tcdata });
@@ -128,19 +129,31 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
             },
             dataField:'ncStatus'
         }];
-        let config = {
-            bindingOptions: {
-                dataSource: 'vm.gridData'
-            },            
-            columns: columns,
-            paging: {pageSize:8},
-            rowAlternationEnabled: true,
-            wordWrapEnabled: false,
-            allowColumnReordering: true,
-            allowColumnResizing: true,           
-            sorting: { mode: 'none' }
-        };
-
+        let config = new GridController().getGridDefaultConfig();
+        config['bindingOptions'] = {
+            // dataSource: 'vm.gridData'
+            dataSource: 'vm.results'
+        }
+        config['columns'] = columns;
+        config['paging'] = {pageSize:8};
+        config['wordWrapEnabled'] = false;
+        config['headerFilter'] = {
+            // visible: 'none'
+        }
+        config['sorting'] = { mode: 'none' };
+        // let config = {
+        //     bindingOptions: {
+        //         // dataSource: 'vm.gridData'
+        //         dataSource: 'vm.results'
+        //     },            
+        //     columns: columns,
+        //     paging: {pageSize:8},
+        //     rowAlternationEnabled: true,
+        //     wordWrapEnabled: false,
+        //     allowColumnReordering: true,
+        //     allowColumnResizing: true,           
+        //     sorting: { mode: 'none' }
+        // };
         return config;
     }
 }

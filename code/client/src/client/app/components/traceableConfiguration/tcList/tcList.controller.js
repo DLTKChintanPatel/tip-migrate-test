@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
+import GridController from '../../grid/grid.controller';
 const REST = new WeakMap();
 
 class TcListController extends TraceableConfigurationController {
@@ -11,6 +12,7 @@ class TcListController extends TraceableConfigurationController {
         REST.set(this, dataService); 
 
         $log.info('tcList controller', $state.current);
+        this.gridContainer = 'gridContainer';
         this.gridConfiguration = null;
         this.results = null;
         this.gridInstance = null;
@@ -30,50 +32,77 @@ class TcListController extends TraceableConfigurationController {
 
     activate() {
         super.activate();
-
-        this.gridConfiguration = {
-            bindingOptions: {
-                dataSource: 'vm.results.tclist'
-            },
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            columns: this.tcListService.getTcListingColumnDefinitions(),
-            headerFilter: {
-                visible: true
-            },
-            rowAlternationEnabled: true,
-            onRowClick: (e) => {
-                this.navToTcDetail(e.data);
-            },
-            onContentReady: (e) => {
-               e.component.selectRowsByIndexes(0);
-            },
-            onInitialized: (e) => {
-                $log.info('Setting gridInstance to ', e.component);
-                this.gridInstance = e.component;
-            },
-            selection: {mode: 'single'},
-            stateStoring: {
-                enabled: true,
-                type: 'localStorage',
-                storageKey: 'tcListStorage'
-            },
-            // pager: {
-            //     showPageSizeSelector: true,
-            //     showNavigationButtons: true,
-            //     allowedPageSizes: [5, 10, 20]
-            // },
-            onSelectionChanged: (selectedItems) => {
-                $log.info('onSelectionChanged');
-                var data = selectedItems.selectedRowsData[0];
-                this.selectedPartNumber = data.ulPartNumber;
-                this.selectedDescription = data.partDesc;
-            },
-            paging: {
-                pageSize: 10
-            },
-            wordWrapEnabled: true
-        };
+        this.gridConfiguration = new GridController().getGridDefaultConfig();
+        this.gridConfiguration['bindingOptions'] = {
+            // dataSource: 'vm.results.tclist'  //without tipgrid
+            dataSource: 'vm.results'    //with tipgrid
+        }
+        this.gridConfiguration['columns'] = this.tcListService.getTcListingColumnDefinitions()
+        this.gridConfiguration['onRowClick'] = (e) => {
+            this.navToTcDetail(e.data);
+        }
+        this.gridConfiguration['onContentReady'] = (e) => {
+            e.component.selectRowsByIndexes(0);
+        }
+        this.gridConfiguration['onInitialized'] = (e) => {
+            $log.info('Setting gridInstance to ', e.component);
+            this.gridInstance = e.component;
+        }
+        this.gridConfiguration['selection'] = {mode: 'single'}
+        this.gridConfiguration['stateStoring'] = {
+            enabled: true,
+            type: 'localStorage',
+            storageKey: 'tcListStorage'
+        }
+        this.gridConfiguration['onSelectionChanged'] = (selectedItems) => {
+            $log.info('onSelectionChanged');
+            var data = selectedItems.selectedRowsData[0];
+            this.selectedPartNumber = data.ulPartNumber;
+            this.selectedDescription = data.partDesc;
+        }   
+        // this.gridConfiguration = {
+        //     bindingOptions: {
+        //         dataSource: 'vm.results.tclist'
+        //     },
+        //     allowColumnReordering: true,
+        //     allowColumnResizing: true,
+        //     columns: this.tcListService.getTcListingColumnDefinitions(),
+        //     headerFilter: {
+        //         visible: true
+        //     },
+        //     rowAlternationEnabled: true,
+        //     onRowClick: (e) => {
+        //         this.navToTcDetail(e.data);
+        //     },
+        //     onContentReady: (e) => {
+        //        e.component.selectRowsByIndexes(0);
+        //     },
+        //     onInitialized: (e) => {
+        //         $log.info('Setting gridInstance to ', e.component);
+        //         this.gridInstance = e.component;
+        //     },
+        //     selection: {mode: 'single'},
+        //     stateStoring: {
+        //         enabled: true,
+        //         type: 'localStorage',
+        //         storageKey: 'tcListStorage'
+        //     },
+        //     // pager: {
+        //     //     showPageSizeSelector: true,
+        //     //     showNavigationButtons: true,
+        //     //     allowedPageSizes: [5, 10, 20]
+        //     // },
+        //     onSelectionChanged: (selectedItems) => {
+        //         $log.info('onSelectionChanged');
+        //         var data = selectedItems.selectedRowsData[0];
+        //         this.selectedPartNumber = data.ulPartNumber;
+        //         this.selectedDescription = data.partDesc;
+        //     },
+        //     paging: {
+        //         pageSize: 10
+        //     },
+        //     wordWrapEnabled: true
+        // };
 
 
         this.getGridAndData()

@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import IpInspectionController from '../ipinspection.controller';
+import GridController from '../../grid/grid.controller';
 const REST = new WeakMap();
 
 class IpInspectionListController extends IpInspectionController {
@@ -11,7 +12,7 @@ class IpInspectionListController extends IpInspectionController {
         this.hidden = true;
         this.allSerialsHaveInspections = true;
         this.ipService = ipInspectionListService;
-
+        this.gridContainer = 'gridContainer';
         this.gridConfiguration = null;
         this.results = null;
         this.gridInstance = null;
@@ -26,57 +27,79 @@ class IpInspectionListController extends IpInspectionController {
 
     activate() {
         super.activate();
-        this.gridConfiguration = {
-            bindingOptions: {
-                dataSource: 'vm.results.ipList'
-            },
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            columns: this.ipService.getIpInspectionListingColumnDefinitions(this.isSerialized),
-            headerFilter: {
-                visible: true
-            },
-            rowAlternationEnabled: true,
-            onRowClick: (e) => {
-                this.navToIpInspectionDetail(e.data, false);
-            },
-            onContentReady: (e) => {
-                e.component.selectRowsByIndexes(0);
-
-                var selectedRowKey = e.component.getKeyByRowIndex(0);
-                $log.info('Selected row keys are : ', selectedRowKey);
-                //e.component.getSelectedRowKeys();
-                //e.component.getSelectedRowsData();
-                //this.selectedPartNumber = this.getKeysFromSelectedRow(selectedRowKey, 'partNumber');
-                //this.selectedDescription = this.getKeysFromSelectedRow(selectedRowKey, 'partDesc');
-            },
-            onInitialized: (e) => {
+        this.gridConfiguration = new GridController().getGridDefaultConfig();
+        this.gridConfiguration['bindingOptions'] = {
+            // dataSource: 'vm.results.ipList' 
+            dataSource: 'vm.results'
+        }
+        this.gridConfiguration['columns'] = this.ipService.getIpInspectionListingColumnDefinitions(this.isSerialized);
+        this.gridConfiguration['onRowClick'] = (e) => {
+            this.navToIpInspectionDetail(e.data, false);
+        }
+        this.gridConfiguration['paging'] = {
+            pageSize: 10
+        }
+        this.gridConfiguration['onInitialized'] = (e) => {
                 $log.info('Setting gridInstance to ', e.component);
-                this.gridInstance = e.component;
-            },
-            selection: { mode: 'single' },
-            // stateStoring: {
-            //     enabled: true,
-            //     type: 'localStorage',
-            //     storageKey: 'ipInspectionStorage'
-            // },
-            paging: {
-                pageSize: 10
-            },
-            // pager: {
-            //     showPageSizeSelector: true,
-            //     showNavigationButtons: true,
-            //     allowedPageSizes: [8],
-            //     showInfo: true
-            // },
-            onSelectionChanged: (selectedItems) => {
+            this.gridInstance = e.component;
+        }
+        this.gridConfiguration['onSelectionChanged'] = (selectedItems) => {
                 $log.info('onSelectionChanged');
-                var data = selectedItems.selectedRowsData[0];
-                this.selectedPartNumber = data.partNumber;
-                this.selectedDescription = data.partDesc;
-            },
-            wordWrapEnabled: true
-        };
+            var data = selectedItems.selectedRowsData[0];
+            this.selectedPartNumber = data.partNumber;
+            this.selectedDescription = data.partDesc;
+        }
+        // this.gridConfiguration = {
+        //     bindingOptions: {
+        //         dataSource: 'vm.results.ipList'
+        //     },
+        //     allowColumnReordering: true,
+        //     allowColumnResizing: true,
+        //     columns: this.ipService.getIpInspectionListingColumnDefinitions(this.isSerialized),
+        //     headerFilter: {
+        //         visible: true
+        //     },
+        //     rowAlternationEnabled: true,
+        //     onRowClick: (e) => {
+        //         this.navToIpInspectionDetail(e.data, false);
+        //     },
+        //     onContentReady: (e) => {
+        //         e.component.selectRowsByIndexes(0);
+
+        //         var selectedRowKey = e.component.getKeyByRowIndex(0);
+        //         $log.info('Selected row keys are : ', selectedRowKey);
+        //         //e.component.getSelectedRowKeys();
+        //         //e.component.getSelectedRowsData();
+        //         //this.selectedPartNumber = this.getKeysFromSelectedRow(selectedRowKey, 'partNumber');
+        //         //this.selectedDescription = this.getKeysFromSelectedRow(selectedRowKey, 'partDesc');
+        //     },
+        //     onInitialized: (e) => {
+        //         $log.info('Setting gridInstance to ', e.component);
+        //         this.gridInstance = e.component;
+        //     },
+        //     selection: { mode: 'single' },
+        //     // stateStoring: {
+        //     //     enabled: true,
+        //     //     type: 'localStorage',
+        //     //     storageKey: 'ipInspectionStorage'
+        //     // },
+        //     paging: {
+        //         pageSize: 10
+        //     },
+        //     // pager: {
+        //     //     showPageSizeSelector: true,
+        //     //     showNavigationButtons: true,
+        //     //     allowedPageSizes: [8],
+        //     //     showInfo: true
+        //     // },
+        //     onSelectionChanged: (selectedItems) => {
+        //         $log.info('onSelectionChanged');
+        //         var data = selectedItems.selectedRowsData[0];
+        //         this.selectedPartNumber = data.partNumber;
+        //         this.selectedDescription = data.partDesc;
+        //     },
+        //     wordWrapEnabled: true
+        // };
         
         this.getGridAndData()
             .then(hasMoreThanOne => {                

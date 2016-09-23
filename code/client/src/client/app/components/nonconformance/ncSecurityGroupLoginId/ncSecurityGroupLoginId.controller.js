@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
+import GridController from '../../grid/grid.controller';
 const REST = new WeakMap();
 
 class NcSecurityGroupLoginIdController extends NonConformanceController{
@@ -25,6 +26,7 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
             masterBusinessUnit: super.getUser().getUserData().masterBusinessUnit,
             searchItem: 0
         };        
+        this.gridContainer = 'gridContainer';
         this.getResults();
         super.activate();
         this.vari = REST.get(this).returnLanguage();
@@ -56,33 +58,46 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
                     caption: 'Email'
                 }
             ];
-            let result = {
-            bindingOptions:{
-                dataSource: 'vm.queryResults'
-            },
-            columns: resultGridColumnDefinitions,
-            selectedRowKeys: [1],
-            wordWrapEnabled: true,
-            rowAlternationEnabled: true,
-            onRowClick: this.onRowClick,
-            selection: { mode: 'single' },
-            // stateStoring: {
-            //     enabled: true,
-            //     type: 'localStorage',
-            //     storageKey: 'ncSelectLoginStorage'
-            // },
-            headerFilter: {
-                visible: true
-            },
-            paging: {
+            let result = new GridController().getGridDefaultConfig();
+            result['bindingOptions'] = {
+                // dataSource: 'vm.queryResults'
+                dataSource: 'vm.results'  
+            }
+            result['columns'] = resultGridColumnDefinitions;
+            result['paging'] = {
                 pageSize: 10
-            },
-            // pager: {
-            //     showPageSizeSelector: true,
-            //     showNavigationButtons: true,
-            //     allowedPageSizes: [5, 10, 20]
-            // }
-        };
+            }
+            result['selectedRowKeys'] = [1];
+            result['headerFilter'] = {
+                visible: true
+            }
+        //     let result = {
+        //     bindingOptions:{
+        //         dataSource: 'vm.queryResults'
+        //     },
+        //     columns: resultGridColumnDefinitions,
+        //     selectedRowKeys: [1],
+        //     wordWrapEnabled: true,
+        //     rowAlternationEnabled: true,
+        //     onRowClick: this.onRowClick,
+        //     selection: { mode: 'single' },
+        //     // stateStoring: {
+        //     //     enabled: true,
+        //     //     type: 'localStorage',
+        //     //     storageKey: 'ncSelectLoginStorage'
+        //     // },
+        //     headerFilter: {
+        //         visible: true
+        //     },
+        //     paging: {
+        //         pageSize: 10
+        //     },
+        //     // pager: {
+        //     //     showPageSizeSelector: true,
+        //     //     showNavigationButtons: true,
+        //     //     allowedPageSizes: [5, 10, 20]
+        //     // }
+        // };
 
         return result;
     }

@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
+import GridController from '../../grid/grid.controller';
 const REST = new WeakMap();
 
 class NcCreateController extends NonConformanceController {
@@ -941,11 +942,12 @@ class NcCreateController extends NonConformanceController {
     //JPC 3/7/16 ID#31955 Setup standard disp grid
     getStandardDispGridConfig(useFctryStdDsp) {
         let useFactoryCode = useFctryStdDsp === 'T';
-        var gridConfig = {
-            bindingOptions: {
-                dataSource: 'vm.standardDispData'
-            },
-            columns: [
+        var gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig['bindingOptions'] = {
+            // dataSource: 'vm.standardDispData'
+            dataSource: 'vm.results'
+        };
+        gridConfig['columns'] = [
             {
                 alignment: "center",
                 allowEditing: false,
@@ -962,23 +964,58 @@ class NcCreateController extends NonConformanceController {
                 allowEditing: false,
                 caption: 'Business Unit',
                 dataField: 'businessUnit'
-            } ],
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            columnAutoWidth: true,
-            editing: {
+            } ];
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['editing'] = {
                 mode: 'cell',
                 allowUpdating: false
-            },
-            paging: {pageSize: 3},
-            wordWrapEnabled: true,
-            selection: {mode: 'single'},
-            onSelectionChanged: (e) => {
-                if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-                    this.getStandardDispMemo(e.selectedRowsData[0]);
-                }
+        }
+        gridConfig['paging'] = {
+            pageSize: 3
+        }
+        gridConfig['onSelectionChanged'] = (e) => {
+            if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                this.getStandardDispMemo(e.selectedRowsData[0]);
             }
-        };
+        }
+        // var gridConfig = {
+        //     bindingOptions: {
+        //         dataSource: 'vm.standardDispData'
+        //     },
+        //     columns: [
+        //     {
+        //         alignment: "center",
+        //         allowEditing: false,
+        //         caption: 'Factory Code',
+        //         dataField: 'factoryCode',
+        //         visible: useFactoryCode             
+        //     }, {
+        //         alignment: "center",
+        //         allowEditing: false,
+        //         caption: 'Description',
+        //         dataField: 'shortDesc'
+        //     }, {
+        //         alignment: "center",
+        //         allowEditing: false,
+        //         caption: 'Business Unit',
+        //         dataField: 'businessUnit'
+        //     } ],
+        //     allowColumnReordering: true,
+        //     allowColumnResizing: true,
+        //     columnAutoWidth: true,
+        //     editing: {
+        //         mode: 'cell',
+        //         allowUpdating: false
+        //     },
+        //     paging: {pageSize: 3},
+        //     wordWrapEnabled: true,
+        //     selection: {mode: 'single'},
+        //     onSelectionChanged: (e) => {
+        //         if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+        //             this.getStandardDispMemo(e.selectedRowsData[0]);
+        //         }
+        //     }
+        // };
         return gridConfig;
     }    
     //JPC 3/7/16 ID#31955 get standard disp memo on row change in the modal

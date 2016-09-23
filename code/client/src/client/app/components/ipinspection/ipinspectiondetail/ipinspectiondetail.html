@@ -108,7 +108,9 @@
      <!--grid container-->
     <div class="row">
         <div class="col-sm-12">
-            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+            <!--<div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>-->
+            <!--Injecting Grid Directive-->
+            <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfiguration" results="vm.specificCriteriaDTOList" gridcolumns="vm.gridCols" gridcanedit="vm.gridCanEdit"></tipgrid> 
         </div>
     </div>
     <div ng-hide="vm.upper">        
@@ -271,7 +273,9 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>
+                                <!--<div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>-->
+                                <!--Injecting Grid Directive-->
+                                <tipgrid gridcontainer="vm.standardRemarkGridContainer" gridconfig="vm.standardRemarkGridConfiguration" results="vm.standardRemarkData"></tipgrid>
                             </div>
                         </div>
                     </div>
@@ -312,7 +316,8 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <div id="CreateNcPromptGridContainer" dx-data-grid="vm.createNcPromptGridConfiguration"></div>
+                                <!--<div id="CreateNcPromptGridContainer" dx-data-grid="vm.createNcPromptGridConfiguration"></div>-->
+                                <tipgrid gridcontainer="vm.createNcPromptGridContainer" gridconfig="vm.createNcPromptGridConfiguration" results="vm.openNcData"></tipgrid>
                             </div>
                         </div>
                     </div>
@@ -402,7 +407,9 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <div id="ipToolUsageGridContainer" dx-data-grid="vm.ipToolUsageGridConfiguration"></div>
+                                <!--<div id="ipToolUsageGridContainer" dx-data-grid="vm.ipToolUsageGridConfiguration"></div>-->
+                                <!--Injecting Grid Directive-->
+                                <tipgrid gridcontainer="vm.ipToolUsageGridContainer" gridconfig="vm.ipToolUsageGridConfiguration" results="vm.criteriaToolUsageData"></tipgrid>
                             </div>
                         </div>
                     </div>
