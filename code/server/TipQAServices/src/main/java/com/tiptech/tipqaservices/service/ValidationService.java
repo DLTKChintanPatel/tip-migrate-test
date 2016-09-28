@@ -368,6 +368,7 @@ public class ValidationService {
 
     public ToolNumberEnteredValidateResponseDTO validateToolNumberEntered(ToolNumberEnteredValidateRequestDTO req) throws SQLException {
         ToolNumberEnteredValidateResponseDTO response = new ToolNumberEnteredValidateResponseDTO();
+        response.setValidated(false);
         response.setAskToContinue(false);
         response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         
@@ -383,37 +384,52 @@ public class ValidationService {
             } else {
                 //Get tool record
                 GtMaster toolRecord = toolDAO.getToolNumber(req.getToolNum(), req.getBusinessUnit());
-                Date currentDBDate = dateUtils.getCurrentDBDate(); 
-                //Over due for calibration
-                boolean done = false;
-                if (toolRecord.getCalDueDate().before(currentDBDate)) {
-                    if (gageValidate.equals(ValidationType.Lookup)) {
-                        response.setMessage("This tool is overdue for calibration.  Do you wish to continue?");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                   
-                        response.setAskToContinue(true);
-                    } else if (gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
-                        response.setMessage("Cannot use a tool that is overdue for calibration.");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                            
-                        done = true;
+                if(!isNull(toolRecord)) {
+                    response.setToolNumDesc(toolRecord.getToolNumDesc());
+                    Date currentDBDate = dateUtils.getCurrentDBDate(); 
+                    //Over due for calibration
+                    boolean done = false;
+                    if (toolRecord.getCalDueDate().before(currentDBDate)) {
+                        if (gageValidate.equals(ValidationType.Lookup)) {
+                            response.setMessage("This tool is overdue for calibration.  Do you wish to continue?");
+                            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                   
+                            response.setAskToContinue(true);
+                        } else if (gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
+                            response.setMessage("Cannot use a tool that is overdue for calibration.");
+                            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                            
+                            done = true;
+                        }
                     }
-                }
-                if (!done) {
-                    //Get tool status record.
-                    GtStatus gtToolStatusRecord = toolDAO.getToolStatus(req.getToolNum(), req.getBusinessUnit());
-                    //Check Prevent mod usage
-                    if("T".equalsIgnoreCase(gtToolStatusRecord.getPreventModUsage())) {
-                        response.setMessage(response.getMessage().concat(String.format("Tool %s is currently set to a Status which is marked as Prevent Usage. Cannot Record the tool.", req.getToolNum())));
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                            
-                    } else {
+                    if (!done) {
+                        //Get tool status record.
+                        GtStatus gtToolStatusRecord = toolDAO.getToolStatus(req.getToolNum(), req.getBusinessUnit());
+                        if(!isNull(gtToolStatusRecord)){
+                            //Check Prevent mod usage
+                            if("T".equalsIgnoreCase(gtToolStatusRecord.getPreventModUsage())) {
+                                response.setMessage(response.getMessage().concat(String.format("Tool %s is currently set to a Status which is marked as Prevent Usage. Cannot Record the tool.", req.getToolNum())));
+                                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);    
+                                done = true;
+                            }
+                        }
+                    }
+                    if (!done) {
                         //Failed Calibration ref. #24195
                         GtType gtTypeRecord = toolDAO.getGtType(toolRecord.getGtype(), req.getBusinessUnit());
                         if ("F".equalsIgnoreCase(toolRecord.getPassFail()) && "F".equalsIgnoreCase(gtTypeRecord.getAlwRecToolIfCalFail())) {
                             response.setMessage(response.getMessage().concat(String.format("The Tool Number %s have failed calibration inspection. Due to GT Type setup, the Record Tool(s) Usage cannot be done at this time", req.getToolNum())));
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                     
+                            done = true; 
                         }
-                        //todo: Skill level
-                        
                     }
+                    if (!done) {
+                        //todo: Skill level
+
+                    }
+                    if (!done) {
+                        response.setValidated(true);                                                
+                    }
+                } else {  //Tool doesn't exist in TIPQA but there is no validation required, so pass validation.
+                    response.setValidated(true);                    
                 }
             }
         }

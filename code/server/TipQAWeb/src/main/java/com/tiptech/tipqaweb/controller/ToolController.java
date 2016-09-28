@@ -1,4 +1,4 @@
-package com.tiptech.tipqaservices.controller;
+package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;

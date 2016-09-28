@@ -2,11 +2,18 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
+import com.tiptech.tipqadatamodel.domain.IpResultToolUsage;
+import com.tiptech.tipqadatamodel.domain.IpResultToolUsageHist;
+import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.IpToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageResponseDTO;
+import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.apache.commons.beanutils.BeanUtils;
+
 
 @Service
 @Scope("singleton")
@@ -14,6 +21,9 @@ public class IpToolUsageService {
     
     @Autowired
     IpToolUsageDAO ipToolUsageDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
     
     public IpToolUsageResponseDTO getIpToolUsage(IpToolUsageRequestDTO request) throws Exception{
         IpToolUsageResponseDTO response = new IpToolUsageResponseDTO();
@@ -27,5 +37,30 @@ public class IpToolUsageService {
             response.setMessage("Improperly formed request");
         }
         return response;
+    }
+    
+    public IpToolUsageSaveResponseDTO saveTool(IpToolUsageDTO req) throws Exception{
+        IpToolUsageSaveResponseDTO resp = new IpToolUsageSaveResponseDTO();
+        IpResultToolUsage ipResultToolUsage = new IpResultToolUsage();
+        
+        BeanUtils.copyProperties(ipResultToolUsage, req);        
+        ipResultToolUsage.setReasonModified("I");
+        ipResultToolUsage.setRevision(1L);
+        ipResultToolUsage.setDateUsed(dateUtils.getCurrentDBDate());
+        ipResultToolUsage = ipToolUsageDAO.saveTool(ipResultToolUsage);        
+        BeanUtils.copyProperties(req, ipResultToolUsage);   //merge back modified values.     
+        resp.setIpToolUsage(req);  //return new values to caller. 
+        return resp;
+    }
+    
+    public void deleteTool(IpToolUsageDTO req) throws Exception{
+        IpResultToolUsageHist ipResultToolUsageHist = new IpResultToolUsageHist();
+        IpResultToolUsage ipResultToolUsage = new IpResultToolUsage();
+        BeanUtils.copyProperties(ipResultToolUsage, req);
+        BeanUtils.copyProperties(ipResultToolUsageHist, req);
+        ipResultToolUsageHist.setReasonModified("D");
+        ipResultToolUsageHist.setRevision(ipResultToolUsage.getRevision() + 1L);  
+        ipResultToolUsageHist.setDateUsed(dateUtils.getCurrentDBDate());
+        ipToolUsageDAO.deleteTool(ipResultToolUsage, ipResultToolUsageHist);
     }
 }
