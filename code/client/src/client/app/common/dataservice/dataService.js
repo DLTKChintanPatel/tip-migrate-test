@@ -474,7 +474,23 @@ class DataService {
         };
         return this.doPut('appendToNonconformance', params, true);
     }
-    
+    validateToolNumber(toolNum, skillsToEmpList, gageValidate){
+        const params = {
+            toolNum: toolNum,
+            skillsToEmpList: skillsToEmpList,
+            gageValidate: gageValidate,
+            businessUnit: this.getUser().getUserData()['businessUnit'],
+            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit']            
+        };
+        return this.doPut('tools/validateToolNumberEntered', params, false);
+    }
+    ipSaveTool(params){
+        return this.doPut('IPInspection/saveTool', params, true);
+    }
+    ipDeleteTool(params){
+        return this.doPut('IPInspection/deleteTool', params, true);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

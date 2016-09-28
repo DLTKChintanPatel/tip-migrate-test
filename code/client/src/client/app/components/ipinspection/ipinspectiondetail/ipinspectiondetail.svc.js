@@ -237,7 +237,106 @@ class IpDetailService {
             }
         ];
     }
+    renderIPRecordToolsGrid() {
+        var gridConfig = {
+            bindingOptions: {
+                dataSource: 'vm.criteriaToolUsageData'
+            },
+            columns: this.getIpToolUsageColumns(),
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            editing: {
+                mode: 'cell',
+                allowUpdating: false
+            },
+            paging: {pageSize: 7},
+            pager: {
+                showNavigationButtons: false,
+                visible: true                                       
+            },            
+            wordWrapEnabled: true,
+            selection: {mode: 'single'}
+            //height:"100%"
+        };
+        return gridConfig;
+    }     
+    validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate) {
+        var deferred = this.$q.defer();        
+        let validation = {};
+        const dupExits = toolUsage.some(row => {
+            return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
+        });
 
+        if (dupExits){
+            validation.validated = false;
+            validation.message = "This tool " + toolNum + " has already been entered for this criteria "+ criteriaRow.critCode +".";
+            validation.askToContinue = false; 
+            validation.toolNumDesc = "";
+            deferred.resolve(validation);
+        } else {        
+            this.doToolValidation(toolNum, skillsToEmpList, gageValidate).then(result => {
+                deferred.resolve(result);
+            });
+        }
+        return deferred.promise;
+    }
+    doToolValidation(toolNum, skillsToEmpList, gageValidate){
+        //call server to validate tool and skill. 
+        return this.dataService.validateToolNumber(toolNum, skillsToEmpList, gageValidate).then(result =>{
+            return {validated: result.data.validated, message: result.data.message, askToContinue: result.data.askToContinue, toolNumDesc: result.data.toolNumDesc};
+        });
+    } 
+    saveToolNumEntered(toolNum, currentCriteriaRow, ipsn, businessUnit, loginId, ipToolUsageData, criteriaToolUsageData) {
+        //add tool to grid.
+        let newTool = {
+            usageSn: 0,
+            ipsn: ipsn,
+            toolNum: toolNum.toolNum,
+            toolNumDesc: toolNum.toolNumDesc,
+            critCode: currentCriteriaRow.critCode,
+            critType: currentCriteriaRow.critType,
+            critSn: currentCriteriaRow.critSN,
+            loginid: loginId,
+            dateUsed: 0,
+            businessUnit: businessUnit,
+            revision: 1,
+            reasonModified: "I",
+            ipResultToolUsagePk: 0                     
+        }; 
+        $log.info('New Tool entered. ', newTool);
+        //Save to database
+        return this.saveTool(newTool).then(result => {
+            if (result.ipToolUsage) {
+                ipToolUsageData.push(result.ipToolUsage);
+                criteriaToolUsageData.push(result.ipToolUsage);
+            }
+        }); 
+    }    
+    saveTool(ipToolUsageRec){
+        return this.dataService.ipSaveTool(ipToolUsageRec).then(result => result.data);  
+    }
+    deleteTool(toolNum, criteriaToolUsageData, ipToolUsageData) {
+        let index = -1;
+        for(let i = 0; (i < criteriaToolUsageData.length) && (index == -1); i++ ){
+            if (criteriaToolUsageData[i].toolNum === toolNum) {
+                index = i;
+            }
+        }
+        if (index > -1) {
+            criteriaToolUsageData.splice(index,1);  //Delete tool from local array.
+        }
+        index = -1; 
+        for(let i = 0; (i < ipToolUsageData.length) && (index == -1); i++ ){
+            if (ipToolUsageData[i].toolNum === toolNum) {
+                index = i;
+            }
+        }
+        if (index > -1) {
+            this.dataService.ipDeleteTool(ipToolUsageData[index]);  //Delete from database.        
+            ipToolUsageData.splice(index,1);  //Delete tool from tool storage array.
+        }
+    }
     static factory(dataService, $q) {
         return new IpDetailService(dataService, $q);
     }

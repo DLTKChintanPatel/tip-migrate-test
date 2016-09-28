@@ -81,8 +81,9 @@ class IpinspectiondetailController extends IpInspectionController{
         this.upper = false;
         this.isRecordToolsHidden = true;
         this.ipToolUsageData = [];
-        this.toolNumEntry = "";
-        this.criteriaToolUsageData = [];
+        this.toolNumEntry = {toolNum: "", toolNumDesc: ""};  //Tool entered on record tools dialog
+        this.criteriaToolUsageData = [];  //Dataset used by the record tools grid.
+        this.currentCriteriaRow = {};  //Current criteria row selected by user. used for async events. 
         this.ipToolUsageGridConfiguration = null;
         //Current criteria row selected.  Master criteria records vs child measurement records.
         this.currentCriteria = {
@@ -2394,7 +2395,15 @@ class IpinspectiondetailController extends IpInspectionController{
             $('#'+this.focusId).focus();
             this.focusId = "";
         }           
-    }    
+    }
+    clickHideWarningYesNo(){
+        angular.element('#warningMessYesNo').modal('hide');        
+    }
+    modalContinue() {
+        angular.element('#warningMessYesNo').modal('hide');   
+        this.modalYesEvent();    
+        this.modalYesEvent = null; 
+    }         
     ipRecordToolsClick() {  
         //JPC 8/18/16 ID#31946
         //Filter by current criteria.
@@ -2403,12 +2412,13 @@ class IpinspectiondetailController extends IpInspectionController{
         this.criteriaToolUsageData = this.ipToolUsageData.filter(row => {
             return (row.critCode === currRow.critCode) && (row.critSn === currRow.critSN) && (row.critType === currRow.critType);
         });
+        $log.info("criteriaToolUsageData", this.criteriaToolUsageData);
         //modal is already launched by button click.
-    }    
+    }        
     getIPRecordToolsGridSettings(){
         $log.info('IpInspectionDetailController.getIPRecordToolsGridSettings()');
 
-        this.ipToolUsageGridConfiguration = this.renderIPRecordToolsGrid();
+        this.ipToolUsageGridConfiguration = this.ipDetailService.renderIPRecordToolsGrid();
         //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
         //focus on the window is shown instead of using auto focus in the html
         $('#ipRecordTools').on('shown.bs.modal', function () {
@@ -2421,49 +2431,48 @@ class IpinspectiondetailController extends IpInspectionController{
             if (keyCode == 9 || keyCode == 13) {
                 e.preventDefault(); //stops the tab key from moving to the next field
                 //Validate entered Tool Number and save.
-                if (this.toolNumEntry) {
-                    let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-                    let currRow = rows[0];
-                    let newTool = {
-                        useageSn: 0,
-                        ipsn: this.data.ipsn,
-                        toolNum: this.toolNumEntry,
-                        critCode: currRow.critCode,
-                        critType: currRow.critType,
-                        critSn: currRow.critSN,
-                        loginid: this.data.loginId,
-                        businessUnit: this.data.businessUnit,
-                        revision: 1,
-                        reasonModified: "ADDED",
-                        ipResultToolUsagePK: 0                     
-                    }; 
-                    $log.info('New Tool entered. ', newTool);
-                    this.ipToolUsageData.push(newTool);
-                    this.criteriaToolUsageData.push(newTool);
-                    this.toolNumEntry = "";
-                    angular.element('#gridContainer').dxDataGrid('instance').refresh();
+                if (this.toolNumEntry.toolNum) {
+                    this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+                    this.validateAndSaveToolNumberEntry();
                 }
             }
         });
     }
-    renderIPRecordToolsGrid() {
-        var gridConfig = {
-            bindingOptions: {
-                dataSource: 'vm.criteriaToolUsageData'
-            },
-            columns: this.ipDetailService.getIpToolUsageColumns(),
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            columnAutoWidth: true,
-            editing: {
-                mode: 'cell',
-                allowUpdating: false
-            },
-            paging: {pageSize: 7},
-            wordWrapEnabled: true,
-            selection: {mode: 'single'},
-        };
-        return gridConfig;
-    }    
+    validateAndSaveToolNumberEntry() {
+        //Check for duplicate entry for this criteria.
+        let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        this.currentCriteriaRow = rows[0];
+        this.ipDetailService.validateToolNumber(this.toolNumEntry.toolNum, this.currentCriteriaRow, this.ipToolUsageData, this.data.gSkillsToEmpList, this.data.ipTypeObj.gageValidate).then(validation =>{
+            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            if (!validation.validated) {
+                this.warningMessage = validation.message;
+                if (validation.askToContinue) {
+                    this.modalYesEvent = this.saveToolNumEntered;
+                    angular.element('#warningMessYesNo').modal('show');
+                } else {
+                    angular.element('#warningMess').modal('show');    
+                    this.toolNumEntry.toolNum = "";
+                    this.toolNumEntry.toolNumDesc = "";             
+                } 
+            } else {
+                this.saveToolNumEntered();
+            }
+        });
+    }  
+    saveToolNumEntered() {
+        this.ipDetailService.saveToolNumEntered(this.toolNumEntry, this.currentCriteriaRow, this.data.ipsn, this.data.businessUnit, this.data.loginId, this.ipToolUsageData, this.criteriaToolUsageData).then(() =>{
+            angular.element('#ipToolUsageGridContainer').dxDataGrid('instance').refresh();
+        });
+        this.toolNumEntry.toolNum = "";   //clear tool entered so the user can scan another tool.
+        this.toolNumEntry.toolNumDesc = "";                        
+    }
+    deleteTool(){
+        let rows = angular.element('#ipToolUsageGridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let toolRow = rows[0];
+        if (toolRow) {
+            this.ipDetailService.deleteTool(toolRow.toolNum, this.criteriaToolUsageData, this.ipToolUsageData);
+        }
+    }
+  
 }
 export default IpinspectiondetailController;
