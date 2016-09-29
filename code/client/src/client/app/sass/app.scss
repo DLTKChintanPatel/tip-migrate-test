@@ -141,7 +141,9 @@ body {
 }
 
 
-
+.container-like{
+  margin:0 auto;
+}
 /* label truncate ---------------------------------------------------------------- */
 
 .fixed-length {
@@ -413,8 +415,8 @@ IFRAME app.css -----------------------------------------------------------------
 }
 
 #app-container{
-  width:984px;
-  height:465px;
+  width:1024px;
+  height:768px;
 	/*height: 100%;*/
 	/*background-color: #EFEFEF;  */
 }
@@ -9134,3 +9136,26 @@ button.close {
 }
 
 /*# sourceMappingURL=app.css.map */
+/* Footer in app.html----------------------------------------------------------------------  */
+
+.footer-info {
+  font-size: 14px;
+  display: inline-block; }
+
+.footer-style {
+  padding: 5px 0px; }
+
+.footer-pos {
+  width: 1024px;
+  margin-left: 0px;
+  position: fixed;
+  top: 685px; }
+
+.header-nav {
+  padding: 2px 5px;
+  width: 1024px; }
+
+.nav-anchor {
+  background-color: $tipweb-navbardefault-bg-clr;
+  border-color: $tipweb-navbardefault-bdr-clr;
+  border-radius: 3px; }

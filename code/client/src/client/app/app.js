@@ -29,6 +29,39 @@ let appModule = angular.module('app', [
                     userService: 'userService',
                     user: function(userService, $localStorage){
                         "use strict";
+                        let nonconformancePostMessage = {
+                            atRework: "N",
+                            orderNum: "JMW090616-1",
+                            businessUnit: "ORA",	
+                            stepOrder: 10,
+                            operation: "ASSY",
+                            subStepOrder: "1",	
+                            serials:["JMW1001","JMW1002","JMW1003","JMW1004","JMW1005","JMW1006","JMW1007","JMW1008"],
+                            lotQty: 1,
+                            buyer: null,
+                            commodity: null,
+                            contract: null,
+                            customerNum: null,
+                            drawingNum: null,
+                            drawingRev: null,
+                            inspectionQty: null,
+                            loginID: "admin",
+                            ncQty: null,
+                            ncType: "PD",
+                            partCost: null,
+                            partNum: null,
+                            partRev: null,
+                            planner: null,
+                            priority: null,
+                            project: null,
+                            summary: null,
+                            supplierPart: null,
+                            location: "TEST",
+                            factory: "MAIN",
+                            workCenter: "27760",
+                            programCode: "PROGRAM"		
+                        };
+                        localStorage.setItem('ngStorage-initialData', JSON.stringify(nonconformancePostMessage));
                         $log.info("in /app resolve, valdiating user");
                         $localStorage.$sync();
                         var aUser = userService.validateUser($localStorage.initialData);

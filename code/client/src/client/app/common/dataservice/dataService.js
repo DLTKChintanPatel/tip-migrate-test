@@ -10,6 +10,7 @@ import NonconformanceListRequestDto from './dataTransferObject/nonconformanceLis
 class DataService {
     constructor ($q, $http, restService) {
         this.API_BASE_URL = restService.getUrl();
+        
         Q.set(this, $q);
 
         HTTP.set(this, $http);
@@ -19,6 +20,7 @@ class DataService {
     isUndefinedOrNull(obj) {
         return !angular.isDefined(obj) || obj === null;
     }
+
 
     /* FOR DUMMY */
     getHttp() {
@@ -31,7 +33,7 @@ class DataService {
         return USER.get(this);
     }
     setLanguage(lang){
-        // alert("ds  "+lang);
+        alert("ds  "+lang);
         this.languageObject = lang;
     }
     returnLanguage(){

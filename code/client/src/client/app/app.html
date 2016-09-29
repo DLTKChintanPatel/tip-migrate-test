@@ -1,13 +1,124 @@
 <!--Anything you want to be on every page, place it in this file-->
+
+
 <div class="app">
         <div id="myLoadPanel" style="vertical-align: middle" dx-load-panel="{
                 shadingColor: 'rgba(0,0,0,0.4)',
                 showIndicator: true,
 	            showPane: true,
 	            shading: true
-                }"></div>              
-	<div ui-view> 
+                }"></div>
+    <div style="background-color:white;">
+    <div class="row" style="1024px">
+        <div class="form-inline" id="staticDataHeader">
+            <div class="col-sm-4"" style="padding-left:15px;padding-right:0px;">
+                <img ng-src="{{ vm.BUImage }}" alt="" style="width:300px; height:100px;">
+            </div>
+            <div class="col-sm-8"" style="padding:0px;">
+                <div class="row" style="padding-bottom:1.5px;">
+                    <div class="col-sm-12" style="padding-left:0px;">
+                        <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="fixed-length" style="70px">Work Order</div></label>
+                        <input type="text" class="form-control" id="txtDescription" ng-model="vm.selectedDescription" style="width:618px;height:30px;margin-left:8px">
+                    </div>
+                </div>
+                <div class="row" style="padding-bottom:1.5px;">
+                    <div class="col-sm-12" style="padding-left:0px;">
+                        <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="fixed-length" style="70px">Part Number</div></label>
+                        <input type="text" class="form-control" readonly   style="width:615px;height:30px;margin-left:3px">
+                    </div>
+                </div>
+                 <div class="row" style="padding-bottom:1.5px">
+                    <div class="col-sm-4" style="padding:0px;">
+                        <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="">Order Qty</div></label>
+                        <input type="text" class="form-control" readonly  style="width:155px;height:30px;margin-left:19px">
+                    </div>
+                     <div class="col-sm-3" style="padding:0px;">
+                        <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="">Operation</div></label>
+                        <input type="text" class="form-control" readonly  style="width:110px;height:30px;">
+                    </div>
+                     <div class="col-sm-2" style="padding:0px;">
+                        <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="">Step</div></label>
+                        <input type="text" class="form-control" readonly  style="width:85px;height:30px;">
+                    </div>
+                    <div class="col-sm-3" style="padding:0px;">
+                        <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="">Sub-Step</div></label>
+                        <input type="text" class="form-control" readonly style="width:94px;height:30px;">
+                    </div>
+                </div>
+                
+            </div>
+        </div>
     </div>
+    <div class="row" >
+            <div class="col-sm-12 header-nav">
+                <div class="col-sm-7" style="padding:5px 1px">
+                <ul class="nav nav-pills">
+                    <li role="presentation" class="nav-anchor">
+                        <a href="#" role="tab" data-toggle="tab" ng-click="vm.setURL('app.wolist')">Worklist</a>
+                    </li>
+                    <li role="presentation" class="nav-anchor">
+                        <a href="#" role="tab" data-toggle="tab"
+                           ng-click="vm.setURL('app.nonconformance.nclist')">Nonconformance</a>
+                    </li>
+                    <li role="presentation" class="nav-anchor">
+                        <a href="#" role="tab" data-toggle="tab"
+                           ng-click="vm.setURL('app.traceableconfiguration.tclist')">Operational Configuration</a>
+                    </li>
+                    <li role="presentation" class="nav-anchor">
+                        <a href="#" role="tab" data-toggle="tab"
+                           ng-click="vm.setURL('app.ipinspection.ipinspectionlist')">IP Inspection</a>
+                    </li>
+                    <li role="presentation" class="nav-anchor">
+                        <a href="#" role="tab" data-toggle="tab" ng-click="vm.setURL('app.wostatus')">WO Status</a>
+                    </li>
+                    
+
+                </ul>
+
+             </div>
+             <div class="col-sm-5" style="padding:0px">
+                 <ul class="nav nav-pills">
+                    <li role="presentation" >
+                        <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length-label">Work Order</div></label>
+
+                        <input type="text" class="form-control" readonly id="txtPartNumber"  style="width:370px">
+                    </li>
+                    <li role="presentation" >
+                       <img src="test.jpg" alt="" style="width:50px; height:55px;">
+                    </li>
+                </ul>
+             </div>
+            </div>
+        
+    </div>
+    </div>
+    <!--<script>alert("dasdasds");</script>   -->
+   
+    <div ui-view></div>
+
+<div class="footer-pos">
+    <div class="row" style="margin:0px">
+        <div class="col-sm-4" style="padding-right: 0px;padding-top: 20px;padding-bottom: 20px">
+            
+                <div class="footer-info" style="width:60px;">jmc</div>| <div class="footer-info" style="width:40px;">DEM</div> | <div class="footer-info" style="width:200px;"> Demostration Bussiness Unit</div>|
+            
+        </div>
+        <div class="col-sm-5" style="padding: 5px 0px;">
+             <input type="button" value ="Serail Numbers" class="btn btn-default" ng-click="" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}" style="padding: 13px 14px;margin:2px 1px;">
+             <input type="button" value ="Select Language" class="btn btn-default" ng-click="" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}"  style="padding: 13px 14px;margin:2px 1px;">
+             <input type="button" value ="Select Business Unit" class="btn btn-default" ng-click="" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}"  style="padding: 13px 14px;margin:2px 1px;">
+        </div>
+        <div class="col-sm-3" style="padding: 5px 15px;text-align:right">
+             <input type="button" id="" value ="Change Password" class="btn btn-default" ng-click="" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}" style="width: 80px;white-space:normal;margin:auto;">
+             <input type="button" id="" value ="Logout" class="btn btn-default" ng-click="" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}" style="height:49px;width: 80px;white-space:normal;">
+             
+        </div>
+    </div>
+    <div class='row' style="margin:0;">
+      <div ng-cloak id='FooterBlueBar' class='col-md-12 bluebar text-right' style="margin:-1.5px 0 0 -2.5px;height:20.5px;">&#169; TIP Technologies, Inc. - N14 W24200 Tower Place Suite 100 Waukesha, WI 53188 - (262) 544-1211 </div>
+    </div>
+</div>
+
 </div>
 <!--License verification message-->
 <div class="modal fade" id="licenseVerificationMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

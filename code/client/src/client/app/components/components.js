@@ -6,15 +6,17 @@ import './nonconformance/nonconformance';
 
 import traceableconfiguration from './traceableconfiguration/traceableconfiguration';
 import WoStatus from './wostatus/wostatus';
+import './woList/woList';
 import DataService from '../common/dataservice/dataService';
 import waiting from './waiting/waiting';
 import error from './error/error';
 import ComponentController from './components.controller';
 
 export default angular.module('app.components', [
-    'app.ipinspection','app.nonconformance',
+    'app.ipinspection','app.nonconformance', 
     traceableconfiguration.name,
     WoStatus.name,
+    'woList',
     waiting.name,
     error.name
     ])

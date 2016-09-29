@@ -371,10 +371,10 @@ class WostatusController extends ComponentController {
     }
     getWOStatus(viewAll){
          return this.wostatusservice.getWOStatus(viewAll).then(data => {
-              if (data.message) {
-                  $log.info('Looks like an exception occured during WO Status request processing', data.message);
-                  this.$state.go('error', { data: data.message });
-              }
+             if (data.message) {
+                 $log.info('Looks like an exception occured during WO Status request processing', data.message);
+                 this.$state.go('error', { data: data.message });
+             }
              this.gridDataSourceInspections = {store: data.ip};
              this.gridDataSourceNonconformance = {store: data.nc};
              this.gridDataSourceTrace = {store: data.tc};
@@ -392,7 +392,7 @@ class WostatusController extends ComponentController {
                 gridOption(this.gridContainerTrace , 'height', 120);
                 //  $("#gridContainerTrace").dxDataGrid("instance").option('height', 120);                              
              }
-            this.vari = REST.get(this).returnLanguage();
+             this.vari = REST.get(this).returnLanguage();
         //    console.log(this.vari[0]); 
          });
      }
