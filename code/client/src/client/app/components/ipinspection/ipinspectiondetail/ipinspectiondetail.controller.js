@@ -1775,12 +1775,15 @@ class IpinspectiondetailController extends IpInspectionController{
                         qtyMrb += 1;
                         serial.mrpStatus = "N";
                     } else {
-                        //mwi 6/7/2016 #31965 - added check for mepStatus.  If we have already accepted the serial, keep it accepted (don't set it back to Open)
+                        //mwi 6/7/2016 #31965 - added check for mrpStatus.  If we have already accepted the serial, keep it accepted (don't set it back to Open)
                         const allPassed = critList.every(r => r.measurePassQty > 0 || serial.mrpStatus == "A");
                         if(allPassed) {
                             qtyAcc += 1;
                             serial.mrpStatus = "A";                                   
-                        } 
+                        }
+                        else {  //mob 10/4/2016 #33271: If not allPassed then we have to reset the mprStatus to Open 
+                            serial.mrpStatus = "O";
+                        }
                     }
                 }
             });                 
