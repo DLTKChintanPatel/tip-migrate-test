@@ -214,7 +214,8 @@ public class InspectionService {
                 = inspectionDAO.getDefectCodeList(inspectionListingRequestDTO.getBusinessUnit(),
                         inspectionListingRequestDTO.getMasterBusinessUnit(),
                         ipTypeDBObj.getUseProcessToDefect(),
-                        ipTypeDBObj.getUseDefectLocRel());
+                        ipTypeDBObj.getUseDefectLocRel(),
+                        inspectionResponseDTO.getProcessCodeList());  //mob 10/4/2016 #33271
 
         List<DefectCodeDTO> defectCodeDTOList = new ArrayList();
         for (GDefectCodes dto : gDefectCodeList) {

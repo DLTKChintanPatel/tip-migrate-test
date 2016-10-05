@@ -389,7 +389,12 @@ public class InspectionDAO extends BaseDAO {
 
     }
 
-    public List<GDefectCodes> getDefectCodeList(String businessUnit, String masterBusinessUnit, String useProcessToDefect, String useDefectLocRel) {
+    public List<GDefectCodes> getDefectCodeList(
+            String businessUnit, 
+            String masterBusinessUnit, 
+            String useProcessToDefect, 
+            String useDefectLocRel, 
+            List<String> processCodeList) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT * ");
         sb.append(" FROM G_DEFECT_CODES  ");
@@ -397,20 +402,25 @@ public class InspectionDAO extends BaseDAO {
         sb.append(" AND APPLIES_TO_IP = 'T'  ");
         sb.append(" AND R_STATUS = 'A'  ");
 
-        //TODO: complete this section of code. 
-//        if ("T".equals(useProcessToDefect)) {
-//            sb.append(" AND DEFECT_CODE IN (  ");
-//            sb.append("     SELECT DEFECT_CODE   ");
-//            sb.append("     FROM G_PROCESS_TO_DEFECT_REL   ");
-//            sb.append("     WHERE (PROCESS_CODE IN processCodeList)   ");
-//            sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT))  ");
-//        } else if ("T".equals(useDefectLocRel)) {
+        //mob 10/4/2016 #33271: Fixed the processCodeList error by passing as an argument from the caller
+        if ("T".equals(useProcessToDefect)) {
+            if ((processCodeList != null) && (processCodeList.size() > 0)) {
+                sb.append(" AND DEFECT_CODE IN (  ");
+                sb.append("     SELECT DEFECT_CODE   ");
+                sb.append("     FROM G_PROCESS_TO_DEFECT_REL   ");
+                sb.append("     WHERE (PROCESS_CODE IN ");
+                sb.append(processCodeList.toString().replace("[", "('").replace("]", "')").replace(", ", "','"));
+                sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT)))  ");
+            }
+        } 
+//            else if ("T".equals(useDefectLocRel)) {
 //            sb.append(" AND DEFECT_CODE in ( ");
 //            sb.append("     SELECT DEFECT_CODE  ");
 //            sb.append("     FROM G_DEFECT_LOC_REL  ");
 //            sb.append("     WHERE  (DEFECT_LOCATION = :DEFECT_LOCATION)  ");
-//            sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT)) ");
+//            sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT))) ");
 //        }
+
         sb.append(" ORDER BY DEFECT_CODE ");
 
         Session session = sessionFactory.getCurrentSession();
