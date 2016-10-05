@@ -81,7 +81,7 @@ class IpinspectiondetailController extends IpInspectionController{
         this.upper = false;
         this.isRecordToolsHidden = true;
         this.ipToolUsageData = [];
-        this.toolNumEntry = {toolNum: "", toolNumDesc: ""};  //Tool entered on record tools dialog
+        this.toolNumEntry = {toolNum: "", toolNumDesc: "", toolBeingValidated: false};  //Tool entered on record tools dialog        
         this.criteriaToolUsageData = [];  //Dataset used by the record tools grid.
         this.currentCriteriaRow = {};  //Current criteria row selected by user. used for async events. 
         this.ipToolUsageGridConfiguration = null;
@@ -387,7 +387,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                     ok = row.result ? row.result.length > 0 : false;
                 }
-                if (!ok) {row.failed = true} 
+                if (!ok) {row.failed = true;} 
                 return !ok;                           
             });
             if (failedCrit.length > 0) {
@@ -421,7 +421,22 @@ class IpinspectiondetailController extends IpInspectionController{
                 validationMessage = validationMessage.concat("Missing a Serial Number. ");
                 someCriteriaFailed = true;
             }
-        }            
+        }  
+        //Validate the number of tools entered per criteria. 
+        failedCrit = this.ipDetailService.validateNumberOfToolsForAllCriteria(this.specificCriteriaDTOList, this.ipToolUsageData, this.data.ipSetup);
+        if (failedCrit.length > 0) {
+            validationMessage = validationMessage.concat("Minimum Number of Tools was not Recorded.");
+            switch (this.data.ipSetup.toolNumbersEntered.toUpperCase()) {
+                case "P":
+                    someCriteriaFailed = true;
+                    break;
+                case "M":
+                    someCriteriaHasWarning = true;
+                    break;
+                default:
+                    $log.warn("Unknown ipSetup.toolNumbersEntered value.");
+            }
+        }
         if (someCriteriaFailed || someCriteriaHasWarning) {
             $log.info("One or more criteria failed validation for one or more of the following reasons: ", validationMessage);            
             this.warningMessage = "One or more criteria failed validation for one or more of the following reasons: \n".concat(validationMessage).
@@ -1270,7 +1285,7 @@ class IpinspectiondetailController extends IpInspectionController{
                     this.resultAttachSettings.isViewOnly = true;  //TODO: Work around until Attachment bar uses ng-disable.
                     this.suppressCriteria = true;                          
                     
-                } 
+                }
             }
             
             let userOnDifferentCriteria = this.getUserOnDifferentCriteria(rowData);
@@ -1718,11 +1733,15 @@ class IpinspectiondetailController extends IpInspectionController{
                                                 if (this.isSerialized && this.validateOnePiecePerSerial(row)) {
                                                     row.failed = true;
                                                 } else {
-                                                    if (!row.result) {
+                                                    if (!this.ipDetailService.validateNumberOfToolsForCriteria(row, this.ipToolUsageData, this.data.ipSetup)) {
                                                         row.failed = true;
                                                     } else {
-                                                        if (row.result.length < 1) {
-                                                            row.failed = true; 
+                                                        if (!row.result) {
+                                                            row.failed = true;
+                                                        } else {
+                                                            if (row.result.length < 1) {
+                                                                row.failed = true; 
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -1956,6 +1975,15 @@ class IpinspectiondetailController extends IpInspectionController{
                             }             
                         } else {  //JPC 5/2/16 ID#32409 this is a measurement suppressed criteria, only can edit operationStatus. 
                             e.cancel = e.column.dataField != 'operationStatus';
+                        }
+                        //Check for # of tools recorded.
+                        //if ((e.column.dataField === 'attribute' && e.data.measurementType === 'A') || (e.column.dataField === 'measure' && e.data.measurementType === 'V') || (e.column.dataField === 'operationStatus') )
+                        if (!e.cancel) {
+                            if (!this.ipDetailService.validateNumberOfToolsForCriteria(e.data, this.ipToolUsageData, this.data.ipSetup)){
+                                e.cancel = true;
+                                this.warningMessage = "This criteria does not have the required minimum number of tools recorded (".concat(e.data.minimumNumberToolsRequired).concat(").  Please record tools before continuing.");
+                                angular.element('#warningMess').modal('show');
+                            } 
                         }
                     }
                 }
@@ -2386,24 +2414,31 @@ class IpinspectiondetailController extends IpInspectionController{
             let r = this.data.ipTypeObj.reqResultText != "N";
             this.validations.resultRemarks.required = r && canEdit;
         }
-    }       
+    }
+    doFocus(){
+        if (this.focusId) { //JPC 4/11/16 ID#31953 set focus for validation.        
+            $('#'+this.focusId).focus();
+            this.focusId = "";
+        } 
+    }  
     clickHideWarning(){
         $log.info('clickHideWarning');
         angular.element('#warningMess').modal('hide');
         this.StopNav = false;
-        if (this.focusId) { //JPC 4/11/16 ID#31953 set focus for validation.        
-            $('#'+this.focusId).focus();
-            this.focusId = "";
-        }           
+        this.doFocus();
     }
     clickHideWarningYesNo(){
-        angular.element('#warningMessYesNo').modal('hide');        
+        angular.element('#warningMessYesNo').modal('hide');
+        this.toolNumEntry.toolNum = "";
+        this.toolNumEntry.toolNumDesc = "";        
+        this.doFocus();
     }
     modalContinue() {
-        angular.element('#warningMessYesNo').modal('hide');   
+        angular.element('#warningMessYesNo').modal('hide');
         this.modalYesEvent();    
         this.modalYesEvent = null; 
-    }         
+        this.doFocus();        
+    } 
     ipRecordToolsClick() {  
         //JPC 8/18/16 ID#31946
         //Filter by current criteria.
@@ -2423,6 +2458,7 @@ class IpinspectiondetailController extends IpInspectionController{
         //focus on the window is shown instead of using auto focus in the html
         $('#ipRecordTools').on('shown.bs.modal', function () {
            $('#txtToolNumber').focus();
+           $('#ipToolUsageGridContainer').dxDataGrid('instance').option('height',300);
         });
         //mwi 4/15/2016 #31946 - if we are in the tool number text box, we want to tab (keyCode 9) and enter (keyCode 13)
         //keys to process the tool number entered in the text box
@@ -2430,21 +2466,27 @@ class IpinspectiondetailController extends IpInspectionController{
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
                 e.preventDefault(); //stops the tab key from moving to the next field
-                //Validate entered Tool Number and save.
-                if (this.toolNumEntry.toolNum) {
-                    this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
-                    this.validateAndSaveToolNumberEntry();
-                }
+                this.addTool();
             }
         });
     }
+    addTool(){ //Validate entered Tool Number and save.
+        if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
+            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.validateAndSaveToolNumberEntry();
+        }
+    }
     validateAndSaveToolNumberEntry() {
         //Check for duplicate entry for this criteria.
+        this.toolNumEntry.toolBeingValidated = true;
         let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
         this.currentCriteriaRow = rows[0];
         this.ipDetailService.validateToolNumber(this.toolNumEntry.toolNum, this.currentCriteriaRow, this.ipToolUsageData, this.data.gSkillsToEmpList, this.data.ipTypeObj.gageValidate).then(validation =>{
             this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            $('#txtToolNumber').focus();  
+            this.focusId = "txtToolNumber";
             if (!validation.validated) {
+                this.toolNumEntry.toolBeingValidated = false;
                 this.warningMessage = validation.message;
                 if (validation.askToContinue) {
                     this.modalYesEvent = this.saveToolNumEntered;
@@ -2452,7 +2494,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 } else {
                     angular.element('#warningMess').modal('show');    
                     this.toolNumEntry.toolNum = "";
-                    this.toolNumEntry.toolNumDesc = "";             
+                    this.toolNumEntry.toolNumDesc = "";
                 } 
             } else {
                 this.saveToolNumEntered();
@@ -2462,6 +2504,8 @@ class IpinspectiondetailController extends IpInspectionController{
     saveToolNumEntered() {
         this.ipDetailService.saveToolNumEntered(this.toolNumEntry, this.currentCriteriaRow, this.data.ipsn, this.data.businessUnit, this.data.loginId, this.ipToolUsageData, this.criteriaToolUsageData).then(() =>{
             angular.element('#ipToolUsageGridContainer').dxDataGrid('instance').refresh();
+            this.toolNumEntry.toolBeingValidated = false;
+            $('#txtToolNumber').focus();  
         });
         this.toolNumEntry.toolNum = "";   //clear tool entered so the user can scan another tool.
         this.toolNumEntry.toolNumDesc = "";                        

@@ -383,7 +383,8 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <label for="txtToolNumber">Tool Number:</label>
-                        <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum">
+                        <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated">
+                        <button type="button" class="btn-sm" ng-click="vm.addTool()">Add</button>
                     </div>
                 </div>    
                 <div class="row">

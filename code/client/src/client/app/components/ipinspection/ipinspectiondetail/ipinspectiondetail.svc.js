@@ -261,6 +261,35 @@ class IpDetailService {
         };
         return gridConfig;
     }     
+    validateNumberOfToolsForCriteria(criteriaRow, ipToolUsageData, ipSetup) {
+        let pass = true;
+        if (ipSetup.toolNumbersEntered != "N") {
+            if (criteriaRow.toolNumbersRequired === "T") {
+                let critTools = ipToolUsageData.filter(tool => {
+                    return (tool.critCode === criteriaRow.critCode) && (tool.critSn === criteriaRow.critSN) && (tool.critType === criteriaRow.critType);
+                });
+                pass = critTools.length >= criteriaRow.minimumNumberToolsRequired;
+            }
+        }
+        return pass;
+    }
+    validateNumberOfToolsForAllCriteria(specificCriteriaDTOList, ipToolUsageData, ipSetup) {  //returns array of failed criteria. 
+        let failedCrit = [];
+        if (ipSetup.toolNumbersEntered != "N") {
+            failedCrit = specificCriteriaDTOList.filter(row => {
+                if (row.toolNumbersRequired === "T") {
+                    let critTools = ipToolUsageData.filter(tool => {
+                        return (tool.critCode === row.critCode) && (tool.critSn === row.critSN) && (tool.critType === row.critType);
+                    });
+                    let failed = critTools.length < row.minimumNumberToolsRequired;
+                    return failed;
+                } else {
+                    return false;
+                }
+            });
+        }
+        return failedCrit;
+    }
     validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate) {
         var deferred = this.$q.defer();        
         let validation = {};
@@ -270,7 +299,7 @@ class IpDetailService {
 
         if (dupExits){
             validation.validated = false;
-            validation.message = "This tool " + toolNum + " has already been entered for this criteria "+ criteriaRow.critCode +".";
+            validation.message = "ERROR: The Tool, " + toolNum + ", has already been entered for this criteria "+ criteriaRow.critCode +".";
             validation.askToContinue = false; 
             validation.toolNumDesc = "";
             deferred.resolve(validation);
