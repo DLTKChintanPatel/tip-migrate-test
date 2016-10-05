@@ -397,19 +397,20 @@ public class InspectionDAO extends BaseDAO {
         sb.append(" AND APPLIES_TO_IP = 'T'  ");
         sb.append(" AND R_STATUS = 'A'  ");
 
-        if ("T".equals(useProcessToDefect)) {
-            sb.append(" AND DEFECT_CODE IN (  ");
-            sb.append("     SELECT DEFECT_CODE   ");
-            sb.append("     FROM G_PROCESS_TO_DEFECT_REL   ");
-            sb.append("     WHERE (PROCESS_CODE IN processCodeList)   ");
-            sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT))  ");
-        } else if ("T".equals(useDefectLocRel)) {
-            sb.append(" AND DEFECT_CODE in ( ");
-            sb.append("     SELECT DEFECT_CODE  ");
-            sb.append("     FROM G_DEFECT_LOC_REL  ");
-            sb.append("     WHERE  (DEFECT_LOCATION = :DEFECT_LOCATION)  ");
-            sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT)) ");
-        }
+        //TODO: complete this section of code. 
+//        if ("T".equals(useProcessToDefect)) {
+//            sb.append(" AND DEFECT_CODE IN (  ");
+//            sb.append("     SELECT DEFECT_CODE   ");
+//            sb.append("     FROM G_PROCESS_TO_DEFECT_REL   ");
+//            sb.append("     WHERE (PROCESS_CODE IN processCodeList)   ");
+//            sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT))  ");
+//        } else if ("T".equals(useDefectLocRel)) {
+//            sb.append(" AND DEFECT_CODE in ( ");
+//            sb.append("     SELECT DEFECT_CODE  ");
+//            sb.append("     FROM G_DEFECT_LOC_REL  ");
+//            sb.append("     WHERE  (DEFECT_LOCATION = :DEFECT_LOCATION)  ");
+//            sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT)) ");
+//        }
         sb.append(" ORDER BY DEFECT_CODE ");
 
         Session session = sessionFactory.getCurrentSession();

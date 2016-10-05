@@ -91,8 +91,14 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpResultToolUsageHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterHold.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GUserSettings.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/AcExportLicenseDetail.hbm.xml"/>        
-    <mapping resource="com/tiptech/tipqadatamodel/domain/DmRepository.hbm.xml"/>    
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GtMaster.hbm.xml"/>    
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcExportLicenseDetail.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/DmRepository.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtMaster.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtMasterUsage.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtType.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtStatus.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtPreventMaintenance.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtMasterHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GContract.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
