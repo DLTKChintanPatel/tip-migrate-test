@@ -26,6 +26,7 @@ import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
@@ -39,9 +40,11 @@ import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import java.util.Optional;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -366,20 +369,34 @@ public class ValidationService {
         return ulLlDupCheckResponseDTO;
     }
 
+    public String validateSkillLevel(List<GSkillsToEmp> userSkills, String expectedSkill) {
+        String response = "";
+        if(!StringUtils.isEmpty(expectedSkill)) {
+            Optional<GSkillsToEmp> optional = userSkills.stream()
+                    .filter(x -> expectedSkill.equalsIgnoreCase(x.getSkillLevel())).findFirst();
+            if(!optional.isPresent()) {
+                //response = "You have not been assigned the required Skill Level (".concat(expectedSkill).concat(") or the required Skill Level has expired.");
+                response = expectedSkill;
+            }
+        }
+        return response;
+    }
+    
     public ToolNumberEnteredValidateResponseDTO validateToolNumberEntered(ToolNumberEnteredValidateRequestDTO req) throws SQLException {
         ToolNumberEnteredValidateResponseDTO response = new ToolNumberEnteredValidateResponseDTO();
         response.setValidated(false);
         response.setAskToContinue(false);
         response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        StringBuilder message = new StringBuilder(2048);
         
         if (StringUtils.isEmpty(req.getToolNum())) {  //Blanks are not allowed despite any null allow validation setting. 
-            response.setMessage("Please enter a valid Tool Number.");
+            message.append("Please enter a valid Tool Number.");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);               
         } else {
             ValidationType gageValidate = ValidationType.fromString(req.getGageValidate());
             ResultAndMessage rep = validateToolNumber(req.getToolNum(), req.getBusinessUnit(), gageValidate);
             if (rep.isSuccessful == false) {
-                response.setMessage(rep.message);
+                message.append(rep.message);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);               
             } else {
                 //Get tool record
@@ -389,43 +406,58 @@ public class ValidationService {
                     Date currentDBDate = dateUtils.getCurrentDBDate(); 
                     //Over due for calibration
                     boolean done = false;
-                    if (toolRecord.getCalDueDate().before(currentDBDate)) {
+                    if (toolRecord.getCalDueDate() != null && toolRecord.getCalDueDate().before(currentDBDate)) {
                         if (gageValidate.equals(ValidationType.Lookup)) {
-                            response.setMessage("This tool is overdue for calibration.  Do you wish to continue?");
+                            message.append("This tool is overdue for calibration.  ");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                   
                             response.setAskToContinue(true);
                         } else if (gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
-                            response.setMessage("Cannot use a tool that is overdue for calibration.");
+                            message.append("Cannot use a tool that is overdue for calibration.  ");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                            
+                            response.setAskToContinue(false);
                             done = true;
                         }
                     }
                     if (!done) {
                         //Get tool status record.
-                        GtStatus gtToolStatusRecord = toolDAO.getToolStatus(req.getToolNum(), req.getBusinessUnit());
-                        if(!isNull(gtToolStatusRecord)){
-                            //Check Prevent mod usage
-                            if("T".equalsIgnoreCase(gtToolStatusRecord.getPreventModUsage())) {
-                                response.setMessage(response.getMessage().concat(String.format("Tool %s is currently set to a Status which is marked as Prevent Usage. Cannot Record the tool.", req.getToolNum())));
-                                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);    
-                                done = true;
+                        if(toolRecord.getGtStatusCode() != null) {
+                            GtStatus gtToolStatusRecord = toolDAO.getToolStatus(toolRecord.getGtStatusCode(), req.getBusinessUnit());
+                            if(!isNull(gtToolStatusRecord)){
+                                //Check Prevent mod usage
+                                if("T".equalsIgnoreCase(gtToolStatusRecord.getPreventModUsage())) {
+                                    message.append(String.format("Tool %s is currently set to a Status which is marked as Prevent Usage. Cannot Record the tool.  ", req.getToolNum()));
+                                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);    
+                                    response.setAskToContinue(false);
+                                    done = true;
+                                }
                             }
                         }
                     }
                     if (!done) {
                         //Failed Calibration ref. #24195
-                        GtType gtTypeRecord = toolDAO.getGtType(toolRecord.getGtype(), req.getBusinessUnit());
-                        if ("F".equalsIgnoreCase(toolRecord.getPassFail()) && "F".equalsIgnoreCase(gtTypeRecord.getAlwRecToolIfCalFail())) {
-                            response.setMessage(response.getMessage().concat(String.format("The Tool Number %s have failed calibration inspection. Due to GT Type setup, the Record Tool(s) Usage cannot be done at this time", req.getToolNum())));
-                            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                     
-                            done = true; 
+                        GtType gtTypeRecord = toolDAO.getGtType(toolRecord.getGtype(), req.getBusinessUnit(), req.getMasterBusinessUnit());
+                        if(!isNull(gtTypeRecord)){
+                            if ("F".equalsIgnoreCase(toolRecord.getPassFail()) && "F".equalsIgnoreCase(gtTypeRecord.getAlwRecToolIfCalFail())) {
+                                message.append(String.format("The Tool Number %s have failed calibration inspection. Due to GT Type setup, the Record Tool(s) Usage cannot be done at this time.  ", req.getToolNum()));
+                                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                     
+                                response.setAskToContinue(false);
+                                done = true; 
+                            }
                         }
                     }
                     if (!done) {
-                        //todo: Skill level
-
+                        String skillMsg = validateSkillLevel(req.getSkillsToEmpList(), toolRecord.getSkillLevel());
+                        if (!StringUtils.isEmpty(skillMsg)) {
+                            message = message.append(String.format("This Tool Recording is not allowed.  The Skill Level '%s' is not obtained or Skill is expired.  ", skillMsg));
+                            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                     
+                            response.setAskToContinue(false);
+                            done = true;                             
+                        } 
                     }
-                    if (!done) {
+                    if (response.isAskToContinue()) {
+                        message.append("Do you wish to continue?");
+                    }
+                    if (message.toString().equals("")) {
                         response.setValidated(true);                                                
                     }
                 } else {  //Tool doesn't exist in TIPQA but there is no validation required, so pass validation.
@@ -433,9 +465,9 @@ public class ValidationService {
                 }
             }
         }
+        String s = message.toString().equals("") ? null : message.toString();  //Return null not empty string if there is validation errors. 
+        response.setMessage(s);
         return response;
     }
-    
-    
-    
+
 }
