@@ -404,12 +404,11 @@ public class InspectionDAO extends BaseDAO {
 
         //mob 10/4/2016 #33271: Fixed the processCodeList error by passing as an argument from the caller
         if ("T".equals(useProcessToDefect)) {
-            if ((processCodeList != null) && (processCodeList.size() > 0)) {
+            if (processCodeList != null && !processCodeList.isEmpty()) {
                 sb.append(" AND DEFECT_CODE IN (  ");
                 sb.append("     SELECT DEFECT_CODE   ");
                 sb.append("     FROM G_PROCESS_TO_DEFECT_REL   ");
-                sb.append("     WHERE (PROCESS_CODE IN ");
-                sb.append(processCodeList.toString().replace("[", "('").replace("]", "')").replace(", ", "','"));
+                sb.append("     WHERE (PROCESS_CODE IN (:PROCESS_CODE_LIST)");
                 sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT)))  ");
             }
         } 
@@ -428,6 +427,10 @@ public class InspectionDAO extends BaseDAO {
         query.addEntity(GDefectCodes.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("MBU", masterBusinessUnit);
+        if (processCodeList != null && !processCodeList.isEmpty()) {
+            query.setParameterList("PROCESS_CODE_LIST", processCodeList);   //mob 10/4/2016 #33271
+        }
+        
         List<GDefectCodes> defectCodeList = query.list();
 
         return defectCodeList;
