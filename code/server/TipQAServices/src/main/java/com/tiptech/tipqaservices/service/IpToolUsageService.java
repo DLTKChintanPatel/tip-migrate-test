@@ -28,11 +28,10 @@ public class IpToolUsageService {
     public IpToolUsageResponseDTO getIpToolUsage(IpToolUsageRequestDTO request) throws Exception{
         IpToolUsageResponseDTO response = new IpToolUsageResponseDTO();
         String businessUnit = request.getBusinessUnit();
-        String critCode = request.getCritCode();
         Long ipsn = request.getIpsn();
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) businessUnit = null;
-        response.setIpToolUsage(ipToolUsageDAO.getIpToolUsage(businessUnit, critCode, ipsn));
+        response.setIpToolUsage(ipToolUsageDAO.getIpToolUsage(businessUnit, ipsn));
         if (response.getIpToolUsage() == null){
             response.setMessage("Improperly formed request");
         }

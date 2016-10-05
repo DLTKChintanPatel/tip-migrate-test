@@ -27,7 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class IpToolUsageDAO extends BaseDAO {
 
-    public List<IpToolUsageDTO> getIpToolUsage(String businessUnit, String critCode, Long ipsn) throws Exception{
+    public List<IpToolUsageDTO> getIpToolUsage(String businessUnit, Long ipsn) throws Exception{
         if (businessUnit == null){
             return null;//Malformed input.
         }

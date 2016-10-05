@@ -1,6 +1,8 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -9,6 +11,8 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.TipqaNotificationsDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
@@ -29,6 +33,7 @@ import com.tiptech.tipqaservices.dto.NonconformCloseSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformCloseSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformProcessToCloseRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformProcessToCloseResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
@@ -36,6 +41,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -92,6 +98,15 @@ public class NonconformanceClosureService {
     
     @Autowired
     private InspectionService inspectionService;
+        
+    @Autowired
+    private ToolUsageService toolUsageService;   
+    
+    @Autowired
+    private ContractDAO contractDAO;    
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;    
         
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
         String businessUnit = request.getBusinessUnit();
@@ -324,6 +339,32 @@ public class NonconformanceClosureService {
                     inspectionRow.setSerialNumbers(snList);
        
                     inspectionService.saveGHostTrans(inspectionRow, ipInspection);
+                    
+                    //Call ToolUsage service to record tool usage on this completed Inspection.
+                    RecordToolUsageRequestDTO req = new RecordToolUsageRequestDTO();
+                    req.setModuleSn(ipInspection.getIpsn());
+                    req.setWhoModified(loginId);
+                    req.setBusinessUnit(businessUnit);
+                    req.setMasterBusinessUnit(masterBusinessUnit);
+                    req.setWorkOrder(ipInspection.getWorkOrder());
+                    req.setPartNumber(ipInspection.getPartNumber());
+                    req.setOperation(ipInspection.getOperationCode());
+                    req.setFactoryCode(ipInspection.getFactoryCode());
+                    req.setLocationCode(ipInspection.getLocation());
+                    req.setWorkCenter(ipInspection.getWorkCenter());
+                    req.setProgramCode(ipInspection.getProgramCode());
+                    req.setProject(ipInspection.getProject());
+                    req.setStepOrder(ipInspection.getStepOrder());
+                    req.setStepOrderSub(ipInspection.getStepOrderSub());
+                    GContract contract = contractDAO.getContract(ipInspection.getProject(), businessUnit);
+                    if(!isNull(contract)) {
+                        req.setContract(contract.getContract());
+                    }
+                    AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnit);
+                    if(!isNull(acIdsBum)) {
+                        req.setDeptNumber(acIdsBum.getDeptNum());
+                    }              
+                    toolUsageService.updateToolUsageIP(req);                    
                 }
             }       
         }

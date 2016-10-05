@@ -2,13 +2,16 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
@@ -81,6 +84,8 @@ import org.springframework.util.StringUtils;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
         
 @Service
@@ -125,6 +130,12 @@ public class InspectionService {
     
     @Autowired
     private IpToolUsageDAO ipToolUsageDAO;
+    
+    @Autowired
+    private ToolUsageService toolUsageService;
+    
+    @Autowired
+    private ContractDAO contractDAO;    
 
     final static Logger logger = LogManager.getLogger(InspectionService.class);
 
@@ -225,7 +236,7 @@ public class InspectionService {
         inspectionResponseDTO.setgOperationStatusList(gOperationStatusList);
         
         //JPC 8/18/16 ID#33332 IP Record Tools. 
-        List<IpToolUsageDTO> toolUsageList = ipToolUsageDAO.getIpToolUsage(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getMasterBusinessUnit(), inspectionResponseDTO.getIpsn());
+        List<IpToolUsageDTO> toolUsageList = ipToolUsageDAO.getIpToolUsage(inspectionListingRequestDTO.getBusinessUnit(), inspectionResponseDTO.getIpsn());
         inspectionResponseDTO.setIpToolUsageData(toolUsageList);
               
         return inspectionResponseDTO;
@@ -649,6 +660,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setAttachmentGrpViewable(ipCriteria.getAttachmentGrpViewable());
                     inspectionCriteriaDTO.setPrvntIfPriorCritIncmp(ipCriteria.getPrvntIfPriorCritIncmp());
                     inspectionCriteriaDTO.setToolNumbersRequired(ipCriteria.getToolNumbersRequired());
+                    inspectionCriteriaDTO.setMinimumNumberToolsRequired(ipCriteria.getMinimumNumberToolsRequired());
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
@@ -679,6 +691,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setAttachmentGrpViewable(ipCommCrit.getAttachmentGrpViewable());
                     inspectionCriteriaDTO.setPrvntIfPriorCritIncmp(ipCommCrit.getPrvntIfPriorCritIncmp());
                     inspectionCriteriaDTO.setToolNumbersRequired(ipCommCrit.getToolNumbersRequired());
+                    inspectionCriteriaDTO.setMinimumNumberToolsRequired(ipCommCrit.getMinimumNumberToolsRequired());
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCommCrit.getPlanCode(), ipCommCrit.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
@@ -1257,6 +1270,31 @@ public class InspectionService {
                 if ("T".equals(gBusinessUnit.getActivateOutboundIpInspect()) && ("C".equals(gBusinessUnit.getIpTransType()) || "B".equals(gBusinessUnit.getIpTransType()))) {
                     saveGHostTrans(saveInspectionRowRequestDTO, ipRecord);
                 }
+                //Call ToolUsage service to record tool usage on this completed Inspection.
+                RecordToolUsageRequestDTO req = new RecordToolUsageRequestDTO();
+                req.setModuleSn(saveInspectionRowRequestDTO.getIpsn());
+                req.setWhoModified(saveInspectionRowRequestDTO.getLoginId());
+                req.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
+                req.setMasterBusinessUnit(saveInspectionRowRequestDTO.getMasterBusinessUnit());
+                req.setWorkOrder(ipRecord.getWorkOrder());
+                req.setPartNumber(ipRecord.getPartNumber());
+                req.setOperation(ipRecord.getOperationCode());
+                req.setFactoryCode(ipRecord.getFactoryCode());
+                req.setLocationCode(ipRecord.getLocation());
+                req.setWorkCenter(ipRecord.getWorkCenter());
+                req.setProgramCode(ipRecord.getProgramCode());
+                req.setProject(ipRecord.getProject());
+                req.setStepOrder(ipRecord.getStepOrder());
+                req.setStepOrderSub(ipRecord.getStepOrderSub());                
+                GContract contract = contractDAO.getContract(ipRecord.getProject(), saveInspectionRowRequestDTO.getBusinessUnit());
+                if(!isNull(contract)) {
+                    req.setContract(contract.getContract());
+                }
+                AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(saveInspectionRowRequestDTO.getLoginId(), saveInspectionRowRequestDTO.getBusinessUnit());
+                if(!isNull(acIdsBum)) {
+                    req.setDeptNumber(acIdsBum.getDeptNum());
+                }
+                toolUsageService.updateToolUsageIP(req);
             }
         }
 

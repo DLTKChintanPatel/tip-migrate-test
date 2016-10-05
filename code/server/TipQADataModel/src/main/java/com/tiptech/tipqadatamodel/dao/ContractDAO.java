@@ -33,7 +33,7 @@ public class ContractDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GContract.class);
         cr.add(Restrictions.eq("project", aProject));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", "A"));
         GContract gContract = (GContract) cr.uniqueResult();
         return gContract;
     }
