@@ -17,7 +17,7 @@ export default angular.module('app.components', [
     traceableconfiguration.name,
     WoStatus.name,
     'woList',
-    waiting.name,
+    waiting.name,'ui.bootstrap',
     error.name
     ])
     .controller('ComponentController',ComponentController);

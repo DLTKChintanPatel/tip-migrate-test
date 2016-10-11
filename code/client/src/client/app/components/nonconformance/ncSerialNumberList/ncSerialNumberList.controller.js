@@ -8,11 +8,11 @@ import lodash from 'lodash';
 const REST = new WeakMap();
 
 class NcSerialNumberListController extends NonConformanceController {
-    constructor($state, $stateParams, dataService, $q, domain, $scope) {
+    constructor($state, $stateParams, dataService, $q, ncdomain, $scope) {
         super(name, dataService, $state, $q, $scope);
 
         REST.set(this, dataService); 
-        this.domain = domain;
+        this.domain = ncdomain;
         this.currentPage = 0;
         this.pageSize = 50;
 

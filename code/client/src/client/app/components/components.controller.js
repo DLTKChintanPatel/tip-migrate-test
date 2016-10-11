@@ -6,21 +6,31 @@ import $log from 'hlog';
 
 /** Contains the USER information */
 const USER = new WeakMap();
-
+const MYSCOPE = new WeakMap();
 class ComponentController {
 
     constructor(name, dataService, $state, $q, $scope) {
         USER.set(this, dataService.getUser());
+        MYSCOPE.set(this, $scope);
+        
+        this.result={};        
         this.$q = $q;
         this.name = name;
         this.$state = $state;
 		this.dataService = dataService;
         this.initialize();
-        
+        this.leavingState;
+        this.goingToState;
+        this.stateTransitionList = ["app.ipinspection.ipinspectiondetail","app.nonconformance.nccreate","app.nonconformance.ncclosure","app.nonconformance.nctaskplan","app.traceableconfiguration.tcdetail"];
+        this.stateToList = ["app.wolist","app.nonconformance.nclist","app.traceableconfiguration.tclist","app.ipinspection.ipinspectionlist","app.wostatus"];
 
-        $scope.$on('$stateChangeStart', () => {
+        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            console.log("STATECHANGE",fromState.name,toState.name);
             $log.info("CAPTURED StateChange.");
+            this.leavingState = fromState.name;
+            this.goingToState = toState.name;
             this.removeOrAddListeners(false);
+            this.cleanup("stateChange");
         });
 
         this.messageHandler = (event) => {
@@ -47,7 +57,13 @@ class ComponentController {
         }
     
     }
-    
+    changes(da) {
+            console.log("CHANGES");
+            this.result = da;
+            MYSCOPE.get(this).$broadcast('CHANGE',this.result);
+            $("#txtWorkOrderHeader").val("hellop");
+
+        };
     /**
      * Perform initialization actions in this method
      */
@@ -200,6 +216,19 @@ class ComponentController {
             }
         }
     }
+    getGoingToState(){
+        return this.goingToState;
+    }
+    checkStates(){
+
+        if(this.stateTransitionList.includes(this.leavingState) && this.stateToList.includes(this.goingToState))
+        {
+            console.log("CONTAINS TRUE");
+            return true;
+        }
+        return false;
+
+    }
     
     logout(sync) {
         let user = this.getUser();
@@ -208,6 +237,7 @@ class ComponentController {
     }
     
     cleanup(eventType) {
+         $log.info("COmponent CleanUp");
         this.removeOrAddListeners(false);   
         return true;      
     }

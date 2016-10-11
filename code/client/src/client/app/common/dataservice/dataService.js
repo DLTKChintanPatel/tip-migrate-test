@@ -5,7 +5,9 @@ const HTTP = new WeakMap();
 const Q = new WeakMap();
 const USER = new WeakMap();
 
+
 import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
+import WoListRequestDto from './dataTransferObject/woListRequestDto';
 
 class DataService {
     constructor ($q, $http, restService) {
@@ -16,6 +18,8 @@ class DataService {
         HTTP.set(this, $http);
         this.xhr = 0;
         this.languageObject = null;
+        this.MRU;
+        
     }
     isUndefinedOrNull(obj) {
         return !angular.isDefined(obj) || obj === null;
@@ -41,6 +45,41 @@ class DataService {
     }
     getLanguage(){
         return this.doPut('iframe/getLangProps',{});
+    }
+
+    setMRUToDataService(mruData){
+        this.MRU = mruData; 
+    }
+
+    setMRU(mruType,mruInfo){
+        if(mruType == "workorder"){
+            if(this.MRU.workorder.length < 8)
+            {
+                this.MRU.workorder.unshift(mruInfo)
+            }
+            else
+            {   
+                this.MRU.workorder.unshift(mruInfo);
+                this.MRU.workorder.pop();
+            }
+         }
+    }
+
+    getMRU() {
+        return this.MRU;
+    }
+
+    setMRUToDb(){
+        var abs = JSON.stringify({workorder:[]});
+        let a={loginId: 'admin',
+        lData: abs
+    };
+        return this.doPut('/setMRUList',a);
+    }
+
+    getMRUfromDb(loginId){
+        
+        return this.doPut('/getMRUList',{"loginId": "admin"});
     }
 
     updateRequests(hideLoadPanel) {
@@ -425,7 +464,32 @@ class DataService {
         }        
         return this.doPut('getWOStatus', request);
     }
+
+    woListGet(params){
+        console.log("data for wolistget svc called");
+        const userData = this.getUser().getUserData();
+        const request = new WoListRequestDto();
+        request.businessUnit = userData.businessUnit; 
+        request.partNumber = params.partNumber;
+        request.workOrder = params.workOrder;
+        request.workCenter = params.workCenter;
+        request.currentOperation = params.currentOperation;
+        request.lastOperation = params.lastOperation;
+        request.dateReleased = params.dateReleased;
+        request.factoryCode = params.factoryCode;
+        request.warehouse = params.warehouse;
+        request.serialNumber = params.serialNumber;
+        request.workOrderStatus = params.workOrderStatus;
+        request.maxRecordCount = 10;//userData.setupObj.maxRecordCount;   //not in the query form how to get 
+            // them
+        request.masterBusinessUnit = userData.masterBusinessUnit;
+
+        console.log(request);
+        // // do more error checking
+        return this.doPut('/sfs/worklistquery', request);
+    }
     
+
     //TODO lgh 2/9/2016: This should really be in an attachment service. Need to break up the attachmentBar.js into a service and have the component call into that
     copyAttachments(attachmentCopyRequestDTO) {
         return this.doPut('copyAttachments', attachmentCopyRequestDTO);    

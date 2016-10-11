@@ -106,6 +106,25 @@ class TcDetailController extends TraceableConfigurationController {
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
+
+         if(eventType === "stateChange")
+        {
+            super.cleanup();
+            if(super.checkStates() && this.getGoingToState() != "app.traceableconfiguration.tclist"){
+                    
+                    try {
+                        gridSaveEditData(this.gridContainer);
+                        
+                    } catch (e) {
+                        $log.error('cleanup messageHandler: Error comitting grid change.',e);
+                    }              
+                    this.applyChanges(false);
+                    this.unLockRecord();   
+            }
+            var doLogout = false;
+            console.log("in the  Change")
+        }
+        
         if (eventType === "messageHandler") {
             super.cleanup();
             try {

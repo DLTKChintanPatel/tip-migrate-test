@@ -5,14 +5,14 @@ import lodash from 'lodash';
 const REST = new WeakMap();
 
 class NcHeaderController extends NonConformanceController {
-    constructor(dataService, $state, $q, $stateParams, domain, $scope) {
+    constructor(dataService, $state, $q, $stateParams, ncdomain, $scope) {
         super('ncHeader', dataService, $state, $q, $scope);
 
         REST.set(this, dataService);   
         this.name = 'ncHeader';
         this.$state = $state;
         this.$stateParams = $stateParams;
-        this.domain = domain;
+        this.domain = ncdomain;
 
         //this.nonconformCloseResponseDto = this.nonconformCloseResponseDto;erialNumbers = lodash.forEac
         this.ncCreateObj = $state.params.ncCreateObj;

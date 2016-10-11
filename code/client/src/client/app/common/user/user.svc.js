@@ -15,6 +15,7 @@ class UserService {
         this.user = {};
         this.$localStorage = $localStorage;
         this.language;
+        this.mruTempData;
     }
 
 
@@ -94,7 +95,25 @@ class UserService {
             REST.get(this).setLanguage(this.language);
             alert("usersvc",this.language);
             // console.log(this.language);
-        });                      
+        });   
+        //Get User's preference data.  Future: Grid layouts, any splitter settings, hints, etc.
+        //MRU for work orders, etc. 
+        //Rest.get(this).getMRU(loginid).then(.. {...  rest.get(this).setMRU(result.data)})        
+
+        REST.get(this).getMRUfromDb("admin").then(mruData => {
+            this.mruTempData = mruData.data.ldata;
+            let a= JSON.parse(this.mruTempData);
+            REST.get(this).setMRUToDataService(a);
+            
+            console.log("MRU GOT........",a.workorder);
+        });
+
+        // REST.get(this).setMRUToDb().then(mruData1 => {
+        //     let asd = mruData1.data;
+        //     //REST.get(this).setMRU(this.mruTempData);
+        //     console.log("MRU SETTTT........",asd);
+        // });
+        console.log("MRU out........");
         //flush storage
         this.$localStorage.$reset();
 

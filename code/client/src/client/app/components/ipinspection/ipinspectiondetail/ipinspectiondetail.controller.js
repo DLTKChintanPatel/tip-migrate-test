@@ -148,6 +148,8 @@ class IpinspectiondetailController extends IpInspectionController{
                 tooltip: ""
             }
         }
+
+        this.ipConfigBtnClicked = false;
         this.MAX_MEASUREMENT = 9999999;  //number(13,6)
         
         this.activate();
@@ -155,7 +157,21 @@ class IpinspectiondetailController extends IpInspectionController{
     
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout     
         $log.info("cleanup eventType =" + eventType);
+         
         var doLogout = true;
+        if(eventType === "stateChange")
+        {
+            super.cleanup();
+            if(super.checkStates() && this.getGoingToState() != "app.ipinspection.ipinspectionlist"){
+                if (!this.recordIsViewOnly) {
+                    if(!this.ipConfigBtnClicked){
+                        this.saveInspection();
+                    }
+                }
+            }
+            doLogout = false;;
+            
+        }
         if (eventType === "messageHandler") {
             super.cleanup();
             $log.info("IP is closed or locked =", this.recordIsViewOnly);
@@ -871,7 +887,8 @@ class IpinspectiondetailController extends IpInspectionController{
             serials: serials
         };
         params = this.setQueryParms(params);
-        $log.info('navigateToTCList');        
+        $log.info('navigateToTCList');       
+        this.ipConfigBtnClicked = true; 
         this.$state.go('app.traceableconfiguration.tclist', { data: params } );
         
     }

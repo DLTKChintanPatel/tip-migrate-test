@@ -6,13 +6,13 @@ import lodash from 'lodash';
 const REST = new WeakMap();
 
 class NcListController extends NonConformanceController {
-    constructor(dataService, ncListService, $state, $q, domain, $scope) {
+    constructor(dataService, ncListService, $state, $q, ncdomain, $scope) {
         super('ncList', dataService, $state, $q, $scope);
 
         REST.set(this, dataService); 
         this.ncListService = ncListService;
         this.dataservice = dataService;
-        this.domain = domain;
+        this.domain = ncdomain;
         this.domain.clear();
         this.gridContainer = 'gridContainer';
         this.results = null;

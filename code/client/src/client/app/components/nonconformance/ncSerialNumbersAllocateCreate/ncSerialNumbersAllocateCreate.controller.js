@@ -4,7 +4,7 @@ import NonConformanceController from '../nonconformance.controller';
 const REST = new WeakMap();
 
 class NcSerialNumbersAllocateCreateController extends NonConformanceController {
-    constructor(dataService, $state, $q, $stateParams, domain, $scope) {
+    constructor(dataService, $state, $q, $stateParams, ncdomain, $scope) {
         super('ncSerialNumbersAllocateCreate', dataService, $state, $q, $scope);
         REST.set(this, dataService);   
         this.$state = $state;

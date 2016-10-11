@@ -5,7 +5,7 @@ import lodash from 'lodash';
 const REST = new WeakMap();
 
 class NcSerialNumbersAssignController extends NonConformanceController {
-    constructor(dataService, $state, $stateParams, $q, domain, $scope) {
+    constructor(dataService, $state, $stateParams, $q, ncdomain, $scope) {
         super('ncSerialNumbersAssign', dataService, $state, $q, $scope);
 
         REST.set(this, dataService);
