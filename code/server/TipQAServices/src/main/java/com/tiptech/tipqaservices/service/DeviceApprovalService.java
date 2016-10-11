@@ -22,6 +22,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -593,8 +594,9 @@ public class DeviceApprovalService {
         long stepOrderSub = 0L;
         boolean sameOp;
         
-        // rjw 10/11/2016 #32602 - Fix sorting issue, Hashmap doesn't sort. So just add it in correct order and retrieve values not keyset
-        Map<Integer, String> opMap = new HashMap();
+        // rjw 10/11/2016 #32602 - Fix sorting issue, Hashmap doesn't sort, LinkedHashMap preserves order. 
+        //  So just add it in correct order and retrieve values by keyset order
+        LinkedHashMap<Integer, String> opMap = new LinkedHashMap();
         List<GWorkOrderOperationSteps> operationStepsList = deviceApprovalDAO.getWorkOrderOperationSteps(
                 snUpperLevel, useAltOpDeviceApproval, useDeviceHistoryOnly);
         
