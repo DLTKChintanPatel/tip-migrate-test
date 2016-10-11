@@ -593,7 +593,7 @@ public class DeviceApprovalService {
         long stepOrderSub = 0L;
         boolean sameOp;
         
-        // rjw 10/11/2016 #32602 - Fix sorting issue, Hashmap sorts by key. So add it in correct order, retrieve values not keyset
+        // rjw 10/11/2016 #32602 - Fix sorting issue, Hashmap doesn't sort. So just add it in correct order and retrieve values not keyset
         Map<Integer, String> opMap = new HashMap();
         List<GWorkOrderOperationSteps> operationStepsList = deviceApprovalDAO.getWorkOrderOperationSteps(
                 snUpperLevel, useAltOpDeviceApproval, useDeviceHistoryOnly);
