@@ -1,0 +1,139 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+
+import java.util.Date;
+/**
+ *
+ * @author Dhaivat
+ */
+public class sfsWorkListQueryRequestDTO{
+    
+    
+    private String partNumber;
+    private String workOrder;
+    private String workCenter;
+    private String currentOperation;
+    private String lastOperation;
+    private Date dateReleased;
+    private String factoryCode;
+    private String warehouse;
+    private String serialNumber;
+    private String workOrderStatus;
+    private long maxRecordCount;
+    private String businessUnit;
+    private String masterBusinessUnit;
+
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getCurrentOperation() {
+        return currentOperation;
+    }
+
+    public void setCurrentOperation(String currentOperation) {
+        this.currentOperation = currentOperation;
+    }
+
+    public String getLastOperation() {
+        return lastOperation;
+    }
+
+    public void setLastOperation(String lastOperation) {
+        this.lastOperation = lastOperation;
+    }
+
+    public Date getDateReleased() {
+        return dateReleased;
+    }
+
+    public void setDateReleased(Date dateReleased) {
+        this.dateReleased = dateReleased;
+    }
+
+    public String getFactoryCode() {
+        return factoryCode;
+    }
+
+    public void setFactoryCode(String factoryCode) {
+        this.factoryCode = factoryCode;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
+
+    public String getWorkOrderStatus() {
+        return workOrderStatus;
+    }
+
+    public void setWorkOrderStatus(String workOrderStatus) {
+        this.workOrderStatus = workOrderStatus;
+    }
+
+    public long getMaxRecordCount() {
+        return maxRecordCount;
+    }
+
+    public void setMaxRecordCount(long maxRecordCount) {
+        this.maxRecordCount = maxRecordCount;
+    }
+
+    
+
+    
+    
+}

@@ -1,5 +1,5 @@
 //Matthew P Menze - Saturn Systems - 2015
-package com.tiptech.tipqaservices.controller;
+package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.WOStatusRequestDTO;
