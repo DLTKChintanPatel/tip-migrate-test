@@ -1410,7 +1410,7 @@ class IpinspectiondetailController extends IpInspectionController{
             newAttribute = true;            
             if (e.newData.attribute.toUpperCase() === 'PASS') {
                 //Clear defect code if going from FAIL to PASS and there is only one row with a measurement
-                if (e.oldData.attribute.toUpperCase() === "FAIL") {
+                if (angular.isDefined(e.oldData.attribute) && e.oldData.attribute.toUpperCase() === "FAIL") {
                     let critList = this.specificCriteriaDTOList.filter(c =>{
                         return (c.attribute) && (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
                     });     
