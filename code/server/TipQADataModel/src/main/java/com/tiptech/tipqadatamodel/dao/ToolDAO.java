@@ -96,7 +96,7 @@ public class ToolDAO extends BaseDAO {
         ZNextId zNextId = null;
         
         if (gtMasterUsage.getGtUsageSn()== 0) {
-            zNextId = getNext("IP_RECORD", gtMasterUsage.getBusinessUnit(), "GT_USAGE_SN");
+            zNextId = getNext("GT_MASTER_USAGE", gtMasterUsage.getBusinessUnit(), "GT_USAGE_SN");
             gtMasterUsage.setGtUsageSn(zNextId.getNextId());
         }         
         Transaction tx = null;
