@@ -34,33 +34,33 @@ public class IpNumResult  implements java.io.Serializable {
     }
 
 	
-    public IpNumResult(long ipNumResultPk, long numResultSn, String RStatus, String businessUnit, String measurementType) {
-        this.ipNumResultPk = ipNumResultPk;
-        this.numResultSn = numResultSn;
-        this.RStatus = RStatus;
-        this.businessUnit = businessUnit;
-        this.measurementType = measurementType;
-    }
-    public IpNumResult(long ipNumResultPk, Long ipsn, long numResultSn, String critCode, BigDecimal measure, String RStatus, String critType, Long critSn, String businessUnit, String serialNum, String piece, String attribute, String measurementType, String whoModified, Date dateModified, String actionCode, String findingCode, Long displayNumber) {
-       this.ipNumResultPk = ipNumResultPk;
-       this.ipsn = ipsn;
-       this.numResultSn = numResultSn;
-       this.critCode = critCode;
-       this.measure = measure;
-       this.RStatus = RStatus;
-       this.critType = critType;
-       this.critSn = critSn;
-       this.businessUnit = businessUnit;
-       this.serialNum = serialNum;
-       this.piece = piece;
-       this.attribute = attribute;
-       this.measurementType = measurementType;
-       this.whoModified = whoModified;
-       this.dateModified = dateModified;
-       this.actionCode = actionCode;
-       this.findingCode = findingCode;
-       this.displayNumber = displayNumber;
-    }
+//    public IpNumResult(long ipNumResultPk, long numResultSn, String RStatus, String businessUnit, String measurementType) {
+//        this.ipNumResultPk = ipNumResultPk;
+//        this.numResultSn = numResultSn;
+//        this.RStatus = RStatus;
+//        this.businessUnit = businessUnit;
+//        this.measurementType = measurementType;
+//    }
+//    public IpNumResult(long ipNumResultPk, Long ipsn, long numResultSn, String critCode, BigDecimal measure, String RStatus, String critType, Long critSn, String businessUnit, String serialNum, String piece, String attribute, String measurementType, String whoModified, Date dateModified, String actionCode, String findingCode, Long displayNumber) {
+//       this.ipNumResultPk = ipNumResultPk;
+//       this.ipsn = ipsn;
+//       this.numResultSn = numResultSn;
+//       this.critCode = critCode;
+//       this.measure = measure;
+//       this.RStatus = RStatus;
+//       this.critType = critType;
+//       this.critSn = critSn;
+//       this.businessUnit = businessUnit;
+//       this.serialNum = serialNum;
+//       this.piece = piece;
+//       this.attribute = attribute;
+//       this.measurementType = measurementType;
+//       this.whoModified = whoModified;
+//       this.dateModified = dateModified;
+//       this.actionCode = actionCode;
+//       this.findingCode = findingCode;
+//       this.displayNumber = displayNumber;
+//    }
    
     public long getIpNumResultPk() {
         return this.ipNumResultPk;

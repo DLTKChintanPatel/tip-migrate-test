@@ -68,6 +68,7 @@ public class InspectionCriteriaDTO {
     private long attachmentGrpTemplate;
     private String toolNumbersRequired;
     private Long minimumNumberToolsRequired;
+    private short minDecimalPrecision;
 
     public Long getCritSN() {
         return critSN == null ? 0 : critSN;
@@ -506,5 +507,13 @@ public class InspectionCriteriaDTO {
 
     public void setMinimumNumberToolsRequired(Long minimumNumberToolsRequired) {
         this.minimumNumberToolsRequired = minimumNumberToolsRequired;
+    }
+    
+//    public short getMinimumDecimalPrecision() {
+//        return this.minDecimalPrecision;
+//    }
+
+    public void setMinimumDecimalPrecision(short minDecimalPrecision) {
+        this.minDecimalPrecision = minDecimalPrecision;
     }
 }

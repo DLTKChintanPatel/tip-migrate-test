@@ -714,6 +714,16 @@ public class IpCriteriaHist  implements java.io.Serializable, IpCriteriaIntfc {
     public void setPk(long pk) {
         ipCriteriaHistPk = pk;
     }
+   
+    @Override
+    public short getMinimumDecimalPrecision() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public void setMinimumDecimalPrecision(short minDecimalPrecision) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
 }
 
 
