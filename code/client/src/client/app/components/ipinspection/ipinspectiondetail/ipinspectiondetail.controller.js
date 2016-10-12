@@ -2171,7 +2171,7 @@ class IpinspectiondetailController extends IpInspectionController{
 
     getGridAndData() {
         $log.info('ip details getData()');
-
+        
         return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
             .then(data => {
                 this.recordIsLocked = false; 
@@ -2271,7 +2271,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 //Calculate measurement pass/fail qtys since they are not stored in the database.
                 this.specificCriteriaDTOList.forEach( row => {
                     if(row.numResultSn <= 0) {
-                        alert('NumResult <= 0');
+                    //    alert('NumResult <= 0'); //bk 10/12/2016 #33156
                         $log.error('Numresult error', row);
                     }
                     if(row.measurementType ==='V') {
