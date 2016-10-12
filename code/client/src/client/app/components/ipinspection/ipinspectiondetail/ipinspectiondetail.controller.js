@@ -359,7 +359,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 return failed;        
             });
             if (failedCrit.length > 0) {
-                validationMessage = validationMessage.concat("Serial number is assigned to multiple pieces. \n");
+                validationMessage = validationMessage.concat("A single serial number cannot be assigned to more than one piece. Please review serial number and pieces column. \n"); // bk 10/12/2016 #33571
                 someCriteriaFailed = true;
             }
             // -	mwi 4/25/2016 #32414 piece only uses one serial number        
