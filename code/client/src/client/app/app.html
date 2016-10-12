@@ -12,13 +12,13 @@
     <div class="row" style="1024px">
         <div class="form-inline" id="staticDataHeader">
             <div class="col-sm-4"" style="padding-left:15px;padding-right:0px;">
-                <img ng-src="{{ vm.BUImage }}" alt="" style="width:300px; height:100px;">
+                <img src="../test.jpg" alt="" style="width:300px; height:100px;">
             </div>
             <div class="col-sm-8"" style="padding:0px;">
                 <div class="row" style="padding-bottom:1.5px;">
                     <div class="col-sm-12" style="padding-left:0px;">
                         <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="fixed-length" style="70px">Work Order</div></label>
-                        <input type="text" class="form-control" id="txtWorkOrderHeader" ng-model="vm.selectedDescription" style="width:618px;height:30px;margin-left:8px">
+                        <input type="text" class="form-control" id="txtWorkOrderHeader"  readonly style="width:618px;height:30px;margin-left:8px">
                     </div>
                 </div>
                 <div class="row" style="padding-bottom:1.5px;">
@@ -79,20 +79,13 @@
             
              <div class="col-sm-5" style="padding:0px">
                  <ul class="nav nav-pills">
-                    <li role="presentation" style="width:370px">
-                        <label for="txtWorkOrder" ng-attr-title="{{vm.vari[0].WORK_ORDER }}"><div class="fixed-length-label">Work Order</div></label>
-                        
-                            <div class="dx-field" style="margin-left:-71px;padding:0px">
-                                
-                                <div class="dx-field-value" style="margin-left:-71px;">
-                                    <div dx-select-box="vm.selectBox.simple" class="form-control" style="width:370px;margin-left:-105px;"></div>
-                                </div>
-                            </div>
-                        
-                        <!--<input type="text" ng-model ="vm.workOrderData" class="form-control" id="txtworkOrder"  style="width:370px">-->
+                    <li role="presentation" >
+                        <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length-label">Work Order</div></label>
+
+                        <input type="text" ng-model ="vm.workOrderData" class="form-control" id="txtworkOrder"  style="width:370px">
                     </li>
                     <li role="presentation" >
-                       <img src="test.jpg" alt="" ng-click="vm.getWorkOrderList()" style="width:50px; height:55px;">
+                       <img src="./test.jpg" alt="" ng-click="vm.getWorkOrderList()" style="width:50px; height:55px;">
                     </li>
                 </ul>
              </div>

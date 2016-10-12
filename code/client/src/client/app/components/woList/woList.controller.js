@@ -19,7 +19,6 @@ class WoListController extends ComponentController {
         REST.set(this, dataService);   
         $log.info('I AM HERE IN woList !!');
         this.queryData = {};
-        var headerData={};
 
 
         this.clearFields = () => {
@@ -155,6 +154,7 @@ class WoListController extends ComponentController {
             let tempService= this.dataService;
             this.woListService.getData(searchData).then(data =>{
                 this.result = data.workListResults;
+
                 if(Object.keys(this.result).length > 0){}
                 searchData.resultData = data.workListResults;
                 this.domain.setStoreData(searchData);
@@ -216,12 +216,7 @@ class WoListController extends ComponentController {
             }, 
 
         ],
-            onRowClick: (info) => {
-                headerData.workOrder = info.data.workOrder;
-                headerData.partNumber = info.data.partNumber;
-                headerData.orderQty = info.data.orderQty;     
-            },
-            masterDetail: {
+        masterDetail: {
             enabled: true,
             template: function(container, options) { 
                 var currentEmployeeData = options.data;
@@ -232,18 +227,28 @@ class WoListController extends ComponentController {
                     .dxDataGrid({
                         columnAutoWidth: true,
                         onRowClick: (info) => {
-                            $("#txtWorkOrderHeader").val(headerData.workOrder);
-                            $("#txtPartNumberHeader").val(headerData.partNumber);
-                            $("#txtOrderQtyHeader").val(headerData.orderQty);
+                            $("#txtWorkOrderHeader").val(info.data.workOrder);
+                            $("#txtPartNumberHeader").val(info.data.partNumber);
+                            $("#txtOrderQtyHeader").val(info.data.orderQty);
                             $("#txtOperationHeader").val(info.data.operationCode);
                             $("#txtStepHeader").val(info.data.stepOrder);
                             $("#txtSubStepHeader").val(info.data.stepOrderSub);
+                            console.log("Calling Service...............",);
+                            //angular.merge(super.getUser().getUserData(), info.data);
+                            let user = super.getUser().getUserData();
+                            user.orderNum = info.data.workOrder;
+                            user.operation = info.data.operationCode;
+                            user.partNum = info.data.partNumber;
+                            user.subStepOrder = info.data.stepOrderSub;
+                            user.orderQty = info.data.orderQty;
+                            user.launchExternalType = info.data.launchExternalType;
+                            user.opControlInspection = info.data.opControlInspection;
                         },
-                        columns: ["operationCode"],
+                        columns: ["operationCode","stepOrder","stepOrderSub","operationStatus","launchExternalType","workCenter","revisedBy","dateRevised","opControlInspection","opControlManufacturing","opControlOsp"],
                         dataSource: currentEmployeeData.workListRouting
                     }).appendTo(container);
             }
-            }
+        }
 });
                     
         

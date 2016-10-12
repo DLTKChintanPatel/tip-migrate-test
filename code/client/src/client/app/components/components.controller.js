@@ -61,8 +61,6 @@ class ComponentController {
             console.log("CHANGES");
             this.result = da;
             MYSCOPE.get(this).$broadcast('CHANGE',this.result);
-            $("#txtWorkOrderHeader").val("hellop");
-
         };
     /**
      * Perform initialization actions in this method

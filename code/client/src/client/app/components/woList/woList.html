@@ -57,50 +57,43 @@
                     <div class="row" style="margin: 20px auto 10px;">
                        <div class='col-sm-12'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length" style="width: 120px;">Work Order</div></label>
-                                <div class="dx-fieldset" style="z-index:10000000">
-                                <div class="dx-field" style="position:fixed;z-index:10000000">
-                                    
-                                    <div class="dx-field-value " style="position:fixed;z-index:10000000">
-                                        <div class="form-control" dx-select-box="vm.selectBox.simple" style="position:fixed;z-index:10000000"> </div>
-                                    </div>
-                                 </div>
-                                 </div>
+                               <input ng-model ="vm.workOrderData" type="text" class="form-control" id="workOrder"  style="width: 620px;">
                        </div>
                     </div>
                     <div class="row" style="margin: 20px auto 10px;">
                         <div class='col-sm-6'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label" >Work Center</div></label>
-                                <input ng-model ="vm.workCenterData" type="text" class="form-control" id="workCenter" value="{{vm.selectedPartNumber}}">
+                                <input ng-model ="vm.workCenterData" type="text" class="form-control" id="workCenter" >
                        </div>
                        <div class='col-sm-6'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label" >Factory Code</div></label>
-                                <input  ng-model ="vm.factoryCodeData" type="text" class="form-control" id="factoryCode" value="{{vm.selectedPartNumber}}">
+                                <input  ng-model ="vm.factoryCodeData" type="text" class="form-control" id="factoryCode" >
                        </div>
                     </div>
                      <div class="row"  style="margin: 20px auto 10px;">
                         <div class='col-sm-6'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label" >Current Operation</div></label>
-                                <input  ng-model ="vm.currentOperationData" type="text" class="form-control" id="currentOperation" value="{{vm.selectedPartNumber}}">
+                                <input  ng-model ="vm.currentOperationData" type="text" class="form-control" id="currentOperation" >
                        </div>
                        <div class='col-sm-6'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label">Warehouse</div></label>
-                                <input  ng-model ="vm.warehouserData" type="text" class="form-control" id="warehouse" value="{{vm.selectedPartNumber}}">
+                                <input  ng-model ="vm.warehouserData" type="text" class="form-control" id="warehouse" >
                        </div>
                     </div>
                      <div class="row" style="margin: 20px auto 10px;">
                         <div class='col-sm-6'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label">Last Operation</div></label>
-                                <input  ng-model ="vm.lastOperationData" type="text" class="form-control" id="lastOperation" value="{{vm.selectedPartNumber}}">
+                                <input  ng-model ="vm.lastOperationData" type="text" class="form-control" id="lastOperation" >
                        </div>
                        <div class='col-sm-6'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label">Serial Number</div></label>
-                                <input  ng-model ="vm.serialNumberData" type="text" class="form-control" id="serialNumber" value="{{vm.selectedPartNumber}}">
+                                <input  ng-model ="vm.serialNumberData" type="text" class="form-control" id="serialNumber" >
                        </div>
                     </div>
                     <div class="row" style="margin: 20px auto 30px;">
                         <div class='col-sm-6'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label">Date Release</div></label>
-                                <input ng-model ="vm.dateReleaseData" type="date" class="form-control" id="dateRelease" value="{{vm.selectedPartNumber}}">
+                                <input ng-model ="vm.dateReleaseData" type="date" class="form-control" id="dateRelease" >
                        </div>
                        <div class='col-sm-6'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label">Work Order Status</div></label>
