@@ -100,8 +100,9 @@ public class InspectionDAO extends BaseDAO {
     public void saveIpRecordToProc(IpRecord ipRecord, List<String> processCodeList) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-        for (String processCode : processCodeList) {
-            try {
+        try {  //This list should never be so big we need to commit in batches. 
+            Date currentDate = dateUtils.getCurrentDBDate();
+            for (String processCode : processCodeList) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
                 IpRecordToProc ipRecordToProc = new IpRecordToProc();
@@ -109,17 +110,19 @@ public class InspectionDAO extends BaseDAO {
                 ipRecordToProc.setProcessCode(processCode);
                 ipRecordToProc.setBusinessUnit(ipRecord.getBusinessUnit());
                 ipRecordToProc.setWhoModified(ipRecord.getWhoModified());
-                ipRecordToProc.setDateModified(dateUtils.getCurrentDBDate());
-                session.saveOrUpdate(ipRecordToProc);
+                ipRecordToProc.setDateModified(currentDate);
+                session.save(ipRecordToProc);
                 tx.commit();
-                session.close();
-            } catch (Exception e) {
-                if (tx != null) {
-                    tx.rollback();
-                }
-                session.close();
-                throw e;
+                session.flush();  //Hibernate doesn't connect to the pk generator so a flush after each save is needed.
+                session.clear();
             }
+            session.close();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
         }
     }
 
@@ -427,8 +430,10 @@ public class InspectionDAO extends BaseDAO {
         query.addEntity(GDefectCodes.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("MBU", masterBusinessUnit);
-        if (processCodeList != null && !processCodeList.isEmpty()) {
-            query.setParameterList("PROCESS_CODE_LIST", processCodeList);   //mob 10/4/2016 #33271
+        if ("T".equals(useProcessToDefect)) {
+            if (processCodeList != null && !processCodeList.isEmpty()) {
+                query.setParameterList("PROCESS_CODE_LIST", processCodeList);   //mob 10/4/2016 #33271
+            }
         }
         
         List<GDefectCodes> defectCodeList = query.list();
