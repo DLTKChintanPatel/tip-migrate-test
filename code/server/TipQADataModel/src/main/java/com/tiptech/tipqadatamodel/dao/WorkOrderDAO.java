@@ -308,7 +308,7 @@ public class WorkOrderDAO extends BaseDAO {
             WorkListResults woList = null;
             
             StringBuilder sql_sub_query = new StringBuilder(2048);
-             sql_sub_query.append("SELECT OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB,OPERATION_STATUS, LAUNCH_EXTERNAL_TYPE, WORK_CENTER,WHO_MODIFIED_STEP,DATE_MODIFIED_STEP,OP_CONTROL_INSPECTION,OP_CONTROL_MANUFACTURING,OP_CONTROL_OSP \n" +
+             sql_sub_query.append("SELECT OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB,OPERATION_STATUS, LAUNCH_EXTERNAL_TYPE, WORK_CENTER,WHO_MODIFIED_STEP,DATE_MODIFIED_STEP,OP_CONTROL_INSPECTION,OP_CONTROL_MANUFACTURING,OP_CONTROL_OSP, WORK_ORDER \n" +
                 "FROM G_WORK_ORDER_OPERATION_STEPS R\n" +
                 "WHERE R.BUSINESS_UNIT = :businessUnit\n" +
                 "AND R.STEP_SN        IN\n" +
@@ -343,7 +343,7 @@ public class WorkOrderDAO extends BaseDAO {
                 
                 for(Object[] record1 : subQueryResponse){
                     woRoutingList = new WorkListRouting();
-                    woRoutingList.updateObject(record1);
+                    woRoutingList.updateObject(record1,woList.getPartNumber(),woList.getOrderQty());
                     woRouteResponse.add(woRoutingList);
                 }
                 woList.setWorkListRouting(woRouteResponse);
