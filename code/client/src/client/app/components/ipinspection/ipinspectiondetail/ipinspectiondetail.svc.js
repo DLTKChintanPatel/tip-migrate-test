@@ -100,8 +100,8 @@ class IpDetailService {
             }, {
                 caption: 'Variable Actual',
                 dataField: 'measure',
-                dataType: 'number',
-                format: 'decimal',
+                //dataType: 'number',
+                //format: 'decimal',
                 width: '57px',
                 cellTemplate: function (container, options) {
                     if (options.data.measurementType === 'V') {
@@ -112,6 +112,20 @@ class IpDetailService {
                         //container.css('background-color', '#D3D3D3');                        
                     }
                     container[0].innerText = options.data.measure;
+                    if (options.data.minDecimalPrecision > 0) {
+                        /**
+                         * The following logic is due to this requirement -
+                         * In the Measurement Results screens in modules IP, RI, GT, and SPC (e.g. Receiving Inspection Measurement Results), the precision will be applied like a 
+                         * real Minimum Decimal Precision.  The Measure (or Variable Actual) values entered in the Measurement Results Grid will not be rounded or cut-off.  But if 
+                         * user enters the number of digits after decimal less than the Minimum Decimal Precision, then zeros will be padded to match the precision.  Add the 
+                         * Minimum Decimal Precision column in the Measurement Result Grid.  All the six Criteria fields Minimum, Target, Maximum, Min-Tolerance, Bilateral 
+                         * Tolerance, and Max-Tolerance in the grid will be displayed with the adjusted precision.
+                         */
+                        var numberOfDigitsAfterDecimalPoint = options.data.measure.split(".")[1].length;
+                        if (numberOfDigitsAfterDecimalPoint < options.data.minDecimalPrecision) {
+                            container[0].innerText = options.data.measure.toFixed(options.data.minDecimalPrecision);
+                        }
+                    } 
                 }
             }, {
                 caption: 'Pass/Fail',
