@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-@Service
+@Service(value = "CorrectiveActionService")
 @Scope("singleton")
 public class CorrectiveActionService {
 

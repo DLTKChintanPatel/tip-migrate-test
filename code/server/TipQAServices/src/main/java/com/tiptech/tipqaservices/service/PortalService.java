@@ -32,7 +32,7 @@ import org.springframework.stereotype.Service;
  * @author lgh
  */
 
-@Service
+@Service(value = "PortalService")
 @Scope("singleton")
 public class PortalService {
     @Autowired

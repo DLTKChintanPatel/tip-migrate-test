@@ -42,7 +42,7 @@ import org.springframework.security.authentication.encoding.ShaPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
-@Service
+@Service(value = "UserService")
 @Scope("singleton")
 public class UserService {
     private Map<String, String> businessUnitToParent;
@@ -104,7 +104,7 @@ public class UserService {
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
         if (acIds == null ) {
             userLoginResponseDTO.setLoginId(loginId);
-            userLoginResponseDTO.setMessage("Invalid login id or password");  
+            userLoginResponseDTO.setMessage("Invalid login id or password");
             return userLoginResponseDTO;
         }
         

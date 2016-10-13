@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author rjw
  */
-@Repository
+@Repository(value = "OperationDAO")
 @Transactional
 public class OperationDAO extends BaseDAO {
 

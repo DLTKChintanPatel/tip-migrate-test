@@ -18,7 +18,7 @@ import org.springframework.stereotype.Service;
  * @author lgh
  */
 
-@Service
+@Service(value = "SupplierApprovalService")
 @Scope("singleton")
 public class SupplierApprovalService {
     @Autowired

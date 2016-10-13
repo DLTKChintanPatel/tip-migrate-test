@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author lgh
  */
 
-@Repository
+@Repository(value = "AgingDAO")
 @Transactional
 public class AgingDAO extends BaseDAO {
     

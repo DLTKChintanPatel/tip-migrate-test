@@ -6,7 +6,7 @@ import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "RecordLockingDAO")
 @Transactional
 public class RecordLockingDAO extends BaseDAO{
     

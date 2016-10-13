@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController(value = "RecordLockingController")
 public class RecordLockingController {
     
     final static Logger logger = LogManager.getLogger(RecordLockingController.class);

@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController(value = "NonconformanceTaskController")
 public class NonconformanceTaskController {
     
     final static Logger logger = LogManager.getLogger(NonconformanceTaskController.class);

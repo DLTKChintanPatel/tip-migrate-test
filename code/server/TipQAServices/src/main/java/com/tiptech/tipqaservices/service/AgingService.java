@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
  * @author lgh
  */
 
-@Service
+@Service(value = "AgingService")
 @Scope("singleton")
 public class AgingService {
     @Autowired

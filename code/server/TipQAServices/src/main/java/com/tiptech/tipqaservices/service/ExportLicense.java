@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
  *
  * @author rjw
  */
-@Component
+@Component(value = "ExportLicense")
 @Scope(value="session", proxyMode=ScopedProxyMode.TARGET_CLASS)
 public class ExportLicense implements Serializable {
     private String loginId;

@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  * @author rjw
  */
 
-@Controller
+@Controller(value = "AttachmentController")
 public class AttachmentController {
     final static Logger logger = LogManager.getLogger(AttachmentController.class);
 

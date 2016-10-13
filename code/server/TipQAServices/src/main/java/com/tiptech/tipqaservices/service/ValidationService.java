@@ -54,7 +54,7 @@ import org.springframework.util.StringUtils;
  *
  * @author lgh
  */
-@Service
+@Service(value = "ValidationService")
 @Scope("singleton")
 public class ValidationService {
 

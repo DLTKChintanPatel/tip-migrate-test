@@ -33,7 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author rjw
  */
-@Repository
+@Repository(value = "DeviceApprovalDAO")
 @Transactional
 public class DeviceApprovalDAO {
     @Autowired

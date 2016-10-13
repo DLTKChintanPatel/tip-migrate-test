@@ -12,7 +12,7 @@ import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "NonconformanceTaskDAO")
 @Transactional
 public class NonconformanceTaskDAO extends BaseDAO{
     

@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController(value = "MemoController")
 public class MemoController {
 
     final static Logger logger = LogManager.getLogger(MemoController.class);

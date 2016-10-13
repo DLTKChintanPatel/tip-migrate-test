@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
  * @author Rich Werning
  */
 
-@Service
+@Service(value = "SupplierPartService")
 @Scope("singleton")
 public class SupplierPartService {
     @Autowired

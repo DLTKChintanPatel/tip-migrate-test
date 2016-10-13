@@ -32,7 +32,7 @@ import sun.misc.BASE64Decoder;
  * Not a singleton
  */
 
-@Service
+@Service(value = "LicenseService")
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */

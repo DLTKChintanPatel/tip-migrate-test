@@ -19,7 +19,7 @@ import org.springframework.stereotype.Service;
  *
  * @author rjw
  */
-@Service
+@Service(value = "ExportLicenseService")
 @Scope("singleton")
 public class ExportLicenseService {
     @Autowired
