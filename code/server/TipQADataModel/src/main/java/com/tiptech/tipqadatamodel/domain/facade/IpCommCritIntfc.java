@@ -147,5 +147,5 @@ public interface IpCommCritIntfc {
     
     public short getMinimumDecimalPrecision();
     
-    public void setMinimumDecimalPrecision(short minDecimalPrecision);
+    public void setMinimumDecimalPrecision(Short minDecimalPrecision);
 }

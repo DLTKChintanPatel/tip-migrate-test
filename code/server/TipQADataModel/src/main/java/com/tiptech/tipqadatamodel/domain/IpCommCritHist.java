@@ -64,7 +64,8 @@ public class IpCommCritHist  implements java.io.Serializable, IpCommCritIntfc{
      private Date dateCompleted;
      private String prvntIfPriorCritIncmp;
      private Long critCodeOrder;
-     private short minimumDecimalPrecision;
+     private Short minimumDecimalPrecision;
+     
     public IpCommCritHist() {
     }
 
@@ -614,14 +615,12 @@ public class IpCommCritHist  implements java.io.Serializable, IpCommCritIntfc{
 
     @Override
     public short getMinimumDecimalPrecision() {
-        //throw new UnsupportedOperationException("Not supported yet."); 
-        //TODO - Badri1
-        return this.minimumDecimalPrecision;
+        return (this.minimumDecimalPrecision != null ? this.minimumDecimalPrecision.shortValue() : Short.MIN_VALUE);
     }
 
     @Override
-    public void setMinimumDecimalPrecision(short minDecimalPrecision) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    public void setMinimumDecimalPrecision(Short minDecimalPrecision) {
+        this.minimumDecimalPrecision = minDecimalPrecision;
     }
 }
 

@@ -253,7 +253,7 @@
     <property name="prvntIfPriorCritIncmp" type="string">
       <column length="1" name="PRVNT_IF_PRIOR_CRIT_INCMP" not-null="true"/>
     </property>
-    <property name="minimumDecimalPrecision" type="java.lang.Short">
+    <property name="minimumDecimalPrecision" type="short">
       <column name="MIN_DECIMAL_PRECISION" precision="1" scale="0">
         <comment>Minimum decimal precision supported</comment>
       </column>

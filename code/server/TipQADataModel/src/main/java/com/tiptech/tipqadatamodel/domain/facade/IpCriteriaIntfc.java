@@ -147,6 +147,6 @@ public interface IpCriteriaIntfc {
     
     public short getMinimumDecimalPrecision();
     
-    public void setMinimumDecimalPrecision(short minDecimalPrecision);
+    public void setMinimumDecimalPrecision(Short minDecimalPrecision);
 }
 
