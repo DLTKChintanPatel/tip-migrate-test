@@ -5,8 +5,8 @@ copy /Y .\src\client\app\app.js .\src\client\app\app.bak.js
 powershell -command "& {(Get-Content .\src\client\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setBaseUrl\(''http://localhost:8080''\)', 'restServiceProvider.setBaseUrl('''')'} | Set-Content .\src\client\app\app.js}"
 REM sed -i "s#restServiceProvider.setBaseUrl('http://localhost:8080');#restServiceProvider.setBaseUrl('');#" .\src\client\app\app.js
 del /Q .\product\*
-rem rmdir .\build /s /q
 echo %time%
+call node-sass --output-style compressed ./src/client/app/sass/app.scss > ./src/client/app/app.css
 call jspm bundle-sfx src/client/bootstrap product/app.js --skip-source-maps
 REM run uglify for concatenation. 
 echo %time%
@@ -18,9 +18,9 @@ copy .\product\app.js .\product\temp.js
 echo /* Build Date: %date% %time% scm hash: %githash% */ > .\product\app.js
 type .\product\temp.js >> .\product\app.js
 del .\product\temp.js
-copy /Y product\app.js ..\source\TipQABase\TipQAWeb\src\main\webapp\views
+REM copy /Y product\app.js ..\source\TipQABase\TipQAWeb\src\main\webapp\views
 REM powershell -command "& {(Get-Content .\src\client\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setBaseUrl\(''''\);', 'restServiceProvider.setBaseUrl(''http://localhost:8080'');' } | Set-Content .\src\client\app\app.js}"
 REM sed -i "s#restServiceProvider.setBaseUrl('');#restServiceProvider.setBaseUrl('http://localhost:8080');#" .\src\client\app\app.js
-cd ..\source\tipqabase
-call build.bat
-cd ..\..\iframe\scripts
+REM cd ..\source\tipqabase
+REM call build.bat
+REM cd ..\..\iframe\scripts
