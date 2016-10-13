@@ -28,210 +28,84 @@
 </style>
 <script>
     var ipInspectionPostMessage = {
-        loginID: "jpc",
-        businessUnit: "PRD",
-        orderNum: "MPWO0002501",
+        loginID: "jdj",
+        businessUnit: "ORA",
+        orderNum: "JDJ100516-01",
+		partNum: "JDJ3333",
         operation: "INSP",
-        stepOrder: "10",
-        subStepOrder: "3",
-        serials: [
-			"MK92255"
-			/*,"MK92256"
-			,"MK92257"
-			,"MK92258"  */
-				], 
+        stepOrder: "0020",
+        subStepOrder: "1",
+        serials: ["JDJ3333-015", "JDJ3333-016", "JDJ3333-017"],
         ipType: "DEFAULT",
-		inspectionType: "L",
-        lotQty: 1,
-        location: "TEST",
-        factory: "MAIN",
-        workCenter: "27760",
+        lotQty: "3",
+        location: "SWISS HQ",
+        factory: "FC 001",
+        workCenter: "WC100",
         drawingRev: null,
         releaseNum: null,
         warehouse: null,
         programCode: "PROGRAM",
         processCodes: null
-    };	
-	
-	//JPC
+    //    processCodes: ["PROCESS1", "PROCESS2"]
+    };		
+
     var nonconformancePostMessage = {
         atRework: "N",
-        loginID: "jpc",
-        businessUnit: "PRD",
-        orderNum: "MPWO0002501",
+        businessUnit: "ORA",	
         operation: "INSP",
-        stepOrder: "OUTPUT",
-        subStepOrder: 1,
-        serials: [],
-        lotQty: 1,
-        ncType: "PD",
-        partNum: null,
-        partRev: null,
-        inspectionQty: null,
-        ncQty: null,
-        drawingNum: null,
-        drawingRev: null,
-        supplierPart: null,
+        orderNum: "JDJ100516-01",
+        stepOrder: "20",
+        subStepOrder: "1",
+        serials: ["JDJ3333-015", "JDJ3333-016", "JDJ3333-017"],
+        lotQty: "3",
         buyer: null,
-        summary: null,
-        customerNum: null,
         commodity: null,
         contract: null,
-        project: null,
+        customerNum: null,
+        drawingNum: null,
+        drawingRev: null,
+        factory: "FC 001",
+        inspectionQty: null,
+        location: "SWISS HQ",
+        loginID: "jdj",
+        ncQty: null,
+        ncType: 'J1',
+        partCost: null,
+        partNum: null,
+        partRev: null,
+        planner: null,
         priority: null,
         programCode: "PROGRAM",
-        planner: null,
-        location: "TEST",
-        partCost: null,
-        factory: "MAIN",
-        workCenter: "27760",
-		};
-			
-	//JPC
-    var tcPostMessageJPC = {
-       "businessUnit": "ORA",
-       "orderNum": "JMW020816-2",	   
-       "serials": ["MK91092", "MK91093", "MK91094"],
-       loginID: "jmw",
+        project: null,
+        summary: null,
+        supplierPart: null,
+        workCenter: "WC100"
     };
 
-	//Local ora database. 
-	var tcPostMessage = {
-       "businessUnit": "PRD",
-       "orderNum": "MPWO0002501",	   
-       "serials": ["A1", "A2", "A3"],
-       loginID: "jeff",
-    };
-    var tcPostMessageDecimalLotTest = {
+/*    var tcPostMessage = {
         businessUnit: "ORA",
-        orderNum: "16.6.23.5",
-        loginID: "mjk",
-         serials: [
-			"MK0002","MK0003"
-				],
+        orderNum: "JDJ032916-5",
+        loginID: "testjdj",
+        serials: ["JJ0012", "JJ0013", "JJ0014"]
     };
-	
-	//32909 Single LL row validation test. 
-	var tcPostMessage32909 = {
+*/
+    var tcPostMessage = {
+        "businessUnit": "ORA",
+    //    "masterBusinessUnit": "MBU",
+        "orderNum": "JDJ100516-01",
+        serials: ["JDJ3333-015", "JDJ3333-016", "JDJ3333-017"],
+        loginID: "jdj"
+    };
+var woPostMessage = {
+        loginID: "jdj",
 		businessUnit: "ORA",
-        orderNum: "6.17.16.2",
-        loginID: "pre",
-        serials: [
-              "PL47" , "PL48" , "PL49"
-                ],
-    };
-	
-	//LotsOfConfigs
-    var tcPostMessageLotsOfConfigs = {
-        businessUnit: "ORA",
-        orderNum: "16.6.21.1",
-        loginID: "jpc",
-        serials: [
-			"00059", 
-			"00060", 
-			"00061", 
-			"00062", 
-			"00063", 
-			"00064", 
-			"00065", 
-			"00066" 
-				],
-    };
-	
-	var woPostMessage = {
-		loginID: "testjdj",
-		businessUnit: "ORA",
-      	orderNum: "JPC040616-1",
-		serials: ["MK92255","00059", 
-			"00060", 
-			"00061", 
-			"00062", 
-			"00063", 
-			"00064", 
-			"00065", 
-			"00066" ],
+      	orderNum: "JDJ100516-01",
+        serials: ["JDJ3333-015", "JDJ3333-016", "JDJ3333-017"],
 		operation: "INSP",
-      	stepOrder: "49",
-      	subStepOrder: "3",
+      	stepOrder: "20",
+      	subStepOrder: "1",
         ipType: "DEFAULT",
 	};
-	
-	 var woPostMessagejpc = {
-		ncType: null,
-      	ipType: null,
-		lotQty: 1,
-		businessUnit: "ORA",
-      	orderNum: "JMW012716-4",
-      	operation: "INSP",
-      	stepOrder: 39,
-      	subStepOrder: 1,
-		loginID: "yuuup",
-		serials:[            
-			"MK90001"
-            ,"MK90002"
-            ,"MK90003"
-            ,"MK90004"
-            ,"MK90005"
-            ,"MK90006"
-            ,"MK90007"
-            ,"MK90008"
-            ,"MK90009"
-            ,"MK90010"
-            ,"MK90011"
-			,"MK91037"
-			,"MK91038"
-			,"MK91039"			
-			,"MK91055"
-			,"MK91056"
-			,"MK91057"
-			,"MK91058"
-			,"MK91059"
-			,"MK91060"
-			,"MK91061"
-			,"MK91062"
-			],
-    }; 
-	
-/*
-/*
-            "MK90001"
-            ,"MK90002"
-            ,"MK90003"
-            ,"MK90004"
-            ,"MK90005"
-            ,"MK90006"
-            ,"MK90007"
-            ,"MK90008"
-            ,"MK90009"
-            ,"MK90010"
-            ,"MK90011"
-			,"MK91037"
-			,"MK91038"
-			,"MK91039"			
-			,"MK91055"
-			,"MK91056"
-			,"MK91057"
-			,"MK91058"
-			,"MK91059"
-			,"MK91060"
-			,"MK91061"
-			,"MK91062"
-
-"MK91052"
-			,"MK91053"
-			,"MK91054"
-
-			"MK91120",
-			"MK91121",
-			"MK91122",
-			"MK91123",
-			"MK91124",
-			"MK91125",
-			"MK91126",
-			"MK91127",
-			"MK91128",		
-			"MK91129"        		
-*/	
 	
     //listener for postmessage
     if (window.addEventListener) {
@@ -274,11 +148,6 @@
 </head>
 <body>
 <div class="container" id="root">
-    <div class="row">
-        <div class="col-md-12">
-            <img src="images\common\header.png"/>
-        </div>
-    </div>
     <div class="row ">
         <div class="col-md-12">
             <div class="well well-sm main-nav">
