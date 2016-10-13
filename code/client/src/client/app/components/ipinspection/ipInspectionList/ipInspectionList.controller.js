@@ -27,6 +27,7 @@ class IpInspectionListController extends IpInspectionController {
 
     activate() {
         super.activate();
+        this.vari = REST.get(this).returnLanguage();
         this.gridConfiguration = new GridController().getGridDefaultConfig();
         this.gridConfiguration['bindingOptions'] = {
             // dataSource: 'vm.results.ipList' 
@@ -102,9 +103,16 @@ class IpInspectionListController extends IpInspectionController {
         // };
         
         this.getGridAndData()
-            .then(hasMoreThanOne => {                
+            .then(hasMoreThanOne => { 
+              
                 $log.info('IpInspectionController::hasMoreThanOne() ', hasMoreThanOne);
                 let dataToAddToDomain = {};
+                
+                if(!(super.getUser().getUserData().launchExternalType == "I" && super.getUser().getUserData().opControlInspection == "T")){
+                     
+                     return false; 
+                }               
+                
                 if (hasMoreThanOne) {  //Need to determine if it's zero inspections or 1 or more than 1.
                     let ipsnList = []; 
                     this.results.ipList.forEach(row => {
@@ -112,6 +120,7 @@ class IpInspectionListController extends IpInspectionController {
                     });
                     let uniqueIpsns = this.unique(ipsnList);
                     if (uniqueIpsns.length == 1) {
+
                         $log.info("only one unique ipsn was found in the results list.");
                         $log.info("serialized:", this.isSerialized, ",  allSerialsHaveInspections:", this.allSerialsHaveInspections);
                         if (this.isSerialized && !this.allSerialsHaveInspections) {
@@ -136,8 +145,8 @@ class IpInspectionListController extends IpInspectionController {
                     }
                 }
                 //add the ipdata
-                this.ipInspection.addIpData(dataToAddToDomain);
-            });
+                this.ipInspection.addIpData(dataToAddToDomain); 
+    });
 
     }
     getGridAndData() {
@@ -150,13 +159,11 @@ class IpInspectionListController extends IpInspectionController {
                     if (this.results.availableSerials.length > 0) {
                         this.allSerialsHaveInspections = false;
                     }
-                }
-
-                  this.vari = REST.get(this).returnLanguage();
+                } 
                 //   console.log(this.vari);
 
                 return (this.hasMoreThanOneRow(data.ipList));
-            });
+        });
     }
     navToIpInspectionDetail(data, autoNavigated) {
         let parms = {};
@@ -170,13 +177,17 @@ class IpInspectionListController extends IpInspectionController {
             //parms = super.getUser().getUserData();
             parms['serials'] = this.results.availableSerials;
         }
-        $log.info('navToIpInspectionDetail');
+        parms.ipType ="DEFAULT";
+        $log.info('navToIpInspectionDetail',parms);
+
         parms.autoNavigated = autoNavigated;   //JPC 4/5/16 ID#31948 Tell IP Detail the navigation state
         this.$state.go('app.ipinspection.ipinspectiondetail', { data: parms });
+ 
     }
     setQueryParms(data) {
         return angular.merge({}, super.getUser().getUserData(), data);
     }
+
     getKeysFromSelectedRow(data, key) {
         const values = [];
         const keys = key.split(',');

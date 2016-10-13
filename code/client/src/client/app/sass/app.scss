@@ -9159,3 +9159,41 @@ button.close {
   background-color: $tipweb-navbardefault-bg-clr;
   border-color: $tipweb-navbardefault-bdr-clr;
   border-radius: 3px; }
+
+
+.modal-open .dropdown-menu {
+  z-index: 2050;
+}
+
+.modal-body {
+    overflow-y:visible !important;
+}
+
+.dx-popup-content{
+  /*z-index: 3000 !important;*/
+
+}
+
+.woList-modal-label{
+    width: 120px;
+}
+
+
+
+#gridContainer {
+    height: 440px;
+    width: 100%;
+}
+
+.internal-grid-container {
+    padding: 10px 0 10px 0;
+}
+
+.internal-grid-container > div:first-child {
+    padding: 0 0 5px 10px;
+    font-size: 12px;
+}
+
+.internal-grid-container > .internal-grid {
+    border: 1px solid #d2d2d2;
+}

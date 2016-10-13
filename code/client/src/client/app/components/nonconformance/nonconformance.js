@@ -20,7 +20,7 @@ import ncSerialNumbersAllocateCreate from './ncSerialNumbersAllocateCreate/ncSer
 import ncSerialNumbersAssign from './ncSerialNumbersAssign/ncSerialNumbersAssign';
 import ncTaskPlan from './ncTaskPlan/ncTaskPlan';
 import ncQtySelect from './ncQtySelect/ncQtySelect';
-import domain from './nonconformance.domain';
+import ncdomain from './nonconformance.domain';
 
 let nonconformanceModule = angular.module('app.nonconformance', [
         'ui.router',
@@ -48,5 +48,5 @@ let nonconformanceModule = angular.module('app.nonconformance', [
             });
     })
     .directive('nonconformance', nonconformanceComponent)
-    .factory('domain', domain.factory);
+    .factory('ncdomain', ncdomain.factory);
 export default nonconformanceModule;

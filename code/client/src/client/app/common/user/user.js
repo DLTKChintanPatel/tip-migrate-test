@@ -39,7 +39,7 @@ class User {
     }
 
     getUserData(){
-        this.syncLocal();
+       // this.syncLocal();
         return USER_DATA.get(this);
     }
 

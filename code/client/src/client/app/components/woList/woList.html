@@ -1,0 +1,109 @@
+<div class="container">
+   <div class="row">
+        <div class=" col-xs-10 h3 margin2 " ng-attr-title="{{vm.vari[0].NONCONFORMANCE_STATUS }}" ><p class="fixed-length" style="width:100px;">Worklist</p></div>
+        <div class="col-xs-2" >
+            <button class="btn btn-default btn-lg" style="margin:10px 50px;" type="submit" data-toggle="modal" data-target="#workListQuery" 
+                    ng-disabled="" ng-click="vm.loadData()" ng-attr-title="{{vm.vari[0].INSERT_CRITERIA }}"><div class="fixed-length" style="width: 50px;">Query</div></button>
+        </div>
+    </div>
+    
+        
+    <hr style="margin: 0 auto;">
+        
+  
+    <div class="row">
+        <div class="col-xs-12">
+            <div id="gridContainer">
+                
+            </div>
+            <!--Injecting Grid Directive-->
+            <!--<tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridOptions" results="vm.result"></tipgrid> -->
+        </div>
+    </div>
+</div>
+
+<!--Model worklist query -->
+<div class="modal fade" id="workListQuery" tabindex="-1" role="dialog" >
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 15%;">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].STANDARD_REMARK }}"><div class="fixed-length" style="width: 270px;">Select data elements to create a Worklist</div></h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12 text-center">
+                                <!--<div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>-->
+                                <!--Injecting Grid Directive-->
+                                <button class="btn btn-default btn-lg" type="button" ng-click="vm.clearFields()"
+                                ng-attr-title="{{vm.vari[0].CLEAR }}"><div class="fixed-length" style="width: 50px;">Clear</div></button>
+                                <button class="btn btn-default btn-lg" type="button" data-dismiss="modal"  
+                                 ng-click="" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 55px;">Cancel </div></button>
+                                <button class="btn btn-default btn-lg" type="button" data-dismiss="modal"
+                                 ng-click="vm.search()" ng-attr-title="{{vm.vari[0].SEARCH }}"><div class="fixed-length" style="width: 60px;">Search </div></button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-inline" id="staticDataHeader">
+                    <div class="row" style="margin: 20px auto 10px;">
+                            <div class='col-sm-12'>
+                                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length" style="width: 120px;">Part Number</div></label>
+                                <input ng-model ="vm.partNumberData" type="text" class="form-control" id="partNumber" value="{{vm.selectedPartNumber}}" style="width: 620px;">
+                            </div>
+                    </div>
+                    <div class="row" style="margin: 20px auto 10px;">
+                       <div class='col-sm-12'>
+                                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length" style="width: 120px;">Work Order</div></label>
+                               <input ng-model ="vm.workOrderData" type="text" class="form-control" id="workOrder"  style="width: 620px;">
+                       </div>
+                    </div>
+                    <div class="row" style="margin: 20px auto 10px;">
+                        <div class='col-sm-6'>
+                                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label" >Work Center</div></label>
+                                <input ng-model ="vm.workCenterData" type="text" class="form-control" id="workCenter" >
+                       </div>
+                       <div class='col-sm-6'>
+                                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label" >Factory Code</div></label>
+                                <input  ng-model ="vm.factoryCodeData" type="text" class="form-control" id="factoryCode" >
+                       </div>
+                    </div>
+                     <div class="row"  style="margin: 20px auto 10px;">
+                        <div class='col-sm-6'>
+                                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label" >Current Operation</div></label>
+                                <input  ng-model ="vm.currentOperationData" type="text" class="form-control" id="currentOperation" >
+                       </div>
+                       <div class='col-sm-6'>
+                                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label">Warehouse</div></label>
+                                <input  ng-model ="vm.warehouserData" type="text" class="form-control" id="warehouse" >
+                       </div>
+                    </div>
+                     <div class="row" style="margin: 20px auto 10px;">
+                        <div class='col-sm-6'>
+                                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label">Last Operation</div></label>
+                                <input  ng-model ="vm.lastOperationData" type="text" class="form-control" id="lastOperation" >
+                       </div>
+                       <div class='col-sm-6'>
+                                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label">Serial Number</div></label>
+                                <input  ng-model ="vm.serialNumberData" type="text" class="form-control" id="serialNumber" >
+                       </div>
+                    </div>
+                    <div class="row" style="margin: 20px auto 30px;">
+                        <div class='col-sm-6'>
+                                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label">Date Release</div></label>
+                                <input ng-model ="vm.dateReleaseData" type="date" class="form-control" id="dateRelease" >
+                       </div>
+                       <div class='col-sm-6'>
+                                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length woList-modal-label">Work Order Status</div></label>
+                                <select class ="form-control" ng-model="vm.workOrderStatusData" ng-options="x.type for x in vm.wostatus" style="width: 188px;"></select>
+                                <!--<input ng-model ="vm.workOrderStatusData" type="text" class="form-control" id="workOrderStatus" value="{{vm.selectedPartNumber}}">-->
+                       </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>

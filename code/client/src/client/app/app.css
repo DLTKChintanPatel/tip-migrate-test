@@ -19,6 +19,9 @@ body {
   height: 100%;
   font-family: 'Roboto', sans-serif; }
 
+.container-like {
+  margin: 0 auto;}
+
 /* label truncate ---------------------------------------------------------------- */
 .fixed-length {
   white-space: nowrap;
@@ -32,7 +35,6 @@ body {
   text-overflow: ellipsis; }
 
 .fixed-length-label {
-  
   white-space: nowrap;
   width: 80px;
   overflow: hidden;
@@ -53,42 +55,36 @@ body {
   text-overflow: ellipsis; }
 
 .ncQty-fixed-length-label {
-  
   white-space: nowrap;
   width: 44px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .ncStatus-fixed-length-label {
-  
   white-space: nowrap;
   width: 59px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .reassign-fixed-length-label {
-  
   white-space: nowrap;
   width: 54px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .showHeader-fixed-length-label {
-  
   white-space: nowrap;
   width: 83px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .save-fixed-length-label {
-  
   white-space: nowrap;
   width: 29px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .process-fixed-length-label {
-  
   white-space: nowrap;
   width: 47px;
   overflow: hidden;
@@ -101,136 +97,115 @@ body {
   overflow: hidden;
   text-overflow: ellipsis; }
 
-
 .letter-fixed-length-label {
-  
   white-space: nowrap;
   width: 40px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .highestLetter-fixed-length-label {
-  
   white-space: nowrap;
   width: 90px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .quantity-fixed-length-label {
-  
   white-space: nowrap;
   width: 51px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .defectQuantity-fixed-length-label {
-  
   white-space: nowrap;
   width: 90px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .defectCode-fixed-length-label {
-  
   white-space: nowrap;
   width: 69px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .defectLocation-fixed-length-label {
-  
   white-space: nowrap;
   width: 89px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
-
 .componentPart-fixed-length-label {
-  
   white-space: nowrap;
   width: 95px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .componentSN-fixed-length-label {
-  
   white-space: nowrap;
   width: 95px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .rfDesignator-fixed-length-label {
-  
   white-space: nowrap;
   width: 87px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .standardDisposition-fixed-length-label {
-  
   white-space: nowrap;
   width: 129px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .ncDescription-fixed-length-label {
-  
   white-space: nowrap;
   width: 170px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .ok-fixed-length-label {
-  
   white-space: nowrap;
   width: 15px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .cancel-fixed-length-label {
-  
   white-space: nowrap;
   width: 35px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .allocateDeallocate-fixed-length-label {
-  
   white-space: nowrap;
   width: 130px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .ncChild-fixed-length-label {
-  
   white-space: nowrap;
   width: 50px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .status-fixed-length-label {
-  
   white-space: nowrap;
   width: 35px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .dispQty-fixed-length-label {
-  
   white-space: nowrap;
-  
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .stdRemark-fixed-length-label {
-  
   white-space: nowrap;
-  
   overflow: hidden;
   text-overflow: ellipsis; }
 
-
 /*
+
+
 IFRAME app.css -------------------------------------------------------------------------
 
 
@@ -249,13 +224,13 @@ IFRAME app.css -----------------------------------------------------------------
 /* JPC 3/24/16 ID#31951 override the button selected background color to match the GE Blue */
 .fixed-length-header {
   white-space: nowrap;
-  width: 375px;
+  width: 300px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .fixed-length-label {
   white-space: nowrap;
-  width: 80px;
+  width: 110px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
@@ -280,8 +255,8 @@ IFRAME app.css -----------------------------------------------------------------
   color: red; }
 
 #app-container {
-  width: 984px;
-  height: 465px;
+  width: 1024px;
+  height: 768px;
   /*height: 100%;*/
   /*background-color: #EFEFEF;  */ }
 
@@ -7263,3 +7238,64 @@ button.close {
     display: none !important; } }
 
 /*# sourceMappingURL=app.css.map */
+/* Footer in app.html----------------------------------------------------------------------  */
+.footer-info {
+  font-size: 14px;
+  display: inline-block; }
+
+.footer-style {
+  padding: 5px 0px; }
+
+.footer-pos {
+  width: 1024px;
+  margin-left: 0px;
+  position: fixed;
+  top: 685px; }
+
+.header-nav {
+  padding: 2px 5px;
+  width: 1024px; }
+
+.nav-anchor {
+  background-color: #f8f8f8;
+  border-color: #e7e7e7;
+  border-radius: 3px; }
+
+.modal-open .dropdown-menu {
+  z-index: 2050;
+}
+
+.modal-body {
+    overflow-y:visible !important;
+}
+
+.dx-popup-content{
+  /*z-index: 3000 !important;*/
+
+}
+
+.woList-modal-label{
+    width: 120px;
+}
+
+
+
+#gridContainer {
+    height: 440px;
+    width: 100%;
+}
+
+.internal-grid-container {
+    padding: 10px 0 10px 0;
+}
+
+.internal-grid-container > div:first-child {
+    padding: 0 0 5px 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.internal-grid-container > .internal-grid {
+    border: 1px solid #d2d2d2;
+}
+

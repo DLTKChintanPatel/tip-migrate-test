@@ -1,6 +1,6 @@
 <!--Anything you want to be on every page, place it in this file-->
 
-
+                                
 <div class="app">
         <div id="myLoadPanel" style="vertical-align: middle" dx-load-panel="{
                 shadingColor: 'rgba(0,0,0,0.4)',
@@ -12,37 +12,37 @@
     <div class="row" style="1024px">
         <div class="form-inline" id="staticDataHeader">
             <div class="col-sm-4"" style="padding-left:15px;padding-right:0px;">
-                <img ng-src="{{ vm.BUImage }}" alt="" style="width:300px; height:100px;">
+                <img src="../test.jpg" alt="" style="width:300px; height:100px;">
             </div>
             <div class="col-sm-8"" style="padding:0px;">
                 <div class="row" style="padding-bottom:1.5px;">
                     <div class="col-sm-12" style="padding-left:0px;">
                         <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="fixed-length" style="70px">Work Order</div></label>
-                        <input type="text" class="form-control" id="txtDescription" ng-model="vm.selectedDescription" style="width:618px;height:30px;margin-left:8px">
+                        <input type="text" class="form-control" id="txtWorkOrderHeader"  readonly style="width:618px;height:30px;margin-left:8px">
                     </div>
                 </div>
                 <div class="row" style="padding-bottom:1.5px;">
                     <div class="col-sm-12" style="padding-left:0px;">
                         <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="fixed-length" style="70px">Part Number</div></label>
-                        <input type="text" class="form-control" readonly   style="width:615px;height:30px;margin-left:3px">
+                        <input type="text" id="txtPartNumberHeader" class="form-control" readonly   style="width:615px;height:30px;margin-left:3px">
                     </div>
                 </div>
                  <div class="row" style="padding-bottom:1.5px">
                     <div class="col-sm-4" style="padding:0px;">
                         <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="">Order Qty</div></label>
-                        <input type="text" class="form-control" readonly  style="width:155px;height:30px;margin-left:19px">
+                        <input type="text" id="txtOrderQtyHeader" class="form-control" readonly  style="width:155px;height:30px;margin-left:19px">
                     </div>
                      <div class="col-sm-3" style="padding:0px;">
                         <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="">Operation</div></label>
-                        <input type="text" class="form-control" readonly  style="width:110px;height:30px;">
+                        <input type="text" id="txtOperationHeader" class="form-control" readonly  style="width:110px;height:30px;">
                     </div>
                      <div class="col-sm-2" style="padding:0px;">
                         <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="">Step</div></label>
-                        <input type="text" class="form-control" readonly  style="width:85px;height:30px;">
+                        <input type="text" id="txtStepHeader" class="form-control" readonly  style="width:85px;height:30px;">
                     </div>
                     <div class="col-sm-3" style="padding:0px;">
                         <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="">Sub-Step</div></label>
-                        <input type="text" class="form-control" readonly style="width:94px;height:30px;">
+                        <input type="text" id="txtSubStepHeader" class="form-control" readonly style="width:94px;height:30px;">
                     </div>
                 </div>
                 
@@ -76,15 +76,16 @@
                 </ul>
 
              </div>
+            
              <div class="col-sm-5" style="padding:0px">
                  <ul class="nav nav-pills">
                     <li role="presentation" >
                         <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length-label">Work Order</div></label>
 
-                        <input type="text" class="form-control" readonly id="txtPartNumber"  style="width:370px">
+                        <input type="text" ng-model ="vm.workOrderData" class="form-control" id="txtworkOrder"  style="width:370px">
                     </li>
                     <li role="presentation" >
-                       <img src="test.jpg" alt="" style="width:50px; height:55px;">
+                       <img src="./test.jpg" alt="" ng-click="vm.getWorkOrderList()" style="width:50px; height:55px;">
                     </li>
                 </ul>
              </div>

@@ -12,6 +12,8 @@ import ncListComponent from './ncList.component';
 import ncListService from './ncList.service';
 import Grid from '../../grid/grid';
 
+import domain from '../nonconformance.domain';
+
 let ncListModule = angular.module('ncList', [
         'ui.router', 'ui.bootstrap', 'grid'
     ])
@@ -25,7 +27,8 @@ let ncListModule = angular.module('ncList', [
             });
     })
     .directive('nclist', ncListComponent)
-    .factory('ncListService', ncListService.factory);
+    .factory('ncListService', ncListService.factory)
+    .factory('domain', domain.factory);
 
 export default ncListModule;
 

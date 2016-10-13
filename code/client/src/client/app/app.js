@@ -9,7 +9,7 @@ import lodash from 'lodash';
 import $log from 'hlog';
 
 let appModule = angular.module('app', [
-	'ui.router','ngStorage',
+	'ui.router','ngStorage','ui.bootstrap',
 	Common.name,
 	Components.name
 ])
@@ -36,7 +36,7 @@ let appModule = angular.module('app', [
                             stepOrder: 10,
                             operation: "ASSY",
                             subStepOrder: "1",	
-                            serials:["JMW1001","JMW1002","JMW1003","JMW1004","JMW1005","JMW1006","JMW1007","JMW1008"],
+                            serials:["JMW1001","JMW1002","JMW1003","JMW1004","JMW1005","JMW1006","JMW1007","JMW1008","1234"],
                             lotQty: 1,
                             buyer: null,
                             commodity: null,

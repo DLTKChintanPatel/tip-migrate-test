@@ -5,11 +5,11 @@ import GridController from '../../grid/grid.controller';
 const REST = new WeakMap();
 
 class NcReassignController extends NonConformanceController {
-    constructor(ncReassignService, dataService, $state, $q, $stateParams, domain, $scope) {
+    constructor(ncReassignService, dataService, $state, $q, $stateParams, ncdomain, $scope) {
         super('ncReassign', dataService, $state, $q, $scope);
         REST.set(this, dataService);  
         this.$stateParams = $stateParams;
-        this.domain = domain;
+        this.domain = ncdomain;
 
         //from view
         this.email = '';

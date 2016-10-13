@@ -126,6 +126,19 @@ class NcTaskPlanController extends NonConformanceController {
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
+
+         if(eventType === "stateChange")
+        {   
+            super.cleanup();
+            if(super.checkStates()  && super.getGoingToState() != "app.nonconformance.nclist"){
+                const currentRow = this.getCurrentlySelectedRow();
+                this.saveData(currentRow);
+                this.ncTaskPlanService.unlock(this.nonconformCloseResponseDto);
+            }
+            
+            console.log("in the  Change")
+            doLogout = false;
+        }
         if (eventType === "messageHandler") {
             super.cleanup();
             const currentRow = this.getCurrentlySelectedRow();

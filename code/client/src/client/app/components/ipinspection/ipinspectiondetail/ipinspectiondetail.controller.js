@@ -148,14 +148,32 @@ class IpinspectiondetailController extends IpInspectionController{
                 tooltip: ""
             }
         }
+
+        this.ipConfigBtnClicked = false;
         this.MAX_MEASUREMENT = 9999999;  //number(13,6)
         
         this.activate();
+        this.vari = REST.get(this).returnLanguage();
+        // console.log(this.vari[0]); 
 	}
     
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout     
         $log.info("cleanup eventType =" + eventType);
+         
         var doLogout = true;
+        if(eventType === "stateChange")
+        {
+            super.cleanup();
+            if(super.checkStates() && this.getGoingToState() != "app.ipinspection.ipinspectionlist"){
+                if (!this.recordIsViewOnly) {
+                    if(!this.ipConfigBtnClicked){
+                        this.saveInspection();
+                    }
+                }
+            }
+            doLogout = false;;
+            
+        }
         if (eventType === "messageHandler") {
             super.cleanup();
             $log.info("IP is closed or locked =", this.recordIsViewOnly);
@@ -753,6 +771,7 @@ class IpinspectiondetailController extends IpInspectionController{
             // $('#gridContainer').dxDataGrid('instance').saveEditData();
             let rows = gridGetSelectedRowsDataAll(this.gridContainer);
             // let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+            console.log("ROWWWWWWWWWWWWWW DATA",rows.length);
             row = rows[0];
 
         } catch (e) {
@@ -767,9 +786,14 @@ class IpinspectiondetailController extends IpInspectionController{
 
         this.saveInspectionRowRequestDTO.isSaving = true;
         const hideLoadPanel = false;
-        return this.saveRow(row, hideLoadPanel, sync).then(result =>{
-            this.saveInspectionRowRequestDTO.isSaving = false;                    
-        });        
+        if (row == undefined){
+            return ;
+        }
+        else{
+            return this.saveRow(row, hideLoadPanel, sync).then(result =>{
+                this.saveInspectionRowRequestDTO.isSaving = false;                    
+            });
+        }
     } 
 
     saveRow(rowData, hideLoadPanel, sync) {
@@ -871,7 +895,8 @@ class IpinspectiondetailController extends IpInspectionController{
             serials: serials
         };
         params = this.setQueryParms(params);
-        $log.info('navigateToTCList');        
+        $log.info('navigateToTCList');       
+        this.ipConfigBtnClicked = true; 
         this.$state.go('app.traceableconfiguration.tclist', { data: params } );
         
     }
@@ -2304,28 +2329,36 @@ class IpinspectiondetailController extends IpInspectionController{
         return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
             .then(data => {
                 this.recordIsLocked = false; 
-                $log.info(`Message type received from server is : ${data.messageType}`);
-                if (data.message) {
-                    if (data.messageType && data.messageType == "INFO") {
-                        const errorMessage = "This Record has already been locked by";
-                        if (data.message.substr(0, errorMessage.length) == errorMessage) {
-                            $log.info(`Record Locked : ${data.message}`);
-                            this.warningMessage = data.message;
-                            this.recordIsLocked = true;
-                            angular.element('#warningMess').modal('show');
+                    $log.info(`Message type received from server is : ${data.messageType}`);
+                    if (data.message) {
+                        if (data.messageType && data.messageType == "INFO") {
+                            const errorMessage = "This Record has already been locked by";
+                            const errorMessage1 = "The Traceability method for the associated Part Number requires serial numbers to be used. If you continue without selecting one or more serial numbers, you will not be allowed to create an IP Inspection";
+                            if (data.message.substr(0, errorMessage.length) == errorMessage) {
+                                $log.info(`Record Locked : ${data.message}`);
+                                this.warningMessage = data.message;
+                                this.recordIsLocked = true;
+                                angular.element('#warningMess').modal('show');
+                            }
+                            else if(data.message.substr(0, errorMessage1.length) == errorMessage1){
+                                 $log.info(`Record Locked : ${data.message}`);
+                                this.warningMessage = data.message;
+                                this.recordIsLocked = true;
+                                angular.element('#warningMess').modal('show');
+                            } 
+                            else {
+                                //JPC 3/8/16 ID#31948 If no criteria was loaded or any other server info/warning then display a message. 
+                                this.recordIsLocked = true;
+                                $log.info('Server INFO/Warning message:', data.message);
+                                this.warningMessage = data.message;
+                                angular.element('#warnAndGoToList').modal('show');
+                            }
+                        } else if (data.messageType && data.messageType == "ERROR") {
+                            this.$state.go('error', { data: data.message });
                         } else {
-                            //JPC 3/8/16 ID#31948 If no criteria was loaded or any other server info/warning then display a message. 
-                            this.recordIsLocked = true;
-                            $log.info('Server INFO/Warning message:', data.message);
-                            this.warningMessage = data.message;
-                            angular.element('#warnAndGoToList').modal('show');
+                            //Do Nothing
                         }
-                    } else if (data.messageType && data.messageType == "ERROR") {
-                        this.$state.go('error', { data: data.message });
-                    } else {
-                        //Do Nothing
                     }
-                }
                 this.saveInspectionRowRequestDTO.inspStatus = data.inspStatus;
                 this.saveInspectionRowRequestDTO.ipsn = data.ipsn;
                 this.saveInspectionRowRequestDTO.loginId = data.loginId;
@@ -2454,12 +2487,14 @@ class IpinspectiondetailController extends IpInspectionController{
                 //return this.gridConfiguration;
                 
                 this.setupRedborders();  //JPC 4/11/16 ID#31953 Setup red-border validations.
-                 
-                this.vari = REST.get(this).returnLanguage();
-                console.log(this.vari[0]); 
+            
+               
+                
             });
+        
 
     }
+
 
     getStandardRemarkGridAndData(){
         $log.info('IpInspectionDetailController::getStandardRemarkGridAndData()');

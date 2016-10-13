@@ -24,13 +24,13 @@ import NonconformCloseSaveRequestDto from '../../../common/dataservice/dataTrans
 const REST = new WeakMap();
 
 class NcClosureController extends NonConformanceController {
-    constructor(dataService, $state, $q, domain, ncClosureService, $scope) {
+    constructor(dataService, $state, $q, ncdomain, ncClosureService, $scope) {
         super('ncclosure', dataService, $state, $q, $scope);
 
         REST.set(this, dataService); 
         this.vari = REST.get(this).returnLanguage();
         // console.log(this.vari[0]); 
-        this.domain = domain;
+        this.domain = ncdomain;
         this.domain.dumpToLog();
 
         this.descriptionAttachSettings = {
@@ -679,6 +679,14 @@ class NcClosureController extends NonConformanceController {
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
+         if(eventType === "stateChange")
+        {
+            super.cleanup();
+            if(super.checkStates() && super.getGoingToState() != "app.nonconformance.nclist"){
+                 this.saveNonconformance(true);
+            }
+            doLogout = false;
+        }
         if (eventType === "messageHandler") {
             super.cleanup();
             this.clickSave(false);                        

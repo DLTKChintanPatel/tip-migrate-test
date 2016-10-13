@@ -340,6 +340,16 @@ class NcCreateController extends NonConformanceController {
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
+        if(eventType === "stateChange")
+        {
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            if(super.checkStates() && super.getGoingToState() != "app.nonconformance.nclist"){
+                this.saveNCData();
+            }
+            
+            doLogout = false;
+        }
         if (eventType === "messageHandler") {
             super.cleanup();
             this.saveNCData();            
@@ -382,7 +392,7 @@ class NcCreateController extends NonConformanceController {
                 "ncsn": this.ncData.ncsn
             });
         }
-        this.navBack();  //JPC 3/10/16 ID#31994 
+        //this.navBack();  //JPC 3/10/16 ID#31994 
     }
 
     clickSave() {
