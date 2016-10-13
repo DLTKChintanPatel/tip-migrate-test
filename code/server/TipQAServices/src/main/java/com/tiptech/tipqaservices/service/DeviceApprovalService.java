@@ -21,6 +21,8 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -592,7 +594,9 @@ public class DeviceApprovalService {
         long stepOrderSub = 0L;
         boolean sameOp;
         
-        Map<String, Class> opMap = new HashMap();
+        // rjw 10/11/2016 #32602 - Fix sorting issue, Hashmap doesn't sort, LinkedHashMap preserves order. 
+        //  So just add it in correct order and retrieve values by keyset order
+        LinkedHashMap<Integer, String> opMap = new LinkedHashMap();
         List<GWorkOrderOperationSteps> operationStepsList = deviceApprovalDAO.getWorkOrderOperationSteps(
                 snUpperLevel, useAltOpDeviceApproval, useDeviceHistoryOnly);
         
@@ -603,7 +607,7 @@ public class DeviceApprovalService {
                     .append(operationStep.getStepOrder())
                     .append(" Sub Step Order: ")
                     .append(operationStep.getStepOrderSub());
-            opMap.put(sbMsg.toString(), null);
+            opMap.put(opMap.size(), sbMsg.toString());
             logger.log(Level.DEBUG, "Added Work Order Operation Step " + sbMsg.toString());
         }
 
@@ -618,7 +622,7 @@ public class DeviceApprovalService {
                     .append(" Sub Step Order: ")
                     .append(snTransHist.getStepOrderSub());
             temp = sbMsg.toString();
-            opMap.remove(temp);
+            opMap.values().remove(temp);
             logger.log(Level.DEBUG, "Removed Work Order Operation Step " + sbMsg.toString());
             
             if (nullOrEmpty(snTransHist.getDefectnum()) || ("0".equals(snTransHist.getDefectnum()))) {
@@ -660,9 +664,14 @@ public class DeviceApprovalService {
         logger.log(Level.DEBUG, "Check for Missing T/I Operation");
         if (!opMap.isEmpty()) {
             logger.log(Level.DEBUG, "Missing T/I Operation found");
+            resultList.add(getExcept(indentLevel, "MISSING T/I OPERATION: "));
             sbMsg.setLength(0);
-            Set keyset = opMap.keySet();
-            resultList.add(getExcept(indentLevel, "MISSING T/I OPERATION: ") + keyset);
+            Set keys = opMap.keySet();
+            for (Iterator i = keys.iterator(); i.hasNext();) {
+                Integer key = (Integer) i.next();
+                String value = (String) opMap.get(key);
+                resultList.add(getIndent(indentLevel) + "  -  " + value);
+            }
         }
         
         return resultList;
