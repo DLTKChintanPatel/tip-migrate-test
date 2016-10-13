@@ -1,5 +1,5 @@
 //Matthew P Menze - Saturn Systems - 2015
-package com.tiptech.tipqaservices.controller;
+package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.WOStatusRequestDTO;
@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController(value = "WOStatusController")
 public class WOStatusController {
 
     final static Logger logger = LogManager.getLogger(WOStatusController.class);

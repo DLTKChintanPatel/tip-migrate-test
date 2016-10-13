@@ -15,20 +15,38 @@ import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
 import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaweb.security.TipAuthenticationProvider;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
+import org.opensaml.xml.util.XMLHelper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationServiceException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.saml.SAMLCredential;
+import org.springframework.security.saml.util.SAMLUtil;
+import org.springframework.security.web.authentication.WebAuthenticationDetails;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 
-@RestController
+@RestController(value = "LoginController")
 public class LoginController {
 
     final static Logger logger = LogManager.getLogger(LoginController.class);
@@ -65,8 +83,109 @@ public class LoginController {
             return response;
         }
    }
+
+    @RequestMapping(value = "/authorize", method = RequestMethod.PUT)
+    public Object authorization(@RequestBody String client, HttpServletRequest request) throws FileNotFoundException, IOException{
+        logger.info("client :"+client); 
+        //We will get user attributes this way once we complete login page
+//        SAMLCredential credential = (SAMLCredential) SecurityContextHolder.getContext().getAuthentication().getCredentials();
+//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+//        logger.info("credential:"+ credential); 
+//        logger.info("credential attribute:"+ credential.getAttributes().toString()); 
+//        logger.info("credential loginid:"+ credential.getAttributeAsString("loginid"));  
+//        logger.info("authentication.getName :"+authentication.getName());
+//        try{
+//          logger.info("assertion"+ XMLHelper.nodeToString(SAMLUtil.marshallMessage(credential.getAuthenticationAssertion())));
+//        }catch(Exception e){
+//            e.printStackTrace();
+//        }
+        
+        String path = new File("").getAbsoluteFile().getParent();
+        String secondPath = path+File.separator+"TipQAWeb";
+        logger.info("path :"+secondPath);
+        File file = new File(secondPath+File.separator +"security.properties");
+        if(!file.getParentFile().exists()){
+            file.getParentFile().mkdirs();
+            logger.info("New file "+file.getAbsolutePath()+" has been created.");
+            try {
+                File dir = new File(file.getParentFile(), file.getName());
+                PrintWriter writer = new PrintWriter(dir);
+                String props= "#Select authentication provider\n" +
+                              "TIP_AUTHENTICATION = True\n" +
+                              "THIRD_PARTY_AUTHENTICATION = False";
+                writer.print(props);
+                writer.close();
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
+            }
+        }
+            
+        FileInputStream fileInput = new FileInputStream(file);
+        Properties properties = new Properties();
+        properties.load(fileInput);
+        try {    
+            ObjectMapper mapper = new ObjectMapper();
+            ArrayNode arrayNode = mapper.createArrayNode();
+            ObjectNode objectNode1 = mapper.createObjectNode();
+            Enumeration enuKeys = properties.keys();
+            while (enuKeys.hasMoreElements()) {
+                String key = (String) enuKeys.nextElement();
+                String value = properties.getProperty(key).toUpperCase();
+                logger.info("Key :"+key+"Value :"+value);
+                objectNode1.put(key, value);
+            }                
+            arrayNode.add(objectNode1);
+            return arrayNode;
+        } catch (Throwable e) {
+            logger.info("Error :" +e);
+            return "Error";
+        }
+    }
     
-    
+    @RequestMapping(value = "/sfs/callback", method = RequestMethod.POST)
+    public String sfsCallback(String username, String businessUnit, HttpServletRequest request){
+         try {
+//         Must be called from request filtered by Spring Security, otherwise SecurityContextHolder is not updated
+//             UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(username, password);
+//             token.setDetails(new WebAuthenticationDetails(request));
+//             TipAuthenticationProvider tipAuthenticationProvider = new TipAuthenticationProvider();
+//             Authentication authentication = tipAuthenticationProvider.authenticate(token);
+//             logger.info("Logging in with [{}]", authentication.getPrincipal());
+//             SecurityContextHolder.getContext().setAuthentication(authentication);
+          
+            UserLoginRequestDTO login = new UserLoginRequestDTO();
+            login.setLoginId(username);
+            login.setBusinessUnit(businessUnit); 
+            UserLoginResponseDTO response = null;
+            try {
+                response = userService.login(login, false, "SFS");
+            } catch (Exception e) {
+                e.printStackTrace();
+                throw new AuthenticationServiceException(e.getMessage());
+            }
+            if (Objects.nonNull(response) && response.isIsAuthenticated()) {
+                final List<GrantedAuthority> grantedAuths = new ArrayList<>();
+                grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
+//                final UserDetails principal = new User(username, password, grantedAuths);
+//                final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
+                final UserDetails principal = new User(username, "none", grantedAuths);     //We do not need to worry about password because user is already authenticated by third party
+                final Authentication auth = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
+                logger.info("Logging in with [{}]", auth.getPrincipal());
+                SecurityContextHolder.getContext().setAuthentication(auth);
+            } else { 
+                String message = "An unspecified error occured while logging in.";
+                if (Objects.nonNull(response)) {
+                    message = response.getMessage();
+                }
+                throw new UsernameNotFoundException(message);
+            }
+        } catch (Exception e) {
+            SecurityContextHolder.getContext().setAuthentication(null);
+            logger.info("Failure in autoLogin", e);
+            return "Failed";
+        }
+        return "Success";
+    }
     @RequestMapping(value = "/iframe/getLangProps", method = RequestMethod.PUT)
     public Object iframegetLangProps() throws FileNotFoundException, IOException{ 
             String dir = "C:/tomcat8/bin";
@@ -110,7 +229,7 @@ public class LoginController {
                  objectNode1.put(key, value);
  			}                
 				arrayNode.add(objectNode1);
-            return arrayNode;
+                return arrayNode;
         } catch (Throwable e) {
             e.printStackTrace();
             UserLoginResponseDTO response = new UserLoginResponseDTO();
