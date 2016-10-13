@@ -48,6 +48,8 @@ let appModule = angular.module('app', [
                             loginID: "admin",
                             ncQty: null,
                             ncType: "PD",
+                            ipType: "DEFAULT",
+                            inspectionType: "L",
                             partCost: null,
                             partNum: null,
                             partRev: null,
