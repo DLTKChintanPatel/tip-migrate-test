@@ -103,7 +103,7 @@ class TcListController extends TraceableConfigurationController {
     }
 
     getGridAndData() {
-        let qryParms = this.getUser().getUserData();
+        let qryParms = angular.merge({}, this.getUser().getUserData());
         if (this.fromIP) {
             qryParms.serials = this.ipSerials
         }

@@ -72,7 +72,7 @@ class IpDetailService {
                 allowEditing: false,
                 caption: 'Description',
                 cssClass: 'readonly',
-                dataField: 'critDesc',
+                dataField: 'critDesc'
                 // width: '141px'
             }, {
                 caption: 'Serial Number',
@@ -163,12 +163,24 @@ class IpDetailService {
                 caption: 'Status',
                 dataField: 'operationStatus',
                 lookup: lookups.statusCodes,
-                width: '66px'
+                width: '66px',
+                cellTemplate: function (container, options) {  //Hide for non complete row  #32371
+                    let o = options.data;
+                    if ((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure))) {
+                        container[0].innerText = options.data.operationStatus;
+                    }
+                }
             }, {
                 caption: 'Defect Code',
                 dataField: 'defectCode',
                 lookup: lookups.defectCode,
-                width: '66px'
+                width: '66px',
+                cellTemplate: function (container, options) {  //Hide for non complete row  #32371
+                    let o = options.data;
+                    if (((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure))) && (o.measureFailQty > 0)) {
+                        container[0].innerText = options.data.defectCode;
+                    }
+                }                
             }, {
                 allowEditing: false,
                 caption: 'Row Order',

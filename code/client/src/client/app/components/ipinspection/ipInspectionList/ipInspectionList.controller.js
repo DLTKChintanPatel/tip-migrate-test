@@ -139,7 +139,7 @@ class IpInspectionListController extends IpInspectionController {
             parms = this.setQueryParms(this.results.availableSerials);
             //parms = super.getUser().getUserData();
             parms['serials'] = this.results.availableSerials;
-        }
+        }        
         $log.info('navToIpInspectionDetail');
         parms.autoNavigated = autoNavigated;   //JPC 4/5/16 ID#31948 Tell IP Detail the navigation state
         this.$state.go('app.ipinspection.ipinspectiondetail', { data: parms });
