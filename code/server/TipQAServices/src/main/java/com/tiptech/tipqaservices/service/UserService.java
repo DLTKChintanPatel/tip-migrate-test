@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -20,6 +21,8 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
+import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
+import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
@@ -28,6 +31,7 @@ import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -489,21 +493,105 @@ public class UserService {
         final String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         final String newpassword = userLoginRequestDTO.getNewpassword();
+        final String confirmpassword = userLoginRequestDTO.getConfirmpassword();
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
 
         userChangePasswordResponseDTO.setIsSuccess(false);
         userChangePasswordResponseDTO.setMessage("Update failed");
-        if (!validate(loginId, password, acIds)) {
-            userChangePasswordResponseDTO.setMessage("Invalid LoginID/Password");
+//        if (!validate(loginId, password, acIds)) {
+//            userChangePasswordResponseDTO.setMessage("Invalid LoginID/Password");
+//            return userChangePasswordResponseDTO;
+//        }
+        
+        if(!(newpassword.equals(confirmpassword))){
+            userChangePasswordResponseDTO.setMessage("2");
+            return userChangePasswordResponseDTO;
+        }
+        
+        if(newpassword.isEmpty() || password.isEmpty()){
+            userChangePasswordResponseDTO.setMessage("1");
+            return userChangePasswordResponseDTO;
+        }
+        
+        if(newpassword.equalsIgnoreCase(password)){
+            userChangePasswordResponseDTO.setMessage("3");
+            return userChangePasswordResponseDTO;
+        }
+        
+        GSetup gSetup = gSetupDAO.getGSetup();
+        
+        if(gSetup.getPasswdMinLength() > 0){
+            if(newpassword.length() < gSetup.getPasswdMinLength()){
+                userChangePasswordResponseDTO.setMessage("4");
+                return userChangePasswordResponseDTO;
+            }
+        }
+        
+        if("T".equals(gSetup.getPasswdDiffAlias())){
+            if(password.equalsIgnoreCase(acIds.getLoginidAlias())){
+                userChangePasswordResponseDTO.setMessage("5");
+                return userChangePasswordResponseDTO;
+            }
+        }
+        
+        final String hashedPassword = getHash(loginId, newpassword);
+        if(gSetup.getPasswdNumToRemember() == 0){
+            final List<Object> oldPwdList = userDAO.getOldPasswords(loginId, gSetup.getPasswdNumToRemember());
+            for(Object temp :oldPwdList){
+                if (temp.equals(hashedPassword)){
+                    userChangePasswordResponseDTO.setMessage("6");
+                    return userChangePasswordResponseDTO;
+                }
+            }
+        }
+        
+        int counter = 0;
+        List<Character> validOp = Arrays.asList('!','@','#','$','%','^','&','*','(',')');
+        boolean lowerCase =false;
+        boolean upperCase =false;
+        boolean digit =false;
+        boolean specialChar =false;
+        for(char ch : password.toCharArray()){
+            if(Character.isUpperCase(ch) && upperCase == false){
+                counter +=1;
+                upperCase =true;
+            }
+            else if(Character.isLowerCase(ch) && lowerCase == false){
+                counter +=1;
+                lowerCase = true;
+            }
+            else if(Character.isDigit(ch) && digit == false){
+                counter +=1;
+                digit = true;
+            }
+            else if(validOp.contains(ch) && specialChar == false){
+                counter += 1;
+                specialChar =true;
+            }
+            else{}
+        }
+        
+        if(counter < 3){
+            userChangePasswordResponseDTO.setMessage("7");
             return userChangePasswordResponseDTO;
         }
 
-        final String hashedPassword = getHash(loginId, newpassword);
-        final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword);
-        if (result) {
-            userChangePasswordResponseDTO.setIsSuccess(true);
-            userChangePasswordResponseDTO.setMessage("Success");            
-        }
-        return userChangePasswordResponseDTO;
+        
+//        final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword);
+//        if (result) {
+//            userChangePasswordResponseDTO.setIsSuccess(true);
+//            userChangePasswordResponseDTO.setMessage("Success");            
+//        }
+       return userChangePasswordResponseDTO;
+    }
+
+    public ChangeBUResponseDTO getBU(ChangeBURequestDTO changeBURequestDTO) {
+        String loginId = changeBURequestDTO.getLoginId();
+        ChangeBUResponseDTO response = new ChangeBUResponseDTO();
+        List<MasterBUDTO> buTempList = businessUnitDAO.getBU(loginId);
+        response.setMasterBUList(buTempList);
+        
+        return response;
+         //To change body of generated methods, choose Tools | Templates.
     }
 }

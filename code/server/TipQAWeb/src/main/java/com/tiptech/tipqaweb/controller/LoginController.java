@@ -10,6 +10,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
+import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
@@ -144,5 +146,18 @@ public class LoginController {
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
-    }    
+    }
+    
+    @RequestMapping(value = "/changeBU", method = RequestMethod.PUT)
+    public ChangeBUResponseDTO portalLogin(@RequestBody ChangeBURequestDTO changeBURequestDTO) {
+        try {
+            ChangeBUResponseDTO resp = userService.getBU(changeBURequestDTO);
+            return resp;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            ChangeBUResponseDTO response = new ChangeBUResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
 }

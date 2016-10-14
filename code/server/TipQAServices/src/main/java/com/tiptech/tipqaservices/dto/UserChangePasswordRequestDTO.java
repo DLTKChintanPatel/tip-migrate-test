@@ -11,6 +11,15 @@ public class UserChangePasswordRequestDTO extends BaseDTO implements Serializabl
     private String loginId;
     private String password;
     private String newpassword;
+    private String confirmpassword;
+
+    public String getConfirmpassword() {
+        return confirmpassword;
+    }
+
+    public void setConfirmpassword(String confirmpassword) {
+        this.confirmpassword = confirmpassword;
+    }
 
     public String getLoginId() {
         return loginId;
