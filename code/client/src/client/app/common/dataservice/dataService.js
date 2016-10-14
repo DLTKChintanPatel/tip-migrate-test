@@ -147,6 +147,11 @@ class DataService {
             return data;                        
         }, response =>{            
             $log.error('Server Request Error: ', response);
+             $log.info('response: ', response.statusText);
+             if(response.statusText == 'Unauthorized'){
+                 alert("You are not logged in. Please login!")
+                 window.location.replace("home.html");
+             }
             this.updateReponses(hideLoadPanel);
             return Q.get(this).reject(response); 
         });

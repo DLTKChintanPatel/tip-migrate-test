@@ -82,6 +82,7 @@ Install Node and JSPM modules:
 npm install -g jspm
 jspm registry config github.  tipqa/Tiptech123
 npm install -g gulp
+npm install node-sass -g
 npm install
 jspm install
 

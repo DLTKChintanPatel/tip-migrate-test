@@ -12,7 +12,16 @@ var sass = require('gulp-sass');
 var rimraf      = require('rimraf');
 var gutil   = require('gulp-util');
 var Builder = require('systemjs-builder');
-
+// var ngmin = require('gulp-ngmin');
+var concat = require('gulp-concat');
+// var sourcemaps = require('gulp-sourcemaps')
+var uglify = require('gulp-uglify');
+// var babel = require('gulp-babel');
+var ngAnnotate = require('gulp-ng-annotate');
+// var browserify = require('browserify');
+// var babelify = require("babelify");
+// var vinylSourceStream = require('vinyl-source-stream');
+// var vinylBuffer = require('vinyl-buffer')
 var _ = require('lodash');
 
 
@@ -390,6 +399,30 @@ gulp.task('bump', function() {
         .pipe($.bump(options))
         .pipe(gulp.dest(config.root));
 });
+gulp.task('js', function () {
+  gulp.src(['product/app.js'])
+      .pipe(concat('njp.js'))
+    //   .pipe(babel({ presets: ['es2015'] }))
+      .pipe(ngAnnotate())
+      .pipe(uglify({ mangle: false }))
+    //   .pipe(uglify({ mangle: {except: ['require']} }))
+    .pipe(gulp.dest('minification/'))
+})
+
+// gulp.task('minnjp', function () {
+//         var sources = browserify({
+//         entries: 'product/app.js',
+//         debug: true
+//     })
+//     .transform(babelify.configure());
+
+//     return sources.bundle()
+//         .pipe(vinylSourceStream('app.min.js'))
+//         .pipe(vinylBuffer())
+//         // .pipe(ngAnnotate())
+//         // .pipe(uglify())
+//         .pipe(gulp.dest('minification/'));
+// })
 
 /**
  * Optimize the code and re-load browserSync
