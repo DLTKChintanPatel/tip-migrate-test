@@ -15,10 +15,6 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
 
-/**
- *
- * @author Niraj
- */
 @Component
 public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
  
@@ -26,9 +22,10 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
     public void commence(HttpServletRequest request, HttpServletResponse response,
         AuthenticationException arg2) throws IOException, ServletException {
         System.out.println("RestAuthenticationEntryPoint");
-//        response.getWriter().println("Unauthorized");
-//        response.sendRedirect("login.html");
-        response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
+        if(!request.getMethod().equals("GET")){ 
+            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
+        }else{
+            response.sendRedirect("home.html"); 
+        }
     }
- 
 }
