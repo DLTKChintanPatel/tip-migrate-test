@@ -14,7 +14,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 //mwi 4/14/16 ID#31946 IP Tool Usage.
-@Repository
+@Repository(value = "IpToolUsageDAO")
 @Transactional
 public class IpToolUsageDAO extends BaseDAO {
 

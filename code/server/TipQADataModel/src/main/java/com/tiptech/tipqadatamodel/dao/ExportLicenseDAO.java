@@ -17,7 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author rjw
  */
-@Repository
+@Repository(value = "ExportLicenseDAO")
 @Transactional
 public class ExportLicenseDAO {
     @Autowired

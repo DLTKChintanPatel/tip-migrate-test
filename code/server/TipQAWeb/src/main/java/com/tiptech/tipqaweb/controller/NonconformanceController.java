@@ -38,7 +38,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  * @author lgh
  */
 
-@Controller
+@Controller(value = "NonconformanceController")
 public class NonconformanceController {
     
     final static Logger logger = LogManager.getLogger(NonconformanceController.class);

@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController(value = "CriteriaController")
 public class CriteriaController {
     
     final static Logger logger = LogManager.getLogger(CriteriaController.class);

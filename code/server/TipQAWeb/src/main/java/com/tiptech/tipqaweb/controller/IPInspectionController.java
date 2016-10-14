@@ -27,7 +27,7 @@ import com.tiptech.tipqaservices.service.UserService;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-@RestController
+@RestController(value = "IPInspectionController")
 public class IPInspectionController {
 
     final static Logger logger = LogManager.getLogger(IPInspectionController.class);

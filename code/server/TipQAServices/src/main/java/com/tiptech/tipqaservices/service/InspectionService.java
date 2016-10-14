@@ -83,7 +83,7 @@ import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import org.apache.logging.log4j.Level;
         
-@Service
+@Service(value = "InspectionService")
 @Scope("singleton")
 public class InspectionService {
 

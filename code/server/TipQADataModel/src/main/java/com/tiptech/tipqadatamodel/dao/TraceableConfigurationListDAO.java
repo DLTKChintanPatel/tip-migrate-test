@@ -17,7 +17,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "TraceableConfigurationListDAO")
 @Transactional
 public class TraceableConfigurationListDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(TraceableConfigurationListDAO.class);

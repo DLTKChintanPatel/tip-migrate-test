@@ -38,7 +38,7 @@ import org.hibernate.criterion.Projections;
  * @author mob
  */
 
-@Repository
+@Repository(value = "LicenseDAO")
 @Transactional
 public class LicenseDAO extends BaseDAO {
     

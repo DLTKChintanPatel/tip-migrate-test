@@ -34,7 +34,7 @@ import org.hibernate.StatelessSession;
  * @author rjw
  */
 
-@Repository
+@Repository(value = "AttachmentsDAO")
 @Transactional
 public class AttachmentsDAO {
 

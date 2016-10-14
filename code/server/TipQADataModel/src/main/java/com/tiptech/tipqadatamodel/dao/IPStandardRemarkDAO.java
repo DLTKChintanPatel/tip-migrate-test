@@ -9,7 +9,7 @@ import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "IPStandardRemarkDAO")
 @Transactional
 public class IPStandardRemarkDAO extends BaseDAO{
 

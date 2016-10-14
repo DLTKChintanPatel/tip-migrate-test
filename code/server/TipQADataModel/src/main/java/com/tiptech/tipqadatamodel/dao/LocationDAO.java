@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author mob
  */
 
-@Repository
+@Repository(value = "LocationDAO")
 @Transactional
 public class LocationDAO extends BaseDAO{
     

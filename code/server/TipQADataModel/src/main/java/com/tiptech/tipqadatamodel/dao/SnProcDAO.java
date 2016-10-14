@@ -41,7 +41,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author rjw
  */
-@Repository
+@Repository(value = "SnProcDAO")
 @Transactional
 public class SnProcDAO extends BaseDAO {    
     @Autowired

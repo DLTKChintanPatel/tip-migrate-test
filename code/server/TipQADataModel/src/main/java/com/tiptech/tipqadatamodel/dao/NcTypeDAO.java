@@ -22,7 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author lgh
  */
 
-@Repository
+@Repository(value = "NcTypeDAO")
 @Transactional
 public class NcTypeDAO extends BaseDAO {
     

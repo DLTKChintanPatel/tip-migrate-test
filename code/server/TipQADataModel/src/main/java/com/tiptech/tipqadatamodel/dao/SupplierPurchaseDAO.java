@@ -20,7 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Rich Werning
  */
 
-@Repository
+@Repository(value = "SupplierPurchaseDAO")
 @Transactional
 public class SupplierPurchaseDAO {
     @Autowired

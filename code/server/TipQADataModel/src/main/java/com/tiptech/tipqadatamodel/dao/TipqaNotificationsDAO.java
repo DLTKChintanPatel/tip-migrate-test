@@ -4,7 +4,7 @@ package com.tiptech.tipqadatamodel.dao;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "TipqaNotificationsDAO")
 @Transactional
 public class TipqaNotificationsDAO {
     

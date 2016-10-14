@@ -13,7 +13,7 @@ import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "StandardDispDAO")
 @Transactional
 //JPC 3/7/16 ID#31955 Standard Disposition.
 public class StandardDispDAO extends BaseDAO {

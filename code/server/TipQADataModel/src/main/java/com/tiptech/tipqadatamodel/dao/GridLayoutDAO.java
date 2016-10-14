@@ -11,7 +11,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "GridLayoutDAO")
 @Transactional
 public class GridLayoutDAO extends BaseDAO{
     final String SETTING_TYPE = "4";

@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-@Controller
+@Controller(value = "ItemMasterHoldController")
 public class ItemMasterHoldController {
     final static Logger logger = LogManager.getLogger(ItemMasterHoldController.class);
     

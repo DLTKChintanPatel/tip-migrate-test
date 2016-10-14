@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
  * @author lgh
  */
 
-@Component
+@Component(value = "UserInfo")
 @Scope(value="session", proxyMode=ScopedProxyMode.TARGET_CLASS)
 public class UserInfo implements Serializable {
     private boolean isAuthenticated;

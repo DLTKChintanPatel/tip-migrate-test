@@ -24,7 +24,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "NonconformanceClosureDAO")
 @Transactional
 public class NonconformanceClosureDAO extends BaseDAO{
 

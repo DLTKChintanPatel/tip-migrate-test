@@ -12,7 +12,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-@Repository
+@Repository(value = "WorkDayCalendarDAO")
 public class WorkDayCalendarDAO {
     @Autowired
     private SessionFactory sessionFactory;

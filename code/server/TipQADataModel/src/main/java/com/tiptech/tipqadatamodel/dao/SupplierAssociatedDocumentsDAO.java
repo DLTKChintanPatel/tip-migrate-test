@@ -25,7 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author lgh
  */
 
-@Repository
+@Repository(value = "SupplierAssociatedDocumentsDAO")
 @Transactional
 public class SupplierAssociatedDocumentsDAO {
     private static final String G_DM_VENDOR_REL_SELECT_EXT = " D.BUSINESS_UNIT, " +

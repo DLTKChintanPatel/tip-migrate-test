@@ -46,7 +46,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author lgh
  */
 
-@Repository
+@Repository(value = "NonconformanceDAO")
 @Transactional
 public class NonconformanceDAO extends BaseDAO {
     

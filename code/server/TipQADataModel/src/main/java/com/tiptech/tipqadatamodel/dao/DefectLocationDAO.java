@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author lgh
  */
 
-@Repository
+@Repository(value = "DefectLocationDAO")
 @Transactional
 public class DefectLocationDAO {
     @Autowired
