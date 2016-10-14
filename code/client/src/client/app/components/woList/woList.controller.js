@@ -32,7 +32,7 @@ class WoListController extends ComponentController {
             this.serialNumberData= "";
             this.dateReleaseData= "";
             this.workOrderStatusData= "";
-            this.domain.setCleanStorage();
+            // this.domain.setCleanStorage();
             //$scope.dataObj.workOrderData="HELLOP";
             // console.log($scope.dataObj);
             // super.changes("dfsfsdf");
@@ -41,7 +41,7 @@ class WoListController extends ComponentController {
 
         var self = this;
         $scope.$on('CHANGE', function(event, args){
-            console.log("CHANGE IN woList",args[0]);
+            
              let searchData = {
                     partNumber: "",
                     workOrder: "",
@@ -61,6 +61,13 @@ class WoListController extends ComponentController {
 
         });
 
+        $scope.$on('CLEANGRID', function(event, args){
+            
+            self.result = [];
+            self.fillData(self.result);
+            self.domain.setCleanStorage();
+
+        });
 
          this.wostatus = [
             {type : "Ford Mustang"},
@@ -168,8 +175,8 @@ class WoListController extends ComponentController {
         }
 
 
-
-            $("#gridContainer").dxDataGrid({
+        var gridConfig = new GridController().getGridDefaultConfig();
+        var customGridConfig = {
             dataSource: {
                 store: {
                     type: "array",
@@ -177,42 +184,43 @@ class WoListController extends ComponentController {
                     data: this.result
                 }
             },
-            
+            columnAutoWidth: false,
+            wordWrapEnabled: false,
             columns: [{
                 dataField: "workOrder",
-                caption: "workOrder"
+                caption: "Work Order"
             },
             {
                 dataField: "partNumber",
-                caption: "partNumber"
+                caption: "Part Number"
             },
             {
                 dataField: "workOrderStatus",
-                caption: "workOrderStatus"
+                caption: "Work Order Status"
             },
             {
-                 dataField: "partHeld",
-                caption: "partHeld"
+                dataField: "partHeld",
+                caption: "Part Held"
             }, 
             {
                 dataField: "openNc",
-                caption: "openNc"
+                caption: "Open NC"
             }, 
             {
-                 dataField: "partRevision",
-                caption: "partRevision"
+                dataField: "partRevision",
+                caption: "Part Revision"
             },
             {
                 dataField: "project",
-                caption: "project"
+                caption: "Project"
             }, 
             {
                 dataField: "orderQty",
-                caption: "orderQty"
+                caption: "Order Qty"
             }, 
             {
                 dataField: "dateCompletionScheduled",
-                caption: "dateCompletionScheduled"
+                caption: "Date Completion Scheduled"
             }, 
 
         ],
@@ -225,6 +233,16 @@ class WoListController extends ComponentController {
                 $("<div>")
                     .addClass("internal-grid")
                     .dxDataGrid({
+                        allowColumnReordering: true,
+                        //allowColumnResizing: true,
+                        headerFilter: {
+                            visible: true
+                        },
+                        rowAlternationEnabled: true,           
+                        selection: { 
+                            mode: 'single' 
+                        },
+                        wordWrapEnabled: false,                        
                         columnAutoWidth: true,
                         onRowClick: (info) => {
                             $("#txtWorkOrderHeader").val(info.data.workOrder);
@@ -239,17 +257,63 @@ class WoListController extends ComponentController {
                             user.orderNum = info.data.workOrder;
                             user.operation = info.data.operationCode;
                             user.partNum = info.data.partNumber;
+                            user.stepOrder = info.data.stepOrder;
                             user.subStepOrder = info.data.stepOrderSub;
                             user.orderQty = info.data.orderQty;
                             user.launchExternalType = info.data.launchExternalType;
                             user.opControlInspection = info.data.opControlInspection;
                         },
-                        columns: ["operationCode","stepOrder","stepOrderSub","operationStatus","launchExternalType","workCenter","revisedBy","dateRevised","opControlInspection","opControlManufacturing","opControlOsp"],
+                        columns: [{
+                            dataField: "operationCode",
+                            caption: "Operation Code"
+                        },
+                        {
+                            dataField: "stepOrder",
+                            caption: "Step Order"
+                        },
+                        {
+                            dataField: "stepOrderSub",
+                            caption: "Step Order Sub"
+                        },
+                        {
+                            dataField: "operationStatus",
+                            caption: "Operation Status"
+                        }, 
+                        {
+                            dataField: "launchExternalType",
+                            caption: "Launch External Type"
+                        }, 
+                        {
+                            dataField: "workCenter",
+                            caption: "Work Center"
+                        },
+                        {
+                            dataField: "revisedBy",
+                            caption: "Revised By"
+                        }, 
+                        {
+                            dataField: "dateRevised",
+                            caption: "Date Revised"
+                        }, 
+                        {
+                            dataField: "opControlInspection",
+                            caption: "Op Control Inspection"
+                        },
+                        {
+                            dataField: "opControlManufacturing",
+                            caption: "Op Control Manufacturing"
+                        }, 
+                        {
+                            dataField: "opControlOsp",
+                            caption: "Op Control Osp"
+                        }],   
                         dataSource: currentEmployeeData.workListRouting
                     }).appendTo(container);
+                }
             }
-        }
-});
+        };
+        this.myConfig = angular.merge({}, gridConfig, customGridConfig);
+        $("#gridContainer").dxDataGrid(this.myConfig);
                     
         
 

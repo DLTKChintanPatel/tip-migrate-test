@@ -82,6 +82,17 @@ class DataService {
         return this.doPut('/getMRUList',{"loginId": "admin"});
     }
 
+
+    changePassword(userInfo){
+        
+        return this.doPut('/changePassword',userInfo);
+    }
+
+    getBUList(loginId){
+        return this.doPut('/changeBU',loginId);
+    }
+
+
     updateRequests(hideLoadPanel) {
         if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
             this.xhr++;

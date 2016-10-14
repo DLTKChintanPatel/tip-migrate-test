@@ -24,6 +24,8 @@ class ComponentController {
         this.stateTransitionList = ["app.ipinspection.ipinspectiondetail","app.nonconformance.nccreate","app.nonconformance.ncclosure","app.nonconformance.nctaskplan","app.traceableconfiguration.tcdetail"];
         this.stateToList = ["app.wolist","app.nonconformance.nclist","app.traceableconfiguration.tclist","app.ipinspection.ipinspectionlist","app.wostatus"];
 
+        
+
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
             console.log("STATECHANGE",fromState.name,toState.name);
             $log.info("CAPTURED StateChange.");
@@ -57,11 +59,21 @@ class ComponentController {
         }
     
     }
-    changes(da) {
+
+    changes(data) {
             console.log("CHANGES");
-            this.result = da;
+            this.result = data;
             MYSCOPE.get(this).$broadcast('CHANGE',this.result);
-        };
+    }
+
+
+    updateUserData(BU)
+    {
+        
+        let userDatas = this.dataService.getUser().getUserData();
+        userDatas.businessUnit = BU;
+        MYSCOPE.get(this).$broadcast('CLEANGRID');
+    }
     /**
      * Perform initialization actions in this method
      */

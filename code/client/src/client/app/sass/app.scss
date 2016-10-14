@@ -9174,26 +9174,29 @@ button.close {
 
 }
 
-.woList-modal-label{
-    width: 120px;
-}
-
-
+.woList-modal-label {
+  width: 120px; }
 
 #gridContainer {
-    height: 440px;
-    width: 100%;
-}
+  height: 440px;
+  width: 100%; }
 
 .internal-grid-container {
-    padding: 10px 0 10px 0;
-}
+  padding: 10px 0 10px 0; }
 
 .internal-grid-container > div:first-child {
-    padding: 0 0 5px 10px;
-    font-size: 12px;
-}
+  padding: 0 0 5px 10px;
+  font-size: 12px; }
 
 .internal-grid-container > .internal-grid {
-    border: 1px solid #d2d2d2;
+  border: 1px solid #d2d2d2; }
+
+.changePWDModal{
+  margin-top: 15px;
+  margin-bottom: 15px
+}
+
+.close-modal:hover{
+  cursor: pointer; 
+  cursor: hand;
 }
