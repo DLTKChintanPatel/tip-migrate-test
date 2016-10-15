@@ -47,7 +47,7 @@ public class SnProcDAO extends BaseDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
     
-    final static Logger logger = LogManager.getLogger(AttachmentsDAO.class);    
+    final static Logger logger = LogManager.getLogger(SnProcDAO.class);    
 
     public SnSetup getSnSetup(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -432,4 +432,25 @@ public class SnProcDAO extends BaseDAO {
         }
     }
     
+    public List<String> getSnTransCurr(String workOrder, String businessUnit){
+        logger.info("workOrder :"+ workOrder);
+        logger.info("businessUnit :"+ businessUnit);
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sq1 = new StringBuilder(2048);
+        sq1.append("SELECT SERIALNUM FROM SN_TRANS_CURR ");
+        sq1.append("WHERE WORK_ORDER = :WO ");
+        sq1.append("AND BUSINESS_UNIT = :BU ");
+        sq1.append("AND EXISTS (SELECT SERIALNUM FROM G_SERIAL_ASSIGN WHERE WORK_ORDER = :WO ");
+        sq1.append("AND BUSINESS_UNIT = :BU AND SERIALNUM = SN_TRANS_CURR.SERIALNUM)");
+        logger.info("Serialnum query: "+ sq1);
+        SQLQuery query = session.createSQLQuery(sq1.toString());
+        query.setParameter("WO", workOrder);
+        query.setParameter("BU", businessUnit);
+        List<Object> queryResponseList = query.list();
+        List<String> response = new ArrayList();
+        for (Object queryResponse : queryResponseList) {
+            response.add((String)queryResponse); 
+        }
+        return response;
+    }
 }
