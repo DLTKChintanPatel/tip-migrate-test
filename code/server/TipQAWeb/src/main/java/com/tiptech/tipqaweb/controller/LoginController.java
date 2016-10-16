@@ -114,7 +114,11 @@ public class LoginController {
                 PrintWriter writer = new PrintWriter(dir);
                 String props= "#Select authentication provider\n" +
                               "TIP_AUTHENTICATION = True\n" +
-                              "THIRD_PARTY_AUTHENTICATION = False";
+                              "THIRD_PARTY_AUTHENTICATION = False\n"+
+                        "SAML_AUTHENTICATION = FALSE\n" +
+                        "\n" +
+                        "#Uncomment below line and enter URL if third party authentication is enabled\n" +
+                        "#THIRD_PARTY_AUTHENTICATION_URL = http://example.com/"; 
                 writer.print(props);
                 writer.close();
             } catch (FileNotFoundException e) {
