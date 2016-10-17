@@ -6,6 +6,7 @@ import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
 import com.tiptech.tipqaservices.service.UserService;
 import java.security.Principal;
+import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
@@ -30,12 +31,15 @@ public class LoginController {
     public Principal user(Principal user) {
         return user;
     }
-
+    @Autowired
+    private ServletContext context;
+    
     @RequestMapping(value = "/getUser", method = RequestMethod.PUT)
     public UserLoginResponseDTO portalLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         UserLoginResponseDTO response;
         try {
-            response = userService.login(userLoginRequestDTO, true, request.getRemoteHost());
+            response = userService.login(
+                    userLoginRequestDTO, true, request.getRemoteHost(), context.getRealPath(""));
           
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -49,7 +53,8 @@ public class LoginController {
     @RequestMapping(value = "/iframe/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {
-            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, request.getRemoteHost());
+            UserLoginResponseDTO resp = userService.login(
+                    userLoginRequestDTO, false, request.getRemoteHost(), context.getRealPath(""));
             return resp;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

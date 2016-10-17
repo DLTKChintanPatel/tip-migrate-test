@@ -16,8 +16,6 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
@@ -26,6 +24,7 @@ import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
+import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -33,7 +32,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.logging.Level;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -42,6 +40,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.security.authentication.encoding.ShaPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
+
 
 @Service
 @Scope("singleton")
@@ -93,16 +92,14 @@ public class UserService {
         return gSkillsToEmpList;
     }
     
-    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String client) throws Exception {
+    public UserLoginResponseDTO login(
+            UserLoginRequestDTO userLoginRequestDTO, 
+            boolean isPortal, 
+            String client,
+            String absoluteContextPath) throws Exception {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
-        
-//        if (Objects.nonNull(userInfo.getLoginId())) { //lgh: if using spring security, this has already been setup
-//            PropertyHelper.copyProperties(userInfo, userLoginResponseDTO);
-//            
-//            return userLoginResponseDTO;
-//        }
-        
+
         AcIdSupplierRel acIdSupplierRel = null ;//new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
@@ -111,7 +108,6 @@ public class UserService {
         if (loginAlias != null){
             loginId = loginAlias.getLoginid();
         }
-        
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
         if (acIds == null ) {
             userLoginResponseDTO.setLoginId(loginId);
@@ -173,7 +169,8 @@ public class UserService {
         licenseRequestDTO.setBusinessUnit(businessUnitName);
         licenseRequestDTO.setModuleId("WEB");  //For iFrame, pbly we can set to WEB for now
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
-        LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO);
+        
+        LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
         String resp = licenseResponseDTO.getMessage();
         userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         if (!StringHelper.isNullorEmpty(resp)) { 
@@ -287,7 +284,10 @@ public class UserService {
     }
    
     //mob: Added logout to remove GAudit for a loginId
-    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client) throws Exception {
+    public UserLoginResponseDTO logout(
+            UserLoginRequestDTO userLoginRequestDTO,
+            String client,
+            String absoluteContextPath) throws Exception {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         String loginId = userLoginRequestDTO.getLoginId();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
@@ -332,7 +332,8 @@ public class UserService {
         licenseRequestDTO.setIsLogout(true);
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
-        LicenseResponseDTO licenseResponseDTO = licenseService.removeAudit(licenseRequestDTO);
+        LicenseResponseDTO licenseResponseDTO = 
+                licenseService.removeAudit(licenseRequestDTO, absoluteContextPath);
         String resp = licenseResponseDTO.getMessage();
 
         userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

@@ -9,6 +9,7 @@ import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
 import com.tiptech.tipqaservices.service.LicenseService;
 import java.net.InetAddress;
+import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
@@ -39,6 +40,9 @@ public class LicenseController {
     @Autowired
     private LicenseService licenseService;
 
+    @Autowired
+    private ServletContext context;
+    
     public LicenseController() {
     }
 
@@ -58,7 +62,8 @@ public class LicenseController {
             System.out.println("InetAddress Host Name: " + hostName);
             System.out.println("InetAddress CanonicalHostName: " + addr.getCanonicalHostName());
             licenseRequestDTO.setClient(request.getRemoteHost());
-            LicenseResponseDTO resp = licenseService.verifyLicenseTest(licenseRequestDTO);
+            LicenseResponseDTO resp = licenseService.verifyLicenseTest(
+                    licenseRequestDTO, context.getRealPath(""));
             return resp;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

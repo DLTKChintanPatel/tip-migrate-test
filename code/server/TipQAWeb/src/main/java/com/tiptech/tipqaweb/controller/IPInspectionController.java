@@ -29,6 +29,7 @@ import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.IpToolUsageService;
 import com.tiptech.tipqaservices.service.UserService;
+import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.ResponseBody;
 
@@ -48,6 +49,9 @@ public class IPInspectionController {
     
     @Autowired
     private IpToolUsageService ipToolUsageService;
+    
+    @Autowired
+    private ServletContext context;
  
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
     public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req){
@@ -133,7 +137,7 @@ public class IPInspectionController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(req.getLoginId());
             userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""));
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             th.printStackTrace();

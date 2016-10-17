@@ -5,6 +5,7 @@ import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
 import com.tiptech.tipqaservices.service.UserService;
+import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
@@ -22,13 +23,17 @@ public class LoginController {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private ServletContext context;
+    
     public LoginController() {
     }
 
     @RequestMapping(value = "/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO portalLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {  //mob: Added HttpServletRequest to get client ipAddress
-            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, true, request.getRemoteHost());
+            UserLoginResponseDTO resp = userService.login(
+                    userLoginRequestDTO, true, request.getRemoteHost(), context.getRealPath(""));
             return resp;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -41,7 +46,9 @@ public class LoginController {
     @RequestMapping(value = "/iframe/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {  //mob: Added HttpServletRequest to get client ipAddress
-            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, request.getRemoteHost());
+            
+            UserLoginResponseDTO resp = userService.login(
+                    userLoginRequestDTO, false, request.getRemoteHost(), context.getRealPath(""));
             return resp;
         } catch (Throwable e) {
             e.printStackTrace();
@@ -56,7 +63,8 @@ public class LoginController {
     @RequestMapping(value = "/iframe/logout", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogout(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {
-            UserLoginResponseDTO resp = userService.logout(userLoginRequestDTO, request.getRemoteHost());
+            UserLoginResponseDTO resp = userService.logout(
+                    userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""));
             return resp;
         } catch (Throwable e) {
             e.printStackTrace();

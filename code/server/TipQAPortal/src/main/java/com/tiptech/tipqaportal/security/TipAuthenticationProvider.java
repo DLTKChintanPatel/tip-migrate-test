@@ -10,6 +10,7 @@ import com.tiptech.tipqaservices.service.UserService;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import javax.servlet.ServletContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationProvider;
@@ -30,6 +31,8 @@ public class TipAuthenticationProvider implements AuthenticationProvider {
     @Autowired
     private UserService userService;
     
+    @Autowired
+    private ServletContext context;
     @Override
     public Authentication authenticate(Authentication a) throws AuthenticationException {
         final String name = a.getName();
@@ -46,7 +49,7 @@ public class TipAuthenticationProvider implements AuthenticationProvider {
         UserLoginResponseDTO response = null;
         
         try {
-            response = userService.login(login, true, "");
+            response = userService.login(login, true, "", context.getRealPath(""));
         } catch (Exception e) {
             e.printStackTrace();
             throw new AuthenticationServiceException(e.getMessage());

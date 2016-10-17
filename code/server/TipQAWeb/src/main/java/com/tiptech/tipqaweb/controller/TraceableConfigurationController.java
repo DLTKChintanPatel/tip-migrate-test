@@ -27,6 +27,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import java.util.ArrayList;
+import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
@@ -58,6 +59,9 @@ public class TraceableConfigurationController {
     
     @Autowired
     private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private ServletContext context;
     
     @RequestMapping(value = "/getTraceableConfigurationList", method = RequestMethod.PUT)
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(@RequestBody TraceableConfigurationListRequestDTO request) throws Exception {
@@ -216,7 +220,7 @@ public class TraceableConfigurationController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(requestDTO.getLoginId());
             userLoginRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""));
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             th.printStackTrace();

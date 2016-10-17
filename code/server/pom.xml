@@ -165,6 +165,7 @@
                         <manifestEntries>
                             <Build-Date>${maven.build.timestamp}</Build-Date>
                             <Build-Number>${buildNumber}</Build-Number>
+							<TipQA-DB-Compatible-Version>${TipqaDBCompatibleVersion}</TipQA-DB-Compatible-Version>
                         </manifestEntries>
                     </archive>
                 </configuration>

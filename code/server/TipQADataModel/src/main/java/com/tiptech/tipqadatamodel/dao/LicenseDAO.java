@@ -31,7 +31,8 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
-
+import com.chilkatsoft.CkCrypt2;
+import java.io.File;
 
 /**
  *
@@ -50,8 +51,38 @@ public class LicenseDAO extends BaseDAO {
     @Autowired
     private GSetupDAO gSetupDAO;
 
-    
-    public TipQALicenseInfo getLicense(String businessUnit, String qaVersion) throws Exception {
+    private static void loadDependentLibs(String absoluteContextPath) {
+        boolean isOSUnixBased = true;
+        try {
+            absoluteContextPath = (absoluteContextPath == null ? "":absoluteContextPath);
+            String osName = System.getProperty("os.name");
+            if(osName != null) {
+                osName = osName.toLowerCase();
+                if(osName.contains("win")) {
+                    isOSUnixBased = false;
+                }
+            }
+            StringBuffer libPathBuff = new StringBuffer(50)
+                    .append(absoluteContextPath)
+                    .append(".").append(File.separator).append("WEB-INF").append(File.separator);
+            
+            if(!isOSUnixBased) {
+                libPathBuff.append("dll").append(File.separator).append("chilkat.dll");
+            } else {
+                libPathBuff.append("so").append(File.separator).append("libchilkat.so");
+            }
+            logger.debug("3P runtime lib path is : "+libPathBuff);
+            System.load(libPathBuff.toString());
+        } catch (UnsatisfiedLinkError e) {
+            System.err.println("Native code library failed to load.\n" + e);
+            System.exit(1);
+        }
+  
+}
+    public TipQALicenseInfo getLicense(
+            String businessUnit, 
+            String qaVersion, 
+            String absoluteContextPath) throws Exception {
         String licenseInString = "";
         TipQALicenseInfo licenseInfo;
         GSetup gSetup = gSetupDAO.getGSetup();
@@ -77,11 +108,27 @@ public class LicenseDAO extends BaseDAO {
                     gSetup.getLocation(),
                     gSetup.getNumUsers());
         }
-        else {  //For 7.8.x and up
-            /** @TODO This is just for testing in 7.8x only, once we figure out encryption, will remove this. */
-            licenseInString = "{\"TQALicense\":{\"Version\":\"7.8.0\",\"Expiration\":\"2017-10-12T00:00:00.000Z\",\"InstanceID\":\"TIP_TEST\",\"SiteName\":\"Licensed for Test\",\"Location\":\"Waukesha, WI\",\"ModSeats\":50,\"PSSeats\":10,\"SFESeats\":10,\"IsNamedUser\":false,\"ModuleSet\":67108799,\"AC\":false,\"AM\":true,\"CA\":true,\"CH\":true,\"DM\":true,\"GT\":true,\"IP\":true,\"MES\":true,\"NC\":true,\"PS\":true,\"RI\":true,\"SFE\":true,\"SN\":true,\"SPC\":true,\"SPR\":true,\"SR\":true,\"TI\":true,\"TM\":true,\"IDeltek\":true,\"IGeneric\":true,\"IInfor\":true,\"IManu\":true,\"IMSDAX\":true,\"IOracle\":true,\"ISAP\":true}}";
-            
-            logger.debug("target license string:" + licenseInString);
+        else {
+            //For 7.8.x and up
+            /**
+             * @TODO This is just for testing in 7.8x only, once we figure out
+             * encryption, will remove this.
+             */
+            //licenseInString = "{\"TQALicense\":{\"Version\":\"7.8.0\",\"Expiration\":\"2017-10-12T00:00:00.000Z\",\"InstanceID\":\"TIP_TEST\",\"SiteName\":\"Licensed for Test\",\"Location\":\"Waukesha, WI\",\"ModSeats\":50,\"PSSeats\":10,\"SFESeats\":10,\"IsNamedUser\":false,\"ModuleSet\":67108799,\"AC\":false,\"AM\":true,\"CA\":true,\"CH\":true,\"DM\":true,\"GT\":true,\"IP\":true,\"MES\":true,\"NC\":true,\"PS\":true,\"RI\":true,\"SFE\":true,\"SN\":true,\"SPC\":true,\"SPR\":true,\"SR\":true,\"TI\":true,\"TM\":true,\"IDeltek\":true,\"IGeneric\":true,\"IInfor\":true,\"IManu\":true,\"IMSDAX\":true,\"IOracle\":true,\"ISAP\":true}}";
+            loadDependentLibs(absoluteContextPath);
+            CkCrypt2 crypt = new CkCrypt2();
+
+            boolean success = crypt.UnlockComponent("TPTECH.CB11017_G9CLhYpy315f");
+            if (success != true) {
+                throw new Exception("License is corrupt and invalid.");
+            }
+            crypt.put_CryptAlgorithm("3des");
+            crypt.put_CipherMode("cbc");
+            crypt.put_KeyLength(192);
+            crypt.put_PaddingScheme(0);
+            crypt.put_EncodingMode("base64");
+            crypt.SetSecretKeyViaPassword(qaVersion + gSetup.getCompanyId());
+            String lic = crypt.decryptStringENC(licenseInString);
             ObjectMapper mapper = new ObjectMapper();
 
             //mapper.setPropertyNamingStrategy(PropertyNamingStrategy.PASCAL_CASE_TO_CAMEL_CASE);
@@ -98,12 +145,9 @@ public class LicenseDAO extends BaseDAO {
                 }
             });
 
-            licenseInfo = mapper.readValue(licenseInString, TipQALicenseInfo.class);
+            licenseInfo = mapper.readValue(lic, TipQALicenseInfo.class);
             logger.debug(licenseInfo.qaLicense.version);
 
-            ///Object to JSON in String
-            String licenseInString2 = mapper.writeValueAsString(licenseInfo);
-            logger.debug(licenseInString2);
             licenseInfo.setCompanyId(gSetup.getCompanyId());
         }
 
