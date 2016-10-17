@@ -64,9 +64,10 @@ public class IpCommCrit  implements java.io.Serializable, IpCommCritIntfc {
      private Date dateCompleted;
      private String prvntIfPriorCritIncmp;
      private Long critCodeOrder;
-     private Short minimumDecimalPrecision;
+     private BigDecimal minimumDecimalPrecision;
      
     public IpCommCrit() {
+        super();
     }
 
 	
@@ -603,7 +604,7 @@ public class IpCommCrit  implements java.io.Serializable, IpCommCritIntfc {
     }
 
     @Override
-    public void setMinimumDecimalPrecision(Short minDecimalPrecision) {
+    public void setMinimumDecimalPrecision(BigDecimal minDecimalPrecision) {
         //this.minimumDecimalPrecision = minDecimalPrecision;
         throw new UnsupportedOperationException("Not supported yet."); 
     }
