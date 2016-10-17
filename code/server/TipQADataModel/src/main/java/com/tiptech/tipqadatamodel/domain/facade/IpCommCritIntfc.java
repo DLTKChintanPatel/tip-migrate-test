@@ -145,7 +145,7 @@ public interface IpCommCritIntfc {
     
     public void setMinimumNumberToolsRequired(Long minimumNumberToolsRequired);
     
-    public short getMinimumDecimalPrecision();
+    public BigDecimal getMinimumDecimalPrecision();
     
     public void setMinimumDecimalPrecision(BigDecimal minDecimalPrecision);
 }

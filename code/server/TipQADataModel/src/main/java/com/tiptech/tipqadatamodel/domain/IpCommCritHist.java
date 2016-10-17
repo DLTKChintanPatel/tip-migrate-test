@@ -615,8 +615,8 @@ public class IpCommCritHist  implements java.io.Serializable, IpCommCritIntfc{
     }
 
     @Override
-    public short getMinimumDecimalPrecision() {
-        return (this.minimumDecimalPrecision != null ? this.minimumDecimalPrecision.shortValue() : Short.MIN_VALUE);
+    public BigDecimal getMinimumDecimalPrecision() {
+        return this.minimumDecimalPrecision;
     }
 
     @Override

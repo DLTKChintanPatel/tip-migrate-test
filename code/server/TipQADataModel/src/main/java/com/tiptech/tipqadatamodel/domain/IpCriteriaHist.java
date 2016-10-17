@@ -718,8 +718,8 @@ public class IpCriteriaHist  implements java.io.Serializable, IpCriteriaIntfc {
     }
    
     @Override
-    public short getMinimumDecimalPrecision() {
-        return (this.minimumDecimalPrecision != null ? this.minimumDecimalPrecision.shortValue() : Short.MIN_VALUE);
+    public BigDecimal getMinimumDecimalPrecision() {
+        return minimumDecimalPrecision;
     }
 
     @Override

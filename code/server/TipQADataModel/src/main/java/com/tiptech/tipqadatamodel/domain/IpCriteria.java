@@ -87,6 +87,7 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
      private BigDecimal minimumDecimalPrecision;
      
     public IpCriteria() {
+        super();
     }
 
 	
@@ -720,8 +721,8 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
     }
 
     @Override
-    public short getMinimumDecimalPrecision() {
-        return (this.minimumDecimalPrecision != null ? this.minimumDecimalPrecision.shortValue() : Short.MIN_VALUE);
+    public BigDecimal getMinimumDecimalPrecision() {
+        return this.minimumDecimalPrecision;
     }
 
     @Override
