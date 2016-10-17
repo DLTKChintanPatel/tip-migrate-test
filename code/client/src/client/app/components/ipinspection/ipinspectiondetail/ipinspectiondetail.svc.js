@@ -394,7 +394,11 @@ class IpDetailService {
         $log.debug('Value of measurement is :  ', originalValueAsNumber);
         $log.debug('Value of minimumDecimalPrecision is :  ', minDecimalPrecision);
         
-        if (originalValueAsNumber && minDecimalPrecision > 0) {
+        if (originalValueAsNumber && 
+            (!isNaN(originalValueAsNumber)) && 
+            minDecimalPrecision && 
+            (minDecimalPrecision > 0)
+            ) {
             var originalValueAsString = originalValueAsNumber.toString();
             if (originalValueAsString.length > 0) {
                 var numberOfDigitsAfterDecimalPoint = 0;
