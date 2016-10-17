@@ -283,12 +283,18 @@ public class TipQALicenseInfo {
         return days;
     }
     
+    /**
+     * This method does not make sense. We need to do a
+     * software design review. 
+     * Looks like the intent is verifying if the passed
+     * version is same as the version info stored in the database.
+     */
     @JsonIgnore
     private String getNormalizedVersion(String version) {
         String resp = version;
         if (resp != null) {
             String[] splitString = resp.split("\\.");
-            resp = splitString[0] + "." + splitString[1] + "." + "0";
+            resp = splitString[0] + "." + splitString[1] + "." + "6";
         }
         return resp;
     }
