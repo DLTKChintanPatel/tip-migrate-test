@@ -396,14 +396,16 @@ class IpDetailService {
         
         if (originalValueAsNumber && minDecimalPrecision > 0) {
             var originalValueAsString = originalValueAsNumber.toString();
-            var numberOfDigitsAfterDecimalPoint = 0;
-            if (originalValueAsString.indexOf(".") !== -1) {
-                numberOfDigitsAfterDecimalPoint = (originalValueAsString.split("."))[1].length;
-            }
-            $log.debug('Value of numberOfDigitsAfterDecimalPoint is : ', numberOfDigitsAfterDecimalPoint);
-            if (numberOfDigitsAfterDecimalPoint < minDecimalPrecision) {
-                updatedValue = (originalValueAsNumber.toFixed(minDecimalPrecision));
-                $log.debug('Value of updatedValue is : ', updatedValue);
+            if (originalValueAsString.length > 0) {
+                var numberOfDigitsAfterDecimalPoint = 0;
+                if (originalValueAsString.indexOf(".") !== -1) {
+                    numberOfDigitsAfterDecimalPoint = (originalValueAsString.split("."))[1].length;
+                }
+                $log.debug('Value of numberOfDigitsAfterDecimalPoint is : ', numberOfDigitsAfterDecimalPoint);
+                if (numberOfDigitsAfterDecimalPoint < minDecimalPrecision) {
+                    updatedValue = (originalValueAsNumber.toFixed(minDecimalPrecision));
+                    $log.debug('Value of updatedValue is : ', updatedValue);
+                }
             }
         }
         return updatedValue;
