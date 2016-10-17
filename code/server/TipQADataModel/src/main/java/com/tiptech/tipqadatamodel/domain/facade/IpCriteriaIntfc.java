@@ -145,8 +145,8 @@ public interface IpCriteriaIntfc {
     
     public void setMinimumNumberToolsRequired(Long minimumNumberToolsRequired);
     
-    public BigDecimal getMinimumDecimalPrecision();
+    public Long getMinimumDecimalPrecision();
     
-    public void setMinimumDecimalPrecision(BigDecimal minDecimalPrecision);
+    public void setMinimumDecimalPrecision(Long minDecimalPrecision);
 }
 

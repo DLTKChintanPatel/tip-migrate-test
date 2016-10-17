@@ -661,8 +661,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setPrvntIfPriorCritIncmp(ipCriteria.getPrvntIfPriorCritIncmp());
                     inspectionCriteriaDTO.setToolNumbersRequired(ipCriteria.getToolNumbersRequired());
                     inspectionCriteriaDTO.setMinimumNumberToolsRequired(ipCriteria.getMinimumNumberToolsRequired());
-                    inspectionCriteriaDTO.setMinimumDecimalPrecision(
-                            getMinimumDecimalPrecisionAsShort(ipCriteria.getMinimumDecimalPrecision()));
+                    inspectionCriteriaDTO.setMinimumDecimalPrecision(ipCriteria.getMinimumDecimalPrecision());
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
@@ -694,8 +693,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setPrvntIfPriorCritIncmp(ipCommCrit.getPrvntIfPriorCritIncmp());
                     inspectionCriteriaDTO.setToolNumbersRequired(ipCommCrit.getToolNumbersRequired());
                     inspectionCriteriaDTO.setMinimumNumberToolsRequired(ipCommCrit.getMinimumNumberToolsRequired());
-                    inspectionCriteriaDTO.setMinimumDecimalPrecision(
-                            getMinimumDecimalPrecisionAsShort(ipCommCrit.getMinimumDecimalPrecision()));
+                    inspectionCriteriaDTO.setMinimumDecimalPrecision(ipCommCrit.getMinimumDecimalPrecision());
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCommCrit.getPlanCode(), ipCommCrit.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
@@ -1048,8 +1046,7 @@ public class InspectionService {
 
         inspectionCriteriaDTO.setCritGroupOrder(ipType.getSpecGrpOrd());
         inspectionCriteriaDTO.setCritCodeOrder(ipCriteria.getDisplayOrder());
-        inspectionCriteriaDTO.setMinimumDecimalPrecision(
-                getMinimumDecimalPrecisionAsShort(ipCriteria.getMinimumDecimalPrecision()));
+        inspectionCriteriaDTO.setMinimumDecimalPrecision(ipCriteria.getMinimumDecimalPrecision());
         inspectionCriteriaDTO.setPassQty(0L);
         inspectionCriteriaDTO.setFailQty(0L);
         inspectionCriteriaDTO.setRevision(0L);
@@ -1076,8 +1073,7 @@ public class InspectionService {
             inspectionCriteriaDTO.setBusinessUnit(businessUnit);  //JPC 4/6/16 ID#31948 Override with the current logged in business unit.
             inspectionCriteriaDTO.setCritType(criteriaType.name());
             inspectionCriteriaDTO.setMeasurementRequired(ipCommCritIntfc.getMeasurementReq().equals("Y") ? true : false);
-            inspectionCriteriaDTO.setMinimumDecimalPrecision(
-                    getMinimumDecimalPrecisionAsShort(ipCommCritIntfc.getMinimumDecimalPrecision()));
+            inspectionCriteriaDTO.setMinimumDecimalPrecision(ipCommCritIntfc.getMinimumDecimalPrecision());
             inspectionCriteriaDTO.setCritGroupOrder(deriveCritGroupOrder(criteriaType.name(), ipType));
 
             inspectionCriteriaDTO.setCritCodeOrder(ipCommCritIntfc.getCritCodeOrder() == null ? 0 : ipCommCritIntfc.getCritCodeOrder());
@@ -1112,8 +1108,7 @@ public class InspectionService {
             inspectionCriteriaDTO.setBusinessUnit(businessUnit);  //JPC 4/6/16 ID#31948 Override with the current logged in business unit.
             inspectionCriteriaDTO.setCritType("D");
             inspectionCriteriaDTO.setMeasurementRequired(ipCriteriaIntfc.getMeasurementReq().equals("Y") ? true : false);
-            inspectionCriteriaDTO.setMinimumDecimalPrecision(
-                    getMinimumDecimalPrecisionAsShort(ipCriteriaIntfc.getMinimumDecimalPrecision()));
+            inspectionCriteriaDTO.setMinimumDecimalPrecision(ipCriteriaIntfc.getMinimumDecimalPrecision());
             inspectionCriteriaDTO.setCritGroupOrder(ipType.getSpecGrpOrd());
 
             inspectionCriteriaDTO.setPassQty(0L);
@@ -1724,11 +1719,4 @@ public class InspectionService {
         return attachGrp;
     }
     //31945 ends
-    private short getMinimumDecimalPrecisionAsShort(BigDecimal minDecimalPrecision) {
-        short result = Short.MIN_VALUE;
-        if (minDecimalPrecision != null) {
-            result = minDecimalPrecision.shortValue();
-        }
-        return result;
-    }
 }

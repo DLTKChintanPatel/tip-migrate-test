@@ -84,7 +84,7 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
      private String customerNumber;
      private String hostOrganization;
      private Long stepOrderSub;
-     private BigDecimal minimumDecimalPrecision;
+     private Long minimumDecimalPrecision;
      
     public IpCriteria() {
         super();
@@ -721,12 +721,12 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
     }
 
     @Override
-    public BigDecimal getMinimumDecimalPrecision() {
+    public Long getMinimumDecimalPrecision() {
         return this.minimumDecimalPrecision;
     }
 
     @Override
-    public void setMinimumDecimalPrecision(BigDecimal minDecimalPrecision) {
+    public void setMinimumDecimalPrecision(Long minDecimalPrecision) {
         //this.minimumDecimalPrecision = minDecimalPrecision;
         throw new UnsupportedOperationException("No Support Yet");
     }
