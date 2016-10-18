@@ -93,7 +93,7 @@ class UserService {
         REST.get(this).getLanguage().then(result => {
             this.language = result.data;
             REST.get(this).setLanguage(this.language);
-            alert("usersvc",this.language);
+            // alert("usersvc",this.language);
             // console.log(this.language);
         });   
         //Get User's preference data.  Future: Grid layouts, any splitter settings, hints, etc.

@@ -8,7 +8,7 @@ const USER = new WeakMap();
 
 import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
 import WoListRequestDto from './dataTransferObject/woListRequestDto';
-
+import WorkOrderSerialsRequestDTO from './dataTransferObject/workOrderSerialsRequestDTO';
 class DataService {
     constructor ($q, $http, restService) {
         this.API_BASE_URL = restService.getUrl();
@@ -37,7 +37,7 @@ class DataService {
         return USER.get(this);
     }
     setLanguage(lang){
-        alert("ds  "+lang);
+        // alert("ds  "+lang);
         this.languageObject = lang;
     }
     returnLanguage(){
@@ -504,7 +504,19 @@ class DataService {
         // // do more error checking
         return this.doPut('/sfs/worklistquery', request);
     }
-    
+
+    getWOSeriels(params){
+        console.log("Calling getWOSeriels");
+        const userData = this.getUser().getUserData();
+        const request = new WorkOrderSerialsRequestDTO();
+        request.businessUnit = userData.businessUnit; 
+        request.workOrder = params.workOrder;
+        request.partNum = params.partNum;
+        request.masterBusinessUnit = params.masterBusinessUnit;
+        console.log("getWOSeriels request: " +request);
+        // return this.doPut('/workorder/getserials', request);
+        return this.doPut('/sfs/getWorkOrderSerialsAndStatus', request);
+    }
 
     //TODO lgh 2/9/2016: This should really be in an attachment service. Need to break up the attachmentBar.js into a service and have the component call into that
     copyAttachments(attachmentCopyRequestDTO) {

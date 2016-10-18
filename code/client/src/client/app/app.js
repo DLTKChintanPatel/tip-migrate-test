@@ -121,6 +121,14 @@ let appModule = angular.module('app', [
         // $rootScope.$on('$viewContentLoaded', function() {
         //     $templateCache.removeAll();
         // });       
+    })
+    .filter('startFrom', function () {
+        return function (input, start) {
+            start = +start; //parse to int
+            if(typeof input != "undefined"){
+                return input.slice(start);
+            }
+        };
     });
 
 function ConfigureHttpProvider ($httpProvider) {

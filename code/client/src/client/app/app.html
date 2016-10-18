@@ -105,7 +105,8 @@
             
         </div>
         <div class="col-sm-5" style="padding: 5px 0px;">
-             <input type="button" value ="Serail Numbers" class="btn btn-default" ng-click="" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}" style="padding: 13px 14px;margin:2px 1px;">
+             <!--<input type="button" value ="Serail Numbers" class="btn btn-default" ng-click="" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}" style="padding: 13px 14px;margin:2px 1px;">-->
+             <button type="submit" id="serialNumbers" ng-disabled="vm.hasSerials == false" ng-click="vm.openSelectSerials()" data-target="#selectSerials" class="btn btn-default" style="padding: 13px 14px;margin:2px 1px;">Serial Numbers</button>
              <button type="submit"  id="changeLang" ng-click="" data-target="#selectLang"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}" style="padding: 13px 14px;margin:1px 1px;">Select Language</button>
              <button type="submit" id="changeBU" ng-click="vm.changeBU()" data-target="#selectBU"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_BUSSINESS_UNIT }}"  style="padding: 13px 14px;">Select Bussiness Unit</button>
         </div>
@@ -223,6 +224,68 @@
                 </div>
             </div>
             
+        </div>
+    </div>
+</div>
+<!--Select Work Order Serials Modal-->
+<div class="modal fade" id="selectSerials" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 165px; width: 1018px; height: 515px;">
+        <div class="modal-content" style="height: 100%;">
+            <div class="modal-body">
+                 <div>
+                    <div class="col-xs-8 h3" ng-attr-title="{{vm.vari[0].ASSIGN_SERIAL_NUMBER_TO_A_NONCONFORMANCE }}"> <div class="fixed-length" style="width: 626px;">Work Order - Serial Number Select</div></div>
+                    <div class="col-xs-4" style="margin-bottom:0">
+                        <button class="btn btn-default pull-right" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbersSN()" ng-attr-title="{{vm.vari[0].ALL_SERIAL_NUMBERS }}">
+                        <div class="fixed-length" style="width: 130px;">  All Serial Numbers</div>
+
+                        </button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class='col-xs-12'>
+                        <hr>
+                    </div>
+                </div>
+                <div class='row' ng-app="test">
+                    <div class='col-xs-12 form-height'>
+                        <span ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber">
+                            <span ng-click="n.Selected = !n.Selected; vm.allSelected = false; vm.clickSNSelectedSN()">
+                                <label ng-class="{'selectedserial': n.Selected }" class="trace-span-format clickable">{{n.SerialNumber}}</label>
+                            </span>
+                        </span>
+                    </div>
+                </div>
+                <div class='row'>
+                    <div class='col-xs-6'>
+                    </div>
+                    <div class='col-xs-3'>
+                        <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1" ng-attr-title="{{vm.vari[0].PREVIOUS }}"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].PREVIOUS }}</div></button>
+                        {{vm.currentPage+1}}/{{vm.numberOfPagesSN}}
+                        <button ng-disabled="vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1" ng-attr-title="{{vm.vari[0].NEXT }}">
+                            <div class="fixed-length" style="width: 35px;">{{ vm.vari[0].NEXT }}</div>
+                        </button>
+                    </div>
+                    <div class='col-xs-3'>
+                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]" ng-click="vm.clickCancelSN()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+                        <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]" ng-click="vm.clickSubmitSN()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 70px;">{{ vm.vari[0].SUBMIT }}</div></button>
+                    </div>
+                </div>
+            </div> 
+        </div>
+    </div>
+</div>
+<!--Warn Modal-->
+<div class="modal fade" id="warnEmptySerials" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
+    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;">
+                The Traceability method for the associated Part Number requires serial numbers to be used, but no serial numbers are associated with this Work Order. 
+                <br/><br/>Do you still want to continue? 
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" ng-click="vm.warningYes()">Yes</button>
+                <button class="btn btn-primary" type="button" ng-click="vm.warningNo()">No</button>
+            </div>
         </div>
     </div>
 </div>

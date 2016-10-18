@@ -14,6 +14,10 @@ class WoListService {
         return this.dataservice.woListGet(params).then(result => result.data);
     }
 
+    getSerials(params) {
+        console.log("getSerials svc called");
+        return this.dataservice.getWOSeriels(params).then(result => result.data);
+    }
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new WoListService(dataService);

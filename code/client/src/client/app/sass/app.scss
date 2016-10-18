@@ -1116,6 +1116,46 @@ ncserialnumbersallocatecreate .selectedserial{
 ncserialnumbersallocatecreate .clickable{
  cursor: pointer;
 }
+/*
+
+app.css -------------------------------------------------------------------------
+*/
+
+app .h1, .h2, .h3, h1, h2, h3, .margin2 {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+app hr {
+  margin-top: 3px;
+  margin-bottom: 3px;
+  background-color: $tipweb-dark-clr;
+  height: 2px;
+}
+
+app .trace-span-format {
+  width: 186px;
+  height: 25px;
+  text-align: center;
+  background-color: #ddd;
+  margin: 4px;
+  padding: 3px;
+  font-size: 1.1em;
+  font-weight: normal;
+}
+
+app .form-height{
+  height: 355px;
+}
+
+app .selectedserial{
+  background-color: $tipweb-normal-bg-clr;
+  color: $tipweb-light-clr;
+}
+
+app .clickable{
+ cursor: pointer;
+}
 
 
 /*

@@ -3,7 +3,8 @@ import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
 import { gridOption } from './components/grid/grid.controller';
-
+import lodash from 'lodash';
+const REST = new WeakMap();
 //we may still need this stuff in order to handle the close message/etc.
 
 
@@ -12,6 +13,7 @@ class AppController extends ComponentController {
     constructor($scope,$state,userService,dataService,$stateParams,$q,domain) {
 
         super('', dataService, $state, $q, $scope)
+        REST.set(this, dataService);
         this.dataService = dataService;
         //alert(dataService.returnLanguage());
         this.domain=domain;
@@ -30,6 +32,15 @@ class AppController extends ComponentController {
         this.confirmpassword;
         this.message;
         this.error;
+
+        this.hasSerials = false;
+        this.currentPage = 0;
+        this.pageSize = 50;
+        this.allSelected = false;
+        this.allowSubmit = false;
+        this.vari;
+        this.numberOfPagesSN;
+        this.selectedSerialNumbers = [];
         //this.loginId = super.getUser().getUserData().loginId;  uncomment when log in done
         //this.BU = super.getUser().getUserData().businessUnit;  uncomment when log in done
 
@@ -37,11 +48,19 @@ class AppController extends ComponentController {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
                 e.preventDefault();
-                alert("tabed");
+                // alert("tabed");
                 this.getWorkOrderList();
             }
          });
 
+         $(document).on('SELECTSERIAL', (e) => {
+                // $('#selectSerials').modal('show');
+                this.openSelectSerials();
+        });
+         $(document).on('WARN_USER', (e) => {
+                this.hasSerials = true;
+                $('#warnEmptySerials').modal('show');
+        });
         //  var simpleProducts = [
         //     "HD Video Player",
         //     "SuperHD Video Player",
@@ -175,6 +194,16 @@ class AppController extends ComponentController {
              angular.element('#changePassword').modal('hide');
          }
 
+         this.warningYes =() =>{
+             angular.element('#warnEmptySerials').modal('hide');
+             dataService.getUser().getUserData().serials = [];
+             this.$state.go('app.wostatus');
+         }
+
+         this.warningNo =() =>{
+             angular.element('#warnEmptySerials').modal('hide');
+         }
+
          this.cleanData = () =>{
                 
                 angular.element('#successUpdatePWD').modal('hide');
@@ -192,8 +221,9 @@ class AppController extends ComponentController {
              angular.element('#changePassword').modal('hide');
              
          }
-
+         
          this.changePSW = () => {
+             console.log("changePSW");
              let userInfo = {
                  loginId : "admin",//this.loginId,
                  password : this.password,
@@ -246,8 +276,74 @@ class AppController extends ComponentController {
 
          }
 
-
-
+        this.openSelectSerials = () =>{ 
+                // this.openSelectSerialNumbers();
+                console.log("select serials cliked");
+                
+                this.selectedSerialNumbers = dataService.getUser().getUserData().workOrderSerials;
+                
+                console.log("Serials from db:" + dataService.getUser().getUserData().selectedSerialNums);
+                if(typeof dataService.getUser().getUserData().selectedSerialNums == "undefined"){
+                    this.serialNumberList = lodash.map(this.selectedSerialNumbers, function(serialNumber) {
+                        return { SerialNumber: serialNumber, Selected: false };
+                    });
+                }else{
+                    this.serialNumberList = dataService.getUser().getUserData().selectedSerialNums;
+                }
+                
+                this.numberOfPagesSN = Math.ceil(this.serialNumberList.length / this.pageSize);
+              
+                if (this.selectedSerialNumbers && angular.isArray(this.selectedSerialNumbers) && this.selectedSerialNumbers.length == 1) {
+                    this.onclickAllSerialNumbersSN();
+                    this.clickSubmitSN();    
+                } 
+                if(this.selectedSerialNumbers.length > 0){
+                    this.hasSerials = true;
+                } else{
+                    this.hasSerials = false;
+                } 
+                this.vari = REST.get(this).returnLanguage();
+                console.log("serialNumbers :" + this.selectedSerialNumbers);
+                angular.element('#successUpdatePWD').modal('hide');
+                angular.element('#changePassword').modal('hide');
+                angular.element('#selectSerials').modal('show');
+         }
+        this.onclickAllSerialNumbersSN = () =>{
+            $log.info('Select All Numbers Onclick');
+            var toggle = !this.allSelected;
+            this.allSelected = toggle;
+            this.allowSubmit = toggle;
+            this.serialNumberList.forEach(function(element) {
+                element.Selected = toggle;
+            }, this);
+        }
+        this.clickCancelSN = () =>{
+            $log.info('selectSerials Cancel Onclick');
+            angular.element('#selectSerials').modal('hide');
+        }
+        this.clickSubmitSN= () =>{
+            $log.info('selectSerials Submit Onclick');
+            if (this.allowSubmit) {  //mob 4/1/16 #32255: Create NC only if SN selected
+                let selectedSerials = [];
+                const selectedSerialNumbers = lodash.filter(
+                    this.serialNumberList,
+                    function (serialNumber) { return serialNumber.Selected });
+                for (var x in selectedSerialNumbers) {
+                    selectedSerials.push(selectedSerialNumbers[x].SerialNumber);
+                    
+                }
+                console.log("selectedserial :" + JSON.stringify(this.serialNumberList));
+                console.log("selectedSerials :" + selectedSerials);
+                dataService.getUser().getUserData().serials = selectedSerials;
+                dataService.getUser().getUserData().selectedSerialNums = this.serialNumberList;
+                this.$state.go('app.wostatus',{}, { reload: 'app.wostatus' });
+                angular.element('#selectSerials').modal('hide');  
+            }
+        }
+        this.clickSNSelectedSN = () =>{ 
+            console.log("clickSNSelectedSN invoked")
+            this.allowSubmit = this.serialNumberList.some(element => element.Selected);
+        }
         //this.workOrderData = this.dataService.returnWorkOrder();
 
 
