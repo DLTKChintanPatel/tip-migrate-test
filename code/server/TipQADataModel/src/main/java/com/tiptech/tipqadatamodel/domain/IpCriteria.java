@@ -727,7 +727,6 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
 
     @Override
     public void setMinimumDecimalPrecision(Long minDecimalPrecision) {
-        //this.minimumDecimalPrecision = minDecimalPrecision;
-        throw new UnsupportedOperationException("No Support Yet");
+        this.minimumDecimalPrecision = minDecimalPrecision;
     }
 }
