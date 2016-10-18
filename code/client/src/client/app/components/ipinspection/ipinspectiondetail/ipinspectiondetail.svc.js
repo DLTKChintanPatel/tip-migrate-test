@@ -100,6 +100,7 @@ class IpDetailService {
             }, {
                 caption: 'Variable Actual',
                 dataField: 'measure',
+                dataType: 'number',                
                 width: '57px',
                 cellTemplate: (container, options) => {
                     if (options.data.measurementType === 'V') {
@@ -394,7 +395,7 @@ class IpDetailService {
         $log.debug('Value of measurement is :  ', originalValueAsNumber);
         $log.debug('Value of minimumDecimalPrecision is :  ', minDecimalPrecision);
         
-        if (originalValueAsNumber && 
+        if (originalValueAsNumber &&
             (!isNaN(originalValueAsNumber)) && 
             minDecimalPrecision && 
             (minDecimalPrecision > 0)
