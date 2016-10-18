@@ -621,13 +621,13 @@ public class InspectionDAO extends BaseDAO {
         
         Criteria cr = session.createCriteria(GOperationStatus.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList)); 
-//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("appliesToIp", "T"));
+        
 
         if ("T".equals(allowIpUseCriteriaStatus)) {
             cr.add(Restrictions.eq("excludeCriteriaReportsIp", "F"));
             cr.add(Restrictions.eq("suppressCriteriaMeasureIp", "F"));
         }
-
         cr.addOrder(Property.forName("statusCode").asc());
 
         List<GOperationStatus> gOperationStatusList = (List) cr.list();
