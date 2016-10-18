@@ -6,9 +6,15 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterGetItemResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
+import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.WorkOrderService;
+import java.util.List;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -25,6 +31,9 @@ public class WorkOrderController {
      @Autowired
      WorkOrderService workOrderService;
      
+     @Autowired
+     ItemMasterService itemMasterService;
+             
      @RequestMapping(value = "/workorder/getserials", method = RequestMethod.PUT)
      public WorkOrderSerialsResponseDTO getWorkOrderSerials(@RequestBody WorkOrderSerialsRequestDTO woSerialsReqDTO, HttpServletRequest request){
          String workOrder = woSerialsReqDTO.getWoOrder();
@@ -40,5 +49,48 @@ public class WorkOrderController {
          }
          
          return workOrderResponseDTO;
+     }
+     
+     @RequestMapping(value = "/sfs/getWorkOrderSerialsAndStatus", method = RequestMethod.PUT)
+     public WorkOrderSerialsAndStatusResponseDTO getWorkOrderSerials(@RequestBody WorkOrderSerialsAndStatusRequestDTO workOrderSerialsAndStatusRequestDTO, HttpServletRequest request){
+         String workOrder = workOrderSerialsAndStatusRequestDTO.getWorkOrder();
+         String partNum = workOrderSerialsAndStatusRequestDTO.getPartNum();
+         String businessUnit = workOrderSerialsAndStatusRequestDTO.getBusinessUnit();
+         String masterBusinessUnit = workOrderSerialsAndStatusRequestDTO.getMasterBusinessUnit();
+         
+         WorkOrderSerialsResponseDTO workOrderResponseDTO = null;
+         try{
+             workOrderResponseDTO = workOrderService.getWOSerials(workOrder, businessUnit);
+         }catch(Throwable th){
+             workOrderResponseDTO = new WorkOrderSerialsResponseDTO();
+             workOrderResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+             workOrderResponseDTO.setMessage("Exception Occured: " + th.getMessage()); 
+         }
+        logger.info("workOrderResponseDTO: "+workOrderResponseDTO.getSerialnum()); 
+
+         ItemMasterGetItemRequestDTO itemMasterGetItemRequestDTO = new ItemMasterGetItemRequestDTO();
+         itemMasterGetItemRequestDTO.setPartNum(partNum);
+         itemMasterGetItemRequestDTO.setBusinessUnit(businessUnit);
+         itemMasterGetItemRequestDTO.setMasterBusinessUnit(masterBusinessUnit);
+         
+         ItemMasterGetItemResponseDTO itemMasterGetItemResponseDTO = new ItemMasterGetItemResponseDTO();         
+         try{
+             itemMasterGetItemResponseDTO.setTraceBySerialStatus(itemMasterService.getTraceBySerialNumber(itemMasterGetItemRequestDTO));
+         }catch(Throwable th){
+             itemMasterGetItemResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
+             itemMasterGetItemResponseDTO.setMessage("Exception Occured: " + th.getMessage()); 
+         }
+         logger.info("itemMasterGetItemResponseDTO: "+itemMasterGetItemResponseDTO.getTraceBySerialStatus()); 
+         WorkOrderSerialsAndStatusResponseDTO woSerialsAndStatusResponseDTO = new WorkOrderSerialsAndStatusResponseDTO();
+         try{
+             woSerialsAndStatusResponseDTO.setSerialnum(workOrderResponseDTO.getSerialnum());
+             woSerialsAndStatusResponseDTO.setTraceBySerialStatus(itemMasterGetItemResponseDTO.getTraceBySerialStatus()); 
+         }catch(Throwable th){
+             woSerialsAndStatusResponseDTO = new WorkOrderSerialsAndStatusResponseDTO();
+             woSerialsAndStatusResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+             woSerialsAndStatusResponseDTO.setMessage("Exception Occured: " + th.getMessage()); 
+         }
+
+         return woSerialsAndStatusResponseDTO;
      }
 }
