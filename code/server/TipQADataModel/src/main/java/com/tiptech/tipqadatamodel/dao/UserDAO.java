@@ -121,4 +121,18 @@ public class UserDAO extends BaseDAO {
         String response = (String)query.uniqueResult();
         return response;
     }
+
+    public boolean setDefaultBU(String loginId, String defaultBU) {
+        
+         StringBuilder sql = new StringBuilder(2048);
+         sql.append("UPDATE AC_IDS SET DFLT_BUSINESS_UNIT = :defaultBU WHERE LOGINID = :loginId");
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+         query.setParameter("loginId", loginId);
+         query.setParameter("defaultBU", defaultBU);
+         int result = query.executeUpdate();
+         
+        return result > 0;
+         
+    }
 }

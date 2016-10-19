@@ -28,8 +28,12 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
+import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
+import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
+import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -95,7 +99,7 @@ public class UserService {
 //            
 //            return userLoginResponseDTO;
 //        }
-        
+        String defaultBU;
         AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
@@ -114,8 +118,10 @@ public class UserService {
         
         if (StringHelper.isNullorEmpty(businessUnitName)) {
             businessUnitName = acIds.getDfltBusinessUnit();
+            
+            
         }
-        
+        defaultBU = acIds.getDfltBusinessUnit();
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
         
         if (Objects.isNull(acIdsBum)) {
@@ -221,6 +227,7 @@ public class UserService {
         //---------------------------------------
         // These are needed for the ReceivingCorrectiveActionService.
         userLoginResponseDTO.setBusinessUnit(gBusinessUnit.getBusinessUnit());
+        userLoginResponseDTO.setDefaultBU(defaultBU);
         userLoginResponseDTO.setMasterBusinessUnit(gBusinessUnit.getParentBu() == null ? "" : gBusinessUnit.getParentBu());
         userLoginResponseDTO.setRestrictCustomer(acIdsBum.getRestrictCustomer());
         if(acIdSupplierRel != null) {
@@ -498,10 +505,10 @@ public class UserService {
 
         userChangePasswordResponseDTO.setIsSuccess(false);
         userChangePasswordResponseDTO.setMessage("Update failed");
-//        if (!validate(loginId, password, acIds)) {
-//            userChangePasswordResponseDTO.setMessage("Invalid LoginID/Password");
-//            return userChangePasswordResponseDTO;
-//        }
+        if (!validate(loginId, password, acIds)) {
+            userChangePasswordResponseDTO.setMessage("Invalid LoginID/Password");
+            return userChangePasswordResponseDTO;
+        }
         
         if(!(newpassword.equals(confirmpassword))){
             userChangePasswordResponseDTO.setMessage("2");
@@ -577,11 +584,11 @@ public class UserService {
         }
 
         
-//        final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword);
-//        if (result) {
-//            userChangePasswordResponseDTO.setIsSuccess(true);
-//            userChangePasswordResponseDTO.setMessage("Success");            
-//        }
+        final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword);
+        if (result) {
+            userChangePasswordResponseDTO.setIsSuccess(true);
+            userChangePasswordResponseDTO.setMessage("Success");            
+        }
        return userChangePasswordResponseDTO;
     }
 
@@ -594,4 +601,27 @@ public class UserService {
         return response;
          //To change body of generated methods, choose Tools | Templates.
     }
+
+    public setDefaultBUResponseDTO setDefaultBU(setDefaultBURequestDTO defaultBURequestDTO) {
+        String loginId = defaultBURequestDTO.getLoginId();
+        String defaultBU = defaultBURequestDTO.getDefaultBU();
+        setDefaultBUResponseDTO response = new setDefaultBUResponseDTO();
+        final boolean result = userDAO.setDefaultBU(loginId, defaultBU);
+        if(result){
+            response.setIsSuccess(true);
+            response.setMessage("Success");
+        }
+        return response;
+    }
+
+    public BusinessUnitDTO getBUObj(getBUObjectRequestDTO buObjectRequest) throws SQLException {
+       String businessUnit = buObjectRequest.getBusinessUnit();
+       GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+       BusinessUnitDTO response = new BusinessUnitDTO();
+       PropertyHelper.copyProperties(gBusinessUnit, response);
+       response.setReportHeaderImageFromBlob(gBusinessUnit.getReportHeaderImage());   
+       return response;
+    }
+
+
 }

@@ -109,7 +109,7 @@ public class BusinessUnitDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         
-        sql.append("select * from g_business_unit where r_status = 'A' and business_unit in (select business_unit from ac_ids_bum where LOGINID = :loginId and allow_bu_access = 'T')");
+        sql.append("select BUSINESS_UNIT, PARENT_BU, BUSINESS_UNIT_DESC, BU_IS_MASTER_BU  from g_business_unit where r_status = 'A' and business_unit in (select business_unit from ac_ids_bum where LOGINID = :loginId and allow_bu_access = 'T')");
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("loginId", loginId);
         List<Object[]> QueryResult = query.list();
@@ -117,7 +117,7 @@ public class BusinessUnitDAO extends BaseDAO {
         
         
         StringBuilder sql_sub_query = new StringBuilder(2048);
-             sql_sub_query.append("select BUSINESS_UNIT,BU_IS_MASTER_BU, PARENT_BU from g_business_unit where r_status = 'A' and parent_bu = :BU and business_unit in (select business_unit from ac_ids_bum where LOGINID = :loginId and allow_bu_access = 'T')");
+             sql_sub_query.append("select BUSINESS_UNIT, PARENT_BU, BUSINESS_UNIT_DESC, BU_IS_MASTER_BU from g_business_unit where r_status = 'A' and parent_bu = :BU and BU_IS_MASTER_BU = 'F' and business_unit in (select business_unit from ac_ids_bum where LOGINID = :loginId and allow_bu_access = 'T')");
         
         
         for(Object[] record : QueryResult){

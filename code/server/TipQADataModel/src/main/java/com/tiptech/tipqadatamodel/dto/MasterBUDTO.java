@@ -13,7 +13,45 @@ import java.util.List;
  */
 public class MasterBUDTO {
     private String BusinessUnit;
+    private String parentBu;
+    private String businessUnitDesc;
+    private String buIsMasterBu;
+    private String defaultBU;
     private List<ChildBUDTO> ChildBU;
+
+    
+    
+    public String getDefaultBU() {
+        return defaultBU;
+    }
+
+    public void setDefaultBU() {
+        this.defaultBU = "No";
+    }
+
+    public String getParentBu() {
+        return parentBu;
+    }
+
+    public void setParentBu(String parentBu) {
+        this.parentBu = parentBu;
+    }
+
+    public String getBusinessUnitDesc() {
+        return businessUnitDesc;
+    }
+
+    public void setBusinessUnitDesc(String businessUnitDesc) {
+        this.businessUnitDesc = businessUnitDesc;
+    }
+
+    public String getBuIsMasterBu() {
+        return buIsMasterBu;
+    }
+
+    public void setBuIsMasterBu(String buIsMasterBu) {
+        this.buIsMasterBu = buIsMasterBu;
+    }
 
     public List<ChildBUDTO> getChildBU() {
         return ChildBU;
@@ -33,7 +71,11 @@ public class MasterBUDTO {
 
     public void updateObject(Object[] queryResponse) {
         
-        this.BusinessUnit = (String)queryResponse[0];//To change body of generated methods, choose Tools | Templates.
+        this.BusinessUnit = (String)queryResponse[0];
+        this.parentBu = (String)queryResponse[1];
+        this.businessUnitDesc = (String)queryResponse[2];
+        this.buIsMasterBu = (String)queryResponse[3];
+        this.defaultBU = "No";
     }
     
 }

@@ -10,12 +10,17 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
+import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
+import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
+import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
+import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.security.TipAuthenticationProvider;
 import java.io.FileNotFoundException;
@@ -23,8 +28,10 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
@@ -55,6 +62,9 @@ public class LoginController {
     
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    ServletContext contex;
 
     public LoginController() {
     }
@@ -193,31 +203,49 @@ public class LoginController {
         return "Success";
     }
     @RequestMapping(value = "/iframe/getLangProps", method = RequestMethod.PUT)
-    public Object iframegetLangProps() throws FileNotFoundException, IOException{ 
-            String dir = "C:/tomcat8/bin";
-            String ext = ".en_EN";
+    public Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException{ 
+            HashMap<String,String> languageMap = new HashMap<String,String>();
+            languageMap.put("English", ".en_US");
+            languageMap.put("French", ".fr_FR");
+            String language = languageDTO.getLanguage();
+            if(language.isEmpty())
+            {
+                Locale lang = Locale.getDefault();
+                language = lang.getDisplayLanguage();
+            }
+            String dir = contex.getRealPath("")+"WEB-INF\\lang\\";
+            System.out.println(dir);
+            final String ext;
+            String temp;
+            try{
+                temp = languageMap.get(language);
+            }catch(Exception e){
+                Locale extention = Locale.getDefault();
+                temp = extention.toString();
+            }
+        
+            ext=temp;
             String propFile;
-            
-            
+
             File dirObj = new File(dir);
             
             File[] fileList = dirObj.listFiles(new FilenameFilter() { 
                      public boolean accept(File dirObj, String filename)
                           { return filename.endsWith(ext); }
             } );
-            if(fileList.length < 1 )
-            {
-                Locale locale = Locale.getDefault();
-                File[] defaultPropFile = dirObj.listFiles(new FilenameFilter() { 
-                     public boolean accept(File dirObj, String filename)
-                          { return filename.endsWith(locale.toString()); }
-                } );
-                propFile = defaultPropFile[0].getName();
-            }
-            else
-            {
+//            if(fileList.length < 1 )
+//            {
+//                Locale locale = Locale.getDefault();
+//                File[] defaultPropFile = dirObj.listFiles(new FilenameFilter() { 
+//                     public boolean accept(File dirObj, String filename)
+//                          { return filename.endsWith(locale.toString()); }
+//                } );
+//                propFile = defaultPropFile[0].getName();
+//            }
+//            else
+//            {
                 propFile = fileList[0].getName();
-            }
+//            }
             File file = new File(propFile);
             Properties properties;
             FileInputStream fileInput = new FileInputStream(file);
@@ -233,13 +261,10 @@ public class LoginController {
                  String key = (String) enuKeys.nextElement();
                  String value = properties.getProperty(key);
                  objectNode1.put(key, value);
- 			}                
-				arrayNode.add(objectNode1);
-                return arrayNode;
+            }                
+		arrayNode.add(objectNode1);
+            return arrayNode;
         } catch (Throwable e) {
-            e.printStackTrace();
-            UserLoginResponseDTO response = new UserLoginResponseDTO();
-            response.setMessage("Service failed due to unexpected exception: " + e.getMessage());
             return "errrorrrrrrr";
         }
    }
@@ -259,7 +284,7 @@ public class LoginController {
    }
     
     @RequestMapping(value = "/changePassword", method = RequestMethod.PUT)
-    public UserChangePasswordResponseDTO portalLogin(@RequestBody UserChangePasswordRequestDTO userChangePasswordRequestDTO) {
+    public UserChangePasswordResponseDTO changePassword(@RequestBody UserChangePasswordRequestDTO userChangePasswordRequestDTO) {
         try {
             UserChangePasswordResponseDTO resp = userService.changepassword(userChangePasswordRequestDTO, true);
             return resp;
@@ -272,7 +297,7 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/changeBU", method = RequestMethod.PUT)
-    public ChangeBUResponseDTO portalLogin(@RequestBody ChangeBURequestDTO changeBURequestDTO) {
+    public ChangeBUResponseDTO changeBU(@RequestBody ChangeBURequestDTO changeBURequestDTO) {
         try {
             ChangeBUResponseDTO resp = userService.getBU(changeBURequestDTO);
             return resp;
@@ -282,5 +307,31 @@ public class LoginController {
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
+    }
+    
+    @RequestMapping(value = "/setDefaultBU", method = RequestMethod.PUT)
+    public setDefaultBUResponseDTO setDeafaultBU(@RequestBody setDefaultBURequestDTO defaultBURequestDTO) {
+        try {
+            setDefaultBUResponseDTO resp = userService.setDefaultBU(defaultBURequestDTO);
+            return resp;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            setDefaultBUResponseDTO response = new setDefaultBUResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/getBUObj", method = RequestMethod.PUT)
+    public BusinessUnitDTO getBUObj(@RequestBody getBUObjectRequestDTO getBUObjectRequest) {
+        BusinessUnitDTO resp = null;
+        try {
+            resp = userService.getBUObj(getBUObjectRequest);
+            
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            e.printStackTrace();
+        }
+        return resp;
     }
 }

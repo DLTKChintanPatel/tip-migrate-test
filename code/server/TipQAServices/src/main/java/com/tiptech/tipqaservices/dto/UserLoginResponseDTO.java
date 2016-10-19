@@ -27,6 +27,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private BusinessUnitDTO businessUnitObj;
     private GSetup setupObj;
     private int overageDelayInSeconds;  //mob: added for license
+    private String defaultBU;
     
     
     public UserLoginResponseDTO() {
@@ -196,4 +197,13 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setOverageDelayInseconds(int overageDelayInSeconds) {
         this.overageDelayInSeconds = overageDelayInSeconds;
     }
+
+    public String getDefaultBU() {
+        return defaultBU;
+    }
+
+    public void setDefaultBU(String defaultBU) {
+        this.defaultBU = defaultBU;
+    }
+   
 }
