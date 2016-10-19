@@ -39,7 +39,7 @@ public class RestAuthenticationSuccessHandler extends SimpleUrlAuthenticationSuc
 //            clearAuthenticationAttributes(request);
 //            return;
 //        }
- 
+        response.getWriter().append("Success");
         clearAuthenticationAttributes(request);
     }
     

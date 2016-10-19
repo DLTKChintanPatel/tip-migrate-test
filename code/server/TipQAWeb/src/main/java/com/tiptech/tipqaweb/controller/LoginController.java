@@ -31,8 +31,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.logging.Level;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.opensaml.xml.util.XMLHelper;
@@ -66,9 +68,12 @@ public class LoginController {
     @Autowired
     ServletContext contex;
 
+    @Autowired
+    ServletContext context;
+    
     public LoginController() {
     }
-
+    
     @RequestMapping(value = "/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO portalLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {  //mob: Added HttpServletRequest to get client ipAddress
@@ -112,16 +117,13 @@ public class LoginController {
 //            e.printStackTrace();
 //        }
         
-        String path = new File("").getAbsoluteFile().getParent();
-        String secondPath = path+File.separator+"TipQAWeb";
-        logger.info("path :"+secondPath);
-        File file = new File(secondPath+File.separator +"security.properties");
-        if(!file.getParentFile().exists()){
-            file.getParentFile().mkdirs();
-            logger.info("New file "+file.getAbsolutePath()+" has been created.");
+        String securityFilePath = context.getRealPath("");
+        logger.info("path: "+securityFilePath);
+        File file = new File(securityFilePath+"security.properties");
+        if(!file.exists()){            
             try {
-                File dir = new File(file.getParentFile(), file.getName());
-                PrintWriter writer = new PrintWriter(dir);
+                file.createNewFile();
+                PrintWriter writer = new PrintWriter(file.getAbsoluteFile());
                 String props= "#Select authentication provider\n" +
                               "TIP_AUTHENTICATION = True\n" +
                               "THIRD_PARTY_AUTHENTICATION = False\n"+
@@ -131,8 +133,9 @@ public class LoginController {
                         "#THIRD_PARTY_AUTHENTICATION_URL = http://example.com/"; 
                 writer.print(props);
                 writer.close();
+                logger.info("New file has been created at : "+securityFilePath);
             } catch (FileNotFoundException e) {
-                e.printStackTrace();
+                logger.error("Error: "+e.getMessage());
             }
         }
             
@@ -157,6 +160,73 @@ public class LoginController {
             return "Error";
         }
     }
+    @RequestMapping(value = "/sfs/getUser", method = RequestMethod.PUT)
+    public UserLoginResponseDTO sfsGetUser(HttpServletRequest request) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserLoginResponseDTO response = null;
+        logger.info("sessionId :"+request.getSession().getId());
+        logger.info("authentication.getName :"+authentication.getName());
+        UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
+        requestDTO.setLoginId(authentication.getName()); 
+        try {
+                response = userService.login(requestDTO, false, "SFS_AUTHENTICATED");
+            } catch (Exception e) {
+                e.printStackTrace();
+                throw new AuthenticationServiceException(e.getMessage());
+            }
+        return response;
+    }
+    
+    @RequestMapping(value = "/sfs/login", method = RequestMethod.PUT)
+    public UserLoginResponseDTO sfsLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {        
+        UserLoginResponseDTO response = null;
+        try {
+//         Must be called from request filtered by Spring Security, otherwise SecurityContextHolder is not updated
+//             UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(username, password);
+//             token.setDetails(new WebAuthenticationDetails(request));
+//             TipAuthenticationProvider tipAuthenticationProvider = new TipAuthenticationProvider();
+//             Authentication authentication = tipAuthenticationProvider.authenticate(token);
+//             logger.info("Logging in with [{}]", authentication.getPrincipal());
+//             SecurityContextHolder.getContext().setAuthentication(authentication);
+            
+            UserLoginRequestDTO login = new UserLoginRequestDTO();
+            String username = userLoginRequestDTO.getLoginId();
+            String password = userLoginRequestDTO.getPassword();
+            logger.info("Username: "+ username);
+            logger.info("Password: "+ password);
+            logger.info("Sessionid: "+ request.getSession().getId());
+            login.setLoginId(username);
+            login.setPassword(password); 
+            
+            try {
+                response = userService.login(login, false, "SFS");
+            } catch (Exception e) {
+                e.printStackTrace();
+                throw new AuthenticationServiceException(e.getMessage());
+            }
+            if (Objects.nonNull(response) && response.isIsAuthenticated()) {
+                final List<GrantedAuthority> grantedAuths = new ArrayList<>();
+                grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
+                final UserDetails principal = new User(username, password, grantedAuths);     //We do not need to worry about password because user is already authenticated by third party
+                final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
+                logger.info("Logging in with [{}]", auth.getPrincipal());
+                SecurityContextHolder.getContext().setAuthentication(auth);
+            } else { 
+                String message = "An unspecified error occured while logging in.";
+                if (Objects.nonNull(response)) {
+                    message = response.getMessage();
+                }
+                SecurityContextHolder.getContext().setAuthentication(null);
+//                throw new UsernameNotFoundException(message); 
+            }
+        } catch (UsernameNotFoundException e) {
+            SecurityContextHolder.getContext().setAuthentication(null);
+            logger.info("Failure in autoLogin", e);
+            return response;
+        }
+        logger.info("response: "+ response);
+        return response;
+   }
     
     @RequestMapping(value = "/sfs/callback", method = RequestMethod.POST)
     public String sfsCallback(String username, String businessUnit, HttpServletRequest request){
@@ -174,7 +244,7 @@ public class LoginController {
             login.setBusinessUnit(businessUnit); 
             UserLoginResponseDTO response = null;
             try {
-                response = userService.login(login, false, "SFS");
+                response = userService.login(login, false, "SFS_AUTHENTICATED");
             } catch (Exception e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
@@ -193,7 +263,8 @@ public class LoginController {
                 if (Objects.nonNull(response)) {
                     message = response.getMessage();
                 }
-                throw new UsernameNotFoundException(message);
+                return response.getMessage();
+//                throw new UsernameNotFoundException(message);
             }
         } catch (Exception e) {
             SecurityContextHolder.getContext().setAuthentication(null);
