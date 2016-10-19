@@ -43,6 +43,10 @@ class AppController extends ComponentController {
         this.selectedSerialNumbers = [];
         //this.loginId = super.getUser().getUserData().loginId;  uncomment when log in done
         //this.BU = super.getUser().getUserData().businessUnit;  uncomment when log in done
+        
+        // let userObj = dataService.getUserFromServer();
+        // dataService.setUser(userObj);
+        // console.log("User obj" + userObj);
 
          $(document).delegate('#txtworkOrder', 'keydown', (e) => {
             var keyCode = e.keyCode || e.which;
@@ -346,7 +350,12 @@ class AppController extends ComponentController {
         }
         //this.workOrderData = this.dataService.returnWorkOrder();
 
-
+        this.logout = () =>{
+            dataService.springLogout().then(result => { 
+                console.log('Loging out',result.data);
+                window.location.replace("login.html");
+            });     
+        }
 
         // this.BUImage;
         // dataService.getUser().getUserData().then(result => {

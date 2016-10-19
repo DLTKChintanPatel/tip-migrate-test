@@ -4,7 +4,7 @@ import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridOption } from '../grid/grid.controller';
 import controller from '../../app.controller';
-
+import lodash from 'lodash';
 const REST = new WeakMap();
 
 class WoListController extends ComponentController {
@@ -271,6 +271,9 @@ class WoListController extends ComponentController {
                             WoListService.getSerials(searchData).then(data => { 
                                 console.log("WO Serials: "+JSON.stringify(data));
                                 user.workOrderSerials = data.serialnum;
+                                user.selectedSerialNums = lodash.map(user.workOrderSerials, function(serialNumber) {
+                                    return { SerialNumber: serialNumber, Selected: false };
+                                });
                                 // $("selectSerials").modal('show');
                                 if(data.traceBySerialStatus == "T" && data.serialnum.length == 0){
                                     $element.trigger('WARN_USER', {});

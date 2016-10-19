@@ -74,22 +74,22 @@ class DataService {
         let a={loginId: 'admin',
         lData: abs
     };
-        return this.doPut('/setMRUList',a);
+        return this.doPut('setMRUList',a);
     }
 
     getMRUfromDb(loginId){
         
-        return this.doPut('/getMRUList',{"loginId": "admin"});
+        return this.doPut('getMRUList',{"loginId": "admin"});
     }
 
 
     changePassword(userInfo){
         
-        return this.doPut('/changePassword',userInfo);
+        return this.doPut('changePassword',userInfo);
     }
 
     getBUList(loginId){
-        return this.doPut('/changeBU',loginId);
+        return this.doPut('changeBU',loginId);
     }
 
 
@@ -502,7 +502,7 @@ class DataService {
 
         console.log(request);
         // // do more error checking
-        return this.doPut('/sfs/worklistquery', request);
+        return this.doPut('sfs/worklistquery', request);
     }
 
     getWOSeriels(params){
@@ -515,7 +515,7 @@ class DataService {
         request.masterBusinessUnit = params.masterBusinessUnit;
         console.log("getWOSeriels request: " +request);
         // return this.doPut('/workorder/getserials', request);
-        return this.doPut('/sfs/getWorkOrderSerialsAndStatus', request);
+        return this.doPut('sfs/getWorkOrderSerialsAndStatus', request);
     }
 
     //TODO lgh 2/9/2016: This should really be in an attachment service. Need to break up the attachmentBar.js into a service and have the component call into that
@@ -579,6 +579,14 @@ class DataService {
         return this.doPut('appendToNonconformance', params, true);
     }
     
+    getUserFromServer(){
+        return this.doPut('sfs/getUser',{});
+    }
+
+    springLogout(){
+        return this.doPut('j_spring_security_logout',{});
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

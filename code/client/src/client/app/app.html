@@ -111,9 +111,8 @@
              <button type="submit" id="changeBU" ng-click="vm.changeBU()" data-target="#selectBU"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_BUSSINESS_UNIT }}"  style="padding: 13px 14px;">Select Bussiness Unit</button>
         </div>
         <div class="col-sm-3" style="padding: 5px 15px;text-align:right">
-             <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style="width: 80px;white-space:normal;margin:auto;">Change Password</button>
-             <input type="button" id="" value ="Logout" class="btn btn-default" ng-click="" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}" style="height:49px;width: 80px;white-space:normal;">
-             
+             <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style="height:48px;width: 80px;white-space:normal;margin:auto;">Change Password</button>
+             <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn btn-default" ng-attr-title="{{vm.vari[0].CREATE_NC }}" style="height:48px;width: 80px;white-space:normal;">Log out</button>
         </div>
     </div>
     <div class='row' style="margin:0;">
