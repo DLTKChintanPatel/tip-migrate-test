@@ -883,6 +883,11 @@ class NcDispositionManagerController extends NonConformanceController {
     }
     
     renderDispositionManagerAuditGrid() {
+        
+        $('#auditTrail').on('shown.bs.modal', function () {
+            $('#gridContainerAuditTrail').dxDataGrid('instance').option('height',190);
+            $('#gridContainerAuditTrail').dxDataGrid('instance').option('paging',{pageSize: 3});
+        });
 
         var gridConfig = {
             bindingOptions: {
