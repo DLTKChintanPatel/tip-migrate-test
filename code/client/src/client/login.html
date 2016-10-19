@@ -6,10 +6,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv='expires' content='0'>
 <meta http-equiv='pragma' content='no-cache'>
+<style>
+.loader {
+  z-index: 1;
+  width: 50px;
+  height: 50px;
+  border: 16px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 5px solid #3498db;
+  -webkit-animation: spin 2s linear infinite;
+  animation: spin 2s linear infinite;
+}
+
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+body {
+	background: #eee !important;	
+}
+
+</style>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+<link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
 <script>
   $(document).ready(function(){
 	$("#add_err").css('display', 'none', 'important');
+ var $loading = $('#loader').hide();
+$(document)
+  .ajaxStart(function () {
+    $loading.show();
+  })
+  .ajaxStop(function () {
+    $loading.hide();
+  });
 	 $("#login").click(function(){	
 		  username = $("#name").val();
 		  password = $("#word").val();
@@ -21,7 +57,10 @@
             },
             beforeSend: function()
                 {
-                console.log('Waiting...');
+                  $("#add_err").css('display', 'inline', 'important');
+                  $("#add_err").html("<div class='loader'></div>")
+                  console.log('Waiting...');
+                  // $('#loader').show();
                 },
             data: JSON.stringify({
               loginId: username,
@@ -29,15 +68,18 @@
             })
         })
         .then(
+          // $('#loader').hide();
             function success(result) {
               console.log('result ',result);
               if(result.messageType == 'INFO'){
                   window.location.replace("index.spa.html#/app/wolist");
               }else{
-                  alert('Login failed. Reason: '+result.message); // Error!
+                $("#error").html("Error: "+result.message);
+                  // alert('Login failed. Reason: '+result.message); // Error!
               }
             } , function failed(result) {
-              alert('Login failed. Reason: '+result.statusText); // Error!
+              $("#error").html("Error: "+result.statusText);
+              // alert('Login failed. Reason: '+result.statusText); // Error!
             }
         );
 	});
@@ -45,22 +87,29 @@
 </script>
 </head>
 <body>
-    <div class="loginform-in">
-    <h1>User Login</h1>
-    <div class="err" id="add_err"></div>
-    <fieldset>
-      <form>
-        <ul>
-          <li> <label for="name">Username </label>
-          <input type="text" size="30"  name="name" id="name"  /></li>
-          <li> <label for="name">Password</label>
-          <input type="password" size="30"  name="word" id="word"  /></li>
-          <li> <label></label>
-          <input type="button" id="login" name="login" value="Login" class="loginbutton"></li>
-        </ul>
-            </form>	
-    </fieldset>
+
+   <form>
+<div style="margin-top:200px" class="well">
+    <div class="row">
+        <div class="col-md-offset-5 col-md-3">
+            <div class="form-login">
+            <h2>Please Login</h2>
+            <label for="name">Username </label>
+            <input type="text" class="form-control input-sm chat-input" placeholder="Username" name="name" id="name"/>
+            <br/>
+            <label for="name">Password </label>
+            <input type="password" class="form-control input-sm chat-input" placeholder="Password" name="word" id="word"/>
+            <br/>
+            <div class="wrapper">
+            <span class="group-btn">    
+            <input type="button" id="login" name="login" value="Login" class="btn btn-primary btn-md"/> 
+            </span><div id ="loader" class="loader"></div><div id ="error" class="error"></div>
+            </div>
+        </div>
     </div>
+</div>
+</div>
+</form>
 </body>
 
 </html>
