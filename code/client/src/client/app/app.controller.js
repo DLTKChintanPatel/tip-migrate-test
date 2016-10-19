@@ -9,7 +9,7 @@ import { gridOption } from './components/grid/grid.controller';
 
 class AppController extends ComponentController {
 
-    constructor($scope,$state,userService,dataService,$stateParams,$q,domain) {
+    constructor($scope,$state,userService,dataService,$stateParams,$q,domain,$timeout) {
 
         super('', dataService, $state, $q, $scope)
         this.dataService = dataService;
@@ -30,6 +30,47 @@ class AppController extends ComponentController {
         this.confirmpassword;
         this.message;
         this.error;
+        this.selectedLang;
+        this.MRUData;
+        this.vari=[{}];
+        this.vari[0].WORK_ORDER = "LOADING...";
+        this.vari[0].PART_NUMBER = "LOADING...";
+        this.vari[0].ORDER_QTY = "LOADING...";
+        this.vari[0].OPERATION= "LOADING...";
+        this.vari[0].STEP = "LOADING...";
+        this.vari[0].SUB_STEP = "LOADING...";
+        this.vari[0].NONCONFORMANCE = "LOADING...";
+        this.vari[0].OPERATION_CONFIGURATION = "LOADING...";
+        this.vari[0].IP_INSPECTION  = "LOADING...";
+        this.vari[0].WO_STATUS = "LOADING...";
+        this.vari[0].SELECT_LANGUAGE =  "LOADING...";
+        this.vari[0].SELECT_BUSINESS_UNIT =  "LOADING...";
+        this.vari[0].CHANGE_PASSWORD =  "LOADING...";
+        this.vari[0].LOGOUT = "LOADING...";
+        this.headerBusinessUnitImage;
+        this.userObj={};
+
+        var self = this;
+        $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},5000);
+
+
+        this.setInitialData = () =>{
+            this.MRUData = this.dataService.getMRU().workorder;
+            this.vari = this.dataService.returnLanguage();
+            $("#txtworkOrder").removeAttr("readonly");
+            $("#refreshImage").removeClass("inactiveLink");   
+        }
+
+
+        this.setHeaderFooterInfo = () =>{
+            this.headerBusinessUnitImage = this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage;
+            this.userObj.loginId = this.dataService.getUser().getUserData().loginId;
+            this.userObj.businessUnit = this.dataService.getUser().getUserData().businessUnit;
+            this.userObj.businessUnitDesc = this.dataService.getUser().getUserData().businessUnitObj.businessUnitDesc;
+        }
+
+        
+
         //this.loginId = super.getUser().getUserData().loginId;  uncomment when log in done
         //this.BU = super.getUser().getUserData().businessUnit;  uncomment when log in done
 
@@ -37,7 +78,6 @@ class AppController extends ComponentController {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
                 e.preventDefault();
-                alert("tabed");
                 this.getWorkOrderList();
             }
          });
@@ -59,16 +99,39 @@ class AppController extends ComponentController {
         //     "ExcelRemote IP"
         // ];
 
-        // this.selectBox = {
-        //         simple: {
-        //                 items: simpleProducts,
-        //                 acceptCustomValue: true,
-        //                 readOnly: false
-        //             }
-        // };
-        var self = this;
+        this.names = ["fgh"];
+        
+
+        this.languages = ["English","French","Chinese","German","Hindi","Mandarian","Spanish","asdasda","asdasdasd","asdasdasds"];
+
+        this.changeLANG =() =>{
+            angular.element("#selectLang").modal("show");
+        }
+
+        this.submitLANG = () => {
+            let languageObj = {"language":this.selectedLang};
+            this.dataService.getLanguage(languageObj).then(result => {
+                this.dataService.setLanguage(result.data);
+                this.setInitialData();
+                super.updateLang();
+                
+            });
+        }
+
+        this.cancelLANG = () =>{
+            angular.element("#selectLang").modal("hide");
+        }
+
         this.newBUSubmit = () =>{
             super.updateUserData(this.newBU);
+            let buObj ={"businessUnit":this.newBU};
+            this.dataService.getBUObject(buObj).then(result => {
+                console.log("NEW BU OBJ",result.data);
+                self.dataService.getUser().getUserData().businessUnitObj = result.data;
+                console.log(self.dataService.getUser().getUserData());
+                self.setHeaderFooterInfo();
+            });
+            $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
             angular.element("#selectBU").modal("hide");      
         }
 
@@ -86,15 +149,36 @@ class AppController extends ComponentController {
                 },
                 columnAutoWidth: false,
                 wordWrapEnabled: false,
+                onRowClick: (info) => {
+                    self.updateBU(info.data.businessUnit);
+                    $('#submitBU,#defaultBUBtn').removeClass("disabled");
+                },
                 columns: [{
                     dataField: "businessUnit",
                     caption: "Business Unit"
+                },
+                {
+                    dataField: "parentBu",
+                    caption: "Parent Business Unit"
+                },
+                {
+                    dataField: "businessUnitDesc",
+                    caption: "Business Unit Description"
+                },
+                {
+                    dataField: "buIsMasterBu",
+                    caption: "Master Business Unit?"
+                },
+                {
+                    dataField: "defaultBU",
+                    caption: "Default BU ?"
                 }
                 ],
                 masterDetail: {
                 enabled: true,
                 template: function(container, options) { 
                     var ChildData = options.data;
+
                     container.addClass("internal-grid-container");
                             
                     $("<div>")
@@ -112,12 +196,31 @@ class AppController extends ComponentController {
                             wordWrapEnabled: false,                        
                             columnAutoWidth: true,
                             onRowClick: (info) => {
-                                self.updateBU(info.data.childBU);        
+                                self.updateBU(info.data.childBU);
+                                $('#submitBU,#defaultBUBtn').removeClass("disabled");
+                                info.jQueryEvent.stopPropagation();
                             },
                             columns: [{
                                 dataField: "childBU",
-                                caption: "Child BU"
-                            }],   
+                                caption: "Business Unit"
+                                },
+                                {
+                                    dataField: "parentBu",
+                                    caption: "Parent Business Unit"
+                                },
+                                {
+                                    dataField: "businessUnitDesc",
+                                    caption: "Business Unit Description"
+                                },
+                                {
+                                    dataField: "buIsMasterBu",
+                                    caption: "Master Business Unit?"
+                                },
+                                {
+                                    dataField: "defaultBU",
+                                    caption: "Default BU?"
+                                }
+                            ],   
                             dataSource: ChildData.childBU
                         }).appendTo(container);
                     }
@@ -127,17 +230,73 @@ class AppController extends ComponentController {
                 $("#gridContainerBU").dxDataGrid(this.myConfig);
 
 
-                this.dataService.getBUList({"loginId":"admin"}).then(data =>{
-                    console.log("GOT BULIST",data.data.masterBUList);
+                this.dataService.getBUList({"loginId":"admin"}).then(result =>{
+                    
+                    let userObj = self.dataService.getUser().getUserData();
+                    let defaultBU = userObj.defaultBU;
+                    console.log(typeof(defaultBU));
+                    let resultData =[];
+                    let temp = result.data.masterBUList;
+                   
+                    for(var i=0;i<temp.length;i++){
+                        if(temp[i].businessUnit == temp[i].parentBu || temp[i].parentBu == null){
+                            resultData.push(temp[i]);
+                        }
+                    }
+
+                    temp = resultData 
+                   
+                    for(var i=0;i<temp.length;i++){
+                        
+                            if(temp[i].businessUnit == defaultBU/* DEFAULT BU*/){
+                                console.log(temp[i].businessUnit);
+                                temp[i].defaultBU ="Yes"
+                            }
+                            else{
+                                for(var j=0;j<temp[i].childBU.length;j++){
+                                if(temp[i].childBU[j].childBU == defaultBU){
+                                    temp[i].childBU[j].defaultBU ="Yes";
+                                }
+                            }
+                            
+                        }
+                    }
+                    
+                    console.log("GOT BULIST",temp);
                     $("#gridContainerBU").dxDataGrid({
                             dataSource: {
                             store: {
-                                data: data.data.masterBUList
+                                data: temp
                             }
                         }
                     });
+                
+            });
+        }
 
-                });
+        this.cancelBUModal = () =>{
+            this.newBU ="";
+            $('#submitBU,#defaultBUBtn').addClass("disabled");
+        }
+
+        this.setDefaultBU = () =>{
+            let loginId = 'view';
+            let defaultBU = this.newBU;
+            console.log("SET DEFAULTdata",defaultBU);
+            let obj ={
+                "loginId" : loginId,
+                "defaultBU" : defaultBU
+            }
+            this.dataService.setDefaultBusinessUnit(obj).then(result =>{
+                console.log("SET DEFAULT",result.data);
+                if(result.data.message == "Success"){
+                    let userObj = self.dataService.getUser().getUserData();
+                    userObj.defaultBU = defaultBU;
+                    console.log(self.dataService.getUser().getUserData());
+                    angular.element('#successUpdate').modal('show');
+                }
+            });
+
         }
 
          this.getWorkOrderList = () =>{
@@ -162,7 +321,9 @@ class AppController extends ComponentController {
                     
                 }
                 else{
+                    self.dataService.setMRU('workorder', woNumber.workOrder);
                      $("#txtworkOrder").css("border-color","rgb(102,175,233)");
+                     this.MRUData = self.dataService.getMRU().workorder;
                 }
                 super.changes(data.data.workListResults);
                 console.log("DATA...............",data.data.workListResults);
@@ -171,13 +332,13 @@ class AppController extends ComponentController {
          }
 
          this.successOK =() =>{
-             angular.element('#successUpdatePWD').modal('hide');
+             angular.element('#successUpdate').modal('hide');
              angular.element('#changePassword').modal('hide');
          }
 
          this.cleanData = () =>{
                 
-                angular.element('#successUpdatePWD').modal('hide');
+                angular.element('#successUpdate').modal('hide');
                 angular.element('#changePassword').modal('hide');
                 angular.element('#changePassword').modal('show');
          }
@@ -202,12 +363,12 @@ class AppController extends ComponentController {
              }
              console.log(userInfo);
              
-             this.dataService.changePassword(userInfo).then(data =>{
-                 let message = data.data.message;
+             this.dataService.changePassword(userInfo).then(result =>{
+                 let message = result.data.message;
                  console.log(this.message);
                  if(this.message == "success"){
                      angular.element('#changePassword').modal('hide');
-                     angular.element('#successUpdatePWD').modal('show');
+                     angular.element('#successUpdate').modal('show');
                      this.loginId ="";
                      this.password = "";
                      this.newpassword="";
@@ -278,6 +439,7 @@ class AppController extends ComponentController {
 
     updateBU(BU){
         this.newBU = BU;
+        console.log(this.newBU);
     }
 
     activate(){

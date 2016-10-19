@@ -19,7 +19,11 @@ class TcDeviceApprovalController extends TraceableConfigurationController {
         this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
         super.activate();
         this.vari = REST.get(this).returnLanguage();
-        // console.log(this.vari[0]); 
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });  
+        
     }
     setApproveDeviceHistoryButtonLabel(deviceApproved) {
         if (deviceApproved) {

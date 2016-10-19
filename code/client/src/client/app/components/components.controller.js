@@ -74,6 +74,11 @@ class ComponentController {
         userDatas.businessUnit = BU;
         MYSCOPE.get(this).$broadcast('CLEANGRID');
     }
+
+    updateLang(){
+        MYSCOPE.get(this).$broadcast('UPDATE_LANG');
+    }
+
     /**
      * Perform initialization actions in this method
      */

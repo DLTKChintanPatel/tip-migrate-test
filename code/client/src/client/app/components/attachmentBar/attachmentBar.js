@@ -17,6 +17,11 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
     var API_BASE_URL = restService.getUrl();
     
     $scope.vari = dataService.returnLanguage();
+    $scope.dataService = dataService;
+    var self = $scope;
+    $scope.$on('UPDATE_LANG',function(event,arg){
+        self.vari = self.dataService.returnLanguage();
+    });
     $scope.attachments = [];
     
     $scope.hasAttachments = false;

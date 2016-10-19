@@ -44,6 +44,10 @@ class NcListController extends NonConformanceController {
         };
 
         this.vari;
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        }); 
         this.activate();
     }
     

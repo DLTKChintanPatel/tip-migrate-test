@@ -9200,3 +9200,8 @@ button.close {
   cursor: pointer; 
   cursor: hand;
 }
+
+.inactiveLink {
+   pointer-events: none;
+   cursor: default;
+}

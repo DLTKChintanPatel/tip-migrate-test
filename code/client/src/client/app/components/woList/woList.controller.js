@@ -8,7 +8,7 @@ import controller from '../../app.controller';
 const REST = new WeakMap();
 
 class WoListController extends ComponentController {
-    constructor (dataService, WoListService, $state, $stateParams, $q,$scope, $localStorage, domain, $sessionStorage){
+    constructor (dataService, WoListService, $state, $stateParams, $q,$scope, $localStorage, domain, $sessionStorage,$timeout){
         super('woList', dataService, $state, $q, $scope);
 
         this.woListService = WoListService;
@@ -19,7 +19,14 @@ class WoListController extends ComponentController {
         REST.set(this, dataService);   
         $log.info('I AM HERE IN woList !!');
         this.queryData = {};
+        this.workordermru;
+        this.vari;
+		this.dataService.returnLanguage();
 
+        $timeout(function(){self.setLanguage();},600);
+        this.setLanguage = () =>{
+            this.vari = this.dataService.returnLanguage();
+        }        
 
         this.clearFields = () => {
             this.partNumberData = "";
@@ -31,13 +38,8 @@ class WoListController extends ComponentController {
             this.lastOperationData= "";
             this.serialNumberData= "";
             this.dateReleaseData= "";
-            this.workOrderStatusData= "";
-            // this.domain.setCleanStorage();
-            //$scope.dataObj.workOrderData="HELLOP";
-            // console.log($scope.dataObj);
-            // super.changes("dfsfsdf");
-           
-        }
+            this.workOrderStatusData= "";           
+		}
 
         var self = this;
         $scope.$on('CHANGE', function(event, args){
@@ -69,37 +71,21 @@ class WoListController extends ComponentController {
 
         });
 
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });
+
          this.wostatus = [
-            {type : "Ford Mustang"},
-            {type : "Fiat 500"},
-            {type : "Volvo XC90"}
+            {type : "REL Released"},
+            {type : "WIP Work In Progress"},
+            {type : "CLS Closed"},
+            {type : "REl/WIP Open"},
          ];
 
-        var simpleProducts = [
-            "HD Video Player",
-            "SuperHD Video Player",
-            "SuperPlasma 50",
-            "SuperLED 50",
-            "SuperLED 42",
-            "SuperLCD 55",
-            "SuperLCD 42",
-            "SuperPlasma 65",
-            "SuperLCD 70",
-            "Projector Plus",
-            "Projector PlusHT",
-            "ExcelRemote IR",
-            "ExcelRemote BT",
-            "ExcelRemote IP"
-        ];
+         
 
-        this.selectBox = {
-                simple: {
-                        items: simpleProducts,
-                        acceptCustomValue: true
-                    }
-        };
         //this.workordermruvalue = []   list of mruValues for the view. 
-        //this.workordermru = dataservice.getMRU().workOrder;
+        //this.workordermru = this.dataService.getMRU().workOrder;
         //Add to mru list.
         //this.workordermru = dataserivce.addToMRUList('workorder', aWorkOrder);
                 // ensures there is only 8 items in the list for this mruKind.
@@ -118,10 +104,7 @@ class WoListController extends ComponentController {
       //   			};
 
       this.result = this.domain.queryData["resultData"];
-       $scope.test = function(info){
-          alert("DD");
-       }
-      
+
 
         this.loadData = () => {         
                 console.log("loading.............");
@@ -137,7 +120,9 @@ class WoListController extends ComponentController {
                 this.serialNumberData = temp["serialNumber"];
                 this.dateReleaseData =  temp["dateRelease"];
                 this.workOrderStatusData =  temp["workOrderStatus"];
-                this.domain.setFlag;           
+                this.domain.setFlag;  
+                this.workordermru = this.dataService.getMRU().workorder; 
+                console.log(this.workordermru);       
         }
 
 
@@ -158,18 +143,19 @@ class WoListController extends ComponentController {
 
             console.log("search called");
             // //this.dataService.storeWorkOrder(searchData.workOrder);
-            let tempService= this.dataService;
+            var tempService= this.dataService;
             this.woListService.getData(searchData).then(data =>{
                 this.result = data.workListResults;
 
-                if(Object.keys(this.result).length > 0){}
-                searchData.resultData = data.workListResults;
-                this.domain.setStoreData(searchData);
-                console.log("DATA...............",data.workListResults);
-                if(this.workOrder == undefined || this.workOrder == ""){}else{tempService.setMRU('workorder', 12345);}
-                let b = tempService.getMRU().workorder;
-                console.log("NEW MRU", b);
-                this.fillData(this.result);
+                if(this.result.length > 0){
+                    searchData.resultData = this.result.workListResults;
+                    this.domain.setStoreData(searchData);
+                    console.log("DATA...............",this.result);
+                    tempService.setMRU('workorder', searchData.workOrder);
+                    this.workordermru = tempService.getMRU().workorder;
+                    console.log("NEW MRU", this.workordermru);
+                    this.fillData(this.result);
+                }
             }); 
             
         }

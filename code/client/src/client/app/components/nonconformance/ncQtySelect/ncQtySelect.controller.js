@@ -8,7 +8,12 @@ class NcQtySelectController extends NonConformanceController {
         super('ncQtySelect', dataService, $state, $q, $scope);
         
         REST.set(this, dataService);
+        this.dataService = dataService;
         this.vari = REST.get(this).returnLanguage();
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        }); 
         // console.log(this.vari[0]); 
         //If this is called from IP's criteria select for generating an NC, pass along the create data from IP.
         this.entryStateParams = $stateParams;

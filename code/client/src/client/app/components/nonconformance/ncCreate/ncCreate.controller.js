@@ -8,7 +8,8 @@ class NcCreateController extends NonConformanceController {
     constructor($state, $stateParams, NCCreateService, dataService, $q, $scope) {
         super('nccreate', dataService, $state, $q, $scope);
         
-        REST.set(this, dataService);   
+        REST.set(this, dataService);  
+        this.dataService = dataService; 
         this.descriptionAttachSettings = {
             isViewOnly: false,
             moduleType: "NC",
@@ -334,6 +335,11 @@ class NcCreateController extends NonConformanceController {
         super.activate();
         this.vari;
         this.vari = REST.get(this).returnLanguage();
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+            console.log("NC CREATE",self.vari);
+        }); 
         // console.log(this.vari[0]); 
     }
     

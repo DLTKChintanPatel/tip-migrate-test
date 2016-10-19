@@ -27,6 +27,10 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
 
         this.activate();
         this.vari;
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });  
     }   
     clickHideMessage() {
         angular.element('#warningMess').modal('hide');        

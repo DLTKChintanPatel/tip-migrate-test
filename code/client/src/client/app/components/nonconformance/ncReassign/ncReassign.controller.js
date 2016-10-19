@@ -10,6 +10,7 @@ class NcReassignController extends NonConformanceController {
         REST.set(this, dataService);  
         this.$stateParams = $stateParams;
         this.domain = ncdomain;
+        this.dataService = dataService;
 
         //from view
         this.email = '';
@@ -40,7 +41,11 @@ class NcReassignController extends NonConformanceController {
         this.activate();
         
         this.vari = REST.get(this).returnLanguage();
-        console.log(this.vari);
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        }); 
+        
     }
     activate() {
         this.gridConfiguration = new GridController().getGridDefaultConfig();

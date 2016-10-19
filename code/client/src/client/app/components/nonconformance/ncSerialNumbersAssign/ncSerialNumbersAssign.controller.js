@@ -9,6 +9,7 @@ class NcSerialNumbersAssignController extends NonConformanceController {
         super('ncSerialNumbersAssign', dataService, $state, $q, $scope);
 
         REST.set(this, dataService);
+        this.dataService = dataService;
         this.currentPage = 0;
         this.pageSize = 50;
         this.allSelected = false;
@@ -30,7 +31,11 @@ class NcSerialNumbersAssignController extends NonConformanceController {
 
         }   
         this.vari = REST.get(this).returnLanguage();
-        //console.log(this.vari[0]); 
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        }); 
+         
 
     } // end of constructor
     numberOfPages() {

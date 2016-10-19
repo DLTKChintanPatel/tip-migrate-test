@@ -21,6 +21,7 @@ class DataService {
         this.MRU;
         
     }
+   
     isUndefinedOrNull(obj) {
         return !angular.isDefined(obj) || obj === null;
     }
@@ -37,30 +38,36 @@ class DataService {
         return USER.get(this);
     }
     setLanguage(lang){
-        alert("ds  "+lang);
         this.languageObject = lang;
     }
     returnLanguage(){
         return this.languageObject;    
     }
-    getLanguage(){
-        return this.doPut('iframe/getLangProps',{});
+    getLanguage(language){
+        return this.doPut('iframe/getLangProps',language);
     }
 
     setMRUToDataService(mruData){
         this.MRU = mruData; 
+        
     }
 
     setMRU(mruType,mruInfo){
+        console.log("SETTTTT");
         if(mruType == "workorder"){
             if(this.MRU.workorder.length < 8)
             {
-                this.MRU.workorder.unshift(mruInfo)
+                if(!(this.MRU.workorder.includes(mruInfo))){
+                    this.MRU.workorder.unshift(mruInfo)
+                }
+                
             }
             else
             {   
-                this.MRU.workorder.unshift(mruInfo);
-                this.MRU.workorder.pop();
+                if(!(this.MRU.workorder.includes(mruInfo))){
+                    this.MRU.workorder.unshift(mruInfo);
+                    this.MRU.workorder.pop();
+                }
             }
          }
     }
@@ -88,10 +95,17 @@ class DataService {
         return this.doPut('/changePassword',userInfo);
     }
 
-    getBUList(loginId){
-        return this.doPut('/changeBU',loginId);
+    getBUObject(businessUnit){
+        return this.doPut("getBUObj",businessUnit);
     }
 
+    getBUList(loginId){
+        return this.doPut('/changeBU',loginId);    
+    }
+
+    setDefaultBusinessUnit(BUInfo){
+        return this.doPut('setDefaultBU',BUInfo);
+    }
 
     updateRequests(hideLoadPanel) {
         if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {

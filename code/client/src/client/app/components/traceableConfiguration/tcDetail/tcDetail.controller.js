@@ -101,6 +101,10 @@ class TcDetailController extends TraceableConfigurationController {
         //load grid
         this.gridConfiguration = this.RenderGrid();
         this.vari; 
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });  
         this.activate();
     }
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout

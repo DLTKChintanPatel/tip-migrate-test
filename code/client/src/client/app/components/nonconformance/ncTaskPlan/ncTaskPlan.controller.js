@@ -28,10 +28,13 @@ class NcTaskPlanController extends NonConformanceController {
         //  nonconformCloseResponseDto.allowTaskPlanWoSkill
 
         super('ncTaskPlan', dataService, $state, $q, $scope);
+        this.dataService = dataService;
         REST.set(this, dataService);   
         this.vari = REST.get(this).returnLanguage();
-        //console.log(this.vari[0]); 
-        this.dataService = dataService;
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });  
         this.$state = $state;
         this.gridContainer = 'gridContainer';
         if (!$stateParams.nonconformCloseResponseDto) {

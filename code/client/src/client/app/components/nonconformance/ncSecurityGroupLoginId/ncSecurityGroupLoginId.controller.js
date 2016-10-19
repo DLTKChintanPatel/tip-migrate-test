@@ -30,6 +30,10 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
         this.getResults();
         super.activate();
         this.vari = REST.get(this).returnLanguage();
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        }); 
         //console.log(this.vari[0]);
     }// End of Constructor
 

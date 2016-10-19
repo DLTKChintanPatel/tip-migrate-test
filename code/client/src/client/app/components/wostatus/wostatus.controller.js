@@ -30,7 +30,11 @@ class WostatusController extends ComponentController {
         this.setViewAllAndQuery(true);  //Show All Operations
                     
         super.activate();
-        this.vari;        
+        this.vari;   
+        var self = this;
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });     
      }
 
     get gridConfigurationNonconformance() {
