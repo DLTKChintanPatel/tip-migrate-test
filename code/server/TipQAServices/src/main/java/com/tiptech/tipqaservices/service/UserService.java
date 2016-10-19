@@ -146,6 +146,17 @@ public class UserService {
                 return userLoginResponseDTO;
             }
             businessUnitDAO.setLoginSuccess(loginId, true); // need to update table on successful login
+        }else{
+            if(!client.equals("SFS_AUTHENTICATED")){    //will be called only when SFS Tip Authentication used
+                if (!validate(loginId, password, acIds)) {
+                    System.out.println("Validating password");
+                    userLoginResponseDTO.setLoginId(loginId);
+                    userLoginResponseDTO.setMessage("Invalid login id or password");
+                    businessUnitDAO.setLoginSuccess(loginId, false);
+                    return userLoginResponseDTO;
+                } 
+                businessUnitDAO.setLoginSuccess(loginId, true);
+            }
         }
         
         userLoginResponseDTO.setIsAuthenticated(true);
