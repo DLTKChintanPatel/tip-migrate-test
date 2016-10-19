@@ -12,6 +12,7 @@ class NcSerialNumberListController extends NonConformanceController {
         super(name, dataService, $state, $q, $scope);
 
         REST.set(this, dataService); 
+        this.dataService = dataService;
         this.domain = ncdomain;
         this.currentPage = 0;
         this.pageSize = 50;
@@ -25,6 +26,10 @@ class NcSerialNumberListController extends NonConformanceController {
         this.ncStatus = $stateParams.ncStatus.toLowerCase();
         $log.info('NcSerialNumberListController: [serialNumberList, ncStatus]', [this.serialNumberList, this.ncStatus]);
         this.vari = REST.get(this).returnLanguage();
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        }); 
         // console.log(this.vari[0]); 
     }
     numberOfPages() {

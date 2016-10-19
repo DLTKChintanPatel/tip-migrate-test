@@ -6,7 +6,8 @@ const REST = new WeakMap();
 class NcSerialNumbersAllocateCreateController extends NonConformanceController {
     constructor(dataService, $state, $q, $stateParams, ncdomain, $scope) {
         super('ncSerialNumbersAllocateCreate', dataService, $state, $q, $scope);
-        REST.set(this, dataService);   
+        REST.set(this, dataService);  
+        this.dataService = dataService; 
         this.$state = $state;
         this.$stateParams = $stateParams;
         this.currentPage = 0;
@@ -18,6 +19,10 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
         this.setUpSerialSelections();
         this.clickSNSelected();  //Set allowsubmit after selected serials have been highlighted. 
         this.vari = REST.get(this).returnLanguage();
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        }); 
         // console.log(this.vari[0]); 
     } // end of constructor
     

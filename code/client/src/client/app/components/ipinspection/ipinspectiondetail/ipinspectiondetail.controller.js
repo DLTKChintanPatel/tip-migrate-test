@@ -13,7 +13,12 @@ class IpinspectiondetailController extends IpInspectionController{
         super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true, $scope);
 
         REST.set(this, dataService);
+        this.dataService = dataService;
         this.vari;
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });
         this.instructions = "";
         this.inpsectionImage = TRANSPARENT_IMAGE;
         this.gridContainer = 'gridContainer';
@@ -59,7 +64,7 @@ class IpinspectiondetailController extends IpInspectionController{
         };
 
         this.ipDetailService = ipDetailService;
-        this.dataService = dataService;
+        
         
         this.fromWOStatus = $state.previousState.name === 'app.wostatus';  //JPC 3/10/16 ID#31994 
 

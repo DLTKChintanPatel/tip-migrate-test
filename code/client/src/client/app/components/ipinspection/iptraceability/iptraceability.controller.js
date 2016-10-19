@@ -8,6 +8,7 @@ class IptraceabilityController extends IpInspectionController {
         super('iptraceabilitycontroller', dataService, $state, $stateParams,$q, ipInspection, false, $scope);
 
         REST.set(this, dataService); 
+        this.dataService = dataService;
         this.currentPage = 0;
         this.pageSize = 50;
 
@@ -15,6 +16,10 @@ class IptraceabilityController extends IpInspectionController {
 
         super.activate();
         this.vari = REST.get(this).returnLanguage();
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        }); 
         // console.log(this.vari[0]); 
     }// end of constructor
 

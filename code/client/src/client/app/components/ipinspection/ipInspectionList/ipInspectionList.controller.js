@@ -18,10 +18,15 @@ class IpInspectionListController extends IpInspectionController {
         this.gridInstance = null;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
+        this.dataService = dataService;
 //        this.allSerialsHaveInspections = null;
         
         this.isSerialized = super.getUser().getIsSerialized();
         this.vari;
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });
         this.activate();
     }
 

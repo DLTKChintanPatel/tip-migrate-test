@@ -13,6 +13,7 @@ class NcHeaderController extends NonConformanceController {
         this.$state = $state;
         this.$stateParams = $stateParams;
         this.domain = ncdomain;
+        this.dataService = dataService;
 
         //this.nonconformCloseResponseDto = this.nonconformCloseResponseDto;erialNumbers = lodash.forEac
         this.ncCreateObj = $state.params.ncCreateObj;
@@ -69,6 +70,10 @@ class NcHeaderController extends NonConformanceController {
         super.activate();
 
         this.vari = REST.get(this).returnLanguage();
+        var self = this;
+        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        }); 
         // console.log(this.vari[0]); 
     }
     onclickReassign(selecteditems) {
