@@ -11,7 +11,9 @@ import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
+import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
@@ -202,6 +204,19 @@ public class NonconformanceController {
         }        
     }
     
+    @RequestMapping(value = "/Nonconformances/DispositionCodes", method = RequestMethod.PUT)
+    public @ResponseBody List<DispositionCodeResponseDTO> getDispositionCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
+        try {
+            return nonconformanceService.getNcDispositionCodes(aRequest);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            List<DispositionCodeResponseDTO> response = new ArrayList();
+            response.add(new DispositionCodeResponseDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception.");
+            return null;
+        }        
+    }
+    
     @RequestMapping(value = "/Nonconformances/DefectLocations", method = RequestMethod.PUT)
     public @ResponseBody List<DefectLocationResponseDTO> getDefectLocations(@RequestBody SimpleCodeRequestDTO aRequest) {
         try {
@@ -251,5 +266,18 @@ public class NonconformanceController {
             logger.error(e.getMessage(), e);
         }   
         return response;
+    }
+    
+    @RequestMapping(value = "/Nonconformances/getAvailableNcTypes", method = RequestMethod.PUT)
+    public @ResponseBody List<NcTypeResponseDTO> getAvailableNcTypes(@RequestBody NcTypeRequestDTO request) {
+        try {
+            return nonconformanceService.getAvailableNcTypes(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            List<NcTypeResponseDTO> response = new ArrayList();
+            response.add(new NcTypeResponseDTO());
+            response.get(0).setMessage(e.getMessage());
+            return null;
+        }
     }
 }

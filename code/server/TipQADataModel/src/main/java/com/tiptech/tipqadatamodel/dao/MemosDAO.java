@@ -90,6 +90,27 @@ public class MemosDAO extends BaseDAO {
         MemoTextIntfc memoBase = (MemoTextIntfc) query.uniqueResult();
         return memoBase;
     }
+    
+    public MemoTextIntfc getMemoTextAuditData(String businessUnit, String moduleType, String rStatus, long mtsn) {
+        StringBuilder sql = new StringBuilder(200);
+        StringBuilder tableName = new StringBuilder(16);
+        tableName.append(moduleType);
+        tableName.append("_MEMO_TEXT");
+        
+        sql.append(" SELECT * FROM ");
+        sql.append(tableName.toString());
+        sql.append(" WHERE (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+        sql.append("   and (mtsn = :MTSN)");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity((Class) memoTextTableMap.get(tableName.toString()));
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("MTSN", mtsn);
+        
+        MemoTextIntfc memoBase = (MemoTextIntfc) query.uniqueResult();
+        return memoBase;
+    }
 
     public void deleteMemo(String moduleType, String businessUnit, long mtsn) {
         StringBuilder sb = new StringBuilder(200);

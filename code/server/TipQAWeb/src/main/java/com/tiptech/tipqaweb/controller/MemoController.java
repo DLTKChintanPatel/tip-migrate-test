@@ -35,6 +35,18 @@ public class MemoController {
         return resp;
     }
     
+    @RequestMapping(value = "/memoAudit", method = RequestMethod.PUT)
+    public @ResponseBody MemoResponseDTO getMemoAudit(@RequestBody MemoRequestDTO req) {
+        MemoResponseDTO resp = new MemoResponseDTO();
+        try {
+            resp = memoService.getMemoTextAudit(req, req.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            resp.setMessage("Service failed due to unexpected exception.");
+        }
+        return resp;
+    }
+    
     @RequestMapping(value = "/getMemoHistText", method = RequestMethod.PUT)
     public @ResponseBody MemoResponseDTO getMemoHistText(@RequestBody MemoRequestDTO request){
         try {

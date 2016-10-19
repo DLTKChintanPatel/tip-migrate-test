@@ -1,0 +1,147 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
+import com.tiptech.tipqadatamodel.domain.NcDispManager;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.domain.NcDispManagerHist;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.NcDispositionManagerSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DispositionManagerRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceDispositionManagerDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.beans.BeanUtils;
+import org.springframework.context.annotation.Scope;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+@Scope("singleton")
+public class NonconformanceDispositionManagerService {
+  
+    @Autowired
+    private NonconformanceDispositionManagerDAO nonconformanceDispositionManagerDAO;
+    
+    @Autowired
+    private MemosDAO memosDAO;
+    
+    public List<NonconformanceDispositionManagerDTO> getDispositionManagerData(NonconformanceGetRequestDTO aRequest) throws Exception {
+        List<NonconformanceDispositionManagerDTO> response = new ArrayList();
+        List<NcDispManager> dispositionManager = nonconformanceDispositionManagerDAO.getDispositionManager(aRequest.getNcsn(), aRequest.getBusinessUnit());
+        
+        for (NcDispManager dispManager: dispositionManager) {
+            NonconformanceDispositionManagerDTO dto = new NonconformanceDispositionManagerDTO();
+            BeanUtils.copyProperties(dispManager, dto, PropertyHelper.getNullPropertyNames(dispManager));
+            response.add(dto);  
+        }
+        
+        return response;
+    }
+    
+    public List<NonconformanceDispositionManagerDTO> getDispositionManagerAuditData(NonconformanceGetRequestDTO aRequest) throws Exception {
+        List<NonconformanceDispositionManagerDTO> response = new ArrayList();
+        List<NcDispManagerHist> dispositionManagerAudit = nonconformanceDispositionManagerDAO.getDispositionManagerAudit(aRequest.getNcsn(), aRequest.getBusinessUnit());
+        
+        for (NcDispManagerHist dispManagerAudit: dispositionManagerAudit) {
+            NonconformanceDispositionManagerDTO dto = new NonconformanceDispositionManagerDTO();
+            BeanUtils.copyProperties(dispManagerAudit, dto, PropertyHelper.getNullPropertyNames(dispManagerAudit));
+            response.add(dto);  
+        }
+        
+        return response;
+    }
+    
+    public List<NonconformanceDispositionManagerDTO> insertDispositionManagerData(NcDispositionManagerSaveRequestDTO aRequest) throws Exception {
+        List<NonconformanceDispositionManagerDTO> response = new ArrayList();
+        Long ncsn = aRequest.getNcsn();
+        String ncLetter = aRequest.getNcLetter();
+        String ncLine = aRequest.getNcLine();
+        String businessUnit = aRequest.getBusinessUnit();
+        String actionComplete = aRequest.getActionComplete();
+        String inspectionComplete = aRequest.getInspectionComplete();
+        Long revision = aRequest.getRevision();
+        Long attachmentGrpActionNeeded = aRequest.getAttachmentGrpActionNeeded();
+        Long attachmentGrpActionTaken = aRequest.getAttachmentGrpActionTaken();
+        String whoModified = aRequest.getWhoModified();
+        String disposition = aRequest.getDisposition();
+        String taskCode = aRequest.getTaskCode();
+        Long lineNumber = aRequest.getLineNumber();
+        List<NcDispManager> dispositionManager = nonconformanceDispositionManagerDAO.insertDispositionManager(ncsn, ncLetter, ncLine, businessUnit, actionComplete, inspectionComplete, revision, attachmentGrpActionNeeded, attachmentGrpActionTaken, whoModified, disposition, taskCode, lineNumber);
+        
+        for (NcDispManager dispManager: dispositionManager) {
+            NonconformanceDispositionManagerDTO dto = new NonconformanceDispositionManagerDTO();
+            BeanUtils.copyProperties(dispManager, dto, PropertyHelper.getNullPropertyNames(dispManager));
+            response.add(dto);  
+        }
+        
+        return response;
+    }
+    
+    public List<NonconformanceDispositionManagerDTO> saveDispositionManagerData(DispositionManagerRequestDTO aRequest) throws Exception {
+        List<NonconformanceDispositionManagerDTO> response = new ArrayList();
+        String businessUnit = aRequest.getBusinessUnit();
+        Long actionNeededMtsn = aRequest.getActionNeededMtsn() == null ? 0L: aRequest.getActionNeededMtsn(); 
+        Long actionTakenMtsn = aRequest.getActionTakenMtsn() == null ? 0L : aRequest.getActionTakenMtsn();
+        if ("T".equals(aRequest.getIsActionNeededTextRevised())) {
+            actionNeededMtsn = memosDAO.updateMemo("NC", aRequest.getActionNeededText(), businessUnit, actionNeededMtsn);
+        }
+        if ("T".equals(aRequest.getIsActionTakenTextRevised())) {
+            actionTakenMtsn = memosDAO.updateMemo("NC", aRequest.getActionTakenText(), businessUnit, actionTakenMtsn);
+        }
+        aRequest.setActionNeededMtsn(actionNeededMtsn);
+        aRequest.setActionTakenMtsn(actionTakenMtsn);
+        List<NcDispManager> dispositionManager = nonconformanceDispositionManagerDAO.saveDispositionManager(aRequest);
+                
+        for (NcDispManager dispManager: dispositionManager) {
+            NonconformanceDispositionManagerDTO dto = new NonconformanceDispositionManagerDTO();
+            BeanUtils.copyProperties(dispManager, dto, PropertyHelper.getNullPropertyNames(dispManager));
+            response.add(dto);  
+        }
+        
+        return response;
+    }
+    
+    public List<NonconformanceDispositionManagerDTO> updateDispositionLine(NcDispositionManagerSaveRequestDTO aRequest) throws Exception {
+        List<NonconformanceDispositionManagerDTO> response = new ArrayList();
+        Long ncsn = aRequest.getNcsn();
+        String ncLetter = aRequest.getNcLetter();
+        String ncLine = aRequest.getNcLine();
+        String businessUnit = aRequest.getBusinessUnit();
+        String actionComplete = aRequest.getActionComplete();
+        String inspectionComplete = aRequest.getInspectionComplete();
+        Long revision = aRequest.getRevision();
+        Long attachmentGrpActionNeeded = aRequest.getAttachmentGrpActionNeeded();
+        Long attachmentGrpActionTaken = aRequest.getAttachmentGrpActionTaken();
+        String whoModified = aRequest.getWhoModified();
+        Long lineNumber = aRequest.getLineNumber();
+        String taskCode = aRequest.getTaskCode();
+        String disposition = aRequest.getDisposition();
+        
+        List<NcDispManager> dispositionManager = nonconformanceDispositionManagerDAO.updateDispositionLine(ncsn, ncLetter, ncLine, businessUnit, actionComplete, inspectionComplete, revision, attachmentGrpActionNeeded, attachmentGrpActionTaken, whoModified, lineNumber, taskCode, disposition);
+        
+        for (NcDispManager dispManager: dispositionManager) {
+            NonconformanceDispositionManagerDTO dto = new NonconformanceDispositionManagerDTO();
+            BeanUtils.copyProperties(dispManager, dto, PropertyHelper.getNullPropertyNames(dispManager));
+            response.add(dto);  
+        }
+        
+        return response;
+    }
+    
+    public boolean insertDisposition(NcDispositionManagerSaveRequestDTO aRequest) throws Exception {
+        Long ncsn = aRequest.getNcsn();
+        String ncLetter = aRequest.getNcLetter();
+        Long lineNumber = aRequest.getLineNumber();
+        String businessUnit = aRequest.getBusinessUnit();
+        String disposition = aRequest.getDisposition();
+        Long ncTransactSn = aRequest.getNcTransactSn();
+        String whoModified = aRequest.getWhoModified();
+        Long ncLetterOrd = aRequest.getNcLetterOrd();
+        
+        nonconformanceDispositionManagerDAO.insertDisposition(ncsn, ncLetter, lineNumber, businessUnit, disposition, ncTransactSn, whoModified, ncLetterOrd);
+        return true;               
+    }
+}
+                

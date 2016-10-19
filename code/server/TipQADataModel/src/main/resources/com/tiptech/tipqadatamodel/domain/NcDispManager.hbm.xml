@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.NcDispManager" optimistic-lock="version" table="NC_DISP_MANAGER">
+    <id name="ncDispManagerPk" type="long">
+      <column name="NC_DISP_MANAGER_PK" precision="10" scale="0"/>
+      <generator class="assigned"/>
+    </id>
+    <property name="ncsn" type="long">
+      <column name="NCSN" not-null="true" precision="10" scale="0"/>
+    </property>
+	<property name="ncLetter" type="string">
+      <column length="2" name="NC_LETTER" not-null="true"/>
+    </property>
+	<property name="lineNumber" type="java.lang.Long">
+      <column name="LINE_NUMBER" precision="10" scale="0"/>
+    </property>
+	<property name="ncLine" type="string">
+      <column length="12" name="NC_LINE" not-null="true"/>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+    </property>
+	<property name="disposition" type="string">
+      <column length="3" name="DISPOSITION"/>
+    </property>
+	<property name="taskCode" type="string">
+      <column length="1" name="TASK_CODE"/>
+    </property>
+	<property name="actionComplete" type="string">
+      <column length="1" name="ACTION_COMPLETE" not-null="true"/>
+    </property>
+	<property name="actionCompletedBy" type="string">
+      <column length="8" name="ACTION_COMPLETED_BY"/>
+    </property>
+	<property name="dateActionCompleted" type="date">
+      <column length="7" name="DATE_ACTION_COMPLETED"/>
+    </property>
+	<property name="inspectionComplete" type="string">
+      <column length="1" name="INSPECTION_COMPLETE" not-null="true"/>
+    </property>
+	<property name="inspectedBy" type="string">
+      <column length="8" name="INSPECTED_BY"/>
+    </property>
+	<property name="dateInspected" type="date">
+      <column length="7" name="DATE_INSPECTED"/>
+    </property>
+	<property name="revision" type="java.lang.Long">
+      <column name="REVISION" precision="10" scale="0"/>
+    </property>
+	<property name="actionNeededMtsn" type="java.lang.Long">
+      <column name="ACTION_NEEDED_MTSN" precision="10" scale="0"/>
+    </property>
+	<property name="attachmentGrpActionNeeded" type="long">
+      <column name="ATTACHMENT_GRP_ACTION_NEEDED" not-null="true" precision="10" scale="0"/>
+    </property>
+	<property name="actionTakenMtsn" type="java.lang.Long">
+      <column name="ACTION_TAKEN_MTSN" precision="10" scale="0"/>
+    </property>
+	<property name="attachmentGrpActionTaken" type="long">
+      <column name="ATTACHMENT_GRP_ACTION_TAKEN" not-null="true" precision="10" scale="0"/>
+    </property>
+	<property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED"/>
+    </property>
+	<property name="dateModified" type="date">
+      <column length="7" name="DATE_MODIFIED"/>
+    </property>
+  </class>
+</hibernate-mapping>
