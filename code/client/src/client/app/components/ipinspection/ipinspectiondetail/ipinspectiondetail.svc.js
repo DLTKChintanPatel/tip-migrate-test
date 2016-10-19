@@ -391,8 +391,8 @@ class IpDetailService {
      */
     handleMinimumDecimalPrecision(originalValueAsNumber, minDecimalPrecision) {
         var updatedValue = originalValueAsNumber;
-        $log.debug('Value of measurement is :  ', originalValueAsNumber);
-        $log.debug('Value of minimumDecimalPrecision is :  ', minDecimalPrecision);
+        $log.info('Value of measurement is :  ', originalValueAsNumber);
+        $log.info('Value of minimumDecimalPrecision is :  ', minDecimalPrecision);
         
         if (originalValueAsNumber && 
             (!isNaN(originalValueAsNumber)) && 
@@ -405,10 +405,10 @@ class IpDetailService {
                 if (originalValueAsString.indexOf(".") !== -1) {
                     numberOfDigitsAfterDecimalPoint = (originalValueAsString.split("."))[1].length;
                 }
-                $log.debug('Value of numberOfDigitsAfterDecimalPoint is : ', numberOfDigitsAfterDecimalPoint);
+                $log.info('Value of numberOfDigitsAfterDecimalPoint is : ', numberOfDigitsAfterDecimalPoint);
                 if (numberOfDigitsAfterDecimalPoint < minDecimalPrecision) {
-                    updatedValue = (originalValueAsNumber.toFixed(minDecimalPrecision));
-                    $log.debug('Value of updatedValue is : ', updatedValue);
+                    updatedValue = (parseFloat(originalValueAsString).toFixed(minDecimalPrecision));
+                    $log.info('Value of updatedValue is : ', updatedValue);
                 }
             }
         }
