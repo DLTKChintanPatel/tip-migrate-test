@@ -35,10 +35,10 @@ class UserService {
         this.loginId = this.postMessageData.loginID;  //GE Alias.
         this.businessUnit = this.postMessageData.businessUnit; 
 
-        return REST.get(this).login(this.loginId, this.businessUnit).then(result => {
-            return this.processResult(result);
-        });
-
+        // return REST.get(this).login(this.loginId, this.businessUnit).then(result => {
+        //     return this.processResult(result);
+        // });
+        return this.processResult(this.postMessageData);
         /*
         I know the below is cut and pasted. someone can tweak this. but for future use remove it anywa
         TODO: remove after dev or incorporate it into a proper $httpBackend
@@ -55,7 +55,7 @@ class UserService {
     }
 
     processResult(result){
-        this.userData = result.data;
+        this.userData = result;
         $log.info('Login got ', angular.fromJson(this.userData));
        // $log.info('Login got ', JSON.stringify(this.userData));
 

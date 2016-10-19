@@ -4,11 +4,11 @@ import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridOption } from '../grid/grid.controller';
 import controller from '../../app.controller';
-
+import lodash from 'lodash';
 const REST = new WeakMap();
 
 class WoListController extends ComponentController {
-    constructor (dataService, WoListService, $state, $stateParams, $q,$scope, $localStorage, domain, $sessionStorage,$timeout){
+    constructor (dataService, WoListService, $state, $stateParams, $q,$scope, $localStorage, domain, $sessionStorage,$timeout,$element){
         super('woList', dataService, $state, $q, $scope);
 
         this.woListService = WoListService;
@@ -43,7 +43,7 @@ class WoListController extends ComponentController {
 
         var self = this;
         $scope.$on('CHANGE', function(event, args){
-            
+                
              let searchData = {
                     partNumber: "",
                     workOrder: "",
@@ -248,6 +248,25 @@ class WoListController extends ComponentController {
                             user.orderQty = info.data.orderQty;
                             user.launchExternalType = info.data.launchExternalType;
                             user.opControlInspection = info.data.opControlInspection;
+                            let searchData = {
+                                workOrder: user.orderNum,
+                                businessUnit: user.businessUnit,
+                                masterBusinessUnit: user.masterBusinessUnit,
+                                partNum: user.partNum
+                            };
+                            WoListService.getSerials(searchData).then(data => { 
+                                console.log("WO Serials: "+JSON.stringify(data));
+                                user.workOrderSerials = data.serialnum;
+                                user.selectedSerialNums = lodash.map(user.workOrderSerials, function(serialNumber) {
+                                    return { SerialNumber: serialNumber, Selected: false };
+                                });
+                                // $("selectSerials").modal('show');
+                                if(data.traceBySerialStatus == "T" && data.serialnum.length == 0){
+                                    $element.trigger('WARN_USER', {});
+                                }else{
+                                    $element.trigger('SELECTSERIAL', {});
+                                }
+                            }); 
                         },
                         columns: [{
                             dataField: "operationCode",
