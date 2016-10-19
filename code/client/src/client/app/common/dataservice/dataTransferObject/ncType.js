@@ -7,6 +7,7 @@ class NcType extends BaseDto {
         this.activateApp = null;
         this.activateCls = null;
         this.activateDis = null;
+        this.activateDispositionManager = null;
         this.activateGtFieldSection = null;
         this.activateMultiRecTraceInt = null;
         this.activateMultiWoSnInt = null;
@@ -104,6 +105,7 @@ class NcType extends BaseDto {
         this.dfltApprGrpWdCc = null;
         this.dfltApprGrpWpd = null;
         this.dfltApprGrpWpdCc = null;
+        this.dfltDispMngDispCode = null;
         this.dfltSupvr = null;
         this.dfltSupvrCc = null;
         this.dispPnValidate= null;

@@ -100,18 +100,15 @@ class IpDetailService {
             }, {
                 caption: 'Variable Actual',
                 dataField: 'measure',
-                dataType: 'number',
-                format: 'decimal',
+                dataType: 'number',                
                 width: '57px',
-                cellTemplate: function (container, options) {
+                cellTemplate: (container, options) => {
                     if (options.data.measurementType === 'V') {
-                        //container.css('background-color', '#3693F8');
                         container.addClass('ge-blue-background');  //Gets overridden every even row.
                     } else {
                         container.addClass('readonly'); 
-                        //container.css('background-color', '#D3D3D3');                        
                     }
-                    container[0].innerText = options.data.measure;
+                    container[0].innerText = this.handleMinimumDecimalPrecision(options.data.measure, options.data.minimumDecimalPrecision);
                 }
             }, {
                 caption: 'Pass/Fail',
@@ -133,7 +130,10 @@ class IpDetailService {
                 caption: 'Target',
                 cssClass: 'readonly',
                 dataField: 'target',
-                width: '51px'
+                width: '51px',
+                cellTemplate: (container, options) => {
+                    container[0].innerText = this.handleMinimumDecimalPrecision(options.data.target, options.data.minimumDecimalPrecision);
+                }
             }, {
                 allowEditing: false,
                 caption: 'Sample Qty',
@@ -380,6 +380,40 @@ class IpDetailService {
     }
     static factory(dataService, $q) {
         return new IpDetailService(dataService, $q);
+    }
+    
+    /**
+     * The following logic is due to this requirement -
+     * In the Measurement Results screens in modules IP, RI, GT, and SPC (e.g. Receiving Inspection Measurement Results), the precision will be applied like a 
+     * real Minimum Decimal Precision.  The Measure (or Variable Actual) values entered in the Measurement Results Grid will not be rounded or cut-off.  But if 
+     * user enters the number of digits after decimal less than the Minimum Decimal Precision, then zeros will be padded to match the precision.  Add the 
+     * Minimum Decimal Precision column in the Measurement Result Grid.  All the six Criteria fields Minimum, Target, Maximum, Min-Tolerance, Bilateral 
+     * Tolerance, and Max-Tolerance in the grid will be displayed with the adjusted precision.
+     */
+    handleMinimumDecimalPrecision(originalValueAsNumber, minDecimalPrecision) {
+        var updatedValue = originalValueAsNumber;
+        $log.info('Value of measurement is :  ', originalValueAsNumber);
+        $log.info('Value of minimumDecimalPrecision is :  ', minDecimalPrecision);
+        
+        if (originalValueAsNumber &&
+            (!isNaN(originalValueAsNumber)) && 
+            minDecimalPrecision && 
+            (minDecimalPrecision > 0)
+            ) {
+            var originalValueAsString = originalValueAsNumber.toString();
+            if (originalValueAsString.length > 0) {
+                var numberOfDigitsAfterDecimalPoint = 0;
+                if (originalValueAsString.indexOf(".") !== -1) {
+                    numberOfDigitsAfterDecimalPoint = (originalValueAsString.split("."))[1].length;
+                }
+                $log.info('Value of numberOfDigitsAfterDecimalPoint is : ', numberOfDigitsAfterDecimalPoint);
+                if (numberOfDigitsAfterDecimalPoint < minDecimalPrecision) {
+                    updatedValue = (parseFloat(originalValueAsString).toFixed(minDecimalPrecision));
+                    $log.info('Value of updatedValue is : ', updatedValue);
+                }
+            }
+        }
+        return updatedValue;
     }
 }
 
