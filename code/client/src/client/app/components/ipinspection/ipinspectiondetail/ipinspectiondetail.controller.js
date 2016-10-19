@@ -423,18 +423,20 @@ class IpinspectiondetailController extends IpInspectionController{
             }
         }  
         //Validate the number of tools entered per criteria. 
-        failedCrit = this.ipDetailService.validateNumberOfToolsForAllCriteria(this.specificCriteriaDTOList, this.ipToolUsageData, this.data.ipSetup);
-        if (failedCrit.length > 0) {
-            validationMessage = validationMessage.concat("Minimum Number of Tools was not Recorded.");
-            switch (this.data.ipSetup.toolNumbersEntered.toUpperCase()) {
-                case "P":
-                    someCriteriaFailed = true;
-                    break;
-                case "M":
-                    someCriteriaHasWarning = true;
-                    break;
-                default:
-                    $log.warn("Unknown ipSetup.toolNumbersEntered value.");
+        if (this.data.ipSetup && this.data.ipSetup.toolNumbersEntered.toUpperCase() != "N") {
+            failedCrit = this.ipDetailService.validateNumberOfToolsForAllCriteria(this.specificCriteriaDTOList, this.ipToolUsageData, this.data.ipSetup);
+            if (failedCrit.length > 0) {
+                validationMessage = validationMessage.concat("Minimum Number of Tools was not Recorded.");
+                switch (this.data.ipSetup.toolNumbersEntered.toUpperCase()) {
+                    case "P":
+                        someCriteriaFailed = true;
+                        break;
+                    case "M":
+                        someCriteriaHasWarning = true;
+                        break;
+                    default:
+                        $log.warn("Unknown ipSetup.toolNumbersEntered value.");
+                }
             }
         }
         if (someCriteriaFailed || someCriteriaHasWarning) {
