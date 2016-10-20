@@ -20,84 +20,37 @@
         crossorigin="anonymous"></script>
 <link rel="stylesheet" href="styles/shell.css">
 <style>
-
 	.nav-pills>li.active>a,.nav-pills>li.active>a:focus,.nav-pills>li.active>a:hover {
 		background: #3693F8;
 		color: #ffffff;
 	}
 </style>
 <script>
- /*    var ipInspectionPostMessage = {
-        loginID: "jdj",
-        businessUnit: "ORA",
-        orderNum: "JDJ100516-01",
-		partNum: "JDJ3333",
-        operation: "INSP",
-        stepOrder: "0020",
-        subStepOrder: "1",
-        serials: ["JDJ3333-015", "JDJ3333-016", "JDJ3333-017"],
-        ipType: "DEFAULT",
-        lotQty: "3",
-        location: "SWISS HQ",
-        factory: "FC 001",
-        workCenter: "WC100",
-        drawingRev: null,
-        releaseNum: null,
-        warehouse: null,
-        programCode: "PROGRAM",
-        processCodes: null
-    //    processCodes: ["PROCESS1", "PROCESS2"]
-    };		
-*/
-   /*   var ipInspectionPostMessage = {
-        loginID: "jdj",
-        businessUnit: "ORA",
-        orderNum: "BKWORKORDER",
-		partNum: "JDJ3333",
-        operation: "INSP",
-        stepOrder: "0020",
-        subStepOrder: "1",
-        serials: ["1", "2", "3"],
-        ipType: "DEFAULT",
-        lotQty: "3",
-        location: "SWISS HQ",
-        factory: "FC 001",
-        workCenter: "WC100",
-        drawingRev: null,
-        releaseNum: null,
-        warehouse: null,
-        programCode: "PROGRAM",
-        processCodes: null
-    //    processCodes: ["PROCESS1", "PROCESS2"]
-    };
-   */ 
     var ipInspectionPostMessage = {
-        loginID: "jdj",
+        loginID: "jpc",
         businessUnit: "ORA",
-        orderNum: "33156 WORK ORDER ONE",
-		partNum: "33156 PART",
-        operation: "INSP",
-        stepOrder: "0022",
+        orderNum: "ADD OIL 001",
+        operation: "FCUT",
+        stepOrder: "10",
         subStepOrder: "1",
-        serials: ["1", "2", "3","4"],
+        serials: ["A1001"],
         ipType: "DEFAULT",
-        lotQty: "4",
-        location: "SWISS HQ",
-        factory: "FC 001",
-        workCenter: "WC100",
+        lotQty: "1",
+        location: "TEST",
+        factory: "MAIN",
+        workCenter: "27760",
         drawingRev: null,
         releaseNum: null,
         warehouse: null,
         programCode: "PROGRAM",
         processCodes: null
-    //    processCodes: ["PROCESS1", "PROCESS2"]
-    };
-   
+    };		
+
     var nonconformancePostMessage = {
         atRework: "N",
         businessUnit: "ORA",	
         operation: "INSP",
-        orderNum: "33156 WORK ORDER TWO",
+        orderNum: "JDJ100516-01",
         stepOrder: "20",
         subStepOrder: "1",
         serials: ["JDJ3333-015", "JDJ3333-016", "JDJ3333-017"],
@@ -126,21 +79,14 @@
         workCenter: "WC100"
     };
 
-/*    var tcPostMessage = {
-        businessUnit: "ORA",
-        orderNum: "JDJ032916-5",
-        loginID: "testjdj",
-        serials: ["JJ0012", "JJ0013", "JJ0014"]
-    };
-*/
     var tcPostMessage = {
         "businessUnit": "ORA",
-    //    "masterBusinessUnit": "MBU",
         "orderNum": "JDJ100516-01",
         serials: ["JDJ3333-015", "JDJ3333-016", "JDJ3333-017"],
         loginID: "jdj"
     };
-var woPostMessage = {
+	
+	var woPostMessage = {
         loginID: "jdj",
 		businessUnit: "ORA",
       	orderNum: "JDJ100516-01",
@@ -150,6 +96,8 @@ var woPostMessage = {
       	subStepOrder: "1",
         ipType: "DEFAULT",
 	};
+	
+	
 	
     //listener for postmessage
     if (window.addEventListener) {
@@ -175,14 +123,16 @@ var woPostMessage = {
     }
 
     function setURL(url, data) {
-        //console.log("Sending iframe_close because user pressed the module button");
-		//sendIframeClose();
-        console.log("Sending navigation Message");
-        urlToNavigateTo = url;
+		//Reopen iframe.
+		iframe.src = "./index.spa.html";
 
         //get our stuff to sessionStorage first
         //the child will post back to us once it has the data so that we can navigate to the url
-        win.postMessage(JSON.stringify(data), '*');
+		setTimeout(function() {
+			console.log("Sending navigation Message");
+			urlToNavigateTo = url;
+			win.postMessage(JSON.stringify(data), '*');
+		}, 2000); //Wait for index.spa.html to reload. 
     }
 
     function sendIframeClose() {
@@ -196,9 +146,6 @@ var woPostMessage = {
         <div class="col-md-12">
             <div class="well well-sm main-nav">
                 <ul class="nav nav-pills">
-                    <li role="presentation">
-                        <a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a>
-                    </li>
                     <li role="presentation">
                         <a href="#" role="tab" data-toggle="tab"
                            onclick="setURL('nonconformance/nclist', nonconformancePostMessage)">Nonconformance</a>
@@ -223,8 +170,7 @@ var woPostMessage = {
     </div>
     <div class="row">
         <div class="col-md-12">
-            <!-- source this here so that we at least get loading going prior to them clicking a button..=. this allows the message to make it -->
-            <iframe id="iframe" class="" scrolling="no" seamless src="./index.spa.html"></iframe>
+            <iframe id="iframe" class="" scrolling="no" seamless src="screen._Please_Press_A_Button_To_Continue."></iframe>
         </div>
     </div>
 </div>
