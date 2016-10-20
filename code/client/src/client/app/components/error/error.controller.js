@@ -3,7 +3,7 @@ import $log from 'hlog';
 const REST = new WeakMap();
 
 class ErrorController {
-	constructor($stateParams,dataService){
+	constructor($stateParams,dataService,$scope){
 		REST.set(this, dataService); 
 		this.dataService = dataService;
 		this.name = 'error';
