@@ -680,13 +680,16 @@ public class InspectionService {
 
         // load existing ip criteria
         List<IpResult> ipResultList = inspectionDAO.getIpResultList(inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getIpsn());
-        inspectionResponseDTO.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipType, inspectionResponseDTO.getLotQty(), inspectionResponseDTO.getIpSetup()));
+        inspectionResponseDTO.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipType, inspectionResponseDTO));
 
         return inspectionResponseDTO;
     }
 
-    private List<InspectionCriteriaDTO> transformIpResults(List<IpResult> ipResultList, IpType ipType, Integer lotQty, IpSetup ipSetup) throws IllegalAccessException, InvocationTargetException {
+    private List<InspectionCriteriaDTO> transformIpResults(List<IpResult> ipResultList, IpType ipType, InspectionResponseDTO inspectionResponseDTO) throws Exception {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList();
+         Long lotQty = Long.valueOf(inspectionResponseDTO.getLotQty());
+        IpSetup ipSetup = inspectionResponseDTO.getIpSetup();
+        
         for (IpResult ipResult : ipResultList) {
             InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
             IpCriteriaIntfc ipCriteria = null;
@@ -821,7 +824,20 @@ public class InspectionService {
             }
             if (!measurementWasFound) {
                 inspectionCriteriaDTO.setRowOrder(rowOrder++);
-                criteriaAndMeasurementCombinedList.add(inspectionCriteriaDTO);
+                //
+                long numRows = 1;
+                long sampleSize = inspectionCriteriaDTO.getSampleSize() == 0 ? 1 : inspectionCriteriaDTO.getSampleSize();
+                List<String> serials = new ArrayList();
+                Collections.sort(serials);
+                if ("T".equalsIgnoreCase(ipType.getRequireSerialMeasurements())
+                        && (inspectionResponseDTO.getSerialList().size() == 1
+                        || ((inspectionResponseDTO.getSerialList().size() > 1) && (lotQty.compareTo(Long.valueOf(sampleSize)) == 0)))) {
+                    for (SerialDTO sn : inspectionResponseDTO.getSerialList()) {
+                        serials.add(sn.getSerialNum());
+                    }
+                }
+                //
+                criteriaAndMeasurementCombinedList.addAll(generateRequiredMeasurementRows(inspectionCriteriaDTO, serials, inspectionResponseDTO.getIpsn()));
             }
         }
         return criteriaAndMeasurementCombinedList;
