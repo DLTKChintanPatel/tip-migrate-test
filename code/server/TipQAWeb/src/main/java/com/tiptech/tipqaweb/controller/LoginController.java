@@ -66,9 +66,6 @@ public class LoginController {
     private UserService userService;
     
     @Autowired
-    ServletContext contex;
-
-    @Autowired
     ServletContext context;
     
     public LoginController() {
@@ -284,7 +281,7 @@ public class LoginController {
                 Locale lang = Locale.getDefault();
                 language = lang.getDisplayLanguage();
             }
-            String dir = contex.getRealPath("")+"WEB-INF\\lang\\";
+            String dir = context.getRealPath("")+"WEB-INF\\lang\\";
             System.out.println(dir);
             final String ext;
             String temp;
@@ -317,7 +314,7 @@ public class LoginController {
 //            {
                 propFile = fileList[0].getName();
 //            }
-            File file = new File(propFile);
+            File file = new File(dir+propFile);
             Properties properties;
             FileInputStream fileInput = new FileInputStream(file);
             properties = new Properties();
