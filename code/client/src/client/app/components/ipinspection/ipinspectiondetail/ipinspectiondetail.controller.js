@@ -222,6 +222,7 @@ class IpinspectiondetailController extends IpInspectionController{
 
     saveButtonClick() {
         if(!this.recordIsViewOnly) {
+           console.log($("#resultsMemo").val());
             this.saveInspection().then(result => {
                 //mwi 6/7/2016 #31965 - check to see if we are already displaying a modal.  
                 //We don't want to display another modal or navigate the screen if a modal is already showing
@@ -1922,6 +1923,33 @@ class IpinspectiondetailController extends IpInspectionController{
     setupFirstRowHighlightClick(){
         $("#standardRemarkGridContainer").dxDataGrid('instance').selectRowsByIndexes(0); //bk 6/10/16 ID#32272
     }
+    //bk 10/18/2016 ID#32787//
+    createTimeStamp(){
+        var mL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        // var myText = $("#resultsMemo").GetText;
+       //  alert(myText);
+    function displayCurrentTime() {
+        var date = new Date();
+        var hours = date.getHours() > 12 ? date.getHours() - 12 : date.getHours();
+        var am_pm = date.getHours() >= 12 ? "PM" : "AM";
+        hours = ((hours < 10) ? ("0" + hours) : hours);
+        var minutes = date.getMinutes() < 10 ? "0" + date.getMinutes() : date.getMinutes();
+        var seconds = date.getSeconds() < 10 ? "0" + date.getSeconds() : date.getSeconds();
+        var time = hours + ":" + minutes + ":" + seconds + " " + am_pm;
+        return time;
+    };
+        var ct = new Date();
+        var timeStamp = mL[ct.getMonth()]+" "+ct.getDate()+", "+ct.getFullYear()+" at "+ displayCurrentTime();
+       // if ($("#resultsMemo").val() == null);
+        $("#resultsMemo").val(timeStamp+"\n"+$("#resultsMemo").val());
+      //  $("#resultsMemo").val($("#resultsMemo").val() + timeStamp.toString()); 
+    }
+
+    // getCursorPosition(){
+    //     alert();
+    // }
+    
+
 
     renderStandardRemarkGrid() {
 

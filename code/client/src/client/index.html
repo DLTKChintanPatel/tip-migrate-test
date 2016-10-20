@@ -27,7 +27,7 @@
 	}
 </style>
 <script>
-    var ipInspectionPostMessage = {
+ /*    var ipInspectionPostMessage = {
         loginID: "jdj",
         businessUnit: "ORA",
         orderNum: "JDJ100516-01",
@@ -48,12 +48,56 @@
         processCodes: null
     //    processCodes: ["PROCESS1", "PROCESS2"]
     };		
-
+*/
+   /*   var ipInspectionPostMessage = {
+        loginID: "jdj",
+        businessUnit: "ORA",
+        orderNum: "BKWORKORDER",
+		partNum: "JDJ3333",
+        operation: "INSP",
+        stepOrder: "0020",
+        subStepOrder: "1",
+        serials: ["1", "2", "3"],
+        ipType: "DEFAULT",
+        lotQty: "3",
+        location: "SWISS HQ",
+        factory: "FC 001",
+        workCenter: "WC100",
+        drawingRev: null,
+        releaseNum: null,
+        warehouse: null,
+        programCode: "PROGRAM",
+        processCodes: null
+    //    processCodes: ["PROCESS1", "PROCESS2"]
+    };
+   */ 
+    var ipInspectionPostMessage = {
+        loginID: "jdj",
+        businessUnit: "ORA",
+        orderNum: "33156 WORK ORDER ONE",
+		partNum: "33156 PART",
+        operation: "INSP",
+        stepOrder: "0022",
+        subStepOrder: "1",
+        serials: ["1", "2", "3","4"],
+        ipType: "DEFAULT",
+        lotQty: "4",
+        location: "SWISS HQ",
+        factory: "FC 001",
+        workCenter: "WC100",
+        drawingRev: null,
+        releaseNum: null,
+        warehouse: null,
+        programCode: "PROGRAM",
+        processCodes: null
+    //    processCodes: ["PROCESS1", "PROCESS2"]
+    };
+   
     var nonconformancePostMessage = {
         atRework: "N",
         businessUnit: "ORA",	
         operation: "INSP",
-        orderNum: "JDJ100516-01",
+        orderNum: "33156 WORK ORDER TWO",
         stepOrder: "20",
         subStepOrder: "1",
         serials: ["JDJ3333-015", "JDJ3333-016", "JDJ3333-017"],
