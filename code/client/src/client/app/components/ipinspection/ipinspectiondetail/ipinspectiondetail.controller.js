@@ -675,7 +675,7 @@ class IpinspectiondetailController extends IpInspectionController{
     validateOnePiecePerSerial(row){
         let ok = true;
         this.specificCriteriaDTOList.forEach(c =>{
-            if (row.serialNumber === c.serialNumber && ok && c.piece != row.piece){
+            if (row.serialNumber && c.serialNumber && (row.serialNumber === c.serialNumber) && ok && (c.piece != row.piece)) {
                 ok = false;
             }
         });
@@ -685,7 +685,7 @@ class IpinspectiondetailController extends IpInspectionController{
     validateOneSerialPerPiece(row){
         let ok = true;
         this.specificCriteriaDTOList.forEach(c =>{
-            if (c.piece === row.piece && ok && row.serialNumber != c.serialNumber){
+            if (row.serialNumber && c.serialNumber && (c.piece === row.piece) && ok && (row.serialNumber != c.serialNumber)) {
                 ok = false;
             }
         });
