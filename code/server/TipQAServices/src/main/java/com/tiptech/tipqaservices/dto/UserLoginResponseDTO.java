@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.util.StringUtils;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.Date;
 
 public class UserLoginResponseDTO extends BaseDTO {
 
@@ -19,6 +20,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String loginId;
     private String lastName;
     private String firstName;
+    private Date lastPasswordChangeDate;
     private Map securityGroupMap; //deprecated
     private Map menuAccessMap;
     private Map allowDenyMap;
@@ -205,5 +207,13 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setDefaultBU(String defaultBU) {
         this.defaultBU = defaultBU;
     }
-   
+
+    public Date getLastPasswordChangeDate() {
+        return lastPasswordChangeDate;
+    }
+
+    public void setLastPasswordChangeDate(Date lastPasswordChangeDate) {
+        this.lastPasswordChangeDate = lastPasswordChangeDate;
+    }
+       
 }
