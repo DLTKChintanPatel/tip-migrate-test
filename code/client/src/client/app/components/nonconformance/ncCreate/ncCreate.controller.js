@@ -61,9 +61,11 @@ class NcCreateController extends NonConformanceController {
             this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
             if (this.fromIP) {
                 this.isSerialized = this.ncParam.isSerialized;
+                this.NumberOfSerials = this.ncParam.traceableElements.length;
             } else {
                 if (this.ncSerial) {
                     this.isSerialized = this.ncSerial.length > 0;
+                    this.NumberOfSerials = this.ncSerial.length;
                 }
             }
             //JPC 3/7/16 ID#31955
@@ -1089,7 +1091,7 @@ class NcCreateController extends NonConformanceController {
     getAvailableNcTypes() {
         const ncRequestDTO = {
             "businessUnit": this.businessUnit,
-            "ncQty": this.ncData.ncQtyNc
+            "ncQty": this.NumberOfSerials
         };
         return this.ncCreateService.getAvailableNcTypes(ncRequestDTO);        
     } 
