@@ -36,6 +36,11 @@ public class MemoService {
         logger.debug("Getting memo text.");
         return getMemoText(req, businessUnit, false);
     }
+    
+    public MemoResponseDTO getMemoTextAudit(MemoRequestDTO req, String businessUnit) {
+        logger.debug("Getting memo text audit.");
+        return getMemoTextAuditData(req, businessUnit);
+    }
 
     public MemoResponseDTO getMemoText(MemoRequestDTO req, String businessUnit, boolean useHistory) {
 
@@ -43,6 +48,51 @@ public class MemoService {
         MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
         
 
+        if (memoTextIntfc != null && memoTextIntfc.getMemoText() != null) {
+            InputStream in = null;
+            try {
+                BeanUtils.copyProperties(memoResponseDTO, memoTextIntfc);
+                /**
+                 * Changing the code below to convert RTF to plain text. This
+                 * change is required till the RTF display is fixed. TODO !!! :
+                 * Remove the RTF Editor Kit usage as soon as we have a way to
+                 * display the RTF text. Do check out the rtfToHtml method below
+                 * - it does spit out html code.
+                 */
+                in = memoTextIntfc.getMemoText().getAsciiStream();
+
+                RTFEditorKit rtfParser = new RTFEditorKit();
+                Document document = rtfParser.createDefaultDocument();
+                rtfParser.read(in, document, 0);
+                String text = document.getText(0, document.getLength());
+                if (text.length() == 0) {
+                    StringWriter w = new StringWriter();
+                    IOUtils.copy(memoTextIntfc.getMemoText().getCharacterStream(), w);
+                    text = w.toString(); 
+                }
+                memoResponseDTO.setText(text);
+                //
+            } catch (Exception e) {
+                // add error handling
+                logger.error(e.getMessage(), e);
+            } finally {
+                if (in != null) {
+                    try {
+                        in.close();
+                    } catch (IOException ex) {
+                        logger.error(ex);
+                    }
+                }
+            }
+        }
+        return memoResponseDTO;
+    }
+    
+    public MemoResponseDTO getMemoTextAuditData(MemoRequestDTO req, String businessUnit) {
+
+        MemoTextIntfc memoTextIntfc = memosDAO.getMemoTextAuditData(businessUnit, req.getModuleType(), req.getrStatus(), req.getMtsn());
+        MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
+        
         if (memoTextIntfc != null && memoTextIntfc.getMemoText() != null) {
             InputStream in = null;
             try {

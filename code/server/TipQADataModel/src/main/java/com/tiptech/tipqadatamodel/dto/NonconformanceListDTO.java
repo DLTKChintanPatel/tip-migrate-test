@@ -30,6 +30,8 @@ public class NonconformanceListDTO {
     private Long ncQtyNc;
     private String ncSummary;  //JPC 3/9/16 ID#31952 Added ncSummary.
     private String ncWhoResp;  //mob 3/10/16 #31960: Added ncWhoResp
+    private Long ncsn;
+    private String activateDispositionManager;
     
 
     public NonconformanceListDTO(Object[] queryResponse){
@@ -50,6 +52,8 @@ public class NonconformanceListDTO {
         this.ncQtyNc = ((BigDecimal) queryResponse[12]).longValue();
         this.ncSummary = (String)queryResponse[13];  //JPC 3/9/16 ID#31952
         this.ncWhoResp = (String)queryResponse[14];
+        this.ncsn = ((BigDecimal) queryResponse[15]).longValue();
+        this.activateDispositionManager = (String)queryResponse[16]; 
     }
 
     public String getSn() {
@@ -170,5 +174,21 @@ public class NonconformanceListDTO {
 
     public void setNcWhoResp(String ncWhoResp) {
         this.ncWhoResp = ncWhoResp;
+    }
+    
+    public Long getNcsn() {
+        return ncsn;
+    }
+
+    public void setNcsn(Long ncsn) {
+        this.ncsn = ncsn;
+    }
+    
+    public String getActivateDispositionManager() {
+        return activateDispositionManager;
+    }
+
+    public void setActivateDispositionManager(String activateDispositionManager) {
+        this.activateDispositionManager = activateDispositionManager;
     }
 }
