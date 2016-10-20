@@ -243,11 +243,8 @@ REMOVE_ATTACHMENT = \FR Remove Attachment
 FILENAME = \FR Filename
 PROPRIETARY = \FR Proprietary 
 
-
-#index.html
-OPERATIONAL_CONFIGURATION = \FR Operational Configuration 
 WO_STATUS = \FR WO Status
-IFRAME_CLOSE = \FR Iframe Close
+
 
 #worklist.html
 WORKLIST = \FR Worklist
@@ -264,7 +261,7 @@ WORK_ORDER_STATUS = \FR Work Order Status
 ORDER_QTY = \FR Order Qty
 STEP = \FR Step
 WORKLIST = \FR Worklist
-OPERATION_CONFIGURATION = \FR Operational Configuration
+OPERATIONAL_CONFIGURATION = \FR Operational Configuration
 SELECT_LANGUAGE = \FR Select Language
 SELECT_BUSINESS_UNIT = \FR Select Business Unit
 CHANGE_LANGUAGE = \FR Change Language
