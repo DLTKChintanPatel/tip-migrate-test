@@ -70,7 +70,7 @@ public class NcTypeDAO extends BaseDAO {
         cr.add(Restrictions.eq("typeSrClass", "P"));
         
         if (ncQty != 1) {
-            cr.add(Restrictions.eq("activateDispostionManager", "F"));
+            cr.add(Restrictions.eq("activateDispositionManager", "F"));
         }
         
         return (List<NcType>) cr.list();

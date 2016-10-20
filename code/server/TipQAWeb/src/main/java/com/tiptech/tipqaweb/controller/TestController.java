@@ -146,7 +146,7 @@ public class TestController {
         this.receivingCommodityService = receivingCommodityService;
     }
     
-    public void setReceivingInspectionListingService(IPInspectionListingService ipInspectionListingService) {
+    public void setIPInspectionListingService(IPInspectionListingService ipInspectionListingService) {
         this.ipInspectionListingService = ipInspectionListingService;
     }
 }
