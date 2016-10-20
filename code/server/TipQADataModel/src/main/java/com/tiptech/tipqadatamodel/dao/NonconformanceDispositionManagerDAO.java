@@ -1,0 +1,432 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.NcDispManager;
+import com.tiptech.tipqadatamodel.domain.NcDispManagerHist;
+import com.tiptech.tipqadatamodel.dto.DispositionManagerRequestDTO;
+import java.util.Date;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author mwi
+ */
+
+@Repository
+@Transactional
+public class NonconformanceDispositionManagerDAO extends BaseDAO {
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    public List<NcDispManager> getDispositionManager(Long ncsn, String businessUnit) throws Exception{
+        Session session = sessionFactory.getCurrentSession();  
+        Criteria cr = session.createCriteria(NcDispManager.class);
+        
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        
+        return (List<NcDispManager>) cr.list();
+    }
+    
+    public List<NcDispManagerHist> getDispositionManagerAudit(Long ncsn, String businessUnit) throws Exception{
+        Session session = sessionFactory.getCurrentSession();  
+        Criteria cr = session.createCriteria(NcDispManagerHist.class);
+        
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        
+        return (List<NcDispManagerHist>) cr.list();
+    }
+    
+    public List<NcDispManager> insertDispositionManager(Long ncsn, String ncLetter, String ncLine, String businessUnit, String actionComplete, String inspectionComplete, Long revision, Long attachmentGrpActionNeeded, Long attachmentGrpActionTaken, String whoModified, String disposition, String taskCode, Long lineNumber) throws Exception{
+        Session session = sessionFactory.getCurrentSession(); 
+        Criteria cr = session.createCriteria(NcDispManager.class);
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("INSERT INTO NC_DISP_MANAGER ");
+        sql.append("(NCSN, NC_LETTER, NC_LINE, BUSINESS_UNIT, ACTION_COMPLETE, INSPECTION_COMPLETE, REVISION, ATTACHMENT_GRP_ACTION_NEEDED, ");
+        sql.append("ATTACHMENT_GRP_ACTION_TAKEN, WHO_MODIFIED, DATE_MODIFIED");
+        if (disposition != null){
+            sql.append(", LINE_NUMBER, DISPOSITION, TASK_CODE) ");
+        } else {
+            sql.append(") ");
+        } 
+        sql.append("SELECT :NCSN, :NC_LETTER, :NC_LINE, :BUSINESS_UNIT, :ACTION_COMPLETE, :INSPECTION_COMPLETE, :REVISION, ");
+        sql.append(":ATTACHMENT_GRP_ACTION_NEEDED, :ATTACHMENT_GRP_ACTION_TAKEN, :WHO_MODIFIED, :DATE_MODIFIED");
+        if (disposition != null){
+            sql.append(", :LINE_NUMBER, :DISPOSITION, :TASK_CODE FROM DUAL ");
+        } else {
+            sql.append(" FROM DUAL ");
+        }
+        if (ncLine.length() == 1) {
+            sql.append("WHERE NOT EXISTS (SELECT 1 FROM NC_DISP_MANAGER WHERE NCSN = :NCSN AND NC_LETTER = :NC_LINE AND BUSINESS_UNIT = :BUSINESS_UNIT)");
+        }
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("NC_LETTER", ncLetter);
+        query.setParameter("NC_LINE", ncLine);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("ACTION_COMPLETE", actionComplete);
+        query.setParameter("INSPECTION_COMPLETE", inspectionComplete);
+        query.setParameter("REVISION", revision);
+        query.setParameter("ATTACHMENT_GRP_ACTION_NEEDED", attachmentGrpActionNeeded);
+        query.setParameter("ATTACHMENT_GRP_ACTION_TAKEN", attachmentGrpActionTaken);
+        query.setParameter("WHO_MODIFIED", whoModified); 
+        Date date = dateUtils.getCurrentDBDate();
+        query.setParameter("DATE_MODIFIED", date);
+        if (disposition != null){
+            query.setParameter("LINE_NUMBER", lineNumber); 
+            query.setParameter("DISPOSITION", disposition);
+            query.setParameter("TASK_CODE", taskCode);    
+        }
+        
+        int recordsUpdated = query.executeUpdate();  
+        
+        if (recordsUpdated > 0) {
+            saveNcDispositionManagerHist(ncsn, ncLine, businessUnit);
+        }
+        
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        
+        return (List<NcDispManager>) cr.list();
+    }
+    
+    public List<NcDispManager> saveDispositionManager(DispositionManagerRequestDTO aRequest) throws Exception{
+        Session session = sessionFactory.getCurrentSession(); 
+        Criteria cr = session.createCriteria(NcDispManager.class);
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("UPDATE NC_DISP_MANAGER ");
+        sql.append("SET DISPOSITION = :DISPOSITION, ACTION_COMPLETE = :ACTION_COMPLETE, INSPECTION_COMPLETE = :INSPECTION_COMPLETE, ");
+        sql.append("REVISION = :REVISION, WHO_MODIFIED = :WHO_MODIFIED, DATE_MODIFIED = :DATE_MODIFIED, ");
+        sql.append("ATTACHMENT_GRP_ACTION_NEEDED = :ATTACHMENT_GRP_ACTION_NEEDED, ATTACHMENT_GRP_ACTION_TAKEN = :ATTACHMENT_GRP_ACTION_TAKEN, ");
+        sql.append("ACTION_NEEDED_MTSN = :ACTION_NEEDED_MTSN, ACTION_TAKEN_MTSN = :ACTION_TAKEN_MTSN, ");
+        if (aRequest.getUpdateDateActionCompleted() || aRequest.getDateActionCompleted() != null){
+            sql.append("DATE_ACTION_COMPLETED = :DATE_ACTION_COMPLETED, ");
+        } else {
+            sql.append("DATE_ACTION_COMPLETED = null, ");
+        }
+        if (aRequest.getUpdateDateInspected() || aRequest.getDateInspected() != null){
+            sql.append("DATE_INSPECTED = :DATE_INSPECTED, ");
+        } else {
+            sql.append("DATE_INSPECTED = null, ");
+        }
+        sql.append("ACTION_COMPLETED_BY = :ACTION_COMPLETED_BY, INSPECTED_BY = :INSPECTED_BY ");
+        sql.append("WHERE NCSN = :NCSN AND  NC_LINE = :NC_LINE AND BUSINESS_UNIT = :BUSINESS_UNIT");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("DISPOSITION", aRequest.getDisposition());
+        query.setParameter("ACTION_COMPLETE", aRequest.getActionComplete());
+        query.setParameter("ACTION_COMPLETED_BY", aRequest.getActionCompletedBy());
+        query.setParameter("INSPECTION_COMPLETE", aRequest.getInspectionComplete());
+        query.setParameter("INSPECTED_BY", aRequest.getInspectedBy());
+        query.setParameter("REVISION", aRequest.getRevision());
+        query.setParameter("WHO_MODIFIED", aRequest.getWhoModified()); 
+        Date date = dateUtils.getCurrentDBDate();
+        query.setParameter("DATE_MODIFIED", date);
+        query.setParameter("ATTACHMENT_GRP_ACTION_NEEDED", aRequest.getAttachmentGrpActionNeeded());
+        query.setParameter("ATTACHMENT_GRP_ACTION_TAKEN", aRequest.getAttachmentGrpActionTaken());
+        query.setParameter("ACTION_NEEDED_MTSN", aRequest.getActionNeededMtsn());
+        query.setParameter("ACTION_TAKEN_MTSN", aRequest.getActionTakenMtsn());
+        query.setParameter("NCSN", aRequest.getNcsn());
+        query.setParameter("NC_LINE", aRequest.getNcLine());
+        query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
+        
+        if (aRequest.getUpdateDateActionCompleted()){
+            query.setParameter("DATE_ACTION_COMPLETED", date);    
+        } else {
+            if (aRequest.getDateActionCompleted() != null){
+                query.setParameter("DATE_ACTION_COMPLETED", aRequest.getDateActionCompleted());
+            }
+        } 
+        
+        if (aRequest.getUpdateDateInspected()){
+            query.setParameter("DATE_INSPECTED", date);    
+        } else {
+            if (aRequest.getDateInspected() != null){
+                query.setParameter("DATE_INSPECTED", aRequest.getDateInspected());
+            }
+        }        
+               
+        int recordsUpdated = query.executeUpdate();  
+        
+        if (recordsUpdated > 0) {
+            saveNcDispositionManagerHist(aRequest.getNcsn(), aRequest.getNcLine(), aRequest.getBusinessUnit());
+        }
+                
+        cr.add(Restrictions.eq("businessUnit", aRequest.getBusinessUnit()));
+        cr.add(Restrictions.eq("ncsn", aRequest.getNcsn()));
+        
+        return (List<NcDispManager>) cr.list();
+    }
+    
+    private void saveNcDispositionManagerHist(Long ncsn, String ncLine, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession(); 
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("INSERT INTO NC_DISP_MANAGER_HIST ");
+        sql.append("(NCSN, NC_LETTER, NC_LINE, BUSINESS_UNIT, DISPOSITION, TASK_CODE, ACTION_COMPLETE, ACTION_COMPLETED_BY, ");
+        sql.append("DATE_ACTION_COMPLETED, INSPECTION_COMPLETE, INSPECTED_BY, DATE_INSPECTED, REVISION, ACTION_NEEDED_MTSN, ATTACHMENT_GRP_ACTION_NEEDED, ");
+        sql.append("ACTION_TAKEN_MTSN, ATTACHMENT_GRP_ACTION_TAKEN, WHO_MODIFIED, DATE_MODIFIED) ");
+        sql.append("SELECT NCSN, NC_LETTER, NC_LINE, BUSINESS_UNIT, DISPOSITION, TASK_CODE, ACTION_COMPLETE, ACTION_COMPLETED_BY, ");
+        sql.append("DATE_ACTION_COMPLETED, INSPECTION_COMPLETE, INSPECTED_BY, DATE_INSPECTED, REVISION, ACTION_NEEDED_MTSN, ATTACHMENT_GRP_ACTION_NEEDED, ");
+        sql.append("ACTION_TAKEN_MTSN, ATTACHMENT_GRP_ACTION_TAKEN, WHO_MODIFIED, DATE_MODIFIED ");
+        sql.append("FROM NC_DISP_MANAGER ");
+        sql.append("WHERE NCSN = :NCSN AND NC_LINE = :NC_LINE AND BUSINESS_UNIT = :BUSINESS_UNIT");
+            
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("NC_LINE", ncLine);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        
+        query.executeUpdate();
+    } 
+    
+    public List<NcDispManager> updateDispositionLine(Long ncsn, String ncLetter, String ncLine, String businessUnit, String actionComplete, String inspectionComplete, Long revision, Long attachmentGrpActionNeeded, Long attachmentGrpActionTaken, String whoModified, Long lineNumber, String taskCode, String disposition) throws Exception{
+        Session session = sessionFactory.getCurrentSession(); 
+        Criteria cr = session.createCriteria(NcDispManager.class);
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("UPDATE NC_DISP_MANAGER ");
+        sql.append("SET LINE_NUMBER = :LINE_NUMBER, NC_LINE = :NC_LINE, DISPOSITION = :DISPOSITION, TASK_CODE = :TASK_CODE, ");
+        sql.append("WHO_MODIFIED = :WHO_MODIFIED, DATE_MODIFIED = :DATE_MODIFIED, REVISION = :REVISION ");
+        sql.append("WHERE NCSN = :NCSN AND  NC_LETTER = :NC_LETTER AND BUSINESS_UNIT = :BUSINESS_UNIT");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("LINE_NUMBER", lineNumber);
+        query.setParameter("NC_LINE", ncLine);
+        query.setParameter("DISPOSITION", disposition);
+        query.setParameter("TASK_CODE", taskCode);
+        query.setParameter("WHO_MODIFIED", whoModified); 
+        Date date = dateUtils.getCurrentDBDate();
+        query.setParameter("DATE_MODIFIED", date);
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("NC_LETTER", ncLetter);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("REVISION", revision);
+        
+        int recordsUpdated = query.executeUpdate();  
+        
+        if (recordsUpdated > 0) {
+            saveNcDispositionManagerHist(ncsn, ncLine, businessUnit);
+        }
+                
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        
+        return (List<NcDispManager>) cr.list();
+    }
+    
+    public void insertDisposition(Long ncsn, String ncLetter, Long lineNumber, String businessUnit, String disposition, Long ncTransactSn, String whoModified, Long ncLetterOrd) throws Exception {
+        Session session = sessionFactory.getCurrentSession(); 
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("INSERT INTO NCLINE_D ");
+        sql.append("(NCSN, NC_LETTER, LINE_NUMBER, DISPOSITION, LOGINID, LINE_QTY, NDATE, NC_LETTER_ORD, POPUP_COMPLETE, ATTACHMENT_GRP, ");
+        sql.append("BUSINESS_UNIT, REVISION, IS_TEXT_REVISED, IS_POPUP_REVISED, IS_ATTACHMENT_REVISED, DETAIL_TASK_PLAN_REQ, IS_LETTER_DELETED, ");
+        sql.append("ATTACHMENT_GRP_INVESTIGATION, IS_INVEST_TEXT_REVISED, IS_INVEST_ATTACHMENT_REVISED) ");
+        sql.append("VALUES (:NCSN, :NC_LETTER, :LINE_NUMBER, :DISPOSITION, :WHO_MODIFIED, :LINE_QTY, :DATE_MODIFIED, :NC_LETTER_ORD, :POPUP_COMPLETE, :ATTACHMENT_GRP, ");
+        sql.append(":BUSINESS_UNIT, :REVISION, :IS_TEXT_REVISED, :IS_POPUP_REVISED, :IS_ATTACHMENT_REVISED, :DETAIL_TASK_PLAN_REQ, :IS_LETTER_DELETED, ");
+        sql.append(":ATTACHMENT_GRP_INVESTIGATION, :IS_INVEST_TEXT_REVISED, :IS_INVEST_ATTACHMENT_REVISED) ");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("NC_LETTER", ncLetter);
+        query.setParameter("LINE_NUMBER", lineNumber);
+        query.setParameter("DISPOSITION", disposition);
+        query.setParameter("WHO_MODIFIED", whoModified);
+        if (lineNumber == 1) {
+            query.setParameter("LINE_QTY", 1);        
+        } else {
+            query.setParameter("LINE_QTY", 0);
+        }
+        Date date = dateUtils.getCurrentDBDate();
+        query.setParameter("DATE_MODIFIED", date); 
+        query.setParameter("NC_LETTER_ORD", ncLetterOrd);
+        query.setParameter("POPUP_COMPLETE", "F");
+        query.setParameter("ATTACHMENT_GRP", 0);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("REVISION", 1);
+        query.setParameter("IS_TEXT_REVISED", "F");
+        query.setParameter("IS_POPUP_REVISED", "F");
+        query.setParameter("IS_ATTACHMENT_REVISED", "F");
+        query.setParameter("DETAIL_TASK_PLAN_REQ", "F");
+        query.setParameter("IS_LETTER_DELETED", "F");
+        query.setParameter("ATTACHMENT_GRP_INVESTIGATION", 0);
+        query.setParameter("IS_INVEST_TEXT_REVISED", "F");
+        query.setParameter("IS_INVEST_ATTACHMENT_REVISED", "F");
+        
+        int recordsUpdated = query.executeUpdate();  
+        
+        if (recordsUpdated > 0) {
+            insertDispositionHist(ncsn, ncLetter, lineNumber, businessUnit, disposition, whoModified, date, ncLetterOrd);
+            if (lineNumber == 1) {
+                insertDispositionSerial(ncsn, ncLetter, lineNumber, businessUnit, ncTransactSn);
+            }
+        }
+    }
+    
+    public void insertDispositionHist(Long ncsn, String ncLetter, Long lineNumber, String businessUnit, String disposition, String whoModified, Date date, Long ncLetterOrd) throws Exception {
+        Session session = sessionFactory.getCurrentSession(); 
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("INSERT INTO NCLINE_D_HIST ");
+        sql.append("(NCSN, NC_LETTER, LINE_NUMBER, DISPOSITION, LOGINID, LINE_QTY, NDATE, NC_LETTER_ORD, POPUP_COMPLETE, ATTACHMENT_GRP, ");
+        sql.append("BUSINESS_UNIT, REVISION, IS_TEXT_REVISED, IS_POPUP_REVISED, IS_ATTACHMENT_REVISED, DETAIL_TASK_PLAN_REQ, IS_LETTER_DELETED, ");
+        sql.append("ATTACHMENT_GRP_INVESTIGATION, IS_INVEST_TEXT_REVISED, IS_INVEST_ATTACHMENT_REVISED) ");
+        sql.append("VALUES (:NCSN, :NC_LETTER, :LINE_NUMBER, :DISPOSITION, :WHO_MODIFIED, :LINE_QTY, :DATE_MODIFIED, :NC_LETTER_ORD, :POPUP_COMPLETE, :ATTACHMENT_GRP, ");
+        sql.append(":BUSINESS_UNIT, :REVISION, :IS_TEXT_REVISED, :IS_POPUP_REVISED, :IS_ATTACHMENT_REVISED, :DETAIL_TASK_PLAN_REQ, :IS_LETTER_DELETED, ");
+        sql.append(":ATTACHMENT_GRP_INVESTIGATION, :IS_INVEST_TEXT_REVISED, :IS_INVEST_ATTACHMENT_REVISED) ");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("NC_LETTER", ncLetter);
+        query.setParameter("LINE_NUMBER", lineNumber);
+        query.setParameter("DISPOSITION", disposition);
+        query.setParameter("WHO_MODIFIED", whoModified);
+        if (lineNumber == 1) {
+            query.setParameter("LINE_QTY", 1);        
+        } else {
+            query.setParameter("LINE_QTY", 0);
+        }
+        query.setParameter("DATE_MODIFIED", date); 
+        query.setParameter("NC_LETTER_ORD", ncLetterOrd);
+        query.setParameter("POPUP_COMPLETE", "F");
+        query.setParameter("ATTACHMENT_GRP", 0);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("REVISION", 1);
+        query.setParameter("IS_TEXT_REVISED", "F");
+        query.setParameter("IS_POPUP_REVISED", "F");
+        query.setParameter("IS_ATTACHMENT_REVISED", "F");
+        query.setParameter("DETAIL_TASK_PLAN_REQ", "F");
+        query.setParameter("IS_LETTER_DELETED", "F");
+        query.setParameter("ATTACHMENT_GRP_INVESTIGATION", 0);
+        query.setParameter("IS_INVEST_TEXT_REVISED", "F");
+        query.setParameter("IS_INVEST_ATTACHMENT_REVISED", "F");
+        
+        query.executeUpdate();    
+    }
+    
+    public void insertDispositionSerial(Long ncsn, String ncLetter, Long lineNumber, String businessUnit, Long ncTransactSn) throws Exception {
+        Session session = sessionFactory.getCurrentSession(); 
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("INSERT INTO NC_SERIAL_DISP ");
+        sql.append("(NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT, NC_TRANSACT_SN, QUANTITY) ");
+        sql.append("VALUES (:NCSN, :NC_LETTER, :LINE_NUMBER, :BUSINESS_UNIT, :NC_TRANSACT_SN, :QUANTITY) ");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("NC_LETTER", ncLetter);
+        query.setParameter("LINE_NUMBER", lineNumber);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("NC_TRANSACT_SN", ncTransactSn);
+        query.setParameter("QUANTITY", 1);
+                
+        query.executeUpdate();    
+    }
+    
+    public void insertNcLineCls(Long ncsn, String ncLetter, Long lineNumber, String businessUnit, String whoModified, Long ncLetterOrd) throws Exception {
+        Session session = sessionFactory.getCurrentSession(); 
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("INSERT INTO NCLINE_CLS ");
+        sql.append("(NCSN, NC_LETTER, LINE_NUMBER, PHYSICAL_QTY, CLOSE_MTSN, LOGINID, NDATE, POPUP_LN_COMPLETE, NC_LETTER_ORD, POPUP_COMPLETE, ATTACHMENT_GRP, ");
+        sql.append("BUSINESS_UNIT, REVISION, IS_TEXT_REVISED, IS_POPUP_REVISED, IS_ATTACHMENT_REVISED, IS_LETTER_DELETED) ");
+        sql.append("SELECT :NCSN, :NC_LETTER, :LINE_NUMBER, :PHYSICAL_QTY, :CLOSE_MTSN, :WHO_MODIFIED, :DATE_MODIFIED, :POPUP_LN_COMPLETE, :NC_LETTER_ORD, :POPUP_COMPLETE, :ATTACHMENT_GRP, ");
+        sql.append(":BUSINESS_UNIT, :REVISION, :IS_TEXT_REVISED, :IS_POPUP_REVISED, :IS_ATTACHMENT_REVISED, :IS_LETTER_DELETED FROM DUAL ");
+        sql.append("WHERE NOT EXISTS (SELECT 1 FROM NCLINE_CLS WHERE NCSN = :NCSN AND NC_LETTER = :NC_LETTER AND LINE_NUMBER = :LINE_NUMBER AND BUSINESS_UNIT = :BUSINESS_UNIT)");
+                
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("NC_LETTER", ncLetter);
+        query.setParameter("LINE_NUMBER", lineNumber);
+        query.setParameter("PHYSICAL_QTY", 0);
+        query.setParameter("CLOSE_MTSN", 0);
+        query.setParameter("WHO_MODIFIED", whoModified);
+        Date date = dateUtils.getCurrentDBDate();
+        query.setParameter("DATE_MODIFIED", date); 
+        query.setParameter("POPUP_LN_COMPLETE", "F");
+        query.setParameter("NC_LETTER_ORD", ncLetterOrd);
+        query.setParameter("POPUP_COMPLETE", "F");
+        query.setParameter("ATTACHMENT_GRP", 0);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("REVISION", 1);
+        query.setParameter("IS_TEXT_REVISED", "F");
+        query.setParameter("IS_POPUP_REVISED", "F");
+        query.setParameter("IS_ATTACHMENT_REVISED", "F");
+        query.setParameter("IS_LETTER_DELETED", "F");
+        
+        int recordsUpdated = query.executeUpdate();  
+        
+        if (recordsUpdated > 0) {
+            insertNcLineClsHist(ncsn, ncLetter, lineNumber, businessUnit, whoModified, date, ncLetterOrd);
+        }
+    }
+    
+    public void insertNcLineClsHist(Long ncsn, String ncLetter, Long lineNumber, String businessUnit, String whoModified, Date date, Long ncLetterOrd) throws Exception {
+        Session session = sessionFactory.getCurrentSession(); 
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("INSERT INTO NCLINE_CLS_HIST ");
+        sql.append("(NCSN, NC_LETTER, LINE_NUMBER, PHYSICAL_QTY, CLOSE_MTSN, LOGINID, NDATE, POPUP_LN_COMPLETE, NC_LETTER_ORD, POPUP_COMPLETE, ATTACHMENT_GRP, ");
+        sql.append("BUSINESS_UNIT, REVISION, IS_TEXT_REVISED, IS_POPUP_REVISED, IS_ATTACHMENT_REVISED, IS_LETTER_DELETED) ");
+        sql.append("VALUES (:NCSN, :NC_LETTER, :LINE_NUMBER, :PHYSICAL_QTY, :CLOSE_MTSN, :WHO_MODIFIED, :DATE_MODIFIED, :POPUP_LN_COMPLETE, :NC_LETTER_ORD, :POPUP_COMPLETE, :ATTACHMENT_GRP, ");
+        sql.append(":BUSINESS_UNIT, :REVISION, :IS_TEXT_REVISED, :IS_POPUP_REVISED, :IS_ATTACHMENT_REVISED, :IS_LETTER_DELETED) ");
+                
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("NC_LETTER", ncLetter);
+        query.setParameter("LINE_NUMBER", lineNumber);
+        query.setParameter("PHYSICAL_QTY", 0);
+        query.setParameter("CLOSE_MTSN", 0);
+        query.setParameter("WHO_MODIFIED", whoModified);
+        query.setParameter("DATE_MODIFIED", date); 
+        query.setParameter("POPUP_LN_COMPLETE", "F");
+        query.setParameter("NC_LETTER_ORD", ncLetterOrd);
+        query.setParameter("POPUP_COMPLETE", "F");
+        query.setParameter("ATTACHMENT_GRP", 0);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("REVISION", 1);
+        query.setParameter("IS_TEXT_REVISED", "F");
+        query.setParameter("IS_POPUP_REVISED", "F");
+        query.setParameter("IS_ATTACHMENT_REVISED", "F");
+        query.setParameter("IS_LETTER_DELETED", "F");
+        
+        query.executeUpdate();  
+    }
+    
+    public long getNcLetterOrd(long ncsn, String ncLetter, long lineNumber, String businessUnit) throws Exception {
+        Session session = sessionFactory.getCurrentSession(); 
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("SELECT NC_LETTER_ORD ");
+        sql.append("FROM NCLINE_D ");
+        sql.append("WHERE NCSN = :NCSN AND NC_LETTER = :NC_LETTER ");
+        sql.append("AND LINE_NUMBER = :LINE_NUMBER AND BUSINESS_UNIT = :BUSINESS_UNIT");
+                
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("NC_LETTER", ncLetter);
+        query.setParameter("LINE_NUMBER", lineNumber);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        
+        Number result = (Number) query.uniqueResult();
+        
+        return result.longValue();
+    }
+}

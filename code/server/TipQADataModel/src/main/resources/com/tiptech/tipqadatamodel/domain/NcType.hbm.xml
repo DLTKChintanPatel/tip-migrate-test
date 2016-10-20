@@ -1924,5 +1924,11 @@
     <property name="activateOutboundWorkflow" type="string">
       <column length="1" name="ACTIVATE_OUTBOUND_WORKFLOW" not-null="true"/>
     </property>
+    <property name="activateDispositionManager" type="string">
+      <column length="1" name="ACTIVATE_DISPOSITION_MANAGER" not-null="true"/>
+    </property>
+    <property name="dfltDispMngDispCode" type="string">
+      <column length="3" name="DFLT_DISP_MNG_DISP_CODE"/>
+    </property>
   </class>
 </hibernate-mapping>

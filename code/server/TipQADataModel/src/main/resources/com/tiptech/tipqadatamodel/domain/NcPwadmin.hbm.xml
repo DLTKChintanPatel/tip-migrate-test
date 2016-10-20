@@ -248,5 +248,11 @@
     <property name="alwEditWoRevCls" type="string">
       <column length="1" name="ALW_EDIT_WO_REV_CLS" not-null="true"/>
     </property>
+    <property name="allowMarkDispActionComp" type="string">
+      <column length="1" name="ALLOW_MARK_DISP_ACTION_COMP" not-null="true"/>
+    </property>
+    <property name="allowMarkDispInspectComp" type="string">
+      <column length="1" name="ALLOW_MARK_DISP_INSPECT_COMP" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>

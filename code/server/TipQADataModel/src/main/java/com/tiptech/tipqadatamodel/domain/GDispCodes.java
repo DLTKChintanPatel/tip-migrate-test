@@ -25,30 +25,30 @@ public class GDispCodes  implements java.io.Serializable {
     }
 
 	
-    public GDispCodes(long GDispCodesPk, String disCode, String forceFailChain, String RStatus, String businessUnit, String forcePopupComplete, String promptForConfigUpdate, String deviceHistoryCheck, String useForRework) {
-        this.GDispCodesPk = GDispCodesPk;
-        this.disCode = disCode;
-        this.forceFailChain = forceFailChain;
-        this.RStatus = RStatus;
-        this.businessUnit = businessUnit;
-        this.forcePopupComplete = forcePopupComplete;
-        this.promptForConfigUpdate = promptForConfigUpdate;
-        this.deviceHistoryCheck = deviceHistoryCheck;
-        this.useForRework = useForRework;
-    }
-    public GDispCodes(long GDispCodesPk, String disCode, String disLongDesc, String mrpDisCode, String forceFailChain, String RStatus, String businessUnit, String forcePopupComplete, String promptForConfigUpdate, String deviceHistoryCheck, String useForRework) {
-       this.GDispCodesPk = GDispCodesPk;
-       this.disCode = disCode;
-       this.disLongDesc = disLongDesc;
-       this.mrpDisCode = mrpDisCode;
-       this.forceFailChain = forceFailChain;
-       this.RStatus = RStatus;
-       this.businessUnit = businessUnit;
-       this.forcePopupComplete = forcePopupComplete;
-       this.promptForConfigUpdate = promptForConfigUpdate;
-       this.deviceHistoryCheck = deviceHistoryCheck;
-       this.useForRework = useForRework;
-    }
+    //public GDispCodes(long GDispCodesPk, String disCode, String forceFailChain, String RStatus, String businessUnit, String forcePopupComplete, String promptForConfigUpdate, String deviceHistoryCheck, String useForRework) {
+    //    this.GDispCodesPk = GDispCodesPk;
+    //    this.disCode = disCode;
+    //    this.forceFailChain = forceFailChain;
+    //    this.RStatus = RStatus;
+    //    this.businessUnit = businessUnit;
+    //    this.forcePopupComplete = forcePopupComplete;
+    //    this.promptForConfigUpdate = promptForConfigUpdate;
+    //    this.deviceHistoryCheck = deviceHistoryCheck;
+    //    this.useForRework = useForRework;
+    //}
+    //public GDispCodes(long GDispCodesPk, String disCode, String disLongDesc, String mrpDisCode, String forceFailChain, String RStatus, String businessUnit, String forcePopupComplete, String promptForConfigUpdate, String deviceHistoryCheck, String useForRework) {
+    //   this.GDispCodesPk = GDispCodesPk;
+    //   this.disCode = disCode;
+    //   this.disLongDesc = disLongDesc;
+    //   this.mrpDisCode = mrpDisCode;
+    //   this.forceFailChain = forceFailChain;
+    //   this.RStatus = RStatus;
+    //   this.businessUnit = businessUnit;
+    //   this.forcePopupComplete = forcePopupComplete;
+    //   this.promptForConfigUpdate = promptForConfigUpdate;
+    //   this.deviceHistoryCheck = deviceHistoryCheck;
+    //   this.useForRework = useForRework;
+    //}
    
     public long getGDispCodesPk() {
         return this.GDispCodesPk;

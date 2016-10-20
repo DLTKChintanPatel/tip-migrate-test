@@ -1,0 +1,73 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import static com.tiptech.tipqadatamodel.dao.NonconformanceListDAO.logger;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import java.util.ArrayList;
+import java.util.List;
+import org.apache.logging.log4j.Level;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author mwi
+ */
+
+@Repository
+@Transactional
+public class DispositionCodesDAO {
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    public List<GDispCodes> getDispositionCodes(String aBusinessUnit, String aParentBusinessUnit, String useRelation, String aTypeCode) {
+        StringBuilder sql = new StringBuilder(2048);
+        
+        if ("T".equals(useRelation)) {
+            sql.append("SELECT GDC.* ");
+            sql.append("FROM G_DISP_CODES GDC, NC_TYP_DIS_CD_REL NC ");
+            sql.append("WHERE (GDC.DIS_CODE = NC.DIS_CODE) AND (GDC.R_STATUS = :RSTATUS) ");
+            sql.append("AND (GDC.BUSINESS_UNIT = NC.ORIG_BUSINESS_UNIT) ");
+            sql.append("AND NC.NC_TYPE = :NCTYPE ");
+            sql.append("AND GDC.BUSINESS_UNIT IN (:BU, :PBU) ");
+            sql.append("ORDER BY GDC.DIS_CODE");
+        } else {
+            sql.append("SELECT GDC.* ");
+            sql.append("FROM G_DISP_CODES GDC ");
+            sql.append("WHERE (GDC.R_STATUS = :RSTATUS) ");
+            sql.append("AND GDC.BUSINESS_UNIT IN (:BU, :PBU) ");
+            sql.append("ORDER BY GDC.DIS_CODE");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.addEntity(GDispCodes.class);
+        
+        if ("T".equals(useRelation)) {
+           query.setParameter("NCTYPE", aTypeCode);    
+        }
+        
+        query.setParameter("RSTATUS", "A");
+        query.setParameter("BU", aBusinessUnit);
+        query.setParameter("PBU", aParentBusinessUnit);
+        
+        logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
+        logger.log(Level.DEBUG, 
+            " BUSINESS_UNIT=" + aBusinessUnit + " MASTER_BUSINESS_UNIT =" + aParentBusinessUnit + " NC_TYPE =" + aTypeCode);
+        
+        List gdispcodes = query.list();
+        return gdispcodes;
+    }
+   
+}

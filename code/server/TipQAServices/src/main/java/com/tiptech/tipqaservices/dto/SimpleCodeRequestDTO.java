@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class SimpleCodeRequestDTO extends BaseDTO {
     private String loginid;
     private String businessUnit;
+    private String useRelation;
+    private String typeCode;
 
     public String getLoginid() {
         return loginid;
@@ -30,4 +32,21 @@ public class SimpleCodeRequestDTO extends BaseDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public String getUseRelation() {
+        return useRelation;
+    }
+
+    public void setUseRelation(String useRelation) {
+        this.useRelation = useRelation;
+    }
+
+    public String getTypeCode() {
+        return typeCode;
+    }
+
+    public void setTypeCode(String typeCode) {
+        this.typeCode = typeCode;
+    }
+    
 }
