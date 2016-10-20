@@ -61,8 +61,8 @@
                            ng-click="vm.setURL('app.nonconformance.nclist')"><div class="fixed-length" style="width:97px">{{vm.vari[0].NONCONFORMANCE }} </div></a>
                     </li>
                     <li role="presentation" class="nav-anchor">
-                        <a href="#" role="tab" data-toggle="tab" ng-attr-title="{{vm.vari[0].OPERATION_CONFIGURATION }}"
-                           ng-click="vm.setURL('app.traceableconfiguration.tclist')"><div class="fixed-length" style="width:147px">{{vm.vari[0].OPERATION_CONFIGURATION }}</div></a>
+                        <a href="#" role="tab" data-toggle="tab" ng-attr-title="{{vm.vari[0].OPERATIONAL_CONFIGURATION }}"
+                           ng-click="vm.setURL('app.traceableconfiguration.tclist')"><div class="fixed-length" style="width:147px">{{vm.vari[0].OPERATIONAL_CONFIGURATION }}</div></a>
                     </li>
                     <li role="presentation" class="nav-anchor">
                         <a href="#" role="tab" data-toggle="tab" ng-attr-title="{{vm.vari[0].IP_INSPECTION }}"
@@ -273,16 +273,17 @@
         </div>
     </div>
 </div>
+
 <!--Select Work Order Serials Modal-->
 <div class="modal fade" id="selectSerials" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 165px; width: 1018px; height: 515px;">
         <div class="modal-content" style="height: 100%;">
             <div class="modal-body">
                  <div>
-                    <div class="col-xs-8 h3" ng-attr-title="{{vm.vari[0].ASSIGN_SERIAL_NUMBER_TO_A_NONCONFORMANCE }}"> <div class="fixed-length" style="width: 626px;">Work Order - Serial Number Select</div></div>
+                    <div class="col-xs-8 h3" ng-attr-title="{{vm.vari[0].WORK_ORDER_SERIAL_NUMBER_SELECT }}"> <div class="fixed-length" style="width: 626px;">Work Order - Serial Number Select</div></div>
                     <div class="col-xs-4" style="margin-bottom:0">
                         <button class="btn btn-default pull-right" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbersSN()" ng-attr-title="{{vm.vari[0].ALL_SERIAL_NUMBERS }}">
-                        <div class="fixed-length" style="width: 130px;">  All Serial Numbers</div>
+                        <div class="fixed-length" style="width: 130px;">All Serial Numbers</div>
 
                         </button>
                     </div>
@@ -324,13 +325,13 @@
 <div class="modal fade" id="warnEmptySerials" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
     <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;">
-                The Traceability method for the associated Part Number requires serial numbers to be used, but no serial numbers are associated with this Work Order. 
-                <br/><br/>Do you still want to continue? 
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING_WHOLE }}">
+                {{vm.vari[0].SERIAL_SELECT_WARNING }} 
+                <br/><br/>{{DO_YOU_STILL_WANT_TO_CONTINUE}}
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary" type="button" ng-click="vm.warningYes()">Yes</button>
-                <button class="btn btn-primary" type="button" ng-click="vm.warningNo()">No</button>
+                <button class="btn btn-primary" type="button" ng-click="vm.warningYes()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES }}</div></button>
+                <button class="btn btn-primary" type="button" ng-click="vm.warningNo()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO }}</div></button>
             </div>
         </div>
     </div>
