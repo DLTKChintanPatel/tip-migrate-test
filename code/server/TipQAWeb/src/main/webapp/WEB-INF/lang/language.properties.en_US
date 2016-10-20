@@ -243,11 +243,7 @@ REMOVE_ATTACHMENT =  Remove Attachment
 FILENAME = Filename
 PROPRIETARY = Proprietary 
 
-
-#index.html
-OPERATIONAL_CONFIGURATION = Operational Configuration 
 WO_STATUS = WO Status
-IFRAME_CLOSE = Iframe Close
 
 #worklist.html
 WORKLIST = Worklist
@@ -278,3 +274,6 @@ CONFIRM_PASSWORD = Confirm Password
 REQUIRED_MUST_MATCH_NEW_PASSWORD = Required, must match new password
 THIS_IS_A_VERIFICATION_MESSAGE = This is a verification message
 LOGOUT = Logout
+SERIAL_SELECT_WARNING_WHOLE = The Traceability method for the associated Part Number requires serial numbers to be used, but no serial numbers are associated with this Work Order. Do you still want to continue?
+SERIAL_SELECT_WARNING = The Traceability method for the associated Part Number requires serial numbers to be used, but no serial numbers are associated with this Work Order.
+DO_YOU_STILL_WANT_TO_CONTINUE = Do you still want to continue? 
