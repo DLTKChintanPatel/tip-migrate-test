@@ -406,61 +406,62 @@ public class InspectionService {
                 long sampleSize = dto.getSampleSize() == 0 ? 1 : dto.getSampleSize();
                 IpNumResult ipNumResult = null;
                 List<String> serials = new ArrayList();
-                Boolean fillSerialNumber = false;
+//                Boolean fillSerialNumber = false;
                 String serialnum = "";
                 if ("T".equalsIgnoreCase(ipType.getRequireSerialMeasurements()) 
                         && (inspectionListingRequestDTO.getSerials().length == 1 
                             || ((inspectionListingRequestDTO.getSerials().length > 1) && (ipRecord.getLotQty().compareTo(BigDecimal.valueOf(sampleSize)) == 0)))) {
                     Collections.addAll(serials, inspectionListingRequestDTO.getSerials());
                     Collections.sort(serials);       
-                    fillSerialNumber = true;
+//                    fillSerialNumber = true;
                 }
-                switch (dto.getPreloadQtyType()) {
-                    case "1":
-                        //Per jmw there "1" can't work in WEB serialized, because we need the correlation between Serials and pass/fail. See above comment. 
-                        if (inspectionResponseDTO.getSerialList() != null && inspectionResponseDTO.getSerialList().size() > 0) {
-                            //Let case "M" run instead. 
-                        } else {
-                            if (fillSerialNumber) {
-                                serialnum = serials.get(0);
-                            }
-                            ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, inspectionResponseDTO.getIpsn(), 0, displayNum++);
-                            critList.add(mergeBackIpNumResult(dto, ipNumResult));
-                            break;
-                        }
-                    case "M":
-                        numRows = sampleSize;
-                        for (int i = 1; i <= numRows; i++) {
-                            if (fillSerialNumber) {
-                                if ((i-1) >= serials.size()){
-                                    serialnum = "";
-                                } else {
-                                    serialnum = serials.get(i-1);
-                                }
-                            }
-                            ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, inspectionResponseDTO.getIpsn(), i, displayNum++);
-                            critList.add(mergeBackIpNumResult(dto, ipNumResult));
-                        }
-                        break;
-                    case "S":
-                        numRows = dto.getNumberRowsPerPiece() == 0 ? 1 : dto.getNumberRowsPerPiece();
-                        for (int i = 1; i <= sampleSize; i++) {
-                            if (fillSerialNumber) {
-                                if ((i-1) >= serials.size()){
-                                    serialnum = "";
-                                } else {
-                                    serialnum = serials.get(i-1);
-                                }
-                            }                            
-                            for (int j = 1; j <= numRows; j++) {
-                                ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, inspectionResponseDTO.getIpsn(), i, displayNum++);
-                                critList.add(mergeBackIpNumResult(dto, ipNumResult));
-                            }
-                        }
-                        break;
-                    default:
-                        break;
-                }
+//                switch (dto.getPreloadQtyType()) {
+//                    case "1":
+//                        //Per jmw there "1" can't work in WEB serialized, because we need the correlation between Serials and pass/fail. See above comment. 
+//                        if (inspectionResponseDTO.getSerialList() != null && inspectionResponseDTO.getSerialList().size() > 0) {
+//                            //Let case "M" run instead. 
+//                        } else {
+//                            if (fillSerialNumber) {
+//                                serialnum = serials.get(0);
+//                            }
+//                            ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, inspectionResponseDTO.getIpsn(), 0, displayNum++);
+//                            critList.add(mergeBackIpNumResult(dto, ipNumResult));
+//                            break;
+//                        }
+//                    case "M":
+//                        numRows = sampleSize;
+//                        for (int i = 1; i <= numRows; i++) {
+//                            if (fillSerialNumber) {
+//                                if ((i-1) >= serials.size()){
+//                                    serialnum = "";
+//                                } else {
+//                                    serialnum = serials.get(i-1);
+//                                }
+//                            }
+//                            ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, inspectionResponseDTO.getIpsn(), i, displayNum++);
+//                            critList.add(mergeBackIpNumResult(dto, ipNumResult));
+//                        }
+//                        break;
+//                    case "S":
+//                        numRows = dto.getNumberRowsPerPiece() == 0 ? 1 : dto.getNumberRowsPerPiece();
+//                        for (int i = 1; i <= sampleSize; i++) {
+//                            if (fillSerialNumber) {
+//                                if ((i-1) >= serials.size()){
+//                                    serialnum = "";
+//                                } else {
+//                                    serialnum = serials.get(i-1);
+//                                }
+//                            }                            
+//                            for (int j = 1; j <= numRows; j++) {
+//                                ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, inspectionResponseDTO.getIpsn(), i, displayNum++);
+//                                critList.add(mergeBackIpNumResult(dto, ipNumResult));
+//                            }
+//                        }
+//                        break;
+//                    default:
+//                        break;
+//                }
+                critList.addAll(generateRequiredMeasurementRows(dto, serials, inspectionResponseDTO.getIpsn()));
             }
             inspectionResponseDTO.setSpecificCriteriaDTOList(critList);
 
@@ -470,6 +471,92 @@ public class InspectionService {
             }
         }
     }
+
+    private List<InspectionSaveCritDTO> generateRequiredMeasurementRows(
+            InspectionCriteriaDTO inputInspectionCriteriaDTO, 
+            List<String> serialsList,
+            long ipsn
+    ) throws Exception {
+        //Loop based on number of samples. 
+        /*  “Piece” will start out a 001 and increment, 002, 003, 004, etc. as needed. If the inspection only has 
+         one serial number and the ipTypeDBObj value require_serial_measurements is set to 'T' then auto fill the serial number column with the Serial Number   
+         1)	If w/o is serialized and inspection qty is >1, then all criteria shall load with 1 row per sample size as a minimum.
+         2)	If w/o is serialized and inspection qty is >1, then all criteria with a “specified number of rows per piece” will add additional rows in addition to the rows above. (5 piece sample with 2 rows per = 10 rows total)
+         3)	If the w/o is non-serialized, then we load the criteria based on the “Preload Data Capture Grid” settings from the Criteria.            
+         4) IF the w/o is non-serialized, then when the criteria Preload Type is 1, do not populate the piece field. 
+         */
+        long numRows = 1;
+        long displayNum = ((inputInspectionCriteriaDTO.getRowOrder() == 0) ? 1 : inputInspectionCriteriaDTO.getRowOrder());
+        long sampleSize = ((inputInspectionCriteriaDTO.getSampleSize() == 0) ? 1 : inputInspectionCriteriaDTO.getSampleSize());
+        
+        boolean fillSerialNumber = ((serialsList != null && serialsList.size() > 0) ? true : false);
+        String serialnum = "";
+
+        List<InspectionSaveCritDTO> critList = new ArrayList();
+        InspectionCriteriaDTO dto = new InspectionCriteriaDTO();
+        BeanUtils.copyProperties(dto, inputInspectionCriteriaDTO);
+        IpNumResult ipNumResult = null;
+        switch (inputInspectionCriteriaDTO.getPreloadQtyType()) {
+            case "1":
+                //Per jmw there "1" can't work in WEB serialized, because we need the correlation between Serials and pass/fail. See above comment. 
+                if (serialsList != null && serialsList.size() > 0) {
+                    //Let case "M" run instead. 
+                } else {
+                    ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, ipsn, 0, displayNum++);
+                    InspectionSaveCritDTO c = new InspectionSaveCritDTO();
+                    BeanUtils.copyProperties(c, dto);
+                    BeanUtils.copyProperties(c, ipNumResult);
+                    c.setRowOrder(ipNumResult.getDisplayNumber());
+                    c.setSerialNumber(ipNumResult.getSerialNum());
+                    critList.add(c);
+                    break;
+                }
+            case "M":
+                numRows = sampleSize;
+                for (int i = 1; i <= numRows; i++) {
+                    if (fillSerialNumber) {
+                        if ((i-1) >= serialsList.size()){
+                            serialnum = "";
+                        } else {
+                            serialnum = serialsList.get(i-1);
+                        }
+                    }                        
+                    ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, ipsn, i, displayNum++);
+                    InspectionSaveCritDTO c = new InspectionSaveCritDTO();
+                    BeanUtils.copyProperties(c, dto);
+                    BeanUtils.copyProperties(c, ipNumResult);
+                    c.setRowOrder(ipNumResult.getDisplayNumber());
+                    c.setSerialNumber(ipNumResult.getSerialNum());
+                    critList.add(c);
+                }
+                break;
+            case "S":
+                numRows = dto.getNumberRowsPerPiece() == 0 ? 1 : dto.getNumberRowsPerPiece();
+                for (int i = 1; i <= sampleSize; i++) {
+                    if (fillSerialNumber) {
+                        if ((i-1) >= serialsList.size()){
+                            serialnum = "";
+                        } else {
+                            serialnum = serialsList.get(i-1);
+                        }
+                    }                         
+                    for (int j = 1; j <= numRows; j++) {
+                        ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, ipsn, i, displayNum++);
+                        InspectionSaveCritDTO c = new InspectionSaveCritDTO();
+                        BeanUtils.copyProperties(c, dto);
+                        BeanUtils.copyProperties(c, ipNumResult);
+                        c.setRowOrder(ipNumResult.getDisplayNumber());
+                        c.setSerialNumber(ipNumResult.getSerialNum());
+                        critList.add(c);
+                    }
+                }
+                break;
+            default:
+                break;
+        }
+        return critList;
+    }
+    
 
     private IpNumResult AppendMeasurement(InspectionCriteriaDTO dto, IpNumResult ipNumResult, String serial, long ipsn, int piece, long displayNum) throws Exception {
         ipNumResult = new IpNumResult();
@@ -718,7 +805,9 @@ public class InspectionService {
         for (InspectionCriteriaDTO inspectionCriteriaDTO : inspectionCriteriaDTOList) {
             boolean measurementWasFound = false;
             for (IpNumResult ipNumResult : ipNumResultList) {
-                if (inspectionCriteriaDTO.getCritCode().equals(ipNumResult.getCritCode()) && inspectionCriteriaDTO.getCritSN().equals(ipNumResult.getCritSn()) && inspectionCriteriaDTO.getCritType().equals(ipNumResult.getCritType())) {
+                if (inspectionCriteriaDTO.getCritCode().equals(ipNumResult.getCritCode()) && 
+                        inspectionCriteriaDTO.getCritSN().equals(ipNumResult.getCritSn()) && 
+                        inspectionCriteriaDTO.getCritType().equals(ipNumResult.getCritType())) {
                     measurementWasFound = true;
                     InspectionCriteriaDTO inspectionCriteriaWithMeasurementDTO = new InspectionCriteriaDTO();
                     BeanUtils.copyProperties(inspectionCriteriaWithMeasurementDTO, inspectionCriteriaDTO);
@@ -726,9 +815,7 @@ public class InspectionService {
                     inspectionCriteriaWithMeasurementDTO.setSerialNumber(ipNumResult.getSerialNum());
 
 //                    inspectionCriteriaWithMeasurementDTO.setRowOrder(ipNumResult.getDisplayNumber() == null ? rowOrder :ipNumResult.getDisplayNumber());
-                    inspectionCriteriaWithMeasurementDTO.setRowOrder(rowOrder);
-                    rowOrder++;
-
+                    inspectionCriteriaWithMeasurementDTO.setRowOrder(rowOrder++);
                     criteriaAndMeasurementCombinedList.add(inspectionCriteriaWithMeasurementDTO);
                 }
             }
@@ -1502,86 +1589,84 @@ public class InspectionService {
         long displayNum = inspectionSaveCritDTO.getRowOrder() == 0 ? 1 : inspectionSaveCritDTO.getRowOrder();
         long sampleSize = inspectionSaveCritDTO.getSampleSize() == 0 ? 1 : inspectionSaveCritDTO.getSampleSize();
         List<String> serials = new ArrayList();
-        Boolean fillSerialNumber = false;
-        String serialnum = "";
+//        Boolean fillSerialNumber = false;
+//        String serialnum = "";
         if ("T".equalsIgnoreCase(insertCommonCriteriaRequestDTO.getRequireSerialMeasurements()) && (insertCommonCriteriaRequestDTO.getSerialNumbers().size() == 1 
                 || ((insertCommonCriteriaRequestDTO.getSerialNumbers().size() > 1) && (insertCommonCriteriaRequestDTO.getLotQty().compareTo(BigDecimal.valueOf(sampleSize)) == 0)))) {
             for (SerialNumberSaveDTO sn : insertCommonCriteriaRequestDTO.getSerialNumbers()) {
                 serials.add(sn.getSerialNum());
             }
             Collections.sort(serials);       
-            fillSerialNumber = true;
+//            fillSerialNumber = true;
         }          
-//            if (saveInspectionRowRequestDTO.getSerialNumbers().size() == 1) {
-//                serial = saveInspectionRowRequestDTO.getSerialNumbers().get(0).getSerialNum();
-//            }
-        List<InspectionSaveCritDTO> critList = new ArrayList();
-        InspectionCriteriaDTO dto = new InspectionCriteriaDTO();
-        BeanUtils.copyProperties(dto, inspectionSaveCritDTO);
-        switch (inspectionSaveCritDTO.getPreloadQtyType()) {
-            case "1":
-                //Per jmw there "1" can't work in WEB serialized, because we need the correlation between Serials and pass/fail. See above comment. 
-                if (insertCommonCriteriaRequestDTO.getSerialNumbers().size() > 0) {
-                    //Let case "M" run instead. 
-                } else {
-                    if (fillSerialNumber) {
-                        serialnum = serials.get(0);
-                    }                        
-                    ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, insertCommonCriteriaRequestDTO.getIpsn(), 0, displayNum++);
-                    InspectionSaveCritDTO c = new InspectionSaveCritDTO();
-                    BeanUtils.copyProperties(c, dto);
-                    BeanUtils.copyProperties(c, ipNumResult);
-                    c.setRowOrder(ipNumResult.getDisplayNumber());
-                    c.setSerialNumber(ipNumResult.getSerialNum());
-                    critList.add(c);
-                    break;
-                }
-            case "M":
-                numRows = sampleSize;
-                for (int i = 1; i <= numRows; i++) {
-                    if (fillSerialNumber) {
-                        if ((i-1) >= serials.size()){
-                            serialnum = "";
-                        } else {
-                            serialnum = serials.get(i-1);
-                        }
-                    }                        
-                    ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, insertCommonCriteriaRequestDTO.getIpsn(), i, displayNum++);
-                    InspectionSaveCritDTO c = new InspectionSaveCritDTO();
-                    BeanUtils.copyProperties(c, dto);
-                    BeanUtils.copyProperties(c, ipNumResult);
-                    c.setRowOrder(ipNumResult.getDisplayNumber());
-                    c.setSerialNumber(ipNumResult.getSerialNum());
-                    critList.add(c);
-                }
-                break;
-            case "S":
-                numRows = dto.getNumberRowsPerPiece() == 0 ? 1 : dto.getNumberRowsPerPiece();
-                for (int i = 1; i <= sampleSize; i++) {
-                    if (fillSerialNumber) {
-                        if ((i-1) >= serials.size()){
-                            serialnum = "";
-                        } else {
-                            serialnum = serials.get(i-1);
-                        }
-                    }                         
-                    for (int j = 1; j <= numRows; j++) {
-                        ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, insertCommonCriteriaRequestDTO.getIpsn(), i, displayNum++);
-                        InspectionSaveCritDTO c = new InspectionSaveCritDTO();
-                        BeanUtils.copyProperties(c, dto);
-                        BeanUtils.copyProperties(c, ipNumResult);
-                        c.setRowOrder(ipNumResult.getDisplayNumber());
-                        c.setSerialNumber(ipNumResult.getSerialNum());
-                        critList.add(c);
-                    }
-                }
-                break;
-            default:
-                break;
-        }
+
+//        List<InspectionSaveCritDTO> critList = new ArrayList();
+//        InspectionCriteriaDTO dto = new InspectionCriteriaDTO();
+//        BeanUtils.copyProperties(dto, inspectionSaveCritDTO);
+//        switch (inspectionSaveCritDTO.getPreloadQtyType()) {
+//            case "1":
+//                //Per jmw there "1" can't work in WEB serialized, because we need the correlation between Serials and pass/fail. See above comment. 
+//                if (insertCommonCriteriaRequestDTO.getSerialNumbers().size() > 0) {
+//                    //Let case "M" run instead. 
+//                } else {
+//                    if (fillSerialNumber) {
+//                        serialnum = serials.get(0);
+//                    }                        
+//                    ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, insertCommonCriteriaRequestDTO.getIpsn(), 0, displayNum++);
+//                    InspectionSaveCritDTO c = new InspectionSaveCritDTO();
+//                    BeanUtils.copyProperties(c, dto);
+//                    BeanUtils.copyProperties(c, ipNumResult);
+//                    c.setRowOrder(ipNumResult.getDisplayNumber());
+//                    c.setSerialNumber(ipNumResult.getSerialNum());
+//                    critList.add(c);
+//                    break;
+//                }
+//            case "M":
+//                numRows = sampleSize;
+//                for (int i = 1; i <= numRows; i++) {
+//                    if (fillSerialNumber) {
+//                        if ((i-1) >= serials.size()){
+//                            serialnum = "";
+//                        } else {
+//                            serialnum = serials.get(i-1);
+//                        }
+//                    }                        
+//                    ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, insertCommonCriteriaRequestDTO.getIpsn(), i, displayNum++);
+//                    InspectionSaveCritDTO c = new InspectionSaveCritDTO();
+//                    BeanUtils.copyProperties(c, dto);
+//                    BeanUtils.copyProperties(c, ipNumResult);
+//                    c.setRowOrder(ipNumResult.getDisplayNumber());
+//                    c.setSerialNumber(ipNumResult.getSerialNum());
+//                    critList.add(c);
+//                }
+//                break;
+//            case "S":
+//                numRows = dto.getNumberRowsPerPiece() == 0 ? 1 : dto.getNumberRowsPerPiece();
+//                for (int i = 1; i <= sampleSize; i++) {
+//                    if (fillSerialNumber) {
+//                        if ((i-1) >= serials.size()){
+//                            serialnum = "";
+//                        } else {
+//                            serialnum = serials.get(i-1);
+//                        }
+//                    }                         
+//                    for (int j = 1; j <= numRows; j++) {
+//                        ipNumResult = AppendMeasurement(dto, ipNumResult, serialnum, insertCommonCriteriaRequestDTO.getIpsn(), i, displayNum++);
+//                        InspectionSaveCritDTO c = new InspectionSaveCritDTO();
+//                        BeanUtils.copyProperties(c, dto);
+//                        BeanUtils.copyProperties(c, ipNumResult);
+//                        c.setRowOrder(ipNumResult.getDisplayNumber());
+//                        c.setSerialNumber(ipNumResult.getSerialNum());
+//                        critList.add(c);
+//                    }
+//                }
+//                break;
+//            default:
+//                break;
+//        }
         
         InsertCommonCriteriaResponseDTO insertCommonCriteriaResponseDTO = new InsertCommonCriteriaResponseDTO();
-        insertCommonCriteriaResponseDTO.setIpCrit(critList);
+        insertCommonCriteriaResponseDTO.setIpCrit(generateRequiredMeasurementRows(inspectionSaveCritDTO, serials, insertCommonCriteriaRequestDTO.getIpsn()));
         return insertCommonCriteriaResponseDTO;
     }
 
