@@ -1783,10 +1783,10 @@ class IpinspectiondetailController extends IpInspectionController{
                                                     if (!this.ipDetailService.validateNumberOfToolsForCriteria(row, this.ipToolUsageData, this.data.ipSetup)) {
                                                         row.failed = true;
                                                     } else {
-                                                        if (!row.result && (this.data.ipTypeObj.reqResultText != "N")) {
+                                                        if ((this.data.ipTypeObj.reqResultText != "N") && !row.result) {
                                                             row.failed = true;
                                                         } else {
-                                                            if (row.result.length < 1 && (this.data.ipTypeObj.reqResultText != "N")) {
+                                                            if ((this.data.ipTypeObj.reqResultText != "N") && angular.isString(row.result) && (row.result.length < 1)) {
                                                                 row.failed = true; 
                                                             }
                                                         }
