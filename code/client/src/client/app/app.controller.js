@@ -51,13 +51,14 @@ class AppController extends ComponentController {
         this.vari[0].STEP = "LOADING...";
         this.vari[0].SUB_STEP = "LOADING...";
         this.vari[0].NONCONFORMANCE = "LOADING...";
-        this.vari[0].OPERATION_CONFIGURATION = "LOADING...";
+        this.vari[0].OPERATIONAL_CONFIGURATION = "LOADING...";
         this.vari[0].IP_INSPECTION  = "LOADING...";
         this.vari[0].WO_STATUS = "LOADING...";
         this.vari[0].SELECT_LANGUAGE =  "LOADING...";
         this.vari[0].SELECT_BUSINESS_UNIT =  "LOADING...";
         this.vari[0].CHANGE_PASSWORD =  "LOADING...";
         this.vari[0].LOGOUT = "LOADING...";
+        this.vari[0].WORKLIST = "LOADING...";
         this.headerBusinessUnitImage;
         this.userObj={};
 
@@ -126,7 +127,7 @@ class AppController extends ComponentController {
         this.names = ["fgh"];
         
 
-        this.languages = ["English","French","Chinese","German","Hindi","Mandarian","Spanish","asdasda","asdasdasd","asdasdasds"];
+        this.languages = ["English","French","Chinese","German","Hindi","Mandarian","Spanish"];
 
         this.changeLANG =() =>{
             angular.element("#selectLang").modal("show");
