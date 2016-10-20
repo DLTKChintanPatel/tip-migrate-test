@@ -8,7 +8,7 @@ import com.tiptech.tipqaservices.service.ItemApprovalService;
 import com.tiptech.tipqaservices.service.ReceivingCommodityService;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
-import com.tiptech.tipqaservices.service.ReceivingInspectionListingService;
+import com.tiptech.tipqaservices.service.IPInspectionListingService;
 import com.tiptech.tipqaservices.service.NonconformanceService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.WorkOrderCompleteService;
@@ -43,7 +43,7 @@ public class TestController {
     private ReceivingCommodityService receivingCommodityService;
 
     @Autowired
-    private ReceivingInspectionListingService receivingInspectionListingService;
+    private IPInspectionListingService ipInspectionListingService;
     
     @Autowired
     private ItemApprovalService itemApprovalService;
@@ -140,7 +140,7 @@ public class TestController {
         this.receivingCommodityService = receivingCommodityService;
     }
     
-    public void setReceivingInspectionListingService(ReceivingInspectionListingService receivingInspectionListingService) {
-        this.receivingInspectionListingService = receivingInspectionListingService;
+    public void setReceivingInspectionListingService(IPInspectionListingService ipInspectionListingService) {
+        this.ipInspectionListingService = ipInspectionListingService;
     }
 }

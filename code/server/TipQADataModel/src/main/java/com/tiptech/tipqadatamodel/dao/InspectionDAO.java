@@ -480,7 +480,7 @@ public class InspectionDAO extends BaseDAO {
         return riRecords;
     }
 
-    public List getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String serials) {
+    public List getIPInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String serials) {
         try {
             boolean isSeralized = !StringHelper.isNullorEmpty(serials);
             StringBuilder sql = new StringBuilder(2048);
@@ -503,7 +503,6 @@ public class InspectionDAO extends BaseDAO {
             if (subStepOrder != null) {
                 sql.append("AND IP.STEP_ORDER_SUB = :SubStepOrder ");
             }
-            sql.append("AND IP.TYPE_CODE = :IpType ");
             //Serials is a list of multiple values, and so can't be added as a parameter.
             if (isSeralized) {
                 sql.append("AND T.SERIAL_NUM IN (");
@@ -528,7 +527,6 @@ public class InspectionDAO extends BaseDAO {
             if (subStepOrder != null) {
                 query.setParameter("SubStepOrder", subStepOrder);
             }
-            query.setParameter("IpType", ipType);
             //Get the query:
             List inspectionListings = query.list();
             return inspectionListings;
