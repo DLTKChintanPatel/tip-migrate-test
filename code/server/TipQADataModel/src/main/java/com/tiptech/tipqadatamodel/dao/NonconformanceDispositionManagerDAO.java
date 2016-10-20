@@ -96,7 +96,7 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         int recordsUpdated = query.executeUpdate();  
         
         if (recordsUpdated > 0) {
-            saveNcDispositionManagerHist(ncsn, ncLine, businessUnit);
+            saveNcDispositionManagerHist(ncsn, ncLine, businessUnit, revision);
         }
         
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -165,7 +165,7 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         int recordsUpdated = query.executeUpdate();  
         
         if (recordsUpdated > 0) {
-            saveNcDispositionManagerHist(aRequest.getNcsn(), aRequest.getNcLine(), aRequest.getBusinessUnit());
+            saveNcDispositionManagerHist(aRequest.getNcsn(), aRequest.getNcLine(), aRequest.getBusinessUnit(), aRequest.getRevision());
         }
                 
         cr.add(Restrictions.eq("businessUnit", aRequest.getBusinessUnit()));
@@ -174,7 +174,7 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         return (List<NcDispManager>) cr.list();
     }
     
-    private void saveNcDispositionManagerHist(Long ncsn, String ncLine, String businessUnit) {
+    private void saveNcDispositionManagerHist(Long ncsn, String ncLine, String businessUnit, Long revision) {
         Session session = sessionFactory.getCurrentSession(); 
         StringBuilder sql = new StringBuilder(2048);
         
@@ -186,11 +186,12 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         sql.append("DATE_ACTION_COMPLETED, INSPECTION_COMPLETE, INSPECTED_BY, DATE_INSPECTED, REVISION, ACTION_NEEDED_MTSN, ATTACHMENT_GRP_ACTION_NEEDED, ");
         sql.append("ACTION_TAKEN_MTSN, ATTACHMENT_GRP_ACTION_TAKEN, WHO_MODIFIED, DATE_MODIFIED ");
         sql.append("FROM NC_DISP_MANAGER ");
-        sql.append("WHERE NCSN = :NCSN AND NC_LINE = :NC_LINE AND BUSINESS_UNIT = :BUSINESS_UNIT");
+        sql.append("WHERE NCSN = :NCSN AND NC_LINE = :NC_LINE AND REVISION = :REVISION AND BUSINESS_UNIT = :BUSINESS_UNIT");
             
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("NC_LINE", ncLine);
+        query.setParameter("REVISION", revision);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         
         query.executeUpdate();
@@ -222,7 +223,7 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         int recordsUpdated = query.executeUpdate();  
         
         if (recordsUpdated > 0) {
-            saveNcDispositionManagerHist(ncsn, ncLine, businessUnit);
+            saveNcDispositionManagerHist(ncsn, ncLine, businessUnit, revision);
         }
                 
         cr.add(Restrictions.eq("businessUnit", businessUnit));
