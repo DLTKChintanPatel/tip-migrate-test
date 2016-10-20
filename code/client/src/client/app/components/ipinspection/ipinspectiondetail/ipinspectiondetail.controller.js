@@ -441,8 +441,7 @@ class IpinspectiondetailController extends IpInspectionController{
         }
         if (someCriteriaFailed || someCriteriaHasWarning) {
             $log.info("One or more criteria failed validation for one or more of the following reasons: ", validationMessage);            
-            this.warningMessage = "One or more criteria failed validation for one or more of the following reasons: \n".concat(validationMessage).
-                concat("\nPlease review and correct before attempting a completion.");
+            this.warningMessage = "One or more criteria failed validation for one or more of the following reasons: \n".concat(validationMessage);
             //Filter grid for failed columns.
             $("#Incomplete").prop("checked", true);
             this.setCriteriaFilterByIncomplete(true);
@@ -451,8 +450,10 @@ class IpinspectiondetailController extends IpInspectionController{
                 $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes([0]);                       
             }, 0);             
             if (someCriteriaFailed) {
+                this.warningMessage = this.warningMessage.concat("\nPlease review and correct before attempting a completion.");
                 angular.element('#warningMess').modal('show'); 
             } else if (someCriteriaHasWarning) {
+                this.warningMessage = this.warningMessage.concat("\nSelecting OK will complete the inspection, while Cancel will allow correcting before attempting the completion");
                 angular.element('#InspectionCompleteConfirm').modal('show');                 
             }                        
         } else {  
@@ -1408,6 +1409,9 @@ class IpinspectiondetailController extends IpInspectionController{
     RowUpdating(e){
         this.isRowUpdated = true;
         let newAttribute = false;
+        this.warningMessage = "";
+        let showMessageDialog = false;
+        let keepUserOnRow = false;
         if(angular.isDefined(e.newData.attribute)) {
             newAttribute = true;            
             if (e.newData.attribute.toUpperCase() === 'PASS') {
@@ -1424,8 +1428,7 @@ class IpinspectiondetailController extends IpInspectionController{
                     e.key.measurePassQty = e.key.sampleSize;                            
                     if(this.data.ipTypeObj){
                         if(!e.key.operationStatus){
-                            e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
-                            e.newData.operationStatus = e.key.operationStatus;
+                            e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
                         }
                     }
                 } else {
@@ -1439,8 +1442,7 @@ class IpinspectiondetailController extends IpInspectionController{
                     e.key.measureFailQty = e.key.measureFailQty == 0? e.key.sampleSize : e.key.measureFailQty;
                     if(this.data.ipTypeObj){
                         if(!e.key.operationStatus){
-                            e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
-                            e.newData.operationStatus = e.key.operationStatus;
+                            e.newDat.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
                         }
                     }
                 } else {
@@ -1485,8 +1487,7 @@ class IpinspectiondetailController extends IpInspectionController{
                         e.key.measureFailQty = 0;
                         if (this.data.ipTypeObj) {
                             if(!e.key.operationStatus){
-                                e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
-                                e.newData.operationStatus = e.key.operationStatus;
+                                e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
                             }
                         }                        
                     } else {  //failed. 
@@ -1494,8 +1495,7 @@ class IpinspectiondetailController extends IpInspectionController{
                         e.key.measureFailQty = e.key.measureFailQty == 0? e.key.sampleSize : e.key.measureFailQty;
                         if (this.data.ipTypeObj) {
                             if(!e.key.operationStatus){
-                                e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
-                                e.newData.operationStatus = e.key.operationStatus;
+                                e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
                             }
                         }                        
                     }
@@ -1578,8 +1578,7 @@ class IpinspectiondetailController extends IpInspectionController{
                             fail += qty;  //increment fail qty. 
                             if(this.data.ipTypeObj){
                                 if(!e.key.operationStatus && !e.newData.operationStatus){
-                                    e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
-                                    e.newData.operationStatus = e.key.operationStatus;
+                                    e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
                                 }
                             }                        
                         } else {
@@ -1615,8 +1614,7 @@ class IpinspectiondetailController extends IpInspectionController{
             });
             if (allMeasurementsTaken) {
                 if(!e.key.operationStatus && !e.newData.operationStatus && e.key.failQty == 0){
-                    e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
-                    e.newData.operationStatus = e.key.operationStatus;
+                    e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
                 }                
             }
         }
@@ -1626,6 +1624,24 @@ class IpinspectiondetailController extends IpInspectionController{
                 return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
             });
             if(angular.isDefined(e.newData.operationStatus)){
+                if (!e.oldData.operationStatus && (e.newData.operationStatus.length > 0) && !this.ipDetailService.validateNumberOfToolsForCriteria(e.key, this.ipToolUsageData, this.data.ipSetup)) {
+                        this.StopNav = true;
+                        this.isRowUpdated = true;
+                        switch (this.data.ipSetup.toolNumbersEntered.toUpperCase()) {
+                        case "P":
+                            e.newData.operationStatus = ""; 
+                            this.warningMessage = this.warningMessage.concat("This criteria does not have the required minimum number of tools recorded (".concat(e.key.minimumNumberToolsRequired).concat(").  Please record tools before continuing.  \n"));
+                            showMessageDialog = true;
+                            keepUserOnRow = true;
+                            break;
+                        case "M":
+                            this.warningMessage = this.warningMessage.concat("Warning: This criteria does not have the required minimum number of tools recorded (".concat(e.key.minimumNumberToolsRequired).concat(").  Press OK to continue.  \n"));
+                            showMessageDialog = true;
+                            break;
+                        default:
+                            $log.warn("invalid ipSetup.toolNumbersEntered value, displaing number of tools validation on RowUpdating() for new operationStatus.");
+                    }
+                }
                 let suppressCriteriaValidation = !this.allowCriteriaValidationFromOperationStatus(e.newData.operationStatus); //JPC 5/2/16 32409
                 let oldStatusDidSuppress = angular.isDefined(e.oldData.operationStatus) && !this.allowCriteriaValidationFromOperationStatus(e.oldData.operationStatus);  //JPC 5/2/16 ID#32575
                 let qty = 1;
@@ -1687,12 +1703,17 @@ class IpinspectiondetailController extends IpInspectionController{
                 //Set StopNav to true so we don't try to navigate off the screen while a modal message is displayed
                 this.StopNav = true;
                 this.isRowUpdated = true;
-                this.warningMessage = "A Defect Code is required for this Criteria.";
+                this.warningMessage = this.warningMessage.concat("A Defect Code is required for this Criteria.  \n");
+                showMessageDialog = true;
+            }
+        }
+        if (showMessageDialog) {
+            if (keepUserOnRow) {
                 setTimeout(()=>{  //This allows the first change row to finish before changing rows again.  
                     $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
                 }, 100);
-                angular.element('#warningMess').modal('show');
             }
+            angular.element('#warningMess').modal('show');
         }
         $log.info("Changed Row data", e.key);
         this.changedRow = e.key;  //Since the key is the entire row.
@@ -1705,9 +1726,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 && ((c.measurementType === 'A' && c.attribute) || (c.measurementType === 'V' && angular.isNumber(c.measure)));
         });     
         if ((!this.isSerialized && e.key.preloadQtyType === '1') || (critList.length == 1)) {
-            e.key.operationStatus = "";
             e.newData.operationStatus = "";
-            e.key.defectCode = "";
             e.newData.defectCode = "";
         }
     }
@@ -1763,10 +1782,10 @@ class IpinspectiondetailController extends IpInspectionController{
                                                     if (!this.ipDetailService.validateNumberOfToolsForCriteria(row, this.ipToolUsageData, this.data.ipSetup)) {
                                                         row.failed = true;
                                                     } else {
-                                                        if (!row.result) {
+                                                        if (!row.result && (this.data.ipTypeObj.reqResultText != "N")) {
                                                             row.failed = true;
                                                         } else {
-                                                            if (row.result.length < 1) {
+                                                            if (row.result.length < 1 && (this.data.ipTypeObj.reqResultText != "N")) {
                                                                 row.failed = true; 
                                                             }
                                                         }
@@ -2019,15 +2038,6 @@ class IpinspectiondetailController extends IpInspectionController{
                             }                            
                         } else {  //JPC 5/2/16 ID#32409 this is a measurement suppressed criteria, only can edit operationStatus. 
                             e.cancel = e.column.dataField != 'operationStatus';
-                        }
-                        //Check for # of tools recorded.
-                        //if ((e.column.dataField === 'attribute' && e.data.measurementType === 'A') || (e.column.dataField === 'measure' && e.data.measurementType === 'V') || (e.column.dataField === 'operationStatus') )
-                        if (!e.cancel) {
-                            if (!this.ipDetailService.validateNumberOfToolsForCriteria(e.data, this.ipToolUsageData, this.data.ipSetup)){
-                                e.cancel = true;
-                                this.warningMessage = "This criteria does not have the required minimum number of tools recorded (".concat(e.data.minimumNumberToolsRequired).concat(").  Please record tools before continuing.");
-                                angular.element('#warningMess').modal('show');
-                            } 
                         }
                     }
                 }
