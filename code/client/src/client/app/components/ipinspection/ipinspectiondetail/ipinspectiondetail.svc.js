@@ -100,7 +100,7 @@ class IpDetailService {
             }, {
                 caption: 'Variable Actual',
                 dataField: 'measure',
-                dataType: 'number',                
+                dataType: 'number',
                 width: '57px',
                 cellTemplate: (container, options) => {
                     if (options.data.measurementType === 'V') {
@@ -130,6 +130,7 @@ class IpDetailService {
                 caption: 'Target',
                 cssClass: 'readonly',
                 dataField: 'target',
+                dataType: 'number',                
                 width: '51px',
                 cellTemplate: (container, options) => {
                     container[0].innerText = this.handleMinimumDecimalPrecision(options.data.target, options.data.minimumDecimalPrecision);

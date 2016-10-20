@@ -31,6 +31,8 @@ class NcCreateController extends NonConformanceController {
         };
                 
         this.isSerialized = false;
+        this.ncTypeData = null;
+        this.ncTypeSelectGridConfiguration = null;
         
         if ($stateParams.ncCreateObj == null) {
 
@@ -59,9 +61,11 @@ class NcCreateController extends NonConformanceController {
             this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
             if (this.fromIP) {
                 this.isSerialized = this.ncParam.isSerialized;
+                this.NumberOfSerials = this.ncParam.traceableElements.length;
             } else {
                 if (this.ncSerial) {
                     this.isSerialized = this.ncSerial.length > 0;
+                    this.NumberOfSerials = this.ncSerial.length;
                 }
             }
             //JPC 3/7/16 ID#31955
@@ -115,7 +119,7 @@ class NcCreateController extends NonConformanceController {
             this.defectLocation = {};
             this.defectCodes = [{ "defectCodes": '', "defLongDesc": '' }];
             this.defectLocations = [{ "defectLocation": '', "defLocDesc": '' }];
-            
+                        
             this.ncLineItem =
             {
                 "ncsn": 0,
@@ -143,7 +147,7 @@ class NcCreateController extends NonConformanceController {
             if (!this.fromNCList && !this.fromWOStatus && !(this.processMode == "update")) {
                 //Only some fields need to be filled in.  The server create method populates many.
                 this.ncData.businessUnit = this.businessUnit;
-                this.ncData.ncType = this.hostData.ncType;
+                //this.ncData.ncType = this.hostData.ncType;
                 this.ncData.ncTypeRev = 0;
                 this.ncData.ncnumber = this.ncData.ncType + '-NEW';
                 this.ncData.seralized = this.isSerialized; //this.ncSerial && this.ncSerial.length > 0;
@@ -199,7 +203,7 @@ class NcCreateController extends NonConformanceController {
                     // }
                     this.ncData.modLinkSn = this.ncParam.modLinkSn;
                     this.ncData.modLinkFrom = this.ncParam.modLinkFrom;
-                    this.ncData.ncType = this.ncParam.ncType; 
+                    //this.ncData.ncType = this.ncParam.ncType; 
                     this.ncData.traceableElements = this.ncParam.traceableElements;
                     this.ncData.defects = this.ncParam.defects;
                     this.ncData.ncFactoryCode = this.ncParam.factoryCode; //JPC 4/12/16 ID#32343 use IP fields to create NC.
@@ -211,7 +215,7 @@ class NcCreateController extends NonConformanceController {
                     this.ncData.ncProject = this.ncParam.project;
                     this.ncData.ncPartCriticality = this.ncParam.partCriticalityCode;
                     this.ncData.ncDrawRev = this.ncParam.drawingRev;
-                    this.createNCDataFromLinked(this.ncData);
+                    //this.createNCDataFromLinked(this.ncData);
                 } else if (this.fromNCSerial || this.fromNcQtySelect) {
                     this.ncData.serialCreate = [];
                     this.ncData.ncline = [
@@ -270,8 +274,23 @@ class NcCreateController extends NonConformanceController {
                         this.ncLineItem.lineQty = 1;
                         this.ncLineItem.defectQty = 1;
                     }
-                    this.createNCData(this.ncData);
+                    //this.createNCData(this.ncData);
                 }
+                this.getAvailableNcTypes().then(data => {
+                    if (data.length == 1){
+                        $log.info('One available NC Type');
+                        this.ncData.ncType = data.ncType;
+                        if (this.fromIP) {
+                            this.createNCDataFromLinked(this.ncData);
+                        } else if (this.fromNCSerial || this.fromNcQtySelect) {
+                            this.createNCData(this.ncData);     
+                        }
+                    } else {
+                        $log.info('Multiple available NC Types');
+                        this.ncTypeData = data;
+                        this.promptForNcType();
+                    }
+                });
                 if (!this.fromIP) {  //Codes are already loaded in refresh method after NC generation from IP. 
                     this.getDefectCodes().then(data => {
                         if (data && data.length) {
@@ -419,7 +438,11 @@ class NcCreateController extends NonConformanceController {
                             //     "loginId": this.loginId,
                             //     "ncsn": this.ncData.ncsn
                             // });
-                            this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, navToWOStatus: this.fromWOStatus, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus
+                            if (data.ncTypeObject.activateDispositionManager == "T" && data.ncStatus == "WD"){
+                                this.navigateToDispositionManager(null, data, this.fromIP, this.fromWOStatus, this.fromNCList, this.ipStateData );    
+                            } else {
+                                this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, navToWOStatus: this.fromWOStatus, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
+                            }
                         });
                 });
         }
@@ -1064,7 +1087,61 @@ class NcCreateController extends NonConformanceController {
         this.validations.referenceDesignator.required = this.ncData.ncTypeObject.forceReferenceDesig === "T" && canEdit; 
 
         this.validations.allocateDeallocate.required = this.isSerialized && canEdit && this.ncSerial.length > 1;
-    }    
+    }
+    getAvailableNcTypes() {
+        const ncRequestDTO = {
+            "businessUnit": this.businessUnit,
+            "ncQty": this.NumberOfSerials
+        };
+        return this.ncCreateService.getAvailableNcTypes(ncRequestDTO);        
+    } 
+    renderNcTypeSelectGrid() {
+
+        var gridConfig = {
+            bindingOptions: {
+                dataSource: 'vm.ncTypeData'
+            },
+            columns: this.ncCreateService.getNcTypeSelectColumns(),
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            editing: {
+                mode: 'cell',
+                allowUpdating: false
+            },
+            paging: {pageSize: 5},
+            wordWrapEnabled: true,
+            selection: {mode: 'single'},
+        };
+        return gridConfig;
+    } 
+    promptForNcType(){
+        $log.info('NcCreateController::promptForNcType()');
+        
+        this.ncTypeSelectGridConfiguration = this.renderNcTypeSelectGrid();
+        setTimeout(()=>{
+            $("#NcTypeSelectGridContainer").dxDataGrid('instance').selectRowsByIndexes(0);  
+        }, 250); 
+        angular.element('#NcTypeSelect').modal('show');
+    }
+    ncTypeSelectOKClick() {
+        let rows = $('#NcTypeSelectGridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let currentRow = rows[0];
+        this.ncData.ncType = currentRow.ncTypeCode;
+        if (this.fromIP) {
+            this.createNCDataFromLinked(this.ncData);
+        } else if (this.fromNCSerial || this.fromNcQtySelect) {
+            this.createNCData(this.ncData);     
+        }
+    }
+    
+    ncTypeSelectCancelClick() {
+        $log.info("createNcTypeSelectCancelClick");
+        angular.element('#NcTypeSelect').modal('hide');
+        setTimeout(()=>{
+            this.navBack();        
+        }, 250);
+    }  
 }
 
 export default NcCreateController;
