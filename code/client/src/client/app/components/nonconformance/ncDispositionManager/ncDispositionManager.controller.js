@@ -236,7 +236,7 @@ class NcDispositionManagerController extends NonConformanceController {
                         this.recordIsViewOnly = !lockResponse.data.success;
                         if (this.recordIsViewOnly){
                             this.ncDescriptionAttachSettings.isViewOnly = true; 
-                            this.actionNeededAttachSettings.isFViewOnly = true;
+                            this.actionNeededAttachSettings.isViewOnly = true;
                             this.actionTakenAttachSettings.isViewOnly = true;   
                         }  
                         if (lockResponse.data.success) {
