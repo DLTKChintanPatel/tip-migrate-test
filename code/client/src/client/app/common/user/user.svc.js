@@ -142,7 +142,7 @@ class UserService {
         //     //REST.get(this).setMRU(this.mruTempData);
         //     console.log("MRU SETTTT........",asd);
         // });
-        console.log("MRU out........");
+        
         //flush storage
         this.$localStorage.$reset();
 

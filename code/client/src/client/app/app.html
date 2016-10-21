@@ -81,7 +81,7 @@
              <div class="col-sm-5" style="padding:0px">
                  <ul class="nav nav-pills">
                     <li role="presentation" >
-                        <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].WORK_ORDER }}"><div class="fixed-length" style="70px">{{vm.vari[0].WORK_ORDER }}</div></label>
+                        <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].WORK_ORDER }}"><div class="fixed-length" style="90px">{{vm.vari[0].WORK_ORDER }}</div></label>
                         <input type="text" name="example" id="txtworkOrder"  ng-model ="vm.workOrderData" class="form-control" readonly list="exampleList" style="width:370px">
                         <datalist id="exampleList">
                                 <option ng-repeat="mruData in vm.MRUData" value="{{mruData}}">
@@ -110,14 +110,14 @@
         </div>
         <div class="col-sm-5" style="padding: 5px 0px;">
              <!--<input type="button" value ="Serail Numbers" class="btn btn-default" ng-click="" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}" style="padding: 13px 14px;margin:2px 1px;">-->
-             <button type="submit" id="serialNumbers" ng-disabled="vm.hasSerials == false" ng-click="vm.openSelectSerials()" data-target="#selectSerials" class="btn btn-default" style="padding: 13px 14px;margin:2px 1px;">Serial Numbers</button>
-             <button type="submit"  id="changeLang"  ng-click="vm.changeLANG()" data-target="#selectLang"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}" style="padding: 13px 14px;margin:1px 1px;"><div class="fixed-length" style="width:102px">{{vm.vari[0].SELECT_LANGUAGE }}</div></button>
-             <button type="submit" id="changeBU" ng-click="vm.changeBU()" data-target="#selectBU"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_BUSINESS_UNIT }}"  style="padding: 13px 14px;"><div class="fixed-length" style="width:129px">{{vm.vari[0].SELECT_BUSINESS_UNIT }}</div></button>
+             <button type="submit" id="serialNumbers" ng-disabled="vm.hasSerials == false" ng-click="vm.openSelectSerials()" data-target="#selectSerials" class="btn btn-default" ng-attr-title="{{vm.vari[0].SERIAL_NUMBERS }}" style="padding: 14px 13px;margin:2px 1px;"><div class="fixed-length" style="width:102px">{{vm.vari[0].SERIAL_NUMBERS }}</div></button>
+             <button type="submit"  id="changeLang"  ng-click="vm.changeLANG()" data-target="#selectLang"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}" style="padding: 14px 13px;margin:1px 1px;"><div class="fixed-length" style="width:95px">{{vm.vari[0].SELECT_LANGUAGE }}</div></button>
+             <button type="submit" id="changeBU" ng-click="vm.changeBU()" data-target="#selectBU"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_BUSINESS_UNIT }}"  style="padding: 14px 13px;"><div class="fixed-length" style="width:129px">{{vm.vari[0].SELECT_BUSINESS_UNIT }}</div></button>
         </div>
         <div class="col-sm-3" style="padding: 5px 15px;text-align:right">
              
              <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style=""><div class="fixed-length" style="width: 80px;white-space:normal;margin:auto;">{{vm.vari[0].CHANGE_PASSWORD }}</div></button>
-             <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn btn-default" ng-attr-title="{{vm.vari[0].CREATE_NC }}" style="height:48px;width: 80px;white-space:normal;">Log out</button>
+             <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn btn-default" ng-attr-title="{{vm.vari[0].LOG_OUT }}" style="height:48px;width: 80px;white-space:normal;">Log out</button>
 
         </div>
     </div>
@@ -152,11 +152,11 @@
                                 <h2><div ng-attr-title="{{vm.vari[0].CHANGE_LANGUAGE }}" class="fixed-length" style="width:192px">{{vm.vari[0].CHANGE_LANGUAGE }}</div></h2>
                                 <div class="changePWDModal" style="height:100px; overflow:hidden">
                                     <label for="txtChangeLang" ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}"><div class="fixed-length" style="width: 115px;font-size:15px">{{vm.vari[0].SELECT_LANGUAGE }}</div></label>
-                                    <input type="text"  ng-model ="vm.selectedLang" class="form-control" list="languageList" style="width:70px;">
+                                    <!--<input type="text"  ng-model ="vm.selectedLang" class="form-control" list="languageList" style="width:70px;">
                                     <datalist id="languageList">
                                             <option ng-repeat="language in vm.languages">{{language}}</options>
-                                    </datalist>
-                                    <!--<select ng-model="vm.selectedLang" ng-options="lang for lang in vm.languages" style="width:90px;"></select>-->
+                                    </datalist>-->
+                                    <select ng-model="vm.selectedLang" ng-options="lang for lang in vm.languages" style="width:90px;"></select>
                                 </div>
                                 <div style="margin-top:100px">
                                     <button class="btn btn-primary changePWDModal" type="button"

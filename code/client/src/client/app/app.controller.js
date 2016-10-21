@@ -60,6 +60,7 @@ class AppController extends ComponentController {
         this.vari[0].CHANGE_PASSWORD =  "LOADING...";
         this.vari[0].LOGOUT = "LOADING...";
         this.vari[0].WORKLIST = "LOADING...";
+        this.vari[0].SERIAL_NUMBERS = "LOADING...";
         this.headerBusinessUnitImage;
         this.userObj={};
 
@@ -129,17 +130,14 @@ class AppController extends ComponentController {
         //     "ExcelRemote IP"
         // ];
 
-        this.names = ["fgh"];
-        
-
-        this.languages = ["English","French","Chinese","German","Hindi","Mandarian","Spanish"];
-
         this.changeLANG =() =>{
             this.dataService.getLanguageListFromServer().then(result =>{
 
                 this.languages = result.data.languageList;
                 console.log("LANGUAGWE LIST",this.languages);
-
+                this.selectedLang = this.dataService.getMRU().language;
+                alert(this.selectedLang);
+                console.log(this.selectedLang);
                 angular.element("#selectLang").modal("show");
             })
             
@@ -268,10 +266,10 @@ class AppController extends ComponentController {
                 $("#gridContainerBU").dxDataGrid(this.myConfig);
 
 
-                this.dataService.getBUList({"loginId":"admin"}).then(result =>{
+                this.dataService.getBUList({loginId:this.userObj.loginId}).then(result =>{
                     
-                    let userObj = self.dataService.getUser().getUserData();
-                    let defaultBU = userObj.defaultBU;
+                    let userObject = self.dataService.getUser().getUserData();
+                    let defaultBU = userObject.defaultBU;
                     console.log(typeof(defaultBU));
                     let resultData =[];
                     let temp = result.data.masterBUList;
@@ -405,7 +403,7 @@ class AppController extends ComponentController {
          this.changePSW = () => {
              console.log("changePSW");
              let userInfo = {
-                 loginId : "admin",//this.loginId,
+                 loginId : this.userObj.loginId,//this.loginId,
                  password : this.password,
                  newpassword: this.newpassword,
                  confirmpassword : this.confirmpassword
@@ -528,7 +526,12 @@ class AppController extends ComponentController {
         //this.workOrderData = this.dataService.returnWorkOrder();
 
         this.logout = () =>{
-            dataService.springLogout().then(result => { 
+            dataService.springLogout().then(result => {
+                REST.get(this).setMRUToDb().then(mruData1 => {
+                    let asd = mruData1.data;
+                    //REST.get(this).setMRU(this.mruTempData);
+                    console.log("MRU SETTTT........",asd);
+                });
                 console.log('Loging out',result.data);
                 window.location.replace("login.html");
             });     
