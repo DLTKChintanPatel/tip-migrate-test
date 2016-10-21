@@ -96,8 +96,8 @@ class DataService {
     }
 
     setMRUToDb(){
-        var abs = JSON.stringify({workorder:[]});
-        let a={loginId: 'admin',
+        var abs = JSON.stringify(this.MRU);
+        let a={loginId: this.getUser().getUserData().loginId,
         lData: abs
     };
         return this.doPut('setMRUList',a);
