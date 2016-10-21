@@ -99,9 +99,20 @@ class UserService {
             console.log("PREFERED LANGUAGE",result.data);
                 // console.log("LDATA",JSON.parse(resultLang.data.ldata));
                 let tempLData = JSON.parse(result.data.ldata);
-
-                let langObj = {
-                    language: tempLData.language
+                let langObj = {}
+                let mruObj = {}
+                if(tempLData == null){
+                    mruObj = {
+                        workorder: [], 
+                    }
+                    langObj = {
+                    language: 'English'
+                    }
+                    tempLData = {workorder: [],language: 'English'}
+                }else{
+                    langObj = {
+                        language: tempLData.language
+                    }
                 }
                 REST.get(this).getLanguage(langObj).then(resultLang => {
                     this.language = resultLang.data;
@@ -109,6 +120,7 @@ class UserService {
                     //alert("usersvc",this.language);
                     // console.log(this.language);
                 });
+                console.log("tempLData",tempLData);
                 REST.get(this).setMRUToDataService(tempLData);   
         });
         //Get User's preference data.  Future: Grid layouts, any splitter settings, hints, etc.

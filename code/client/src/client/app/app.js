@@ -7,19 +7,18 @@ import Components from './components/components';
 import AppComponent from './app.component';
 import lodash from 'lodash';
 import $log from 'hlog';
-import * as dx from 'DevExpress';
 import Grid from './components/grid/grid';
 import domain from './components/woList/wolist.domain';
 
 let appModule = angular.module('app', [
-	'ui.router','ngStorage','ui.bootstrap','grid','dx',
+	'ui.router','ngStorage','ui.bootstrap','grid',
 	Common.name,
 	Components.name
 ]).factory('domain', domain.factory)
-.config(function($urlRouterProvider){
-    // when there is an empty route, redirect to /app/wolist   
-    $urlRouterProvider.when('/', '/app/wolist');
-})
+// .config(function($urlRouterProvider){
+//     // when there is an empty route, redirect to /app/wolist   
+//     $urlRouterProvider.when('/', '/app/wolist');
+// })
     .config(($stateProvider, $localStorageProvider)=>{
 
         /*
