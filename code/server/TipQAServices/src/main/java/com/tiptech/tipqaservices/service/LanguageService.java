@@ -29,9 +29,9 @@ public class LanguageService {
     private GUserSettingsDAO gUserSettingDAO;
         
     public boolean setLanguage(UpdateLanguagePreferanceRequestDTO req) {
-        final String settingType = "4";
+        final String settingType = "14";
         final String genericName = "GLOBAL_SETTING";
-        final String specificName = "MRU_ITEMS";
+        final String specificName = "USER_PREFERENCES";
         String lData = req.getLanguage();
         String loginId = req.getLoginId();
         boolean response;
@@ -41,9 +41,9 @@ public class LanguageService {
     }
 
     public GetLanguagePreferanceResponseDTO getLanguage(GetLanguagePreferanceRequestDTO req) throws SQLException {
-        final String settingType = "4";
+        final String settingType = "14";
         final String genericName = "GLOBAL_SETTING";
-        final String specificName = "MRU_ITEMS";
+        final String specificName = "USER_PREFERENCES";
 
         String loginId = req.getLoginId();
         GetLanguagePreferanceResponseDTO response = new GetLanguagePreferanceResponseDTO();
