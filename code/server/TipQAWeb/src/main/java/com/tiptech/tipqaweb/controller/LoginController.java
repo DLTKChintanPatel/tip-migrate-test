@@ -281,48 +281,25 @@ public class LoginController {
     }
     @RequestMapping(value = "/iframe/getLangProps", method = RequestMethod.PUT)
     public Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException{ 
-            HashMap<String,String> languageMap = new HashMap<String,String>();
-            languageMap.put("English", ".en_US");
-            languageMap.put("French", ".fr_FR");
-            String language = languageDTO.getLanguage();
-            if(language.isEmpty())
-            {
-                Locale lang = Locale.getDefault();
-                language = "English";
-            }
-            String dir = context.getRealPath("")+"WEB-INF\\lang\\";
-            System.out.println(dir);
-            final String ext;
-            String temp;
-            try{
-                temp = languageMap.get(language);
-            }catch(Exception e){
-                Locale extention = Locale.getDefault();
-                temp = extention.toString();
-            }
-        
-            ext=temp;
+
+            String extention = languageDTO.getLanguage();
             String propFile;
+            String dir = context.getRealPath("")+"WEB-INF\\lang\\";
 
             File dirObj = new File(dir);
             
             File[] fileList = dirObj.listFiles(new FilenameFilter() { 
                      public boolean accept(File dirObj, String filename)
-                          { return filename.endsWith(ext); }
+                          { return filename.equals("language.properties."+extention); }
             } );
-//            if(fileList.length < 1 )
-//            {
-//                Locale locale = Locale.getDefault();
-//                File[] defaultPropFile = dirObj.listFiles(new FilenameFilter() { 
-//                     public boolean accept(File dirObj, String filename)
-//                          { return filename.endsWith(locale.toString()); }
-//                } );
-//                propFile = defaultPropFile[0].getName();
-//            }
-//            else
-//            {
+
+            if(fileList.length > 0){
                 propFile = fileList[0].getName();
-//            }
+            }
+            else{
+                propFile = "language.properties.en_US";
+            }
+
             File file = new File(dir+propFile);
             Properties properties;
             FileInputStream fileInput = new FileInputStream(file);
@@ -342,7 +319,7 @@ public class LoginController {
 		arrayNode.add(objectNode1);
             return arrayNode;
         } catch (Throwable e) {
-            return "errrorrrrrrr";
+            return "Error";
         }
    }
     //mob: Added logout to cleanup GAudit
