@@ -1026,6 +1026,7 @@ class IpinspectiondetailController extends IpInspectionController{
         let critReq = {
             businessUnit: selectedCrit.businessUnit,  //Business Unit of the criteria selected, could be MBU.
             critCode: selectedCrit.critCode,
+            critRev: selectedCrit.critRev,
             lotQty: this.data.lotQty
         };
         return this.ipDetailService.getSingleCommonCriteriaLookup(critReq).then(data => {
