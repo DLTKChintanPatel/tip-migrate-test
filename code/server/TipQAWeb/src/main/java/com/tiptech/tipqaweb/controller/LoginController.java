@@ -279,7 +279,7 @@ public class LoginController {
             if(language.isEmpty())
             {
                 Locale lang = Locale.getDefault();
-                language = lang.getDisplayLanguage();
+                language = "English";
             }
             String dir = context.getRealPath("")+"WEB-INF\\lang\\";
             System.out.println(dir);

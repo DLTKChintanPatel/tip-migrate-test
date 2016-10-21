@@ -31,7 +31,7 @@ public class LanguageService {
     public boolean setLanguage(UpdateLanguagePreferanceRequestDTO req) {
         final String settingType = "9";
         final String genericName = "GLOBAL_SETTING";
-        final String specificName = "USER_PREFERENCES'";
+        final String specificName = "USER_PREFERENCES";
         String lData = req.getLanguage();
         String loginId = req.getLoginId();
         boolean response;

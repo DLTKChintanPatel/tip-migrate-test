@@ -168,7 +168,7 @@ public class UserService {
         userLoginResponseDTO.setIsAuthenticated(true);
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
-
+        userLoginResponseDTO.setLastPasswordChangeDate(acIds.getPasswordChgDate());
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnitName);
                 
         //mob: Added license verification and update GAudit
