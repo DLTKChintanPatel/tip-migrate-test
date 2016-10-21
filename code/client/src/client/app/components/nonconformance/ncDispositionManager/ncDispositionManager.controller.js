@@ -236,7 +236,7 @@ class NcDispositionManagerController extends NonConformanceController {
                     this.actionNeededAttachSettings.isViewOnly = true;
                     this.actionTakenAttachSettings.isViewOnly = true;   
                 }  
-        });
+            });
     }
     
     getNcLetterData(ncLineData) {
