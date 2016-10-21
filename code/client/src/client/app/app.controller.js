@@ -526,7 +526,12 @@ class AppController extends ComponentController {
         //this.workOrderData = this.dataService.returnWorkOrder();
 
         this.logout = () =>{
-            dataService.springLogout().then(result => { 
+            dataService.springLogout().then(result => {
+                REST.get(this).setMRUToDb().then(mruData1 => {
+                    let asd = mruData1.data;
+                    //REST.get(this).setMRU(this.mruTempData);
+                    console.log("MRU SETTTT........",asd);
+                });
                 console.log('Loging out',result.data);
                 window.location.replace("login.html");
             });     
