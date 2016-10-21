@@ -247,7 +247,6 @@ public class InspectionService {
             InspectionListingRequestDTO inspectionListingRequestDTO,
             IpType ipType) throws Exception {
 
-        long mtsn = 0L;
         BigDecimal quantityCount = new BigDecimal(0L);
         LocalDateTime periodDate = null;
         Date currentDBDate = dateUtils.getCurrentDBDate();
@@ -321,7 +320,6 @@ public class InspectionService {
 
             List<InspectionCriteriaDTO> critList = new ArrayList();
 
-            long displayNum = 1;
             for (InspectionCriteriaDTO dto : inspectionResponseDTO.getSpecificCriteriaDTOList()) {
                 IpResult ipResult = new IpResult();
                 ipResult = DTOHelper.inspectionCriteriaDTOToIpResult(ipResult, dto);
@@ -619,7 +617,7 @@ public class InspectionService {
 
     private List<InspectionCriteriaDTO> transformIpResults(List<IpResult> ipResultList, IpType ipType, InspectionResponseDTO inspectionResponseDTO) throws Exception {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList();
-         Long lotQty = Long.valueOf(inspectionResponseDTO.getLotQty());
+        Long lotQty = Long.valueOf(inspectionResponseDTO.getLotQty());
         IpSetup ipSetup = inspectionResponseDTO.getIpSetup();
         
         for (IpResult ipResult : ipResultList) {
@@ -1520,8 +1518,6 @@ public class InspectionService {
 
         inspectionDAO.saveIpResult(ipResult);
 
-        IpNumResult ipNumResult;
-        ipNumResult = new IpNumResult();
         //Loop based on number of samples. 
         /*  “Piece” will start out a 001 and increment, 002, 003, 004, etc. as needed. If the inspection only has 
          one serial number and the ipTypeDBObj value require_serial_measurements is set to 'T' then auto fill the serial number column with the Serial Number   
