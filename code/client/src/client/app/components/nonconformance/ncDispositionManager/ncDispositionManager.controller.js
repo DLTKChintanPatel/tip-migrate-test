@@ -130,6 +130,7 @@ class NcDispositionManagerController extends NonConformanceController {
             this.ncStatus = this.ncData.ncStatus;
             this.ncsn = this.ncData.ncsn;
             this.serialNumber = this.ncData.serialMaster[0].serialNumber;
+            this.recordIsViewOnly = false;
             var nonconformanceGetRequestDto = new NonconformanceGetRequestDto();
         
             nonconformanceGetRequestDto.businessUnit = this.userData.businessUnit;
@@ -230,24 +231,12 @@ class NcDispositionManagerController extends NonConformanceController {
                 request.loginId = this.userData.loginId;
                 request.businessUnit = this.userData.businessUnit;
 
-                return this.dataService.nonconformanceLock(request) 
-                    .then(lockResponse => {
-                        $log.info('nonconformanceLock', lockResponse);
-                        this.recordIsViewOnly = !lockResponse.data.success;
-                        if (this.recordIsViewOnly){
-                            this.ncDescriptionAttachSettings.isViewOnly = true; 
-                            this.actionNeededAttachSettings.isViewOnly = true;
-                            this.actionTakenAttachSettings.isViewOnly = true;   
-                        }  
-                        if (lockResponse.data.success) {
-                            $log.info('nonconformanceLock success', lockResponse);
-                        } else {
-                            $log.error('nonconformanceLock error', lockResponse);
-                            this.userMessage = lockResponse.data.message;
-		                    angular.element('#userMessage').modal('show');
-                        }
-                    });
-            });
+                if (this.recordIsViewOnly){
+                    this.ncDescriptionAttachSettings.isViewOnly = true; 
+                    this.actionNeededAttachSettings.isViewOnly = true;
+                    this.actionTakenAttachSettings.isViewOnly = true;   
+                }  
+        });
     }
     
     getNcLetterData(ncLineData) {
