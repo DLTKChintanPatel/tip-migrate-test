@@ -164,7 +164,16 @@ public class LoginController {
         logger.info("sessionId :"+request.getSession().getId());
         logger.info("authentication.getName :"+authentication.getName());
         UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
-        requestDTO.setLoginId(authentication.getName()); 
+        try{
+            SAMLCredential credential = (SAMLCredential)authentication.getCredentials();
+            logger.info("credential:"+ credential); 
+            logger.info("credential attribute:"+ credential.getAttributes().toString()); 
+            logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
+            requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
+        }catch(Exception e){
+            logger.info(e.getMessage());
+            requestDTO.setLoginId(authentication.getName());
+        }       
         try {
                 response = userService.login(requestDTO, false, "SFS_AUTHENTICATED");
             } catch (Exception e) {

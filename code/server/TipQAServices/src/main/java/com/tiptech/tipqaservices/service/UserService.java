@@ -160,7 +160,12 @@ public class UserService {
                     userLoginResponseDTO.setMessage("Invalid login id or password");
                     businessUnitDAO.setLoginSuccess(loginId, false);
                     return userLoginResponseDTO;
-                } 
+                }
+                if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
+                    userLoginResponseDTO.setLoginId(loginId);
+                    userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
+                    return userLoginResponseDTO;
+                }
                 businessUnitDAO.setLoginSuccess(loginId, true);
             }
         }
