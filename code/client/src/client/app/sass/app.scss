@@ -1267,6 +1267,11 @@ tcdetail .form-group {
     margin-bottom: 1px;
 }
 
+tcdetail #gridContainer {
+    height: auto;
+    width: 100%;
+}
+
 tcdetail .dx-datagrid-rowsview td[role=gridcell].readonly {
     background-color: $tipweb-bg-clr-gray;
     border-bottom: 1px solid $tipweb-bg-clr-gray;

@@ -19,7 +19,7 @@ class DataService {
         this.xhr = 0;
         this.languageObject = null;
         this.MRU;
-        
+         
     }
    
     isUndefinedOrNull(obj) {
@@ -68,11 +68,11 @@ class DataService {
 
     setMRUToDataService(mruData){
         this.MRU = mruData; 
-        
     }
 
     setMRU(mruType,mruInfo){
         console.log("SETTTTT");
+        console.log("mruData2: ",this.MRU);
         if(mruType == "workorder"){
             if(this.MRU.workorder.length < 8)
             {
@@ -95,7 +95,7 @@ class DataService {
         return this.MRU;
     }
 
-    setMRUToDb(){
+     setMRUToDb(){
         var abs = JSON.stringify(this.MRU);
         let a={loginId: this.getUser().getUserData().loginId,
             lData: abs
