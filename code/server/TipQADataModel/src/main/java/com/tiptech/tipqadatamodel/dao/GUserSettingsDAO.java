@@ -40,7 +40,7 @@ public class GUserSettingsDAO extends BaseDAO{
     }
     
     public boolean updateGUserSettings(String loginId, String settingType, String genericName, String specificName, String ldata){
-        String MODULE = "SFS";
+        String MODULE = "WEB";
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUserSettings.class);
         cr.add(Restrictions.eq("loginid", loginId));
