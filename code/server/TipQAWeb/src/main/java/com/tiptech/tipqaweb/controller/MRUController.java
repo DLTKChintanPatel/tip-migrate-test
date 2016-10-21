@@ -48,7 +48,7 @@ public class MRUController {
     }
     
      @RequestMapping(value = "/setMRUList", method = RequestMethod.PUT)
-    public BaseDTO getMRUList(@RequestBody SetMRURequestDTO req){
+    public BaseDTO setMRUList(@RequestBody SetMRURequestDTO req){
          System.out.println(req);
         BaseDTO response = new BaseDTO();
         try {    

@@ -205,5 +205,16 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setDefaultBU(String defaultBU) {
         this.defaultBU = defaultBU;
     }
+
+    public int getOverageDelayInSeconds() {
+        return overageDelayInSeconds;
+    }
+
+    public void setOverageDelayInSeconds(int overageDelayInSeconds) {
+        this.overageDelayInSeconds = overageDelayInSeconds;
+    }
+
+    
+    
    
 }

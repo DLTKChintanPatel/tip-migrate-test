@@ -23,9 +23,10 @@ import org.springframework.transaction.annotation.Transactional;
 public class GUserSettingsDAO extends BaseDAO{
 //    final String SETTING_TYPE = "4";
 //    final long VERSION = 3L;
-    final String MODULE = "WEB";
+    
     
     public GUserSettings getGUserSettings(String loginId, String settingType, String genericName, String specificName){
+        final String MODULE = "WEB";
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUserSettings.class);
         cr.add(Restrictions.eq("loginid", loginId));
@@ -39,6 +40,7 @@ public class GUserSettingsDAO extends BaseDAO{
     }
     
     public boolean updateGUserSettings(String loginId, String settingType, String genericName, String specificName, String ldata){
+        String MODULE = "SFS";
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUserSettings.class);
         cr.add(Restrictions.eq("loginid", loginId));
