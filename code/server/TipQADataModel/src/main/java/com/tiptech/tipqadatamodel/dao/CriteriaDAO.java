@@ -19,11 +19,12 @@ public class CriteriaDAO extends BaseDAO{
         if (businessUnit != null){
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT CRIT_CODE, CRIT_DESC, BUSINESS_UNIT \n");
-            sql.append("FROM IP_COMM_CRIT \n");
+            sql.append("SELECT CRIT_CODE, CRIT_DESC, BUSINESS_UNIT, MAX(CRIT_REV) \n");
+            sql.append("FROM IP_COMM_CRIT_HIST \n");
             sql.append("WHERE CRIT_CODE IS NOT NULL \n");
             sql.append("AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) \n");
-            sql.append("ORDER BY CRIT_CODE \n");
+            sql.append("AND CRIT_STATUS = 'A' \n");
+            sql.append("GROUP BY CRIT_CODE, BUSINESS_UNIT, CRIT_DESC ORDER BY CRIT_CODE \n");
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
@@ -40,21 +41,25 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     }
     
-    public SingleCommonCriteriaLookupDTO lookupSingleCommonCriteria(String businessUnit, String critCode){
+    public SingleCommonCriteriaLookupDTO lookupSingleCommonCriteria(
+            String businessUnit, String critCode, Long critRev){
         SingleCommonCriteriaLookupDTO response = new SingleCommonCriteriaLookupDTO(null);
         if (businessUnit != null && critCode != null){
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
             sql.append("SELECT CRIT_CODE, CRIT_REV, CRIT_DESC, BUSINESS_UNIT, MEASUREMENT_REQ, SPEC_MIN, SPEC_MAX, TARGET, PLAN_CODE, PERCENT_QTY, INST_MTSN, SKILL_LEVEL, ATTACHMENT_GRP, MEASUREMENT_TYPE, TOLERANCE_TYPE, PRELOAD_QTY_TYPE, NUMBER_ROWS_PER_PIECE, ATTACHMENT_GRP_VIEWABLE \n");
-            sql.append("FROM IP_COMM_CRIT \n");
+            sql.append("FROM IP_COMM_CRIT_HIST \n");
             sql.append("WHERE CRIT_CODE = :critCode  \n");
             sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+            sql.append("AND CRIT_STATUS = 'A' \n");
+            sql.append("AND CRIT_REV = :critRev \n");
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             //Add parameters in:
             query.setParameter("businessUnit", businessUnit);
             query.setParameter("critCode", critCode);
+            query.setParameter("critRev", critRev);
             //Execute query and get response:
             Object[] queryResponse = (Object[])query.uniqueResult();
             response = new SingleCommonCriteriaLookupDTO(queryResponse);
