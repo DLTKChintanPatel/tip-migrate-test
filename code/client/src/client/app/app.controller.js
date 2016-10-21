@@ -18,6 +18,7 @@ class AppController extends ComponentController {
         //alert(dataService.returnLanguage());
         this.domain=domain;
         this.newBU;
+        this.frcPasswordChange = false;
         console.log("sdfsdfsadfasdfas");
         this.setURL =function(path){
             console.log("set_url=",path);
@@ -98,6 +99,10 @@ class AppController extends ComponentController {
                 this.getWorkOrderList();
             }
          });
+        $(document).on('FORCE_PASSWORD_CHANGE', (e) => {
+                this.frcPasswordChange = true;
+                this.cleanData();
+        });
 
          $(document).on('SELECTSERIAL', (e) => {
                 // $('#selectSerials').modal('show');
@@ -411,6 +416,7 @@ class AppController extends ComponentController {
                  let message = result.data.message;
                  console.log(this.message);
                  if(this.message == "success"){
+                     this.frcPasswordChange = false;
                      angular.element('#changePassword').modal('hide');
                      angular.element('#successUpdate').modal('show');
                      this.loginId ="";

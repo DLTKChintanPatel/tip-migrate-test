@@ -258,10 +258,11 @@
                                     <input ng-model ="vm.confirmpassword" ng-required="true" type="password" class="form-control" id="txtConfirmPassword" maxlength="24" style="width:200px">
                                     <span ng-show="vm.newpassword != vm.confirmpassword"  ng-attr-title="{{vm.vari[0].REQUIRED_MUST_MATCH_NEW_PASSWORD }}" class="help-block">Required, must match new password</span>
                                 </div>
+                                <span ng-show="vm.frcPasswordChange == true" style="display:block;color:red">Please change your password in order to continue.</span>
                                 <span style="display:block;color:red">{{vm.error}}</span>
                                 <button class="btn btn-primary changePWDModal" type="button"
                                  ng-click="vm.changePSW()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT }} </div></button>
-                                 <button class="btn btn-default changePWDModal" type="button"
+                                 <button class="btn btn-default changePWDModal" type="button" ng-disabled="vm.frcPasswordChange == true"
                                  ng-click="vm.cancelPSW()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
                             </div>
                         </div>
