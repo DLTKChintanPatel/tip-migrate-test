@@ -37,6 +37,24 @@ class DataService {
     getUser() {
         return USER.get(this);
     }
+
+    getLanguageListFromServer(){
+        return this.doPut('getLanguages',{});
+    }
+
+    updateLanguagePreferanceToDB(language){
+
+        this.MRU.language = language
+        let a= JSON.stringify(this.MRU);
+        let MRUObj = {loginId:this.getUser().getUserData().loginId,language: a};
+        return this.doPut('updateLanguagePreferance',MRUObj);
+    }
+
+    getLanguagePreferanceFromDB(loginIdObj){
+        return this.doPut('getLanguagePreferance',loginIdObj);
+    }
+
+
     setLanguage(lang){
         // alert("ds  "+lang);
         this.languageObject = lang;

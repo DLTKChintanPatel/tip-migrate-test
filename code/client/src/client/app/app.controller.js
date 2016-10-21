@@ -135,13 +135,21 @@ class AppController extends ComponentController {
         this.languages = ["English","French","Chinese","German","Hindi","Mandarian","Spanish"];
 
         this.changeLANG =() =>{
-            angular.element("#selectLang").modal("show");
+            this.dataService.getLanguageListFromServer().then(result =>{
+
+                this.languages = result.data.languageList;
+                console.log("LANGUAGWE LIST",this.languages);
+
+                angular.element("#selectLang").modal("show");
+            })
+            
         }
 
         this.submitLANG = () => {
             let languageObj = {"language":this.selectedLang};
             this.dataService.getLanguage(languageObj).then(result => {
                 this.dataService.setLanguage(result.data);
+                this.dataService.updateLanguagePreferanceToDB(this.selectedLang);
                 this.setInitialData();
                 super.updateLang();
                 
