@@ -45,6 +45,9 @@ class AppController extends ComponentController {
         this.selectedLang;
         this.MRUData;
         this.vari=[{}];
+        this.languageArray = [];
+        this.languageCodeArray =[];
+        this.languageChangeFlag = false;
         this.vari[0].WORK_ORDER = "LOADING...";
         this.vari[0].PART_NUMBER = "LOADING...";
         this.vari[0].ORDER_QTY = "LOADING...";
@@ -132,11 +135,17 @@ class AppController extends ComponentController {
 
         this.changeLANG =() =>{
             this.dataService.getLanguageListFromServer().then(result =>{
+                this.languageListResponseDTO = result.data.langList;
+                for(var i=0;i<result.data.langList.length;i++){
+                    this.languageArray.push(result.data.langList[i].language);
+                    this.languageCodeArray.push(result.data.langList[i].langLocale);
+                }
+                // console.log("this.languageArray",this.languageArray);
+                this.languages = this.languageArray;
 
-                this.languages = result.data.languageList;
-                console.log("LANGUAGWE LIST",this.languages);
-                this.selectedLang = this.dataService.getMRU().language;
-                alert(this.selectedLang);
+                // console.log("LANGUAGWE LIST",this.languages);
+                this.selectedLang = this.languageArray[this.languageCodeArray.indexOf(this.dataService.getMRU().language)];
+                // alert(this.selectedLang);
                 console.log(this.selectedLang);
                 angular.element("#selectLang").modal("show");
             })
@@ -144,17 +153,36 @@ class AppController extends ComponentController {
         }
 
         this.submitLANG = () => {
-            let languageObj = {"language":this.selectedLang};
-            this.dataService.getLanguage(languageObj).then(result => {
-                this.dataService.setLanguage(result.data);
-                this.dataService.updateLanguagePreferanceToDB(this.selectedLang);
-                this.setInitialData();
-                super.updateLang();
-                
-            });
+            if(!(typeof (this.selectedLang) == undefined)){
+                let languageLocaleCodeIndex = this.languageArray.indexOf(this.selectedLang);
+                this.languageLocaleCode = this.languageListResponseDTO[languageLocaleCodeIndex].langLocale;
+                this.ext = this.languageLocaleCode;
+                let languageObj = {
+                    "language":this.languageLocaleCode
+                };
+                console.log("languageObj",languageObj);
+                this.dataService.getLanguage(languageObj).then(result => {
+                    console.log(result.data[0].LANGUAGE_SELECTED);
+                    if(result.data[0].LANGUAGE_SELECTED == "English")
+                    {
+                        this.languageLocaleCode = "en_US";
+                        this.languageChangeFlag = true;
+                    }
+                    else{
+                        this.languageChangeFlag = false;
+                    }
+                    this.dataService.setLanguage(result.data);
+                    this.dataService.updateLanguagePreferanceToDB(this.languageLocaleCode);
+                    this.setInitialData();
+                    super.updateLang();
+                    
+                    
+                });
+            }
         }
 
         this.cancelLANG = () =>{
+            this.languageChangeFlag = false;
             angular.element("#selectLang").modal("hide");
         }
 
@@ -316,7 +344,7 @@ class AppController extends ComponentController {
         }
 
         this.setDefaultBU = () =>{
-            let loginId = 'view';
+            let loginId = this.userObj.loginId;
             let defaultBU = this.newBU;
             console.log("SET DEFAULTdata",defaultBU);
             let obj ={

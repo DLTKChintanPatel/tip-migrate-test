@@ -117,7 +117,7 @@
         <div class="col-sm-3" style="padding: 5px 15px;text-align:right">
              
              <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style=""><div class="fixed-length" style="width: 80px;white-space:normal;margin:auto;">{{vm.vari[0].CHANGE_PASSWORD }}</div></button>
-             <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn btn-default" ng-attr-title="{{vm.vari[0].LOG_OUT }}" style="height:48px;width: 80px;white-space:normal;">Log out</button>
+             <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn btn-default" ng-attr-title="{{vm.vari[0].LOGOUT }}" style="height:48px;width: 80px;white-space:normal;">{{vm.vari[0].LOGOUT }}</button>
 
         </div>
     </div>
@@ -140,7 +140,7 @@
 
 <!--Change Language Modal-->
 <div class="modal fade" id="selectLang" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 15%;width:275px;">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;width:325px;">
         <div class="modal-content " >
             <div class="modal-body">
                 <div class="row">
@@ -156,9 +156,10 @@
                                     <datalist id="languageList">
                                             <option ng-repeat="language in vm.languages">{{language}}</options>
                                     </datalist>-->
-                                    <select ng-model="vm.selectedLang" ng-options="lang for lang in vm.languages" style="width:90px;"></select>
+                                    <select ng-model="vm.selectedLang" class="form-control" ng-options="lang for lang in vm.languages" style="width:290px;"></select>
                                 </div>
-                                <div style="margin-top:100px">
+                                <div style="margin-top:10px">
+                                    <span ng-show="vm.languageChangeFlag == true" style="display:block;color:red;font-size:12px">Please make sure that you add the language property file named: "language.properties.{{vm.ext}}"</span>
                                     <button class="btn btn-primary changePWDModal" type="button"
                                     ng-click="vm.submitLANG()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT }} </div></button>
                                     <button class="btn btn-default changePWDModal" type="button"
