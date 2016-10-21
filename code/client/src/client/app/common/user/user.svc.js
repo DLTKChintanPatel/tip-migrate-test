@@ -89,24 +89,41 @@ class UserService {
         }
 
         this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
+        this.userId = this.userData.loginId;
+        console.log("aaaaaaaaaaad",this.userId);
+        let loginIdObj ={loginId:this.userId};
 
-        REST.get(this).getLanguage({"language":""}).then(result => {
-            this.language = result.data;
-            REST.get(this).setLanguage(this.language);
-            //alert("usersvc",this.language);
-            // console.log(this.language);
-        });   
+        // REST.get(this).updateLanguagePreferanceToDB();
+
+        REST.get(this).getLanguagePreferanceFromDB(loginIdObj).then(result =>{
+            console.log("PREFERED LANGUAGE",result.data);
+                // console.log("LDATA",JSON.parse(resultLang.data.ldata));
+                let tempLData = JSON.parse(result.data.ldata);
+
+                let langObj = {
+                    language: tempLData.language
+                }
+                REST.get(this).getLanguage(langObj).then(resultLang => {
+                    this.language = resultLang.data;
+                    REST.get(this).setLanguage(this.language);
+                    //alert("usersvc",this.language);
+                    // console.log(this.language);
+                });
+                REST.get(this).setMRUToDataService(tempLData);   
+        });
         //Get User's preference data.  Future: Grid layouts, any splitter settings, hints, etc.
         //MRU for work orders, etc. 
         //Rest.get(this).getMRU(loginid).then(.. {...  rest.get(this).setMRU(result.data)})        
 
-        REST.get(this).getMRUfromDb("admin").then(mruData => {
-            this.mruTempData = mruData.data.ldata;
-            let a= JSON.parse(this.mruTempData);
-            REST.get(this).setMRUToDataService(a);
+        // REST.get(this).getMRUfromDb("admin").then(mruData => {
+        //     this.mruTempData = mruData.data.ldata;
+
+        //     console.log(JSON.parse(this.mruTempData));
+        //     // let a = JSON.parse(this.mruTempData);
+        //     // REST.get(this).setMRUToDataService(a);
             
-            console.log("MRU GOT........",a.workorder);
-        });
+        //     // console.log("MRU GOT........",a.workorder);
+        // });
 
         // REST.get(this).setMRUToDb().then(mruData1 => {
         //     let asd = mruData1.data;
