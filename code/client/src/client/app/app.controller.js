@@ -19,7 +19,6 @@ class AppController extends ComponentController {
         this.domain=domain;
         this.newBU;
         this.frcPasswordChange = false;
-        console.log("sdfsdfsadfasdfas");
         this.setURL =function(path){
             console.log("set_url=",path);
             this.$state.go(path);  //'app.woList'
@@ -136,7 +135,6 @@ class AppController extends ComponentController {
                 this.languages = result.data.languageList;
                 console.log("LANGUAGWE LIST",this.languages);
                 this.selectedLang = this.dataService.getMRU().language;
-                alert(this.selectedLang);
                 console.log(this.selectedLang);
                 angular.element("#selectLang").modal("show");
             })
@@ -526,15 +524,27 @@ class AppController extends ComponentController {
         //this.workOrderData = this.dataService.returnWorkOrder();
 
         this.logout = () =>{
-            dataService.springLogout().then(result => {
-                REST.get(this).setMRUToDb().then(mruData1 => {
-                    let asd = mruData1.data;
-                    //REST.get(this).setMRU(this.mruTempData);
-                    console.log("MRU SETTTT........",asd);
-                });
-                console.log('Loging out',result.data);
-                window.location.replace("login.html");
+            let loginId = this.dataService.getUser().getUserData().loginId;
+            let businessUnit = this.dataService.getUser().getUserData().businessUnit;
+            dataService.logout(loginId, businessUnit, false).then(result => {
+                    dataService.springLogout().then(result2 => {
+                        REST.get(this).setMRUToDb().then(mruData1 => {
+                            let asd = mruData1.data;
+                            //REST.get(this).setMRU(this.mruTempData);
+                        });
+                        window.location.replace("login.html");
+                    });
             });     
+            
+            // dataService.springLogout().then(result => {
+            //     REST.get(this).setMRUToDb().then(mruData1 => {
+            //         let asd = mruData1.data;
+            //         //REST.get(this).setMRU(this.mruTempData);
+            //         console.log("MRU SETTTT........",asd);
+            //     });
+            //     console.log('Loging out',result.data);
+            //     window.location.replace("login.html");
+            // });     
         }
 
         // this.BUImage;

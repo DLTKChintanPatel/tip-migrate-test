@@ -50,7 +50,7 @@
         </div>
     </div>
     <div class="row" >
-            <div class="col-sm-12 header-nav">
+            <div class="col-sm-12 header-nav" style="padding-left:17px">
                 <div class="col-sm-7" style="padding:5px 1px">
                 <ul class="nav nav-pills">
                     <li role="presentation" class="nav-anchor">
@@ -82,14 +82,14 @@
                  <ul class="nav nav-pills">
                     <li role="presentation" >
                         <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].WORK_ORDER }}"><div class="fixed-length" style="90px">{{vm.vari[0].WORK_ORDER }}</div></label>
-                        <input type="text" name="example" id="txtworkOrder"  ng-model ="vm.workOrderData" class="form-control" readonly list="exampleList" style="width:370px">
+                        <input type="text" name="example" id="txtworkOrder"  ng-model ="vm.workOrderData" class="form-control" readonly list="exampleList" style="width:365px">
                         <datalist id="exampleList">
                                 <option ng-repeat="mruData in vm.MRUData" value="{{mruData}}">
                         </datalist>
                         <!--<input type="text" ng-model ="vm.workOrderData" class="form-control" id="txtworkOrder"  style="width:370px">-->
                     </li>
                     <li role="presentation" >
-                       <img src="../images/Refresh.png" alt="" id="refreshImage" class="close-modal inactiveLink" ng-click="vm.getWorkOrderList()" style="width:50px; height:55px;">
+                       <img src="images/refresh.png" alt="" id="refreshImage" class="close-modal inactiveLink" ng-click="vm.getWorkOrderList()" style="width:50px; height:55px;">
                     </li>
                 </ul>
              </div>
@@ -116,7 +116,7 @@
         </div>
         <div class="col-sm-3" style="padding: 5px 15px;text-align:right">
              
-             <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style=""><div class="fixed-length" style="width: 80px;white-space:normal;margin:auto;">{{vm.vari[0].CHANGE_PASSWORD }}</div></button>
+             <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style="height:48px;white-space:normal;"><div class="fixed-length" style="width: 80px;white-space:normal;margin:auto;">{{vm.vari[0].CHANGE_PASSWORD }}</div></button>
              <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn btn-default" ng-attr-title="{{vm.vari[0].LOG_OUT }}" style="height:48px;width: 80px;white-space:normal;">Log out</button>
 
         </div>
