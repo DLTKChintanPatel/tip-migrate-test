@@ -20,7 +20,7 @@ body {
   font-family: 'Roboto', sans-serif; }
 
 .container-like {
-  margin: 0 auto;}
+  margin: 0 auto; }
 
 /* label truncate ---------------------------------------------------------------- */
 .fixed-length {
@@ -815,6 +815,40 @@ ncserialnumbersallocatecreate .clickable {
 
 /*
 
+app.css -------------------------------------------------------------------------
+*/
+app .h1, .h2, .h3, h1, h2, h3, .margin2 {
+  margin-top: 2px;
+  margin-bottom: 2px; }
+
+app hr {
+  margin-top: 3px;
+  margin-bottom: 3px;
+  background-color: black;
+  height: 2px; }
+
+app .trace-span-format {
+  width: 186px;
+  height: 25px;
+  text-align: center;
+  background-color: #ddd;
+  margin: 4px;
+  padding: 3px;
+  font-size: 1.1em;
+  font-weight: normal; }
+
+app .form-height {
+  height: 355px; }
+
+app .selectedserial {
+  background-color: #305496;
+  color: white; }
+
+app .clickable {
+  cursor: pointer; }
+
+/*
+
 ncSerialNumberAssign.css -------------------------------------------------------------------------
 */
 ncserialnumbersassign .h1, .h2, .h3, h1, h2, h3, .margin2 {
@@ -899,6 +933,10 @@ tcdetail .well {
 
 tcdetail .form-group {
   margin-bottom: 1px; }
+
+tcdetail #gridContainer {
+  height: auto;
+  width: 100%; }
 
 tcdetail .dx-datagrid-rowsview td[role=gridcell].readonly {
   background-color: lightgray;
@@ -7249,7 +7287,7 @@ button.close {
 .footer-pos {
   width: 1024px;
   margin-left: 0px;
-  position: fixed;
+  position: absolute;
   top: 685px; }
 
 .header-nav {
@@ -7262,40 +7300,39 @@ button.close {
   border-radius: 3px; }
 
 .modal-open .dropdown-menu {
-  z-index: 2050;
-}
+  z-index: 2050; }
 
 .modal-body {
-    overflow-y:visible !important;
-}
+  overflow-y: visible !important; }
 
-.dx-popup-content{
-  /*z-index: 3000 !important;*/
+.dx-popup-content {
+  /*z-index: 3000 !important;*/ }
 
-}
-
-.woList-modal-label{
-    width: 120px;
-}
-
-
+.woList-modal-label {
+  width: 120px; }
 
 #gridContainer {
-    height: 440px;
-    width: 100%;
-}
+  height: 440px;
+  width: 100%; }
 
 .internal-grid-container {
-    padding: 10px 0 10px 0;
-}
+  padding: 10px 0 10px 0; }
 
 .internal-grid-container > div:first-child {
-    padding: 0 0 5px 10px;
-    font-size: 14px;
-    font-weight: bold;
-}
+  padding: 0 0 5px 10px;
+  font-size: 12px; }
 
 .internal-grid-container > .internal-grid {
-    border: 1px solid #d2d2d2;
-}
+  border: 1px solid #d2d2d2; }
 
+.changePWDModal {
+  margin-top: 15px;
+  margin-bottom: 15px; }
+
+.close-modal:hover {
+  cursor: pointer;
+  cursor: hand; }
+
+.inactiveLink {
+  pointer-events: none;
+  cursor: default; }

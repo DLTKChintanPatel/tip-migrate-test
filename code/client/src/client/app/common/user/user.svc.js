@@ -90,7 +90,7 @@ class UserService {
 
         this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
         this.userId = this.userData.loginId;
-        console.log("aaaaaaaaaaad",this.userId);
+        console.log("LogedIn UserId",this.userId);
         let loginIdObj ={loginId:this.userId};
 
         // REST.get(this).updateLanguagePreferanceToDB();
@@ -106,9 +106,9 @@ class UserService {
                         workorder: [], 
                     }
                     langObj = {
-                    language: 'English'
+                    language: 'en_US'
                     }
-                    tempLData = {workorder: [],language: 'English'}
+                    tempLData = {workorder: [],language: 'en_US'}
                 }else{
                     langObj = {
                         language: tempLData.language
