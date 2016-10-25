@@ -1,6 +1,7 @@
 REM build iframe app.js file and copy to source views folder for packaging in the WAR file.  Last updated 10/24/16 by jpc.  
 echo on
-Echo "TeamCity GE iFrame Build version 10/24/16."
+Echo "TeamCity GE iFrame Build version 10/25/16."
+cd iframe
 call npm install
 
 REM Make backups of files that need to change for production build. 
