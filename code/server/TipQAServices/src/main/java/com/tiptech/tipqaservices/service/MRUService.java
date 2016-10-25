@@ -22,7 +22,7 @@ import org.springframework.stereotype.Service;
  * @author Dhaivat
  */
 
-@Service
+@Service(value = "MRUService")
 @Scope("singleton")
 public class MRUService {
     

@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author Dhaivat
  */
-@RestController
+@RestController(value = "woListController")
 public class woListController {
     
     
