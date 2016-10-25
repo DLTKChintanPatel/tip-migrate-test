@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author Dhaivat
  */
-@RestController
+@RestController(value = "LanguageController")
 public class LanguageController {
     
     final static Logger logger = LogManager.getLogger(com.tiptech.tipqaweb.controller.LanguageController.class);

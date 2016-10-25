@@ -21,7 +21,7 @@ import org.springframework.stereotype.Service;
  * @author Dhaivat
  */
 
-@Service
+@Service(value = "LanguageService")
 @Scope("singleton")
 public class LanguageService {
     
