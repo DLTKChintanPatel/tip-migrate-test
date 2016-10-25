@@ -5,13 +5,16 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.LanguageListDTO;
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceRequestDTO;
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceResponseDTO;
 import com.tiptech.tipqaservices.dto.LanguageResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceResponseDTO;
 import com.tiptech.tipqaservices.service.LanguageService;
+import edu.emory.mathcs.backport.java.util.Collections;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import org.apache.logging.log4j.LogManager;
@@ -26,7 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author Dhaivat
  */
-@RestController
+@RestController(value = "LanguageController")
 public class LanguageController {
     
     final static Logger logger = LogManager.getLogger(com.tiptech.tipqaweb.controller.LanguageController.class);
@@ -36,19 +39,41 @@ public class LanguageController {
     
     @RequestMapping(value = "/getLanguages", method = RequestMethod.PUT)
     public LanguageResponseDTO getLanguages(){
+        
+        List<LanguageListDTO> languageDTO = new ArrayList();
         LanguageResponseDTO response  = new LanguageResponseDTO();
         try {
             Locale[] languagesList = Locale.getAvailableLocales();
-            List<String> tempList = new ArrayList();
+            List<Locale> temper = new ArrayList();
+            for(int i=1;i<languagesList.length;i++){
+                temper.add(languagesList[i]);
+            }
+            
             Locale locale = null;
-            for (int i=1; i<languagesList.length; i++) {
-                locale = languagesList[i];
-               tempList.add(locale.getDisplayName());
+            LanguageListDTO tempLanguageListDTO = null;
+            for (Locale temp : temper) {
+                locale = temp;
+                tempLanguageListDTO = new LanguageListDTO();
+                tempLanguageListDTO.setLangLocale(locale.toString());
+                tempLanguageListDTO.setLanguage(locale.getDisplayName());
+                languageDTO.add(tempLanguageListDTO);
+
                //System.out.println(tempList);
             }
-            tempList.sort(null);
-            System.out.println(tempList);
-            response.setLanguageList(tempList);
+            Collections.sort(languageDTO, new Comparator() {
+
+                @Override
+                public int compare(Object o1, Object o2) {
+                    LanguageListDTO o1Lang = (LanguageListDTO)o1;
+                    LanguageListDTO o2Lang = (LanguageListDTO)o2;
+                    
+                    return (o1Lang.getLanguage().compareTo(o2Lang.getLanguage()));
+                }
+            });
+            response.setLangList(languageDTO); 
+//            tempList.sort(null);
+//            System.out.println(tempList);
+//            response.setLanguageList(tempList);
             
         } catch (Exception e) {   
             logger.error(e.getMessage(), e);

@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.LanguageListDTO;
 import java.util.List;
 
 /**
@@ -13,14 +14,16 @@ import java.util.List;
  */
 public class LanguageResponseDTO {
     
-    private List<String> languageList;
+    private List<LanguageListDTO> langList;
 
-    public List<String> getLanguageList() {
-        return languageList;
+    public List<LanguageListDTO> getLangList() {
+        return langList;
     }
 
-    public void setLanguageList(List<String> languageList) {
-        this.languageList = languageList;
+    public void setLangList(List<LanguageListDTO> langList) {
+        this.langList = langList;
     }
+    
+            
 
 }

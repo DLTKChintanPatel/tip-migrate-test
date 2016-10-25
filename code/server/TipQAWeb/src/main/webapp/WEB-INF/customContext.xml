@@ -56,7 +56,7 @@
     <!-- Handler deciding where to redirect user after successful login -->
     <bean id="successRedirectHandler"
           class="org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler">
-        <property name="defaultTargetUrl" value="/views/index.spa.html"/>
+        <property name="defaultTargetUrl" value="/views/index.spa.html#/app/wolist"/>
     </bean>
 
     <!-- Handler deciding where to redirect user after failed login -->
@@ -78,7 +78,7 @@
     <bean id="samlLogger" class="org.springframework.security.saml.log.SAMLDefaultLogger"/>
 
     <!-- Central storage of cryptographic keys -->
-    <bean id="keyManager" class="org.springframework.security.saml.key.JKSKeyManager">
+<!--    <bean id="keyManager" class="org.springframework.security.saml.key.JKSKeyManager">
         <constructor-arg value="classpath:security/samlKeystore.jks"/>
         <constructor-arg type="java.lang.String" value="nalle123"/>
         <constructor-arg>
@@ -87,7 +87,8 @@
             </map> 
         </constructor-arg>
         <constructor-arg type="java.lang.String" value="apollo"/>
-    </bean>
+    </bean>-->
+    <bean id="keyManager" class="org.springframework.security.saml.key.EmptyKeyManager"/>
 
     <!-- Entry point to initialize authentication, default values taken from properties file -->
     <bean id="samlEntryPoint" class="org.springframework.security.saml.SAMLEntryPoint">

@@ -22,7 +22,7 @@ import org.springframework.stereotype.Service;
  * 
  */
 
-@Service
+@Service(value = "woListService")
 @Scope("singleton")
 public class woListService {
     

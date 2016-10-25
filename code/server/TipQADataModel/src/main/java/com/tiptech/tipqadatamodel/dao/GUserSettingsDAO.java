@@ -18,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author Dhaivat
  */
-@Repository
+@Repository(value = "GUserSettingsDAO")
 @Transactional
 public class GUserSettingsDAO extends BaseDAO{
 //    final String SETTING_TYPE = "4";

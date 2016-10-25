@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @author Dhaivat
  */
 
-@RestController
+@RestController(value = "MRUController")
 public class MRUController {
     
     final static Logger logger = LogManager.getLogger(MRUController.class);

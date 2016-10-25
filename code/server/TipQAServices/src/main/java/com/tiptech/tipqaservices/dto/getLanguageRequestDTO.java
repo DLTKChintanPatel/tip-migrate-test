@@ -19,5 +19,5 @@ public class getLanguageRequestDTO {
     public void setLanguage(String language) {
         this.language = language;
     }
-     
+
 }

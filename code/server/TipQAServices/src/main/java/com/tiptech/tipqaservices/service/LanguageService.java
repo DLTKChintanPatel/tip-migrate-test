@@ -21,7 +21,7 @@ import org.springframework.stereotype.Service;
  * @author Dhaivat
  */
 
-@Service
+@Service(value = "LanguageService")
 @Scope("singleton")
 public class LanguageService {
     
@@ -29,7 +29,7 @@ public class LanguageService {
     private GUserSettingsDAO gUserSettingDAO;
         
     public boolean setLanguage(UpdateLanguagePreferanceRequestDTO req) {
-        final String settingType = "14";
+        final String settingType = "4";
         final String genericName = "GLOBAL_SETTING";
         final String specificName = "USER_PREFERENCES";
         String lData = req.getLanguage();
@@ -41,7 +41,7 @@ public class LanguageService {
     }
 
     public GetLanguagePreferanceResponseDTO getLanguage(GetLanguagePreferanceRequestDTO req) throws SQLException {
-        final String settingType = "14";
+        final String settingType = "4";
         final String genericName = "GLOBAL_SETTING";
         final String specificName = "USER_PREFERENCES";
 
