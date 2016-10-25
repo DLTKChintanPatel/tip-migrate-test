@@ -60,7 +60,7 @@ class AppController extends ComponentController {
         this.vari[0].SELECT_LANGUAGE =  "LOADING...";
         this.vari[0].SELECT_BUSINESS_UNIT =  "LOADING...";
         this.vari[0].CHANGE_PASSWORD =  "LOADING...";
-        this.vari[0].LOGOUT = "LOADING...";
+        this.vari[0].LOGOUT = "LOADING..";
         this.vari[0].WORKLIST = "LOADING...";
         this.vari[0].SERIAL_NUMBERS = "LOADING...";
         this.headerBusinessUnitImage;
@@ -186,15 +186,18 @@ class AppController extends ComponentController {
         }
 
         this.newBUSubmit = () =>{
-            super.updateUserData(this.newBU);
+            $state.go('app.wolist');
             let buObj ={"businessUnit":this.newBU};
             this.dataService.getBUObject(buObj).then(result => {
                 console.log("NEW BU OBJ",result.data);
                 self.dataService.getUser().getUserData().businessUnitObj = result.data;
                 console.log(self.dataService.getUser().getUserData());
                 self.setHeaderFooterInfo();
+                super.updateUserData(this.newBU);
             });
             $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
+            $('#woList').addClass('active');
+            $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('active');
             angular.element("#selectBU").modal("hide");      
         }
 
@@ -295,36 +298,40 @@ class AppController extends ComponentController {
 
                 this.dataService.getBUList({loginId:this.userObj.loginId}).then(result =>{
                     
-                    let userObject = self.dataService.getUser().getUserData();
-                    let defaultBU = userObject.defaultBU;
-                    console.log(typeof(defaultBU));
-                    let resultData =[];
-                    let temp = result.data.masterBUList;
-                   
-                    for(var i=0;i<temp.length;i++){
-                        if(temp[i].businessUnit == temp[i].parentBu || temp[i].parentBu == null){
-                            resultData.push(temp[i]);
-                        }
-                    }
-
-                    temp = resultData 
-                   
-                    for(var i=0;i<temp.length;i++){
-                        
-                            if(temp[i].businessUnit == defaultBU/* DEFAULT BU*/){
-                                console.log(temp[i].businessUnit);
-                                temp[i].defaultBU ="Yes"
-                            }
-                            else{
-                                for(var j=0;j<temp[i].childBU.length;j++){
-                                if(temp[i].childBU[j].childBU == defaultBU){
-                                    temp[i].childBU[j].defaultBU ="Yes";
-                                }
-                            }
-                            
-                        }
-                    }
+                    if(result.data.masterBUList.length > 1){
+                        let userObject = self.dataService.getUser().getUserData();
+                        let defaultBU = userObject.defaultBU;
+                        console.log(typeof(defaultBU));
+                        let resultData =[];
+                        var temp = result.data.masterBUList;
                     
+                        for(var i=0;i<temp.length;i++){
+                            if(temp[i].businessUnit == temp[i].parentBu || temp[i].parentBu == null){
+                                resultData.push(temp[i]);
+                            }
+                        }
+
+                        temp = resultData 
+                    
+                        for(var i=0;i<temp.length;i++){
+                            
+                                if(temp[i].businessUnit == defaultBU/* DEFAULT BU*/){
+                                    console.log(temp[i].businessUnit);
+                                    temp[i].defaultBU ="Yes"
+                                }
+                                else{
+                                    for(var j=0;j<temp[i].childBU.length;j++){
+                                    if(temp[i].childBU[j].childBU == defaultBU){
+                                        temp[i].childBU[j].defaultBU ="Yes";
+                                    }
+                                }
+                                
+                            }
+                        }
+                    }
+                    else{
+                        temp =[];
+                    }
                     console.log("GOT BULIST",temp);
                     $("#gridContainerBU").dxDataGrid({
                             dataSource: {
@@ -543,7 +550,10 @@ class AppController extends ComponentController {
                 dataService.getUser().getUserData().serials = selectedSerials;
                 dataService.getUser().getUserData().selectedSerialNums = this.serialNumberList;
                 this.$state.go('app.wostatus',{}, { reload: 'app.wostatus' });
-                angular.element('#selectSerials').modal('hide');  
+                angular.element('#selectSerials').modal('hide');
+                $('#woStatus').addClass('active');
+                $('#woList').removeClass('active');
+
             }
         }
         this.clickSNSelectedSN = () =>{ 

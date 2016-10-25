@@ -22,7 +22,7 @@ class WoListController extends ComponentController {
         this.workordermru;
         this.vari;
 		this.dataService.returnLanguage();
-        
+        $("#woList").addClass("active");
         // this.frcPasswordChange = this.dataService.getUser().getUserData().lastPasswordChangeDate;
         let lastPasswordChangeDate = this.dataService.getUser().getUserData().lastPasswordChangeDate;
         let frcPasswordChg = 0;
@@ -69,11 +69,9 @@ class WoListController extends ComponentController {
         });
 
         $scope.$on('CLEANGRID', function(event, args){
-            
+            self.domain.setCleanStorage();
             self.result = [];
             self.fillData(self.result);
-            self.domain.setCleanStorage();
-
         });
 
         $scope.$on('UPDATE_LANG',function(event,arg){
@@ -107,7 +105,6 @@ class WoListController extends ComponentController {
       //   				columnAutoWidth: true,
       //           columns: ['operationCode']                
       //   			};
-
       this.result = this.domain.queryData["resultData"];
 
 

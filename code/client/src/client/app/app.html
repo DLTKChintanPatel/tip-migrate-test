@@ -53,27 +53,25 @@
             <div class="col-sm-12 header-nav" style="padding-left:17px">
                 <div class="col-sm-7" style="padding:5px 1px">
                 <ul class="nav nav-pills">
-                    <li role="presentation" class="nav-anchor">
-                        <a href="#" role="tab" ng-attr-title="{{vm.vari[0].WORKLIST }}" data-toggle="tab" ng-click="vm.setURL('app.wolist')"><div class="fixed-length" style="width:45px">{{vm.vari[0].WORKLIST }}</div></a>
+                    <li role="presentation" class="nav-anchor" id="woList">
+                        <a href="#" role="tab" ng-attr-title="{{vm.vari[0].WORKLIST }}" data-toggle="pill" ng-click="vm.setURL('app.wolist')"><div class="fixed-length" style="width:45px">{{vm.vari[0].WORKLIST }}</div></a>
                     </li>
-                    <li role="presentation" class="nav-anchor">
-                        <a href="#" role="tab" data-toggle="tab" ng-attr-title="{{vm.vari[0].NONCONFORMANCE }}"
-                           ng-click="vm.setURL('app.nonconformance.nclist')"><div class="fixed-length" style="width:97px">{{vm.vari[0].NONCONFORMANCE }} </div></a>
-                    </li>
-                    <li role="presentation" class="nav-anchor">
-                        <a href="#" role="tab" data-toggle="tab" ng-attr-title="{{vm.vari[0].OPERATIONAL_CONFIGURATION }}"
-                           ng-click="vm.setURL('app.traceableconfiguration.tclist')"><div class="fixed-length" style="width:147px">{{vm.vari[0].OPERATIONAL_CONFIGURATION }}</div></a>
-                    </li>
-                    <li role="presentation" class="nav-anchor">
-                        <a href="#" role="tab" data-toggle="tab" ng-attr-title="{{vm.vari[0].IP_INSPECTION }}"
-                           ng-click="vm.setURL('app.ipinspection.ipinspectionlist')"><div class="fixed-length" style="width:70px">{{vm.vari[0].IP_INSPECTION }}</div></a>
-                    </li>
-                    <li role="presentation" class="nav-anchor">
-                        <a href="#" role="tab" data-toggle="tab" ng-attr-title="{{vm.vari[0].WO_STATUS }}"
+                     <li role="presentation" class="nav-anchor" id ="woStatus">
+                        <a href="#" role="tab" data-toggle="pill" ng-attr-title="{{vm.vari[0].WO_STATUS }}"
                         ng-click="vm.setURL('app.wostatus')"><div class="fixed-length" style="width:60px">{{vm.vari[0].WO_STATUS }}</div></a>
                     </li>
-                    
-
+                    <li role="presentation" class="nav-anchor" id="nonconformance">
+                        <a href="#" role="tab" data-toggle="pill" ng-attr-title="{{vm.vari[0].NONCONFORMANCE }}"
+                           ng-click="vm.setURL('app.nonconformance.nclist')"><div class="fixed-length" style="width:97px">{{vm.vari[0].NONCONFORMANCE }} </div></a>
+                    </li>
+                    <li role="presentation" class="nav-anchor" id="tc">
+                        <a href="#" role="tab" data-toggle="pill" ng-attr-title="{{vm.vari[0].OPERATIONAL_CONFIGURATION }}"
+                           ng-click="vm.setURL('app.traceableconfiguration.tclist')"><div class="fixed-length" style="width:147px">{{vm.vari[0].OPERATIONAL_CONFIGURATION }}</div></a>
+                    </li>
+                    <li role="presentation" class="nav-anchor" id="ipInspection">
+                        <a href="#" role="tab" data-toggle="pill" ng-attr-title="{{vm.vari[0].IP_INSPECTION }}"
+                           ng-click="vm.setURL('app.ipinspection.ipinspectionlist')"><div class="fixed-length" style="width:70px">{{vm.vari[0].IP_INSPECTION }}</div></a>
+                    </li>
                 </ul>
 
              </div>
@@ -111,13 +109,13 @@
         <div class="col-sm-5" style="padding: 5px 0px;">
              <!--<input type="button" value ="Serail Numbers" class="btn btn-default" ng-click="" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}" style="padding: 13px 14px;margin:2px 1px;">-->
              <button type="submit" id="serialNumbers" ng-disabled="vm.hasSerials == false" ng-click="vm.openSelectSerials()" data-target="#selectSerials" class="btn btn-default" ng-attr-title="{{vm.vari[0].SERIAL_NUMBERS }}" style="padding: 14px 13px;margin:2px 1px;"><div class="fixed-length" style="width:102px">{{vm.vari[0].SERIAL_NUMBERS }}</div></button>
-             <button type="submit"  id="changeLang"  ng-click="vm.changeLANG()" data-target="#selectLang"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}" style="padding: 14px 13px;margin:1px 1px;"><div class="fixed-length" style="width:95px">{{vm.vari[0].SELECT_LANGUAGE }}</div></button>
-             <button type="submit" id="changeBU" ng-click="vm.changeBU()" data-target="#selectBU"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_BUSINESS_UNIT }}"  style="padding: 14px 13px;"><div class="fixed-length" style="width:129px">{{vm.vari[0].SELECT_BUSINESS_UNIT }}</div></button>
+             <button type="submit"  id="changeLang"  ng-click="vm.changeLANG()" data-target="#selectLang"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}" style="padding: 14px 13px;margin:1px 1px;"><div class="fixed-length" style="width:102px">{{vm.vari[0].SELECT_LANGUAGE }}</div></button>
+             <button type="submit" id="changeBU" ng-click="vm.changeBU()" data-target="#selectBU"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_BUSINESS_UNIT }}"  style="padding: 14px 12px;"><div class="fixed-length" style="width:129px">{{vm.vari[0].SELECT_BUSINESS_UNIT }}</div></button>
         </div>
-        <div class="col-sm-3" style="padding: 5px 15px;text-align:right">
+        <div class="col-sm-3" style="padding: 6px 15px;text-align:right">
              
-             <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style="height:48px;white-space:normal;"><div class="fixed-length" style="width: 80px;white-space:normal;margin:auto;">{{vm.vari[0].CHANGE_PASSWORD }}</div></button>
-             <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn btn-default" ng-attr-title="{{vm.vari[0].LOGOUT }}" style="height:48px;width: 80px;white-space:normal;">{{vm.vari[0].LOGOUT }}</button>
+             <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style="height:50px;white-space:normal;"><div class="fixed-length" style="width: 80px;white-space:normal;margin:auto;">{{vm.vari[0].CHANGE_PASSWORD }}</div></button>
+             <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn btn-default" ng-attr-title="{{vm.vari[0].LOGOUT }}" style="height:50px;width: 80px;white-space:normal;">{{vm.vari[0].LOGOUT }}</button>
 
         </div>
     </div>
