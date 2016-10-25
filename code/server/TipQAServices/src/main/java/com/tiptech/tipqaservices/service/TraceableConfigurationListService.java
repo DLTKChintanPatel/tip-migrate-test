@@ -101,13 +101,15 @@ public class TraceableConfigurationListService {
         TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
         //response.setTCList(traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials));
         List<TraceableConfigurationListDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials);
-        List<TraceableConfigurationListDTO> tcList = new ArrayList();
-        for(TraceableConfigurationListDTO traceableConfigurationItem: tcTempList){
-            if (!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", false)) {
-                tcList.add(traceableConfigurationItem);
+        if (tcTempList != null) {
+            List<TraceableConfigurationListDTO> tcList = new ArrayList();
+            for (TraceableConfigurationListDTO traceableConfigurationItem : tcTempList) {
+                if (!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", false)) {
+                    tcList.add(traceableConfigurationItem);
+                }
             }
+            response.setTCList(tcList);
         }
-        response.setTCList(tcList);
         return response;
     }
 
