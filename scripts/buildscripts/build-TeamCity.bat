@@ -1,6 +1,6 @@
 echo on
 
-cd TipQABase
+cd source\TipQABase
 
 call mvn clean && call mvn compile && call mvn install
 
