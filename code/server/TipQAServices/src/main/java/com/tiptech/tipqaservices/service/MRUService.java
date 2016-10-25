@@ -32,7 +32,7 @@ public class MRUService {
     public MRUResponseDTO getMRUList(MRURequestDTO mruRequestDTO) throws Exception{
         final String settingType = "4";
         final String genericName = "GLOBAL_SETTING";
-        final String specificName = "MRU_ITEMS";
+        final String specificName = "USER_PREFERENCES";
         
         String loginId = mruRequestDTO.getLoginId();
         MRUResponseDTO response = new MRUResponseDTO();
@@ -46,7 +46,7 @@ public class MRUService {
     public boolean setMRUList(SetMRURequestDTO req) {
         final String settingType = "4";
         final String genericName = "GLOBAL_SETTING";
-        final String specificName = "MRU_ITEMS";
+        final String specificName = "USER_PREFERENCES";
         String lData = req.getlData();
         String loginId = req.getLoginId();
         boolean response;
