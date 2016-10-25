@@ -605,8 +605,7 @@ public class IpCommCrit  implements java.io.Serializable, IpCommCritIntfc {
 
     @Override
     public void setMinimumDecimalPrecision(Long minDecimalPrecision) {
-        //this.minimumDecimalPrecision = minDecimalPrecision;
-        throw new UnsupportedOperationException("Not supported yet."); 
+        this.minimumDecimalPrecision = minDecimalPrecision;
     }
 }
 
