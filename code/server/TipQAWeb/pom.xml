@@ -32,7 +32,7 @@
         </plugins>
     </build>
     <properties>
-        <buildNumber>10.0.0-iFrame.06</buildNumber>        
+        <buildNumber>10.0.0-SFS.00</buildNumber>        
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <tomcat-version>7.0.65</tomcat-version>
         <hibernate-validator-version>4.3.2.Final</hibernate-validator-version>
