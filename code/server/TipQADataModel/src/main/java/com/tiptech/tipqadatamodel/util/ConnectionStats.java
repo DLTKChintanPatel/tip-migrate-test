@@ -6,7 +6,7 @@ import javax.naming.NamingException;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
-@Component
+@Component(value = "ConnectionStats")
 @Scope("singleton")
 public class ConnectionStats {
     

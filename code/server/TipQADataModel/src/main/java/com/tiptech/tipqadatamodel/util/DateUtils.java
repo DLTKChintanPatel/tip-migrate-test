@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
  *
  * @author rjw
  */
-@Component
+@Component(value = "DateUtils")
 @Scope("singleton")
 public class DateUtils {
     

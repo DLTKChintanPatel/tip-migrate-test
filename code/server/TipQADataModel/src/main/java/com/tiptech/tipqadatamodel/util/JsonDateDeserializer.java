@@ -14,7 +14,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import org.springframework.stereotype.Component;
 
-@Component
+@Component(value = "JsonDateDeserializer")
 public class JsonDateDeserializer extends JsonDeserializer<Date>{
     private static final DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
     @Override

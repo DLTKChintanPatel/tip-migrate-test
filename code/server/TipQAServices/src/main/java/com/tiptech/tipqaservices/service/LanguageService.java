@@ -21,7 +21,7 @@ import org.springframework.stereotype.Service;
  * @author Dhaivat
  */
 
-@Service
+@Service(value = "LanguageService")
 @Scope("singleton")
 public class LanguageService {
     
@@ -48,9 +48,11 @@ public class LanguageService {
         String loginId = req.getLoginId();
         GetLanguagePreferanceResponseDTO response = new GetLanguagePreferanceResponseDTO();
         GUserSettings gUserSettings = gUserSettingDAO.getGUserSettings(loginId, settingType, genericName, specificName);
-        Clob lData = gUserSettings.getLData();
-        String s = lData.getSubString(1, (int) lData.length());
-        response.setLData(s);
+        if (gUserSettings != null) {
+            Clob lData = gUserSettings.getLData();
+            String s = lData.getSubString(1, (int) lData.length());
+            response.setLData(s);
+        }
         return response;
     }
 }
