@@ -401,12 +401,12 @@ gulp.task('bump', function() {
 });
 gulp.task('js', function () {
   gulp.src(['product/app.js'])
-      .pipe(concat('njp.js'))
+      .pipe(concat('app.min.js'))
     //   .pipe(babel({ presets: ['es2015'] }))
       .pipe(ngAnnotate())
       .pipe(uglify({ mangle: false }))
     //   .pipe(uglify({ mangle: {except: ['require']} }))
-    .pipe(gulp.dest('minification/'))
+    .pipe(gulp.dest('product/'))
 })
 
 // gulp.task('minnjp', function () {
