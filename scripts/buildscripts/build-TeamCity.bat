@@ -8,4 +8,4 @@ cd TipQAWeb
 call mvn antrun:run
 cd ..
 
-copy /B TipQAWeb\target\TipQAWeb.war ..\product\.
+copy /B TipQAWeb\target\TipQAWeb_obf.war ..\product\TipQAWeb.war
