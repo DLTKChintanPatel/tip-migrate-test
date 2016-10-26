@@ -1,27 +1,52 @@
-REM build iframe app.js file and copy to source views folder for packaging in the WAR file.  Last updated 2/24/16 by jpc.  
-rem echo off
+REM build iframe app.js file and copy to source views folder for packaging in the WAR file.  Last updated 10/24/16 by jpc.  
 cd ..
+REM Make backups of files that need to change for production build. 
 copy /Y .\src\client\app\app.js .\src\client\app\app.bak.js
+copy /Y .\src\client\login.html .\src\client\login.bak.html
+copy /Y .\src\client\home.html .\src\client\home.bak.html
+
+REM To make a production build, references to localhost need to be removed. 
 powershell -command "& {(Get-Content .\src\client\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setBaseUrl\(''http://localhost:8080''\)', 'restServiceProvider.setBaseUrl('''')'} | Set-Content .\src\client\app\app.js}"
+powershell -command "& {(Get-Content .\src\client\login.html) | ForEach-Object { $_ -replace 'ajax\(''http://localhost:8080/TipQAWeb/sfs/login''', 'ajax(''/TipQAWeb/sfs/login'''} | Set-Content .\src\client\login.html}"
+powershell -command "& {(Get-Content .\src\client\home.html)  | ForEach-Object { $_ -replace 'ajax\(''http://localhost:8080/TipQAWeb/authorize''', 'ajax(''/TipQAWeb/authorize'''} | Set-Content .\src\client\home.html}"
 REM sed -i "s#restServiceProvider.setBaseUrl('http://localhost:8080');#restServiceProvider.setBaseUrl('');#" .\src\client\app\app.js
+
+REM Build!
 del /Q .\product\*
-rem rmdir .\build /s /q
 echo %time%
 call node-sass --output-style compressed ./src/client/app/sass/app.scss > ./src/client/app/app.css
 call jspm bundle-sfx src/client/bootstrap product/app.js --skip-source-maps
-REM run uglify for concatenation. 
+call gulp js
 echo %time%
+
+REM Copy artifacts to product folder.
+copy /Y .\src\client\app\app.css .\product\styles\
+copy /Y .\src\client\login.html .\product\
+copy /Y .\src\client\home.html .\product\
+
+REM Restore backed up files for development building by dev.
+REM powershell -command "& {(Get-Content .\src\client\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setBaseUrl\(''''\);', 'restServiceProvider.setBaseUrl(''http://localhost:8080'');' } | Set-Content .\src\client\app\app.js}"
+REM sed -i "s#restServiceProvider.setBaseUrl('');#restServiceProvider.setBaseUrl('http://localhost:8080');#" .\src\client\app\app.js
 copy /Y .\src\client\app\app.bak.js .\src\client\app\app.js
 del .\src\client\app\app.bak.js
-REM --minify --skip-source-maps
+copy /Y .\src\client\login.bak.html .\src\client\login.html
+del .\src\client\login.bak.html
+copy /Y .\src\client\home.bak.html .\src\client\home.html
+del .\src\client\home.bak.html
+
+REM Tag app.js artifact with build info. 
 FOR /F %%a in ('git rev-parse head') do set githash=%%a
-copy .\product\app.js .\product\temp.js
-echo /* Build Date: %date% %time% scm hash: %githash% */ > .\product\app.js
-type .\product\temp.js >> .\product\app.js
+copy /Y .\product\app.min.js .\product\temp.js
+echo /* Build Date: %date% %time% scm hash: %githash% */ > .\product\app.min.js
+type .\product\temp.js >> .\product\app.min.js
 del .\product\temp.js
-copy /Y product\app.js ..\source\TipQABase\TipQAWeb\src\main\webapp\views
-powershell -command "& {(Get-Content .\src\client\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setBaseUrl\(''''\);', 'restServiceProvider.setBaseUrl(''http://localhost:8080'');' } | Set-Content .\src\client\app\app.js}"
-REM sed -i "s#restServiceProvider.setBaseUrl('');#restServiceProvider.setBaseUrl('http://localhost:8080');#" .\src\client\app\app.js
-cd ..\source\tipqabase
+
+REM Copy artifacts to java project and build. 
+copy /Y product\app.min.js "..\source - SFS\TipQABase\TipQAWeb\src\main\webapp\views\"
+copy /Y product\styles\app.css "..\source - SFS\TipQABase\TipQAWeb\src\main\webapp\views\styles\"
+copy /Y product\login.html "..\source - SFS\TipQABase\TipQAWeb\src\main\webapp\views\"
+copy /Y product\home.html "..\source - SFS\TipQABase\TipQAWeb\src\main\webapp\views\"
+
+cd "..\source - SFS\scripts\buildscripts"
 call build.bat
-cd ..\..\iframe\scripts
+cd "..\..\..\iframe - SFS"
