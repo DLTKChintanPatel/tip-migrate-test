@@ -26,10 +26,17 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.UserService;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.ResponseBody;
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
+
+
 
 @RestController(value = "IPInspectionController")
 public class IPInspectionController {
 
+    @Autowired
+    private ServletContext context;
+    
     final static Logger logger = LogManager.getLogger(IPInspectionController.class);
     
     @Autowired
@@ -125,7 +132,7 @@ public class IPInspectionController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(req.getLoginId());
             userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""));
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             th.printStackTrace();

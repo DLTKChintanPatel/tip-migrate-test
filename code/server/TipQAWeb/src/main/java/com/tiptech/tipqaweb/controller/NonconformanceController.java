@@ -24,6 +24,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import java.util.ArrayList;
 import java.util.List;
+import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -52,6 +53,9 @@ public class NonconformanceController {
     
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private ServletContext context;
     
     @RequestMapping(value = "/Nonconformances/CreateFromLinked", method = RequestMethod.PUT)
     public @ResponseBody NonconformanceDTO createNonconformanceFromLinked(@RequestBody NonconformanceLinkedCreateRequestDTO aRequest) {
@@ -99,7 +103,7 @@ public class NonconformanceController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(aRequest.getLoginId());
             userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());

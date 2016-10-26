@@ -12,6 +12,7 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceClosureService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
+import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController(value = "NonconformanceClosureController")
 public class NonconformanceClosureController {
     
+    
     final static Logger logger = LogManager.getLogger(NonconformanceClosureController.class);
 
     @Autowired
@@ -31,6 +33,9 @@ public class NonconformanceClosureController {
     
     @Autowired
     private UserService userService;    
+    
+    @Autowired
+    private ServletContext context;
     
     @Autowired
     private RecordLockingService recordLockingService;    
@@ -68,7 +73,7 @@ public class NonconformanceClosureController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(aRequest.getLoginId());
             userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());

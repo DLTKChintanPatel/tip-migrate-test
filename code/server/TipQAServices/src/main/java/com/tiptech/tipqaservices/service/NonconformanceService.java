@@ -73,11 +73,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.Arrays;
 import java.util.Date;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 @Service(value = "NonconformanceService")
 @Scope("singleton")
 public class NonconformanceService {
   
+    final static Logger logger = LogManager.getLogger(NonconformanceService.class);
+    
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
     

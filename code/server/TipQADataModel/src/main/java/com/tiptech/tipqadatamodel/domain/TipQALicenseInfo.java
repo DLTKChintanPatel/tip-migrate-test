@@ -288,7 +288,7 @@ public class TipQALicenseInfo {
         String resp = version;
         if (resp != null) {
             String[] splitString = resp.split("\\.");
-            resp = splitString[0] + "." + splitString[1] + "." + "0";
+            resp = splitString[0] + "." + splitString[1] + "." + "6";
         }
         return resp;
     }

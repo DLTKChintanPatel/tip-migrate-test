@@ -1,5 +1,5 @@
 //Matthew P Menze - Saturn Systems - 2015
-package com.tiptech.tipqaservices.controller;
+package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetRequestDTO;
@@ -27,6 +27,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import java.util.ArrayList;
+import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
@@ -55,6 +56,9 @@ public class TraceableConfigurationController {
 
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private ServletContext context;
     
     @Autowired
     private RecordLockingService recordLockingService;
@@ -216,7 +220,7 @@ public class TraceableConfigurationController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(requestDTO.getLoginId());
             userLoginRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""));
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             th.printStackTrace();

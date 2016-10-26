@@ -39,7 +39,6 @@ public class LanguageController {
     
     @RequestMapping(value = "/getLanguages", method = RequestMethod.PUT)
     public LanguageResponseDTO getLanguages(){
-        
         List<LanguageListDTO> languageDTO = new ArrayList();
         LanguageResponseDTO response  = new LanguageResponseDTO();
         try {
@@ -48,7 +47,6 @@ public class LanguageController {
             for(int i=1;i<languagesList.length;i++){
                 temper.add(languagesList[i]);
             }
-            
             Locale locale = null;
             LanguageListDTO tempLanguageListDTO = null;
             for (Locale temp : temper) {
@@ -57,32 +55,22 @@ public class LanguageController {
                 tempLanguageListDTO.setLangLocale(locale.toString());
                 tempLanguageListDTO.setLanguage(locale.getDisplayName());
                 languageDTO.add(tempLanguageListDTO);
-
-               //System.out.println(tempList);
             }
             Collections.sort(languageDTO, new Comparator() {
-
                 @Override
                 public int compare(Object o1, Object o2) {
                     LanguageListDTO o1Lang = (LanguageListDTO)o1;
                     LanguageListDTO o2Lang = (LanguageListDTO)o2;
-                    
                     return (o1Lang.getLanguage().compareTo(o2Lang.getLanguage()));
                 }
             });
-            response.setLangList(languageDTO); 
-//            tempList.sort(null);
-//            System.out.println(tempList);
-//            response.setLanguageList(tempList);
-            
+            response.setLangList(languageDTO);        
         } catch (Exception e) {   
             logger.error(e.getMessage(), e);
         }
         return response;
-
     }
-    
-    
+
     @RequestMapping(value = "/updateLanguagePreferance", method = RequestMethod.PUT)
     public UpdateLanguagePreferanceResponseDTO updateLanguage(@RequestBody UpdateLanguagePreferanceRequestDTO req){
         UpdateLanguagePreferanceResponseDTO response  = new UpdateLanguagePreferanceResponseDTO();
@@ -92,16 +80,12 @@ public class LanguageController {
                 response.setMessageUpdate("The Language Update was successfull");
                 response.setIsSuccess("true");
             }
-            
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessageUpdate("Service failed due to unexpected exception.");
         }
         return response;
-
     }
-    
-    
     
     @RequestMapping(value = "/getLanguagePreferance", method = RequestMethod.PUT)
     public GetLanguagePreferanceResponseDTO getLanguagePreferance(@RequestBody GetLanguagePreferanceRequestDTO req){
@@ -114,8 +98,5 @@ public class LanguageController {
             response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
-
     }
-    
-    
 }

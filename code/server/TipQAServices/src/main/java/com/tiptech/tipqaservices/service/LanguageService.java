@@ -12,6 +12,8 @@ import com.tiptech.tipqaservices.dto.GetLanguagePreferanceResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceRequestDTO;
 import java.sql.Clob;
 import java.sql.SQLException;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -24,6 +26,9 @@ import org.springframework.stereotype.Service;
 @Service(value = "LanguageService")
 @Scope("singleton")
 public class LanguageService {
+    
+    final static Logger logger = LogManager.getLogger(LanguageService.class);
+
     
     @Autowired
     private GUserSettingsDAO gUserSettingDAO;
