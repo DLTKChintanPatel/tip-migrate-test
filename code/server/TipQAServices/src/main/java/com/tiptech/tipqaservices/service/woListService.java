@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.sfsWorkListQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.sfsWorkListQueryResponseDTO;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -103,7 +104,15 @@ public class woListService {
         sfsWorkListQueryResponseDTO response = new sfsWorkListQueryResponseDTO();
                 
           List<WorkListResults> woTempList = workOrderDAO.getWoList(partNumber,workOrder,workCenter,factoryCode,currentOperation,warehouse,lastOperation,serialNumber,dateReleased,workOrderStatus,businessUnit,maxRecordCount,masterBusinessUnit);
-          response.setWorkListResults(woTempList);
+          
+          List<WorkListResults> woListResults = new ArrayList();
+          for(WorkListResults woListItem : woTempList){
+              
+               if (!exportLicenseSvc.exportRestricted(woListItem.getPartNumber(), "", false)) {
+                woListResults.add(woListItem);
+            }
+          }
+          response.setWorkListResults(woListResults);
 //        String businessUnit = request.getBusinessUnit();
 //        String masterBusinessUnit = request.getMasterBusinessUnit();
 //        String orderNum = request.getOrderNum();

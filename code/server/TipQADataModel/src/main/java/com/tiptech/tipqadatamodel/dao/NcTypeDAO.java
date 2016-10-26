@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -58,5 +59,16 @@ public class NcTypeDAO extends BaseDAO {
         NcTypeHist ncTypeHist = (NcTypeHist) cr.uniqueResult(); 
         
         return ncTypeHist;
+    }
+    
+    public List<NcType> getAvailableNcTypes(String businessUnit, Long ncQty, List<String> allowedTypes) throws Exception{
+        Session session = sessionFactory.getCurrentSession();  
+        Criteria cr = session.createCriteria(NcType.class);
+        
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("typeCode", allowedTypes));
+        cr.add(Restrictions.eq("typeSrClass", "P"));
+             
+        return (List<NcType>) cr.list();
     }
 }

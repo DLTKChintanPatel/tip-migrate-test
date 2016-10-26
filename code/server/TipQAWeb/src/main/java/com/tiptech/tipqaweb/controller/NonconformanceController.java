@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
@@ -248,4 +249,18 @@ public class NonconformanceController {
         }   
         return response;
     }
+    
+    @RequestMapping(value = "/Nonconformances/getAvailableNcTypes", method = RequestMethod.PUT)
+    public @ResponseBody List<NcTypeResponseDTO> getAvailableNcTypes(@RequestBody NcTypeRequestDTO request) {
+        try {
+            return nonconformanceService.getAvailableNcTypes(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            List<NcTypeResponseDTO> response = new ArrayList();
+            response.add(new NcTypeResponseDTO());
+            response.get(0).setMessage(e.getMessage());
+            return null;
+        }
+    }
+    
 }

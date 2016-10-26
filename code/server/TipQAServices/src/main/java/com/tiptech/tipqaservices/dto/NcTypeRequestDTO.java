@@ -16,6 +16,7 @@ public class NcTypeRequestDTO extends BaseDTO {
     private Long typeRev;
     private String businessUnit;
     private String loginId;
+    private Long ncQty;
 
     public String getTypeCode() {
         return typeCode;
@@ -47,6 +48,14 @@ public class NcTypeRequestDTO extends BaseDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+    
+    public Long getNcQty() {
+        return ncQty;
+    }
+
+    public void setNcQty(Long ncQty) {
+        this.ncQty = ncQty;
     }
     
 }

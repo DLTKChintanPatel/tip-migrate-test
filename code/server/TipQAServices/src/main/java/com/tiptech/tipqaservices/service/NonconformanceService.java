@@ -48,11 +48,13 @@ import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
 import com.tiptech.tipqaservices.enums.NonconformanceStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import static com.tiptech.tipqaservices.service.UserService.logger;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigDecimal;
@@ -315,7 +317,7 @@ public class NonconformanceService {
         ncResponse.setSerialMaster(aRequest.getTraceableElements());
         ncResponse.setSerialCreate(getSerialCreateRecords(ncResponse.getNcline(), ncResponse.getSerialMaster())); //TODO lgh: reevaluate
         ncResponse.setLotControlled(false);
-            
+
         ncResponse = createNonconformance(ncResponse);
 
         //Update IP serials and criteria (ip_result) for the new Nonconformance.
@@ -448,6 +450,10 @@ public class NonconformanceService {
                 }
             }
             
+            
+            
+           
+          
             GItemMaster part = itemDAO.getItemMaster(nonconformance.getNcPn(), nonconformance.getBusinessUnit(), userService.getParentBusinessUnit(nonconformance.getBusinessUnit()));
             if (nonNull(part)) {
                 aRequest.setNcPnDesc(part.getPartDesc());
@@ -506,6 +512,14 @@ public class NonconformanceService {
                     aRequest.setMessage(resp);
                     return aRequest;
                 }
+                
+                if("T".equals(ncType.getUseSerialFromSn()) && "T".equals(ncType.getForceSerialUse()) && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() <= 0)){
+                    logger.error("Serial Numbers are forced and none associated");
+                    aRequest.setMessage("Serial Numbers are forced and none associated");
+                    aRequest.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
+                    return aRequest;
+                }
+                
 
             }
         }
@@ -1425,6 +1439,28 @@ public class NonconformanceService {
         } else {
             nonconform.setNextEscDate(null);
         }
+    }
+    
+    public List<NcTypeResponseDTO> getAvailableNcTypes(NcTypeRequestDTO request) throws Exception{
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> ncTypes = allowDenyMap.get("NCTypesCreate");
+        
+        List<NcTypeResponseDTO> response = new ArrayList();
+        String businessUnit = request.getBusinessUnit();
+        Long ncQty = request.getNcQty();
+        //DAO expects null, not empty strings.
+        if ("".equals(businessUnit)) businessUnit = null;
+        
+        List<NcType> results = ncTypeDAO.getAvailableNcTypes(businessUnit, ncQty, ncTypes);
+       
+        for (NcType ncTypeCode: results) {
+            NcTypeResponseDTO dto = new NcTypeResponseDTO();
+            dto.setNcTypeCode(ncTypeCode.getTypeCode());
+            dto.setNcTypeDesc(ncTypeCode.getTypeDesc());
+            response.add(dto);
+        }
+             
+        return response;
     }
 }
                 
