@@ -224,6 +224,21 @@ class DataService {
 
         return this.doPut('memo', memoRequestDto, true);
     }
+    //    @RequestMapping(value = "/memoAudit", method = RequestMethod.PUT)
+    //public @ResponseBody MemoResponseDTO getMemoAudit(@RequestBody MemoRequestDTO req) {
+    getMemoAudit(memoRequestDto) {
+        if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {
+            throw 'getMemo::memoRequestDto missing businessUnit';
+        }
+        if (this.isUndefinedOrNull(memoRequestDto.moduleType)) {
+            throw 'getMemo::memoRequestDto missing moduleType';
+        }
+        if (this.isUndefinedOrNull(memoRequestDto.mtsn)) {
+            throw 'getMemo::memoRequestDto missing mtsn';
+        }
+
+        return this.doPut('memoAudit', memoRequestDto, true);
+    }
     getNonConformanceReassignPersonOrApprovalGroup(queryData) {
         return this.doPut('findPersonOrApprGrp', queryData);
     }
@@ -415,6 +430,12 @@ class DataService {
         return this.doPut('url', request);
     }
 
+    //@RequestMapping(value = "/Nonconformances/getAvailableNcTypes", method = RequestMethod.PUT)
+    //public @ResponseBody List<NcTypeResponseDTO> getAvailableNcTypes(@RequestBody NcTypeRequestDTO request) {
+    getAvailableNcTypes(request) {
+        return this.doPut('Nonconformances/getAvailableNcTypes', request);
+    }
+
     // Stop NonconformanceController
 
     //Start NonconformanceListController
@@ -529,7 +550,7 @@ class DataService {
         request.warehouse = params.warehouse;
         request.serialNumber = params.serialNumber;
         request.workOrderStatus = params.workOrderStatus;
-        request.maxRecordCount = 10;//userData.setupObj.maxRecordCount;   //not in the query form how to get 
+        request.maxRecordCount = userData.setupObj.maxRecordCount;   //not in the query form how to get 
             // them
         request.masterBusinessUnit = userData.masterBusinessUnit;
 
