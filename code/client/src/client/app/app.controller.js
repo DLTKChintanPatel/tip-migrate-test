@@ -46,7 +46,6 @@ class AppController extends ComponentController {
         this.vari=[{}];
         this.languageArray = [];
         this.languageCodeArray =[];
-        this.languageChangeFlag = false;
         this.vari[0].WORK_ORDER = "LOADING...";
         this.vari[0].PART_NUMBER = "LOADING...";
         this.vari[0].ORDER_QTY = "LOADING...";
@@ -165,10 +164,6 @@ class AppController extends ComponentController {
                     if(result.data[0].LANGUAGE_SELECTED == "English")
                     {
                         this.languageLocaleCode = "en_US";
-                        this.languageChangeFlag = true;
-                    }
-                    else{
-                        this.languageChangeFlag = false;
                     }
                     this.dataService.setLanguage(result.data);
                     this.dataService.updateLanguagePreferanceToDB(this.languageLocaleCode);
@@ -181,7 +176,7 @@ class AppController extends ComponentController {
         }
 
         this.cancelLANG = () =>{
-            this.languageChangeFlag = false;
+            
             angular.element("#selectLang").modal("hide");
         }
 
