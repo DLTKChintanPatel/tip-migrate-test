@@ -4,4 +4,10 @@
     <jndi-name>jdbc.tipqa</jndi-name>
     <res-ref-name>jdbc/tipqa</res-ref-name>
 </resource-description>
+<container-descriptor> 
+    <prefer-application-packages>
+         <package-name>org.opensaml.*</package-name>
+    </prefer-application-packages>
+    <show-archived-real-path-enabled>true</show-archived-real-path-enabled>
+</container-descriptor>
 </weblogic-web-app>
