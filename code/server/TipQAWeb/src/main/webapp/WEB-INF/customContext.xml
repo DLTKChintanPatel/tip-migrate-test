@@ -19,7 +19,13 @@
     <import resource="classpath:tipQADataModelContext.xml"/>
     
     <context:component-scan base-package="com.tiptech.tipqaservices, org.springframework.security.saml" />
-    
+<!--    <bean id="configProperties" class="org.springframework.beans.factory.config.PropertiesFactoryBean">
+        <property name="location">
+            <value>/WEB-INF/security.properties</value>
+        </property>
+    </bean>
+    <context:property-placeholder properties-ref="configProperties" />-->
+    <context:property-placeholder location="classpath:saml.properties" />
     <!-- Entry point for REST service. -->
     <bean id="restServicesEntryPoint"
         class="com.tiptech.tipqaweb.security.RestAuthenticationEntryPoint" />
@@ -77,8 +83,8 @@
     <!-- Logger for SAML messages and events -->
     <bean id="samlLogger" class="org.springframework.security.saml.log.SAMLDefaultLogger"/>
 
-    <!-- Central storage of cryptographic keys -->
-<!--    <bean id="keyManager" class="org.springframework.security.saml.key.JKSKeyManager">
+     <!--Central storage of cryptographic keys--> 
+    <bean id="keyManager" class="org.springframework.security.saml.key.JKSKeyManager">
         <constructor-arg value="classpath:security/samlKeystore.jks"/>
         <constructor-arg type="java.lang.String" value="nalle123"/>
         <constructor-arg>
@@ -87,8 +93,8 @@
             </map> 
         </constructor-arg>
         <constructor-arg type="java.lang.String" value="apollo"/>
-    </bean>-->
-    <bean id="keyManager" class="org.springframework.security.saml.key.EmptyKeyManager"/>
+    </bean>
+    <!--<bean id="keyManager" class="org.springframework.security.saml.key.EmptyKeyManager"/>-->
 
     <!-- Entry point to initialize authentication, default values taken from properties file -->
     <bean id="samlEntryPoint" class="org.springframework.security.saml.SAMLEntryPoint">
@@ -119,7 +125,7 @@
 
     <!-- The filter is waiting for connections on URL suffixed with filterSuffix and presents SP metadata there -->
     <bean id="metadataDisplayFilter" class="org.springframework.security.saml.metadata.MetadataDisplayFilter"/>
-
+    
     <!-- IDP Metadata configuration - paths to metadata of IDPs in circle of trust is here -->
     <bean id="metadata" class="org.springframework.security.saml.metadata.CachingMetadataManager">
         <constructor-arg>
@@ -130,7 +136,8 @@
                     <constructor-arg>
                         <!--<value type="java.lang.String">http://www.testshib.org/metadata/testshib-providers.xml</value>-->
                         <!--<value type="java.lang.String">http://idp.ssocircle.com/idp-meta.xml</value>-->
-                        <value type="java.lang.String">https://tiptech.oktapreview.com/app/exk8d0s6n2AApW4jC0h7/sso/saml/metadata</value>
+                        <!--<value type="java.lang.String">https://tiptech.oktapreview.com/app/exk8d0s6n2AApW4jC0h7/sso/saml/metadata</value>-->
+                        <value type="java.lang.String">${saml.metadata.url}</value>
                     </constructor-arg> 
                     <!-- Timeout for metadata loading in ms -->
                     <constructor-arg>

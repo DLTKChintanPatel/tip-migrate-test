@@ -113,10 +113,9 @@ public class LoginController {
 //        }catch(Exception e){
 //            e.printStackTrace();
 //        }
-        
         String securityFilePath = context.getRealPath("");
-        logger.info("path: "+securityFilePath);
-        File file = new File(securityFilePath+"security.properties");
+        logger.info("path: "+securityFilePath + "WEB-INF"+File.separator);
+        File file = new File(securityFilePath + "WEB-INF"+File.separator+"security.properties");
         if(!file.exists()){            
             try {
                 file.createNewFile();
