@@ -186,20 +186,10 @@ public class LoginController {
     public UserLoginResponseDTO sfsLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {        
         UserLoginResponseDTO response = null;
         try {
-//         Must be called from request filtered by Spring Security, otherwise SecurityContextHolder is not updated
-//             UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(username, password);
-//             token.setDetails(new WebAuthenticationDetails(request));
-//             TipAuthenticationProvider tipAuthenticationProvider = new TipAuthenticationProvider();
-//             Authentication authentication = tipAuthenticationProvider.authenticate(token);
-//             logger.info("Logging in with [{}]", authentication.getPrincipal());
-//             SecurityContextHolder.getContext().setAuthentication(authentication);
-            
             UserLoginRequestDTO login = new UserLoginRequestDTO();
             String username = userLoginRequestDTO.getLoginId();
             String password = userLoginRequestDTO.getPassword();
-            logger.info("Username: "+ username);
-            logger.info("Password: "+ password);
-            logger.info("Sessionid: "+ request.getSession().getId());
+            logger.info("Username: "+ username + ", Sessionid: "+ request.getSession().getId());
             login.setLoginId(username);
             login.setPassword(password); 
             
@@ -222,7 +212,6 @@ public class LoginController {
                     message = response.getMessage();
                 }
                 SecurityContextHolder.getContext().setAuthentication(null);
-//                throw new UsernameNotFoundException(message); 
             }
         } catch (UsernameNotFoundException e) {
             SecurityContextHolder.getContext().setAuthentication(null);
