@@ -6,8 +6,9 @@ import $log from 'hlog';
 
 class NCCreateService {
 //    constructor($http, restService, dataService) {
-    constructor(dataService) {
-        this.dataService = dataService;        
+    constructor(dataService, $q) {
+        this.dataService = dataService;
+        this.$q = $q;      
         // HTTP.set(this, $http);
         // REST.set(this, restService);
     }
@@ -74,13 +75,37 @@ class NCCreateService {
         }
         return this.dataService.getStandardDispMemo(parms).then(result => result.data);        
     }
-    static dataFactory (dataService) {
+    getAvailableNcTypes(data) {
+        var deferred = this.$q.defer();
+        this.dataService.getAvailableNcTypes(data).then(response => {
+            deferred.resolve(response.data);
+        });
+        return deferred.promise;
+        // const url = REST.get(this).getUrl() + '/Nonconformances/GetAvailableNcTypes';
+        // return HTTP.get(this).put(url, data).then(result => result.data);
+    }
+    getNcTypeSelectColumns(){
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'NC Type',
+                dataField: 'ncTypeCode'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Description',
+                dataField: 'ncTypeDesc'
+            }
+        ];
+    }
+    static dataFactory (dataService, $q) {
         $log.info('datafactory');
-        return new NCCreateService(dataService);
+        return new NCCreateService(dataService, $q);
     }
 }
 
-NCCreateService.dataFactory.$inject = ['dataService'];
+NCCreateService.dataFactory.$inject = ['dataService','$q'];
 //NCCreateService.dataFactory.$inject = ['$http', 'restService'];
 
 angular.module('NCCreateService', [])

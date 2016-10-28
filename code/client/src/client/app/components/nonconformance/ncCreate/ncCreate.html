@@ -159,7 +159,35 @@
     </div>
 </div>
 <!--container-->
+
+
+
 <!-- Modal -->
+<div class="modal fade" id="NcNoSerials" tabindex="-1" role="dialog" >
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                {{ vm.vari[0].THE_SELECTED_NC_TYPE_FORCES_USE_OF_SERIAL_NUMBERS_AND_THE_WORK_ORDER_REQUIRES_SERIAL_NUMBERS_BUT_HAS_NONE_ASSOCIATED}}
+                                </br>
+                                {{ vm.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBERS}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width:30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
 <div class="modal fade" id="userMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -222,6 +250,32 @@
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.clearStandardDispModalValue()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 70px;">{{ vm.vari[0].CANCEL }}</div></button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardDispModalValue()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NC Type Select -->
+<div class="modal fade" id="NcTypeSelect" tabindex="-1" role="dialog" >
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_AN_NC_TYPE }}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="NcTypeSelectGridContainer" dx-data-grid="vm.ncTypeSelectGridConfiguration"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.ncTypeSelectCancelClick()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 65px;">{{vm.vari[0].CANCEL }}</div></button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.ncTypeSelectOKClick()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

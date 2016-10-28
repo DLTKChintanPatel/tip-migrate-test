@@ -23,6 +23,7 @@ class WoListController extends ComponentController {
         this.vari;
 		this.dataService.returnLanguage();
         $("#woList").addClass("active");
+        $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
         // this.frcPasswordChange = this.dataService.getUser().getUserData().lastPasswordChangeDate;
         let lastPasswordChangeDate = this.dataService.getUser().getUserData().lastPasswordChangeDate;
         let frcPasswordChg = 0;
