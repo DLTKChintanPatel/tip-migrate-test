@@ -135,6 +135,10 @@ $tipweb-caouselcontrol-bgimage-clr: rgba(0, 0, 0, 0.0001);
   darkTextColor = #212121
 */
 
+.btn:focus, .btn:active{
+  outline: none !important;
+}
+
 body {
 	height: 100%;
 	font-family: 'Roboto', sans-serif;
