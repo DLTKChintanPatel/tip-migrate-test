@@ -785,13 +785,10 @@ public class InspectionService {
         }
 
             
-        if("T".equals(ipType.getForceWoSn()) && "T".equals(gItemMaster.getTraceBySerialNumber())){
-
-            if( inspectionListingRequestDTO.getSerials().length <= 0 ){ 
+        if("T".equals(ipType.getForceWoSn()) && "T".equals(gItemMaster.getTraceBySerialNumber()) && inspectionListingRequestDTO.getSerials().length <= 0){
                 logger.error("The Traceability method for the associated Part Number requires serial numbers to be used. If you continue without selecting one or more serial numbers, you will not be allowed to create an IP Inspection");
                 inspectionResponseDTO.setMessage("The Traceability method for the associated Part Number requires serial numbers to be used. If you continue without selecting one or more serial numbers, you will not be allowed to create an IP Inspection");
                 inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
-            }
         }
         else{
         

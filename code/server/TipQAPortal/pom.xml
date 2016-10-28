@@ -19,7 +19,8 @@
         </finalName>
     </build>
     <properties>
-        <buildNumber>${BUILD_NUMBER}</buildNumber>        
+        <buildNumber>${BUILD_NUMBER}</buildNumber>
+        <TipqaDBCompatibleVersion>${TIPQA_DB_COMPATIBLE_VERSION}</TipqaDBCompatibleVersion>        
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <tomcat-version>7.0.65</tomcat-version>
         <hibernate-validator-version>4.3.2.Final</hibernate-validator-version>

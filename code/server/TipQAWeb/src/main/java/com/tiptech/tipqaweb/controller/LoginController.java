@@ -66,7 +66,7 @@ public class LoginController {
     private UserService userService;
     
     @Autowired
-    ServletContext context;
+    private ServletContext context;
     
     public LoginController() {
     }
@@ -74,7 +74,7 @@ public class LoginController {
     @RequestMapping(value = "/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO portalLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {  //mob: Added HttpServletRequest to get client ipAddress
-            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, true, request.getRemoteHost());
+            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, true, request.getRemoteHost(), context.getRealPath(""));
             return resp;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -87,7 +87,7 @@ public class LoginController {
     @RequestMapping(value = "/iframe/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {  //mob: Added HttpServletRequest to get client ipAddress
-            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, request.getRemoteHost());
+            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, request.getRemoteHost(), context.getRealPath(""));
             return resp;
         } catch (Throwable e) {
             e.printStackTrace();
@@ -174,7 +174,7 @@ public class LoginController {
             requestDTO.setLoginId(authentication.getName());
         }       
         try {
-                response = userService.login(requestDTO, false, "SFS_AUTHENTICATED");
+                response = userService.login(requestDTO, false, "SFS_AUTHENTICATED", context.getRealPath(""));
             } catch (Exception e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
@@ -204,7 +204,7 @@ public class LoginController {
             login.setPassword(password); 
             
             try {
-                response = userService.login(login, false, "SFS");
+                response = userService.login(login, false, "SFS", context.getRealPath(""));
             } catch (Exception e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
@@ -249,7 +249,7 @@ public class LoginController {
             login.setBusinessUnit(businessUnit); 
             UserLoginResponseDTO response = null;
             try {
-                response = userService.login(login, false, "SFS_AUTHENTICATED");
+                response = userService.login(login, false, "SFS_AUTHENTICATED", context.getRealPath(""));
             } catch (Exception e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
@@ -325,7 +325,7 @@ public class LoginController {
     @RequestMapping(value = "/iframe/logout", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogout(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {
-            UserLoginResponseDTO resp = userService.logout(userLoginRequestDTO, request.getRemoteHost());
+            UserLoginResponseDTO resp = userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""));
             return resp;
         } catch (Throwable e) {
             e.printStackTrace();

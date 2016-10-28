@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
@@ -23,6 +24,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import java.util.ArrayList;
 import java.util.List;
+import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -51,6 +53,9 @@ public class NonconformanceController {
     
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private ServletContext context;
     
     @RequestMapping(value = "/Nonconformances/CreateFromLinked", method = RequestMethod.PUT)
     public @ResponseBody NonconformanceDTO createNonconformanceFromLinked(@RequestBody NonconformanceLinkedCreateRequestDTO aRequest) {
@@ -98,7 +103,7 @@ public class NonconformanceController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(aRequest.getLoginId());
             userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
@@ -248,4 +253,18 @@ public class NonconformanceController {
         }   
         return response;
     }
+    
+    @RequestMapping(value = "/Nonconformances/getAvailableNcTypes", method = RequestMethod.PUT)
+    public @ResponseBody List<NcTypeResponseDTO> getAvailableNcTypes(@RequestBody NcTypeRequestDTO request) {
+        try {
+            return nonconformanceService.getAvailableNcTypes(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            List<NcTypeResponseDTO> response = new ArrayList();
+            response.add(new NcTypeResponseDTO());
+            response.get(0).setMessage(e.getMessage());
+            return null;
+        }
+    }
+    
 }

@@ -90,7 +90,7 @@ public class UserService {
         return gSkillsToEmpList;
     }
     
-    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String client) throws Exception {
+    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String client, String absoluteContextPath) throws Exception {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         
@@ -181,9 +181,9 @@ public class UserService {
         licenseRequestDTO.setClient(client);  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
-        licenseRequestDTO.setModuleId("WEB");  //For iFrame, pbly we can set to WEB for now
+        licenseRequestDTO.setModuleId("SFS");  //For iFrame, pbly we can set to WEB for now
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
-        LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO);
+        LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
         String resp = licenseResponseDTO.getMessage();
         userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         if (!StringHelper.isNullorEmpty(resp)) { 
@@ -296,7 +296,7 @@ public class UserService {
     }
    
     //mob: Added logout to remove GAudit for a loginId
-    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client) throws Exception {
+    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath) throws Exception {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         String loginId = userLoginRequestDTO.getLoginId();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
@@ -334,11 +334,11 @@ public class UserService {
         licenseRequestDTO.setClient(client);
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
-        licenseRequestDTO.setModuleId("WEB");  //For iFrame, pbly we can set to WEB for now
+        licenseRequestDTO.setModuleId("SFS");  //For iFrame, pbly we can set to WEB for now
         licenseRequestDTO.setIsLogout(true);
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
-        LicenseResponseDTO licenseResponseDTO = licenseService.removeAudit(licenseRequestDTO);
+        LicenseResponseDTO licenseResponseDTO = licenseService.removeAudit(licenseRequestDTO, absoluteContextPath);
         String resp = licenseResponseDTO.getMessage();
 
         userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

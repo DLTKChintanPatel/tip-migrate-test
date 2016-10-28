@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.servlet.ServletContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.ComponentScan;
@@ -33,6 +34,9 @@ public class TipAuthenticationProvider implements AuthenticationProvider {
     @Autowired
     private UserService userService;
     
+    @Autowired
+    private ServletContext context;
+    
     @Override
     public Authentication authenticate(Authentication a) throws AuthenticationException {
         final String name = a.getPrincipal().toString();
@@ -51,7 +55,7 @@ public class TipAuthenticationProvider implements AuthenticationProvider {
 //        login.setBusinessUnit("ORA");
         UserLoginResponseDTO response = null;
         try {
-            response = userService.login(login, false, "SFS");
+            response = userService.login(login, false, "SFS",context.getRealPath(""));
         } catch (Exception e) {
             e.printStackTrace();
             throw new AuthenticationServiceException(e.getMessage());

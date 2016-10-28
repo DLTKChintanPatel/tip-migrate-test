@@ -279,5 +279,7 @@ SERIAL_SELECT_WARNING_WHOLE = The Traceability method for the associated Part Nu
 SERIAL_SELECT_WARNING = The Traceability method for the associated Part Number requires serial numbers to be used, but no serial numbers are associated with this Work Order.
 DO_YOU_STILL_WANT_TO_CONTINUE = Do you still want to continue?
 SERIAL_NUMBERS = Serial Numbers
-
+THE_SELECTED_NC_TYPE_FORCES_USE_OF_SERIAL_NUMBERS_AND_THE_WORK_ORDER_REQUIRES_SERIAL_NUMBERS_BUT_HAS_NONE_ASSOCIATED = The selected NC Type forces use of serial numbers and the work order requires serial numbers but has none associated.
+PLEASE_SELECT_THE_SERIAL_NUMBERS = Please select the serial numbers.
+PLEASE_SELECT_AN_NC_TYPE = Please Select an NC Type
 LANGUAGE_SELECTED = English

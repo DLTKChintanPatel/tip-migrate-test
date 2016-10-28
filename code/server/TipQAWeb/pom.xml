@@ -32,13 +32,20 @@
         </plugins>
     </build>
     <properties>
-        <buildNumber>10.0.0-iFrame.06</buildNumber>        
+        <buildNumber>10.0.0-SFS.00</buildNumber>
+        <TipqaDBCompatibleVersion>7.9.6</TipqaDBCompatibleVersion>    
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <tomcat-version>7.0.65</tomcat-version>
         <hibernate-validator-version>4.3.2.Final</hibernate-validator-version>
         <jackson-version>2.6.3</jackson-version>
     </properties>
     <dependencies>
+        <dependency>
+            <groupId>com.chilkatsoft</groupId>
+            <artifactId>chilkat</artifactId>
+            <version>9.5.0</version>
+            <type>jar</type>
+        </dependency>
         <dependency>
             <groupId>javax</groupId>
             <artifactId>javaee-web-api</artifactId>
