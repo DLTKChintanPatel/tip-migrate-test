@@ -86,7 +86,7 @@ public class LicenseDAO extends BaseDAO {
         GSetup gSetup = gSetupDAO.getGSetup();
         if (gSetup.getSerialNum() != null) {  //For Global license
             licenseInString = gSetup.getSerialNum();
-            System.out.println("Company Id = " + gSetup.getCompanyId() + "; Version = " + gSetup.getDbUpdateRev() + "; DB Type = " + gSetup.getDbType());
+//            System.out.println("Company Id = " + gSetup.getCompanyId() + "; Version = " + gSetup.getDbUpdateRev() + "; DB Type = " + gSetup.getDbType());
         }
         else {  //For Business Unit Level license, which is not setup currently, but will be when we're ready
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
@@ -95,8 +95,6 @@ public class LicenseDAO extends BaseDAO {
             //}
         }
 
-        System.out.println("from db license string:");
-        System.out.println(licenseInString);
 
         //For 7.7.x
         if (qaVersion.compareTo(TipQALicenseInfo.TIPQA_VERSION_78) < 0) {
@@ -111,8 +109,6 @@ public class LicenseDAO extends BaseDAO {
             /** @TODO This is just for testing in 7.8x only, once we figure out encryption, will remove this. */
             //licenseInString = "{\"TQALicense\":{\"Version\":\"7.8.0\",\"Expiration\":\"2017-10-12T00:00:00.000Z\",\"InstanceID\":\"TIP_TEST\",\"SiteName\":\"Licensed for Test\",\"Location\":\"Waukesha, WI\",\"ModSeats\":50,\"PSSeats\":10,\"SFESeats\":10,\"IsNamedUser\":false,\"ModuleSet\":67108799,\"AC\":false,\"AM\":true,\"CA\":true,\"CH\":true,\"DM\":true,\"GT\":true,\"IP\":true,\"MES\":true,\"NC\":true,\"PS\":true,\"RI\":true,\"SFE\":true,\"SN\":true,\"SPC\":true,\"SPR\":true,\"SR\":true,\"TI\":true,\"TM\":true,\"IDeltek\":true,\"IGeneric\":true,\"IInfor\":true,\"IManu\":true,\"IMSDAX\":true,\"IOracle\":true,\"ISAP\":true}}";
             
-            System.out.println("target license string:");
-            System.out.println(licenseInString);
             loadDependentLibs(absoluteContextPath);
             CkCrypt2 crypt = new CkCrypt2();
 
@@ -127,8 +123,6 @@ public class LicenseDAO extends BaseDAO {
             crypt.put_EncodingMode("base64");
             crypt.SetSecretKeyViaPassword(qaVersion + gSetup.getCompanyId());
             String lic = crypt.decryptStringENC(licenseInString);
-            System.out.println("license string:");
-            System.out.println(lic);
             ObjectMapper mapper = new ObjectMapper();
 
             //mapper.setPropertyNamingStrategy(PropertyNamingStrategy.PASCAL_CASE_TO_CAMEL_CASE);
