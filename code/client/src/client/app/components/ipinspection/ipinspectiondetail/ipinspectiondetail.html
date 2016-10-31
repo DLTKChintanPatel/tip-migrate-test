@@ -118,7 +118,7 @@
         <div class="row">
         <div class="col-sm-3">  
             <form class="criteriaFilterRow padLeft">
-                <div style="margin-top: 5px"><div class="fixed-length" style="width: 110px;">{{ vm.vari[0].CRITERIA_FILTER }}:&nbsp</div>
+                <div style="margin-top: 0px"><div class="fixed-length" style="width: 110px;">{{ vm.vari[0].CRITERIA_FILTER }}:&nbsp</div>
                     <label class="radio-inline" style="margin-top: -5px" ng-attr-title="{{vm.vari[0].INCOMPLETE }}">
                         <input type="radio" name="inlineRadioOptions" ng-click="vm.setCriteriaFilterByIncomplete(true)" id="Incomplete" value="Incomplete" ng-attr-title="{{vm.vari[0].INCOMPLETE }}"><div class="fixed-length" style="width: 80px;"> {{ vm.vari[0].INCOMPLETE }}</div>
                     </label>
@@ -130,12 +130,11 @@
         </div>
         <div class="col-sm-3">
             <form class="criteriaFilterRow form-inline padLeft">
-                <div ><div class="fixed-length" style="width: 60px;" ng-attr-title="{{vm.vari[0].PASS }}">{{ vm.vari[0].PASS }}:</div>
-                    <input type="text" readonly class="form-control input-sm" id="passQty" style="width: 35px" ng-model="vm.changedRow.passQty" ng-attr-title="{{vm.vari[0].PASS }}"><div class="fixed-length" style="width: 50px;">
+                <div class="fixed-length" style="width: 60px; display: inline;" ng-attr-title="{{vm.vari[0].PASS }}">{{ vm.vari[0].PASS }}:</div>
+                    <input type="text" readonly class="form-control input-sm" id="passQty" style="width: 35px" ng-model="vm.changedRow.passQty" ng-attr-title="{{vm.vari[0].PASS }}"><div class="fixed-length" style="width: 50px; display: inline;">
                     &nbsp {{ vm.vari[0].FAIL }}: </div>                           
                     <input type="text" readonly class="form-control input-sm" id="failQty" style="width: 35px" ng-model="vm.changedRow.failQty" ng-attr-title="{{vm.vari[0].FAIL }}">
                     <button class="btn btn-default btn-sm" type="button" style="margin-left: 25px"  ng-click="vm.upper=true; vm.setGridSize(vm.upper)"><span class='glyphicon glyphicon-arrow-up'></span></button> <!-- bk 6/3/16 ID#32570-->
-                </div>
             </form>
         </div>
     </div>
