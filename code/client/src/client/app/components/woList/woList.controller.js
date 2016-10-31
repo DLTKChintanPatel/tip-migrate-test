@@ -44,7 +44,7 @@ class WoListController extends ComponentController {
             this.lastOperationData= "";
             this.serialNumberData= "";
             this.dateReleaseData= "";
-            this.workOrderStatusData= "";           
+            this.workOrderStatusData= "REL/WIP Open";           
 		}
 
         var self = this;
@@ -80,12 +80,12 @@ class WoListController extends ComponentController {
         });
 
          this.wostatus = [
-            {type : "REL Released"},
-            {type : "WIP Work In Progress"},
-            {type : "CLS Closed"},
-            {type : "REl/WIP Open"},
+            "REL Released",
+            "WIP Work In Progress",
+            "CLS Closed",
+            "REL/WIP Open"
          ];
-
+         
          
 
         //this.workordermruvalue = []   list of mruValues for the view. 
@@ -122,9 +122,8 @@ class WoListController extends ComponentController {
                 this.lastOperationData =  temp["lastOperation"];
                 this.serialNumberData = temp["serialNumber"];
                 this.dateReleaseData =  temp["dateRelease"];
-                this.workOrderStatusData =  temp["workOrderStatus"];
-                this.domain.setFlag;  
-                this.workordermru = this.dataService.getMRU().workorder; 
+                this.workOrderStatusData =  temp["workOrderStatus"]? temp["workOrderStatus"] : "REL/WIP Open";
+				this.domain.setFlag;                this.workordermru = this.dataService.getMRU().workorder; 
                 console.log(this.workordermru);       
         }
 
@@ -141,7 +140,7 @@ class WoListController extends ComponentController {
                     factoryCode: this.factoryCodeData? this.factoryCodeData.toUpperCase() : this.factoryCodeData,
                     warehouser: this.warehouserData? this.warehouserData.toUpperCase() : this.warehouserData,
                     serialNumber: this.serialNumberData? this.serialNumberData.toUpperCase() : this.serialNumberData,
-                    workOrderStatus: this.workOrderStatusData? this.workOrderStatusData.toUpperCase() : this.workOrderStatusData
+                    workOrderStatus: this.workOrderStatusData
                 };
 
             console.log("search called");
