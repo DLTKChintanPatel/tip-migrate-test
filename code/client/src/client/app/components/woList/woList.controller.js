@@ -173,6 +173,9 @@ class WoListController extends ComponentController {
                 }
             },
             columnAutoWidth: false,
+            onContentReady: (info) =>{
+                info.component.selectRowsByIndexes(0);
+            },
             wordWrapEnabled: false,
             columns: [{
                 dataField: "workOrder",
@@ -352,7 +355,19 @@ class WoListController extends ComponentController {
                     
                     data: datas
                 }
-            }});
+            },
+            onSelectionChanged: (info) =>{
+                info.component.collapseAll(-1);
+                info.component.expandRow(info.currentSelectedRowKeys[0]);
+                let user1 = super.getUser().getUserData();
+                user1.orderNum = info.selectedRowsData[0].workOrder;
+                console.log(super.getUser().getUserData());
+            },
+            onContentReady: (info) =>{
+                info.component.selectRowsByIndexes(0);
+                console.log(info.component.selectRowsByIndexes(0));
+            },
+    });
     }
        
 }
