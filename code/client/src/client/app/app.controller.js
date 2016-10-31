@@ -78,7 +78,7 @@ class AppController extends ComponentController {
 
 
         this.setHeaderFooterInfo = () =>{
-            this.headerBusinessUnitImage = this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage;
+            this.headerBusinessUnitImage = this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage? "data:image/jpg;base64,"+this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage : "images/test.jpg";
             this.userObj.loginId = this.dataService.getUser().getUserData().loginId;
             this.userObj.businessUnit = this.dataService.getUser().getUserData().businessUnit;
             this.userObj.businessUnitDesc = this.dataService.getUser().getUserData().businessUnitObj.businessUnitDesc;

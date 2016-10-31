@@ -12,7 +12,7 @@
     <div class="row" style="1024px">
         <div class="form-inline" id="staticDataHeader">
             <div class="col-sm-4"" style="padding-left:15px;padding-right:0px;">
-                <img data-ng-src="data:image/jpg;base64,{{vm.headerBusinessUnitImage}}" alt=""  style="width:300px; height:100px;">
+                <img data-ng-src="{{vm.headerBusinessUnitImage}}" alt=""  style="width:300px; height:100px;">
             </div>
             <div class="col-sm-8"" style="padding:0px;">
                 <div class="row" style="padding-bottom:1.5px;">
@@ -80,14 +80,14 @@
                  <ul class="nav nav-pills">
                     <li role="presentation" >
                         <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].WORK_ORDER }}"><div class="fixed-length" style="90px">{{vm.vari[0].WORK_ORDER }}</div></label>
-                        <input type="text" name="example" id="txtworkOrder"  ng-model ="vm.workOrderData" class="form-control" readonly list="exampleList" style="width:365px">
+                        <input type="text" name="example" id="txtworkOrder"  ng-model ="vm.workOrderData" class="form-control" readonly list="exampleList" style="width:380px;height:29px">
                         <datalist id="exampleList">
                                 <option ng-repeat="mruData in vm.MRUData" value="{{mruData}}">
                         </datalist>
                         <!--<input type="text" ng-model ="vm.workOrderData" class="form-control" id="txtworkOrder"  style="width:370px">-->
                     </li>
                     <li role="presentation" >
-                       <img src="images/refresh.png" alt="" id="refreshImage" class="close-modal inactiveLink" ng-click="vm.getWorkOrderList()" style="width:50px; height:55px;">
+                       <img src="images/refresh.png" alt="" id="refreshImage" class="close-modal inactiveLink" ng-click="vm.getWorkOrderList()" style="width:40px;margin-top: 20px;height:30px;">
                     </li>
                 </ul>
              </div>

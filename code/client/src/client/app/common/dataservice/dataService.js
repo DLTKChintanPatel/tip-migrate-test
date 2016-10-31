@@ -19,6 +19,7 @@ class DataService {
         this.xhr = 0;
         this.languageObject = null;
         this.MRU;
+        this.woListSelectedRowKey=0;
          
     }
    
@@ -36,6 +37,17 @@ class DataService {
     }
     getUser() {
         return USER.get(this);
+    }
+
+
+    setSelectedRowKey(key){
+        this.woListSelectedRowKey=key;
+        console.log("ds---SETRowKey", this.woListSelectedRowKey)
+    }
+
+    getSelectedRowKey(){
+        console.log("ds--- GETRowKey", this.woListSelectedRowKey)
+        return this.woListSelectedRowKey;
     }
 
     getLanguageListFromServer(){

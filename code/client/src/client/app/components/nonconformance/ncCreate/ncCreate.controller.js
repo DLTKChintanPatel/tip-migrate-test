@@ -1168,7 +1168,7 @@ class NcCreateController extends NonConformanceController {
     getAvailableNcTypes() {
         const ncRequestDTO = {
             "businessUnit": this.businessUnit,
-            "ncQty": this.ncData.ncQtyNc
+            "ncQty": this.NumberOfSerials
         };
         return this.ncCreateService.getAvailableNcTypes(ncRequestDTO);        
     } 
