@@ -65,8 +65,8 @@
                            ng-click="vm.setURL('app.nonconformance.nclist')"><div class="fixed-length" style="width:97px">{{vm.vari[0].NONCONFORMANCE }} </div></a>
                     </li>
                     <li role="presentation" class="nav-anchor" id="tc">
-                        <a href="#" role="tab" data-toggle="pill" ng-attr-title="{{vm.vari[0].OPERATIONAL_CONFIGURATION }}"
-                           ng-click="vm.setURL('app.traceableconfiguration.tclist')"><div class="fixed-length" style="width:147px">{{vm.vari[0].OPERATIONAL_CONFIGURATION }}</div></a>
+                        <a href="#" role="tab" data-toggle="pill" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION }}"
+                           ng-click="vm.setURL('app.traceableconfiguration.tclist')"><div class="fixed-length" style="width:147px">{{vm.vari[0].TRACEABLE_CONFIGURATION }}</div></a>
                     </li>
                     <li role="presentation" class="nav-anchor" id="ipInspection">
                         <a href="#" role="tab" data-toggle="pill" ng-attr-title="{{vm.vari[0].IP_INSPECTION }}"
@@ -80,14 +80,14 @@
                  <ul class="nav nav-pills">
                     <li role="presentation" >
                         <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].WORK_ORDER }}"><div class="fixed-length" style="90px">{{vm.vari[0].WORK_ORDER }}</div></label>
-                        <input type="text" name="example" id="txtworkOrder"  ng-model ="vm.workOrderData" class="form-control" readonly list="exampleList" style="width:380px;height:29px">
+                        <input type="text" name="example" id="txtworkOrder"  ng-model ="vm.workOrderData" class="form-control" readonly list="exampleList" style="width:375px;height:29px">
                         <datalist id="exampleList">
                                 <option ng-repeat="mruData in vm.MRUData" value="{{mruData}}">
                         </datalist>
                         <!--<input type="text" ng-model ="vm.workOrderData" class="form-control" id="txtworkOrder"  style="width:370px">-->
                     </li>
                     <li role="presentation" >
-                       <img src="images/refresh.png" alt="" id="refreshImage" class="close-modal inactiveLink" ng-click="vm.getWorkOrderList()" style="width:40px;margin-top: 20px;height:30px;">
+                       <img src="images/refresh.png" alt="" id="refreshImage" class="close-modal inactiveLink" ng-click="vm.getWorkOrderList()" style="width:30px;margin-top: 20px;height:30px;">
                     </li>
                 </ul>
              </div>
@@ -103,7 +103,7 @@
     <div class="row" style="margin:0px">
         <div class="col-sm-4" style="padding-right: 0px;padding-top: 20px;padding-bottom: 20px">
             
-                <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.loginId }}" style="width:60px;">{{vm.userObj.loginId}}</div>| <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnit }}" style="width:40px;">{{vm.userObj.businessUnit}}</div> | <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnitDesc }}"  style="width:200px;">{{vm.userObj.businessUnitDesc }}</div>|
+                <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.loginId }}" style="width:60px; border-right: thin solid #0f2438;">{{vm.userObj.loginId}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnit }}" style="width:40px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnit}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnitDesc }}"  style="width:200px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnitDesc }}</div>
             
         </div>
         <div class="col-sm-5" style="padding: 5px 0px;">
