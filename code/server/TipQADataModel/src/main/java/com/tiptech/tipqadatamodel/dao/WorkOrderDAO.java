@@ -81,16 +81,11 @@ public class WorkOrderDAO extends BaseDAO {
             "FROM g_work_orders G\n" +
             "WHERE G.r_status    = 'A'\n" +
             "AND G.business_unit = :businessUnit\n");
-            System.out.println(partNumber);
-            if(partNumber != null)
-            {
-                if(partNumber.contains("%") || partNumber.contains("_") )
-                {
-                    System.out.println("likdeeeeeeee");
+            
+            if (partNumber != null) {
+                if(partNumber.contains("%") || partNumber.contains("_")) {
                     sql.append("AND G.PART_NUMBER like :partNumber\n");
-                }
-                else{
-                    System.out.println("simple................");
+                } else {
                     sql.append("AND G.PART_NUMBER = :partNumber\n");
                 }
             }

@@ -108,5 +108,11 @@
 </delete>
 
 <!-- rebuild the war file -->
-<war destfile="target/TipQAWeb_obf.war" basedir="${unwar.dir}"/>
+<!--<war manifest="${unwar.dir}/META-INF/MANIFEST.MF" destfile="target/TipQAWeb_obf.war" basedir="${unwar.dir}"/>-->
+
+<zip destfile="target/TipQAWeb_obf.war">
+    <fileset dir="${unwar.dir}">
+        <include name="**/**" />
+    </fileset>
+</zip>
 </project>
