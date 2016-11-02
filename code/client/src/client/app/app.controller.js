@@ -32,7 +32,7 @@ class AppController extends ComponentController {
         this.confirmpassword;
         this.message;
         this.error;
-
+        this.hasSelectedSerials = false
         this.hasSerials = false;
         this.currentPage = 0;
         this.pageSize = 50;
@@ -509,6 +509,7 @@ class AppController extends ComponentController {
                     this.hasSerials = true;
                 } else{
                     this.hasSerials = false;
+                    this.hasSelectedSerials = false;
                 } 
                 this.vari = REST.get(this).returnLanguage();
                 console.log("serialNumbers :" + this.selectedSerialNumbers);
@@ -544,11 +545,12 @@ class AppController extends ComponentController {
                 console.log("selectedSerials :" + selectedSerials);
                 dataService.getUser().getUserData().serials = selectedSerials;
                 dataService.getUser().getUserData().selectedSerialNums = this.serialNumberList;
+                this.hasSelectedSerials = true;
                 this.$state.go('app.wostatus',{}, { reload: 'app.wostatus' });
                 angular.element('#selectSerials').modal('hide');
                 $('#woStatus').addClass('active');
                 $('#woList').removeClass('active');
-
+                
             }
         }
         this.clickSNSelectedSN = () =>{ 
