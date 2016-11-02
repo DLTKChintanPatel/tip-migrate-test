@@ -80,7 +80,7 @@ class AppController extends ComponentController {
         this.setHeaderFooterInfo = () =>{
             this.headerBusinessUnitImage = this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage? "data:image/jpg;base64,"+this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage : "images/test.jpg";
             this.userObj.loginId = this.dataService.getUser().getUserData().loginId;
-            this.userObj.businessUnit = this.dataService.getUser().getUserData().businessUnit;
+            this.userObj.businessUnit = this.dataService.getUser().getUserData().businessUnitObj.businessUnit;
             this.userObj.businessUnitDesc = this.dataService.getUser().getUserData().businessUnitObj.businessUnitDesc;
         }
 
@@ -170,8 +170,6 @@ class AppController extends ComponentController {
                     this.dataService.updateLanguagePreferanceToDB(this.languageLocaleCode);
                     this.setInitialData();
                     super.updateLang();
-                    
-                    
                 });
             }
         }
@@ -373,8 +371,9 @@ class AppController extends ComponentController {
                     workCenter: "",
                     currentOperation: "",                   
                     lastOperation:  "",                   
-                    dateRelease: "",                   
+                    dateReleased: "",                   
                     factoryCode: "",
+                    warehouse:"",
                     warehouser: "",
                     serialNumber: "",
                     workOrderStatus: ""

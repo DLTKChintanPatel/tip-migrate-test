@@ -95,7 +95,6 @@
         
     </div>
     </div>
-    <!--<script>alert("dasdasds");</script>   -->
    
     <div ui-view></div>
 
@@ -323,9 +322,9 @@
 <div class="modal fade" id="warnEmptySerials" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
     <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING_WHOLE }}">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING }} {{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
                 {{vm.vari[0].SERIAL_SELECT_WARNING }} 
-                <br/><br/>{{DO_YOU_STILL_WANT_TO_CONTINUE}}
+                <br/><br/>{{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}
             </div>
             <div class="modal-footer">
                 <button class="btn btn-primary" type="button" ng-click="vm.warningYes()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES }}</div></button>
