@@ -96,12 +96,12 @@
                     </div>
                     <div class="row" style="margin: 20px auto 30px;">
                         <div class='col-sm-6'>
-                                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].DATE_RELEASE }}"><div class="fixed-length woList-modal-label">{{vm.vari[0].DATE_RELEASE }}</div></label>
+                                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].DATE_RELEASED }}"><div class="fixed-length woList-modal-label">{{vm.vari[0].DATE_RELEASED }}</div></label>
                                 <input ng-model ="vm.dateReleaseData" type="date" class="form-control" id="dateRelease" >
                        </div>
                        <div class='col-sm-6'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].WORK_ORDER_STATUS }}"><div class="fixed-length woList-modal-label">{{vm.vari[0].WORK_ORDER_STATUS }}</div></label>
-                                <select class ="form-control" ng-model="vm.workOrderStatusData" ng-options="x for x in vm.wostatus" style="width: 188px;"></select>
+                                <select class ="form-control" ng-model="vm.workOrderStatusData" ng-options="x.status for x in vm.wostatus" style="width: 188px;"></select>
                                 <!--<input ng-model ="vm.workOrderStatusData" type="text" class="form-control" id="workOrderStatus" value="{{vm.selectedPartNumber}}">-->
                        </div>
                     </div>
