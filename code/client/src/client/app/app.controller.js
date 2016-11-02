@@ -53,7 +53,7 @@ class AppController extends ComponentController {
         this.vari[0].STEP = "LOADING...";
         this.vari[0].SUB_STEP = "LOADING...";
         this.vari[0].NONCONFORMANCE = "LOADING...";
-        this.vari[0].OPERATIONAL_CONFIGURATION = "LOADING...";
+        this.vari[0].TRACEABLE_CONFIGURATION = "LOADING...";
         this.vari[0].IP_INSPECTION  = "LOADING...";
         this.vari[0].WO_STATUS = "LOADING...";
         this.vari[0].SELECT_LANGUAGE =  "LOADING...";
