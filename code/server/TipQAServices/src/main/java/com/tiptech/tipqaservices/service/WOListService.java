@@ -8,9 +8,11 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.sfsWorkListQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.sfsWorkListQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.SFSWorkListQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.SFSWorkListQueryResponseDTO;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,9 +25,9 @@ import org.springframework.stereotype.Service;
  * 
  */
 
-@Service(value = "woListService")
+@Service(value = "WOListService")
 @Scope("singleton")
-public class woListService {
+public class WOListService {
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
@@ -33,7 +35,7 @@ public class woListService {
     @Autowired
     private ExportLicenseService exportLicenseSvc;
     
-    public sfsWorkListQueryResponseDTO getWoList(sfsWorkListQueryRequestDTO request) throws Exception{
+    public SFSWorkListQueryResponseDTO getWoList(SFSWorkListQueryRequestDTO request) throws Exception{
         
         String businessUnit = request.getBusinessUnit();
         String partNumber = request.getPartNumber();
@@ -119,7 +121,7 @@ public class woListService {
         }
         
         //DATE FILTER.....................
-        sfsWorkListQueryResponseDTO response = new sfsWorkListQueryResponseDTO();
+        SFSWorkListQueryResponseDTO response = new SFSWorkListQueryResponseDTO();
                 
           List<WorkListResults> woTempList = workOrderDAO.getWoList(partNumber,workOrder,workCenter,factoryCode,currentOperation,warehouse,lastOperation,serialNumber,dateReleased,workOrderStatus,businessUnit,maxRecordCount,masterBusinessUnit,projectAccess, activateProjAccs, signNumOfPrjCh, inclNullProjects, loginId);
           
@@ -130,6 +132,15 @@ public class woListService {
                 woListResults.add(woListItem);
             }
           }
+          Collections.sort(woListResults, new Comparator() {
+
+            @Override
+            public int compare(Object o1, Object o2) {
+                WorkListResults woListResult1 = (WorkListResults)o1;
+                WorkListResults woListResult2 = (WorkListResults)o2;
+                return (woListResult1.getWorkOrder().compareTo(woListResult2.getWorkOrder()));
+            }
+        });
           response.setWorkListResults(woListResults);      
         return response;
     }

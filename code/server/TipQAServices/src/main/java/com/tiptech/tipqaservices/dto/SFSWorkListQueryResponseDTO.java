@@ -13,7 +13,7 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class sfsWorkListQueryResponseDTO extends BaseDTO {
+public class SFSWorkListQueryResponseDTO extends BaseDTO {
     
     private List<WorkListResults> workListResults;
 
