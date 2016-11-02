@@ -11,7 +11,7 @@ import java.util.Date;
  *
  * @author Dhaivat
  */
-public class sfsWorkListQueryRequestDTO{
+public class SFSWorkListQueryRequestDTO{
     
     
     private String partNumber;
