@@ -4,9 +4,11 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.dto.WorkListRouting;  
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -43,8 +45,13 @@ public class WorkOrderDAO extends BaseDAO {
         return gWorkOrderOperationStepsList;
     }
     
-    public List<WorkListResults> getWoList(String partNumber,String workOrder, String workCenter,String factoryCode,String currentOperation,String warehouse,String lastOperation,String serialNumber,Date dateReleased,String workOrderStatus,String businessUnit,long maxRecordCount, String masterBusinessUnit){
-        
+    public List<WorkListResults> getWoList(String partNumber,String workOrder, String workCenter,String factoryCode,String currentOperation,String warehouse,String lastOperation,String serialNumber,Date dateReleased,String workOrderStatus,String businessUnit,long maxRecordCount, String masterBusinessUnit, String projectAccess1, String activateProjAccs, Long sigNumOfPrjCh, String inclNullProjects, String loginId){
+        System.out.println("projectAccess1 "+projectAccess1);
+        System.out.println("activateProjAccs "+activateProjAccs);
+        System.out.println("sigNumOfPrjCh "+sigNumOfPrjCh);
+        System.out.println("inclNullProjects "+inclNullProjects);
+        System.out.println("loginId "+loginId);
+        System.out.println("workOrderStatus "+workOrderStatus);
         List<WorkListResults> response = new ArrayList();
         
         if (businessUnit != null){
@@ -138,10 +145,20 @@ public class WorkOrderDAO extends BaseDAO {
             {
                 if(serialNumber.contains("%") || serialNumber.contains("_") )
                 {
-                    sql.append("AND S.SERIALNUM :serialNumber\n");
+                    sql.append("AND S.SERIALNUM like :serialNumber\n");
                 }
                 else{
                     sql.append("AND (G.WORK_ORDER IN (SELECT WORK_ORDER FROM G_SERIAL_ASSIGN S WHERE S.SERIALNUM = :serialNumber AND S.BUSINESS_UNIT = :businessUnit))\n");
+                }
+            }
+            
+            if(workOrderStatus != null){
+                
+                if("Both".equals(workOrderStatus)){
+                    sql.append("AND (G.WORK_ORDER_STATUS = 'REL' OR G.WORK_ORDER_STATUS = 'WIP')\n");
+                }
+                else{
+                    sql.append("AND G.WORK_ORDER_STATUS = :workOrderStatus\n");
                 }
             }
             
@@ -221,7 +238,7 @@ public class WorkOrderDAO extends BaseDAO {
                     sql.append("AND G.OPERATION_CODE like :lastOperation\n");
                 }
                 else{
-                    sql.append("AND R0.OPERATION_CODE like :lastOperation\n");
+                    sql.append("AND R0.OPERATION_CODE = :lastOperation\n");
                 }
             } 
             
@@ -260,10 +277,16 @@ public class WorkOrderDAO extends BaseDAO {
                 }
             }
             
+//            boolean inclNullProjs = Boolean.parseBoolean(inclNullProjects);
+            ProjectAccess projAccess = new ProjectAccess();
+            String projFilteredQuery = projAccess.CreateProjectSQL("G.PROJECT",projectAccess1, loginId, businessUnit, sigNumOfPrjCh, inclNullProjects);
+            sql.append(projFilteredQuery);
+
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
-
+            query = projAccess.ProjAccessDataBind(query, loginId, businessUnit);
+            
             //Add parameters in:
             query.setParameter("businessUnit", businessUnit);
             query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
@@ -293,6 +316,9 @@ public class WorkOrderDAO extends BaseDAO {
             }
              if (currentOperation != null){
                 query.setParameter("currentOperation", currentOperation);
+            }
+            if (workOrderStatus != null && !("Both".equals(workOrderStatus))){
+                query.setParameter("workOrderStatus", workOrderStatus);
             }
             if (maxRecordCount > 0) {
                 query.setMaxResults((int) maxRecordCount);

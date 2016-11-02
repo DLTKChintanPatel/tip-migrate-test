@@ -27,7 +27,12 @@ public class sfsWorkListQueryRequestDTO{
     private long maxRecordCount;
     private String businessUnit;
     private String masterBusinessUnit;
-
+    private String projectAccess;
+    private String activateProjAccs;
+    private Long sigNumOfPrjCh;
+    private String inclNullProjects;
+    private String loginId;
+    
     public String getMasterBusinessUnit() {
         return masterBusinessUnit;
     }
@@ -131,9 +136,45 @@ public class sfsWorkListQueryRequestDTO{
     public void setMaxRecordCount(long maxRecordCount) {
         this.maxRecordCount = maxRecordCount;
     }
-
     
+    public String getProjectAccess() {
+        return projectAccess;
+    }
 
-    
+    public void setProjectAccess(String projectAccess) {
+        this.projectAccess = projectAccess;
+    }
+
+    public String getActivateProjAccs() {
+        return activateProjAccs;
+    }
+
+    public void setActivateProjAccs(String activateProjAccs) {
+        this.activateProjAccs = activateProjAccs;
+    }
+
+    public Long getSigNumOfPrjCh() {
+        return sigNumOfPrjCh;
+    }
+
+    public void setSigNumOfPrjCh(Long sigNumOfPrjCh) {
+        this.sigNumOfPrjCh = sigNumOfPrjCh;
+    }
+
+    public String getInclNullProjects() {
+        return inclNullProjects;
+    }
+
+    public void setInclNullProjects(String inclNullProjects) {
+        this.inclNullProjects = inclNullProjects;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
     
 }

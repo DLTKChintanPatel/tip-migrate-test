@@ -254,8 +254,12 @@ SEARCH = Search
 WORK_CENTER = Work Center
 CURRENT_OPERATION = Current Operation
 LAST_OPERATION = Last Operation
-DATE_RELEASE = Date Release
+DATE_RELEASED = Date Released
 WORK_ORDER_STATUS = Work Order Status
+WIP = WIP Work In Progress
+CLS = CLS Closed
+REL = REL Released
+REL_AND_WIP = REL/WIP Open
 
 #app.html
 ORDER_QTY = Order Qty

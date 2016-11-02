@@ -246,6 +246,8 @@ public class UserService {
         userLoginResponseDTO.setDefaultBU(defaultBU);
         userLoginResponseDTO.setMasterBusinessUnit(gBusinessUnit.getParentBu() == null ? "" : gBusinessUnit.getParentBu());
         userLoginResponseDTO.setRestrictCustomer(acIdsBum.getRestrictCustomer());
+        //Add the projectAccess parameter to the responseDTO
+        userLoginResponseDTO.setProjectAccess(acIdsBum.getProjectAccess());
         if(acIdSupplierRel != null) {
         userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
         userLoginResponseDTO.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
@@ -264,6 +266,8 @@ public class UserService {
         // Adding Available Document Type Map
         Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);
         userLoginResponseDTO.setAllowDenyMap(allowDenyMap);
+        
+
         
         try {
             BeanUtils.copyProperties(userInfo, userLoginResponseDTO);

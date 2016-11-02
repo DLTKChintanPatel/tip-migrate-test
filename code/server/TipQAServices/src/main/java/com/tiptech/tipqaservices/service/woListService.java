@@ -48,6 +48,12 @@ public class woListService {
         String workOrderStatus = request.getWorkOrderStatus();
         long maxRecordCount = request.getMaxRecordCount();
         String masterBusinessUnit = request.getMasterBusinessUnit();
+        String projectAccess = request.getProjectAccess();
+        String activateProjAccs = request.getActivateProjAccs();
+        Long signNumOfPrjCh = request.getSigNumOfPrjCh();
+        String inclNullProjects = request.getInclNullProjects();
+        String loginId = request.getLoginId();
+        
         
         if ((StringHelper.EMPTY_STRING).equals(masterBusinessUnit)) {
             masterBusinessUnit = null;
@@ -96,11 +102,26 @@ public class woListService {
         if ((StringHelper.EMPTY_STRING).equals(workOrderStatus)) {
             workOrderStatus = null;
         }
+        if ((StringHelper.EMPTY_STRING).equals(projectAccess)) {
+            projectAccess = null;
+        }
+        if ((StringHelper.EMPTY_STRING).equals(activateProjAccs)) {
+            activateProjAccs = null;
+        }
+        if ((StringHelper.EMPTY_STRING).equals(inclNullProjects)) {
+            inclNullProjects = null;
+        }
+        if ((StringHelper.EMPTY_STRING).equals(loginId)) {
+            loginId = null;
+        }
+        if(signNumOfPrjCh == null){
+            signNumOfPrjCh = (long)0;
+        }
         
         //DATE FILTER.....................
         sfsWorkListQueryResponseDTO response = new sfsWorkListQueryResponseDTO();
                 
-          List<WorkListResults> woTempList = workOrderDAO.getWoList(partNumber,workOrder,workCenter,factoryCode,currentOperation,warehouse,lastOperation,serialNumber,dateReleased,workOrderStatus,businessUnit,maxRecordCount,masterBusinessUnit);
+          List<WorkListResults> woTempList = workOrderDAO.getWoList(partNumber,workOrder,workCenter,factoryCode,currentOperation,warehouse,lastOperation,serialNumber,dateReleased,workOrderStatus,businessUnit,maxRecordCount,masterBusinessUnit,projectAccess, activateProjAccs, signNumOfPrjCh, inclNullProjects, loginId);
           
           List<WorkListResults> woListResults = new ArrayList();
           for(WorkListResults woListItem : woTempList){
