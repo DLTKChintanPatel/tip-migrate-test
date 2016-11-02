@@ -254,8 +254,12 @@ SEARCH = \FR Search
 WORK_CENTER = \FR Work Center
 CURRENT_OPERATION = \FR Current Operation
 LAST_OPERATION = \FR Last Operation
-DATE_RELEASE = \FR Date Release
+DATE_RELEASED = \FR Date Released
 WORK_ORDER_STATUS = \FR Work Order Status
+WIP = \FR WIP Work In Progress
+CLS = \FR CLS Closed
+REL = \FR REL Released
+REL_AND_WIP = \FR REL/WIP Open
 
 #app.html
 ORDER_QTY = \FR Order Qty
