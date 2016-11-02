@@ -108,6 +108,7 @@ class AppController extends ComponentController {
 
          $(document).on('SELECTSERIAL', (e) => {
                 // $('#selectSerials').modal('show');
+                this.allSelected = false;
                 this.openSelectSerials();
         });
          $(document).on('WARN_USER', (e) => {
@@ -495,17 +496,16 @@ class AppController extends ComponentController {
                     this.serialNumberList = lodash.map(this.selectedSerialNumbers, function(serialNumber) {
                         return { SerialNumber: serialNumber, Selected: false };
                     });
-                    this.allSelected = false;
                 }else{
                     this.serialNumberList = dataService.getUser().getUserData().selectedSerialNums;
                 }
 
                 this.numberOfPagesSN = Math.ceil(this.serialNumberList.length / this.pageSize);
 
-                if (this.selectedSerialNumbers && angular.isArray(this.selectedSerialNumbers) && this.selectedSerialNumbers.length == 1) {
-                    this.onclickAllSerialNumbersSN();
-                    // this.clickSubmitSN();    
-                } 
+                // if (this.selectedSerialNumbers && angular.isArray(this.selectedSerialNumbers) && this.selectedSerialNumbers.length == 1) {
+                //     this.onclickAllSerialNumbersSN();
+                //     // this.clickSubmitSN();    
+                // } 
                 if(this.selectedSerialNumbers.length > 0){
                     this.hasSerials = true;
                 } else{
