@@ -16,7 +16,11 @@ class WoListRequestDto {
         this.maxRecordCount = null;
         this.businessUnit = null;
         this.masterBusinessUnit = null;
-
+        this.projectAccess = null;
+        this.activateProjAccs = null;
+        this.sigNumOfPrjCh = null;
+        this.inclNullProjects = null;
+        this.loginId = null;
     }
 }
 

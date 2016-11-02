@@ -20,6 +20,7 @@ class DataService {
         this.languageObject = null;
         this.MRU;
         this.woListSelectedRowKey=0;
+        this.pageIndex;
          
     }
    
@@ -48,6 +49,16 @@ class DataService {
     getSelectedRowKey(){
         console.log("ds--- GETRowKey", this.woListSelectedRowKey)
         return this.woListSelectedRowKey;
+    }
+
+    setSelectedPageIndex(pageIndex){
+        this.pageIndex = pageIndex;
+        console.log("ds---SETPAGE INdex", this.pageIndex);
+    }
+
+    getSelectedPageIndex(){
+        console.log("ds--- GETPage INdex", this.pageIndex);
+        return this.pageIndex;
     }
 
     getLanguageListFromServer(){
@@ -565,7 +576,11 @@ class DataService {
         request.maxRecordCount = userData.setupObj.maxRecordCount;   //not in the query form how to get 
             // them
         request.masterBusinessUnit = userData.masterBusinessUnit;
-
+        request.projectAccess = params.projectAccess;
+        request.activateProjAccs = params.activateProjAccs;
+        request.sigNumOfPrjCh = params.sigNumOfPrjCh;
+        request.inclNullProjects = params.inclNullProjects;
+        request.loginId = params.loginId;
         console.log(request);
         // // do more error checking
         return this.doPut('sfs/worklistquery', request);
