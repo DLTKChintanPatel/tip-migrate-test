@@ -32,7 +32,7 @@ class AppController extends ComponentController {
         this.confirmpassword;
         this.message;
         this.error;
-
+        this.hasSelectedSerials = false
         this.hasSerials = false;
         this.currentPage = 0;
         this.pageSize = 50;
@@ -109,6 +109,7 @@ class AppController extends ComponentController {
 
          $(document).on('SELECTSERIAL', (e) => {
                 // $('#selectSerials').modal('show');
+                this.allSelected = false;
                 this.openSelectSerials();
         });
          $(document).on('WARN_USER', (e) => {
@@ -409,6 +410,7 @@ class AppController extends ComponentController {
          }
 
          this.warningYes =() =>{
+             this.hasSelectedSerials = true;
              angular.element('#warnEmptySerials').modal('hide');
              dataService.getUser().getUserData().serials = [];
              this.$state.go('app.wostatus');
@@ -502,21 +504,21 @@ class AppController extends ComponentController {
                     this.serialNumberList = lodash.map(this.selectedSerialNumbers, function(serialNumber) {
                         return { SerialNumber: serialNumber, Selected: false };
                     });
-                    this.allSelected = false;
                 }else{
                     this.serialNumberList = dataService.getUser().getUserData().selectedSerialNums;
                 }
 
                 this.numberOfPagesSN = Math.ceil(this.serialNumberList.length / this.pageSize);
 
-                if (this.selectedSerialNumbers && angular.isArray(this.selectedSerialNumbers) && this.selectedSerialNumbers.length == 1) {
-                    this.onclickAllSerialNumbersSN();
-                    // this.clickSubmitSN();    
-                } 
+                // if (this.selectedSerialNumbers && angular.isArray(this.selectedSerialNumbers) && this.selectedSerialNumbers.length == 1) {
+                //     this.onclickAllSerialNumbersSN();
+                //     // this.clickSubmitSN();    
+                // } 
                 if(this.selectedSerialNumbers.length > 0){
                     this.hasSerials = true;
                 } else{
                     this.hasSerials = false;
+                    this.hasSelectedSerials = false;
                 } 
                 this.vari = REST.get(this).returnLanguage();
                 console.log("serialNumbers :" + this.selectedSerialNumbers);
@@ -552,11 +554,12 @@ class AppController extends ComponentController {
                 console.log("selectedSerials :" + selectedSerials);
                 dataService.getUser().getUserData().serials = selectedSerials;
                 dataService.getUser().getUserData().selectedSerialNums = this.serialNumberList;
+                this.hasSelectedSerials = true;
                 this.$state.go('app.wostatus',{}, { reload: 'app.wostatus' });
                 angular.element('#selectSerials').modal('hide');
                 $('#woStatus').addClass('active');
                 $('#woList').removeClass('active');
-
+                
             }
         }
         this.clickSNSelectedSN = () =>{ 

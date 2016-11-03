@@ -2438,7 +2438,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 //Calculate measurement pass/fail qtys since they are not stored in the database.
                 this.specificCriteriaDTOList.forEach( row => {
                     if(row.numResultSn <= 0) {
-                        alert('NumResult <= 0');
+                        //alert('NumResult <= 0');
                         $log.error('Numresult error', row);
                     }
                     if(row.measurementType ==='V') {

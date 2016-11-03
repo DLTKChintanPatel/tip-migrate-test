@@ -370,6 +370,8 @@ class WoListController extends ComponentController {
                                 // $("selectSerials").modal('show');
                                 if(data.traceBySerialStatus == "T" && data.serialnum.length == 0){
                                     $element.trigger('WARN_USER', {});
+                                }else if(data.traceBySerialStatus == "F" && data.serialnum.length == 0){
+                                    
                                 }else{
                                     $element.trigger('SELECTSERIAL', {});
                                 }
