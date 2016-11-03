@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntSpecificCriteria" optimistic-lock="version" table="INT_SPECIFIC_CRITERIA">
     <id name="intSpecificCriteriaPk" type="long">
       <column name="INT_SPECIFIC_CRITERIA_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="intSpecificCriteriaSn" type="long">
       <column name="INT_SPECIFIC_CRITERIA_SN" not-null="true" precision="10" scale="0"/>

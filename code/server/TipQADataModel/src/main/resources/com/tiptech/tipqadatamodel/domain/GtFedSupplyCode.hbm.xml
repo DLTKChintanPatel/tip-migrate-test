@@ -6,7 +6,7 @@
     <comment>Federal Supply Code Master Table</comment>
     <id name="gtFedSupplyCodePk" type="long">
       <column name="GT_FED_SUPPLY_CODE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="fedSupplyCode" type="string">
       <column length="8" name="FED_SUPPLY_CODE" not-null="true">

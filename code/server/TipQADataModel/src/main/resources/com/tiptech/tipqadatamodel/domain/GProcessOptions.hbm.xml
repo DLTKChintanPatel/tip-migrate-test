@@ -6,7 +6,7 @@
     <comment>System Table used to maintain Cron/Interface Configuration/Setup.</comment>
     <id name="GProcessOptionsPk" type="long">
       <column name="G_PROCESS_OPTIONS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="processType" type="long">
       <column name="PROCESS_TYPE" not-null="true" precision="10" scale="0">

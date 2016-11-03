@@ -6,7 +6,7 @@
     <comment>Job Code master table.</comment>
     <id name="tmJobCodePk" type="long">
       <column name="TM_JOB_CODE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="jobCode" type="string">
       <column length="20" name="JOB_CODE" not-null="true">

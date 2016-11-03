@@ -6,7 +6,7 @@
     <comment>Interface Loginid and Personnel Business Unit table.</comment>
     <id name="intPersonnelBumPk" type="long">
       <column name="INT_PERSONNEL_BUM_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="intPersonnelBumId" type="long">
       <column name="INT_PERSONNEL_BUM_ID" not-null="true" precision="10" scale="0">

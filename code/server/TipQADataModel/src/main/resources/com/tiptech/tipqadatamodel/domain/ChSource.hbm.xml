@@ -6,7 +6,7 @@
     <comment>Complaint Handling Problem / Complaint Source Code records.</comment>
     <id name="chSourcePk" type="long">
       <column name="CH_SOURCE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="sourceCode" type="string">
       <column length="10" name="SOURCE_CODE" not-null="true">

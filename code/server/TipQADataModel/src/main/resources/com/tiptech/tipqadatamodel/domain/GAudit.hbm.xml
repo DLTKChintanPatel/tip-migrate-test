@@ -6,7 +6,7 @@
     <comment>Stores current logged-in user information</comment>
     <id name="GAuditPk" type="long">
       <column name="G_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="machine" type="string">
       <column length="64" name="MACHINE">

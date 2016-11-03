@@ -6,7 +6,7 @@
     <comment>Corrective Action Environment Popup master table.</comment>
     <id name="caEnvironmentPopupPk" type="long">
       <column name="CA_ENVIRONMENT_POPUP_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="casn" type="long">
       <column name="CASN" not-null="true" precision="10" scale="0">

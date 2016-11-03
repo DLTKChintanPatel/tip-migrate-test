@@ -6,7 +6,7 @@
     <comment>Corrective Action Task Planning History table.</comment>
     <id name="caTaskPlanHistPk" type="long">
       <column name="CA_TASK_PLAN_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="tpsn" type="long">
       <column name="TPSN" not-null="true" precision="10" scale="0"/>

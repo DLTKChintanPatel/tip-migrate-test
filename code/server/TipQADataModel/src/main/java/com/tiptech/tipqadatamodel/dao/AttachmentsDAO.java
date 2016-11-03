@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
@@ -23,6 +24,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import oracle.sql.BLOB;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -153,7 +155,12 @@ public class AttachmentsDAO {
             responseDTO.setAtRev((BigDecimal) attachment[1]);
             responseDTO.setFilename((String) attachment[2]);
             responseDTO.setStoreFile((String) attachment[3]);
-            responseDTO.setAttachment((Blob) attachment[4]);
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                responseDTO.setAttachment((Blob) attachment[4]);
+            }else{
+                byte[] varbinary = (byte[]) attachment[4];
+                responseDTO.setAttachment(varbinary);
+            } 
             responseDTO.setBusinessUnit((String) attachment[5]);
             responseDTO.setStoreDoc((String) attachment[6]);
             responseDTO.setDmsn((BigDecimal) attachment[7]);

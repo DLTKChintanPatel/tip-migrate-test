@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel" optimistic-lock="version" table="CH_TYPE_CA_TYPE_REL">
     <id name="chTypeCaTypeRelPk" type="long">
       <column name="CH_TYPE_CA_TYPE_REL_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="chType" type="string">
       <column length="2" name="CH_TYPE" not-null="true"/>

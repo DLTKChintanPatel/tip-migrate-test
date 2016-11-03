@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntContract" optimistic-lock="version" table="INT_CONTRACT">
     <id name="intContractPk" type="long">
       <column name="INT_CONTRACT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="intContractSn" type="long">
       <column name="INT_CONTRACT_SN" not-null="true" precision="10" scale="0">

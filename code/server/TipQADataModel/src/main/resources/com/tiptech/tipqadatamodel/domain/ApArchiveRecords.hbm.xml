@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.ApArchiveRecords" optimistic-lock="version" table="AP_ARCHIVE_RECORDS">
     <id name="apArchiveRecordsPk" type="long">
       <column name="AP_ARCHIVE_RECORDS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="apsn" type="long">
       <column name="APSN" not-null="true" precision="10" scale="0"/>

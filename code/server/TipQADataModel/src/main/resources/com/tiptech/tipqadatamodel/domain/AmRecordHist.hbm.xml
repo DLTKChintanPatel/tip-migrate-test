@@ -6,7 +6,7 @@
     <comment>Audit Record Master History Table. Stores the Audit Trail revisions for each Audit.</comment>
     <id name="amRecordHistPk" type="long">
       <column name="AM_RECORD_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="amsn" type="long">
       <column name="AMSN" not-null="true" precision="10" scale="0">

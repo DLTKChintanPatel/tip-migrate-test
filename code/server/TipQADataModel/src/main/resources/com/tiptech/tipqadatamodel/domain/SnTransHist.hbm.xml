@@ -6,7 +6,7 @@
     <comment>Serialized Test and Inspection History of Transactions</comment>
     <id name="snTransHistPk" type="long">
       <column name="SN_TRANS_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="serialnum" type="string">
       <column length="40" name="SERIALNUM">

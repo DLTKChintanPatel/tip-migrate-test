@@ -7,7 +7,7 @@
         information for each user.</comment>
     <id name="acIdsBumPk" type="long">
       <column name="AC_IDS_BUM_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="loginid" type="string">
       <column length="8" name="LOGINID" not-null="true">

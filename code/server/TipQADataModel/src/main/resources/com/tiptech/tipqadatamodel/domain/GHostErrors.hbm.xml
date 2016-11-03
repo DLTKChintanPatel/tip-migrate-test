@@ -7,7 +7,7 @@
         the most functionality out of the interfaces.</comment>
     <id name="GHostErrorsPk" type="long">
       <column name="G_HOST_ERRORS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="errorSn" type="long">
       <column name="ERROR_SN" not-null="true" precision="10" scale="0">

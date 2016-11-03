@@ -6,7 +6,7 @@
     <comment>Complaint Handling Patient Related Code records.</comment>
     <id name="chPatientRelatedPk" type="long">
       <column name="CH_PATIENT_RELATED_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="patientRelCode" type="string">
       <column length="6" name="PATIENT_REL_CODE" not-null="true">

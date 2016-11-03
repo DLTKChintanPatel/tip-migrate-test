@@ -6,7 +6,7 @@
     <comment>Complaint Handling Criteria Attachment Table.</comment>
     <id name="chCritAttachPk" type="long">
       <column name="CH_CRIT_ATTACH_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="atSn" type="long">
       <column name="AT_SN" not-null="true" precision="10" scale="0">

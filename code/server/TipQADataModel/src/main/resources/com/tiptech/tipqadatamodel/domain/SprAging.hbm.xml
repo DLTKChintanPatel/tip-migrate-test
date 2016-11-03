@@ -7,7 +7,7 @@
         what the status was, who processed it to the next status and when it was processed.</comment>
     <id name="sprAgingPk" type="long">
       <column name="SPR_AGING_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="sprsn" type="java.lang.Long">
       <column name="SPRSN" precision="10" scale="0">

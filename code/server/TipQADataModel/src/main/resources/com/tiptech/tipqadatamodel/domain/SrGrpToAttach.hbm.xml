@@ -6,7 +6,7 @@
     <comment>Supplier Rating Attachment Group to Attachment Table.</comment>
     <id name="srGrpToAttachPk" type="long">
       <column name="SR_GRP_TO_ATTACH_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="attachmentGrp" type="long">
       <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">

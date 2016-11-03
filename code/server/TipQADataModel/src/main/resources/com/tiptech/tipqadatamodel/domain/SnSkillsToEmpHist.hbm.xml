@@ -6,7 +6,7 @@
     <comment>Serialized Test and Inspection Skills to Employee Relationship History Table. Each Employee can be assocaited to multiple skills.</comment>
     <id name="snSkillsToEmpHistPk" type="long">
       <column name="SN_SKILLS_TO_EMP_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="skillLevel" type="string">
       <column length="10" name="SKILL_LEVEL" not-null="true">

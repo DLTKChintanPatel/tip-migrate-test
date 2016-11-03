@@ -6,7 +6,7 @@
     <comment>NC Type to NC Report Type Relation table.</comment>
     <id name="ncTypeRptTypeRelPk" type="long">
       <column name="NC_TYPE_RPT_TYPE_REL_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="ncType" type="string">
       <column length="2" name="NC_TYPE" not-null="true">

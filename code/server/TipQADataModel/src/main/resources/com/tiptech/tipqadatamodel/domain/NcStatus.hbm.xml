@@ -6,7 +6,7 @@
     <comment>System maintained Master Table of Nonconformance Status'. Used for Reporting Purposes.</comment>
     <id name="ncStatusPk" type="long">
       <column name="NC_STATUS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="ncStatus" type="string">
       <column length="3" name="NC_STATUS" not-null="true">

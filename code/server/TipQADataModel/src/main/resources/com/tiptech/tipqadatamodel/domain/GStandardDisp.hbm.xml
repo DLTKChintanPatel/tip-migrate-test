@@ -6,7 +6,7 @@
     <comment>Standard Disposition Text Master Table.</comment>
     <id name="GStandardDispPk" type="long">
       <column name="G_STANDARD_DISP_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="uniquesn" type="long">
       <column name="UNIQUESN" not-null="true" precision="10" scale="0">

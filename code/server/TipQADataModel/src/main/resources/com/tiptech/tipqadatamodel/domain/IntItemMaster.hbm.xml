@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntItemMaster" optimistic-lock="version" table="INT_ITEM_MASTER">
     <id name="intItemMasterPk" type="long">
       <column name="INT_ITEM_MASTER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="intItemMasterSn" type="long">
       <column name="INT_ITEM_MASTER_SN" not-null="true" precision="10" scale="0">

@@ -6,7 +6,7 @@
     <comment>Supplier Rating Delivery Scale Table for Receiving Delivery Rating Calculations</comment>
     <id name="srDelScalePk" type="long">
       <column name="SR_DEL_SCALE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="daysEarlyLate" type="long">
       <column name="DAYS_EARLY_LATE" not-null="true" precision="10" scale="0">

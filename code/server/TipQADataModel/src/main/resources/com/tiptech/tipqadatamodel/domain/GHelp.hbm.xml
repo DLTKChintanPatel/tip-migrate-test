@@ -6,7 +6,7 @@
     <comment>Internal System table used for F1 Help Key translations</comment>
     <id name="GHelpPk" type="long">
       <column name="G_HELP_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="context" type="long">
       <column name="CONTEXT" not-null="true" precision="10" scale="0" unique="true">

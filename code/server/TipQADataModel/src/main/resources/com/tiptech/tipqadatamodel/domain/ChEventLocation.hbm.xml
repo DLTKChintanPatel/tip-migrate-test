@@ -6,7 +6,7 @@
     <comment>Complaint Handling Event Location code records.</comment>
     <id name="chEventLocationPk" type="long">
       <column name="CH_EVENT_LOCATION_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="eventLocation" type="string">
       <column length="15" name="EVENT_LOCATION" not-null="true">

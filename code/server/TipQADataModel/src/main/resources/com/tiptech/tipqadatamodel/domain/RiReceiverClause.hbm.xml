@@ -6,7 +6,7 @@
     <comment>Receiver Clause Code table.</comment>
     <id name="riReceiverClausePk" type="long">
       <column name="RI_RECEIVER_CLAUSE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="risn" type="long">
       <column name="RISN" not-null="true" precision="10" scale="0">

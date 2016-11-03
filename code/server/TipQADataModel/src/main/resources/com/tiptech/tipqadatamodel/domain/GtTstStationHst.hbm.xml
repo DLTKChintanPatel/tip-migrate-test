@@ -6,7 +6,7 @@
     <comment>Gage and Tool Test Station History</comment>
     <id name="gtTstStationHstPk" type="long">
       <column name="GT_TST_STATION_HST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="toolNum" type="string">
       <column length="32" name="TOOL_NUM" not-null="true">

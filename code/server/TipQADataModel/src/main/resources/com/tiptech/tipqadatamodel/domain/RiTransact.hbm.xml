@@ -6,7 +6,7 @@
     <comment>Receiving Inspection Serial Number Inspection Transactions.</comment>
     <id name="riTransactPk" type="long">
       <column name="RI_TRANSACT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="receiverNum" type="string">
       <column length="50" name="RECEIVER_NUM">

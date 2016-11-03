@@ -6,7 +6,7 @@
     <comment>Custom Warranty Popup</comment>
     <id name="chWarrantyPopupPk" type="long">
       <column name="CH_WARRANTY_POPUP_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="chsn" type="long">
       <column name="CHSN" not-null="true" precision="10" scale="0">

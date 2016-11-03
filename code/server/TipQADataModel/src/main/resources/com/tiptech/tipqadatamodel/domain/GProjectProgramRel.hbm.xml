@@ -6,7 +6,7 @@
     <comment>Global Project to Program Relationship table.</comment>
     <id name="GProjectProgramRelPk" type="long">
       <column name="G_PROJECT_PROGRAM_REL_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="project" type="string">
       <column length="30" name="PROJECT" not-null="true">

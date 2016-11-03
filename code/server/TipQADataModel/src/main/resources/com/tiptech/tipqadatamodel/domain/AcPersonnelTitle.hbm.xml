@@ -6,7 +6,7 @@
     <comment>Personnel title code master table.</comment>
     <id name="acPersonnelTitlePk" type="long">
       <column name="AC_PERSONNEL_TITLE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="personnelTitle" type="string">
       <column length="40" name="PERSONNEL_TITLE" not-null="true">

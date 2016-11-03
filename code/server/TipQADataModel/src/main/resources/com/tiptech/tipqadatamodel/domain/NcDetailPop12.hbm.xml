@@ -6,7 +6,7 @@
     <comment>Custom Popup Table</comment>
     <id name="ncDetailPop12Pk" type="long">
       <column name="NC_DETAIL_POP12_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="popupId12" type="long">
       <column name="POPUP_ID12" not-null="true" precision="10" scale="0">

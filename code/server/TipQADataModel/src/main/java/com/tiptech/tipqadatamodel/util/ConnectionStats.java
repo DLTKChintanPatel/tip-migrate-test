@@ -1,9 +1,15 @@
 package com.tiptech.tipqadatamodel.util;
 
-import javax.activation.DataSource;
+import java.sql.Connection;
+import java.sql.Driver;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import org.apache.tomcat.dbcp.dbcp2.BasicDataSource;
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
+import javax.sql.DataSource;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
@@ -19,6 +25,29 @@ public class ConnectionStats {
         Object dsObj = ctx.lookup("java:comp/env/jdbc/tipqa");
         System.out.print("DataSource: "+dsObj.getClass().getName());
         String dsName = dsObj.getClass().getName();
+        DataSource dataSourceObj = (DataSource)dsObj;
+        Connection conn = null;
+        try {
+            conn = dataSourceObj.getConnection();
+        } catch (SQLException ex) {
+            Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        String driverClass = "";
+        try {
+            Driver drv = DriverManager.getDriver(conn.getMetaData().getURL());
+            driverClass = drv.getClass().getName();
+            System.out.println("Database Driver: "+driverClass);
+        } catch (SQLException ex) {
+            Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        if(driverClass.contains("microsoft")) {
+            USED_DATABASE = SUPPORTED_DATABASES.MSSQL;
+        } else if(driverClass.contains("oracle")) {
+            USED_DATABASE = SUPPORTED_DATABASES.ORACLE;
+        } else {
+            return "UNKNOWN DATABASE";
+        }
+        
         if(dsName.equals("org.jboss.as.connector.subsystems.datasources.WildFlyDataSource")){
            //Retreive ConnectionState from WildFlyDataSource
            
@@ -27,13 +56,6 @@ public class ConnectionStats {
        
         }else if(dsName.equals("org.apache.tomcat.dbcp.dbcp2.BasicDataSource")){
             BasicDataSource ds = (BasicDataSource)ctx.lookup("java:comp/env/jdbc/tipqa");
-            if(ds.getDriverClassName().contains("microsoft")) {
-                USED_DATABASE = SUPPORTED_DATABASES.MSSQL;
-            } else if(ds.getDriverClassName().contains("oracle")) {
-                USED_DATABASE = SUPPORTED_DATABASES.ORACLE;
-            } else {
-                return "UNKNOWN DATABASE";
-            }
             String response = 
                 "JDBC URL: " + ds.getUrl() +
                 "  JDBC User: " + ds.getUsername() +

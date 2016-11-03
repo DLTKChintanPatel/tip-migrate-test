@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GFormLayoutFields" optimistic-lock="version" table="G_FORM_LAYOUT_FIELDS">
     <id name="GFormLayoutFieldsPk" type="long">
       <column name="G_FORM_LAYOUT_FIELDS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="formName" type="string">
       <column length="32" name="FORM_NAME" not-null="true">

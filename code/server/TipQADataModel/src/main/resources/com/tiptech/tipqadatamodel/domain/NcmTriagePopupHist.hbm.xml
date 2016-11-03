@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.NcmTriagePopupHist" optimistic-lock="version" table="NCM_TRIAGE_POPUP_HIST">
     <id name="ncmTriagePopupHistPk" type="long">
       <column name="NCM_TRIAGE_POPUP_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="ncsn" type="long">
       <column name="NCSN" not-null="true" precision="10" scale="0">

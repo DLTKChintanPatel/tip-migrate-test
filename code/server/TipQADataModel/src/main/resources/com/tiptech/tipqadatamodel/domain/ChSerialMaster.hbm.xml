@@ -6,7 +6,7 @@
     <comment>Complaint Handling Serial Number Allocation Master Table</comment>
     <id name="chSerialMasterPk" type="long">
       <column name="CH_SERIAL_MASTER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="chsn" type="long">
       <column name="CHSN" not-null="true" precision="10" scale="0">

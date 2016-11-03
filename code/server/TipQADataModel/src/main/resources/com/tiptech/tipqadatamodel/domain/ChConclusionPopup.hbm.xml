@@ -6,7 +6,7 @@
     <comment>Custom Popup Table</comment>
     <id name="chConclusionPopupPk" type="long">
       <column name="CH_CONCLUSION_POPUP_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="chsn" type="long">
       <column name="CHSN" not-null="true" precision="10" scale="0">

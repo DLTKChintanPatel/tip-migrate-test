@@ -6,7 +6,7 @@
     <comment>Training Management Personnel Master Business Unit Management Audit Trail table.</comment>
     <id name="tmPersonnelBumAuditPk" type="long">
       <column name="TM_PERSONNEL_BUM_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="pisn" type="long">
       <column name="PISN" not-null="true" precision="10" scale="0">

@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.AcPwadmin" optimistic-lock="version" table="AC_PWADMIN">
     <id name="acPwadminPk" type="long">
       <column name="AC_PWADMIN_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="securityGroup" type="string">
       <column length="10" name="SECURITY_GROUP" not-null="true">

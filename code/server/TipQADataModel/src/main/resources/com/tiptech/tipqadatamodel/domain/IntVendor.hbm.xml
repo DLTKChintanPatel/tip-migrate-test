@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntVendor" optimistic-lock="version" table="INT_VENDOR">
     <id name="intVendorPk" type="long">
       <column name="INT_VENDOR_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="intVendorSn" type="long">
       <column name="INT_VENDOR_SN" not-null="true" precision="10" scale="0">

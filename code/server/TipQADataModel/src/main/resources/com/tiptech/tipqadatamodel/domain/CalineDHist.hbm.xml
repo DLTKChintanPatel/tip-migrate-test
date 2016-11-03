@@ -6,7 +6,7 @@
     <comment>Corrective Action Discrepancy Tab History data.</comment>
     <id name="calineDHistPk" type="long">
       <column name="CALINE_D_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="casn" type="java.lang.Long">
       <column name="CASN" precision="10" scale="0">

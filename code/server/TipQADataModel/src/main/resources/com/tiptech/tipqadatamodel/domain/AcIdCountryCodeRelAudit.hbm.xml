@@ -6,7 +6,7 @@
     <comment>Audit table linking for storing revision history</comment>
     <id name="acIdCntryCodeRelAuditPk" type="long">
       <column name="AC_ID_CNTRY_CODE_REL_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="loginid" type="string">
       <column length="8" name="LOGINID" not-null="true">

@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GAgentOptions" optimistic-lock="version" table="G_AGENT_OPTIONS">
     <id name="agentOptionsPk" type="long">
       <column name="AGENT_OPTIONS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="agentOptions" type="clob">
       <column name="AGENT_OPTIONS"/>

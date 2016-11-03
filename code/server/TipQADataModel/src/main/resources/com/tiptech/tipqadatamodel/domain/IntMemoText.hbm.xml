@@ -6,7 +6,7 @@
     <comment>Interface Memo Text table.</comment>
     <id name="intMemoTextPk" type="long">
       <column name="INT_MEMO_TEXT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="mtsn" type="long">
       <column name="MTSN" not-null="true" precision="10" scale="0"/>

@@ -6,7 +6,7 @@
     <comment>Additiona Supplier Rating Security Parameters by Security Group.</comment>
     <id name="srPwadminPk" type="long">
       <column name="SR_PWADMIN_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="securityGroup" type="string">
       <column length="10" name="SECURITY_GROUP" not-null="true">

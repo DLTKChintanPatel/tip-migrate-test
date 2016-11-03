@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntGtTstStation" optimistic-lock="version" table="INT_GT_TST_STATION">
     <id name="intGtTstStationPk" type="long">
       <column name="INT_GT_TST_STATION_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="intGtTstStationSn" type="long">
       <column name="INT_GT_TST_STATION_SN" not-null="true" precision="10" scale="0">

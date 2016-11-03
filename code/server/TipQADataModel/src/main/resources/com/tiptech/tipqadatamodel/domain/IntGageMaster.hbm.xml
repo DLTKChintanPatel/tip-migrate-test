@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntGageMaster" optimistic-lock="version" table="INT_GAGE_MASTER">
     <id name="intGageMasterPk" type="long">
       <column name="INT_GAGE_MASTER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="intGageMasterSn" type="long">
       <column name="INT_GAGE_MASTER_SN" not-null="true" precision="10" scale="0">

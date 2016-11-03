@@ -6,7 +6,7 @@
     <comment>Consumable Check In/Out Transactions by Employee</comment>
     <id name="gtConsumableUsePk" type="long">
       <column name="GT_CONSUMABLE_USE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="itemNumber" type="string">
       <column length="20" name="ITEM_NUMBER">

@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntWorkOrder" optimistic-lock="version" table="INT_WORK_ORDER">
     <id name="intWorkOrderPk" type="long">
       <column name="INT_WORK_ORDER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="intWorkOrderSn" type="long">
       <column name="INT_WORK_ORDER_SN" not-null="true" precision="10" scale="0">

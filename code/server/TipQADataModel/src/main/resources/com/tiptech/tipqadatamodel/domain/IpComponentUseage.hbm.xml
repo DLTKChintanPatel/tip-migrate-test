@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IpComponentUseage" optimistic-lock="version" table="IP_COMPONENT_USEAGE">
     <id name="ipComponentUseagePk" type="long">
       <column name="IP_COMPONENT_USEAGE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="ipComponentUseageId" type="long">
       <column name="IP_COMPONENT_USEAGE_ID" not-null="true" precision="10" scale="0"/>

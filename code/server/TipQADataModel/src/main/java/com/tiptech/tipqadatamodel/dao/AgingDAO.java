@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.util.Date;
 import java.util.Objects;
 import org.hibernate.SQLQuery;
@@ -37,9 +38,12 @@ public class AgingDAO extends BaseDAO {
             .append(agingSeqFieldName)
             .append(" = ")
             .append(Long.toString(sequenceNumber))
-            .append(") and ")
-            .append("BUSINESS_UNIT = :BUSINESS_UNIT order by ACTION_DATE DESC");
-        
+            .append(") and ");
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                sql.append("BUSINESS_UNIT = :BUSINESS_UNIT order by ACTION_DATE DESC");
+            }else{
+                sql.append("BUSINESS_UNIT = :BUSINESS_UNIT");
+            }        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);

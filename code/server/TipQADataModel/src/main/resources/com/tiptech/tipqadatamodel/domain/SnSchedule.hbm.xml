@@ -6,7 +6,7 @@
     <comment>No Longer Used</comment>
     <id name="snSchedulePk" type="long">
       <column name="SN_SCHEDULE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="operationCode" type="string">
       <column length="10" name="OPERATION_CODE">

@@ -6,7 +6,7 @@
     <comment>Nonconformance Closure Tab History data.</comment>
     <id name="nclineClsHistPk" type="long">
       <column name="NCLINE_CLS_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="ncsn" type="java.lang.Long">
       <column name="NCSN" precision="10" scale="0">

@@ -6,7 +6,7 @@
     <comment>Access Control Memo History Table.</comment>
     <id name="acMemoHistPk" type="long">
       <column name="AC_MEMO_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="mtsn" type="long">
       <column name="MTSN" not-null="true" precision="10" scale="0"/>

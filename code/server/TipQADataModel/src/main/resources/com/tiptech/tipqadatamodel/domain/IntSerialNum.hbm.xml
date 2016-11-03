@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntSerialNum" optimistic-lock="version" table="INT_SERIAL_NUM">
     <id name="intSerialNumPk" type="long">
       <column name="INT_SERIAL_NUM_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="receiverNum" type="string">
       <column length="50" name="RECEIVER_NUM" not-null="true">

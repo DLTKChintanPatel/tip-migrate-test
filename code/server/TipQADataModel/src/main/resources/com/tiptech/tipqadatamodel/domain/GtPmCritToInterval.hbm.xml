@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GtPmCritToInterval" optimistic-lock="version" table="GT_PM_CRIT_TO_INTERVAL">
     <id name="gtPmCritToIntervalPk" type="long">
       <column name="GT_PM_CRIT_TO_INTERVAL_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="intervalType" type="string">
       <column length="10" name="INTERVAL_TYPE"/>

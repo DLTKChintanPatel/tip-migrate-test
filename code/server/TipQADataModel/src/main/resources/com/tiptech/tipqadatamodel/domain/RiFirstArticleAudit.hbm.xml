@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.RiFirstArticleAudit" optimistic-lock="version" table="RI_FIRST_ARTICLE_AUDIT">
     <id name="riFirstArticleAuditPk" type="long">
       <column name="RI_FIRST_ARTICLE_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="partNumber" type="string">
       <column length="50" name="PART_NUMBER" not-null="true"/>

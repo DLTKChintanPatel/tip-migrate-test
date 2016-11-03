@@ -6,7 +6,7 @@
     <comment>Global Document Keyword master table.</comment>
     <id name="GKeywordPk" type="long">
       <column name="G_KEYWORD_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="keyword" type="string">
       <column length="30" name="KEYWORD" not-null="true"/>

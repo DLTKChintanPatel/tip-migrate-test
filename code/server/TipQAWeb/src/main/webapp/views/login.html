@@ -67,7 +67,7 @@ $(document)
   function doLogin() {	
 		  username = $("#name").val();
 		  password = $("#word").val();
-       $.ajax('http://localhost:8080/TipQAWeb/sfs/login', {
+       $.ajax('/TipQAWeb/sfs/login', {
             method: 'PUT',
             contentType: 'application/json',
             xhrFields: {

@@ -6,7 +6,7 @@
     <comment>Environmental Stress Screening Test Set Master Table.</comment>
     <id name="snEssTestsetPk" type="long">
       <column name="SN_ESS_TESTSET_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="testsetNumber" type="long">
       <column name="TESTSET_NUMBER" not-null="true" precision="10" scale="0">

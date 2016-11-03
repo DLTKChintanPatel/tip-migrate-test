@@ -6,7 +6,7 @@
     <comment>In-Process Inspection Master Inspection Audit Trail table.</comment>
     <id name="ipRecordAuditPk" type="long">
       <column name="IP_RECORD_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="ipsn" type="long">
       <column name="IPSN" not-null="true" precision="10" scale="0">

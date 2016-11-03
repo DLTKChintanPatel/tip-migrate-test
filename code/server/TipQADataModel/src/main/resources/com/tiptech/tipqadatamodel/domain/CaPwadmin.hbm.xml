@@ -6,7 +6,7 @@
     <comment>Additional Corrective Action Security Parameters by Security Group.</comment>
     <id name="caPwadminPk" type="long">
       <column name="CA_PWADMIN_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="securityGroup" type="string">
       <column length="10" name="SECURITY_GROUP" not-null="true">

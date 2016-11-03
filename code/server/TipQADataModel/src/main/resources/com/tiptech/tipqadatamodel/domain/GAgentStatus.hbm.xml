@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GAgentStatus" optimistic-lock="version" table="G_AGENT_STATUS">
     <id name="agentStatusPk" type="long">
       <column name="AGENT_STATUS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <many-to-one class="com.tiptech.tipqadatamodel.domain.GAgentOptions" fetch="select" name="GAgentOptionsByInterfaceOptionsPk">
       <column name="INTERFACE_OPTIONS_PK" precision="10" scale="0"/>

@@ -6,7 +6,7 @@
     <comment>Standard Disposition to Factory Code Relationship Table. Each Standard Disposition can be associated to multiple Factory Codes.</comment>
     <id name="ncStdDspToFctPk" type="long">
       <column name="NC_STD_DSP_TO_FCT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="uniquesn" type="long">
       <column name="UNIQUESN" not-null="true" precision="10" scale="0">

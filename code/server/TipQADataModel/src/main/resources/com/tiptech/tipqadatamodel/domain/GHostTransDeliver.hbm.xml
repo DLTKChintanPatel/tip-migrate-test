@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GHostTransDeliver" optimistic-lock="version" table="G_HOST_TRANS_DELIVER">
     <id name="GHostTransDeliverPk" type="long">
       <column name="G_HOST_TRANS_DELIVER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="GHostTransId" type="long">
       <column name="G_HOST_TRANS_ID" not-null="true" precision="10" scale="0"/>

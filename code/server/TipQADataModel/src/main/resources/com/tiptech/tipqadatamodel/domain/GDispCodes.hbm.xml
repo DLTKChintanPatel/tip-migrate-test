@@ -6,7 +6,7 @@
     <comment>Disposition Code Master Table.</comment>
     <id name="GDispCodesPk" type="long">
       <column name="G_DISP_CODES_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="disCode" type="string">
       <column length="3" name="DIS_CODE" not-null="true">

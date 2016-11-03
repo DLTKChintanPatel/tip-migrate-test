@@ -6,7 +6,7 @@
     <comment>Federal Supply Classification Master Table</comment>
     <id name="gtFedSupplyClassPk" type="long">
       <column name="GT_FED_SUPPLY_CLASS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="fedSupplyClass" type="string">
       <column length="10" name="FED_SUPPLY_CLASS" not-null="true">

@@ -6,7 +6,7 @@
     <comment>System Table used to keep track of last system updates.</comment>
     <id name="GLastUpdatePk" type="long">
       <column name="G_LAST_UPDATE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="name" type="string">
       <column length="32" name="NAME" not-null="true" unique="true">

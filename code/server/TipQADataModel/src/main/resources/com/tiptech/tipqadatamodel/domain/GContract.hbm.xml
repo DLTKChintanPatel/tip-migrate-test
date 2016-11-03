@@ -6,7 +6,7 @@
     <comment>Project Master Table.</comment>
     <id name="GContractPk" type="long">
       <column name="G_CONTRACT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="project" type="string">
       <column length="30" name="PROJECT" not-null="true">

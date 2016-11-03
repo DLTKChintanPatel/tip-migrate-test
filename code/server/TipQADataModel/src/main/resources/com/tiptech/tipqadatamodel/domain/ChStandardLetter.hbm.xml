@@ -6,7 +6,7 @@
     <comment>Complaint Handling Standard Report Letter table.</comment>
     <id name="chStandardLetterPk" type="long">
       <column name="CH_STANDARD_LETTER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="chLetterType" type="string">
       <column length="20" name="CH_LETTER_TYPE" not-null="true"/>

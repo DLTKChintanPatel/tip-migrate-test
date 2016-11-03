@@ -6,7 +6,7 @@
     <comment>Corrective Action Process Report Setup Table</comment>
     <id name="caProcessReportPk" type="long">
       <column name="CA_PROCESS_REPORT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="caRptType" type="string">
       <column length="20" name="CA_RPT_TYPE" not-null="true">

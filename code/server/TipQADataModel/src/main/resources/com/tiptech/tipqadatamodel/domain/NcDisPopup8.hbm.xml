@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.NcDisPopup8" optimistic-lock="version" table="NC_DIS_POPUP8">
     <id name="ncDisPopup8Pk" type="long">
       <column name="NC_DIS_POPUP8_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="ncsn" type="long">
       <column name="NCSN" not-null="true" precision="10" scale="0">

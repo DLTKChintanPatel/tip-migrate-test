@@ -6,7 +6,7 @@
     <comment>Receiving Inspection Common Criteria.</comment>
     <id name="riCommCritPk" type="long">
       <column name="RI_COMM_CRIT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="critCode" type="string">
       <column length="20" name="CRIT_CODE" not-null="true"/>

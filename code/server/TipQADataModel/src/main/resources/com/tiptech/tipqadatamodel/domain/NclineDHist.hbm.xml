@@ -6,7 +6,7 @@
     <comment>Nonconformance DispositionTab History data.</comment>
     <id name="nclineDHistPk" type="long">
       <column name="NCLINE_D_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="ncsn" type="java.lang.Long">
       <column name="NCSN" precision="10" scale="0">

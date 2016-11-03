@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.NcTracePopupHeader" optimistic-lock="version" table="NC_TRACE_POPUP_HEADER">
     <id name="ncTracePopupHeaderPk" type="long">
       <column name="NC_TRACE_POPUP_HEADER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="ncsn" type="long">
       <column name="NCSN" not-null="true" precision="10" scale="0">
