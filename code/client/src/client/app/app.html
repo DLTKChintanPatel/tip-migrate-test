@@ -80,7 +80,7 @@
                  <ul class="nav nav-pills">
                     <li role="presentation" >
                         <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].WORK_ORDER }}"><div class="fixed-length" style="90px">{{vm.vari[0].WORK_ORDER }}</div></label>
-                        <input type="text" name="example" id="txtworkOrder"  ng-model ="vm.workOrderData" class="form-control" readonly list="exampleList" style="width:375px;height:29px">
+                        <input type="text" name="example" id="txtworkOrder"  ng-model ="vm.workOrderData" class="form-control" readonly list="exampleList" style="width:385px;height:29px">
                         <datalist id="exampleList">
                                 <option ng-repeat="mruData in vm.MRUData" value="{{mruData}}">
                         </datalist>
@@ -189,13 +189,13 @@
                                 <!--<div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>-->
                                 <!--Injecting Grid Directive-->
                                 <div style="text-align:left;display:inline-block;margin-left:2%">
-                                    <button id="defaultBUBtn" class="btn btn-default btn-md disabled" type="button"  
+                                    <button id="defaultBUBtn" class="btn btn-default btn-md" type="button" ng-disabled="vm.isSelectedBU == false" 
                                     ng-click="vm.setDefaultBU()" ng-attr-title="{{vm.vari[0].SET_DEFAULT }}"><div class="fixed-length" style="width: 80px;">{{vm.vari[0].SET_DEFAULT }}</div></button>
                                 </div>
                                 <div style="display:inline-block;margin-left:65%;">
                                     <button class="btn btn-default btn-md" type="button" data-dismiss="modal"  
                                     ng-click="vm.cancelBUModal()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].CANCEL }}</div></button>
-                                    <button id="submitBU" class="btn btn-default btn-md disabled" type="button"
+                                    <button id="submitBU" class="btn btn-default btn-md" type="button" ng-disabled="vm.isSelectedBU == false"
                                     ng-click="vm.newBUSubmit()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].SUBMIT }}</div></button>
                                  </div>
                             </div>

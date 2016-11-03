@@ -21,6 +21,9 @@ class DataService {
         this.MRU;
         this.woListSelectedRowKey=0;
         this.pageIndex;
+        this.childIndex=0;
+        this.woListState;
+    
          
     }
    
@@ -57,8 +60,27 @@ class DataService {
     }
 
     getSelectedPageIndex(){
-        console.log("ds--- GETPage INdex", this.pageIndex);
+        console.log("ds--- GET CHild INdex", this.pageIndex);
         return this.pageIndex;
+    }
+
+    getChildIndex(){
+        console.log("ds--- GET Child INdex", this.childIndex);
+        return this.childIndex;
+    }
+
+    setChildIndex(childIndex){
+        this.childIndex = childIndex;
+        console.log("ds---SETPAGE INdex", this.childIndex);
+    }
+    
+
+    setWoListState(woListState){
+        this.woListState = woListState;
+    }
+
+    getWoListState(){
+        return this.woListState;
     }
 
     getLanguageListFromServer(){

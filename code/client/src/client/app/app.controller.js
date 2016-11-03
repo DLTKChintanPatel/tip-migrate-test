@@ -43,6 +43,7 @@ class AppController extends ComponentController {
         this.selectedSerialNumbers = [];
         this.selectedLang;
         this.MRUData;
+        this.isSelectedBU = false;
         this.vari=[{}];
         this.languageArray = [];
         this.languageCodeArray =[];
@@ -78,7 +79,7 @@ class AppController extends ComponentController {
 
 
         this.setHeaderFooterInfo = () =>{
-            this.headerBusinessUnitImage = this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage? "data:image/jpg;base64,"+this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage : "images/test.jpg";
+            this.headerBusinessUnitImage = this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage? "data:image/jpg;base64,"+this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage : "images/default.png";
             this.userObj.loginId = this.dataService.getUser().getUserData().loginId;
             this.userObj.businessUnit = this.dataService.getUser().getUserData().businessUnitObj.businessUnit;
             this.userObj.businessUnitDesc = this.dataService.getUser().getUserData().businessUnitObj.businessUnitDesc;
@@ -210,7 +211,8 @@ class AppController extends ComponentController {
                 wordWrapEnabled: false,
                 onRowClick: (info) => {
                     self.updateBU(info.data.businessUnit);
-                    $('#submitBU,#defaultBUBtn').removeClass("disabled");
+                    this.isSelectedBU = true;
+                    
                 },
                 columns: [{
                     dataField: "businessUnit",
@@ -256,6 +258,7 @@ class AppController extends ComponentController {
                             columnAutoWidth: true,
                             onRowClick: (info) => {
                                 self.updateBU(info.data.childBU);
+                                this.isSelectedBU = true;
                                 $('#submitBU,#defaultBUBtn').removeClass("disabled");
                                 info.jQueryEvent.stopPropagation();
                             },
@@ -339,7 +342,7 @@ class AppController extends ComponentController {
 
         this.cancelBUModal = () =>{
             this.newBU ="";
-            $('#submitBU,#defaultBUBtn').addClass("disabled");
+            this.isSelectedBU = false;
         }
 
         this.setDefaultBU = () =>{
@@ -375,7 +378,12 @@ class AppController extends ComponentController {
                     warehouse:"",
                     warehouser: "",
                     serialNumber: "",
-                    workOrderStatus: ""
+                    workOrderStatus: "",
+                    projectAccess: this.dataService.getUser().getUserData().projectAccess,
+                    activateProjAccs: this.dataService.getUser().getUserData().businessUnitObj.activateProjAccs,
+                    sigNumOfPrjCh: this.dataService.getUser().getUserData().businessUnitObj.sigNumOfPrjCh,
+                    inclNullProjects: this.dataService.getUser().getUserData().businessUnitObj.inclNullProjects,
+                    loginId: this.dataService.getUser().getUserData().loginId
              };
              console.log(woNumber);
              this.dataService.woListGet(woNumber).then(data => {
