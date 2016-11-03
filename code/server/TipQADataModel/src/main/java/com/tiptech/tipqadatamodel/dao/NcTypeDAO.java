@@ -61,7 +61,7 @@ public class NcTypeDAO extends BaseDAO {
         return ncTypeHist;
     }
     
-    public List<NcType> getAvailableNcTypes(String businessUnit, Long ncQty, List<String> allowedTypes) throws Exception{
+    public List<NcType> getAvailableNcTypes(String businessUnit, List<String> allowedTypes) throws Exception{
         Session session = sessionFactory.getCurrentSession();  
         Criteria cr = session.createCriteria(NcType.class);
         
