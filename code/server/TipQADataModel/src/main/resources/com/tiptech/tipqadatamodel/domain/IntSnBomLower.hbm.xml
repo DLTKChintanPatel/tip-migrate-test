@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntSnBomLower" optimistic-lock="version" table="INT_SN_BOM_LOWER">
     <id name="intSnBomLowerPk" type="long">
       <column name="INT_SN_BOM_LOWER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="lowerId" type="long">
       <column name="LOWER_ID" not-null="true" precision="10" scale="0"/>

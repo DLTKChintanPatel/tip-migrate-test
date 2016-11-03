@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntSnBomUpper" optimistic-lock="version" table="INT_SN_BOM_UPPER">
     <id name="intSnBomUpperPk" type="long">
       <column name="INT_SN_BOM_UPPER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="headerId" type="long">
       <column name="HEADER_ID" not-null="true" precision="10" scale="0"/>

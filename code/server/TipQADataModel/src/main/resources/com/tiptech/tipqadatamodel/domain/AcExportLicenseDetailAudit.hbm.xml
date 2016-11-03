@@ -6,7 +6,7 @@
     <comment>Audit table for storing export license detail information revision history</comment>
     <id name="acExportLicDetailAuditPk" type="long">
       <column name="AC_EXPORT_LIC_DETAIL_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="detailElsn" type="long">
       <column name="DETAIL_ELSN" not-null="true" precision="10" scale="0">

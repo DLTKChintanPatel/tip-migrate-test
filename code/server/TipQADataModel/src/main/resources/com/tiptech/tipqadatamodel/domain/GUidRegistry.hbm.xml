@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GUidRegistry" optimistic-lock="version" table="G_UID_REGISTRY">
     <id name="GUidRegistryPk" type="long">
       <column name="G_UID_REGISTRY_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="uidHdrsn" type="big_decimal">
       <column name="UID_HDRSN" not-null="true" precision="20" scale="0"/>

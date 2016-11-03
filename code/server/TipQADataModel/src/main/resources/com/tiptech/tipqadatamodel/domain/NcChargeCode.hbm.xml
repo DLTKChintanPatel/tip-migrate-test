@@ -6,7 +6,7 @@
     <comment>Charge Code Master Table.</comment>
     <id name="ncChargeCodePk" type="long">
       <column name="NC_CHARGE_CODE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="chargeCode" type="string">
       <column length="10" name="CHARGE_CODE" not-null="true">

@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GtIntervalResult" optimistic-lock="version" table="GT_INTERVAL_RESULT">
     <id name="gtIntervalResultPk" type="long">
       <column name="GT_INTERVAL_RESULT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="toolNum" type="string">
       <column length="32" name="TOOL_NUM">

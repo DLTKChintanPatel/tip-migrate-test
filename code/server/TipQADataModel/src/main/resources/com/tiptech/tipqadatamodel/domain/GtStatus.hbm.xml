@@ -6,7 +6,7 @@
     <comment>Tool Status Master Table.</comment>
     <id name="gtStatusPk" type="long">
       <column name="GT_STATUS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="gtStatusCode" type="string">
       <column length="4" name="GT_STATUS_CODE" not-null="true">

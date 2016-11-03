@@ -6,7 +6,7 @@
     <comment>Custom Popup Table</comment>
     <id name="caPopupCaPk" type="long">
       <column name="CA_POPUP_CA_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="casn" type="java.lang.Long">
       <column name="CASN" precision="10" scale="0">

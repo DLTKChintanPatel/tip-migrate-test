@@ -6,7 +6,7 @@
     <comment>No Longer Used</comment>
     <id name="riSnMeasPk" type="long">
       <column name="RI_SN_MEAS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="numResultSn" type="long">
       <column name="NUM_RESULT_SN" not-null="true" precision="10" scale="0">

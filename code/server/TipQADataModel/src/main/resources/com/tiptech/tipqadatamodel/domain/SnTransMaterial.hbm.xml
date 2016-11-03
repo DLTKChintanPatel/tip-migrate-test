@@ -6,7 +6,7 @@
     <comment>No Longer Used</comment>
     <id name="snTransMaterialPk" type="long">
       <column name="SN_TRANS_MATERIAL_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="mtnumber" type="long">
       <column name="MTNUMBER" not-null="true" precision="10" scale="0">

@@ -6,7 +6,7 @@
     <comment>Software Problem Reporting Task Planning table.</comment>
     <id name="sprTaskPlanHistPk" type="long">
       <column name="SPR_TASK_PLAN_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="tpsn" type="long">
       <column name="TPSN" not-null="true" precision="10" scale="0"/>

@@ -6,7 +6,7 @@
     <comment>Nonconformance Master History Table</comment>
     <id name="nonconformHistPk" type="long">
       <column name="NONCONFORM_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="ncsn" type="long">
       <column name="NCSN" not-null="true" precision="10" scale="0">

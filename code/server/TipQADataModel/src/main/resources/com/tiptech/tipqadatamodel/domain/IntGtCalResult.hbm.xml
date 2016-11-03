@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntGtCalResult" optimistic-lock="version" table="INT_GT_CAL_RESULT">
     <id name="intGtCalResultPk" type="long">
       <column name="INT_GT_CAL_RESULT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="intGtCalResultSn" type="long">
       <column name="INT_GT_CAL_RESULT_SN" not-null="true" precision="10" scale="0">

@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntGtCalStdUsed" optimistic-lock="version" table="INT_GT_CAL_STD_USED">
     <id name="intGtCalStdUsedPk" type="long">
       <column name="INT_GT_CAL_STD_USED_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="intGtCalStdUsedSn" type="long">
       <column name="INT_GT_CAL_STD_USED_SN" not-null="true" precision="10" scale="0">

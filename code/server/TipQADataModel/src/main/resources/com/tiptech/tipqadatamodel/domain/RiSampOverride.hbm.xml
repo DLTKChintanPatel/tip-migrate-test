@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.RiSampOverride" optimistic-lock="version" table="RI_SAMP_OVERRIDE">
     <id name="riSampOverridePk" type="long">
       <column name="RI_SAMP_OVERRIDE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="sampOverrideSn" type="long">
       <column name="SAMP_OVERRIDE_SN" not-null="true" precision="10" scale="0">

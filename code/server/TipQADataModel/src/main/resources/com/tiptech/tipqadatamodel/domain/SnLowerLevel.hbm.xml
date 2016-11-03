@@ -6,7 +6,7 @@
     <comment>Lower Level Serialized Configuration Records</comment>
     <id name="snLowerLevelPk" type="long">
       <column name="SN_LOWER_LEVEL_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="llUlsn" type="long">
       <column name="LL_ULSN" not-null="true" precision="10" scale="0">

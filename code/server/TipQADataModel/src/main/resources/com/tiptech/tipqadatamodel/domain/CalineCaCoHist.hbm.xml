@@ -6,7 +6,7 @@
     <comment>Corrective Action Cause/Corrective Action Tab History data.</comment>
     <id name="calineCaCoHistPk" type="long">
       <column name="CALINE_CA_CO_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="casn" type="java.lang.Long">
       <column name="CASN" precision="10" scale="0">

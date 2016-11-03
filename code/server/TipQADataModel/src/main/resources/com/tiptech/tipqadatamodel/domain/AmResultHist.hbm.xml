@@ -6,7 +6,7 @@
     <comment>Audit results history table. Used for audit trail revisions.</comment>
     <id name="amResultHistPk" type="long">
       <column name="AM_RESULT_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="amsn" type="long">
       <column name="AMSN" not-null="true" precision="10" scale="0">

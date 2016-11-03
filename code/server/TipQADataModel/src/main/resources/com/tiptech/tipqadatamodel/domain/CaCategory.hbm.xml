@@ -6,7 +6,7 @@
     <comment>Corrective Action Category Code Master Table.</comment>
     <id name="caCategoryPk" type="long">
       <column name="CA_CATEGORY_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="caCategory" type="string">
       <column length="5" name="CA_CATEGORY" not-null="true">

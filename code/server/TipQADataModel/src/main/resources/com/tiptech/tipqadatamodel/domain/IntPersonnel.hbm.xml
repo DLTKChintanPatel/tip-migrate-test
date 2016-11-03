@@ -6,7 +6,7 @@
     <comment>Interface Loginid and Personnel Table.</comment>
     <id name="intPersonnelPk" type="long">
       <column name="INT_PERSONNEL_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="intPersonnelId" type="long">
       <column name="INT_PERSONNEL_ID" not-null="true" precision="10" scale="0" unique="true">

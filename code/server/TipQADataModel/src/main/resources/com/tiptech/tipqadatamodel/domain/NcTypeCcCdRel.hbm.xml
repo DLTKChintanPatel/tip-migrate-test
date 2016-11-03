@@ -6,7 +6,7 @@
     <comment>Nonconformance Type to Cause Code Relationship Table. Each Nonconformance Type can be associated to multiple Cause Codes.</comment>
     <id name="ncTypeCcCdRelPk" type="long">
       <column name="NC_TYPE_CC_CD_REL_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="ncType" type="string">
       <column length="2" name="NC_TYPE" not-null="true">

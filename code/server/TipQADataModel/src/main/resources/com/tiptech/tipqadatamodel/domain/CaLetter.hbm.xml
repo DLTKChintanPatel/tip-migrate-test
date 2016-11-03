@@ -6,7 +6,7 @@
     <comment>Corrective Action Letter Setup Table.</comment>
     <id name="caLetterPk" type="long">
       <column name="CA_LETTER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="configName" type="string">
       <column length="10" name="CONFIG_NAME" not-null="true">

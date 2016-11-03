@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SnTransHistPartMod" optimistic-lock="version" table="SN_TRANS_HIST_PART_MOD">
     <id name="snTransHistPartModPk" type="long">
       <column name="SN_TRANS_HIST_PART_MOD_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="snsn" type="long">
       <column name="SNSN" not-null="true" precision="10" scale="0">

@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntWorkOrderOperationSteps" optimistic-lock="version" schema="TEST_78" table="INT_WORK_ORDER_OPERATION_STEPS">
     <id name="intWorkOrderOperStepsPk" type="long">
       <column name="INT_WORK_ORDER_OPER_STEPS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="stepId" type="long">
       <column name="STEP_ID" not-null="true" precision="10" scale="0"/>

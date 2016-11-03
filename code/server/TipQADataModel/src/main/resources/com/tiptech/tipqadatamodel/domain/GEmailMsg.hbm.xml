@@ -7,7 +7,7 @@
         for sending of Notification/Escalation Email.</comment>
     <id name="GEmailMsgPk" type="long">
       <column name="G_EMAIL_MSG_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="msgId" type="long">
       <column name="MSG_ID" not-null="true" precision="10" scale="0">

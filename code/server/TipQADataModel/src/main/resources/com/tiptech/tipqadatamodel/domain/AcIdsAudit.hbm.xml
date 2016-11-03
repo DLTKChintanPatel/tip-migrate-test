@@ -6,7 +6,7 @@
     <comment>Login ID Audit Trail Master Table</comment>
     <id name="acIdsAuditPk" type="long">
       <column name="AC_IDS_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="loginid" type="string">
       <column length="8" name="LOGINID" not-null="true">

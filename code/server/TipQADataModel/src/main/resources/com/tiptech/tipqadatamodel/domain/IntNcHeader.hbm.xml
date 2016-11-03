@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntNcHeader" optimistic-lock="version" table="INT_NC_HEADER">
     <id name="intNcHeaderPk" type="long">
       <column name="INT_NC_HEADER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="headerId" type="long">
       <column name="HEADER_ID" not-null="true" precision="10" scale="0"/>

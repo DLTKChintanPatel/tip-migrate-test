@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SrDelivery" optimistic-lock="version" table="SR_DELIVERY">
     <id name="srDeliveryPk" type="long">
       <column name="SR_DELIVERY_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="receiverNum" type="string">
       <column length="50" name="RECEIVER_NUM" not-null="true">

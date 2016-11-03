@@ -6,7 +6,7 @@
     <comment>Interface table used for outgoing Supplier / Part Number combination Certifications.</comment>
     <id name="GHostVendorPncertPk" type="long">
       <column name="G_HOST_VENDOR_PNCERT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="transId" type="long">
       <column name="TRANS_ID" not-null="true" precision="10" scale="0">

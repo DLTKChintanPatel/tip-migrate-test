@@ -6,7 +6,7 @@
     <comment>Skill Level Master Table.</comment>
     <id name="GInspSkillLevelPk" type="long">
       <column name="G_INSP_SKILL_LEVEL_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="skillLevel" type="string">
       <column length="10" name="SKILL_LEVEL" not-null="true">

@@ -6,7 +6,7 @@
     <comment>CompassContract Incoming Interface Table</comment>
     <id name="aatInPk" type="long">
       <column name="AAT_IN_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="transtat" type="string">
       <column length="1" name="TRANSTAT">

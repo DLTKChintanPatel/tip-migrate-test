@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GHostServiceConfig" optimistic-lock="version" table="G_HOST_SERVICE_CONFIG">
     <id name="GHostServiceConfigPk" type="long">
       <column name="G_HOST_SERVICE_CONFIG_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="configId" type="long">
       <column name="CONFIG_ID" not-null="true" precision="10" scale="0"/>

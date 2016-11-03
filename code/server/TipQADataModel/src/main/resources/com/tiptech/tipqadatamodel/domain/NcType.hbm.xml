@@ -6,7 +6,7 @@
     <comment>Nonconformance Type Master Table. Nonconformance Types determine how the NCR's process and flow.</comment>
     <id name="ncTypePk" type="long">
       <column name="NC_TYPE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="typeCode" type="string">
       <column length="2" name="TYPE_CODE" not-null="true">

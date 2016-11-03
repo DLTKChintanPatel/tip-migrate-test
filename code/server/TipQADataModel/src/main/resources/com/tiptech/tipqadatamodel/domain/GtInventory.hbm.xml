@@ -6,7 +6,7 @@
     <comment>Consumable Inventory Table.</comment>
     <id name="gtInventoryPk" type="long">
       <column name="GT_INVENTORY_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="itemNumber" type="string">
       <column length="20" name="ITEM_NUMBER" not-null="true">

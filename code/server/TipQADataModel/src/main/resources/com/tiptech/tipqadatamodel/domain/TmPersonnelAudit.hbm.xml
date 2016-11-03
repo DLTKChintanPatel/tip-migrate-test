@@ -6,7 +6,7 @@
     <comment>Training Management Personnel Master Audit trail table.</comment>
     <id name="tmPersonnelAuditPk" type="long">
       <column name="TM_PERSONNEL_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="pisn" type="long">
       <column name="PISN" not-null="true" precision="10" scale="0">

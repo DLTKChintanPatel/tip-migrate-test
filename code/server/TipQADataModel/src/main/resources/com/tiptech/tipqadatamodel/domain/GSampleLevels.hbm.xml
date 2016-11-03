@@ -6,7 +6,7 @@
     <comment>Inspection Level Master Table.</comment>
     <id name="GSampleLevelsPk" type="long">
       <column name="G_SAMPLE_LEVELS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="inspectionLevel" type="string">
       <column length="8" name="INSPECTION_LEVEL" not-null="true">

@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SprProductCode" optimistic-lock="version" table="SPR_PRODUCT_CODE">
     <id name="sprProductCodePk" type="long">
       <column name="SPR_PRODUCT_CODE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="sprProductCode" type="string">
       <column length="10" name="SPR_PRODUCT_CODE" not-null="true"/>

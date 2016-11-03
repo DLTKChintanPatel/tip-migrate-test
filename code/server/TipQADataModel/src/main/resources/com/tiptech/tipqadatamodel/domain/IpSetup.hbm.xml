@@ -6,7 +6,7 @@
     <comment>In-Process Inspection Module Setup Parameters.</comment>
     <id name="ipSetupPk" type="long">
       <column name="IP_SETUP_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="ipsetupSn" type="long">
       <column name="IPSETUP_SN" not-null="true" precision="10" scale="0">

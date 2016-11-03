@@ -6,7 +6,7 @@
     <comment>Corrective Action Type to Category Relationship Table.Each Corrective Action Type can be associated to multiple Categories.</comment>
     <id name="caTypeCategoryCdRelPk" type="long">
       <column name="CA_TYPE_CATEGORY_CD_REL_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="caType" type="string">
       <column length="2" name="CA_TYPE" not-null="true">

@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntPoLineItemClause" optimistic-lock="version" table="INT_PO_LINE_ITEM_CLAUSE">
     <id name="intPoLineItemClausePk" type="long">
       <column name="INT_PO_LINE_ITEM_CLAUSE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true">

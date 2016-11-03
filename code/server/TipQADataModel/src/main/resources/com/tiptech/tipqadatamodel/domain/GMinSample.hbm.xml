@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GMinSample" optimistic-lock="version" table="G_MIN_SAMPLE">
     <id name="GMinSamplePk" type="long">
       <column name="G_MIN_SAMPLE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="lowSampleQty" type="long">
       <column name="LOW_SAMPLE_QTY" not-null="true" precision="10" scale="0"/>

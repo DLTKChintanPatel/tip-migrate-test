@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GHostTableDates" optimistic-lock="version" table="G_HOST_TABLE_DATES">
     <id name="GHostTableDatesPk" type="long">
       <column name="G_HOST_TABLE_DATES_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="tableName" type="string">
       <column length="32" name="TABLE_NAME" not-null="true">

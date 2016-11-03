@@ -6,7 +6,7 @@
     <comment>Software Problem Reporting Identification Tab data. This data corresponds to the SPR status of 'NEW'</comment>
     <id name="sprIdentificationPk" type="long">
       <column name="SPR_IDENTIFICATION_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="sprsn" type="long">
       <column name="SPRSN" not-null="true" precision="10" scale="0">

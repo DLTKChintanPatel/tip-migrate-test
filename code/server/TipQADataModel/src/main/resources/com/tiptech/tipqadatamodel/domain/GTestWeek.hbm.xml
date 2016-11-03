@@ -6,7 +6,7 @@
     <comment>Test Week Master Table.</comment>
     <id name="GTestWeekPk" type="long">
       <column name="G_TEST_WEEK_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="tw" type="java.lang.Long">
       <column name="TW" precision="10" scale="0">

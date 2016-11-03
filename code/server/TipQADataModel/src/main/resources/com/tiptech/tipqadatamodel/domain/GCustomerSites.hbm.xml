@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GCustomerSites" optimistic-lock="version" table="G_CUSTOMER_SITES">
     <id name="GCustomerSitesPk" type="long">
       <column name="G_CUSTOMER_SITES_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="siteId" type="long">
       <column name="SITE_ID" not-null="true" precision="10" scale="0"/>

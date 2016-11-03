@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GHostSapHeader" optimistic-lock="version" table="G_HOST_SAP_HEADER">
     <id name="GHostSapHeaderPk" type="long">
       <column name="G_HOST_SAP_HEADER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true">

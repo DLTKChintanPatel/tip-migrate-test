@@ -6,7 +6,7 @@
     <comment>Custom Popup Table</comment>
     <id name="ncUnitNumbersPk" type="long">
       <column name="NC_UNIT_NUMBERS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="ncsn" type="java.lang.Long">
       <column name="NCSN" precision="10" scale="0">

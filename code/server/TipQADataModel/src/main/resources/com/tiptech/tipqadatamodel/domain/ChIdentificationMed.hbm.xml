@@ -6,7 +6,7 @@
     <comment>Complaint Handling Identification Tab Medical data. This data corresponds to the Complaint Handling status of 'NEW' for Medical Complaints.</comment>
     <id name="chIdentificationMedPk" type="long">
       <column name="CH_IDENTIFICATION_MED_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="chsn" type="long">
       <column name="CHSN" not-null="true" precision="10" scale="0">

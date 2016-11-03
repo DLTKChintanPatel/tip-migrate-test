@@ -6,7 +6,7 @@
     <comment>Gage and Tool specific Tool Limitation master table.</comment>
     <id name="gtToolLimitationsPk" type="long">
       <column name="GT_TOOL_LIMITATIONS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="toolLimitationCode" type="string">
       <column length="15" name="TOOL_LIMITATION_CODE" not-null="true">

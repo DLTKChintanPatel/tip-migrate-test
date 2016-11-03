@@ -6,7 +6,7 @@
     <comment>The Popup specific lookup codes</comment>
     <id name="GDllCodesPk" type="long">
       <column name="G_DLL_CODES_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="codetypeSn" type="long">
       <column name="CODETYPE_SN" not-null="true" precision="10" scale="0">

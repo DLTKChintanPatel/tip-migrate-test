@@ -6,7 +6,7 @@
     <comment>Repair Code Master Table.</comment>
     <id name="gtRepairCdPk" type="long">
       <column name="GT_REPAIR_CD_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="repairCode" type="string">
       <column length="8" name="REPAIR_CODE" not-null="true">

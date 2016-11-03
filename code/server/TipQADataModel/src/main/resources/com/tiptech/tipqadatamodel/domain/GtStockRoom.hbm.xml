@@ -6,7 +6,7 @@
     <comment>Stock Room Master Table.</comment>
     <id name="gtStockRoomPk" type="long">
       <column name="GT_STOCK_ROOM_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="stockRoom" type="string">
       <column length="2" name="STOCK_ROOM" not-null="true">

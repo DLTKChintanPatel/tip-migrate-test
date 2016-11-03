@@ -6,7 +6,7 @@
     <comment>Supplier Master Table.</comment>
     <id name="GVendorPk" type="long">
       <column name="G_VENDOR_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native"/>
     </id>
     <property name="VNumber" type="string">
       <column length="30" name="V_NUMBER" not-null="true">
