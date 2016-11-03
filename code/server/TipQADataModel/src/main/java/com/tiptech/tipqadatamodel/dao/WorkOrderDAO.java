@@ -7,6 +7,8 @@ import com.tiptech.tipqadatamodel.dto.WorkListRouting;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -367,6 +369,17 @@ public class WorkOrderDAO extends BaseDAO {
                     woRoutingList.updateObject(record1,woList.getPartNumber(),woList.getOrderQty());
                     woRouteResponse.add(woRoutingList);
                 }
+                
+                Collections.sort(woRouteResponse, new Comparator() {
+
+                @Override
+                public int compare(Object o1, Object o2) {
+                    WorkListRouting woListRouting1 = (WorkListRouting)o1;
+                    WorkListRouting woListRouting2 = (WorkListRouting)o2;
+                    return (woListRouting1.getOperationStatus().compareTo(woListRouting2.getOperationStatus()));
+                    }
+                });
+                
                 woList.setWorkListRouting(woRouteResponse);
                 response.add(woList); 
             }
