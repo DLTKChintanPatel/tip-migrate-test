@@ -71,7 +71,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import java.util.Arrays;
 import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1451,11 +1450,12 @@ public class NonconformanceService {
         
         List<NcTypeResponseDTO> response = new ArrayList();
         String businessUnit = request.getBusinessUnit();
-        Long ncQty = request.getNcQty();
         //DAO expects null, not empty strings.
-        if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(businessUnit)) {
+            businessUnit = null;
+        }
         
-        List<NcType> results = ncTypeDAO.getAvailableNcTypes(businessUnit, ncQty, ncTypes);
+        List<NcType> results = ncTypeDAO.getAvailableNcTypes(businessUnit, ncTypes);
        
         for (NcType ncTypeCode: results) {
             NcTypeResponseDTO dto = new NcTypeResponseDTO();
