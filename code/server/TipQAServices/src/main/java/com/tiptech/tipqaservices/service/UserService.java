@@ -90,15 +90,10 @@ public class UserService {
         return gSkillsToEmpList;
     }
     
-    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String client, String absoluteContextPath) throws Exception {
+    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String sfsAuthString, String absoluteContextPath) throws Exception {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         
-//        if (Objects.nonNull(userInfo.getLoginId())) { //lgh: if using spring security, this has already been setup
-//            PropertyHelper.copyProperties(userInfo, userLoginResponseDTO);
-//            
-//            return userLoginResponseDTO;
-//        }
         String defaultBU;
         AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
@@ -152,8 +147,8 @@ public class UserService {
                 return userLoginResponseDTO;
             }
             businessUnitDAO.setLoginSuccess(loginId, true); // need to update table on successful login
-        }else{
-            if(!client.equals("SFS_AUTHENTICATED")){    //will be called only when SFS Tip Authentication used
+        } else {
+            if (!sfsAuthString.equals("SFS_AUTHENTICATED")) {    //will be called only when SFS Tip Authentication used
                 if (!validate(loginId, password, acIds)) {
                     System.out.println("Validating password");
                     userLoginResponseDTO.setLoginId(loginId);
@@ -178,7 +173,7 @@ public class UserService {
                 
         //mob: Added license verification and update GAudit
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
-        licenseRequestDTO.setClient(client);  //host name/ip from client
+        licenseRequestDTO.setClient(userLoginRequestDTO.getRemoteHost());  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
         licenseRequestDTO.setModuleId("SFS");  //For iFrame, pbly we can set to WEB for now

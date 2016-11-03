@@ -39,7 +39,8 @@ public class LoginController {
     public UserLoginResponseDTO portalLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         UserLoginResponseDTO response;
         try {
-            response = userService.login(userLoginRequestDTO, true, request.getRemoteHost(), context.getRealPath(""));
+            userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
+            response = userService.login(userLoginRequestDTO, true, "PORTAL", context.getRealPath(""));
           
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -53,7 +54,8 @@ public class LoginController {
     @RequestMapping(value = "/iframe/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {
-            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, request.getRemoteHost(), context.getRealPath(""));
+            userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
+            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, "IFRAME", context.getRealPath(""));
             return resp;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

@@ -74,7 +74,8 @@ public class LoginController {
     @RequestMapping(value = "/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO portalLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {  //mob: Added HttpServletRequest to get client ipAddress
-            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, true, request.getRemoteHost(), context.getRealPath(""));
+            userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
+            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, true, "PORTAL", context.getRealPath(""));
             return resp;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -87,7 +88,8 @@ public class LoginController {
     @RequestMapping(value = "/iframe/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {  //mob: Added HttpServletRequest to get client ipAddress
-            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, request.getRemoteHost(), context.getRealPath(""));
+            userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
+            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, "IFRAME", context.getRealPath(""));
             return resp;
         } catch (Throwable e) {
             e.printStackTrace();
@@ -101,18 +103,7 @@ public class LoginController {
     @RequestMapping(value = "/authorize", method = RequestMethod.PUT)
     public Object authorization(@RequestBody String client, HttpServletRequest request) throws FileNotFoundException, IOException{
         logger.info("client :"+client); 
-        //We will get user attributes this way once we complete login page
-//        SAMLCredential credential = (SAMLCredential) SecurityContextHolder.getContext().getAuthentication().getCredentials();
-//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-//        logger.info("credential:"+ credential); 
-//        logger.info("credential attribute:"+ credential.getAttributes().toString()); 
-//        logger.info("credential loginid:"+ credential.getAttributeAsString("loginid"));  
-//        logger.info("authentication.getName :"+authentication.getName());
-//        try{
-//          logger.info("assertion"+ XMLHelper.nodeToString(SAMLUtil.marshallMessage(credential.getAuthenticationAssertion())));
-//        }catch(Exception e){
-//            e.printStackTrace();
-//        }
+
         String securityFilePath = context.getRealPath("");
         logger.info("path: "+securityFilePath +File.separator+ "WEB-INF"+File.separator);
         File file = new File(securityFilePath + File.separator+"WEB-INF"+File.separator+"security.properties");
@@ -174,6 +165,7 @@ public class LoginController {
             requestDTO.setLoginId(authentication.getName());
         }       
         try {
+                requestDTO.setRemoteHost(request.getRemoteHost());
                 response = userService.login(requestDTO, false, "SFS_AUTHENTICATED", context.getRealPath(""));
             } catch (Exception e) {
                 e.printStackTrace();
@@ -194,6 +186,7 @@ public class LoginController {
             login.setPassword(password); 
             
             try {
+                login.setRemoteHost(request.getRemoteHost());
                 response = userService.login(login, false, "SFS", context.getRealPath(""));
             } catch (Exception e) {
                 e.printStackTrace();
@@ -238,6 +231,7 @@ public class LoginController {
             login.setBusinessUnit(businessUnit); 
             UserLoginResponseDTO response = null;
             try {
+                login.setRemoteHost(request.getRemoteHost());
                 response = userService.login(login, false, "SFS_AUTHENTICATED", context.getRealPath(""));
             } catch (Exception e) {
                 e.printStackTrace();
