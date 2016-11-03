@@ -6,9 +6,9 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.sfsWorkListQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.sfsWorkListQueryResponseDTO;
-import com.tiptech.tipqaservices.service.woListService;
+import com.tiptech.tipqaservices.dto.SFSWorkListQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.SFSWorkListQueryResponseDTO;
+import com.tiptech.tipqaservices.service.WOListService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,24 +21,24 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author Dhaivat
  */
-@RestController(value = "woListController")
-public class woListController {
+@RestController(value = "WOListController")
+public class WOListController {
     
     
-    final static Logger logger = LogManager.getLogger(com.tiptech.tipqaweb.controller.woListController.class);
+    final static Logger logger = LogManager.getLogger(com.tiptech.tipqaweb.controller.WOListController.class);
     
     @Autowired
-    private woListService woListService;
+    private WOListService woListService;
     
     @RequestMapping(value = "/sfs/worklistquery", method = RequestMethod.PUT)
-    public sfsWorkListQueryResponseDTO worklistquery(@RequestBody sfsWorkListQueryRequestDTO request) {
-        sfsWorkListQueryResponseDTO response  = null;
+    public SFSWorkListQueryResponseDTO worklistquery(@RequestBody SFSWorkListQueryRequestDTO request) {
+        SFSWorkListQueryResponseDTO response  = null;
         try {
             response = woListService.getWoList(request);
             
         } catch (Exception e) {   
             logger.error(e.getMessage(), e);
-            response = new sfsWorkListQueryResponseDTO();
+            response = new SFSWorkListQueryResponseDTO();
             response.setMessage("Error Encountered : \n" + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
