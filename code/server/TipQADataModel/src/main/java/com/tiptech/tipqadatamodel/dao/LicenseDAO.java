@@ -33,6 +33,7 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import com.chilkatsoft.CkCrypt2;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 
 
 /**
@@ -65,8 +66,8 @@ public class LicenseDAO extends BaseDAO {
             }
             StringBuffer libPathBuff = new StringBuffer(50)
                     .append(absoluteContextPath)
-                    .append(".").append(File.separator).append("WEB-INF").append(File.separator);
-            
+//                    .append(".").append(File.separator).append("WEB-INF").append(File.separator);
+                    .append(File.separator).append("WEB-INF").append(File.separator);
             if(!isOSUnixBased) {
                 libPathBuff.append("dll").append(File.separator).append("chilkat.dll");
             } else {
@@ -138,7 +139,7 @@ public class LicenseDAO extends BaseDAO {
                     return super.nameForGetterMethod(config, method, defaultName);
                 }
             });
-
+            
             licenseInfo = mapper.readValue(lic, TipQALicenseInfo.class);
             logger.debug(licenseInfo.qaLicense.version);
 
@@ -200,10 +201,18 @@ public class LicenseDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         //Oracle
         sql.append("select count(g.userCount) as TimesLicenseCountExceeded ");
-        sql.append("from (select trunc(DATE_HOUR) as DAY, max(USER_COUNT) as userCount ");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append("from (select trunc(DATE_HOUR) as DAY, max(USER_COUNT) as userCount ");
+        }else{
+            sql.append("from (select convert(datetime, convert(date,DATE_HOUR)) as DAY, max(USER_COUNT) as userCount ");
+        }    
         sql.append("from G_AUDIT_HOURLY_CNT where BUSINESS_UNIT = :businessUnit ");
-        sql.append("and DATE_HOUR >= trunc(sysdate - 30) group by trunc(DATE_HOUR)) g where g.userCount > :licenseCount");
-        
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append("and DATE_HOUR >= trunc(sysdate - 30) group by trunc(DATE_HOUR)) g where g.userCount > :licenseCount");
+        }else{
+            sql.append("and DATE_HOUR >= convert(datetime, convert(date,getdate() - 30)) group by convert(datetime, convert(date,DATE_HOUR))) g where g.userCount > :licenseCount");
+        }  
+         
         //MsSql
         //select count(g.userCount) AS TimesLicenseCountExceeded
         //  from (select dateadd(DD, datediff(DD, 0, DATE_HOUR), 0) as DAY, MAX(userCount) as userCount
@@ -217,8 +226,12 @@ public class LicenseDAO extends BaseDAO {
         query.setParameter("licenseCount", licenseCount);
 
         /** @TODO For Global License, businessUnit = "!!!", for BU license we have to set the BusinessUnit here once we're ready. */
-        query.setParameter("businessUnit", "!!!");  
-        return ((BigDecimal)query.uniqueResult()).longValueExact();
+        query.setParameter("businessUnit", "!!!");          
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            return ((BigDecimal)query.uniqueResult()).longValueExact();
+        }else{
+            return ((Integer)query.uniqueResult());
+        }     
     }
     
     /**
