@@ -147,7 +147,7 @@
                 <div class="form-group">
                     <label for="" ng-class="{'invalid-label': vm.validations.ncDescription.invalid}" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_DESCRIPTION }}"><div class="ncDescription-fixed-length-label">{{ vm.vari[0].NONCONFORMANCE_DESCRIPTION }}</div></label>
                     <textarea type="" id="ncDescription" class="form-control input-sm" ng-class="{'required-field': vm.validations.ncDescription.required}" rows="9" id="" 
-                        ng-model="vm.ncLineItem.description" ng-change="vm.ncLineItem.isTextRevised = 'T'" ng-readonly="vm.recordIsViewOnly" ng-attr-title="{{vm.validations.ncDescription.tooltip}}"></textarea>
+                        ng-model="vm.ncLineItem.description" ng-change="vm.ncLineItem.isTextRevised = 'T'" ng-readonly="vm.recordIsViewOnly" ng-attr-title="{{vm.validations.ncDescription.tooltip}}" style="height: 135px;"></textarea>
                 </div>
             </div>
         </div>

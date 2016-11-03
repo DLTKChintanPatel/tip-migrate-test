@@ -402,6 +402,7 @@ class AppController extends ComponentController {
          }
 
          this.warningYes =() =>{
+             this.hasSelectedSerials = true;
              angular.element('#warnEmptySerials').modal('hide');
              dataService.getUser().getUserData().serials = [];
              this.$state.go('app.wostatus');
