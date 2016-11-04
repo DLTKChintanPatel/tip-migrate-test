@@ -498,7 +498,7 @@ class WoListController extends ComponentController {
     }
 
     fillData(datas){ 
-       alert("FILLDATA")
+       
         $("#gridContainer").dxDataGrid({
             dataSource: {
                 store: {
