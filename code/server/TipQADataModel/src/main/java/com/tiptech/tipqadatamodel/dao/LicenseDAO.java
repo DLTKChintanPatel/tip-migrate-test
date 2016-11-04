@@ -6,7 +6,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.TipQALicenseInfo;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import org.hibernate.SQLQuery;
@@ -19,12 +18,10 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
 import com.tiptech.tipqadatamodel.domain.GAudit;
-import com.tiptech.tipqadatamodel.domain.GAuditHourlyCnt;
 import java.io.File;
 import java.math.BigDecimal;
 import java.net.InetAddress;
 import org.hibernate.Criteria;
-import org.hibernate.Query;
 import org.hibernate.criterion.Restrictions;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;

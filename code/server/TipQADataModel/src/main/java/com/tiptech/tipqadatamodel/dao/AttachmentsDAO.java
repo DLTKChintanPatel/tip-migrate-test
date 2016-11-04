@@ -155,11 +155,11 @@ public class AttachmentsDAO {
             responseDTO.setAtRev((BigDecimal) attachment[1]);
             responseDTO.setFilename((String) attachment[2]);
             responseDTO.setStoreFile((String) attachment[3]);
+            Object obj = attachment[4];
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                responseDTO.setAttachment((Blob) attachment[4]);
+                responseDTO.setAttachment((Blob) obj);
             }else{
-                byte[] varbinary = (byte[]) attachment[4];
-                responseDTO.setAttachment(varbinary);
+                responseDTO.setAttachment((byte[]) obj);
             } 
             responseDTO.setBusinessUnit((String) attachment[5]);
             responseDTO.setStoreDoc((String) attachment[6]);
