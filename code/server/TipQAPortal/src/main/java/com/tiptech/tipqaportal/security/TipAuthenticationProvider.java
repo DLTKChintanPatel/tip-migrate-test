@@ -50,6 +50,7 @@ public class TipAuthenticationProvider implements AuthenticationProvider {
         UserLoginResponseDTO response = null;
         
         try {
+            login.setRemoteHost("");
             response = userService.login(login, true, "", context.getRealPath(""));
         } catch (Exception e) {
             e.printStackTrace();

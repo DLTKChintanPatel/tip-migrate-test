@@ -142,36 +142,72 @@ public class AgingDAO extends BaseDAO {
         sql.append(") ")
                 .append(" select sum(MINUTES) as DELAY_MIN from ( ")
                 .append(" select COALESCE(60 * SUM(HRS), 0) as MINUTES from ( ")
-                .append(" select gwd.CALENDAR_DATE, gah.HRS ")
-                .append(" from G_WORK_DAYS gwd ")
-                .append(" join G_AGE_HOURS gah on to_char(gwd.CALENDAR_DATE, 'D') = gah.DOW and gwd.BUSINESS_UNIT = gah.BUSINESS_UNIT ")
-                .append(" where gwd.BUSINESS_UNIT = :BUSINESS_UNIT ")
-                .append(" and WORK_DAY = 'T' and (CALENDAR_DATE > (select to_char(PREV_ACTION_DATE) from AGING) ")
-                .append(" and CALENDAR_DATE < (select to_char(ACTION_DATE) from AGING))) ")
-                .append(" union all ")
+                .append(" select gwd.CALENDAR_DATE, gah.HRS ");
+                sql.append(" from G_WORK_DAYS gwd ");
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                    sql.append(" join G_AGE_HOURS gah on to_char(gwd.CALENDAR_DATE, 'D') = gah.DOW and gwd.BUSINESS_UNIT = gah.BUSINESS_UNIT ");
+                }else{
+                    sql.append(" join G_AGE_HOURS gah on CONVERT(VARCHAR(19), gwd.CALENDAR_DATE, 20) = gah.DOW and gwd.BUSINESS_UNIT = gah.BUSINESS_UNIT ");
+                } 
+                
+                sql.append(" where gwd.BUSINESS_UNIT = :BUSINESS_UNIT ");
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                    sql.append(" and WORK_DAY = 'T' and (CALENDAR_DATE > (select to_char(PREV_ACTION_DATE) from AGING) ");
+                    sql.append(" and CALENDAR_DATE < (select to_char(ACTION_DATE) from AGING))) ");
+                }else{
+                    sql.append(" and WORK_DAY = 'T' and (CALENDAR_DATE > (select CONVERT(VARCHAR, PREV_ACTION_DATE) from AGING) ");
+                    sql.append(" and CALENDAR_DATE < (select CONVERT(VARCHAR, ACTION_DATE) from AGING))) ");
+                }
+                sql.append(" union all ")
                 .append(" select COALESCE(60 * SUM(VALUE), 0) as MINUTES ")
                 .append(" from AGE_HOURS ")
-                .append(" where BUSINESS_UNIT = :BUSINESS_UNIT ")
-                .append(" and DOW = (select to_char(PREV_ACTION_DATE, 'D') from AGING) ")
-                .append(" and (HOUR >= (select to_char(PREV_ACTION_DATE, 'HH24') from AGING) and HOUR < 23) ")
-                .append(" and ((select to_char(PREV_ACTION_DATE) from AGING) <> (select to_char(ACTION_DATE) from AGING)) ")
-                .append(" union all ")
+                .append(" where BUSINESS_UNIT = :BUSINESS_UNIT ");
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                    sql.append(" and DOW = (select to_char(PREV_ACTION_DATE, 'D') from AGING) ");
+                    sql.append(" and (HOUR >= (select to_char(PREV_ACTION_DATE, 'HH24') from AGING) and HOUR < 23) ");
+                    sql.append(" and ((select to_char(PREV_ACTION_DATE) from AGING) <> (select to_char(ACTION_DATE) from AGING)) ");
+                }else{
+                    sql.append(" and DOW = (select CONVERT(VARCHAR, PREV_ACTION_DATE) from AGING) ");
+                    sql.append(" and (HOUR >= (select CONVERT(VARCHAR, PREV_ACTION_DATE) from AGING) and HOUR < 23) ");
+                    sql.append(" and ((select CONVERT(VARCHAR, PREV_ACTION_DATE) from AGING) <> (select CONVERT(VARCHAR, ACTION_DATE) from AGING)) ");
+                } 
+                
+                sql.append(" union all ")
                 .append(" select COALESCE(60 * SUM(VALUE), 0) as MINUTES ")
                 .append(" from AGE_HOURS ")
-                .append(" where BUSINESS_UNIT = :BUSINESS_UNIT ")
-                .append(" and DOW = (select to_char(ACTION_DATE, 'D') from AGING) ")
-                .append(" and (HOUR >= 0 and HOUR < (select to_char(ACTION_DATE, 'HH24') from AGING)) ")
-                .append(" and ((select to_char(PREV_ACTION_DATE) from AGING) <> (select to_char(ACTION_DATE) from AGING)) ")
-                .append(" union all ")
-                .append(" select to_number(to_char(ACTION_DATE, 'MI')) as MINUTES from AGING ")
-                .append(" where (select to_char(ACTION_DATE, 'HH24') from AGING) <> (select to_char(PREV_ACTION_DATE, 'HH24') from AGING) ")
-                .append(" union all ")
-                .append(" select COALESCE(60 - (to_char(PREV_ACTION_DATE, 'MI')), 0) as MINUTES from AGING ")
-                .append(" where (select to_char(ACTION_DATE, 'HH24') from AGING) <> (select to_char(PREV_ACTION_DATE, 'HH24') from AGING) ")
-                .append(" union all ")
-                .append(" select round(to_number(ACTION_DATE - PREV_ACTION_DATE) * 1440) as MINUTES from AGING ")
-                .append(" where ((select to_char(PREV_ACTION_DATE) from AGING) = (select to_char(ACTION_DATE) from AGING)) ")
-                .append(" and (select to_char(ACTION_DATE, 'HH24') from AGING) = (select to_char(PREV_ACTION_DATE, 'HH24') from AGING))");
+                .append(" where BUSINESS_UNIT = :BUSINESS_UNIT ");
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                    sql.append(" and DOW = (select to_char(ACTION_DATE, 'D') from AGING) ")
+                    .append(" and (HOUR >= 0 and HOUR < (select to_char(ACTION_DATE, 'HH24') from AGING)) ")
+                    .append(" and ((select to_char(PREV_ACTION_DATE) from AGING) <> (select to_char(ACTION_DATE) from AGING)) ")
+                    .append(" union all ")
+                    .append(" select to_number(to_char(ACTION_DATE, 'MI')) as MINUTES from AGING ")
+                    .append(" where (select to_char(ACTION_DATE, 'HH24') from AGING) <> (select to_char(PREV_ACTION_DATE, 'HH24') from AGING) ")
+                    .append(" union all ")
+                    .append(" select COALESCE(60 - (to_char(PREV_ACTION_DATE, 'MI')), 0) as MINUTES from AGING ")
+                    .append(" where (select to_char(ACTION_DATE, 'HH24') from AGING) <> (select to_char(PREV_ACTION_DATE, 'HH24') from AGING) ");
+                }else{
+                    sql.append(" and DOW = (select CONVERT(VARCHAR, ACTION_DATE) from AGING) ")
+                    .append(" and (HOUR >= 0 and HOUR < (select CONVERT(VARCHAR, ACTION_DATE) from AGING)) ")
+                    .append(" and ((select CONVERT(VARCHAR, PREV_ACTION_DATE) from AGING) <> (select CONVERT(VARCHAR, ACTION_DATE) from AGING)) ")
+                    .append(" union all ")
+                    .append(" select to_number(CONVERT(VARCHAR, ACTION_DATE)) as MINUTES from AGING ")
+                    .append(" where (select CONVERT(VARCHAR, ACTION_DATE) from AGING) <> (select CONVERT(VARCHAR, PREV_ACTION_DATE) from AGING) ")
+                    .append(" union all ")
+                    .append(" select COALESCE(60 - (CONVERT(VARCHAR, PREV_ACTION_DATE)), 0) as MINUTES from AGING ")
+                    .append(" where (select CONVERT(VARCHAR, ACTION_DATE) from AGING) <> (select CONVERT(VARCHAR, PREV_ACTION_DATE) from AGING) ");
+                } 
+                
+                sql.append(" union all ")
+                .append(" select round(to_number(ACTION_DATE - PREV_ACTION_DATE) * 1440) as MINUTES from AGING ");
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                    sql.append(" where ((select to_char(PREV_ACTION_DATE) from AGING) = (select to_char(ACTION_DATE) from AGING)) ")
+                    .append(" and (select to_char(ACTION_DATE, 'HH24') from AGING) = (select to_char(PREV_ACTION_DATE, 'HH24') from AGING))");
+                }else{
+                    sql.append(" where ((select CONVERT(VARCHAR, PREV_ACTION_DATE) from AGING) = (select CONVERT(VARCHAR, ACTION_DATE) from AGING)) ")
+                    .append(" and (select CONVERT(VARCHAR, ACTION_DATE) from AGING) = (select CONVERT(VARCHAR, PREV_ACTION_DATE) from AGING))");
+                }       
+                
                 
         return sql.toString();
     }

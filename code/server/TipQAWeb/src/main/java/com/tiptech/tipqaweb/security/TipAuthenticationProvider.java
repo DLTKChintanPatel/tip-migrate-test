@@ -43,8 +43,6 @@ public class TipAuthenticationProvider implements AuthenticationProvider {
         final String password = a.getCredentials().toString();
         
         System.out.println("In tip authentication provider");
-//        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
-//        final String hashedPassword = passwordEncoder.encodePassword(name + password, "").toUpperCase();
         System.out.println("name :"+a.getPrincipal().toString());
         System.out.println("password :"+a.getCredentials().toString());
 
@@ -52,9 +50,10 @@ public class TipAuthenticationProvider implements AuthenticationProvider {
         System.out.println("login :"+login.toString());
         login.setLoginId(name);
         login.setPassword(password);
-//        login.setBusinessUnit("ORA");
+
         UserLoginResponseDTO response = null;
         try {
+            login.setRemoteHost("");
             response = userService.login(login, false, "SFS",context.getRealPath(""));
         } catch (Exception e) {
             e.printStackTrace();
