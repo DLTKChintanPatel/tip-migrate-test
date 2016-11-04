@@ -15,7 +15,7 @@ class WoListController extends ComponentController {
         
         this.domain = domain;
         this.$localStorage = $localStorage;
-        this.result={};
+        this.result=[];
         this.dataService = dataService;
         REST.set(this, dataService);   
         $log.info('I AM HERE IN woList !!');
@@ -94,7 +94,10 @@ class WoListController extends ComponentController {
             self.doNotUseDomainResultFlag = true;
             self.findPageIndex(self.result);
             self.domain.setStoreData(searchData);
+            self.result = self.domain.queryData["resultData"];
+            console.log("IN THE BEROADCAST ",self.result)
             self.fillData(self.result);
+            // $timeout(function(){self.fillData(self.result);},2000);
         });
 
         $scope.$on('CLEANGRID', function(event, args){
@@ -135,12 +138,12 @@ class WoListController extends ComponentController {
       //   				columnAutoWidth: true,
       //           columns: ['operationCode']                
       //   			};
-            this.result = this.domain.queryData["resultData"];
-            if(!(this.result == undefined)){
-                console.log("DOMAIN DATA.........",this.result);
-                this.rowKey = this.dataService.getSelectedRowKey();
-                this.pageIndex = this.dataService.getSelectedPageIndex();
-            }
+            // this.result = this.domain.queryData["resultData"];
+            // if(!(this.result == undefined)){
+            //     console.log("DOMAIN DATA.........",this.result);
+            //     this.rowKey = this.dataService.getSelectedRowKey();
+            //     this.pageIndex = this.dataService.getSelectedPageIndex();
+            // }
 
         
         console.log("RESULT",this.result);
@@ -495,7 +498,7 @@ class WoListController extends ComponentController {
     }
 
     fillData(datas){ 
-       
+       alert("FILLDATA")
         $("#gridContainer").dxDataGrid({
             dataSource: {
                 store: {

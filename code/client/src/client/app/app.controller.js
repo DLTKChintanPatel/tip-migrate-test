@@ -410,9 +410,10 @@ class AppController extends ComponentController {
                      $("#txtworkOrder").css("border-color","rgb(102,175,233)");
                      this.MRUData = self.dataService.getMRU().workorder;
                 }
+                this.$state.go("app.wolist")
                 super.changes(data.data.workListResults);
-                console.log("DATA...............",data.data.workListResults);
-                this.$state.go("app.wolist"); 
+                console.log("DATA FROM APP...............",data.data.workListResults);
+                 
             }); 
          }
 
