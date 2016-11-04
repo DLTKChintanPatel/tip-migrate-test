@@ -172,7 +172,7 @@ class WoListController extends ComponentController {
                     workCenter: this.workCenterData? this.workCenterData.toUpperCase() : this.workCenterData,
                     currentOperation: this.currentOperationData? this.currentOperationData.toUpperCase() : this.currentOperationData,                   
                     lastOperation:  this.lastOperationData? this.lastOperationData.toUpperCase() : this.lastOperationData,                   
-                    dateRelease: this.dateReleaseData.getTime(),                   
+                    dateRelease: this.dateReleaseData? this.dateReleaseData.getTime(): this.dateReleaseData,                  
                     factoryCode: this.factoryCodeData? this.factoryCodeData.toUpperCase() : this.factoryCodeData,
                     warehouser: this.warehouserData? this.warehouserData.toUpperCase() : this.warehouserData,
                     serialNumber: this.serialNumberData? this.serialNumberData.toUpperCase() : this.serialNumberData,
@@ -195,7 +195,7 @@ class WoListController extends ComponentController {
                 this.findPageIndex(this.result);
                 searchData.resultData = this.result;
                 searchData.workOrderStatus = this.workOrderStatusData.index;
-                
+                searchData.dateRelease = this.dateReleaseData;
                 console.log("DATA...............",this.result);
                 tempService.setMRU('workorder', searchData.workOrder);
                 this.workordermru = tempService.getMRU().workorder;
