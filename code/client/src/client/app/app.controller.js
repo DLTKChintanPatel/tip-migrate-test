@@ -526,10 +526,6 @@ class AppController extends ComponentController {
                 } 
                 this.numberOfPagesSN = Math.ceil(this.serialNumberList.length / this.pageSize);
 
-                // if (this.selectedSerialNumbers && angular.isArray(this.selectedSerialNumbers) && this.selectedSerialNumbers.length == 1) {
-                //     this.onclickAllSerialNumbersSN();
-                //     // this.clickSubmitSN();    
-                // } 
                 if(this.selectedSerialNumbers.length > 0){
                     this.hasSerials = true;
                 } else{
@@ -541,6 +537,12 @@ class AppController extends ComponentController {
                 angular.element('#successUpdatePWD').modal('hide');
                 angular.element('#changePassword').modal('hide');
                 angular.element('#selectSerials').modal('show');
+
+                 if (this.selectedSerialNumbers && angular.isArray(this.selectedSerialNumbers) && this.selectedSerialNumbers.length == 1) {
+                    // this.onclickAllSerialNumbersSN();            
+                    angular.element('#selectSerials').modal('hide');  
+                    this.clickSubmitSN();   
+                } 
          }
         this.onclickAllSerialNumbersSN = () =>{
             $log.info('Select All Numbers Onclick');
@@ -568,7 +570,7 @@ class AppController extends ComponentController {
                 for (var x in selectedSerialNumbers) {
                     selectedSerials.push(selectedSerialNumbers[x].SerialNumber);
                     
-                }
+                }               
                 console.log("selectedserial :" + JSON.stringify(this.serialNumberList));
                 console.log("selectedSerials :" + selectedSerials);
                 dataService.getUser().getUserData().serials = selectedSerials;
