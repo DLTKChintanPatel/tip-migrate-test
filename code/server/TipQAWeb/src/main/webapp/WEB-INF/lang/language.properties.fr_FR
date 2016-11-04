@@ -215,7 +215,7 @@ COMPLETE = \FR Complete
 THE_CONFIGURATION_HAS_BEEN_COMPLETED_._DO_YOU_WISH_TO_APPROVE_THE_DEVICE_HISTORY = \FR The Configuration has been Completed. Do you wish to Approve the Device History?
 MODAL_CONFIGURATION_INFO_LAST = \FR There is at least one lower level record of this Traceable Configuration that is also an upper level Traceable Configuration record, and it is not completed.
 MODAL_CONFIGURATION_INFO_CONFIRMATION = \FR Do you wish to continue and complete this Traceable Configuration regardless of incomplete lower level Traceable Configurations?
-
+APPROVE_DEVICE_HISTORY = \FR Approve Device History
 
 #tcDetailConfiguration.html
 TRACEABLE_CONFIGURATION_FULLY_INDENTURED_VIEW = \FR Traceable Configuration - Fully Indentured View 

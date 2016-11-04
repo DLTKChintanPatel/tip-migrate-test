@@ -1448,6 +1448,7 @@ public class NonconformanceService {
     public List<NcTypeResponseDTO> getAvailableNcTypes(NcTypeRequestDTO request) throws Exception{
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> ncTypes = allowDenyMap.get("NCTypesCreate");
+                
         
         List<NcTypeResponseDTO> response = new ArrayList();
         String businessUnit = request.getBusinessUnit();

@@ -5,8 +5,12 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SFSWorkListQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SFSWorkListQueryResponseDTO;
@@ -43,7 +47,7 @@ public class WOListService {
         String workCenter = request.getWorkCenter();
         String currentOperation = request.getCurrentOperation();
         String lastOperation = request.getLastOperation();
-        Date dateReleased = request.getDateReleased();
+        long dateReleased = request.getDateReleased();
         String factoryCode = request.getFactoryCode();
         String warehouse = request.getWarehouse();
         String serialNumber = request.getSerialNumber();
