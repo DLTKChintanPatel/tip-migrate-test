@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.dto.WorkListRouting;  
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -48,10 +49,19 @@ public class WorkOrderDAO extends BaseDAO {
         return gWorkOrderOperationStepsList;
     }
     
-    public List<WorkListResults> getWoList(String partNumber,String workOrder, String workCenter,String factoryCode,String currentOperation,String warehouse,String lastOperation,String serialNumber,long dateReleased1,String workOrderStatus,String businessUnit,long maxRecordCount, String masterBusinessUnit, String projectAccess1, String activateProjAccs, Long sigNumOfPrjCh, String inclNullProjects, String loginId){
-        System.out.println("dateReleased "+dateReleased1);
-        Date dateREL = new Date(dateReleased1);
-        String dateReleased = new SimpleDateFormat("MM/dd/yyyy").format(dateREL);
+    public List<WorkListResults> getWoList(String partNumber,String workOrder, String workCenter,String factoryCode,String currentOperation,String warehouse,String lastOperation,String serialNumber,long dateReleased1,String workOrderStatus,String businessUnit,long maxRecordCount, String masterBusinessUnit, String projectAccess1, String activateProjAccs, Long sigNumOfPrjCh, String inclNullProjects, String loginId) throws ParseException{
+        Date dateReleased = null;
+        if(dateReleased1 != 0){
+            System.out.println("dateReleased "+dateReleased1);
+            Date dateREL = new Date(dateReleased1);
+            SimpleDateFormat asd = new SimpleDateFormat("dd-MMM-yy");
+            String dateRelease2 = new SimpleDateFormat("dd-MMM-yy").format(dateREL);
+
+            dateReleased =  asd.parse(dateRelease2);
+        }
+        
+        
+        System.out.println("dateReleased "+dateReleased);
         System.out.println("projectAccess1 "+projectAccess1);
         System.out.println("activateProjAccs "+activateProjAccs);
         System.out.println("sigNumOfPrjCh "+sigNumOfPrjCh);
