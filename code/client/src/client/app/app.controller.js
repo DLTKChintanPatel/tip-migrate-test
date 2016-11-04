@@ -34,6 +34,7 @@ class AppController extends ComponentController {
         this.error;
         this.hasSelectedSerials = false
         this.hasSerials = false;
+        this.isAllSelectedButton = false;
         this.currentPage = 0;
         this.pageSize = 50;
         this.allSelected = false;
@@ -170,6 +171,7 @@ class AppController extends ComponentController {
                     this.dataService.setLanguage(result.data);
                     this.dataService.updateLanguagePreferanceToDB(this.languageLocaleCode);
                     this.setInitialData();
+                    angular.element("#selectLang").modal("hide");
                     super.updateLang();
                 });
             }
@@ -517,7 +519,11 @@ class AppController extends ComponentController {
                 }else{
                     this.serialNumberList = dataService.getUser().getUserData().selectedSerialNums;
                 }
-
+                if(this.isAllSelectedButton == false){
+                    this.allSelected = false;
+                    this.onclickAllSerialNumbersSN();
+                    this.isAllSelectedButton = true;
+                } 
                 this.numberOfPagesSN = Math.ceil(this.serialNumberList.length / this.pageSize);
 
                 // if (this.selectedSerialNumbers && angular.isArray(this.selectedSerialNumbers) && this.selectedSerialNumbers.length == 1) {
@@ -548,6 +554,9 @@ class AppController extends ComponentController {
         this.clickCancelSN = () =>{
             $log.info('selectSerials Cancel Onclick');
             angular.element('#selectSerials').modal('hide');
+            if(this.isAllSelectedButton == true){
+                    this.isAllSelectedButton = false;
+            } 
         }
         this.clickSubmitSN= () =>{
             $log.info('selectSerials Submit Onclick');
