@@ -72,6 +72,7 @@ class ComponentController {
         
         let userDatas = this.dataService.getUser().getUserData();
         userDatas.businessUnit = BU;
+        console.log("Updated User Data",self.dataService.getUser().getUserData());
         MYSCOPE.get(this).$broadcast('CLEANGRID');
     }
 
