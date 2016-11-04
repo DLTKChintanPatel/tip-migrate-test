@@ -266,6 +266,7 @@ public class UserService {
         
         try {
             BeanUtils.copyProperties(userInfo, userLoginResponseDTO);
+            userInfo.updateAllowDenyMap(userLoginResponseDTO.getAllowDenyMap());
         } catch (IllegalAccessException | InvocationTargetException ex) {
             throw new Exception (ex.getMessage());
         }

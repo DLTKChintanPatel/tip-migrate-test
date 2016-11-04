@@ -6,7 +6,11 @@
 package com.tiptech.tipqaservices.service;
 
 import java.io.Serializable;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
@@ -32,8 +36,10 @@ public class UserInfo implements Serializable {
     private String firstName;
     private Map securityGroupMap;
     private Map menuAccessMap;
-    private Map allowDenyMap;    
-
+    private Map allowDenyMap;
+    
+    final static Logger logger = LogManager.getLogger(UserInfo.class);
+    
     public boolean isIsAuthenticated() {
         return isAuthenticated;
     }
@@ -136,5 +142,18 @@ public class UserInfo implements Serializable {
 
     public void setAllowDenyMap(Map allowDenyMap) {
         this.allowDenyMap = allowDenyMap;
+    }
+    
+    public void updateAllowDenyMap(Map inputMap) {
+        if(inputMap != null) {
+            if (this.allowDenyMap == null) {
+                logger.debug("Allow Deny Map is NULL");
+                this.allowDenyMap = new HashMap<String, List<String>>();
+            }
+            this.allowDenyMap.putAll(inputMap);
+        } else {
+            this.allowDenyMap = null;
+        }
+        
     }
 }
