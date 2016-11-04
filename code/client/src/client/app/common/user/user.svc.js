@@ -118,7 +118,7 @@ class UserService {
                     this.language = resultLang.data;
                     REST.get(this).setLanguage(this.language);
                     //alert("usersvc",this.language);
-                    // console.log(this.language);
+                    console.log("usersvc",this.language);
                 });
                 console.log("tempLData",tempLData);
                 REST.get(this).setMRUToDataService(tempLData);   

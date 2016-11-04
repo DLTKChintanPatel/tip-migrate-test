@@ -193,7 +193,9 @@ class AppController extends ComponentController {
             $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
             $('#woList').addClass('active');
             $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('active');
-            angular.element("#selectBU").modal("hide");      
+            angular.element("#selectBU").modal("hide");
+            document.getElementById("defaultBUBtn").disabled = true;
+            document.getElementById("submitBU").disabled = true;    
         }
 
 
@@ -212,7 +214,10 @@ class AppController extends ComponentController {
                 wordWrapEnabled: false,
                 onRowClick: (info) => {
                     self.updateBU(info.data.businessUnit);
-                    this.isSelectedBU = true;
+                    document.getElementById("defaultBUBtn").disabled = false;
+                    document.getElementById("submitBU").disabled = false;
+                    console.log("CliCKED")
+                    
                     
                 },
                 columns: [{
@@ -259,7 +264,10 @@ class AppController extends ComponentController {
                             columnAutoWidth: true,
                             onRowClick: (info) => {
                                 self.updateBU(info.data.childBU);
-                                this.isSelectedBU = true;
+                                document.getElementById("defaultBUBtn").disabled = false;
+                                document.getElementById("submitBU").disabled = false;
+                                console.log(" CHILD CliCKED")
+                                // this.isSelectedBU = true;
                                 $('#submitBU,#defaultBUBtn').removeClass("disabled");
                                 info.jQueryEvent.stopPropagation();
                             },
@@ -343,7 +351,8 @@ class AppController extends ComponentController {
 
         this.cancelBUModal = () =>{
             this.newBU ="";
-            this.isSelectedBU = false;
+            document.getElementById("defaultBUBtn").disabled = true;
+            document.getElementById("submitBU").disabled = true;
         }
 
         this.setDefaultBU = () =>{
@@ -360,6 +369,7 @@ class AppController extends ComponentController {
                     let userObj = self.dataService.getUser().getUserData();
                     userObj.defaultBU = defaultBU;
                     console.log(self.dataService.getUser().getUserData());
+                    angular.element("#selectBU").modal("hide");
                     angular.element('#successUpdate').modal('show');
                 }
             });
@@ -618,7 +628,9 @@ class AppController extends ComponentController {
 
     updateBU(BU){
         this.newBU = BU;
-        console.log(this.newBU);
+        
+        console.log("NEW BU",this.newBU);
+        
     }
 
     activate(){

@@ -23,6 +23,7 @@ class WoListController extends ComponentController {
         this.workordermru;
         this.vari;
         this.flag = false;
+        this.noWOWithSorW = false;
         this.childRowIndex=0;
         this.doNotUseDomainResultFlag = false;
         this.rowKey;
@@ -171,7 +172,7 @@ class WoListController extends ComponentController {
                     workCenter: this.workCenterData? this.workCenterData.toUpperCase() : this.workCenterData,
                     currentOperation: this.currentOperationData? this.currentOperationData.toUpperCase() : this.currentOperationData,                   
                     lastOperation:  this.lastOperationData? this.lastOperationData.toUpperCase() : this.lastOperationData,                   
-                    dateRelease: this.dateReleaseData,                   
+                    dateRelease: this.dateReleaseData.getTime(),                   
                     factoryCode: this.factoryCodeData? this.factoryCodeData.toUpperCase() : this.factoryCodeData,
                     warehouser: this.warehouserData? this.warehouserData.toUpperCase() : this.warehouserData,
                     serialNumber: this.serialNumberData? this.serialNumberData.toUpperCase() : this.serialNumberData,
@@ -183,7 +184,7 @@ class WoListController extends ComponentController {
                     loginId: this.dataService.getUser().getUserData().loginId
                 };
 
-            console.log("search called");
+            console.log("search called",searchData);
             // //this.dataService.storeWorkOrder(searchData.workOrder);
             var tempService= this.dataService;
             this.woListService.getData(searchData).then(data =>{
@@ -194,13 +195,14 @@ class WoListController extends ComponentController {
                 this.findPageIndex(this.result);
                 searchData.resultData = this.result;
                 searchData.workOrderStatus = this.workOrderStatusData.index;
-                this.domain.setStoreData(searchData);
+                
                 console.log("DATA...............",this.result);
                 tempService.setMRU('workorder', searchData.workOrder);
                 this.workordermru = tempService.getMRU().workorder;
                 console.log("NEW MRU", this.workordermru);
                 
                }
+               this.domain.setStoreData(searchData);
                this.fillData(this.result);
             }); 
             
@@ -467,6 +469,9 @@ class WoListController extends ComponentController {
                         console.log("Key "+this.rowKey+" Index "+this.pageIndex+" Chold Index "+this.childRowIndex)
                         break Loop1;
                     }
+                    // else{
+                    //     this.rowKey = paramsData[0].workOrder
+                    // }
                 }
             }
             

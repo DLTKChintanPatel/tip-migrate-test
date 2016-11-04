@@ -590,7 +590,7 @@ class DataService {
         request.workCenter = params.workCenter;
         request.currentOperation = params.currentOperation;
         request.lastOperation = params.lastOperation;
-        request.dateReleased = params.dateReleased;
+        request.dateReleased = params.dateRelease;
         request.factoryCode = params.factoryCode;
         request.warehouse = params.warehouse;
         request.serialNumber = params.serialNumber;

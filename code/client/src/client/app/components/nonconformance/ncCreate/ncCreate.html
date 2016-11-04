@@ -59,7 +59,7 @@
                 </div>
                 <div class="col-sm-5">
                     <div class="form-inline">
-                        <div class="form-group" style="padding-left: 5px;">
+                        <div class="form-group" style="padding-left: 55px;">
                             <label for="" ng-attr-title="{{vm.vari[0].LETTER }}"><div class="letter-fixed-length-label">{{ vm.vari[0].LETTER }}</div></label>
                             <input type="text" readonly class="form-control input-sm input-width-xs" id="" placeholder="" ng-model="vm.ncLineItem.ncLetter">
                         </div>
@@ -147,7 +147,7 @@
                 <div class="form-group">
                     <label for="" ng-class="{'invalid-label': vm.validations.ncDescription.invalid}" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_DESCRIPTION }}"><div class="ncDescription-fixed-length-label">{{ vm.vari[0].NONCONFORMANCE_DESCRIPTION }}</div></label>
                     <textarea type="" id="ncDescription" class="form-control input-sm" ng-class="{'required-field': vm.validations.ncDescription.required}" rows="9" id="" 
-                        ng-model="vm.ncLineItem.description" ng-change="vm.ncLineItem.isTextRevised = 'T'" ng-readonly="vm.recordIsViewOnly" ng-attr-title="{{vm.validations.ncDescription.tooltip}}" style="height: 135px;"></textarea>
+                        ng-model="vm.ncLineItem.description" ng-change="vm.ncLineItem.isTextRevised = 'T'" ng-readonly="vm.recordIsViewOnly" ng-attr-title="{{vm.validations.ncDescription.tooltip}}" style="height: 130px;"></textarea>
                 </div>
             </div>
         </div>

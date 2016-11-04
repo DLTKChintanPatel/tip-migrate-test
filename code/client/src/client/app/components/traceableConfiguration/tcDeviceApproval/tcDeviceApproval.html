@@ -38,14 +38,14 @@
     <div class="row">
         <div class='col-sm-12'>
             <button class="btn btn-default" ng-click="vm.onclickExceptions()" ng-disabled="vm.tcdata.deviceApproved === 'T'" ng-attr-title="{{vm.vari[0].CHECK_FOR_EXCEPTIONS }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].CHECK_FOR_EXCEPTIONS }}</div></button>
-            <button class="btn btn-default" ng-click="vm.onclickApproval()" ng-disabled="vm.approveDeviceHistoryButtonDisabled">{{vm.approveDeviceHistoryButtonLabel}}</button>
+            <button class="btn btn-default" ng-click="vm.onclickApproval()" ng-disabled="vm.approveDeviceHistoryButtonDisabled">{{vm.vari[0].APPROVE_DEVICE_HISTORY}}</button>
             <button class="btn btn-default pull-right" ng-click="vm.onclickClear()" ng-attr-title="{{vm.vari[0].CLEAR }}"><div class="fixed-length" style="width: 35px;display:inline" >{{ vm.vari[0].CLEAR }}</div></button>
         </div>
     </div>
     <div class="row">
         <div class='col-sm-12 form-group'>
             <label for="txtExceptions" class='input-sm h2' ng-attr-title="{{vm.vari[0].DEVICE_COMPONENT_EXCEPTIONS }}"><div class="fixed-length" style="width: 180px;">{{ vm.vari[0].DEVICE_COMPONENT_EXCEPTIONS }}</div></label>
-            <textarea class="form-control input-sm" id="txtExceptions" ng-model="vm.exceptionTxt" rows='14'></textarea>
+            <textarea class="form-control input-sm" style="height:240px" id="txtExceptions" ng-model="vm.exceptionTxt" rows='14'></textarea>
         </div>
     </div>
 </div>
