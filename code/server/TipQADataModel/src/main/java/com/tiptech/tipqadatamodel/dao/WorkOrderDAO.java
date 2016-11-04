@@ -6,7 +6,10 @@ import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.dto.WorkListRouting;  
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -45,7 +48,10 @@ public class WorkOrderDAO extends BaseDAO {
         return gWorkOrderOperationStepsList;
     }
     
-    public List<WorkListResults> getWoList(String partNumber,String workOrder, String workCenter,String factoryCode,String currentOperation,String warehouse,String lastOperation,String serialNumber,Date dateReleased,String workOrderStatus,String businessUnit,long maxRecordCount, String masterBusinessUnit, String projectAccess1, String activateProjAccs, Long sigNumOfPrjCh, String inclNullProjects, String loginId){
+    public List<WorkListResults> getWoList(String partNumber,String workOrder, String workCenter,String factoryCode,String currentOperation,String warehouse,String lastOperation,String serialNumber,long dateReleased1,String workOrderStatus,String businessUnit,long maxRecordCount, String masterBusinessUnit, String projectAccess1, String activateProjAccs, Long sigNumOfPrjCh, String inclNullProjects, String loginId){
+        System.out.println("dateReleased "+dateReleased1);
+        Date dateREL = new Date(dateReleased1);
+        String dateReleased = new SimpleDateFormat("MM/dd/yyyy").format(dateREL);
         System.out.println("projectAccess1 "+projectAccess1);
         System.out.println("activateProjAccs "+activateProjAccs);
         System.out.println("sigNumOfPrjCh "+sigNumOfPrjCh);
@@ -110,13 +116,10 @@ public class WorkOrderDAO extends BaseDAO {
             
             if(dateReleased != null)
             {
-//                if(dateReleased.contains("%") || workOrder.contains("_") )
-//                {
-//                    sql.append("AND G.JOBDATE  like :dateReleased");
-//                }
-//                else{
-//                    sql.append("AND G.JOBDATE  = :dateReleased");
-//                }
+                
+                
+                    sql.append("AND G.JOBDATE  = :dateReleased\n");
+                
             }
             
             if(factoryCode != null)
@@ -287,6 +290,7 @@ public class WorkOrderDAO extends BaseDAO {
             SQLQuery query = session.createSQLQuery(sql.toString());
             query = projAccess.ProjAccessDataBind(query, loginId, businessUnit);
             
+            System.out.println(sql.toString());
             //Add parameters in:
             query.setParameter("businessUnit", businessUnit);
             query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
@@ -327,7 +331,10 @@ public class WorkOrderDAO extends BaseDAO {
             //Get query response and convert it to required return object:
             List<Object[]> mainQueryResponse = query.list();
             WorkListResults woList = null;
-            
+            if (maxRecordCount > 0) {
+                query.setMaxResults((int) maxRecordCount);
+            }
+           
             StringBuilder sql_sub_query = new StringBuilder(2048);
              sql_sub_query.append("SELECT OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB,OPERATION_STATUS, LAUNCH_EXTERNAL_TYPE, WORK_CENTER,WHO_MODIFIED_STEP,DATE_MODIFIED_STEP,OP_CONTROL_INSPECTION,OP_CONTROL_MANUFACTURING,OP_CONTROL_OSP, WORK_ORDER \n" +
                 "FROM G_WORK_ORDER_OPERATION_STEPS R\n" +
@@ -367,6 +374,17 @@ public class WorkOrderDAO extends BaseDAO {
                     woRoutingList.updateObject(record1,woList.getPartNumber(),woList.getOrderQty());
                     woRouteResponse.add(woRoutingList);
                 }
+                
+                Collections.sort(woRouteResponse, new Comparator() {
+
+                @Override
+                public int compare(Object o1, Object o2) {
+                    WorkListRouting woListRouting1 = (WorkListRouting)o1;
+                    WorkListRouting woListRouting2 = (WorkListRouting)o2;
+                    return (woListRouting1.getOperationStatus().compareTo(woListRouting2.getOperationStatus()));
+                    }
+                });
+                
                 woList.setWorkListRouting(woRouteResponse);
                 response.add(woList); 
             }

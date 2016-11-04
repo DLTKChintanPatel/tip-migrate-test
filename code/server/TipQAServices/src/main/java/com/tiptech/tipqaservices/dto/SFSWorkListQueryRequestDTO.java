@@ -6,6 +6,10 @@
 package com.tiptech.tipqaservices.dto;
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 /**
  *
@@ -19,7 +23,9 @@ public class SFSWorkListQueryRequestDTO{
     private String workCenter;
     private String currentOperation;
     private String lastOperation;
-    private Date dateReleased;
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private long dateReleased;
     private String factoryCode;
     private String warehouse;
     private String serialNumber;
@@ -89,11 +95,11 @@ public class SFSWorkListQueryRequestDTO{
         this.lastOperation = lastOperation;
     }
 
-    public Date getDateReleased() {
+    public long getDateReleased() {
         return dateReleased;
     }
 
-    public void setDateReleased(Date dateReleased) {
+    public void setDateReleased(long dateReleased) {
         this.dateReleased = dateReleased;
     }
 
