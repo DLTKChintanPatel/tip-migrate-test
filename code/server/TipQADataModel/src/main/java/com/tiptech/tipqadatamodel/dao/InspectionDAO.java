@@ -484,7 +484,10 @@ public class InspectionDAO extends BaseDAO {
             if (subStepOrder != null) {
                 sql.append("AND IP.STEP_ORDER_SUB = :SubStepOrder ");
             }
-            sql.append("AND IP.TYPE_CODE = :IpType ");
+            if(ipType != null){
+                sql.append("AND IP.TYPE_CODE = :IpType");
+            }
+//            sql.append("AND IP.TYPE_CODE = :IpType ");
             //Serials is a list of multiple values, and so can't be added as a parameter.
             if (isSeralized) {
                 sql.append("AND T.SERIAL_NUM IN (");
@@ -509,7 +512,9 @@ public class InspectionDAO extends BaseDAO {
             if (subStepOrder != null) {
                 query.setParameter("SubStepOrder", subStepOrder);
             }
-            query.setParameter("IpType", ipType);
+            if (ipType != null) {
+                query.setParameter("IpType", ipType);
+            }
             //Get the query:
             List inspectionListings = query.list();
             return inspectionListings;

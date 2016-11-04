@@ -184,19 +184,19 @@ public class NonconformanceService {
         
         syncSerials(nclines, traceableElements, serialCreates);
         
-        ncResponse.setStepOrder(nonconformance.getStepOrder().toString());  //Long to string. 
-        ncResponse.setStepOrderSub(nonconformance.getStepOrderSub().toString());
-        ncResponse.setHoldStepOrder(nonconformance.getHoldStepOrder());    //Maybe already assigned by copyProperties. 
-        ncResponse.setHoldStepOrderSub(nonconformance.getHoldStepOrderSub());
-        ncResponse.setReworkStepOrder(nonconformance.getReworkStepOrder());   
-        ncResponse.setReworkStepOrderSub(nonconformance.getReworkStepOrderSub());
+        ncResponse.setStepOrder((nonconformance.getStepOrder() != null) ? nonconformance.getStepOrder().toString() : "");       //Long to string. 
+        ncResponse.setStepOrderSub((nonconformance.getStepOrderSub() != null) ? nonconformance.getStepOrderSub().toString() : "");
+        ncResponse.setHoldStepOrder( ((nonconformance.getHoldStepOrder()!= null) ? nonconformance.getHoldStepOrder() : 0));    //Maybe already assigned by copyProperties. 
+        ncResponse.setHoldStepOrderSub((Long) ((nonconformance.getHoldStepOrderSub() != null) ? nonconformance.getHoldStepOrderSub() : ""));
+        ncResponse.setReworkStepOrder((nonconformance.getReworkStepOrder() != null) ? nonconformance.getReworkStepOrder() : 0);   
+        ncResponse.setReworkStepOrderSub((nonconformance.getReworkStepOrderSub() != null) ? nonconformance.getReworkStepOrderSub() : 0);
         ncResponse.setNcline(nclines);
         ncResponse.setSerialMaster(traceableElements);
         ncResponse.setSerialCreate(serialCreates);
 
         ncResponse.setLoginId(aRequest.getLoginId());
-        ncResponse.setSeralized(nonconformance.getNcSerials().equals("T"));
-        ncResponse.setLotControlled(nonconformance.getNcLotControlled().equals("T"));
+        ncResponse.setSeralized(("T").equals(nonconformance.getNcSerials()));
+        ncResponse.setLotControlled(("T").equals(nonconformance.getNcLotControlled()));
         
         setupNcType(ncResponse);
         setupNcPwadmin(ncResponse);
