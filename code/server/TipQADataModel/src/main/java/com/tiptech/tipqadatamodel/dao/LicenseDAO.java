@@ -211,7 +211,7 @@ public class LicenseDAO extends BaseDAO {
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             return ((BigDecimal)query.uniqueResult()).longValueExact();
         }else{
-            return ((Integer)query.uniqueResult());
+            return ((Long)query.uniqueResult());
         }     
     }
     

@@ -16,11 +16,10 @@ public class TipCustomDialectResolver implements DialectResolver {
         
         String databaseName = dri.getDatabaseName();
         int databaseMajorVersion = dri.getDatabaseMajorVersion();
-        
+        System.out.println("TIPQA database type is : "+databaseName + " and its major version is :"+databaseMajorVersion);
         if ( databaseName.startsWith( "Microsoft SQL Server" ) ) {
             dialetc = new TipSqlServerDialect();
         }
-        
         return dialetc;
     }
     
