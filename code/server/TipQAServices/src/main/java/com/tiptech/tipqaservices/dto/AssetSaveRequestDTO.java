@@ -1,0 +1,102 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import java.sql.Clob;
+
+/**
+ *
+ * @author mob
+ */
+public class AssetSaveRequestDTO extends BaseRequestDTO {
+    
+    private String locationCode;
+    private String toolNum;
+    private String requestingEmployee;
+    private String gtStatusCode;
+    private String toolCriticality;
+    private Long priority;
+    private String stockRoomLocation;
+    
+    /** TODO: convert into mtsn/grp when saving */
+    private String memoText;  //Check-in comment
+    
+    private String loginId;
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
+    }
+
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
+    }
+
+    public String getRequestingEmployee() {
+        return requestingEmployee;
+    }
+
+    public void setRequestingEmployee(String requestingEmployee) {
+        this.requestingEmployee = requestingEmployee;
+    }
+
+    public String getGtStatusCode() {
+        return gtStatusCode;
+    }
+
+    public void setGtStatusCode(String gtStatusCode) {
+        this.gtStatusCode = gtStatusCode;
+    }
+
+    public String getToolCriticality() {
+        return toolCriticality;
+    }
+
+    public void setToolCriticality(String toolCriticality) {
+        this.toolCriticality = toolCriticality;
+    }
+
+    public Long getPriority() {
+        return priority;
+    }
+
+    public void setPriority(Long priority) {
+        this.priority = priority;
+    }
+
+    public String getStockRoomLocation() {
+        return stockRoomLocation;
+    }
+
+    public void setStockRoomLocation(String stockRoomLocation) {
+        this.stockRoomLocation = stockRoomLocation;
+    }
+
+    public String getMemoText() {
+        return memoText;
+    }
+
+    public void setMemoText(String memoText) {
+        this.memoText = memoText;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+}

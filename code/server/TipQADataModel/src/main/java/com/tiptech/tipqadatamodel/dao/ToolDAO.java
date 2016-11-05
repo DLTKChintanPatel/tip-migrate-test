@@ -1,19 +1,25 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
+import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
+import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
+import com.tiptech.tipqadatamodel.domain.GtToolUse;
+import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
-import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
@@ -70,16 +76,23 @@ public class ToolDAO extends BaseDAO {
         return gtType; 
     }
 
-    public GtMaster getGtMaster(String toolNum, String businessUnit) {
+    public GtMaster getGtMaster(String toolNum, String businessUnit, String toolType, String stockRoom) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtMaster.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("toolNum", toolNum));
+	Criteria cr = session.createCriteria(GtMaster.class);
+	cr.add(Restrictions.eq("businessUnit", businessUnit));
+	cr.add(Restrictions.eq("toolNum", toolNum));
         cr.add(Restrictions.eq("RStatus", "A"));
-        GtMaster gtMaster = (GtMaster) cr.uniqueResult();
-        return gtMaster;         
+	//mob 10/31/2016 #32049: Added toolType and stockRoom
+        if (!isNull(toolType)) {
+            cr.add(Restrictions.eq("toolType", toolType));
+        }
+	if (!isNull(stockRoom)) {
+            cr.add(Restrictions.eq("stockRoom", stockRoom));
+        }
+	GtMaster gtMaster = (GtMaster) cr.uniqueResult();
+	return gtMaster;         
     }
-    
+                
     public GtPreventMaintenance getGtPM(String toolNum, String businessUnit) {
         String PMTYPE = "Uses";
         
@@ -159,5 +172,142 @@ public class ToolDAO extends BaseDAO {
             session.close();
             throw e;
         }      
-    }     
+    }
+    
+    //mob 10/31/2016 #32049
+    public void saveGtToolUse(GtToolUse toolUse) throws Exception {
+        ZNextId zNextId = null;
+        
+        if (toolUse.getToolUseSn() == 0) {
+            zNextId = getNext("GT_TOOL_USE", toolUse.getBusinessUnit(), "TOOL_USE_SN");
+            toolUse.setToolUseSn(zNextId.getNextId());
+        }         
+
+        if (toolUse.getToolUseGroup() == 0) {
+            zNextId = getNext("GT_TOOL_USE", toolUse.getBusinessUnit(), "TOOL_USE_GROUP");
+            toolUse.setToolUseGroup(zNextId.getNextId());
+        }         
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(toolUse);
+            tx.commit();
+            session.close();
+            
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        
+    } 
+    
+    //Dynamically creates the object for a given class, populates, and returns
+    public <T> Class<T> getGtObject(Class<T> classType, String toolNum, String toolType, String businessUnit) throws InstantiationException, IllegalAccessException {
+	Session session = sessionFactory.getCurrentSession();
+	Criteria cr = session.createCriteria(classType);
+	cr.add(Restrictions.eq("businessUnit", businessUnit));
+	cr.add(Restrictions.eq("toolNum", toolNum));
+	cr.add(Restrictions.eq("gtype", toolType));
+	cr.add(Restrictions.eq("toolNumStatus", "O"));
+	Class<T> gtObj = (Class<T>) cr.uniqueResult();
+	return gtObj;
+    }
+    
+    public List<GtTstStation> getGtTstStations(String toolNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtTstStation.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        List<GtTstStation> gtTstStations = cr.list();
+        return gtTstStations;     
+    }
+
+    public Boolean getPreventTransCheckOut(String toolNum, String toolType, String stockRoom, String businessUnit) {
+
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("select count(*) ");
+        sql.append("from GT_STATUS, GT_MASTER ");
+        sql.append("where GT_STATUS.GT_STATUS_CODE = GT_MASTER.GT_STATUS_CODE ");
+        sql.append("  and GT_MASTER.TOOL_NUM = :TOOL_NUM ");
+        sql.append("  and GT_MASTER.GTYPE = :GTYPE ");
+        sql.append("  and GT_MASTER.STOCK_ROOM = :STOCK_ROOM ");
+        sql.append("  and GT_MASTER.BUSINESS_UNIT =:BU ");
+        sql.append("  and GT_STATUS.PREVENT_TRANS_CHK_OUT = \"T\" ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("TOOL_NUM", toolNum);
+        query.setParameter("GTYPE", toolType);
+        query.setParameter("STOCK_ROOM", stockRoom);
+        query.setParameter("BU", businessUnit);
+        int count = (int) query.uniqueResult();
+        
+        return (count > 0);
+    }
+    
+    public List<GtPreventMaintenance> getGtPMs(String toolNum, String businessUnit, String intervalType, String pmType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        if (!intervalType.isEmpty()) {
+            cr.add(Restrictions.eq("intervalType", intervalType));
+        }
+        if (!pmType.isEmpty()) {
+            cr.add(Restrictions.eq("pmType", pmType));
+        }
+        List<GtPreventMaintenance> gtPreventMaintenances = cr.list();
+        return gtPreventMaintenances;     
+    }
+
+    //new (returns a list of GtIntervalResult)
+    //distinct?
+    //select distinct INTERVALS_QTY_TO_DATE, INTERVAL_TYPE, TOOL_NUM, BUSINESS_UNIT 
+    //from GT_INTERVAL_RESULT  
+    //where (TOOL_NUM = :TOOL_NUM) and (BUSINESS_UNIT = :BU) AND (R_STATUS = :R_STATUS)
+    public List<GtIntervalResult> getGtIntervalResults(String toolNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtIntervalResult.class);
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GtIntervalResult> gtIntervalResults = cr.list();
+        return gtIntervalResults;         
+    }
+
+    public List<GtStatus> getGtStatuses(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtStatus.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GtStatus> gtStatuses = cr.list();
+        return gtStatuses;     
+    }
+
+    public List<GtToolCriticality> gtToolCriticalities(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtToolCriticality.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GtToolCriticality> toolCriticalities = cr.list();
+        return toolCriticalities;     
+    }
+
+    public List<GtLocation> getStockRoomLoctions(String businessUnit, String stockRoom, String gType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtLocation.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("stockRoom", stockRoom));
+        cr.add(Restrictions.eq("gType", gType));
+        List<GtLocation> stockRoomLoctions = cr.list();
+        return stockRoomLoctions;     
+    }
+
 }
