@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.util.StringUtils;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.Date;
 
 public class UserLoginResponseDTO extends BaseDTO {
 
@@ -19,6 +20,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String loginId;
     private String lastName;
     private String firstName;
+    private Date lastPasswordChangeDate;
     private Map securityGroupMap; //deprecated
     private Map menuAccessMap;
     private Map allowDenyMap;
@@ -27,6 +29,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private BusinessUnitDTO businessUnitObj;
     private GSetup setupObj;
     private int overageDelayInSeconds;  //mob: added for license
+	private String defaultBU;
     private long loginSessionID;
     
     public UserLoginResponseDTO() {
@@ -196,7 +199,32 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setOverageDelayInseconds(int overageDelayInSeconds) {
         this.overageDelayInSeconds = overageDelayInSeconds;
     }
-    
+
+    public String getDefaultBU() {
+        return defaultBU;
+    }
+
+    public void setDefaultBU(String defaultBU) {
+        this.defaultBU = defaultBU;
+    }
+
+    public Date getLastPasswordChangeDate() {
+        return lastPasswordChangeDate;
+    }
+
+    public void setLastPasswordChangeDate(Date lastPasswordChangeDate) {
+        this.lastPasswordChangeDate = lastPasswordChangeDate;
+    }
+       
+
+    public int getOverageDelayInSeconds() {
+        return overageDelayInSeconds;
+    }
+
+    public void setOverageDelayInSeconds(int overageDelayInSeconds) {
+        this.overageDelayInSeconds = overageDelayInSeconds;
+    }
+	
     public long getLoginSessionID() {
         return loginSessionID;
     }

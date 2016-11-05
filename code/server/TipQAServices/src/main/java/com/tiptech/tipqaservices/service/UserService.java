@@ -12,26 +12,37 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
+import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
+import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
+import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
+import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
+import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.logging.Level;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -41,8 +52,7 @@ import org.springframework.security.authentication.encoding.ShaPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
-
-@Service
+@Service(value = "UserService")
 @Scope("singleton")
 public class UserService {
     private Map<String, String> businessUnitToParent;
@@ -100,6 +110,7 @@ public class UserService {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
 
+        String defaultBU;
         AcIdSupplierRel acIdSupplierRel = null ;//new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
@@ -118,7 +129,7 @@ public class UserService {
         if (StringHelper.isNullorEmpty(businessUnitName)) {
             businessUnitName = acIds.getDfltBusinessUnit();
         }
-        
+        defaultBU = acIds.getDfltBusinessUnit();
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
         
         if (Objects.isNull(acIdsBum)) {
@@ -149,11 +160,28 @@ public class UserService {
                 return userLoginResponseDTO;
             }
             businessUnitDAO.setLoginSuccess(loginId, true); // need to update table on successful login
+        }else{
+            if(!client.equals("SFS_AUTHENTICATED")){    //will be called only when SFS Tip Authentication used
+                if (!validate(loginId, password, acIds)) {
+                    System.out.println("Validating password");
+                    userLoginResponseDTO.setLoginId(loginId);
+                    userLoginResponseDTO.setMessage("Invalid login id or password");
+                    businessUnitDAO.setLoginSuccess(loginId, false);
+                    return userLoginResponseDTO;
+                }
+                if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
+                    userLoginResponseDTO.setLoginId(loginId);
+                    userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
+                    return userLoginResponseDTO;
+                }
+                businessUnitDAO.setLoginSuccess(loginId, true);
+            }
         }
         
         userLoginResponseDTO.setIsAuthenticated(true);
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
+		userLoginResponseDTO.setLastPasswordChangeDate(acIds.getPasswordChgDate());
         
         //Log the successful login, generate a session and pass it to the client.
         long currentSession = getAndIncrementSession();
@@ -184,11 +212,11 @@ public class UserService {
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
         // rjw: copyProperties doesn't seem to be copying blob.. not sure why
-        if (isPortal) { //JPC only load for portal at this point.  please don't load this for iFrame. 
+//        if (isPortal) { //JPC only load for portal at this point.  please don't load this for iFrame. 
             businessUnitDTO.setReportHeaderImageFromBlob(gBusinessUnit.getReportHeaderImage());        
-        } else {
-            businessUnitDTO.setReportHeaderImage(null);  //Ensure null for iframe.
-        }
+//        } else {
+//            businessUnitDTO.setReportHeaderImage(null);  //Ensure null for iframe.
+//        }
             
         userLoginResponseDTO.setBusinessUnitObj(businessUnitDTO);
         
@@ -230,6 +258,7 @@ public class UserService {
         //---------------------------------------
         // These are needed for the ReceivingCorrectiveActionService.
         userLoginResponseDTO.setBusinessUnit(gBusinessUnit.getBusinessUnit());
+        userLoginResponseDTO.setDefaultBU(defaultBU);
         userLoginResponseDTO.setMasterBusinessUnit(gBusinessUnit.getParentBu() == null ? "" : gBusinessUnit.getParentBu());
         userLoginResponseDTO.setRestrictCustomer(acIdsBum.getRestrictCustomer());
         if(acIdSupplierRel != null) {
@@ -257,28 +286,26 @@ public class UserService {
             throw new Exception (ex.getMessage());
         }
         
-        if (isPortal) { 
-            // Initialize Export License
-            exportLicense.setLoginId(loginId);
-            exportLicense.setBusinessUnit(gBusinessUnit.getBusinessUnit());
-            exportLicense.setMasterBusinessUnit(gBusinessUnit.getParentBu());        
-            exportLicense.setActivateExportControl("T".equals(gSetup.getActivateExportControl()));
-            List<String> countryCodes = exportLicenseDAO.getLoginCountryCodes(loginId);
-
-            List exportDetails = exportLicenseDAO.getLicenseDetails(gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
-            exportLicense.setLicenseDetails(exportDetails);
-
-            Map<String, Boolean> countryMap = new HashMap();
-            for (String code : countryCodes) {
-                countryMap.put(code, true);
-            }
-            exportLicense.setCountryCodeMap(countryMap);
-
-            Boolean propAttach = exportLicenseDAO.getAllowPropAttachments(loginId, gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
-            exportLicense.setAllowProprietary(propAttach);
-            Map<String, Boolean> partMap = new HashMap();
-            exportLicense.setPartNumberMap(partMap);
+        // Initialize Export License
+        exportLicense.setLoginId(loginId);
+        exportLicense.setBusinessUnit(gBusinessUnit.getBusinessUnit());
+        exportLicense.setMasterBusinessUnit(gBusinessUnit.getParentBu());        
+        exportLicense.setActivateExportControl("T".equals(gSetup.getActivateExportControl()));
+        List<String> countryCodes = exportLicenseDAO.getLoginCountryCodes(loginId);
+        
+        List exportDetails = exportLicenseDAO.getLicenseDetails(gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
+        exportLicense.setLicenseDetails(exportDetails);
+                
+        Map<String, Boolean> countryMap = new HashMap();
+        for (String code : countryCodes) {
+            countryMap.put(code, true);
         }
+        exportLicense.setCountryCodeMap(countryMap);
+        
+        Boolean propAttach = exportLicenseDAO.getAllowPropAttachments(loginId, gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
+        exportLicense.setAllowProprietary(propAttach);
+        Map<String, Boolean> partMap = new HashMap();
+        exportLicense.setPartNumberMap(partMap);
                  
         return userLoginResponseDTO;
     }
@@ -511,6 +538,7 @@ public class UserService {
         final String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         final String newpassword = userLoginRequestDTO.getNewpassword();
+        final String confirmpassword = userLoginRequestDTO.getConfirmpassword();
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
 
         userChangePasswordResponseDTO.setIsSuccess(false);
@@ -519,8 +547,81 @@ public class UserService {
             userChangePasswordResponseDTO.setMessage("Invalid LoginID/Password");
             return userChangePasswordResponseDTO;
         }
-
+        
+        if(!(newpassword.equals(confirmpassword))){
+            userChangePasswordResponseDTO.setMessage("2");
+            return userChangePasswordResponseDTO;
+        }
+        
+        if(newpassword.isEmpty() || password.isEmpty()){
+            userChangePasswordResponseDTO.setMessage("1");
+            return userChangePasswordResponseDTO;
+        }
+        
+        if(newpassword.equalsIgnoreCase(password)){
+            userChangePasswordResponseDTO.setMessage("3");
+            return userChangePasswordResponseDTO;
+        }
+        
+        GSetup gSetup = gSetupDAO.getGSetup();
+        
+        if(gSetup.getPasswdMinLength() > 0){
+            if(newpassword.length() < gSetup.getPasswdMinLength()){
+                userChangePasswordResponseDTO.setMessage("4");
+                return userChangePasswordResponseDTO;
+            }
+        }
+        
+        if("T".equals(gSetup.getPasswdDiffAlias())){
+            if(password.equalsIgnoreCase(acIds.getLoginidAlias())){
+                userChangePasswordResponseDTO.setMessage("5");
+                return userChangePasswordResponseDTO;
+            }
+        }
+        
         final String hashedPassword = getHash(loginId, newpassword);
+        if(gSetup.getPasswdNumToRemember() == 0){
+            final List<Object> oldPwdList = userDAO.getOldPasswords(loginId, gSetup.getPasswdNumToRemember());
+            for(Object temp :oldPwdList){
+                if (temp.equals(hashedPassword)){
+                    userChangePasswordResponseDTO.setMessage("6");
+                    return userChangePasswordResponseDTO;
+                }
+            }
+        }
+        
+        int counter = 0;
+        List<Character> validOp = Arrays.asList('!','@','#','$','%','^','&','*','(',')');
+        boolean lowerCase =false;
+        boolean upperCase =false;
+        boolean digit =false;
+        boolean specialChar =false;
+        for(char ch : password.toCharArray()){
+            if(Character.isUpperCase(ch) && upperCase == false){
+                counter +=1;
+                upperCase =true;
+            }
+            else if(Character.isLowerCase(ch) && lowerCase == false){
+                counter +=1;
+                lowerCase = true;
+            }
+            else if(Character.isDigit(ch) && digit == false){
+                counter +=1;
+                digit = true;
+            }
+            else if(validOp.contains(ch) && specialChar == false){
+                counter += 1;
+                specialChar =true;
+            }
+            else{}
+        }
+        
+        if(counter < 3){
+            userChangePasswordResponseDTO.setMessage("7");
+            return userChangePasswordResponseDTO;
+        }
+
+        
         final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword);
         if (result) {
             userChangePasswordResponseDTO.setIsSuccess(true);
@@ -528,4 +629,37 @@ public class UserService {
         }
         return userChangePasswordResponseDTO;
     }
+
+    public ChangeBUResponseDTO getBU(ChangeBURequestDTO changeBURequestDTO) {
+        String loginId = changeBURequestDTO.getLoginId();
+        ChangeBUResponseDTO response = new ChangeBUResponseDTO();
+        List<MasterBUDTO> buTempList = businessUnitDAO.getBU(loginId);
+        response.setMasterBUList(buTempList);
+        
+        return response;
+         //To change body of generated methods, choose Tools | Templates.
+    }
+
+    public setDefaultBUResponseDTO setDefaultBU(setDefaultBURequestDTO defaultBURequestDTO) {
+        String loginId = defaultBURequestDTO.getLoginId();
+        String defaultBU = defaultBURequestDTO.getDefaultBU();
+        setDefaultBUResponseDTO response = new setDefaultBUResponseDTO();
+        final boolean result = userDAO.setDefaultBU(loginId, defaultBU);
+        if(result){
+            response.setIsSuccess(true);
+            response.setMessage("Success");
+        }
+        return response;
+    }
+
+    public BusinessUnitDTO getBUObj(getBUObjectRequestDTO buObjectRequest) throws SQLException {
+       String businessUnit = buObjectRequest.getBusinessUnit();
+       GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+       BusinessUnitDTO response = new BusinessUnitDTO();
+       PropertyHelper.copyProperties(gBusinessUnit, response);
+       response.setReportHeaderImageFromBlob(gBusinessUnit.getReportHeaderImage());   
+       return response;
+    }
+
+
 }

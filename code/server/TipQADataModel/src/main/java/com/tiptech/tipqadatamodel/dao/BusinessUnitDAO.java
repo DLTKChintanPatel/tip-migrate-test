@@ -3,11 +3,15 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
+import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Query;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
@@ -15,7 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "BusinessUnitDAO")
 @Transactional
 public class BusinessUnitDAO extends BaseDAO {
 
@@ -96,5 +100,53 @@ public class BusinessUnitDAO extends BaseDAO {
 //        query.setParameter("failedLogins", 0L); // cast it to Long 
 //        query.setParameter("loginid", loginid);
 //        query.executeUpdate();
+    }
+    
+    
+    public List<MasterBUDTO> getBU(String loginId) {
+        
+        List<MasterBUDTO> response = new ArrayList();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("select BUSINESS_UNIT, PARENT_BU, BUSINESS_UNIT_DESC, BU_IS_MASTER_BU  from g_business_unit where r_status = 'A' and business_unit in (select business_unit from ac_ids_bum where LOGINID = :loginId and allow_bu_access = 'T')");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        List<Object[]> QueryResult = query.list();
+        MasterBUDTO masterBUList = null;
+        
+        
+        StringBuilder sql_sub_query = new StringBuilder(2048);
+             sql_sub_query.append("select BUSINESS_UNIT, PARENT_BU, BUSINESS_UNIT_DESC, BU_IS_MASTER_BU from g_business_unit where r_status = 'A' and parent_bu = :BU and BU_IS_MASTER_BU = 'F' and business_unit in (select business_unit from ac_ids_bum where LOGINID = :loginId and allow_bu_access = 'T')");
+        
+        
+        for(Object[] record : QueryResult){
+                masterBUList = new MasterBUDTO();
+                masterBUList.updateObject(record);
+                
+                SQLQuery query1 = session.createSQLQuery(sql_sub_query.toString());
+                
+                //Add parameters in:
+                query1.setParameter("BU", record[0]);
+                query1.setParameter("loginId", loginId);
+                
+                List<ChildBUDTO> ChildBUResponse = new ArrayList();
+                
+                List<Object[]> subQueryResponse = query1.list();
+                
+                ChildBUDTO ChildBUList = null;
+                
+                for(Object[] sub_record : subQueryResponse){
+                    ChildBUList = new ChildBUDTO();
+                    ChildBUList.updateObject(sub_record);
+                    ChildBUResponse.add(ChildBUList);
+                }
+                
+                masterBUList.setChildBU(ChildBUResponse);
+                
+                response.add(masterBUList);
+        }
+        return response;
+        
     }
 }
