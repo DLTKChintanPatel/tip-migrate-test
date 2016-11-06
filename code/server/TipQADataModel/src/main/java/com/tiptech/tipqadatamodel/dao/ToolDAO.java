@@ -76,6 +76,16 @@ public class ToolDAO extends BaseDAO {
         return gtType; 
     }
 
+//    public GtMaster getGtMaster(String toolNum, String businessUnit) {
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(GtMaster.class);
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        cr.add(Restrictions.eq("toolNum", toolNum));
+//        cr.add(Restrictions.eq("RStatus", "A"));
+//        GtMaster gtMaster = (GtMaster) cr.uniqueResult();
+//        return gtMaster;         
+//    }
+    
     public GtMaster getGtMaster(String toolNum, String businessUnit, String toolType, String stockRoom) {
         Session session = sessionFactory.getCurrentSession();
 	Criteria cr = session.createCriteria(GtMaster.class);
@@ -281,6 +291,7 @@ public class ToolDAO extends BaseDAO {
         return gtIntervalResults;         
     }
 
+    // This method returns the list of GT Statuses for the drop-down in Asset Management screens.
     public List<GtStatus> getGtStatuses(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStatus.class);
@@ -290,6 +301,7 @@ public class ToolDAO extends BaseDAO {
         return gtStatuses;     
     }
 
+    // This method returns the list of GT Tool Criticalities for the drop-down in Asset Management screens.
     public List<GtToolCriticality> gtToolCriticalities(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtToolCriticality.class);
@@ -299,6 +311,7 @@ public class ToolDAO extends BaseDAO {
         return toolCriticalities;     
     }
 
+    // This method returns the list of Stock Room Locations for the drop-down in Asset Management screens.
     public List<GtLocation> getStockRoomLoctions(String businessUnit, String stockRoom, String gType) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtLocation.class);

@@ -14,14 +14,16 @@ import java.util.List;
  */
 public class AssetUsageSaveRequestListDTO extends BaseDTO {
     
-    private List<AssetUsageSaveRequestDTO> assetUsages;
+    private List<RecordToolUsageRequestDTO> assetUsages;
+    //private List<AssetUsageSaveRequestDTO> assetUsages;
 
-    public List<AssetUsageSaveRequestDTO> getAssetUsages() {
+    public List<RecordToolUsageRequestDTO> getAssetUsages() {
         return assetUsages;
     }
 
-    public void setAssetUsages(List<AssetUsageSaveRequestDTO> assetUsages) {
+    public void setAssetUsages(List<RecordToolUsageRequestDTO> assetUsages) {
         this.assetUsages = assetUsages;
     }
+
     
 }
