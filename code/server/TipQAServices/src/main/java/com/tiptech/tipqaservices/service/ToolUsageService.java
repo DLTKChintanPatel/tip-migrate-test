@@ -72,7 +72,7 @@ public class ToolUsageService {
     
     private void update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception{
         writeNewToolUsageRecord(req);
-        GtMaster gtMaster = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit());
+        GtMaster gtMaster = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
         GtPreventMaintenance gtPM = toolDAO.getGtPM(req.getToolNum(), req.getBusinessUnit());
         GtType gtType = null;
         if(!isNull(gtMaster)){           

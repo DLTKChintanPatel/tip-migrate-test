@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -29,18 +30,26 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
+import com.tiptech.tipqadatamodel.domain.GtToolUse;
+import com.tiptech.tipqadatamodel.domain.GtTransUse;
+import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
+import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -48,6 +57,8 @@ import java.util.Optional;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.BeanWrapper;
+import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -67,6 +78,17 @@ public class ValidationService {
     private static final String ERROR = "ERROR: ";
     private static final String NOT_FOUND = "The %s, %s, could not be found.";
     private static final String REQUIRED = "The %s field requires a value.";
+
+    private static final String CHK_TOOL_AVAILAIBLE = "Tool %s has been %s by employee %s. Please select a new Tool.";
+    private static final String CHK_TOOL_AVAILAIBLE_EMP = "Tool %s has been checked out by employee %s.";
+    private static final String VALIDATE_PREVENT_USAGE = "Tool %s is currently set to a Status which is marked as Prevent Usage. Cannot Check Out.";
+    private static final String VALIDATE_RECALCDUE_DATE = "For the Tool Number %s Based on Tool Status settings, the system will Recalculate Calibration Due Date(s).";
+    private static final String VALIDATE_FAILED_CALIBRATION = "The Tool Number %s have failed calibration inspection. Due to GT Type setup, the Tool(s) cannot be used for transaction processing at this time";
+    private static final String VALIDATE_CALIBRATION = "Calibration on this tool %s is due. %s";
+    private static final String VALIDATE_TST_STATION = "Tool Number %s is part of a Test Station. %s";
+    private static final String VALIDATE_TOOL_MAINT = "Tool Number %s you are attempting to Check In a Tool, which contains Maintenance Details requiring data entry for the Current Interval.";
+    private static final String VALIDATE_CALIB_CHECK_IN = "%s is due on this Tool Number %s %s";
+
 
     @Autowired
     private ItemDAO itemDAO;
@@ -103,6 +125,9 @@ public class ValidationService {
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private UserDAO userDAO;
 
     private boolean commonValidate(String value, ValidationType aValidationType) {
         if (aValidationType.equals(ValidationType.Off)) {
@@ -468,6 +493,268 @@ public class ValidationService {
         String s = message.toString().equals("") ? null : message.toString();  //Return null not empty string if there is validation errors. 
         response.setMessage(s);
         return response;
+    }
+
+    //mob 11/1/2016 #30249
+    public String validateAsset(AssetRequestDTO asset, GtMaster tool) throws InstantiationException, IllegalAccessException, SQLException {
+        ResultAndMessage resultPair;
+        StringBuilder sb = new StringBuilder();
+        List<ResultAndMessage> resultPairs;
+
+	String toolType = tool.getGtype();
+	String stockRoom = tool.getStockRoom();
+
+        /** TODO!!!  How do we get Master Business Unit? */
+	GtType gtType = toolDAO.getGtType(toolType, asset.getBusinessUnit(), null /*asset.getMasetBusinessUnit()*/);
+		
+	resultPair = checkToolAvailable(asset, asset.getToolNum(), toolType, asset.getTransactionType());  	
+        if (!isNull(resultPair)) {
+            sb.append(resultPair.message);
+        }
+        
+        if (asset.getTransactionType() == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE) {
+            resultPairs = checkSubToolAvailable(asset, toolType, asset.getTransactionType());
+            if (!resultPairs.isEmpty()) {
+                resultPairs.stream().forEach(rp -> sb.append(rp.message));
+            }
+
+            resultPair = validatePreventUsage(asset, toolType, stockRoom);
+            if (!resultPair.isSuccessful) {
+                sb.append(resultPair.message);
+            }
+
+            resultPair = validateRecalcDueDate(asset, tool, gtType);
+            if (!resultPair.isSuccessful) {
+                sb.append(resultPair.message);
+            }
+
+            //re-using the exising code for skill level / expired skills validation
+            String skillMsg = validateSkillLevel(
+                    userDAO.getGSkillsToEmpList(asset.getRequestingEmployee(), 
+                            asset.getBusinessUnit()), 
+                            tool.getSkillLevel());
+            if (!skillMsg.isEmpty()) {
+                sb.append(skillMsg);
+            }
+
+            resultPair = validateFailedCalibration(asset, tool, gtType);
+            if (!resultPair.isSuccessful) {
+                sb.append(resultPair.message);
+            }
+
+            resultPairs = validateCalibrationCheckOut(asset, tool, gtType);
+            if (!resultPair.isSuccessful) {
+                resultPairs.stream().forEach(rp -> sb.append(rp.message));
+            }
+            
+            resultPair = validateTestStation(asset, gtType);
+            if (!resultPair.isSuccessful) {
+                sb.append(resultPair.message);
+            }
+        }
+        else if (asset.getTransactionType() == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE) {
+            resultPair = validateMaintenanceDetails(asset);
+            if (!resultPair.isSuccessful) {
+                sb.append(resultPair.message);
+            }
+
+            resultPairs = validateCalibrationCheckIn(asset, tool, gtType);
+            if (!resultPairs.isEmpty()) {
+                resultPairs.stream().forEach(rp -> sb.append(rp.message));
+            }
+        }
+
+        return sb.toString().trim();
+    }
+        
+    private List<ResultAndMessage> checkSubToolAvailable(AssetRequestDTO asset, String toolType, ASSET_TRANSACTION_TYPE assetTranType) throws InstantiationException, IllegalAccessException {
+	ResultAndMessage resultPair;
+	List<ResultAndMessage> resultPairs = new ArrayList();
+	List<GtTstStation> gtTstStations = toolDAO.getGtTstStations(asset.getToolNum(), asset.getBusinessUnit());
+	for(GtTstStation gtTstStation : gtTstStations) {
+            resultPair = checkToolAvailable(asset, gtTstStation.getSubToolNum(), toolType, assetTranType);
+            if (!resultPair.isSuccessful) {
+                resultPairs.add(resultPair);
+            }
+	}
+	return resultPairs;
+    }
+	
+    private ResultAndMessage checkToolAvailable(AssetRequestDTO asset, String toolNum, String toolType, ASSET_TRANSACTION_TYPE assetTranType) throws InstantiationException, IllegalAccessException {
+	ResultAndMessage resultPair;
+	//GT_TOOL_USE
+	resultPair = validateToolUse(GtToolUse.class, asset, toolNum, toolType, assetTranType, "checked out");
+	//GT_VEND_USE
+	if (!resultPair.isSuccessful) {
+            resultPair = validateToolUse(GtVendUse.class, asset, toolNum, toolType, assetTranType, "checked out to vendor");
+            //GT_TRANS_USE
+            if (!resultPair.isSuccessful) {
+		resultPair = validateToolUse(GtTransUse.class, asset, toolNum, toolType, assetTranType, "transferred out");
+                //GT_CUST_TRANS
+                if (!resultPair.isSuccessful) {
+                    resultPair = validateToolUse(GtCustTrans.class, asset, toolNum, toolType, assetTranType, "checked out to Customer");
+                }
+            }
+	}
+        return resultPair;         
+    }
+	
+    private <T> ResultAndMessage validateToolUse(Class<T> classType, AssetRequestDTO asset, 
+            String toolNum, String toolType, ASSET_TRANSACTION_TYPE assetTranType, String msgExt) throws InstantiationException, IllegalAccessException {
+    
+        ResultAndMessage resultPair = new ResultAndMessage();
+        Class<T> gtObj = toolDAO.getGtObject(classType, toolNum, toolType, asset.getBusinessUnit());
+        resultPair.isSuccessful = isNull(gtObj);
+	if (!resultPair.isSuccessful) {
+            //get the out employee via reflection
+            BeanWrapper brToolUse = new BeanWrapperImpl(gtObj);
+            java.beans.PropertyDescriptor pd = brToolUse.getPropertyDescriptor("outEmployeee");
+            Object outEmployeeeVal = brToolUse.getPropertyValue(pd.getName());
+            if (assetTranType.equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE)) {
+                resultPair.message = String.format(CHK_TOOL_AVAILAIBLE, msgExt, toolNum, outEmployeeeVal);
+            }
+            else if (assetTranType.equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE)) {
+		resultPair.message = String.format(CHK_TOOL_AVAILAIBLE_EMP, toolNum, outEmployeeeVal);
+            }
+	}
+        return resultPair;         
+    }
+	
+    private ResultAndMessage validatePreventUsage(AssetRequestDTO asset, String toolType, String stockRoom) {
+            ResultAndMessage resultPair = new ResultAndMessage();
+
+        resultPair.isSuccessful = toolDAO.getPreventTransCheckOut(asset.getToolNum(), toolType, stockRoom, asset.getBusinessUnit());
+        if (!resultPair.isSuccessful) {
+            resultPair.message = String.format(VALIDATE_PREVENT_USAGE, asset.getToolNum());
+        }
+        return resultPair;
+    }
+
+	
+    private ResultAndMessage validateRecalcDueDate(AssetRequestDTO asset, GtMaster tool, GtType gtType) {
+	ResultAndMessage resultPair = new ResultAndMessage();
+	resultPair.isSuccessful = ("F".equals(gtType.getCalDueOnRecalcStatus())  || ("F".equals(tool.getRecalcCalDue())));
+	if (!resultPair.isSuccessful) {
+            resultPair.message = String.format(VALIDATE_RECALCDUE_DATE, asset.getToolNum());
+	}
+        return resultPair;
+    }
+	
+
+    private ResultAndMessage validateFailedCalibration(AssetRequestDTO asset, GtMaster tool, GtType gtType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        resultPair.isSuccessful = ("T".equals(gtType.getChkOutIfCalFail())) || ("T".equals(tool.getPassFail()));
+        if (!resultPair.isSuccessful) {
+                resultPair.message = String.format(VALIDATE_FAILED_CALIBRATION, asset.getToolNum());
+        }
+        return resultPair;
+    }
+
+
+    private List<ResultAndMessage> validateCalibrationCheckOut(AssetRequestDTO asset, GtMaster tool, GtType gtType) throws SQLException {
+        ResultAndMessage resultPair = new ResultAndMessage();
+	List<ResultAndMessage> resultPairs = new ArrayList();
+        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date dCalDate;
+
+        if (!"N".equals(gtType.getCalDueBfCkOut())) {   //CalDue
+            dCalDate = tool.getCalDueDate();
+            if (!isNull(dCalDate) && dCalDate.before(currentDBDate)) {
+                if ("P".equals(gtType.getCalDueBfCkOut())) {
+                    resultPair.message = String.format(VALIDATE_CALIBRATION, asset.getToolNum(), "Cannot Check Out.");
+                }
+                else if ("M".equals(gtType.getCalDueBfCkOut())) {
+                    resultPair.message = String.format(VALIDATE_CALIBRATION, asset.getToolNum(), "");
+                }
+                resultPair.isSuccessful = Boolean.FALSE;
+                resultPairs.add(resultPair);
+            }
+        }
+
+        if (!"N".equals(gtType.getPmDueBfCkOut())) {    //PmDue
+            StringBuffer bMsg = new StringBuffer();
+            String comma = "";
+            List<GtPreventMaintenance> pms = toolDAO.getGtPMs(asset.getToolNum(), asset.getBusinessUnit(), "", "");
+
+            for(GtPreventMaintenance pm : pms) {
+                if (!isNull(pm.getPmDueDate()) && pm.getPmDueDate().before(currentDBDate)) {
+                    bMsg.append(comma)
+                        .append(pm.getPmType())
+                        .append("M".equals(gtType.getPmDueOnCkIn()) && "Interval".equals(pm.getPmType()) ? " = " + pm.getIntervalType() : "");
+                    comma = ", ";
+                }
+            }
+            if (!(bMsg.toString().isEmpty())) {
+                resultPair = new ResultAndMessage();
+                resultPair.isSuccessful = Boolean.FALSE;
+                resultPair.message = String.format(VALIDATE_CALIB_CHECK_IN, "PM", asset.getToolNum(), ("P".equals(gtType.getPmDueOnCkIn()) ) ? "Cannot check out." : "") + " for " + bMsg;
+                resultPairs.add(resultPair);
+            }
+        }
+        return resultPairs;
+    }
+    
+    
+    private List<ResultAndMessage> validateCalibrationCheckIn(AssetRequestDTO asset, GtMaster tool, GtType gtType) throws SQLException {
+        Date currentDBDate = dateUtils.getCurrentDBDate();
+        ResultAndMessage resultPair;
+	List<ResultAndMessage> resultPairs = new ArrayList();
+        
+        //CAL_DUE_ON_CK_IN
+        if ("T".equals(gtType.getCalDueOnCkIn()) && !isNull(tool.getCalDueDate()) && tool.getCalDueDate().before(currentDBDate)) {
+            resultPair = new ResultAndMessage();
+            resultPair.isSuccessful = Boolean.FALSE;
+            resultPair.message = String.format(VALIDATE_CALIB_CHECK_IN, "Calibration", asset.getToolNum(), "");
+            resultPairs.add(resultPair);
+        }
+        //PM_DUE_ON_CK_IN
+        if ("T".equals(gtType.getPmDueOnCkIn())) {
+            StringBuffer bMsg = new StringBuffer();
+            String comma = "";
+            List<GtPreventMaintenance> pms = toolDAO.getGtPMs(asset.getToolNum(), asset.getBusinessUnit(), "", "");
+            for(GtPreventMaintenance pm : pms) {
+                if (!isNull(pm.getPmDueDate()) && pm.getPmDueDate().before(currentDBDate)) {
+                    bMsg.append(comma)
+                        .append(pm.getPmType())
+                        .append("Interval".equals(pm.getPmType()) ? " = " + pm.getIntervalType() : "");
+                    comma = ", ";
+                }
+            }
+            if (!(bMsg.toString().isEmpty())) {
+                resultPair = new ResultAndMessage();
+                resultPair.isSuccessful = Boolean.FALSE;
+                resultPair.message = String.format(VALIDATE_CALIB_CHECK_IN, "PM", asset.getToolNum(), "") + " for " + bMsg;
+                resultPairs.add(resultPair);
+            }
+        }
+        return resultPairs;
+    }
+        
+    private ResultAndMessage validateTestStation(AssetRequestDTO asset, GtType gtType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        List<GtTstStation> gtTstStations = toolDAO.getGtTstStations(asset.getToolNum(), asset.getBusinessUnit());
+        resultPair.isSuccessful = gtTstStations.isEmpty();
+        if (!resultPair.isSuccessful) {
+            // I thimk we can refactor this portion
+            if ("M".equals(gtType.getWarnIfToolKitEmployee())) {
+                resultPair.message = String.format(VALIDATE_TST_STATION, asset.getToolNum(), "");
+            }
+            else if ("M".equals(gtType.getWarnIfToolKitEmployee())) {
+                //Cannot Check Out or Transfer Out
+                resultPair.message = String.format(VALIDATE_TST_STATION, asset.getToolNum(), "Cannot Check Out or Transfer Out.");
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validateMaintenanceDetails(AssetRequestDTO asset) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        List<GtPreventMaintenance> pms = toolDAO.getGtPMs(asset.getToolNum(), asset.getBusinessUnit(), "", "Interval");
+        resultPair.isSuccessful = pms.isEmpty();
+       if (!resultPair.isSuccessful) {
+            resultPair.message = String.format(VALIDATE_TOOL_MAINT, asset.getToolNum());
+        }
+        return resultPair;         
     }
 
 }
