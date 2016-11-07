@@ -262,14 +262,8 @@ public class UserService {
         Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);
         userLoginResponseDTO.setAllowDenyMap(allowDenyMap);
         
-
-        
-        try {
-            BeanUtils.copyProperties(userInfo, userLoginResponseDTO);
-            userInfo.updateAllowDenyMap(userLoginResponseDTO.getAllowDenyMap());
-        } catch (IllegalAccessException | InvocationTargetException ex) {
-            throw new Exception (ex.getMessage());
-        }
+        //Update the UserInfo object with UserLoginResponseDTO object
+        this.updateUserInfoWithUserLoginResponseDTOInfo(userInfo, userLoginResponseDTO);
         
         // Initialize Export License
         exportLicense.setLoginId(loginId);
@@ -293,6 +287,30 @@ public class UserService {
         exportLicense.setPartNumberMap(partMap);
                  
         return userLoginResponseDTO;
+    }
+    
+    /**
+     * Method that updates the passed UserInfo object reference with the values
+     * part of UserLoginReponseDTO. An alternate to BeanUtils.copyProperties due to
+     * Obfuscation confusion.
+     * 
+     * @param userInfo
+     * @param userLoginResponseDTO 
+     */
+    private synchronized void updateUserInfoWithUserLoginResponseDTOInfo(UserInfo userInfo, UserLoginResponseDTO userLoginResponseDTO) {
+        userInfo.setActivateSupplierBySiteCode(userLoginResponseDTO.isActivateSupplierBySiteCode());
+        userInfo.setIsAuthenticated(userLoginResponseDTO.isIsAuthenticated());
+        userInfo.setBusinessUnit(userLoginResponseDTO.getBusinessUnit());
+        userInfo.setAllowDenyMap(userLoginResponseDTO.getAllowDenyMap());
+        userInfo.setFirstName(userLoginResponseDTO.getFirstName());
+        userInfo.setLastName(userLoginResponseDTO.getLastName());
+        userInfo.setLoginId(userLoginResponseDTO.getLoginId());
+        userInfo.setMasterBusinessUnit(userLoginResponseDTO.getMasterBusinessUnit());
+        userInfo.setMenuAccessMap(userLoginResponseDTO.getMenuAccessMap());
+        userInfo.setRestrictCustomer(userLoginResponseDTO.getRestrictCustomer());
+        userInfo.setRestrictSupplier(userLoginResponseDTO.getRestrictSupplier());
+        userInfo.setRestrictSupplierSite(userLoginResponseDTO.getRestrictSupplierSite());
+        userInfo.setSecurityGroupMap(userLoginResponseDTO.getSecurityGroupMap());
     }
    
     //mob: Added logout to remove GAudit for a loginId
