@@ -22,11 +22,14 @@ public class AssetResponseDTO extends BaseDTO {
     private String toolNum;
     private String toolNumDesc;
     private String gtStatusCode;
+    private String toolCriticalityCode;
+    private Long priority;
+    private String gtype;
+    private String stockRoom;
     
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)   
     private Date calDueDate;
-    
 
     public String getToolNum() {
         return toolNum;
@@ -58,6 +61,38 @@ public class AssetResponseDTO extends BaseDTO {
 
     public void setCalDueDate(Date calDueDate) {
         this.calDueDate = calDueDate;
+    }
+
+    public String getToolCriticalityCode() {
+        return toolCriticalityCode;
+    }
+
+    public void setToolCriticalityCode(String toolCriticalityCode) {
+        this.toolCriticalityCode = toolCriticalityCode;
+    }
+
+    public Long getPriority() {
+        return priority;
+    }
+
+    public void setPriority(Long priority) {
+        this.priority = priority;
+    }
+
+    public String getGtype() {
+        return gtype;
+    }
+
+    public void setGtype(String gtype) {
+        this.gtype = gtype;
+    }
+
+    public String getStockRoom() {
+        return stockRoom;
+    }
+
+    public void setStockRoom(String stockRoom) {
+        this.stockRoom = stockRoom;
     }
 
 }
