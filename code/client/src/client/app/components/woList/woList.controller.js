@@ -142,12 +142,12 @@ class WoListController extends ComponentController {
       //   				columnAutoWidth: true,
       //           columns: ['operationCode']                
       //   			};
-            // this.result = this.domain.queryData["resultData"];
-            // if(!(this.result == undefined)){
-            //     console.log("DOMAIN DATA.........",this.result);
-            //     this.rowKey = this.dataService.getSelectedRowKey();
-            //     this.pageIndex = this.dataService.getSelectedPageIndex();
-            // }
+            this.result = this.domain.queryData["resultData"];
+            if(!(this.result == undefined)){
+                console.log("DOMAIN DATA.........",this.result);
+                this.rowKey = this.dataService.getSelectedRowKey();
+                this.pageIndex = this.dataService.getSelectedPageIndex();
+            }
 
         
         console.log("RESULT",this.result);
