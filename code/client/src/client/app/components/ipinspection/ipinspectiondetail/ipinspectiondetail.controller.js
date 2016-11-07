@@ -929,7 +929,7 @@ class IpinspectiondetailController extends IpInspectionController{
         //Find current row
         let row = gridGetSelectedRowsDataAll(this.gridContainer);
         // let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-        let insertCopyRow = rows[0];
+        let insertCopyRow = row[0];
 
         //copy the values from the current row.
         $log.info("Insert row.  Previous row is:", insertCopyRow);
