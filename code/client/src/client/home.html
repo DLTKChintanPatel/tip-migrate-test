@@ -26,6 +26,8 @@
                     alert("security.properties is invalid. Please contact your administrator");
                 }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){
                     alert("security.properties is invalid. Please contact your administrator");
+                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){
+                    alert("security.properties is invalid. Please contact server administrator");
                 }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){
                     alert("security.properties is invalid. Please contact your administrator");
                 }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){
