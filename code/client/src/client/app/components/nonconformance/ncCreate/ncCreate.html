@@ -58,12 +58,12 @@
                     </button>
                 </div>
                 <div class="col-sm-5">
-                    <div class="form-inline">
-                        <div class="form-group" style="padding-left: 55px;">
+                    <div class="form-inline" style="margin-left: -12px;">
+                        <div class="form-group" style="display: inline;">
                             <label for="" ng-attr-title="{{vm.vari[0].LETTER }}"><div class="letter-fixed-length-label">{{ vm.vari[0].LETTER }}</div></label>
                             <input type="text" readonly class="form-control input-sm input-width-xs" id="" placeholder="" ng-model="vm.ncLineItem.ncLetter">
                         </div>
-                        <div class="form-group" style="padding-left: 5px;">
+                        <div class="form-group" style="padding-left: 5px; display: inline;">
                             <label for="" ng-attr-title="{{vm.vari[0].HIGHEST_LETTER }}"><div class="highestLetter-fixed-length-label">{{ vm.vari[0].HIGHEST_LETTER }}</div></label>
                             <input type="text" readonly class="input-sm form-control input-width-xs" id="" placeholder="" ng-model="vm.letterHighest">
                         </div>
@@ -91,7 +91,7 @@
                         <select id="defectCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.defectCode.required}" ng-model="vm.defectCode.defectCodes" ng-change="vm.updateDefectCodeFromSelect()"  ng-attr-title="{{vm.validations.defectCode.tooltip}}"> 
                             <option ng-repeat="option in vm.defectCodes" value="{{option.defectCodes}}" title="{{option.defLongDesc}}">{{option.defectCodes}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.defectCode.defLongDesc" style="width: 340px;">
+                        <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.defectCode.defLongDesc" style="width: 327px;">
                     </div>
                 </div>
             </div>
