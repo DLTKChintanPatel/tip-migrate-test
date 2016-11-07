@@ -126,7 +126,7 @@ public class AssetManagementController {
     }
     
     @RequestMapping(value = "/AssetManagement/getGtStatuses", method = RequestMethod.PUT)
-    public GtStatusResponseListDTO getGtStatuses(GtStatusRequestDTO req) {
+    public GtStatusResponseListDTO getGtStatuses(@RequestBody GtStatusRequestDTO req) {
         GtStatusResponseListDTO response = null;
         try {
              response = assetManagementService.getGtStatuses(req);
@@ -141,7 +141,7 @@ public class AssetManagementController {
     }
                         
     @RequestMapping(value = "/AssetManagement/getGtToolCriticalities", method = RequestMethod.PUT)
-    public GtToolCriticalityResponseListDTO getGtToolCriticalities(GtToolCriticalityRequestDTO req) {
+    public GtToolCriticalityResponseListDTO getGtToolCriticalities(@RequestBody GtToolCriticalityRequestDTO req) {
         GtToolCriticalityResponseListDTO response = null;
         try {
              response = assetManagementService.getGtToolCriticalities(req);
