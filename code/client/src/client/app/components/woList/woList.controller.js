@@ -211,16 +211,16 @@ class WoListController extends ComponentController {
             this.woListService.getData(searchData).then(data =>{
                 this.result = data.workListResults;
 
-                if(this.result.length > 0){
-                
-                this.findPageIndex(this.result);
-                searchData.resultData = this.result;
-                searchData.workOrderStatus = this.workOrderStatusData.index;
-                searchData.dateRelease = this.dateReleaseData;
-                console.log("DATA...............",this.result);
-                tempService.setMRU('workorder', searchData.workOrder);
-                this.workordermru = tempService.getMRU().workorder;
-                console.log("NEW MRU", this.workordermru);
+                if (this.result && this.result.length > 0){
+                    
+                    this.findPageIndex(this.result);
+                    searchData.resultData = this.result;
+                    searchData.workOrderStatus = this.workOrderStatusData.index;
+                    searchData.dateRelease = this.dateReleaseData;
+                    console.log("DATA...............",this.result);
+                    tempService.setMRU('workorder', searchData.workOrder);
+                    this.workordermru = tempService.getMRU().workorder;
+                    console.log("NEW MRU", this.workordermru);
                 
                }
                this.domain.setStoreData(searchData);
