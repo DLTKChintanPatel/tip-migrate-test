@@ -175,7 +175,7 @@ public class WorkOrderDAO extends BaseDAO {
                 }
             }
             
-            if(workCenter != null && currentOperation != null && lastOperation != null)
+            if(workCenter != null || currentOperation != null || lastOperation != null)
             {  
                     sql.append("AND EXISTS\n" +
                     "  (WITH RV AS\n" +
@@ -197,11 +197,11 @@ public class WorkOrderDAO extends BaseDAO {
                     "    WORK_ORDER,\n" +
                     "    GROUP_ID\n" +
                     "  )");  
-            }
+            
             
             if(workCenter != null){
                 
-                sql.append("SELECT 1\n" +
+                sql.append(" SELECT 1\n" +
                 "FROM G_WORK_ORDER_OPERATION_STEPS R,\n" +
                 "  RV\n" +
                 "WHERE R.BUSINESS_UNIT = :businessUnit\n" +
@@ -213,19 +213,17 @@ public class WorkOrderDAO extends BaseDAO {
                     sql.append("AND R.WORK_CENTER like :workCenter\n");
                 }
                 else{
-                    sql.append("AND R.WORK_CENTER = :workCenter\n");
+                    sql.append("AND G.WORK_CENTER = :workCenter\n");
                 }
 
             }
             
-            
-            if(workCenter != null){
-                
-                sql.append("INTERSECT\n");
-            }
-            
+        
             if(lastOperation != null){
                 
+                if(workCenter != null){
+                    sql.append("INTERSECT\n");
+                }
                 sql.append("SELECT 1\n" +
                 "FROM G_WORK_ORDER_OPERATION_STEPS R0,\n" +
                 "  (SELECT MIN(R.STEP_ORDER) AS STEP_ORDER,\n" +
@@ -288,6 +286,9 @@ public class WorkOrderDAO extends BaseDAO {
                 {
                     sql.append("AND R0.OPERATION_CODE = :currentOperation\n");
                 }
+                    
+                }
+                sql.append(")\n");
             }
             
 //            boolean inclNullProjs = Boolean.parseBoolean(inclNullProjects);
