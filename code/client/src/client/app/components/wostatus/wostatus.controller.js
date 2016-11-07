@@ -8,7 +8,8 @@ const REST = new WeakMap();
 class WostatusController extends ComponentController {
     constructor (dataService, $state, $stateParams, $q, WOStatusService, $scope){
         super('wostatus', dataService, $state, $q, $scope);
-        
+        $('#woStatus').addClass('active');
+        $('#woList,#nonconformance,#tc,#ipInspection').removeClass('active');
         REST.set(this, dataService);   
         $log.info('WOStatusService',WOStatusService);
         this.$stateParams = $stateParams;

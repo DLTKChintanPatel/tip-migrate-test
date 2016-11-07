@@ -34,6 +34,7 @@ class AppController extends ComponentController {
         this.error;
         this.hasSelectedSerials = false
         this.hasSerials = false;
+        this.enableAutoSelected = false;
         this.isAllSelectedButton = false;
         this.currentPage = 0;
         this.pageSize = 50;
@@ -68,7 +69,7 @@ class AppController extends ComponentController {
         this.userObj={};
 
         var self = this;
-        $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},5000);
+        // $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},10000);
 
 
         this.setInitialData = () =>{
@@ -94,7 +95,11 @@ class AppController extends ComponentController {
         // let userObj = dataService.getUserFromServer();
         // dataService.setUser(userObj);
         // console.log("User obj" + userObj);
-
+        $(document).on('UPDATE_HEADER_AND_FOOTER_LANGUAGE', (e) => {
+                console.log("UPDATE_HEADER_AND_FOOTER_LANGUAGE");
+                self.setInitialData();
+                self.setHeaderFooterInfo()
+        });
          $(document).delegate('#txtworkOrder', 'keydown', (e) => {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
@@ -107,9 +112,14 @@ class AppController extends ComponentController {
                 this.frcPasswordChange = true;
                 this.cleanData();
         });
-
+        $(document).on('DISABLE_TABS', (e) => {
+                this.hasSelectedSerials = false;
+                this.hasSerials = false;
+                $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
+        });
          $(document).on('SELECTSERIAL', (e) => {
                 // $('#selectSerials').modal('show');
+                this.enableAutoSelected = true;
                 this.allSelected = false;
                 this.openSelectSerials();
         });
@@ -520,7 +530,7 @@ class AppController extends ComponentController {
                 }else{
                     this.serialNumberList = dataService.getUser().getUserData().selectedSerialNums;
                 }
-                if(this.isAllSelectedButton == false){
+                if(this.isAllSelectedButton == false && this.enableAutoSelected == true){
                     this.allSelected = false;
                     this.onclickAllSerialNumbersSN();
                     this.isAllSelectedButton = true;
@@ -557,13 +567,17 @@ class AppController extends ComponentController {
         this.clickCancelSN = () =>{
             $log.info('selectSerials Cancel Onclick');
             angular.element('#selectSerials').modal('hide');
-            if(this.isAllSelectedButton == true){
+            if(this.isAllSelectedButton == true && this.enableAutoSelected == true){
                     this.isAllSelectedButton = false;
             } 
         }
         this.clickSubmitSN= () =>{
             $log.info('selectSerials Submit Onclick');
             if (this.allowSubmit) {  //mob 4/1/16 #32255: Create NC only if SN selected
+                if(this.isAllSelectedButton == true && this.enableAutoSelected == true){
+                    this.isAllSelectedButton = false;
+                } 
+                this.enableAutoSelected = false;
                 let selectedSerials = [];
                 const selectedSerialNumbers = lodash.filter(
                     this.serialNumberList,
@@ -577,6 +591,7 @@ class AppController extends ComponentController {
                 dataService.getUser().getUserData().serials = selectedSerials;
                 dataService.getUser().getUserData().selectedSerialNums = this.serialNumberList;
                 this.hasSelectedSerials = true;
+                $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
                 this.$state.go('app.wostatus',{}, { reload: 'app.wostatus' });
                 angular.element('#selectSerials').modal('hide');
                 $('#woStatus').addClass('active');

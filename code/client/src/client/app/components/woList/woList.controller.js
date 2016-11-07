@@ -27,6 +27,7 @@ class WoListController extends ComponentController {
         this.childRowIndex=0;
         this.doNotUseDomainResultFlag = false;
         this.rowKey;
+        this.rowKeyToCollapse = -1;
         this.pageIndex=0;
 		this.dataService.returnLanguage();
         $("#woList").addClass("active");
@@ -36,7 +37,10 @@ class WoListController extends ComponentController {
         let frcPasswordChg = 0;
         frcPasswordChg = this.dataService.getUser().getUserData().setupObj.frcPasswordChg;
         this.checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element);
-        $timeout(function(){self.setLanguage();},2000);
+        $timeout(function(){
+            $element.trigger('UPDATE_HEADER_AND_FOOTER_LANGUAGE', {});
+            self.setLanguage();
+        },1500);
         this.setLanguage = () =>{
             this.vari = this.dataService.returnLanguage();
             this.wostatus = [
@@ -160,7 +164,21 @@ class WoListController extends ComponentController {
                 this.warehouserData =  temp["warehouser"];
                 this.lastOperationData =  temp["lastOperation"];
                 this.serialNumberData = temp["serialNumber"];
-                this.dateReleaseData =  temp["dateRelease"];
+                let date = new Date(temp["dateRelease"]);
+                this.dateReleaseData =  date;
+                switch (temp["workOrderStatus"]) {
+                    case "REL":
+                        temp["workOrderStatus"] = 0;
+                        break;
+                    case "WIP":
+                        temp["workOrderStatus"] = 1;
+                        break;
+                    case "CLS":
+                        temp["workOrderStatus"] = 2;
+                        break;
+                    case "Both":
+                        temp["workOrderStatus"] = 3;
+                }
                 this.workOrderStatusData =  temp["workOrderStatus"]? this.wostatus[temp["workOrderStatus"]] : this.wostatus[3];
 				this.domain.setFlag;                this.workordermru = this.dataService.getMRU().workorder; 
                 console.log(this.workordermru);       
@@ -248,8 +266,14 @@ class WoListController extends ComponentController {
                 // info.component.collapseAll(-1);
                 // this.rowKey = info.key;
                 // info.component.expandRow(info.key);
+                
+                if(this.rowKeyToCollapse != -1 && this.rowKeyToCollapse != info.key){
+                    info.component.collapseRow(this.rowKeyToCollapse);
+                    info.component.selectRows([info.key], false);
+                }
                 this.dataService.setSelectedRowKey(info.key);
                 this.dataService.setSelectedPageIndex(info.component.pageIndex());
+                this.rowKeyToCollapse = info.key;
             },
             onDisposing: (info) =>{
                 console.log("Grid State ",info.component.state());
@@ -376,7 +400,7 @@ class WoListController extends ComponentController {
                                 if(data.traceBySerialStatus == "T" && data.serialnum.length == 0){
                                     $element.trigger('WARN_USER', {});
                                 }else if(data.traceBySerialStatus == "F" && data.serialnum.length == 0){
-                                    
+                                    $element.trigger('DISABLE_TABS', {});
                                 }else{
                                     $element.trigger('SELECTSERIAL', {});
                                 }
@@ -477,7 +501,10 @@ class WoListController extends ComponentController {
                     // }
                 }
             }
-            
+            if(this.rowKeyToCollapse != this.rowKey){  
+                this.rowKeyToCollapse = this.rowKey;
+            }
+
             this.dataService.setSelectedRowKey(this.rowKey);
             this.dataService.setSelectedPageIndex(this.pageIndex);
             

@@ -7,7 +7,8 @@ class NonConformanceController extends ComponentController {
         super(name, dataService, $state, $q, $scope);
 
         $log.info('NonConformanceController Constructor for[', name, ']');
-
+        $('#nonconformance').addClass('active');
+        $('#woList,#woStatus,#tc,#ipInspection').removeClass('active');
         this.navigateToClosure = (nonconformanceListDto, taskPlanComplete, closureComments, originalClosureComments) => {
             $log.info('navigateToClosure: ', [nonconformanceListDto, taskPlanComplete, closureComments, originalClosureComments]);
             this.$state.go('app.nonconformance.ncclosure', { 
