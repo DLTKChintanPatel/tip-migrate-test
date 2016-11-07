@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AssetUsageSaveRequestListDTO;
 import com.tiptech.tipqaservices.dto.GtStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.GtStatusResponseDTO;
@@ -102,8 +103,13 @@ public class AssetManagementService {
                 resp.setToolNumDesc(tool.getToolNumDesc());
                 resp.setCalDueDate(tool.getCalDueDate());
                 resp.setGtStatusCode(tool.getGtStatusCode());
+                resp.setGtype(tool.getGtype());
+                resp.setStockRoom(tool.getStockRoom());
+                resp.setToolCriticalityCode(tool.getToolCriticalityCode());
+                resp.setPriority(tool.getPriority());
             }
         }
+        
         if (!validationResult.isEmpty()) {
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             resp.setMessage(validationResult);
@@ -203,7 +209,7 @@ public class AssetManagementService {
         return response;
     }
                                 
-    public StockRoomLocationResponseListDTO getStockRoomLocationsDTO(StockRoomLocationRequestDTO req) {
+    public StockRoomLocationResponseListDTO getStockRoomLocations(StockRoomLocationRequestDTO req) {
         StockRoomLocationResponseListDTO response = new StockRoomLocationResponseListDTO();
         StockRoomLocationResponseDTO stockRoomLocationDTO;
         List<GtLocation> stockRoomLocations = toolDAO.getStockRoomLoctions(req.getBusinessUnit(), req.getStockRoom(), req.getgType());
@@ -288,6 +294,10 @@ public class AssetManagementService {
         
         if (StringHelper.isNullorEmpty(asset.getStockRoomLocation())) {
             asset.setStockRoomLocation(gtMaster.getLocation());
+        }
+        
+        if (isNullorEmpty(asset.getGtStatusCode()) || "OE".equalsIgnoreCase(asset.getGtStatusCode())) {
+            asset.setGtStatusCode("IE");
         }
         
         //CheckIn=Update

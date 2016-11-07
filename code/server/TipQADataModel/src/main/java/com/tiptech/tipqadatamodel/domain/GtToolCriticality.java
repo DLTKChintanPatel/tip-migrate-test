@@ -13,7 +13,7 @@ public class GtToolCriticality implements java.io.Serializable {
     private long gtToolCriticalityPk;
     private String toolCriticalityCode;
     private String toolCriticalityDesc;
-    private String priority;
+    private long priority;
     private String RStatus;
     private String isDefault;
     private String businessUnit;
@@ -45,11 +45,11 @@ public class GtToolCriticality implements java.io.Serializable {
         this.toolCriticalityDesc = toolCriticalityDesc;
     }
 
-    public String getPriority() {
+    public long getPriority() {
         return priority;
     }
 
-    public void setPriority(String priority) {
+    public void setPriority(long priority) {
         this.priority = priority;
     }
 

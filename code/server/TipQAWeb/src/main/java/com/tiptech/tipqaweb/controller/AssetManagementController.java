@@ -17,6 +17,8 @@ import com.tiptech.tipqaservices.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
+import com.tiptech.tipqaservices.dto.StockRoomLocationRequestDTO;
+import com.tiptech.tipqaservices.dto.StockRoomLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
 import com.tiptech.tipqaservices.service.AssetManagementService;
@@ -148,6 +150,21 @@ public class AssetManagementController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtToolCriticalityResponseListDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/AssetManagement/getStockRoomLocations", method = RequestMethod.PUT)
+    public StockRoomLocationResponseListDTO getStockRoomLocations(StockRoomLocationRequestDTO req) {
+        StockRoomLocationResponseListDTO response = null;
+        try {
+             response = assetManagementService.getStockRoomLocations(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new StockRoomLocationResponseListDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(e.getMessage(), e);
