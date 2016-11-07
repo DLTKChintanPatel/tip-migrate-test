@@ -2,7 +2,7 @@
    <div class="row">
         <div class=" col-xs-10 h3 margin2 "  style="height: 28px" ng-attr-title="{{vm.vari[0].WORKLIST }}" ><p class="fixed-length" style="width:160px;">{{vm.vari[0].WORKLIST }}</p></div>
         <div class="col-xs-2" style="height: 28px" >
-            <button class="btn" style="margin:15px 50px;" type="submit" data-toggle="modal" data-target="#workListQuery" 
+            <button class="btn btn-default" style="margin:15px 50px;" type="submit" data-toggle="modal" data-target="#workListQuery" 
                     ng-disabled="" ng-click="vm.loadData()" ng-attr-title="{{vm.vari[0].QUERY }}"><div class="fixed-length" style="width: 65px;">{{vm.vari[0].QUERY }}</div></button>
         </div>
     </div>
@@ -36,9 +36,9 @@
                             <div class="col-sm-12 text-center">
                                 <!--<div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>-->
                                 <!--Injecting Grid Directive-->
-                                <button class="btn" type="button" ng-click="vm.clearFields()"
+                                <button class="btn btn-default" type="button" ng-click="vm.clearFields()"
                                 ng-attr-title="{{vm.vari[0].CLEAR }}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].CLEAR }}</div></button>
-                                <button class="btn" type="button" data-dismiss="modal"  
+                                <button class="btn btn-default" type="button" data-dismiss="modal"  
                                  ng-click="" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].CANCEL }}</div></button>
                                 <button class="btn btn-primary" type="button" data-dismiss="modal"
                                  ng-click="vm.search()" ng-attr-title="{{vm.vari[0].SEARCH }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SEARCH }} </div></button>
@@ -81,7 +81,7 @@
                        </div>
                        <div class='col-sm-6'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].WAREHOUSE }}"><div class="fixed-length woList-modal-label">{{vm.vari[0].WAREHOUSE }}</div></label>
-                                <input  ng-model ="vm.warehouserData" type="text" class="form-control" id="warehouse" >
+                                <input  ng-model ="vm.warehouseData" type="text" class="form-control" id="warehouse" >
                        </div>
                     </div>
                      <div class="row" style="margin: 20px auto 10px;">

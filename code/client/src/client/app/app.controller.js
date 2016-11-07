@@ -10,7 +10,7 @@ const REST = new WeakMap();
 
 class AppController extends ComponentController {
 
-    constructor($scope,$state,userService,dataService,$stateParams,$q,domain,$timeout) {
+    constructor($scope,$state,userService,dataService,$stateParams,$q,domain,$timeout, $element) {
 
         super('', dataService, $state, $q, $scope)
         REST.set(this, dataService);
@@ -113,9 +113,9 @@ class AppController extends ComponentController {
                 this.cleanData();
         });
         $(document).on('DISABLE_TABS', (e) => {
-                this.hasSelectedSerials = false;
+                this.hasSelectedSerials = true;
                 this.hasSerials = false;
-                $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
+                $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
         });
          $(document).on('SELECTSERIAL', (e) => {
                 // $('#selectSerials').modal('show');
@@ -419,9 +419,14 @@ class AppController extends ComponentController {
                     self.dataService.setMRU('workorder', woNumber.workOrder);
                      $("#txtworkOrder").css("border-color","rgb(102,175,233)");
                      this.MRUData = self.dataService.getMRU().workorder;
-                }
-                this.$state.go("app.wolist")
-                super.changes(data.data.workListResults);
+                }  
+                $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
+                this.hasSelectedSerials = false;
+                this.$state.go("app.wolist");
+                // this.$state.go('app.wolist',{}, { reload: 'app.wolist' });
+                // super.changes(data.data.workListResults);
+                this.hasSerials = false;
+                $element.trigger('LOAD_WOLIST', [data.data.workListResults]);
                 console.log("DATA FROM APP...............",data.data.workListResults);
                  
             }); 
@@ -434,6 +439,7 @@ class AppController extends ComponentController {
 
          this.warningYes =() =>{
              this.hasSelectedSerials = true;
+             $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
              angular.element('#warnEmptySerials').modal('hide');
              dataService.getUser().getUserData().serials = [];
              this.$state.go('app.wostatus');

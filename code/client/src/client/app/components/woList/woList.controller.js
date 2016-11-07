@@ -57,7 +57,7 @@ class WoListController extends ComponentController {
             this.workOrderData= "";
             this.factoryCodeData= "";
             this.currentOperationData= "";
-            this.warehouserData= "";
+            this.warehouseData= "";
             this.lastOperationData= "";
             this.serialNumberData= "";
             this.dateReleaseData= "";
@@ -65,9 +65,9 @@ class WoListController extends ComponentController {
 		}
 
         var self = this;
-        $scope.$on('CHANGE', function(event, args){
-                
-             let searchData = {
+        $(document).on('LOAD_WOLIST', (event, args) => {
+            this.rowKeyToCollapse = -1;            
+                let searchData = {
                     partNumber: "",
                     workOrder: "",
                     workCenter: "",
@@ -75,7 +75,7 @@ class WoListController extends ComponentController {
                     lastOperation:  "",                   
                     dateRelease: "",                   
                     factoryCode: "",
-                    warehouser: "",
+                    warehouse: "",
                     serialNumber: "",
                     workOrderStatus:"",
                     projectAccess: self.dataService.getUser().getUserData().projectAccess,
@@ -99,10 +99,10 @@ class WoListController extends ComponentController {
             self.findPageIndex(self.result);
             self.domain.setStoreData(searchData);
             self.result = self.domain.queryData["resultData"];
-            console.log("IN THE BEROADCAST ",self.result)
+            console.log("IN THE BEROADCAST ",self.result);
             self.fillData(self.result);
-            // $timeout(function(){self.fillData(self.result);},2000);
         });
+        
 
         $scope.$on('CLEANGRID', function(event, args){
             self.domain.setCleanStorage();
@@ -143,9 +143,10 @@ class WoListController extends ComponentController {
       //           columns: ['operationCode']                
       //   			};
             this.result = this.domain.queryData["resultData"];
-            if(!(this.result == undefined)){
+            if(!(this.result == undefined)){   
                 console.log("DOMAIN DATA.........",this.result);
                 this.rowKey = this.dataService.getSelectedRowKey();
+                this.rowKeyToCollapse = this.rowKey;
                 this.pageIndex = this.dataService.getSelectedPageIndex();
             }
 
@@ -161,7 +162,7 @@ class WoListController extends ComponentController {
                 this.workOrderData =  temp["workOrder"];
                 this.factoryCodeData =  temp["factoryCode"];
                 this.currentOperationData =  temp["currentOperation"];
-                this.warehouserData =  temp["warehouser"];
+                this.warehouseData =  temp["warehouse"];
                 this.lastOperationData =  temp["lastOperation"];
                 this.serialNumberData = temp["serialNumber"];
                 let date = new Date(temp["dateRelease"]);
@@ -186,7 +187,9 @@ class WoListController extends ComponentController {
 
 
         this.search = () => {
-           
+                $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
+                super.hasSelectedSerials = false;
+                // this.rowKeyToCollapse = -1;
                 let searchData = {
                     partNumber: this.partNumberData? this.partNumberData.toUpperCase() : this.partNumberData,
                     workOrder: this.workOrderData? this.workOrderData.toUpperCase() : this.workOrderData,
@@ -195,7 +198,7 @@ class WoListController extends ComponentController {
                     lastOperation:  this.lastOperationData? this.lastOperationData.toUpperCase() : this.lastOperationData,                   
                     dateRelease: this.dateReleaseData? this.dateReleaseData.getTime(): this.dateReleaseData,                  
                     factoryCode: this.factoryCodeData? this.factoryCodeData.toUpperCase() : this.factoryCodeData,
-                    warehouser: this.warehouserData? this.warehouserData.toUpperCase() : this.warehouserData,
+                    warehouse: this.warehouseData? this.warehouseData.toUpperCase() : this.warehouseData,
                     serialNumber: this.serialNumberData? this.serialNumberData.toUpperCase() : this.serialNumberData,
                     workOrderStatus: this.workOrderStatusData.code,
                     projectAccess: this.dataService.getUser().getUserData().projectAccess,
@@ -266,7 +269,8 @@ class WoListController extends ComponentController {
                 // info.component.collapseAll(-1);
                 // this.rowKey = info.key;
                 // info.component.expandRow(info.key);
-                
+                console.log("rowKeyToCollapse",this.rowKeyToCollapse);
+                console.log("rowKeyToCollapse",info.key);
                 if(this.rowKeyToCollapse != -1 && this.rowKeyToCollapse != info.key){
                     info.component.collapseRow(this.rowKeyToCollapse);
                     info.component.selectRows([info.key], false);
@@ -401,6 +405,7 @@ class WoListController extends ComponentController {
                                     $element.trigger('WARN_USER', {});
                                 }else if(data.traceBySerialStatus == "F" && data.serialnum.length == 0){
                                     $element.trigger('DISABLE_TABS', {});
+                                    $state.go('app.wostatus');
                                 }else{
                                     $element.trigger('SELECTSERIAL', {});
                                 }
