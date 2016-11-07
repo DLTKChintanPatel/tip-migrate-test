@@ -57,12 +57,13 @@ public class AssetManagementController {
     }
     
     @RequestMapping(value = "/AssetManagement/updateLocations", method = RequestMethod.PUT)
-    public AssetSaveResponseDTO updateLocations(AssetSaveRequestListDTO req) {
-        AssetSaveResponseDTO response = null;
+    public AssetSaveResponseDTO updateLocations(@RequestBody AssetSaveRequestListDTO req) {
+        AssetSaveResponseDTO response;
         try {
              response = assetManagementService.updateAssetLocations(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(e.getMessage(), e);
@@ -118,7 +119,7 @@ public class AssetManagementController {
     }
     
     @RequestMapping(value = "/AssetManagement/getGtStatuses", method = RequestMethod.PUT)
-    public GtStatusResponseListDTO getGtStatuses(GtStatusRequestDTO req) {
+    public GtStatusResponseListDTO getGtStatuses(@RequestBody GtStatusRequestDTO req) {
         GtStatusResponseListDTO response = null;
         try {
              response = assetManagementService.getGtStatuses(req);
@@ -132,7 +133,7 @@ public class AssetManagementController {
     }
                         
     @RequestMapping(value = "/AssetManagement/getGtToolCriticalities", method = RequestMethod.PUT)
-    public GtToolCriticalityResponseListDTO getGtToolCriticalities(GtToolCriticalityRequestDTO req) {
+    public GtToolCriticalityResponseListDTO getGtToolCriticalities(@RequestBody GtToolCriticalityRequestDTO req) {
         GtToolCriticalityResponseListDTO response = null;
         try {
              response = assetManagementService.getGtToolCriticalities(req);

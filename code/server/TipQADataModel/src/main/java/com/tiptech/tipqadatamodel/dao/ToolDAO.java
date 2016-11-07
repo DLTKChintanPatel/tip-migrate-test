@@ -84,7 +84,7 @@ public class ToolDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
 	//mob 10/31/2016 #32049: Added toolType and stockRoom
         if (!isNull(toolType)) {
-            cr.add(Restrictions.eq("toolType", toolType));
+            cr.add(Restrictions.eq("gtype", toolType));
         }
 	if (!isNull(stockRoom)) {
             cr.add(Restrictions.eq("stockRoom", stockRoom));

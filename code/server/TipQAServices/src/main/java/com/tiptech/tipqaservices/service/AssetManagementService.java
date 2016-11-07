@@ -244,14 +244,14 @@ public class AssetManagementService {
         gtMaster.setEscTransLoginid(null);
         
         if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE) {
-            gtMaster.setLocation(!asset.getLocationCode().isEmpty() ? asset.getLocationCode() : gtMaster.getLocationCode());
+            gtMaster.setLocationCode(!asset.getLocationCode().isEmpty() ? asset.getLocationCode() : gtMaster.getLocationCode());
             gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster));
             gtMaster.setEscCalibLoginid(null);
             gtMaster.setCalDueDate(null);
             gtMaster.setRecalcCalDue("F");
         }
         else if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE) {
-            gtMaster.setLocation(asset.getStockRoomLocation());
+            gtMaster.setLocation(!asset.getStockRoomLocation().isEmpty() ? asset.getStockRoomLocation() : gtMaster.getLocation());
             gtMaster.setLastActivityDate(currentDBDate);
             gtMaster.setToolCriticalityCode(asset.getToolCriticality());
             gtMaster.setPriority(asset.getPriority());
