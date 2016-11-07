@@ -603,12 +603,12 @@ public class ValidationService {
             String toolNum, String toolType, ASSET_TRANSACTION_TYPE assetTranType, String msgExt) throws InstantiationException, IllegalAccessException {
     
         ResultAndMessage resultPair = new ResultAndMessage();
-        Class<T> gtObj = toolDAO.getGtObject(classType, toolNum, toolType, asset.getBusinessUnit());
+        T gtObj = toolDAO.getGtObject(classType, toolNum, toolType, asset.getBusinessUnit());
         resultPair.isSuccessful = isNull(gtObj);
 	if (!resultPair.isSuccessful) {
             //get the out employee via reflection
             BeanWrapper brToolUse = new BeanWrapperImpl(gtObj);
-            java.beans.PropertyDescriptor pd = brToolUse.getPropertyDescriptor("outEmployeee");
+            java.beans.PropertyDescriptor pd = brToolUse.getPropertyDescriptor("outEmployee");
             Object outEmployeeeVal = brToolUse.getPropertyValue(pd.getName());
             if (assetTranType.equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE)) {
                 resultPair.message = String.format(CHK_TOOL_AVAILAIBLE, msgExt, toolNum, outEmployeeeVal);

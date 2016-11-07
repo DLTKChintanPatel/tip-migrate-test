@@ -27,6 +27,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AssetUsageSaveRequestListDTO;
 import com.tiptech.tipqaservices.dto.GtStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.GtStatusResponseDTO;
@@ -120,7 +121,11 @@ public class AssetManagementService {
     public AssetSaveResponseDTO updateAssetLocations(AssetSaveRequestListDTO req) throws Exception {
         AssetSaveResponseDTO assetSave = new AssetSaveResponseDTO();
         for(AssetSaveRequestDTO asset : req.getSaveRequests()) {
+            asset.setGtStatusCode("IE");
             checkInAsset(asset);
+            
+            asset.setGtStatusCode("OE");
+            checkOutAsset(asset);
 	}
         
         /** TODO!!! Set the result (Boolean flag and message) from an error if any during save. */
@@ -257,6 +262,10 @@ public class AssetManagementService {
 	String toolType = gtMaster.getGtype();
 	String stockRoom = gtMaster.getStockRoom();
 
+        if (StringHelper.isNullorEmpty(asset.getStockRoomLocation())) {
+            asset.setStockRoomLocation(gtMaster.getLocation());
+        }
+        
         //CheckOut = Insert
         insertOrUpdateGtToolUse(asset, toolType, stockRoom, EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
 					
@@ -276,7 +285,11 @@ public class AssetManagementService {
 	GtMaster gtMaster = toolDAO.getGtMaster(asset.getToolNum(), asset.getBusinessUnit(), null, null);
 	String toolType = gtMaster.getGtype();
 	String stockRoom = gtMaster.getStockRoom();
-
+        
+        if (StringHelper.isNullorEmpty(asset.getStockRoomLocation())) {
+            asset.setStockRoomLocation(gtMaster.getLocation());
+        }
+        
         //CheckIn=Update
         insertOrUpdateGtToolUse(asset, toolType, stockRoom, EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE);
         
@@ -316,7 +329,7 @@ public class AssetManagementService {
             gtMaster.setLocation(!asset.getStockRoomLocation().isEmpty() ? asset.getStockRoomLocation() : gtMaster.getLocation());
             gtMaster.setLastActivityDate(currentDBDate);
             gtMaster.setToolCriticalityCode(asset.getToolCriticality());
-            gtMaster.setPriority(asset.getPriority());
+            gtMaster.setPriority(!isNull(asset.getPriority()) ? asset.getPriority() : gtMaster.getPriority());
         }
         toolDAO.saveGtMaster(gtMaster);
     }

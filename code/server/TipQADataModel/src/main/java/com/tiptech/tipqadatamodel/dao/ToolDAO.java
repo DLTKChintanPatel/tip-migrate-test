@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -219,14 +220,14 @@ public class ToolDAO extends BaseDAO {
     } 
     
     //Dynamically creates the object for a given class, populates, and returns
-    public <T> Class<T> getGtObject(Class<T> classType, String toolNum, String toolType, String businessUnit) throws InstantiationException, IllegalAccessException {
+    public <T> T getGtObject(Class<T> classType, String toolNum, String toolType, String businessUnit) throws InstantiationException, IllegalAccessException {
 	Session session = sessionFactory.getCurrentSession();
 	Criteria cr = session.createCriteria(classType);
 	cr.add(Restrictions.eq("businessUnit", businessUnit));
 	cr.add(Restrictions.eq("toolNum", toolNum));
 	cr.add(Restrictions.eq("gtype", toolType));
 	cr.add(Restrictions.eq("toolNumStatus", "O"));
-	Class<T> gtObj = (Class<T>) cr.uniqueResult();
+	T gtObj = (T) cr.uniqueResult();
 	return gtObj;
     }
     
@@ -249,16 +250,16 @@ public class ToolDAO extends BaseDAO {
         sql.append("  and GT_MASTER.GTYPE = :GTYPE ");
         sql.append("  and GT_MASTER.STOCK_ROOM = :STOCK_ROOM ");
         sql.append("  and GT_MASTER.BUSINESS_UNIT =:BU ");
-        sql.append("  and GT_STATUS.PREVENT_TRANS_CHK_OUT = \"T\" ");
+        sql.append("  and GT_STATUS.PREVENT_TRANS_CHK_OUT = 'T' ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("TOOL_NUM", toolNum);
         query.setParameter("GTYPE", toolType);
         query.setParameter("STOCK_ROOM", stockRoom);
         query.setParameter("BU", businessUnit);
-        int count = (int) query.uniqueResult();
+        BigDecimal count = (BigDecimal) query.uniqueResult();
         
-        return (count > 0);
+        return (count.intValue() > 0);
     }
     
     public List<GtPreventMaintenance> getGtPMs(String toolNum, String businessUnit, String intervalType, String pmType) {

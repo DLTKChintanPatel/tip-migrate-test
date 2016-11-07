@@ -37,7 +37,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class AssetManagementController {
     
-    final static Logger logger = LogManager.getLogger(IPInspectionController.class);
+    final static Logger logger = LogManager.getLogger(AssetManagementController.class);
 
     @Autowired
     AssetManagementService assetManagementService;

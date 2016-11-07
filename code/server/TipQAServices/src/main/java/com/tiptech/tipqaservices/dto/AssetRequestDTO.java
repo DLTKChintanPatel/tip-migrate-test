@@ -17,6 +17,8 @@ public class AssetRequestDTO extends BaseRequestDTO {
     private ASSET_TRANSACTION_TYPE transactionType;
     private String toolNum;
     private String requestingEmployee;
+    private String loginId;
+    private String requestingPassword;
 
     public ASSET_TRANSACTION_TYPE getTransactionType() {
         return transactionType;
@@ -40,6 +42,22 @@ public class AssetRequestDTO extends BaseRequestDTO {
 
     public void setRequestingEmployee(String requestingEmployee) {
         this.requestingEmployee = requestingEmployee;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getRequestingPassword() {
+        return requestingPassword;
+    }
+
+    public void setRequestingPassword(String requestingPassword) {
+        this.requestingPassword = requestingPassword;
     }
     
 }
