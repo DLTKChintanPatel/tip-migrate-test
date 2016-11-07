@@ -10,12 +10,15 @@ import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.AssetResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetSaveRequestListDTO;
 import com.tiptech.tipqaservices.dto.AssetSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AssetUsageSaveRequestListDTO;
 import com.tiptech.tipqaservices.dto.GtStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.GtStatusResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
 import com.tiptech.tipqaservices.service.AssetManagementService;
 import com.tiptech.tipqaservices.service.LocationService;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -49,6 +52,7 @@ public class AssetManagementController {
              response = locationCodeService.getLocationCodes(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new LocationCodeResponseListDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(e.getMessage(), e);
@@ -83,6 +87,7 @@ public class AssetManagementController {
              response = assetManagementService.getAsset(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(e.getMessage(), e);
@@ -97,6 +102,7 @@ public class AssetManagementController {
              response = assetManagementService.checkOutAssets(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(e.getMessage(), e);
@@ -111,6 +117,7 @@ public class AssetManagementController {
              response = assetManagementService.checkInAssets(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(e.getMessage(), e);
@@ -125,6 +132,7 @@ public class AssetManagementController {
              response = assetManagementService.getGtStatuses(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtStatusResponseListDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(e.getMessage(), e);
@@ -139,6 +147,37 @@ public class AssetManagementController {
              response = assetManagementService.getGtToolCriticalities(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtToolCriticalityResponseListDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/AssetManagement/getWorkOrderOperations", method = RequestMethod.PUT)
+    public WorkOrderOperationResponseListDTO getWorkOrderOperations(@RequestBody WorkOrderOperationRequestDTO req) {
+        WorkOrderOperationResponseListDTO response = null;
+        try {
+             response = assetManagementService.getWorkOrderOperations(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new WorkOrderOperationResponseListDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/AssetManagement/updateAssetsUsageWO", method = RequestMethod.PUT)
+    public AssetSaveResponseDTO updateAssetsUsageWO(@RequestBody AssetUsageSaveRequestListDTO req) {
+        AssetSaveResponseDTO response = null;
+        try {
+             response = assetManagementService.updateAssetUsageWOs(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(e.getMessage(), e);

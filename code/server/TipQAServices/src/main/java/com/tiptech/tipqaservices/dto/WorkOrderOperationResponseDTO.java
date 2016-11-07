@@ -15,8 +15,8 @@ public class WorkOrderOperationResponseDTO extends BaseDTO {
     
     private String workOrder;
     private String operationCode;
-    private int stepOrder;
-    private int subStepOrder;
+    private long stepOrder;
+    private long stepOrderSub;
 
     public String getWorkOrder() {
         return workOrder;
@@ -34,20 +34,20 @@ public class WorkOrderOperationResponseDTO extends BaseDTO {
         this.operationCode = operationCode;
     }
 
-    public int getStepOrder() {
+    public long getStepOrder() {
         return stepOrder;
     }
 
-    public void setStepOrder(int stepOrder) {
+    public void setStepOrder(long stepOrder) {
         this.stepOrder = stepOrder;
     }
 
-    public int getSubStepOrder() {
-        return subStepOrder;
+    public long getStepOrderSub() {
+        return stepOrderSub;
     }
 
-    public void setSubStepOrder(int subStepOrder) {
-        this.subStepOrder = subStepOrder;
+    public void setStepOrderSub(long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
     }
 
     

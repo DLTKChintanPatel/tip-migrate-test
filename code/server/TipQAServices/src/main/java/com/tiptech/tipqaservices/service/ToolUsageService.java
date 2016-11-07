@@ -70,6 +70,16 @@ public class ToolUsageService {
         return null;
     }
     
+    //mob 11/6/2016 #32049
+    public RecordToolUsageResponseDTO updateToolUsageWO(RecordToolUsageRequestDTO req) throws Exception {
+        req.setModule("GT");        
+        update(ToolUpdateType.Inspection, req);            
+        RecordToolUsageResponseDTO resp = new RecordToolUsageResponseDTO();
+        resp.setIsMasterUdpated(req.getIsMasterUpdated());
+        
+        return resp;
+    }    
+
     private void update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception{
         writeNewToolUsageRecord(req);
         GtMaster gtMaster = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);

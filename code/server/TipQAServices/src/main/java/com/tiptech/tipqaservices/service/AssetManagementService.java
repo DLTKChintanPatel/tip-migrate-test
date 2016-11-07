@@ -6,6 +6,8 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
@@ -25,15 +27,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
+import com.tiptech.tipqaservices.dto.AssetUsageSaveRequestListDTO;
 import com.tiptech.tipqaservices.dto.GtStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.GtStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStatusResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
+import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordToolUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationRequestDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationResponseListDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -62,6 +70,12 @@ public class AssetManagementService {
 
     @Autowired
     private ValidationService validationService;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private ToolUsageService toolUsageService;
     
     /**
      *
@@ -93,6 +107,7 @@ public class AssetManagementService {
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             resp.setMessage(validationResult);
         }
+
         return resp;
     }
 
@@ -144,52 +159,99 @@ public class AssetManagementService {
         return assetSave;
     }
 				
-    // This method returns the list of GT Statuses for the drop-down in Asset Management screens.
     public GtStatusResponseListDTO getGtStatuses(GtStatusRequestDTO  req) {
         GtStatusResponseListDTO response = new GtStatusResponseListDTO();
         GtStatusResponseDTO gtStatusDTO;
         List<GtStatus> gtStatuses = toolDAO.getGtStatuses(req.getBusinessUnit());
-        List<GtStatusResponseDTO> gtStatusList = new ArrayList(gtStatuses.size());
+        List<GtStatusResponseDTO> gtStatusListDTO = new ArrayList(gtStatuses.size());
         for (GtStatus gtStatus : gtStatuses) {
             gtStatusDTO = new GtStatusResponseDTO();
             PropertyHelper.copyProperties(gtStatus, gtStatusDTO);
-            gtStatusList.add(gtStatusDTO);
+            gtStatusDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            gtStatusListDTO.add(gtStatusDTO);
         }
-        response.setStatuses(gtStatusList);
+        response.setStatuses(gtStatusListDTO);
+        if (!gtStatusListDTO.isEmpty()) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+
         return response;
     }
     
-    // This method returns the list of GT Tool Criticalities for the drop-down in Asset Management screens.
     public GtToolCriticalityResponseListDTO getGtToolCriticalities(GtToolCriticalityRequestDTO req) {
         GtToolCriticalityResponseListDTO response = new GtToolCriticalityResponseListDTO();
 
         GtToolCriticalityResponseDTO gtToolCriticalityDTO;
         List<GtToolCriticality> gtToolCriticalities = toolDAO.gtToolCriticalities(req.getBusinessUnit());
-        List<GtToolCriticalityResponseDTO> gtToolCriticalityList = new ArrayList(gtToolCriticalities.size());
+        List<GtToolCriticalityResponseDTO> gtToolCriticalityListDTO = new ArrayList(gtToolCriticalities.size());
         for (GtToolCriticality gtToolCriticality : gtToolCriticalities) {
             gtToolCriticalityDTO = new GtToolCriticalityResponseDTO();
             PropertyHelper.copyProperties(gtToolCriticality, gtToolCriticalityDTO);
-            gtToolCriticalityList.add(gtToolCriticalityDTO);
+            gtToolCriticalityDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            gtToolCriticalityListDTO.add(gtToolCriticalityDTO);
         }
-        response.setToolCriticalities(gtToolCriticalityList);
+        response.setToolCriticalities(gtToolCriticalityListDTO);
+        if (!gtToolCriticalityListDTO.isEmpty()) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+
         return response;
     }
                                 
-    // This method returns the list of Stock Room Locations for the drop-down in Asset Management screens.
     public StockRoomLocationResponseListDTO getStockRoomLocationsDTO(StockRoomLocationRequestDTO req) {
         StockRoomLocationResponseListDTO response = new StockRoomLocationResponseListDTO();
         StockRoomLocationResponseDTO stockRoomLocationDTO;
         List<GtLocation> stockRoomLocations = toolDAO.getStockRoomLoctions(req.getBusinessUnit(), req.getStockRoom(), req.getgType());
-        List<StockRoomLocationResponseDTO> stockRoomLocationList = new ArrayList(stockRoomLocations.size());
+        List<StockRoomLocationResponseDTO> stockRoomLocationListDTO = new ArrayList(stockRoomLocations.size());
         for (GtLocation stockRoomLocation : stockRoomLocations) {
             stockRoomLocationDTO = new StockRoomLocationResponseDTO();
             PropertyHelper.copyProperties(stockRoomLocation, stockRoomLocationDTO);
-            stockRoomLocationList.add(stockRoomLocationDTO);
+            stockRoomLocationDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            stockRoomLocationListDTO.add(stockRoomLocationDTO);
         }
-        response.setStockRoomLocations(stockRoomLocationList);
+        response.setStockRoomLocations(stockRoomLocationListDTO);
+        if (!stockRoomLocationListDTO.isEmpty()) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+
         return response;
     }
-                                
+    
+    public WorkOrderOperationResponseListDTO getWorkOrderOperations(WorkOrderOperationRequestDTO req) {
+        WorkOrderOperationResponseListDTO response = new WorkOrderOperationResponseListDTO();
+        WorkOrderOperationResponseDTO woOperationDTO;
+        List<GWorkOrderOperationSteps> woOperations = workOrderDAO.getGWorkOrderOperationSteps(req.getWorkOrder(), req.getBusinessUnit());
+        List<WorkOrderOperationResponseDTO> woOperationListDTO = new ArrayList(woOperations.size());
+        for (GWorkOrderOperationSteps woOperation : woOperations) {
+            woOperationDTO = new WorkOrderOperationResponseDTO();
+            PropertyHelper.copyProperties(woOperation, woOperationDTO);
+            woOperationDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            woOperationListDTO.add(woOperationDTO);
+        }
+        response.setWorkOrderOperations(woOperationListDTO);
+        if (!woOperationListDTO.isEmpty()) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        
+        return response;
+    }
+        
+    public AssetSaveResponseDTO updateAssetUsageWOs(AssetUsageSaveRequestListDTO req) throws Exception {
+        AssetSaveResponseDTO saveUsageResponse = new AssetSaveResponseDTO();
+        RecordToolUsageResponseDTO usageResp;
+        Boolean result = false;
+        for(RecordToolUsageRequestDTO usageReq : req.getAssetUsages()) {
+            usageResp = toolUsageService.updateToolUsageWO(usageReq);
+            if (!result) {
+                result = usageResp.getIsMasterUdpated();
+                saveUsageResponse.setIsAssetUpdated(result);
+                saveUsageResponse.setMessage(usageResp.getMessage());
+            }
+	}
+        
+        return saveUsageResponse;
+    }
+
     private void checkOutAsset(AssetSaveRequestDTO asset) throws Exception {
 	GtMaster gtMaster = toolDAO.getGtMaster(asset.getToolNum(), asset.getBusinessUnit(), null, null);
 	String toolType = gtMaster.getGtype();
@@ -276,6 +338,7 @@ public class AssetManagementService {
                 escCalDate = dateUtils.addDay(escCalDate, escNotifyTran);
             }
         }
+
         return escCalDate;
     }
     
@@ -338,7 +401,8 @@ public class AssetManagementService {
                 resultDueDate = currentDBDate;
             }
         }
+
         return resultDueDate;
     }
-        
+
 }
