@@ -1,0 +1,6 @@
+Steps to define the new language file:
+a. go to the {Tomcat Dir}/TipQAWeb/WEB-INF/lang folder
+b. create the new file named language.properties.EXTENTION (Replace the EXTENTION word with JAVA Locale for specific language i.e. for English (United States) ".en_US")
+c. copy all the properties from language.properties.en_US file to new created file
+d. it will contain KEY, VALUE pairs. DO NOT CHNAGE THE KEY. ONLY MAKE CHNAGES IN THE VALUE AS PER YOUR PREFERED LANGUAGE
+e. put this new file at the same place as in the language.properties.en_US
