@@ -104,16 +104,14 @@
                 <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.loginId }}" style="width:60px; border-right: thin solid #0f2438;">{{vm.userObj.loginId}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnit }}" style="width:40px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnit}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnitDesc }}"  style="width:200px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnitDesc }}</div>
             
         </div>
-        <div class="col-sm-5" style="margin-top: 8px; padding: 5px 0px;">
+        <div class="col-sm-8" style="margin-top: 8px; padding: 5px 0px;">
              <!--<input type="button" value ="Serail Numbers" class="btn btn-default" ng-click="" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}" style="padding: 13px 14px;margin:2px 1px;">-->
-             <button type="submit" id="serialNumbers" ng-disabled="vm.hasSerials == false" ng-click="vm.openSelectSerials()" data-target="#selectSerials" class="btn" ng-attr-title="{{vm.vari[0].SERIAL_NUMBERS }}" style="width:138px; height:38px; font-size: 12px;"><div class="fixed-length"> {{vm.vari[0].SERIAL_NUMBERS }}</div></button>
-             <button type="submit"  id="changeLang"  ng-click="vm.changeLANG()" data-target="#selectLang"  class="btn"  ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}" style="width:138px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].SELECT_LANGUAGE }}</div></button>
-             <button type="submit" id="changeBU" ng-click="vm.changeBU()" data-target="#selectBU"  class="btn"  ng-attr-title="{{vm.vari[0].SELECT_BUSINESS_UNIT }}"  style="width:138px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].SELECT_BUSINESS_UNIT }}</div></button>
-        </div>
-        <div class="col-sm-3" style="margin-top: 8px; padding: 5px 0px; text-align:right">
+             <button type="submit" id="serialNumbers" ng-disabled="vm.hasSerials == false" ng-click="vm.openSelectSerials()" data-target="#selectSerials" class="btn" ng-attr-title="{{vm.vari[0].SERIAL_NUMBERS }}" style="width:132px; height:38px; font-size: 12px;"><div class="fixed-length"> {{vm.vari[0].SERIAL_NUMBERS }}</div></button>
+             <button type="submit"  id="changeLang"  ng-click="vm.changeLANG()" data-target="#selectLang"  class="btn"  ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}" style="width:132px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].SELECT_LANGUAGE }}</div></button>
+             <button type="submit" id="changeBU" ng-click="vm.changeBU()" data-target="#selectBU"  class="btn"  ng-attr-title="{{vm.vari[0].SELECT_BUSINESS_UNIT }}"  style="width:132px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].SELECT_BUSINESS_UNIT }}</div></button>
              
-             <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style="width:105px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].CHANGE_PASSWORD }}</div></button>
-             <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn" ng-attr-title="{{vm.vari[0].LOGOUT }}" style="margin-right: 10px; width:105px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].LOGOUT }}</div></button>
+             <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style="width:132px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].CHANGE_PASSWORD }}</div></button>
+             <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn" ng-attr-title="{{vm.vari[0].LOGOUT }}" style="margin-right: 10px; width:130px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].LOGOUT }}</div></button>
 
         </div>
     </div>
