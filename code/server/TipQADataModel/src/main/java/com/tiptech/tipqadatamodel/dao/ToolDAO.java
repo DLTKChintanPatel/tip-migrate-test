@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -77,16 +78,6 @@ public class ToolDAO extends BaseDAO {
         return gtType; 
     }
 
-//    public GtMaster getGtMaster(String toolNum, String businessUnit) {
-//        Session session = sessionFactory.getCurrentSession();
-//        Criteria cr = session.createCriteria(GtMaster.class);
-//        cr.add(Restrictions.eq("businessUnit", businessUnit));
-//        cr.add(Restrictions.eq("toolNum", toolNum));
-//        cr.add(Restrictions.eq("RStatus", "A"));
-//        GtMaster gtMaster = (GtMaster) cr.uniqueResult();
-//        return gtMaster;         
-//    }
-    
     public GtMaster getGtMaster(String toolNum, String businessUnit, String toolType, String stockRoom) {
         Session session = sessionFactory.getCurrentSession();
 	Criteria cr = session.createCriteria(GtMaster.class);
@@ -219,15 +210,52 @@ public class ToolDAO extends BaseDAO {
         
     } 
     
+//    //Dynamically creates the object for a given class, populates, and returns
+//    public <T> T getGtObject(Class<T> classType, String toolNum, String toolType, String businessUnit) throws InstantiationException, IllegalAccessException {
+//	Session session = sessionFactory.getCurrentSession();
+//	Criteria cr = session.createCriteria(classType);
+//	cr.add(Restrictions.eq("businessUnit", businessUnit));
+//	cr.add(Restrictions.eq("toolNum", toolNum));
+//	cr.add(Restrictions.eq("gtype", toolType));
+//        cr.add(Restrictions.eq("toolNumStatus", "O"));
+//	T gtObj = (T) cr.uniqueResult();
+//	return gtObj;
+//    }
+    
     //Dynamically creates the object for a given class, populates, and returns
-    public <T> T getGtObject(Class<T> classType, String toolNum, String toolType, String businessUnit) throws InstantiationException, IllegalAccessException {
-	Session session = sessionFactory.getCurrentSession();
-	Criteria cr = session.createCriteria(classType);
-	cr.add(Restrictions.eq("businessUnit", businessUnit));
-	cr.add(Restrictions.eq("toolNum", toolNum));
-	cr.add(Restrictions.eq("gtype", toolType));
-        cr.add(Restrictions.eq("toolNumStatus", "O"));
-	T gtObj = (T) cr.uniqueResult();
+    public <T> T getGtUseObject(Class<T> classType, String toolNum, String toolType, String businessUnit) throws InstantiationException, IllegalAccessException {
+        String tableName = null;
+        T gtObj = null;
+        switch (classType.getSimpleName()) {
+            case "GtToolUse": 
+                tableName = "GT_TOOL_USE";
+                break;
+            case "GtVendUse": 
+                tableName = "GT_VEND_USE";
+                break;
+            case "GtTransUse": 
+                tableName = "GT_TRANS_USE";
+                break;
+            case "GtCustUse": 
+                tableName = "GT_CUST_TRANS";
+                break;
+        }
+        if (!StringHelper.isNullorEmpty(tableName)) {
+            StringBuilder sql = new StringBuilder(2048);
+            sql.append(String.format("select * from %s G ", tableName));
+            sql.append("where TOOL_NUM = :TOOL_NUM and BUSINESS_UNIT = :BUSINESS_UNIT and GTYPE = :GTYPE ");
+            sql.append(" and TOOL_USE_SN = ");
+            sql.append(String.format(" (select max(TOOL_USE_SN) from %s ", tableName));
+            sql.append("  where TOOL_NUM = G.TOOL_NUM and BUSINESS_UNIT = G.BUSINESS_UNIT and GTYPE = G.GTYPE) ");
+
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.addEntity(classType);
+            query.setParameter("TOOL_NUM", toolNum);
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("GTYPE", toolType);
+            gtObj = (T) query.uniqueResult();
+        }
 	return gtObj;
     }
     
@@ -324,22 +352,4 @@ public class ToolDAO extends BaseDAO {
         return stockRoomLoctions;     
     }
 
-    public Boolean checkToolAlreadyIn(String toolNum, String businessUnit) {
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("select * from GT_TOOL_USE G ");
-        sql.append("where TOOL_NUM = :TOOL_NUM and BUSINESS_UNIT = :BUSINESS_UNIT ");
-        sql.append(" and TOOL_USE_SN = ");
-        sql.append(" (select max(TOOL_USE_SN) from GT_TOOL_USE ");
-        sql.append("  where TOOL_NUM = G.TOOL_NUM and BUSINESS_UNIT = G.BUSINESS_UNIT) ");
-
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        //query.addEntity(GtToolUse.class);
-        query.setParameter("TOOL_NUM", toolNum);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        Object[] obj  = (Object[])query.uniqueResult();
-        Boolean response = !isNull(obj);
-        
-        return response;
-    }
 }
