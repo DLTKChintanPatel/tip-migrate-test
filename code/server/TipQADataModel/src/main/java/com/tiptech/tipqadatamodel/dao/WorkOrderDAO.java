@@ -13,7 +13,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -28,6 +27,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class WorkOrderDAO extends BaseDAO {
 
+    final static Logger logger = LogManager.getLogger(WorkOrderDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -71,29 +72,32 @@ public class WorkOrderDAO extends BaseDAO {
         List<WorkListResults> response = new ArrayList();
         
         if (businessUnit != null){
+            
+            StringBuilder rvSubQuery = new StringBuilder(200)
+                    .append("WITH RV AS\n")
+                    .append("  (SELECT BUSINESS_UNIT,\n")
+                    .append("    WORK_ORDER,\n")
+                    .append("    MAX(STEP_SN) AS STEP_SN\n")
+                    .append("  FROM G_WORK_ORDER_OPERATION_STEPS A1\n")
+                    .append("  WHERE R_STATUS    = 'A'\n")
+                    .append("  AND BUSINESS_UNIT = :businessUnit\n")
+                    .append("  AND ROUTE_REV    <=\n")
+                    .append("    (SELECT MAX(ROUTE_REV)\n")
+                    .append("    FROM G_WORK_ORDER_OPERATION_STEPS A2\n")
+                    .append("    WHERE A1.WORK_ORDER   = A2.WORK_ORDER\n")
+                    .append("    AND A1.BUSINESS_UNIT  = A2.BUSINESS_UNIT\n")
+                    .append("    AND A1.STEP_ORDER     = A2.STEP_ORDER\n")
+                    .append("    AND A1.STEP_ORDER_SUB = A2.STEP_ORDER_SUB\n")
+                    .append("    )\n")
+                    .append("  GROUP BY BUSINESS_UNIT,\n")
+                    .append("    WORK_ORDER,\n")
+                    .append("    GROUP_ID\n")
+                    .append("  )");
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
             
             if((ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) && (workCenter != null || currentOperation != null || lastOperation != null)){
-                sql.append("WITH RV AS\n" +
-                "  (SELECT BUSINESS_UNIT,\n" +
-                "    WORK_ORDER,\n" +
-                "    MAX(STEP_SN) AS STEP_SN\n" +
-                "  FROM G_WORK_ORDER_OPERATION_STEPS A1\n" +
-                "  WHERE R_STATUS    = 'A'\n" +
-                "  AND BUSINESS_UNIT = :businessUnit\n" +
-                "  AND ROUTE_REV    <=\n" +
-                "    (SELECT MAX(ROUTE_REV)\n" +
-                "    FROM G_WORK_ORDER_OPERATION_STEPS A2\n" +
-                "    WHERE A1.WORK_ORDER   = A2.WORK_ORDER\n" +
-                "    AND A1.BUSINESS_UNIT  = A2.BUSINESS_UNIT\n" +
-                "    AND A1.STEP_ORDER     = A2.STEP_ORDER\n" +
-                "    AND A1.STEP_ORDER_SUB = A2.STEP_ORDER_SUB\n" +
-                "    )\n" +
-                "  GROUP BY BUSINESS_UNIT,\n" +
-                "    WORK_ORDER,\n" +
-                "    GROUP_ID\n" +
-                "  )");
+                sql.append(rvSubQuery.toString());
             }
 
             sql.append("SELECT G.WORK_ORDER,\n" +
@@ -201,25 +205,7 @@ public class WorkOrderDAO extends BaseDAO {
             {  
                     sql.append("AND EXISTS\n ("); 
                      if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                        sql.append("WITH RV AS\n" +
-                        "  (SELECT BUSINESS_UNIT,\n" +
-                        "    WORK_ORDER,\n" +
-                        "    MAX(STEP_SN) AS STEP_SN\n" +
-                        "  FROM G_WORK_ORDER_OPERATION_STEPS A1\n" +
-                        "  WHERE R_STATUS    = 'A'\n" +
-                        "  AND BUSINESS_UNIT = :businessUnit\n" +
-                        "  AND ROUTE_REV    <=\n" +
-                        "    (SELECT MAX(ROUTE_REV)\n" +
-                        "    FROM G_WORK_ORDER_OPERATION_STEPS A2\n" +
-                        "    WHERE A1.WORK_ORDER   = A2.WORK_ORDER\n" +
-                        "    AND A1.BUSINESS_UNIT  = A2.BUSINESS_UNIT\n" +
-                        "    AND A1.STEP_ORDER     = A2.STEP_ORDER\n" +
-                        "    AND A1.STEP_ORDER_SUB = A2.STEP_ORDER_SUB\n" +
-                        "    )\n" +
-                        "  GROUP BY BUSINESS_UNIT,\n" +
-                        "    WORK_ORDER,\n" +
-                        "    GROUP_ID\n" +
-                        "  )");  
+                         sql.append(rvSubQuery.toString());
                      }
             
             if(workCenter != null){
@@ -324,7 +310,6 @@ public class WorkOrderDAO extends BaseDAO {
             SQLQuery query = session.createSQLQuery(sql.toString());
             query = projAccess.ProjAccessDataBind(query, loginId, businessUnit);
             
-            System.out.println(sql.toString());
             //Add parameters in:
             query.setParameter("businessUnit", businessUnit);
             query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
@@ -361,7 +346,7 @@ public class WorkOrderDAO extends BaseDAO {
             if (maxRecordCount > 0) {
                 query.setMaxResults((int) maxRecordCount);
             }
-            System.out.println(sql.toString());
+            logger.debug(sql.toString());
             //Get query response and convert it to required return object:
             List<Object[]> mainQueryResponse = query.list();
             WorkListResults woList = null;
