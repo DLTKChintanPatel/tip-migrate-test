@@ -158,7 +158,7 @@ public class AssetManagementController {
     }
     
     @RequestMapping(value = "/AssetManagement/getStockRoomLocations", method = RequestMethod.PUT)
-    public StockRoomLocationResponseListDTO getStockRoomLocations(StockRoomLocationRequestDTO req) {
+    public StockRoomLocationResponseListDTO getStockRoomLocations(@RequestBody StockRoomLocationRequestDTO req) {
         StockRoomLocationResponseListDTO response = null;
         try {
              response = assetManagementService.getStockRoomLocations(req);

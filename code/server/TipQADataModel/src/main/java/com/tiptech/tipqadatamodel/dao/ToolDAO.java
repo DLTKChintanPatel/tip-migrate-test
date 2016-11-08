@@ -347,7 +347,7 @@ public class ToolDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("stockRoom", stockRoom));
-        cr.add(Restrictions.eq("gType", gType));
+        cr.add(Restrictions.eq("gtype", gType));
         List<GtLocation> stockRoomLoctions = cr.list();
         return stockRoomLoctions;     
     }

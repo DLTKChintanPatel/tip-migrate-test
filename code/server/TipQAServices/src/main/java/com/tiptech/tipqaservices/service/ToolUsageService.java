@@ -106,7 +106,11 @@ public class ToolUsageService {
     
     private void writeNewToolUsageRecord(RecordToolUsageRequestDTO req) throws Exception{
         GtMasterUsage gtMasterUsage = new GtMasterUsage();
-        gtMasterUsage.setModuleSn(req.getModuleSn());
+        
+        if (!isNull(req.getModuleSn())) {
+            gtMasterUsage.setModuleSn(req.getModuleSn());
+        }
+        
         gtMasterUsage.setModule(req.getModule());
         gtMasterUsage.setToolNum(req.getToolNum());
         gtMasterUsage.setReceiverNum(req.getReceiverNum());
