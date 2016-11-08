@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.dto.WorkListRouting;  
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.text.ParseException;
@@ -177,9 +178,14 @@ public class WorkOrderDAO extends BaseDAO {
             
             if(workCenter != null || currentOperation != null || lastOperation != null)
             {  
-                    sql.append("AND EXISTS\n" +
-                    "  (WITH RV AS\n" +
-                    "  (SELECT BUSINESS_UNIT,\n" +
+                    sql.append("AND EXISTS\n"); 
+                    if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                        sql.append("  (WITH RV AS\n") ;
+                    }
+                    else{
+                        sql.append("(RV AS\n");
+                    }
+                    sql.append("  (SELECT BUSINESS_UNIT,\n" +
                     "    WORK_ORDER,\n" +
                     "    MAX(STEP_SN) AS STEP_SN\n" +
                     "  FROM G_WORK_ORDER_OPERATION_STEPS A1\n" +
@@ -286,9 +292,8 @@ public class WorkOrderDAO extends BaseDAO {
                 {
                     sql.append("AND R0.OPERATION_CODE = :currentOperation\n");
                 }
-                    
+                    sql.append(")");
                 }
-                sql.append(")\n");
             }
             
 //            boolean inclNullProjs = Boolean.parseBoolean(inclNullProjects);
