@@ -256,15 +256,16 @@ public class NonconformanceController {
     
     @RequestMapping(value = "/Nonconformances/getAvailableNcTypes", method = RequestMethod.PUT)
     public @ResponseBody List<NcTypeResponseDTO> getAvailableNcTypes(@RequestBody NcTypeRequestDTO request) {
+        List<NcTypeResponseDTO> response = null;
         try {
-            return nonconformanceService.getAvailableNcTypes(request);
+            response =  nonconformanceService.getAvailableNcTypes(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            List<NcTypeResponseDTO> response = new ArrayList();
+            response = new ArrayList();
             response.add(new NcTypeResponseDTO());
             response.get(0).setMessage(e.getMessage());
-            return null;
         }
+        return response;
     }
     
 }

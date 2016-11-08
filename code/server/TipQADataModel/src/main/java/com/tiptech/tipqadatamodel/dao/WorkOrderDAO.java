@@ -407,7 +407,7 @@ public class WorkOrderDAO extends BaseDAO {
                     }
                     return result;
                 });
-                if (woRouteResponse.isEmpty()) {
+                if (!woRouteResponse.isEmpty()) {
                     woList.setWorkListRouting(woRouteResponse);
                     response.add(woList);
                 }
