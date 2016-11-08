@@ -225,27 +225,32 @@ public class ToolDAO extends BaseDAO {
     //Dynamically creates the object for a given class, populates, and returns
     public <T> T getGtUseObject(Class<T> classType, String toolNum, String toolType, String businessUnit) throws InstantiationException, IllegalAccessException {
         String tableName = null;
+        String keyFieldName = null;
         T gtObj = null;
         switch (classType.getSimpleName()) {
             case "GtToolUse": 
                 tableName = "GT_TOOL_USE";
+                keyFieldName = "TOOL_USE_SN";
                 break;
             case "GtVendUse": 
                 tableName = "GT_VEND_USE";
+                keyFieldName = "VEND_USE_SN";
                 break;
             case "GtTransUse": 
                 tableName = "GT_TRANS_USE";
+                keyFieldName = "TRANS_USE_SN";
                 break;
             case "GtCustUse": 
                 tableName = "GT_CUST_TRANS";
+                keyFieldName = "CUST_USE_SN";
                 break;
         }
         if (!StringHelper.isNullorEmpty(tableName)) {
             StringBuilder sql = new StringBuilder(2048);
             sql.append(String.format("select * from %s G ", tableName));
             sql.append("where TOOL_NUM = :TOOL_NUM and BUSINESS_UNIT = :BUSINESS_UNIT and GTYPE = :GTYPE ");
-            sql.append(" and TOOL_USE_SN = ");
-            sql.append(String.format(" (select max(TOOL_USE_SN) from %s ", tableName));
+            sql.append(String.format(" and %s = ", keyFieldName));
+            sql.append(String.format(" (select max(%s) from %s ", keyFieldName, tableName));
             sql.append("  where TOOL_NUM = G.TOOL_NUM and BUSINESS_UNIT = G.BUSINESS_UNIT and GTYPE = G.GTYPE) ");
 
             Session session = sessionFactory.getCurrentSession();
