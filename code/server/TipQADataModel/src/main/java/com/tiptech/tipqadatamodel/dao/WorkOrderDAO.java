@@ -57,7 +57,6 @@ public class WorkOrderDAO extends BaseDAO {
             Date dateREL = new Date(dateReleased1);
             SimpleDateFormat asd = new SimpleDateFormat("dd-MMM-yy");
             String dateRelease2 = new SimpleDateFormat("dd-MMM-yy").format(dateREL);
-
             dateReleased =  asd.parse(dateRelease2);
         }
         
@@ -75,6 +74,28 @@ public class WorkOrderDAO extends BaseDAO {
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
             
+            if((ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) && (workCenter != null || currentOperation != null || lastOperation != null)){
+                sql.append("WITH RV AS\n" +
+                "  (SELECT BUSINESS_UNIT,\n" +
+                "    WORK_ORDER,\n" +
+                "    MAX(STEP_SN) AS STEP_SN\n" +
+                "  FROM G_WORK_ORDER_OPERATION_STEPS A1\n" +
+                "  WHERE R_STATUS    = 'A'\n" +
+                "  AND BUSINESS_UNIT = :businessUnit\n" +
+                "  AND ROUTE_REV    <=\n" +
+                "    (SELECT MAX(ROUTE_REV)\n" +
+                "    FROM G_WORK_ORDER_OPERATION_STEPS A2\n" +
+                "    WHERE A1.WORK_ORDER   = A2.WORK_ORDER\n" +
+                "    AND A1.BUSINESS_UNIT  = A2.BUSINESS_UNIT\n" +
+                "    AND A1.STEP_ORDER     = A2.STEP_ORDER\n" +
+                "    AND A1.STEP_ORDER_SUB = A2.STEP_ORDER_SUB\n" +
+                "    )\n" +
+                "  GROUP BY BUSINESS_UNIT,\n" +
+                "    WORK_ORDER,\n" +
+                "    GROUP_ID\n" +
+                "  )");
+            }
+
             sql.append("SELECT G.WORK_ORDER,\n" +
             "  G.PART_NUMBER,\n" +
             "  G.WORK_ORDER_STATUS,\n" +
@@ -178,32 +199,28 @@ public class WorkOrderDAO extends BaseDAO {
             
             if(workCenter != null || currentOperation != null || lastOperation != null)
             {  
-                    sql.append("AND EXISTS\n"); 
-                    if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                        sql.append("  (WITH RV AS\n") ;
-                    }
-                    else{
-                        sql.append("(RV AS\n");
-                    }
-                    sql.append("  (SELECT BUSINESS_UNIT,\n" +
-                    "    WORK_ORDER,\n" +
-                    "    MAX(STEP_SN) AS STEP_SN\n" +
-                    "  FROM G_WORK_ORDER_OPERATION_STEPS A1\n" +
-                    "  WHERE R_STATUS    = 'A'\n" +
-                    "  AND BUSINESS_UNIT = :businessUnit\n" +
-                    "  AND ROUTE_REV    <=\n" +
-                    "    (SELECT MAX(ROUTE_REV)\n" +
-                    "    FROM G_WORK_ORDER_OPERATION_STEPS A2\n" +
-                    "    WHERE A1.WORK_ORDER   = A2.WORK_ORDER\n" +
-                    "    AND A1.BUSINESS_UNIT  = A2.BUSINESS_UNIT\n" +
-                    "    AND A1.STEP_ORDER     = A2.STEP_ORDER\n" +
-                    "    AND A1.STEP_ORDER_SUB = A2.STEP_ORDER_SUB\n" +
-                    "    )\n" +
-                    "  GROUP BY BUSINESS_UNIT,\n" +
-                    "    WORK_ORDER,\n" +
-                    "    GROUP_ID\n" +
-                    "  )");  
-            
+                    sql.append("AND EXISTS\n ("); 
+                     if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                        sql.append("WITH RV AS\n" +
+                        "  (SELECT BUSINESS_UNIT,\n" +
+                        "    WORK_ORDER,\n" +
+                        "    MAX(STEP_SN) AS STEP_SN\n" +
+                        "  FROM G_WORK_ORDER_OPERATION_STEPS A1\n" +
+                        "  WHERE R_STATUS    = 'A'\n" +
+                        "  AND BUSINESS_UNIT = :businessUnit\n" +
+                        "  AND ROUTE_REV    <=\n" +
+                        "    (SELECT MAX(ROUTE_REV)\n" +
+                        "    FROM G_WORK_ORDER_OPERATION_STEPS A2\n" +
+                        "    WHERE A1.WORK_ORDER   = A2.WORK_ORDER\n" +
+                        "    AND A1.BUSINESS_UNIT  = A2.BUSINESS_UNIT\n" +
+                        "    AND A1.STEP_ORDER     = A2.STEP_ORDER\n" +
+                        "    AND A1.STEP_ORDER_SUB = A2.STEP_ORDER_SUB\n" +
+                        "    )\n" +
+                        "  GROUP BY BUSINESS_UNIT,\n" +
+                        "    WORK_ORDER,\n" +
+                        "    GROUP_ID\n" +
+                        "  )");  
+                     }
             
             if(workCenter != null){
                 
@@ -219,7 +236,7 @@ public class WorkOrderDAO extends BaseDAO {
                     sql.append("AND R.WORK_CENTER like :workCenter\n");
                 }
                 else{
-                    sql.append("AND G.WORK_CENTER = :workCenter\n");
+                    sql.append("AND R.WORK_CENTER = :workCenter\n");
                 }
 
             }
@@ -292,8 +309,9 @@ public class WorkOrderDAO extends BaseDAO {
                 {
                     sql.append("AND R0.OPERATION_CODE = :currentOperation\n");
                 }
-                    sql.append(")");
+                    
                 }
+                sql.append(") \n");
             }
             
 //            boolean inclNullProjs = Boolean.parseBoolean(inclNullProjects);
