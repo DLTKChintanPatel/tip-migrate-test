@@ -79,6 +79,9 @@ public class AssetManagementService {
     @Autowired
     private ToolUsageService toolUsageService;
     
+    @Autowired
+    private MemoService memoService;
+    
     /**
      *
      * @param req AssetRequestDTO
@@ -90,7 +93,7 @@ public class AssetManagementService {
     public AssetResponseDTO getAsset(AssetRequestDTO req) throws InstantiationException, IllegalAccessException, SQLException {
         AssetResponseDTO resp = new AssetResponseDTO();
         String validationResult;
-        GtMaster tool = toolDAO.getToolNumber(req.getToolNum(), req.getBusinessUnit());
+        GtMaster tool = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
         /** TODO!!! Add another validation for loginid/pwd/GtType parameter etc. */
         if (isNull(tool)) {
             validationResult = "Tool number doesn't exist in GT Master";
@@ -387,8 +390,7 @@ public class AssetManagementService {
         }
 
         Long mtsn = 0L;
-        /** TODO!!!  */
-        //mtsn = memosDAO.updateMemo("GT", asset.getMemoText(), asset.getBusinessUnit(), mtsn?);
+        mtsn = memoService.saveMemo("GT", asset.getCheckInComment(), asset.getBusinessUnit(), mtsn);
         gtToolUse.setToolUseInMtsn(mtsn);
 
         gtToolUse.setGtype(toolType);

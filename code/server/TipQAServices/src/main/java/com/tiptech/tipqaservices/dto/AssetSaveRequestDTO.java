@@ -22,8 +22,7 @@ public class AssetSaveRequestDTO extends BaseRequestDTO {
     private Long priority;
     private String stockRoomLocation;
     
-    /** TODO: convert into mtsn/grp when saving */
-    private String memoText;  //Check-in comment
+    private String checkInComment;
     
     private String loginId;
 
@@ -83,12 +82,12 @@ public class AssetSaveRequestDTO extends BaseRequestDTO {
         this.stockRoomLocation = stockRoomLocation;
     }
 
-    public String getMemoText() {
-        return memoText;
+    public String getCheckInComment() {
+        return checkInComment;
     }
 
-    public void setMemoText(String memoText) {
-        this.memoText = memoText;
+    public void setCheckInComment(String checkInComment) {
+        this.checkInComment = checkInComment;
     }
 
     public String getLoginId() {

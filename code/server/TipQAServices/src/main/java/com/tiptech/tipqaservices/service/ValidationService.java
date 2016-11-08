@@ -88,6 +88,7 @@ public class ValidationService {
     private static final String VALIDATE_TST_STATION = "Tool Number %s is part of a Test Station. %s";
     private static final String VALIDATE_TOOL_MAINT = "Tool Number %s you are attempting to Check In a Tool, which contains Maintenance Details requiring data entry for the Current Interval.";
     private static final String VALIDATE_CALIB_CHECK_IN = "%s is due on this Tool Number %s %s";
+    private static final String TOOL_UNAVAILAIBLE = "Tool %s has been %s already. Please select another Tool.";
 
 
     @Autowired
@@ -501,18 +502,18 @@ public class ValidationService {
         StringBuilder sb = new StringBuilder();
         List<ResultAndMessage> resultPairs;
 
-	String toolType = tool.getGtype();
-	String stockRoom = tool.getStockRoom();
+        String toolType = tool.getGtype();
+        String stockRoom = tool.getStockRoom();
 
         /** TODO!!!  How do we get Master Business Unit? */
-	GtType gtType = toolDAO.getGtType(toolType, asset.getBusinessUnit(), null /*asset.getMasetBusinessUnit()*/);
+        GtType gtType = toolDAO.getGtType(toolType, asset.getBusinessUnit(), null /*asset.getMasetBusinessUnit()*/);
 		
-	resultPair = checkToolAvailable(asset, asset.getToolNum(), toolType, asset.getTransactionType());  	
-        if (!isNull(resultPair)) {
-            sb.append(resultPair.message);
-        }
+        if (asset.getTransactionType().equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE)) {
+            resultPair = checkToolAvailable(asset, asset.getToolNum(), toolType, asset.getTransactionType());  	
+            if (!resultPair.isSuccessful) {
+                sb.append(resultPair.message);
+            }
         
-        if (asset.getTransactionType() == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE) {
             resultPairs = checkSubToolAvailable(asset, toolType, asset.getTransactionType());
             if (!resultPairs.isEmpty()) {
                 resultPairs.stream().forEach(rp -> sb.append(rp.message));
@@ -552,7 +553,12 @@ public class ValidationService {
                 sb.append(resultPair.message);
             }
         }
-        else if (asset.getTransactionType() == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE) {
+        else if (asset.getTransactionType().equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE)) {
+            Boolean alreadyIn = toolDAO.checkToolAlreadyIn(asset.getToolNum(), asset.getBusinessUnit());
+            if (alreadyIn) {
+                sb.append(String.format(TOOL_UNAVAILAIBLE, asset.getToolNum(), "checked out"));
+            }
+
             resultPair = validateMaintenanceDetails(asset);
             if (!resultPair.isSuccessful) {
                 sb.append(resultPair.message);
@@ -585,13 +591,13 @@ public class ValidationService {
 	//GT_TOOL_USE
 	resultPair = validateToolUse(GtToolUse.class, asset, toolNum, toolType, assetTranType, "checked out");
 	//GT_VEND_USE
-	if (!resultPair.isSuccessful) {
+	if (resultPair.isSuccessful) {
             resultPair = validateToolUse(GtVendUse.class, asset, toolNum, toolType, assetTranType, "checked out to vendor");
             //GT_TRANS_USE
-            if (!resultPair.isSuccessful) {
+            if (resultPair.isSuccessful) {
 		resultPair = validateToolUse(GtTransUse.class, asset, toolNum, toolType, assetTranType, "transferred out");
                 //GT_CUST_TRANS
-                if (!resultPair.isSuccessful) {
+                if (resultPair.isSuccessful) {
                     resultPair = validateToolUse(GtCustTrans.class, asset, toolNum, toolType, assetTranType, "checked out to Customer");
                 }
             }
@@ -611,7 +617,7 @@ public class ValidationService {
             java.beans.PropertyDescriptor pd = brToolUse.getPropertyDescriptor("outEmployee");
             Object outEmployeeeVal = brToolUse.getPropertyValue(pd.getName());
             if (assetTranType.equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE)) {
-                resultPair.message = String.format(CHK_TOOL_AVAILAIBLE, msgExt, toolNum, outEmployeeeVal);
+                resultPair.message = String.format(CHK_TOOL_AVAILAIBLE, toolNum, msgExt, outEmployeeeVal);
             }
             else if (assetTranType.equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE)) {
 		resultPair.message = String.format(CHK_TOOL_AVAILAIBLE_EMP, toolNum, outEmployeeeVal);
@@ -621,9 +627,9 @@ public class ValidationService {
     }
 	
     private ResultAndMessage validatePreventUsage(AssetRequestDTO asset, String toolType, String stockRoom) {
-            ResultAndMessage resultPair = new ResultAndMessage();
+        ResultAndMessage resultPair = new ResultAndMessage();
 
-        resultPair.isSuccessful = toolDAO.getPreventTransCheckOut(asset.getToolNum(), toolType, stockRoom, asset.getBusinessUnit());
+        resultPair.isSuccessful = !toolDAO.getPreventTransCheckOut(asset.getToolNum(), toolType, stockRoom, asset.getBusinessUnit());
         if (!resultPair.isSuccessful) {
             resultPair.message = String.format(VALIDATE_PREVENT_USAGE, asset.getToolNum());
         }

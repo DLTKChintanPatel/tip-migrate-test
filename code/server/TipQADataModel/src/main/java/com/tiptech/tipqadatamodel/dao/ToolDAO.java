@@ -226,7 +226,7 @@ public class ToolDAO extends BaseDAO {
 	cr.add(Restrictions.eq("businessUnit", businessUnit));
 	cr.add(Restrictions.eq("toolNum", toolNum));
 	cr.add(Restrictions.eq("gtype", toolType));
-	cr.add(Restrictions.eq("toolNumStatus", "O"));
+        cr.add(Restrictions.eq("toolNumStatus", "O"));
 	T gtObj = (T) cr.uniqueResult();
 	return gtObj;
     }
@@ -324,4 +324,22 @@ public class ToolDAO extends BaseDAO {
         return stockRoomLoctions;     
     }
 
+    public Boolean checkToolAlreadyIn(String toolNum, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select * from GT_TOOL_USE G ");
+        sql.append("where TOOL_NUM = :TOOL_NUM and BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append(" and TOOL_USE_SN = ");
+        sql.append(" (select max(TOOL_USE_SN) from GT_TOOL_USE ");
+        sql.append("  where TOOL_NUM = G.TOOL_NUM and BUSINESS_UNIT = G.BUSINESS_UNIT) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //query.addEntity(GtToolUse.class);
+        query.setParameter("TOOL_NUM", toolNum);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        Object[] obj  = (Object[])query.uniqueResult();
+        Boolean response = !isNull(obj);
+        
+        return response;
+    }
 }
