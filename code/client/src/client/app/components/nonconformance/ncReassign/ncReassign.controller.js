@@ -58,7 +58,7 @@ class NcReassignController extends NonConformanceController {
             $log.info('onRowClick', selectedItems);
                 const data = selectedItems.data;
                 if (angular.isDefined(data)) {
-                    this.vm.resultParameters = {
+                    this.resultParameters = {
                         department: data.department,
                         loginId: data.loginId,
                         approvalGroup: data.approvalGroup
