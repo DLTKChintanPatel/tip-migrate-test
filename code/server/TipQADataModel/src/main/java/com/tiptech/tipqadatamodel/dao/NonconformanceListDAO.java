@@ -55,15 +55,7 @@ public class NonconformanceListDAO extends BaseDAO{
                 sql.append("  (((REWORK_OPERATION_CODE IS NULL OR REWORK_OPERATION_CODE = '') AND (REWORK_STEP_ORDER IS NULL OR REWORK_STEP_ORDER = '') AND (REWORK_STEP_ORDER_SUB IS NULL OR REWORK_STEP_ORDER_SUB = '')) ");
                 sql.append("    AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder))))");
             } 
-//            if (operation != null && "N".equalsIgnoreCase(atRework)){
-//                sql.append("AND N.OPERATION_CODE = :operation \n");
-//            }
-//            if (stepOrder != null){
-//                sql.append("AND N.STEP_ORDER = :stepOrder \n");
-//            }
-//            if (subStepOrder != null){
-//                sql.append("AND N.STEP_ORDER_SUB = :subStepOrder \n");
-//            }            
+          
             if (partNum != null){
                 sql.append("AND N.NC_PN = :partNum \n");
             }
