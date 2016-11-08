@@ -374,7 +374,6 @@ public class WorkOrderDAO extends BaseDAO {
                 woList = new WorkListResults();
                 
                 woList.updateObject(record);
-//                response.add(woList);
                
                 
                 SQLQuery query1 = session.createSQLQuery(sql_sub_query.toString());
@@ -392,22 +391,26 @@ public class WorkOrderDAO extends BaseDAO {
                 
                 for(Object[] record1 : subQueryResponse){
                     woRoutingList = new WorkListRouting();
-                    woRoutingList.updateObject(record1,woList.getPartNumber(),woList.getOrderQty());
+                    woRoutingList.updateObject(
+                            record1,
+                            woList.getPartNumber(),
+                            woList.getOrderQty());
                     woRouteResponse.add(woRoutingList);
                 }
                 
-                Collections.sort(woRouteResponse, new Comparator() {
-
-                @Override
-                public int compare(Object o1, Object o2) {
+                Collections.sort(woRouteResponse, (Object o1, Object o2) -> {
                     WorkListRouting woListRouting1 = (WorkListRouting)o1;
                     WorkListRouting woListRouting2 = (WorkListRouting)o2;
-                    return (woListRouting1.getOperationStatus().compareTo(woListRouting2.getOperationStatus()));
+                    int result = Long.compare(woListRouting1.getStepOrder(), woListRouting2.getStepOrder());
+                    if(result == 0) {
+                        result = Long.compare(woListRouting1.getStepOrderSub(), woListRouting2.getStepOrderSub());
                     }
+                    return result;
                 });
-                
-                woList.setWorkListRouting(woRouteResponse);
-                response.add(woList); 
+                if (woRouteResponse.isEmpty()) {
+                    woList.setWorkListRouting(woRouteResponse);
+                    response.add(woList);
+                }
             }
        
         }
