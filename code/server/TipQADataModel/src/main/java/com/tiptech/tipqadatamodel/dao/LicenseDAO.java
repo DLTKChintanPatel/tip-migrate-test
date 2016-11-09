@@ -205,11 +205,13 @@ public class LicenseDAO extends BaseDAO {
 
         /** @TODO For Global License, businessUnit = "!!!", for BU license we have to set the BusinessUnit here once we're ready. */
         query.setParameter("businessUnit", "!!!");          
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            return ((BigDecimal)query.uniqueResult()).longValueExact();
-        }else{
-            return ((Integer)query.uniqueResult());
-        }     
+//        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+//            return ((BigDecimal)query.uniqueResult()).longValueExact();
+//        }else{
+//            return ((Integer)query.uniqueResult());
+//        }
+        long value = ((Number)query.uniqueResult()).longValue();
+        return value;  
     }
     
     /**

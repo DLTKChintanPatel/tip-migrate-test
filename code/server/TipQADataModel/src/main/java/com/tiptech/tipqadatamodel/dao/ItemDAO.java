@@ -244,8 +244,9 @@ public class ItemDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
-        BigDecimal configCount = (BigDecimal) query.uniqueResult();
-
+//        BigDecimal configCount = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal configCount = new BigDecimal(result.toString());
         return configCount;
     }
 
@@ -270,8 +271,9 @@ public class ItemDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
-        BigDecimal configCount = (BigDecimal) query.uniqueResult();
-
+//        BigDecimal configCount = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal configCount = new BigDecimal(result.toString());
         return configCount;
     }
 
@@ -305,8 +307,9 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("UL_PART_NUMBER", ulPartNumber);
         query.setParameter("SCRAP_OPERATION", scrapOperation);
-        BigDecimal configCount = (BigDecimal) query.uniqueResult();
-
+//        BigDecimal configCount = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal configCount = new BigDecimal(result.toString());
         return configCount;
     }
 
@@ -378,8 +381,9 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("llPartNumber", partNumber);
         query.setParameter("ulsn", ulsn);
-        BigDecimal dupCount = (BigDecimal) query.uniqueResult();
-
+//        BigDecimal dupCount = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal dupCount = new BigDecimal(result.toString());
         return dupCount;
     }
     public void saveSnUpperLevel(SnUpperLevel snUpperLevel) throws Exception {
