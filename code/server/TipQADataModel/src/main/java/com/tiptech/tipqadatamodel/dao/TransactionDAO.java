@@ -48,11 +48,12 @@ public class TransactionDAO extends BaseDAO {
         query.setParameter("OPERATION_CODE", operation);
         query.setParameter("STEP_ORDER", stepOrder);
         query.setParameter("STEP_ORDER_SUB", stepOrderSub);
-
-        BigDecimal quantity = (BigDecimal) query.uniqueResult();
+//      BigDecimal quantity = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal quantity = new BigDecimal(result.toString());
         if (quantity == null) {
             quantity = new BigDecimal(0L);
-        }
+        }   
         return quantity;
     }
 
@@ -75,7 +76,9 @@ public class TransactionDAO extends BaseDAO {
         query.setParameter("STEP_ORDER", stepOrder);
         query.setParameter("STEP_ORDER_SUB", stepOrderSub);
 
-        BigDecimal dateCodeQty = (BigDecimal) query.uniqueResult();
+//        BigDecimal dateCodeQty = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal dateCodeQty = new BigDecimal(result.toString());
         if (dateCodeQty == null) {
             dateCodeQty = new BigDecimal(0L);
         }
@@ -108,7 +111,9 @@ public class TransactionDAO extends BaseDAO {
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("OPERATION", operation);
 
-        BigDecimal scrapCount = (BigDecimal) query.uniqueResult();
+//        BigDecimal scrapCount = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal scrapCount = new BigDecimal(result.toString());
         if (scrapCount == null) {
             scrapCount = new BigDecimal(0);
         }
