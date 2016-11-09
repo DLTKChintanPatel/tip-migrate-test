@@ -6,7 +6,7 @@
 package com.tiptech.tipqadatamodel.util;
 
 import java.sql.Types;
-import org.hibernate.dialect.SQLServer2008Dialect;
+import org.hibernate.dialect.SQLServer2012Dialect;
 import org.hibernate.type.StringNVarcharType;
 
 /**
@@ -14,7 +14,7 @@ import org.hibernate.type.StringNVarcharType;
  * @author lgh
  */
 
-public class TipSqlServerDialect extends SQLServer2008Dialect {
+public class TipSqlServerDialect extends SQLServer2012Dialect {
     
     public TipSqlServerDialect() {
         super();
