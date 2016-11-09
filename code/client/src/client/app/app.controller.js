@@ -126,7 +126,7 @@ class AppController extends ComponentController {
                 this.openSelectSerials();
         });
          $(document).on('WARN_USER', (e) => {
-                this.hasSerials = true;
+                // this.hasSerials = true;
                 $('#warnEmptySerials').modal('show');
         });
         //  var simpleProducts = [
