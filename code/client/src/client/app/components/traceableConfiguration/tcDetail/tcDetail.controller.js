@@ -838,6 +838,7 @@ class TcDetailController extends TraceableConfigurationController {
                         e.oldData.traceByLotCode = data.traceByLotCode;
                         e.oldData.traceByHeatCode = data.traceByHeatCode;
                         e.oldData.partDesc = data.partDesc;
+                        this.updateMissingFlag(e);
                     }
                     else {
                         e.cancel = true;
@@ -861,12 +862,38 @@ class TcDetailController extends TraceableConfigurationController {
                     
                 });
          }
+
+         this.updateMissingFlag(e);
+
          if (e.newData.llRefDesignator){
              e.newData.llRefDesignator = angular.uppercase(e.newData.llRefDesignator);
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
             }             
          }
+    }
+    updateMissingFlag(e) {
+        if (angular.isDefined(e.newData.llSerialNumber) || angular.isDefined(e.newData.lotCode) || angular.isDefined(e.newData.heatCode)) {
+            let serialMissing = (e.oldData.traceBySerialNumber == 'T' && !e.oldData.llSerialNumber);
+            let lotCodeMissing = (e.oldData.traceByLotCode == 'T' && !e.oldData.lotCode);
+            let heatCodeMissing = (e.oldData.traceByHeatCode == 'T' && !e.oldData.heatCode); 
+            if (angular.isDefined(e.newData.llSerialNumber)) {
+                serialMissing = (e.oldData.traceBySerialNumber == 'T' && !e.newData.llSerialNumber)
+            }
+            if (angular.isDefined(e.newData.lotCode)) {
+                lotCodeMissing = (e.oldData.traceByLotCode == 'T' && !e.newData.lotCode) 
+            }
+            if (angular.isDefined(e.newData.heatCode)) {
+                heatCodeMissing = (e.oldData.traceByHeatCode == 'T' && !e.newData.heatCode);
+            }
+            e.oldData.missingCol = serialMissing || lotCodeMissing || heatCodeMissing; 
+        }
+
+        // if (e.oldData.missingCol) {
+        //     e.oldData.missingCol = (e.oldData.traceBySerialNumber == 'T' && !e.oldData.llSerialNumber) ||
+        //                         (e.oldData.traceByLotCode == 'T' && !e.oldData.lotCode) ||
+        //                         (e.oldData.traceByHeatCode == 'T' && !e.oldData.heatCode);
+        // }
     }
     
     RenderGrid(){
@@ -1077,10 +1104,12 @@ class TcDetailController extends TraceableConfigurationController {
                 element.heatCodeList = [element.heatCode || ''];
                 element.workOrder = queryData.orderNum;
                 element.businesUnit = queryData.businessUnit;
-                element.missingCol = (element.traceBySerialNumber == 'T' && element.llSerialNumber === null) ||
-                                    (element.traceByLotCode == "T" && element.lotCode === null ) ||
-                                    (element.traceByHeatCode == 'T' && element.heatCode === null);
-                                
+                // element.missingCol = (element.traceBySerialNumber == 'T' && element.llSerialNumber === null) ||
+                //                     (element.traceByLotCode == "T" && element.lotCode === null ) ||
+                //                     (element.traceByHeatCode == 'T' && element.heatCode === null);
+                element.missingCol = (element.traceBySerialNumber == 'T' && !element.llSerialNumber) ||
+                                    (element.traceByLotCode == 'T' && !element.lotCode) ||
+                                    (element.traceByHeatCode == 'T' && !element.heatCode);               
                 if (element.llComponentBomConfigId === null){
                     element.llComponentBomConfigId = 0;
                     $log.warn('getTcDropdownListsByRow():no componetBomConfigId');
