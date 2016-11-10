@@ -242,7 +242,9 @@ public class SnProcDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
-        BigDecimal rev  = (BigDecimal) query.uniqueResult();
+//        BigDecimal rev  = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal rev = new BigDecimal(result.toString());
         if (rev != null) {            
             revision = rev.longValue();
         }
