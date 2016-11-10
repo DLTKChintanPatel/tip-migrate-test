@@ -540,7 +540,9 @@ public class InspectionDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        BigDecimal count = (BigDecimal) query.uniqueResult();
+//        BigDecimal count = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal count = new BigDecimal(result.toString());
         return count;
     }
 

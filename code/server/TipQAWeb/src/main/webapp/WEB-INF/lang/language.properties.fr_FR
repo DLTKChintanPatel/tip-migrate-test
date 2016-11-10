@@ -28,7 +28,7 @@ PASS = \FR Pass
 FAIL = \FR Fail 
 MANAGE_ROWS_TO_RECORD = \FR Manage Rows to Record
 VARIABLE_DATA = \FR Variable Data
-ADD_ADDTIONAL_ROW = \FR Add Additional Row 
+ADD_ADDITIONAL_ROW = \FR Add Additional Row 
 REMOVE_ADDED_ROW = \FR Remove Added Row
 CANCEL = \FR Cancel 
 MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA = \FR Maintain unplanned insertion of additional criteia
@@ -172,7 +172,7 @@ EMAIL = \FR Email
 
 
 #ncSecurityGroupLoginId.html
-SECURITY_GROUP_LOGIN_ID_SELECT = \FR Security Group Login ID Select
+APPROVAL_GROUP_LOGIN_ID_SELECT = \FR Approval Group Login ID Select
 
 
 
@@ -262,6 +262,7 @@ REL = \FR REL Released
 REL_AND_WIP = \FR REL/WIP Open
 
 #app.html
+WO = \FR WO
 ORDER_QTY = \FR Order Qty
 STEP = \FR Step
 WORKLIST = \FR Worklist

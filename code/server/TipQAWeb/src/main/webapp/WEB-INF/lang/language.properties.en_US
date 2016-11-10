@@ -173,7 +173,7 @@ EMAIL = Email
 
 
 #ncSecurityGroupLoginId.html
-SECURITY_GROUP_LOGIN_ID_SELECT = Security Group Login ID Select
+APPROVAL_GROUP_LOGIN_ID_SELECT = Approval Group Login ID Select
 
 
 
@@ -262,6 +262,7 @@ REL = REL Released
 REL_AND_WIP = REL/WIP Open
 
 #app.html
+WO = WO
 ORDER_QTY = Order Qty
 STEP = Step
 WORKLIST = Worklist
