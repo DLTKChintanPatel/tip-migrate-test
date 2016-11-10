@@ -16,7 +16,6 @@ class UserService {
         this.$localStorage = $localStorage;
         this.language;
         this.mruTempData;
-        this.$element = $element;
     }
 
 
