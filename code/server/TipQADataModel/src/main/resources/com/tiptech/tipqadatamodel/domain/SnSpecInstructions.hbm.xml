@@ -6,7 +6,9 @@
     <comment>Serialized Test and Inspection Specific Instructions Master Table.</comment>
     <id name="snSpecInstructionsPk" type="long">
       <column name="SN_SPEC_INSTRUCTIONS_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+        <generator class="native">
+            <param name="sequence">SN_SPEC_INSTRUCTIONS_SEQ</param>
+        </generator>
     </id>
     <property name="specInstSn" type="long">
       <column name="SPEC_INST_SN" not-null="true" precision="10" scale="0">

@@ -5,7 +5,9 @@
   <class name="com.tiptech.tipqadatamodel.domain.SprScreenCode" optimistic-lock="version" table="SPR_SCREEN_CODE">
     <id name="sprScreenCodePk" type="long">
       <column name="SPR_SCREEN_CODE_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+        <generator class="native">
+            <param name="sequence">SPR_SCREEN_CODE_SEQ</param>
+        </generator>
     </id>
     <property name="sprScreenCode" type="string">
       <column length="10" name="SPR_SCREEN_CODE" not-null="true"/>
