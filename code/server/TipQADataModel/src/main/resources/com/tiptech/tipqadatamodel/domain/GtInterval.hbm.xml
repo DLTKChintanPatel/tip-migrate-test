@@ -9,7 +9,7 @@
           <param name="sequence">GT_INTERVAL_SEQ</param>
       </generator>
     </id>
-    <property name="intervalType" type="string">
+    <property name="intervaslType" type="string">
       <column length="10" name="INTERVAL_TYPE"/>
     </property>
     <property name="intervalDesc" type="string">
