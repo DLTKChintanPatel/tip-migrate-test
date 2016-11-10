@@ -6,7 +6,9 @@
     <comment>Work Center Master Table.</comment>
     <id name="GWorkCenterPk" type="long">
       <column name="G_WORK_CENTER_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">G_WORK_CENTER_SEQ</param>
+      </generator>
     </id>
     <property name="workCenter" type="string">
       <column length="30" name="WORK_CENTER" not-null="true">

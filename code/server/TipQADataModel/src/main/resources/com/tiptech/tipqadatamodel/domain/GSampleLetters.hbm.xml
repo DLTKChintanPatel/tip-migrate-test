@@ -6,7 +6,9 @@
     <comment>Inspection Level to Code Letter Relationship. Each relationship has a specific Lot size specification.</comment>
     <id name="GSampleLettersPk" type="long">
       <column name="G_SAMPLE_LETTERS_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">G_SAMPLE_LETTERS_SEQ</param>
+      </generator>
     </id>
     <property name="inspectionLevel" type="string">
       <column length="8" name="INSPECTION_LEVEL" not-null="true">
