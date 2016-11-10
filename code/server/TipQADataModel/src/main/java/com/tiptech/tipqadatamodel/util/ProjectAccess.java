@@ -43,13 +43,13 @@ public class ProjectAccess {
            isNotIn = "not";   
        }
        
-       result = "AND ("+ projectSelect+" "+isNotIn+" in (select "+ projectRelSelect + " from G_PROJECT_ID_REL where LOGINID = :loginId and BUSINESS_UNIT = :businessUnit";
+       result = "AND ("+ projectSelect+" "+isNotIn+" in (select "+ projectRelSelect + " from G_PROJECT_ID_REL where LOGINID = :loginId and BUSINESS_UNIT = :businessUnit )";
        
        if("T".equals(includeNullProjects)){
            result = result + " OR ("+ projectField + " is null)";
        }
        
-       result = result + "))";
+       result = result + ")";
        
        return result;
    }
