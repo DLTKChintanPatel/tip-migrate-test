@@ -6,7 +6,7 @@ const REST = new WeakMap();
 
 class UserService {
 
-    constructor(dataService,  $localStorage){
+    constructor(dataService,  $localStorage , $element){
         REST.set(this,dataService);
 
         this.loginId = '';  //GE Alias or login from Postmessage
@@ -16,6 +16,7 @@ class UserService {
         this.$localStorage = $localStorage;
         this.language;
         this.mruTempData;
+        this.$element = $element;
     }
 
 
@@ -119,6 +120,7 @@ class UserService {
                     REST.get(this).setLanguage(this.language);
                     //alert("usersvc",this.language);
                     console.log("usersvc",this.language);
+                    $element.trigger('UPDATE_HEADER_AND_FOOTER_LANGUAGE', {});
                 });
                 console.log("tempLData",tempLData);
                 REST.get(this).setMRUToDataService(tempLData);   
