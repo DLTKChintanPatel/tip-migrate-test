@@ -11,16 +11,16 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  *
  * @author mob
  */
-public class AssetUsageIpSNResponseDTO extends BaseDTO {
+public class AssetUsageIpSnResponseDTO extends BaseDTO {
     
-    private int ipSN;
+    private Long ipsn;
 
-    public int getIpSN() {
-        return ipSN;
+    public Long getIpsn() {
+        return ipsn;
     }
 
-    public void setIpSN(int ipSN) {
-        this.ipSN = ipSN;
+    public void setIpsn(Long ipsn) {
+        this.ipsn = ipsn;
     }
     
 }

@@ -39,5 +39,14 @@
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
+    <property name="primaryGtLocationContact" type="string">
+      <column length="8" name="PRIMARY_GT_LOCATION_CONTACT" />
+    </property>
+    <property name="secondaryGtLocationContact" type="string">
+      <column length="8" name="SECONDARY_GT_LOCATION_CONTACT" />
+    </property>
+    <property name="alternateGtLocationContact" type="string">
+      <column length="8" name="ALTERNATE_GT_LOCATION_CONTACT" />
+    </property>
   </class>
 </hibernate-mapping>

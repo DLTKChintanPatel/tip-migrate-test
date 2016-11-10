@@ -9,11 +9,11 @@ package com.tiptech.tipqaservices.dto;
  *
  * @author mob
  */
-public class AssetUsageIpSNRequestDTO extends WorkOrderOperationRequestDTO {
+public class AssetUsageIpSnRequestDTO extends WorkOrderOperationRequestDTO {
     
     private String operationCode;
-    private int stepOrder;
-    private int subStepOrder;
+    private Long stepOrder;
+    private Long subStepOrder;
     private String inspStatus;
 
     public String getOperationCode() {
@@ -24,19 +24,19 @@ public class AssetUsageIpSNRequestDTO extends WorkOrderOperationRequestDTO {
         this.operationCode = operationCode;
     }
 
-    public int getStepOrder() {
+    public Long getStepOrder() {
         return stepOrder;
     }
 
-    public void setStepOrder(int stepOrder) {
+    public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
     }
 
-    public int getSubStepOrder() {
+    public Long getSubStepOrder() {
         return subStepOrder;
     }
 
-    public void setSubStepOrder(int subStepOrder) {
+    public void setSubStepOrder(Long subStepOrder) {
         this.subStepOrder = subStepOrder;
     }
 

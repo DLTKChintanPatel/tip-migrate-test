@@ -24,7 +24,7 @@ public class IpToolUsageService {
 
     @Autowired
     private DateUtils dateUtils;
-    
+        
     public IpToolUsageResponseDTO getIpToolUsage(IpToolUsageRequestDTO request) throws Exception{
         IpToolUsageResponseDTO response = new IpToolUsageResponseDTO();
         String businessUnit = request.getBusinessUnit();

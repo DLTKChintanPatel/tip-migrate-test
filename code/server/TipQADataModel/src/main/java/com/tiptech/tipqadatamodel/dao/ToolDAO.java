@@ -24,7 +24,12 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projection;
+import org.hibernate.criterion.ProjectionList;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -224,42 +229,41 @@ public class ToolDAO extends BaseDAO {
     
     //Dynamically creates the object for a given class, populates, and returns
     public <T> T getGtUseObject(Class<T> classType, String toolNum, String toolType, String businessUnit) throws InstantiationException, IllegalAccessException {
-        String tableName = null;
-        String keyFieldName = null;
+        String snFieldName = null;
+        
         T gtObj = null;
         switch (classType.getSimpleName()) {
             case "GtToolUse": 
-                tableName = "GT_TOOL_USE";
-                keyFieldName = "TOOL_USE_SN";
+                snFieldName = "toolUseSn";
                 break;
             case "GtVendUse": 
-                tableName = "GT_VEND_USE";
-                keyFieldName = "VEND_USE_SN";
+                snFieldName = "vendUseSn";
                 break;
             case "GtTransUse": 
-                tableName = "GT_TRANS_USE";
-                keyFieldName = "TRANS_USE_SN";
+                snFieldName = "transUseSn";
                 break;
             case "GtCustUse": 
-                tableName = "GT_CUST_TRANS";
-                keyFieldName = "CUST_USE_SN";
+                snFieldName = "custUseSn";
                 break;
         }
-        if (!StringHelper.isNullorEmpty(tableName)) {
-            StringBuilder sql = new StringBuilder(2048);
-            sql.append(String.format("select * from %s G ", tableName));
-            sql.append("where TOOL_NUM = :TOOL_NUM and BUSINESS_UNIT = :BUSINESS_UNIT and GTYPE = :GTYPE ");
-            sql.append(String.format(" and %s = ", keyFieldName));
-            sql.append(String.format(" (select max(%s) from %s ", keyFieldName, tableName));
-            sql.append("  where TOOL_NUM = G.TOOL_NUM and BUSINESS_UNIT = G.BUSINESS_UNIT and GTYPE = G.GTYPE) ");
-
+        if (!StringHelper.isNullorEmpty(snFieldName)) {           
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
-            query.addEntity(classType);
-            query.setParameter("TOOL_NUM", toolNum);
-            query.setParameter("BUSINESS_UNIT", businessUnit);
-            query.setParameter("GTYPE", toolType);
-            gtObj = (T) query.uniqueResult();
+            
+            DetachedCriteria maxUseSnQuery = DetachedCriteria.forClass(classType);
+
+            Projection proj = Projections.max(snFieldName);
+            maxUseSnQuery.add(Restrictions.eq("businessUnit", businessUnit));
+            maxUseSnQuery.add(Restrictions.eq("toolNum", toolNum));
+            maxUseSnQuery.add(Restrictions.eq("gtype", toolType));      
+            maxUseSnQuery.setProjection(proj);      
+
+            Criteria cr = session.createCriteria(classType);
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            cr.add(Restrictions.eq("toolNum", toolNum));
+            cr.add(Restrictions.eq("gtype", toolType));
+            cr.add(Subqueries.propertyEq(snFieldName, maxUseSnQuery));
+
+            gtObj = (T) cr.uniqueResult();
         }
 	return gtObj;
     }

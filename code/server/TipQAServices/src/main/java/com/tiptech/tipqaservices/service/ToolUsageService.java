@@ -115,7 +115,13 @@ public class ToolUsageService {
         gtMasterUsage.setToolNum(req.getToolNum());
         gtMasterUsage.setReceiverNum(req.getReceiverNum());
         gtMasterUsage.setPartNumber(req.getPartNumber());
-        gtMasterUsage.setDateUsed(req.getDateUsed());
+        
+        if (!isNull(req.getDateUsed())) {
+            gtMasterUsage.setDateUsed(req.getDateUsed());
+        } else {
+            gtMasterUsage.setDateUsed(dateUtils.getCurrentSQLDate());
+        }
+        
         gtMasterUsage.setLoginid(req.getLoginid());
         gtMasterUsage.setCritCode(req.getCritCode());
         gtMasterUsage.setBusinessUnit(req.getBusinessUnit());

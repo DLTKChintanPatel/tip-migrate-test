@@ -26,6 +26,7 @@ public class AssetResponseDTO extends BaseDTO {
     private Long priority;
     private String gtype;
     private String stockRoom;
+    private String stockRoomLocation;
     
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)   
@@ -93,6 +94,14 @@ public class AssetResponseDTO extends BaseDTO {
 
     public void setStockRoom(String stockRoom) {
         this.stockRoom = stockRoom;
+    }
+
+    public String getStockRoomLocation() {
+        return stockRoomLocation;
+    }
+
+    public void setStockRoomLocation(String stockRoomLocation) {
+        this.stockRoomLocation = stockRoomLocation;
     }
 
 }

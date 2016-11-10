@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -16,6 +17,8 @@ import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.IpResult;
+import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.AssetResponseDTO;
@@ -29,6 +32,11 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.AssetUsageIpCriteriaResponseDTO;
+import com.tiptech.tipqaservices.dto.AssetUsageIpCriteriaResponseListDTO;
+import com.tiptech.tipqaservices.dto.AssetUsageIpSnRequestDTO;
+import com.tiptech.tipqaservices.dto.AssetUsageIpSnResponseDTO;
+import com.tiptech.tipqaservices.dto.AssetUsageIpSnResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetUsageSaveRequestListDTO;
 import com.tiptech.tipqaservices.dto.GtStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.GtStatusResponseDTO;
@@ -36,6 +44,9 @@ import com.tiptech.tipqaservices.dto.GtStatusResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
+import com.tiptech.tipqaservices.dto.IpToolUsageRequestDTO;
+import com.tiptech.tipqaservices.dto.IpToolUsageResponseDTO;
+import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationRequestDTO;
@@ -47,7 +58,9 @@ import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -82,6 +95,12 @@ public class AssetManagementService {
     @Autowired
     private MemoService memoService;
     
+    @Autowired
+    private InspectionDAO inspectionDAO;
+    
+    @Autowired
+    private IpToolUsageService ipToolUsageService;
+    
     /**
      *
      * @param req AssetRequestDTO
@@ -93,8 +112,9 @@ public class AssetManagementService {
     public AssetResponseDTO getAsset(AssetRequestDTO req) throws InstantiationException, IllegalAccessException, SQLException {
         AssetResponseDTO resp = new AssetResponseDTO();
         String validationResult;
+        
         GtMaster tool = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
-        /** TODO!!! Add another validation for loginid/pwd/GtType parameter etc. */
+
         if (isNull(tool)) {
             validationResult = "Tool number doesn't exist in GT Master";
         }
@@ -110,6 +130,7 @@ public class AssetManagementService {
                 resp.setStockRoom(tool.getStockRoom());
                 resp.setToolCriticalityCode(tool.getToolCriticalityCode());
                 resp.setPriority(tool.getPriority());
+                resp.setStockRoomLocation(tool.getLocation());
             }
         }
         
@@ -265,13 +286,53 @@ public class AssetManagementService {
         
         return saveUsageResponse;
     }
+    
+    public AssetSaveResponseDTO updateAssetUsageIPs(AssetUsageSaveRequestListDTO req) throws Exception {
+        AssetSaveResponseDTO saveUsageResponse = new AssetSaveResponseDTO();
+        RecordToolUsageResponseDTO usageResp;
+        
+        Boolean result = false;
+        for(RecordToolUsageRequestDTO usageReq : req.getAssetUsages()) {
+            IpToolUsageRequestDTO ipToolUsageReq = new IpToolUsageRequestDTO();
+            ipToolUsageReq.setBusinessUnit(usageReq.getBusinessUnit());
+            ipToolUsageReq.setIpsn(usageReq.getModuleSn());
+            
+            IpToolUsageResponseDTO ipToolUsageResp = ipToolUsageService.getIpToolUsage(ipToolUsageReq);
+            
+            if (ipToolUsageResp.getIpToolUsage().isEmpty()) {
+                IpToolUsageDTO dto = new IpToolUsageDTO();
+                
+                dto.setBusinessUnit(usageReq.getBusinessUnit());
+                dto.setCritCode(usageReq.getCritCode());
+                dto.setCritType(usageReq.getCritType());
+                dto.setCritSn(usageReq.getCritSn());
+ 
+                dto.setIpsn(usageReq.getModuleSn());
+                dto.setLoginid(usageReq.getLoginid());
+                dto.setToolNum(usageReq.getToolNum());
+                //dto.setToolNumDesc(usageReq.getToolNumDesc());
+
+                IpToolUsageSaveResponseDTO saveToolResp = ipToolUsageService.saveTool(dto);
+            }
+            
+//            usageResp = toolUsageService.updateToolUsageIP(usageReq);
+//            
+//            if (!result) {
+//                result = usageResp.getIsMasterUdpated();
+//                saveUsageResponse.setIsAssetUpdated(result);
+//                saveUsageResponse.setMessage(usageResp.getMessage());
+//            }
+	}
+        
+        return saveUsageResponse;
+    }
 
     private void checkOutAsset(AssetSaveRequestDTO asset) throws Exception {
 	GtMaster gtMaster = toolDAO.getGtMaster(asset.getToolNum(), asset.getBusinessUnit(), null, null);
 	String toolType = gtMaster.getGtype();
 	String stockRoom = gtMaster.getStockRoom();
 
-        if (StringHelper.isNullorEmpty(asset.getStockRoomLocation())) {
+        if (isNullorEmpty(asset.getStockRoomLocation())) {
             asset.setStockRoomLocation(gtMaster.getLocation());
         }
         
@@ -295,7 +356,7 @@ public class AssetManagementService {
 	String toolType = gtMaster.getGtype();
 	String stockRoom = gtMaster.getStockRoom();
         
-        if (StringHelper.isNullorEmpty(asset.getStockRoomLocation())) {
+        if (isNullorEmpty(asset.getStockRoomLocation())) {
             asset.setStockRoomLocation(gtMaster.getLocation());
         }
         
@@ -332,16 +393,16 @@ public class AssetManagementService {
         gtMaster.setEscTransLoginid(null);
         
         if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE) {
-            gtMaster.setLocationCode(!asset.getLocationCode().isEmpty() ? asset.getLocationCode() : gtMaster.getLocationCode());
+            gtMaster.setLocationCode(!isNullorEmpty(asset.getLocationCode()) ? asset.getLocationCode() : gtMaster.getLocationCode());
             gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster));
             gtMaster.setEscCalibLoginid(null);
             gtMaster.setCalDueDate(null);
             gtMaster.setRecalcCalDue("F");
         }
         else if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE) {
-            gtMaster.setLocation(!asset.getStockRoomLocation().isEmpty() ? asset.getStockRoomLocation() : gtMaster.getLocation());
+            gtMaster.setLocation(!isNullorEmpty(asset.getStockRoomLocation()) ? asset.getStockRoomLocation() : gtMaster.getLocation());
             gtMaster.setLastActivityDate(currentDBDate);
-            gtMaster.setToolCriticalityCode(asset.getToolCriticality());
+            gtMaster.setToolCriticalityCode(!isNullorEmpty(asset.getToolCriticality()) ? asset.getToolCriticality() : gtMaster.getToolCriticalityCode());
             gtMaster.setPriority(!isNull(asset.getPriority()) ? asset.getPriority() : gtMaster.getPriority());
         }
         toolDAO.saveGtMaster(gtMaster);
@@ -370,29 +431,38 @@ public class AssetManagementService {
     
     private void insertOrUpdateGtToolUse(AssetSaveRequestDTO asset, String toolType, String stockRoom, ASSET_TRANSACTION_TYPE assetTranType) throws SQLException, Exception {
         Date currentDBDate = dateUtils.getCurrentDBDate();
-        GtToolUse gtToolUse = new GtToolUse();
+        GtToolUse gtToolUse = null; //new GtToolUse();
+        Long mtsn;
 
         //CheckOut=Insert
         if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE) {
+            gtToolUse = new GtToolUse(); //assumes validation has been done otherwise we wouldn't be this far to insert another "O" record
             gtToolUse.setToolNumStatus("O");
             gtToolUse.setOutEmployee(asset.getRequestingEmployee());
             gtToolUse.setOutDate(currentDBDate);
             gtToolUse.setOutLocation(asset.getStockRoomLocation());
             gtToolUse.setOutStockRoom(stockRoom);
+            
+            mtsn = 0L; //we don't currently pass in toolUseOutMtsn, but we should default to 0 rather than null
+            gtToolUse.setToolUseOutMtsn(mtsn);
         }
         //CheckIn=Update
         else if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE) {
+            gtToolUse = toolDAO.getGtUseObject(GtToolUse.class, asset.getToolNum(), toolType, asset.getBusinessUnit()); //assumes validation has been done and we will be updating an "O" record to "I"
             gtToolUse.setToolNumStatus("I");
             gtToolUse.setInEmployee(asset.getRequestingEmployee());
             gtToolUse.setInDate(currentDBDate);
             gtToolUse.setInLocation(asset.getStockRoomLocation());
             gtToolUse.setInStockRoom(stockRoom);
+            
+            mtsn = 0L;
+            if (!isNullorEmpty(asset.getCheckInComment())) {
+                mtsn = memoService.saveMemo("GT", asset.getBusinessUnit(), asset.getCheckInComment(), mtsn);  
+            }
+            gtToolUse.setToolUseInMtsn(mtsn);
         }
 
-        Long mtsn = 0L;
-        mtsn = memoService.saveMemo("GT", asset.getCheckInComment(), asset.getBusinessUnit(), mtsn);
-        gtToolUse.setToolUseInMtsn(mtsn);
-
+        //shouldn't be null ever, but if so let's fail early.
         gtToolUse.setGtype(toolType);
         gtToolUse.setBusinessUnit(asset.getBusinessUnit());
         gtToolUse.setToolNum(asset.getToolNum());
@@ -429,5 +499,43 @@ public class AssetManagementService {
 
         return resultDueDate;
     }
+
+    public AssetUsageIpSnResponseListDTO getAssetUsageIpSns(AssetUsageIpSnRequestDTO req) {
+        AssetUsageIpSnResponseListDTO response = new AssetUsageIpSnResponseListDTO();
+        
+        List<AssetUsageIpSnResponseDTO> usageIpSns = new ArrayList<>();
+        Map<Long, AssetUsageIpCriteriaResponseListDTO> criteriaMap = new HashMap<>();
+        
+        List<Long> inspections = inspectionDAO.getIpSnList(req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getSubStepOrder());
+        
+        for(Long ipsn : inspections) {
+            AssetUsageIpSnResponseDTO dto = new AssetUsageIpSnResponseDTO();
+            
+            dto.setIpsn(ipsn);
+            usageIpSns.add(dto);
+            
+            AssetUsageIpCriteriaResponseListDTO criteriaRespList = new AssetUsageIpCriteriaResponseListDTO();
+            List<AssetUsageIpCriteriaResponseDTO> critDTOs = new ArrayList<>();
+            
+            List<IpResult> fetched = inspectionDAO.getIpTransactCriteria(req.getBusinessUnit(), ipsn);
+            
+            for(IpResult criterion : fetched) {
+                AssetUsageIpCriteriaResponseDTO critResponse = new AssetUsageIpCriteriaResponseDTO();
+                critResponse.setCritCode(criterion.getCritCode());
+                critResponse.setCritType(criterion.getCritType());
+                critResponse.setCritSn(criterion.getCritSn());
+            
+                critDTOs.add(critResponse);
+            }
+            criteriaRespList.setIpCriteria(critDTOs);
+            criteriaMap.put(ipsn, criteriaRespList);
+        }
+        
+        response.setUsageIpSNs(usageIpSns);
+        response.setCriteria(criteriaMap);
+        
+        return response;
+    }
+
 
 }

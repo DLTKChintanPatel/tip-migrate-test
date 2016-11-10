@@ -485,7 +485,7 @@ public class UserService {
         return consolidatedSecurityGroupMap;
     }
 
-    private boolean validate(String user, String password, AcIds acIds) {
+    public boolean validate(String user, String password, AcIds acIds) {
         boolean isValid = false;
 
 //        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);

@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -42,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
@@ -88,6 +91,10 @@ public class ValidationService {
     private static final String VALIDATE_TST_STATION = "Tool Number %s is part of a Test Station. %s";
     private static final String VALIDATE_TOOL_MAINT = "Tool Number %s you are attempting to Check In a Tool, which contains Maintenance Details requiring data entry for the Current Interval.";
     private static final String VALIDATE_CALIB_CHECK_IN = "%s is due on this Tool Number %s %s";
+    private static final String VALIDATE_REQUESTING_EMPLOYEE = "The requesting employee is not a valid TIPQA login.";
+    private static final String VALIDATE_PASSWORD_REQUIRED = "A password is required for the requesting employee.";
+    private static final String VALIDATE_PASSWORD = "The provided password is not correct for the requesting employee.";
+
     //private static final String TOOL_UNAVAILAIBLE = "Tool %s has been %s already. Please select another Tool.";
 
 
@@ -129,6 +136,9 @@ public class ValidationService {
     
     @Autowired
     private UserDAO userDAO;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     private boolean commonValidate(String value, ValidationType aValidationType) {
         if (aValidationType.equals(ValidationType.Off)) {
@@ -504,10 +514,15 @@ public class ValidationService {
 
         String toolType = tool.getGtype();
         String stockRoom = tool.getStockRoom();
-
+        
         /** TODO!!!  How do we get Master Business Unit? */
         GtType gtType = toolDAO.getGtType(toolType, asset.getBusinessUnit(), null /*asset.getMasetBusinessUnit()*/);
-		
+	
+        resultPair = validateAssetEmployee(asset, gtType);
+        if (!resultPair.isSuccessful) {
+            return resultPair.message;
+        }
+        
         resultPair = checkToolAvailable(asset, asset.getToolNum(), toolType, asset.getTransactionType());  	
         if (!resultPair.isSuccessful) {
             sb.append(resultPair.message);
@@ -587,17 +602,17 @@ public class ValidationService {
 	resultPair = validateToolUse(GtToolUse.class, asset, toolNum, toolType, assetTranType, "checked out");
         /** TODO!!!  Currently commented out these validations until figure out the issue in toolDAO.getGtUseObject for GtVendUse */
 //	//GT_VEND_USE
-//	if (resultPair.isSuccessful) {
-//            resultPair = validateToolUse(GtVendUse.class, asset, toolNum, toolType, assetTranType, "checked out to vendor");
-//            //GT_TRANS_USE
-//            if (resultPair.isSuccessful) {
-//		resultPair = validateToolUse(GtTransUse.class, asset, toolNum, toolType, assetTranType, "transferred out");
-//                //GT_CUST_TRANS
-//                if (resultPair.isSuccessful) {
-//                    resultPair = validateToolUse(GtCustTrans.class, asset, toolNum, toolType, assetTranType, "checked out to Customer");
-//                }
-//            }
-//	}
+	if (resultPair.isSuccessful) {
+            resultPair = validateToolUse(GtVendUse.class, asset, toolNum, toolType, assetTranType, "checked out to vendor");
+            //GT_TRANS_USE
+            if (resultPair.isSuccessful) {
+		resultPair = validateToolUse(GtTransUse.class, asset, toolNum, toolType, assetTranType, "transferred out");
+                //GT_CUST_TRANS
+                if (resultPair.isSuccessful) {
+                    resultPair = validateToolUse(GtCustTrans.class, asset, toolNum, toolType, assetTranType, "checked out to Customer");
+                }
+            }
+	}
         return resultPair;         
     }
 	
@@ -763,6 +778,67 @@ public class ValidationService {
             resultPair.message = String.format(VALIDATE_TOOL_MAINT, asset.getToolNum());
         }
         return resultPair;         
+    }
+    
+    private AcIds validateLoginid(String loginid, ResultAndMessage resultPair) {
+        resultPair.isSuccessful = true; 
+        String tempLoginid = loginid;
+       
+       AcIds loginAlias = businessUnitDAO.getLoginAlias(tempLoginid);
+       if (loginAlias != null){
+           tempLoginid = loginAlias.getLoginid();
+       }
+
+       AcIds acIds = businessUnitDAO.getAcIds(tempLoginid);
+       if (acIds == null ) {
+           resultPair.isSuccessful = false;
+           resultPair.message = "Invalid login id or password";  
+       }  
+       
+       return acIds;
+    }
+    
+    private ResultAndMessage validateAssetEmployee(AssetRequestDTO asset, GtType gtType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        AcIds acIds = null;
+        
+        resultPair.isSuccessful = true;
+
+        String providedLoginid = asset.getLoginId();
+        String requesting = asset.getRequestingEmployee();
+        
+        if (isNullorEmpty(requesting)) {
+            requesting = providedLoginid;
+        }
+        
+        
+        if ("T".equals(gtType.getEmployeeValidateTrans())) {
+            acIds = validateLoginid(requesting, resultPair);
+            
+            if (!resultPair.isSuccessful) {
+                requesting = requesting.substring(3); //GE's employee bar codes may have 3 char appended, so try again.
+                acIds = validateLoginid(requesting, resultPair);
+            }
+            
+            if (!resultPair.isSuccessful) {
+                resultPair.message = VALIDATE_REQUESTING_EMPLOYEE;
+            }
+        }
+        
+        if (resultPair.isSuccessful && "T".equals(gtType.getPromptPasswd()) && (!requesting.equalsIgnoreCase(providedLoginid))) {           
+            String providedPassword = asset.getRequestingPassword();
+            if (isNullorEmpty(providedPassword)) {
+                resultPair.isSuccessful = false;
+                resultPair.message = VALIDATE_PASSWORD_REQUIRED;
+            } else {
+                if (!userService.validate(providedPassword, acIds.getLoginid(), acIds)) {
+                    resultPair.isSuccessful = false;
+                    resultPair.message = VALIDATE_PASSWORD;
+                }    
+            }    
+        }      
+
+        return resultPair;
     }
 
 }

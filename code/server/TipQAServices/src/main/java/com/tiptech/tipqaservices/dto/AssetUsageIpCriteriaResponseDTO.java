@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class AssetUsageIpCriteriaResponseDTO extends BaseDTO {
     
     private String critCode;
+    private String critType;
+    private Long critSn;
 
     public String getCritCode() {
         return critCode;
@@ -21,6 +23,22 @@ public class AssetUsageIpCriteriaResponseDTO extends BaseDTO {
 
     public void setCritCode(String critCode) {
         this.critCode = critCode;
+    }
+
+    public String getCritType() {
+        return critType;
+    }
+
+    public void setCritType(String critType) {
+        this.critType = critType;
+    }
+
+    public Long getCritSn() {
+        return critSn;
+    }
+
+    public void setCritSn(Long critSn) {
+        this.critSn = critSn;
     }
     
 }

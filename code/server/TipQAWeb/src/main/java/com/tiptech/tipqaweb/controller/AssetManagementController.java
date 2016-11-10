@@ -6,10 +6,14 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.AssetResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetSaveRequestListDTO;
 import com.tiptech.tipqaservices.dto.AssetSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AssetUsageIpSnRequestDTO;
+import com.tiptech.tipqaservices.dto.AssetUsageIpSnResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetUsageSaveRequestListDTO;
 import com.tiptech.tipqaservices.dto.GtStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.GtStatusResponseListDTO;
@@ -177,6 +181,13 @@ public class AssetManagementController {
         WorkOrderOperationResponseListDTO response = null;
         try {
              response = assetManagementService.getWorkOrderOperations(req);
+             
+             if (response.getMessageType().equals(MESSAGE_TYPE.ERROR) && !isNullorEmpty(response.getMessage())) {
+                 String workOrder = req.getWorkOrder();
+                 workOrder = workOrder.substring(3); //GE's workOrder bar codes may have 3 char appended, so try again.
+                 req.setWorkOrder(workOrder);
+                 response = assetManagementService.getWorkOrderOperations(req);
+             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new WorkOrderOperationResponseListDTO();
@@ -192,6 +203,40 @@ public class AssetManagementController {
         AssetSaveResponseDTO response = null;
         try {
              response = assetManagementService.updateAssetUsageWOs(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetSaveResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/AssetManagement/getAssetUsageIpSns ", method = RequestMethod.PUT)
+    public AssetUsageIpSnResponseListDTO getAssetUsageIpSns(@RequestBody AssetUsageIpSnRequestDTO req) {
+        AssetUsageIpSnResponseListDTO response = null;
+        try {
+             response = assetManagementService.getAssetUsageIpSns(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetUsageIpSnResponseListDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;      
+    }
+    
+    
+    //@RequestMapping(value = "/AssetManagement/getAssetUsageIpCriteria ", method = RequestMethod.PUT)
+    //public List<AssetUsageIpCriteriaResponseDTO> getAssetUsageIpCriteria(@RequestBody AssetUsageIpCriteriaRequestDTO assetUsageIpCriteriaRequestDTO)
+    
+    @RequestMapping(value = "/AssetManagement/updateAssetsUsageIP", method = RequestMethod.PUT)
+    public AssetSaveResponseDTO updateAssetsUsageIP(@RequestBody AssetUsageSaveRequestListDTO req) {
+        AssetSaveResponseDTO response = null;
+        try {
+             response = assetManagementService.updateAssetUsageIPs(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
