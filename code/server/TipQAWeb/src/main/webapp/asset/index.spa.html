@@ -26,7 +26,7 @@
 	}
 </style>
 
-<link rel="stylesheet" href="./app/app.css">
+<link rel="stylesheet" href="styles/app.css">
     
 </head>
 <body>
@@ -42,14 +42,8 @@
         </div>
         </div>
     </div>
-
-    <!-- build:js -->
-        <script src="jspm_packages/system.js"></script>
-        <script src="config.js"></script>
-        <script>
-            System.import('./bootstrap').catch(console.error.bind(console));
-        </script>
-    <!-- endbuild -->
+    <script src="scripts/globalize.js"></script>
+    <script src="app.min.js"></script>
 </body>
 
 </html>
