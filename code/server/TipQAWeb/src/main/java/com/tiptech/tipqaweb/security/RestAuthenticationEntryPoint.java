@@ -25,7 +25,7 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
         if(!request.getMethod().equals("GET")){ 
             response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
         }else{
-            response.sendRedirect("home.html"); 
+            response.sendRedirect("index.html"); 
         }
     }
 }

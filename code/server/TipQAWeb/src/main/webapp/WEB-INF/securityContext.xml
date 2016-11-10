@@ -73,13 +73,13 @@
      <!-- Rest authentication entry point configuration -->
     <security:http use-expressions="true" entry-point-ref="restServicesEntryPoint" authentication-manager-ref="authenticationManagerForRest">
         <security:intercept-url pattern="/authorize" access="hasRole('ROLE_USER')"/>
-        <security:intercept-url pattern="/views/index.html" access="hasRole('ROLE_USER')"/>
+        <security:intercept-url pattern="/asset/index.html" access="hasRole('ROLE_USER')"/>
         <security:intercept-url pattern="/*" />
 <!--        <security:form-login authentication-success-handler-ref="mySuccessHandler"
                                authentication-failure-handler-ref="myFailureHandler"/>-->
         <security:custom-filter ref="loginFilter" position="FORM_LOGIN_FILTER"/>
         <security:access-denied-handler ref="myAuthenticationAccessDeniedHandler" />
-        <security:logout logout-url="/j_spring_security_logout" logout-success-url="/views/login.html" delete-cookies="JSESSIONID" invalidate-session="true"/>
+        <security:logout logout-url="/j_spring_security_logout" logout-success-url="/asset/login.html" delete-cookies="JSESSIONID" invalidate-session="true"/>
         <!--<security:csrf token-repository-ref="csrfTokenRepository"/>--> 
         <!--<security:csrf disabled="true"/>-->
         <!--<security:http-basic/>-->
