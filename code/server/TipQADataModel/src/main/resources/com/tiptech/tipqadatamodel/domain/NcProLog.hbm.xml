@@ -7,7 +7,10 @@
         (WA).</comment>
     <id name="ncProLogPk" type="long">
       <column name="NC_PRO_LOG_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_APPR_SEQ</param>
+      </generator>
     </id>
     <property name="ncProject" type="string">
       <column length="30" name="NC_PROJECT" not-null="true"/>

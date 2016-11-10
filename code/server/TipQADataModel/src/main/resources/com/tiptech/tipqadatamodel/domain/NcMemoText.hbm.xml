@@ -6,7 +6,10 @@
     <comment>Nonconformance Memo Table.</comment>
     <id name="ncMemoTextPk" type="long">
       <column name="NC_MEMO_TEXT_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_APPR_SEQ</param>
+      </generator>
     </id>
     <property name="mtsn" type="long">
       <column name="MTSN" not-null="true" precision="10" scale="0"/>

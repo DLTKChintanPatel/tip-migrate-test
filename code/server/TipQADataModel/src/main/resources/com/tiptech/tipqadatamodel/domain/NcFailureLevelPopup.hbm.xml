@@ -6,7 +6,10 @@
     <comment>Custom Popup.</comment>
     <id name="ncFailureLevelPopupPk" type="long">
       <column name="NC_FAILURE_LEVEL_POPUP_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_APPR_SEQ</param>
+      </generator>
     </id>
     <property name="ncsn" type="long">
       <column name="NCSN" not-null="true" precision="10" scale="0">
