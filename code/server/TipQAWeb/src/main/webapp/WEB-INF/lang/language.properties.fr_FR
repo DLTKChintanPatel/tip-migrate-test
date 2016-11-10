@@ -262,7 +262,7 @@ REL = \FR REL Released
 REL_AND_WIP = \FR REL/WIP Open
 
 #app.html
-WO = WO
+WO = \FR WO
 ORDER_QTY = \FR Order Qty
 STEP = \FR Step
 WORKLIST = \FR Worklist
