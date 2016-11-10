@@ -37,10 +37,14 @@ class WoListController extends ComponentController {
         let frcPasswordChg = 0;
         frcPasswordChg = this.dataService.getUser().getUserData().setupObj.frcPasswordChg;
         this.checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element);
-        $timeout(function(){
+         $(document).on('UPDATE_HEADER_AND_FOOTER_LANGUAGE', (e) => {
+                console.log("UPDATE_HEADER_AND_FOOTER_LANGUAGE");
+                self.setLanguage();
+        });
+        /** $timeout(function(){
             $element.trigger('UPDATE_HEADER_AND_FOOTER_LANGUAGE', {});
             self.setLanguage();
-        },1500);
+        },1500); */
         this.setLanguage = () =>{
             this.vari = this.dataService.returnLanguage();
             this.wostatus = [

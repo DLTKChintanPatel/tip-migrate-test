@@ -99,7 +99,7 @@ class AppController extends ComponentController {
         $(document).on('UPDATE_HEADER_AND_FOOTER_LANGUAGE', (e) => {
                 console.log("UPDATE_HEADER_AND_FOOTER_LANGUAGE");
                 self.setInitialData();
-                self.setHeaderFooterInfo()
+                self.setHeaderFooterInfo();
         });
          $(document).delegate('#txtworkOrder', 'keydown', (e) => {
             var keyCode = e.keyCode || e.which;
