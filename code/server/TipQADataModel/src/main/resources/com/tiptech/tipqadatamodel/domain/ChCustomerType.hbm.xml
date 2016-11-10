@@ -6,7 +6,9 @@
     <comment>Complaint Handling Customer Type Records</comment>
     <id name="chCustomerTypePk" type="long">
       <column name="CH_CUSTOMER_TYPE_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">CH_CUSTOMER_TYPE_SEQ</param>
+      </generator>
     </id>
     <property name="customerType" type="string">
       <column length="6" name="CUSTOMER_TYPE" not-null="true">

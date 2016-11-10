@@ -6,7 +6,9 @@
     <comment>Email Process Temporary Table.</comment>
     <id name="GTmpEmailMsgPk" type="long">
       <column name="G_TMP_EMAIL_MSG_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">G_TMP_EMAIL_MSG_SEQ</param>
+      </generator>
     </id>
     <version name="timestamp" type="timestamp">
       <column length="7" name="TIMESTAMP" not-null="true">

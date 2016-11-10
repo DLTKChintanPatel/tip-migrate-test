@@ -6,7 +6,9 @@
     <comment>Corrective Action Approvals Tab data. This data corresponds to the Corrective Action status of 'WA'</comment>
     <id name="caApprPk" type="long">
       <column name="CA_APPR_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">CA_APPR_SEQ</param>
+      </generator>
     </id>
     <property name="casn" type="long">
       <column name="CASN" not-null="true" precision="10" scale="0">

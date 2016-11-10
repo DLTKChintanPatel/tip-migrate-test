@@ -6,7 +6,9 @@
     <comment>Automatic Sampling Levels for RI/IP</comment>
     <id name="GAutoLevelPk" type="long">
       <column name="G_AUTO_LEVEL_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">G_AUTO_LEVEL_SEQ</param>
+      </generator>
     </id>
     <property name="autoLevel" type="string">
       <column length="4" name="AUTO_LEVEL" not-null="true">

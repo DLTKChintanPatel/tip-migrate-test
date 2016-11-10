@@ -6,7 +6,9 @@
     <comment>Corrective Action Discrepancy Tab data. This data corresponds to the Corrective Action status of 'NEW'</comment>
     <id name="calineDPk" type="long">
       <column name="CALINE_D_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">CALINE_D_SEQ</param>
+      </generator>
     </id>
     <property name="casn" type="long">
       <column name="CASN" not-null="true" precision="10" scale="0">

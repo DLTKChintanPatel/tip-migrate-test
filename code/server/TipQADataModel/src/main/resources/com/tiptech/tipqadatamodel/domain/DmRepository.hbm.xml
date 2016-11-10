@@ -6,7 +6,9 @@
     <comment>Document Management Repository. Master table for storing binary revisions of the documents.</comment>
     <id name="dmRepositoryPk" type="long">
       <column name="DM_REPOSITORY_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">DM_REPOSITORY_SEQ</param>
+      </generator>
     </id>
     <property name="dmrsn" type="long">
       <column name="DMRSN" not-null="true" precision="10" scale="0">

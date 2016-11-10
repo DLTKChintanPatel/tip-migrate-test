@@ -6,7 +6,9 @@
     <comment>Relationship table, G_DLL_FORMS to G_DLL_CODETYPES</comment>
     <id name="GDllFormcodeRelPk" type="long">
       <column name="G_DLL_FORMCODE_REL_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">G_DLL_FORMCODE_REL_SEQ</param>
+      </generator>
     </id>
     <property name="dllFormSn" type="long">
       <column name="DLL_FORM_SN" not-null="true" precision="10" scale="0">

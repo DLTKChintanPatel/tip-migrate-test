@@ -6,7 +6,9 @@
     <comment>Custom Popup Table</comment>
     <id name="chDeviceHistPopupHistPk" type="long">
       <column name="CH_DEVICE_HIST_POPUP_HIST_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">CH_DEVICE_HIST_POPUP_HIST_SEQ</param>
+      </generator>
     </id>
     <property name="chsn" type="long">
       <column name="CHSN" not-null="true" precision="10" scale="0">

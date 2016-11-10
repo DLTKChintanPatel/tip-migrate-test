@@ -6,7 +6,9 @@
     <comment>Supplier Master Table.</comment>
     <id name="GVendorSurveyPk" type="long">
       <column name="G_VENDOR_SURVEY_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">G_VENDOR_SURVEY_SEQ</param>
+      </generator>
     </id>
     <property name="supplier" type="string">
       <column length="30" name="SUPPLIER" not-null="true">

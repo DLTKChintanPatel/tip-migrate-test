@@ -5,7 +5,9 @@
   <class name="com.tiptech.tipqadatamodel.domain.GPartMod" optimistic-lock="version" table="G_PART_MOD">
     <id name="GPartModPk" type="long">
       <column name="G_PART_MOD_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">G_PART_MOD_SEQ</param>
+      </generator>
     </id>
     <property name="pmsn" type="long">
       <column name="PMSN" not-null="true" precision="10" scale="0"/>

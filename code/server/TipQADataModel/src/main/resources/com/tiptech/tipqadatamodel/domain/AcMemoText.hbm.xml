@@ -6,7 +6,9 @@
     <comment>Access Control Memo Table.</comment>
     <id name="acMemoTextPk" type="long">
       <column name="AC_MEMO_TEXT_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">AC_MEMO_TEXT_SEQ</param>
+      </generator>
     </id>
     <property name="mtsn" type="long">
       <column name="MTSN" not-null="true" precision="10" scale="0"/>
