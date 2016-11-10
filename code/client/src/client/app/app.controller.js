@@ -34,6 +34,7 @@ class AppController extends ComponentController {
         this.error;
         this.hasSelectedSerials = false
         this.hasSerials = false;
+        this.hasOnlyOneSerials = false;
         this.enableAutoSelected = false;
         this.isAllSelectedButton = false;
         this.currentPage = 0;
@@ -121,10 +122,11 @@ class AppController extends ComponentController {
                 // $('#selectSerials').modal('show');
                 this.enableAutoSelected = true;
                 this.allSelected = false;
+                this.hasOnlyOneSerials = false;
                 this.openSelectSerials();
         });
          $(document).on('WARN_USER', (e) => {
-                this.hasSerials = true;
+                // this.hasSerials = true;
                 $('#warnEmptySerials').modal('show');
         });
         //  var simpleProducts = [
@@ -553,13 +555,15 @@ class AppController extends ComponentController {
                 console.log("serialNumbers :" + this.selectedSerialNumbers);
                 angular.element('#successUpdatePWD').modal('hide');
                 angular.element('#changePassword').modal('hide');
-                angular.element('#selectSerials').modal('show');
 
-                 if (this.selectedSerialNumbers && angular.isArray(this.selectedSerialNumbers) && this.selectedSerialNumbers.length == 1) {
+                if (this.hasOnlyOneSerials == false && this.selectedSerialNumbers && angular.isArray(this.selectedSerialNumbers) && this.selectedSerialNumbers.length == 1) {
                     // this.onclickAllSerialNumbersSN();            
-                    angular.element('#selectSerials').modal('hide');  
-                    this.clickSubmitSN();   
-                } 
+                    // angular.element('#selectSerials').modal('hide');  
+                    this.clickSubmitSN();
+                    this.hasOnlyOneSerials = true;   
+                }else{
+                    angular.element('#selectSerials').modal('show'); 
+                }
          }
         this.onclickAllSerialNumbersSN = () =>{
             $log.info('Select All Numbers Onclick');

@@ -498,8 +498,7 @@ class DataService {
         request.serialsList = userData.serials;
         request.stepOrder = userData.stepOrder;
         request.subStepOrder = userData.subStepOrder;
-        request.atRework = userData.atRework;
-
+        request.atRework = userData.atRework ? userData.atRework: 'N';
         // do more error checking
         return this.doPut('getNonconformanceList', request);
     }

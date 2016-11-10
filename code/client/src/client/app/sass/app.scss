@@ -419,7 +419,7 @@ IFRAME app.css -----------------------------------------------------------------
 }
 
 #app-container{
-  width:1024px;
+  width:990px;
   height:710px;
 	/*height: 100%;*/
 	/*background-color: #EFEFEF;  */
@@ -1142,7 +1142,7 @@ app hr {
 }
 
 app .trace-span-format {
-  width: 186px;
+  width: 177px;
   height: 25px;
   text-align: center;
   background-color: #ddd;
@@ -1225,8 +1225,8 @@ nctaskplan hr {
 
 
 nctaskplan #gridContainer {
- /*   height: 195px;
-    width: 98%;*/
+    height: 255px;
+    width: 100%;
 }
 
 
@@ -1449,7 +1449,7 @@ wostatus .dx-pager{
 */
 
 div.body {
-  width: 1024px;
+  width: 990px;
 }
 
 .banner {
@@ -9199,14 +9199,14 @@ button.close {
   padding: 5px 0px; }
 
 .footer-pos {
-  width: 1024px;
+  width: 990px;
   margin-left: 0px;
   position: absolute;
   top: 627px; }
 
 .header-nav {
   padding: 2px 5px;
-  width: 1024px; }
+  width: 1003px !important;}
 
 .nav-anchor {
   background-color: $tipweb-navbardefault-bg-clr;
