@@ -62,7 +62,7 @@ class IpinspectiondetailController extends IpInspectionController{
         this.recordIsLocked = false; 
         this.gridCols = null;
         this.gridCanEdit = null;
-        this.gridConfiguration = this.setGridConifg();
+        this.gridConfiguration = this.getGridConfiguration();
         
         this.specificCriteriaDTOList = null;
         this.entryStateParameters = null;
@@ -1981,7 +1981,7 @@ class IpinspectiondetailController extends IpInspectionController{
         return gridConfig;
     }
 
-    setGridConifg() {
+    getGridConfiguration() {
         var gridConfig = {
             bindingOptions: {
                 dataSource: 'vm.specificCriteriaDTOList',
