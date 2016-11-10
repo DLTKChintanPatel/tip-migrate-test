@@ -7,7 +7,9 @@
         relationship.</comment>
     <id name="riMasterPk" type="long">
       <column name="RI_MASTER_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+        <generator class="native">
+          <param name="sequence">RI_MASTER_SEQ</param>
+        </generator>
     </id>
     <property name="partNumber" type="string">
       <column length="50" name="PART_NUMBER" not-null="true"/>

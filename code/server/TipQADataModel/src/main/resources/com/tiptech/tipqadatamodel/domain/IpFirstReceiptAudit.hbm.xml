@@ -6,7 +6,9 @@
     <comment>In-Process Inspection First Receipt Audit Trail Records.</comment>
     <id name="ipFirstReceiptAuditPk" type="long">
       <column name="IP_FIRST_RECEIPT_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">IP_FIRST_RECEIPT_AUDIT_SEQ</param>
+        </generator>
     </id>
     <property name="partNumber" type="string">
       <column length="50" name="PART_NUMBER" not-null="true"/>

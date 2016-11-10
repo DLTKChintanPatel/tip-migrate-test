@@ -6,7 +6,9 @@
     <comment>Consumable Inventory Transactions.</comment>
     <id name="gtInventoryTransPk" type="long">
       <column name="GT_INVENTORY_TRANS_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">GT_INVENTORY_TRANS_SEQ</param>
+      </generator>
     </id>
     <property name="itemNumber" type="string">
       <column length="20" name="ITEM_NUMBER">
