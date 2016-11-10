@@ -6,7 +6,7 @@ const REST = new WeakMap();
 
 class UserService {
 
-    constructor(dataService,  $localStorage , $element){
+    constructor(dataService,  $localStorage){
         REST.set(this,dataService);
 
         this.loginId = '';  //GE Alias or login from Postmessage
@@ -90,41 +90,12 @@ class UserService {
         }
 
         this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
-        this.userId = this.userData.loginId;
-        console.log("LogedIn UserId",this.userId);
-        let loginIdObj ={loginId:this.userId};
+        
+        
 
         // REST.get(this).updateLanguagePreferanceToDB();
 
-        REST.get(this).getLanguagePreferanceFromDB(loginIdObj).then(result =>{
-            console.log("PREFERED LANGUAGE",result.data);
-                // console.log("LDATA",JSON.parse(resultLang.data.ldata));
-                let tempLData = JSON.parse(result.data.ldata);
-                let langObj = {}
-                let mruObj = {}
-                if(tempLData == null){
-                    mruObj = {
-                        workorder: [], 
-                    }
-                    langObj = {
-                    language: 'en_US'
-                    }
-                    tempLData = {workorder: [],language: 'en_US'}
-                }else{
-                    langObj = {
-                        language: tempLData.language
-                    }
-                }
-                REST.get(this).getLanguage(langObj).then(resultLang => {
-                    this.language = resultLang.data;
-                    REST.get(this).setLanguage(this.language);
-                    //alert("usersvc",this.language);
-                    console.log("usersvc",this.language);
-                    $element.trigger('UPDATE_HEADER_AND_FOOTER_LANGUAGE', {});
-                });
-                console.log("tempLData",tempLData);
-                REST.get(this).setMRUToDataService(tempLData);   
-        });
+       
         //Get User's preference data.  Future: Grid layouts, any splitter settings, hints, etc.
         //MRU for work orders, etc. 
         //Rest.get(this).getMRU(loginid).then(.. {...  rest.get(this).setMRU(result.data)})        

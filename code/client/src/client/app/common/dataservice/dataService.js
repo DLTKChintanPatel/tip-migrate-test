@@ -23,7 +23,7 @@ class DataService {
         this.pageIndex;
         this.childIndex=0;
         this.woListState;
-    
+        this.hasLangObj = false;
          
     }
    

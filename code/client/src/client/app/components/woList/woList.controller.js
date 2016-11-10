@@ -37,23 +37,52 @@ class WoListController extends ComponentController {
         let frcPasswordChg = 0;
         frcPasswordChg = this.dataService.getUser().getUserData().setupObj.frcPasswordChg;
         this.checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element);
-         $(document).on('UPDATE_HEADER_AND_FOOTER_LANGUAGE', (e) => {
-                console.log("UPDATE_HEADER_AND_FOOTER_LANGUAGE");
-                self.setLanguage();
-        });
+        //  $(document).on('UPDATE_HEADER_AND_FOOTER_LANGUAGE', (e) => {
+        //         console.log("UPDATE_HEADER_AND_FOOTER_LANGUAGE");
+        //         self.setLanguage();
+        // });
         /** $timeout(function(){
             $element.trigger('UPDATE_HEADER_AND_FOOTER_LANGUAGE', {});
             self.setLanguage();
         },1500); */
-        this.setLanguage = () =>{
-            this.vari = this.dataService.returnLanguage();
-            this.wostatus = [
-            {status: this.vari[0].REL, code: "REL", index:"0"},
-            {status: this.vari[0].WIP, code: "WIP", index:"1"},
-            {status: this.vari[0].CLS, code: "CLS", index:"2"},
-            {status: this.vari[0].REL_AND_WIP, code: "Both",index:"3"}
-         ];
-        }        
+        console.log("LogedIn UserId",this.dataService.getUser().getUserData().loginId);
+        let hasLangObj = this.dataService.getUser().getUserData().hasLangObj;
+        if(!hasLangObj){
+            let loginIdObj ={loginId:this.dataService.getUser().getUserData().loginId};
+            REST.get(this).getLanguagePreferanceFromDB(loginIdObj).then(result =>{
+                console.log("PREFERED LANGUAGE",result.data);
+                    // console.log("LDATA",JSON.parse(resultLang.data.ldata));
+                    let tempLData = JSON.parse(result.data.ldata);
+                    let langObj = {}
+                    let mruObj = {}
+                    if(tempLData == null){
+                        mruObj = {
+                            workorder: [], 
+                        }
+                        langObj = {
+                        language: 'en_US'
+                        }
+                        tempLData = {workorder: [],language: 'en_US'}
+                    }else{
+                        langObj = {
+                            language: tempLData.language
+                        }
+                    }
+                    REST.get(this).getLanguage(langObj).then(resultLang => {
+                        this.language = resultLang.data;
+                        REST.get(this).setLanguage(this.language);
+                        //alert("usersvc",this.language);
+                        console.log("usersvc",this.language);
+                        this.dataService.getUser().getUserData().hasLangObj = true;
+                        this.setLanguage();
+                        $element.trigger('UPDATE_HEADER_AND_FOOTER_LANGUAGE', {});
+                    });
+                    console.log("tempLData",tempLData);
+                    REST.get(this).setMRUToDataService(tempLData);   
+            });
+        }else{
+            this.setLanguage();
+        }      
 
         this.clearFields = () => {
             this.partNumberData = "";
@@ -532,6 +561,16 @@ class WoListController extends ComponentController {
             $element.trigger('FORCE_PASSWORD_CHANGE', {});
         }
     }
+
+    setLanguage() {
+            this.vari = this.dataService.returnLanguage();
+            this.wostatus = [
+            {status: this.vari[0].REL, code: "REL", index:"0"},
+            {status: this.vari[0].WIP, code: "WIP", index:"1"},
+            {status: this.vari[0].CLS, code: "CLS", index:"2"},
+            {status: this.vari[0].REL_AND_WIP, code: "Both",index:"3"}
+         ];
+        }   
 
     fillData(datas){ 
        
