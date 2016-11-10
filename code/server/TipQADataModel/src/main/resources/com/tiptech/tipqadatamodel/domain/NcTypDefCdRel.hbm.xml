@@ -6,7 +6,10 @@
     <comment>Nonconformance Type to Defect Code Relationship Table. Each Nonconformance Type can be associated to multiple Defect Codes..</comment>
     <id name="ncTypDefCdRelPk" type="long">
       <column name="NC_TYP_DEF_CD_REL_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_TYP_DEF_CD_REL_SEQ</param>
+      </generator>
     </id>
     <property name="ncType" type="string">
       <column length="2" name="NC_TYPE" not-null="true">

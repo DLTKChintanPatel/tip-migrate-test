@@ -6,7 +6,10 @@
     <comment>Commodity Code to Common Criteria Relationship Table. Each Commodity Code can be associated to multiple Common Criteria.</comment>
     <id name="riCommToCritPk" type="long">
       <column name="RI_COMM_TO_CRIT_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">RI_COMM_TO_CRIT_SEQ</param>
+      </generator>
     </id>
     <property name="commRefNum" type="string">
       <column length="81" name="COMM_REF_NUM" not-null="true">

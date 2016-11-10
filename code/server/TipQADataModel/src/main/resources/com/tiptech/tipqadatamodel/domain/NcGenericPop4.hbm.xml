@@ -6,7 +6,10 @@
     <comment>Custom Popup Table</comment>
     <id name="ncGenericPop4Pk" type="long">
       <column name="NC_GENERIC_POP4_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_APPR_SEQ</param>
+      </generator>
     </id>
     <property name="ncsn" type="java.lang.Long">
       <column name="NCSN" precision="10" scale="0">

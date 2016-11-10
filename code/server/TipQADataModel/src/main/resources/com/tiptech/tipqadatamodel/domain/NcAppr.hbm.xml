@@ -6,7 +6,10 @@
     <comment>Nonconformance Approvals Tab data. This data corresponds to the Nonconformance status of 'WA'</comment>
     <id name="ncApprPk" type="long">
       <column name="NC_APPR_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_APPR_SEQ</param>
+      </generator>
     </id>
     <property name="presp" type="string">
       <column length="8" name="PRESP" not-null="true">
