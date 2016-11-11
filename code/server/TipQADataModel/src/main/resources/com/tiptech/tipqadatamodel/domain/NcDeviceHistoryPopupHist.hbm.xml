@@ -8,7 +8,7 @@
       <column name="NC_DEVICE_HISTORY_POP_HIST_PK" precision="10" scale="0"/>
       <generator class="native">
 <!--      <generator class="sequence">-->
-          <param name="sequence">NC_APPR_SEQ</param>
+          <param name="sequence">NC_DEVICE_HISTORY_POP_HIST_SEQ</param>
       </generator>
     </id>
     <property name="ncsn" type="long">
