@@ -6,7 +6,9 @@
     <comment>Additional Receiving Inspection Security Parameters by Security Group.</comment>
     <id name="riPwadminPk" type="long">
       <column name="RI_PWADMIN_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+        <generator class="native">
+          <param name="sequence">RI_PWADMIN_SEQ</param>
+        </generator>
     </id>
     <property name="securityGroup" type="string">
       <column length="10" name="SECURITY_GROUP" not-null="true">

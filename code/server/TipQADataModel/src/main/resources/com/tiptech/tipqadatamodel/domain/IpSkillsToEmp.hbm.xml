@@ -6,7 +6,9 @@
     <comment>In-Process Inspection Skills to Employee Relationship Table. Each Employee can be assocaited to multiple skills.</comment>
     <id name="ipSkillsToEmpPk" type="long">
       <column name="IP_SKILLS_TO_EMP_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">IP_SKILLS_TO_EMP_SEQ</param>
+        </generator>
     </id>
     <property name="skillLevel" type="string">
       <column length="10" name="SKILL_LEVEL" not-null="true">

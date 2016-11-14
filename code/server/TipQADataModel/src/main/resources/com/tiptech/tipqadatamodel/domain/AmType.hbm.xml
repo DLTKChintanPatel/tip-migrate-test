@@ -296,7 +296,7 @@
 	    type="big_decimal"
     >
 <column name="V_PERCENTAGE" precision="5" >
-<comment>Vendor Percentage:  Set Supplier Status equal to V_HI_RATING if the percent of passed Audit Steps is > or = to V_PERCENTAGE.  Else if the percent of passed Audit Steps is < V_PERCENTAGE the Suppler status is set to V_LOW_RATING.</comment>
+<comment>Vendor Percentage:  Set Supplier Status equal to V_HI_RATING if the percent of passed Audit Steps is greater than or equal to V_PERCENTAGE.  Else if the percent of passed Audit Steps is less than V_PERCENTAGE the Suppler status is set to V_LOW_RATING.</comment>
 </column>  </property>
 
     <property
@@ -304,7 +304,7 @@
 	    type="string"
     >
 <column name="V_LOW_RATING" length="20" >
-<comment>Status Code (SR): Indicates the status of the Supplier. Only three status' are allowed:A = approvedU = unapproved or unknownD = disapproved<null> = Null meaning disregard status flagThis status is maintained within TIPQA(TM) and passed to the host procurement system for use when placing purchase orders.</comment>
+<comment>Status Code (SR): Indicates the status of the Supplier. Only three status' are allowed:A is equal to approvedU is equal to unapproved or unknownD is equal to disapproved&lt;null&gt; is equal to Null meaning disregard status flagThis status is maintained within TIPQA(TM) and passed to the host procurement system for use when placing purchase orders.</comment>
 </column>  </property>
 
     <property
@@ -312,7 +312,7 @@
 	    type="string"
     >
 <column name="V_HI_RATING" length="20" >
-<comment>Status Code (SR): Indicates the status of the Supplier. Only three status' are allowed:A = approvedU = unapproved or unknownD = disapproved<null> = Null meaning disregard status flagThis status is maintained within TIPQA(TM) and passed to the host procurement system for use when placing purchase orders.</comment>
+<comment>Status Code (SR): Indicates the status of the Supplier. Only three status' are allowed:A is equal to approvedU is equal to unapproved or unknownD is equal to disapproved&lt;null&gt; is equal to Null meaning disregard status flagThis status is maintained within TIPQA(TM) and passed to the host procurement system for use when placing purchase orders.</comment>
 </column>  </property>
 
     <property

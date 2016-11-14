@@ -9,7 +9,9 @@
         used to be named G_NEXT_ID prior to 6.6.4 sp1.</comment>
     <id name="ZNextIdPk" type="long">
       <column name="Z_NEXT_ID_PK" precision="10" scale="0"/>
-      <generator class="native"/>
+      <generator class="native">
+          <param name="sequence">Z_NEXT_ID_SEQ</param>
+      </generator>
     </id>
     <property name="tableName" type="string">
       <column length="32" name="TABLE_NAME" not-null="true">

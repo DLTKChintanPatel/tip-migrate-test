@@ -270,7 +270,9 @@ public class LoginController {
 
             String extention = languageDTO.getLanguage();
             String propFile;
-            String dir = context.getRealPath("")+"WEB-INF\\lang\\";
+            String contextPath = context.getRealPath("");
+            logger.info("Language file path: "+contextPath +File.separator+ "WEB-INF"+File.separator+"lang"+File.separator);
+            String dir = contextPath + File.separator+"WEB-INF"+File.separator+"lang"+File.separator;
 
             File dirObj = new File(dir);
             
