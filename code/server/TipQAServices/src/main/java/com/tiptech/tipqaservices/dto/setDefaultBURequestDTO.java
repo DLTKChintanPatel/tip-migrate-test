@@ -30,4 +30,17 @@ public class setDefaultBURequestDTO {
         this.defaultBU = defaultBU;
     }
     
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n loginId : ")
+                .append(this.loginId)
+                .append("/n defaultBU : ")
+                .append(this.defaultBU);
+        
+            return strBu.toString(); 
+    }
 }

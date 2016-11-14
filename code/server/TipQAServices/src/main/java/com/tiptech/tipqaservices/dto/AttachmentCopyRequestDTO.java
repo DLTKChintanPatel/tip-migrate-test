@@ -30,4 +30,17 @@ public class AttachmentCopyRequestDTO {
     public void setCopyToAttachmentDTO(AttachmentRequestDTO copyToAttachmentDTO) {
         this.copyToAttachmentDTO = copyToAttachmentDTO;
     }
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n copyFromAttachmentDTO : ")
+                .append(this.copyFromAttachmentDTO)
+                .append("/n copyToAttachmentDTO : ")
+                .append(this.copyToAttachmentDTO);
+
+            return strBu.toString(); 
+    }
 }

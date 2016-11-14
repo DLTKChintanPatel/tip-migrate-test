@@ -118,4 +118,34 @@ public class AttachmentUpdateRequestDTO extends AttachmentRequestDTO {
         this.docViewed = docViewed;
     }
    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n updateKind : ")
+                .append(this.updateKind)
+                .append("/n critAttachPk : ")
+                .append(this.critAttachPk)
+                .append("/n filename : ")
+                .append(this.filename)
+                .append("/n storeFile : ")
+                .append(this.storeFile)
+                .append("/n attachment : ")
+                .append(this.attachment)
+                .append("/n storeDoc : ")
+                .append(this.storeDoc)
+                .append("/n dmsn : ")
+                .append(this.dmsn)
+                .append("/n proprietary : ")
+                .append(this.proprietary)
+                .append("/n dmsnBusinessUnit : ")
+                .append(this.dmsnBusinessUnit)
+                .append("/n docRev : ")
+                .append(this.docRev)
+                .append("/n docViewed : ")
+                .append(this.docViewed);
+
+            return strBu.toString(); 
+    }
 }

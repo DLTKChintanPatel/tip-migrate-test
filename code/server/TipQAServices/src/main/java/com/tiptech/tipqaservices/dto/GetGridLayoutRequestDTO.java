@@ -31,4 +31,19 @@ public class GetGridLayoutRequestDTO extends BaseDTO{
     public void setScreenName(String screenName) {
         this.screenName = screenName;
     }
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n loginId : ")
+                .append(this.loginId)
+                .append("/n moduleId : ")
+                .append(this.moduleId)
+                .append("/n screenName : ")
+                .append(this.screenName);
+
+            return strBu.toString(); 
+    }
 }

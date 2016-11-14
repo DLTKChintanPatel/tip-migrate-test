@@ -43,6 +43,24 @@ public class UserChangePasswordRequestDTO extends BaseDTO implements Serializabl
 
     public void setNewpassword(String newpassword) {
         this.newpassword = newpassword;
-    }    
+    }   
+    
+
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n loginId : ")
+                .append(this.loginId)
+                .append("/n password : ")
+                .append(this.password)
+                .append("/n newpassword : ")
+                .append(this.newpassword)
+                .append("/n confirmpassword : ")
+                .append(this.confirmpassword);
+                
+            return strBu.toString(); 
+    }
 }
 

@@ -71,6 +71,25 @@ public class AttachmentRequestDTO implements Cloneable {
         clone.setrStatus(this.getrStatus());
         return clone;
     }
-
     
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n moduleType : ")
+                .append(this.moduleType)
+                .append("/n rStatus : ")
+                .append(this.rStatus)
+                .append("/n businessUnit : ")
+                .append(this.businessUnit)
+                .append("/n atSn : ")
+                .append(this.atSn)
+                .append("/n atRev : ")
+                .append(this.atRev)
+                .append("/n attachmentGrp : ")
+                .append(this.attachmentGrp);
+        
+            return strBu.toString(); 
+    }
 }

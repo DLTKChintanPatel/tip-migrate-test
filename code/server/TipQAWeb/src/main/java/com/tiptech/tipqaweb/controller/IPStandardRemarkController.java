@@ -26,6 +26,7 @@ public class IPStandardRemarkController {
             IPStandardRemarkResponseDTO response = ipStandardRemarkService.getStandardRemarks(request);
             return response;
         } catch (Exception e) {
+            System.out.println(request.toString());
             logger.error(e.getMessage(), e);
             IPStandardRemarkResponseDTO response = new IPStandardRemarkResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");

@@ -24,6 +24,7 @@ public class ItemMasterHoldController {
         try {
             return itemMasterHoldService.getItemMasterOnHold(req);
         } catch (Exception e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             ItemMasterHoldResponseDTO response = new ItemMasterHoldResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");

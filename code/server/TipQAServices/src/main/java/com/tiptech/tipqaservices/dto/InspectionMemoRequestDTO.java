@@ -73,4 +73,25 @@ public class InspectionMemoRequestDTO {
     public void setReqCritApproval(String reqCritApproval) {
         this.reqCritApproval = reqCritApproval;
     }
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n critType : ")
+                .append(this.critType)
+                .append("/n critSN : ")
+                .append(this.critSN)
+                .append("/n critCode : ")
+                .append(this.critCode)
+                .append("/n critRev : ")
+                .append(this.critRev)
+                .append("/n businessUnit : ")
+                .append(this.businessUnit)
+                .append("/n reqCritApproval : ")
+                .append(this.reqCritApproval);
+                  
+            return strBu.toString(); 
+    }
 }

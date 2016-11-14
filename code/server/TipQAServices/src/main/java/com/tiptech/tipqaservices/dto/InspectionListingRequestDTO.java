@@ -241,4 +241,58 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
         }
         return result;
     }
+    
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n ipRecordPk : ")
+                .append(this.ipRecordPk)
+                .append("/n ipsn : ")
+                .append(this.ipsn)
+                .append("/n orderNum : ")
+                .append(this.orderNum)
+                .append("/n operation : ")
+                .append(this.operation)
+                .append("/n partNum : ")
+                .append(this.partNum)
+                .append("/n stepOrder : ")
+                .append(this.stepOrder)
+                .append("/n subStepOrder : ")
+                .append(this.subStepOrder)
+                .append("/n serials : ")
+                .append(this.serials)
+                .append("/n ipType : ")
+                .append(this.ipType)
+                .append("/n lotQty : ")
+                .append(this.lotQty)
+                .append("/n location : ")
+                .append(this.location)
+                .append("/n factory : ")
+                .append(this.factory)
+                .append("/n workCenter : ")
+                .append(this.workCenter)
+                .append("/n drawingRev : ")
+                .append(this.drawingRev)
+                .append("/n releaseNum : ")
+                .append(this.releaseNum)
+                .append("/n warehouse : ")
+                .append(this.warehouse)
+                .append("/n programCode : ")
+                .append(this.programCode)
+                .append("/n processCodes : ")
+                .append(this.processCodes)
+                .append("/n commRefNum : ")
+                .append(this.commRefNum)
+                .append("/n partGroup : ")
+                .append(this.partGroup)
+                .append("/n attribute : ")
+                .append(this.attribute)
+                .append("/n inspectionType : ")
+                .append(this.inspectionType);
+               
+            return strBu.toString(); 
+    }
 }

@@ -7,6 +7,7 @@ public class MemoRequestDTO extends BaseDTO {
     private String rStatus;
     private long mtsn;
     private String businessUnit;
+    
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -36,5 +37,23 @@ public class MemoRequestDTO extends BaseDTO {
 
     public String getModuleType() {
         return moduleType;
+    }
+    
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n moduleType : ")
+                .append(this.moduleType)
+                .append("/n rStatus : ")
+                .append(this.rStatus)
+                .append("/n mtsn : ")
+                .append(this.mtsn)
+                .append("/n businessUnit : ")
+                .append(this.businessUnit);
+                
+            return strBu.toString(); 
     }
 }

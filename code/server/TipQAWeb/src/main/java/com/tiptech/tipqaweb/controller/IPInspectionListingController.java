@@ -36,6 +36,7 @@ public class IPInspectionListingController {
                                         req.getSerials());
             return response;
         } catch (Throwable e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             InspectionListingResponseDTO response = new InspectionListingResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");

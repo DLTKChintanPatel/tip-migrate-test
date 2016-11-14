@@ -28,6 +28,7 @@ public class CriteriaController {
             CommonCriteriaLookupResponseDTO response = criteriaService.lookupCommonCriteria(request);
             return response;
         } catch (Exception e) {
+            System.out.println(request.toString());
             logger.error(e.getMessage(), e);
             CommonCriteriaLookupResponseDTO response = new CommonCriteriaLookupResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
@@ -41,6 +42,7 @@ public class CriteriaController {
             SingleCommonCriteriaLookupResponseDTO response = criteriaService.lookupSingleCommonCriteria(request);
             return response;
         } catch (Exception e) {
+            System.out.println(request.toString());
             logger.error(e.getMessage(), e);
             SingleCommonCriteriaLookupResponseDTO response = new SingleCommonCriteriaLookupResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");

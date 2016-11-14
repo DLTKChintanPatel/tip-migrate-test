@@ -78,6 +78,7 @@ public class LoginController {
             UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, true, "PORTAL", context.getRealPath(""));
             return resp;
         } catch (Exception e) {
+            System.out.println(userLoginRequestDTO.toString());
             logger.error(e.getMessage(), e);
             UserLoginResponseDTO response = new UserLoginResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
@@ -92,6 +93,7 @@ public class LoginController {
             UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, "IFRAME", context.getRealPath(""));
             return resp;
         } catch (Throwable e) {
+            System.out.println(userLoginRequestDTO.toString());
             e.printStackTrace();
             logger.error(e.getMessage(), e);
             UserLoginResponseDTO response = new UserLoginResponseDTO();
@@ -207,6 +209,7 @@ public class LoginController {
                 SecurityContextHolder.getContext().setAuthentication(null);
             }
         } catch (UsernameNotFoundException e) {
+            System.out.println(userLoginRequestDTO.toString());
             SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return response;
@@ -255,6 +258,7 @@ public class LoginController {
 //                throw new UsernameNotFoundException(message);
             }
         } catch (Exception e) {
+            System.out.println("username : "+username+", businessUnit :"+businessUnit);
             SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return "Failed";
@@ -301,6 +305,7 @@ public class LoginController {
 		arrayNode.add(objectNode1);
             return arrayNode;
         } catch (Throwable e) {
+            System.out.println(languageDTO.toString());
             return "Error";
         }
    }
@@ -311,6 +316,7 @@ public class LoginController {
             UserLoginResponseDTO resp = userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""));
             return resp;
         } catch (Throwable e) {
+            System.out.println(userLoginRequestDTO.toString());
             e.printStackTrace();
             logger.error(e.getMessage(), e);
             UserLoginResponseDTO response = new UserLoginResponseDTO();
@@ -325,6 +331,7 @@ public class LoginController {
             UserChangePasswordResponseDTO resp = userService.changepassword(userChangePasswordRequestDTO, true);
             return resp;
         } catch (Exception e) {
+            System.out.println(userChangePasswordRequestDTO.toString());
             logger.error(e.getMessage(), e);
             UserChangePasswordResponseDTO response = new UserChangePasswordResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
@@ -338,6 +345,7 @@ public class LoginController {
             ChangeBUResponseDTO resp = userService.getBU(changeBURequestDTO);
             return resp;
         } catch (Exception e) {
+            System.out.println(changeBURequestDTO.toString());
             logger.error(e.getMessage(), e);
             ChangeBUResponseDTO response = new ChangeBUResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
@@ -351,6 +359,7 @@ public class LoginController {
             setDefaultBUResponseDTO resp = userService.setDefaultBU(defaultBURequestDTO);
             return resp;
         } catch (Exception e) {
+            System.out.println(defaultBURequestDTO.toString());
             logger.error(e.getMessage(), e);
             setDefaultBUResponseDTO response = new setDefaultBUResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
@@ -365,6 +374,7 @@ public class LoginController {
             resp = userService.getBUObj(getBUObjectRequest);
             
         } catch (Exception e) {
+            System.out.println(getBUObjectRequest.toString());
             logger.error(e.getMessage(), e);
             e.printStackTrace();
         }

@@ -40,4 +40,22 @@ public class UserLoginRequestDTO extends BaseDTO implements Serializable {
     public void setRemoteHost(String remoteHost) {
         this.remoteHost = remoteHost;
     }
+    
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n loginId : ")
+                .append(this.loginId)
+                .append("/n password : ")
+                .append(this.password)
+                .append("/n businessUnit : ")
+                .append(this.businessUnit)
+                .append("/n remoteHost : ")
+                .append(this.remoteHost);
+                
+            return strBu.toString(); 
+    }
 }
