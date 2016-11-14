@@ -196,21 +196,23 @@ public class ItemDAO extends BaseDAO {
         return snSetup;
     }
 
-    public GItemMaster getItemMasterWithMatchingWorkOrder(String workOrder, String businessUnit) {
+    public GItemMaster getItemMasterWithMatchingWorkOrder(String workOrder, String businessUnit, String masterBusinessUnit) {
         StringBuilder sb = new StringBuilder(256);
         sb.append("Select * ");
         sb.append("from G_ITEM_MASTER  gim ");
-        sb.append("where gim.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sb.append("where gim.BUSINESS_UNIT in (:BUSINESS_UNIT, :MASTER_BUSINESS_UNIT) ");
         sb.append("and gim.PART_NUMBER = (Select PART_NUMBER  ");
         sb.append("		        from G_WORK_ORDERS  gwo");
         sb.append("		        where gwo.WORK_ORDER = :WORK_ORDER  ");
-        sb.append("			  and gwo.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sb.append("			  and gwo.BUSINESS_UNIT in (:BUSINESS_UNIT, :MASTER_BUSINESS_UNIT)) ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.addEntity(GItemMaster.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
+        query.setParameter("MASTER_BUSINESS_UNIT", masterBusinessUnit);
+        
         GItemMaster gItemMaster = (GItemMaster) query.uniqueResult();
         return gItemMaster;
     }
