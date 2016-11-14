@@ -389,6 +389,7 @@ class WoListController extends ComponentController {
                             user.stepOrder = info.selectedRowsData[0].stepOrder;
                             user.subStepOrder = info.selectedRowsData[0].stepOrderSub;
                             user.orderQty = info.selectedRowsData[0].orderQty;
+                            user.lotQty = info.selectedRowsData[0].orderQty;
                             user.launchExternalType = info.selectedRowsData[0].launchExternalType;
                             user.opControlInspection = info.selectedRowsData[0].opControlInspection;
                             console.log(super.getUser().getUserData());
