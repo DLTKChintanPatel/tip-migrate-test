@@ -3,14 +3,14 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 
-public class IPStandardRemarkDTO {
+public class StandardRemarkDTO {
     
     private String shortDesc;
     private String businessUnit;
     private Long standardTextMtsn;
     private Long attachmentGrp;
 
-    public IPStandardRemarkDTO(Object[] queryResult){
+    public StandardRemarkDTO(Object[] queryResult){
         this.shortDesc = (String)queryResult[0];
         this.businessUnit = (String)queryResult[1];
         if (queryResult[2] != null)

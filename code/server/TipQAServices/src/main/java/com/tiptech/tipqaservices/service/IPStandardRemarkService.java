@@ -1,9 +1,9 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.IPStandardRemarkDAO;
-import com.tiptech.tipqaservices.dto.IPStandardRemarkRequestDTO;
-import com.tiptech.tipqaservices.dto.IPStandardRemarkResponseDTO;
+import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
+import com.tiptech.tipqaservices.dto.StandardRemarkRequestDTO;
+import com.tiptech.tipqaservices.dto.StandardRemarkResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -13,16 +13,16 @@ import org.springframework.stereotype.Service;
 public class IPStandardRemarkService {
     
     @Autowired
-    IPStandardRemarkDAO ipStandardRemarkDAO;
+    StandardRemarkDAO standardRemarkDAO;
     
-    public IPStandardRemarkResponseDTO getStandardRemarks(IPStandardRemarkRequestDTO request) throws Exception{
-        IPStandardRemarkResponseDTO response = new IPStandardRemarkResponseDTO();
+    public StandardRemarkResponseDTO getStandardRemarks(StandardRemarkRequestDTO request) throws Exception{
+        StandardRemarkResponseDTO response = new StandardRemarkResponseDTO();
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) businessUnit = null;
         if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
-        response.setStandardRemarks(ipStandardRemarkDAO.getStandardRemarks(businessUnit, masterBusinessUnit));
+        response.setStandardRemarks(standardRemarkDAO.getStandardRemarks(businessUnit, masterBusinessUnit, "IP"));
         if (response.getStandardRemarks() == null){
             response.setMessage("Improperly formed request");
         }

@@ -3,7 +3,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
-public class IPStandardRemarkRequestDTO extends BaseDTO{
+public class StandardRemarkRequestDTO extends BaseDTO{
 
     private String businessUnit;
     private String masterBusinessUnit;
