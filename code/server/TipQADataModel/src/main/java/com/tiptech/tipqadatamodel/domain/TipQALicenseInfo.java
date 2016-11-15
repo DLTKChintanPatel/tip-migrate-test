@@ -45,6 +45,7 @@ public class TipQALicenseInfo {
     @JsonIgnore
     private boolean userAlreadyLoggedIn;
 
+    
     //Total user count
     @JsonIgnore
     private int userCount;
@@ -179,6 +180,141 @@ public class TipQALicenseInfo {
         this.userAlreadyLoggedIn = userAlreadyLoggedIn;
     }
 
+    @JsonIgnore
+    public boolean hasSfsLicense() {
+        return this.qaLicense.sFS;
+    }
+    
+    @JsonIgnore
+    public boolean hasACLicense() {
+        return this.qaLicense.ac;
+    }
+    
+    @JsonIgnore
+    public boolean hasAMLicense() {
+        return this.qaLicense.am;
+    }
+ 
+    @JsonIgnore
+    public boolean hasCALicense() {
+        return this.qaLicense.ca;
+    }    
+    
+    @JsonIgnore
+    public boolean hasCHLicense() {
+        return this.qaLicense.ch;
+    }
+    
+    @JsonIgnore
+    public boolean hasDMLicense() {
+        return this.qaLicense.dm;
+    }
+    
+    @JsonIgnore
+    public boolean hasGTLicense() {
+        return this.qaLicense.gt;
+    }
+    
+    @JsonIgnore
+    public boolean hasIPLicense() {
+        return this.qaLicense.ip;
+    }
+    
+    @JsonIgnore
+    public boolean hasMESLicense() {
+        return this.qaLicense.mes;
+    }
+    
+    @JsonIgnore
+    public boolean hasNCLicense() {
+        return this.qaLicense.nc;
+    }
+    
+    @JsonIgnore
+    public boolean hasPSLicense() {
+        return this.qaLicense.ps;
+    }
+    
+    @JsonIgnore
+    public boolean hasRILicense() {
+        return this.qaLicense.ri;
+    }
+    
+    @JsonIgnore
+    public boolean hasSFELicense() {
+        return this.qaLicense.sfe;
+    }
+    
+    @JsonIgnore
+    public boolean hasSNLicense() {
+        return this.qaLicense.sn;
+    }
+    
+    @JsonIgnore
+    public boolean hasSPCLicense() {
+        return this.qaLicense.spc;
+    }
+    
+    @JsonIgnore
+    public boolean hasSPRLicense() {
+        return this.qaLicense.spr;
+    }
+    
+    @JsonIgnore
+    public boolean hasSRLicense() {
+        return this.qaLicense.sr;
+    }
+    
+    @JsonIgnore
+    public boolean hasTILicense() {
+        return this.qaLicense.ti;
+    }
+    
+    @JsonIgnore
+    public boolean hasTMLicense() {
+        return this.qaLicense.tm;
+    }
+    
+    @JsonIgnore
+    public boolean hasIDeltekLicense() {
+        return this.qaLicense.iDeltek;
+    }
+    
+    @JsonIgnore
+    public boolean hasIGenericLicense() {
+        return this.qaLicense.iGeneric;
+    }
+    
+    @JsonIgnore
+    public boolean hasIInforLicense() {
+        return this.qaLicense.iInfor;
+    }
+    
+    @JsonIgnore
+    public boolean hasIManuLicense() {
+        return this.qaLicense.iManu;
+    }
+    
+    @JsonIgnore
+    public boolean hasIMSDAXLicense() {
+        return this.qaLicense.iMSDAX;
+    }
+    
+    @JsonIgnore
+    public boolean hasIOracleLicense() {
+        return this.qaLicense.iOracle;
+    }
+    
+    @JsonIgnore
+    public boolean hasISAPLicense() {
+        return this.qaLicense.iSAP;
+    }
+    
+    @JsonIgnore
+    public boolean hasSFSSeatsLicense() {
+        return this.qaLicense.sFSSeats;
+    }     
+    
     @JsonIgnore
     public int getUserCount() {
         return userCount;

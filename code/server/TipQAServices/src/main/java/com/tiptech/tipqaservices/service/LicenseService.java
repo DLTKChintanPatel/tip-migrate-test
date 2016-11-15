@@ -62,7 +62,14 @@ public class LicenseService {
             licenseResponseDTO.setMessage(resp);
             return licenseResponseDTO;
         }
-        
+
+        if(!this.checkModuleLicense(moduleId, licenseInfo)){
+            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            resp = String.format("You don't have license to use TIPQA "+moduleId);
+            licenseResponseDTO.setMessage(resp);
+            return licenseResponseDTO;
+        }
+                  
         //1. The application shall warn user when license has reached the expiration date.
         if (licenseInfo.isExpired()) {  //Warning and continue
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
@@ -141,5 +148,149 @@ public class LicenseService {
        
         return licenseResponseDTO;
     }    
+    
+    private Boolean checkModuleLicense(String moduleId, TipQALicenseInfo licenseInfo){
+        Boolean isAccessAllowed = true;
+        switch(moduleId){
+                case "AC" :
+                    if(!licenseInfo.hasACLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "AM" :
+                    if(!licenseInfo.hasAMLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "CA" :
+                    if(!licenseInfo.hasCALicense()){
+                        isAccessAllowed = false;                      
+                    }
+                    break;
+                case "CH" :
+                    if(!licenseInfo.hasCHLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "DM" :
+                    if(!licenseInfo.hasDMLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "GT" :
+                    if(!licenseInfo.hasGTLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IP" :
+                    if(!licenseInfo.hasIPLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "MES" :
+                    if(!licenseInfo.hasMESLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "NC" :
+                    if(!licenseInfo.hasNCLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "PS" :
+                    if(!licenseInfo.hasPSLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "RI" :
+                    if(!licenseInfo.hasRILicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SFE" :
+                    if(!licenseInfo.hasSFELicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SN" :
+                    if(!licenseInfo.hasSNLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SPC" :
+                    if(!licenseInfo.hasSPCLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SPR" :
+                    if(!licenseInfo.hasSPRLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SR" :
+                    if(!licenseInfo.hasSRLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "TI" :
+                    if(!licenseInfo.hasTILicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "TM" :
+                    if(!licenseInfo.hasTMLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IDeltek" :
+                    if(!licenseInfo.hasIDeltekLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IGeneric" :
+                    if(!licenseInfo.hasIGenericLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IInfor" :
+                    if(!licenseInfo.hasIInforLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IManu" :
+                    if(!licenseInfo.hasIManuLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IMSDAX" :
+                    if(!licenseInfo.hasIMSDAXLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IOracle" :
+                    if(!licenseInfo.hasIOracleLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "ISAP" :
+                    if(!licenseInfo.hasISAPLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SFS" :
+                    if(!licenseInfo.hasSfsLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SFSSeats" :
+                    if(!licenseInfo.hasSFSSeatsLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                default :
+            }
+        
+        return isAccessAllowed;
+    }
 
 }
