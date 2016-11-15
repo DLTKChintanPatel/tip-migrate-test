@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dto.WOIPRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WONCRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WOTCRecordsDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.WOTIRecordsDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.SQLQuery;
@@ -197,6 +198,43 @@ public class WOStatusDAO extends BaseDAO{
                 woTCRecordsDTO = new WOTCRecordsDTO();
                 woTCRecordsDTO.updateObject(record);
                 response.add(woTCRecordsDTO);
+            }
+        return response;
+    }
+    public List<WOTIRecordsDTO> getWOTIRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+        List<WOTIRecordsDTO> response = new ArrayList();
+        if (businessUnit == null || orderNum == null || serials == null){
+            return response;//Malformed input.
+        }
+         //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT SERIALNUM, SNSN, DATE_CODE_QUANTITY, DEFECT_QTY, DEFECTNUM, \n");
+        sql.append("RETEST_INSP, OPERATION, STEP_ORDER, STEP_ORDER_SUB, OPDATETIME, OPERATOR \n");
+        sql.append("FROM SN_TRANS_HIST \n");
+        sql.append("WHERE (BUSINESS_UNIT = :businessUnit) \n");
+        sql.append("AND (WORK_ORDER = :orderNum) \n");
+        if (partNum != null){
+            sql.append("AND (PART_NUMBER = :partNum) \n");
+        }
+        sql.append("AND (SERIALNUM in (").append(serials).append(")) \n");
+        sql.append("AND (SN_UPPER_LEVEL.R_STATUS = 'A') \n");
+        sql.append("ORDER BY SERIALNUM, SNSN \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("orderNum", orderNum);
+        if (partNum != null){
+            query.setParameter("partNum", partNum);
+        }
+        //Get query response and convert it to required return object:
+        List<Object[]> queryResponse = query.list();
+        WOTIRecordsDTO woTIRecordsDTO = null;
+            for (Object[] record : queryResponse){
+                woTIRecordsDTO = new WOTIRecordsDTO();
+                woTIRecordsDTO.updateObject(record);
+                response.add(woTIRecordsDTO);
             }
         return response;
     }
