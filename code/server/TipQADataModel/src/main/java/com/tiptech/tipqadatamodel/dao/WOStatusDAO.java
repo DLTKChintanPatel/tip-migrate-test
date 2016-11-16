@@ -217,7 +217,7 @@ public class WOStatusDAO extends BaseDAO{
             sql.append("AND (PART_NUMBER = :partNum) \n");
         }
         sql.append("AND (SERIALNUM in (").append(serials).append(")) \n");
-        sql.append("AND (SN_UPPER_LEVEL.R_STATUS = 'A') \n");
+        sql.append("AND (R_STATUS = 'A') \n");
         sql.append("ORDER BY SERIALNUM, SNSN \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();

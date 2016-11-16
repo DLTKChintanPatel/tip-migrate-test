@@ -127,7 +127,7 @@ public class WOTIRecordsDTO {
         
         this.serialnum = (String)queryResponse[0];
         this.snsn = queryResponse[1] != null ? ((BigDecimal)queryResponse[1]).longValueExact() : null;
-        this.dateCodeQuantity = (Long)queryResponse[2];
+        this.dateCodeQuantity = queryResponse[2] != null ? ((BigDecimal)queryResponse[2]).longValueExact() : null;
         this.defectQty = queryResponse[3] != null ? ((BigDecimal)queryResponse[3]).longValueExact() : null;
         this.defectnum = (String) queryResponse[4];
         this.retestInsp = (String)queryResponse[5];
