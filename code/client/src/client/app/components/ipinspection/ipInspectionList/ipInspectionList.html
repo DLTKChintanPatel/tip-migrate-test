@@ -1,7 +1,8 @@
 <div class="container-fluid">
         <div class="row">
-            <div class="col-xs-9 h2 margin2">IP Inspection Listing</div>
-            <div class="col-xs-3">
+            <div class="col-xs-7 h2 margin2">IP Inspection Listing</div>
+            <div class="col-xs-2 margin2"><label  id="WarningLabel" ng-show="vm.showOnHoldMessage" >{{vm.onHoldMessage}}</label></div>
+            <div class="col-xs-3">                
                 <button type="button" id="createIpInpsection" class="btn btn-default" ng-disabled="vm.allSerialsHaveInspections" ng-click="vm.navToIpInspectionDetail()">Create IP Inspection</button>
             </div>
         </div>

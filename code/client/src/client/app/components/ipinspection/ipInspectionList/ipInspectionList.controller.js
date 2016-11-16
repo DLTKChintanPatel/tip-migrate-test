@@ -8,17 +8,31 @@ class IpInspectionListController extends IpInspectionController {
         this.hidden = true;
         this.allSerialsHaveInspections = true;
         this.ipService = ipInspectionListService;
+        this.onHoldMessage = "Part on Hold";
+        this.showOnHoldMessage = false;
 
         this.gridConfiguration = null;
         this.results = null;
         this.gridInstance = null;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
-//        this.allSerialsHaveInspections = null;
+        this.selectedPartOnHold = null;
         
         this.isSerialized = super.getUser().getIsSerialized();
 
-        this.activate();
+        let operationRequestDTO = {
+            operation : super.getUser().getOperation(),
+            businessUnit : super.getUser().getBusinessUnit()
+        };
+        let temp = 
+            this.dataService.getOperation(operationRequestDTO) ;//.then(response => {
+//            if (response.data.launchExternalType === 'S') {
+            if (temp === 'S') {
+           // TODO reroute to testInspectList …
+            } else {
+                this.activate();
+            }
+        //});
     }
     activate() {
         super.activate();
@@ -35,42 +49,32 @@ class IpInspectionListController extends IpInspectionController {
             },
             rowAlternationEnabled: true,
             onRowClick: (e) => {
-                this.navToIpInspectionDetail(e.data, false);
+                let onHold = e.data.partOnHold ? e.data.partOnHold : false;
+                this.allSerialsHaveInspections = onHold;
+                this.showOnHoldMessage = onHold;
+                if (!onHold)
+                    this.navToIpInspectionDetail(e.data, false);
             },
             onContentReady: (e) => {
                 e.component.selectRowsByIndexes(0);
 
                 var selectedRowKey = e.component.getKeyByRowIndex(0);
                 $log.info('Selected row keys are : ', selectedRowKey);
-                //e.component.getSelectedRowKeys();
-                //e.component.getSelectedRowsData();
-                //this.selectedPartNumber = this.getKeysFromSelectedRow(selectedRowKey, 'partNumber');
-                //this.selectedDescription = this.getKeysFromSelectedRow(selectedRowKey, 'partDesc');
             },
             onInitialized: (e) => {
                 $log.info('Setting gridInstance to ', e.component);
                 this.gridInstance = e.component;
             },
             selection: { mode: 'single' },
-            // stateStoring: {
-            //     enabled: true,
-            //     type: 'localStorage',
-            //     storageKey: 'ipInspectionStorage'
-            // },
             paging: {
                 pageSize: 10
             },
-            // pager: {
-            //     showPageSizeSelector: true,
-            //     showNavigationButtons: true,
-            //     allowedPageSizes: [8],
-            //     showInfo: true
-            // },
             onSelectionChanged: (selectedItems) => {
                 $log.info('onSelectionChanged');
                 var data = selectedItems.selectedRowsData[0];
                 this.selectedPartNumber = data.partNumber;
                 this.selectedDescription = data.partDesc;
+                this.selectedPartOnHold = data.partOnHold ? data.partOnHold : false;
             },
             wordWrapEnabled: true
         };
