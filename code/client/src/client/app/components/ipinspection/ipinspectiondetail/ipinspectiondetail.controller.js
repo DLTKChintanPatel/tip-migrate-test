@@ -2135,6 +2135,19 @@ class IpinspectiondetailController extends IpInspectionController{
                     }
                 })
             },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ipinspectiondetail')
+                    .then(result => result.data);
+                },
+                customSave: () => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectiondetail',$("#gridContainer").dxDataGrid('instance').state())
+                    .then(result => result.data);
+                }
+            },
             selection: {mode: 'single'},
             wordWrapEnabled: false
         };
