@@ -501,6 +501,28 @@ class DataService {
         return this.doPut('getWOStatus', request);
     }
     
+    getGridLayout (user, gridName) {
+        const params = {
+            loginId: user.getLoginId(),
+            moduleId: 'WEB',
+            screenName: gridName
+        }
+
+        return this.doPut('getGridLayout', params, true);
+    }
+
+    setGridLayout (user, gridName, gridSetting) {
+        var settings = JSON.stringify(gridSetting);
+        const params = {
+            loginId: user.getLoginId(),
+            moduleId: 'WEB',
+            screenName: gridName,
+            ldata: settings
+        } 
+
+        return this.doPut('setGridLayout', params, true);
+    } 
+
     //TODO lgh 2/9/2016: This should really be in an attachment service. Need to break up the attachmentBar.js into a service and have the component call into that
     copyAttachments(attachmentCopyRequestDTO) {
         return this.doPut('copyAttachments', attachmentCopyRequestDTO);    
