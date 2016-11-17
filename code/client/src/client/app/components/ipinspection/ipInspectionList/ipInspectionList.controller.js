@@ -23,57 +23,7 @@ class IpInspectionListController extends IpInspectionController {
     activate() {
         super.activate();
 
-        this.gridConfiguration = {
-            bindingOptions: {
-                dataSource: 'vm.results.ipList'
-            },
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            columns: this.ipService.getIpInspectionListingColumnDefinitions(this.isSerialized),
-            headerFilter: {
-                visible: true
-            },
-            rowAlternationEnabled: true,
-            onRowClick: (e) => {
-                this.navToIpInspectionDetail(e.data, false);
-            },
-            onContentReady: (e) => {
-                e.component.selectRowsByIndexes(0);
-
-                var selectedRowKey = e.component.getKeyByRowIndex(0);
-                $log.info('Selected row keys are : ', selectedRowKey);
-                //e.component.getSelectedRowKeys();
-                //e.component.getSelectedRowsData();
-                //this.selectedPartNumber = this.getKeysFromSelectedRow(selectedRowKey, 'partNumber');
-                //this.selectedDescription = this.getKeysFromSelectedRow(selectedRowKey, 'partDesc');
-            },
-            onInitialized: (e) => {
-                $log.info('Setting gridInstance to ', e.component);
-                this.gridInstance = e.component;
-            },
-            selection: { mode: 'single' },
-            // stateStoring: {
-            //     enabled: true,
-            //     type: 'localStorage',
-            //     storageKey: 'ipInspectionStorage'
-            // },
-            paging: {
-                pageSize: 10
-            },
-            // pager: {
-            //     showPageSizeSelector: true,
-            //     showNavigationButtons: true,
-            //     allowedPageSizes: [8],
-            //     showInfo: true
-            // },
-            onSelectionChanged: (selectedItems) => {
-                $log.info('onSelectionChanged');
-                var data = selectedItems.selectedRowsData[0];
-                this.selectedPartNumber = data.partNumber;
-                this.selectedDescription = data.partDesc;
-            },
-            wordWrapEnabled: true
-        };
+        this.gridConfiguration = this.getGridConfiguration();
         
         this.getGridAndData()
             .then(hasMoreThanOne => {                
@@ -112,6 +62,65 @@ class IpInspectionListController extends IpInspectionController {
                 //add the ipdata
                 this.ipInspection.addIpData(dataToAddToDomain);
             });
+    }
+    getGridConfiguration() {
+        let gridConfiguration = {
+            bindingOptions: {
+                dataSource: 'vm.results.ipList'
+            },
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columns: this.ipService.getIpInspectionListingColumnDefinitions(this.isSerialized),
+            headerFilter: {
+                visible: true
+            },
+            rowAlternationEnabled: true,
+            onRowClick: (e) => {
+                this.navToIpInspectionDetail(e.data, false);
+            },
+            onContentReady: (e) => {
+                e.component.selectRowsByIndexes(0);
+
+                var selectedRowKey = e.component.getKeyByRowIndex(0);
+                $log.info('Selected row keys are : ', selectedRowKey);
+                //e.component.getSelectedRowKeys();
+                //e.component.getSelectedRowsData();
+                //this.selectedPartNumber = this.getKeysFromSelectedRow(selectedRowKey, 'partNumber');
+                //this.selectedDescription = this.getKeysFromSelectedRow(selectedRowKey, 'partDesc');
+            },
+            onInitialized: (e) => {
+                $log.info('Setting gridInstance to ', e.component);
+                this.gridInstance = e.component;
+            },
+            selection: { mode: 'single' },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ipinspectionlist');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectionlist',e)                    ;
+                }
+            },
+            paging: {
+                pageSize: 10
+            },
+            // pager: {
+            //     showPageSizeSelector: true,
+            //     showNavigationButtons: true,
+            //     allowedPageSizes: [8],
+            //     showInfo: true
+            // },
+            onSelectionChanged: (selectedItems) => {
+                $log.info('onSelectionChanged');
+                var data = selectedItems.selectedRowsData[0];
+                this.selectedPartNumber = data.partNumber;
+                this.selectedDescription = data.partDesc;
+            },
+            wordWrapEnabled: true
+        };
     }
     getGridAndData() {
         return this.ipService.getIpInspectionListing()
