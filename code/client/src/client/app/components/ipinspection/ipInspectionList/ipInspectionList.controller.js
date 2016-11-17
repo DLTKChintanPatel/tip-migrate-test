@@ -19,9 +19,17 @@ class IpInspectionListController extends IpInspectionController {
         
         this.isSerialized = super.getUser().getIsSerialized();
 
-        this.activate();
+        let operationRequestDTO = {
+            operation : super.getUser().getOperation(),
+            businessUnit : super.getUser().getBusinessUnit()
+        };
+         this.dataService.getOperation(operationRequestDTO).then(response => {
+             if (response.data.launchExternalType === 'S') {
+           // TODO reroute to testInspectList …
+            } else {        this.activate();
     }
-    activate() {
+ });
+    }    activate() {
         super.activate();
 
         this.gridConfiguration = this.getGridConfiguration();

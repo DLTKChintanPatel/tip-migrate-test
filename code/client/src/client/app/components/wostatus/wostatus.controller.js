@@ -422,7 +422,6 @@ class WostatusController extends ComponentController {
              }, this);
              
              data.ti.forEach((element) => {
-                 //TODO set this to === before check in.
                 if (element.OperationMethod === "S"){
                     this.showTiGrid = true;
                 }
