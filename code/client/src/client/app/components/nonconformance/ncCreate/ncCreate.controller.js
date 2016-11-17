@@ -991,6 +991,17 @@ class NcCreateController extends NonConformanceController {
             paging: {pageSize: 3},
             wordWrapEnabled: true,
             selection: {mode: 'single'},
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ncstandarddispgrid');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ncstandarddispgrid',e)                    ;
+                }
+            },
             onSelectionChanged: (e) => {
                 if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                     this.getStandardDispMemo(e.selectedRowsData[0]);
