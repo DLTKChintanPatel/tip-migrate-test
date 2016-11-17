@@ -180,8 +180,7 @@ class DataService {
         return this.doPut('IPInspection/memotext', qryParms, true);
     }
     getOperation(qryParms) {
-        return 'N';
-        //return this.doPut('getOperationCode', qryParms);
+        return this.doPut('getOperationCode', qryParms);
     }
     checkTcLlDups(qryParms) {
         return this.doPut('traceableConfiguration/checkDupSNPNinLL', qryParms);

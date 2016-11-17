@@ -24,15 +24,13 @@ class IpInspectionListController extends IpInspectionController {
             operation : super.getUser().getOperation(),
             businessUnit : super.getUser().getBusinessUnit()
         };
-        let temp = 
-            this.dataService.getOperation(operationRequestDTO) ;//.then(response => {
-//            if (response.data.launchExternalType === 'S') {
-            if (temp === 'S') {
+         this.dataService.getOperation(operationRequestDTO).then(response => {
+             if (response.data.launchExternalType === 'S') {
            // TODO reroute to testInspectList …
             } else {
                 this.activate();
             }
-        //});
+        });
     }
     activate() {
         super.activate();
