@@ -16,9 +16,12 @@ class WostatusController extends ComponentController {
         //     this.isSerailized = angular.isArray($stateParams.serials) && $stateParams.serials.length > 0;
         // }
         
+        this.showIpGrid = false;
+        this.showTiGrid = false;
         this.gridIpInspectConfig = this.gridConfigurationInspections;
         this.gridNonconformanceConfig = this.gridConfigurationNonconformance;
         this.gridSourceTraceConfig = this.gridConfigurationTrace;
+        this.gridTestInspectConfig = this.gridConfigurationTestInspect;
         
         this.setViewAllAndQuery(true);  //Show All Operations
                     
@@ -252,10 +255,98 @@ class WostatusController extends ComponentController {
 
         return result;
     }
+
+    get gridConfigurationTestInspect() {
+        var gridColumns = [
+            {
+                alignment: "center",
+                dataField: 'serialnum',
+                caption: 'Serial Number'
+            },{
+                alignment: "center",
+                dataField: 'snsn',
+                caption: 'Sequence Number'
+            },{
+                alignment: "center",
+                dataField: 'dateCodeQuantity',
+                caption: 'lineQty'
+            },{
+                alignment: "center",
+                dataField: 'defectQty',
+                caption: 'Defect Quantity'
+            },{
+                alignment: "center",
+                dataField: 'defectnum',
+                caption: 'Defect Code',
+            },{
+                alignment: "center",
+                dataField: 'retestInsp',
+                caption: 'Reinspection'
+            },{
+                alignment: "center",
+                dataField: 'operation',
+                caption: 'Operation Code'
+            },{
+                alignment: "center",
+                dataField: 'stepOrder',
+                caption: 'Operation'
+            },{
+                alignment: "center",
+                dataField: 'stepOrderSub',
+                caption: 'Sub Step Order'
+            },{
+                alignment: "center",
+                dataField: 'opdatetime',
+                caption: 'Date Completed'
+            },{
+                alignment: "center",
+                dataField: 'operator',
+                caption: 'Completed By'
+            }
+        ];
+
+        let result = {
+            bindingOptions: {
+                dataSource: 'vm.gridDataSourceTestInspect'
+            },
+
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columns: gridColumns,
+            headerFilter: {
+                visible: true
+            },
+
+            rowAlternationEnabled: true,
+            onRowClick: (e) => {
+                this.clickTestInspect(e.data)
+            },
+
+            selection: { mode: 'single' },
+
+            pager: {
+                showNavigationButtons: false,
+                visible: true
+            },
+
+            paging: {
+                pageSize: 2
+            },
+
+            wordWrapEnabled: false
+        };
+
+        return result;
+    }
     clickIPInspection(row) {
         let params = this.setQueryParms(row);       
         $log.info('navigateToIPDetail', params);
         this.$state.go('app.ipinspection.ipinspectiondetail', { data: params });        
+    }
+    clickTestInspect(row) {
+        let params = this.setQueryParms(row);       
+        $log.info('navigateToTestInspect', params);
+        this.$state.go('app.testInspect.testInspectCreate', { data: params });        
     }
     clickNonconformance(row) {
         //Based on status.
@@ -322,7 +413,21 @@ class WostatusController extends ComponentController {
              this.gridDataSourceInspections = {store: data.ip};
              this.gridDataSourceNonconformance = {store: data.nc};
              this.gridDataSourceTrace = {store: data.tc};
+             this.gridDataSourceTestInspect = {store: data.ti};
              
+             data.ip.forEach((element) => {
+                if (element.OperationMethod !== "S"){
+                    this.showIpGrid = true;
+                }
+             }, this);
+             
+             data.ti.forEach((element) => {
+                 //TODO set this to === before check in.
+                if (element.OperationMethod === "S"){
+                    this.showTiGrid = true;
+                }
+             }, this);
+
              if (angular.isArray(data.ip) && data.ip.length < 2) {
                  $("#gridContainerInsp").dxDataGrid("instance").option('height', 120);                              
              }
@@ -332,6 +437,9 @@ class WostatusController extends ComponentController {
              if (angular.isArray(data.tc) && data.tc.length < 2) {
                  $("#gridContainerTrace").dxDataGrid("instance").option('height', 120);                              
              }
+             if (angular.isArray(data.ti) && data.ti.length < 2) {
+                  $("#gridContainerTestInsp").dxDataGrid("instance").option('height', 120);                             
+            }
          });
      }
 }
