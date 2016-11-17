@@ -1,6 +1,7 @@
 REM build iframe app.js file and copy to source views folder for packaging in the WAR file.  Last updated 8/11/16 by jpc.  
 echo on
 Echo "TeamCity GE iFrame Build version 8/11/16."
+cd iframe
 call npm install
 copy /Y .\src\client\app\app.js .\src\client\app\app.bak.js
 copy /Y .\src\asset_client\app\app.js .\src\asset_client\app\app.bak.js
@@ -49,6 +50,7 @@ type .\product\temp.js >> .\product\asset.app.min.js
 del .\product\temp.js
 
 REM Copy artifacts to java project and build. 
+copy /Y product\app.js ..\source\TipQABase\TipQAWeb\src\main\webapp\views\
 copy /Y product\asset.app.min.js "..\source\TipQABase\TipQAWeb\src\main\webapp\asset\"
 copy /Y product\styles\app.css "..\source\TipQABase\TipQAWeb\src\main\webapp\asset\styles\"
 copy /Y product\login.html "..\source\TipQABase\TipQAWeb\src\main\webapp\asset\"
