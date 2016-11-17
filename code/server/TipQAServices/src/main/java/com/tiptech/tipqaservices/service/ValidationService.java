@@ -82,15 +82,15 @@ public class ValidationService {
     private static final String NOT_FOUND = "The %s, %s, could not be found.";
     private static final String REQUIRED = "The %s field requires a value.";
 
-    private static final String CHK_TOOL_AVAILAIBLE = "Tool %s has been %s by employee %s. Please select a new Tool.";
+    private static final String CHK_TOOL_AVAILAIBLE = "Tool %s has been %s by employee %s. Please select a new tool.";
     private static final String CHK_TOOL_AVAILAIBLE_EMP = "Tool %s has been checked out by employee %s.";
-    private static final String VALIDATE_PREVENT_USAGE = "Tool %s is currently set to a Status which is marked as Prevent Usage. Cannot Check Out.";
-    private static final String VALIDATE_RECALCDUE_DATE = "For the Tool Number %s Based on Tool Status settings, the system will Recalculate Calibration Due Date(s).";
-    private static final String VALIDATE_FAILED_CALIBRATION = "The Tool Number %s have failed calibration inspection. Due to GT Type setup, the Tool(s) cannot be used for transaction processing at this time";
+    private static final String VALIDATE_PREVENT_USAGE = "Tool %s is currently set to a status which is marked as Prevent Usage. Cannot check out.";
+    private static final String VALIDATE_RECALCDUE_DATE = "For the tool number %s based on tool status settings, the system will recalculate calibration due date(s).";
+    private static final String VALIDATE_FAILED_CALIBRATION = "The tool number %s have failed calibration inspection. Due to GT type setup, the tool(s) cannot be used for transaction processing at this time";
     private static final String VALIDATE_CALIBRATION = "Calibration on this tool %s is due. %s";
-    private static final String VALIDATE_TST_STATION = "Tool Number %s is part of a Test Station. %s";
-    private static final String VALIDATE_TOOL_MAINT = "Tool Number %s you are attempting to Check In a Tool, which contains Maintenance Details requiring data entry for the Current Interval.";
-    private static final String VALIDATE_CALIB_CHECK_IN = "%s is due on this Tool Number %s %s";
+    private static final String VALIDATE_TST_STATION = "Tool number %s is part of a test station. %s";
+    private static final String VALIDATE_TOOL_MAINT = "Tool number %s you are attempting to check in a tool, which contains maintenance details requiring data entry for the current interval.";
+    private static final String VALIDATE_CALIB_CHECK_IN = "%s is due on this tool number %s %s";
     private static final String VALIDATE_REQUESTING_EMPLOYEE = "The requesting employee is not a valid TIPQA login.";
     private static final String VALIDATE_PASSWORD_REQUIRED = "A password is required for the requesting employee.";
     private static final String VALIDATE_PASSWORD = "The provided password is not correct for the requesting employee.";
