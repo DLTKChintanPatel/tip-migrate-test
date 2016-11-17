@@ -43,7 +43,6 @@ echo /* Build Date: %date% %time% */ > .\product\app.js
 type .\product\temp.js >> .\product\app.js
 del .\product\temp.js
 
-FOR /F %%a in ('git rev-parse head') do set githash=%%a
 copy /Y .\product\asset.app.min.js .\product\temp.js
 echo /* Build Date: %date% %time% */ > .\product\asset.app.min.js
 type .\product\temp.js >> .\product\asset.app.min.js
