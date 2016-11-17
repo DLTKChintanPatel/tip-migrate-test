@@ -104,6 +104,17 @@ class IpnccriteriaselectController extends NonConformanceController {
                 this.hasSelected = e.selectedRowsData.length > 0;
                 this.selectAllRelated(e);  //JPC 4/7/16 ID#31949
             },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ipnccriteriaselect');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ipnccriteriaselect',e)                    ;
+                }
+            },   
             rowAlternationEnabled: true,
             selection: { mode: 'multiple' },
             wordWrapEnabled: false
