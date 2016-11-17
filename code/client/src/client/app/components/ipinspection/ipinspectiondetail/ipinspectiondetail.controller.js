@@ -1972,6 +1972,17 @@ class IpinspectiondetailController extends IpInspectionController{
             paging: {pageSize: 3},
             wordWrapEnabled: true,
             selection: {mode: 'single'},
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ipinspectionstandardremarks');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectionstandardremarks',e)                    ;
+                }
+            },
             onSelectionChanged: (e) => {
                 if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                     this.getIpStandardRemarkMemo(e.selectedRowsData[0]);
@@ -1982,7 +1993,6 @@ class IpinspectiondetailController extends IpInspectionController{
     }
 
     getGridConfiguration() {
-        $log.info("inside getGridConfiguration");
         var gridConfig = {
             bindingOptions: {
                 dataSource: 'vm.specificCriteriaDTOList',
@@ -2500,6 +2510,17 @@ class IpinspectiondetailController extends IpInspectionController{
             },
             paging: {pageSize: 3},
             wordWrapEnabled: true,
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ipinspectionnoprompt');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectionnoprompt',e)                    ;
+                }
+            },
             selection: {mode: 'single'},
         };
         return gridConfig;
