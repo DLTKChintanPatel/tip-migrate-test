@@ -22,15 +22,16 @@ public class OperationCodeController {
     private OperationCodeService operationCodeService;
     
     @RequestMapping(value = "/getOperationCode", method = RequestMethod.PUT)
-    public OperationCodeResponseDTO loadNonconformanceTask(@RequestBody OperationCodeRequestDTO request){
+    public OperationCodeResponseDTO getOperationCode(@RequestBody OperationCodeRequestDTO request){
+        OperationCodeResponseDTO operationCodeResponseDTO = null;
         try{
-            return operationCodeService.getOperationCode(request.getOperation(), request.getBusinessUnit());
+            operationCodeResponseDTO = operationCodeService.getOperationCode(request.getOperation(), request.getBusinessUnit());
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            OperationCodeResponseDTO response = new OperationCodeResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
+            operationCodeResponseDTO = new OperationCodeResponseDTO();
+            operationCodeResponseDTO.setMessage("Service failed due to unexpected exception.");
+            operationCodeResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return operationCodeResponseDTO;
     }
 }

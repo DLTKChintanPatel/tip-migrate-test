@@ -35,7 +35,11 @@ public class WOStatusDAO extends BaseDAO{
             sql.append("    FROM G_ITEM_MASTER \n");
             sql.append("    WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
             sql.append("    AND BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit)) \n");
-            sql.append("    AS PART_DESC, N.NCNUMBER, N.NC_STATUS, IP.TYPE_CODE \n");
+            sql.append("    AS PART_DESC, N.NCNUMBER, N.NC_STATUS, IP.TYPE_CODE, ( \n");
+            sql.append("    SELECT LAUNCH_EXTERNAL_TYPE \n");
+            sql.append("    FROM G_OPERATION \n");
+            sql.append("    WHERE OPERATION_CODE = IP.OPERATION_CODE \n");
+            sql.append("    AND BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit)) AS OPERATION_METHOD \n");
             sql.append("FROM IP_RECORD IP \n");
             if (serials != null){
                 sql.append("INNER JOIN IP_TRANSACT T ON (IP.IPSN = T.IPSN AND IP.BUSINESS_UNIT = T.BUSINESS_UNIT) \n");
@@ -209,7 +213,11 @@ public class WOStatusDAO extends BaseDAO{
          //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT SERIALNUM, SNSN, DATE_CODE_QUANTITY, DEFECT_QTY, DEFECTNUM, \n");
-        sql.append("RETEST_INSP, OPERATION, STEP_ORDER, STEP_ORDER_SUB, OPDATETIME, OPERATOR \n");
+        sql.append("RETEST_INSP, OPERATION, STEP_ORDER, STEP_ORDER_SUB, OPDATETIME, OPERATOR, ( \n");
+        sql.append("    SELECT LAUNCH_EXTERNAL_TYPE \n");
+        sql.append("    FROM G_OPERATION \n");
+        sql.append("    WHERE G_OPERATION.OPERATION_CODE = SN_TRANS_HIST.OPERATION \n");
+        sql.append("    AND BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit)) AS OPERATION_METHOD \n");
         sql.append("FROM SN_TRANS_HIST \n");
         sql.append("WHERE (BUSINESS_UNIT = :businessUnit) \n");
         sql.append("AND (WORK_ORDER = :orderNum) \n");
@@ -224,6 +232,7 @@ public class WOStatusDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
         query.setParameter("orderNum", orderNum);
         if (partNum != null){
             query.setParameter("partNum", partNum);

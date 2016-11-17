@@ -32,7 +32,34 @@ public class WOTIRecordsDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date opdatetime;
     private String operator;
-
+    private String operationMethod;
+    
+    public void updateObject(Object[] queryResponse) {
+        
+        if (queryResponse == null || queryResponse.length < 12) {
+            StringBuffer message = new StringBuffer(500)
+                        .append("Expecting a non-null query response array with a length of 12.")
+                        .append("\nReceived the value :")
+                        .append("\n")
+                        .append(Arrays.toString(queryResponse));
+                        
+            throw new IllegalArgumentException(message.toString());
+        }
+        
+        this.serialnum = (String)queryResponse[0];
+        this.snsn = queryResponse[1] != null ? ((BigDecimal)queryResponse[1]).longValueExact() : null;
+        this.dateCodeQuantity = queryResponse[2] != null ? ((BigDecimal)queryResponse[2]).longValueExact() : null;
+        this.defectQty = queryResponse[3] != null ? ((BigDecimal)queryResponse[3]).longValueExact() : null;
+        this.defectnum = (String) queryResponse[4];
+        this.retestInsp = (String)queryResponse[5];
+        this.operation = (String)queryResponse[6];
+        this.stepOrder = queryResponse[7] != null ? ((BigDecimal)queryResponse[7]).longValueExact() : null;
+        this.stepOrderSub = queryResponse[8] != null ? ((BigDecimal)queryResponse[8]).longValueExact() : null;
+        this.opdatetime = (Date)queryResponse[9];
+        this.operator = (String)queryResponse[10];
+        this.operationMethod = (String)queryResponse[11];
+    }
+    
     public String getSerialnum() {
         return serialnum;
     }
@@ -113,28 +140,12 @@ public class WOTIRecordsDTO {
         this.operator = operator;
     }
 
-    public void updateObject(Object[] queryResponse) {
-        
-        if (queryResponse == null || queryResponse.length < 11) {
-            StringBuffer message = new StringBuffer(500)
-                        .append("Expecting a non-null query response array with a length of 11.")
-                        .append("\nReceived the value :")
-                        .append("\n")
-                        .append(Arrays.toString(queryResponse));
-                        
-            throw new IllegalArgumentException(message.toString());
-        }
-        
-        this.serialnum = (String)queryResponse[0];
-        this.snsn = queryResponse[1] != null ? ((BigDecimal)queryResponse[1]).longValueExact() : null;
-        this.dateCodeQuantity = queryResponse[2] != null ? ((BigDecimal)queryResponse[2]).longValueExact() : null;
-        this.defectQty = queryResponse[3] != null ? ((BigDecimal)queryResponse[3]).longValueExact() : null;
-        this.defectnum = (String) queryResponse[4];
-        this.retestInsp = (String)queryResponse[5];
-        this.operation = (String)queryResponse[6];
-        this.stepOrder = queryResponse[7] != null ? ((BigDecimal)queryResponse[7]).longValueExact() : null;
-        this.stepOrderSub = queryResponse[8] != null ? ((BigDecimal)queryResponse[8]).longValueExact() : null;
-        this.opdatetime = (Date)queryResponse[9];
-        this.operator = (String)queryResponse[10];
+    public String getOperationMethod() {
+        return operationMethod;
     }
+
+    public void setOperationMethod(String operationMethod) {
+        this.operationMethod = operationMethod;
+    }
+
 }
