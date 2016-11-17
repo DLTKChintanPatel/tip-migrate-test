@@ -105,7 +105,7 @@ public class UserService {
     public UserLoginResponseDTO login(
             UserLoginRequestDTO userLoginRequestDTO, 
             boolean isPortal, 
-            String client,
+            String sfsAuthString,
             String absoluteContextPath) throws Exception {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
@@ -161,20 +161,22 @@ public class UserService {
             }
             businessUnitDAO.setLoginSuccess(loginId, true); // need to update table on successful login
         }else{
-            if(!client.equals("SFS_AUTHENTICATED")){    //will be called only when SFS Tip Authentication used
-                if (!validate(loginId, password, acIds)) {
-                    System.out.println("Validating password");
-                    userLoginResponseDTO.setLoginId(loginId);
-                    userLoginResponseDTO.setMessage("Invalid login id or password");
-                    businessUnitDAO.setLoginSuccess(loginId, false);
-                    return userLoginResponseDTO;
-                }
-                if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
-                    userLoginResponseDTO.setLoginId(loginId);
-                    userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
-                    return userLoginResponseDTO;
-                }
-                businessUnitDAO.setLoginSuccess(loginId, true);
+            if(!sfsAuthString.equals("SFS_AUTHENTICATED")){    //will be called only when SFS Tip Authentication used
+                if(sfsAuthString.equals("SFS")){               //will not evaluate password during iframe login
+                   if (!validate(loginId, password, acIds)) {
+                        System.out.println("Validating password");
+                        userLoginResponseDTO.setLoginId(loginId);
+                        userLoginResponseDTO.setMessage("Invalid login id or password");
+                        businessUnitDAO.setLoginSuccess(loginId, false);
+                        return userLoginResponseDTO;
+                    }
+                    if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
+                        userLoginResponseDTO.setLoginId(loginId);
+                        userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
+                        return userLoginResponseDTO;
+                    }
+                    businessUnitDAO.setLoginSuccess(loginId, true); 
+                }   
             }
         }
         
@@ -186,6 +188,7 @@ public class UserService {
         //Log the successful login, generate a session and pass it to the client.
         long currentSession = getAndIncrementSession();
         userLoginResponseDTO.setLoginSessionID(currentSession);
+        String client = userLoginRequestDTO.getRemoteHost();
         logger.info(String.format("Log In: User = %s, Business Unit = %s, Machine = %s, Session = %s.", loginId, businessUnitName, client, currentSession));
 
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnitName);

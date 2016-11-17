@@ -110,6 +110,12 @@ public class TipQALicense {
     @JsonProperty("ISAP")
     public boolean iSAP;
     
+    @JsonProperty("SFS")
+    public boolean sFS;
+    
+    @JsonProperty("SFSSeats")
+    public boolean sFSSeats;
+    
     //Additional 7.7 properties and constructor:
     @JsonIgnore
     public String licenseString1;

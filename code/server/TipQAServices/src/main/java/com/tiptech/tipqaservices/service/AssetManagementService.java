@@ -449,6 +449,19 @@ public class AssetManagementService {
         //CheckIn=Update
         else if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE) {
             gtToolUse = toolDAO.getGtUseObject(GtToolUse.class, asset.getToolNum(), toolType, asset.getBusinessUnit()); //assumes validation has been done and we will be updating an "O" record to "I"
+            if(gtToolUse == null) {
+                StringBuilder errorMsg = new StringBuilder("Unable to Check in Employee. Received :\n")
+                        .append("Tool Number : ")
+                        .append(asset.getToolNum())
+                        .append("\n")
+                        .append("Tool Type : ")
+                        .append(toolType)
+                        .append("\n")
+                        .append("Business Unit : ")
+                        .append(asset.getBusinessUnit())
+                        .append("\n");
+                throw new Exception(errorMsg.toString());
+            }
             gtToolUse.setToolNumStatus("I");
             gtToolUse.setInEmployee(asset.getRequestingEmployee());
             gtToolUse.setInDate(currentDBDate);

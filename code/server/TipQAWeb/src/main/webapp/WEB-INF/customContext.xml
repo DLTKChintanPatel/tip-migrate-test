@@ -308,8 +308,8 @@
         
     <!-- Rest authentication entry point configuration -->
     <security:http use-expressions="true" entry-point-ref="restServicesEntryPoint" authentication-manager-ref="authenticationManagerForRest">
-        <security:intercept-url pattern="/IPInspectionListing" access="isAuthenticated()"/>
-        <security:intercept-url pattern="/getNonconformanceList" access="isAuthenticated()"/>
+<!--        <security:intercept-url pattern="/IPInspectionListing" access="isAuthenticated()"/>
+        <security:intercept-url pattern="/getNonconformanceList" access="isAuthenticated()"/>-->
         <security:intercept-url pattern="/asset/index.spa.html" access="isAuthenticated()"/>
         <security:intercept-url pattern="/*" />
         <security:custom-filter ref="loginFilter" position="FORM_LOGIN_FILTER"/>

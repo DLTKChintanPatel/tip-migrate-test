@@ -56,26 +56,26 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-
 @RestController(value = "LoginController")
 public class LoginController {
 
     final static Logger logger = LogManager.getLogger(LoginController.class);
-    
+
     @Autowired
     private UserService userService;
 
     @Autowired
     private ServletContext context;
-    
+
     public LoginController() {
     }
 
     @RequestMapping(value = "/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO portalLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {  //mob: Added HttpServletRequest to get client ipAddress
+            userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
             UserLoginResponseDTO resp = userService.login(
-                    userLoginRequestDTO, true, request.getRemoteHost(), context.getRealPath(""));
+                    userLoginRequestDTO, true, "", context.getRealPath(""));
             return resp;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -88,9 +88,9 @@ public class LoginController {
     @RequestMapping(value = "/iframe/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {  //mob: Added HttpServletRequest to get client ipAddress
-            
+            userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
             UserLoginResponseDTO resp = userService.login(
-                    userLoginRequestDTO, false, request.getRemoteHost(), context.getRealPath(""));
+                    userLoginRequestDTO, false, "", context.getRealPath(""));
             return resp;
         } catch (Throwable e) {
             e.printStackTrace();
@@ -99,11 +99,11 @@ public class LoginController {
             response.setMessage("Service failed due to unexpected exception: " + e.getMessage());
             return response;
         }
-   }
+    }
 
     @RequestMapping(value = "/authorize", method = RequestMethod.PUT)
-    public Object authorization(@RequestBody String client, HttpServletRequest request) throws FileNotFoundException, IOException{
-        logger.info("client :"+client); 
+    public Object authorization(@RequestBody String client, HttpServletRequest request) throws FileNotFoundException, IOException {
+        logger.info("client :" + client);
         //We will get user attributes this way once we complete login page
 //        SAMLCredential credential = (SAMLCredential) SecurityContextHolder.getContext().getAuthentication().getCredentials();
 //        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -117,31 +117,31 @@ public class LoginController {
 //            e.printStackTrace();
 //        }
         String securityFilePath = context.getRealPath("");
-        logger.info("path: "+securityFilePath + File.separator + "WEB-INF" + File.separator);
+        logger.info("path: " + securityFilePath + File.separator + "WEB-INF" + File.separator);
         File file = new File(securityFilePath + File.separator + "WEB-INF" + File.separator + "security.properties");
-        if(!file.exists()){            
+        if (!file.exists()) {
             try {
                 file.createNewFile();
                 PrintWriter writer = new PrintWriter(file.getAbsoluteFile());
-                String props= "#Select authentication provider\n" +
-                              "TIP_AUTHENTICATION = True\n" +
-                              "THIRD_PARTY_AUTHENTICATION = False\n"+
-                        "SAML_AUTHENTICATION = FALSE\n" +
-                        "\n" +
-                        "#Uncomment below line and enter URL if third party authentication is enabled\n" +
-                        "#THIRD_PARTY_AUTHENTICATION_URL = http://example.com/"; 
+                String props = "#Select authentication provider\n"
+                        + "TIP_AUTHENTICATION = True\n"
+                        + "THIRD_PARTY_AUTHENTICATION = False\n"
+                        + "SAML_AUTHENTICATION = FALSE\n"
+                        + "\n"
+                        + "#Uncomment below line and enter URL if third party authentication is enabled\n"
+                        + "#THIRD_PARTY_AUTHENTICATION_URL = http://example.com/";
                 writer.print(props);
                 writer.close();
-                logger.info("New file has been created at : "+securityFilePath);
+                logger.info("New file has been created at : " + securityFilePath);
             } catch (FileNotFoundException e) {
-                logger.error("Error: "+e.getMessage());
+                logger.error("Error: " + e.getMessage());
             }
         }
-            
+
         FileInputStream fileInput = new FileInputStream(file);
         Properties properties = new Properties();
         properties.load(fileInput);
-        try {    
+        try {
             ObjectMapper mapper = new ObjectMapper();
             ArrayNode arrayNode = mapper.createArrayNode();
             ObjectNode objectNode1 = mapper.createObjectNode();
@@ -149,16 +149,17 @@ public class LoginController {
             while (enuKeys.hasMoreElements()) {
                 String key = (String) enuKeys.nextElement();
                 String value = properties.getProperty(key).toUpperCase();
-                logger.info("Key: "+key+" Value: "+value);
+                logger.info("Key: " + key + " Value: " + value);
                 objectNode1.put(key, value);
-            }                
+            }
             arrayNode.add(objectNode1);
             return arrayNode;
         } catch (Throwable e) {
-            logger.info("Error :" +e);
+            logger.info("Error :" + e);
             return "Error";
         }
     }
+
     @RequestMapping(value = "/sfs/getUser", method = RequestMethod.PUT)
     public UserLoginResponseDTO sfsGetUser(HttpServletRequest request) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -166,37 +167,39 @@ public class LoginController {
         logger.info("sessionId: " + request.getSession().getId());
         logger.info("authentication.getName: " + authentication.getName());
         UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
-        try{
-            SAMLCredential credential = (SAMLCredential)authentication.getCredentials();
-            logger.info("credential: " + credential); 
-            logger.info("credential attribute: " + credential.getAttributes().toString()); 
+        try {
+            SAMLCredential credential = (SAMLCredential) authentication.getCredentials();
+            logger.info("credential: " + credential);
+            logger.info("credential attribute: " + credential.getAttributes().toString());
             logger.info("credential loginid: " + credential.getAttributeAsString("loginId"));
             requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
-        }catch(Exception e){
+        } catch (Exception e) {
             logger.info(e.getMessage());
             requestDTO.setLoginId(authentication.getName());
-        }       
+        }
         try {
-                response = userService.login(requestDTO, false, "SFS_AUTHENTICATED", context.getRealPath(""));
-            } catch (Exception e) {
-                e.printStackTrace();
-                throw new AuthenticationServiceException(e.getMessage());
-            }
+            requestDTO.setRemoteHost(request.getRemoteHost());
+            response = userService.login(requestDTO, false, "SFS_AUTHENTICATED", context.getRealPath(""));
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new AuthenticationServiceException(e.getMessage());
+        }
         return response;
     }
-    
+
     @RequestMapping(value = "/sfs/login", method = RequestMethod.PUT)
-    public UserLoginResponseDTO sfsLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {        
+    public UserLoginResponseDTO sfsLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         UserLoginResponseDTO response = null;
         try {
             UserLoginRequestDTO login = new UserLoginRequestDTO();
             String username = userLoginRequestDTO.getLoginId();
             String password = userLoginRequestDTO.getPassword();
-            logger.info("Username: "+ username + ", Sessionid: "+ request.getSession().getId());
+            logger.info("Username: " + username + ", Sessionid: " + request.getSession().getId());
             login.setLoginId(username);
-            login.setPassword(password); 
-            
+            login.setPassword(password);
+
             try {
+                login.setRemoteHost(request.getRemoteHost());
                 response = userService.login(login, false, "SFS", context.getRealPath(""));
             } catch (Exception e) {
                 e.printStackTrace();
@@ -209,7 +212,7 @@ public class LoginController {
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
-            } else { 
+            } else {
                 String message = "An unspecified error occured while logging in.";
                 if (Objects.nonNull(response)) {
                     message = response.getMessage();
@@ -221,13 +224,13 @@ public class LoginController {
             logger.info("Failure in autoLogin", e);
             return response;
         }
-        logger.info("response: "+ response);
+        logger.info("response: " + response);
         return response;
-   }
-    
+    }
+
     @RequestMapping(value = "/sfs/callback", method = RequestMethod.POST)
-    public String sfsCallback(String username, String businessUnit, HttpServletRequest request){
-         try {
+    public String sfsCallback(String username, String businessUnit, HttpServletRequest request) {
+        try {
 //         Must be called from request filtered by Spring Security, otherwise SecurityContextHolder is not updated
 //             UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(username, password);
 //             token.setDetails(new WebAuthenticationDetails(request));
@@ -235,12 +238,13 @@ public class LoginController {
 //             Authentication authentication = tipAuthenticationProvider.authenticate(token);
 //             logger.info("Logging in with [{}]", authentication.getPrincipal());
 //             SecurityContextHolder.getContext().setAuthentication(authentication);
-          
+
             UserLoginRequestDTO login = new UserLoginRequestDTO();
             login.setLoginId(username);
-            login.setBusinessUnit(businessUnit); 
+            login.setBusinessUnit(businessUnit);
             UserLoginResponseDTO response = null;
             try {
+                login.setRemoteHost(request.getRemoteHost());
                 response = userService.login(login, false, "SFS_AUTHENTICATED", context.getRealPath(""));
             } catch (Exception e) {
                 e.printStackTrace();
@@ -255,7 +259,7 @@ public class LoginController {
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
-            } else { 
+            } else {
                 String message = "An unspecified error occured while logging in.";
                 if (Objects.nonNull(response)) {
                     message = response.getMessage();
@@ -270,50 +274,53 @@ public class LoginController {
         }
         return "Success";
     }
+
     @RequestMapping(value = "/iframe/getLangProps", method = RequestMethod.PUT)
-    public Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException{ 
+    public Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException {
 
-            String extention = languageDTO.getLanguage();
-            String propFile;
-            String dir = context.getRealPath("") + File.separator + "WEB-INF" + File.separator + "lang" + File.separator;
+        String extention = languageDTO.getLanguage();
+        String propFile;
+        String dir = context.getRealPath("") + File.separator + "WEB-INF" + File.separator + "lang" + File.separator;
 
-            File dirObj = new File(dir);
-            
-            File[] fileList = dirObj.listFiles(new FilenameFilter() { 
-                     public boolean accept(File dirObj, String filename)
-                          { return filename.equals("language.properties."+extention); }
-            } );
+        File dirObj = new File(dir);
 
-            if(fileList.length > 0){
-                propFile = fileList[0].getName();
+        File[] fileList = dirObj.listFiles(new FilenameFilter() {
+            public boolean accept(File dirObj, String filename) {
+                return filename.equals("language.properties." + extention);
             }
-            else{
-                propFile = "language.properties.en_US";
-            }
+        });
 
-            File file = new File(dir+propFile);
-            Properties properties;
-            FileInputStream fileInput = new FileInputStream(file);
-            properties = new Properties();
-            properties.load(fileInput);
-        try {    
+        if (fileList.length > 0) {
+            propFile = fileList[0].getName();
+        } else {
+            propFile = "language.properties.en_US";
+        }
+
+        File file = new File(dir + propFile);
+        Properties properties;
+        FileInputStream fileInput = new FileInputStream(file);
+        properties = new Properties();
+        properties.load(fileInput);
+        try {
             ObjectMapper mapper = new ObjectMapper();
             ArrayNode arrayNode = mapper.createArrayNode();
             String path = file.getAbsolutePath();
             ObjectNode objectNode1 = mapper.createObjectNode();
             Enumeration enuKeys = properties.keys();
             while (enuKeys.hasMoreElements()) {
-                 String key = (String) enuKeys.nextElement();
-                 String value = properties.getProperty(key);
-                 objectNode1.put(key, value);
-            }                
-		arrayNode.add(objectNode1);
+                String key = (String) enuKeys.nextElement();
+                String value = properties.getProperty(key);
+                objectNode1.put(key, value);
+            }
+            arrayNode.add(objectNode1);
             return arrayNode;
         } catch (Throwable e) {
             return "Error";
         }
-   }
+    }
+
     //mob: Added logout to cleanup GAudit
+
     @RequestMapping(value = "/iframe/logout", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogout(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {
@@ -327,8 +334,8 @@ public class LoginController {
             response.setMessage("Service failed due to unexpected exception: " + e.getMessage());
             return response;
         }
-   }
-    
+    }
+
     @RequestMapping(value = "/changePassword", method = RequestMethod.PUT)
     public UserChangePasswordResponseDTO changePassword(@RequestBody UserChangePasswordRequestDTO userChangePasswordRequestDTO) {
         try {
@@ -341,7 +348,7 @@ public class LoginController {
             return response;
         }
     }
-    
+
     @RequestMapping(value = "/changeBU", method = RequestMethod.PUT)
     public ChangeBUResponseDTO changeBU(@RequestBody ChangeBURequestDTO changeBURequestDTO) {
         try {
@@ -354,7 +361,7 @@ public class LoginController {
             return response;
         }
     }
-    
+
     @RequestMapping(value = "/setDefaultBU", method = RequestMethod.PUT)
     public setDefaultBUResponseDTO setDeafaultBU(@RequestBody setDefaultBURequestDTO defaultBURequestDTO) {
         try {
@@ -367,13 +374,13 @@ public class LoginController {
             return response;
         }
     }
-    
+
     @RequestMapping(value = "/getBUObj", method = RequestMethod.PUT)
     public BusinessUnitDTO getBUObj(@RequestBody getBUObjectRequestDTO getBUObjectRequest) {
         BusinessUnitDTO resp = null;
         try {
             resp = userService.getBUObj(getBUObjectRequest);
-            
+
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             e.printStackTrace();
