@@ -348,7 +348,7 @@ class AssetCheckInController extends AssetManagementController {
         result['paging'] = {pageSize: 5}
         result['searchPanel'] = {visible: true, placeholder: 'Type to search...', width: 200}
         result['columnChooser'] = {enabled: true}
-        result['height'] = 263
+        result['height'] = 245
         result['wordWrapEnabled'] = false
         result['showRowLines'] = true
         result['showColumnLines'] = true

@@ -223,7 +223,7 @@ class AssetUsageWOController extends AssetManagementController {
         result['paging'] = {pageSize: 7}
         result['searchPanel'] = {visible: true, placeholder: 'Type to search...', width: 200}
         result['columnChooser'] = {enabled: true}
-        result['height'] = 305
+        result['height'] = 285
         result['wordWrapEnabled'] = false
         result['showRowLines'] = true
         result['showColumnLines'] = true
