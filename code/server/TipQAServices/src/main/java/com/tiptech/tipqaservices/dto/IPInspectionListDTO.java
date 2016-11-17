@@ -33,6 +33,7 @@ public class IPInspectionListDTO {
     private String inspBy;
     private String partNumber;
     private String partDesc;
+    private String partIsOnHold;
 
     public String getSerialNum() {
         return serialNum;
@@ -141,4 +142,12 @@ public class IPInspectionListDTO {
     public void setPartDesc(String partDesc) {
         this.partDesc = partDesc;
     }   
+
+    public String getPartIsOnHold() {
+        return partIsOnHold;
+    }
+
+    public void setPartIsOnHold(String partIsOnHold) {
+        this.partIsOnHold = partIsOnHold;
+    }
 }

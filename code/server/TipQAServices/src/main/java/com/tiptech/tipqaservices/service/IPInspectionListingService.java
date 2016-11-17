@@ -62,6 +62,7 @@ public class IPInspectionListingService {
                 ipInspectionListDTO.setInspBy((String)inspection[9]);
                 ipInspectionListDTO.setPartNumber((String)inspection[10]);
                 ipInspectionListDTO.setPartDesc((String)inspection[11]);
+                ipInspectionListDTO.setPartIsOnHold((String)inspection[12]);
                 ipList.add(ipInspectionListDTO);
                 
                 usedSerials.add((String)inspection[0]);  //Collect serials from inspections. 
