@@ -48,11 +48,11 @@ type .\product\app.min.js >> .\product\asset.app.min.js
 del .\product\app.min.js
 
 REM Copy artifacts to java project and build. 
-copy /Y product\app.js ..\source\TipQABase\TipQAWeb\src\main\webapp\views\
-copy /Y product\asset.app.min.js "..\source\TipQABase\TipQAWeb\src\main\webapp\asset\"
-copy /Y product\styles\app.css "..\source\TipQABase\TipQAWeb\src\main\webapp\asset\styles\"
-copy /Y product\login.html "..\source\TipQABase\TipQAWeb\src\main\webapp\asset\"
-copy /Y product\index.html "..\source\TipQABase\TipQAWeb\src\main\webapp\asset\"
+rem copy /Y product\app.js ..\source\TipQABase\TipQAWeb\src\main\webapp\views\
+rem copy /Y product\asset.app.min.js "..\source\TipQABase\TipQAWeb\src\main\webapp\asset\"
+rem copy /Y product\styles\app.css "..\source\TipQABase\TipQAWeb\src\main\webapp\asset\styles\"
+rem copy /Y product\login.html "..\source\TipQABase\TipQAWeb\src\main\webapp\asset\"
+rem copy /Y product\index.html "..\source\TipQABase\TipQAWeb\src\main\webapp\asset\"
 rem FOR /F %%a in ('git rev-parse head') do set githash=%%a
 rem copy .\product\app.js .\product\temp.js
 rem echo /* Build Date: %date% %time% scm hash: %githash% */ > .\product\app.js
