@@ -43,10 +43,10 @@ echo /* Build Date: %date% %time% */ > .\product\app.js
 type .\product\temp.js >> .\product\app.js
 del .\product\temp.js
 
-copy /Y .\product\asset.app.min.js .\product\temp2.js
-echo /* Build Date: %date% %time% */ > .\product\asset.app.min.js
-type .\product\temp2.js >> .\product\asset.app.min.js
-del .\product\temp2.js
+REM copy /Y .\product\asset.app.min.js .\product\temp2.js
+REM echo /* Build Date: %date% %time% */ > .\product\asset.app.min.js
+REM type .\product\temp2.js >> .\product\asset.app.min.js
+REM del .\product\temp2.js
 
 REM Copy artifacts to java project and build. 
 copy /Y product\app.js ..\source\TipQABase\TipQAWeb\src\main\webapp\views\
