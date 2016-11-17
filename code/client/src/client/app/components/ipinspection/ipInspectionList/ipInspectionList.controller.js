@@ -8,6 +8,7 @@ class IpInspectionListController extends IpInspectionController {
         this.hidden = true;
         this.allSerialsHaveInspections = true;
         this.ipService = ipInspectionListService;
+        this.dataService = dataService;
 
         this.gridConfiguration = null;
         this.results = null;
@@ -45,7 +46,7 @@ class IpInspectionListController extends IpInspectionController {
                         this.navToIpInspectionDetail(this.results.ipList[0], true);                                                
                     } else {
                         $log.info('selecting row ', this.results.ipList[0]);
-                        this.gridInstance.selectRows(this.results.ipList[0]);
+                        $("#gridContainer").dxDataGrid('instance').selectRows(this.results.ipList[0]);
                         dataToAddToDomain = this.results.ipList;
                     }
                 } else {
@@ -121,6 +122,7 @@ class IpInspectionListController extends IpInspectionController {
             },
             wordWrapEnabled: true
         };
+        return gridConfiguration;
     }
     getGridAndData() {
         return this.ipService.getIpInspectionListing()
