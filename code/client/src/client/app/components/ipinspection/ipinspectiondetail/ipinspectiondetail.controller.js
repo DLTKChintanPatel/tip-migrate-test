@@ -1982,6 +1982,7 @@ class IpinspectiondetailController extends IpInspectionController{
     }
 
     getGridConfiguration() {
+        $log.info("inside getGridConfiguration");
         var gridConfig = {
             bindingOptions: {
                 dataSource: 'vm.specificCriteriaDTOList',
@@ -2140,12 +2141,12 @@ class IpinspectiondetailController extends IpInspectionController{
                 savingTimeout: 5000,
                 type: 'custom',
                 customLoad: () => {
-                    return this.dataService.getGridLayout(super.getUser(), 'ipinspectiondetail')
-                    .then(result => result.data);
+                    $log.info("inside custom get");
+                    return this.dataService.getGridLayout(super.getUser(), 'ipinspectiondetail');
                 },
-                customSave: () => {
-                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectiondetail',$("#gridContainer").dxDataGrid('instance').state())
-                    .then(result => result.data);
+                customSave: (e) => {
+                    $log.info("inside custom set");
+                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectiondetail',e)                    ;
                 }
             },
             selection: {mode: 'single'},
