@@ -8,10 +8,20 @@ var gulp = require('gulp');
 var $ = require('gulp-load-plugins')({DEBUG:false});
 var path = require('path');
 var jspm = require('jspm');
+var sass = require('gulp-sass');
 var rimraf      = require('rimraf');
 var gutil   = require('gulp-util');
 var Builder = require('systemjs-builder');
-
+// var ngmin = require('gulp-ngmin');
+var concat = require('gulp-concat');
+// var sourcemaps = require('gulp-sourcemaps')
+var uglify = require('gulp-uglify');
+// var babel = require('gulp-babel');
+var ngAnnotate = require('gulp-ng-annotate');
+// var browserify = require('browserify');
+// var babelify = require("babelify");
+// var vinylSourceStream = require('vinyl-source-stream');
+// var vinylBuffer = require('vinyl-buffer')
 var _ = require('lodash');
 
 
@@ -79,6 +89,15 @@ gulp.task('styles', ['clean-styles'], function() {
         .on('error', errorLogger) // more verbose and dupe output. requires emit.
         .pipe($.autoprefixer({browsers: ['last 2 version', '> 5%']}))
         .pipe(gulp.dest(config.temp));
+});
+
+
+/* ddd: compiles scss to csss :)
+*/
+gulp.task('sass', function () {
+  gulp.src('./src/asset_client/app/sass/**/*.scss')
+    .pipe(sass().on('error', sass.logError))
+    .pipe(gulp.dest('./src/asset_client/app/css'));
 });
 
 /**
@@ -380,6 +399,30 @@ gulp.task('bump', function() {
         .pipe($.bump(options))
         .pipe(gulp.dest(config.root));
 });
+gulp.task('js', function () {
+  gulp.src(['product/app.js'])
+      .pipe(concat('app.min.js'))
+    //   .pipe(babel({ presets: ['es2015'] }))
+      .pipe(ngAnnotate())
+      .pipe(uglify({ mangle: false }))
+    //   .pipe(uglify({ mangle: {except: ['require']} }))
+    .pipe(gulp.dest('product/'))
+});
+
+// gulp.task('minnjp', function () {
+//         var sources = browserify({
+//         entries: 'product/app.js',
+//         debug: true
+//     })
+//     .transform(babelify.configure());
+
+//     return sources.bundle()
+//         .pipe(vinylSourceStream('app.min.js'))
+//         .pipe(vinylBuffer())
+//         // .pipe(ngAnnotate())
+//         // .pipe(uglify())
+//         .pipe(gulp.dest('minification/'));
+// })
 
 /**
  * Optimize the code and re-load browserSync
@@ -447,6 +490,17 @@ function serve(isDev, specRunner) {
     var debugMode = '--debug';
     var nodeOptions = getNodeOptions(isDev);
 
+    /* 
+    ddd 9/14/2016: to dynamicaly create the app/app.css from app/sass/app.scss 
+    See following link for more info:
+    
+    http://stackoverflow.com/questions/31448114/how-to-transpile-compile-sass-scss-with-node-sass-and-gulp-sass-based-on-libsas
+
+    PlugIn link: https://www.npmjs.com/package/gulp-sass
+    */
+    gulp.src('./src/asset_client/app/sass/**/*.scss')
+            .pipe(sass().on('error', sass.logError))
+            .pipe(gulp.dest('./src/asset_client/app'));
     nodeOptions.nodeArgs = [debugMode + '=5858'];
 
     if (args.verbose) {
@@ -454,7 +508,7 @@ function serve(isDev, specRunner) {
     }
 
     return $.nodemon(nodeOptions)
-        .on('restart', ['vet'], function(ev) {
+        .on('restart', ['vet'], function(ev) {           
             log('*** nodemon restarted');
             log('files changed:\n' + ev);
             setTimeout(function() {
