@@ -502,13 +502,22 @@ class DataService {
     }
     
     getGridLayout (user, gridName) {
+	let d = $.Deferred();
+	let state = {};
         const params = {
             loginId: user.getLoginId(),
             moduleId: 'WEB',
             screenName: gridName
         }
 
-        return this.doPut('getGridLayout', params, true);
+        this.doPut('getGridLayout', params, true).then(result => {
+        var data = result.data;
+        if (data && data.ldata) {
+          state = JSON.parse(data.ldata);
+        }
+            d.resolve(state);
+	});
+	return d.promise();
     }
 
     setGridLayout (user, gridName, gridSetting) {
@@ -520,7 +529,7 @@ class DataService {
             ldata: settings
         } 
 
-        return this.doPut('setGridLayout', params, true);
+        return this.doPut('setGridLayout', params, true).then(result => result.data);
     } 
 
     //TODO lgh 2/9/2016: This should really be in an attachment service. Need to break up the attachmentBar.js into a service and have the component call into that
