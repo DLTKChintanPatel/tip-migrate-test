@@ -153,17 +153,20 @@ public class NonconformanceListDAO extends BaseDAO{
             sql.append("    FROM G_ITEM_MASTER \n");
             sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC, \n");
             sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP, N.NCSN, T.ACTIVATE_DISPOSITION_MANAGER \n");  
-            sql.append(" FROM NONCONFORM N, NC_TYPE T, NC_SERIAL_MASTER S \n");
-            sql.append(" WHERE S.NCSN = N.NCSN \n");
-            sql.append(" AND S.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
+            sql.append("FROM NONCONFORM N \n");
+            sql.append("LEFT OUTER JOIN NC_SERIAL_MASTER S \n");
+            sql.append("  ON S.NCSN = N.NCSN \n");
+            sql.append("  AND S.BUSINESS_UNIT = N.BUSINESS_UNIT, \n"); 
+            sql.append("NC_TYPE T \n");           
+            sql.append("WHERE N.BUSINESS_UNIT = :businessUnit \n");
             sql.append("  AND T.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
             sql.append(" AND T.TYPE_REV = N.NC_TYPE_REV \n");
             sql.append(" AND N.NC_TYPE = T.TYPE_CODE \n");
-            sql.append(" AND N.BUSINESS_UNIT = :businessUnit \n");
             sql.append(" AND N.MOD_LINK_FROM = 'IP' \n");
             sql.append(" AND N.MOD_LINK_SN = :ipsn \n");
             sql.append(" AND N.NC_STATUS NOT IN ('CLS', 'VD')");
             sql.append(" ORDER BY N.NCSN \n");
+
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
