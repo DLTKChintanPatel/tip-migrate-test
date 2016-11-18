@@ -56,17 +56,14 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
             bindingOptions:{
                 dataSource: 'vm.queryResults'
             },
+            allowColumnReordering: true,
+            allowColumnReSizing: true,
             columns: resultGridColumnDefinitions,
             selectedRowKeys: [1],
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             onRowClick: this.onRowClick,
             selection: { mode: 'single' },
-            // stateStoring: {
-            //     enabled: true,
-            //     type: 'localStorage',
-            //     storageKey: 'ncSelectLoginStorage'
-            // },
             headerFilter: {
                 visible: true
             },
