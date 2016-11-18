@@ -26,18 +26,13 @@ class NcReassignController extends NonConformanceController {
         }
 
         this.resultParameters = {};
-        this.gridConfiguration = {};
+        this.gridConfiguration = this.getGridConfiguration();
         this.queryResultsColumns = [];
         this.queryResults = [];
 
         this.ncReassignService = ncReassignService;
         this.queryListTabActive = true;
         this.resultListTabActive = false;
-
-        this.activate();
-    }
-    activate() {
-        this.gridConfiguration = this.getGridConfiguration();
     }
     getGridConfiguration() {
         let gridConfiguration = {
@@ -68,9 +63,7 @@ class NcReassignController extends NonConformanceController {
                     return this.dataService.getGridLayout(super.getUser(), 'ncreassign');
                 },
                 customSave: (e) => {
-                    if (this.resultListTabActive) {
-                        return this.dataService.setGridLayout(super.getUser(), 'ncreassign',e);
-                    }
+                    return this.dataService.setGridLayout(super.getUser(), 'ncreassign',e);
                 }
             },
             selection: { mode: 'single' },

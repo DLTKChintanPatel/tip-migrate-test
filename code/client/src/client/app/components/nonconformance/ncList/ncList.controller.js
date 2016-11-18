@@ -15,7 +15,7 @@ class NcListController extends NonConformanceController {
         this.gridInstance = null;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
-        this.gridConfig = null;
+        this.gridConfig = this.getGridConfiguration();
         this.flag = false;
         this.isDisabledCreateNonconformance = true;
         this.unallocatedSerialNumbers = null;
@@ -52,8 +52,6 @@ class NcListController extends NonConformanceController {
     
     activate() {
         super.activate();
-        
-        this.gridConfig = this.getGridConfiguration();
 
         this.getGridAndData();
     }

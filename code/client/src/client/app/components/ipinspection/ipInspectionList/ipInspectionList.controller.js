@@ -10,7 +10,7 @@ class IpInspectionListController extends IpInspectionController {
         this.ipService = ipInspectionListService;
         this.dataService = dataService;
 
-        this.gridConfiguration = null;
+        this.gridConfiguration = this.getGridConfiguration();;
         this.results = null;
         this.gridInstance = null;
         this.selectedPartNumber = null;
@@ -33,9 +33,7 @@ class IpInspectionListController extends IpInspectionController {
  
     activate() {
         super.activate();
-
-        this.gridConfiguration = this.getGridConfiguration();
-        
+             
         this.getGridAndData()
             .then(hasMoreThanOne => {                
                 $log.info('IpInspectionController::hasMoreThanOne() ', hasMoreThanOne);
@@ -99,10 +97,10 @@ class IpInspectionListController extends IpInspectionController {
                 //this.selectedPartNumber = this.getKeysFromSelectedRow(selectedRowKey, 'partNumber');
                 //this.selectedDescription = this.getKeysFromSelectedRow(selectedRowKey, 'partDesc');
             },
-            onInitialized: (e) => {
-                $log.info('Setting gridInstance to ', e.component);
-                this.gridInstance = e.component;
-            },
+            //onInitialized: (e) => {
+            //    $log.info('Setting gridInstance to ', e.component);
+            //    this.gridInstance = e.component;
+            //},
             selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,

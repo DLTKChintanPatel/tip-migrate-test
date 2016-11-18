@@ -16,14 +16,23 @@ class TestInspectListController extends TestInspectController {
         this.userHasSkillLevel = false;
         this.results = null;
         this.disabledMessage = null;
-
+        this.gridConfiguration = getGridConfiguration();
         this.activate();
 }
 
 activate(){
-    super.activate();
+    super.activate();    
+        
+        this.getGridAndData()
+            .then(hasMoreThanOne => {                
+                $log.info('TestInspectListController', hasMoreThanOne);
+                    $log.info('selecting row ', this.results.testList[0]);
+                    this.gridInstance.selectRows(this.results.testList[0]);
+            });
+    }
 
-this.gridConfiguration = {
+    getGridConfiguration() {
+        let gridConfiguration = {
             bindingOptions: {
                 dataSource: 'vm.results.testList'
             },
@@ -82,13 +91,7 @@ this.gridConfiguration = {
             },
             wordWrapEnabled: true
         };
-        
-        this.getGridAndData()
-            .then(hasMoreThanOne => {                
-                $log.info('TestInspectListController', hasMoreThanOne);
-                    $log.info('selecting row ', this.results.testList[0]);
-                    this.gridInstance.selectRows(this.results.testList[0]);
-            });
+        return gridConfiguration();
     }
 
     getGridAndData() {

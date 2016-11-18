@@ -9,7 +9,7 @@ class TcListController extends TraceableConfigurationController {
         this.tcListService = tcListService;
 
         $log.info('tcList controller', $state.current);
-        this.gridConfiguration = null;
+        this.gridConfiguration = this.getGridConfiguration();
         this.results = null;
         this.gridInstance = null;
         this.selectedPartNumber = null;
@@ -27,8 +27,6 @@ class TcListController extends TraceableConfigurationController {
 
     activate() {
         super.activate();
-
-        this.gridConfiguration = this.getGridConfiguration();
 
         this.getGridAndData()
             .then(hasMoreThanOne => {
