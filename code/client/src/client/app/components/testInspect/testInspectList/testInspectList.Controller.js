@@ -1,26 +1,23 @@
 'use strict';
 
 import $log from 'hlog';
+import TestInspectController from '../testinspect.controller';
 
- 
-
-class TestInspectListController extends ComponentController {
+class TestInspectListController extends TestInspectController {
 
     constructor(testInspectListService, dataService, $state, $q, $stateParams, $scope) {
 
-        super('testInspectList', dataService, $state, $q, $stateParams, $scope);
-
+        super('testInspectList', dataService, $state, $q, $stateParams, true, $scope);
         this.ipService = testInspectListService;
 
-        this.partOnHold = null;
-        this.partNumber = null;
-        this.partDescription = null;
-        this.userHasSkillLevel = null;
+        this.partOnHold = false;
+        this.selectedPartNumber = null;
+        this.selectedDescription = null;
+        this.userHasSkillLevel = false;
         this.results = null;
-
+        this.disabledMessage = null;
 
         this.activate();
-
 }
 
 activate(){
@@ -42,7 +39,7 @@ this.gridConfiguration = {
                // this.allSerialsHaveInspections = onHold;
                // this.showOnHoldMessage = onHold;
                // if (!onHold)
-                    this.navToTestInspectDetail(e.data, false);
+               //     this.navToTestInspectDetail(e.data, false);
             },
             onContentReady: (e) => {
                 e.component.selectRowsByIndexes(0);
@@ -64,6 +61,13 @@ this.gridConfiguration = {
                 this.selectedPartNumber = data.partNumber;
                 this.selectedDescription = data.partDesc;
                 this.selectedPartOnHold = data.partOnHold ? data.partOnHold : false;
+                this.userHasSkillLevel = data.userHasSkillLevel ? data.userHasSkillLevel : false;
+
+                if (this.userHasSkillLevel){
+                    this.disabledMessage = "Skill not assigned";
+                } else if (this.selectedPartOnHold){
+                    this.disabledMessage = "Part on hold";
+                }
             },
             wordWrapEnabled: true
         };
@@ -71,16 +75,8 @@ this.gridConfiguration = {
         this.getGridAndData()
             .then(hasMoreThanOne => {                
                 $log.info('TestInspectListController', hasMoreThanOne);
-                let dataToAddToDomain = {};
-                    let testList = []; 
-                    this.results.testList.forEach(row => {
-                        testList.push(row.ipsn);
-                    });
                     $log.info('selecting row ', this.results.testList[0]);
                     this.gridInstance.selectRows(this.results.testList[0]);
-                    dataToAddToDomain = this.results.testList;
-                //add the ipdata
-                //this.ipInspection.addIpData(dataToAddToDomain);
             });
     }
 

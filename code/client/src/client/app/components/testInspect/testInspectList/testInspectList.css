@@ -1,0 +1,23 @@
+testInspectList .h1, .h2, .h3, h1, h2, h3, .margin2 {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+testInspectList #gridContainer {
+    height: 365px;
+    width: 100%;
+}
+testInspectList #staticDataHeader .form-control{
+  width:75%
+}
+
+testInspectList hr {
+  margin-top: 3px;
+  margin-bottom: 3px;
+  background-color: black;
+  height: 2px;
+}
+
+testInspectList .well{
+  padding:4px;
+}

@@ -15,7 +15,6 @@ class IpInspectionListController extends IpInspectionController {
         this.gridInstance = null;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
-//        this.allSerialsHaveInspections = null;
         
         this.isSerialized = super.getUser().getIsSerialized();
 
@@ -25,11 +24,14 @@ class IpInspectionListController extends IpInspectionController {
         };
          this.dataService.getOperation(operationRequestDTO).then(response => {
              if (response.data.launchExternalType === 'S') {
-           // TODO reroute to testInspectList …
-            } else {        this.activate();
+                $state.go('app.testinspect.testinspectlist', { data: response.data });
+            } else {
+                this.activate();
+            }
+        });
     }
- });
-    }    activate() {
+ 
+    activate() {
         super.activate();
 
         this.gridConfiguration = this.getGridConfiguration();
