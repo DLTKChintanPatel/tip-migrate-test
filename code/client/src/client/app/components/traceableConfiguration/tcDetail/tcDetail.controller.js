@@ -820,6 +820,7 @@ class TcDetailController extends TraceableConfigurationController {
     RenderGrid(){                           
         let result = {
             allowColumnResizing: true,
+            allowColumnReordering: true,
             rowAlternationEnabled:true,
             wordWrapEnabled: false,
             bindingOptions: {
@@ -835,6 +836,17 @@ class TcDetailController extends TraceableConfigurationController {
             },
             editing: {
                 mode: 'batch'  //mwi 4/29/2016 #32430 - changed from cell to batch so we don't lose changes when moving between grid pages
+            },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'tcdetail');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'tcdetail',e)                    ;
+                }
             },
             onSelectionChanged: (e) => {
                 this.rowSelectionChanged(e);
