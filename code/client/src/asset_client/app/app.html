@@ -15,7 +15,7 @@
                 <div class="col-sm-4" style="padding-left:15px;padding-right:0px;">
                     <img data-ng-src="{{vm.headerBusinessUnitImage}}" alt=""  style="width:300px; height:100px;">
                 </div>
-                <div class="col-sm-8" style="padding:30px;">
+                <div class="col-sm-8" style="padding:20px;">
                     <h1><b>Gage and Tool &mdash; Asset Management</b></h1>                
                 </div>
             </div>
@@ -54,26 +54,27 @@
 
     <div class="footer-pos">
         <div class="row" style="margin:0px">
-            <div class="col-sm-4" style="padding-right: 0px;padding-top: 20px;padding-bottom: 20px">
+            <div class="col-sm-4" style="padding-right: 0px;padding-top: 16px;">
                 
                     <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.loginId }}" style="width:60px; border-right: thin solid #0f2438;">{{vm.userObj.loginId}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnit }}" style="width:40px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnit}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnitDesc }}"  style="width:200px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnitDesc }}</div>
                 
             </div>
-            <div class="col-sm-5" style="padding: 5px 0px;">
-                <button ng-disabled=true type="submit"  id="changeLang"  ng-click="vm.changeLANG()" data-target="#selectLang"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}" style="padding: 14px 13px;margin:1px 1px;"><div class="fixed-length" style="width:102px">{{vm.vari[0].SELECT_LANGUAGE }}</div></button>
-                <button type="submit" id="changeBU" ng-click="vm.changeBU()" data-target="#selectBU"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_BUSINESS_UNIT }}"  style="padding: 14px 12px;"><div class="fixed-length" style="width:129px">{{vm.vari[0].SELECT_BUSINESS_UNIT }}</div></button>
+            <div class="col-sm-4" style="padding: 8px 0px; 13px;">
+               <button ng-disabled="true" type="submit"  id="changeLang"  ng-click="vm.changeLANG()" data-target="#selectLang"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}" style="width:126px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].SELECT_LANGUAGE }}</div></button>
+             <button type="submit" id="changeBU" ng-click="vm.changeBU()" data-target="#selectBU"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_BUSINESS_UNIT }}"  style="width:132px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].SELECT_BUSINESS_UNIT }}</div></button>
+             
             </div>
-            <div class="col-sm-3" style="padding: 6px 15px;text-align:right">
+            <div class="col-sm-4" style="padding: 8px 15px;text-align:right">
                 
-                <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style="height:50px;white-space:normal;"><div class="fixed-length" style="width: 80px;white-space:normal;margin:auto;">{{vm.vari[0].CHANGE_PASSWORD }}</div></button>
-                <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn btn-default" ng-attr-title="{{vm.vari[0].LOGOUT }}" style="height:50px;width: 80px;white-space:normal;">{{vm.vari[0].LOGOUT }}</button>
-
+               <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style="width:126px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].CHANGE_PASSWORD }}</div></button>
+             <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn btn-default" ng-attr-title="{{vm.vari[0].LOGOUT }}" style="margin-right: 10px; width:126px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].LOGOUT }}</div></button>
             </div>
         </div>
         <div class='row' style="margin:0;">
         <div ng-cloak id='FooterBlueBar' class='col-md-12 bluebar text-right' style="margin:-1.5px 0 0 -2.5px;height:20.5px;">&#169; TIP Technologies, Inc. - N14 W24200 Tower Place Suite 100 Waukesha, WI 53188 - (262) 544-1211 </div>
         </div>
     </div>
+    
 </div>
 
 <!--License verification message-->

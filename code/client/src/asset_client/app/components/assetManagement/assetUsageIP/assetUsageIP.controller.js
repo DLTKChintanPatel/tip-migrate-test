@@ -139,7 +139,7 @@ class AssetUsageIPController extends AssetManagementController {
                         let assetResponse = {
                                         toolNum: data.toolNum, 
                                         toolNumDesc: data.toolNumDesc, 
-                                        workOrder: this.workOrder,
+                                        workOrder: angular.uppercase(this.workOrder),
                                         ipsn: this.ipsn,
                                         operationCode: angular.uppercase(this.operationData.operationCode),
                                         stepOrder: angular.uppercase(this.operationData.stepOrder),
@@ -190,7 +190,7 @@ class AssetUsageIPController extends AssetManagementController {
             saveAsset.loginid = this.loginId;
             saveAsset.businessUnit = businessUnit;
             saveAsset.moduleSn = asset.ipsn;
-            saveAsset.workOrder = asset.workOrder;
+            saveAsset.workOrder = angular.uppercase(asset.workOrder);
             saveAsset.critCode = asset.critCode;
             saveAsset.critType = asset.critType;
             saveAsset.critSn = asset.critSn;
@@ -217,7 +217,7 @@ class AssetUsageIPController extends AssetManagementController {
     getWorkOrderOperations() {
         let businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
         let operationRequest = {
-                workOrder: this.workOrder,
+                workOrder: angular.uppercase(this.workOrder),
                 businessUnit: businessUnit  
             };
 
@@ -252,7 +252,7 @@ class AssetUsageIPController extends AssetManagementController {
         result['paging'] = {pageSize: 5}
         result['searchPanel'] = {visible: true, placeholder: 'Type to search...', width: 200}
         result['columnChooser'] = {enabled: true}
-        result['height'] = 270
+        result['height'] = 251
         result['wordWrapEnabled'] = false
         result['showRowLines'] = true
         result['showColumnLines'] = true
@@ -327,7 +327,7 @@ class AssetUsageIPController extends AssetManagementController {
     getSequences() {
         let businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
         let request = {
-                workOrder: this.workOrder,
+                workOrder: angular.uppercase(this.workOrder),
                 businessUnit: businessUnit, 
                 operationCode: this.operationData.operationCode,
                 stepOrder: this.operationData.stepOrder,

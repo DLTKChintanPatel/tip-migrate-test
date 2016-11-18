@@ -2458,10 +2458,10 @@ class IpinspectiondetailController extends IpInspectionController{
         angular.element('#CreateNcQuestion').modal('hide');
         if(this.ncExists){
           this.ipDetailService.getOpenNcData(this.data.ipsn, this.data.businessUnit).then(result => {
-              if(result.nonconformanceList.length > 0){
+              if (result.nonconformanceList && result.nonconformanceList.length > 0) {
                    this.openNcData = result.nonconformanceList;
                    this.promptForNcCreation("save");    
-              } else{
+              } else {
                     setTimeout(()=>{
                         this.openIpNcCriteriaSelect("save", null, null, "save");
                     }, 250);    

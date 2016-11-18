@@ -161,7 +161,7 @@ class AssetUsageWOController extends AssetManagementController {
 
         for (let asset of this.assets) {
             let saveAsset = {};
-            saveAsset.workOrder = asset.workOrder;
+            saveAsset.workOrder = angular.uppercase(asset.workOrder);
             saveAsset.toolNum = asset.toolNum;
             saveAsset.operation = asset.operation;
             saveAsset.stepOrder = asset.stepOrder;
@@ -223,7 +223,7 @@ class AssetUsageWOController extends AssetManagementController {
         result['paging'] = {pageSize: 7}
         result['searchPanel'] = {visible: true, placeholder: 'Type to search...', width: 200}
         result['columnChooser'] = {enabled: true}
-        result['height'] = 305
+        result['height'] = 285
         result['wordWrapEnabled'] = false
         result['showRowLines'] = true
         result['showColumnLines'] = true
