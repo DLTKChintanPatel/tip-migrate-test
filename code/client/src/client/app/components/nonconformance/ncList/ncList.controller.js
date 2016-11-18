@@ -53,7 +53,13 @@ class NcListController extends NonConformanceController {
     activate() {
         super.activate();
         
-        this.gridConfig = {
+        this.gridConfig = this.getGridConfiguration();
+
+        this.getGridAndData();
+    }
+
+    getGridConfiguration() {
+        let gridConfig = {
             bindingOptions: {
                 dataSource: 'vm.results'
             },
@@ -160,6 +166,17 @@ class NcListController extends NonConformanceController {
             paging: {
                 pageSize: 10
             },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'nclist');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'nclist',e)                    ;
+                }
+            },
             // pager: {
             //     showPageSizeSelector: true,
             //     showNavigationButtons: true,
@@ -167,8 +184,7 @@ class NcListController extends NonConformanceController {
             // },
             wordWrapEnabled: true
         };
-
-        this.getGridAndData();
+        return gridConfig;
     }
 
     getGridAndData() {
