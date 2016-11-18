@@ -278,8 +278,8 @@ class NcCreateController extends NonConformanceController {
                 }
                 this.getAvailableNcTypes().then(data => {
                     if (data.length == 1){
-                        $log.info('One available NC Type');
-                        this.ncData.ncType = data.ncType;
+                        $log.info('One available NC Type : ', data[0]);
+                        this.ncData.ncType = data[0];
                         if (this.fromIP) {
                             this.createNCDataFromLinked(this.ncData);
                         } else if (this.fromNCSerial || this.fromNcQtySelect) {
