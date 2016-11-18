@@ -450,4 +450,24 @@ public class BaseNonconformanceDTO extends BaseDTO {
     public void setNcInspector(String ncInspector) {
         this.ncInspector = ncInspector;
     }
+
+    @Override
+    public String toString() {
+                
+        StringBuffer strBuff = new StringBuffer(150);
+        strBuff.append(BaseNonconformanceDTO.class.getCanonicalName().toUpperCase())
+                .append("\n")
+                .append("NC TYPE : ")
+                .append(ncType)
+                .append("\n")
+                .append("NC TYPE REV : ")
+                .append(ncTypeRev)
+                .append("\n")
+                .append("BUSINESS UNIT : ")
+                .append(businessUnit)
+                .append("\n");
+        return strBuff.toString(); //To change body of generated methods, choose Tools | Templates.
+    }
+    
+    
 }
