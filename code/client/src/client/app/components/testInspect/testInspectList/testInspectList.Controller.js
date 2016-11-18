@@ -109,8 +109,7 @@ this.gridConfiguration = {
         }        
         $log.info('navToTestInspectDetail');
         parms.autoNavigated = autoNavigated;   //JPC 4/5/16 ID#31948 Tell IP Detail the navigation state
-       //TODO 
-       // this.$state.go('app.ipinspection.ipinspectiondetail', { data: parms });
+        this.$state.go('app.testinspect.testinspectcreate', { data: parms });
     }
     setQueryParms(data) {
         return angular.merge({}, super.getUser().getUserData(), data);

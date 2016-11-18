@@ -1,0 +1,69 @@
+testinspectcreate #test-inspect-container {
+    padding-top: 5px;
+}
+
+testinspectcreate #test-inspect-image {
+    height: 218px;
+    width: 476px;
+}
+
+/*spec*/
+testinspectcreate #gridContainer {
+    padding: 1px;
+    margin-top: 2px;
+    height: 198px;
+    width: 100%;
+}
+
+testinspectcreate #standardRemark textarea{
+    resize:none
+}
+
+testinspectcreate .btn-wordwrap {
+    white-space: normal;
+}
+
+testinspectcreate .dx-datagrid-rowsview td[role=gridcell].readonly {
+    background-color: lightgrey;
+    border-bottom: 1px solid lightgrey;
+    border-top: 1px solid lightgrey;
+}
+
+testinspectcreate .dx-selection td[role=gridcell].readonly {
+    color: #ffffff;
+    background-color: #305496;
+}
+
+testinspectcreate #resultRemarksContainer {
+    padding-right: 0px;
+}
+
+testinspectcreate .criteriaFilterRow {
+    margin-top: -30px;
+}
+
+testinspectcreate #insertCriteria .tab-content {
+    height: 75px;
+}
+
+testinspectcreate .dropdown-menu {
+    min-width: 300px;
+    padding: 10px;
+}
+
+testinspectcreate .padLeft {
+    padding-left: 5px;
+}
+
+testinspectcreate #instructionsMemo {
+    height: 70px;
+}
+
+testinspectcreate #resultsMemo {
+    height: 70px;
+}
+
+.dx-datagrid-header-panel {
+    visibility: hidden;
+    height: 0px;
+}
