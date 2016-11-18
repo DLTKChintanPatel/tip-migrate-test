@@ -117,24 +117,40 @@ public class AssetManagementService {
         Date currentDate = new Date();
         if (isNull(tool)) {
             validationResult = "Tool number doesn't exist in GT Master";
-        }else if(tool.getCalDueDate() != null){
-            if(currentDate.after(tool.getCalDueDate())){
-                validationResult = "Calibration on this tool is due. Cannot check out.";
+        }else{
+            if(tool.getCalDueDate() != null){
+                if(currentDate.after(tool.getCalDueDate())){
+                    validationResult = "Calibration on this tool is due. Cannot check out.";
+                }else{
+                    validationResult = validationService.validateAsset(req, tool);
+                    if (validationResult.isEmpty()) {
+                        resp.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                        resp.setToolNum(tool.getToolNum());
+                        resp.setToolNumDesc(tool.getToolNumDesc());
+                        resp.setCalDueDate(tool.getCalDueDate());
+                        resp.setGtStatusCode(tool.getGtStatusCode());
+                        resp.setGtype(tool.getGtype());
+                        resp.setStockRoom(tool.getStockRoom());
+                        resp.setToolCriticalityCode(tool.getToolCriticalityCode());
+                        resp.setPriority(tool.getPriority());
+                        resp.setStockRoomLocation(tool.getLocation());
+                    }
+                }   
             }else{
-                validationResult = validationService.validateAsset(req, tool);
-                if (validationResult.isEmpty()) {
-                    resp.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                    resp.setToolNum(tool.getToolNum());
-                    resp.setToolNumDesc(tool.getToolNumDesc());
-                    resp.setCalDueDate(tool.getCalDueDate());
-                    resp.setGtStatusCode(tool.getGtStatusCode());
-                    resp.setGtype(tool.getGtype());
-                    resp.setStockRoom(tool.getStockRoom());
-                    resp.setToolCriticalityCode(tool.getToolCriticalityCode());
-                    resp.setPriority(tool.getPriority());
-                    resp.setStockRoomLocation(tool.getLocation());
-                }
-            }   
+                 if (validationResult.isEmpty()) {
+                        resp.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                        resp.setToolNum(tool.getToolNum());
+                        resp.setToolNumDesc(tool.getToolNumDesc());
+                        resp.setCalDueDate(tool.getCalDueDate());
+                        resp.setGtStatusCode(tool.getGtStatusCode());
+                        resp.setGtype(tool.getGtype());
+                        resp.setStockRoom(tool.getStockRoom());
+                        resp.setToolCriticalityCode(tool.getToolCriticalityCode());
+                        resp.setPriority(tool.getPriority());
+                        resp.setStockRoomLocation(tool.getLocation());
+                    }
+            }
+            
         }
         
         if (!validationResult.isEmpty()) {
