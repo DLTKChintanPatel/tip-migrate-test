@@ -45,7 +45,8 @@ class NcReassignController extends NonConformanceController {
                 dataSource: 'vm.queryResults',
                 columns: 'vm.queryResultsColumns'
             },
-
+            allowColumnReordering: true,
+            allowColumnResizing: true,
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             onRowClick: function(selectedItems) {
@@ -67,7 +68,9 @@ class NcReassignController extends NonConformanceController {
                     return this.dataService.getGridLayout(super.getUser(), 'ncreassign');
                 },
                 customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'ncreassign',e)                    ;
+                    if (this.resultListTabActive) {
+                        return this.dataService.setGridLayout(super.getUser(), 'ncreassign',e);
+                    }
                 }
             },
             selection: { mode: 'single' },
@@ -109,7 +112,7 @@ class NcReassignController extends NonConformanceController {
             } else {
                 this.queryResultsColumns = this.ncReassignService.approvalGridColumnDefinitions;
             }
-
+            
             this.queryResults = result;
             return this.queryResults;
         });
