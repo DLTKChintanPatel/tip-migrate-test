@@ -70,6 +70,17 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
             headerFilter: {
                 visible: true
             },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ncsecuritygrouplogin');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ncsecuritygrouplogin',e)                    ;
+                }
+            },
             paging: {
                 pageSize: 10
             },
