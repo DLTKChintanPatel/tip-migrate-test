@@ -299,7 +299,7 @@ public class AssetManagementService {
             
             IpToolUsageResponseDTO ipToolUsageResp = ipToolUsageService.getIpToolUsage(ipToolUsageReq);
             
-            if (ipToolUsageResp.getIpToolUsage().isEmpty()) {
+            if (!ipToolUsageResp.getIpToolUsage().isEmpty()) {
                 IpToolUsageDTO dto = new IpToolUsageDTO();
                 
                 dto.setBusinessUnit(usageReq.getBusinessUnit());
