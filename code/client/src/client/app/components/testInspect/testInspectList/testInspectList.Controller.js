@@ -55,6 +55,17 @@ this.gridConfiguration = {
             paging: {
                 pageSize: 10
             },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'testinspectlist');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'testinspectlist',e)                    ;
+                }
+            },
             onSelectionChanged: (selectedItems) => {
                 $log.info('onSelectionChanged');
                 var data = selectedItems.selectedRowsData[0];
