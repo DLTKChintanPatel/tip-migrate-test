@@ -23,30 +23,7 @@ public class GApprGroups  implements java.io.Serializable {
      private String RStatus;
 
     public GApprGroups() {
-    }
-
-	
-    public GApprGroups(long GApprGroupsPk, String approvalGroup, String businessUnit, String forceLoginidUse, String sendReminderEmail, String RStatus) {
-        this.GApprGroupsPk = GApprGroupsPk;
-        this.approvalGroup = approvalGroup;
-        this.businessUnit = businessUnit;
-        this.forceLoginidUse = forceLoginidUse;
-        this.sendReminderEmail = sendReminderEmail;
-        this.RStatus = RStatus;
-    }
-    public GApprGroups(long GApprGroupsPk, String approvalGroup, String groupName, String ncEmailUser, String caEmailUser, String amEmailUser, String businessUnit, String chEmailUser, String tmEmailUser, String forceLoginidUse, String sendReminderEmail, String RStatus) {
-       this.GApprGroupsPk = GApprGroupsPk;
-       this.approvalGroup = approvalGroup;
-       this.groupName = groupName;
-       this.ncEmailUser = ncEmailUser;
-       this.caEmailUser = caEmailUser;
-       this.amEmailUser = amEmailUser;
-       this.businessUnit = businessUnit;
-       this.chEmailUser = chEmailUser;
-       this.tmEmailUser = tmEmailUser;
-       this.forceLoginidUse = forceLoginidUse;
-       this.sendReminderEmail = sendReminderEmail;
-       this.RStatus = RStatus;
+        super();
     }
    
     public long getGApprGroupsPk() {
