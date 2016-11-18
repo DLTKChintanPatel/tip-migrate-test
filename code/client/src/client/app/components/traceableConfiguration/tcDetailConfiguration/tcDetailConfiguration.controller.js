@@ -131,7 +131,18 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
             rowAlternationEnabled: true,
             wordWrapEnabled: false,
             allowColumnReordering: true,
-            allowColumnResizing: true,           
+            allowColumnResizing: true, 
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'tcdetailconfiguration');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'tcdetailconfiguration',e)                    ;
+                }
+            },          
             sorting: { mode: 'none' }
         };
 

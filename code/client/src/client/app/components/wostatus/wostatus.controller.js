@@ -100,6 +100,17 @@ class WostatusController extends ComponentController {
                 paging: {
                     pageSize: this.isSerailized == true ? 2 : 4
                 },
+                stateStoring: {
+                    enabled: true,
+                    savingTimeout: 5000,
+                    type: 'custom',
+                    customLoad: () => {
+                        return this.dataService.getGridLayout(super.getUser(), 'wononconformance');
+                    },
+                    customSave: (e) => {
+                        return this.dataService.setGridLayout(super.getUser(), 'wononconformance',e)                    ;
+                    }
+                }, 
                 wordWrapEnabled: false
             };
             return result;
@@ -183,6 +194,17 @@ class WostatusController extends ComponentController {
                 showNavigationButtons: false,
                 visible: true                
             },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'woinspection');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'woinspection',e)                    ;
+                }
+            }, 
             wordWrapEnabled: false
         };
 
@@ -250,6 +272,17 @@ class WostatusController extends ComponentController {
             paging: {
                 pageSize: 2
             },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'wotrace');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'wotrace',e)                    ;
+                }
+            }, 
             wordWrapEnabled: false
         };
 
@@ -332,6 +365,18 @@ class WostatusController extends ComponentController {
             paging: {
                 pageSize: 2
             },
+
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'wotestinspect');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'wotestinspect',e)                    ;
+                }
+            }, 
 
             wordWrapEnabled: false
         };

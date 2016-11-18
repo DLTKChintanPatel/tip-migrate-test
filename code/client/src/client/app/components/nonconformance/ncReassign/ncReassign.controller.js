@@ -37,7 +37,10 @@ class NcReassignController extends NonConformanceController {
         this.activate();
     }
     activate() {
-        this.gridConfiguration = {
+        this.gridConfiguration = this.getGridConfiguration();
+    }
+    getGridConfiguration() {
+        let gridConfiguration = {
             bindingOptions: {
                 dataSource: 'vm.queryResults',
                 columns: 'vm.queryResultsColumns'
@@ -56,6 +59,17 @@ class NcReassignController extends NonConformanceController {
                     };
                 }
             },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ncreassign');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ncreassign',e)                    ;
+                }
+            },
             selection: { mode: 'single' },
             headerFilter: {
                 visible: true
@@ -68,6 +82,7 @@ class NcReassignController extends NonConformanceController {
                 allowedPageSizes: [10]
             }
         };
+        return gridConfiguration;
     }
     isPerson() {
         return angular.equals(this.searchContent, 'person');

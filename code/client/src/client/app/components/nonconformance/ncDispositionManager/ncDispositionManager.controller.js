@@ -502,6 +502,17 @@ class NcDispositionManagerController extends NonConformanceController {
             onCellPrepared: this.onCellPrepared,
             onRowUpdated: this.rowUpdated,
             onCellClick: this.onCellClick,
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ncdispositionmanager');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ncdispositionmanager',e)                    ;
+                }
+            },
             onContentReady: this.onContentReady
         };
         return gridConfig;
@@ -889,6 +900,17 @@ class NcDispositionManagerController extends NonConformanceController {
             editing: {
                 mode: 'cell',
                 allowUpdating: false
+            },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ncdispositionmanageraudit');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ncdispositionmanageraudit',e)                    ;
+                }
             },
             paging: {pageSize: 3},
             wordWrapEnabled: true,

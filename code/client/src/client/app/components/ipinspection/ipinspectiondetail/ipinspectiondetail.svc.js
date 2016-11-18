@@ -267,7 +267,18 @@ class IpDetailService {
             pager: {
                 showNavigationButtons: false,
                 visible: true                                       
-            },            
+            },   
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'iprecordtools');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'iprecordtools',e)                    ;
+                }
+            },         
             wordWrapEnabled: true,
             selection: {mode: 'single'}
             //height:"100%"
