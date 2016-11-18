@@ -120,7 +120,7 @@ public class AssetManagementService {
         }else{
             if(tool.getCalDueDate() != null){
                 if(currentDate.after(tool.getCalDueDate())){
-                    validationResult = "Calibration on this tool is due. Cannot check out.";
+                    validationResult = "Calibration on this tool is due. Cannot Check Out/Check In/Record Tool Usage.";
                 }else{
                     validationResult = validationService.validateAsset(req, tool);
                     if (validationResult.isEmpty()) {
@@ -486,7 +486,7 @@ public class AssetManagementService {
             gtToolUse.setInDate(currentDBDate);
             gtToolUse.setInLocation(asset.getStockRoomLocation());
             gtToolUse.setInStockRoom(stockRoom);
-            
+            gtToolUse.setOutLocation(asset.getLocationCode()); 
             mtsn = 0L;
             if (!isNullorEmpty(asset.getCheckInComment())) {
                 mtsn = memoService.saveMemo("GT", asset.getBusinessUnit(), asset.getCheckInComment(), mtsn);  
