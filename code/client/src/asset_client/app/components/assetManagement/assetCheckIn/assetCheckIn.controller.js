@@ -57,6 +57,8 @@ class AssetCheckInController extends AssetManagementController {
 
         this.gridIndex = 0;
 
+        this.defaultToolCriticalities = {};
+        this.defaultToolCriticality = "";
         this.isPlusDisabled = () => {
             return !(this.toolStatus !== "" && this.toolStatus !== undefined &&
                     this.assetName !== "" && this.assetName !== undefined &&
@@ -104,14 +106,18 @@ class AssetCheckInController extends AssetManagementController {
         this.assetName = angular.uppercase(this.assetName);
     };
 
-    onCriticalityChange() {
+    onCriticalityChange(e) {
+        let currentToolCriticality = this.toolCriticality;
+        // let foundCriticality;
         // foundCriticality = this.toolCriticalities.filter(
-        //     function(e) { return e.toolCriticalityCode = this.toolCriticality}
+        //     function(e) { 
+        //         return e.toolCriticalityCode = defaultToolCriticality;
+        //     }
         // );
-
-        // if (foundCriticality.length > 0) {
-        //     this.priority = foundCriticality.priority;
-        // }
+        let defaultPriority = this.defaultToolCriticalities[currentToolCriticality];
+        if (defaultPriority) {
+            this.priority = defaultPriority;
+        }
     }
 
     onEmployeeChange() {
@@ -221,9 +227,11 @@ class AssetCheckInController extends AssetManagementController {
                     
                     this.isAssetValidated = true;
                     this.toolStatus = this.assetResponse.gtStatusCode;
-                    this.toolCriticality = this.assetResponse.toolCriticalityCode;
-                    console.log("priority: "+this.assetResponse.priority);
-                    this.priority = this.assetResponse.priority;
+                    if(this.toolCriticality == "" && this.priority == ""){
+                         this.toolCriticality = this.assetResponse.toolCriticalityCode;
+                        console.log("priority: "+this.assetResponse.priority);
+                        this.priority = this.assetResponse.priority;
+                    }
                     this.getStockRoomLocations();
                 };
             }
@@ -328,11 +336,17 @@ class AssetCheckInController extends AssetManagementController {
         this.assetCheckInService.getGtToolCriticalities(criticalityRequest).then(data => {
             if (data.toolCriticalities && data.toolCriticalities.length) {
                 let codes = [];
+                console.log('criticalityResp: ', data);
                 for (let i = 0; i < data.toolCriticalities.length; i++) {
                     codes.push(data.toolCriticalities[i]);
+                    this.defaultToolCriticalities[data.toolCriticalities[i].toolCriticalityCode] =  data.toolCriticalities[i].priority;
+                    if(data.toolCriticalities[i].isDefault == 'T'){
+                        this.toolCriticality = data.toolCriticalities[i].toolCriticalityCode;
+                        this.priority = data.toolCriticalities[i].priority;
+                    }
                 }
                 this.toolCriticalities = codes;
-                this.toolCriticality = "";
+                // this.toolCriticality = "";
             }
         });
     }
