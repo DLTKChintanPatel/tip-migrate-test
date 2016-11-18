@@ -459,15 +459,14 @@ class WostatusController extends ComponentController {
              this.gridDataSourceNonconformance = {store: data.nc};
              this.gridDataSourceTrace = {store: data.tc};
              this.gridDataSourceTestInspect = {store: data.ti};
-             
              data.ip.forEach((element) => {
-                if (element.OperationMethod !== "S"){
+                if (element.operationMethod !== "S"){
                     this.showIpGrid = true;
                 }
              }, this);
              
              data.ti.forEach((element) => {
-                if (element.OperationMethod === "S"){
+                if (element.operationMethod === "S"){
                     this.showTiGrid = true;
                 }
              }, this);
