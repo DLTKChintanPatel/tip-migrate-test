@@ -15,8 +15,8 @@ public class GtToolCriticalityResponseDTO extends BaseDTO {
     
     private String toolCriticalityCode;
     private String toolCriticalityDesc;
-    private Short priority;
-    private boolean isDefault;
+    private long priority;
+    private String isDefault;
 
     public String getToolCriticalityCode() {
         return toolCriticalityCode;
@@ -34,19 +34,19 @@ public class GtToolCriticalityResponseDTO extends BaseDTO {
         this.toolCriticalityDesc = toolCriticalityDesc;
     }
 
-    public Short getPriority() {
+    public long getPriority() {
         return priority;
     }
 
-    public void setPriority(Short priority) {
+    public void setPriority(long priority) {
         this.priority = priority;
     }
 
-    public boolean isIsDefault() {
+    public String getIsDefault() {
         return isDefault;
     }
 
-    public void setIsDefault(boolean isDefault) {
+    public void setIsDefault(String isDefault) {
         this.isDefault = isDefault;
     }
     
