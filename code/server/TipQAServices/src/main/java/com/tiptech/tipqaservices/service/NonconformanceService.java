@@ -656,7 +656,7 @@ public class NonconformanceService {
                 isStatusFound = "T".equals(anNcType.getActivateCls()); //??
                 break;
             case CLS: 
-                isStatusFound = "T".equals(anNcType.getActivateCls()); //??
+                isStatusFound = true; //based on JPC's comments"T".equals(anNcType.getActivateCls()); //??
                 break;
             default: 
                 isStatusFound = false;
