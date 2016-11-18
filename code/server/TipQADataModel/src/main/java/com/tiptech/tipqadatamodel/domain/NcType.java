@@ -1013,8 +1013,8 @@ public class NcType  implements java.io.Serializable {
     public void setTypeCode(String typeCode) {
         this.typeCode = typeCode;
     }
-    public Long getTypeRev() {
-        return this.typeRev;
+    public long getTypeRev() {
+        return ((this.typeRev !=null) : this.typeRev.longValue() : 0);
     }
     
     public void setTypeRev(Long typeRev) {
