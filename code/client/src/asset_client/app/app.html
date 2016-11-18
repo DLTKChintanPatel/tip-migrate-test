@@ -60,14 +60,14 @@
                 
             </div>
             <div class="col-sm-4" style="padding: 8px 0px; 13px;">
-               <button ng-disabled="true" type="submit"  id="changeLang"  ng-click="vm.changeLANG()" data-target="#selectLang"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}" style="width:126px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].SELECT_LANGUAGE }}</div></button>
-             <button type="submit" id="changeBU" ng-click="vm.changeBU()" data-target="#selectBU"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_BUSINESS_UNIT }}"  style="width:132px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].SELECT_BUSINESS_UNIT }}</div></button>
+               <button ng-disabled="true" type="submit"  id="changeLang"  ng-click="vm.changeLANG()" data-target="#selectLang"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}" style="width:126px; height:38px; font-size: 12px;"><div class="fixed-length">Select Language</div></button>
+             <button type="submit" id="changeBU" ng-click="vm.changeBU()" data-target="#selectBU"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_BUSINESS_UNIT }}"  style="width:132px; height:38px; font-size: 12px;"><div class="fixed-length">Select Business Unit</div></button>
              
             </div>
             <div class="col-sm-4" style="padding: 8px 15px;text-align:right">
                 
-               <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style="width:126px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].CHANGE_PASSWORD }}</div></button>
-             <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn btn-default" ng-attr-title="{{vm.vari[0].LOGOUT }}" style="margin-right: 10px; width:126px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].LOGOUT }}</div></button>
+               <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style="width:126px; height:38px; font-size: 12px;"><div class="fixed-length">Change Password</div></button>
+             <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn btn-default" ng-attr-title="{{vm.vari[0].LOGOUT }}" style="margin-right: 10px; width:126px; height:38px; font-size: 12px;"><div class="fixed-length">Logout</div></button>
             </div>
         </div>
         <div class='row' style="margin:0;">
@@ -82,7 +82,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" id="body" ng-attr-title="{{vm.vari[0].THIS_IS_A_VERIFICATION_MESSAGE}}">
-                {{vm.vari[0].THIS_IS_A_VERIFICATION_MESSAGE}} 
+                This is a verification message
             </div>
         </div>
     </div>
@@ -99,9 +99,9 @@
                             <div class="col-sm-12">
                                 <!--<div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>-->
                                 <!--Injecting Grid Directive-->
-                                <h2><div ng-attr-title="{{vm.vari[0].CHANGE_LANGUAGE }}" class="fixed-length" style="width:192px">{{vm.vari[0].CHANGE_LANGUAGE }}</div></h2>
+                                <h2><div ng-attr-title="{{vm.vari[0].CHANGE_LANGUAGE }}" class="fixed-length" style="width:192px">Change Language</div></h2>
                                 <div class="changePWDModal" style="height:100px; overflow:hidden">
-                                    <label for="txtChangeLang" ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}"><div class="fixed-length" style="width: 115px;font-size:15px">{{vm.vari[0].SELECT_LANGUAGE }}</div></label>
+                                    <label for="txtChangeLang" ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}"><div class="fixed-length" style="width: 115px;font-size:15px">Select Language</div></label>
                                     <!--<input type="text"  ng-model ="vm.selectedLang" class="form-control" list="languageList" style="width:70px;">
                                     <datalist id="languageList">
                                             <option ng-repeat="language in vm.languages">{{language}}</options>
@@ -110,9 +110,9 @@
                                 </div>
                                 <div style="margin-top:10px">
                                     <button class="btn btn-primary changePWDModal" type="button"
-                                    ng-click="vm.submitLANG()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT }} </div></button>
+                                    ng-click="vm.submitLANG()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 60px;">Submit </div></button>
                                     <button class="btn btn-default changePWDModal" type="button"
-                                    ng-click="vm.cancelLANG()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
+                                    ng-click="vm.cancelLANG()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">Cancel </div></button>
                                  </div>
                             </div>
                         </div>
@@ -132,7 +132,7 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 15%;">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSSINESS_UNIT }}"><div class="fixed-length" style="width: 270px;">{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSSINESS_UNIT }}</div></h5>
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSSINESS_UNIT }}"><div class="fixed-length" style="width: 270px;">Select data to change the Business Unit</div></h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -143,13 +143,13 @@
                                 <!--Injecting Grid Directive-->
                                 <div style="text-align:left;display:inline-block;margin-left:2%">
                                     <button id="defaultBUBtn" class="btn btn-default btn-md disabled" type="button"  
-                                    ng-click="vm.setDefaultBU()" ng-attr-title="{{vm.vari[0].SET_DEFAULT }}"><div class="fixed-length" style="width: 80px;">{{vm.vari[0].SET_DEFAULT }}</div></button>
+                                    ng-click="vm.setDefaultBU()" ng-attr-title="{{vm.vari[0].SET_DEFAULT }}"><div class="fixed-length" style="width: 80px;">Set Default</div></button>
                                 </div>
                                 <div style="display:inline-block;margin-left:65%;">
                                     <button class="btn btn-default btn-md" type="button" data-dismiss="modal"  
-                                    ng-click="vm.cancelBUModal()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].CANCEL }}</div></button>
+                                    ng-click="vm.cancelBUModal()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 55px;">Cancel</div></button>
                                     <button id="submitBU" class="btn btn-default btn-md disabled" type="button"
-                                    ng-click="vm.newBUSubmit()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].SUBMIT }}</div></button>
+                                    ng-click="vm.newBUSubmit()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 50px;">Submit</div></button>
                                  </div>
                             </div>
                         </div>
@@ -175,7 +175,7 @@
             <div class="modal-body" id="body">
                 Success 
                 <button class="btn btn-primary changePWDModal" style="margin-left:20px" type="button" data-dismiss="modal"
-                    ng-click="vm.successOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                    ng-click="vm.successOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
@@ -193,27 +193,27 @@
                                 <!--Injecting Grid Directive-->
                                 <h2>Change Password</h2>
                                 <div style="margin:auto">
-                                    <label for="txtLoginId" ng-attr-title="{{vm.vari[0].USERNAME }}"><div class="fixed-length" style="width: 110px;">{{vm.vari[0].USERNAME }} : {{vm.userObj.loginId}}</div></label>
+                                    <label for="txtLoginId" ng-attr-title="{{vm.vari[0].USERNAME }}"><div class="fixed-length" style="width: 110px;">Username : {{vm.userObj.loginId}}</div></label>
                                 </div>
                                 <div class="changePWDModal">
-                                    <label for="txtOldPassword" ng-attr-title="{{vm.vari[0].OLD_PASSWORD }}"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].OLD_PASSWORD }}</div></label>
+                                    <label for="txtOldPassword" ng-attr-title="{{vm.vari[0].OLD_PASSWORD }}"><div class="fixed-length" style="width: 90px;">Old Password</div></label>
                                     <input ng-model ="vm.password" ng-required="true" type="password" class="form-control" id="txtOldPassword"  maxlength="24" style="width:200px">
                                 </div>
                                 <div class="changePWDModal">
-                                    <label for="txtNewPassword" ng-attr-title="{{vm.vari[0].NEW_PASSWORD }}"><div class="fixed-length" style="width: 100px;">{{vm.vari[0].NEW_PASSWORD }}</div></label>
+                                    <label for="txtNewPassword" ng-attr-title="{{vm.vari[0].NEW_PASSWORD }}"><div class="fixed-length" style="width: 100px;">New password</div></label>
                                     <input ng-model ="vm.newpassword" ng-required="true" type="password" class="form-control" id="txtNewPassword" maxlength="24" style="width:200px">
                                 </div>
                                  <div class="changePWDModal">
-                                    <label for="txtConfirmPassword" ng-attr-title="{{vm.vari[0].CONFIRM_PASSWORD }}"><div class="fixed-length" style="width: 120px;">{{vm.vari[0].CONFIRM_PASSWORD }}</div></label>
+                                    <label for="txtConfirmPassword" ng-attr-title="{{vm.vari[0].CONFIRM_PASSWORD }}"><div class="fixed-length" style="width: 120px;">Confirm Password</div></label>
                                     <input ng-model ="vm.confirmpassword" ng-required="true" type="password" class="form-control" id="txtConfirmPassword" maxlength="24" style="width:200px">
                                     <span ng-show="vm.newpassword != vm.confirmpassword"  ng-attr-title="{{vm.vari[0].REQUIRED_MUST_MATCH_NEW_PASSWORD }}" class="help-block">Required, must match new password</span>
                                 </div>
                                 <span ng-show="vm.frcPasswordChange == true" style="display:block;color:red">Please change your password in order to continue.</span>
                                 <span style="display:block;color:red">{{vm.error}}</span>
                                 <button class="btn btn-primary changePWDModal" type="button"
-                                 ng-click="vm.changePSW()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT }} </div></button>
+                                 ng-click="vm.changePSW()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 60px;">Submit </div></button>
                                  <button class="btn btn-default changePWDModal" type="button" ng-disabled="vm.frcPasswordChange == true"
-                                 ng-click="vm.cancelPSW()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
+                                 ng-click="vm.cancelPSW()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">Cancel </div></button>
                             </div>
                         </div>
                     </div>
@@ -256,15 +256,15 @@
                     <div class='col-xs-6'>
                     </div>
                     <div class='col-xs-3'>
-                        <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1" ng-attr-title="{{vm.vari[0].PREVIOUS }}"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].PREVIOUS }}</div></button>
+                        <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1" ng-attr-title="{{vm.vari[0].PREVIOUS }}"><div class="fixed-length" style="width: 55px;">Previous</div></button>
                         {{vm.currentPage+1}}/{{vm.numberOfPagesSN}}
                         <button ng-disabled="vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1" ng-attr-title="{{vm.vari[0].NEXT }}">
-                            <div class="fixed-length" style="width: 35px;">{{ vm.vari[0].NEXT }}</div>
+                            <div class="fixed-length" style="width: 35px;">Next</div>
                         </button>
                     </div>
                     <div class='col-xs-3'>
-                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]" ng-click="vm.clickCancelSN()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
-                        <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]" ng-click="vm.clickSubmitSN()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 70px;">{{ vm.vari[0].SUBMIT }}</div></button>
+                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]" ng-click="vm.clickCancelSN()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">Cancel</div></button>
+                        <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]" ng-click="vm.clickSubmitSN()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 70px;">Submit</div></button>
                     </div>
                 </div>
             </div> 
@@ -276,12 +276,12 @@
     <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING }} {{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
-                {{vm.vari[0].SERIAL_SELECT_WARNING }} 
-                <br/><br/>{{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}
+                The Traceability method for the associated Part Number requires serial numbers to be used, but no serial numbers are associated with this Work Order. 
+                <br/><br/>Do you still want to continue?
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary" type="button" ng-click="vm.warningYes()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES }}</div></button>
-                <button class="btn btn-primary" type="button" ng-click="vm.warningNo()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO }}</div></button>
+                <button class="btn btn-primary" type="button" ng-click="vm.warningYes()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 35px;">Yes</div></button>
+                <button class="btn btn-primary" type="button" ng-click="vm.warningNo()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 35px;">No</div></button>
             </div>
         </div>
     </div>
