@@ -111,13 +111,17 @@ public class AssetManagementService {
      */
     public AssetResponseDTO getAsset(AssetRequestDTO req) throws InstantiationException, IllegalAccessException, SQLException {
         AssetResponseDTO resp = new AssetResponseDTO();
-        String validationResult;
+        String validationResult = "";
         
         GtMaster tool = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
-
+        Date currentDate = new Date();
         if (isNull(tool)) {
             validationResult = "Tool number doesn't exist in GT Master";
-        }
+        }else if(tool.getCalDueDate() != null){
+            if(currentDate.after(tool.getCalDueDate())){
+                validationResult = "Calibration on this tool is due. Cannot check out.";
+            }   
+        }        
         else {
             validationResult = validationService.validateAsset(req, tool);
             if (validationResult.isEmpty()) {
@@ -299,7 +303,7 @@ public class AssetManagementService {
             
             IpToolUsageResponseDTO ipToolUsageResp = ipToolUsageService.getIpToolUsage(ipToolUsageReq);
             
-            if (!ipToolUsageResp.getIpToolUsage().isEmpty()) {
+            //if (!ipToolUsageResp.getIpToolUsage().isEmpty()) {
                 IpToolUsageDTO dto = new IpToolUsageDTO();
                 
                 dto.setBusinessUnit(usageReq.getBusinessUnit());
@@ -313,7 +317,7 @@ public class AssetManagementService {
                 //dto.setToolNumDesc(usageReq.getToolNumDesc());
 
                 IpToolUsageSaveResponseDTO saveToolResp = ipToolUsageService.saveTool(dto);
-            }
+            //}
             
 //            usageResp = toolUsageService.updateToolUsageIP(usageReq);
 //            
