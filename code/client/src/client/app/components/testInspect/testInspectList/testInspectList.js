@@ -10,7 +10,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import testInspectListService from './testInspectList.svc';
 
-let testInspectListModule = angular.module('testInspectList', ['ui.router', 'ui.bootstrap', 'app.common'])
+let testInspectListModule = angular.module('testinspectlist', ['ui.router', 'ui.bootstrap', 'app.common', 'dx'])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
         $stateProvider.state('app.testinspect.testinspectlist', {
@@ -19,4 +19,6 @@ let testInspectListModule = angular.module('testInspectList', ['ui.router', 'ui.
             });
     })
     .directive('testinspectlist', testInspectListComponent)
-    .factory('TestInspectListService', TestInspectListService.factory);
+    .factory('testInspectListService', testInspectListService.factory);
+
+export default testInspectListModule;

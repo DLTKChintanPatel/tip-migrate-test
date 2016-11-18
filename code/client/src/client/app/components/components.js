@@ -3,6 +3,7 @@ import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './ipinspection/ipinspection';
 import './nonconformance/nonconformance';
+import './testinspect/testinspect'
 
 import traceableconfiguration from './traceableconfiguration/traceableconfiguration';
 import WoStatus from './wostatus/wostatus';
@@ -12,7 +13,7 @@ import error from './error/error';
 import ComponentController from './components.controller';
 
 export default angular.module('app.components', [
-    'app.ipinspection','app.nonconformance',
+    'app.ipinspection','app.nonconformance', 'app.testinspect',
     traceableconfiguration.name,
     WoStatus.name,
     waiting.name,

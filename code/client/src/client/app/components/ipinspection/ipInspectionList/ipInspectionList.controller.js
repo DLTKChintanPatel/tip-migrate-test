@@ -25,8 +25,9 @@ class IpInspectionListController extends IpInspectionController {
             businessUnit : super.getUser().getBusinessUnit()
         };
          this.dataService.getOperation(operationRequestDTO).then(response => {
-             if (response.data.launchExternalType === 'S') {
+             if (response.data.launchExternalType !== 'S') {
            // TODO reroute to testInspectList …
+                $state.go('app.testinspect.testinspectlist', { data: response.data });
             } else {
                 this.activate();
             }
