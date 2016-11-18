@@ -747,7 +747,7 @@ class NcDispositionManagerController extends NonConformanceController {
                             this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, navToWOStatus: this.fromWOStatus, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
                         });
                 });
-        } else {
+        } else {        
             this.ncDispositionManagerService.process(this.ncData)
                 .then(data => {
                     this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, navToWOStatus: this.fromWOStatus, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    

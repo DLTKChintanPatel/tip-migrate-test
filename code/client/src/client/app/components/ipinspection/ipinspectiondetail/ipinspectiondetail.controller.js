@@ -2163,9 +2163,13 @@ class IpinspectiondetailController extends IpInspectionController{
                 $("#gridContainer").dxDataGrid('instance').selectRows(ourRow.currentRow);                       
             }, 250);
         }
-        if(!this.recordIsViewOnly) {
-             this.saveInspection()
-        }   //bk 6/03/16 ID#32570     
+        if (!this.recordIsViewOnly) {
+            this.saveInspectionRowRequestDTO.isSaving = true;
+            const hideLoadPanel = true;
+            this.saveRow(row, hideLoadPanel, false).then(result => {
+                this.saveInspectionRowRequestDTO.isSaving = false;
+            });
+        }
     }
     //bk 6/03/16 ID#32570 
     rememberSelectedCritRow(){
