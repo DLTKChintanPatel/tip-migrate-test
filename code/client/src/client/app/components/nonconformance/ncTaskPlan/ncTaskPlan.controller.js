@@ -149,7 +149,7 @@ class NcTaskPlanController extends NonConformanceController {
             .then(nonconformanceTaskLoadResponseDtoData => {
                 this.skillLevels = nonconformanceTaskLoadResponseDtoData.skillLevels;
                 this.gridDataSourceConfiguration = nonconformanceTaskLoadResponseDtoData.taskPlanData;
-                this.ncGridConfiguration = this.getgridConfiguration();
+                this.ncGridConfiguration = this.getGridConfiguration();
                 this.setupRedborders();  //JPC 4/11/16 ID#31953 Setup red-border validations.
             });
     }
@@ -517,7 +517,14 @@ class NcTaskPlanController extends NonConformanceController {
         //mob 4/5/16 # 32249/32250: skillLevels is the list of valid Skill Levels (obtained, non-expired).
         //if selectedTaskPlan.skillLevel is null, it means user doesn't need be check for any expired skills.
         //if selectedTaskPlan.skillLevel is NOT null, then it should be one of the skill in skillLevels to be considered as valid.
-        const hasSkillz = (this.selectedTaskPlan.skillLevel == null) || (this.vm.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) >= 0);
+        let hasSkillz = this.selectedTaskPlan && !this.selectedTaskPlan.skillLevel;
+        if (this.selectedTaskPlan && this.selectedTaskPlan.skillLevel) {
+            if (this.vm.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) >= 0){
+                hasSkillz = true;
+            }
+
+        }
+        //const hasSkillz = (this.selectedTaskPlan.skillLevel == null) || (this.selectedTaskPlan && this.vm.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) >= 0);
         
         //mwi 5/3/2016 #32488 - allowTaskPlanWoSkill of 2 indicates the user does not need the task plan skill to be able to edit task plan
         if (hasSkillz  || this.vm.allowTaskPlanWoSkill == '2') {
