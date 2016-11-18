@@ -2166,7 +2166,7 @@ class IpinspectiondetailController extends IpInspectionController{
         if (!this.recordIsViewOnly) {
             this.saveInspectionRowRequestDTO.isSaving = true;
             const hideLoadPanel = true;
-            this.saveRow(row, hideLoadPanel, false).then(result => {
+            this.saveRow(ourRow.currentRow, hideLoadPanel, false).then(result => {
                 this.saveInspectionRowRequestDTO.isSaving = false;
             });
         }
