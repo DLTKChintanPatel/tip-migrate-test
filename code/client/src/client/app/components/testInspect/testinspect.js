@@ -9,7 +9,7 @@ import * as dx from 'DevExpress';
 
 import testInspectComponent from './testinspect.component';
 import testInspectList from './testInspectList/testInspectList';
-//import testInspectDetail from './testinspectdetail/testinspectdetail';
+import testInspectCreate from './testinspectcreate/testinspectcreate';
 import attachmentBarModule from '../attachmentBar/attachmentBar';
 
 
@@ -17,7 +17,7 @@ let testInspectModule = angular.module('app.testinspect',[
     'attachmentBar',
     'ui.router',
     'ui.bootstrap',
-//    testInspectDetail.name,
+    testInspectCreate.name,
     testInspectList.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
