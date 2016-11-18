@@ -77,10 +77,10 @@ class TcListController extends TraceableConfigurationController {
             onContentReady: (e) => {
                e.component.selectRowsByIndexes(0);
             },
-            onInitialized: (e) => {
-                $log.info('Setting gridInstance to ', e.component);
-                this.gridInstance = e.component;
-            },
+            //onInitialized: (e) => {
+            //    $log.info('Setting gridInstance to ', e.component);
+            //    this.gridInstance = e.component;
+            //},
             selection: {mode: 'single'},
             stateStoring: {
                 enabled: true,
@@ -100,9 +100,13 @@ class TcListController extends TraceableConfigurationController {
             // },
             onSelectionChanged: (selectedItems) => {
                 $log.info('onSelectionChanged');
-                var data = selectedItems.selectedRowsData[0];
-                this.selectedPartNumber = data.ulPartNumber;
-                this.selectedDescription = data.partDesc;
+                if (selectedItems) {
+                    let data = selectedItems.selectedRowsData[0];
+                    if (data) {
+                        this.selectedPartNumber = data.ulPartNumber;
+                        this.selectedDescription = data.partDesc;
+                    }
+                }
             },
             paging: {
                 pageSize: 10
