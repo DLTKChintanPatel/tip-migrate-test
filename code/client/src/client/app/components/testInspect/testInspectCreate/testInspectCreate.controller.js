@@ -12,6 +12,7 @@ class TestInspectCreateController extends TestInspectController{
         this.isRetest = false;
         this.inpsectImage = TRANSPARENT_IMAGE;
         this.recordIsViewOnly = false;
+        this.showFailureBox = false;
 
         this.activate();
 	}

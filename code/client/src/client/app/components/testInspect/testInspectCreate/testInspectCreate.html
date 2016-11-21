@@ -34,7 +34,26 @@
             </div>
         </div>
         <!-- Failure box -->
-        <div >
+        <div class="row  form-horizontal" ng-show="vm.showFailureBox">
+            <div class="row">
+                <div class="col-sm-12">
+                    <span>Failure Chain Test/Inspection Transaction</span>
+                </div>
+            </div>
+            <div class="row">            
+                <div class="col-sm-6 form-group">
+                    <label class="control-label col-sm-3 text-right">Parent Serial Number</label>
+                    <div class="col-sm-3">
+                        <input type="number" min="0" class="form-control input-sm" style="" ng-model="vm.parentSerialNumber"></input>
+                    </div>
+                </div>
+                <div class="col-sm-6 form-group">
+                    <label class="control-label col-sm-3 text-right">Part Number</label>
+                    <div class="col-sm-3">
+                        <input type="number" min="0" class="form-control input-sm" style="" ng-model="vm.partNumber"></input>
+                    </div>
+                </div>
+            </div>
         </div>
         <!--image and text boxes-->
         <div class="row">
