@@ -116,7 +116,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             sql.append("AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = :moduleType) \n");
             sql.append("WHERE (G_APPR_GROUPS.BUSINESS_UNIT in (:businessUnit, :MBU)) \n");
         } else {
-            sql.append("SELECT APPROVAL_GROUP, GROUP_NAME, '' as LOGINID, BUSINESS_UNIT \n");
+            sql.append("SELECT APPROVAL_GROUP, GROUP_NAME, '' as LOGINID, BUSINESS_UNIT, FORCE_LOGINID_USE \n");
             sql.append("FROM G_APPR_GROUPS \n");
             sql.append("WHERE BUSINESS_UNIT in (:businessUnit, :MBU) \n");
         }
