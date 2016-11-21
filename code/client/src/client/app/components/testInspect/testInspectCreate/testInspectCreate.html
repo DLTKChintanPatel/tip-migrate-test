@@ -15,7 +15,7 @@
                     </label>
                 </div>
             </div>
-            <div class="col-sm-4">
+            <div class="col-sm-3">
                     <label class="radio-inline">
                         <input type="radio" name="inlineRadioOptions" id="single" value="Single" ng-click="vm.defectToggle('Single')" > Single
                     </label>
@@ -23,28 +23,35 @@
                         <input type="radio" name="inlineRadioOptions" id="multiple" value="Multiple" ng-click="vm.defectToggle('Multiple')" > Multiple
                     </label>
                 </div>
-            <div class="col-sm-3">
-                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()">Save</button>
-                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly || vm.data.ipPwadmin.allowCompleteInspection != 'T'">IP Complete</button>
+            <div class="col-sm-2">
+                <label>
+                    <input type="checkbox" value="" ng-model="vm.isRetest">
+                    Retest/Reinspection
+                </label>
+            </div>
+            <div class="col-sm-2">
+                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.okButtonClick()">OK</button>
             </div>
         </div>
-
+        <!-- Failure box -->
+        <div >
+        </div>
         <!--image and text boxes-->
         <div class="row">
             <!-- left column-->
             <div class="col-sm-6">
-                <img ng-src="data:image/*;base64,{{vm.inpsectionImage}}" id="ip-inspection-image" />
+                <img ng-src="data:image/*;base64,{{vm.inpsectImage}}" id="test-inspect-image" />
             </div>
             <!-- right column-->
             <div class="col-sm-6">
                 <div class="row">
                     <div class="col-sm-12">
-                        <span>Instructions</span>
+                        <span>Specific Instructions</span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <textarea id="instructionsMemo" class="textarea-smaller form-control form-control-static" rows="3" readonly ng-model="vm.instructions"></textarea>
+                        <textarea id="instructsMemo" class="textarea-smaller form-control form-control-static" rows="3" readonly ng-model="vm.instructions"></textarea>
                     </div>
                 </div>
                 <div class="row">
@@ -54,21 +61,18 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" ng-class="{'invalid-label': vm.validations.resultRemarks.invalid}">
-                        <span>Result Remarks</span>
+                        <span>Result Comments</span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-9" id="resultRemarksContainer">
                         <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks"
                             ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-disabled="vm.recordIsViewOnly"
-                            ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly || vm.suppressCriteria"
                             ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                     </div>
                     <div class="col-sm-3">
                         <span>
                         <button class="btn btn-default btn-wordwrap btn-sm" style="height: 44px" data-toggle="modal" data-target="#standardRemark" ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Standard Remark</button>
-                        <!-- bk 18/10/16 ID#32787->
-                        <button class="btn btn-default btn-wordwrap btn-sm" style="height: 30px;  margin-top:10px; margi-bottom:7px; width: 92.25px" ng-click="vm.createTimeStamp()" ng-disabled=""vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria""> Stamp</button--> 
                         <button class="btn btn-default btn-sm" style="height: 26px; width: 92.25px" data-toggle="modal" data-target="#ipRecordTools" ng-click="vm.ipRecordToolsClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
                     </span>
                     </div>
@@ -81,259 +85,9 @@
             </div>
         </div>
     </div>
-    <!--grid container-->
-    <div class="row">
-        <div class="col-sm-12">
-            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
-        </div>
-    </div>
-    <div ng-hide="vm.upper">
-        <!--radio button filters-->
-        <div class="row">
-            <div class="col-sm-3">
-                <form class="criteriaFilterRow padLeft">
-                    <div style="margin-top: 5px">Criteria Filter:&nbsp
-                        <label class="radio-inline" style="margin-top: -5px">
-                        <input type="radio" name="inlineRadioOptions" ng-click="vm.setCriteriaFilterByIncomplete(true)" id="Incomplete" value="Incomplete"> Incomplete
-                    </label>
-                        <label class="radio-inline" style="margin-top: -5px">
-                        <input type="radio" name="inlineRadioOptions" ng-click="vm.setCriteriaFilterByIncomplete(false)" id="All" checked="checked" value="All"> All
-                    </label>
-                    </div>
-                </form>
-            </div>
-            <div class="col-sm-3">
-                <form class="criteriaFilterRow form-inline padLeft">
-                    <div>Pass:
-                        <input type="text" readonly class="form-control input-sm" id="passQty" style="width: 35px" ng-model="vm.changedRow.passQty">                        &nbsp Fail:
-                        <input type="text" readonly class="form-control input-sm" id="failQty" style="width: 35px" ng-model="vm.changedRow.failQty">
-                        <button class="btn btn-default btn-sm" type="button" style="margin-left: 25px" ng-click="vm.upper=true; vm.setGridSize(vm.upper)"><span class='glyphicon glyphicon-arrow-up'></span></button>
-                        <!-- bk 6/3/16 ID#32570-->
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-    <div class="row" ng-show="vm.upper">
-        <!-- bk 6/3/16 ID#32570-->
-        <div class="col-sm-12">
-            <button class="btn btn-default btn-sm" type="button" style="margin-top: 2px;margin-left: 406px" ng-click="vm.upper=false; vm.setGridSize(vm.upper)"><span class='glyphicon glyphicon-arrow-down'></span></button>
-            <!-- bk 1/6/16 ID#32570-->
-        </div>
-    </div>
 </div>
 <!-- end of container-->
 
-<!-- Manage Row Modal -->
-<div class="modal " id="manageRows" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-sm" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-
-                <h4 class="modal-title text-center">Manage Rows to Record </h4>
-
-                <h4 class="modal-title text-center">Variable Data</h4>
-
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <button class="btn btn-default center-block" type="submit" ng-click="vm.addMeasurement()" data-dismiss="modal">Add Additional Row</button>
-                    </div>
-                </div>
-                </br>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <button class="btn btn-default center-block" type="submit" ng-click="vm.deleteMeasurement()" data-dismiss="modal">Remove Added Row</button>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default center-block" data-dismiss="modal">Cancel</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Insert Criteria Modal -->
-<div class="modal " id="insertCriteria" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title text-center">Maintain unplanned insertion of additional criteria</h4>
-            </div>
-            <div class="modal-body">
-                <div>
-
-                    <!-- Nav tabs -->
-                    <ul class="nav nav-pills" role="tablist">
-                        <!--<li role="presentation"><a href="#isblank" aria-controls="isblank" role="tab" data-toggle="tab">asdf</a></li>-->
-                        <li role="presentation"><a href="#insertBlank" aria-controls="insertBlank" role="tab" data-toggle="tab" ng-click="vm.insertCriteria.insertCriteriaSelection='insertblank'">Insert Blank</a></li>
-                        <li role="presentation"><a href="#insertCommon" aria-controls="insertCommon" role="tab" data-toggle="tab" ng-click="vm.insertCriteria.insertCriteriaSelection='insertcommon'">Insert Common</a></li>
-                        <li role="presentation"><a href="#editInserted" aria-controls="editInserted" role="tab" data-toggle="tab" ng-click="vm.insertCriteria.insertCriteriaSelection='edit'"
-                                ng-show="vm.changedRow.critType === 'X'">Edit Inserted</a></li>
-                        <li role="presentation"><a href="#deleteInserted" aria-controls="deleteInserted" role="tab" data-toggle="tab" ng-click="vm.insertCriteria.insertCriteriaSelection='delete'"
-                                ng-show="vm.changedRow.critType === 'X' || vm.changedRow.critType === 'I'">Delete Inserted</a></li>
-                    </ul>
-
-                    <!-- Tab panes -->
-                    <div class="tab-content well">
-                        <div role="tabpanel" class="tab-pane" id="insertBlank">
-                            <form class="form-horizontal">
-                                <div class="form-group">
-                                    <label class="control-label col-sm-3">Description</label>
-                                    <div class="col-sm-9">
-                                        <input type="<tex></tex>t" class="form-control" ng-model="vm.insertCriteria.insertDescription"></input>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                        <div role="tabpanel" class="tab-pane" id="insertCommon">
-                            <form class="form-horizontal">
-                                <div class="form-group">
-                                    <label class="control-label col-sm-3">Common Criteria</label>
-                                    <div class="col-sm-3">
-                                        <select class="form-control" ng-model="vm.insertCriteria.selectedCommonCriteria" ng-options="option.critCode for option in vm.insertCriteria.commonCriteriaList track by option.critCode">
-                                        </select>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <input type="text" readonly class="form-control" ng-model="vm.insertCriteria.selectedCommonCriteria.critDesc"></input>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                        <div role="tabpanel" class="tab-pane" id="editInserted">
-                            <form class="form-horizontal">
-                                <div class="form-group">
-                                    <label class="control-label col-sm-3">Description</label>
-                                    <div class="col-sm-9">
-                                        <input type="text" class="form-control" ng-disabled="vm.changedRow.critType != 'X'" ng-model="vm.insertCriteria.editDescription"></input>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                        <div role="tabpanel" class="tab-pane" id="deleteInserted"></div>
-                    </div>
-                </div>
-                <!-- end of tabs -->
-
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" ng-click="vm.isCollapsed = !vm.isCollapsed" ng-show="(vm.insertCriteria.insertCriteriaSelection==='edit' || vm.insertCriteria.insertCriteriaSelection==='insertblank')">Insert Criteria Instruction</button>
-                    <button type="button" class="btn btn-default" ng-click="vm.isCollapsed = true" data-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.isCollapsed = true; vm.insertCriteriaOkClick()">Done</button>
-                </div>
-                <div collapse="vm.isCollapsed">
-                    <div class="">
-                        <textarea rows="5" class="form-control" ng-show="(vm.insertCriteria.insertCriteriaSelection==='edit' || vm.insertCriteria.insertCriteriaSelection==='insertblank')"
-                            ng-model="vm.insertCriteria.newInstructions"></textarea>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Standard Remark Modal -->
-<div class="modal fade" id="standardRemark" tabindex="-1" role="dialog">
-    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">Standard Remark</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-sm-12">
-                        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardRemarkModalValue"></textarea>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <attachmentbar class="dropup" settings="vm.standardRemarkAttachSettings"></attachmentbar>
-                    </div>
-                </div>
-
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.clearStandardRemarkModalValue()">Cancel</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardRemarkModalValue()">OK</button>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Create NC Prompt -->
-<div class="modal fade" id="CreateNcPrompt" tabindex="-1" role="dialog">
-    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">Existing Nonconformances</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <div id="CreateNcPromptGridContainer" dx-data-grid="vm.createNcPromptGridConfiguration"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.createNcPromptCancelClick()">Cancel</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addToExistingNc()">Add to Exisiting</button>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Modal -->
-<div class="modal fade" id="InspectionCompleteConfirm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.clickInspectionCompleteConfirmCancel()">Cancel</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.clickInspectionCompleteConfirmOk()">OK</button>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="modal fade" id="warnAndGoToList" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.WarnAndNavToList()">OK</button>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="modal fade" id="CreateNcQuestion" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body">
-                There are available defect criteria, would you like to create a Nonconformance?
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.clickCreateNcQuestionCancel()">No</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.clickCreateNcQuestionOk()">Yes</button>
-            </div>
-        </div>
-    </div>
-</div>
 <!-- Record Tools Modal -->
 <div class="modal fade" id="ipRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">

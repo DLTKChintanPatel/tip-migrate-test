@@ -3,11 +3,16 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import TestInspectController from '../testinspect.controller';
 
+const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+
 class TestInspectCreateController extends TestInspectController{
     constructor(testCreateService, dataService, $state, $stateParams, $q, $scope) {
         super('testinspectcreate', dataService, $state, $stateParams, $q, true, $scope);
         this.service = testInspectListService;
-       
+        this.isRetest = false;
+        this.inpsectImage = TRANSPARENT_IMAGE;
+        this.recordIsViewOnly = false;
+
         this.activate();
 	}
 
@@ -24,6 +29,9 @@ class TestInspectCreateController extends TestInspectController{
     }   
     traceableConfigurationClick() {
         $log.info("traceableConfigurationClick");
+    }  
+    okButtonClick() {
+        $log.info("okButtonClick");
     }  
     resultToggle(selected) {
         $log.info("resultToggle::selected", selected);
