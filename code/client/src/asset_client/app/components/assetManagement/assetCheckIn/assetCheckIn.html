@@ -1,0 +1,116 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <form class="form-horizontal">
+             <h3>Check In Asset</h3>   
+            </form>
+            <hr>
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-inline">
+            <div class="col-sm-11">
+                <label for="txtToolNumber" class='input-sm' ng-class="{'invalid-label': vm.assetName === ''}" style="width: 140px; text-align: right">Tool Number:</label>
+                <input type="text" class="form-control input-sm" ng-class="{'required-field': vm.assetName === ''}" style="width: 375px; text-transform: uppercase" ng-model="vm.assetName" ng-blur="vm.validateAsset()" ng-change="vm.onAssetChange()" id="txtToolNumber">
+
+                <label for="txtToolStatus" class='input-sm' ng-class="{'invalid-label': vm.toolStatus === ''}" style="width: 120px; text-align: right">Tool Status:</label>
+                <select type="text" class="form-control input-sm" ng-class="{'required-field': vm.toolStatus === ''}" list="statusList" style="width: 150px;text-transform: uppercase" ng-disabled="vm.isToolStatusDisabled()" ng-model="vm.toolStatus" id="txtToolStatus">
+                <datalist id="statusList">
+                    <option ng-repeat="status in vm.toolStatuses" ng-value="status.gtStatusCode" title="location.statusDesc">{{status.gtStatusCode}}</option>
+                </datalist>
+                </select>
+            </div>
+        </div>
+        <div class="col-sm-1">
+            <button type="button" class="btn btn-default btn-long" ng-disabled="vm.isSaveDisabled()" ng-click="vm.clickSave()">Save</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-inline">
+            <div class="col-sm-12">
+                <label for="txtToolCriticality" class='input-sm' ng-class="{'invalid-label': vm.toolCriticality === ''}" style="width: 140px; text-align: right">Tool Criticality:</label>
+                <select type="text" class="form-control input-sm" ng-class="{'required-field': vm.toolCriticality === ''}" list="criticalityList" style="width: 150px;text-transform: uppercase" ng-disabled="vm.isToolCriticalityDisabled()" ng-model="vm.toolCriticality" ng-blur="" ng-change="vm.onCriticalityChange()" id="txtToolCriticality">
+                <datalist id="criticalityList">
+                    <option ng-repeat="criticality in vm.toolCriticalities" ng-value="criticality.toolCriticalityCode" title="criticality.toolCriticalityDesc">{{criticality.toolCriticalityCode}}</option>
+                </datalist>
+                </select>
+                <label for="txtPriority" class='input-sm' ng-class="{'invalid-label': vm.priority === ''}" style="width: 120px; text-align: right">Priority:</label>
+                <select ng-model="vm.priority" class="form-control input-sm" ng-class="{'required-field': vm.priority === ''}" ng-options="priority for priority in vm.priorities" style="width: 100px;" ng-disabled="vm.isPriorityDisabled()" ng-blur="" ng-change="" id="txtPriority">
+                <!--<datalist id="priorityList">
+                    <option ng-repeat="priority in vm.priorities" ng-value="priority" title="priority">{{priority}}</option>
+                </datalist>-->
+                </select>
+                <input type="text" class="form-control input-sm" ng-class="{'required-field': vm.requestingEmployee === ''}" style="float: right; width: 200px; text-transform: lowercase" ng-model="vm.requestingEmployee" ng-change="vm.onEmployeeChange()" id="txtrequestingEmployee">
+                <label for="txtrequestingEmployee" class='input-sm' ng-class="{'invalid-label': vm.requestingEmployee === ''}" style="float: right; width: 150px; text-align: right">Requesting Employee:</label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-inline">
+            <div class="col-sm-10">
+                <label for="txtStockRoomLocation" class='input-sm' ng-class="{'invalid-label': vm.stockRoomLocation === ''}" style="width: 140px; text-align: right">Stockroom Location:</label>
+                <select type="text" class="form-control input-sm" ng-class="{'required-field': vm.stockRoomLocation === ''}" list="stockRoomLocationList" style="width: 375px;text-transform: uppercase" ng-disabled="vm.isStockRoomLocationDisabled()" ng-model="vm.stockRoomLocation" ng-blur="" ng-change="" id="txtStockRoomLocation">
+                <datalist id="stockRoomLocationList">
+                    <option ng-repeat="location in vm.stockRoomLocations" ng-value="location.location" title="location.locationDesc">{{location.location}}</option>
+                </datalist>
+                </select>
+            </div>
+        </div>
+        <div class="col-sm-2">
+            <button type="button" class="btn btn-default" style="float: right" ng-show=true ng-disabled="vm.isMinusDisabledbled()" ng-click="vm.clickMinus()">
+                <span class='glyphicon glyphicon-minus'></span>
+            </button>
+            <button type="button" class="btn btn-default" style="float: right" ng-disabled="vm.isPlusDisabled()" ng-click="vm.clickPlus()">
+                <span class='glyphicon glyphicon-plus'></span>
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="form-inline">
+                <label for="txtCheckInComments" class='input-sm' ng-class="" style="width: 140px; text-align: right">Check In Comments:</label>
+                <textarea id="txtCheckInComments" class="textarea-smaller form-control form-control-static" rows="3" style="width: 843px" ng-model="vm.checkInComments"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="overlap"><h4>Assets to Update:</h4></div>
+            <div id="underlap"><tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfiguration" results="vm.assets"></tipgrid></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modals -->
+<div class="modal fade" id="userMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.userMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideMessage()" ng-attr-title="Ok"><div class="fixed-length" style="width:30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- enter requesting employee password -->
+<div class="modal fade" id="getPassword" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="getPasswordLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="form-inline"> 
+                    {{vm.userMessage}}
+                    <br />
+                    <br />
+                    <label for="word">Password </label>
+                    <input type="password" class="form-control input-sm chat-input" placeholder="Password" ng-model="vm.requestingPassword" name="word" id="word"/>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHidePassword()" ng-attr-title="Ok"><div class="fixed-length" style="width:30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>

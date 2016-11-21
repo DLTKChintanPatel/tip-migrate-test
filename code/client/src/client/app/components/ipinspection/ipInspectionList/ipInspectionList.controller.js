@@ -181,7 +181,7 @@ class IpInspectionListController extends IpInspectionController {
             parms = this.setQueryParms(this.results.availableSerials);
             //parms = super.getUser().getUserData();
             parms['serials'] = this.results.availableSerials;
-        }
+        }        
         parms.ipType ="DEFAULT";
         $log.info('navToIpInspectionDetail',parms);
 

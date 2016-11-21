@@ -1,0 +1,233 @@
+<div class="container">
+    <div class="row">
+        <div class="col-xs-9 h2 margin2">
+            <label for="">Nonconformance Disposition Manager</label>
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#auditTrail" ng-click="vm.auditTrailButtonClick()">Audit Trail</button>
+        </div>
+        <div class="col-xs-3">
+            <button class="btn btn-default btn" type="submit" ng-click="vm.saveButtonClick()">Save</button>
+            <button class="btn btn-default btn" type="submit" ng-click="vm.processClick()" ng-disabled="vm.dispositionManagerIsIncomplete || vm.recordIsViewOnly">Process</button>
+        </div>                
+    </div> 
+    <div class="row form-inline">
+        <div class="col-sm-12">
+            <label for="">NC Number</label>
+            <input type="text" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.ncnumber">
+            <label for="">Status</label>
+            <input type="text" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.ncStatus">
+            <label for="">Disposition</label>
+            <select id="dispositionCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.dispositionCode.required}" ng-disabled="vm.disableDisposition" ng-model="vm.dispositionCode" ng-change="vm.updateDispositionCodeFromSelect()"  ng-attr-title="{{vm.validations.dispositionCode.tooltip}}">
+                <option ng-repeat="option in vm.dispositionCodes" value="{{option.disCode}}">{{option.disCode}}</option>
+            </select>
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addLetter" ng-click="vm.addLetterButtonClick()">Add Letter</button>
+            <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addDisposition" ng-click="vm.addDispositionButtonClick()">Add Disposition</button>
+        </div>                
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-7">
+            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+        </div>
+        <div class="col-sm-5">
+            <div class="row">
+                <div class="col-sm-12">
+                    <span>Nonconformance Description</span>
+                </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea id="ncDescriptionMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.ncDescriptionMemoIsReadOnly" ng-change="vm.isRowUpdated = true" ng-model="vm.ncDescription"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar class="dropup" settings="vm.ncDescriptionAttachSettings" save-parent="vm.saveNcDescriptionAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <span >Action Needed</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea id="actionNeededMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.actionNeededMemoIsReadOnly" ng-change="vm.isRowUpdated = true"  ng-model="vm.actionNeededMemo"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar class="dropup" settings="vm.actionNeededAttachSettings" save-parent="vm.saveActionNeededAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div> 
+                <div class="row">
+                    <div class="col-sm-12">
+                        <span >Action Taken</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea id="actionTakenMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.actionTakenMemoIsReadOnly" ng-change="vm.isRowUpdated = true" ng-model="vm.actionTakenMemo"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar class="dropup" settings="vm.actionTakenAttachSettings" save-parent="vm.saveActionTakenAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div> 
+            </div>              
+        </div>
+    </div>  
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="errorMess" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.errorMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideError()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Add Letter Modal -->
+<div class="modal fade" id="addLetter" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row form-inline">
+                    <div class="col-sm-9">
+                        <label for="">NC Letter</label>
+                        <input type="text" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.tempHighestLetter">
+                    </div>   
+                    <div class="col-sm-3"> 
+                        <button type="button" class="btn-sm" data-dismiss="modal" ng-click="">Cancel</button>
+                        <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.addLetterOkClick()">OK</button>
+                    </div>
+                </div>  
+                <br> 
+                <div class="row form-inline">
+                    <div class="col-sm-12">
+                        <label for="txtDefectQty">Defect Quantity</label>
+                        <input type="number" id="txtDefectQty" min="0" ng-model="vm.defectQty">
+                    </div>
+                </div>  
+                <br>  
+                <div class="row form-inline">
+                    <div class="col-sm-12">
+                        <label for="defectCode">Defect Code</label>
+                        <select id="defectCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.defectCode.required}" ng-model="vm.defectCode.defectCodes" ng-change="vm.updateDefectCodeFromSelect()"  ng-attr-title="{{vm.validations.defectCode.tooltip}}"> 
+                            <option ng-repeat="option in vm.defectCodes" value="{{option.defectCodes}}" title="{{option.defLongDesc}}">{{option.defectCodes}}</option>
+                        </select>
+                        <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.defectCode.defLongDesc" style="width: 340px;">
+                    </div>
+                </div>  
+                <br>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label for="">Nonconformance Description</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea id="addLetterNcDescription" class="textarea-smaller form-control form-control-static" rows="3" ng-model="vm.addLetterNcDescription"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar class="dropup" settings="vm.addLetterNcDescriptionAttachSettings"></attachmentbar>
+                    </div>
+                </div> 
+           </div>
+        </div>
+    </div>
+</div>
+<!-- Add Disposition Modal -->
+<div class="modal fade" id="addDisposition" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row form-inline">
+                    <div class="col-sm-12">
+                        <label for="ncLetterSelect">Please Select a NC Letter</label>
+                        <select id="ncLetterSelect" class="form-control input-sm" ng-class="{'required-field': vm.validations.ncLetter.required}" ng-model="vm.ncLetter" ng-change="vm.updateNcLineFromSelect()"  ng-attr-title="{{vm.validations.ncLetter.tooltip}}"> 
+                            <option ng-repeat="option in vm.ncLetters" value="{{option.ncLetter}}" title="{{option.ncLetter}}">{{option.ncLetter}}</option>
+                        </select>
+                        <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.ncLetterLine" style="width: 340px;">
+                    </div>
+                </div>  
+                <br>
+                <div class="row form-inline">
+                    <div class="col-sm-12">
+                        <label for="taskCodeSelect">Task Code</label>
+                        <select id="taskCodeSelect" class="form-control input-sm" ng-class="{'required-field': vm.validations.taskCode.required}" ng-model="vm.taskCode" ng-attr-title="{{vm.validations.taskCode.tooltip}}"> 
+                            <option value="A">Action Only</option>
+                            <option value="I">Inspection Only</option>
+                            <option value="B">Both</option>
+                        </select>
+                        <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.taskCodeMessage" style="width: 340px;">
+                    </div>
+                </div> 
+                <br>
+                <div class="row">
+                    <div class="col-sm-offset-4 col-sm-4 text-center">
+                        <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addDisposition()">OK</button>
+                    </div>    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Audit Trail Modal -->
+<div class="modal fade" id="auditTrail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainerAuditTrail" dx-data-grid="vm.gridConfigurationAuditTrail"></div>
+                    </div>
+                </div> 
+                <div class="row">
+                    <div class="col-sm-12">
+                        <span >Action Needed</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea id="actionNeededMemoAudit" class="textarea-smaller form-control form-control-static" rows="2" ng-readonly="true" ng-model="vm.actionNeededMemoTextAudit"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar class="dropup" settings="vm.actionNeededAuditAttachSettings"></attachmentbar>
+                    </div>
+                </div>  
+                <div class="row">
+                    <div class="col-sm-12">
+                        <span >Action Taken</span>
+                    </div>
+                </div>  
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea id="actionTakenMemoAudit" class="textarea-smaller form-control form-control-static" rows="2" ng-readonly="true" ng-model="vm.actionTakenMemoTextAudit"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar class="dropup" settings="vm.actionTakenAuditAttachSettings"></attachmentbar>
+                    </div>
+                </div> 
+                <br>
+                <div class="row">
+                    <div class="col-sm-offset-4 col-sm-4 text-center">
+                        <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.closeAuditTrail()">OK</button>
+                    </div>    
+                </div>    
+            </div>
+        </div>    
+    </div> 
+</div>

@@ -18,6 +18,8 @@ class NcPwadmin {
         this.allowFracasReporting = null;
         this.allowLinkIpToNc = null;
         this.allowMaintainPriority = null;
+        this.allowMarkDispActionComp = null;
+        this.allowMarkDispInspectComp = null;
         this.allowMarkInspectComplete = null;
         this.allowMarkTaskComplete = null;
         this.allowMassComments = null;
