@@ -3,8 +3,10 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.OperationCustomPopupDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -13,49 +15,64 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
-import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
 
-public class TestInspectService {
-    final static org.apache.logging.log4j.Logger logger = LogManager.getLogger(StandardDispController.class);    
+@Service
+@Scope("singleton")
+public class TestInspectService {  
 
     @Autowired    
     SnProcDAO snProcDAO;
+    
     @Autowired    
     OperationDAO operationDAO;
+    
     @Autowired    
     WorkOrderDAO workOrderDAO;
+    
     @Autowired    
     DefectCodesDAO defectCodesDAO;
+    
     @Autowired    
     ItemDAO itemDAO;
+    
     @Autowired
     AttachmentsDAO attachmentsDAO;
+    
     @Autowired
     StandardRemarkDAO standardRemarkDAO;
+    
     @Autowired 
     OperationCustomPopupDAO operationCustomPopupDAO;
+    
+    @Autowired
+    SnSpecInstDAO snSpecInstDAO;
+    
+    final static Logger logger = LogManager.getLogger(TestInspectService.class);  
+    
     public TestInspectCreateSetupResponseDTO getTestInspectSetup(TestInspectCreateSetupRequestDTO requestDTO){
 
-        TestInspectCreateSetupResponseDTO responseDTO = null;
+        TestInspectCreateSetupResponseDTO responseDTO = new TestInspectCreateSetupResponseDTO();
         MemoService memoService = new MemoService();
         responseDTO.setSnSetup(snProcDAO.getSnSetup(requestDTO.getBusinessUnit()));
         responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit()));
-        responseDTO.setgWorkOrders(workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit()));
-        if("T".equals(responseDTO.getSnSetup().getShowItemMasterPartRev()) && responseDTO.getgWorkOrders().getPartNumber() != null){
-            GItemMaster itemMaster = itemDAO.getItemMaster(responseDTO.getgWorkOrders().getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+        responseDTO.setGWorkOrders(workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit()));
+        if("T".equals(responseDTO.getSnSetup().getShowItemMasterPartRev()) && responseDTO.getGWorkOrders().getPartNumber() != null){
+            GItemMaster itemMaster = itemDAO.getItemMaster(responseDTO.getGWorkOrders().getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
             responseDTO.setItemMasterPartRev(itemMaster.getPartRevision());
         }
         responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup()));
         if("T".equals(responseDTO.getSnSetup().getUsingSpecInstructions())){
-            List<SnSpecInstructions> specInstList = snSpecInstDAO.getSpecInstructions(requestDTO.getWorkOrder(), responseDTO.getSnSetup().getSubstWorkOrder(), responseDTO.getgWorkOrders().getPartNumber(), responseDTO.getSnSetup().getSubstPartNumber(), requestDTO.getOperationCode(), responseDTO.getgWorkOrders().getPartRevision(), responseDTO.getSnSetup().getSubstPartRev(), requestDTO.getStepOrder(), requestDTO.getSubStepOrder());
+            List<SnSpecInstructions> specInstList = snSpecInstDAO.getSpecInstructions(requestDTO.getWorkOrder(), responseDTO.getSnSetup().getSubstWorkOrder(), responseDTO.getGWorkOrders().getPartNumber(), responseDTO.getSnSetup().getSubstPartNumber(), requestDTO.getOperationCode(), responseDTO.getGWorkOrders().getPartRevision(), responseDTO.getSnSetup().getSubstPartRev(), requestDTO.getStepOrder(), requestDTO.getSubStepOrder(), requestDTO.getBusinessUnit());
             boolean attachmentGrpFound = false;
             boolean attachmentGrpViewableFound = false;
             responseDTO.setSnSpecialInstructionText("");
@@ -64,7 +81,7 @@ public class TestInspectService {
                 SpecInstructionsDTO specInst = new SpecInstructionsDTO();
                 specInst.setSpecInstSn(snSpecInstructions.getSpecInstSn());
                 specInst.setSpecInstRev(snSpecInstructions.getSpecInstRev());
-                responseDTO.getSpecialInstructions().Add(specInst);
+                responseDTO.getSpecialInstructions().add(specInst);
 
                 MemoRequestDTO memoReq = new MemoRequestDTO();
                 memoReq.setModuleType("SN");
@@ -84,7 +101,7 @@ public class TestInspectService {
                 tempRequest.setModuleType("SN");
                 tempRequest.setAttachmentGrp(responseDTO.getAttachmentGrpViewable());
                 tempRequest.setBusinessUnit(requestDTO.getBusinessUnit());
-                tempRequest.setrStatus(responseDTO.getgWorkOrders().getRStatus());
+                tempRequest.setrStatus(responseDTO.getGWorkOrders().getRStatus());
                 try {
                     List<AttachmentResponseDTO> attachList;
                     attachList = attachmentsDAO.getAttachmentList(tempRequest);

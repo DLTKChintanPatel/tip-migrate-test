@@ -73,6 +73,8 @@ public class DefectCodesDAO {
             cr.createAlias("gdefectcodes.businessUnit", "businessUnit", JoinType.INNER_JOIN);
             cr.createAlias("gdefectcodes.operationCode", "operationCode", JoinType.INNER_JOIN);
         }
+        
+        return null;//Placeholder.
     }
 
 
