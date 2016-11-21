@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Date;
 import org.hibernate.Criteria;
@@ -22,13 +23,32 @@ public class UserDAO extends BaseDAO {
     DateUtils dateUtils;
             
     public List<GSkillsToEmp> getGSkillsToEmpList(String loginId, String businessUnit) {
+        if (businessUnit == null || loginId == null){
+            return null;//Malformed input.
+        }
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT * \n");
+        sql.append("FROM G_SKILLS_TO_EMP \n");
+        sql.append("WHERE (LOGINID = :loginId) \n");
+        sql.append(" AND (BUSINESS_UNIT = :businessUnit) \n");
+        sql.append(" AND (R_STATUS = 'A') \n");
+        sql.append(" AND (DATE_SKILL_OBTAINED IS NOT NULL) \n");
+        sql.append(" AND ((DATE_SKILL_EXPIRES IS NULL) \n");
+        sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_SKILL_EXPIRES >= CURRENT_DATE)) \n");
+        sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_EXTENDED IS NOT NULL) AND (DATE_EXTENDED >= CURRENT_DATE))) \n");
+
+        //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSkillsToEmp.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List  gSkillsToEmpList =  cr.list();
-        return gSkillsToEmpList;
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(GSkillsToEmp.class);
+        //Add parameters in:
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("loginId", loginId);
+        //Execute query and get response:
+        List<GSkillsToEmp> response = query.list();
+        return response;        
     }
     
     public Boolean UpdatePassword(String loginid, String password) {

@@ -63,11 +63,13 @@ public class NcPwadmin  implements java.io.Serializable {
      private String allowPhysicalAccountProcess;
      private String allowLinkIpToNc;
      private String alwEditWoRevCls;
+     private String allowMarkDispActionComp;
+     private String allowMarkDispInspectComp;
 
     public NcPwadmin() {
     }
 
-    public NcPwadmin(long ncPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String sprvsrApprReq, String modSpecificMotd, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String allowProcPre, String allowProcWca, String allowProcDis, String allowProcWcl, String alwClearIfRvrs, String allowMultipleNc, String allowMassProcess, String allowMassReverse, String allowMassComments, String allowMassEmail, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowFracasReporting, String allowMaintainPriority, String useTemplates, String allowEditKeyData, String allowConfigUpdate, String alwProcessRptPrint, String alwProcessGridExport, String allowEditTaskPlanReq, String allowRemoveTaskComplete, String allowMarkTaskComplete, String allowMarkInspectComplete, String allowCopyNc, String allowEarlyEditWclComments, String allowTaskPlanSequence, String allowTaskPlanWoSkill, String allowTaskEditOutOfSeq, String allowViewWdPriorToWcl, String allowEditInvestigation, String allowEditDescTaskPlan, String allowEditDescTaskPlanTemp, String allowEarlyEditWcaComments, String allowCompleteBesidesAssign, String allowEditAssignedTo, String allowEditKeyTaskData, String allowSplitNcFromCreate, String allowSplitNcFromDisp, String allowPhysicalAccountProcess, String allowLinkIpToNc, String alwEditWoRevCls) {
+    public NcPwadmin(long ncPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String sprvsrApprReq, String modSpecificMotd, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String allowProcPre, String allowProcWca, String allowProcDis, String allowProcWcl, String alwClearIfRvrs, String allowMultipleNc, String allowMassProcess, String allowMassReverse, String allowMassComments, String allowMassEmail, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowFracasReporting, String allowMaintainPriority, String useTemplates, String allowEditKeyData, String allowConfigUpdate, String alwProcessRptPrint, String alwProcessGridExport, String allowEditTaskPlanReq, String allowRemoveTaskComplete, String allowMarkTaskComplete, String allowMarkInspectComplete, String allowCopyNc, String allowEarlyEditWclComments, String allowTaskPlanSequence, String allowTaskPlanWoSkill, String allowTaskEditOutOfSeq, String allowViewWdPriorToWcl, String allowEditInvestigation, String allowEditDescTaskPlan, String allowEditDescTaskPlanTemp, String allowEarlyEditWcaComments, String allowCompleteBesidesAssign, String allowEditAssignedTo, String allowEditKeyTaskData, String allowSplitNcFromCreate, String allowSplitNcFromDisp, String allowPhysicalAccountProcess, String allowLinkIpToNc, String alwEditWoRevCls, String allowMarkDispActionComp, String allowMarkDispInspectComp) {
        this.ncPwadminPk = ncPwadminPk;
        this.securityGroup = securityGroup;
        this.apprOverride = apprOverride;
@@ -122,6 +124,8 @@ public class NcPwadmin  implements java.io.Serializable {
        this.allowPhysicalAccountProcess = allowPhysicalAccountProcess;
        this.allowLinkIpToNc = allowLinkIpToNc;
        this.alwEditWoRevCls = alwEditWoRevCls;
+       this.allowMarkDispActionComp = allowMarkDispActionComp;
+       this.allowMarkDispInspectComp = allowMarkDispInspectComp;
     }
    
     public long getNcPwadminPk() {
@@ -503,8 +507,21 @@ public class NcPwadmin  implements java.io.Serializable {
         this.alwEditWoRevCls = alwEditWoRevCls;
     }
 
+    public String getAllowMarkDispActionComp() {
+        return allowMarkDispActionComp;
+    }
 
+    public void setAllowMarkDispActionComp(String allowMarkDispActionComp) {
+        this.allowMarkDispActionComp = allowMarkDispActionComp;
+    }
 
+    public String getAllowMarkDispInspectComp() {
+        return allowMarkDispInspectComp;
+    }
+
+    public void setAllowMarkDispInspectComp(String allowMarkDispInspectComp) {
+        this.allowMarkDispInspectComp = allowMarkDispInspectComp;
+    }
 
 }
 

@@ -30,17 +30,25 @@ public class NonconformanceListDTO {
     private Long ncQtyNc;
     private String ncSummary;  //JPC 3/9/16 ID#31952 Added ncSummary.
     private String ncWhoResp;  //mob 3/10/16 #31960: Added ncWhoResp
+    private Long ncsn;
+    private String activateDispositionManager;
     
 
-    public NonconformanceListDTO(Object[] queryResponse){
+    public NonconformanceListDTO(Object[] queryResponse) {
+        
+        if ((queryResponse != null) && (queryResponse.length != 17)) {
+            throw new UnsupportedOperationException("Supports only 17 elements.");
+        }
         this.sn = (String)queryResponse[0];
         this.ncnumber = (String)queryResponse[1];
         this.ncStatus = (String)queryResponse[2];
         this.operationCode = (String)queryResponse[3];
-        if (queryResponse[4] != null)
+        if (queryResponse[4] != null) {
             this.stepOrder = ((BigDecimal)queryResponse[4]).longValueExact();
-        if (queryResponse[5] != null)
+        }
+        if (queryResponse[5] != null) {
             this.subStepOrder = ((BigDecimal)queryResponse[5]).longValueExact();
+        }
         this.ncDateCreat = (Timestamp)queryResponse[6];
         this.ncInspector = (String)queryResponse[7];
         this.ncDateCls = (Timestamp)queryResponse[8];
@@ -50,6 +58,8 @@ public class NonconformanceListDTO {
         this.ncQtyNc = ((BigDecimal) queryResponse[12]).longValue();
         this.ncSummary = (String)queryResponse[13];  //JPC 3/9/16 ID#31952
         this.ncWhoResp = (String)queryResponse[14];
+        this.ncsn = ((BigDecimal) queryResponse[15]).longValue();
+        this.activateDispositionManager = (String)queryResponse[16]; 
     }
 
     public String getSn() {
@@ -170,5 +180,21 @@ public class NonconformanceListDTO {
 
     public void setNcWhoResp(String ncWhoResp) {
         this.ncWhoResp = ncWhoResp;
+    }
+    
+    public Long getNcsn() {
+        return ncsn;
+    }
+
+    public void setNcsn(Long ncsn) {
+        this.ncsn = ncsn;
+    }
+    
+    public String getActivateDispositionManager() {
+        return activateDispositionManager;
+    }
+
+    public void setActivateDispositionManager(String activateDispositionManager) {
+        this.activateDispositionManager = activateDispositionManager;
     }
 }

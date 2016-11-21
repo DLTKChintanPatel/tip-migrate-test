@@ -32,6 +32,7 @@ import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
+import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -40,6 +41,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.logging.Level;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
@@ -82,8 +84,18 @@ public class UserService {
     @Autowired
     private ExportLicenseDAO exportLicenseDAO;
     
-	
+    private final AtomicLong loginSession = new AtomicLong(0);
+    
     final static Logger logger = LogManager.getLogger(UserService.class);
+    
+    private long getAndIncrementSession() {
+        long l = loginSession.getAndIncrement();
+        if (l < 0) {  //long increment will wrap around to MIN_VALUE which is less than 0. 
+            l = 0L;
+            loginSession.set(l); 
+        }
+        return l;             
+    }
     
     public List<GSkillsToEmp> getGSkillsToEmpList(String loginId, String businessUnit) {
         List<GSkillsToEmp> gSkillsToEmpList = userDAO.getGSkillsToEmpList( loginId,  businessUnit);
@@ -95,7 +107,7 @@ public class UserService {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         
         String defaultBU;
-        AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
+        AcIdSupplierRel acIdSupplierRel = null ;//new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
@@ -103,7 +115,6 @@ public class UserService {
         if (loginAlias != null){
             loginId = loginAlias.getLoginid();
         }
-        
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
         if (acIds == null ) {
             userLoginResponseDTO.setLoginId(loginId);
@@ -149,19 +160,21 @@ public class UserService {
             businessUnitDAO.setLoginSuccess(loginId, true); // need to update table on successful login
         } else {
             if (!sfsAuthString.equals("SFS_AUTHENTICATED")) {    //will be called only when SFS Tip Authentication used
-                if (!validate(loginId, password, acIds)) {
-                    System.out.println("Validating password");
-                    userLoginResponseDTO.setLoginId(loginId);
-                    userLoginResponseDTO.setMessage("Invalid login id or password");
-                    businessUnitDAO.setLoginSuccess(loginId, false);
-                    return userLoginResponseDTO;
-                }
-                if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
-                    userLoginResponseDTO.setLoginId(loginId);
-                    userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
-                    return userLoginResponseDTO;
-                }
-                businessUnitDAO.setLoginSuccess(loginId, true);
+                if(sfsAuthString.equals("SFS")){               //will not evaluate password during iframe login
+                   if (!validate(loginId, password, acIds)) {
+                        System.out.println("Validating password");
+                        userLoginResponseDTO.setLoginId(loginId);
+                        userLoginResponseDTO.setMessage("Invalid login id or password");
+                        businessUnitDAO.setLoginSuccess(loginId, false);
+                        return userLoginResponseDTO;
+                    }
+                    if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
+                        userLoginResponseDTO.setLoginId(loginId);
+                        userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
+                        return userLoginResponseDTO;
+                    }
+                    businessUnitDAO.setLoginSuccess(loginId, true); 
+                }   
             }
         }
         
@@ -169,6 +182,11 @@ public class UserService {
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
         userLoginResponseDTO.setLastPasswordChangeDate(acIds.getPasswordChgDate());
+        long currentSession = getAndIncrementSession();
+        userLoginResponseDTO.setLoginSessionID(currentSession);
+        String client = userLoginRequestDTO.getRemoteHost();
+        logger.info(String.format("Log In: User = %s, Business Unit = %s, Machine = %s, Session = %s.", loginId, businessUnitName, client, currentSession));
+
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnitName);
                 
         //mob: Added license verification and update GAudit
@@ -186,7 +204,7 @@ public class UserService {
             userLoginResponseDTO.setMessageType(licenseResponseDTO.getMessageType());
             userLoginResponseDTO.setMessage(resp);
             userLoginResponseDTO.setOverageDelayInseconds(licenseResponseDTO.getOverageDelayInSeconds());
-            System.out.println("License response message: " + resp);
+            logger.debug("License response message: " + resp);
             return userLoginResponseDTO;
         }
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
@@ -244,8 +262,8 @@ public class UserService {
         //Add the projectAccess parameter to the responseDTO
         userLoginResponseDTO.setProjectAccess(acIdsBum.getProjectAccess());
         if(acIdSupplierRel != null) {
-        userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
-        userLoginResponseDTO.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
+            userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
+            userLoginResponseDTO.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
         }
         userLoginResponseDTO.setLoginId(loginId);
         
@@ -347,6 +365,9 @@ public class UserService {
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
 
+        //Log the logout including the session id. 
+        logger.info(String.format("Log Out: User = %s, Business Unit = %s, Machine = %s, Session = %s.", loginId, businessUnitName, client, userLoginRequestDTO.getLoginSessionID()));       
+
         //mob: Added license verification and update GAudit
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
         licenseRequestDTO.setClient(client);
@@ -365,7 +386,7 @@ public class UserService {
             //Message Type: ERROR OR Warning as INFO
             userLoginResponseDTO.setMessageType(licenseResponseDTO.getMessageType());
             userLoginResponseDTO.setMessage(resp);
-            System.out.println("Logout response message: " + resp);
+            logger.debug("Logout response message: " + resp);
             return userLoginResponseDTO;
         }
 
@@ -481,7 +502,7 @@ public class UserService {
         return consolidatedSecurityGroupMap;
     }
 
-    private boolean validate(String user, String password, AcIds acIds) {
+    public boolean validate(String user, String password, AcIds acIds) {
         boolean isValid = false;
 
 //        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);

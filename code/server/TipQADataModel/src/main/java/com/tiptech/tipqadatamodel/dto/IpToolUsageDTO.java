@@ -18,8 +18,12 @@ public class IpToolUsageDTO {
     private String reasonModified;    
     private long ipResultToolUsagePk;
      
+    public IpToolUsageDTO(){
+        
+    }
+    
     public IpToolUsageDTO(Object[] queryResult){
-        this.usageSn = (long)queryResult[0];
+        this.usageSn = ((BigDecimal)queryResult[0]).longValueExact();;
         this.ipsn = ((BigDecimal)queryResult[1]).longValueExact();
         this.toolNum = (String)queryResult[2];
         this.critCode = (String)queryResult[3];

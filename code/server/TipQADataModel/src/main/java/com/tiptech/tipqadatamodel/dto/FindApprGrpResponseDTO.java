@@ -7,12 +7,14 @@ public class FindApprGrpResponseDTO{
     private String description;
 //    private String loginId;
     private String businessUnit;
+    private String forceLoginIdUse;
 
     public FindApprGrpResponseDTO(Object[] queryResult){
         this.approvalGroup = (String)queryResult[0];
         this.description = (String)queryResult[1];
 //        this.loginId = (String)queryResult[2];
         this.businessUnit = (String)queryResult[3];
+        this.forceLoginIdUse = (String)queryResult[4];
     }
     
     public String getApprovalGroup() {
@@ -45,5 +47,13 @@ public class FindApprGrpResponseDTO{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+    
+        public String getForceLoginIdUse() {
+        return forceLoginIdUse;
+    }
+
+    public void setForceLoginIdUse(String forceLoginIdUse) {
+        this.forceLoginIdUse = forceLoginIdUse;
     }
 }

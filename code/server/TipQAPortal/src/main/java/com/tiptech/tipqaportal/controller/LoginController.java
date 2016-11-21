@@ -34,7 +34,7 @@ public class LoginController {
     public Principal user(Principal user) {
         return user;
     }
-
+    
     @RequestMapping(value = "/getUser", method = RequestMethod.PUT)
     public UserLoginResponseDTO portalLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         UserLoginResponseDTO response;

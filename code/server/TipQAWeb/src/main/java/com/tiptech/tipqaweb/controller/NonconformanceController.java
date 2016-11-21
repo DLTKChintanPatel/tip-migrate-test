@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
+import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
@@ -198,6 +199,19 @@ public class NonconformanceController {
             logger.error(e.getMessage(), e);
             List<DefectCodeResponseDTO> response = new ArrayList();
             response.add(new DefectCodeResponseDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception.");
+            return null;
+        }        
+    }
+    
+    @RequestMapping(value = "/Nonconformances/DispositionCodes", method = RequestMethod.PUT)
+    public @ResponseBody List<DispositionCodeResponseDTO> getDispositionCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
+        try {
+            return nonconformanceService.getNcDispositionCodes(aRequest);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            List<DispositionCodeResponseDTO> response = new ArrayList();
+            response.add(new DispositionCodeResponseDTO());
             response.get(0).setMessage("Service failed due to unexpected exception.");
             return null;
         }        

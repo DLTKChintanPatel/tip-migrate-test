@@ -1,0 +1,192 @@
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
+import com.tiptech.tipqadatamodel.dao.ToolDAO;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
+import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordToolUsageResponseDTO;
+import com.tiptech.tipqaservices.enums.ToolUpdateType;
+import java.util.Date;
+import java.util.List;
+import static java.util.Objects.isNull;
+import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+@Service
+@Scope("singleton")
+public class ToolUsageService {
+        
+    final static Logger logger = LogManager.getLogger(ToolUsageService.class);    
+
+    @Autowired
+    private DateUtils dateUtils;    
+    
+    @Autowired
+    private ToolDAO toolDAO;
+    
+    @Autowired
+    private IpToolUsageDAO ipToolUsageDAO;    
+    
+    
+    public RecordToolUsageResponseDTO updateToolUsageIP(RecordToolUsageRequestDTO req) throws Exception {
+        req.setModule("IP");        
+        List<IpToolUsageDTO> toolUsageList = ipToolUsageDAO.getIpToolUsage(req.getBusinessUnit(), req.getModuleSn());  
+        for(IpToolUsageDTO tool : toolUsageList){
+            req.setToolNum(tool.getToolNum());
+            req.setLoginid(tool.getLoginid());
+            req.setDateUsed(tool.getDateUsed());
+            req.setCritCode(tool.getCritCode());
+            update(ToolUpdateType.Inspection, req);            
+        }
+        RecordToolUsageResponseDTO resp = new RecordToolUsageResponseDTO();
+        resp.setIsMasterUdpated(req.getIsMasterUpdated());
+        
+        return resp;
+    }    
+
+    public RecordToolUsageResponseDTO updateToolUsageGT(RecordToolUsageRequestDTO req) throws Exception {
+        return null;
+    }
+    
+    public RecordToolUsageResponseDTO updateToolUsageTransOutGT(RecordToolUsageRequestDTO req) throws Exception {
+        return null;
+    }
+
+    public RecordToolUsageResponseDTO updateToolUsageRI(RecordToolUsageRequestDTO req) throws Exception {
+        return null;
+    }
+
+    public RecordToolUsageResponseDTO updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
+        return null;
+    }
+    
+    //mob 11/6/2016 #32049
+    public RecordToolUsageResponseDTO updateToolUsageWO(RecordToolUsageRequestDTO req) throws Exception {
+        req.setModule("GT");        
+        update(ToolUpdateType.Inspection, req);            
+        RecordToolUsageResponseDTO resp = new RecordToolUsageResponseDTO();
+        resp.setIsMasterUdpated(req.getIsMasterUpdated());
+        
+        return resp;
+    }    
+
+    private void update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception{
+        writeNewToolUsageRecord(req);
+        GtMaster gtMaster = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
+        GtPreventMaintenance gtPM = toolDAO.getGtPM(req.getToolNum(), req.getBusinessUnit());
+        GtType gtType = null;
+        if(!isNull(gtMaster)){           
+            gtType = toolDAO.getGtType(gtMaster.getGtype(), gtMaster.getStockRoom(), req.getBusinessUnit(), req.getMasterBusinessUnit());
+        }
+        String calculateToolUsage = "";
+        if(!isNull(gtType)){
+            calculateToolUsage = gtType.getCalculateToolUsage();
+        }
+        if(((updateType == ToolUpdateType.Inspection) && ("I".equalsIgnoreCase(calculateToolUsage) || "B".equalsIgnoreCase(calculateToolUsage))) ||
+                ((updateType == ToolUpdateType.Tool) && ("T".equalsIgnoreCase(calculateToolUsage) || "B".equalsIgnoreCase(calculateToolUsage)))  ||
+                (updateType == ToolUpdateType.CalibrationInfo) || (updateType == ToolUpdateType.PMInfo)){
+            if(!isNull(gtMaster) && !req.getPMInfo()){
+                updateGtMaster(gtMaster, req);
+            }
+            if(!isNull(gtPM)){
+                updateGtPM(gtPM, req);
+            }        
+        }
+    }
+    
+    private void writeNewToolUsageRecord(RecordToolUsageRequestDTO req) throws Exception{
+        GtMasterUsage gtMasterUsage = new GtMasterUsage();
+        
+        if (!isNull(req.getModuleSn())) {
+            gtMasterUsage.setModuleSn(req.getModuleSn());
+        }
+        
+        gtMasterUsage.setModule(req.getModule());
+        gtMasterUsage.setToolNum(req.getToolNum());
+        gtMasterUsage.setReceiverNum(req.getReceiverNum());
+        gtMasterUsage.setPartNumber(req.getPartNumber());
+        
+        if (!isNull(req.getDateUsed())) {
+            gtMasterUsage.setDateUsed(req.getDateUsed());
+        } else {
+            gtMasterUsage.setDateUsed(dateUtils.getCurrentSQLDate());
+        }
+        
+        gtMasterUsage.setLoginid(req.getLoginid());
+        gtMasterUsage.setCritCode(req.getCritCode());
+        gtMasterUsage.setBusinessUnit(req.getBusinessUnit());
+        gtMasterUsage.setWorkOrder(req.getWorkOrder());
+        gtMasterUsage.setOperation(req.getOperation());
+        gtMasterUsage.setStepOrder(req.getStepOrder());
+        gtMasterUsage.setStepOrderSub(req.getStepOrderSub());
+        gtMasterUsage.setProject(req.getProject());
+        gtMasterUsage.setFactoryCode(req.getFactoryCode());
+        gtMasterUsage.setLocateCode(req.getLocationCode());
+        gtMasterUsage.setWorkCenter(req.getWorkCenter());
+        gtMasterUsage.setDeptNumber(req.getDeptNumber());
+        gtMasterUsage.setContract(req.getContract());
+        gtMasterUsage.setProgramCode(req.getProgramCode());
+        toolDAO.saveGtMasterUsage(gtMasterUsage);        
+    }
+    
+    private void updateGtMaster(GtMaster gtMaster, RecordToolUsageRequestDTO req) throws Exception {
+        Date currentDBDate = dateUtils.getCurrentDBDate();
+        if(req.getRequiresRevUpdate()) {
+            long rev = gtMaster.getToolNumRev() != null ? gtMaster.getToolNumRev() : 0L;
+            gtMaster.setToolNumRev(rev + 1L);
+        }
+        if(req.getGtCalibrationInfo() && "Uses".equalsIgnoreCase(gtMaster.getFrequencyType())){
+            gtMaster.setCalDueDate(null);
+        } else {
+            long calUses = gtMaster.getCalUses() != null ? gtMaster.getCalUses() : 0L;
+            gtMaster.setCalUses(calUses + 1L);
+            long totalNumUses = gtMaster.getTotalNumUses() != null ? gtMaster.getTotalNumUses() : 0L;
+            gtMaster.setTotalNumUses(totalNumUses + 1L);
+            if("Uses".equalsIgnoreCase(gtMaster.getFrequencyType())){
+                if(gtMaster.getCalUses() >= gtMaster.getFrequency()){
+                    gtMaster.setCalDueDate(currentDBDate);
+                }
+            }
+        }
+        gtMaster.setDateModified(currentDBDate);
+        if(!isNullorEmpty(req.getWhoModified())) {
+            gtMaster.setWhoModified(req.getWhoModified());            
+        }
+        toolDAO.saveGtMaster(gtMaster);
+        req.setIsMasterUpdated(Boolean.TRUE);
+    }
+    
+    private void updateGtPM(GtPreventMaintenance gtPM, RecordToolUsageRequestDTO req) throws Exception {
+        Date currentDBDate = dateUtils.getCurrentDBDate();
+        if(req.getPMInfo()){
+            gtPM.setPmDueDate(null);
+            gtPM.setPmCalUses(0L);
+        } else {
+            long totalNumUses = gtPM.getPmTotalNumUses() != null ? gtPM.getPmTotalNumUses() : 0L;
+            gtPM.setPmTotalNumUses(totalNumUses + 1L);
+            long calUses = gtPM.getPmCalUses() != null ? gtPM.getPmCalUses() : 0L;
+            gtPM.setPmCalUses(calUses + 1L);
+            long frequency = gtPM.getPmFrequency() != null ? gtPM.getPmFrequency() : 0L;              
+            if(gtPM.getPmCalUses() >= frequency){
+                gtPM.setPmDueDate(currentDBDate);
+            } else {
+                gtPM.setPmDueDate(gtPM.getNextPmDate());
+            }
+        }
+        gtPM.setDateModified(currentDBDate);
+        if(!isNullorEmpty(req.getWhoModified())) {
+            gtPM.setWhoModified(req.getWhoModified());            
+        }
+        toolDAO.saveGtPM(gtPM);
+    }
+}

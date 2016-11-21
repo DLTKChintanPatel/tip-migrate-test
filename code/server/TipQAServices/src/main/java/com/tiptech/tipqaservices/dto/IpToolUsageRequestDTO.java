@@ -6,7 +6,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class IpToolUsageRequestDTO extends BaseDTO{
 
     private String businessUnit;
-    private String critCode;
+//    private String critCode;
     private Long ipsn;
 
     public String getBusinessUnit() {
@@ -17,13 +17,13 @@ public class IpToolUsageRequestDTO extends BaseDTO{
         this.businessUnit = businessUnit;
     }
 
-    public String getCritCode() {
-        return critCode;
-    }
-
-    public void setCritCode(String critCode) {
-        this.critCode = critCode;
-    }
+//    public String getCritCode() {
+//        return critCode;
+//    }
+//
+//    public void setCritCode(String critCode) {
+//        this.critCode = critCode;
+//    }
     
     public Long getIpsn() {
         return ipsn;

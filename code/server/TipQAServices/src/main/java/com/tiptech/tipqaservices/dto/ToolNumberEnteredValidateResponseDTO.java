@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 public class ToolNumberEnteredValidateResponseDTO extends BaseDTO {
     private String toolNum;
+    private String toolNumDesc;
     private boolean validated;
     private boolean askToContinue;
 
@@ -29,5 +30,13 @@ public class ToolNumberEnteredValidateResponseDTO extends BaseDTO {
 
     public void setAskToContinue(boolean askToContinue) {
         this.askToContinue = askToContinue;
+    }
+
+    public String getToolNumDesc() {
+        return toolNumDesc;
+    }
+
+    public void setToolNumDesc(String toolDesc) {
+        this.toolNumDesc = toolDesc;
     }
 }

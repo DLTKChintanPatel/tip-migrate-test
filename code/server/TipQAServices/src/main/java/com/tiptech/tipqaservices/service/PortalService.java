@@ -102,9 +102,9 @@ public class PortalService {
         return deliverySummary;
     }
     
-    private List<PortalChartSummaryDTO> getQualitySummary(PortalRequestDTO req, long chartPeriod) throws Exception {
+    private List<PortalChartSummaryDTO> getQualitySummary(PortalRequestDTO req, long chartMonths) throws Exception {
         List<PortalChartSummaryDTO> qualitySummary = new ArrayList();
-        long numberOfYears = (12/chartPeriod);
+        long numberOfYears = (chartMonths / 12);
         
         if (numberOfYears == 0) {
             numberOfYears = 1;

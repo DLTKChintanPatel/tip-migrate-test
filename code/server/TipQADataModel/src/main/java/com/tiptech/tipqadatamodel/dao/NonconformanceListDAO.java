@@ -34,16 +34,17 @@ public class NonconformanceListDAO extends BaseDAO{
             sql.append("    SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
             sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC, \n");
-            sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP \n");  //JPC 3/9/16 ID31952 Added NC_SUMMARY.  //mob 3/10/16 #31960: Added NC_WHO_RESP
+            sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP, N.NCSN, NT.ACTIVATE_DISPOSITION_MANAGER \n");  //JPC 3/9/16 ID31952 Added NC_SUMMARY.  //mob 3/10/16 #31960: Added NC_WHO_RESP
             if (serials != null ) {
-                sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S \n");
+                sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S, NC_TYPE_HIST NT \n");
                 sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT \n");
                 sql.append("AND S.SN IN (").append(serials).append(") AND N.NC_SERIALS = 'T' \n");
             } else {
-                sql.append("FROM NONCONFORM N \n");
+                sql.append("FROM NONCONFORM N, NC_TYPE_HIST NT \n");
                 sql.append("WHERE N.NC_SERIALS = 'F' \n");                
             }
             sql.append("AND ((N.WORK_ORDER = :orderNum) OR (N.NCSN IN (SELECT NCSN FROM NC_MULTIPLE_WORK_ORDERS NMWO WHERE NMWO.WORK_ORDER = :orderNum AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
+            sql.append("AND N.NC_TYPE = NT.TYPE_CODE AND N.NC_TYPE_REV = NT.TYPE_REV AND NT.BUSINESS_UNIT = :businessUnit \n");
             if ("N".equalsIgnoreCase(atRework)) {
                 sql.append("AND ((NC_STATUS = 'NEW' AND OPERATION_CODE = :operation AND STEP_ORDER = :stepOrder AND STEP_ORDER_SUB = :subStepOrder) ");
                 sql.append("OR ");
@@ -63,7 +64,38 @@ public class NonconformanceListDAO extends BaseDAO{
             if ("Y".equalsIgnoreCase(atRework)) {
                 sql.append("AND N.NC_STATUS = 'WCL' \n");
             }
-            sql.append("ORDER BY N.NCSN \n");
+            sql.append("UNION \n"); //mwi 10/19/2016 - 32653 - add in records for the work order that have the disposition manager active
+            sql.append("SELECT ");
+            if (serials != null ) {
+                sql.append("S.SN, ");
+            } else {
+                sql.append("'' as SN, ");
+            }
+            sql.append("N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, ( \n");
+            sql.append("    SELECT PART_DESC \n");
+            sql.append("    FROM G_ITEM_MASTER \n");
+            sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC, \n");
+            sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP, N.NCSN, NT.ACTIVATE_DISPOSITION_MANAGER \n");
+            if (serials != null ) {
+                sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S, NC_TYPE_HIST NT \n");
+                sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT \n");
+                sql.append("AND S.SN IN (").append(serials).append(") AND N.NC_SERIALS = 'T' \n");
+            } else {
+                sql.append("FROM NONCONFORM N, NC_TYPE_HIST NT \n");
+                sql.append("WHERE N.NC_SERIALS = 'F' \n");                
+            }
+            sql.append("AND ((N.WORK_ORDER = :orderNum) OR (N.NCSN IN (SELECT NCSN FROM NC_MULTIPLE_WORK_ORDERS NMWO WHERE NMWO.WORK_ORDER = :orderNum AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
+            sql.append("AND N.NC_TYPE IN (SELECT TYPE_CODE FROM NC_TYPE_HIST WHERE ACTIVATE_DISPOSITION_MANAGER = 'T' AND TYPE_REV = N.NC_TYPE_REV AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) \n");
+            sql.append("AND N.NC_TYPE = NT.TYPE_CODE AND N.NC_TYPE_REV = NT.TYPE_REV AND NT.BUSINESS_UNIT = :businessUnit \n");
+            if (partNum != null){
+                sql.append("AND N.NC_PN = :partNum \n");
+            }
+            sql.append("AND N.BUSINESS_UNIT = :businessUnit AND N.NC_STATUS <> 'VD' \n");
+            if ("Y".equalsIgnoreCase(atRework)) {
+                sql.append("AND N.NC_STATUS = 'WCL' \n");
+            }
+            
+            sql.append("ORDER BY NCSN \n");
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
@@ -107,21 +139,26 @@ public class NonconformanceListDAO extends BaseDAO{
         if (businessUnit != null && ipsn != null) {
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT ");
-            sql.append("S.SN, N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, \n");
+            sql.append(" SELECT ");
+            sql.append(" S.SN, N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, \n");
             sql.append("    (SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
             sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC, \n");
-            sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP \n");  
+            sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP, N.NCSN, T.ACTIVATE_DISPOSITION_MANAGER \n");  
             sql.append("FROM NONCONFORM N \n");
             sql.append("LEFT OUTER JOIN NC_SERIAL_MASTER S \n");
             sql.append("  ON S.NCSN = N.NCSN \n");
-            sql.append("  AND S.BUSINESS_UNIT = N.BUSINESS_UNIT \n");            
+            sql.append("  AND S.BUSINESS_UNIT = N.BUSINESS_UNIT, \n"); 
+            sql.append("NC_TYPE T \n");           
             sql.append("WHERE N.BUSINESS_UNIT = :businessUnit \n");
-            sql.append("AND N.MOD_LINK_FROM = 'IP' \n");
-            sql.append("AND N.MOD_LINK_SN = :ipsn \n");
-            sql.append("AND N.NC_STATUS NOT IN ('CLS', 'VD')");
-            sql.append("ORDER BY N.NCSN \n");
+            sql.append("  AND T.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
+            sql.append(" AND T.TYPE_REV = N.NC_TYPE_REV \n");
+            sql.append(" AND N.NC_TYPE = T.TYPE_CODE \n");
+            sql.append(" AND N.MOD_LINK_FROM = 'IP' \n");
+            sql.append(" AND N.MOD_LINK_SN = :ipsn \n");
+            sql.append(" AND N.NC_STATUS NOT IN ('CLS', 'VD')");
+            sql.append(" ORDER BY N.NCSN \n");
+
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());

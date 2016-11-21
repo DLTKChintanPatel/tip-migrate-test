@@ -8,7 +8,8 @@ public class SingleCommonCriteriaLookupRequestDTO extends BaseDTO{
     private String businessUnit;
     private String critCode;
     private Long lotQty;
-
+    private Long critRev;
+    
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -33,6 +34,13 @@ public class SingleCommonCriteriaLookupRequestDTO extends BaseDTO{
         this.lotQty = lotQty;
     }
     
+    public Long getCritRev() {
+        return critRev;
+    }
+
+    public void setCritRev(Long critRevision) {
+        this.critRev = critRevision;
+    }
     
     @Override
     public String toString(){

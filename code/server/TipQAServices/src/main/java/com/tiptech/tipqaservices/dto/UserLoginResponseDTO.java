@@ -29,10 +29,9 @@ public class UserLoginResponseDTO extends BaseDTO {
     private BusinessUnitDTO businessUnitObj;
     private GSetup setupObj;
     private int overageDelayInSeconds;  //mob: added for license
-    private String defaultBU;
+	private String defaultBU;
     private String projectAccess;
-    
-    
+    private long loginSessionID;
     public UserLoginResponseDTO() {
         setIsAuthenticated(false);
         overageDelayInSeconds = 0;
@@ -234,4 +233,11 @@ public class UserLoginResponseDTO extends BaseDTO {
         this.projectAccess = projectAccess;
     }
 
+	public long getLoginSessionID() {
+        return loginSessionID;
+    }
+
+    public void setLoginSessionID(long loginSessionID) {
+        this.loginSessionID = loginSessionID;
+    }
 }

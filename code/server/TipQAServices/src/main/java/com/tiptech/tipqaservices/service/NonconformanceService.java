@@ -4,11 +4,13 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
+import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -16,11 +18,13 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpResult;
+import com.tiptech.tipqadatamodel.domain.NcDispManager;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
@@ -45,6 +49,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
+import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
@@ -107,6 +112,9 @@ public class NonconformanceService {
     DefectCodesDAO defectCodesDAO;
     
     @Autowired
+    DispositionCodesDAO dispositionCodesDAO;
+    
+    @Autowired
     DefectLocationDAO defectLocationDAO;
     
     @Autowired
@@ -140,7 +148,10 @@ public class NonconformanceService {
     private UserDAO userDAO;
 	
     @Autowired
-    private ExportLicenseService exportLicenseSvc;	    
+    private ExportLicenseService exportLicenseSvc;
+    
+    @Autowired
+    private NonconformanceDispositionManagerDAO nonconformanceDispositionManagerDAO;
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -659,7 +670,7 @@ public class NonconformanceService {
                 isStatusFound = "T".equals(anNcType.getActivateCls()); //??
                 break;
             case CLS: 
-                isStatusFound = "T".equals(anNcType.getActivateCls()); //??
+                isStatusFound = true; //based on JPC's comments"T".equals(anNcType.getActivateCls()); //??
                 break;
             default: 
                 isStatusFound = false;
@@ -692,13 +703,13 @@ public class NonconformanceService {
                     nonconformance = processToWaitingPreDisposition(nonconformance);
                     break;
                 case WD: 
-                    nonconformance = processToWaitingDisposition(nonconformance);
+                    nonconformance = processToWaitingDisposition(nonconformance, responseDTO);
                     break;
                 case WA: 
                     nonconformance = processToWaitingApproval(nonconformance);
                     break;
                 case WCL: 
-                    nonconformance = processToWaitingClose(nonconformance);
+                    nonconformance = processToWaitingClose(nonconformance, responseDTO);
                     break;
                 case CLS: 
                     nonconformance = processToClosed(nonconformance);
@@ -747,12 +758,29 @@ public class NonconformanceService {
         return aNonconformance;
     }
     
-    private Nonconform processToWaitingDisposition(Nonconform aNonconformance) throws Exception {
+    private Nonconform processToWaitingDisposition(Nonconform aNonconformance, NonconformanceDTO responseDTO) throws Exception {
         aNonconformance.setNcStatus("WD");
         
-        //TODO all other tasks to get to WD
+        NcType ncType = setupNcType(responseDTO);
         
-
+        if ("T".equals(ncType.getActivateDispositionManager())) {
+            List<NcLineDTO> nclines = responseDTO.getNcline();
+        
+            for (NcLineDTO ncline: nclines) {
+                Long ncsn = aNonconformance.getNcsn();
+                String ncLetter = ncline.getNcLetter();
+                String ncLine = ncline.getNcLetter();
+                String businessUnit = aNonconformance.getBusinessUnit();
+                String actionComplete = "F";
+                String inspectionComplete = "F";
+                Long revision = 0L;
+                Long attachmentGrpActionNeeded = 0L;
+                Long attachmentGrpActionTaken = 0L;
+                String whoModified = aNonconformance.getWhoModified();
+                nonconformanceDispositionManagerDAO.insertDispositionManager(ncsn, ncLetter, ncLine, businessUnit, actionComplete, inspectionComplete, revision, attachmentGrpActionNeeded, attachmentGrpActionTaken, whoModified, null, null, null);       
+            }
+        }
+        
         return aNonconformance;
     }
     
@@ -765,12 +793,26 @@ public class NonconformanceService {
         return aNonconformance;
     }
     
-        private Nonconform processToWaitingClose(Nonconform aNonconformance) throws Exception {
+    private Nonconform processToWaitingClose(Nonconform aNonconformance, NonconformanceDTO responseDTO) throws Exception {
         aNonconformance.setNcStatus("WCL");
         
-        //TODO all other tasks to get to WCL
+        NcType ncType = setupNcType(responseDTO);
         
-
+        if ("T".equals(ncType.getActivateDispositionManager())) {
+            List<NcDispManager> dispositionManager = nonconformanceDispositionManagerDAO.getDispositionManager(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+        
+            for (NcDispManager dispManager: dispositionManager) {
+                long ncsn = dispManager.getNcsn();
+                String ncLetter = dispManager.getNcLetter();
+                long lineNumber = dispManager.getLineNumber();
+                String businessUnit = aNonconformance.getBusinessUnit();
+                String whoModified = aNonconformance.getWhoModified();
+                long ncLetterOrd = nonconformanceDispositionManagerDAO.getNcLetterOrd(ncsn, ncLetter, lineNumber, businessUnit);
+                    
+                nonconformanceDispositionManagerDAO.insertNcLineCls(ncsn, ncLetter, lineNumber, businessUnit, whoModified, ncLetterOrd);       
+            }
+        }
+        
         return aNonconformance;
     }
     
@@ -855,6 +897,7 @@ public class NonconformanceService {
         NcType ncType = aRequest.getNcTypeObject();
         
         if (isNull(ncType)) {
+            logger.debug("Nonconformance Request for Setting UP NC type is : " + aRequest);
             ncType = ncTypeDAO.getNcType(aRequest.getNcType(), aRequest.getNcTypeRev(), aRequest.getBusinessUnit());
             aRequest.setNcTypeObject(ncType);            
             aRequest.setNcTypeRev(ncType.getTypeRev());
@@ -1260,6 +1303,22 @@ public class NonconformanceService {
              
        return response;
     }
+    
+    public List<DispositionCodeResponseDTO> getNcDispositionCodes(SimpleCodeRequestDTO aRequest) {
+       List<DispositionCodeResponseDTO> response = new ArrayList();
+       
+       String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
+       
+       List<GDispCodes> dispositionCodes = dispositionCodesDAO.getDispositionCodes(aRequest.getBusinessUnit(), parentBusinessUnit, aRequest.getUseRelation(), aRequest.getTypeCode());
+       
+       for (GDispCodes dispositionCode: dispositionCodes) {
+           DispositionCodeResponseDTO dto = new DispositionCodeResponseDTO();
+           BeanUtils.copyProperties(dispositionCode, dto, PropertyHelper.getNullPropertyNames(dispositionCode));
+           response.add(dto);
+       }
+             
+       return response;
+    }
 
     public List<DefectLocationResponseDTO> getNcDefectLocations(SimpleCodeRequestDTO aRequest) {
         List<DefectLocationResponseDTO> response = new ArrayList();
@@ -1449,12 +1508,13 @@ public class NonconformanceService {
         
         List<NcTypeResponseDTO> response = new ArrayList();
         String businessUnit = request.getBusinessUnit();
+        Long ncQty = request.getNcQty();
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) {
             businessUnit = null;
         }
         
-        List<NcType> results = ncTypeDAO.getAvailableNcTypes(businessUnit, ncTypes);
+        List<NcType> results = ncTypeDAO.getAvailableNcTypes(businessUnit, ncQty, ncTypes);
        
         for (NcType ncTypeCode: results) {
             NcTypeResponseDTO dto = new NcTypeResponseDTO();

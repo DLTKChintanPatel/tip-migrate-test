@@ -364,5 +364,10 @@
     <property name="stepOrderSub" type="java.lang.Long">
       <column name="STEP_ORDER_SUB" precision="10" scale="0"/>
     </property>
+    <property name="minimumDecimalPrecision" type="java.lang.Long">
+      <column name="MIN_DECIMAL_PRECISION" precision="1" scale="0">
+        <comment>Minimum decimal precision supported</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

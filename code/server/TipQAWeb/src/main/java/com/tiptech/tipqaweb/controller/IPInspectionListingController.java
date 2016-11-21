@@ -4,7 +4,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.InspectionListingResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
-import com.tiptech.tipqaservices.service.ReceivingInspectionListingService;
+import com.tiptech.tipqaservices.service.IPInspectionListingService;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,19 +20,19 @@ public class IPInspectionListingController {
     final static Logger logger = LogManager.getLogger(IPInspectionListingController.class);
     
     @Autowired
-    ReceivingInspectionListingService inspectionListingService;
+    IPInspectionListingService inspectionListingService;
 
     @RequestMapping(value = "/IPInspectionListing", method = RequestMethod.PUT)
     public @ResponseBody InspectionListingResponseDTO ipInspectionListing(@RequestBody InspectionListingRequestDTO req){
         try {
-            InspectionListingResponseDTO response = inspectionListingService.getReceivingInspectionListingRecords(
+            InspectionListingResponseDTO response = inspectionListingService.getIPInspectionListingRecords(
                                         req.getBusinessUnit(),
                                         req.getMasterBusinessUnit(),
                                         req.getOrderNum(), 
                                         req.getOperation(), 
                                         req.getStepOrder(), 
-                                        req.getSubStepOrder(), 
-                                        req.getIpType(), 
+                                        req.getSubStepOrder(),
+                                        req.getIpType(),
                                         req.getSerials());
             return response;
         } catch (Throwable e) {

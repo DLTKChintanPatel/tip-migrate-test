@@ -61,7 +61,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class LoginController {
 
     final static Logger logger = LogManager.getLogger(LoginController.class);
-    
+
     @Autowired
     private UserService userService;
     
@@ -312,6 +312,7 @@ public class LoginController {
         }
    }
     //mob: Added logout to cleanup GAudit
+
     @RequestMapping(value = "/iframe/logout", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogout(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {
@@ -325,8 +326,8 @@ public class LoginController {
             response.setMessage("Service failed due to unexpected exception: " + e.getMessage());
             return response;
         }
-   }
-    
+    }
+
     @RequestMapping(value = "/changePassword", method = RequestMethod.PUT)
     public UserChangePasswordResponseDTO changePassword(@RequestBody UserChangePasswordRequestDTO userChangePasswordRequestDTO) {
         try {

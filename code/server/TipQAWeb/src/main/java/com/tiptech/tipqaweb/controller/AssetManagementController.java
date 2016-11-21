@@ -1,0 +1,250 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.AssetRequestDTO;
+import com.tiptech.tipqaservices.dto.AssetResponseDTO;
+import com.tiptech.tipqaservices.dto.AssetSaveRequestListDTO;
+import com.tiptech.tipqaservices.dto.AssetSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AssetUsageIpSnRequestDTO;
+import com.tiptech.tipqaservices.dto.AssetUsageIpSnResponseListDTO;
+import com.tiptech.tipqaservices.dto.AssetUsageSaveRequestListDTO;
+import com.tiptech.tipqaservices.dto.GtStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.GtStatusResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtToolCriticalityRequestDTO;
+import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
+import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
+import com.tiptech.tipqaservices.dto.StockRoomLocationRequestDTO;
+import com.tiptech.tipqaservices.dto.StockRoomLocationResponseListDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
+import com.tiptech.tipqaservices.service.AssetManagementService;
+import com.tiptech.tipqaservices.service.LocationService;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ *
+ * @author mob
+ */
+
+@RestController
+public class AssetManagementController {
+    
+    final static Logger logger = LogManager.getLogger(AssetManagementController.class);
+
+    @Autowired
+    AssetManagementService assetManagementService;
+
+    @Autowired
+    LocationService locationCodeService;
+
+    @RequestMapping(value = "/AssetManagement/getLocationCodes", method = RequestMethod.PUT)
+    public LocationCodeResponseListDTO getLocationCodes(@RequestBody LocationCodeRequestDTO req) {
+        LocationCodeResponseListDTO response = null;
+        try {
+             response = locationCodeService.getLocationCodes(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new LocationCodeResponseListDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/AssetManagement/updateLocations", method = RequestMethod.PUT)
+    public AssetSaveResponseDTO updateLocations(@RequestBody AssetSaveRequestListDTO req) {
+        AssetSaveResponseDTO response;
+        try {
+             response = assetManagementService.updateAssetLocations(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetSaveResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+                        
+    /**
+     *
+     * @param req AssetRequestDTO
+     * @return Asset
+     */
+    @RequestMapping(value = "/AssetManagement/getAsset", method = RequestMethod.PUT)
+    public AssetResponseDTO getAsset(@RequestBody AssetRequestDTO req) {
+        AssetResponseDTO response = null;
+        try {
+             response = assetManagementService.getAsset(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/AssetManagement/checkOutAssets", method = RequestMethod.PUT)
+    public AssetSaveResponseDTO checkOutAssets(@RequestBody AssetSaveRequestListDTO req) {
+        AssetSaveResponseDTO response = null;
+        try {
+             response = assetManagementService.checkOutAssets(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetSaveResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/AssetManagement/checkInAssets", method = RequestMethod.PUT)
+    public AssetSaveResponseDTO checkInAssets(@RequestBody AssetSaveRequestListDTO req) {
+        AssetSaveResponseDTO response = null;
+        try {
+             response = assetManagementService.checkInAssets(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetSaveResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/AssetManagement/getGtStatuses", method = RequestMethod.PUT)
+    public GtStatusResponseListDTO getGtStatuses(@RequestBody GtStatusRequestDTO req) {
+        GtStatusResponseListDTO response = null;
+        try {
+             response = assetManagementService.getGtStatuses(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtStatusResponseListDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+                        
+    @RequestMapping(value = "/AssetManagement/getGtToolCriticalities", method = RequestMethod.PUT)
+    public GtToolCriticalityResponseListDTO getGtToolCriticalities(@RequestBody GtToolCriticalityRequestDTO req) {
+        GtToolCriticalityResponseListDTO response = null;
+        try {
+             response = assetManagementService.getGtToolCriticalities(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtToolCriticalityResponseListDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/AssetManagement/getStockRoomLocations", method = RequestMethod.PUT)
+    public StockRoomLocationResponseListDTO getStockRoomLocations(@RequestBody StockRoomLocationRequestDTO req) {
+        StockRoomLocationResponseListDTO response = null;
+        try {
+             response = assetManagementService.getStockRoomLocations(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new StockRoomLocationResponseListDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/AssetManagement/getWorkOrderOperations", method = RequestMethod.PUT)
+    public WorkOrderOperationResponseListDTO getWorkOrderOperations(@RequestBody WorkOrderOperationRequestDTO req) {
+        WorkOrderOperationResponseListDTO response = null;
+        try {
+             response = assetManagementService.getWorkOrderOperations(req);
+             
+             if (response.getMessageType().equals(MESSAGE_TYPE.ERROR) && !isNullorEmpty(response.getMessage())) {
+                 String workOrder = req.getWorkOrder();
+                 workOrder = workOrder.substring(3); //GE's workOrder bar codes may have 3 char appended, so try again.
+                 req.setWorkOrder(workOrder);
+                 response = assetManagementService.getWorkOrderOperations(req);
+             }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new WorkOrderOperationResponseListDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/AssetManagement/updateAssetsUsageWO", method = RequestMethod.PUT)
+    public AssetSaveResponseDTO updateAssetsUsageWO(@RequestBody AssetUsageSaveRequestListDTO req) {
+        AssetSaveResponseDTO response = null;
+        try {
+             response = assetManagementService.updateAssetUsageWOs(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetSaveResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/AssetManagement/getAssetUsageIpSns ", method = RequestMethod.PUT)
+    public AssetUsageIpSnResponseListDTO getAssetUsageIpSns(@RequestBody AssetUsageIpSnRequestDTO req) {
+        AssetUsageIpSnResponseListDTO response = null;
+        try {
+             response = assetManagementService.getAssetUsageIpSns(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetUsageIpSnResponseListDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;      
+    }
+    
+    
+    //@RequestMapping(value = "/AssetManagement/getAssetUsageIpCriteria ", method = RequestMethod.PUT)
+    //public List<AssetUsageIpCriteriaResponseDTO> getAssetUsageIpCriteria(@RequestBody AssetUsageIpCriteriaRequestDTO assetUsageIpCriteriaRequestDTO)
+    
+    @RequestMapping(value = "/AssetManagement/updateAssetsUsageIP", method = RequestMethod.PUT)
+    public AssetSaveResponseDTO updateAssetsUsageIP(@RequestBody AssetUsageSaveRequestListDTO req) {
+        AssetSaveResponseDTO response = null;
+        try {
+             response = assetManagementService.updateAssetUsageIPs(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetSaveResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+}

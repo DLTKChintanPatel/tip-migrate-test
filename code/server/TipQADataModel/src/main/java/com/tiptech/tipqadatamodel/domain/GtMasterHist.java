@@ -126,6 +126,8 @@ public class GtMasterHist  implements java.io.Serializable {
      private String uidConfirmed;
      private Date dateConfirmed;
      private String whoConfirmed;
+     private String toolCriticalityCode;
+     private Long priority;
      private Long gtMasterPk;
 
     public GtMasterHist() {
@@ -151,7 +153,7 @@ public class GtMasterHist  implements java.io.Serializable {
         this.recalcCalDue = recalcCalDue;
         this.uidConfirmed = uidConfirmed;
     }
-    public GtMasterHist(long gtMasterHistPk, String toolNum, String stockRoom, String gtype, String category, String certificateNum, Date lastActivityDate, String gaugeIdentity, String location, String toolNumDesc, String manufacturer, String manufacturerSn, Long frequency, String frequencyType, String associatedTo, String commRefNum, Date lastCalDate, Date calDueDate, Long totalNumUses, Long calUses, String calIntOrExt, Long gtMasterMtsn, String calStandard, String gtStatusCode, String statusCodeLogin, String cmsNumber, String locationCmnts, String environmentNum, BigDecimal toolNumCost, String lastCalBy, String delinqNoticeSent, Date statusCodeDate, Date delinqNoticeDate, Date purchaseDate, String modelNum, String rangeNum, String accuracy, String subdivided, String wearTolerrance, String partNumber, String partRevision, String fixedAssetNumber, String poNumber, Long lineNumber, Long catalogMtsn, String deptNumber, String calStatus, String useAsTstStation, Date dateModified, String whoModified, long toolNumRev, String RStatus, Long origFrequency, String useAsFreqAdj, Date freqChangeDate, Date escCalibDate, String escCalibLoginid, Date escTransDate, String escTransLoginid, long attachmentGrp, String businessUnit, String fedSupplyCode, String fedSupplyClass, String owningContract, String contractAuthDoc, Date contractAuthDate, Date contractPostDate, Date invDate, String invRefDoc, Date invRefDocDate, Date invPostDate, String toolClass, String unitOfMeasure, Long toolQuantity, String testStationNum, String isTextRevised, String owningOrganization, String weight, String owningDepartment, String firmwareRevision, String natoStockroomNumber, String loantype, String toolLimitationCode, Long toolLimitationMtsn, long toolLimitationAttachGrp, String lastPmBy, Long calGtsn, Long pmGtsn, String pmStatus, String locationCode, Date dateService, String VNumber, BigDecimal cost, BigDecimal extendedCost, String toolFamily, String industrialSecClass, String custodian, BigDecimal calibrationCost, String invLastAccounted, String technician, String transOutDisplayMessage, Date dueDate, String skillLevel, String recalcCalDue, String siteCode, Date recalcCalStatusDate, String passFail, String nationalStockroomNumber, String otherStockroomNumber, String storedUid, String rawUid, String concatenatedUid, String uidConfirmed, Date dateConfirmed, String whoConfirmed, Long gtMasterPk) {
+    public GtMasterHist(long gtMasterHistPk, String toolNum, String stockRoom, String gtype, String category, String certificateNum, Date lastActivityDate, String gaugeIdentity, String location, String toolNumDesc, String manufacturer, String manufacturerSn, Long frequency, String frequencyType, String associatedTo, String commRefNum, Date lastCalDate, Date calDueDate, Long totalNumUses, Long calUses, String calIntOrExt, Long gtMasterMtsn, String calStandard, String gtStatusCode, String statusCodeLogin, String cmsNumber, String locationCmnts, String environmentNum, BigDecimal toolNumCost, String lastCalBy, String delinqNoticeSent, Date statusCodeDate, Date delinqNoticeDate, Date purchaseDate, String modelNum, String rangeNum, String accuracy, String subdivided, String wearTolerrance, String partNumber, String partRevision, String fixedAssetNumber, String poNumber, Long lineNumber, Long catalogMtsn, String deptNumber, String calStatus, String useAsTstStation, Date dateModified, String whoModified, long toolNumRev, String RStatus, Long origFrequency, String useAsFreqAdj, Date freqChangeDate, Date escCalibDate, String escCalibLoginid, Date escTransDate, String escTransLoginid, long attachmentGrp, String businessUnit, String fedSupplyCode, String fedSupplyClass, String owningContract, String contractAuthDoc, Date contractAuthDate, Date contractPostDate, Date invDate, String invRefDoc, Date invRefDocDate, Date invPostDate, String toolClass, String unitOfMeasure, Long toolQuantity, String testStationNum, String isTextRevised, String owningOrganization, String weight, String owningDepartment, String firmwareRevision, String natoStockroomNumber, String loantype, String toolLimitationCode, Long toolLimitationMtsn, long toolLimitationAttachGrp, String lastPmBy, Long calGtsn, Long pmGtsn, String pmStatus, String locationCode, Date dateService, String VNumber, BigDecimal cost, BigDecimal extendedCost, String toolFamily, String industrialSecClass, String custodian, BigDecimal calibrationCost, String invLastAccounted, String technician, String transOutDisplayMessage, Date dueDate, String skillLevel, String recalcCalDue, String siteCode, Date recalcCalStatusDate, String passFail, String nationalStockroomNumber, String otherStockroomNumber, String storedUid, String rawUid, String concatenatedUid, String uidConfirmed, Date dateConfirmed, String whoConfirmed, String toolCriticalityCode, Long priority, Long gtMasterPk) {
        this.gtMasterHistPk = gtMasterHistPk;
        this.toolNum = toolNum;
        this.stockRoom = stockRoom;
@@ -267,6 +269,8 @@ public class GtMasterHist  implements java.io.Serializable {
        this.uidConfirmed = uidConfirmed;
        this.dateConfirmed = dateConfirmed;
        this.whoConfirmed = whoConfirmed;
+       this.toolCriticalityCode = toolCriticalityCode;
+       this.priority = priority;
        this.gtMasterPk = gtMasterPk;
     }
    
@@ -1075,6 +1079,23 @@ public class GtMasterHist  implements java.io.Serializable {
     public void setWhoConfirmed(String whoConfirmed) {
         this.whoConfirmed = whoConfirmed;
     }
+    
+    public String getToolCriticalityCode() {
+        return toolCriticalityCode;
+    }
+
+    public void setToolCriticalityCode(String toolCriticalityCode) {
+        this.toolCriticalityCode = toolCriticalityCode;
+    }
+
+    public Long getPriority() {
+        return priority;
+    }
+
+    public void setPriority(Long priority) {
+        this.priority = priority;
+    }
+
     public Long getGtMasterPk() {
         return this.gtMasterPk;
     }
@@ -1082,9 +1103,6 @@ public class GtMasterHist  implements java.io.Serializable {
     public void setGtMasterPk(Long gtMasterPk) {
         this.gtMasterPk = gtMasterPk;
     }
-
-
-
 
 }
 

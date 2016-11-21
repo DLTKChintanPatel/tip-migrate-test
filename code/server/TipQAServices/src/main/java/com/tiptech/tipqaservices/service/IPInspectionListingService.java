@@ -14,16 +14,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-@Service(value = "ReceivingInspectionListingService")
+@Service(value = "IPInspectionListingService")
 @Scope("singleton")
-public class ReceivingInspectionListingService {
+public class IPInspectionListingService {
     @Autowired
     private InspectionDAO inspectionDAO;
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
     
-    public InspectionListingResponseDTO getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String[] serials) throws Exception{
+    public InspectionListingResponseDTO getIPInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder,String ipType, String[] serials) throws Exception{
         try{
             StringBuilder serialsStr = new StringBuilder();
             if (serials != null && serials.length > 0){
@@ -49,7 +49,7 @@ public class ReceivingInspectionListingService {
                 if ("".compareTo(operation)==0){
                     operation = null;
                 }
-            List<Object[]> receivingInspectionListings = inspectionDAO.getReceivingInspectionListingRecords(businessUnit, masterBusinessUnit, OrderNum, operation, stepOrder, subStepOrder, ipType, serialsStr.toString());
+            List<Object[]> receivingInspectionListings = inspectionDAO.getIPInspectionListingRecords(businessUnit, masterBusinessUnit, OrderNum, operation, stepOrder, subStepOrder, ipType, serialsStr.toString());
             List<IPInspectionListDTO> ipList = new ArrayList(receivingInspectionListings.size());
             for (Object[] inspection: receivingInspectionListings){
                 if (!exportLicenseSvc.exportRestricted((String)inspection[10], "", false)) {

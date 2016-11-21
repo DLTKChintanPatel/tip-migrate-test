@@ -6,4 +6,13 @@ public final class EnumTypes {
         INFO,
         ERROR
     };
+    
+    //mob 11/1/2016 #32049
+    public static enum ASSET_TRANSACTION_TYPE {
+        NONE,
+        CHECK_IN_EMPLOYEE,
+        CHECK_IN_SUPPLIER,
+        CHECK_OUT_EMPLOYEE,
+        CHECK_OUT_SUUPLIER
+    };
 }

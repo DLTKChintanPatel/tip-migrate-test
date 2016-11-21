@@ -5,11 +5,20 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import static com.tiptech.tipqadatamodel.dao.InspectionDAO.logger;
+import com.tiptech.tipqadatamodel.domain.IpResultAudit;
+import com.tiptech.tipqadatamodel.domain.IpResultToolUsage;
+import com.tiptech.tipqadatamodel.domain.IpResultToolUsageHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.commons.beanutils.BeanUtils;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,7 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class IpToolUsageDAO extends BaseDAO {
 
-    public List<IpToolUsageDTO> getIpToolUsage(String businessUnit, String critCode, Long ipsn) throws Exception{
+    public List<IpToolUsageDTO> getIpToolUsage(String businessUnit, Long ipsn) throws Exception{
         if (businessUnit == null){
             return null;//Malformed input.
         }
@@ -33,16 +42,16 @@ public class IpToolUsageDAO extends BaseDAO {
         sql.append("IP.CRIT_TYPE, IP.CRIT_SN, IP.LOGINID, IP.DATE_USED, ");
         sql.append("IP.BUSINESS_UNIT, IP.REVISION, IP.REASON_MODIFIED, ");
         sql.append("IP.IP_RESULT_TOOL_USAGE_PK, GT.TOOL_NUM_DESC ");
-        sql.append("FROM IP_RESULT_TOOL_USAGE IP, GT_MASTER GT ");
-        sql.append("WHERE IP.IPSN = :ipsn AND IP.CRIT_CODE = :critCode ");
+        sql.append("FROM IP_RESULT_TOOL_USAGE IP ");
+        sql.append("LEFT OUTER JOIN GT_MASTER GT ");
+        sql.append("  ON IP.BUSINESS_UNIT = GT.BUSINESS_UNIT ");  
+        sql.append("  AND IP.TOOL_NUM = GT.TOOL_NUM ");
+        sql.append("WHERE IP.IPSN = :ipsn ");
         sql.append("AND IP.BUSINESS_UNIT = :businessUnit ");
-        sql.append("AND IP.BUSINESS_UNIT = GT.BUSINESS_UNIT ");  
-        sql.append("AND IP.TOOL_NUM = GT.TOOL_NUM ");
         sql.append("ORDER BY IP.TOOL_NUM");
            
         query = session.createSQLQuery(sql.toString());
         query.setParameter("ipsn", ipsn);
-        query.setParameter("critCode", critCode);
         query.setParameter("businessUnit", businessUnit);
                 
         //Execute query and get response:
@@ -54,4 +63,65 @@ public class IpToolUsageDAO extends BaseDAO {
         return response;
     } 
     
+    public IpResultToolUsage getIpResultToolUsage(long usageSn, String BusinessUnit) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpResultToolUsage.class);
+        cr.add(Restrictions.eq("usageSn", usageSn));
+        cr.add(Restrictions.eq("businessUnit", BusinessUnit));
+        return (IpResultToolUsage) cr.uniqueResult();          
+    }
+    
+    public IpResultToolUsage saveTool(IpResultToolUsage ipResultToolUsage) throws Exception {
+        ZNextId nextId = null;
+        IpResultToolUsageHist ipResultToolUsageHist = new IpResultToolUsageHist();
+        BeanUtils.copyProperties(ipResultToolUsageHist, ipResultToolUsage);
+        
+        if (ipResultToolUsage.getUsageSn()== 0) {
+            nextId = getNext("IP_RESULT_TOOL_USAGE", ipResultToolUsage.getBusinessUnit(), "USAGE_SN");
+            ipResultToolUsage.setUsageSn(nextId.getNextId());
+        }
+        nextId = getNext("IP_RESULT_TOOL_USAGE_HIST", ipResultToolUsage.getBusinessUnit(), "USAGE_SN");
+        ipResultToolUsageHist.setUsageSn(nextId.getNextId());
+        
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        try {
+            tx.setTimeout(1000);          
+            session.saveOrUpdate(ipResultToolUsage);            
+            session.save(ipResultToolUsageHist);
+            
+            tx.commit();
+            
+            ipResultToolUsage = getIpResultToolUsage(ipResultToolUsage.getUsageSn(), ipResultToolUsage.getBusinessUnit());  //return back record with PK.
+            
+            session.close();
+        } catch (Exception iae) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(iae);
+            throw exception;
+        }
+        return ipResultToolUsage;
+    }
+
+    public void deleteTool(IpResultToolUsage ipResultToolUsage, IpResultToolUsageHist ipResultToolUsageHist) throws Exception {
+        if (ipResultToolUsage != null) {
+            ZNextId nextId = getNext("IP_RESULT_TOOL_USAGE_HIST", ipResultToolUsage.getBusinessUnit(), "USAGE_SN");
+            ipResultToolUsageHist.setUsageSn(nextId.getNextId());            
+            Session session = sessionFactory.openSession();
+            Transaction tx = session.beginTransaction();
+            try {
+                tx.setTimeout(1000);
+                session.delete(ipResultToolUsage);
+                session.save(ipResultToolUsageHist);
+                tx.commit();
+                session.close();
+            } catch (IllegalArgumentException iae) {
+                tx.rollback();
+                session.close();
+                Exception exception = new Exception(iae);
+                throw exception;
+            }
+        }        
+    }
 }

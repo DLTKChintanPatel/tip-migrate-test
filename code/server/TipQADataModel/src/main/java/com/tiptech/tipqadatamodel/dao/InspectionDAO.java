@@ -37,6 +37,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
@@ -100,8 +101,9 @@ public class InspectionDAO extends BaseDAO {
     public void saveIpRecordToProc(IpRecord ipRecord, List<String> processCodeList) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-        for (String processCode : processCodeList) {
-            try {
+        try {  //This list should never be so big we need to commit in batches. 
+            Date currentDate = dateUtils.getCurrentDBDate();
+            for (String processCode : processCodeList) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
                 IpRecordToProc ipRecordToProc = new IpRecordToProc();
@@ -109,17 +111,19 @@ public class InspectionDAO extends BaseDAO {
                 ipRecordToProc.setProcessCode(processCode);
                 ipRecordToProc.setBusinessUnit(ipRecord.getBusinessUnit());
                 ipRecordToProc.setWhoModified(ipRecord.getWhoModified());
-                ipRecordToProc.setDateModified(dateUtils.getCurrentDBDate());
-                session.saveOrUpdate(ipRecordToProc);
+                ipRecordToProc.setDateModified(currentDate);
+                session.save(ipRecordToProc);
                 tx.commit();
-                session.close();
-            } catch (Exception e) {
-                if (tx != null) {
-                    tx.rollback();
-                }
-                session.close();
-                throw e;
+                session.flush();  //Hibernate doesn't connect to the pk generator so a flush after each save is needed.
+                session.clear();
             }
+            session.close();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
         }
     }
 
@@ -389,7 +393,12 @@ public class InspectionDAO extends BaseDAO {
 
     }
 
-    public List<GDefectCodes> getDefectCodeList(String businessUnit, String masterBusinessUnit, String useProcessToDefect, String useDefectLocRel) {
+    public List<GDefectCodes> getDefectCodeList(
+            String businessUnit, 
+            String masterBusinessUnit, 
+            String useProcessToDefect, 
+            String useDefectLocRel, 
+            List<String> processCodeList) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT * ");
         sb.append(" FROM G_DEFECT_CODES  ");
@@ -397,19 +406,24 @@ public class InspectionDAO extends BaseDAO {
         sb.append(" AND APPLIES_TO_IP = 'T'  ");
         sb.append(" AND R_STATUS = 'A'  ");
 
+        //mob 10/4/2016 #33271: Fixed the processCodeList error by passing as an argument from the caller
         if ("T".equals(useProcessToDefect)) {
-            sb.append(" AND DEFECT_CODE IN (  ");
-            sb.append("     SELECT DEFECT_CODE   ");
-            sb.append("     FROM G_PROCESS_TO_DEFECT_REL   ");
-            sb.append("     WHERE (PROCESS_CODE IN processCodeList)   ");
-            sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT))  ");
-        } else if ("T".equals(useDefectLocRel)) {
-            sb.append(" AND DEFECT_CODE in ( ");
-            sb.append("     SELECT DEFECT_CODE  ");
-            sb.append("     FROM G_DEFECT_LOC_REL  ");
-            sb.append("     WHERE  (DEFECT_LOCATION = :DEFECT_LOCATION)  ");
-            sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT)) ");
-        }
+            if (processCodeList != null && !processCodeList.isEmpty()) {
+                sb.append(" AND DEFECT_CODE IN (  ");
+                sb.append("     SELECT DEFECT_CODE   ");
+                sb.append("     FROM G_PROCESS_TO_DEFECT_REL   ");
+                sb.append("     WHERE (PROCESS_CODE IN (:PROCESS_CODE_LIST)");
+                sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT)))  ");
+            }
+        } 
+//            else if ("T".equals(useDefectLocRel)) {
+//            sb.append(" AND DEFECT_CODE in ( ");
+//            sb.append("     SELECT DEFECT_CODE  ");
+//            sb.append("     FROM G_DEFECT_LOC_REL  ");
+//            sb.append("     WHERE  (DEFECT_LOCATION = :DEFECT_LOCATION)  ");
+//            sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT))) ");
+//        }
+
         sb.append(" ORDER BY DEFECT_CODE ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -417,6 +431,12 @@ public class InspectionDAO extends BaseDAO {
         query.addEntity(GDefectCodes.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("MBU", masterBusinessUnit);
+        if ("T".equals(useProcessToDefect)) {
+            if (processCodeList != null && !processCodeList.isEmpty()) {
+                query.setParameterList("PROCESS_CODE_LIST", processCodeList);   //mob 10/4/2016 #33271
+            }
+        }
+        
         List<GDefectCodes> defectCodeList = query.list();
 
         return defectCodeList;
@@ -461,7 +481,7 @@ public class InspectionDAO extends BaseDAO {
         return riRecords;
     }
 
-    public List getReceivingInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String serials) {
+    public List getIPInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String serials) {
         try {
             boolean isSeralized = !StringHelper.isNullorEmpty(serials);
             StringBuilder sql = new StringBuilder(2048);
@@ -521,6 +541,38 @@ public class InspectionDAO extends BaseDAO {
         } catch (Exception e) {
             throw e;
         }
+    }
+    
+    public List<Long> getIpSnList(String businessUnit, String workOrder, String operation, Long stepOrder, Long subStepOrder) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpRecord.class);
+
+        cr.setProjection(Projections.property("ipsn"));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("operationCode", operation));
+        cr.add(Restrictions.eq("stepOrder", stepOrder));
+        cr.add(Restrictions.eq("stepOrderSub", subStepOrder));
+        cr.add(Restrictions.ne("inspStatus", "C"));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        List<Long> inspections = cr.list();  
+        
+        return inspections;
+    }
+    
+    public List<IpResult> getIpTransactCriteria(String businessUnit, Long ipsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpResult.class);
+
+        //cr.setProjection(Projections.property("critCode"));
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ipsn", ipsn));
+    
+        List<IpResult> criteria = cr.list();  
+        
+        return criteria;       
     }
 
     public BigDecimal getNonConformCount(String workOrder, String businessUnit) {
@@ -609,13 +661,13 @@ public class InspectionDAO extends BaseDAO {
         
         Criteria cr = session.createCriteria(GOperationStatus.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList)); 
-//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("appliesToIp", "T"));
+        
 
         if ("T".equals(allowIpUseCriteriaStatus)) {
             cr.add(Restrictions.eq("excludeCriteriaReportsIp", "F"));
             cr.add(Restrictions.eq("suppressCriteriaMeasureIp", "F"));
         }
-
         cr.addOrder(Property.forName("statusCode").asc());
 
         List<GOperationStatus> gOperationStatusList = (List) cr.list();

@@ -23,6 +23,13 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class LocationDAO extends BaseDAO{
     
+    /**
+     *
+     * @param location
+     * @param businessUnit
+     * @param parentBusinessUnit
+     * @return Location record
+     */
     public GLocationCodes getLocation(String location, String businessUnit, String parentBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -36,4 +43,21 @@ public class LocationDAO extends BaseDAO{
         cr.add(Restrictions.eq("RStatus", "A"));
         return (GLocationCodes) cr.uniqueResult();
     }
+    
+    /**
+     *
+     * @param businessUnit
+     * @param RStatus
+     * @return List of Location Codes for Asset Management (GT) for now!
+     */
+    public List<GLocationCodes> getLocationCodes(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GLocationCodes.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("appliesToGt", "T"));
+        List<GLocationCodes> locationCodes = cr.list();
+        return locationCodes;     
+    }
+    
 }

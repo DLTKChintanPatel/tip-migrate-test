@@ -62,7 +62,7 @@ public class TraceableConfigurationController {
     
     @Autowired
     private RecordLockingService recordLockingService;
-    
+      
     @RequestMapping(value = "/getTraceableConfigurationList", method = RequestMethod.PUT)
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(@RequestBody TraceableConfigurationListRequestDTO request) throws Exception {
         try {

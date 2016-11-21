@@ -16,6 +16,9 @@ public class GtLocation  implements java.io.Serializable {
      private String gtype;
      private String businessUnit;
      private String RStatus;
+     private String primaryGtLocationContact;
+     private String secondaryGtLocationContact;
+     private String alternateGtLocationContact;
 
     public GtLocation() {
     }
@@ -87,6 +90,30 @@ public class GtLocation  implements java.io.Serializable {
     
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
+    }
+
+    public String getPrimaryGtLocationContact() {
+        return primaryGtLocationContact;
+    }
+
+    public void setPrimaryGtLocationContact(String primaryGtLocationContact) {
+        this.primaryGtLocationContact = primaryGtLocationContact;
+    }
+
+    public String getSecondaryGtLocationContact() {
+        return secondaryGtLocationContact;
+    }
+
+    public void setSecondaryGtLocationContact(String secondaryGtLocationContact) {
+        this.secondaryGtLocationContact = secondaryGtLocationContact;
+    }
+
+    public String getAlternateGtLocationContact() {
+        return alternateGtLocationContact;
+    }
+
+    public void setAlternateGtLocationContact(String alternateGtLocationContact) {
+        this.alternateGtLocationContact = alternateGtLocationContact;
     }
 
 

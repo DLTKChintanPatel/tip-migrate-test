@@ -39,7 +39,7 @@ public class NonconformanceClosureController {
     
     @Autowired
     private RecordLockingService recordLockingService;    
-
+      
     @RequestMapping(value = "/getNonconformanceClosureInfo", method = RequestMethod.PUT)
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(@RequestBody NonconformCloseRequestDTO request){
         try{

@@ -109,14 +109,14 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         if ("AM".equals(moduleType) || "CA".equals(moduleType) || "CH".equals(moduleType) || "DM".equals(moduleType) || "NC".equals(moduleType) || "SPR".equals(moduleType) || "TM".equals(moduleType)){
-            sql.append("SELECT G_APPR_GROUPS.APPROVAL_GROUP, G_APPR_GROUPS.GROUP_NAME, G_APPR_GROUPS_TO_LOGIN_REL.LOGINID, G_APPR_GROUPS.BUSINESS_UNIT \n");
+            sql.append("SELECT G_APPR_GROUPS.APPROVAL_GROUP, G_APPR_GROUPS.GROUP_NAME, G_APPR_GROUPS_TO_LOGIN_REL.LOGINID, G_APPR_GROUPS.BUSINESS_UNIT,  G_APPR_GROUPS.FORCE_LOGINID_USE \n");
             sql.append("FROM G_APPR_GROUPS LEFT JOIN G_APPR_GROUPS_TO_LOGIN_REL ON (G_APPR_GROUPS.APPROVAL_GROUP = G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP) \n");
             sql.append("AND (G_APPR_GROUPS.BUSINESS_UNIT = G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT) \n"); 
             sql.append("AND (G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_ESCALATION = 'T') \n");
             sql.append("AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = :moduleType) \n");
             sql.append("WHERE (G_APPR_GROUPS.BUSINESS_UNIT in (:businessUnit, :MBU)) \n");
         } else {
-            sql.append("SELECT APPROVAL_GROUP, GROUP_NAME, '' as LOGINID, BUSINESS_UNIT \n");
+            sql.append("SELECT APPROVAL_GROUP, GROUP_NAME, '' as LOGINID, BUSINESS_UNIT, FORCE_LOGINID_USE \n");
             sql.append("FROM G_APPR_GROUPS \n");
             sql.append("WHERE BUSINESS_UNIT in (:businessUnit, :MBU) \n");
         }

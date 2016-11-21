@@ -64,86 +64,88 @@ public class IpCommCritHist  implements java.io.Serializable, IpCommCritIntfc{
      private Date dateCompleted;
      private String prvntIfPriorCritIncmp;
      private Long critCodeOrder;
-
+     private Long minimumDecimalPrecision;
+     
     public IpCommCritHist() {
+        super();
     }
 
 	
-    public IpCommCritHist(long ipCommCritHistPk, String measurementReq, String firstarticle, String lotByLot, String engineering, String rework, long attachmentGrp, String businessUnit, String accountability, String critStatus, long attachmentGrpTemplate, String measurementType, String toleranceType, String preloadQtyType, long attachmentGrpViewable, String toolNumbersRequired, String allowAttributeSpecs, String requireRevision, String isReviewTextRevised, String prvntIfPriorCritIncmp) {
-        this.ipCommCritHistPk = ipCommCritHistPk;
-        this.measurementReq = measurementReq;
-        this.firstarticle = firstarticle;
-        this.lotByLot = lotByLot;
-        this.engineering = engineering;
-        this.rework = rework;
-        this.attachmentGrp = attachmentGrp;
-        this.businessUnit = businessUnit;
-        this.accountability = accountability;
-        this.critStatus = critStatus;
-        this.attachmentGrpTemplate = attachmentGrpTemplate;
-        this.measurementType = measurementType;
-        this.toleranceType = toleranceType;
-        this.preloadQtyType = preloadQtyType;
-        this.attachmentGrpViewable = attachmentGrpViewable;
-        this.toolNumbersRequired = toolNumbersRequired;
-        this.allowAttributeSpecs = allowAttributeSpecs;
-        this.requireRevision = requireRevision;
-        this.isReviewTextRevised = isReviewTextRevised;
-        this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
-    }
-    public IpCommCritHist(long ipCommCritHistPk, String critCode, Long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String planCode, String units2, String firstarticle, String lotByLot, String classification, String inspectionLevel, Long percentQty, Long instMtsn, String skillLevel, String engineering, String rework, Long spcCritSn, long attachmentGrp, String businessUnit, String defectLocation, String referenceLocation, String accountability, String approvedBy, Date dateApproved, String critStatus, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String requireRevision, Long reviewCommentsMtsn, String isReviewTextRevised, String completedBy, Date dateCompleted, String prvntIfPriorCritIncmp) {
-       this.ipCommCritHistPk = ipCommCritHistPk;
-       this.critCode = critCode;
-       this.critRev = critRev;
-       this.critDesc = critDesc;
-       this.aql = aql;
-       this.measurementReq = measurementReq;
-       this.critDate = critDate;
-       this.whoModified = whoModified;
-       this.specMin = specMin;
-       this.specMax = specMax;
-       this.target = target;
-       this.planCode = planCode;
-       this.units2 = units2;
-       this.firstarticle = firstarticle;
-       this.lotByLot = lotByLot;
-       this.classification = classification;
-       this.inspectionLevel = inspectionLevel;
-       this.percentQty = percentQty;
-       this.instMtsn = instMtsn;
-       this.skillLevel = skillLevel;
-       this.engineering = engineering;
-       this.rework = rework;
-       this.spcCritSn = spcCritSn;
-       this.attachmentGrp = attachmentGrp;
-       this.businessUnit = businessUnit;
-       this.defectLocation = defectLocation;
-       this.referenceLocation = referenceLocation;
-       this.accountability = accountability;
-       this.approvedBy = approvedBy;
-       this.dateApproved = dateApproved;
-       this.critStatus = critStatus;
-       this.attachmentGrpTemplate = attachmentGrpTemplate;
-       this.negativeTolerance = negativeTolerance;
-       this.bilateralTolerance = bilateralTolerance;
-       this.positiveTolerance = positiveTolerance;
-       this.measurementType = measurementType;
-       this.toleranceType = toleranceType;
-       this.preloadQtyType = preloadQtyType;
-       this.numberRowsPerPiece = numberRowsPerPiece;
-       this.attachmentGrpViewable = attachmentGrpViewable;
-       this.gdtPrimary = gdtPrimary;
-       this.gdtDescription = gdtDescription;
-       this.toolNumbersRequired = toolNumbersRequired;
-       this.minimumNumberToolsRequired = minimumNumberToolsRequired;
-       this.allowAttributeSpecs = allowAttributeSpecs;
-       this.requireRevision = requireRevision;
-       this.reviewCommentsMtsn = reviewCommentsMtsn;
-       this.isReviewTextRevised = isReviewTextRevised;
-       this.completedBy = completedBy;
-       this.dateCompleted = dateCompleted;
-       this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
-    }
+//    public IpCommCritHist(long ipCommCritHistPk, String measurementReq, String firstarticle, String lotByLot, String engineering, String rework, long attachmentGrp, String businessUnit, String accountability, String critStatus, long attachmentGrpTemplate, String measurementType, String toleranceType, String preloadQtyType, long attachmentGrpViewable, String toolNumbersRequired, String allowAttributeSpecs, String requireRevision, String isReviewTextRevised, String prvntIfPriorCritIncmp) {
+//        this.ipCommCritHistPk = ipCommCritHistPk;
+//        this.measurementReq = measurementReq;
+//        this.firstarticle = firstarticle;
+//        this.lotByLot = lotByLot;
+//        this.engineering = engineering;
+//        this.rework = rework;
+//        this.attachmentGrp = attachmentGrp;
+//        this.businessUnit = businessUnit;
+//        this.accountability = accountability;
+//        this.critStatus = critStatus;
+//        this.attachmentGrpTemplate = attachmentGrpTemplate;
+//        this.measurementType = measurementType;
+//        this.toleranceType = toleranceType;
+//        this.preloadQtyType = preloadQtyType;
+//        this.attachmentGrpViewable = attachmentGrpViewable;
+//        this.toolNumbersRequired = toolNumbersRequired;
+//        this.allowAttributeSpecs = allowAttributeSpecs;
+//        this.requireRevision = requireRevision;
+//        this.isReviewTextRevised = isReviewTextRevised;
+//        this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
+//    }
+//    public IpCommCritHist(long ipCommCritHistPk, String critCode, Long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String planCode, String units2, String firstarticle, String lotByLot, String classification, String inspectionLevel, Long percentQty, Long instMtsn, String skillLevel, String engineering, String rework, Long spcCritSn, long attachmentGrp, String businessUnit, String defectLocation, String referenceLocation, String accountability, String approvedBy, Date dateApproved, String critStatus, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String requireRevision, Long reviewCommentsMtsn, String isReviewTextRevised, String completedBy, Date dateCompleted, String prvntIfPriorCritIncmp) {
+//       this.ipCommCritHistPk = ipCommCritHistPk;
+//       this.critCode = critCode;
+//       this.critRev = critRev;
+//       this.critDesc = critDesc;
+//       this.aql = aql;
+//       this.measurementReq = measurementReq;
+//       this.critDate = critDate;
+//       this.whoModified = whoModified;
+//       this.specMin = specMin;
+//       this.specMax = specMax;
+//       this.target = target;
+//       this.planCode = planCode;
+//       this.units2 = units2;
+//       this.firstarticle = firstarticle;
+//       this.lotByLot = lotByLot;
+//       this.classification = classification;
+//       this.inspectionLevel = inspectionLevel;
+//       this.percentQty = percentQty;
+//       this.instMtsn = instMtsn;
+//       this.skillLevel = skillLevel;
+//       this.engineering = engineering;
+//       this.rework = rework;
+//       this.spcCritSn = spcCritSn;
+//       this.attachmentGrp = attachmentGrp;
+//       this.businessUnit = businessUnit;
+//       this.defectLocation = defectLocation;
+//       this.referenceLocation = referenceLocation;
+//       this.accountability = accountability;
+//       this.approvedBy = approvedBy;
+//       this.dateApproved = dateApproved;
+//       this.critStatus = critStatus;
+//       this.attachmentGrpTemplate = attachmentGrpTemplate;
+//       this.negativeTolerance = negativeTolerance;
+//       this.bilateralTolerance = bilateralTolerance;
+//       this.positiveTolerance = positiveTolerance;
+//       this.measurementType = measurementType;
+//       this.toleranceType = toleranceType;
+//       this.preloadQtyType = preloadQtyType;
+//       this.numberRowsPerPiece = numberRowsPerPiece;
+//       this.attachmentGrpViewable = attachmentGrpViewable;
+//       this.gdtPrimary = gdtPrimary;
+//       this.gdtDescription = gdtDescription;
+//       this.toolNumbersRequired = toolNumbersRequired;
+//       this.minimumNumberToolsRequired = minimumNumberToolsRequired;
+//       this.allowAttributeSpecs = allowAttributeSpecs;
+//       this.requireRevision = requireRevision;
+//       this.reviewCommentsMtsn = reviewCommentsMtsn;
+//       this.isReviewTextRevised = isReviewTextRevised;
+//       this.completedBy = completedBy;
+//       this.dateCompleted = dateCompleted;
+//       this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
+//    }
    
     public long getIpCommCritHistPk() {
         return this.ipCommCritHistPk;
@@ -610,6 +612,16 @@ public class IpCommCritHist  implements java.io.Serializable, IpCommCritIntfc{
     @Override
     public void setFrequency(Long frequency) {
         // do nothing    
+    }
+
+    @Override
+    public Long getMinimumDecimalPrecision() {
+        return this.minimumDecimalPrecision;
+    }
+
+    @Override
+    public void setMinimumDecimalPrecision(Long minDecimalPrecision) {
+        this.minimumDecimalPrecision = minDecimalPrecision;
     }
 }
 

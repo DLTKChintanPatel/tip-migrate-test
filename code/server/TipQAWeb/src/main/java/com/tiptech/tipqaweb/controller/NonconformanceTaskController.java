@@ -36,7 +36,7 @@ public class NonconformanceTaskController {
     
     @Autowired
     private RecordLockingService recordLockingService;        
-
+  
     @RequestMapping(value = "/loadNonconformanceTask", method = RequestMethod.PUT)
     public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(@RequestBody NonconformanceTaskLoadRequestDTO request){
         try{

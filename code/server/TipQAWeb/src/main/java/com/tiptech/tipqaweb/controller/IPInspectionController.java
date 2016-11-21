@@ -1,6 +1,8 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListRequestDTO;
@@ -10,6 +12,8 @@ import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
+import com.tiptech.tipqaservices.dto.IpToolUsageResponseDTO;
+import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.service.InspectionService;
@@ -23,7 +27,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.service.IpToolUsageService;
 import com.tiptech.tipqaservices.service.UserService;
+import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
@@ -47,7 +53,10 @@ public class IPInspectionController {
     
     @Autowired
     private UserService userService;
- 
+    
+    @Autowired
+    private IpToolUsageService ipToolUsageService;
+    
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
     public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req){
         InspectionResponseDTO inspectionResponseDTO = null;
@@ -188,4 +197,31 @@ public class IPInspectionController {
         return resp;
     }
 
+    @RequestMapping(value = "/IPInspection/saveTool", method = RequestMethod.PUT)
+    public IpToolUsageSaveResponseDTO ipSaveTool(@RequestBody IpToolUsageDTO req){
+        IpToolUsageSaveResponseDTO resp;
+        try {
+            resp = ipToolUsageService.saveTool(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new IpToolUsageSaveResponseDTO();
+            resp.setMessage("Service failed due to unexpected exception."); 
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;   
+    }
+    
+    @RequestMapping(value = "/IPInspection/deleteTool", method = RequestMethod.PUT)
+    public BaseDTO ipDeleteTool(@RequestBody IpToolUsageDTO req){
+        BaseDTO resp = new BaseDTO();
+        try {
+            ipToolUsageService.deleteTool(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new BaseDTO();
+            resp.setMessage("Service failed due to unexpected exception."); 
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;   
+    }
 }
