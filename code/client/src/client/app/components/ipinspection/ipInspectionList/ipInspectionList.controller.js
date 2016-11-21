@@ -8,6 +8,7 @@ class IpInspectionListController extends IpInspectionController {
         this.hidden = true;
         this.allSerialsHaveInspections = true;
         this.ipService = ipInspectionListService;
+        this.onHoldMessage = "Part on Hold";
         this.dataService = dataService;
 
         this.gridConfiguration = this.getGridConfiguration();;
@@ -15,6 +16,8 @@ class IpInspectionListController extends IpInspectionController {
         this.gridInstance = null;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
+        this.showOnHoldMessage = false; 
+        this.selectedPartOnHold = null;        
         
         this.isSerialized = super.getUser().getIsSerialized();
 
