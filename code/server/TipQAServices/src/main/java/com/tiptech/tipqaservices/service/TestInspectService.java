@@ -1,0 +1,110 @@
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import java.sql.Blob;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.springframework.beans.factory.annotation.Autowired;
+
+public class TestInspectService {
+    final static org.apache.logging.log4j.Logger logger = LogManager.getLogger(StandardDispController.class);    
+
+    @Autowired    
+    SnProcDAO snProcDAO;
+    @Autowired    
+    OperationDAO operationDAO;
+    @Autowired    
+    WorkOrderDAO workOrderDAO;
+    @Autowired    
+    DefectCodesDAO defectCodesDAO;
+    @Autowired    
+    ItemDAO itemDAO;
+    @Autowired
+    AttachmentsDAO attachmentsDAO;
+    @Autowired
+    StandardRemarkDAO standardRemarkDAO;
+    @Autowired 
+    OperationCustomPopupDAO operationCustomPopupDAO;
+    public TestInspectCreateSetupResponseDTO getTestInspectSetup(TestInspectCreateSetupRequestDTO requestDTO){
+
+        TestInspectCreateSetupResponseDTO responseDTO = null;
+        MemoService memoService = new MemoService();
+        responseDTO.setSnSetup(snProcDAO.getSnSetup(requestDTO.getBusinessUnit()));
+        responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit()));
+        responseDTO.setgWorkOrders(workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit()));
+        if("T".equals(responseDTO.getSnSetup().getShowItemMasterPartRev()) && responseDTO.getgWorkOrders().getPartNumber() != null){
+            GItemMaster itemMaster = itemDAO.getItemMaster(responseDTO.getgWorkOrders().getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+            responseDTO.setItemMasterPartRev(itemMaster.getPartRevision());
+        }
+        responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup()));
+        if("T".equals(responseDTO.getSnSetup().getUsingSpecInstructions())){
+            List<SnSpecInstructions> specInstList = snSpecInstDAO.getSpecInstructions(requestDTO.getWorkOrder(), responseDTO.getSnSetup().getSubstWorkOrder(), responseDTO.getgWorkOrders().getPartNumber(), responseDTO.getSnSetup().getSubstPartNumber(), requestDTO.getOperationCode(), responseDTO.getgWorkOrders().getPartRevision(), responseDTO.getSnSetup().getSubstPartRev(), requestDTO.getStepOrder(), requestDTO.getSubStepOrder());
+            boolean attachmentGrpFound = false;
+            boolean attachmentGrpViewableFound = false;
+            responseDTO.setSnSpecialInstructionText("");
+            for(SnSpecInstructions snSpecInstructions : specInstList){
+                
+                SpecInstructionsDTO specInst = new SpecInstructionsDTO();
+                specInst.setSpecInstSn(snSpecInstructions.getSpecInstSn());
+                specInst.setSpecInstRev(snSpecInstructions.getSpecInstRev());
+                responseDTO.getSpecialInstructions().Add(specInst);
+
+                MemoRequestDTO memoReq = new MemoRequestDTO();
+                memoReq.setModuleType("SN");
+                memoReq.setMtsn(snSpecInstructions.getSpecInstMtsn());
+                memoReq.setrStatus("A");
+                MemoResponseDTO memo = memoService.getMemoText(memoReq, requestDTO.getBusinessUnit());
+                responseDTO.setSnSpecialInstructionText(responseDTO.getSnSpecialInstructionText() + memo.getText() + "\n");
+                if(snSpecInstructions.getAttachmentGrp() > 0 && !attachmentGrpFound){
+                    attachmentGrpFound = true;
+                    responseDTO.setAttachmentGrp((Long) snSpecInstructions.getAttachmentGrp());
+                }
+                if(snSpecInstructions.getAttachmentGrpViewable() > 0 && !attachmentGrpViewableFound){
+                    attachmentGrpViewableFound = true;
+                    responseDTO.setAttachmentGrpViewable((Long) snSpecInstructions.getAttachmentGrpViewable());
+                }
+                AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+                tempRequest.setModuleType("SN");
+                tempRequest.setAttachmentGrp(responseDTO.getAttachmentGrpViewable());
+                tempRequest.setBusinessUnit(requestDTO.getBusinessUnit());
+                tempRequest.setrStatus(responseDTO.getgWorkOrders().getRStatus());
+                try {
+                    List<AttachmentResponseDTO> attachList;
+                    attachList = attachmentsDAO.getAttachmentList(tempRequest);
+                    tempRequest.setAtSn(attachList.get(0).getAtSn());
+                    tempRequest.setAtRev(attachList.get(0).getAtRev());
+                    AttachmentResponseDTO tempAttach = attachmentsDAO.getAttachment(tempRequest);
+                    responseDTO.setAttachment(tempAttach.getAttachment());
+                } catch (SQLException ex) {
+                    logger.error(ex.getMessage(), ex);
+                }
+            }            
+        }
+        if("Custom T/I Pop Up".equals(responseDTO.getOperation().getSnPopupType())){
+                responseDTO.setOperationCustomPopup(operationCustomPopupDAO.getOperationCustomPopup(requestDTO.getOperationCode(), requestDTO.getBusinessUnit()));
+            }
+        try {
+            responseDTO.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), "SN"));
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+        }
+        return responseDTO;
+    }
+}

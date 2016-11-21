@@ -6,12 +6,14 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.sql.JoinType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -63,4 +65,15 @@ public class DefectCodesDAO {
         return (GDefectCodes) cr.uniqueResult();
     }
     
+    public List<GDefectCodes> getDefectCodesSN(SnSetup snSetup){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDefectCodes.class, "gdefectcodes");
+        cr.add(Restrictions.eq("APPLIES_TO_SN", "T"));
+        if("T".equals(snSetup.getUseOperationToDefectRel())){
+            cr.createAlias("gdefectcodes.businessUnit", "businessUnit", JoinType.INNER_JOIN);
+            cr.createAlias("gdefectcodes.operationCode", "operationCode", JoinType.INNER_JOIN);
+        }
+    }
+
+
 }

@@ -1,0 +1,34 @@
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import com.tiptech.tipqaservices.service.TestInspectService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+
+public class TestInspectCreateController {
+    final static Logger logger = LogManager.getLogger(StandardDispController.class);    
+    
+    @Autowired
+    TestInspectService testInspectService;
+    
+    @RequestMapping(value = "/testInspect/getSetup", method = RequestMethod.PUT)
+    public TestInspectCreateSetupResponseDTO getSetup(@RequestBody TestInspectCreateSetupRequestDTO request){
+        TestInspectCreateSetupResponseDTO response;
+        try{
+            response = testInspectService.getTestInspectSetup(request);
+        }
+        catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new TestInspectCreateSetupResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+}
