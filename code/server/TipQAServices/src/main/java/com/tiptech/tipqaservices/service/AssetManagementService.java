@@ -121,36 +121,23 @@ public class AssetManagementService {
             if(tool.getCalDueDate() != null){
                 if(currentDate.after(tool.getCalDueDate())){
                     validationResult = "Calibration on this tool is due. Cannot Check Out/Check In/Record Tool Usage.";
-                }else{
-                    validationResult = validationService.validateAsset(req, tool);
-                    if (validationResult.isEmpty()) {
-                        resp.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                        resp.setToolNum(tool.getToolNum());
-                        resp.setToolNumDesc(tool.getToolNumDesc());
-                        resp.setCalDueDate(tool.getCalDueDate());
-                        resp.setGtStatusCode(tool.getGtStatusCode());
-                        resp.setGtype(tool.getGtype());
-                        resp.setStockRoom(tool.getStockRoom());
-                        resp.setToolCriticalityCode(tool.getToolCriticalityCode());
-                        resp.setPriority(tool.getPriority());
-                        resp.setStockRoomLocation(tool.getLocation());
-                    }
                 }   
-            }else{
-                 if (validationResult.isEmpty()) {
-                        resp.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                        resp.setToolNum(tool.getToolNum());
-                        resp.setToolNumDesc(tool.getToolNumDesc());
-                        resp.setCalDueDate(tool.getCalDueDate());
-                        resp.setGtStatusCode(tool.getGtStatusCode());
-                        resp.setGtype(tool.getGtype());
-                        resp.setStockRoom(tool.getStockRoom());
-                        resp.setToolCriticalityCode(tool.getToolCriticalityCode());
-                        resp.setPriority(tool.getPriority());
-                        resp.setStockRoomLocation(tool.getLocation());
-                    }
             }
-            
+            if (validationResult.isEmpty()){
+                validationResult = validationService.validateAsset(req, tool);
+            }
+            if (validationResult.isEmpty()) {
+                    resp.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    resp.setToolNum(tool.getToolNum());
+                    resp.setToolNumDesc(tool.getToolNumDesc());
+                    resp.setCalDueDate(tool.getCalDueDate());
+                    resp.setGtStatusCode(tool.getGtStatusCode());
+                    resp.setGtype(tool.getGtype());
+                    resp.setStockRoom(tool.getStockRoom());
+                    resp.setToolCriticalityCode(tool.getToolCriticalityCode());
+                    resp.setPriority(tool.getPriority());
+                    resp.setStockRoomLocation(tool.getLocation());
+            }     
         }
         
         if (!validationResult.isEmpty()) {
@@ -452,7 +439,7 @@ public class AssetManagementService {
         Date currentDBDate = dateUtils.getCurrentDBDate();
         GtToolUse gtToolUse = null; //new GtToolUse();
         Long mtsn;
-
+            
         //CheckOut=Insert
         if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE) {
             gtToolUse = new GtToolUse(); //assumes validation has been done otherwise we wouldn't be this far to insert another "O" record
@@ -461,7 +448,7 @@ public class AssetManagementService {
             gtToolUse.setOutDate(currentDBDate);
             gtToolUse.setOutLocation(asset.getStockRoomLocation());
             gtToolUse.setOutStockRoom(stockRoom);
-            
+            gtToolUse.setIssuedToLocation(asset.getLocationCode()); 
             mtsn = 0L; //we don't currently pass in toolUseOutMtsn, but we should default to 0 rather than null
             gtToolUse.setToolUseOutMtsn(mtsn);
         }
@@ -486,7 +473,6 @@ public class AssetManagementService {
             gtToolUse.setInDate(currentDBDate);
             gtToolUse.setInLocation(asset.getStockRoomLocation());
             gtToolUse.setInStockRoom(stockRoom);
-            gtToolUse.setOutLocation(asset.getLocationCode()); 
             mtsn = 0L;
             if (!isNullorEmpty(asset.getCheckInComment())) {
                 mtsn = memoService.saveMemo("GT", asset.getBusinessUnit(), asset.getCheckInComment(), mtsn);  

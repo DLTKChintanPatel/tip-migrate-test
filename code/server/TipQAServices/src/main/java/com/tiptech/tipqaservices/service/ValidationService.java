@@ -83,7 +83,7 @@ public class ValidationService {
     private static final String REQUIRED = "The %s field requires a value.";
 
     private static final String CHK_TOOL_AVAILAIBLE = "Tool %s has been %s by employee %s. Please select a new tool.";
-    private static final String CHK_TOOL_AVAILAIBLE_EMP = "Tool %s has been checked out by employee %s.";
+    private static final String CHK_TOOL_AVAILAIBLE_EMP = "Tool %s has been checked in by employee %s.";
     private static final String VALIDATE_PREVENT_USAGE = "Tool %s is currently set to a status which is marked as Prevent Usage. Cannot check out.";
     private static final String VALIDATE_RECALCDUE_DATE = "For the tool number %s based on tool status settings, the system will recalculate calibration due date(s).";
     private static final String VALIDATE_FAILED_CALIBRATION = "The tool number %s have failed calibration inspection. Due to GT type setup, the tool(s) cannot be used for transaction processing at this time";
