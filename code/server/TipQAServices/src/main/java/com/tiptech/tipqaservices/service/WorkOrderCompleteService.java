@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -40,6 +41,9 @@ public class WorkOrderCompleteService {
     @Autowired
     TransactionDAO transactionDAO;
     
+    @Autowired
+    private SnSetupDAO snSetupDAO;
+    
     private static final String TRUE_FLAG = "T";
 
     final static Logger logger = LogManager.getLogger(WorkOrderCompleteService.class);
@@ -59,7 +63,7 @@ public class WorkOrderCompleteService {
 
         WorkOrderCompleteResponse workOrderCompleteResponse = new WorkOrderCompleteResponse();
 
-        SnSetup snSetup = itemDAO.getSnSetup(workOrderCompleteRequest.getBusinessUnit());
+        SnSetup snSetup = snSetupDAO.getSnSetup(workOrderCompleteRequest.getBusinessUnit());
         defaultScrapOperation = snSetup.getDfltScrapOpCode();
 
         GWorkOrders gWorkOrders = (GWorkOrders) workOrderDAO.getGWorkOrder(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());

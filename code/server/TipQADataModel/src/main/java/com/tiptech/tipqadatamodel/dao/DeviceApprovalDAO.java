@@ -106,22 +106,6 @@ public class DeviceApprovalDAO {
         return snLowerLevel;        
     }
     
-    public SnSetup getSnSetup(String businessUnit) {
-        StringBuilder sb = new StringBuilder(200);
-        sb.append("SELECT * ");
-        sb.append("from SN_SETUP  ");
-        sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
-        sb.append("and SNSETUP_SN = (select Max(SNSETUP_SN)  ");
-        sb.append("        	      from SN_SETUP  ");
-        sb.append("		     where BUSINESS_UNIT = :BUSINESS_UNIT) ");
-
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.addEntity(SnSetup.class);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        return (SnSetup) query.uniqueResult();
-    }
-
 //SELECT ncsn, operation_code, step_order, step_order_sub, nc_type, nc_type_rev, work_order, nc_date_cls, nc_pn, ncnumber, nc_status, 
 //nc_who_resp, business_unit from nonconform n
 //where (ncsn in (select ncsn from nc_serial_master nsm
