@@ -9,14 +9,13 @@ class TestInspectListController extends TestInspectController {
 
         super('testInspectList', dataService, $state, $q, $stateParams, true, $scope);
         this.ipService = testInspectListService;
-
         this.partOnHold = false;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
         this.userHasSkillLevel = false;
         this.results = null;
         this.disabledMessage = null;
-        this.gridConfiguration = getGridConfiguration();
+        this.gridConfiguration = this.getGridConfiguration();
         this.activate();
 }
 
@@ -24,17 +23,17 @@ activate(){
     super.activate();    
         
         this.getGridAndData()
-            .then(hasMoreThanOne => {                
+            .then(hasMoreThanOne => {    
                 $log.info('TestInspectListController', hasMoreThanOne);
-                    $log.info('selecting row ', this.results.testList[0]);
-                    this.gridInstance.selectRows(this.results.testList[0]);
+                //    $log.info('selecting row ', this.results.testInspectList[0]);
+                //    this.gridInstance.selectRows(this.results.testInspectList[0]);
             });
     }
 
     getGridConfiguration() {
         let gridConfiguration = {
             bindingOptions: {
-                dataSource: 'vm.results.testList'
+                dataSource: 'vm.results.testInspectList'
             },
             allowColumnReordering: true,
             allowColumnResizing: true,
@@ -77,29 +76,30 @@ activate(){
             },
             onSelectionChanged: (selectedItems) => {
                 $log.info('onSelectionChanged');
-                var data = selectedItems.selectedRowsData[0];
-                this.selectedPartNumber = data.partNumber;
-                this.selectedDescription = data.partDesc;
-                this.selectedPartOnHold = data.partOnHold ? data.partOnHold : false;
-                this.userHasSkillLevel = data.userHasSkillLevel ? data.userHasSkillLevel : false;
+            },
+            wordWrapEnabled: true
+        };
+        return gridConfiguration;
+    }
 
-                if (this.userHasSkillLevel){
+    getGridAndData() {
+        let parms = this.setQueryParms({data: ""});
+        return this.ipService.getTestInspectionListing(parms)
+            .then(data => {
+                $log.info('Received: ', data);
+                this.results = data;
+                this.selectedPartNumber = data.partNumber;
+                this.selectedDescription = data.partDescription;
+                this.selectedPartOnHold = data.partOnHold;
+                this.userHasSkillLevel = data.userHasSkillLevel;
+
+                if (!this.userHasSkillLevel){
                     this.disabledMessage = "Skill not assigned";
                 } else if (this.selectedPartOnHold){
                     this.disabledMessage = "Part on hold";
                 }
-            },
-            wordWrapEnabled: true
-        };
-        return gridConfiguration();
-    }
 
-    getGridAndData() {
-        return this.ipService.getTestInspectionListing()
-            .then(data => {
-                $log.info('Received: ', data);
-                this.results = data;
-                return (this.hasMoreThanOneRow(data.testList));
+                return (this.hasMoreThanOneRow(data.testInspectList));
             });
     }
     navToTestInspectDetail(data, autoNavigated) {

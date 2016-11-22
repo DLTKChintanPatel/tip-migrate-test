@@ -27,7 +27,7 @@ class IpInspectionListController extends IpInspectionController {
         };
          this.dataService.getOperation(operationRequestDTO).then(response => {
              if (response.data.launchExternalType === 'S') {
-                $state.go('app.testinspect.testinspectlist', { data: response.data });
+                $state.go('app.testinspect.testinspectlist');
             } else {
                 this.activate();
             }

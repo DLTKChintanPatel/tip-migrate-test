@@ -181,8 +181,9 @@ class DataService {
     }
     getOperation(qryParms) {
         return this.doPut('getOperationCode', qryParms);
-    }    getTestInspectList(qryParms){
-        return this.doPut('/testinspect/gettestinspectlist', qryParms);
+    }    
+    getTestInspectList(qryParms){
+        return this.doPut('testinspect/gettestinspectlist', qryParms);
     }
     checkTcLlDups(qryParms) {
         return this.doPut('traceableConfiguration/checkDupSNPNinLL', qryParms);
