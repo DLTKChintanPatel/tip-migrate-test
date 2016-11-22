@@ -10,7 +10,7 @@ import com.fasterxml.jackson.databind.SerializerProvider;
 
 import org.springframework.stereotype.Component;
 
-@Component
+@Component(value = "JsonDateSerializer")
 public class JsonDateSerializer extends JsonSerializer<Date>{
     private static final SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");  //"yyyy/MM/dd"
     @Override
