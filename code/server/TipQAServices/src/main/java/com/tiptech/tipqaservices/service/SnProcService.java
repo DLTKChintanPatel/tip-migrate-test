@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
@@ -48,6 +49,8 @@ public class SnProcService {
     DateUtils dateUtils;
     @Autowired
     BusinessUnitDAO businessUnitDAO;
+    @Autowired
+    SnSetupDAO snSetupDAO;
        
     private SnSetup snSetup;
     private Boolean inspectionOperation;    
@@ -85,7 +88,7 @@ public class SnProcService {
     }
     
     private void initializeSetup(SnProcRequestDTO aRequest){
-        snSetup = snProcDAO.getSnSetup(aRequest.getBusinessUnit());
+        snSetup = snSetupDAO.getSnSetup(aRequest.getBusinessUnit());
         gBusinessUnit = businessUnitDAO.getGBusinessUnit(aRequest.getBusinessUnit());
         activateOutSnAssignments = "T".equals(gBusinessUnit.getActivateOutSnAssignments());
         activateOutboundTestInsp = "T".equals(gBusinessUnit.getActivateOutboundIpInspect());

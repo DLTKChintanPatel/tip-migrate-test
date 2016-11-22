@@ -1,7 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ViewConfigurationDAO;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqaservices.dto.ViewConfigurationRequestDTO;
@@ -18,7 +18,7 @@ public class ViewConfigurationService {
     private ViewConfigurationDAO viewConfigurationDAO;
     
     @Autowired
-    private ItemDAO itemDAO;
+    private SnSetupDAO snSetupDAO;
     
     public ViewConfigurationResponseDTO viewConfiguration(ViewConfigurationRequestDTO request) throws Exception{
         String businessUnit = request.getBusinessUnit();
@@ -31,7 +31,7 @@ public class ViewConfigurationService {
         if ("".equals(serialNumber)) serialNumber = null;
         if ("".equals(workOrder)) workOrder = null;
         Boolean includeNCs = request.getIncludeNCs();
-        SnSetup snSetup = itemDAO.getSnSetup(businessUnit);
+        SnSetup snSetup = snSetupDAO.getSnSetup(businessUnit);
         String snUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
         String substWorkOrder = snSetup.getSubstWorkOrder();
         String showAllNcViewConfig = snSetup.getShowAllNcViewConfig();

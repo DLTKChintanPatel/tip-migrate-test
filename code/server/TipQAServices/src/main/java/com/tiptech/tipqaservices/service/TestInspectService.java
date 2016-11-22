@@ -5,7 +5,7 @@ import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.OperationCustomPopupDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
-import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -31,7 +31,7 @@ import org.springframework.stereotype.Service;
 public class TestInspectService {  
 
     @Autowired    
-    SnProcDAO snProcDAO;
+    SnSetupDAO snSetupDAO;
     
     @Autowired    
     OperationDAO operationDAO;
@@ -63,7 +63,7 @@ public class TestInspectService {
 
         TestInspectCreateSetupResponseDTO responseDTO = new TestInspectCreateSetupResponseDTO();
         MemoService memoService = new MemoService();
-        responseDTO.setSnSetup(snProcDAO.getSnSetup(requestDTO.getBusinessUnit()));
+        responseDTO.setSnSetup(snSetupDAO.getSnSetup(requestDTO.getBusinessUnit()));
         responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit()));
         responseDTO.setgWorkOrders(workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit()));
         if("T".equals(responseDTO.getSnSetup().getShowItemMasterPartRev()) && responseDTO.getgWorkOrders().getPartNumber() != null){

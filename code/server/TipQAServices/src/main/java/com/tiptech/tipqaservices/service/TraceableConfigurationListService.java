@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -66,6 +67,9 @@ public class TraceableConfigurationListService {
     @Autowired
     private DateUtils dateUtils;
 
+    @Autowired
+    private SnSetupDAO snSetupDAO;
+
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(TraceableConfigurationListRequestDTO request) throws Exception {
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
@@ -101,7 +105,7 @@ public class TraceableConfigurationListService {
 
     public TraceableConfigurationSetupResponseDTO getTraceableConfigurationSetup(TraceableConfigurationSetupRequestDTO reqDTO) {
         TraceableConfigurationSetupResponseDTO respDTO = new TraceableConfigurationSetupResponseDTO();
-        SnSetup snSetup = itemDAO.getSnSetup(reqDTO.getBusinessUnit());
+        SnSetup snSetup = snSetupDAO.getSnSetup(reqDTO.getBusinessUnit());
         if(snSetup != null) {
             respDTO.setLockULConfgCmnt(snSetup.getLockUlConfgCmnt());
             respDTO.setSubstWorkOrder(snSetup.getSubstWorkOrder());

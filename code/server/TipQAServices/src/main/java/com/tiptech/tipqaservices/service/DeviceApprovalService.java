@@ -1,6 +1,7 @@
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
@@ -53,6 +54,8 @@ public class DeviceApprovalService {
     private DateUtils dateUtils;
     @Autowired
     private ItemMasterHoldService itemMasterHoldService;
+    @Autowired
+    private SnSetupDAO snSetupDAO;
 
     final static Logger logger = LogManager.getLogger(DeviceApprovalService.class);
 
@@ -218,7 +221,7 @@ public class DeviceApprovalService {
         //  if this can be approved or there are warnings
         if (responseDTO.getDeviceHistoryExists() &&
                 !responseDTO.getDeviceApproved()) {
-            snSetup = deviceApprovalDAO.getSnSetup(businessUnit);
+            snSetup = snSetupDAO.getSnSetup(businessUnit);
             snUniquePartSerial = Objects.equals(snSetup.getSnUniqueOrSnPn(), "P");
             invokeTrace = Objects.equals(snSetup.getInvokeTraceControlDevice(), "T");
             removeFailChainChildRecs = Objects.equals(snSetup.getRemoveFailChainChildRecs(), "T");
