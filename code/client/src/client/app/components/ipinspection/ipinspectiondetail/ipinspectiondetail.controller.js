@@ -803,7 +803,6 @@ class IpinspectiondetailController extends IpInspectionController{
                 rowData.isSuppressedCriteriaClearing = false; 
                 
             this.processResultsRemarks(rowData); 
-
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
             //rowData = angular.merge({}, saveChecks, rowData);  //set some defaults. 
@@ -2172,7 +2171,7 @@ class IpinspectiondetailController extends IpInspectionController{
             }, 250);
         }
         if (!this.recordIsViewOnly) {
-            this.saveInspectionRowRequestDTO.isSaving = true;
+            this.saveInspectionRowRequestDTO.isSaving = false;
             const hideLoadPanel = true;
             this.saveRow(ourRow.currentRow, hideLoadPanel, false).then(result => {
                 this.saveInspectionRowRequestDTO.isSaving = false;
