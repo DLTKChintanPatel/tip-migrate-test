@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
  * @author Niraj
  */
 
-@Component
+@Component(value = "RestLogoutHandler")
 public class RestLogoutHandler extends SimpleUrlLogoutSuccessHandler {
  
     @Override

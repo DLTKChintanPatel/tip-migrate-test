@@ -24,7 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author mwi
  */
 
-@Repository
+@Repository(value = "DispositionCodesDAO")
 @Transactional
 public class DispositionCodesDAO {
     @Autowired

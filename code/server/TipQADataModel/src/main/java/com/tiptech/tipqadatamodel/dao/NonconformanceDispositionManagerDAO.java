@@ -24,7 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author mwi
  */
 
-@Repository
+@Repository(value = "NonconformanceDispositionManagerDAO")
 @Transactional
 public class NonconformanceDispositionManagerDAO extends BaseDAO {
     
