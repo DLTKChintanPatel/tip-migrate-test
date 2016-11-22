@@ -65,14 +65,14 @@ public class TestInspectService {
         MemoService memoService = new MemoService();
         responseDTO.setSnSetup(snProcDAO.getSnSetup(requestDTO.getBusinessUnit()));
         responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit()));
-        responseDTO.setGWorkOrders(workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit()));
-        if("T".equals(responseDTO.getSnSetup().getShowItemMasterPartRev()) && responseDTO.getGWorkOrders().getPartNumber() != null){
-            GItemMaster itemMaster = itemDAO.getItemMaster(responseDTO.getGWorkOrders().getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+        responseDTO.setgWorkOrders(workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit()));
+        if("T".equals(responseDTO.getSnSetup().getShowItemMasterPartRev()) && responseDTO.getgWorkOrders().getPartNumber() != null){
+            GItemMaster itemMaster = itemDAO.getItemMaster(responseDTO.getgWorkOrders().getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
             responseDTO.setItemMasterPartRev(itemMaster.getPartRevision());
         }
         responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup()));
         if("T".equals(responseDTO.getSnSetup().getUsingSpecInstructions())){
-            List<SnSpecInstructions> specInstList = snSpecInstDAO.getSpecInstructions(requestDTO.getWorkOrder(), responseDTO.getSnSetup().getSubstWorkOrder(), responseDTO.getGWorkOrders().getPartNumber(), responseDTO.getSnSetup().getSubstPartNumber(), requestDTO.getOperationCode(), responseDTO.getGWorkOrders().getPartRevision(), responseDTO.getSnSetup().getSubstPartRev(), requestDTO.getStepOrder(), requestDTO.getSubStepOrder(), requestDTO.getBusinessUnit());
+            List<SnSpecInstructions> specInstList = snSpecInstDAO.getSpecInstructions(requestDTO.getWorkOrder(), responseDTO.getSnSetup().getSubstWorkOrder(), responseDTO.getgWorkOrders().getPartNumber(), responseDTO.getSnSetup().getSubstPartNumber(), requestDTO.getOperationCode(), responseDTO.getgWorkOrders().getPartRevision(), responseDTO.getSnSetup().getSubstPartRev(), requestDTO.getStepOrder(), requestDTO.getSubStepOrder(), requestDTO.getBusinessUnit());
             boolean attachmentGrpFound = false;
             boolean attachmentGrpViewableFound = false;
             responseDTO.setSnSpecialInstructionText("");
@@ -101,7 +101,7 @@ public class TestInspectService {
                 tempRequest.setModuleType("SN");
                 tempRequest.setAttachmentGrp(responseDTO.getAttachmentGrpViewable());
                 tempRequest.setBusinessUnit(requestDTO.getBusinessUnit());
-                tempRequest.setrStatus(responseDTO.getGWorkOrders().getRStatus());
+                tempRequest.setrStatus(responseDTO.getgWorkOrders().getRStatus());
                 try {
                     List<AttachmentResponseDTO> attachList;
                     attachList = attachmentsDAO.getAttachmentList(tempRequest);

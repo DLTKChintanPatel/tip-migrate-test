@@ -15,10 +15,10 @@ public class OperationCustomPopupDAO extends BaseDAO{
     
     public GOperationCustomPopup getOperationCustomPopup(String operationCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnSpecInstructions.class);
+        Criteria cr = session.createCriteria(GOperationCustomPopup.class);
 
-        cr.add(Restrictions.eq("OPERATION_CODE", operationCode));
-        cr.add(Restrictions.eq("BUSINESS_UNIT", businessUnit));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit)); 
         
         return (GOperationCustomPopup) cr.uniqueResult();
     }

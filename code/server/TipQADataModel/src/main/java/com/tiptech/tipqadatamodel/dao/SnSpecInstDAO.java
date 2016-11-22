@@ -20,18 +20,18 @@ public class SnSpecInstDAO extends BaseDAO{
     public List<SnSpecInstructions> getSpecInstructions(String workOrder, String substWorkOrder, String partNumber, String substPartNumber, String operationCode, String partRev, String substPartRev, Long stepOrder, Long subStepOrder, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnSpecInstructions.class);
-        cr.add(Restrictions.eq("OPERATION_CODE", operationCode));
-        cr.add(Restrictions.in("PART_NUMBER", new String[]{partNumber, substPartNumber}));
-        cr.add(Restrictions.in("WORK_ORDER", new String[]{workOrder, substWorkOrder}));
-        cr.add(Restrictions.eq("BUSINESS_UNIT", businessUnit));
-        cr.add(Restrictions.in("PART_REVISION", new String[]{partRev, substPartRev}));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.in("partNumber", new String[]{partNumber, substPartNumber}));
+        cr.add(Restrictions.in("workOrder", new String[]{workOrder, substWorkOrder}));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("partRevision", new String[]{partRev, substPartRev}));
         if (stepOrder != null) {
-          cr.add(Restrictions.eq("STEP_ORDER", stepOrder));
+          cr.add(Restrictions.eq("stepOrder", stepOrder));
         }
         if (subStepOrder != null) {
-          cr.add(Restrictions.eq("STEP_ORDER_SUB", subStepOrder));
+          cr.add(Restrictions.eq("stepOrderSub", subStepOrder));
         }
-        cr.addOrder(Order.asc("SPEC_INST_ORDER"));
+        cr.addOrder(Order.asc("specInstOrder"));
         return cr.list();
     }
 }

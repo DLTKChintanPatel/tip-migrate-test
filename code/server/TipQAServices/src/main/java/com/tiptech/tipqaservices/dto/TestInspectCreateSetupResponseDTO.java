@@ -10,19 +10,19 @@ import com.tiptech.tipqadatamodel.dto.StandardRemarkDTO;
 import java.util.List;
 
 public class TestInspectCreateSetupResponseDTO extends BaseDTO {
-private SnSetup snSetup;
-private GOperation operation;
-private GOperationCustomPopup operationCustomPopup;
-private GWorkOrders gWorkOrders;
-private String itemMasterPartRev;
-private List<GDefectCodes> defectCodeList;
-private List<StandardRemarkDTO> standardRemarksList;
-private List<SpecInstructionsDTO> specialInstructions;
-private String specialInstructionText;
-private Long attachmentGrp;
-private Long attachmentGrpViewable;
-private byte[] attachment;
-private String snSpecialInstructionText;
+    private SnSetup snSetup;
+    private GOperation operation;
+    private GOperationCustomPopup operationCustomPopup;
+    private GWorkOrders gWorkOrders;
+    private String itemMasterPartRev;
+    private List<GDefectCodes> defectCodeList;
+    private List<StandardRemarkDTO> standardRemarksList;
+    private List<SpecInstructionsDTO> specialInstructions;
+    private String specialInstructionText;
+    private Long attachmentGrp;
+    private Long attachmentGrpViewable;
+    private byte[] attachment;
+    private String snSpecialInstructionText;
 
     public SnSetup getSnSetup() {
         return snSetup;
@@ -40,20 +40,20 @@ private String snSpecialInstructionText;
         this.operation = operation;
     }
 
-    public GWorkOrders getGWorkOrders() {
-        return gWorkOrders;
-    }
-
-    public void setGWorkOrders(GWorkOrders gWorkOrders) {
-        this.gWorkOrders = gWorkOrders;
-    }
-
     public GOperationCustomPopup getOperationCustomPopup() {
         return operationCustomPopup;
     }
 
     public void setOperationCustomPopup(GOperationCustomPopup operationCustomPopup) {
         this.operationCustomPopup = operationCustomPopup;
+    }
+
+    public GWorkOrders getgWorkOrders() {
+        return gWorkOrders;
+    }
+
+    public void setgWorkOrders(GWorkOrders gWorkOrders) {
+        this.gWorkOrders = gWorkOrders;
     }
 
     public String getItemMasterPartRev() {
@@ -127,4 +127,6 @@ private String snSpecialInstructionText;
     public void setSnSpecialInstructionText(String snSpecialInstructionText) {
         this.snSpecialInstructionText = snSpecialInstructionText;
     }
+
+    
 }
