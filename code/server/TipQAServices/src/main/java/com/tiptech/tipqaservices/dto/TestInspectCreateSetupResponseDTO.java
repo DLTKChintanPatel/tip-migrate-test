@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardRemarkDTO;
+import java.util.ArrayList;
 import java.util.List;
 
 public class TestInspectCreateSetupResponseDTO extends BaseDTO {
@@ -24,6 +25,12 @@ public class TestInspectCreateSetupResponseDTO extends BaseDTO {
     private byte[] attachment;
     private String snSpecialInstructionText;
 
+    public TestInspectCreateSetupResponseDTO(){
+        defectCodeList = new ArrayList<>();
+        standardRemarksList = new ArrayList<>();
+        specialInstructions = new ArrayList<>();
+    }
+    
     public SnSetup getSnSetup() {
         return snSetup;
     }

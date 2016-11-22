@@ -2,7 +2,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
@@ -18,7 +17,8 @@ public class OperationCustomPopupDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GOperationCustomPopup.class);
 
         cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit)); 
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
         
         return (GOperationCustomPopup) cr.uniqueResult();
     }

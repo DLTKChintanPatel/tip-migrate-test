@@ -25,12 +25,14 @@ public class SnSpecInstDAO extends BaseDAO{
         cr.add(Restrictions.in("workOrder", new String[]{workOrder, substWorkOrder}));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.in("partRevision", new String[]{partRev, substPartRev}));
-        if (stepOrder != null) {
-          cr.add(Restrictions.eq("stepOrder", stepOrder));
-        }
-        if (subStepOrder != null) {
-          cr.add(Restrictions.eq("stepOrderSub", subStepOrder));
-        }
+        cr.add(Restrictions.or(
+                Restrictions.isNull("stepOrder"),
+                Restrictions.eq("stepOrder", stepOrder)
+            ));
+        cr.add(Restrictions.or(
+                Restrictions.isNull("stepOrderSub"),
+                Restrictions.eq("stepOrderSub", subStepOrder)
+            ));
         cr.addOrder(Order.asc("specInstOrder"));
         return cr.list();
     }

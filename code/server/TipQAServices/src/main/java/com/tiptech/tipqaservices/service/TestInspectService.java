@@ -20,6 +20,7 @@ import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
 import java.sql.SQLException;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -72,7 +73,7 @@ public class TestInspectService {
         }
         responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup()));
         if("T".equals(responseDTO.getSnSetup().getUsingSpecInstructions())){
-            List<SnSpecInstructions> specInstList = snSpecInstDAO.getSpecInstructions(requestDTO.getWorkOrder(), responseDTO.getSnSetup().getSubstWorkOrder(), responseDTO.getgWorkOrders().getPartNumber(), responseDTO.getSnSetup().getSubstPartNumber(), requestDTO.getOperationCode(), responseDTO.getgWorkOrders().getPartRevision(), responseDTO.getSnSetup().getSubstPartRev(), requestDTO.getStepOrder(), requestDTO.getSubStepOrder(), requestDTO.getBusinessUnit());
+            List<SnSpecInstructions> specInstList = snSpecInstDAO.getSpecInstructions(requestDTO.getWorkOrder(), responseDTO.getSnSetup().getSubstWorkOrder(), responseDTO.getgWorkOrders().getPartNumber(), responseDTO.getSnSetup().getSubstPartNumber(), requestDTO.getOperationCode(), responseDTO.getgWorkOrders().getPartRevision(), responseDTO.getSnSetup().getSubstPartRevSpecInst(), requestDTO.getStepOrder(), requestDTO.getSubStepOrder(), requestDTO.getBusinessUnit());
             boolean attachmentGrpFound = false;
             boolean attachmentGrpViewableFound = false;
             responseDTO.setSnSpecialInstructionText("");
@@ -82,7 +83,7 @@ public class TestInspectService {
                 specInst.setSpecInstSn(snSpecInstructions.getSpecInstSn());
                 specInst.setSpecInstRev(snSpecInstructions.getSpecInstRev());
                 responseDTO.getSpecialInstructions().add(specInst);
-
+                
                 MemoRequestDTO memoReq = new MemoRequestDTO();
                 memoReq.setModuleType("SN");
                 memoReq.setMtsn(snSpecInstructions.getSpecInstMtsn());
