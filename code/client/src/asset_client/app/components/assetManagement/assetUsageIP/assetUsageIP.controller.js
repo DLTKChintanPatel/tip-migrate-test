@@ -249,7 +249,7 @@ class AssetUsageIPController extends AssetManagementController {
 
         result['columns'] = this.assetUsageIPService.getAssetUsageIPColumns();
         result['selection'] = {mode: 'single'}               
-        result['paging'] = {pageSize: 5}
+        result['paging'] = {pageSize: 6}
         result['searchPanel'] = {visible: true, placeholder: 'Type to search...', width: 200}
         result['columnChooser'] = {enabled: true}
         result['height'] = 251

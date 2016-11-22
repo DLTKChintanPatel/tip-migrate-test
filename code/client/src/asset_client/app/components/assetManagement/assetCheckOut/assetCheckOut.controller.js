@@ -237,7 +237,7 @@ class AssetCheckOutController extends AssetManagementController {
 
         result['columns'] = this.assetCheckOutService.getAssetCheckOutColumns();
         result['selection'] = {mode: 'single'}               
-        result['paging'] = {pageSize: 7}
+        result['paging'] = {pageSize: 9}
         result['searchPanel'] = {visible: true, placeholder: 'Type to search...', width: 200}
         result['columnChooser'] = {enabled: true}
         result['height'] = 322
