@@ -163,7 +163,7 @@ class AssetUsageWOController extends AssetManagementController {
             let saveAsset = {};
             saveAsset.workOrder = angular.uppercase(asset.workOrder);
             saveAsset.toolNum = asset.toolNum;
-            saveAsset.operation = asset.operation;
+            saveAsset.operation = asset.operationCode;
             saveAsset.stepOrder = asset.stepOrder;
             saveAsset.stepOrderSub = asset.stepOrderSub;
             saveAsset.businessUnit = businessUnit;
