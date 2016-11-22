@@ -140,6 +140,8 @@ class AppController extends ComponentController {
                 console.log(self.dataService.getUser().getUserData());
                 self.setHeaderFooterInfo();
                 super.updateUserData(this.newBU);
+                $state.go("app.assetmanagement.assethome");
+                $('#updateLocation, #checkOut, #checkIn, #toolUsageWorkOrder, #toolUsageWorkOrder').removeClass('active');
             });
             $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
             $('#woList').addClass('active');

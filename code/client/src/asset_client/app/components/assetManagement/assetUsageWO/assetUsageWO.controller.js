@@ -204,6 +204,7 @@ class AssetUsageWOController extends AssetManagementController {
     };
 
     activate() {
+        $('#changeBU').attr('disabled',false);
         this.vari = this.dataService.returnLanguage();
         this.$scope.$parent.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
