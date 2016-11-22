@@ -507,7 +507,7 @@ public class ValidationService {
     }
 
     //mob 11/1/2016 #30249
-    public String validateAsset(AssetRequestDTO asset, GtMaster tool) throws InstantiationException, IllegalAccessException, SQLException {
+    public String validateAsset(AssetRequestDTO asset, GtMaster tool) throws InstantiationException, IllegalAccessException, SQLException, Exception {
         ResultAndMessage resultPair;
         StringBuilder sb = new StringBuilder();
         List<ResultAndMessage> resultPairs;
@@ -518,7 +518,7 @@ public class ValidationService {
         /** TODO!!!  How do we get Master Business Unit? */
         GtType gtType = toolDAO.getGtType(toolType, asset.getBusinessUnit(), null /*asset.getMasetBusinessUnit()*/);
 	
-        resultPair = validateAssetEmployee(asset, gtType);
+        resultPair = validateAssetEmployee(asset, gtType, toolType);
         if (!resultPair.isSuccessful) {
             return resultPair.message;
         }
@@ -798,7 +798,7 @@ public class ValidationService {
        return acIds;
     }
     
-    private ResultAndMessage validateAssetEmployee(AssetRequestDTO asset, GtType gtType) {
+    private ResultAndMessage validateAssetEmployee(AssetRequestDTO asset, GtType gtType, String toolType) throws Exception {
         ResultAndMessage resultPair = new ResultAndMessage();
         AcIds acIds = null;
         
@@ -811,32 +811,36 @@ public class ValidationService {
             requesting = providedLoginid;
         }
         
-        
-        if ("T".equals(gtType.getEmployeeValidateTrans())) {
-            acIds = validateLoginid(requesting, resultPair);
-            
-            if (!resultPair.isSuccessful) {
-                requesting = requesting.substring(3); //GE's employee bar codes may have 3 char appended, so try again.
+        if(gtType == null){ 
+            throw new Exception("No GT types available for the business unit "+ asset.getBusinessUnit() + " and "+"tool type " + toolType);
+        }else{
+            if ("T".equals(gtType.getEmployeeValidateTrans())) {
                 acIds = validateLoginid(requesting, resultPair);
-            }
-            
-            if (!resultPair.isSuccessful) {
-                resultPair.message = VALIDATE_REQUESTING_EMPLOYEE;
-            }
+
+                if (!resultPair.isSuccessful) {
+                        requesting = requesting.substring(3); //GE's employee bar codes may have 3 char appended, so try again.
+                        acIds = validateLoginid(requesting, resultPair);
+                    }
+
+                    if (!resultPair.isSuccessful) {
+                        resultPair.message = VALIDATE_REQUESTING_EMPLOYEE;
+                    }
+                }
+
+                if (resultPair.isSuccessful && "T".equals(gtType.getPromptPasswd()) && (!requesting.equalsIgnoreCase(providedLoginid))) {           
+                    String providedPassword = asset.getRequestingPassword();
+                    if (isNullorEmpty(providedPassword)) {
+                        resultPair.isSuccessful = false;
+                        resultPair.message = VALIDATE_PASSWORD_REQUIRED;
+                    } else {
+                        if (!userService.validate(providedPassword, acIds.getLoginid(), acIds)) {
+                            resultPair.isSuccessful = false;
+                            resultPair.message = VALIDATE_PASSWORD;
+                        }    
+                    }    
+                }      
         }
         
-        if (resultPair.isSuccessful && "T".equals(gtType.getPromptPasswd()) && (!requesting.equalsIgnoreCase(providedLoginid))) {           
-            String providedPassword = asset.getRequestingPassword();
-            if (isNullorEmpty(providedPassword)) {
-                resultPair.isSuccessful = false;
-                resultPair.message = VALIDATE_PASSWORD_REQUIRED;
-            } else {
-                if (!userService.validate(providedPassword, acIds.getLoginid(), acIds)) {
-                    resultPair.isSuccessful = false;
-                    resultPair.message = VALIDATE_PASSWORD;
-                }    
-            }    
-        }      
 
         return resultPair;
     }

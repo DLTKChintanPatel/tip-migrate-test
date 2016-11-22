@@ -109,7 +109,7 @@ public class AssetManagementService {
      * @throws java.lang.IllegalAccessException
      * @throws java.sql.SQLException
      */
-    public AssetResponseDTO getAsset(AssetRequestDTO req) throws InstantiationException, IllegalAccessException, SQLException {
+    public AssetResponseDTO getAsset(AssetRequestDTO req) throws InstantiationException, IllegalAccessException, SQLException, Exception {
         AssetResponseDTO resp = new AssetResponseDTO();
         String validationResult = "";
         
