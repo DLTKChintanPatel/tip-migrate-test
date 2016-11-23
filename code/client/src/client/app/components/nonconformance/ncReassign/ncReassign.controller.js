@@ -104,13 +104,23 @@ class NcReassignController extends NonConformanceController {
                 this.queryResultsColumns = this.ncReassignService.resultGridColumnDefinitions;
             } else {
                 this.queryResultsColumns = this.ncReassignService.approvalGridColumnDefinitions;
-            }
-            
+            }            
             this.queryResults = result;
             return this.queryResults;
         });
 
         this.resultListTabActive = true;
+        this.gridConfiguration.stateStoring = {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ncreassign');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ncreassign',e);
+                }
+            };
     }
     onClickQueryCancel() {
         $log.info('onClickQueryCancel()');
