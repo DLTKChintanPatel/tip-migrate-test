@@ -28,9 +28,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.build.timestamp.format>yyyy.MMMMMMMMM.dd HH:mm z</maven.build.timestamp.format>        
     </properties>
-    <!--<scm>
+<!--    <scm>
         <connection>scm:git:ssh://git@10.0.0.35:/~git/source.git</connection>
-        <developerConnection>scm:git:ssh://git@10.0.0.35:/~git/source.git</developerConnection>
     </scm>-->
     <dependencies>
         <dependency>
@@ -154,7 +153,29 @@
                  <doCheck>false</doCheck>
                  <doUpdate>false</doUpdate>
                 </configuration>
-            </plugin>  -->          
+            </plugin>  -->         
+            <plugin>
+                <groupId>ru.concerteza.buildnumber</groupId>
+                <artifactId>maven-jgit-buildnumber-plugin</artifactId>
+                <version>1.2.9</version>
+                <executions>
+                    <execution>
+                        <id>git-buildnumber</id>
+                        <goals>
+                            <goal>extract-buildnumber</goal>
+                        </goals>
+                        <phase>prepare-package</phase>
+                    </execution>
+                </executions>
+                <configuration>
+                    <!--
+                        If you'd like to tell the plugin where your .git directory is,
+                        use this setting, otherwise we'll perform a search trying to
+                        figure out the right directory. It's better to add it explicitly IMHO.
+                    -->
+                    <dotGitDirectory>${project.basedir}/.git</dotGitDirectory>
+            </configuration>
+            </plugin> 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
@@ -166,6 +187,7 @@
                             <Build-Date>${maven.build.timestamp}</Build-Date>
                             <Build-Number>${buildNumber}</Build-Number>
                             <TipQA-DB-Compatible-Version>${TipqaDBCompatibleVersion}</TipQA-DB-Compatible-Version>
+                            <ServerGitHash>${git.revision}</ServerGitHash> 
                         </manifestEntries>
                     </archive>
                 </configuration>
