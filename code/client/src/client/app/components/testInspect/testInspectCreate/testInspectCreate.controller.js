@@ -3,16 +3,98 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import TestInspectController from '../testinspect.controller';
 
-class TestInspectCreateController extends TestInspectController{
+const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+
+class TestInspectCreateController extends TestInspectController {
     constructor(testCreateService, dataService, $state, $stateParams, $q, $scope) {
         super('testinspectcreate', dataService, $state, $stateParams, $q, true, $scope);
-        this.service = testInspectListService;
-       
-        this.activate();
-	}
+        this.$state = $state;
+        this.service = testCreateService;
+        this.isRetest = false;
+        this.inpsectImage = TRANSPARENT_IMAGE;
+        this.recordIsViewOnly = false;
+        this.showFailureBox = false;
+        this.showCustom = false;
+        this.showTestInspection = true;
+        this.gridConfiguration = this.getGridConfiguration();
 
-    activate(){
+        //TODO get correct initial settings
+        this.instructionAttachSettings = {
+            isViewOnly: true,
+            moduleType: "IP",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        //TODO get correct initial settings
+        this.resultAttachSettings = {
+            isViewOnly: false,
+            moduleType: "IP",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+        this.activate();
+    }
+
+    activate() {
         super.activate();
+    }
+
+    getGridConfiguration() {
+        let gridConfiguration = {
+            dataSource: "",
+            //bindingOptions: { dataSource: 'vm.results.testInspectList' },
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columns: this.service.getMultDefectColumns(),
+            headerFilter: {
+                visible: true
+            },
+            rowAlternationEnabled: true,
+            onRowClick: (e) => {
+
+            },
+            onContentReady: (e) => {
+                e.component.selectRowsByIndexes(0);
+
+                var selectedRowKey = e.component.getKeyByRowIndex(0);
+                $log.info('Selected row keys are : ', selectedRowKey);
+            },
+            onInitialized: (e) => {
+                $log.info('Setting gridInstance to ', e.component);
+                //  this.gridInstance = e.component;
+            },
+            selection: { mode: 'single' },
+            paging: {
+                pageSize: 10
+            },
+            /*     stateStoring: {
+                     enabled: true,
+                     savingTimeout: 5000,
+                     type: 'custom',
+                     customLoad: () => {
+                         return this.dataService.getGridLayout(super.getUser(), 'testinspectcreate');
+                     },
+                     customSave: (e) => {
+                         return this.dataService.setGridLayout(super.getUser(), 'testinspectcreate',e)                    ;
+                     }
+                 },*/
+            onSelectionChanged: (selectedItems) => {
+                $log.info('onSelectionChanged');
+            },
+            wordWrapEnabled: true
+        };
+        return gridConfiguration;
     }
 
     setQueryParms(data) {
@@ -21,16 +103,35 @@ class TestInspectCreateController extends TestInspectController{
 
     serialNumbersClick() {
         $log.info("serialNumbersClick");
-    }   
+    }
     traceableConfigurationClick() {
         $log.info("traceableConfigurationClick");
-    }  
+    }
+    okButtonClick() {
+        $log.info("okButtonClick");
+
+        //TODO validation etc
+        this.navBack();
+    }
+    CreateNCButtonClick() {
+        $log.info("CreateNCButtonClick");
+    }
+    copyDefectButtonClick() {
+        $log.info("copyDefectButtonClick");
+    }
+    clickDefectPlus() {
+        $log.info("clickDefectPlus");
+    }
+    clickDefectMinus() {
+        $log.info("clickDefectMinus");
+    }
     resultToggle(selected) {
         $log.info("resultToggle::selected", selected);
-    }  
-    defectToggle(selected) {
-        $log.info("defectToggle::selected", selected);
-    }  
+    }
+
+    navBack() {
+        this.$state.go('app.testinspect.testinspectlist');
+    }
 }
 
 export default TestInspectCreateController;

@@ -7,8 +7,17 @@ class testInspectListService {
         this.dataService = dataService;
     }
 
-    getTestInspectionListing() {
-        return this.dataService.getTestInspectList().then(result => result.data);
+    getTestInspectionListing(parms) {
+        if (!parms.workOrder){
+            parms.workOrder = parms.orderNum;
+        }
+        if (!parms.operationCode){
+            parms.operationCode = parms.operation;
+        }
+        if (!parms.stepOrderSub){
+            parms.stepOrderSub = parms.subStepOrder;
+        }
+        return this.dataService.getTestInspectList(parms).then(result => result.data);
     }
     getTestInspectListColumns(isSerailized) {
         return [
