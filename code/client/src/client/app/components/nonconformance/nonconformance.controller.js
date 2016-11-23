@@ -80,6 +80,18 @@ class NonConformanceController extends ComponentController {
             $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData]);
             this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData });
         };
+        this.navigateToDispositionManager = (nonconformanceListDto, ncData, linkFromIP, linkFromWO, linkFromNCList, ipStateData) => {
+            var param = { 
+                nonconformanceListDto: nonconformanceListDto, 
+                ncData: ncData,
+                linkFromIP: linkFromIP, 
+                linkFromWO: linkFromWO,
+                linkFromNCList: linkFromNCList,
+                ipStateData: ipStateData
+            };
+            $log.info('navigateToDispositionManager', [nonconformanceListDto, ncData, linkFromIP, linkFromWO, linkFromNCList, ipStateData]);
+            this.$state.go('app.nonconformance.ncdispositionmanager', param);
+        };
     }
     
     //mwi 6/6/2016

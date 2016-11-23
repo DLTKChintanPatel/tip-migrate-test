@@ -362,13 +362,73 @@ class DataService {
     login(loginId, businessUnit) {
         return this.doPut('iframe/login', { "loginId": loginId, "businessUnit": businessUnit });
     }
-    logout(loginId, businessUnit, sync) {
+    logout(loginId, businessUnit, loginSessionID, sync) {
         if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            return this.doSyncPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit });
+            return this.doSyncPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
         } else {
-            return this.doPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit });
+            return this.doPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
         }
     }    // Start NonconformanceClosureController
+    
+    //Start NcDispositionManagerController
+    
+    //@RequestMapping(value = "/getDispositionManagerData", method = RequestMethod.PUT)
+    //public List<NonconformanceDispositionManagerDTO> getDispositionManagerData(@RequestBody NonconformanceGetRequestDTO request){
+    getDispositionManagerData(nonconformanceGetRequestDTO) {
+        if (nonconformanceGetRequestDTO.businessUnit
+            && nonconformanceGetRequestDTO.loginId
+            && nonconformanceGetRequestDTO.ncsn) {
+            return this.doPut('getDispositionManagerData', nonconformanceGetRequestDTO);
+        } else {
+            $log.error('missing parameter in getDispositionManagerData', nonconformanceGetRequestDTO);
+            throw 'missing parameter in getDispositionManagerData';
+        }
+    }
+    
+    //@RequestMapping(value = "/getDispositionManagerAuditData", method = RequestMethod.PUT)
+    //public List<NonconformanceDispositionManagerDTO> getDispositionManagerAuditData(@RequestBody NonconformanceGetRequestDTO request){
+    getDispositionManagerAuditData(nonconformanceGetRequestDTO) {
+        if (nonconformanceGetRequestDTO.businessUnit
+            && nonconformanceGetRequestDTO.loginId
+            && nonconformanceGetRequestDTO.ncsn) {
+            return this.doPut('getDispositionManagerAuditData', nonconformanceGetRequestDTO);
+        } else {
+            $log.error('missing parameter in getDispositionManagerAuditData', nonconformanceGetRequestDTO);
+            throw 'missing parameter in getDispositionManagerAuditData';
+        }
+    }
+    
+    //@RequestMapping(value = "/insertDispositionManagerData", method = RequestMethod.PUT)
+    //public List<NonconformanceDispositionManagerDTO> insertDispositionManagerData(@RequestBody NcDispositionManagerSaveRequestDTO request){
+    insertDispositionManagerData(ncDispositionManagerSaveRequestDTO) {
+        return this.doPut('insertDispositionManagerData', ncDispositionManagerSaveRequestDTO);    
+    }
+    
+    //@RequestMapping(value = "/saveDispositionManagerData", method = RequestMethod.PUT)
+    //public List<NonconformanceDispositionManagerDTO> saveDispositionManagerData(@RequestBody NcDispositionManagerSaveRequestDTO request){
+    saveDispositionManagerData(ncDispositionManagerSaveRequestDTO) {
+        return this.doPut('saveDispositionManagerData', ncDispositionManagerSaveRequestDTO);    
+    }
+    
+    //@RequestMapping(value = "/updateDispositionManagerData", method = RequestMethod.PUT)
+    //public List<NonconformanceDispositionManagerDTO> updateDispositionManagerData(@RequestBody NcDispositionManagerSaveRequestDTO request){
+    updateDispositionManagerData(ncDispositionManagerSaveRequestDTO) {
+        return this.doPut('updateDispositionManagerData', ncDispositionManagerSaveRequestDTO);    
+    }
+    
+    //@RequestMapping(value = "/updateDispositionLine", method = RequestMethod.PUT)
+    //public List<NonconformanceDispositionManagerDTO> updateDispositionLine(@RequestBody NcDispositionManagerSaveRequestDTO request){
+    updateDispositionLine(ncDispositionManagerSaveRequestDTO) {
+        return this.doPut('updateDispositionLine', ncDispositionManagerSaveRequestDTO);    
+    }
+    
+    //@RequestMapping(value = "/insertDisposition", method = RequestMethod.PUT)
+    //public Boolean insertDisposition(@RequestBody NcDispositionManagerDispositionSaveRequestDTO request){
+    insertDisposition(ncDispositionManagerSaveRequestDTO) {
+        return this.doPut('insertDisposition', ncDispositionManagerSaveRequestDTO);    
+    }
+    
+    //Stop NcDispositionManagerController
 
     //@RequestMapping(value = "/getNonconformanceClosureInfo", method = RequestMethod.PUT)
     //public NonconformCloseResponseDTO getNonconformanceClosureInfo(@RequestBody NonconformCloseRequestDTO request){
@@ -460,19 +520,31 @@ class DataService {
     nonconformanceDefectCodes(request) {
         return this.doPut('Nonconformances/DefectCodes', request);
     }
+    
+    //@RequestMapping(value = "/Nonconformances/DispositionCodes", method = RequestMethod.PUT)
+    //public @ResponseBody List<DispositionCodeResponseDTO> getDispositionCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
+    nonconformanceDispositionCodes(request) {
+        return this.doPut('Nonconformances/DispositionCodes', request);
+    }
 
     //@RequestMapping(value = "/Nonconformances/DefectLocations", method = RequestMethod.PUT)
     //public @ResponseBody List<DefectLocationResponseDTO> getDefectLocations(@RequestBody SimpleCodeRequestDTO aRequest) {
     nonconformanceDefectLocations(request) {
         return this.doPut('Nonconformances/DefectLocations', request);
     }
-
+    
     //@RequestMapping(value = "/PortalNonconformances", method = RequestMethod.PUT)
     //public @ResponseBody List<PortalNonconformanceResponseDTO> getPortalNonconformances(@RequestBody PortalRequestDTO req){
     nonconformancePortalNonconformances() {
         throw 'notimplemented';
         const request = this.dto();
         return this.doPut('url', request);
+    }
+    
+    //@RequestMapping(value = "/Nonconformances/getAvailableNcTypes", method = RequestMethod.PUT)
+    //public @ResponseBody List<NcTypeResponseDTO> getAvailableNcTypes(@RequestBody NcTypeRequestDTO request) {
+    getAvailableNcTypes(request) {
+        return this.doPut('Nonconformances/getAvailableNcTypes', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/getAvailableNcTypes", method = RequestMethod.PUT)
@@ -680,7 +752,23 @@ class DataService {
         };
         return this.doPut('appendToNonconformance', params, true);
     }
-    
+    validateToolNumber(toolNum, skillsToEmpList, gageValidate){
+        const params = {
+            toolNum: toolNum,
+            skillsToEmpList: skillsToEmpList,
+            gageValidate: gageValidate,
+            businessUnit: this.getUser().getUserData()['businessUnit'],
+            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit']            
+        };
+        return this.doPut('tools/validateToolNumberEntered', params, false);
+    }
+    ipSaveTool(params){
+        return this.doPut('IPInspection/saveTool', params, true);
+    }
+    ipDeleteTool(params){
+        return this.doPut('IPInspection/deleteTool', params, true);
+    }
+
     getUserFromServer(){
         return this.doPut('sfs/getUser',{});
     }

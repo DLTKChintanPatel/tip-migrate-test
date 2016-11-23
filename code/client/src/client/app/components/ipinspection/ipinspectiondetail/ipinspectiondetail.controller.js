@@ -76,7 +76,7 @@ class IpinspectiondetailController extends IpInspectionController{
         this.recordIsLocked = false; 
         this.gridCols = null;
         this.gridCanEdit = null;
-        this.gridConfiguration = this.setGridConifg();
+        this.gridConfiguration = this.getGridConfiguration();
         
         this.specificCriteriaDTOList = null;
         this.entryStateParameters = null;
@@ -92,11 +92,13 @@ class IpinspectiondetailController extends IpInspectionController{
         this.isCollapsed = true;  //Insert Criteria insert instructions box. 
         
         this.StopNav = false;
+        this.criteriaErrorModalAllowsUserToContinue = false;
         this.upper = false;
         this.isRecordToolsHidden = true;
         this.ipToolUsageData = [];
-        this.toolNumEntry = "";
-        this.criteriaToolUsageData = [];
+        this.toolNumEntry = {toolNum: "", toolNumDesc: "", toolBeingValidated: false};  //Tool entered on record tools dialog        
+        this.criteriaToolUsageData = [];  //Dataset used by the record tools grid.
+        this.currentCriteriaRow = {};  //Current criteria row selected by user. used for async events. 
         this.ipToolUsageGridConfiguration = null;
         //Current criteria row selected.  Master criteria records vs child measurement records.
         this.currentCriteria = {
@@ -254,10 +256,11 @@ class IpinspectiondetailController extends IpInspectionController{
 
     saveButtonClick() {
         if(!this.recordIsViewOnly) {
+           console.log($("#resultsMemo").val());
             this.saveInspection().then(result => {
                 //mwi 6/7/2016 #31965 - check to see if we are already displaying a modal.  
                 //We don't want to display another modal or navigate the screen if a modal is already showing
-                if(!(angular.element('#warningMess').data('bs.modal') || {}).isShown){
+                if(!this.criteriaErrorModalAllowsUserToContinue && !(angular.element('#warningMess').data('bs.modal') || {}).isShown){
                     //mwi 6/6/2016 #31965 - after we save the record, check to see
                     //if we have any valid criteria with defect codes assigned.
                     //if so, ask the user if they want t create a nonconformance.
@@ -394,7 +397,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 return failed;        
             });
             if (failedCrit.length > 0) {
-                validationMessage = validationMessage.concat("Serial number is assigned to multiple pieces. \n");
+                validationMessage = validationMessage.concat("A single serial number cannot be assigned to more than one piece. Please review serial number and pieces column. \n"); // bk 10/12/2016 #33571
                 someCriteriaFailed = true;
             }
             // -	mwi 4/25/2016 #32414 piece only uses one serial number        
@@ -422,7 +425,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                     ok = row.result ? row.result.length > 0 : false;
                 }
-                if (!ok) {row.failed = true} 
+                if (!ok) {row.failed = true;} 
                 return !ok;                           
             });
             if (failedCrit.length > 0) {
@@ -456,11 +459,27 @@ class IpinspectiondetailController extends IpInspectionController{
                 validationMessage = validationMessage.concat("Missing a Serial Number. ");
                 someCriteriaFailed = true;
             }
-        }            
+        }  
+        //Validate the number of tools entered per criteria. 
+        if (this.data.ipSetup && this.data.ipSetup.toolNumbersEntered.toUpperCase() != "N") {
+            failedCrit = this.ipDetailService.validateNumberOfToolsForAllCriteria(this.specificCriteriaDTOList, this.ipToolUsageData, this.data.ipSetup);
+            if (failedCrit.length > 0) {
+                validationMessage = validationMessage.concat("Minimum Number of Tools was not Recorded.");
+                switch (this.data.ipSetup.toolNumbersEntered.toUpperCase()) {
+                    case "P":
+                        someCriteriaFailed = true;
+                        break;
+                    case "M":
+                        someCriteriaHasWarning = true;
+                        break;
+                    default:
+                        $log.warn("Unknown ipSetup.toolNumbersEntered value.");
+                }
+            }
+        }
         if (someCriteriaFailed || someCriteriaHasWarning) {
             $log.info("One or more criteria failed validation for one or more of the following reasons: ", validationMessage);            
-            this.warningMessage = "One or more criteria failed validation for one or more of the following reasons: \n".concat(validationMessage).
-                concat("\nPlease review and correct before attempting a completion.");
+            this.warningMessage = "One or more criteria failed validation for one or more of the following reasons: \n".concat(validationMessage);
             //Filter grid for failed columns.
             $("#Incomplete").prop("checked", true);
             this.setCriteriaFilterByIncomplete(true);
@@ -471,8 +490,10 @@ class IpinspectiondetailController extends IpInspectionController{
                 // $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes([0]);                       
             }, 0);             
             if (someCriteriaFailed) {
+                this.warningMessage = this.warningMessage.concat("\nPlease review and correct before attempting a completion.");
                 angular.element('#warningMess').modal('show'); 
             } else if (someCriteriaHasWarning) {
+                this.warningMessage = this.warningMessage.concat("\nSelecting OK will complete the inspection, while Cancel will allow correcting before attempting the completion");
                 angular.element('#InspectionCompleteConfirm').modal('show');                 
             }                        
         } else {  
@@ -579,7 +600,9 @@ class IpinspectiondetailController extends IpInspectionController{
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
             this.saveInspectionRowRequestDTO.ipCrit = [];
             param.saveInspectionRowRequestDTO = this.saveInspectionRowRequestDTO;
+            console.log(param);
             this.$state.go('app.ipinspection.ipnccriteriaselect', {data: param}); 
+
         });
     }
     //mwi 6/6/2016 - broke out from doInspectionComplete so the code could be called from multiple places
@@ -695,7 +718,7 @@ class IpinspectiondetailController extends IpInspectionController{
     validateOnePiecePerSerial(row){
         let ok = true;
         this.specificCriteriaDTOList.forEach(c =>{
-            if (row.serialNumber === c.serialNumber && ok && c.piece != row.piece){
+            if (row.serialNumber && c.serialNumber && (row.serialNumber === c.serialNumber) && ok && (c.piece != row.piece)) {
                 ok = false;
             }
         });
@@ -705,7 +728,7 @@ class IpinspectiondetailController extends IpInspectionController{
     validateOneSerialPerPiece(row){
         let ok = true;
         this.specificCriteriaDTOList.forEach(c =>{
-            if (c.piece === row.piece && ok && row.serialNumber != c.serialNumber){
+            if (row.serialNumber && c.serialNumber && (c.piece === row.piece) && ok && (row.serialNumber != c.serialNumber)) {
                 ok = false;
             }
         });
@@ -1054,6 +1077,7 @@ class IpinspectiondetailController extends IpInspectionController{
         let critReq = {
             businessUnit: selectedCrit.businessUnit,  //Business Unit of the criteria selected, could be MBU.
             critCode: selectedCrit.critCode,
+            critRev: selectedCrit.critRev,
             lotQty: this.data.lotQty
         };
         return this.ipDetailService.getSingleCommonCriteriaLookup(critReq).then(data => {
@@ -1320,7 +1344,7 @@ class IpinspectiondetailController extends IpInspectionController{
                     this.resultAttachSettings.isViewOnly = true;  //TODO: Work around until Attachment bar uses ng-disable.
                     this.suppressCriteria = true;                          
                     
-                } 
+                }
             }
             
             let userOnDifferentCriteria = this.getUserOnDifferentCriteria(rowData);
@@ -1441,15 +1465,27 @@ class IpinspectiondetailController extends IpInspectionController{
     RowUpdating(e){
         this.isRowUpdated = true;
         let newAttribute = false;
+        this.warningMessage = "";
+        let showMessageDialog = false;
+        let keepUserOnRow = false;
+        let allowUserToContinue = false;
         if(angular.isDefined(e.newData.attribute)) {
             newAttribute = true;            
             if (e.newData.attribute.toUpperCase() === 'PASS') {
+                //Clear defect code if going from FAIL to PASS and there is only one row with a measurement
+                if (e.oldData.attribute && e.oldData.attribute.toUpperCase() === "FAIL") {
+                    let critList = this.specificCriteriaDTOList.filter(c =>{
+                        return (c.attribute) && (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
+                    });     
+                    if (critList.length == 1) {
+                        e.newData.defectCode = "";
+                    }
+                }
                 if(!this.isSerialized && e.key.preloadQtyType === '1'){
                     e.key.measurePassQty = e.key.sampleSize;                            
                     if(this.data.ipTypeObj){
                         if(!e.key.operationStatus){
-                            e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
-                            e.newData.operationStatus = e.key.operationStatus;
+                            e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
                         }
                     }
                 } else {
@@ -1463,8 +1499,7 @@ class IpinspectiondetailController extends IpInspectionController{
                     e.key.measureFailQty = e.key.measureFailQty == 0? e.key.sampleSize : e.key.measureFailQty;
                     if(this.data.ipTypeObj){
                         if(!e.key.operationStatus){
-                            e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
-                            e.newData.operationStatus = e.key.operationStatus;
+                            e.newDat.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
                         }
                     }
                 } else {
@@ -1474,10 +1509,7 @@ class IpinspectiondetailController extends IpInspectionController{
             if (e.newData.attribute === "") {
                 e.key.measurePassQty = 0;
                 e.key.measureFailQty = 0;
-                e.key.operationStatus = "";
-                e.newData.operationStatus = "";
-                e.key.defectCode = "";
-                e.newData.defectCode = "";                
+                this.resetOperationStatusAndDefectCode(e);             
             }            
             if(!this.isSerialized && e.key.preloadQtyType === '1'){                    
                 e.key.passQty = e.key.measurePassQty;
@@ -1490,23 +1522,29 @@ class IpinspectiondetailController extends IpInspectionController{
             if (e.newData.measure == null || e.newData.measure === "" || isNaN(e.newData.measure)) {
                 e.key.measurePassQty = 0;
                 e.key.measureFailQty = 0;
-                e.key.operationStatus = "";
-                e.newData.operationStatus = "";
-                e.key.defectCode = "";
-                e.newData.defectCode = "";     
+                this.resetOperationStatusAndDefectCode(e);   
                 if (isNaN(e.newData.measure)) {  //Clear the NaN from the measurement.
                     e.newData.measure = "";                
                 }           
             } else {
                 let measurementPass = this.isMeasurementPass(e.newData.measure, e.key.specMin, e.key.specMax, e.key.toleranceType);
+                //Clear defect code if going from FAIL to PASS and there is only one row with a measurement
+                if (!this.isMeasurementPass(e.oldData.measure, e.key.specMin, e.key.specMax, e.key.toleranceType)) {
+                    let critList = this.specificCriteriaDTOList.filter(c =>{
+                        return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType) 
+                            && (c.measureFailQty > 0);
+                    });     
+                    if (critList.length == 1) {
+                        e.newData.defectCode = "";
+                    }
+                }                
                 if (!this.isSerialized && e.key.preloadQtyType === '1') {  //JPC 4/13/16 ID#32326Nonserialized variable/attribute preloadQtyType 1 criteria special case. 
                     if (measurementPass) {
                         e.key.measurePassQty = e.key.sampleSize;                            
                         e.key.measureFailQty = 0;
                         if (this.data.ipTypeObj) {
                             if(!e.key.operationStatus){
-                                e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
-                                e.newData.operationStatus = e.key.operationStatus;
+                                e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
                             }
                         }                        
                     } else {  //failed. 
@@ -1514,8 +1552,7 @@ class IpinspectiondetailController extends IpInspectionController{
                         e.key.measureFailQty = e.key.measureFailQty == 0? e.key.sampleSize : e.key.measureFailQty;
                         if (this.data.ipTypeObj) {
                             if(!e.key.operationStatus){
-                                e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
-                                e.newData.operationStatus = e.key.operationStatus;
+                                e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
                             }
                         }                        
                     }
@@ -1598,8 +1635,7 @@ class IpinspectiondetailController extends IpInspectionController{
                             fail += qty;  //increment fail qty. 
                             if(this.data.ipTypeObj){
                                 if(!e.key.operationStatus && !e.newData.operationStatus){
-                                    e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
-                                    e.newData.operationStatus = e.key.operationStatus;
+                                    e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
                                 }
                             }                        
                         } else {
@@ -1635,19 +1671,36 @@ class IpinspectiondetailController extends IpInspectionController{
             });
             if (allMeasurementsTaken) {
                 if(!e.key.operationStatus && !e.newData.operationStatus && e.key.failQty == 0){
-                    e.key.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
-                    e.newData.operationStatus = e.key.operationStatus;
+                    e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
                 }                
             }
-             
-        //JPC 4/8/16 ID#32175   this.calculateInspectionPassAndNcrQtysFromCriteria();
-        };
+        }
         //IF Operation status or Defect Code was changed, then update all of this criteria's rows. 
         if(angular.isDefined(e.newData.operationStatus) || angular.isDefined(e.newData.defectCode)){
             let critList = this.specificCriteriaDTOList.filter(c =>{
                 return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
             });
             if(angular.isDefined(e.newData.operationStatus)){
+                if (!e.oldData.operationStatus && (e.newData.operationStatus.length > 0) && !this.ipDetailService.validateNumberOfToolsForCriteria(e.key, this.ipToolUsageData, this.data.ipSetup)) {
+                        this.StopNav = true;
+                        this.isRowUpdated = true;
+                        switch (this.data.ipSetup.toolNumbersEntered.toUpperCase()) {
+                        case "P":
+                            e.newData.operationStatus = ""; 
+                            this.warningMessage = this.warningMessage.concat("This criteria does not have the required minimum number of tools recorded (".concat(e.key.minimumNumberToolsRequired).concat(").  Please record tools before continuing.  \n"));
+                            showMessageDialog = true;
+                            keepUserOnRow = true;
+                            allowUserToContinue = false;
+                            break;
+                        case "M":
+                            this.warningMessage = this.warningMessage.concat("Warning: This criteria does not have the required minimum number of tools recorded (".concat(e.key.minimumNumberToolsRequired).concat(").  Press OK to continue.  \n"));
+                            showMessageDialog = true;                            
+                            allowUserToContinue = true;
+                            break;
+                        default:
+                            $log.warn("invalid ipSetup.toolNumbersEntered value, displaing number of tools validation on RowUpdating() for new operationStatus.");
+                    }
+                }
                 let suppressCriteriaValidation = !this.allowCriteriaValidationFromOperationStatus(e.newData.operationStatus); //JPC 5/2/16 32409
                 let oldStatusDidSuppress = angular.isDefined(e.oldData.operationStatus) && !this.allowCriteriaValidationFromOperationStatus(e.oldData.operationStatus);  //JPC 5/2/16 ID#32575
                 let qty = 1;
@@ -1709,16 +1762,35 @@ class IpinspectiondetailController extends IpInspectionController{
                 //Set StopNav to true so we don't try to navigate off the screen while a modal message is displayed
                 this.StopNav = true;
                 this.isRowUpdated = true;
-                this.warningMessage = "A Defect Code is required for this Criteria.";
+                this.warningMessage = this.warningMessage.concat("A Defect Code is required for this Criteria.  \n");
+                showMessageDialog = true;
+                allowUserToContinue = false;
+            }
+        }
+        if (showMessageDialog) {
+            if (keepUserOnRow) {
                 setTimeout(()=>{  //This allows the first change row to finish before changing rows again.  
                     gridSelectRows(this.gridContainer, e.key, false);
                     //$("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
                 }, 100);
-                angular.element('#warningMess').modal('show');                        
             }
+            this.criteriaErrorModalAllowsUserToContinue = allowUserToContinue;
+            angular.element('#warningMess').modal('show');
         }
         $log.info("Changed Row data", e.key);
         this.changedRow = e.key;  //Since the key is the entire row.
+    }
+    resetOperationStatusAndDefectCode(e) {
+        //If there are multiple pieces for the criteria code, then don't clear these values. 
+        //  Else if this is the last measurement populated row of a criteria code then clear the operation and defect.
+        let critList = this.specificCriteriaDTOList.filter(c =>{
+            return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType) 
+                && ((c.measurementType === 'A' && c.attribute) || (c.measurementType === 'V' && angular.isNumber(c.measure)));
+        });     
+        if ((!this.isSerialized && e.key.preloadQtyType === '1') || (critList.length == 1)) {
+            e.newData.operationStatus = "";
+            e.newData.defectCode = "";
+        }
     }
     validateDefectCodeEntry() {
             // let dataGrid = $('#gridContainer').dxDataGrid('instance');
@@ -1772,11 +1844,15 @@ class IpinspectiondetailController extends IpInspectionController{
                                                 if (this.isSerialized && this.validateOnePiecePerSerial(row)) {
                                                     row.failed = true;
                                                 } else {
-                                                    if (!row.result) {
-                                                        row.failed = true;
+                                                    if (!this.ipDetailService.validateNumberOfToolsForCriteria(row, this.ipToolUsageData, this.data.ipSetup)) {
+                                                        row.failed = false;
                                                     } else {
-                                                        if (row.result.length < 1) {
-                                                            row.failed = true; 
+                                                        if ((this.data.ipTypeObj.reqResultText != "N") && !row.result) {
+                                                            row.failed = true;
+                                                        } else {
+                                                            if ((this.data.ipTypeObj.reqResultText != "N") && angular.isString(row.result) && (row.result.length < 1)) {
+                                                                row.failed = true; 
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -1810,12 +1886,15 @@ class IpinspectiondetailController extends IpInspectionController{
                         qtyMrb += 1;
                         serial.mrpStatus = "N";
                     } else {
-                        //mwi 6/7/2016 #31965 - added check for mepStatus.  If we have already accepted the serial, keep it accepted (don't set it back to Open)
+                        //mwi 6/7/2016 #31965 - added check for mrpStatus.  If we have already accepted the serial, keep it accepted (don't set it back to Open)
                         const allPassed = critList.every(r => r.measurePassQty > 0 || serial.mrpStatus == "A");
                         if(allPassed) {
                             qtyAcc += 1;
                             serial.mrpStatus = "A";                                   
-                        } 
+                        }
+                        else {  //mob 10/4/2016 #33271: If not allPassed then we have to reset the mprStatus to Open 
+                            serial.mrpStatus = "O";
+                        }
                     }
                 }
             });                 
@@ -1909,6 +1988,33 @@ class IpinspectiondetailController extends IpInspectionController{
         gridSelectRowsByIndexes(this.gridContainer);
         // $("#standardRemarkGridContainer").dxDataGrid('instance').selectRowsByIndexes(0); //bk 6/10/16 ID#32272
     }
+    //bk 10/18/2016 ID#32787//
+    createTimeStamp(){
+        var mL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        // var myText = $("#resultsMemo").GetText;
+       //  alert(myText);
+    function displayCurrentTime() {
+        var date = new Date();
+        var hours = date.getHours() > 12 ? date.getHours() - 12 : date.getHours();
+        var am_pm = date.getHours() >= 12 ? "PM" : "AM";
+        hours = ((hours < 10) ? ("0" + hours) : hours);
+        var minutes = date.getMinutes() < 10 ? "0" + date.getMinutes() : date.getMinutes();
+        var seconds = date.getSeconds() < 10 ? "0" + date.getSeconds() : date.getSeconds();
+        var time = hours + ":" + minutes + ":" + seconds + " " + am_pm;
+        return time;
+    };
+        var ct = new Date();
+        var timeStamp = mL[ct.getMonth()]+" "+ct.getDate()+", "+ct.getFullYear()+" at "+ displayCurrentTime();
+       // if ($("#resultsMemo").val() == null);
+        $("#resultsMemo").val(timeStamp+"\n"+$("#resultsMemo").val());
+      //  $("#resultsMemo").val($("#resultsMemo").val() + timeStamp.toString()); 
+    }
+
+    // getCursorPosition(){
+    //     alert();
+    // }
+    
+
 
     renderStandardRemarkGrid() {
         var gridConfig = new GridController().getGridDefaultConfig();
@@ -1960,7 +2066,7 @@ class IpinspectiondetailController extends IpInspectionController{
         return gridConfig;
     }
 
-    setGridConifg() {
+    getGridConfiguration() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['bindingOptions'] =  {
                 // dataSource: 'vm.specificCriteriaDTOList',
@@ -2018,19 +2124,38 @@ class IpinspectiondetailController extends IpInspectionController{
                             if(e.data.measurementType === 'A'){
                                 e.cancel = true;       
                             }
-                        }  
-                        if ((e.column.dataField === 'measurePassQty') || (e.column.dataField === 'measureFailQty')) {  //JPC 4/14/16 ID#32326 pass/fail only editable on non-serialized preload type 1.
-                            if (this.isSerialized || e.data.preloadQtyType != "1") {
-                                e.cancel = true; 
+                            if(e.column.dataField === 'measure'){
+                                if(e.data.measurementType === 'A'){
+                                    e.cancel = true;       
+                                }
+                            }  
+                            if ((e.column.dataField === 'measurePassQty') || (e.column.dataField === 'measureFailQty')) {  //JPC 4/14/16 ID#32326 pass/fail only editable on non-serialized preload type 1.
+                                if (this.isSerialized || e.data.preloadQtyType != "1") {
+                                    e.cancel = true; 
+                                }
+                            }     
+                            if (e.column.dataField === 'serialNumber' || e.column.dataField === 'piece') {
+                                if (this.isSerialized && e.data.sampleSize == this.data.lotQty) {
+                                    e.cancel = true;
+                                }                            
+                            }   
+                            if (e.column.dataField === 'operationStatus' ) {//Don't allow edit if the measurement was not taken. #32371 
+                                if ((e.data.measurementType === 'A' && !e.data.attribute) || (e.data.measurementType === 'V' && !angular.isNumber(e.data.measure))) {
+                                    e.cancel = true; 
+                                }
                             }
-                        }     
-                        if (e.column.dataField === 'serialNumber' || e.column.dataField === 'piece') {
-                            if (this.isSerialized && e.data.sampleSize == this.data.lotQty) {
-                                e.cancel = true;
+                            if (e.column.dataField === 'defectCode') {//Don't allow edit if the row is not a fail. #32371
+                                if (e.data.measurementType === 'V') {
+                                    $("#gridContainer").dxDataGrid('instance').closeEditCell();  //Commit any entered measurement.
+                                }                     
+                                if (((e.data.measurementType === 'A' && e.data.attribute != "FAIL") || 
+                                    (e.data.measurementType === 'V' && (!angular.isNumber(e.data.measure) || this.isMeasurementPass(e.data.measure, e.data.specMin, e.data.specMax, e.data.toleranceType))))) {
+                                    e.cancel = true;
+                                }
                             }                            
-                        }             
-                    } else {  //JPC 5/2/16 ID#32409 this is a measurement suppressed criteria, only can edit operationStatus. 
-                        e.cancel = e.column.dataField != 'operationStatus';
+                        } else {  //JPC 5/2/16 ID#32409 this is a measurement suppressed criteria, only can edit operationStatus. 
+                            e.cancel = e.column.dataField != 'operationStatus';
+                        }
                     }
                 }
             }
@@ -2279,9 +2404,13 @@ class IpinspectiondetailController extends IpInspectionController{
                 // $("#gridContainer").dxDataGrid('instance').selectRows(ourRow.currentRow);                       
             }, 250);
         }
-        if(!this.recordIsViewOnly) {
-             this.saveInspection()
-        }   //bk 6/03/16 ID#32570     
+        if (!this.recordIsViewOnly) {
+            this.saveInspectionRowRequestDTO.isSaving = true;
+            const hideLoadPanel = true;
+            this.saveRow(ourRow.currentRow, hideLoadPanel, false).then(result => {
+                this.saveInspectionRowRequestDTO.isSaving = false;
+            });
+        }
     }
     //bk 6/03/16 ID#32570 
     rememberSelectedCritRow(){
@@ -2330,7 +2459,7 @@ class IpinspectiondetailController extends IpInspectionController{
 
     getGridAndData() {
         $log.info('ip details getData()');
-
+        
         return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
             .then(data => {
                 this.recordIsLocked = false; 
@@ -2587,10 +2716,10 @@ class IpinspectiondetailController extends IpInspectionController{
         angular.element('#CreateNcQuestion').modal('hide');
         if(this.ncExists){
           this.ipDetailService.getOpenNcData(this.data.ipsn, this.data.businessUnit).then(result => {
-              if(result.nonconformanceList.length > 0){
+              if (result.nonconformanceList && result.nonconformanceList.length > 0) {
                    this.openNcData = result.nonconformanceList;
                    this.promptForNcCreation("save");    
-              } else{
+              } else {
                     setTimeout(()=>{
                         this.openIpNcCriteriaSelect("save", null, null, "save");
                     }, 250);    
@@ -2644,16 +2773,32 @@ class IpinspectiondetailController extends IpInspectionController{
             let r = this.data.ipTypeObj.reqResultText != "N";
             this.validations.resultRemarks.required = r && canEdit;
         }
-    }       
+    }
+    doFocus(){
+        if (this.focusId) { //JPC 4/11/16 ID#31953 set focus for validation.        
+            $('#'+this.focusId).focus();
+            this.focusId = "";
+        } 
+    }  
     clickHideWarning(){
         $log.info('clickHideWarning');
         angular.element('#warningMess').modal('hide');
         this.StopNav = false;
-        if (this.focusId) { //JPC 4/11/16 ID#31953 set focus for validation.        
-            $('#'+this.focusId).focus();
-            this.focusId = "";
-        }           
-    }    
+        this.criteriaErrorModalAllowsUserToContinue = false;
+        this.doFocus();
+    }
+    clickHideWarningYesNo(){
+        angular.element('#warningMessYesNo').modal('hide');
+        this.toolNumEntry.toolNum = "";
+        this.toolNumEntry.toolNumDesc = "";        
+        this.doFocus();
+    }
+    modalContinue() {
+        angular.element('#warningMessYesNo').modal('hide');
+        this.modalYesEvent();    
+        this.modalYesEvent = null; 
+        this.doFocus();        
+    } 
     ipRecordToolsClick() {  
         //JPC 8/18/16 ID#31946
         //Filter by current criteria.
@@ -2663,16 +2808,18 @@ class IpinspectiondetailController extends IpInspectionController{
         this.criteriaToolUsageData = this.ipToolUsageData.filter(row => {
             return (row.critCode === currRow.critCode) && (row.critSn === currRow.critSN) && (row.critType === currRow.critType);
         });
+        $log.info("criteriaToolUsageData", this.criteriaToolUsageData);
         //modal is already launched by button click.
-    }    
+    }        
     getIPRecordToolsGridSettings(){
         $log.info('IpInspectionDetailController.getIPRecordToolsGridSettings()');
 
-        this.ipToolUsageGridConfiguration = this.renderIPRecordToolsGrid();
+        this.ipToolUsageGridConfiguration = this.ipDetailService.renderIPRecordToolsGrid();
         //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
         //focus on the window is shown instead of using auto focus in the html
         $('#ipRecordTools').on('shown.bs.modal', function () {
            $('#txtToolNumber').focus();
+           $('#ipToolUsageGridContainer').dxDataGrid('instance').option('height',300);
         });
         //mwi 4/15/2016 #31946 - if we are in the tool number text box, we want to tab (keyCode 9) and enter (keyCode 13)
         //keys to process the tool number entered in the text box
@@ -2680,6 +2827,7 @@ class IpinspectiondetailController extends IpInspectionController{
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
                 e.preventDefault(); //stops the tab key from moving to the next field
+                this.addTool();
                 //Validate entered Tool Number and save.
                 if (this.toolNumEntry) {
                     let rows = gridGetSelectedRowsDataAll(this.gridContainer);
@@ -2739,5 +2887,53 @@ class IpinspectiondetailController extends IpInspectionController{
         // };
         return gridConfig;
     }    
+    addTool(){ //Validate entered Tool Number and save.
+        if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
+            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.validateAndSaveToolNumberEntry();
+        }
+    }
+    validateAndSaveToolNumberEntry() {
+        //Check for duplicate entry for this criteria.
+        this.toolNumEntry.toolBeingValidated = true;
+        let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        this.currentCriteriaRow = rows[0];
+        this.ipDetailService.validateToolNumber(this.toolNumEntry.toolNum, this.currentCriteriaRow, this.ipToolUsageData, this.data.gSkillsToEmpList, this.data.ipTypeObj.gageValidate).then(validation =>{
+            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            $('#txtToolNumber').focus();  
+            this.focusId = "txtToolNumber";
+            if (!validation.validated) {
+                this.toolNumEntry.toolBeingValidated = false;
+                this.warningMessage = validation.message;
+                if (validation.askToContinue) {
+                    this.modalYesEvent = this.saveToolNumEntered;
+                    angular.element('#warningMessYesNo').modal('show');
+                } else {
+                    angular.element('#warningMess').modal('show');    
+                    this.toolNumEntry.toolNum = "";
+                    this.toolNumEntry.toolNumDesc = "";
+                } 
+            } else {
+                this.saveToolNumEntered();
+            }
+        });
+    }  
+    saveToolNumEntered() {
+        this.ipDetailService.saveToolNumEntered(this.toolNumEntry, this.currentCriteriaRow, this.data.ipsn, this.data.businessUnit, this.data.loginId, this.ipToolUsageData, this.criteriaToolUsageData).then(() =>{
+            angular.element('#ipToolUsageGridContainer').dxDataGrid('instance').refresh();
+            this.toolNumEntry.toolBeingValidated = false;
+            $('#txtToolNumber').focus();  
+        });
+        this.toolNumEntry.toolNum = "";   //clear tool entered so the user can scan another tool.
+        this.toolNumEntry.toolNumDesc = "";                        
+    }
+    deleteTool(){
+        let rows = angular.element('#ipToolUsageGridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let toolRow = rows[0];
+        if (toolRow) {
+            this.ipDetailService.deleteTool(toolRow.toolNum, this.criteriaToolUsageData, this.ipToolUsageData);
+        }
+    }
+  
 }
 export default IpinspectiondetailController;

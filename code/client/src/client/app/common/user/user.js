@@ -77,6 +77,10 @@ class User {
         return this.getUserValue('businessUnit');
     }
 
+    getLoginSessionID(){
+        return this.getUserValue('loginSessionID');
+    }
+
     getOperation(){
         return this.getUserValue('operation');
     }

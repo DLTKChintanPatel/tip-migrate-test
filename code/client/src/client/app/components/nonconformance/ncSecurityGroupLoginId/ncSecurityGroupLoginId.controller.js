@@ -19,7 +19,8 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
         this.selectedUserId = '';
         this.selectedDept = "";
         this.loginId = super.getUser().getLoginId();
-        this.businessUnit = super.getUser().getBusinessUnit(); 
+        this.businessUnit = super.getUser().getBusinessUnit();
+        console.log("this.ncData",$stateParams.ncData); 
         this.queryData = {
             approvalGroup: this.ncData.ncTypeObject.dfltApprGrpWd,
             businessUnit: this.businessUnit,
