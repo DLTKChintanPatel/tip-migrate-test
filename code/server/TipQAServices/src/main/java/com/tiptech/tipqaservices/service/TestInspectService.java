@@ -58,12 +58,13 @@ public class TestInspectService {
     @Autowired
     SnSpecInstDAO snSpecInstDAO;
     
+    @Autowired
+    MemoService memoService;
+    
     final static Logger logger = LogManager.getLogger(TestInspectService.class);  
     
     public TestInspectCreateSetupResponseDTO getTestInspectSetup(TestInspectCreateSetupRequestDTO requestDTO){
-
         TestInspectCreateSetupResponseDTO responseDTO = new TestInspectCreateSetupResponseDTO();
-        MemoService memoService = new MemoService();
         responseDTO.setSnSetup(snSetupDAO.getSnSetup(requestDTO.getBusinessUnit()));
         responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit()));
         responseDTO.setgWorkOrders(workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit()));
@@ -100,14 +101,18 @@ public class TestInspectService {
                 }
                 AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
                 tempRequest.setModuleType("SN");
-                tempRequest.setAttachmentGrp(responseDTO.getAttachmentGrpViewable());
+                if(responseDTO.getAttachmentGrpViewable() != null){
+                    tempRequest.setAttachmentGrp(responseDTO.getAttachmentGrpViewable());
+                }
                 tempRequest.setBusinessUnit(requestDTO.getBusinessUnit());
                 tempRequest.setrStatus(responseDTO.getgWorkOrders().getRStatus());
                 try {
                     List<AttachmentResponseDTO> attachList;
                     attachList = attachmentsDAO.getAttachmentList(tempRequest);
-                    tempRequest.setAtSn(attachList.get(0).getAtSn());
-                    tempRequest.setAtRev(attachList.get(0).getAtRev());
+                    if(attachList.size() > 0){
+                        tempRequest.setAtSn(attachList.get(0).getAtSn());
+                        tempRequest.setAtRev(attachList.get(0).getAtRev());
+                    }
                     AttachmentResponseDTO tempAttach = attachmentsDAO.getAttachment(tempRequest);
                     responseDTO.setAttachment(tempAttach.getAttachment());
                 } catch (SQLException ex) {
