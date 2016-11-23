@@ -57,7 +57,7 @@ activate(){
             },
             onInitialized: (e) => {
                 $log.info('Setting gridInstance to ', e.component);
-                this.gridInstance = e.component;
+                //this.gridInstance = e.component;
             },
             selection: { mode: 'single' },
             paging: {

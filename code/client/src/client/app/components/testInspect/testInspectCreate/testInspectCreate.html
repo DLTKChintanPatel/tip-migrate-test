@@ -1,6 +1,12 @@
+<style>
+    div.row {
+        margin-right: 0px;
+        margin-bottom: 0px;
+    }
+</style>
 <div class="container-fluid" id="test-inspect-create-container" style="overflow-y:auto; height: 458px;">
     <div ng-hide="vm.upper">
-        <!-- bk 1/6/16 ID#32570-->
+        <!-- top row -->
         <div class="row">
             <div class="col-sm-4">
                 <button class="btn btn-default btn-sm" type="submit" ng-click="vm.serialNumbersClick()">Serial Numbers</button>
@@ -17,15 +23,14 @@
                     </label>
                 </div>
             </div>
-            <div class="col-sm-3">
+            <div class="col-sm-5">
                 <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="single" checked="checked" ng-click="vm.defectToggle('true')"  > Single
+                        <input type="radio" name="inlineRadioOptions" id="single" ng-checked="true" ng-value="false" ng-model="isMultiple" > Single Defect
                     </label>
                 <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="multiple" ng-click="vm.defectToggle('false')"  > Multiple 
+                        <input type="radio" name="inlineRadioOptions" id="multiple" ng-value="true" ng-model="isMultiple" > Multiple Defects
                     </label>
-            </div>
-            <div class="col-sm-2">
+                <label>&nbsp;</label>
                 <label>
                     <input type="checkbox" value="" ng-model="vm.isRetest">
                     Retest/Reinspection
@@ -106,7 +111,7 @@
             </div>
         </div>
         <!-- Revision Section -->
-        <div class="row form-horizontal panel panel-default" style="height: 39px">
+        <div class="row form-horizontal panel panel-default" style="height: 42px">
             <div class="form-group">
                 <label for="partRev" class="control-label col-sm-2 text-right">Part Revision</label>
                 <div class="col-sm-1">
@@ -127,50 +132,101 @@
             </div>
         </div>
         <!-- Custom Popup -->
-        <div class="row form-horizontal panel panel-default">
-            <span>Custom Popup</span>
+        <div class="row form-horizontal panel panel-default"  style="border:1px solid black; margin-bottom: 3px" ng-show="vm.showCustom" id="custumPopupDiv">
+            <div class="col-sm-12"><span>Custom Popup</span></div>
+        </div>
+        <!-- Test/Inspection Popup -->
+        <div class="row form-horizontal" style="border:1px solid black" ng-show="vm.showTestInspection" id="testInspectionPopupDiv">
+            <div class="row form-group">
+                <label for="chamber" class="control-label col-sm-2 text-right">Chamber</label>
+                <div class="col-sm-1">
+                    <input class="form-control" id="chamber" ng-model="vm.chamber"></input>
+                </div>
+                <label for="station" class="control-label col-sm-1 text-right">Station</label>
+                <div class="col-sm-1">
+                    <input class="form-control" id="station" ng-model="vm.station"></input>
+                </div>
+                <label for="temp" class="control-label col-sm-1 text-right">Temp</label>
+                <div class="col-sm-1 form-group">
+                    <input type="number" id="temp" class="form-control" ng-model="vm.temp"></input>
+                </div>
+                <label for="testset" class="control-label col-sm-1 text-right">Test Set</label>
+                <div class="col-sm-1 form-group">
+                    <input class="form-control" id="testset" ng-model="vm.testset"></input>
+                </div>
+                <label for="channel" class="control-label col-sm-1 text-right">Channel</label>
+                <div class="col-sm-1">
+                    <input class="form-control" id="channel" ng-model="vm.channel"></input>
+                </div>
+                <div class="col-sm-1">
+                </div>
+            </div>
+            <div class="row form-group">
+                <label for="voltage" class="control-label col-sm-2 text-right">Voltage</label>
+                <div class="col-sm-1">
+                    <input class="form-control" id="voltage" ng-model="vm.voltage"></input>
+                </div>
+                <label for="system" class="control-label col-sm-1 text-right">System</label>
+                <div class="col-sm-1 form-group">
+                    <input type="number" id="system" class="form-control" ng-model="vm.system"></input>
+                </div>
+                <label for="cycle" class="control-label col-sm-1 text-right">Cycle</label>
+                <div class="col-sm-1 form-group">
+                    <input class="form-control" id="cycle" ng-model="vm.cycle"></input>
+                </div>
+                    <label for="vib" class="control-label col-sm-1 text-right">VIB</label>
+                <div class="col-sm-1">
+                    <input class="form-control" id="vib" ng-model="vm.vib"></input>
+                </div>
+                <div class="col-sm-3">
+                </div>
+            </div>
+             <div class="row form-group">
+                 <label for="testNotes" class="control-label col-sm-2 text-right">Notes</label>
+                <div class="col-sm-10" style="margin-bottom: 3px">
+                        <textarea id="testNotes" class="form-control textarea-smaller" rows="3" ng-model="vm.notes"></textarea>
+                </div>
+             </div>
         </div>
         <!-- Defect Header -->
-        <div class="row form-horizontal" style="height: 39px">
+        <div class="row form-horizontal" style="height: 40px">
             <div class="form-group">
                 <label for="defQty" class="control-label col-sm-2 text-right">Defect Qty</label>
-                <div class="col-sm-1">
+                <div class="col-sm-1 form-group">
                     <input type="number" class="form-control" id="defQty" ng-model="vm.defectQty"></input>
                 </div>
                 <label for="defCode" class="control-label col-sm-2 text-right">Defect Code</label>
-                <div class="col-sm-3">
+                <div class="col-sm-2 form-group">
                     <input class="form-control" id="defCode" ng-model="vm.defectCode"></input>
                 </div>
-                <div class="col-sm-2 form-group">
-                    <input class="form-control" disabled></input>
+                <div class="col-sm-3 form-group">
+
                 </div>
                 <button class="btn btn-default btn-sm  col-sm-2" type="submit" ng-click="vm.CreateNCButtonClick()">Create NC</button>
             </div>
         </div>
         <!-- Single Defect -->
-        <div class="row form-horizontal" ng-show="vm.isSingle">
+        <div class="row form-horizontal" ng-show="!isMultiple">
             <div class="row form-group">
-                <div class="col-sm-10 form-group">
-                    <span>Component Details</span>
-                </div>
+                <label class="col-sm-6 text-center">Component Details</label>
             </div>
             <div class="row form-group">
                 <label for="partNumber" class="control-label col-sm-2 text-right">Part Number</label>
-                <div class="col-sm-4">
+                <div class="col-sm-4 form-group">
                     <input class="form-control" id="partNumber" ng-model="vm.partNumber"></input>
                 </div>
                 <label for="serialNumber" class="control-label col-sm-2 text-right">Serial Number</label>
-                <div class="col-sm-4">
+                <div class="col-sm-4 form-group">
                     <input class="form-control" id="serialNumber" ng-model="vm.serialNumber"></input>
                 </div>
             </div>
-            <div class="row  form-group">
+            <div class="row form-group">
                 <label for="refDes" class="control-label col-sm-2 text-right">Ref Designator</label>
-                <div class="col-sm-10 form-group">
+                <div class="col-sm-9 form-group">
                     <input id="refDes" class="form-control" ng-model="vm.refDesignator"></input>
                 </div>
             </div>
-            <div class="row  form-group">
+            <div class="row form-group">
                 <label for="dateCode" class="control-label col-sm-2 text-right">Date Code</label>
                 <div class="col-sm-4 form-group">
                     <input class="form-control" id="dateCode" ng-model="vm.dateCode"></input>
@@ -180,7 +236,7 @@
                     <input class="form-control" id="heatCode" ng-model="vm.heatCode"></input>
                 </div>
             </div>
-            <div class="row  form-group">
+            <div class="row form-group">
                 <label for="lotCode" class="control-label col-sm-2 text-right">Lot Code</label>
                 <div class="col-sm-4 form-group">
                     <input class="form-control" id="lotCode" ng-model="vm.lotCode"></input>
@@ -190,7 +246,7 @@
                     <input class="form-control" id="traceCode" ng-model="vm.traceCode"></input>
                 </div>
             </div>
-            <div class="row  form-group">
+            <div class="row form-group">
                 <label for="supplier" class="control-label col-sm-2 text-right">Supplier</label>
                 <div class="col-sm-4 form-group">
                     <input class="form-control" id="supplier" ng-model="vm.supplier"></input>
@@ -201,7 +257,7 @@
                 </div>
                 <button class="btn btn-default btn-sm  col-sm-2" type="submit" ng-click="vm.CreateNCButtonClick()">Get Supplier from Receiver</button>
             </div>
-            <div class="row  form-group">
+            <div class="row form-group">
                 <div class="col-sm-5 form-group">
                 </div>
                 <label for="operatorResp" class="control-label col-sm-3 text-right">Operator Responsible</label>
@@ -211,7 +267,28 @@
             </div>
         </div>
         <!-- Multiple Defect -->
-        <div class="row form-horizontal" ng-show="!vm.isSingle">
+        <div class="row form-horizontal" ng-show="isMultiple">
+            <div class="row form-group">
+                <label class="col-sm-6 text-center">Multiple Defect Entry</label>
+                <div class="col-sm-2">
+                </div>
+                <div class="col-sm-2">
+                    <button class="btn btn-default btn-sm" type="submit" ng-click="vm.copyDefectButtonClick()">Copy Defect</button>
+                </div>
+                <div class="col-sm-2">
+                    <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickDefectPlus()">
+                    <span class='glyphicon glyphicon-plus'></span>
+                </button>
+                    <button class="btn btn-default btn-sm" ng-click="vm.clickDefectMinus()">
+                    <span class='glyphicon glyphicon-minus'></span>
+                </button>
+                </div>
+            </div>
+            <div class="row">
+                <div class='col-sm-12'>
+                    <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+                </div>
+            </div>
         </div>
 
     </div>
