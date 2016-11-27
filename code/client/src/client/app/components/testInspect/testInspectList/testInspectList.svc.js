@@ -61,7 +61,8 @@ class testInspectListService {
             }, {
                 alignment: "center",
                 dataField: 'opdatetime',
-                caption: 'Date Completed'
+                caption: 'Date Completed',
+                dataType: 'string'
             }, {
                 alignment: "center",
                 dataField: 'operator',
