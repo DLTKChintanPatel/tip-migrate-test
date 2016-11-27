@@ -11,3 +11,9 @@ call mvn antrun:run
 cd ..
 
 copy /B TipQAWeb\target\TipQAWeb_obf.war ..\product\TipQAWeb.war
+copy /B ..\product\TipQAWeb.war ..\sfs_installer\sfs_installation_root
+cd ..
+cd sfs_installer
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/
+cd ..
+cd TipQABase
