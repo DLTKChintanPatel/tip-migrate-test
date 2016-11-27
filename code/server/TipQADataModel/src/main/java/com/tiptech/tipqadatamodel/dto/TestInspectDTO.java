@@ -1,7 +1,11 @@
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 public class TestInspectDTO extends BaseDTO{
@@ -15,6 +19,8 @@ public class TestInspectDTO extends BaseDTO{
     private String operation;
     private Long stepOrder;
     private Long stepOrderSub;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)       
     private Date opdatetime;
     private String operator;
 
