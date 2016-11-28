@@ -13,6 +13,9 @@
     <packaging>war</packaging>
 
     <name>TipQAWeb</name>
+    <scm>
+    <connection>scm:git:ssh://git@10.0.0.35:/~git/iframe.git</connection>
+    </scm>
     <build>
         <finalName>
             ${project.artifactId}
@@ -28,6 +31,44 @@
                     <ant antfile="build.xml" />
                   </target>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>buildnumber-maven-plugin</artifactId>
+                <executions>
+                  <execution>
+                    <phase>validate</phase>
+                    <goals>
+                      <goal>create</goal>
+                    </goals>
+                  </execution>
+                </executions>
+                <configuration>
+                    <buildNumberPropertyName>htmlGitHash</buildNumberPropertyName>  
+                    <doCheck>false</doCheck>
+                    <getRevisionOnlyOnce>true</getRevisionOnlyOnce>
+                    <scmDirectory>../../../iframe</scmDirectory>
+                </configuration>
+            </plugin>
+            <plugin>
+              <groupId>org.codehaus.mojo</groupId>
+              <artifactId>properties-maven-plugin</artifactId>
+              <version>1.0.0</version>
+              <executions>
+                <execution>
+                  <goals>
+                    <goal>set-system-properties</goal>
+                  </goals>
+                  <configuration>
+                    <properties>
+                      <property>
+                        <name>htmlGitHash</name>
+                        <value>${htmlGitHash}</value>
+                      </property>
+                    </properties>
+                  </configuration>
+                </execution>
+              </executions>
             </plugin>
         </plugins>
     </build>
