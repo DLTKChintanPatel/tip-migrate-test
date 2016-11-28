@@ -63,7 +63,7 @@ public class TestInspectService {
     
     final static Logger logger = LogManager.getLogger(TestInspectService.class);  
     
-    public TestInspectCreateSetupResponseDTO getTestInspectSetup(TestInspectCreateSetupRequestDTO requestDTO){
+    public TestInspectCreateSetupResponseDTO getTestInspectSetup(TestInspectCreateSetupRequestDTO requestDTO) throws Exception{
         TestInspectCreateSetupResponseDTO responseDTO = new TestInspectCreateSetupResponseDTO();
         
         responseDTO.setSnSetup(snSetupDAO.getSnSetup(requestDTO.getBusinessUnit()));
@@ -84,15 +84,11 @@ public class TestInspectService {
             responseDTO.setOperationCustomPopup(operationCustomPopupDAO.getOperationCustomPopup(requestDTO.getOperationCode(), requestDTO.getBusinessUnit()));
         }
         
-        try {
-            responseDTO.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), "SN"));
-        } catch (Exception ex) {
-            logger.error(ex.getMessage(), ex);
-        }
+        responseDTO.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), "SN"));
         return responseDTO;
     }
 
-    private void createSpecialInstructions(TestInspectCreateSetupRequestDTO requestDTO, TestInspectCreateSetupResponseDTO responseDTO) {
+    private void createSpecialInstructions(TestInspectCreateSetupRequestDTO requestDTO, TestInspectCreateSetupResponseDTO responseDTO) throws SQLException {
         List<SnSpecInstructions> specInstList = snSpecInstDAO.getSpecInstructions(requestDTO.getWorkOrder(), responseDTO.getSnSetup().getSubstWorkOrder(), responseDTO.getgWorkOrders().getPartNumber(), responseDTO.getSnSetup().getSubstPartNumber(), requestDTO.getOperationCode(), responseDTO.getgWorkOrders().getPartRevision(), responseDTO.getSnSetup().getSubstPartRevSpecInst(), requestDTO.getStepOrder(), requestDTO.getSubStepOrder(), requestDTO.getBusinessUnit());
         boolean attachmentGrpFound = false;
         boolean attachmentGrpViewableFound = false;
@@ -133,7 +129,7 @@ public class TestInspectService {
         return memoReq;
     }
 
-    private AttachmentResponseDTO createAttachment(TestInspectCreateSetupRequestDTO requestDTO, TestInspectCreateSetupResponseDTO responseDTO) {
+    private AttachmentResponseDTO createAttachment(TestInspectCreateSetupRequestDTO requestDTO, TestInspectCreateSetupResponseDTO responseDTO) throws SQLException{
         AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
         tempRequest.setModuleType("SN");
         if(responseDTO.getAttachmentGrpViewable() != null){
@@ -141,7 +137,6 @@ public class TestInspectService {
         }
         tempRequest.setBusinessUnit(requestDTO.getBusinessUnit());
         tempRequest.setrStatus(responseDTO.getgWorkOrders().getRStatus());
-        try {
             List<AttachmentResponseDTO> attachList;
             attachList = attachmentsDAO.getAttachmentList(tempRequest);
             if(attachList.size() > 0){
@@ -150,9 +145,5 @@ public class TestInspectService {
             }
             AttachmentResponseDTO tempAttach = attachmentsDAO.getAttachment(tempRequest);
             return tempAttach;
-        } catch (SQLException ex) {
-            logger.error(ex.getMessage(), ex);
-        }
-        return null;
     }
 }
