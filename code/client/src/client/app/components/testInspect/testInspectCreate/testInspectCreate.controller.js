@@ -6,9 +6,12 @@ import TestInspectController from '../testinspect.controller';
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 class TestInspectCreateController extends TestInspectController {
-    constructor(testCreateService, dataService, $state, $stateParams, $q, $scope) {
+    constructor(testCreateService, dataService, $state, $stateParams, $q, $scope, domain) {
         super('testinspectcreate', dataService, $state, $stateParams, $q, true, $scope);
         this.$state = $state;
+        this.domain = domain;
+                this.domain.dumpToLog();
+
         this.service = testCreateService;
         this.isRetest = false;
         this.inpsectImage = TRANSPARENT_IMAGE;
@@ -48,6 +51,9 @@ class TestInspectCreateController extends TestInspectController {
 
     activate() {
         super.activate();
+        this.service.getTestInspectCreateSetup(this.domain).then(data => {
+            this.domain.getData();
+        });
     }
 
     getGridConfiguration() {

@@ -3,13 +3,41 @@
 import $log from 'hlog';
 
 class testInspectCreateService {
-    constructor(dataService) {
+    constructor(dataService, $q) {
         this.dataService = dataService;
     }
 
-    //TODO this is just a place holder until dev gets underway
-    getTestInspectionCreateing() {
-        return this.dataService.getTestInspectCreate().then(result => result.data);
+    getTestInspectCreateSetup(domain){
+//debugger;
+        var deferred = this.$q.defer();
+
+        let data = domain.getData();
+        if (data && data.tiCreateObj) {
+            deferred.resolve(data);
+        }
+        
+        this.dataService.getTestInspectCreateSetup().then(result => {
+                
+            domain.addData(result.data);
+
+            deferred.resolve(result.data);
+            });
+        return deferred.promise;
+        
+                /*
+         i.      If it has data, then return this data (use this data to populate the testInspectCreate screen).
+         ii.      If no data, then
+            1.       call /testinspect/getSetup to get the initial data.
+            2.       Default the pass/fail radio group to “Pass”.  Set isPass = radio button equivalent of pass.
+            3.       Set selectedSerials = user data’s serials
+            4.       Set isSingleOrMultipleDefect = radio button equivalent of “single”.
+            5.       Set resultAttachmentGrp = 0
+            6.       Set toolUsage = {};
+            7.       Set component = {};
+            8.       Store the data in the domain.
+         */
+                          //  domain.dumpToLog();
+       // let dom = this.domain;
     }
 
     getMultDefectColumns() {
@@ -58,10 +86,10 @@ class testInspectCreateService {
         ];
     }
 
-    static factory(dataService) {
-        return new testInspectCreateService(dataService);
+    static factory(dataService, $q) {
+        return new testInspectCreateService(dataService, $q);
     }
 }
 
-testInspectCreateService.factory.$inject = ['dataService'];
+testInspectCreateService.factory.$inject = ['dataService', '$q'];
 export default testInspectCreateService;
