@@ -103,6 +103,7 @@ class TestInspectCreateController extends TestInspectController {
 
     serialNumbersClick() {
         $log.info("serialNumbersClick");
+        angular.element('#selectSerials').modal('show');
     }
     traceableConfigurationClick() {
         $log.info("traceableConfigurationClick");
@@ -126,11 +127,40 @@ class TestInspectCreateController extends TestInspectController {
         $log.info("clickDefectMinus");
     }
     resultToggle(selected) {
+        //TODO temporary for testing
+        if (selected === "Fail"){
+            angular.element('#tiBomPartRevision').modal('show');
+        } else{
+            angular.element('#tiBomRefDes').modal('show');
+        }
         $log.info("resultToggle::selected", selected);
     }
 
     navBack() {
         this.$state.go('app.testinspect.testinspectlist');
+    }
+
+    // Serials Screen events
+    clickCancelSN() {
+        $log.info("clickCancelSN");
+        angular.element('#selectSerials').modal('hide');
+    }
+    clickSubmitSN() {
+        $log.info("clickSubmitSN");
+    }
+    clickCancelBOMRef() {
+        $log.info("clickCancelBOMRef");
+        angular.element('#tiBomRefDes').modal('hide');
+    }
+    clickSubmitBOMRef() {
+        $log.info("clickSubmitBOMRef");
+    }
+    clickCancelBOMRevision() {
+        $log.info("clickCancelBOMRevision");
+        angular.element('#tiBomPartRevision').modal('hide');
+    }
+    clickSubmitBOMRevition() {
+        $log.info("clickSubmitBOMRevition");
     }
 }
 

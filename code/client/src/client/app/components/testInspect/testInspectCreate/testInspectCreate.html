@@ -99,7 +99,7 @@
                     <div class="col-sm-3">
                         <span>
                         <button class="btn btn-default btn-wordwrap btn-sm" style="height: 44px" data-toggle="modal" data-target="#standardRemark" ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Standard Remark</button>
-                        <button class="btn btn-default btn-sm" style="height: 26px; width: 92.25px" data-toggle="modal" data-target="#ipRecordTools" ng-click="vm.ipRecordToolsClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
+                        <button class="btn btn-default btn-sm" style="height: 26px; width: 92.25px" data-toggle="modal" data-target="#tiRecordTools" ng-click="vm.tiRecordToolsClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
                     </span>
                     </div>
                 </div>
@@ -296,7 +296,7 @@
 <!-- end of container-->
 
 <!-- Record Tools Modal -->
-<div class="modal fade" id="ipRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="tiRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -306,7 +306,7 @@
                     </div>
                     <div class="col-sm-7">
                         <button type="button" class="btn-sm" ng-click="vm.deleteTool()">Delete Selected Tools</button>
-                        <button type="button" class="btn-sm" data-dismiss="modal">IP Inspection</button>
+                        <button type="button" class="btn-sm" data-dismiss="modal">Test Create</button>
                     </div>
                 </div>
             </div>
@@ -352,6 +352,185 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" ng-click="vm.modalContinue()">Yes</button>
                 <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarningYesNo()">No</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Standard Remark Modal -->
+<div class="modal fade" id="standardRemark" tabindex="-1" role="dialog" >
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">Standard Remark</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+ 
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardRemarkModalValue"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar class="dropup" settings="vm.standardRemarkAttachSettings"></attachmentbar>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.clearStandardRemarkModalValue()">Cancel</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardRemarkModalValue()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Serials pop up  -->
+<div class="modal fade" id="selectSerials" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 165px; width: 974px; height: 515px;">
+        <div class="modal-content" style="height: 100%;">
+            <div class="modal-body">
+                 <div class="row">
+                    <div class="col-xs-8 h3"> <div class="fixed-length" style="width: 626px;">Serial Number Select</div></div>
+                    <div class="col-xs-4" style="margin-bottom:0">
+                        <button class="btn btn-default pull-right" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbersSN()">
+                        <div class="fixed-length" style="width: 130px;">All Serial Numbers</div>
+                        </button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class='col-xs-12'>
+                        <hr>
+                    </div>
+                </div>
+                <div class='row' ng-app="test">
+                    <div class='col-xs-12 form-height'>
+                        <span ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber">
+                            <span ng-click="n.Selected = !n.Selected; vm.allSelected = false; vm.clickSNSelectedSN()">
+                                <label ng-class="{'selectedserial': n.Selected }" class="fixed-length trace-span-format clickable">{{n.SerialNumber}}</label>
+                            </span>
+                        </span>
+                    </div>
+                </div>
+                <div class='row'>
+                    <div class='col-xs-6'>
+                    </div>
+                    <div class='col-xs-3'>
+                        <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1"><div class="fixed-length" style="width: 55px;">Previous</div></button>
+                        {{vm.currentPage+1}}/{{vm.numberOfPagesSN}}
+                        <button ng-disabled="vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1">
+                            <div class="fixed-length" style="width: 35px;">Next</div>
+                        </button>
+                    </div>
+                    <div class='col-xs-3'>
+                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]" ng-click="vm.clickCancelSN()"><div class="fixed-length" style="width: 60px;">Cancel</div></button>
+                        <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]" ng-click="vm.clickSubmitSN()"><div class="fixed-length" style="width: 70px;">Submit</div></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BOM Ref Designator -->
+<div class="modal fade" id="tiBomRefDes" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h5 class="modal-title text-left">Select BOM Reference Designator </h5>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-7">
+                        <label for="txtPartNumber">Component Part Number:</label>
+                        <input type="text" class="text-uppercase" id="txtPartNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated">
+                    </div>
+                    <div class="col-sm-5">
+                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]" ng-click="vm.clickCancelBOMRef()"><div class="fixed-length" style="width: 60px;">Cancel</div></button>
+                        <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]" ng-click="vm.clickSubmitBOMRef()"><div class="fixed-length" style="width: 70px;">Submit</div></button>
+                    </div>
+                </div>
+                <div class="row">
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="lblBOMRefDes">The Component Part Number selected has multiple BOM Reference Designators <br>Please select the correct BOM Reference Designator from the list below. </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12" style="height: 300px">
+                                <div id="tiBOMGridContainer" dx-data-grid="vm.tiBOMRefDesGridConfiguration"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Select BOM Part Revision -->
+<div class="modal fade" id="tiBomPartRevision" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h5 class="modal-title text-left">Select BOM Part Revision </h5>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-7">
+                        <label for="txtPartNumber">Upper Level Part Revision:</label>
+                        <input type="text" class="text-uppercase" id="txtPartNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated">
+                    </div>
+                    <div class="col-sm-5">
+                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]" ng-click="vm.clickCancelBOMRevision()"><div class="fixed-length" style="width: 60px;">Cancel</div></button>
+                        <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]" ng-click="vm.clickSubmitBOMRevition()"><div class="fixed-length" style="width: 70px;">Submit</div></button>
+                    </div>
+                </div>
+                <div class="row">
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="lblBOMRefDes">The Component Part Number selected has multiple BOM Part Revisions or doesn't match the Upper Level Part Revistion shown above. <br>Please select the correct BOM Part Revision from the list below. </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12" style="height: 300px">
+                                <div id="tiBOMGridContainer" dx-data-grid="vm.tiBOMRefDesGridConfiguration"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
