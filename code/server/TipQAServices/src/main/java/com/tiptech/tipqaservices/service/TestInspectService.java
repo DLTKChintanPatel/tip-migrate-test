@@ -5,16 +5,20 @@ import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.OperationCustomPopupDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
@@ -57,6 +61,9 @@ public class TestInspectService {
     
     @Autowired
     SnSpecInstDAO snSpecInstDAO;
+    
+    @Autowired
+    SerialReworkOrScrapDAO serialReworkOrScrapDAO;
     
     @Autowired
     MemoService memoService;
@@ -145,5 +152,13 @@ public class TestInspectService {
             }
             AttachmentResponseDTO tempAttach = attachmentsDAO.getAttachment(tempRequest);
             return tempAttach;
+    }
+    
+    public SerialReworkScrapResponseDTO getSerialReworkOrScrap(SerialReworkScrapRequestDTO requestDTO){
+        SerialReworkScrapResponseDTO responseDTO = new SerialReworkScrapResponseDTO();
+        SnSetup snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
+        responseDTO.setRework(serialReworkOrScrapDAO.getSerialIsRework(requestDTO.getOperation(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNum(), requestDTO.getStepOrder(), requestDTO.getSubStepOrder()));
+        responseDTO.setScrapped(serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNum(), snSetup.getSnUniqueOrSnPn()));
+        return responseDTO;
     }
 }
