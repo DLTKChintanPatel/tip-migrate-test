@@ -44,31 +44,39 @@ public class TestInspectListService {
         String partNumber = gItemMaster.getPartNumber();
         String partDesc = gItemMaster.getPartDesc() + gItemMaster.getPartDesc2();
         
-        ItemMasterHoldRequestDTO itemMasterHoldRequestDTO = new ItemMasterHoldRequestDTO();
-        itemMasterHoldRequestDTO.setPartNumber(partNumber);
-        itemMasterHoldRequestDTO.setHoldCheck(ItemMasterHoldCheck.GIVEWARNING);
-        itemMasterHoldRequestDTO.setBusinessUnit(req.getBusinessUnit());
-        itemMasterHoldRequestDTO.setMasterBusinessUnit(req.getMasterBusinessUnit());
+        ItemMasterHoldRequestDTO itemMasterHoldRequestDTO = createItemMasterHoldRequest(partNumber, ItemMasterHoldCheck.GIVEWARNING, req.getBusinessUnit(), req.getMasterBusinessUnit());
+
         Boolean partIsOnHold = itemMasterHoldService.getItemMasterOnHold(itemMasterHoldRequestDTO).isIsOnHold();
-        
-        Boolean userHasSkillLevel = false;
-        List<GOperationToSkill> gOperationToSkillList = testInspectListDAO.getGOperationToSkillList(req.getOperationCode(), req.getBusinessUnit(), req.getMasterBusinessUnit());
-        if (gOperationToSkillList.isEmpty()){
-            userHasSkillLevel = true;
-        } else {
-            for (GOperationToSkill operation : gOperationToSkillList){
-                List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(partDesc, partDesc);
-                String match = validationService.validateSkillLevel(gSkillsToEmpList, partDesc);
-                if (match.compareTo("") != 0){
-                    userHasSkillLevel = true;
-                }
-            }
-        }
-        
+        Boolean userHasSkillLevel = doesUserHaveSkillLevel(req);
+
         List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getMasterBusinessUnit(), req.getSerials());
         
         TestInspectListResponseDTO response = new TestInspectListResponseDTO(partIsOnHold, userHasSkillLevel, partNumber, partDesc, testInspectList);
         return response;
     }
-    
+        
+    private Boolean doesUserHaveSkillLevel(TestInspectListRequestDTO req){
+        List<GOperationToSkill> gOperationToSkillList = testInspectListDAO.getGOperationToSkillList(req.getOperationCode(), req.getBusinessUnit(), req.getMasterBusinessUnit());
+        if (gOperationToSkillList.isEmpty()){
+            return true;
+        } else {
+            List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(req.getLoginid(), req.getBusinessUnit());
+            for (GOperationToSkill operation : gOperationToSkillList){
+                String match = validationService.validateSkillLevel(gSkillsToEmpList, operation.getSkillLevel());
+                if (match.compareTo("") != 0){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private ItemMasterHoldRequestDTO createItemMasterHoldRequest(String partNumber, ItemMasterHoldCheck itemMasterHoldCheck, String businessUnit, String masterBusinessUnit) {
+        ItemMasterHoldRequestDTO dto = new ItemMasterHoldRequestDTO();
+        dto.setPartNumber(partNumber);
+        dto.setHoldCheck(itemMasterHoldCheck);
+        dto.setBusinessUnit(businessUnit);
+        dto.setMasterBusinessUnit(masterBusinessUnit);
+        return dto;
+    }
 }

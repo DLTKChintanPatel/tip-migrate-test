@@ -12,6 +12,7 @@ public class TestInspectListRequestDTO{
     private String businessUnit;
     private String masterBusinessUnit;
     private List<String> serials;
+    private String loginid;
 
     public String getWorkOrder() {
         return workOrder;
@@ -69,4 +70,12 @@ public class TestInspectListRequestDTO{
         this.serials = serials;
     }
 
+    public String getLoginid() {
+        return loginid;
+    }
+
+    public void setLoginid(String loginid) {
+        this.loginid = loginid;
+    }
+    
 }
