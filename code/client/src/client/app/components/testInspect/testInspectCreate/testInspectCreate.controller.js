@@ -103,6 +103,7 @@ class TestInspectCreateController extends TestInspectController {
 
     serialNumbersClick() {
         $log.info("serialNumbersClick");
+        angular.element('#selectSerials').modal('show');
     }
     traceableConfigurationClick() {
         $log.info("traceableConfigurationClick");
@@ -131,6 +132,15 @@ class TestInspectCreateController extends TestInspectController {
 
     navBack() {
         this.$state.go('app.testinspect.testinspectlist');
+    }
+
+    // Serials Screen events
+    clickCancelSN() {
+        $log.info("clickCancelSN");
+        angular.element('#selectSerials').modal('hide');
+    }
+    clickSubmitSN() {
+        $log.info("clickSubmitSN");
     }
 }
 
