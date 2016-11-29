@@ -2,7 +2,9 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
+import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
+import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
@@ -48,6 +50,21 @@ public class TestInspectCreateController {
         catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new SerialReworkScrapResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/testInspect/getComponentRefDesFromBOM", method = RequestMethod.PUT)
+    public ComponentRefDesFromBOMResponseDTO getSerialReworkOrScrap(@RequestBody ComponentRefDesFromBOMRequestDTO request){
+        ComponentRefDesFromBOMResponseDTO response;
+        try{
+            response = testInspectService.getComponentRefDesFromBOM(request);
+        }
+        catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new ComponentRefDesFromBOMResponseDTO();
             response.setMessage("Service failed due to unexpected exception");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -16,8 +16,11 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
+import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
+import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
@@ -26,6 +29,7 @@ import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -183,6 +187,38 @@ public class TestInspectService {
             }
         }
         
+    }
+    
+    public ComponentRefDesFromBOMResponseDTO getComponentRefDesFromBOM(ComponentRefDesFromBOMRequestDTO requestDTO) {
+        List<String> list = new ArrayList<>();
+        ComponentRefDesFromBOMResponseDTO response = new ComponentRefDesFromBOMResponseDTO();
+        list = getRefDesigList(requestDTO.getPartNumber(), requestDTO.getComponent(), requestDTO.getBusinessUnit(), list);
+        if(list != null){
+            for(String refDesignator : list){
+                SnRefDesignatorDTO dto = new SnRefDesignatorDTO();
+                dto.setLlPartNumber(requestDTO.getPartNumber());
+                dto.setLlRefDesignator(refDesignator);
+                response.getSnRefDesignators().add(dto);
+            }
+        }
+        return response;
+    }
+    
+    public List<String> getRefDesigList(String partNumber, String component, String businessUnit, List<String> refDesigArray) {
+        List<SnRefDesignatorDTO> result = testInspectDAO.getRefDesignatorList(partNumber, businessUnit);
+        // Add all new unique Ref Designator for this level
+        for(SnRefDesignatorDTO record : result){
+            if (record.getLlPartNumber().equals(partNumber) && (!"".equals(record.getLlRefDesignator()))) {
+                if (!refDesigArray.contains(record.getLlRefDesignator())) {
+                    refDesigArray.add(record.getLlRefDesignator());
+                }
+            }
+        }
+        // now recurse for this level, looking for more Ref Designators
+        for(SnRefDesignatorDTO record : result){
+            refDesigArray = getRefDesigList(record.getLlPartNumber(), component, businessUnit, refDesigArray);
+        }
+        return refDesigArray;
     }
     
     public ComponentPartFromBOMResponseDTO getComponentPartFromBOM (ComponentPartFromBOMRequestDTO request){
