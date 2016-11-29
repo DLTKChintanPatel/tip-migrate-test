@@ -23,10 +23,9 @@ class TestInspectCreateController extends TestInspectController {
         this.isMultiple = false;
         this.serialsCount = null;
 
-        //TODO get correct initial settings
         this.instructionAttachSettings = {
             isViewOnly: true,
-            moduleType: "IP",
+            moduleType: "SN",
             canInsertAttachment: false,
             maxAttachmentSize: 0,
             allowProprietary: false,
@@ -35,10 +34,9 @@ class TestInspectCreateController extends TestInspectController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-        //TODO get correct initial settings
         this.resultAttachSettings = {
             isViewOnly: false,
-            moduleType: "IP",
+            moduleType: "SN",
             canInsertAttachment: false,
             maxAttachmentSize: 0,
             allowProprietary: false,
@@ -46,6 +44,17 @@ class TestInspectCreateController extends TestInspectController {
             businessUnit: "",
             attachmentGrp: 0,
             viewingDoc: false
+        };
+        this.standardRemarkAttachSettings = {
+                    isViewOnly: true,
+                    moduleType: "G",
+                    canInsertAttachment: false,
+                    maxAttachmentSize: 0,
+                    allowProprietary: false,
+                    canShowProprietary: false,
+                    businessUnit: "",
+                    attachmentGrp: 0,
+                    viewingDoc: false
         };
 
         this.activate();
@@ -64,6 +73,11 @@ class TestInspectCreateController extends TestInspectController {
             }
             //debugger;
         });
+        
+        this.setupAttachBars(this.instructionAttachSettings);
+        this.setupAttachBars(this.resultAttachSettings);
+        this.setupAttachBars(this.standardRemarkAttachSettings);
+
     }
 
     getGridConfiguration() {
@@ -115,6 +129,12 @@ class TestInspectCreateController extends TestInspectController {
 
     setQueryParms(data) {
         return angular.merge({}, super.getUser().getUserData(), data);
+    }
+
+    saveResultAttachments(attachmentGrp) {
+        $log.info('saveResultAttachments');
+        debugger;
+        this.dataObject.resultAttachmentGrp = attachmentGrp;
     }
 
     serialNumbersClick() {
