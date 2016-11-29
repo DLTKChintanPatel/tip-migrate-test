@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
+import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
@@ -160,5 +162,9 @@ public class TestInspectService {
         responseDTO.setRework(serialReworkOrScrapDAO.getSerialIsRework(requestDTO.getOperation(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNum(), requestDTO.getStepOrder(), requestDTO.getSubStepOrder()));
         responseDTO.setScrapped(serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNum(), snSetup.getSnUniqueOrSnPn()));
         return responseDTO;
+    }
+    
+    public List<ComponentPartFromBOMResponseDTO> getComponentPartFromBOM (ComponentPartFromBOMRequestDTO request){
+        return null; //placeholder.
     }
 }
