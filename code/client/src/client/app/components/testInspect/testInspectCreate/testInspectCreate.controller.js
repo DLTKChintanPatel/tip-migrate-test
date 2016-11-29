@@ -10,7 +10,6 @@ class TestInspectCreateController extends TestInspectController {
         super('testinspectcreate', dataService, $state, $stateParams, $q, true, $scope);
         this.$state = $state;
         this.domain = domain;
-                this.domain.dumpToLog();
 
         this.service = testCreateService;
         this.isRetest = false;
@@ -20,6 +19,8 @@ class TestInspectCreateController extends TestInspectController {
         this.showCustom = false;
         this.showTestInspection = true;
         this.gridConfiguration = this.getGridConfiguration();
+        this.dataObject = null;
+        this.isMultiple = false;
 
         //TODO get correct initial settings
         this.instructionAttachSettings = {
@@ -52,7 +53,8 @@ class TestInspectCreateController extends TestInspectController {
     activate() {
         super.activate();
         this.service.getTestInspectCreateSetup(this.domain).then(data => {
-            this.domain.getData();
+            this.dataObject = data;
+            this.isMultiple = data.isSingleOrMultipleDefect !== 'single'
         });
     }
 
@@ -134,12 +136,17 @@ class TestInspectCreateController extends TestInspectController {
     }
     resultToggle(selected) {
         //TODO temporary for testing
-        if (selected === "Fail"){
+       /* if (selected === "Fail"){
             angular.element('#tiBomPartRevision').modal('show');
         } else{
             angular.element('#tiBomRefDes').modal('show');
-        }
+        }*/
         $log.info("resultToggle::selected", selected);
+    }
+
+    defectToggle(e) {
+        this.dataObject.isSingleOrMultipleDefect = e;
+        $log.info("resultToggle::e", e);
     }
 
     navBack() {

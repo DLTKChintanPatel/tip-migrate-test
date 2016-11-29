@@ -5,23 +5,29 @@ import $log from 'hlog';
 class testInspectCreateService {
     constructor(dataService, $q) {
         this.dataService = dataService;
+        this.$q = $q;
     }
 
     getTestInspectCreateSetup(domain){
-//debugger;
         var deferred = this.$q.defer();
 
         let data = domain.getData();
         if (data && data.tiCreateObj) {
             deferred.resolve(data);
+        } else {
+            this.dataService.getTestInspectCreateSetup().then(result => {
+                result.data.selectedSerials = this.dataService.getUser().getUserData();    
+                result.data.isPass = true;
+                result.data.isSingleOrMultipleDefect = 'single';
+                result.data.resultAttachmentGrp = 0;
+                result.data.toolUsage = {};
+                result.data.component = {};
+
+                domain.addData(result.data);
+                deferred.resolve(result.data);
+                });
         }
         
-        this.dataService.getTestInspectCreateSetup().then(result => {
-                
-            domain.addData(result.data);
-
-            deferred.resolve(result.data);
-            });
         return deferred.promise;
         
                 /*

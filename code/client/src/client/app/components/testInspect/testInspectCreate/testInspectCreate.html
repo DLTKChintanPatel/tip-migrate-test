@@ -16,19 +16,19 @@
 
                 <div id="resultFilter">
                     <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="pass" value="Pass" data-ng-checked="true" ng-click="vm.resultToggle('Pass')" > Pass
+                        <input type="radio" name="inlineRadioOptions" id="pass" ng-model="vm.dataObject.isPass" ng-value="true" ng-click="vm.resultToggle('Pass')" > Pass
                     </label>
                     <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="fail" value="Fail" ng-click="vm.resultToggle('Fail')" > Fail
+                        <input type="radio" name="inlineRadioOptions" id="fail" ng-model="vm.dataObject.isPass" ng-value="false" ng-click="vm.resultToggle('Fail')" > Fail
                     </label>
                 </div>
             </div>
             <div class="col-sm-5">
                 <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="single" ng-checked="true" ng-value="false" ng-model="isMultiple" > Single Defect
+                        <input type="radio" name="singleOrMultipleDefect" id="single" ng-value="false" ng-model="vm.isMultiple" ng-click="vm.defectToggle('single')"> Single Defect
                     </label>
                 <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="multiple" ng-value="true" ng-model="isMultiple" > Multiple Defects
+                        <input type="radio" name="singleOrMultipleDefect" id="multiple" ng-value="true" ng-model="vm.isMultiple" ng-click="vm.defectToggle('multiple')"> Multiple Defects
                     </label>
                 <label>&nbsp;</label>
                 <label>
@@ -206,7 +206,7 @@
             </div>
         </div>
         <!-- Single Defect -->
-        <div class="row form-horizontal" ng-show="!isMultiple">
+        <div class="row form-horizontal" id="singleDefect" ng-show="!vm.isMultiple">
             <div class="row form-group">
                 <label class="col-sm-6 text-center">Component Details</label>
             </div>
@@ -267,7 +267,7 @@
             </div>
         </div>
         <!-- Multiple Defect -->
-        <div class="row form-horizontal" ng-show="isMultiple">
+        <div class="row form-horizontal" id="multipleDefects" ng-show="vm.isMultiple">
             <div class="row form-group">
                 <label class="col-sm-6 text-center">Multiple Defect Entry</label>
                 <div class="col-sm-2">
