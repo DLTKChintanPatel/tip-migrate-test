@@ -68,13 +68,14 @@ public class DefectCodesDAO {
     public List<GDefectCodes> getDefectCodesSN(SnSetup snSetup){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class, "gdefectcodes");
-        cr.add(Restrictions.eq("APPLIES_TO_SN", "T"));
+        cr.add(Restrictions.eq("appliesToSn", "T"));
+        cr.add(Restrictions.eq("businessUnit", snSetup.getBusinessUnit()));
         if("T".equals(snSetup.getUseOperationToDefectRel())){
             cr.createAlias("gdefectcodes.businessUnit", "businessUnit", JoinType.INNER_JOIN);
             cr.createAlias("gdefectcodes.operationCode", "operationCode", JoinType.INNER_JOIN);
         }
         
-        return null;//Placeholder.
+        return cr.list();
     }
 
 
