@@ -121,14 +121,14 @@ class DataService {
         if(mruType == "workorder"){
             if(this.MRU.workorder.length < 8)
             {
-                if(!(this.MRU.workorder.includes(mruInfo))){
+                if(!(this.MRU.workorder.includes(mruInfo)) && mruInfo){
                     this.MRU.workorder.unshift(mruInfo)
                 }
                 
             }
             else
             {   
-                if(!(this.MRU.workorder.includes(mruInfo))){
+                if(!(this.MRU.workorder.includes(mruInfo)) && mruInfo){
                     this.MRU.workorder.unshift(mruInfo);
                     this.MRU.workorder.pop();
                 }

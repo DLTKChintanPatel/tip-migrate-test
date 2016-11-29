@@ -421,6 +421,10 @@ class AppController extends ComponentController {
                     self.dataService.setMRU('workorder', woNumber.workOrder);
                      $("#txtworkOrder").css("border-color","rgb(102,175,233)");
                      this.MRUData = self.dataService.getMRU().workorder;
+
+                     REST.get(this).setMRUToDb().then(mruData1 => {
+                            let asd = mruData1.data;
+                    });
                 }  
                 $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
                 this.hasSelectedSerials = false;
@@ -620,10 +624,6 @@ class AppController extends ComponentController {
             let businessUnit = this.dataService.getUser().getUserData().businessUnit;
             dataService.logout(loginId, businessUnit, false).then(result => {
                     dataService.springLogout().then(result2 => {
-                        REST.get(this).setMRUToDb().then(mruData1 => {
-                            let asd = mruData1.data;
-                            //REST.get(this).setMRU(this.mruTempData);
-                        });
                         window.location.replace("home.html");
                     });
             });     
