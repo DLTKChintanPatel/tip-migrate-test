@@ -1,6 +1,8 @@
 package com.tiptech.tipqaservices.dto;
 
-public class ComponentRefDesFromBOMRequestDTO {
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
+public class ComponentRefDesFromBOMRequestDTO extends BaseDTO{
     private String partNumber;
     private String component;
     private String businessUnit;
