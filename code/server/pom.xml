@@ -169,6 +169,7 @@
                     <buildNumberPropertyName>gitHash</buildNumberPropertyName>  
                     <doCheck>false</doCheck>
                     <getRevisionOnlyOnce>true</getRevisionOnlyOnce>
+                    <scmDirectory>../</scmDirectory>
                 </configuration>
              </plugin>
                           
