@@ -158,10 +158,28 @@ public class TestInspectService {
     
     public SerialReworkScrapResponseDTO getSerialReworkOrScrap(SerialReworkScrapRequestDTO requestDTO){
         SerialReworkScrapResponseDTO responseDTO = new SerialReworkScrapResponseDTO();
-        SnSetup snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
-        responseDTO.setRework(serialReworkOrScrapDAO.getSerialIsRework(requestDTO.getOperation(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNum(), requestDTO.getStepOrder(), requestDTO.getSubStepOrder()));
-        responseDTO.setScrapped(serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNum(), snSetup.getSnUniqueOrSnPn()));
+        setReworkAndScrappedResponse(requestDTO, responseDTO);
         return responseDTO;
+    }
+    
+    public void setReworkAndScrappedResponse(SerialReworkScrapRequestDTO requestDTO, SerialReworkScrapResponseDTO responseDTO){
+        SnSetup snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
+        boolean rework = false;
+        boolean scrapped = false;
+        for(String serialNum : requestDTO.getSerialNums()){
+            if(!rework){
+                rework = serialReworkOrScrapDAO.getSerialIsRework(requestDTO.getOperation(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), serialNum, requestDTO.getStepOrder(), requestDTO.getStepOrderSub());
+                responseDTO.setRework(rework);
+            }
+            if(!scrapped){
+                scrapped = serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), serialNum, snSetup.getSnUniqueOrSnPn());
+                responseDTO.setScrapped(scrapped);
+            }
+            if(rework && scrapped){
+                return;
+            }
+        }
+        
     }
     
     public List<ComponentPartFromBOMResponseDTO> getComponentPartFromBOM (ComponentPartFromBOMRequestDTO request){

@@ -1,6 +1,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
 import com.tiptech.tipqaservices.service.TestInspectService;
@@ -28,6 +30,21 @@ public class TestInspectCreateController {
         catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new TestInspectCreateSetupResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/testInspect/serialRework", method = RequestMethod.PUT)
+    public SerialReworkScrapResponseDTO getSerialReworkOrScrap(@RequestBody SerialReworkScrapRequestDTO request){
+        SerialReworkScrapResponseDTO response;
+        try{
+            response = testInspectService.getSerialReworkOrScrap(request);
+        }
+        catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new SerialReworkScrapResponseDTO();
             response.setMessage("Service failed due to unexpected exception");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
