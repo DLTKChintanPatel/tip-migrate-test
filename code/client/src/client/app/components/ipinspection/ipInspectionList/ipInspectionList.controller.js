@@ -22,7 +22,6 @@ class IpInspectionListController extends IpInspectionController {
 //        this.allSerialsHaveInspections = null;
         
         this.isSerialized = super.getUser().getIsSerialized();
-        console.log("Serialized",this.isSerialized)
         this.vari;
         var self = this;
         $scope.$parent.$on('UPDATE_LANG',function(event,arg){
@@ -161,15 +160,16 @@ class IpInspectionListController extends IpInspectionController {
                 $log.info('Received: ', data);
                 this.results = data;
                 this.allSerialsHaveInspections = true;
-                 if (!this.isSerialized) {
-                    this.allSerialsHaveInspections = true;
-                } else {
-                    if (angular.isObject(this.results.availableSerials)) {
-                        if (this.results.availableSerials.length > 0) {
+                console.log('allSerialsHaveInspections',super.getUser().getUserData());
+                if (angular.isObject(this.results.availableSerials)) {
+                    if (this.results.availableSerials.length > 0) {
+                        this.allSerialsHaveInspections = false;
+                    }else if(angular.isObject(super.getUser().getUserData().workOrderSerials)){
+                        if(super.getUser().getUserData().workOrderSerials.length == 0){
                             this.allSerialsHaveInspections = false;
                         }
                     }
-                }
+                } 
                 //   console.log(this.vari);
 
                 return (this.hasMoreThanOneRow(data.ipList));
