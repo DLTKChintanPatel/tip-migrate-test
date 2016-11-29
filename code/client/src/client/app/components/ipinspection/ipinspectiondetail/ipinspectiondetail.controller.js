@@ -2124,38 +2124,33 @@ class IpinspectiondetailController extends IpInspectionController{
                             if(e.data.measurementType === 'A'){
                                 e.cancel = true;       
                             }
-                            if(e.column.dataField === 'measure'){
-                                if(e.data.measurementType === 'A'){
-                                    e.cancel = true;       
-                                }
-                            }  
-                            if ((e.column.dataField === 'measurePassQty') || (e.column.dataField === 'measureFailQty')) {  //JPC 4/14/16 ID#32326 pass/fail only editable on non-serialized preload type 1.
-                                if (this.isSerialized || e.data.preloadQtyType != "1") {
-                                    e.cancel = true; 
-                                }
-                            }     
-                            if (e.column.dataField === 'serialNumber' || e.column.dataField === 'piece') {
-                                if (this.isSerialized && e.data.sampleSize == this.data.lotQty) {
-                                    e.cancel = true;
-                                }                            
-                            }   
-                            if (e.column.dataField === 'operationStatus' ) {//Don't allow edit if the measurement was not taken. #32371 
-                                if ((e.data.measurementType === 'A' && !e.data.attribute) || (e.data.measurementType === 'V' && !angular.isNumber(e.data.measure))) {
-                                    e.cancel = true; 
-                                }
-                            }
-                            if (e.column.dataField === 'defectCode') {//Don't allow edit if the row is not a fail. #32371
-                                if (e.data.measurementType === 'V') {
-                                    $("#gridContainer").dxDataGrid('instance').closeEditCell();  //Commit any entered measurement.
-                                }                     
-                                if (((e.data.measurementType === 'A' && e.data.attribute != "FAIL") || 
-                                    (e.data.measurementType === 'V' && (!angular.isNumber(e.data.measure) || this.isMeasurementPass(e.data.measure, e.data.specMin, e.data.specMax, e.data.toleranceType))))) {
-                                    e.cancel = true;
-                                }
-                            }                            
-                        } else {  //JPC 5/2/16 ID#32409 this is a measurement suppressed criteria, only can edit operationStatus. 
-                            e.cancel = e.column.dataField != 'operationStatus';
                         }
+                        if ((e.column.dataField === 'measurePassQty') || (e.column.dataField === 'measureFailQty')) {  //JPC 4/14/16 ID#32326 pass/fail only editable on non-serialized preload type 1.
+                            if (this.isSerialized || e.data.preloadQtyType != "1") {
+                                e.cancel = true; 
+                            }
+                        }     
+                        if (e.column.dataField === 'serialNumber' || e.column.dataField === 'piece') {
+                            if (this.isSerialized && e.data.sampleSize == this.data.lotQty) {
+                                e.cancel = true;
+                            }                            
+                        }   
+                        if (e.column.dataField === 'operationStatus' ) {//Don't allow edit if the measurement was not taken. #32371 
+                            if ((e.data.measurementType === 'A' && !e.data.attribute) || (e.data.measurementType === 'V' && !angular.isNumber(e.data.measure))) {
+                                e.cancel = true; 
+                            }
+                        }
+                        if (e.column.dataField === 'defectCode') {//Don't allow edit if the row is not a fail. #32371
+                            if (e.data.measurementType === 'V') {
+                                $("#gridContainer").dxDataGrid('instance').closeEditCell();  //Commit any entered measurement.
+                            }                     
+                            if (((e.data.measurementType === 'A' && e.data.attribute != "FAIL") || 
+                                (e.data.measurementType === 'V' && (!angular.isNumber(e.data.measure) || this.isMeasurementPass(e.data.measure, e.data.specMin, e.data.specMax, e.data.toleranceType))))) {
+                                e.cancel = true;
+                            }
+                        }                              
+                    } else {  //JPC 5/2/16 ID#32409 this is a measurement suppressed criteria, only can edit operationStatus. 
+                            e.cancel = e.column.dataField != 'operationStatus';
                     }
                 }
             }
