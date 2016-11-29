@@ -160,9 +160,14 @@ class IpInspectionListController extends IpInspectionController {
                 $log.info('Received: ', data);
                 this.results = data;
                 this.allSerialsHaveInspections = true;
+                console.log('allSerialsHaveInspections',super.getUser().getUserData());
                 if (angular.isObject(this.results.availableSerials)) {
                     if (this.results.availableSerials.length > 0) {
                         this.allSerialsHaveInspections = false;
+                    }else if(angular.isObject(super.getUser().getUserData().workOrderSerials)){
+                        if(super.getUser().getUserData().workOrderSerials.length == 0){
+                            this.allSerialsHaveInspections = false;
+                        }
                     }
                 } 
                 //   console.log(this.vari);
