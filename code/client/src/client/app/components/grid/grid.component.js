@@ -14,7 +14,9 @@ let gridComponent = function(){
 			gridconfig: '=',
 			results: '=',
 			gridcolumns: '=',
-			gridcanedit: '='
+			gridcanedit: '=',
+			iscomplete: '=',
+			recordisviewonly: '='
 		},
 		bindToController: true
 	};

@@ -257,7 +257,9 @@ class WoListController extends ComponentController {
                     tempService.setMRU('workorder', searchData.workOrder);
                     this.workordermru = tempService.getMRU().workorder;
                     console.log("NEW MRU", this.workordermru);
-                
+                    REST.get(this).setMRUToDb().then(mruData1 => {
+                            let asd = mruData1.data;
+                    });
                }
                this.domain.setStoreData(searchData);
                this.fillData(this.result);

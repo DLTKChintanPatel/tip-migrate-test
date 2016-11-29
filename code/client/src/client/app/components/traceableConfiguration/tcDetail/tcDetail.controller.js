@@ -902,7 +902,7 @@ class TcDetailController extends TraceableConfigurationController {
         result['bindingOptions'] = {
             // dataSource: 'vm.store',  
             dataSource: 'vm.results',   
-            'editing.allowUpdating': '!vm.isComplete && !vm.recordIsViewOnly'
+            'editing.allowUpdating': '!vm.iscomplete && !vm.recordisviewonly'
         }
         result['columns'] = this.tcDetailService.getTcDetailsColumns();
         result['selection'] = {mode: 'single'}               
