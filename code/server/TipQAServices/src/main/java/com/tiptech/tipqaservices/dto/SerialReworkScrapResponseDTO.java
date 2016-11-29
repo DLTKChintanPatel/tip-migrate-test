@@ -1,0 +1,22 @@
+package com.tiptech.tipqaservices.dto;
+
+public class SerialReworkScrapResponseDTO {
+    private Boolean scrapped;
+    private Boolean rework;
+
+    public Boolean getScrapped() {
+        return scrapped;
+    }
+
+    public void setScrapped(Boolean scrapped) {
+        this.scrapped = scrapped;
+    }
+
+    public Boolean getRework() {
+        return rework;
+    }
+
+    public void setRework(Boolean rework) {
+        this.rework = rework;
+    }
+}
