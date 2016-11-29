@@ -103,12 +103,12 @@ activate(){
     }
     navToTestInspectDetail(data, autoNavigated) {
         let parms = {};
-        if (angular.isObject(data)) {
-            parms = this.setQueryParms(data);
-        } else {
-            parms = this.setQueryParms(this.results.availableSerials);
-            parms['serials'] = this.results.availableSerials;
-        }        
+        // if (angular.isObject(data)) {
+        //     parms = this.setQueryParms(data);
+        // } else {
+        //     parms = this.setQueryParms(this.results.availableSerials);
+        //     parms['serials'] = this.results.availableSerials;
+        // }        
         $log.info('navToTestInspectDetail');
         parms.autoNavigated = autoNavigated;   //JPC 4/5/16 ID#31948 Tell IP Detail the navigation state
         this.$state.go('app.testinspect.testinspectcreate', { data: parms });

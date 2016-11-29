@@ -9,12 +9,14 @@ class testInspectListService {
 
     getTestInspectionListing(user) {
         let parms = {
+            workOrder: user.orderNum,
+            operationCode: user.operation,
+            stepOrder: user.stepOrder,
+            stepOrderSub: user.subStepOrder,                        
             businessUnit: user.businessUnit,
             masterBusinessUnit: user.masterBusinessUnit,
-            workOrder: user.workOrder,
-            operationCode: user.operationCode,
-            stepOrder: user.stepOrder,
-            subStepOrder: user.subStepOrder                        
+            serials: user.serials,
+            loginid: user.loginId
         };
         return this.dataService.getTestInspectList(parms).then(result => result.data);
     }
