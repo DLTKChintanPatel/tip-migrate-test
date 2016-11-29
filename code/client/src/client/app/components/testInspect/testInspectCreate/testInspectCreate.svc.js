@@ -16,34 +16,20 @@ class testInspectCreateService {
             deferred.resolve(data);
         } else {
             this.dataService.getTestInspectCreateSetup().then(result => {
-                result.data.selectedSerials = this.dataService.getUser().getUserData();    
+                result.data.selectedSerials = this.dataService.getUser().getUserData().serials;    
                 result.data.isPass = true;
                 result.data.isSingleOrMultipleDefect = 'single';
                 result.data.resultAttachmentGrp = 0;
+                result.data.resultRemarks = '';
                 result.data.toolUsage = {};
                 result.data.component = {};
-
                 domain.addData(result.data);
                 deferred.resolve(result.data);
+                //debugger;
                 });
         }
         
         return deferred.promise;
-        
-                /*
-         i.      If it has data, then return this data (use this data to populate the testInspectCreate screen).
-         ii.      If no data, then
-            1.       call /testinspect/getSetup to get the initial data.
-            2.       Default the pass/fail radio group to “Pass”.  Set isPass = radio button equivalent of pass.
-            3.       Set selectedSerials = user data’s serials
-            4.       Set isSingleOrMultipleDefect = radio button equivalent of “single”.
-            5.       Set resultAttachmentGrp = 0
-            6.       Set toolUsage = {};
-            7.       Set component = {};
-            8.       Store the data in the domain.
-         */
-                          //  domain.dumpToLog();
-       // let dom = this.domain;
     }
 
     getMultDefectColumns() {

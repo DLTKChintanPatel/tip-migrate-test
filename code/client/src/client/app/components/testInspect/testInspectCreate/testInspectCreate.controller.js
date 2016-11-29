@@ -21,6 +21,7 @@ class TestInspectCreateController extends TestInspectController {
         this.gridConfiguration = this.getGridConfiguration();
         this.dataObject = null;
         this.isMultiple = false;
+        this.serialsCount = null;
 
         //TODO get correct initial settings
         this.instructionAttachSettings = {
@@ -55,6 +56,13 @@ class TestInspectCreateController extends TestInspectController {
         this.service.getTestInspectCreateSetup(this.domain).then(data => {
             this.dataObject = data;
             this.isMultiple = data.isSingleOrMultipleDefect !== 'single'
+            this.inpsectImage = data.attachment;
+            if (data.selectedSerials && data.selectedSerials.length > 1) {
+                this.serialsCount = data.selectedSerials.length;
+            } else {
+                this.serialsCount = data.gWorkOrders.orderQty;
+            }
+            //debugger;
         });
     }
 

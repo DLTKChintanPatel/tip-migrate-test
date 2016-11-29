@@ -3,6 +3,13 @@
         margin-right: 0px;
         margin-bottom: 0px;
     }
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        margin: 0; 
+    }
 </style>
 <div class="container-fluid" id="test-inspect-create-container" style="overflow-y:auto; height: 458px;">
     <div ng-hide="vm.upper">
@@ -77,7 +84,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <textarea id="instructsMemo" class="textarea-smaller form-control form-control-static" rows="3" readonly ng-model="vm.instructions"></textarea>
+                        <textarea id="instructsMemo" class="textarea-smaller form-control form-control-static" rows="3" readonly ng-model="vm.dataObject.snSpecialInstructionText"></textarea>
                     </div>
                 </div>
                 <div class="row">
@@ -92,7 +99,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-9" id="resultRemarksContainer">
-                        <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks"
+                        <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.dataObject.resultRemarks"
                             ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-disabled="vm.recordIsViewOnly"
                             ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                     </div>
@@ -123,9 +130,9 @@
                 </div>
                 <label for="inspQty" class="control-label col-sm-2 text-right">Inpsection Qty</label>
                 <div class="col-sm-1 form-group">
-                    <input type="number" id="inspQty" class="form-control" ng-model="vm.inspectionQty"></input>
+                    <input type="number" id="inspQty" class="form-control" ng-model="vm.serialsCount"></input>
                 </div>
-                <label for="inspRev" class="control-label col-sm-2 text-right">Inspection Part Revision</label>
+                <label for="inspRev" class="control-label col-sm-2 text-right">Inspection Part Rev.</label>
                 <div class="col-sm-1 form-group">
                     <input class="form-control" id="inspRev" ng-model="vm.inspPartRevision"></input>
                 </div>
