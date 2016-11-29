@@ -1,24 +1,19 @@
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.dto;
 
-public class ComponentPartFromBOMResponseDTO {
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ComponentPartFromBOMDTO;
+import java.util.List;
 
-    private String partNumber;
-    private String partRev;
+public class ComponentPartFromBOMResponseDTO extends BaseDTO{
 
-    public String getPartNumber() {
-        return partNumber;
+    private List<ComponentPartFromBOMDTO> ComponentParts;
+
+    public List<ComponentPartFromBOMDTO> getComponentParts() {
+        return ComponentParts;
     }
 
-    public void setPartNumber(String partNumber) {
-        this.partNumber = partNumber;
-    }
-
-    public String getPartRev() {
-        return partRev;
-    }
-
-    public void setPartRev(String partRev) {
-        this.partRev = partRev;
+    public void setComponentParts(List<ComponentPartFromBOMDTO> ComponentParts) {
+        this.ComponentParts = ComponentParts;
     }
 }

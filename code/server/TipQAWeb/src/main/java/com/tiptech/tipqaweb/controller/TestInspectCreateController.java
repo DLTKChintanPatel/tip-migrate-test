@@ -1,11 +1,14 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
+import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
 import com.tiptech.tipqaservices.service.TestInspectService;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,6 +48,20 @@ public class TestInspectCreateController {
         catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new SerialReworkScrapResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "testInspect/getComponentPartFromBOM", method = RequestMethod.PUT)
+    public ComponentPartFromBOMResponseDTO getComponentPartFromBOM(@RequestBody ComponentPartFromBOMRequestDTO request){
+        ComponentPartFromBOMResponseDTO response;
+        try {
+            response = testInspectService.getComponentPartFromBOM(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e); 
+            response = new ComponentPartFromBOMResponseDTO();
             response.setMessage("Service failed due to unexpected exception");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

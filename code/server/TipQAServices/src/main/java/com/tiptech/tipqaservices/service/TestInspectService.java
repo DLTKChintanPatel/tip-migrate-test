@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
+import com.tiptech.tipqadatamodel.dao.TestInspectDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -26,7 +27,6 @@ import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
 import java.sql.SQLException;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,6 +66,9 @@ public class TestInspectService {
     
     @Autowired
     SerialReworkOrScrapDAO serialReworkOrScrapDAO;
+    
+    @Autowired
+    TestInspectDAO testInspectDAO;
     
     @Autowired
     MemoService memoService;
@@ -182,7 +185,12 @@ public class TestInspectService {
         
     }
     
-    public List<ComponentPartFromBOMResponseDTO> getComponentPartFromBOM (ComponentPartFromBOMRequestDTO request){
-        return null; //placeholder.
+    public ComponentPartFromBOMResponseDTO getComponentPartFromBOM (ComponentPartFromBOMRequestDTO request){
+        ComponentPartFromBOMResponseDTO response = new ComponentPartFromBOMResponseDTO();
+        if ("".compareTo(request.getPartRev()) == 0) {
+            request.setPartRev(testInspectDAO.getWOPartRev(request.getSerialnum(), request.getPartNumber(), request.getBusinessUnit()));
+        }
+        response.setComponentParts(testInspectDAO.getSnBomLowerComponents(request.getPartNumber(), request.getBusinessUnit(), request.getPartRev(), request.getRefDesignator()));
+        return response;
     }
 }

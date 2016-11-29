@@ -1,6 +1,9 @@
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dto.ComponentPartFromBOMDTO;
+import java.util.ArrayList;
+import java.util.List;
 import static java.util.Objects.isNull;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -36,6 +39,38 @@ public class TestInspectDAO {
         if (isNull(response)){
             response = "";
         }
+        return response;
+    }
+
+    public List<ComponentPartFromBOMDTO> getSnBomLowerComponents(String partNumber, String businessUnit, String partRev, String refDesignator) {
+        List<ComponentPartFromBOMDTO> response = new ArrayList();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(256);
+        
+        sql.append("SELECT DISTINCT SN_BOM_LOWER.LL_PART_NUMBER, SN_BOM_LOWER.LL_PN_REV ");
+        sql.append("FROM SN_BOM_LOWER, SN_BOM_UPPER ");
+        sql.append("WHERE (SN_BOM_UPPER.UL_PART_NUMBER = :partNumber) ");
+        sql.append("AND (SN_BOM_UPPER.BUSINESS_UNIT = :businessUnit) ");
+        if ("".compareTo(partRev) != 0){
+            sql.append("AND (SN_BOM_UPPER.UL_PART_REV = :partRev) ");
+        }
+        sql.append("AND (SN_BOM_LOWER.LL_ULSN = SN_BOM_UPPER.ULSN) ");
+        sql.append("AND (SN_BOM_LOWER.BUSINESS_UNIT = SN_BOM_UPPER.BUSINESS_UNIT) ");
+        sql.append("AND (SN_BOM_LOWER.LL_REF_DESIGNATOR = :refDesignator)");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("businessUnit", businessUnit);
+        if ("".compareTo(partRev) != 0){
+            query.setParameter("partRev", partRev);
+        }
+        query.setParameter("refDesignator", refDesignator);
+        
+        List<Object[]> queryResponse = query.list();
+        queryResponse.stream().forEach((record) -> {
+            response.add(new ComponentPartFromBOMDTO(record));
+        });
+        
         return response;
     }
 }
