@@ -1,19 +1,22 @@
 package com.tiptech.tipqaservices.dto;
 
-public class SerialReworkScrapRequestDTO {
-    private String serialNum;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
+
+public class SerialReworkScrapRequestDTO extends BaseDTO{
+    private List<String> serialNums;
     private String partNumber;
     private String operation;
     private String businessUnit;
     private Long stepOrder;
-    private Long subStepOrder;
+    private Long stepOrderSub;
 
-    public String getSerialNum() {
-        return serialNum;
+    public List<String> getSerialNums() {
+        return serialNums;
     }
 
-    public void setSerialnum(String serialNum) {
-        this.serialNum = serialNum;
+    public void setSerialNums(List<String> serialNums) {
+        this.serialNums = serialNums;
     }
 
     public String getPartNumber() {
@@ -48,11 +51,11 @@ public class SerialReworkScrapRequestDTO {
         this.stepOrder = stepOrder;
     }
 
-    public Long getSubStepOrder() {
-        return subStepOrder;
+    public Long getStepOrderSub() {
+        return stepOrderSub;
     }
 
-    public void setSubStepOrder(Long subStepOrder) {
-        this.subStepOrder = subStepOrder;
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
     }
 }

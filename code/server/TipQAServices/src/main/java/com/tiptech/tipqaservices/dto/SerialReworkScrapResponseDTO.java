@@ -1,6 +1,8 @@
 package com.tiptech.tipqaservices.dto;
 
-public class SerialReworkScrapResponseDTO {
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
+public class SerialReworkScrapResponseDTO extends BaseDTO{
     private Boolean scrapped;
     private Boolean rework;
 
