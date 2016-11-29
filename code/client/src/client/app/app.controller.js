@@ -44,6 +44,7 @@ class AppController extends ComponentController {
         this.vari;
         this.numberOfPagesSN;
         this.selectedSerialNumbers = [];
+        this.workOrderData = "";
         this.selectedLang;
         this.MRUData;
         this.isSelectedBU = false;
@@ -533,8 +534,7 @@ class AppController extends ComponentController {
                 console.log("select serials cliked");
                 
                 this.selectedSerialNumbers = dataService.getUser().getUserData().workOrderSerials;
-               
-                console.log("Serials from db:" + dataService.getUser().getUserData().selectedSerialNums);
+                
                 if(typeof dataService.getUser().getUserData().selectedSerialNums == "undefined"){
                     this.serialNumberList = lodash.map(this.selectedSerialNumbers, function(serialNumber) {
                         return { SerialNumber: serialNumber, Selected: false };
@@ -548,7 +548,7 @@ class AppController extends ComponentController {
                     this.isAllSelectedButton = true;
                 } 
                 this.numberOfPagesSN = Math.ceil(this.serialNumberList.length / this.pageSize);
-
+                
                 if(this.selectedSerialNumbers.length > 0){
                     this.hasSerials = true;
                 } else{
@@ -610,7 +610,6 @@ class AppController extends ComponentController {
                 angular.element('#selectSerials').modal('hide');
                 $('#woStatus').addClass('active');
                 $('#woList').removeClass('active');
-                
             }
         }
         this.clickSNSelectedSN = () =>{ 

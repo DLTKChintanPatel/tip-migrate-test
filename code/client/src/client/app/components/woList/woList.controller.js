@@ -94,7 +94,7 @@ class WoListController extends ComponentController {
             this.lastOperationData= "";
             this.serialNumberData= "";
             this.dateReleaseData= "";
-            this.workOrderStatusData= this.wostatus[3];           
+            this.workOrderStatusData= this.wostatus[4];           
 		}
 
         var self = this;
@@ -146,14 +146,24 @@ class WoListController extends ComponentController {
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
             self.wostatus = [
+                {status: "", code: ""},
                 {status: self.vari[0].REL, code: "REL"},
                 {status: self.vari[0].WIP, code: "WIP"},
                 {status: self.vari[0].CLS, code: "CLS"},
                 {status: self.vari[0].REL_AND_WIP, code: "Both"}
             ];
         });
-
-         
+        
+         $(document).delegate('#workListQuery', 'keydown', (e) => {
+            var keyCode = e.keyCode || e.which;
+            if (keyCode == 13) {
+                e.preventDefault();
+                angular.element("#workListQuery").modal('hide');
+                //  $("#workListQuery").removeClass("in");
+                // $('.modal-backdrop').remove();
+                $('#search').click();
+            }
+         });
          
          
 
@@ -186,7 +196,7 @@ class WoListController extends ComponentController {
         
         console.log("RESULT",this.result);
 
-        this.loadData = () => {         
+        this.loadData = () => {        
                 console.log("loading.............");
                 let temp = this.domain.queryData;
                 console.log(temp);
@@ -202,20 +212,23 @@ class WoListController extends ComponentController {
                 this.dateReleaseData =  date;
                 switch (temp["workOrderStatus"]) {
                     case "REL":
-                        temp["workOrderStatus"] = 0;
-                        break;
-                    case "WIP":
                         temp["workOrderStatus"] = 1;
                         break;
-                    case "CLS":
+                    case "WIP":
                         temp["workOrderStatus"] = 2;
                         break;
-                    case "Both":
+                    case "CLS":
                         temp["workOrderStatus"] = 3;
+                        break;
+                    case "Both":
+                        temp["workOrderStatus"] = 4;
+                        break;
+                    case "":
+                        temp["workOrderStatus"] = 0;
                 }
-                this.workOrderStatusData =  temp["workOrderStatus"]? this.wostatus[temp["workOrderStatus"]] : this.wostatus[3];
+                this.workOrderStatusData =  temp["workOrderStatus"]? this.wostatus[temp["workOrderStatus"]] : this.wostatus[4];
 				this.domain.setFlag;                this.workordermru = this.dataService.getMRU().workorder; 
-                console.log(this.workordermru);       
+                console.log(this.workordermru);      
         }
 
 
@@ -568,10 +581,11 @@ class WoListController extends ComponentController {
     setLanguage() {
             this.vari = this.dataService.returnLanguage();
             this.wostatus = [
-            {status: this.vari[0].REL, code: "REL", index:"0"},
-            {status: this.vari[0].WIP, code: "WIP", index:"1"},
-            {status: this.vari[0].CLS, code: "CLS", index:"2"},
-            {status: this.vari[0].REL_AND_WIP, code: "Both",index:"3"}
+            {status: "", code: "", index:"0"},    
+            {status: this.vari[0].REL, code: "REL", index:"1"},
+            {status: this.vari[0].WIP, code: "WIP", index:"2"},
+            {status: this.vari[0].CLS, code: "CLS", index:"3"},
+            {status: this.vari[0].REL_AND_WIP, code: "Both",index:"4"}
          ];
         }   
 
