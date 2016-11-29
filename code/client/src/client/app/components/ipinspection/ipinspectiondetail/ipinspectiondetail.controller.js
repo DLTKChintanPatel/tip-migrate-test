@@ -1499,7 +1499,7 @@ class IpinspectiondetailController extends IpInspectionController{
                     e.key.measureFailQty = e.key.measureFailQty == 0? e.key.sampleSize : e.key.measureFailQty;
                     if(this.data.ipTypeObj){
                         if(!e.key.operationStatus){
-                            e.newDat.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
+                            e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
                         }
                     }
                 } else {
