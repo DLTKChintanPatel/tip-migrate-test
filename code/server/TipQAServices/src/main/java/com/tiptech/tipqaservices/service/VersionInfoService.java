@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.VersionInfoResponse;
 import com.tiptech.tipqadatamodel.util.VersionInfo;
+import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -14,7 +15,17 @@ public class VersionInfoService {
     @Autowired
     VersionInfo versionInfo;
     
-    public VersionInfoResponse getVersionInfo(){
-        return null; //placeholder
+    public VersionInfoResponse getVersionInfo(String warPath) throws Exception{
+        VersionInfoResponse response = new VersionInfoResponse();
+        Map<String, String> info = versionInfo.getVersionInfo(warPath);
+        response.setManifestVersion(info.get("Manifest-Version"));
+        response.setBuildDate(info.get("Build-Date"));
+        response.setBuildNumber(info.get("Build-Number"));
+        response.setArchiverVersion(info.get("Archiver-Version"));
+        response.setBuiltBy(info.get("Built-By"));
+        response.setTipQADBCompatibleVersion(info.get("TipQA-DB-Compatible-Version"));
+        response.setCreatedBy(info.get("Created-By"));
+        response.setBuildJDK(info.get("Build-Jdk"));
+        return response;
     }
 }
