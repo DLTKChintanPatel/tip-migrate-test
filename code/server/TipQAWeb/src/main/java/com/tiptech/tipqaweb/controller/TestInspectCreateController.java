@@ -61,7 +61,7 @@ public class TestInspectCreateController {
         }
         catch(Exception e){
             logger.error(e.getMessage(), e);
-            response = new SerialReworkScrapResponseDTO();
+            response = new ComponentRefDesFromBOMResponseDTO();
             response.setMessage("Service failed due to unexpected exception");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
