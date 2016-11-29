@@ -122,7 +122,7 @@
             <div class="form-group">
                 <label for="partRev" class="control-label col-sm-2 text-right">Part Revision</label>
                 <div class="col-sm-1">
-                    <input class="form-control" id="partRev" ng-model="vm.partRevision"></input>
+                    <input class="form-control" id="partRev" ng-model="vm.partRevision" ng-class="{'required-field': vm.validations.inspPartRev.required}" ></input>
                 </div>
                 <label for="woPartRev" class="control-label col-sm-2 text-right">Work Order Part Rev.</label>
                 <div class="col-sm-1">
@@ -220,7 +220,7 @@
             <div class="row form-group">
                 <label for="partNumber" class="control-label col-sm-2 text-right">Part Number</label>
                 <div class="col-sm-4 form-group">
-                    <input class="form-control" id="partNumber" ng-model="vm.partNumber"></input>
+                    <input class="form-control" id="partNumber" ng-model="vm.partNumber" ng-class="{'required-field': vm.validations.comPartNumber.required}"></input>
                 </div>
                 <label for="serialNumber" class="control-label col-sm-2 text-right">Serial Number</label>
                 <div class="col-sm-4 form-group">
@@ -230,7 +230,7 @@
             <div class="row form-group">
                 <label for="refDes" class="control-label col-sm-2 text-right">Ref Designator</label>
                 <div class="col-sm-9 form-group">
-                    <input id="refDes" class="form-control" ng-model="vm.refDesignator"></input>
+                    <input id="refDes" class="form-control" ng-model="vm.refDesignator" ng-class="{'required-field': vm.validations.comRefDes.required}"></input>
                 </div>
             </div>
             <div class="row form-group">
@@ -256,7 +256,7 @@
             <div class="row form-group">
                 <label for="supplier" class="control-label col-sm-2 text-right">Supplier</label>
                 <div class="col-sm-4 form-group">
-                    <input class="form-control" id="supplier" ng-model="vm.supplier"></input>
+                    <input class="form-control" id="supplier" ng-model="vm.supplier"  ng-class="{'required-field': vm.validations.comSupplier.required}" ></input>
                 </div>
                 <label for="siteCode" class="control-label col-sm-2 text-right">Site Code</label>
                 <div class="col-sm-2 form-group">

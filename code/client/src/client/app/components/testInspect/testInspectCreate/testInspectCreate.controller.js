@@ -46,16 +46,39 @@ class TestInspectCreateController extends TestInspectController {
             viewingDoc: false
         };
         this.standardRemarkAttachSettings = {
-                    isViewOnly: true,
-                    moduleType: "G",
-                    canInsertAttachment: false,
-                    maxAttachmentSize: 0,
-                    allowProprietary: false,
-                    canShowProprietary: false,
-                    businessUnit: "",
-                    attachmentGrp: 0,
-                    viewingDoc: false
+            isViewOnly: true,
+            moduleType: "G",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
         };
+
+        this.validations = {
+            inspPartRev: {
+                required: true,
+                invalid: false,
+                tooltip: ""
+            },
+            comPartNumber: {
+                required: true,
+                invalid: false,
+                tooltip: ""
+            },
+            comSupplier: {
+                required: false,
+                invalid: false,
+                tooltip: ""
+            },
+            comRefDes: {
+                required: true,
+                invalid: false,
+                tooltip: ""
+            }
+        }
 
         this.activate();
     }
@@ -71,13 +94,13 @@ class TestInspectCreateController extends TestInspectController {
             } else {
                 this.serialsCount = data.gWorkOrders.orderQty;
             }
+            this.setupRedborders();
             //debugger;
         });
-        
+
         this.setupAttachBars(this.instructionAttachSettings);
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);
-
     }
 
     getGridConfiguration() {
@@ -137,6 +160,21 @@ class TestInspectCreateController extends TestInspectController {
         this.dataObject.resultAttachmentGrp = attachmentGrp;
     }
 
+    setupRedborders() {
+        let canEdit = !this.recordIsViewOnly;
+        this.validations.inspPartRev.required = this.dataObject.snSetup.componentValidate === "T" && canEdit;
+        this.validations.comSupplier.required = this.dataObject.snSetup.supplierValidate === "T" && canEdit;
+
+        //TODO need to only check these if Defect Code has a selected value, else should be false;
+        /*
+            ii.      Component Details > Part Number if snSetup.componentValidate = 'V' or the selected Defect Code has componentDefect = 'T' and forceCompDetails = 'T'
+            iv.      Component Details > Ref Designator if the selected Defect Code has componentDefect = 'T' and forceCompDetails = 'T' 
+            */
+        this.validations.comPartNumber.required = (this.dataObject.snSetup.componentValidate === "V" || (this.dataObject.snSetup.componentDefect === "T" && this.dataObject.snSetup.forceCompDetails === "T")) && canEdit;
+
+        this.validations.comRefDes.required = this.dataObject.snSetup.componentDefect === "T" && this.dataObject.snSetup.forceCompDetails === "T" && canEdit;
+    }
+
     serialNumbersClick() {
         $log.info("serialNumbersClick");
         angular.element('#selectSerials').modal('show');
@@ -164,11 +202,11 @@ class TestInspectCreateController extends TestInspectController {
     }
     resultToggle(selected) {
         //TODO temporary for testing
-       /* if (selected === "Fail"){
-            angular.element('#tiBomPartRevision').modal('show');
-        } else{
-            angular.element('#tiBomRefDes').modal('show');
-        }*/
+        /* if (selected === "Fail"){
+             angular.element('#tiBomPartRevision').modal('show');
+         } else{
+             angular.element('#tiBomRefDes').modal('show');
+         }*/
         $log.info("resultToggle::selected", selected);
     }
 
