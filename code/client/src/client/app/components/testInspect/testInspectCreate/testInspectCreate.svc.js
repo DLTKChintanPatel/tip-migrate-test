@@ -23,6 +23,7 @@ class testInspectCreateService {
                 result.data.resultRemarks = '';
                 result.data.toolUsage = {};
                 result.data.component = {};
+                result.data.selectedDefectCode = 0;
                 domain.addData(result.data);
                 deferred.resolve(result.data);
                 //debugger;

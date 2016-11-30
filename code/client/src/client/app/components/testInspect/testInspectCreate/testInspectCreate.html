@@ -32,10 +32,10 @@
             </div>
             <div class="col-sm-5">
                 <label class="radio-inline">
-                        <input type="radio" name="singleOrMultipleDefect" id="single" ng-value="false" ng-model="vm.isMultiple" ng-click="vm.defectToggle('single')"> Single Defect
+                        <input type="radio" ng-show="vm.showSingleMultiple" name="singleOrMultipleDefect" id="single" ng-value="false" ng-model="vm.isMultiple" ng-click="vm.defectToggle('single')"> Single Defect
                     </label>
                 <label class="radio-inline">
-                        <input type="radio" name="singleOrMultipleDefect" id="multiple" ng-value="true" ng-model="vm.isMultiple" ng-click="vm.defectToggle('multiple')"> Multiple Defects
+                        <input type="radio" ng-show="vm.showSingleMultiple" name="singleOrMultipleDefect" id="multiple" ng-value="true" ng-model="vm.isMultiple" ng-click="vm.defectToggle('multiple')"> Multiple Defects
                     </label>
                 <label>&nbsp;</label>
                 <label>
@@ -70,7 +70,7 @@
             </div>
         </div>
         <!--image and text boxes-->
-        <div class="row">
+        <div class="row" ng-show="vm.showImgPlus">
             <!-- left column-->
             <div class="col-sm-6">
                 <img ng-src="data:image/*;base64,{{vm.inpsectImage}}" id="test-inspect-image" />
@@ -203,17 +203,17 @@
                     <input type="number" class="form-control" id="defQty" ng-model="vm.defectQty"></input>
                 </div>
                 <label for="defCode" class="control-label col-sm-2 text-right">Defect Code</label>
-                <div class="col-sm-2 form-group">
-                    <input class="form-control" id="defCode" ng-model="vm.defectCode"></input>
+                <div class="col-sm-2">
+                    <select class="form-control" id="defCode" ng-model="vm.dataObject.selectedDefectCode" ng-click="vm.selectDefectCode(e)"
+                        ng-options="option.defectCode for option in vm.dataObject.defectCodeList track by option.defectCode">
+                    </select>
                 </div>
-                <div class="col-sm-3 form-group">
-
-                </div>
+                <div class="col-sm-3 form-group"></div>
                 <button class="btn btn-default btn-sm  col-sm-2" type="submit" ng-click="vm.CreateNCButtonClick()">Create NC</button>
             </div>
         </div>
         <!-- Single Defect -->
-        <div class="row form-horizontal" id="singleDefect" ng-show="!vm.isMultiple">
+        <div class="row form-horizontal" id="singleDefect" ng-show="!vm.isMultiple && !vm.hideSingle">
             <div class="row form-group">
                 <label class="col-sm-6 text-center">Component Details</label>
             </div>

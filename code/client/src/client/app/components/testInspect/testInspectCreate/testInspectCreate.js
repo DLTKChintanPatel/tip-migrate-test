@@ -26,7 +26,7 @@ let testInspectCreateModule = angular.module('testinspectcreate', [
                 })
     })
     .directive('testinspectcreate', testInspectCreateComponent)
-    .factory('domain', domain.factory)
+    .factory('testInspectDomain', domain.factory)
     .factory('testCreateService',testInspectCreateService.factory);
 
 export default testInspectCreateModule;

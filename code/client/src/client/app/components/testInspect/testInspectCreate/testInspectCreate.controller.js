@@ -6,10 +6,10 @@ import TestInspectController from '../testinspect.controller';
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 class TestInspectCreateController extends TestInspectController {
-    constructor(testCreateService, dataService, $state, $stateParams, $q, $scope, domain) {
+    constructor(testCreateService, dataService, $state, $stateParams, $q, $scope, testInspectDomain) {
         super('testinspectcreate', dataService, $state, $stateParams, $q, true, $scope);
         this.$state = $state;
-        this.domain = domain;
+        this.domain = testInspectDomain;
 
         this.service = testCreateService;
         this.isRetest = false;
@@ -18,6 +18,10 @@ class TestInspectCreateController extends TestInspectController {
         this.showFailureBox = false;
         this.showCustom = false;
         this.showTestInspection = true;
+        this.showImgPlus = false;
+        this.showSingleMultiple = false;
+        this.hideSingle = false;
+
         this.gridConfiguration = this.getGridConfiguration();
         this.dataObject = null;
         this.isMultiple = false;
@@ -94,8 +98,11 @@ class TestInspectCreateController extends TestInspectController {
             } else {
                 this.serialsCount = data.gWorkOrders.orderQty;
             }
+            this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
+            this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
+            this.setVisibleComponent();
             this.setupRedborders();
-            //debugger;
+            debugger;
         });
 
         this.setupAttachBars(this.instructionAttachSettings);
@@ -160,6 +167,10 @@ class TestInspectCreateController extends TestInspectController {
         this.dataObject.resultAttachmentGrp = attachmentGrp;
     }
 
+    setVisibleComponent(){
+        this.hideSingle = data.snSetup.disableCompDetails === "T" && data.snSetup.forceCompDetailsByDefect === "F" && 
+                        data.snSetup.reqCnfmDfctInfo === "F" ;// TODO && if a Defect Code is selected and has componentDefect = 'F'
+    }
     setupRedborders() {
         let canEdit = !this.recordIsViewOnly;
         this.validations.inspPartRev.required = this.dataObject.snSetup.componentValidate === "T" && canEdit;
@@ -219,6 +230,12 @@ class TestInspectCreateController extends TestInspectController {
         this.$state.go('app.testinspect.testinspectlist');
     }
 
+    selectDefectCode(e) {
+        debugger;
+        this.setupRedborders();
+        this.setVisibleComponent();
+        $log.info("resultToggle::e", e);
+    }
     // Serials Screen events
     clickCancelSN() {
         $log.info("clickCancelSN");
