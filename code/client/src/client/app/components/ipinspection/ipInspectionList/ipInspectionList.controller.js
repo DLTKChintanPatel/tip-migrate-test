@@ -131,7 +131,7 @@ class IpInspectionListController extends IpInspectionController {
                         if (this.isSerialized && !this.allSerialsHaveInspections) {
                             $log.info("Stay on list view because not all serial numbers are used in inspections.")
                             return;
-                        }                        
+                        }                
                         this.navToIpInspectionDetail(this.results.ipList[0], true);                                                
                     } else {
                         $log.info('selecting row ', this.results.ipList[0]);
@@ -166,7 +166,9 @@ class IpInspectionListController extends IpInspectionController {
                         this.allSerialsHaveInspections = false;
                     }else if(angular.isObject(super.getUser().getUserData().workOrderSerials)){
                         if(super.getUser().getUserData().workOrderSerials.length == 0){
-                            this.allSerialsHaveInspections = false;
+                            if(this.results.ipList.length == 0){
+                                this.allSerialsHaveInspections = false;
+                            }      
                         }
                     }
                 } 
