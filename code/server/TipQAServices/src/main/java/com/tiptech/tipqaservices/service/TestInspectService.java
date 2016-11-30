@@ -77,6 +77,9 @@ public class TestInspectService {
     @Autowired
     MemoService memoService;
     
+    @Autowired
+    UserService userService;
+    
     final static Logger logger = LogManager.getLogger(TestInspectService.class);  
     
     public TestInspectCreateSetupResponseDTO getTestInspectSetup(TestInspectCreateSetupRequestDTO requestDTO) throws Exception{
@@ -101,6 +104,9 @@ public class TestInspectService {
         }
         
         responseDTO.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), "SN"));
+        
+        responseDTO.setSkillsToEmpList(userService.getGSkillsToEmpList(requestDTO.getLoginId(), requestDTO.getBusinessUnit()));
+        
         return responseDTO;
     }
 
