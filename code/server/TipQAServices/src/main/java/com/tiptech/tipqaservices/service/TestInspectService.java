@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
@@ -26,6 +27,8 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
+import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
 import java.sql.SQLException;
@@ -77,6 +80,9 @@ public class TestInspectService {
     @Autowired
     MemoService memoService;
     
+    @Autowired
+    UserService userService;
+    
     final static Logger logger = LogManager.getLogger(TestInspectService.class);  
     
     public TestInspectCreateSetupResponseDTO getTestInspectSetup(TestInspectCreateSetupRequestDTO requestDTO) throws Exception{
@@ -101,6 +107,9 @@ public class TestInspectService {
         }
         
         responseDTO.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), "SN"));
+        
+        responseDTO.setSkillsToEmpList(userService.getGSkillsToEmpList(requestDTO.getLoginId(), requestDTO.getBusinessUnit()));
+        
         return responseDTO;
     }
 
@@ -227,6 +236,17 @@ public class TestInspectService {
             request.setPartRev(testInspectDAO.getWOPartRev(request.getSerialnum(), request.getPartNumber(), request.getBusinessUnit()));
         }
         response.setComponentParts(testInspectDAO.getSnBomLowerComponents(request.getPartNumber(), request.getBusinessUnit(), request.getPartRev(), request.getRefDesignator()));
+        return response;
+    }
+
+    public SupplierFromReceiverResponseDTO getSupplierFromReceiver(SupplierFromReceiverRequestDTO requestDTO) {
+        SupplierFromReceiverResponseDTO response = new SupplierFromReceiverResponseDTO();
+
+        SupplierSiteDTO resultDTO = testInspectDAO.getSupplierFromReceiver(requestDTO.getSerialnum(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit());
+        if (resultDTO != null) {
+            response.setSupplier(resultDTO.getSupplier());
+            response.setSiteCode(resultDTO.getSiteCode());
+        };
         return response;
     }
 }

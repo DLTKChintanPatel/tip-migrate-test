@@ -9,6 +9,7 @@ public class TestInspectCreateSetupRequestDTO extends BaseDTO{
     private String operationCode;
     private Long stepOrder;
     private Long subStepOrder;
+    private String loginId;
 
     /**
      * @return the businessUnit
@@ -94,4 +95,11 @@ public class TestInspectCreateSetupRequestDTO extends BaseDTO{
         this.subStepOrder = subStepOrder;
     }
     
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }    
 }
