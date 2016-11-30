@@ -1,6 +1,9 @@
 package com.tiptech.tipqadatamodel.dto;
 
-public class WorkOrderCompleteRequest {
+import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
+import java.lang.reflect.Field;
+
+public class WorkOrderCompleteRequest implements TipQADataModelIF {
 
     private String businessUnit;
     private String orderNum;
@@ -21,5 +24,30 @@ public class WorkOrderCompleteRequest {
         this.orderNum = orderNum;
     }
     
+    @Override
+    public String toString() {
+        StringBuilder strBuilder = new StringBuilder(100);
+        strBuilder.append(this.getClass().getCanonicalName());
+        strBuilder.append(" STARTS \n");
+        strBuilder.append(super.toString());
+        Field[] fields = this.getClass().getFields();
+        if (fields != null && fields.length > 0) {
+            try {
+                for (Field field : fields) {
+                    strBuilder.append(field.getName());
+                    strBuilder.append(" : ");
+                    strBuilder.append(field.get(this).toString());
+                    strBuilder.append("\n");
+                }
+            } catch (IllegalArgumentException iae) {
+                //do nothing since this method is only for logging
+            } catch (IllegalAccessException ex) {
+                //do nothing 
+            }
+        }
+        strBuilder.append(" ENDS \n");
+        return strBuilder.toString();
+    }
+
     
 }
