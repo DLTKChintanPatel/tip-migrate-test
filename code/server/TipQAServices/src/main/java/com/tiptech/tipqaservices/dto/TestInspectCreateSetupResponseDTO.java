@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -24,11 +25,13 @@ public class TestInspectCreateSetupResponseDTO extends BaseDTO {
     private Long attachmentGrpViewable;
     private byte[] attachment;
     private String snSpecialInstructionText;
+    private List<GSkillsToEmp> skillsToEmpList;
 
     public TestInspectCreateSetupResponseDTO(){
         defectCodeList = new ArrayList<>();
         standardRemarksList = new ArrayList<>();
         specialInstructions = new ArrayList<>();
+        skillsToEmpList = new ArrayList<>();
     }
     
     public SnSetup getSnSetup() {
@@ -135,5 +138,11 @@ public class TestInspectCreateSetupResponseDTO extends BaseDTO {
         this.snSpecialInstructionText = snSpecialInstructionText;
     }
 
-    
+    public List<GSkillsToEmp> getSkillsToEmpList() {
+        return skillsToEmpList;
+    }
+
+    public void setSkillsToEmpList(List<GSkillsToEmp> skillsToEmpList) {
+        this.skillsToEmpList = skillsToEmpList;
+    }    
 }

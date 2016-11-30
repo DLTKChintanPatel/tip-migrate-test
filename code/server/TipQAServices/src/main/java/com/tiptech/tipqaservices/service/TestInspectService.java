@@ -31,7 +31,6 @@ import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -73,10 +72,13 @@ public class TestInspectService {
     SerialReworkOrScrapDAO serialReworkOrScrapDAO;
     
     @Autowired
+    TestInspectDAO testInspectDAO;
+    
+    @Autowired
     MemoService memoService;
     
     @Autowired
-    TestInspectDAO testInspectDAO;
+    UserService userService;
     
     final static Logger logger = LogManager.getLogger(TestInspectService.class);  
     
@@ -102,6 +104,9 @@ public class TestInspectService {
         }
         
         responseDTO.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), "SN"));
+        
+        responseDTO.setSkillsToEmpList(userService.getGSkillsToEmpList(requestDTO.getLoginId(), requestDTO.getBusinessUnit()));
+        
         return responseDTO;
     }
 
@@ -222,7 +227,12 @@ public class TestInspectService {
         return refDesigArray;
     }
     
-    public List<ComponentPartFromBOMResponseDTO> getComponentPartFromBOM (ComponentPartFromBOMRequestDTO request){
-        return null; //placeholder.
+    public ComponentPartFromBOMResponseDTO getComponentPartFromBOM (ComponentPartFromBOMRequestDTO request){
+        ComponentPartFromBOMResponseDTO response = new ComponentPartFromBOMResponseDTO();
+        if ("".compareTo(request.getPartRev()) == 0) {
+            request.setPartRev(testInspectDAO.getWOPartRev(request.getSerialnum(), request.getPartNumber(), request.getBusinessUnit()));
+        }
+        response.setComponentParts(testInspectDAO.getSnBomLowerComponents(request.getPartNumber(), request.getBusinessUnit(), request.getPartRev(), request.getRefDesignator()));
+        return response;
     }
 }
