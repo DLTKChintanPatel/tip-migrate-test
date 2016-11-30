@@ -32,6 +32,7 @@ Long attachmentGrp;
 Long attachmentGrpViewable;
 byte[] attachment;
 String snSpecialInstructionText;
+List<GSkillsToEmp> skillsToEmpList
 User Entered Data:
 isFailChain
 selectedSerials- array of strings
@@ -45,7 +46,9 @@ inspectionQty
 inspectionPartRev
 customPopup -object of {field1:, field2:, etc.}
 testInspectionPopup – object of {chamber, station, temp, testSet, channel, voltage, system, cycle, vib, notes}
-component - array {defectCode, defectQty, ncRequired, failChainRequired, partNumber, serialNumber, refDesignator, dateCode, heatCode, lotCode, traceCode, supplier, siteCode, operatorResposible} 
+component - array {defectCode, defectQty, ncRequired, failChainRequired, partNumber, serialNumber, refDesignator, dateCode, heatCode, lotCode, traceCode, supplier, siteCode, operatorResposible}
+supplierSiteCodes – array.
+defectCode 
 */
     get tiCreateObj() {
         let val = this.getData()['tiCreateObj'];
