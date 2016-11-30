@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.util.Date;
+import static java.util.Objects.isNull;
 
 public class InspectionCriteriaDTO implements TipQADataModelIF {
 
@@ -525,21 +526,22 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
         strBuilder.append(this.getClass().getCanonicalName());
         strBuilder.append(" STARTS \n");
         strBuilder.append(super.toString());
-        Field[] fields = this.getClass().getFields();
-        if (fields != null && fields.length > 0) {
+        for (Field field : this.getClass().getDeclaredFields()){
             try {
-                for (Field field : fields) {
-                    strBuilder.append(field.getName());
-                    strBuilder.append(" : ");
+                field.setAccessible(true);
+                strBuilder.append(field.getName());
+                strBuilder.append(" : ");
+                if (!isNull(field.get(this))){
                     strBuilder.append(field.get(this).toString());
-                    strBuilder.append("\n");
+                } else {
+                    strBuilder.append("null");
                 }
-            } catch (IllegalArgumentException iae) {
+                strBuilder.append("\n");
+            } catch (IllegalArgumentException | IllegalAccessException e) {
                 //do nothing since this method is only for logging
-            } catch (IllegalAccessException ex) {
-                //do nothing
             }
         }
+        strBuilder.append(this.getClass().getCanonicalName());
         strBuilder.append(" ENDS \n");
         return strBuilder.toString();
     }
