@@ -45,6 +45,7 @@ public class WorkOrderCompleteRequest implements TipQADataModelIF {
                 //do nothing 
             }
         }
+        strBuilder.append(this.getClass().getCanonicalName());
         strBuilder.append(" ENDS \n");
         return strBuilder.toString();
     }
