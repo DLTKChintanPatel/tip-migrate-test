@@ -1996,7 +1996,7 @@ class IpinspectiondetailController extends IpInspectionController{
     getGridConfiguration() {
         // The grid's state' is stored when the stateStoring function customSave fires.
         // The getGridLayout function retrieves the most recent saved state (for this user).
-	    this.gridLayout = this.getGridLayout();
+	    this.getGridLayout();
 	    var grid = this;        
 
         var gridConfig = {
