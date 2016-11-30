@@ -1994,17 +1994,19 @@ class IpinspectiondetailController extends IpInspectionController{
     }
 
     getGridConfiguration() {
-	
+        // The grid's state' is stored when the stateStoring function customSave fires.
+        // The getGridLayout function retrieves the most recent saved state (for this user).
 	    this.gridLayout = this.getGridLayout();
-	    var grid = this;
-        var service = this.ipDetailService;
+	    var grid = this;        
 
         var gridConfig = {
             bindingOptions: {
                 dataSource: 'vm.specificCriteriaDTOList',
                 'editing.allowUpdating': 'vm.gridCanEdit'
             },
-            columns: service.getIpInspectionDetailsColumns(grid.isSerialized),	   
+            columns: this.ipDetailService.getIpInspectionDetailsColumns(grid.isSerialized),	 
+            // customizeColumns is used with this grid because it uses both lookup columns
+            // and column reordering/resizing.
 	        customizeColumns: function(columns) { 
                 $.each(columns, function(index, col) {
                     if (col.dataField === 'defectCode') {
@@ -2038,8 +2040,11 @@ class IpinspectiondetailController extends IpInspectionController{
                             displayExpr: 'statusCode'
                         }
                     }
+                    // Find the column in the list of columns (state) returned from 
+                    // the most recent saved state (for this user).                    
                     let matchingCol = grid.gridLayout.columns.find(item => item.dataField == col.dataField);
                	    if (matchingCol) {
+                           //Override the visibleIndex and width to the user's settings
                           col.visibleIndex = matchingCol.visibleIndex;                    		
                       	  col.width = matchingCol.width || col.width;
                	    } 	  
