@@ -201,8 +201,8 @@
                             <Build-Number>${buildNumber}</Build-Number>
                             <TipQA-DB-Compatible-Version>${TipqaDBCompatibleVersion}</TipQA-DB-Compatible-Version>
                             <!--For environment other than teamcity-->
-                            <ServerGitHash>${serverHash}</ServerGitHash>
-                            <HtmlGitHash>${clientHash}</HtmlGitHash> 
+                            <ServerGitHash>${gitHash}</ServerGitHash>
+                            <HtmlGitHash>${htmlGitHash}</HtmlGitHash> 
                             
                              <!--For teamcity build-->
 <!--                            <ServerGitHash>${env.BUILD_VCS_NUMBER_TabletSFS_java}</ServerGitHash>
