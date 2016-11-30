@@ -45,11 +45,9 @@ public class TestInspectDAO {
     public List<SnRefDesignatorDTO> getRefDesignatorList(String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(256);
-        sql.append("select distinct LL_PART_NUMBER ");
-        sql.append(", LL_REF_DESIGNATOR FROM SN_BOM_UPPER SBU, SN_BOM_LOWER SBL WHERE (SBU.UL_PART_NUMBER = :partNumber ");
-        sql.append(") ");
-        sql.append("and(SBU.BUSINESS_UNIT = :businessUnit ");
-        sql.append(") ");
+        sql.append("select distinct LL_PART_NUMBER, LL_REF_DESIGNATOR ");
+        sql.append("FROM SN_BOM_UPPER SBU, SN_BOM_LOWER SBL WHERE (SBU.UL_PART_NUMBER = :partNumber) ");
+        sql.append("and(SBU.BUSINESS_UNIT = :businessUnit) ");
         sql.append("and(SBU.R_STATUS = 'A') ");
         sql.append("and(SBL.LL_ULSN = SBU.ULSN) ");
         sql.append("and(SBL.BUSINESS_UNIT = SBU.BUSINESS_UNIT)");
