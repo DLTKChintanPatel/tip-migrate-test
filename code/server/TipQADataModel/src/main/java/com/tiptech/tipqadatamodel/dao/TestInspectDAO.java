@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqadatamodel.dto.ComponentPartFromBOMDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -98,5 +99,28 @@ public class TestInspectDAO {
         });
         
         return response;
+    }
+
+    public SupplierSiteDTO getSupplierFromReceiver(String serialnum, String partNumber, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("Select SUPPLIER, SITE_CODE ");
+        sql.append("from RI_RECORD ");
+        sql.append("where RECEIVER_NUM = ");
+        sql.append("(Select RECEIVER_NUM from RI_TRANSACT where RI_TRANSACT_SN = ");
+        sql.append("(Select max (RI_TRANSACT_SN) from ");
+        sql.append("RI_TRANSACT ");
+        sql.append("where(BEGINNING_SN ");
+        sql.append("= :serialnum) ");
+        sql.append("and (PART_NUMBER = :partNumber) ");
+        sql.append("and (BUSINESS_UNIT = :businessUnit)) ");
+        sql.append("and (BUSINESS_UNIT = :businessUnit) ");
+        sql.append(") ");
+        sql.append("and (BUSINESS_UNIT = :businessUnit) ");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("serialnum", serialnum);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("businessUnit", businessUnit);
+        return new SupplierSiteDTO((Object[]) query.uniqueResult());
     }
 }

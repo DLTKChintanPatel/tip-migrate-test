@@ -7,6 +7,8 @@ import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
 import com.tiptech.tipqaservices.service.TestInspectService;
@@ -79,6 +81,20 @@ public class TestInspectCreateController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e); 
             response = new ComponentPartFromBOMResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "testInspect/getSupplierFromReceiver", method = RequestMethod.PUT)
+    public SupplierFromReceiverResponseDTO getSupplierFromReceiver(@RequestBody SupplierFromReceiverRequestDTO request){
+        SupplierFromReceiverResponseDTO response;
+        try {
+            response = testInspectService.getSupplierFromReceiver(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e); 
+            response = new SupplierFromReceiverResponseDTO();
             response.setMessage("Service failed due to unexpected exception");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
