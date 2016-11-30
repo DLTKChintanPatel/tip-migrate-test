@@ -23,10 +23,18 @@ class testInspectCreateService {
                 result.data.resultRemarks = '';
                 result.data.toolUsage = {};
                 result.data.component = {};
-                result.data.selectedDefectCode = 0;
+                let blankItem = null;
+                let defaultItem = {defectCode:'0', defLongDesc: 'No Defect'};
+                result.data.defectCodeList.unshift(defaultItem);
+                result.data.defectCodeList.unshift(blankItem);
+
+                result.data.selectedDefectCode = blankItem;
+                if (result.data.snSetup.skipDefectNoPF === "T" && result.data.operation.passFail === "F"){
+                    result.data.selectedDefectCode = defaultItem;
+                }
                 domain.addData(result.data);
                 deferred.resolve(result.data);
-                //debugger;
+               // debugger;
                 });
         }
         

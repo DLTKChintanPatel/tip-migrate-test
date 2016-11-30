@@ -11,6 +11,7 @@ class TestInspectCreateController extends TestInspectController {
         this.$state = $state;
         this.domain = testInspectDomain;
 
+        this.dataService = dataService;
         this.service = testCreateService;
         this.isRetest = false;
         this.inpsectImage = TRANSPARENT_IMAGE;
@@ -24,8 +25,10 @@ class TestInspectCreateController extends TestInspectController {
 
         this.gridConfiguration = this.getGridConfiguration();
         this.dataObject = null;
+        this.userData = null;
         this.isMultiple = false;
         this.serialsCount = null;
+        this.defectCodeDesc = null;
 
         this.instructionAttachSettings = {
             isViewOnly: true,
@@ -88,6 +91,7 @@ class TestInspectCreateController extends TestInspectController {
     }
 
     activate() {
+
         super.activate();
         this.service.getTestInspectCreateSetup(this.domain).then(data => {
             this.dataObject = data;
@@ -100,10 +104,13 @@ class TestInspectCreateController extends TestInspectController {
             }
             this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
             this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
+            this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up";
+            this.showTestInspection = data.operation.snPopupType === "Test / Inspect Pop Up";
             this.setVisibleComponent();
             this.setupRedborders();
-            debugger;
         });
+
+        this.userData = this.dataService.getUser().getUserData();
 
         this.setupAttachBars(this.instructionAttachSettings);
         this.setupAttachBars(this.resultAttachSettings);
@@ -124,16 +131,6 @@ class TestInspectCreateController extends TestInspectController {
             onRowClick: (e) => {
 
             },
-            onContentReady: (e) => {
-                e.component.selectRowsByIndexes(0);
-
-                var selectedRowKey = e.component.getKeyByRowIndex(0);
-                $log.info('Selected row keys are : ', selectedRowKey);
-            },
-            onInitialized: (e) => {
-                $log.info('Setting gridInstance to ', e.component);
-                //  this.gridInstance = e.component;
-            },
             selection: { mode: 'single' },
             paging: {
                 pageSize: 10
@@ -149,9 +146,6 @@ class TestInspectCreateController extends TestInspectController {
                          return this.dataService.setGridLayout(super.getUser(), 'testinspectcreate',e)                    ;
                      }
                  },*/
-            onSelectionChanged: (selectedItems) => {
-                $log.info('onSelectionChanged');
-            },
             wordWrapEnabled: true
         };
         return gridConfiguration;
@@ -167,23 +161,26 @@ class TestInspectCreateController extends TestInspectController {
         this.dataObject.resultAttachmentGrp = attachmentGrp;
     }
 
-    setVisibleComponent(){
-        this.hideSingle = data.snSetup.disableCompDetails === "T" && data.snSetup.forceCompDetailsByDefect === "F" && 
-                        data.snSetup.reqCnfmDfctInfo === "F" ;// TODO && if a Defect Code is selected and has componentDefect = 'F'
+    setVisibleComponent(selectedDefect){
+        let compDefect = false;
+        if (selectedDefect){
+            compDefect = selectedDefect.componentDefect === "F";
+        }
+        this.hideSingle = this.dataObject.snSetup.disableCompDetails === "T" && this.dataObject.snSetup.forceCompDetailsByDefect === "F" && 
+                        this.dataObject.snSetup.reqCnfmDfctInfo === "F" && compDefect;
     }
-    setupRedborders() {
+    setupRedborders(selectedDefect) {
         let canEdit = !this.recordIsViewOnly;
         this.validations.inspPartRev.required = this.dataObject.snSetup.componentValidate === "T" && canEdit;
         this.validations.comSupplier.required = this.dataObject.snSetup.supplierValidate === "T" && canEdit;
 
-        //TODO need to only check these if Defect Code has a selected value, else should be false;
-        /*
-            ii.      Component Details > Part Number if snSetup.componentValidate = 'V' or the selected Defect Code has componentDefect = 'T' and forceCompDetails = 'T'
-            iv.      Component Details > Ref Designator if the selected Defect Code has componentDefect = 'T' and forceCompDetails = 'T' 
-            */
-        this.validations.comPartNumber.required = (this.dataObject.snSetup.componentValidate === "V" || (this.dataObject.snSetup.componentDefect === "T" && this.dataObject.snSetup.forceCompDetails === "T")) && canEdit;
-
-        this.validations.comRefDes.required = this.dataObject.snSetup.componentDefect === "T" && this.dataObject.snSetup.forceCompDetails === "T" && canEdit;
+        if (selectedDefect){
+            this.validations.comPartNumber.required = (this.dataObject.snSetup.componentValidate === "V" || (selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T")) && canEdit;
+            this.validations.comRefDes.required = selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T" && canEdit;
+        } else {
+            this.validations.comPartNumber.required = false;
+            this.validations.comRefDes.required = false;
+        }
     }
 
     serialNumbersClick() {
@@ -212,6 +209,9 @@ class TestInspectCreateController extends TestInspectController {
         $log.info("clickDefectMinus");
     }
     resultToggle(selected) {
+        if (selected === "Pass"){
+            this.dataObject.selectedDefectCode = {defectCode:'0', defLongDesc: 'No Defect'};
+        }
         //TODO temporary for testing
         /* if (selected === "Fail"){
              angular.element('#tiBomPartRevision').modal('show');
@@ -230,11 +230,12 @@ class TestInspectCreateController extends TestInspectController {
         this.$state.go('app.testinspect.testinspectlist');
     }
 
-    selectDefectCode(e) {
-        debugger;
-        this.setupRedborders();
-        this.setVisibleComponent();
-        $log.info("resultToggle::e", e);
+    selectDefectCode() {
+        $log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
+        let tempCode =  angular.fromJson(this.dataObject.selectedDefectCode);
+        this.defectCodeDesc = tempCode.defLongDesc;
+        this.setupRedborders(tempCode);
+        this.setVisibleComponent(tempCode);
     }
     // Serials Screen events
     clickCancelSN() {
