@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
 import java.lang.reflect.Field;
 
 
@@ -7,7 +8,7 @@ import java.lang.reflect.Field;
  *
  * @author rjw
  */
-public class AttachmentRequestDTO implements Cloneable {
+public class AttachmentRequestDTO implements TipQADataModelIF {
     private String moduleType;
     private String rStatus;
     private String businessUnit;

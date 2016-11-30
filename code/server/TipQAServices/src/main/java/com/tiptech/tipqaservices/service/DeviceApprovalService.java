@@ -28,6 +28,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
@@ -318,6 +319,10 @@ public class DeviceApprovalService {
     }
 
     private List<String> loadDeviceHistory(SnUpperLevel snUpperLevel, SnLowerLevel snLowerLevel, DeviceApprovalRequestDTO aRequest) throws SQLException {
+        if (isNull(snUpperLevel.getIsConfigComplete()) || isNull(snUpperLevel.getDeviceApproved())){
+            throw new IllegalArgumentException(snUpperLevel.toString());
+        }
+        
         List<String> resultList = new ArrayList();
         List<String> checkList = new ArrayList();
         SnUpperLevel lowerUpperLevel; // = new SnUpperLevel();
@@ -390,6 +395,9 @@ public class DeviceApprovalService {
         if (snSetup.getEnableLowerQaConfirm().equalsIgnoreCase("T")) {
             search: {
                 for (SnLowerLevel snLowerLevel : snLowerLevelList){
+                    if (isNull(snLowerLevel.getQaConfirmed())){
+                        throw new IllegalArgumentException(snLowerLevel.toString());
+                    }
                     if (!snLowerLevel.getQaConfirmed().equalsIgnoreCase("T")) {
                        resultList.add(getExcept(indentLevel, "UNCONFIRMED LOWER LEVEL: There are lower level records in the Traceable Configuration that have not been Confirmed"));
                        break search;
@@ -728,6 +736,10 @@ public class DeviceApprovalService {
     }
 
     private List<String> checkLlExceptions(SnLowerLevel snLowerLevel) throws SQLException {
+        if (isNull(snLowerLevel.getAllowRevDifference())){
+            throw new IllegalArgumentException(snLowerLevel.toString());
+        }
+        
         List<String> resultList = new ArrayList();
 
         String trace = checkTraceability(snLowerLevel);

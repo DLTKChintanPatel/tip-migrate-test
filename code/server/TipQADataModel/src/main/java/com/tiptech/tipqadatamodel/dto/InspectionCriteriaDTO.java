@@ -2,13 +2,14 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.util.Date;
 
-public class InspectionCriteriaDTO {
+public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     private Long critSN;
     private String critCode;
