@@ -10,6 +10,7 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyName
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import java.sql.SQLException;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -68,6 +69,9 @@ public class AttachmentsService {
     }
 	
     public long copyAttachments(AttachmentCopyRequestDTO request) throws SQLException {
+        if (isNull(request.getCopyToAttachmentDTO()) || isNull(request.getCopyFromAttachmentDTO())){
+            throw new IllegalArgumentException(request.toString());
+        }
         long attachGrp;
         AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
         

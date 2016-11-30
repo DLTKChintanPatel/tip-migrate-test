@@ -1,6 +1,7 @@
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import java.util.Comparator;
+import static java.util.Objects.isNull;
  
 //import org.apache.commons.lang3.builder.CompareToBuilder;
 /**
@@ -11,6 +12,12 @@ import java.util.Comparator;
 //Sort order is : Crit_Group_Order;Crit_Code_Order;Crit_Code;Crit_SN
 public class CriteriaComparator implements Comparator<InspectionCriteriaDTO> {
     public int compare(InspectionCriteriaDTO c1, InspectionCriteriaDTO c2) {
+        if (isNull(c1.getCritGroupOrder()) || isNull(c1.getCritCodeOrder()) || isNull(c1.getCritCode()) || isNull(c1.getCritSN())) {
+            throw new IllegalArgumentException(c1.toString());
+        }
+        if (isNull(c2.getCritGroupOrder()) || isNull(c2.getCritCodeOrder()) || isNull(c2.getCritCode()) || isNull(c2.getCritSN())){
+            throw new IllegalArgumentException(c2.toString());
+        }
         int value1 = c1.getCritGroupOrder().compareTo(c2.getCritGroupOrder());
         if (value1 == 0) {
             int value2 = c1.getCritCodeOrder().compareTo(c2.getCritCodeOrder());

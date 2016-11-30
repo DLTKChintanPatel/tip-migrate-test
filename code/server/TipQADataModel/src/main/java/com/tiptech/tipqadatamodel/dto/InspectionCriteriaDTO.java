@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -515,5 +516,30 @@ public class InspectionCriteriaDTO {
 
     public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
         this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
+    
+    @Override
+    public String toString() {
+        StringBuilder strBuilder = new StringBuilder(100);
+        strBuilder.append(this.getClass().getCanonicalName());
+        strBuilder.append(" STARTS \n");
+        strBuilder.append(super.toString());
+        Field[] fields = this.getClass().getFields();
+        if (fields != null && fields.length > 0) {
+            try {
+                for (Field field : fields) {
+                    strBuilder.append(field.getName());
+                    strBuilder.append(" : ");
+                    strBuilder.append(field.get(this).toString());
+                    strBuilder.append("\n");
+                }
+            } catch (IllegalArgumentException iae) {
+                //do nothing since this method is only for logging
+            } catch (IllegalAccessException ex) {
+                //do nothing
+            }
+        }
+        strBuilder.append(" ENDS \n");
+        return strBuilder.toString();
     }
 }
