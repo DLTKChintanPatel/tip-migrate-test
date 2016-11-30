@@ -576,7 +576,8 @@ class DataService {
             businessUnit: user.businessUnit,
             masterBusinessUnit: user.masterBusinessUnit,
             stepOrder: user.stepOrder,
-            subStepOrder: user.subStepOrder
+            subStepOrder: user.subStepOrder,
+            loginId: user.loginId
         };
         return this.doPut('testInspect/getSetup', qryParams);
     }
