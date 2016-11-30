@@ -211,7 +211,7 @@ class IpDetailService {
             }
         ];
     }
-    /*
+
     getIpInspectionDetailsColumn(col, lookups, isSerialized) {
         var column;
         switch (col.dataField) {
@@ -419,7 +419,7 @@ class IpDetailService {
         return column;       
  
     }
-    /*
+
     //mwi 6/6/2016 #31965 - get the nc list information for any open NCs associated to the inspection
     getOpenNcData(ipsn, businessUnit){
         var deferred = this.$q.defer();
