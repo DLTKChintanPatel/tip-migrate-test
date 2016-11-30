@@ -34,12 +34,13 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
         var self = this;
         $scope.$parent.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
-        }); 
+        });
+        this.gridConfiguration = this.gridConfiguration(); 
         //console.log(this.vari[0]);
     }// End of Constructor
 
 
-    get gridConfiguration() {
+    gridConfiguration() {
         var resultGridColumnDefinitions = [
                 {
                     alignment: "center",
@@ -75,6 +76,9 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
             result['selectedRowKeys'] = [1];
             result['headerFilter'] = {
                 visible: true
+            }
+            result['onRowClick']  = (e) => {
+                this.onRowClick(e);
             }
         //     let result = {
         //     bindingOptions:{
@@ -142,9 +146,9 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
     onRowClick(e) {
         //Somewhere either in the Dev Express or in the transpiling this funciton gets moved to a different level
         // and as such needs to drill back down into the 'vm' to be scoped correctly.
-        this.vm.selectedUserId = e.values[0];
+        this.selectedUserId = e.values[0];
         this.selectedDept = e.data.department;
-        $log.info('Assigned User: ' + this.vm.selectedUserId);
+        $log.info('Assigned User: ' + this.selectedUserId);
     }
 
     unlockNC(data){

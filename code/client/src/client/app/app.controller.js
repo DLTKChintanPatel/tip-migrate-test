@@ -548,7 +548,7 @@ class AppController extends ComponentController {
                     this.isAllSelectedButton = true;
                 } 
                 this.numberOfPagesSN = Math.ceil(this.serialNumberList.length / this.pageSize);
-                
+                this.tempSelectedSerialNums = JSON.parse(JSON.stringify(this.serialNumberList));
                 if(this.selectedSerialNumbers.length > 0){
                     this.hasSerials = true;
                 } else{
@@ -579,6 +579,8 @@ class AppController extends ComponentController {
             }, this);
         }
         this.clickCancelSN = () =>{
+            dataService.getUser().getUserData().selectedSerialNums = this.tempSelectedSerialNums;
+            this.tempSelectedSerialNums = [];
             $log.info('selectSerials Cancel Onclick');
             angular.element('#selectSerials').modal('hide');
             if(this.isAllSelectedButton == true && this.enableAutoSelected == true){
