@@ -8,7 +8,7 @@ class TestInspectListController extends TestInspectController {
     constructor(testInspectListService, dataService, $state, $q, $stateParams, $scope) {
 
         super('testInspectList', dataService, $state, $q, $stateParams, true, $scope);
-        this.ipService = testInspectListService;
+        this.tiService = testInspectListService;
         this.partOnHold = false;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
@@ -37,7 +37,7 @@ activate(){
             },
             allowColumnReordering: true,
             allowColumnResizing: true,
-            columns: this.ipService.getTestInspectListColumns(this.isSerialized),
+            columns: this.tiService.getTestInspectListColumns(this.isSerialized),
             headerFilter: {
                 visible: true
             },
@@ -83,8 +83,7 @@ activate(){
     }
 
     getGridAndData() {
-        let parms = this.setQueryParms({data: ""});
-        return this.ipService.getTestInspectionListing(parms)
+        return this.tiService.getTestInspectionListing(super.getUser().getUserData())
             .then(data => {
                 $log.info('Received: ', data);
                 this.results = data;
@@ -104,18 +103,15 @@ activate(){
     }
     navToTestInspectDetail(data, autoNavigated) {
         let parms = {};
-        if (angular.isObject(data)) {
-            parms = this.setQueryParms(data);
-        } else {
-            parms = this.setQueryParms(this.results.availableSerials);
-            parms['serials'] = this.results.availableSerials;
-        }        
+        // if (angular.isObject(data)) {
+        //     parms = this.setQueryParms(data);
+        // } else {
+        //     parms = this.setQueryParms(this.results.availableSerials);
+        //     parms['serials'] = this.results.availableSerials;
+        // }        
         $log.info('navToTestInspectDetail');
         parms.autoNavigated = autoNavigated;   //JPC 4/5/16 ID#31948 Tell IP Detail the navigation state
         this.$state.go('app.testinspect.testinspectcreate', { data: parms });
-    }
-    setQueryParms(data) {
-        return angular.merge({}, super.getUser().getUserData(), data);
     }
 }
 export default TestInspectListController;

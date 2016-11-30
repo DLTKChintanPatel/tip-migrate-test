@@ -3,6 +3,7 @@ import angular from 'angular';
 import 'angular-ui-router';
 import testInspectCreateComponent from './testinspectcreate.component';
 import testInspectCreateService from './testinspectcreate.svc';
+import domain from './testInspectCreate.domain';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -25,6 +26,7 @@ let testInspectCreateModule = angular.module('testinspectcreate', [
                 })
     })
     .directive('testinspectcreate', testInspectCreateComponent)
+    .factory('domain', domain.factory)
     .factory('testCreateService',testInspectCreateService.factory);
 
 export default testInspectCreateModule;

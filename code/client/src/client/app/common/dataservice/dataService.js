@@ -8,7 +8,7 @@ const USER = new WeakMap();
 import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
 
 class DataService {
-    constructor ($q, $http, restService) {
+    constructor($q, $http, restService) {
         this.API_BASE_URL = restService.getUrl();
         Q.set(this, $q);
 
@@ -41,9 +41,9 @@ class DataService {
             if (this.xhr < 0)
                 this.xhr = 0;
             if (this.xhr == 0) {
-                $("#myLoadPanel").dxLoadPanel("instance").hide();                
+                $("#myLoadPanel").dxLoadPanel("instance").hide();
             }
-        }                    
+        }
     }
     //Make the put a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
     doSyncPut(api, queryData, hideLoadPanel) {
@@ -57,10 +57,10 @@ class DataService {
             async: false,
             url: url,
             dataType: 'json',
-            headers: { 
+            headers: {
                 'Accept': 'application/json',
-                'Content-Type': 'application/json' 
-            },            
+                'Content-Type': 'application/json'
+            },
             data: queryJson,
             success: () => {
                 this.updateReponses(hideLoadPanel);
@@ -68,8 +68,8 @@ class DataService {
             },
             error: (xhr, status, error) => {
                 $log.error('Server Request Error: ', error);
-                this.updateReponses(hideLoadPanel);  
-                return error;              
+                this.updateReponses(hideLoadPanel);
+                return error;
             }
         });
     }
@@ -78,13 +78,13 @@ class DataService {
         const queryJson = angular.toJson(queryData);
         $log.info('DataService::doPut Url and parameters: ', [url, queryData]);
         this.updateRequests(hideLoadPanel);
-        return HTTP.get(this).put(url, queryJson).then(data =>{
+        return HTTP.get(this).put(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
-            return data;                        
-        }, response =>{            
+            return data;
+        }, response => {
             $log.error('Server Request Error: ', response);
             this.updateReponses(hideLoadPanel);
-            return Q.get(this).reject(response); 
+            return Q.get(this).reject(response);
         });
         /*
         var promise = HTTP.get(this).put(url, queryData).then( result => {
@@ -140,55 +140,55 @@ class DataService {
     getNonConformanceReassignPersonOrApprovalGroup(queryData) {
         return this.doPut('findPersonOrApprGrp', queryData);
     }
-    getIpInspectionListing () {
+    getIpInspectionListing() {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
     }
-    getCommonCriteriaLookup () {        
+    getCommonCriteriaLookup() {
         return this.doPut('commonCriteriaLookup', this.getUser().getUserData());
     }
     getSingleCommonCriteriaLookup(qryParms) {
-        return this.doPut('singleCommonCriteriaLookup', qryParms);        
+        return this.doPut('singleCommonCriteriaLookup', qryParms);
     }
-    getTcListing (qryParms) {
+    getTcListing(qryParms) {
         return this.doPut('getTraceableConfigurationList', qryParms);
     }
-    getIpInspectionDetails (qryParms) {
+    getIpInspectionDetails(qryParms) {
         return this.doPut('IPInspection', qryParms);
     }
-    getTcSetup (qryParms) {
+    getTcSetup(qryParms) {
         return this.doPut('traceableConfiguration/setup', qryParms);
     }
-    getTcDetail (qryParms) {
+    getTcDetail(qryParms) {
         return this.doPut('traceableConfiguration/get', qryParms);
     }
-    getDrillUpDetails (qryParms) {
+    getDrillUpDetails(qryParms) {
         return this.doPut('traceableConfiguration/drillUp', qryParms);
     }
-    getTcDetailDropdowns (qryParms) {
+    getTcDetailDropdowns(qryParms) {
         return this.doPut('traceableConfiguration/getPickListValues', qryParms);
     }
-    getViewConfiguation (qryParms) {
+    getViewConfiguation(qryParms) {
         return this.doPut('viewTracableConfiguration', qryParms);
     }
-    getCheckDeviceApproval(qryParms){
+    getCheckDeviceApproval(qryParms) {
         return this.doPut('checkDeviceApproval', qryParms);
-    }    
-    getapproveDeviceApproval(qryParms){
+    }
+    getapproveDeviceApproval(qryParms) {
         return this.doPut('approveDeviceApproval', qryParms);
-    }    
+    }
     getIpInspectionDetailsMemo(qryParms) {
         return this.doPut('IPInspection/memotext', qryParms, true);
     }
     getOperation(qryParms) {
         return this.doPut('getOperationCode', qryParms);
-    }    
-    getTestInspectList(qryParms){
+    }
+    getTestInspectList(qryParms) {
         return this.doPut('testinspect/gettestinspectlist', qryParms);
     }
     checkTcLlDups(qryParms) {
         return this.doPut('traceableConfiguration/checkDupSNPNinLL', qryParms);
     }
-    checkPartNumber (qryParms) {
+    checkPartNumber(qryParms) {
         return this.doPut('traceableConfiguration/validatePartNumber ', qryParms);
     }
     validateLowerLevel(qryParms) {
@@ -208,7 +208,7 @@ class DataService {
     }
     getIPInstructionsTextList(qryParms) {
         return this.doPut('IPInspection/instructionslist', qryParms);
-    }    
+    }
     //mwi 4/14/16 ID#31946 
     getIpToolUsage(ipsn, critCode) {
         const params = {
@@ -217,7 +217,7 @@ class DataService {
             critCode: critCode
         };
         return this.doPut('getIpToolUsage', params, true);
-    }   
+    }
     login(loginId, businessUnit) {
         return this.doPut('iframe/login', { "loginId": loginId, "businessUnit": businessUnit });
     }
@@ -228,9 +228,9 @@ class DataService {
             return this.doPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
         }
     }
-    
+
     //Start NcDispositionManagerController
-    
+
     //@RequestMapping(value = "/getDispositionManagerData", method = RequestMethod.PUT)
     //public List<NonconformanceDispositionManagerDTO> getDispositionManagerData(@RequestBody NonconformanceGetRequestDTO request){
     getDispositionManagerData(nonconformanceGetRequestDTO) {
@@ -243,7 +243,7 @@ class DataService {
             throw 'missing parameter in getDispositionManagerData';
         }
     }
-    
+
     //@RequestMapping(value = "/getDispositionManagerAuditData", method = RequestMethod.PUT)
     //public List<NonconformanceDispositionManagerDTO> getDispositionManagerAuditData(@RequestBody NonconformanceGetRequestDTO request){
     getDispositionManagerAuditData(nonconformanceGetRequestDTO) {
@@ -256,37 +256,37 @@ class DataService {
             throw 'missing parameter in getDispositionManagerAuditData';
         }
     }
-    
+
     //@RequestMapping(value = "/insertDispositionManagerData", method = RequestMethod.PUT)
     //public List<NonconformanceDispositionManagerDTO> insertDispositionManagerData(@RequestBody NcDispositionManagerSaveRequestDTO request){
     insertDispositionManagerData(ncDispositionManagerSaveRequestDTO) {
-        return this.doPut('insertDispositionManagerData', ncDispositionManagerSaveRequestDTO);    
+        return this.doPut('insertDispositionManagerData', ncDispositionManagerSaveRequestDTO);
     }
-    
+
     //@RequestMapping(value = "/saveDispositionManagerData", method = RequestMethod.PUT)
     //public List<NonconformanceDispositionManagerDTO> saveDispositionManagerData(@RequestBody NcDispositionManagerSaveRequestDTO request){
     saveDispositionManagerData(ncDispositionManagerSaveRequestDTO) {
-        return this.doPut('saveDispositionManagerData', ncDispositionManagerSaveRequestDTO);    
+        return this.doPut('saveDispositionManagerData', ncDispositionManagerSaveRequestDTO);
     }
-    
+
     //@RequestMapping(value = "/updateDispositionManagerData", method = RequestMethod.PUT)
     //public List<NonconformanceDispositionManagerDTO> updateDispositionManagerData(@RequestBody NcDispositionManagerSaveRequestDTO request){
     updateDispositionManagerData(ncDispositionManagerSaveRequestDTO) {
-        return this.doPut('updateDispositionManagerData', ncDispositionManagerSaveRequestDTO);    
+        return this.doPut('updateDispositionManagerData', ncDispositionManagerSaveRequestDTO);
     }
-    
+
     //@RequestMapping(value = "/updateDispositionLine", method = RequestMethod.PUT)
     //public List<NonconformanceDispositionManagerDTO> updateDispositionLine(@RequestBody NcDispositionManagerSaveRequestDTO request){
     updateDispositionLine(ncDispositionManagerSaveRequestDTO) {
-        return this.doPut('updateDispositionLine', ncDispositionManagerSaveRequestDTO);    
+        return this.doPut('updateDispositionLine', ncDispositionManagerSaveRequestDTO);
     }
-    
+
     //@RequestMapping(value = "/insertDisposition", method = RequestMethod.PUT)
     //public Boolean insertDisposition(@RequestBody NcDispositionManagerDispositionSaveRequestDTO request){
     insertDisposition(ncDispositionManagerSaveRequestDTO) {
-        return this.doPut('insertDisposition', ncDispositionManagerSaveRequestDTO);    
+        return this.doPut('insertDisposition', ncDispositionManagerSaveRequestDTO);
     }
-    
+
     //Stop NcDispositionManagerController
 
     // Start NonconformanceClosureController
@@ -381,7 +381,7 @@ class DataService {
     nonconformanceDefectCodes(request) {
         return this.doPut('Nonconformances/DefectCodes', request);
     }
-    
+
     //@RequestMapping(value = "/Nonconformances/DispositionCodes", method = RequestMethod.PUT)
     //public @ResponseBody List<DispositionCodeResponseDTO> getDispositionCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
     nonconformanceDispositionCodes(request) {
@@ -393,7 +393,7 @@ class DataService {
     nonconformanceDefectLocations(request) {
         return this.doPut('Nonconformances/DefectLocations', request);
     }
-    
+
     //@RequestMapping(value = "/PortalNonconformances", method = RequestMethod.PUT)
     //public @ResponseBody List<PortalNonconformanceResponseDTO> getPortalNonconformances(@RequestBody PortalRequestDTO req){
     nonconformancePortalNonconformances() {
@@ -401,7 +401,7 @@ class DataService {
         const request = this.dto();
         return this.doPut('url', request);
     }
-    
+
     //@RequestMapping(value = "/Nonconformances/getAvailableNcTypes", method = RequestMethod.PUT)
     //public @ResponseBody List<NcTypeResponseDTO> getAvailableNcTypes(@RequestBody NcTypeRequestDTO request) {
     getAvailableNcTypes(request) {
@@ -450,7 +450,7 @@ class DataService {
             return this.doPut('saveNonconformanceTask', nonconformanceTaskSaveRequestDto);
         }
     }
-    
+
     nonconformanceCheckTaskIsComplete(ncsn) {
         const params = {
             businessUnit: this.getUser().getUserData()['businessUnit'],
@@ -465,21 +465,21 @@ class DataService {
     // Stop nonconformance
     getAdhocAttachment(attachmentRequest) {
         return this.doPut('getAttachment', attachmentRequest, true);
-    }    
+    }
     saveInspection(saveRequest, hideLoadPanel, sync) {
         if (sync) {   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut('IPInspection/cleanup', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.   
         } else {
             return this.doPut('IPInspection/save', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving.            
-        } 
+        }
     }
     deleteInspectionRow(saveRequest) {
         return this.doPut('IPInspection/delete', saveRequest);
     }
     setInsertCommonCriteria(qryParms) {
-        return this.doPut('IPInspection/insertcommoncriteria', qryParms);        
-    }    
-    applyChangesToTcConfiguration (saveRequest, sync) {
+        return this.doPut('IPInspection/insertcommoncriteria', qryParms);
+    }
+    applyChangesToTcConfiguration(saveRequest, sync) {
         if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut('traceableConfiguration/cleanup', saveRequest);  //cleanup performs apply changes, unlock and logout. 
         } else {
@@ -488,7 +488,7 @@ class DataService {
     }
     inspectionUnlock(qryParms) {
         return this.doSyncPut('Inspection/Unlock', qryParms, true);
-    }   
+    }
     getWOStatus(viewAll) {
         const userData = this.getUser().getUserData();
         const operationCode = viewAll == true ? null : userData.operation;
@@ -503,13 +503,13 @@ class DataService {
             subStepOrder: subStepOrder,
             serials: userData.serials,
             partNum: userData.partNum
-        }        
+        }
         return this.doPut('getWOStatus', request);
     }
-    
-    getGridLayout (user, gridName) {
-	let d = $.Deferred();
-	let state = {};
+
+    getGridLayout(user, gridName) {
+        let d = $.Deferred();
+        let state = {};
         const params = {
             loginId: user.getLoginId(),
             moduleId: 'WEB',
@@ -517,41 +517,41 @@ class DataService {
         }
 
         this.doPut('getGridLayout', params, true).then(result => {
-        var data = result.data;
-        if (data && data.ldata) {
-          state = JSON.parse(data.ldata);
-        }
+            var data = result.data;
+            if (data && data.ldata) {
+                state = JSON.parse(data.ldata);
+            }
             d.resolve(state);
-	});
-	return d.promise();
+        });
+        return d.promise();
     }
 
-    setGridLayout (user, gridName, gridSetting) {
+    setGridLayout(user, gridName, gridSetting) {
         var settings = JSON.stringify(gridSetting);
         const params = {
             loginId: user.getLoginId(),
             moduleId: 'WEB',
             screenName: gridName,
             ldata: settings
-        } 
+        }
 
         return this.doPut('setGridLayout', params, true).then(result => result.data);
-    } 
+    }
 
     //TODO lgh 2/9/2016: This should really be in an attachment service. Need to break up the attachmentBar.js into a service and have the component call into that
     copyAttachments(attachmentCopyRequestDTO) {
-        return this.doPut('copyAttachments', attachmentCopyRequestDTO);    
+        return this.doPut('copyAttachments', attachmentCopyRequestDTO);
     }
-    
+
     lockRecord(qryParms) {
-        return this.doPut('lockRecord', qryParms);         
+        return this.doPut('lockRecord', qryParms);
     }
     unLockRecord(qryParms, sync) {
         if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut('unLockRecord', qryParms);
         } else {
             return this.doPut('unLockRecord', qryParms);
-        }                
+        }
     }
     //JPC 3/7/16 ID#31955 
     getStandardDispData(useNcFactoryRelationship, factoryCode) {
@@ -567,51 +567,65 @@ class DataService {
     getStandardDispMemo(qryParms) {
         return this.doPut('memo', qryParms, true);
     }
-    
+
+    getTestInspectCreateSetup() {
+        let user = this.getUser().getUserData();
+        let qryParams = {
+            workOrder: user.orderNum,
+            operationCode: user.operation,
+            businessUnit: user.businessUnit,
+            masterBusinessUnit: user.masterBusinessUnit,
+            stepOrder: user.stepOrder,
+            subStepOrder: user.subStepOrder,
+            loginId: user.loginId
+        };
+        return this.doPut('testInspect/getSetup', qryParams);
+    }
+
     //mwi 6/6/2016 #31965 - returns a list of open Nonconformances linked to the inspection
-    getOpenNcData(ipsn, businessUnit){
+    getOpenNcData(ipsn, businessUnit) {
         const request = new NonconformanceListRequestDto();
         request.ipsn = ipsn;
         request.businessUnit = businessUnit;
-        request.masterBusinessUnit = this.getUser().getUserData()['masterBusinessUnit']; 
-        
-        return this.doPut('getOpenNcData', request, true);    
+        request.masterBusinessUnit = this.getUser().getUserData()['masterBusinessUnit'];
+
+        return this.doPut('getOpenNcData', request, true);
     }
-    
+
     //mwi 6/6/2016 #31965
-    reverseNonconformance(ncNumber, businessUnit){
+    reverseNonconformance(ncNumber, businessUnit) {
         const params = {
             ncnumber: ncNumber,
             businessUnit: businessUnit
         };
         return this.doPut('reverseNonconformance', params, true);
     }
-    
+
     //mwi 6/6/2016 #31965    
-    appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements){
+    appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements) {
         const params = {
             ncnumber: ncNumber,
             businessUnit: businessUnit,
-            modLinkSn: ipsn, 
+            modLinkSn: ipsn,
             defects: defects,
             traceableElements: traceableElements
         };
         return this.doPut('appendToNonconformance', params, true);
     }
-    validateToolNumber(toolNum, skillsToEmpList, gageValidate){
+    validateToolNumber(toolNum, skillsToEmpList, gageValidate) {
         const params = {
             toolNum: toolNum,
             skillsToEmpList: skillsToEmpList,
             gageValidate: gageValidate,
             businessUnit: this.getUser().getUserData()['businessUnit'],
-            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit']            
+            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit']
         };
         return this.doPut('tools/validateToolNumberEntered', params, false);
     }
-    ipSaveTool(params){
+    ipSaveTool(params) {
         return this.doPut('IPInspection/saveTool', params, true);
     }
-    ipDeleteTool(params){
+    ipDeleteTool(params) {
         return this.doPut('IPInspection/deleteTool', params, true);
     }
 

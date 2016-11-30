@@ -6,9 +6,11 @@ import TestInspectController from '../testinspect.controller';
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 class TestInspectCreateController extends TestInspectController {
-    constructor(testCreateService, dataService, $state, $stateParams, $q, $scope) {
+    constructor(testCreateService, dataService, $state, $stateParams, $q, $scope, domain) {
         super('testinspectcreate', dataService, $state, $stateParams, $q, true, $scope);
         this.$state = $state;
+        this.domain = domain;
+
         this.service = testCreateService;
         this.isRetest = false;
         this.inpsectImage = TRANSPARENT_IMAGE;
@@ -17,11 +19,13 @@ class TestInspectCreateController extends TestInspectController {
         this.showCustom = false;
         this.showTestInspection = true;
         this.gridConfiguration = this.getGridConfiguration();
+        this.dataObject = null;
+        this.isMultiple = false;
+        this.serialsCount = null;
 
-        //TODO get correct initial settings
         this.instructionAttachSettings = {
             isViewOnly: true,
-            moduleType: "IP",
+            moduleType: "SN",
             canInsertAttachment: false,
             maxAttachmentSize: 0,
             allowProprietary: false,
@@ -30,10 +34,9 @@ class TestInspectCreateController extends TestInspectController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-        //TODO get correct initial settings
         this.resultAttachSettings = {
             isViewOnly: false,
-            moduleType: "IP",
+            moduleType: "SN",
             canInsertAttachment: false,
             maxAttachmentSize: 0,
             allowProprietary: false,
@@ -42,12 +45,62 @@ class TestInspectCreateController extends TestInspectController {
             attachmentGrp: 0,
             viewingDoc: false
         };
+        this.standardRemarkAttachSettings = {
+            isViewOnly: true,
+            moduleType: "G",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+        this.validations = {
+            inspPartRev: {
+                required: true,
+                invalid: false,
+                tooltip: ""
+            },
+            comPartNumber: {
+                required: true,
+                invalid: false,
+                tooltip: ""
+            },
+            comSupplier: {
+                required: false,
+                invalid: false,
+                tooltip: ""
+            },
+            comRefDes: {
+                required: true,
+                invalid: false,
+                tooltip: ""
+            }
+        }
 
         this.activate();
     }
 
     activate() {
         super.activate();
+        this.service.getTestInspectCreateSetup(this.domain).then(data => {
+            this.dataObject = data;
+            this.isMultiple = data.isSingleOrMultipleDefect !== 'single'
+            this.inpsectImage = data.attachment;
+            if (data.selectedSerials && data.selectedSerials.length > 1) {
+                this.serialsCount = data.selectedSerials.length;
+            } else {
+                this.serialsCount = data.gWorkOrders.orderQty;
+            }
+            this.setupRedborders();
+            //debugger;
+        });
+
+        this.setupAttachBars(this.instructionAttachSettings);
+        this.setupAttachBars(this.resultAttachSettings);
+        this.setupAttachBars(this.standardRemarkAttachSettings);
     }
 
     getGridConfiguration() {
@@ -101,6 +154,27 @@ class TestInspectCreateController extends TestInspectController {
         return angular.merge({}, super.getUser().getUserData(), data);
     }
 
+    saveResultAttachments(attachmentGrp) {
+        $log.info('saveResultAttachments');
+        debugger;
+        this.dataObject.resultAttachmentGrp = attachmentGrp;
+    }
+
+    setupRedborders() {
+        let canEdit = !this.recordIsViewOnly;
+        this.validations.inspPartRev.required = this.dataObject.snSetup.componentValidate === "T" && canEdit;
+        this.validations.comSupplier.required = this.dataObject.snSetup.supplierValidate === "T" && canEdit;
+
+        //TODO need to only check these if Defect Code has a selected value, else should be false;
+        /*
+            ii.      Component Details > Part Number if snSetup.componentValidate = 'V' or the selected Defect Code has componentDefect = 'T' and forceCompDetails = 'T'
+            iv.      Component Details > Ref Designator if the selected Defect Code has componentDefect = 'T' and forceCompDetails = 'T' 
+            */
+        this.validations.comPartNumber.required = (this.dataObject.snSetup.componentValidate === "V" || (this.dataObject.snSetup.componentDefect === "T" && this.dataObject.snSetup.forceCompDetails === "T")) && canEdit;
+
+        this.validations.comRefDes.required = this.dataObject.snSetup.componentDefect === "T" && this.dataObject.snSetup.forceCompDetails === "T" && canEdit;
+    }
+
     serialNumbersClick() {
         $log.info("serialNumbersClick");
         angular.element('#selectSerials').modal('show');
@@ -128,12 +202,17 @@ class TestInspectCreateController extends TestInspectController {
     }
     resultToggle(selected) {
         //TODO temporary for testing
-        if (selected === "Fail"){
-            angular.element('#tiBomPartRevision').modal('show');
-        } else{
-            angular.element('#tiBomRefDes').modal('show');
-        }
+        /* if (selected === "Fail"){
+             angular.element('#tiBomPartRevision').modal('show');
+         } else{
+             angular.element('#tiBomRefDes').modal('show');
+         }*/
         $log.info("resultToggle::selected", selected);
+    }
+
+    defectToggle(e) {
+        this.dataObject.isSingleOrMultipleDefect = e;
+        $log.info("resultToggle::e", e);
     }
 
     navBack() {

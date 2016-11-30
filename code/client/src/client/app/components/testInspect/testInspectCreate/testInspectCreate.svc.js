@@ -3,13 +3,33 @@
 import $log from 'hlog';
 
 class testInspectCreateService {
-    constructor(dataService) {
+    constructor(dataService, $q) {
         this.dataService = dataService;
+        this.$q = $q;
     }
 
-    //TODO this is just a place holder until dev gets underway
-    getTestInspectionCreateing() {
-        return this.dataService.getTestInspectCreate().then(result => result.data);
+    getTestInspectCreateSetup(domain){
+        var deferred = this.$q.defer();
+
+        let data = domain.getData();
+        if (data && data.tiCreateObj) {
+            deferred.resolve(data);
+        } else {
+            this.dataService.getTestInspectCreateSetup().then(result => {
+                result.data.selectedSerials = this.dataService.getUser().getUserData().serials;    
+                result.data.isPass = true;
+                result.data.isSingleOrMultipleDefect = 'single';
+                result.data.resultAttachmentGrp = 0;
+                result.data.resultRemarks = '';
+                result.data.toolUsage = {};
+                result.data.component = {};
+                domain.addData(result.data);
+                deferred.resolve(result.data);
+                //debugger;
+                });
+        }
+        
+        return deferred.promise;
     }
 
     getMultDefectColumns() {
@@ -58,10 +78,10 @@ class testInspectCreateService {
         ];
     }
 
-    static factory(dataService) {
-        return new testInspectCreateService(dataService);
+    static factory(dataService, $q) {
+        return new testInspectCreateService(dataService, $q);
     }
 }
 
-testInspectCreateService.factory.$inject = ['dataService'];
+testInspectCreateService.factory.$inject = ['dataService', '$q'];
 export default testInspectCreateService;
