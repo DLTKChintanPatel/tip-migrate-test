@@ -1,5 +1,6 @@
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.util.Comparator;
 import static java.util.Objects.isNull;
  
@@ -12,11 +13,11 @@ import static java.util.Objects.isNull;
 //Sort order is : Crit_Group_Order;Crit_Code_Order;Crit_Code;Crit_SN
 public class CriteriaComparator implements Comparator<InspectionCriteriaDTO> {
     public int compare(InspectionCriteriaDTO c1, InspectionCriteriaDTO c2) {
-        if (isNull(c1.getCritGroupOrder()) || isNull(c1.getCritCodeOrder()) || isNull(c1.getCritCode()) || isNull(c1.getCritSN())) {
-            throw new IllegalArgumentException(c1.toString());
+        if (isNull(c1) || isNull(c1.getCritGroupOrder()) || isNull(c1.getCritCodeOrder()) || isNull(c1.getCritCode()) || isNull(c1.getCritSN())) {
+            throw new IllegalArgumentException(DebugUtility.objToString(c1, InspectionCriteriaDTO.class));
         }
-        if (isNull(c2.getCritGroupOrder()) || isNull(c2.getCritCodeOrder()) || isNull(c2.getCritCode()) || isNull(c2.getCritSN())){
-            throw new IllegalArgumentException(c2.toString());
+        if (isNull(c2) || isNull(c2.getCritGroupOrder()) || isNull(c2.getCritCodeOrder()) || isNull(c2.getCritCode()) || isNull(c2.getCritSN())){
+            throw new IllegalArgumentException(DebugUtility.objToString(c2, InspectionCriteriaDTO.class));
         }
         int value1 = c1.getCritGroupOrder().compareTo(c2.getCritGroupOrder());
         if (value1 == 0) {

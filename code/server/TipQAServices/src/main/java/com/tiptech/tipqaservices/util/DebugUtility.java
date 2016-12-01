@@ -4,14 +4,18 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import static java.util.Objects.isNull;
 
 public class DebugUtility {
 
-    public static String objToString(Object obj) {
+    public static String objToString(Object obj, Class objClass) {
         StringBuilder strBuilder = new StringBuilder(100);
-        strBuilder.append(obj.getClass().getCanonicalName());
+        strBuilder.append(objClass.getCanonicalName());
         strBuilder.append(" STARTS \n");   
-
+        if (isNull(obj)){ //Handles is a null object is passed to function.
+            return " null object \n ENDS"; 
+        }
+        
         Object fieldValueObject = null;
         List<Field> allFields = getAllFields(new ArrayList(), obj.getClass());
         for (Field field : allFields){
@@ -35,7 +39,7 @@ public class DebugUtility {
         for(Field f:allFields) {
             f.setAccessible(false);
         }
-        strBuilder.append(obj.getClass().getCanonicalName());
+        strBuilder.append(objClass.getCanonicalName());
         strBuilder.append(" ENDS \n");
         return strBuilder.toString();   
     }

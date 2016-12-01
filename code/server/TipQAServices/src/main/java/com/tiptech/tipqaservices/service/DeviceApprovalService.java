@@ -21,6 +21,7 @@ import static com.tiptech.tipqadatamodel.util.DateUtils.formatDateTime;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -103,6 +104,9 @@ public class DeviceApprovalService {
     }
 
     public DeviceApprovalResponseDTO approveDeviceApproval(ApproveDeviceApprovalRequestDTO aRequest) throws Exception {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, ApproveDeviceApprovalRequestDTO.class));
+        }
         List<String> resultList = new ArrayList();
         DeviceApprovalResponseDTO responseDTO = new DeviceApprovalResponseDTO();
         DeviceApprovalRequestDTO snUpperRequest = new DeviceApprovalRequestDTO();
@@ -153,6 +157,9 @@ public class DeviceApprovalService {
     }
 
     public DeviceApprovalResponseDTO getDeviceApproval(DeviceApprovalRequestDTO aRequest) throws SQLException {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, DeviceApprovalRequestDTO.class));
+        }
         logger.log(Level.DEBUG, aRequest);
 
         String businessUnit = aRequest.getBusinessUnit();
@@ -259,6 +266,9 @@ public class DeviceApprovalService {
     }
 
     private SnUpperLevel convertLowerToUpper(SnLowerLevel snLowerLevel) {
+        if (isNull(snLowerLevel)){
+            throw new IllegalArgumentException(DebugUtility.objToString(snLowerLevel, SnLowerLevel.class));
+        }
         SnUpperLevel snUpperLevel = new SnUpperLevel();
         snUpperLevel.setBusinessUnit(snLowerLevel.getBusinessUnit());
         snUpperLevel.setUlPartNumber(snLowerLevel.getLlPartNumber());
@@ -274,6 +284,9 @@ public class DeviceApprovalService {
     }
 
     private String getLineMessage(SnUpperLevel snUpperLevel) {
+        if (isNull(snUpperLevel)){
+            throw new IllegalArgumentException(DebugUtility.objToString(snUpperLevel, SnUpperLevel.class));
+        }
         StringBuilder sbMsg = new StringBuilder(200);
         if (indentLevel > 1) {
             sbMsg.append(getIndent(indentLevel) + " --->");
@@ -320,7 +333,10 @@ public class DeviceApprovalService {
 
     private List<String> loadDeviceHistory(SnUpperLevel snUpperLevel, SnLowerLevel snLowerLevel, DeviceApprovalRequestDTO aRequest) throws SQLException {
         if (isNull(snUpperLevel.getIsConfigComplete()) || isNull(snUpperLevel.getDeviceApproved())){
-            throw new IllegalArgumentException(snUpperLevel.toString());
+            throw new IllegalArgumentException(DebugUtility.objToString(snUpperLevel, SnUpperLevel.class));
+        }
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, DeviceApprovalRequestDTO.class));
         }
         
         List<String> resultList = new ArrayList();
@@ -391,6 +407,9 @@ public class DeviceApprovalService {
 
     private List<String> checkLowerLevelConfirmed(List<SnLowerLevel> snLowerLevelList) throws SQLException {
 //        StringBuilder sbMsg = new StringBuilder(200);
+        if (isNull(snLowerLevelList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(snLowerLevelList, List.class));
+        }
         List<String> resultList = new ArrayList();
         if (snSetup.getEnableLowerQaConfirm().equalsIgnoreCase("T")) {
             search: {
@@ -426,6 +445,9 @@ public class DeviceApprovalService {
     }
 
     private List<String> checkItemMasterHold(SnUpperLevel snUpperLevel, String masterBusinessUnit) throws SQLException {
+        if (isNull(snUpperLevel)){
+            throw new IllegalArgumentException(DebugUtility.objToString(snUpperLevel, SnUpperLevel.class));
+        }
         List<String> resultList = new ArrayList();
 
         ItemMasterHoldResponseDTO responseDTO = new ItemMasterHoldResponseDTO();
@@ -461,6 +483,9 @@ public class DeviceApprovalService {
     }
 
     private List<String> checkNonconforms(SnUpperLevel snUpperLevel) throws SQLException {
+        if (isNull(snUpperLevel)){
+            throw new IllegalArgumentException(DebugUtility.objToString(snUpperLevel, SnUpperLevel.class));
+        }
         List<String> resultList = new ArrayList();
         StringBuilder sbMsg = new StringBuilder(200);
 //        Boolean snUniquePartSerial = snSetup.getSnUniqueOrSnPn().equalsIgnoreCase("P");
@@ -537,6 +562,9 @@ public class DeviceApprovalService {
     }
 
     private List<String> checkCorrects(DeviceApprovalNonconformDTO nonconform) throws SQLException {
+        if (isNull(nonconform)){
+            throw new IllegalArgumentException(DebugUtility.objToString(nonconform, DeviceApprovalNonconformDTO.class));
+        }
         List<String> resultList = new ArrayList();
         if (showFullReport) {
             logger.log(Level.DEBUG, "Check Corrective Actions");
@@ -737,7 +765,7 @@ public class DeviceApprovalService {
 
     private List<String> checkLlExceptions(SnLowerLevel snLowerLevel) throws SQLException {
         if (isNull(snLowerLevel.getAllowRevDifference())){
-            throw new IllegalArgumentException(snLowerLevel.toString());
+            throw new IllegalArgumentException(DebugUtility.objToString(snLowerLevel, SnLowerLevel.class));
         }
         
         List<String> resultList = new ArrayList();
@@ -757,6 +785,9 @@ public class DeviceApprovalService {
     }
 
     private String checkTraceability(SnLowerLevel snLowerLevel) {
+        if (isNull(snLowerLevel)){
+            throw new IllegalArgumentException(DebugUtility.objToString(snLowerLevel, SnLowerLevel.class));
+        }
         String response = "";
 
         if (invokeTrace) {

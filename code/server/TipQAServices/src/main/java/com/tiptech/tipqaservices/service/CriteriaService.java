@@ -8,7 +8,9 @@ import com.tiptech.tipqaservices.dto.CommonCriteriaLookupResponseDTO;
 import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupRequestDTO;
 import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupResponseDTO;
 import com.tiptech.tipqaservices.util.CalculationHelper;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.math.BigDecimal;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -21,6 +23,9 @@ public class CriteriaService {
     private CriteriaDAO criteriaDAO;
 
     public CommonCriteriaLookupResponseDTO lookupCommonCriteria(CommonCriteriaLookupRequestDTO request) throws Exception{
+        if (isNull(request)){
+            throw new IllegalArgumentException(DebugUtility.objToString(request, CommonCriteriaLookupRequestDTO.class));
+        }
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         //DAO expects null, not empty strings.
@@ -32,6 +37,9 @@ public class CriteriaService {
     }
     
     public SingleCommonCriteriaLookupResponseDTO lookupSingleCommonCriteria(SingleCommonCriteriaLookupRequestDTO request) throws Exception{
+        if (isNull(request)) {
+            throw new IllegalArgumentException(DebugUtility.objToString(request, SingleCommonCriteriaLookupRequestDTO.class));
+        }
         String businessUnit = request.getBusinessUnit();
         String critCode = request.getCritCode();
         //DAO expects null, not empty strings.
