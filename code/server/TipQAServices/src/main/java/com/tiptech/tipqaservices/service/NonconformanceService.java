@@ -526,10 +526,12 @@ public class NonconformanceService {
                 }
                 
                 if("T".equals(ncType.getUseSerialFromSn()) && "T".equals(ncType.getForceSerialUse()) && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() <= 0)){
-                    logger.error("Serial Numbers are forced and none associated");
-                    aRequest.setMessage("Serial Numbers are forced and none associated");
-                    aRequest.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
-                    return aRequest;
+                    if("T".equals(part.getTraceBySerialNumber())){
+                        logger.error("Serial Numbers are forced and none associated");
+                        aRequest.setMessage("Serial Numbers are forced and none associated");
+                        aRequest.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
+                        return aRequest;
+                    }  
                 }
                 
 
