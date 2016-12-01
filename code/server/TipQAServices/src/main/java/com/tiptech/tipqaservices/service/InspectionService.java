@@ -140,6 +140,10 @@ public class InspectionService {
     final static Logger logger = LogManager.getLogger(InspectionService.class);
 
     public InspectionResponseDTO getInspectionDTO(InspectionListingRequestDTO inspectionListingRequestDTO) throws Exception {
+        if (isNull(inspectionListingRequestDTO.getSecurityGroups()) || isNull(inspectionListingRequestDTO.getConsolidatedSecurityGroup())){
+            throw new IllegalArgumentException(inspectionListingRequestDTO.toString());
+        }
+        
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
         BeanUtils.copyProperties(inspectionResponseDTO, inspectionListingRequestDTO);
         inspectionResponseDTO.setMessage("");
@@ -247,6 +251,9 @@ public class InspectionService {
             InspectionListingRequestDTO inspectionListingRequestDTO,
             IpType ipType) throws Exception {
 
+        if (isNull(inspectionListingRequestDTO.getSerials())){
+            throw new IllegalArgumentException(inspectionListingRequestDTO.toString());
+        }
         BigDecimal quantityCount = new BigDecimal(0L);
         LocalDateTime periodDate = null;
         Date currentDBDate = dateUtils.getCurrentDBDate();
@@ -774,7 +781,13 @@ public class InspectionService {
             InspectionResponseDTO inspectionResponseDTO,
             InspectionListingRequestDTO inspectionListingRequestDTO,
             IpType ipType) throws Exception {
-
+        if (isNull(inspectionResponseDTO.getSerialList())){
+            throw new IllegalArgumentException(inspectionResponseDTO.toString());
+        }
+        if (isNull(inspectionListingRequestDTO.getSerials())){
+            throw new IllegalArgumentException(inspectionListingRequestDTO.toString());
+        }
+        
         List<InspectionCriteriaDTO> criteriaDTOList = new ArrayList();
 
         IpSetup ipSetup = inspectionDAO.getIpSetup(inspectionListingRequestDTO.getBusinessUnit());
@@ -1006,6 +1019,9 @@ public class InspectionService {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCriteriaList.size());
         for (IpCriteriaIntfc ipCriteria : ipCriteriaList) {
 //            assert (ipCriteria != null) : "Unexpected Scenario - ipCriteria is NULL";
+            if (isNull(ipCriteria.getQuantityCount()) || isNull(ipCriteria.getDateNextLoad()) || isNull(ipCriteria.getDateExpires())){
+                throw new IllegalArgumentException(ipCriteria.toString());
+            }
             boolean loadThisCrit = true;
             boolean loadCritHidden = false;
 
@@ -1055,6 +1071,9 @@ public class InspectionService {
     }
 
     private List<InspectionCriteriaDTO> loadSpecificCriteriaDTO(List<InspectionCriteriaDTO> specificCriteriaDTOList, IpCriteriaIntfc ipCriteria, boolean isHidden, IpType ipType, Integer lotQty, String businessUnit) throws Exception {
+        if (isNull(specificCriteriaDTOList)){
+            specificCriteriaDTOList = new ArrayList<>();
+        }
         InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
         BeanUtils.copyProperties(inspectionCriteriaDTO, ipCriteria);
 
@@ -1092,6 +1111,9 @@ public class InspectionService {
     }
 
     private List<InspectionCriteriaDTO> loadCommonCriteria(List<IpCommCritIntfc> ipCommonCriteriaList, CriteriaType criteriaType, Integer lotQty, IpType ipType, String businessUnit) throws Exception {
+        if (isNull(ipCommonCriteriaList)){
+            throw new IllegalArgumentException(ipCommonCriteriaList.toString());
+        }
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCommonCriteriaList.size());
         for (IpCommCritIntfc ipCommCritIntfc : ipCommonCriteriaList) {
             InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();

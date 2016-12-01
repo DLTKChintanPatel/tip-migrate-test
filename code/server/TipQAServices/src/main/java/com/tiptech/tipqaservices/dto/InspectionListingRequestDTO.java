@@ -1,7 +1,11 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.dto;
 
-public class InspectionListingRequestDTO extends UserLoginResponseDTO {
+import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
+import java.lang.reflect.Field;
+import static java.util.Objects.isNull;
+
+public class InspectionListingRequestDTO extends UserLoginResponseDTO implements TipQADataModelIF {
 
     private long ipRecordPk;
     private long ipsn;
@@ -240,5 +244,31 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
             result = true;
         }
         return result;
+    }
+    
+    @Override
+    public String toString() {
+        StringBuilder strBuilder = new StringBuilder(100);
+        strBuilder.append(this.getClass().getCanonicalName());
+        strBuilder.append(" STARTS \n");
+        strBuilder.append(super.toString());
+        for (Field field : this.getClass().getDeclaredFields()){
+            try {
+                field.setAccessible(true);
+                strBuilder.append(field.getName());
+                strBuilder.append(" : ");
+                if (!isNull(field.get(this))){
+                    strBuilder.append(field.get(this).toString());
+                } else {
+                    strBuilder.append("null");
+                }
+                strBuilder.append("\n");
+            } catch (IllegalArgumentException | IllegalAccessException e) {
+                //do nothing since this method is only for logging
+            }
+        }
+        strBuilder.append(this.getClass().getCanonicalName());
+        strBuilder.append(" ENDS \n");
+        return strBuilder.toString();
     }
 }
