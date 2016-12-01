@@ -16,14 +16,35 @@ class TestInspectCreateController extends TestInspectController {
         this.isRetest = false;
         this.inpsectImage = TRANSPARENT_IMAGE;
         this.recordIsViewOnly = false;
+
+        //Show/Hide flags
         this.showFailureBox = false;
         this.showCustom = false;
         this.showTestInspection = true;
         this.showImgPlus = false;
         this.showSingleMultiple = false;
         this.hideSingle = false;
+        
+        //Enable/Disable Flags
+        this.operationPassFail = true;
+        this.disallowDefectFreeComments = false;
+        this.disableRetestCheckbox = false;
 
-        this.gridConfiguration = this.getGridConfiguration();
+        this.componentDetails = {
+            partNumber: null,
+            serialNumber: null,
+            refDesignator: null,
+            dateCode: null,
+            heatCode: null,
+            lotCode: null,
+            traceCode: null,
+            supplier: null,
+            siteCode: null,
+            operatorResponsible: null
+        };
+        this.miscValues = {
+
+        };
         this.dataObject = null;
         this.userData = null;
         this.isMultiple = false;
@@ -91,9 +112,9 @@ class TestInspectCreateController extends TestInspectController {
     }
 
     activate() {
-
         super.activate();
         this.service.getTestInspectCreateSetup(this.domain).then(data => {
+
             this.dataObject = data;
             this.isMultiple = data.isSingleOrMultipleDefect !== 'single'
             this.inpsectImage = data.attachment;
@@ -102,14 +123,19 @@ class TestInspectCreateController extends TestInspectController {
             } else {
                 this.serialsCount = data.gWorkOrders.orderQty;
             }
+
             this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
             this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
             this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up";
             this.showTestInspection = data.operation.snPopupType === "Test / Inspect Pop Up";
+
+            this.isOperationFail = data.operation.passFail === "F";
+            this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
+            this.disableRetestCheckbox = data.snSetup.setRetstReinspct === "F" && data.snSetup.alwRetstReinspct === "T";
+            this.gridConfiguration = this.getGridConfiguration();
             this.setVisibleComponent();
             this.setupRedborders();
         });
-
         this.userData = this.dataService.getUser().getUserData();
 
         this.setupAttachBars(this.instructionAttachSettings);
@@ -118,12 +144,19 @@ class TestInspectCreateController extends TestInspectController {
     }
 
     getGridConfiguration() {
+         $log.info('getGridConfiguration');
+        var lookups = {
+                dataSource: this.dataObject.defectCodeList,
+                valueExpr: 'defectCode',
+                displayExpr: 'defectCode'
+        };
+
         let gridConfiguration = {
-            dataSource: "",
-            //bindingOptions: { dataSource: 'vm.results.testInspectList' },
+            dataSource: "vm.dataObject.component",
             allowColumnReordering: true,
             allowColumnResizing: true,
-            columns: this.service.getMultDefectColumns(),
+            columnAutoWidth: false,
+            columns: this.service.getMultDefectColumns(lookups),
             headerFilter: {
                 visible: true
             },
@@ -133,7 +166,41 @@ class TestInspectCreateController extends TestInspectController {
             },
             selection: { mode: 'single' },
             paging: {
-                pageSize: 10
+                pageSize: 4
+            },
+            editing: {
+                mode: 'batch'
+            }, 
+            onCellPrepared: (e) => {
+                e.cellElement.mousemove( () => {
+                    if (e.rowType == 'data' && e.column.dataField == 'defectCode') {
+                        let found = false;
+                        let tooltip = "";
+                        for (let i=0; i < e.column.lookup.dataSource.length && !found; i++) {
+                            found = e.column.lookup.dataSource[i].defectCode === e.displayValue; 
+                            if (found) {
+                                tooltip = e.column.lookup.dataSource[i].defLongDesc;
+                            }
+                        }
+                        if (found) {
+                            e.cellElement.attr('title', tooltip);
+                        } 
+                    }
+                })
+            },
+            onEditorPreparing: (e) =>{
+                if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
+                    e.editorOptions.itemTemplate = (itemData, itemIndex, itemElement) => {
+                        $('<div>')
+                        .appendTo(itemElement)
+                        .text(itemData['defectCode'])
+                        .attr('title', itemData['defLongDesc']);  
+                    };
+                }
+            },
+            selection: 
+            {
+                mode: 'single'
             },
             /*     stateStoring: {
                      enabled: true,
@@ -146,7 +213,8 @@ class TestInspectCreateController extends TestInspectController {
                          return this.dataService.setGridLayout(super.getUser(), 'testinspectcreate',e)                    ;
                      }
                  },*/
-            wordWrapEnabled: true
+            
+            wordWrapEnabled: false
         };
         return gridConfiguration;
     }
@@ -192,7 +260,8 @@ class TestInspectCreateController extends TestInspectController {
     }
     okButtonClick() {
         $log.info("okButtonClick");
-
+        this.dataObject;
+        debugger;
         //TODO validation etc
         this.navBack();
     }
@@ -209,16 +278,13 @@ class TestInspectCreateController extends TestInspectController {
         $log.info("clickDefectMinus");
     }
     resultToggle(selected) {
-        if (selected === "Pass"){
-            this.dataObject.selectedDefectCode = {defectCode:'0', defLongDesc: 'No Defect'};
-        }
-        //TODO temporary for testing
-        /* if (selected === "Fail"){
-             angular.element('#tiBomPartRevision').modal('show');
-         } else{
-             angular.element('#tiBomRefDes').modal('show');
-         }*/
         $log.info("resultToggle::selected", selected);
+        if (selected === "Pass"){
+            debugger;
+            this.dataObject.selectedDefectCode = JSON.stringify({defectCode:'0', defLongDesc: 'No Defect'});
+            this.defectCodeDesc = 'No Defect';
+            this.isMultiple = false;
+        }
     }
 
     defectToggle(e) {
@@ -234,6 +300,8 @@ class TestInspectCreateController extends TestInspectController {
         $log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
         let tempCode =  angular.fromJson(this.dataObject.selectedDefectCode);
         this.defectCodeDesc = tempCode.defLongDesc;
+
+        this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
         this.setupRedborders(tempCode);
         this.setVisibleComponent(tempCode);
     }

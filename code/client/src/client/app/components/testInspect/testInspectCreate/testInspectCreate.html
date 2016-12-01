@@ -23,23 +23,23 @@
 
                 <div id="resultFilter">
                     <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="pass" ng-model="vm.dataObject.isPass" ng-value="true" ng-click="vm.resultToggle('Pass')" > Pass
+                        <input type="radio" name="inlineRadioOptions" id="pass" ng-model="vm.dataObject.isPass" ng-disabled="vm.isOperationFail" ng-value="true" ng-click="vm.resultToggle('Pass')" > Pass
                     </label>
                     <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="fail" ng-model="vm.dataObject.isPass" ng-value="false" ng-click="vm.resultToggle('Fail')" > Fail
+                        <input type="radio" name="inlineRadioOptions" id="fail" ng-model="vm.dataObject.isPass" ng-disabled="vm.isOperationFail" ng-value="false" ng-click="vm.resultToggle('Fail')" > Fail
                     </label>
                 </div>
             </div>
             <div class="col-sm-5">
                 <label class="radio-inline">
-                        <input type="radio" ng-show="vm.showSingleMultiple" name="singleOrMultipleDefect" id="single" ng-value="false" ng-model="vm.isMultiple" ng-click="vm.defectToggle('single')"> Single Defect
+                        <input type="radio" ng-show="vm.showSingleMultiple" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass" id="single" ng-value="false" ng-model="vm.isMultiple" ng-click="vm.defectToggle('single')"> Single Defect
                     </label>
                 <label class="radio-inline">
-                        <input type="radio" ng-show="vm.showSingleMultiple" name="singleOrMultipleDefect" id="multiple" ng-value="true" ng-model="vm.isMultiple" ng-click="vm.defectToggle('multiple')"> Multiple Defects
+                        <input type="radio" ng-show="vm.showSingleMultiple" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass" id="multiple" ng-value="true" ng-model="vm.isMultiple" ng-click="vm.defectToggle('multiple')"> Multiple Defects
                     </label>
                 <label>&nbsp;</label>
                 <label>
-                    <input type="checkbox" value="" ng-model="vm.isRetest">
+                    <input type="checkbox" value="" ng-model="vm.isRetest" ng-disabled="vm.disableRetestCheckbox">
                     Retest/Reinspection
                 </label>
             </div>
@@ -100,7 +100,7 @@
                 <div class="row">
                     <div class="col-sm-9" id="resultRemarksContainer">
                         <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.dataObject.resultRemarks"
-                            ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-disabled="vm.recordIsViewOnly"
+                            ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-readonly="vm.recordIsViewOnly" ng-disabled="vm.disallowDefectFreeComments"
                             ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                     </div>
                     <div class="col-sm-3">
@@ -130,7 +130,7 @@
                 </div>
                 <label for="inspQty" class="control-label col-sm-2 text-right">Inpsection Qty</label>
                 <div class="col-sm-1 form-group">
-                    <input type="number" id="inspQty" class="form-control" ng-model="vm.serialsCount"></input>
+                    <input type="number" id="inspQty" class="form-control" ng-readonly="vm.recordIsViewOnly || !vm.serialsCount || vm.serialsCount < 1" ng-model="vm.serialsCount"></input>
                 </div>
                 <label for="inspRev" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">Inspection Part Rev.</label>
                 <div class="col-sm-1 form-group">
@@ -200,11 +200,13 @@
             <div class="form-group">
                 <label for="defQty" class="control-label col-sm-2 text-right">Defect Qty</label>
                 <div class="col-sm-1 form-group">
-                    <input type="number" class="form-control" id="defQty" ng-model="vm.defectQty"></input>
+                    <input type="number" ng-disabled="vm.dataObject.isPass || vm.isMultiple" class="form-control" id="defQty" ng-model="vm.defectQty"></input>
                 </div>
                 <label for="defCode" class="control-label col-sm-2 text-right">Defect Code</label>
                 <div class="col-sm-2">
-                    <select class="form-control" id="defCode" ng-model="vm.dataObject.selectedDefectCode" ng-change="vm.selectDefectCode()" ng-disabled="vm.recordIsViewOnly" >
+                    <select class="form-control" id="defCode" ng-model="vm.dataObject.selectedDefectCode" ng-change="vm.selectDefectCode()" 
+                    ng-readonly="vm.recordIsViewOnly || (vm.dataObject.snSetup.skipDefectNoPF === 'T' && vm.isOperationFail)" 
+                    ng-disabled="vm.dataObject.isPass || vm.isMultiple">
                          <option ng-repeat="option in vm.dataObject.defectCodeList" value="{{option}}" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
                     </select>
                 </div>
@@ -222,49 +224,49 @@
             <div class="row form-group">
                 <label for="partNumber" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'">Part Number</label>
                 <div class="col-sm-4 form-group">
-                    <input class="form-control" id="partNumber" ng-model="vm.partNumber" 
+                    <input class="form-control  text-uppercase" id="partNumber" ng-model="vm.componentDetails.partNumber" 
                         ng-class="{'required-field': vm.validations.comPartNumber.required}"
                         ng-hide="vm.dataObject.snSetup.componentValidate === 'D'"></input>
                 </div>
                 <label for="serialNumber" class="control-label col-sm-2 text-right"  ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">Serial Number</label>
                 <div class="col-sm-4 form-group">
-                    <input class="form-control" id="serialNumber" ng-model="vm.serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'"></input>
+                    <input class="form-control text-uppercase" id="serialNumber" ng-model="vm.componentDetails.serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'"></input>
                 </div>
             </div>
             <div class="row form-group">
                 <label for="refDes" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'">Ref Designator</label>
                 <div class="col-sm-9 form-group">
-                    <input id="refDes" class="form-control" ng-model="vm.refDesignator" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'" ng-class="{'required-field': vm.validations.comRefDes.required}"></input>
+                    <input id="refDes" class="form-control text-uppercase" ng-model="vm.componentDetails.refDesignator" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'" ng-class="{'required-field': vm.validations.comRefDes.required}"></input>
                 </div>
             </div>
             <div class="row form-group">
                 <label for="dateCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'">Date Code</label>
                 <div class="col-sm-4 form-group">
-                    <input class="form-control" id="dateCode" ng-model="vm.dateCode" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'"></input>
+                    <input class="form-control text-uppercase" id="dateCode" ng-model="vm.componentDetails.dateCode" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'"></input>
                 </div>
                 <label for="heatCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'">Heat Code</label>
                 <div class="col-sm-4 form-group">
-                    <input class="form-control" id="heatCode" ng-model="vm.heatCode" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'"></input>
+                    <input class="form-control text-uppercase" id="heatCode" ng-model="vm.componentDetails.heatCode" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'"></input>
                 </div>
             </div>
             <div class="row form-group">
                 <label for="lotCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'">Lot Code</label>
                 <div class="col-sm-4 form-group">
-                    <input class="form-control" id="lotCode" ng-model="vm.lotCode" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'"></input>
+                    <input class="form-control text-uppercase" id="lotCode" ng-model="vm.componentDetails.lotCode" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'"></input>
                 </div>
                 <label for="traceCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'">Trace Code</label>
                 <div class="col-sm-4 form-group">
-                    <input class="form-control" id="traceCode" ng-model="vm.traceCode" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'"></input>
+                    <input class="form-control text-uppercase" id="traceCode" ng-model="vm.componentDetails.traceCode" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'"></input>
                 </div>
             </div>
             <div class="row form-group">
                 <label for="supplier" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'">Supplier</label>
                 <div class="col-sm-4 form-group">
-                    <input class="form-control" id="supplier" ng-model="vm.supplier"  ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'" ng-class="{'required-field': vm.validations.comSupplier.required}" ></input>
+                    <input class="form-control text-uppercase" id="supplier" ng-model="vm.componentDetails.supplier"  ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'" ng-class="{'required-field': vm.validations.comSupplier.required}" ></input>
                 </div>
                 <label for="siteCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">Site Code</label>
                 <div class="col-sm-2 form-group">
-                    <input class="form-control" id="siteCode" ng-model="vm.siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' "></input>
+                    <input class="form-control text-uppercase" id="siteCode" ng-model="vm.componentDetails.siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' "></input>
                 </div>
                 <button class="btn btn-default btn-sm  col-sm-2" type="submit" ng-click="vm.CreateNCButtonClick()">Get Supplier from Receiver</button>
             </div>
@@ -273,7 +275,7 @@
                 </div>
                 <label for="operatorResp" class="control-label col-sm-3 text-right">Operator Responsible</label>
                 <div class="col-sm-4 form-group">
-                    <input class="form-control" id="operatorResp" ng-model="vm.operatorResponsible"></input>
+                    <input class="form-control text-lowercase" id="operatorResp" ng-model="vm.componentDetails.operatorResponsible"></input>
                 </div>
             </div>
         </div>
@@ -288,11 +290,11 @@
                 </div>
                 <div class="col-sm-2">
                     <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickDefectPlus()">
-                    <span class='glyphicon glyphicon-plus'></span>
-                </button>
+                        <span class='glyphicon glyphicon-plus'></span>
+                    </button>
                     <button class="btn btn-default btn-sm" ng-click="vm.clickDefectMinus()">
-                    <span class='glyphicon glyphicon-minus'></span>
-                </button>
+                        <span class='glyphicon glyphicon-minus'></span>
+                    </button>
                 </div>
             </div>
             <div class="row">
@@ -426,7 +428,7 @@
                 </div>
                 <div class='row' ng-app="test">
                     <div class='col-xs-12 form-height'>
-                        <span ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber">
+                        <span ng-repeat="n in vm.dataObject.selectedSerials">
                             <span ng-click="n.Selected = !n.Selected; vm.allSelected = false; vm.clickSNSelectedSN()">
                                 <label ng-class="{'selectedserial': n.Selected }" class="fixed-length trace-span-format clickable">{{n.SerialNumber}}</label>
                             </span>

@@ -30,7 +30,7 @@ class testInspectCreateService {
 
                 result.data.selectedDefectCode = blankItem;
                 if (result.data.snSetup.skipDefectNoPF === "T" && result.data.operation.passFail === "F"){
-                    result.data.selectedDefectCode = defaultItem;
+                    result.data.selectedDefectCode = JSON.stringify(defaultItem);
                 }
                 domain.addData(result.data);
                 deferred.resolve(result.data);
@@ -41,47 +41,59 @@ class testInspectCreateService {
         return deferred.promise;
     }
 
-    getMultDefectColumns() {
+    getMultDefectColumns(lookups) {
         return [
             {
                 alignment: "center",
-                dataField: 'defectcode',
-                caption: 'Defect Code'
+                dataField: 'defectCode',
+                lookup: lookups.defectCode,
+                caption: 'Defect Code',
+                cellTemplate: function (container, options) {  //Hide for non complete row  #32371
+                    let o = options.data;
+                    container[0].innerText = options.data.defectCode;
+                }      
             }, {
                 alignment: "center",
-                dataField: 'defectqty',
+                dataField: 'defectQty',
+                dataType: 'number',
                 caption: 'Defect Qty'
             }, {
                 alignment: "center",
-                dataField: 'referencedesignator',
-                caption: 'Reference Designator'
+                dataField: 'refDesignator',
+                caption: 'Ref Designator'
             }, {
                 alignment: "center",
-                dataField: 'componentpartnumber',
-                caption: 'Component Part Number'
+                dataField: 'partNumber',
+                caption: 'Part Number'
             }, {
                 alignment: "center",
-                dataField: 'dcndreq',
-                caption: 'Defect Code NC Required',
+                dataField: 'ncRequired',
+                caption: 'NC Required',
+                allowEditing: false,
+                cssClass: 'readonly',
+                dataType: 'boolean'
+            },  {
+                alignment: "center",
+                dataField: 'failChainRequired',
+                caption: 'Require Fail Chain',
+                allowEditing: false,
+                cssClass: 'readonly',
+                dataType: 'boolean'
             }, {
                 alignment: "center",
-                dataField: 'reqfailchain',
-                caption: 'Require Fail Chain'
-            }, {
-                alignment: "center",
-                dataField: 'serialnumber',
+                dataField: 'serialNumber',
                 caption: 'Serial Number'
             }, {
                 alignment: "center",
-                dataField: 'lotcode',
+                dataField: 'lotCode',
                 caption: 'Lot Code'
             }, {
                 alignment: "center",
-                dataField: 'heatcode',
+                dataField: 'heatCode',
                 caption: 'Heat Code'
             }, {
                 alignment: "center",
-                dataField: 'datecode',
+                dataField: 'dateCode',
                 caption: 'Date Code'
             }
         ];
