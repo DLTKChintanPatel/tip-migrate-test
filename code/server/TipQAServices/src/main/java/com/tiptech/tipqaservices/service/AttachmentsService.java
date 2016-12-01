@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.sql.SQLException;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -70,7 +71,7 @@ public class AttachmentsService {
 	
     public long copyAttachments(AttachmentCopyRequestDTO request) throws SQLException {
         if (isNull(request.getCopyToAttachmentDTO()) || isNull(request.getCopyFromAttachmentDTO())){
-            throw new IllegalArgumentException(request.toString());
+            throw new IllegalArgumentException(DebugUtility.objToString(request));
         }
         long attachGrp;
         AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
