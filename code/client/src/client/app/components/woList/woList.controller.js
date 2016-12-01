@@ -446,6 +446,7 @@ class WoListController extends ComponentController {
                             WoListService.getSerials(searchData).then(data => { 
                                 console.log("WO Serials: "+JSON.stringify(data));
                                 user.workOrderSerials = data.serialnum;
+                                user.serials = data.serialnum;
                                 user.selectedSerialNums = lodash.map(user.workOrderSerials, function(serialNumber) {
                                     return { SerialNumber: serialNumber, Selected: false };
                                 });
