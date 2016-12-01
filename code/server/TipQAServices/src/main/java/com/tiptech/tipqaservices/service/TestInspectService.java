@@ -201,7 +201,7 @@ public class TestInspectService {
     public ComponentRefDesFromBOMResponseDTO getComponentRefDesFromBOM(ComponentRefDesFromBOMRequestDTO requestDTO) {
         List<String> list = new ArrayList<>();
         ComponentRefDesFromBOMResponseDTO response = new ComponentRefDesFromBOMResponseDTO();
-        list = getRefDesigList(requestDTO.getPartNumber(), requestDTO.getComponent(), requestDTO.getBusinessUnit(), list);
+        list = getRefDesigList(requestDTO.getPartNumber(), requestDTO.getComponent(), requestDTO.getBusinessUnit(), list, 0);
         if(list != null){
             for(String refDesignator : list){
                 SnRefDesignatorDTO dto = new SnRefDesignatorDTO();
@@ -213,11 +213,11 @@ public class TestInspectService {
         return response;
     }
     
-    public List<String> getRefDesigList(String partNumber, String component, String businessUnit, List<String> refDesigArray) {
+    public List<String> getRefDesigList(String partNumber, String component, String businessUnit, List<String> refDesigArray, int depth) {
         List<SnRefDesignatorDTO> result = testInspectDAO.getRefDesignatorList(partNumber, businessUnit);
         // Add all new unique Ref Designator for this level
         for(SnRefDesignatorDTO record : result){
-            if (record.getLlPartNumber().equals(partNumber) && (!"".equals(record.getLlRefDesignator()))) {
+            if (record.getLlPartNumber().equals(component) && record.getLlRefDesignator() != null && (!"".equals(record.getLlRefDesignator()))) {
                 if (!refDesigArray.contains(record.getLlRefDesignator())) {
                     refDesigArray.add(record.getLlRefDesignator());
                 }
@@ -225,7 +225,9 @@ public class TestInspectService {
         }
         // now recurse for this level, looking for more Ref Designators
         for(SnRefDesignatorDTO record : result){
-            refDesigArray = getRefDesigList(record.getLlPartNumber(), component, businessUnit, refDesigArray);
+            if(!record.getLlPartNumber().equals(partNumber)){
+                refDesigArray = getRefDesigList(record.getLlPartNumber(), component, businessUnit, refDesigArray, depth + 1);
+            }
         }
         return refDesigArray;
     }
