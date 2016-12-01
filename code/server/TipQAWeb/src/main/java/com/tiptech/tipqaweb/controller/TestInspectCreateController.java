@@ -9,8 +9,11 @@ import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierSiteCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierSiteCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import com.tiptech.tipqaservices.service.SupplierService;
 import com.tiptech.tipqaservices.service.TestInspectService;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -27,6 +30,9 @@ public class TestInspectCreateController {
     
     @Autowired
     TestInspectService testInspectService;
+    
+    @Autowired
+    SupplierService supplierService;
     
     @RequestMapping(value = "/testInspect/getSetup", method = RequestMethod.PUT)
     public TestInspectCreateSetupResponseDTO getSetup(@RequestBody TestInspectCreateSetupRequestDTO request){
@@ -95,6 +101,20 @@ public class TestInspectCreateController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e); 
             response = new SupplierFromReceiverResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "testInspect/getSupplierSiteCodes", method = RequestMethod.PUT)
+    public SupplierSiteCodesResponseDTO getSupplierSiteCodes(@RequestBody SupplierSiteCodesRequestDTO request){
+        SupplierSiteCodesResponseDTO response;
+        try {
+            response = supplierService.getSupplierSiteCodes(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e); 
+            response = new SupplierSiteCodesResponseDTO();
             response.setMessage("Service failed due to unexpected exception");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
