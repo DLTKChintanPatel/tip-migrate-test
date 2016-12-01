@@ -48,9 +48,17 @@ public class NonconformanceListDAO extends BaseDAO{
             if ("N".equalsIgnoreCase(atRework)) {
                 sql.append("AND ((NC_STATUS = 'NEW' AND OPERATION_CODE = :operation AND STEP_ORDER = :stepOrder AND STEP_ORDER_SUB = :subStepOrder) ");
                 sql.append("OR ");
-                sql.append("(NC_STATUS IN ('WD', 'WA') AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder) ");
+                sql.append("(NC_STATUS IN ('WD', 'WA','SPR','WA','WPD') AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder) ");
                 sql.append("OR ");
                 sql.append("(NC_STATUS IN ('WCL', 'CLS') AND ");
+                sql.append("  ((REWORK_OPERATION_CODE = :operation AND REWORK_STEP_ORDER = :stepOrder AND REWORK_STEP_ORDER_SUB = :subStepOrder) ");
+                sql.append("  OR ");
+                sql.append("  (((REWORK_OPERATION_CODE IS NULL OR REWORK_OPERATION_CODE = '') AND (REWORK_STEP_ORDER IS NULL ) AND (REWORK_STEP_ORDER_SUB IS NULL)) ");
+                sql.append("    AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder)))");
+                sql.append("    OR");
+                sql.append("(NC_STATUS = 'WCA' AND NT.MOVE_CCA_TO_CLS = 'T' AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder) ");
+                sql.append("    OR");
+                sql.append("(NC_STATUS = 'WCA' AND NT.MOVE_CCA_TO_CLS = 'F' AND ");
                 sql.append("  ((REWORK_OPERATION_CODE = :operation AND REWORK_STEP_ORDER = :stepOrder AND REWORK_STEP_ORDER_SUB = :subStepOrder) ");
                 sql.append("  OR ");
                 sql.append("  (((REWORK_OPERATION_CODE IS NULL OR REWORK_OPERATION_CODE = '') AND (REWORK_STEP_ORDER IS NULL ) AND (REWORK_STEP_ORDER_SUB IS NULL)) ");
