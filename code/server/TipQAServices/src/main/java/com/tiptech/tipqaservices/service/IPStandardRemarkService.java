@@ -4,6 +4,8 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
 import com.tiptech.tipqaservices.dto.StandardRemarkRequestDTO;
 import com.tiptech.tipqaservices.dto.StandardRemarkResponseDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -16,6 +18,9 @@ public class IPStandardRemarkService {
     StandardRemarkDAO standardRemarkDAO;
     
     public StandardRemarkResponseDTO getStandardRemarks(StandardRemarkRequestDTO request) throws Exception{
+        if (isNull(request)){
+            throw new IllegalArgumentException(DebugUtility.objToString(request, StandardRemarkRequestDTO.class));
+        }
         StandardRemarkResponseDTO response = new StandardRemarkResponseDTO();
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();

@@ -85,6 +85,7 @@ import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
         
@@ -250,9 +251,11 @@ public class InspectionService {
             InspectionResponseDTO inspectionResponseDTO,
             InspectionListingRequestDTO inspectionListingRequestDTO,
             IpType ipType) throws Exception {
-
-        if (isNull(inspectionListingRequestDTO.getSerials())){
-            throw new IllegalArgumentException(inspectionListingRequestDTO.toString());
+        if (isNull(inspectionResponseDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(inspectionResponseDTO, InspectionResponseDTO.class));
+        }
+        if (isNull(inspectionListingRequestDTO) || isNull(inspectionListingRequestDTO.getSerials())){
+            throw new IllegalArgumentException(DebugUtility.objToString(inspectionListingRequestDTO, InspectionListingRequestDTO.class));
         }
         BigDecimal quantityCount = new BigDecimal(0L);
         LocalDateTime periodDate = null;
@@ -429,6 +432,9 @@ public class InspectionService {
     private List<InspectionSaveCritDTO> generateRequiredMeasurementRows(
             InspectionCriteriaDTO inputInspectionCriteriaDTO, 
             List<String> serialsList, long ipsn) throws Exception {
+        if (isNull(inputInspectionCriteriaDTO)) {
+            throw new IllegalArgumentException(DebugUtility.objToString(inputInspectionCriteriaDTO, InspectionCriteriaDTO.class));
+        }
         //Loop based on number of samples. 
         /*  “Piece” will start out a 001 and increment, 002, 003, 004, etc. as needed. If the inspection only has 
          one serial number and the ipTypeDBObj value require_serial_measurements is set to 'T' then auto fill the serial number column with the Serial Number   
@@ -496,6 +502,12 @@ public class InspectionService {
     
 
     private IpNumResult AppendMeasurement(InspectionCriteriaDTO dto, IpNumResult ipNumResult, String serial, long ipsn, int piece, long displayNum) throws Exception {
+        if (isNull(dto)){
+            throw new IllegalArgumentException(DebugUtility.objToString(dto, InspectionCriteriaDTO.class));
+        }
+        if (isNull(ipNumResult)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ipNumResult, IpNumResult.class));
+        }
         ipNumResult = new IpNumResult();
         ipNumResult.setIpsn(ipsn);
         ipNumResult.setCritCode(dto.getCritCode());
@@ -518,6 +530,9 @@ public class InspectionService {
     }
 
     private InspectionSaveCritDTO mergeBackIpNumResult(InspectionCriteriaDTO dto, IpNumResult ipNumResult) throws Exception {
+        if (isNull(ipNumResult)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ipNumResult, IpNumResult.class));
+        }
         InspectionSaveCritDTO c = new InspectionSaveCritDTO();
         BeanUtils.copyProperties(c, dto);
         BeanUtils.copyProperties(c, ipNumResult);
@@ -527,6 +542,9 @@ public class InspectionService {
     }
 
     private void saveGHostTrans(InspectionResponseDTO inspectionResponseDTO, long ipsn, String hostOrderNumber, Date dateCompleted) throws IllegalAccessException, InvocationTargetException, Exception {
+        if (isNull(inspectionResponseDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(inspectionResponseDTO, InspectionResponseDTO.class));
+        }
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
         BeanUtils.copyProperties(gHostTrans, inspectionResponseDTO);
@@ -591,7 +609,12 @@ public class InspectionService {
     }
 
     private InspectionResponseDTO getInspectionRecord(InspectionResponseDTO inspectionResponseDTO, InspectionListingRequestDTO inspectionListingRequestDTO, IpType ipType) throws Exception {
-
+        if (isNull(inspectionResponseDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(inspectionResponseDTO, InspectionResponseDTO.class));
+        }
+        if (isNull(inspectionListingRequestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(inspectionListingRequestDTO, InspectionListingRequestDTO.class));
+        }
         if (inspectionResponseDTO.getPartGroup() == null || inspectionResponseDTO.getCommRefNum() == null) {
             GItemMaster gItemMaster = itemDAO.getItemMaster(inspectionResponseDTO.getPartNumber(), inspectionListingRequestDTO.getBusinessUnit(), inspectionListingRequestDTO.getMasterBusinessUnit());
             if (StringUtils.isEmpty(inspectionResponseDTO.getPartGroup())) {
@@ -623,6 +646,12 @@ public class InspectionService {
     }
 
     private List<InspectionCriteriaDTO> transformIpResults(List<IpResult> ipResultList, IpType ipType, InspectionResponseDTO inspectionResponseDTO) throws Exception {
+        if (isNull(ipType)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ipType, IpType.class));
+        }
+        if (isNull(inspectionResponseDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(inspectionResponseDTO, InspectionResponseDTO.class));
+        }
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList();
         Long lotQty = Long.valueOf(inspectionResponseDTO.getLotQty());
         IpSetup ipSetup = inspectionResponseDTO.getIpSetup();
@@ -781,11 +810,11 @@ public class InspectionService {
             InspectionResponseDTO inspectionResponseDTO,
             InspectionListingRequestDTO inspectionListingRequestDTO,
             IpType ipType) throws Exception {
-        if (isNull(inspectionResponseDTO.getSerialList())){
-            throw new IllegalArgumentException(inspectionResponseDTO.toString());
+        if (isNull(inspectionResponseDTO) || isNull(inspectionResponseDTO.getSerialList())){
+            throw new IllegalArgumentException(DebugUtility.objToString(inspectionResponseDTO, InspectionResponseDTO.class));
         }
-        if (isNull(inspectionListingRequestDTO.getSerials())){
-            throw new IllegalArgumentException(inspectionListingRequestDTO.toString());
+        if (isNull(inspectionListingRequestDTO) || isNull(inspectionListingRequestDTO.getSerials())){
+            throw new IllegalArgumentException(DebugUtility.objToString(inspectionListingRequestDTO, InspectionListingRequestDTO.class));
         }
         
         List<InspectionCriteriaDTO> criteriaDTOList = new ArrayList();
@@ -982,7 +1011,9 @@ public class InspectionService {
 
     private void processDMTemplatesAndUpdateCriteriaDTOList(
             InspectionResponseDTO responseDTO) throws Exception {
-        
+        if (isNull(responseDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(responseDTO, InspectionResponseDTO.class));
+        }
         AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
         AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
         AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
@@ -1016,6 +1047,9 @@ public class InspectionService {
     }
         
     private List<InspectionCriteriaDTO> filterSpecificCriteria(List<IpCriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType, String businessUnit) throws Exception {
+        if (isNull(ipCriteriaList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ipCriteriaList, List.class));
+        }
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCriteriaList.size());
         for (IpCriteriaIntfc ipCriteria : ipCriteriaList) {
 //            assert (ipCriteria != null) : "Unexpected Scenario - ipCriteria is NULL";
@@ -1071,6 +1105,10 @@ public class InspectionService {
     }
 
     private List<InspectionCriteriaDTO> loadSpecificCriteriaDTO(List<InspectionCriteriaDTO> specificCriteriaDTOList, IpCriteriaIntfc ipCriteria, boolean isHidden, IpType ipType, Integer lotQty, String businessUnit) throws Exception {
+        if (isNull(ipCriteria)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ipCriteria, IpCriteriaIntfc.class));
+        }
+        
         if (isNull(specificCriteriaDTOList)){
             specificCriteriaDTOList = new ArrayList<>();
         }
@@ -1112,7 +1150,10 @@ public class InspectionService {
 
     private List<InspectionCriteriaDTO> loadCommonCriteria(List<IpCommCritIntfc> ipCommonCriteriaList, CriteriaType criteriaType, Integer lotQty, IpType ipType, String businessUnit) throws Exception {
         if (isNull(ipCommonCriteriaList)){
-            throw new IllegalArgumentException(ipCommonCriteriaList.toString());
+            throw new IllegalArgumentException(DebugUtility.objToString(ipCommonCriteriaList, List.class));
+        }
+        if (isNull(criteriaType)){
+            throw new IllegalArgumentException(DebugUtility.objToString(criteriaType, CriteriaType.class));
         }
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCommonCriteriaList.size());
         for (IpCommCritIntfc ipCommCritIntfc : ipCommonCriteriaList) {
@@ -1149,6 +1190,12 @@ public class InspectionService {
     }
 
     private List<InspectionCriteriaDTO> loadDefaultCriteria(List<IpCriteriaIntfc> ipDefaultCriteriaList, Integer lotQty, IpType ipType, String businessUnit) throws Exception {
+        if (isNull(ipDefaultCriteriaList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ipDefaultCriteriaList, List.class));
+        }
+        if (isNull(ipType)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ipType, IpType.class));
+        }
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipDefaultCriteriaList.size());
         for (IpCriteriaIntfc ipCriteriaIntfc : ipDefaultCriteriaList) {
             InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
@@ -1182,6 +1229,12 @@ public class InspectionService {
     }
 
     private Long deriveCritGroupOrder(String criteriaType, IpType ipType) {
+        if (isNull(criteriaType)){
+            throw new IllegalArgumentException(DebugUtility.objToString(criteriaType, String.class));
+        }
+        if (isNull(ipType)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ipType, IpType.class));
+        }
         Long result = null;
         switch (criteriaType) {
             case "P":
@@ -1204,6 +1257,9 @@ public class InspectionService {
     }
 
     private List<InspectionCriteriaDTO> removeDuplicates(List<InspectionCriteriaDTO> duplicateList) {
+        if (isNull(duplicateList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(duplicateList, List.class));
+        }
         Map<String, InspectionCriteriaDTO> criteriaMap = new HashMap();
         for (InspectionCriteriaDTO inspectionCriteriaDTO : duplicateList) {
             StringBuilder sb = new StringBuilder(128);
@@ -1226,6 +1282,9 @@ public class InspectionService {
     }
 
     public MemoResponseDTO getMemoText(InspectionMemoRequestDTO inspectionMemoRequestDTO) {
+        if (isNull(inspectionMemoRequestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(inspectionMemoRequestDTO, InspectionMemoRequestDTO.class));
+        }
         IpCriteriaIntfc ipCriteria = null;
         IpCommCritIntfc ipCommCrit = null;
         MemoResponseDTO memoResponseDTO = null;
@@ -1255,6 +1314,9 @@ public class InspectionService {
     }
 
     public IPInstructionsListResponseDTO getMemoTextlist(IPInstructionsListRequestDTO req) throws Exception {
+        if (isNull(req)){
+            throw new IllegalArgumentException(DebugUtility.objToString(req, IPInstructionsListRequestDTO.class));
+        }
         IPInstructionsListResponseDTO response = new IPInstructionsListResponseDTO();
         response.setInstructions(new ArrayList());  //Move to DTO's constructor?
         MemoResponseDTO memoResponse = null;
@@ -1270,6 +1332,10 @@ public class InspectionService {
     }
 
     public void saveInspectionRow(SaveInspectionRowRequestDTO saveInspectionRowRequestDTO) throws IllegalAccessException, InvocationTargetException, Exception {
+        if (isNull(saveInspectionRowRequestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(saveInspectionRowRequestDTO, SaveInspectionRowRequestDTO.class));
+        }
+        
         logger.log(Level.DEBUG, "saveInspectionRow Start. Business Unit=" + saveInspectionRowRequestDTO.getBusinessUnit() + " IPSN="+saveInspectionRowRequestDTO.getIpsn());
         Date currentDBDate = dateUtils.getCurrentDBDate();
         IpRecord ipRecord = inspectionDAO.getIpRecord(saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getIpsn());
@@ -1454,6 +1520,13 @@ public class InspectionService {
 
     // TODO: rjh - this should be refactored to reuse the other 'saveGhostTrans'. 
     public void saveGHostTrans(SaveInspectionRowRequestDTO saveInspectionRowRequestDTO, IpRecord ipRecord) throws IllegalAccessException, InvocationTargetException, Exception {
+        if (isNull(saveInspectionRowRequestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(saveInspectionRowRequestDTO, SaveInspectionRowRequestDTO.class));
+        }
+        if (isNull(ipRecord)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ipRecord, IpRecord.class));
+        }
+        
         logger.log(Level.DEBUG, "saveGHostTrans");
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
         BeanUtils.copyProperties(inspectionResponseDTO, saveInspectionRowRequestDTO);
@@ -1521,6 +1594,10 @@ public class InspectionService {
     }
 
     public InsertCommonCriteriaResponseDTO insertCommonCriteria(InsertCommonCriteriaRequestDTO insertCommonCriteriaRequestDTO) throws Exception {
+        if (isNull(insertCommonCriteriaRequestDTO) || isNull(insertCommonCriteriaRequestDTO.getIpCrit()) || isNull(insertCommonCriteriaRequestDTO.getLotQty())){
+            throw new IllegalArgumentException(DebugUtility.objToString(insertCommonCriteriaRequestDTO, InsertCommonCriteriaRequestDTO.class));
+        }
+        
         InspectionSaveCritDTO inspectionSaveCritDTO = insertCommonCriteriaRequestDTO.getIpCrit();
         Date currentDBDate = dateUtils.getCurrentDBDate();
 
@@ -1564,6 +1641,10 @@ public class InspectionService {
     }
 
     public void deleteInspectionRow(DeleteInspectionRowRequestDTO dto) throws Exception {
+        if (isNull(dto)){
+            throw new IllegalArgumentException(DebugUtility.objToString(dto, DeleteInspectionRowRequestDTO.class));
+        }
+        
         if (dto.isDeleteCriteria()) {
             IpResult ipResult = inspectionDAO.getIpResult(dto.getBusinessUnit(), dto.getIpsn(), dto.getCritCode(), dto.getCritSn(), dto.getCritType());
             List<IpResultAudit> ipResultAuditList = inspectionDAO.getIpResultAudit(dto.getBusinessUnit(), dto.getIpsn(), dto.getCritCode(), dto.getCritRev(), dto.getCritSn(), dto.getCritType());
@@ -1581,6 +1662,13 @@ public class InspectionService {
     }
 
     public BaseDTO WriteSnTestInspectRecord(IpRecord ipRecord, IpTransact ipTransact) throws Exception {
+        if (isNull(ipRecord) || isNull(ipRecord.getQtyAccepted())){
+            throw new IllegalArgumentException(DebugUtility.objToString(ipRecord, IpRecord.class));
+        }
+        if (isNull(ipTransact)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ipTransact, IpTransact.class));
+        }
+        
         BaseDTO response = null;
         String businessUnit = ipRecord.getBusinessUnit();
 //        long ncsn = nonconform.getNcsn();
@@ -1645,6 +1733,9 @@ public class InspectionService {
             AttachmentCopyRequestDTO request,
             String masterBusinessUnit,
             String loginID) throws Exception {
+        if (isNull(request)){
+            throw new IllegalArgumentException(DebugUtility.objToString(request, AttachmentCopyRequestDTO.class));
+        }
         long attachGrp = 0L; //Long.MIN_VALUE;
         try {
             AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
