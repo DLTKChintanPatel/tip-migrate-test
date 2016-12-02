@@ -127,7 +127,7 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
                 session = sessionFactory.getCurrentSession();
                 query = session.createSQLQuery(sqlQuery.toString());
                 List<Object[]> resultListRI = query.list();
-                return resultListRI == null;
+                return (resultListRI == null || resultListRI.isEmpty());
             } else {
                 return true;
             }
