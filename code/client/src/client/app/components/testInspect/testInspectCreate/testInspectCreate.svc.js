@@ -22,7 +22,7 @@ class testInspectCreateService {
                 result.data.resultAttachmentGrp = 0;
                 result.data.resultRemarks = '';
                 result.data.toolUsage = {};
-                result.data.component = {};
+                result.data.component = [];
                 let blankItem = null;
                 let defaultItem = {defectCode:'0', defLongDesc: 'No Defect'};
                 result.data.defectCodeList.unshift(defaultItem);
@@ -32,6 +32,11 @@ class testInspectCreateService {
                 if (result.data.snSetup.skipDefectNoPF === "T" && result.data.operation.passFail === "F"){
                     result.data.selectedDefectCode = JSON.stringify(defaultItem);
                 }
+
+                // Adding a value field to hold the input values for the custom popup screen.
+                result.data.operationCustomPopup.numericFields.forEach(function(item) { item.value = null;})
+                result.data.operationCustomPopup.textFields.forEach(function(item) { item.value = null;})
+                
                 domain.addData(result.data);
                 deferred.resolve(result.data);
                // debugger;

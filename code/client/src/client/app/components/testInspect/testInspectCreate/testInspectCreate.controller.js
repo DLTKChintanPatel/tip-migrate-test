@@ -6,8 +6,9 @@ import TestInspectController from '../testinspect.controller';
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 class TestInspectCreateController extends TestInspectController {
-    constructor(testCreateService, dataService, $state, $stateParams, $q, $scope, testInspectDomain) {
+    constructor(testCreateService, dataService, $state, $stateParams, $q, $scope, testInspectDomain, $compile) {
         super('testinspectcreate', dataService, $state, $stateParams, $q, true, $scope);
+        this.$compile = $compile;
         this.$state = $state;
         this.domain = testInspectDomain;
 
@@ -45,6 +46,11 @@ class TestInspectCreateController extends TestInspectController {
         this.miscValues = {
 
         };
+        this.customPopupHtml = "<div></div>";
+        this.customPopup = {
+            
+        };
+
         this.dataObject = null;
         this.userData = null;
         this.isMultiple = false;
@@ -123,10 +129,9 @@ class TestInspectCreateController extends TestInspectController {
             } else {
                 this.serialsCount = data.gWorkOrders.orderQty;
             }
-
             this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
             this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
-            this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up";
+            this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
             this.showTestInspection = data.operation.snPopupType === "Test / Inspect Pop Up";
 
             this.isOperationFail = data.operation.passFail === "F";
@@ -152,7 +157,10 @@ class TestInspectCreateController extends TestInspectController {
         };
 
         let gridConfiguration = {
-            dataSource: "vm.dataObject.component",
+            //dataSource: "vm.dataObject.component",
+            bindingOptions: {
+                dataSource: 'vm.dataObject.component'
+            },
             allowColumnReordering: true,
             allowColumnResizing: true,
             columnAutoWidth: false,
@@ -225,7 +233,6 @@ class TestInspectCreateController extends TestInspectController {
 
     saveResultAttachments(attachmentGrp) {
         $log.info('saveResultAttachments');
-        debugger;
         this.dataObject.resultAttachmentGrp = attachmentGrp;
     }
 
@@ -260,8 +267,8 @@ class TestInspectCreateController extends TestInspectController {
     }
     okButtonClick() {
         $log.info("okButtonClick");
-        this.dataObject;
         debugger;
+        this.dataObject;
         //TODO validation etc
         this.navBack();
     }
@@ -280,7 +287,6 @@ class TestInspectCreateController extends TestInspectController {
     resultToggle(selected) {
         $log.info("resultToggle::selected", selected);
         if (selected === "Pass"){
-            debugger;
             this.dataObject.selectedDefectCode = JSON.stringify({defectCode:'0', defLongDesc: 'No Defect'});
             this.defectCodeDesc = 'No Defect';
             this.isMultiple = false;
