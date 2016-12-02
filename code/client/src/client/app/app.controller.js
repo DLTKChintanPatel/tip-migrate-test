@@ -226,6 +226,7 @@ class AppController extends ComponentController {
                     }
                 },
                 columnAutoWidth: false,
+                headerFilter:{visible:false},
                 wordWrapEnabled: false,
                 onRowClick: (info) => {
                     self.updateBU(info.data.businessUnit);
@@ -269,7 +270,7 @@ class AppController extends ComponentController {
                             allowColumnReordering: true,
                             //allowColumnResizing: true,
                             headerFilter: {
-                                visible: true
+                                visible: false
                             },
                             rowAlternationEnabled: true,           
                             selection: { 
