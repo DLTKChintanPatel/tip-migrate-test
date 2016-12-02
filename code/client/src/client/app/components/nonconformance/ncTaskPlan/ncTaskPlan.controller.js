@@ -240,7 +240,7 @@ class NcTaskPlanController extends NonConformanceController {
                 dataType: 'boolean'
             }, {
                 alignment: 'center',
-                dataField: 'assignedTo',
+                dataField: 'assignTo',
                 caption: 'Assigned To',
                 allowEditing: false,
                 cssClass: 'readonly',
