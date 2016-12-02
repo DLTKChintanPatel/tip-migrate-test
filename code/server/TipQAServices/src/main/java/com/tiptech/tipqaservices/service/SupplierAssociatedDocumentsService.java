@@ -7,8 +7,10 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.SupplierAssociatedDocumentsDAO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAssociatedDocumentsResponseDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -26,6 +28,9 @@ public class SupplierAssociatedDocumentsService {
     public List<SupplierAssociatedDocumentsResponseDTO> getSupplierAssociatedDocuments(PortalRequestDTO request) throws Exception{
         try {
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            if(isNull(allowDenyMap)){
+                throw new IllegalArgumentException(DebugUtility.objToString(allowDenyMap, Map.class));
+            }
             List<String> dmTypes = allowDenyMap.get("DMTypesView");
             
             return supplierAssociatedDocumentsDAO.getSupplierAssociatedDocuments(request, dmTypes);

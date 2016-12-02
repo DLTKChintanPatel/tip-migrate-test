@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -24,6 +25,8 @@ import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.OperationCustomPopup;
+import com.tiptech.tipqaservices.dto.OperationCustomPopupField;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
@@ -31,9 +34,11 @@ import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -92,9 +97,16 @@ public class TestInspectService {
         responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit()));
         responseDTO.setgWorkOrders(workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit()));
         responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup()));
+        
+        if(isNull(responseDTO.getSnSetup()) || isNull(responseDTO.getOperation()) || isNull(responseDTO.getgWorkOrders())){
+            throw new IllegalArgumentException(DebugUtility.objToString(responseDTO, TestInspectCreateSetupResponseDTO.class));
+        }
 
         if("T".equals(responseDTO.getSnSetup().getShowItemMasterPartRev()) && responseDTO.getgWorkOrders().getPartNumber() != null){
             GItemMaster itemMaster = itemDAO.getItemMaster(responseDTO.getgWorkOrders().getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+            if(isNull(itemMaster)){
+                throw new IllegalArgumentException(DebugUtility.objToString(itemMaster, GItemMaster.class));
+            }
             responseDTO.setItemMasterPartRev(itemMaster.getPartRevision());
         }
 
@@ -103,7 +115,7 @@ public class TestInspectService {
         }
         
         if("Custom T/I Pop Up".equals(responseDTO.getOperation().getSnPopupType())){
-            responseDTO.setOperationCustomPopup(operationCustomPopupDAO.getOperationCustomPopup(requestDTO.getOperationCode(), requestDTO.getBusinessUnit()));
+            responseDTO.setOperationCustomPopup(getOperationCustomPopup(requestDTO.getOperationCode(), requestDTO.getBusinessUnit()));
         }
         
         responseDTO.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), "SN"));
@@ -171,7 +183,7 @@ public class TestInspectService {
             AttachmentResponseDTO tempAttach = attachmentsDAO.getAttachment(tempRequest);
             return tempAttach;
     }
-    
+     
     public SerialReworkScrapResponseDTO getSerialReworkOrScrap(SerialReworkScrapRequestDTO requestDTO){
         SerialReworkScrapResponseDTO responseDTO = new SerialReworkScrapResponseDTO();
         setReworkAndScrappedResponse(requestDTO, responseDTO);
@@ -250,5 +262,42 @@ public class TestInspectService {
             response.setSiteCode(resultDTO.getSiteCode());
         };
         return response;
+    }
+    
+    private OperationCustomPopup getOperationCustomPopup(String operationCode, String businessUnit){
+        GOperationCustomPopup gOperationCustomPopup = operationCustomPopupDAO.getOperationCustomPopup(operationCode, businessUnit);
+        OperationCustomPopup operationCustomPopup = new OperationCustomPopup();
+
+        operationCustomPopup.setEnablePopup(gOperationCustomPopup.getEnablePopup());
+        operationCustomPopup.setPopupDescription(gOperationCustomPopup.getPopupDescription());
+        operationCustomPopup.setRevision(gOperationCustomPopup.getRevision());
+
+        List<OperationCustomPopupField> numFields = new ArrayList<>();
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField1(), gOperationCustomPopup.getLabelNumField1(),1));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField2(), gOperationCustomPopup.getLabelNumField2(),2));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField3(), gOperationCustomPopup.getLabelNumField3(),3));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField4(), gOperationCustomPopup.getLabelNumField4(),4));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField5(), gOperationCustomPopup.getLabelNumField5(),5));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField6(), gOperationCustomPopup.getLabelNumField6(),6));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField7(), gOperationCustomPopup.getLabelNumField7(),7));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField8(), gOperationCustomPopup.getLabelNumField8(),8));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField9(), gOperationCustomPopup.getLabelNumField9(),9));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField10(), gOperationCustomPopup.getLabelNumField10(),10));
+        operationCustomPopup.setNumericFields(numFields);
+
+        List<OperationCustomPopupField> textFields = new ArrayList<>();
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField1(), gOperationCustomPopup.getLabelTextField1(),1));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField2(), gOperationCustomPopup.getLabelTextField2(),2));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField3(), gOperationCustomPopup.getLabelTextField3(),3));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField4(), gOperationCustomPopup.getLabelTextField4(),4));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField5(), gOperationCustomPopup.getLabelTextField5(),5));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField6(), gOperationCustomPopup.getLabelTextField6(),6));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField7(), gOperationCustomPopup.getLabelTextField7(),7));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField8(), gOperationCustomPopup.getLabelTextField8(),8));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField9(), gOperationCustomPopup.getLabelTextField9(),9));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField10(), gOperationCustomPopup.getLabelTextField10(),10));
+        operationCustomPopup.setTextFields(textFields);
+        
+        return operationCustomPopup;
     }
 }
