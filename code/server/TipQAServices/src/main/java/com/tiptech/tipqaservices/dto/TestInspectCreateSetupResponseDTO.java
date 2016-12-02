@@ -14,7 +14,7 @@ import java.util.List;
 public class TestInspectCreateSetupResponseDTO extends BaseDTO {
     private SnSetup snSetup;
     private GOperation operation;
-    private GOperationCustomPopup operationCustomPopup;
+    private OperationCustomPopup operationCustomPopup;
     private GWorkOrders gWorkOrders;
     private String itemMasterPartRev;
     private List<GDefectCodes> defectCodeList;
@@ -50,11 +50,11 @@ public class TestInspectCreateSetupResponseDTO extends BaseDTO {
         this.operation = operation;
     }
 
-    public GOperationCustomPopup getOperationCustomPopup() {
+    public OperationCustomPopup getOperationCustomPopup() {
         return operationCustomPopup;
     }
 
-    public void setOperationCustomPopup(GOperationCustomPopup operationCustomPopup) {
+    public void setOperationCustomPopup(OperationCustomPopup operationCustomPopup) {
         this.operationCustomPopup = operationCustomPopup;
     }
 

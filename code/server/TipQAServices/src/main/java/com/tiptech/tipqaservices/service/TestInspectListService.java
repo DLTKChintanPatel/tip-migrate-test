@@ -11,7 +11,9 @@ import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListResponseDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,6 +43,10 @@ public class TestInspectListService {
     
     public TestInspectListResponseDTO getTestInspectListRecords(TestInspectListRequestDTO req) throws Exception{
         GItemMaster gItemMaster = itemDAO.getItemMasterWithMatchingWorkOrder(req.getWorkOrder(), req.getBusinessUnit(), req.getMasterBusinessUnit());
+        if(isNull(gItemMaster)){
+            throw new IllegalArgumentException(DebugUtility.objToString(gItemMaster,GItemMaster.class));            
+        }
+       
         String partNumber = gItemMaster.getPartNumber();
         String partDesc = gItemMaster.getPartDesc() + gItemMaster.getPartDesc2();
         

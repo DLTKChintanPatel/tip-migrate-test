@@ -23,9 +23,7 @@ public class SupplierService {
     public SupplierSiteCodesResponseDTO getSupplierSiteCodes(SupplierSiteCodesRequestDTO requestDTO) {
         List<SupplierSiteDTO> resultList = supplierDAO.getSupplierSiteCodes(requestDTO.getSupplier(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
         SupplierSiteCodesResponseDTO responseList = new SupplierSiteCodesResponseDTO();
-        if(resultList != null){
-            responseList.setSupplierSites(resultList);
-        }
+        responseList.setSupplierSites(resultList);
         return responseList;
     }
 }
