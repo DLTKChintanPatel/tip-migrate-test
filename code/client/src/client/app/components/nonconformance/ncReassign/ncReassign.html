@@ -34,9 +34,14 @@
                     </div>
                     <div class="row">
                         <div class="col-xs-12">
-                            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+                            <div id="gridContainer1" dx-data-grid="vm.gridConfigurationPerson" ng-show="vm.showPerson"></div>
                         </div>
-                    </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div id="gridContainer2" dx-data-grid="vm.gridConfigurationGroup" ng-show="vm.showGroup"></div>
+                        </div>
+                    </div>                              
                 </uib-tab>
 
                 <uib-tab heading="Query" active="vm.queryListTabActive">
