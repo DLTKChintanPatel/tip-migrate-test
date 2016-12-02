@@ -148,7 +148,7 @@
                 <div class="col-sm-12">
                     <label class="control-label col-sm-6 text-right"> {{nums.label}} </label>
                     <div class="col-sm-6">
-                        <input type="number" size="40" ng-class="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" ng-model="nums.value" ng-readonly="vm.recordIsViewOnly">
+                        <input type="number" class="form-control" ng-class="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" ng-model="nums.value" ng-readonly="vm.recordIsViewOnly">
                     </div>
                 </div>
             </div>
@@ -156,7 +156,7 @@
                 <div class="col-sm-12">
                     <label class="control-label col-sm-6 text-right"> {{str.label}} </label>
                     <div class="col-sm-6">
-                        <input ng-class="{'required-field': str.enableStatus === 'R'}" maxlength=40 size="39" ng-model="str.value" ng-readonly="vm.recordIsViewOnly">
+                        <input class="form-control" ng-class="{'required-field': str.enableStatus === 'R'}" maxlength=40 size="39" ng-model="str.value" ng-readonly="vm.recordIsViewOnly">
                     </div>
                 </div>
             </div>
