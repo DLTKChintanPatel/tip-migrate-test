@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqaservices.dto.GetGridLayoutRequestDTO;
 import com.tiptech.tipqaservices.dto.GridLayoutDTO;
 import com.tiptech.tipqaservices.dto.SetGridLayoutResponseDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -18,6 +20,9 @@ public class GridLayoutService {
     private GridLayoutDAO gridLayoutDAO;
     
     public GridLayoutDTO getGridLayout(GetGridLayoutRequestDTO getGridLayoutRequestDTO) throws Exception{
+        if (isNull(getGridLayoutRequestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(getGridLayoutRequestDTO, GetGridLayoutRequestDTO.class));
+        }
         String loginId = getGridLayoutRequestDTO.getLoginId();
         String moduleId = getGridLayoutRequestDTO.getModuleId();
         String screenName = getGridLayoutRequestDTO.getScreenName();
@@ -27,6 +32,9 @@ public class GridLayoutService {
     }
     
     public SetGridLayoutResponseDTO setGridLayout(GridLayoutDTO gridLayoutDTO) throws Exception{
+        if (isNull(gridLayoutDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(gridLayoutDTO, GridLayoutDTO.class));
+        }
         String loginId = gridLayoutDTO.getLoginId();
         String moduleId = gridLayoutDTO.getModuleId();
         String screenName = gridLayoutDTO.getScreenName();

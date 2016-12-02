@@ -4,6 +4,8 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqaservices.dto.FindPersonOrApprGrpRequestDTO;
 import com.tiptech.tipqaservices.dto.FindPersonOrApprGrpResponseDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -16,6 +18,9 @@ public class FindPersonOrApprGrpService {
     private FindPersonOrApprGrpDAO findPersonOrApprGrpDAO;
     
     public FindPersonOrApprGrpResponseDTO findPersonOrApprGrp(FindPersonOrApprGrpRequestDTO request) throws Exception{
+        if (isNull(request)){
+            throw new IllegalArgumentException(DebugUtility.objToString(request, FindPersonOrApprGrpRequestDTO.class));
+        }
         FindPersonOrApprGrpResponseDTO response = new FindPersonOrApprGrpResponseDTO();
         response.setSearchItem(request.getSearchItem());
         String moduleType = request.getModuleType();
