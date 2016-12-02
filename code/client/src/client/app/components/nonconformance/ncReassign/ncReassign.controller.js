@@ -25,28 +25,34 @@ class NcReassignController extends NonConformanceController {
             }
         }
 
-        this.resultParameters = {};
-        this.gridConfiguration = this.getGridConfiguration();
-        this.queryResultsColumns = [];
-        this.queryResults = [];
-
         this.ncReassignService = ncReassignService;
+        this.resultParameters = {};
+        this.queryResultsPerson = [];
+        this.queryResultsGroup = [];
+        this.showPerson = false;
+        this.showGroup = false;
+        this.columnsPerson = this.ncReassignService.getResultGridColumnDefinitions();
+        this.columnsGroup = this.ncReassignService.getApprovalGridColumnDefinitions();
+        this.gridConfigurationPerson = this.getGridConfigurationPerson();        
+        this.gridConfigurationGroup = this.getGridConfigurationGroup();
+             
+                
         this.queryListTabActive = true;
         this.resultListTabActive = false;
     }
-    getGridConfiguration() {
-        let gridConfiguration = {
+    getGridConfigurationPerson() {
+        var gridConfig = {
             bindingOptions: {
-                dataSource: 'vm.queryResults',
-                columns: 'vm.queryResultsColumns'
+                dataSource: 'vm.queryResultsPerson'
             },
+            columns: this.columnsPerson, 
             allowColumnReordering: true,
-            allowColumnResizing: true,
+            allowColumnResizing: true, 
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
-            onRowClick: function(selectedItems) {
-                $log.info('onRowClick', selectedItems);
-                const data = selectedItems.data;
+            onRowClick: (e) => {
+                $log.info('onRowClick', e);
+                const data = e.data;
                 if (angular.isDefined(data)) {
                     this.vm.resultParameters = {
                         department: data.department,
@@ -55,15 +61,69 @@ class NcReassignController extends NonConformanceController {
                     };
                 }
             },
+            onContentReady: (e) => {
+                $log.info('onContentReady', e);
+                e.component.refresh();
+            },
             stateStoring: {
                 enabled: true,
                 savingTimeout: 5000,
                 type: 'custom',
                 customLoad: () => {
-                    return this.dataService.getGridLayout(super.getUser(), 'ncreassign');
+                    return this.dataService.getGridLayout(super.getUser(), 'ncreassignPerson');
                 },
                 customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'ncreassign',e);
+                    return this.dataService.setGridLayout(super.getUser(), 'ncreassignPerson',e);
+                }
+            },
+            selection: { mode: 'single' },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 10
+            },
+            pager: {
+                showNavigationButtons: true,
+                allowedPageSizes: [10]
+            }
+        };
+        return gridConfig;
+    }
+    getGridConfigurationGroup() {
+        let gridConfiguration = {
+            bindingOptions: {
+                dataSource: 'vm.queryResultsGroup'
+            },
+            columns: this.columnsGroup,
+            allowColumnReordering: true,
+            allowColumnResizing: true,            
+            wordWrapEnabled: true,
+            rowAlternationEnabled: true,            
+            onRowClick: (e) => {
+                $log.info('onRowClick', e);
+                const data = e.data;
+                if (angular.isDefined(data)) {
+                    this.vm.resultParameters = {
+                        department: data.department,
+                        loginId: data.loginId,
+                        approvalGroup: data.approvalGroup
+                    };
+                }
+            },
+            onContentReady: (e) => {
+                $log.info('onContentReady', e);
+                e.component.refresh();
+            },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ncreassignGroup');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ncreassignGroup',e);
                 }
             },
             selection: { mode: 'single' },
@@ -83,8 +143,7 @@ class NcReassignController extends NonConformanceController {
     isPerson() {
         return angular.equals(this.searchContent, 'person');
     }
-    onClickQueryOk() {
-        $log.info('onClickQueryOk()');
+    retrieveData(isPerson) {
         const queryData = {
             approvalGroup: this.inputApprovalGroup,
             description: this.inputApprovalGroupDescription,
@@ -95,32 +154,23 @@ class NcReassignController extends NonConformanceController {
             email: this.email,
             businessUnit: super.getUser().getBusinessUnit(),
             masterBusinessUnit: super.getUser().getUserData().masterBusinessUnit,
-            searchItem: (this.isPerson() ? 0 : 1)
+            searchItem: (isPerson ? 0 : 1)
         };
-        this.ncReassignService.getData(queryData).then(result => {
+        return this.ncReassignService.getData(queryData).then(result => {
             $log.info('ncReassign data source result ', result);
-
-            if (this.isPerson()) {
-                this.queryResultsColumns = this.ncReassignService.resultGridColumnDefinitions;
-            } else {
-                this.queryResultsColumns = this.ncReassignService.approvalGridColumnDefinitions;
-            }            
-            this.queryResults = result;
-            return this.queryResults;
+            if (this.isPerson()) {                    
+                this.queryResultsPerson = result;   
+            } else {                               
+                this.queryResultsGroup = result; 
+            }  
         });
-
+    }
+    onClickQueryOk() {        
+        $log.info('onClickQueryOk()');        
+        this.retrieveData(this.isPerson()); 
         this.resultListTabActive = true;
-        this.gridConfiguration.stateStoring = {
-                enabled: true,
-                savingTimeout: 5000,
-                type: 'custom',
-                customLoad: () => {
-                    return this.dataService.getGridLayout(super.getUser(), 'ncreassign');
-                },
-                customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'ncreassign',e);
-                }
-            };
+        this.showPerson = this.isPerson();
+        this.showGroup = !this.showPerson;         
     }
     onClickQueryCancel() {
         $log.info('onClickQueryCancel()');
