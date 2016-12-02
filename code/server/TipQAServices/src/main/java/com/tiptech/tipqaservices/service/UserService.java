@@ -24,6 +24,7 @@ import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -31,6 +32,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import java.util.concurrent.atomic.AtomicLong;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
@@ -97,6 +99,9 @@ public class UserService {
             boolean isPortal, 
             String client,
             String absoluteContextPath) throws Exception {
+        if(isNull(userLoginRequestDTO)){
+            throw new IllegalArgumentException(objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
+        }
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
 
@@ -142,7 +147,9 @@ public class UserService {
                 userLoginResponseDTO.setMessage("The login, " + loginId + ", is not associated to a Supplier or Customer.");
                 return userLoginResponseDTO;
             }
-            
+            if(isNull(gSetup)){
+                throw new IllegalArgumentException(objToString(gSetup, GSetup.class));
+            }
             if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
@@ -161,7 +168,7 @@ public class UserService {
         logger.info(String.format("Log In: User = %s, Business Unit = %s, Machine = %s, Session = %s.", loginId, businessUnitName, client, currentSession));
 
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnitName);
-                
+        
         //mob: Added license verification and update GAudit
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
         licenseRequestDTO.setClient(client);  //host name/ip from client
@@ -182,6 +189,9 @@ public class UserService {
             return userLoginResponseDTO;
         }
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
+        if (isNull(gBusinessUnit)) {
+            throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
+        }
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
         // rjw: copyProperties doesn't seem to be copying blob.. not sure why
         if (isPortal) { //JPC only load for portal at this point.  please don't load this for iFrame. 
@@ -288,6 +298,9 @@ public class UserService {
             UserLoginRequestDTO userLoginRequestDTO,
             String client,
             String absoluteContextPath) throws Exception {
+        if(isNull(userLoginRequestDTO)){
+            throw new IllegalArgumentException(objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
+        }
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         String loginId = userLoginRequestDTO.getLoginId();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
@@ -371,6 +384,9 @@ public class UserService {
     // The default menu item access is false ("F").
     // If any of the user's security groups allow the user access to an item then we flag that item as true ("T").
     private Map consolidateSecurityGroups(List<AcSecurityGroup> securityGroups, GBusinessUnit gBusinessUnit) {
+        if(isNull(securityGroups)){
+            throw new IllegalArgumentException(objToString(securityGroups, List.class));
+        }
         Map consolidatedSecurityGroupMap = new HashMap(securityGroups.size());
         List<AcSecurityGroup> consolidatedSecurityGroupList = new ArrayList(securityGroups.size());
         for (AcSecurityGroup acSecurityGroup : securityGroups) {
@@ -379,77 +395,80 @@ public class UserService {
                 consolidatedSecurityGroupMap.put(acSecurityGroup.getAcSecurityGroupPk(), consolidatedSecurityGroup);
             }
             AcSecurityGroup consolidateSecurityGroup = (AcSecurityGroup) consolidatedSecurityGroupMap.get(acSecurityGroup.getAcSecurityGroupPk());
-            if (acSecurityGroup.getAllowAmUseCriteriaStatus().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowAmUseCriteriaStatus())) {
                 consolidateSecurityGroup.setAllowAmUseCriteriaStatus("T");
             }
-            if (acSecurityGroup.getAllowCombAccessToTooltypes().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowCombAccessToTooltypes())) {
                 consolidateSecurityGroup.setAllowCombAccessToTooltypes("T");
             }
-            if (acSecurityGroup.getAllowDashboardConfig().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDashboardConfig())) {
                 consolidateSecurityGroup.setAllowDashboardConfig("T");
             }
-            if (acSecurityGroup.getAllowDenyAmType().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDenyAmType())) {
                 consolidateSecurityGroup.setAllowDenyAmType("T");
             }
-            if (acSecurityGroup.getAllowDenyCaType().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDenyCaType())) {
                 consolidateSecurityGroup.setAllowDenyCaType("T");
             }
-            if (acSecurityGroup.getAllowDenyChType().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDenyChType())) {
                 consolidateSecurityGroup.setAllowDenyChType("T");
             }
-            if (acSecurityGroup.getAllowDenyDmType().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDenyDmType())) {
                 consolidateSecurityGroup.setAllowDenyDmType("T");
             }
-            if (acSecurityGroup.getAllowDenyNcType().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDenyNcType())) {
                 consolidateSecurityGroup.setAllowDenyNcType("T");
             }
-            if (acSecurityGroup.getAllowDenySprType().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDenySprType())) {
                 consolidateSecurityGroup.setAllowDenySprType("T");
             }
-            if (acSecurityGroup.getAllowEnterpriseIdChange().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowEnterpriseIdChange())) {
                 consolidateSecurityGroup.setAllowEnterpriseIdChange("T");
             }
-            if (acSecurityGroup.getAllowGtUseCriteriaStatus().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowGtUseCriteriaStatus())) {
                 consolidateSecurityGroup.setAllowGtUseCriteriaStatus("T");
             }
-            if (acSecurityGroup.getAllowIpUseCriteriaStatus().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowIpUseCriteriaStatus())) {
                 consolidateSecurityGroup.setAllowIpUseCriteriaStatus("T");
             }
-            if (acSecurityGroup.getAllowModifyAltOperation().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowModifyAltOperation())) {
                 consolidateSecurityGroup.setAllowModifyAltOperation("T");
             }
-            if (acSecurityGroup.getAllowPartHoldRelease().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowPartHoldRelease())) {
                 consolidateSecurityGroup.setAllowPartHoldRelease("T");
             }
-            if (acSecurityGroup.getAllowProprietaryAttachments().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowProprietaryAttachments())) {
                 consolidateSecurityGroup.setAllowProprietaryAttachments("T");
             }
-            if (acSecurityGroup.getAllowQueryLbuCodeMaint().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowQueryLbuCodeMaint())) {
                 consolidateSecurityGroup.setAllowQueryLbuCodeMaint("T");
             }
-            if (acSecurityGroup.getAllowRiUseCriteriaStatus().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowRiUseCriteriaStatus())) {
                 consolidateSecurityGroup.setAllowRiUseCriteriaStatus("T");
             }
-            if (acSecurityGroup.getAllowToReprintSerialnum().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowToReprintSerialnum())) {
                 consolidateSecurityGroup.setAllowToReprintSerialnum("T");
             }
-            if (acSecurityGroup.getAllowWoCloseVerification().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowWoCloseVerification())) {
                 consolidateSecurityGroup.setAllowWoCloseVerification("T");
             }
-            if (acSecurityGroup.getEnablePartControl().equals("T")) {
+            if ("T".equals(acSecurityGroup.getEnablePartControl())) {
                 consolidateSecurityGroup.setEnablePartControl("T");
             }
-            if (acSecurityGroup.getItarAllowFindPartForm().equals("T")) {
+            if ("T".equals(acSecurityGroup.getItarAllowFindPartForm())) {
                 consolidateSecurityGroup.setItarAllowFindPartForm("T");
             }
-            if (acSecurityGroup.getItarAllowFindProcessForm().equals("T")) {
+            if ("T".equals(acSecurityGroup.getItarAllowFindProcessForm())) {
                 consolidateSecurityGroup.setItarAllowFindProcessForm("T");
             }
-            if (acSecurityGroup.getLimitUserToCurrOp().equals("T")) {
+            if ("T".equals(acSecurityGroup.getLimitUserToCurrOp())) {
                 consolidateSecurityGroup.setLimitUserToCurrOp("T");
             }
 
-            if (gBusinessUnit.getActivateArchiveData().equals("T")) {
+            if(isNull(gBusinessUnit)){
+                throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
+            }
+            if ("T".equals(gBusinessUnit.getActivateArchiveData())) {
                 consolidateSecurityGroup.setAllowViewArchive("T");
             }
 
@@ -459,6 +478,9 @@ public class UserService {
     }
 
     private boolean validate(String user, String password, AcIds acIds) {
+        if(isNull(acIds)){
+            throw new IllegalArgumentException(objToString(acIds, AcIds.class));
+        }
         boolean isValid = false;
 
 //        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
@@ -474,6 +496,12 @@ public class UserService {
 
     private String getHash(String user, String password) {
         ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
+        if(isNull(user)){
+            throw new IllegalArgumentException(objToString(user, String.class));
+        }
+        if(isNull(password)){
+            throw new IllegalArgumentException(objToString(password, String.class));
+        }
         final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
         return hashedPassword;
     }    
@@ -507,6 +535,10 @@ public class UserService {
     }
     
     public UserChangePasswordResponseDTO changepassword(UserChangePasswordRequestDTO userLoginRequestDTO, boolean isPortal) {
+        if (isNull(userLoginRequestDTO)) {
+            throw new IllegalArgumentException(objToString(userLoginRequestDTO, UserChangePasswordRequestDTO.class));
+        }
+
         UserChangePasswordResponseDTO userChangePasswordResponseDTO = new UserChangePasswordResponseDTO();
         final String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();

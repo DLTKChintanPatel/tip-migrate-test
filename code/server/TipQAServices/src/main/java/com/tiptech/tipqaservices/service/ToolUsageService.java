@@ -12,6 +12,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageResponseDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -39,6 +40,9 @@ public class ToolUsageService {
     
     
     public RecordToolUsageResponseDTO updateToolUsageIP(RecordToolUsageRequestDTO req) throws Exception {
+        if (isNull(req)) {
+            throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
+        }
         req.setModule("IP");        
         List<IpToolUsageDTO> toolUsageList = ipToolUsageDAO.getIpToolUsage(req.getBusinessUnit(), req.getModuleSn());  
         for(IpToolUsageDTO tool : toolUsageList){
@@ -71,6 +75,9 @@ public class ToolUsageService {
     }
     
     private void update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception{
+        if (isNull(req)) {
+            throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
+        }
         writeNewToolUsageRecord(req);
         GtMaster gtMaster = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit());
         GtPreventMaintenance gtPM = toolDAO.getGtPM(req.getToolNum(), req.getBusinessUnit());
@@ -95,6 +102,9 @@ public class ToolUsageService {
     }
     
     private void writeNewToolUsageRecord(RecordToolUsageRequestDTO req) throws Exception{
+        if (isNull(req)) {
+            throw new IllegalArgumentException(objToString(req,RecordToolUsageRequestDTO.class));
+        }
         GtMasterUsage gtMasterUsage = new GtMasterUsage();
         gtMasterUsage.setModuleSn(req.getModuleSn());
         gtMasterUsage.setModule(req.getModule());
@@ -120,6 +130,12 @@ public class ToolUsageService {
     }
     
     private void updateGtMaster(GtMaster gtMaster, RecordToolUsageRequestDTO req) throws Exception {
+        if (isNull(gtMaster)) {
+            throw new IllegalArgumentException(objToString(gtMaster, GtMaster.class));
+        }
+        if (isNull(req) || isNull(req.getGtCalibrationInfo()) || isNull(req.getRequiresRevUpdate())) {
+            throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
+        }
         Date currentDBDate = dateUtils.getCurrentDBDate();
         if(req.getRequiresRevUpdate()) {
             long rev = gtMaster.getToolNumRev() != null ? gtMaster.getToolNumRev() : 0L;
@@ -147,6 +163,12 @@ public class ToolUsageService {
     }
     
     private void updateGtPM(GtPreventMaintenance gtPM, RecordToolUsageRequestDTO req) throws Exception {
+        if (isNull(gtPM)) {
+            throw new IllegalArgumentException(objToString(gtPM, GtPreventMaintenance.class));
+        }
+        if (isNull(req) || isNull(req.getPMInfo())) {
+            throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
+        }
         Date currentDBDate = dateUtils.getCurrentDBDate();
         if(req.getPMInfo()){
             gtPM.setPmDueDate(null);

@@ -34,7 +34,7 @@ import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
-import com.tiptech.tipqaservices.util.DebugUtility;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -99,13 +99,13 @@ public class TestInspectService {
         responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup()));
         
         if(isNull(responseDTO.getSnSetup()) || isNull(responseDTO.getOperation()) || isNull(responseDTO.getgWorkOrders())){
-            throw new IllegalArgumentException(DebugUtility.objToString(responseDTO, TestInspectCreateSetupResponseDTO.class));
+            throw new IllegalArgumentException(objToString(responseDTO, TestInspectCreateSetupResponseDTO.class));
         }
 
         if("T".equals(responseDTO.getSnSetup().getShowItemMasterPartRev()) && responseDTO.getgWorkOrders().getPartNumber() != null){
             GItemMaster itemMaster = itemDAO.getItemMaster(responseDTO.getgWorkOrders().getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
             if(isNull(itemMaster)){
-                throw new IllegalArgumentException(DebugUtility.objToString(itemMaster, GItemMaster.class));
+                throw new IllegalArgumentException(objToString(itemMaster, GItemMaster.class));
             }
             responseDTO.setItemMasterPartRev(itemMaster.getPartRevision());
         }
@@ -227,6 +227,9 @@ public class TestInspectService {
     
     public List<String> getRefDesigList(String partNumber, String component, String businessUnit, List<String> refDesigArray) {
         List<SnRefDesignatorDTO> result = testInspectDAO.getRefDesignatorList(partNumber, businessUnit);
+        if(isNull(refDesigArray)){
+            throw new IllegalArgumentException(objToString(refDesigArray,List.class));
+        }
         // Add all new unique Ref Designator for this level
         for(SnRefDesignatorDTO record : result){
             if (record.getLlPartNumber().equals(component) && record.getLlRefDesignator() != null && (!"".equals(record.getLlRefDesignator()))) {
@@ -246,6 +249,9 @@ public class TestInspectService {
     
     public ComponentPartFromBOMResponseDTO getComponentPartFromBOM (ComponentPartFromBOMRequestDTO request){
         ComponentPartFromBOMResponseDTO response = new ComponentPartFromBOMResponseDTO();
+        if(isNull(request)){
+            throw new IllegalArgumentException(objToString(request, ComponentPartFromBOMRequestDTO.class));
+        }
         if ("".compareTo(request.getPartRev()) == 0) {
             request.setPartRev(testInspectDAO.getWOPartRev(request.getSerialnum(), request.getPartNumber(), request.getBusinessUnit()));
         }
@@ -254,8 +260,10 @@ public class TestInspectService {
     }
 
     public SupplierFromReceiverResponseDTO getSupplierFromReceiver(SupplierFromReceiverRequestDTO requestDTO) {
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, SupplierFromReceiverRequestDTO.class));
+        }
         SupplierFromReceiverResponseDTO response = new SupplierFromReceiverResponseDTO();
-
         SupplierSiteDTO resultDTO = testInspectDAO.getSupplierFromReceiver(requestDTO.getSerialnum(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit());
         if (resultDTO != null) {
             response.setSupplier(resultDTO.getSupplier());
@@ -267,7 +275,9 @@ public class TestInspectService {
     private OperationCustomPopup getOperationCustomPopup(String operationCode, String businessUnit){
         GOperationCustomPopup gOperationCustomPopup = operationCustomPopupDAO.getOperationCustomPopup(operationCode, businessUnit);
         OperationCustomPopup operationCustomPopup = new OperationCustomPopup();
-
+        if(isNull(gOperationCustomPopup)){
+            throw new IllegalArgumentException(objToString(gOperationCustomPopup, GOperationCustomPopup.class));
+        }
         operationCustomPopup.setEnablePopup(gOperationCustomPopup.getEnablePopup());
         operationCustomPopup.setPopupDescription(gOperationCustomPopup.getPopupDescription());
         operationCustomPopup.setRevision(gOperationCustomPopup.getRevision());
