@@ -439,7 +439,7 @@ public class InspectionCriteriaDTO {
     }
 
     public Long getRowOrder() {
-        return rowOrder == null ? -1 : rowOrder;
+        return rowOrder == null ? 1 : rowOrder;
     }
 
     public void setRowOrder(Long rowOrder) {
