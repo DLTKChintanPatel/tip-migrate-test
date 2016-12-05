@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import IpInspectionController from '../ipinspection.controller';
@@ -63,6 +63,7 @@ class IpinspectiondetailController extends IpInspectionController{
         this.gridCols = null;
         this.gridCanEdit = null;
         this.gridConfiguration = this.getGridConfiguration();
+        this.gridLayout = null;
         
         this.specificCriteriaDTOList = null;
         this.entryStateParameters = null;
@@ -1993,12 +1994,62 @@ class IpinspectiondetailController extends IpInspectionController{
     }
 
     getGridConfiguration() {
+        // The grid's state' is stored when the stateStoring function customSave fires.
+        // The getGridLayout function retrieves the most recent saved state (for this user).
+	    this.getGridLayout();
+	    var grid = this;        
+
         var gridConfig = {
             bindingOptions: {
                 dataSource: 'vm.specificCriteriaDTOList',
-                'editing.allowUpdating': 'vm.gridCanEdit',
-                columns: 'vm.gridCols'
+                'editing.allowUpdating': 'vm.gridCanEdit'
             },
+            columns: this.ipDetailService.getIpInspectionDetailsColumns(grid.isSerialized),	 
+            // customizeColumns is used with this grid because it uses both lookup columns
+            // and column reordering/resizing.
+	        customizeColumns: function(columns) { 
+                $.each(columns, function(index, col) {
+                    if (col.dataField === 'defectCode') {
+                        col.lookup = {
+                            dataSource: grid.defectCode,
+                            valueExpr: 'defectCode',
+                            displayExpr: 'defectCode'
+                        }
+                    }
+                    if (col.dataField === 'serialNumber') {
+                        col.lookup = {
+                            dataSource: grid.serialDisplayList,
+                            valueExpr: 'serialNum',
+                            displayExpr: 'serialNum'
+                        }
+                    }
+                    if (col.dataField === 'attribute') {
+                        col.lookup = {
+                            dataSource: [
+                            {key: 'PASS', value: 'PASS'},  
+                            {key: 'FAIL', value: 'FAIL'},
+                            {key: '', value: ''}],
+                            valueExpr: 'key',
+                            displayExpr: 'value'
+                        }
+                    }
+                    if (col.dataField === 'operationStatus') {
+                        col.lookup = {
+                            dataSource: grid.operationStatus,
+                            valueExpr: 'statusCode',
+                            displayExpr: 'statusCode'
+                        }
+                    }
+                    // Find the column in the list of columns (state) returned from 
+                    // the most recent saved state (for this user).                    
+                    let matchingCol = grid.gridLayout.columns.find(item => item.dataField == col.dataField);
+               	    if (matchingCol) {
+                           //Override the visibleIndex and width to the user's settings
+                          col.visibleIndex = matchingCol.visibleIndex;                    		
+                      	  col.width = matchingCol.width || col.width;
+               	    } 	  
+                }); 
+            },	 
             allowColumnResizing: true,
             allowColumnReordering: true,
             columnAutoWidth: false,
@@ -2150,10 +2201,10 @@ class IpinspectiondetailController extends IpInspectionController{
                 enabled: true,
                 savingTimeout: 5000,
                 type: 'custom',
-                customLoad: () => {
-                    $log.info("inside custom get");
-                    return this.dataService.getGridLayout(super.getUser(), 'ipinspectiondetail');
-                },
+                //customLoad: () => {
+                //    $log.info("inside custom get");
+                //    return this.dataService.getGridLayout(super.getUser(), 'ipinspectiondetail');
+                //},
                 customSave: (e) => {
                     $log.info("inside custom set");
                     return this.dataService.setGridLayout(super.getUser(), 'ipinspectiondetail',e)                    ;
@@ -2200,38 +2251,11 @@ class IpinspectiondetailController extends IpInspectionController{
         return {rowIndex: rowIndex, currentRow: currentRow};        
     }
     
-    setGridColumns(){
-        // Lookup Data for drop downs
-        var passFail = [
-            {key: 'PASS', value: 'PASS'},  //Key must match database value, so must be uppercase PASS/FAIL.
-            {key: 'FAIL', value: 'FAIL'},
-            {key: '', value: ''}
-        ];
-        
-        // Configuration of the lookup datasource
-        var lookups = {
-            serialNumber: {
-                dataSource: this.serialDisplayList,
-                valueExpr: 'serialNum',
-                displayExpr: 'serialNum'
-            },
-            passfail: {
-                dataSource: passFail,
-                valueExpr: 'key',
-                displayExpr: 'value'
-            },
-            statusCodes: {
-                dataSource: this.operationStatus,
-                valueExpr: 'statusCode',
-                displayExpr: 'statusCode'   //desc
-            },
-            defectCode: {
-                dataSource: this.defectCode,
-                valueExpr: 'defectCode',
-                displayExpr: 'defectCode'
-            }
-        };
-        return this.ipDetailService.getIpInspectionDetailsColumns(lookups, this.isSerialized);        
+    getGridLayout() {
+        var grid = this;
+        this.dataService.getGridLayout(super.getUser(), 'ipinspectiondetail').then(result => {
+            grid.gridLayout = result;                
+        });
     }
 
     getGridAndData() {
@@ -2384,10 +2408,8 @@ class IpinspectiondetailController extends IpInspectionController{
                 //JPC 8/18/16 ID#31946 IP Record Tools
                 this.ipToolUsageData = data.ipToolUsageData;
 
-                //Update grid configuration now that the inspection is loaded. 
-                this.gridCanEdit = !this.recordIsViewOnly;
-                this.gridCols = this.setGridColumns();
-                //return this.gridConfiguration;
+                //Update grid configuration now that the inspection is loaded. 		
+                this.gridCanEdit = !this.recordIsViewOnly;		
                 
                 this.setupRedborders();  //JPC 4/11/16 ID#31953 Setup red-border validations.
             });
