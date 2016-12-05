@@ -15,10 +15,12 @@ class TcListController extends TraceableConfigurationController {
         this.selectedPartNumber = null;
         this.selectedDescription = null;
         this.ipStateData = null;
+        this.fromState = null;
         this.ipSerials = null;
-        if ($stateParams.data){
+        if ($stateParams.data) {
+            this.fromState = $stateParams.data.fromState;
             this.ipStateData = angular.isDefined($stateParams.data.ipStateData) ? $stateParams.data.ipStateData : null;
-            this.ipSerials = angular.isDefined($stateParams.data.serials) ? $stateParams.data.serials : null;            
+            this.ipSerials = angular.isDefined($stateParams.data.serials) ? $stateParams.data.serials : null;
         }
         this.fromIP = this.ipStateData ? true : false; //this.$state.previousState.name === 'app.ipinspection.ipinspectiondetail';
 
@@ -32,23 +34,23 @@ class TcListController extends TraceableConfigurationController {
             .then(hasMoreThanOne => {
                 $log.info('TcListController::hasMoreThanOne() ', hasMoreThanOne);
                 let dataToAddToDomain = {};
-                dataToAddToDomain=this.results.tclist;
+                dataToAddToDomain = this.results.tclist;
 
                 //add the ipdata
                 this.traceConfig.addTcData(this.results);
                 $log.info('tc traceConfig in list', this.traceConfig.getTcData());
-                
-                if(this.results.tclist){
+
+                if (this.results.tclist) {
                     if (hasMoreThanOne) {
                         //selecting row!
                         //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
                         $log.info('selecting row ', this.results.tclist[0]);
                         $("#gridContainer").dxDataGrid('instance').selectRows(this.results.tclist[0]);
-                    } 
+                    }
                     else {
-                        if (this.results.tclist.length > 0){
+                        if (this.results.tclist.length > 0) {
                             $log.info('only one row, navigate to detail screen.');
-                            this.navToTcDetail(this.results.tclist[0]);                            
+                            this.navToTcDetail(this.results.tclist[0]);
                         } else {
                             $log.info('No records returned from the server, staying on list view');
                         }
@@ -73,13 +75,13 @@ class TcListController extends TraceableConfigurationController {
                 this.navToTcDetail(e.data);
             },
             onContentReady: (e) => {
-               e.component.selectRowsByIndexes(0);
+                e.component.selectRowsByIndexes(0);
             },
             //onInitialized: (e) => {
             //    $log.info('Setting gridInstance to ', e.component);
             //    this.gridInstance = e.component;
             //},
-            selection: {mode: 'single'},
+            selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,
                 savingTimeout: 5000,
@@ -88,9 +90,9 @@ class TcListController extends TraceableConfigurationController {
                     return this.dataService.getGridLayout(super.getUser(), 'tclist');
                 },
                 customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'tclist',e)                    ;
+                    return this.dataService.setGridLayout(super.getUser(), 'tclist', e);
                 }
-            }, 
+            },
             // pager: {
             //     showPageSizeSelector: true,
             //     showNavigationButtons: true,
@@ -116,7 +118,7 @@ class TcListController extends TraceableConfigurationController {
 
     getGridAndData() {
         let qryParms = angular.merge({}, this.getUser().getUserData());
-        if (this.fromIP) {
+        if (this.fromIP || this.fromState) {
             qryParms.serials = this.ipSerials
         }
         return this.tcListService.getTCList(qryParms)
@@ -135,17 +137,30 @@ class TcListController extends TraceableConfigurationController {
         }
         if (this.fromIP) {
             parms.ipStateData = this.ipStateData;
+        } else {
+            if (this.fromState) {
+                parms.fromState = this.fromState;
+            }
         }
-        this.$state.go("app.traceableconfiguration.tcdetail", {data: parms});
+        this.$state.go("app.traceableconfiguration.tcdetail", { data: parms });
     }
 
-    navBackToIP() {
-        $log.info('navBackToIP');
-        this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData }); 
+    navBackTo() {
+        $log.info('navBackTo');
+
+        if(this.fromIP) {
+            $log.info('navBackToIP');
+            this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData });
+        } else {
+            if (this.fromState) {
+                $log.info('navBackTo – ' + this.fromState);
+                this.$state.go(this.fromState);
+            }
+        }
     }
-    
+
     setQueryParms(data) {
-        return angular.merge({},super.getUser().getUserData(),data);
+        return angular.merge({}, super.getUser().getUserData(), data);
     }
 }
 

@@ -10,9 +10,8 @@ class testInspectCreateService {
 
     getTestInspectCreateSetup(domain){
         var deferred = this.$q.defer();
-
         let data = domain.getData();
-        if (data && data.tiCreateObj) {
+        if (data && data.gWorkOrders) {
             deferred.resolve(data);
         } else {
             this.dataService.getTestInspectCreateSetup().then(result => {
@@ -36,10 +35,9 @@ class testInspectCreateService {
                 // Adding a value field to hold the input values for the custom popup screen.
                 result.data.operationCustomPopup.numericFields.forEach(function(item) { item.value = null;})
                 result.data.operationCustomPopup.textFields.forEach(function(item) { item.value = null;})
-                
+
                 domain.addData(result.data);
                 deferred.resolve(result.data);
-               // debugger;
                 });
         }
         

@@ -157,7 +157,6 @@ class TestInspectCreateController extends TestInspectController {
         };
 
         let gridConfiguration = {
-            //dataSource: "vm.dataObject.component",
             bindingOptions: {
                 dataSource: 'vm.dataObject.component'
             },
@@ -258,12 +257,21 @@ class TestInspectCreateController extends TestInspectController {
         }
     }
 
+    launchTcDetail() {
+        let params = {
+            fromState: 'app.testinspect.testinspectcreate',
+            serials: this.dataObject.selectedSerials
+        };
+        $log.info('navigateToTCList');  
+        this.$state.go('app.traceableconfiguration.tclist', { data: params } );       
+    }
     serialNumbersClick() {
         $log.info("serialNumbersClick");
         angular.element('#selectSerials').modal('show');
     }
-    traceableConfigurationClick() {
-        $log.info("traceableConfigurationClick");
+    navToTCDetail() {
+        $log.info("navToTCDetail");
+         this.launchTcDetail();    
     }
     okButtonClick() {
         $log.info("okButtonClick");
