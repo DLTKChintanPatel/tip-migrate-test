@@ -613,7 +613,7 @@ public class UserService {
         boolean upperCase =false;
         boolean digit =false;
         boolean specialChar =false;
-        for(char ch : password.toCharArray()){
+        for(char ch : newpassword.toCharArray()){
             if(Character.isUpperCase(ch) && upperCase == false){
                 counter +=1;
                 upperCase =true;
