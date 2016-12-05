@@ -18,10 +18,12 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -88,6 +90,9 @@ public class SnProcService {
     }
     
     private void initializeSetup(SnProcRequestDTO aRequest){
+        if(isNull(aRequest)){
+            throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
+        }
         snSetup = snSetupDAO.getSnSetup(aRequest.getBusinessUnit());
         gBusinessUnit = businessUnitDAO.getGBusinessUnit(aRequest.getBusinessUnit());
         activateOutSnAssignments = "T".equals(gBusinessUnit.getActivateOutSnAssignments());
@@ -103,6 +108,12 @@ public class SnProcService {
     }
 
     private Boolean validateSnProcData (SnProcRequestDTO aRequest) {
+        if(isNull(aRequest)){
+            throw new IllegalArgumentException(objToString(aRequest, SnProcRequestDTO.class));
+        }
+        if(isNull(snSetup)){
+            throw new IllegalArgumentException(objToString(snSetup, SnSetup.class));
+        }
         ResultAndMessage resultPair;
         boolean result = true;
         String tempMessage = "";
@@ -147,12 +158,18 @@ public class SnProcService {
     }
         
     private void insertOutBoundSnHeader(SnProcRequestDTO aRequest){
+        if(isNull(aRequest)){
+            throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
+        }
         if (activateOutboundTestInsp && inspectionOperation && "SNTI".equals(aRequest.getTransactionType())) {
             //TODO: rjw - Fill out stub method for SNTI headers, uUtilsSnProc.OutBoundSNHeader
         }
     }
 
     private boolean processSerialNumber(SnProcRequestDTO aRequest) throws Exception{        
+        if(isNull(aRequest)){
+            throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
+        }
         String result;
 //        String nextOp;
         Long assetId = 0L;
@@ -244,6 +261,9 @@ public class SnProcService {
     }
     
     private OperationStepDTO getNextOperation(SnProcRequestDTO aRequest, String overrideWorkOrder) {
+        if(isNull(aRequest)){
+            throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
+        }
         List<OperationStepDTO> operationSteps = null;
         OperationStepDTO woOperationStep = null;
         OperationStepDTO result = new OperationStepDTO();
@@ -330,6 +350,9 @@ public class SnProcService {
     }
 
     private String validateSNPNAssign(SnProcRequestDTO aRequest) {
+        if(isNull(aRequest)){
+            throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
+        }
         String result = "";
         Boolean gSerialAssignExists = snProcDAO.gSerialAssignExists(aRequest.getSerialnum(), 
                 aRequest.getPartNumber(), aRequest.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());

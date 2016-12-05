@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -105,6 +106,9 @@ public class ValidationService {
     private DateUtils dateUtils;
 
     private boolean commonValidate(String value, ValidationType aValidationType) {
+        if(isNull(aValidationType)){
+            throw new IllegalArgumentException(objToString(aValidationType, ValidationType.class));
+        }
         if (aValidationType.equals(ValidationType.Off)) {
             return true;
         } else {
@@ -328,6 +332,9 @@ public class ValidationService {
     }
 
     public UlLlDupCheckResponseDTO upperLevelLowerLevelDupCheck(TraceableConfigurationGetRequestDTO requestDTO) {
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, TraceableConfigurationGetRequestDTO.class));
+        }
         UlLlDupCheckResponseDTO ulLlDupCheckResponseDTO = new UlLlDupCheckResponseDTO();
         BeanUtils.copyProperties(ulLlDupCheckResponseDTO, requestDTO);
         BigDecimal duplicateCount = BigDecimal.ZERO;
@@ -383,6 +390,9 @@ public class ValidationService {
     }
     
     public ToolNumberEnteredValidateResponseDTO validateToolNumberEntered(ToolNumberEnteredValidateRequestDTO req) throws SQLException {
+        if(isNull(req)){
+            throw new IllegalArgumentException(objToString(req, ToolNumberEnteredValidateRequestDTO.class));
+        }
         ToolNumberEnteredValidateResponseDTO response = new ToolNumberEnteredValidateResponseDTO();
         response.setValidated(false);
         response.setAskToContinue(false);

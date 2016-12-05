@@ -9,8 +9,10 @@ import com.tiptech.tipqadatamodel.dao.SupplierPartCertificationsDAO;
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPartCertificationsResponseDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -30,6 +32,9 @@ public class SupplierPartCertificationsService {
     private ExportLicenseService exportLicenseSvc;
     
     public List<SupplierPartCertificationsResponseDTO> getPartCertifications(PortalRequestDTO aRequest) {
+        if(isNull(aRequest)){
+            throw new IllegalArgumentException(objToString(aRequest, PortalRequestDTO.class));
+        }
         List<SrPnCert> results = partCertificationsDAO.getPartCertifications(aRequest);       
 
         List<SupplierPartCertificationsResponseDTO> partCertifications = new ArrayList(results.size());

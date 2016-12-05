@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierAssociatedDocumentsDAO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAssociatedDocumentsResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -33,6 +34,10 @@ public class SupplierAssociatedDocumentsService {
             }
             List<String> dmTypes = allowDenyMap.get("DMTypesView");
             
+            if(isNull(request)){
+                throw new IllegalArgumentException(objToString(request, PortalRequestDTO.class));
+            }
+
             return supplierAssociatedDocumentsDAO.getSupplierAssociatedDocuments(request, dmTypes);
         }
         catch (Exception e){

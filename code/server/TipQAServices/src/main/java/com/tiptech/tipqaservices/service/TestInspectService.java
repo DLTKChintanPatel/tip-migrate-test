@@ -91,17 +91,20 @@ public class TestInspectService {
     final static Logger logger = LogManager.getLogger(TestInspectService.class);  
     
     public TestInspectCreateSetupResponseDTO getTestInspectSetup(TestInspectCreateSetupRequestDTO requestDTO) throws Exception{
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, TestInspectCreateSetupRequestDTO.class));
+        }
         TestInspectCreateSetupResponseDTO responseDTO = new TestInspectCreateSetupResponseDTO();
         
         responseDTO.setSnSetup(snSetupDAO.getSnSetup(requestDTO.getBusinessUnit()));
         responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit()));
         responseDTO.setgWorkOrders(workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit()));
-        responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup()));
-        
+
         if(isNull(responseDTO.getSnSetup()) || isNull(responseDTO.getOperation()) || isNull(responseDTO.getgWorkOrders())){
             throw new IllegalArgumentException(objToString(responseDTO, TestInspectCreateSetupResponseDTO.class));
         }
-
+        responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup()));
+        
         if("T".equals(responseDTO.getSnSetup().getShowItemMasterPartRev()) && responseDTO.getgWorkOrders().getPartNumber() != null){
             GItemMaster itemMaster = itemDAO.getItemMaster(responseDTO.getgWorkOrders().getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
             if(isNull(itemMaster)){
@@ -126,6 +129,12 @@ public class TestInspectService {
     }
 
     private void createSpecialInstructions(TestInspectCreateSetupRequestDTO requestDTO, TestInspectCreateSetupResponseDTO responseDTO) throws SQLException {
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, TestInspectCreateSetupRequestDTO.class));
+        }
+        if(isNull(responseDTO)){
+            throw new IllegalArgumentException(objToString(responseDTO, TestInspectCreateSetupResponseDTO.class));
+        }
         List<SnSpecInstructions> specInstList = snSpecInstDAO.getSpecInstructions(requestDTO.getWorkOrder(), responseDTO.getSnSetup().getSubstWorkOrder(), responseDTO.getgWorkOrders().getPartNumber(), responseDTO.getSnSetup().getSubstPartNumber(), requestDTO.getOperationCode(), responseDTO.getgWorkOrders().getPartRevision(), responseDTO.getSnSetup().getSubstPartRevSpecInst(), requestDTO.getStepOrder(), requestDTO.getSubStepOrder(), requestDTO.getBusinessUnit());
         boolean attachmentGrpFound = false;
         boolean attachmentGrpViewableFound = false;
@@ -159,6 +168,9 @@ public class TestInspectService {
     }
 
     private MemoRequestDTO createMemoRequest(SnSpecInstructions snSpecInstructions) {
+        if(isNull(snSpecInstructions)){
+            throw new IllegalArgumentException(objToString(snSpecInstructions, SnSpecInstructions.class));
+        }
         MemoRequestDTO memoReq = new MemoRequestDTO();
         memoReq.setModuleType("SN");
         memoReq.setMtsn(snSpecInstructions.getSpecInstMtsn());
@@ -167,6 +179,12 @@ public class TestInspectService {
     }
 
     private AttachmentResponseDTO createAttachment(TestInspectCreateSetupRequestDTO requestDTO, TestInspectCreateSetupResponseDTO responseDTO) throws SQLException{
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, TestInspectCreateSetupRequestDTO.class));
+        }
+        if(isNull(responseDTO)){
+            throw new IllegalArgumentException(objToString(responseDTO, TestInspectCreateSetupResponseDTO.class));
+        }
         AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
         tempRequest.setModuleType("SN");
         if(responseDTO.getAttachmentGrpViewable() != null){
@@ -191,6 +209,12 @@ public class TestInspectService {
     }
     
     public void setReworkAndScrappedResponse(SerialReworkScrapRequestDTO requestDTO, SerialReworkScrapResponseDTO responseDTO){
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, SerialReworkScrapRequestDTO.class));
+        }
+        if(isNull(responseDTO)){
+            throw new IllegalArgumentException(objToString(responseDTO, SerialReworkScrapResponseDTO.class));
+        }
         SnSetup snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
         boolean rework = false;
         boolean scrapped = false;
@@ -211,6 +235,9 @@ public class TestInspectService {
     }
     
     public ComponentRefDesFromBOMResponseDTO getComponentRefDesFromBOM(ComponentRefDesFromBOMRequestDTO requestDTO) {
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, ComponentRefDesFromBOMRequestDTO.class));
+        }
         List<String> list = new ArrayList<>();
         ComponentRefDesFromBOMResponseDTO response = new ComponentRefDesFromBOMResponseDTO();
         list = getRefDesigList(requestDTO.getPartNumber(), requestDTO.getComponent(), requestDTO.getBusinessUnit(), list);
@@ -248,10 +275,10 @@ public class TestInspectService {
     }
     
     public ComponentPartFromBOMResponseDTO getComponentPartFromBOM (ComponentPartFromBOMRequestDTO request){
-        ComponentPartFromBOMResponseDTO response = new ComponentPartFromBOMResponseDTO();
         if(isNull(request)){
             throw new IllegalArgumentException(objToString(request, ComponentPartFromBOMRequestDTO.class));
         }
+        ComponentPartFromBOMResponseDTO response = new ComponentPartFromBOMResponseDTO();
         if ("".compareTo(request.getPartRev()) == 0) {
             request.setPartRev(testInspectDAO.getWOPartRev(request.getSerialnum(), request.getPartNumber(), request.getBusinessUnit()));
         }

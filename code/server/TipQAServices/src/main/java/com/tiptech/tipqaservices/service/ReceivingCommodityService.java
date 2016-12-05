@@ -7,9 +7,11 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.dto.CommodityDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -23,16 +25,25 @@ public class ReceivingCommodityService {
     private ReceivingCommodityDAO receivingCommodityDAO;
     
     public List<CommodityDTO> getReceivingCommodityRecords(Map userMap, RecordStatus recordStatus) throws Exception {
+        if(isNull(userMap)){
+            throw new IllegalArgumentException(objToString(userMap, Map.class));
+        }
         String supplier = null, businessUnit = null, masterBusinessUnit = null;
         GBusinessUnit gBusinessUnit = null;
         AcIdsBum acIdsBum = null;
         if (userMap.containsKey("gBusinessUnit")){
             gBusinessUnit = (GBusinessUnit)userMap.get("gBusinessUnit");
+            if(isNull(gBusinessUnit)){
+                throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
+            }
             businessUnit = gBusinessUnit.getBusinessUnit();
             masterBusinessUnit = gBusinessUnit.getParentBu();
         }
         if (userMap.containsKey("acIdsBum")){
             acIdsBum = (AcIdsBum)userMap.get("acIdsBum");
+            if(isNull(acIdsBum)){
+                throw new IllegalArgumentException(objToString(acIdsBum, AcIdsBum.class));
+            }
             supplier = acIdsBum.getRestrictSupplier();
         }
         List<SrCommodityStatus> receivingCommodities = receivingCommodityDAO.getReceivingCommodities(
