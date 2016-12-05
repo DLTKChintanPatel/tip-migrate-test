@@ -201,9 +201,7 @@ class DataService {
         };
         return this.doPut('getStandardRemarks', params);
     }
-    getIpStandardRemarkMemo(qryParms) {
-        //qryParms['businessUnit'] = this.getUser().getUserData()['businessUnit'];   //JPC 3/8/16 Standard Remarks can be lbu or mbu.
-
+    getStandardRemarkMemo(qryParms) {
         return this.doPut('memo', qryParms, true);
     }
     getIPInstructionsTextList(qryParms) {

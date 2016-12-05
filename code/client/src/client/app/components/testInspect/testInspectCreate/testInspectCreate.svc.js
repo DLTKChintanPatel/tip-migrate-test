@@ -12,6 +12,7 @@ class testInspectCreateService {
         var deferred = this.$q.defer();
         let data = domain.getData();
         if (data && data.gWorkOrders) {
+        debugger;
             deferred.resolve(data);
         } else {
             this.dataService.getTestInspectCreateSetup().then(result => {
@@ -22,6 +23,7 @@ class testInspectCreateService {
                 result.data.resultRemarks = '';
                 result.data.toolUsage = {};
                 result.data.component = [];
+                result.data.componentDetails = null;
                 let blankItem = null;
                 let defaultItem = {defectCode:'0', defLongDesc: 'No Defect'};
                 result.data.defectCodeList.unshift(defaultItem);
@@ -43,7 +45,21 @@ class testInspectCreateService {
         
         return deferred.promise;
     }
-
+    getStandardRemarkColumns(){
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Description',
+                dataField: 'shortDesc'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Business Unit',
+                dataField: 'businessUnit'
+            }
+        ];
+    }
     getMultDefectColumns(lookups) {
         return [
             {
@@ -100,6 +116,16 @@ class testInspectCreateService {
                 caption: 'Date Code'
             }
         ];
+    }
+    
+    getStandardRemarkMemo(qryParms){
+        let parms = {
+            rStatus: 'A',
+            mtsn: qryParms.standardTextMtsn,
+            moduleType: 'G',
+            businessUnit: qryParms.businessUnit  //JPC 3/8/16 Standard Remarks can be lbu or mbu. 
+        }
+        return this.dataService.getStandardRemarkMemo(parms).then(result => result.data);
     }
 
     static factory(dataService, $q) {

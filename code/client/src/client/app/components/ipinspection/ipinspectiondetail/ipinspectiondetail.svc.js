@@ -43,7 +43,7 @@ class IpDetailService {
             moduleType: 'G',
             businessUnit: qryParms.businessUnit  //JPC 3/8/16 Standard Remarks can be lbu or mbu. 
         }
-        return this.dataService.getIpStandardRemarkMemo(parms).then(result => result.data);
+        return this.dataService.getStandardRemarkMemo(parms).then(result => result.data);
     }
     getIpStandardRemarkColumns(){
         return [

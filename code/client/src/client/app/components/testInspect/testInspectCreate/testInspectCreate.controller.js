@@ -30,6 +30,7 @@ class TestInspectCreateController extends TestInspectController {
         this.operationPassFail = true;
         this.disallowDefectFreeComments = false;
         this.disableRetestCheckbox = false;
+        this.disableStandardRemarkButton = false;
 
         this.componentDetails = {
             partNumber: null,
@@ -56,6 +57,7 @@ class TestInspectCreateController extends TestInspectController {
         this.isMultiple = false;
         this.serialsCount = null;
         this.defectCodeDesc = null;
+        this.standardRemarkModalValue = null;
 
         this.instructionAttachSettings = {
             isViewOnly: true,
@@ -90,6 +92,7 @@ class TestInspectCreateController extends TestInspectController {
             attachmentGrp: 0,
             viewingDoc: false
         };
+        this.standardRemarkGridConfiguration = null;
 
         this.validations = {
             inspPartRev: {
@@ -124,6 +127,11 @@ class TestInspectCreateController extends TestInspectController {
             this.dataObject = data;
             this.isMultiple = data.isSingleOrMultipleDefect !== 'single'
             this.inpsectImage = data.attachment;
+            if (data.componentDetails === null){
+                data.componentDetails = this.componentDetails;
+           } else {
+               this.componentDetails = data.componentDetails;
+           }
             if (data.selectedSerials && data.selectedSerials.length > 1) {
                 this.serialsCount = data.selectedSerials.length;
             } else {
@@ -133,16 +141,16 @@ class TestInspectCreateController extends TestInspectController {
             this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
             this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
             this.showTestInspection = data.operation.snPopupType === "Test / Inspect Pop Up";
-
+            this.setVisibleComponent();
             this.isOperationFail = data.operation.passFail === "F";
             this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
             this.disableRetestCheckbox = data.snSetup.setRetstReinspct === "F" && data.snSetup.alwRetstReinspct === "T";
+            this.setStandardButton();
             this.gridConfiguration = this.getGridConfiguration();
-            this.setVisibleComponent();
             this.setupRedborders();
         });
         this.userData = this.dataService.getUser().getUserData();
-
+        this.getStandardRemarkGridAndData();
         this.setupAttachBars(this.instructionAttachSettings);
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);
@@ -235,6 +243,85 @@ class TestInspectCreateController extends TestInspectController {
         this.dataObject.resultAttachmentGrp = attachmentGrp;
     }
 
+    // Standard Remarks functions
+    renderStandardRemarkGrid() {
+        var gridConfig = {
+            bindingOptions: {
+                dataSource: 'vm.dataObject.standardRemarksList'
+            },
+            columns: this.service.getStandardRemarkColumns(),
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            editing: {
+                mode: 'cell',
+                allowUpdating: false
+            },
+             onContentReady: (e) => {      
+                 e.component.selectRowsByIndexes(0);
+            },
+            paging: {pageSize: 3},
+            wordWrapEnabled: true,
+            selection: {mode: 'single'},
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ipinspectionstandardremarks');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectionstandardremarks',e)                    ;
+                }
+            },
+            onSelectionChanged: (e) => {
+                if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                    this.getStandardRemarkMemo(e.selectedRowsData[0]);
+                }
+            }
+        };
+        return gridConfig;
+    }
+    getStandardRemarkMemo(selectedRowData) {
+        $log.info('TestInspectCreateController::getStandardRemarkMemo()', angular.toJson(selectedRowData));
+        this.service.getStandardRemarkMemo(selectedRowData)
+        .then(data => {
+           this.standardRemarkModalValue = (data.text ? data.text : '');
+        });
+        this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp ? selectedRowData.attachmentGrp : 0;
+    }
+    appendStandardRemarkModalValue(){
+        this.dataObject.resultRemarks = (this.dataObject.resultRemarks ? this.dataObject.resultRemarks : '') + '\n' + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
+        
+        if (this.standardRemarkAttachSettings.attachmentGrp != 0) {
+            var copyAttachmentsDTO = {
+                copyFromAttachmentDTO: {},
+                copyToAttachmentDTO: {}
+            };
+            
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardRemarkAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardRemarkAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardRemarkAttachSettings.attachmentGrp;
+            
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.resultAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.resultAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.resultAttachSettings.attachmentGrp;
+            
+            this.dataService.copyAttachments(copyAttachmentsDTO)
+                .then(result => {
+                    this.saveResultAttachments(result.data);
+                    this.resultAttachSettings.attachmentGrp = result.data;
+                });
+        }
+    }
+    getStandardRemarkGridAndData(){
+        $log.info('TestInspectCreateController::getStandardRemarkGridAndData()');
+        this.standardRemarkGridConfiguration = this.renderStandardRemarkGrid();
+        return this.standardRemarkGridConfiguration;
+    }
+
     setVisibleComponent(selectedDefect){
         let compDefect = false;
         if (selectedDefect){
@@ -242,6 +329,13 @@ class TestInspectCreateController extends TestInspectController {
         }
         this.hideSingle = this.dataObject.snSetup.disableCompDetails === "T" && this.dataObject.snSetup.forceCompDetailsByDefect === "F" && 
                         this.dataObject.snSetup.reqCnfmDfctInfo === "F" && compDefect;
+    }
+    setStandardButton(selectedDefect){
+        let compDefect = false;
+        if (selectedDefect){
+            compDefect = selectedDefect.defectCode === "0";
+        }
+        this.disableStandardRemarkButton = this.dataObject.snSetup.allowCommentWithZeroDefect  === "F" && compDefect;
     }
     setupRedborders(selectedDefect) {
         let canEdit = !this.recordIsViewOnly;
@@ -258,6 +352,7 @@ class TestInspectCreateController extends TestInspectController {
     }
 
     launchTcDetail() {
+        debugger;
         let params = {
             fromState: 'app.testinspect.testinspectcreate',
             serials: this.dataObject.selectedSerials
@@ -318,6 +413,7 @@ class TestInspectCreateController extends TestInspectController {
         this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
         this.setupRedborders(tempCode);
         this.setVisibleComponent(tempCode);
+        this.setStandardButton(tempCode);
     }
     // Serials Screen events
     clickCancelSN() {
