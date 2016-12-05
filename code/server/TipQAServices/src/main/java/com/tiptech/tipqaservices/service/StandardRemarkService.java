@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @Scope("singleton")
-public class IPStandardRemarkService {
+public class StandardRemarkService {
     
     @Autowired
     StandardRemarkDAO standardRemarkDAO;
@@ -27,7 +27,7 @@ public class IPStandardRemarkService {
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) businessUnit = null;
         if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
-        response.setStandardRemarks(standardRemarkDAO.getStandardRemarks(businessUnit, masterBusinessUnit, "IP"));
+        response.setStandardRemarks(standardRemarkDAO.getStandardRemarks(businessUnit, masterBusinessUnit, request.getModule()));
         if (response.getStandardRemarks() == null){
             response.setMessage("Improperly formed request");
         }

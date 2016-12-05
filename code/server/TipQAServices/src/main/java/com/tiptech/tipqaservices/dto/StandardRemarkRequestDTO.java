@@ -7,6 +7,7 @@ public class StandardRemarkRequestDTO extends BaseDTO{
 
     private String businessUnit;
     private String masterBusinessUnit;
+    private String module;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -22,5 +23,13 @@ public class StandardRemarkRequestDTO extends BaseDTO{
 
     public void setMasterBusinessUnit(String masterBusinessUnit) {
         this.masterBusinessUnit = masterBusinessUnit;
+    }
+
+    public String getModule() {
+        return module;
+    }
+
+    public void setModule(String module) {
+        this.module = module;
     }
 }

@@ -3,7 +3,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.StandardRemarkRequestDTO;
 import com.tiptech.tipqaservices.dto.StandardRemarkResponseDTO;
-import com.tiptech.tipqaservices.service.IPStandardRemarkService;
+import com.tiptech.tipqaservices.service.StandardRemarkService;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,12 +13,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class IPStandardRemarkController {
+public class StandardRemarkController {
     
-    final static Logger logger = LogManager.getLogger(IPStandardRemarkController.class);
+    final static Logger logger = LogManager.getLogger(StandardRemarkController.class);
     
     @Autowired
-    IPStandardRemarkService ipStandardRemarkService;
+    StandardRemarkService ipStandardRemarkService;
     
     @RequestMapping(value = "/getStandardRemarks", method = RequestMethod.PUT)
     public StandardRemarkResponseDTO findPersonOrApprGrp(@RequestBody StandardRemarkRequestDTO request){
