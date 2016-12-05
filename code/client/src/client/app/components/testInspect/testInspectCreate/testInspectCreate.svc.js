@@ -10,9 +10,8 @@ class testInspectCreateService {
 
     getTestInspectCreateSetup(domain){
         var deferred = this.$q.defer();
-
         let data = domain.getData();
-        if (data && data.tiCreateObj) {
+        if (data && data.gWorkOrders) {
             deferred.resolve(data);
         } else {
             this.dataService.getTestInspectCreateSetup().then(result => {
@@ -22,58 +21,82 @@ class testInspectCreateService {
                 result.data.resultAttachmentGrp = 0;
                 result.data.resultRemarks = '';
                 result.data.toolUsage = {};
-                result.data.component = {};
-                result.data.selectedDefectCode = 0;
+                result.data.component = [];
+                let blankItem = null;
+                let defaultItem = {defectCode:'0', defLongDesc: 'No Defect'};
+                result.data.defectCodeList.unshift(defaultItem);
+                result.data.defectCodeList.unshift(blankItem);
+
+                result.data.selectedDefectCode = blankItem;
+                if (result.data.snSetup.skipDefectNoPF === "T" && result.data.operation.passFail === "F"){
+                    result.data.selectedDefectCode = JSON.stringify(defaultItem);
+                }
+
+                // Adding a value field to hold the input values for the custom popup screen.
+                result.data.operationCustomPopup.numericFields.forEach(function(item) { item.value = null;})
+                result.data.operationCustomPopup.textFields.forEach(function(item) { item.value = null;})
+
                 domain.addData(result.data);
                 deferred.resolve(result.data);
-                //debugger;
                 });
         }
         
         return deferred.promise;
     }
 
-    getMultDefectColumns() {
+    getMultDefectColumns(lookups) {
         return [
             {
                 alignment: "center",
-                dataField: 'defectcode',
-                caption: 'Defect Code'
+                dataField: 'defectCode',
+                lookup: lookups.defectCode,
+                caption: 'Defect Code',
+                cellTemplate: function (container, options) {  //Hide for non complete row  #32371
+                    let o = options.data;
+                    container[0].innerText = options.data.defectCode;
+                }      
             }, {
                 alignment: "center",
-                dataField: 'defectqty',
+                dataField: 'defectQty',
+                dataType: 'number',
                 caption: 'Defect Qty'
             }, {
                 alignment: "center",
-                dataField: 'referencedesignator',
-                caption: 'Reference Designator'
+                dataField: 'refDesignator',
+                caption: 'Ref Designator'
             }, {
                 alignment: "center",
-                dataField: 'componentpartnumber',
-                caption: 'Component Part Number'
+                dataField: 'partNumber',
+                caption: 'Part Number'
             }, {
                 alignment: "center",
-                dataField: 'dcndreq',
-                caption: 'Defect Code NC Required',
+                dataField: 'ncRequired',
+                caption: 'NC Required',
+                allowEditing: false,
+                cssClass: 'readonly',
+                dataType: 'boolean'
+            },  {
+                alignment: "center",
+                dataField: 'failChainRequired',
+                caption: 'Require Fail Chain',
+                allowEditing: false,
+                cssClass: 'readonly',
+                dataType: 'boolean'
             }, {
                 alignment: "center",
-                dataField: 'reqfailchain',
-                caption: 'Require Fail Chain'
-            }, {
-                alignment: "center",
-                dataField: 'serialnumber',
+                dataField: 'serialNumber',
                 caption: 'Serial Number'
             }, {
                 alignment: "center",
-                dataField: 'lotcode',
+                dataField: 'lotCode',
                 caption: 'Lot Code'
             }, {
                 alignment: "center",
-                dataField: 'heatcode',
+                dataField: 'heatCode',
                 caption: 'Heat Code'
             }, {
                 alignment: "center",
-                dataField: 'datecode',
+                dataField: 'dateCode',
                 caption: 'Date Code'
             }
         ];

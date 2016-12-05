@@ -391,7 +391,7 @@ class WostatusController extends ComponentController {
     clickTestInspect(row) {
         let params = this.setQueryParms(row);       
         $log.info('navigateToTestInspect', params);
-        this.$state.go('app.testInspect.testInspectCreate', { data: params });        
+        this.$state.go('app.testinspect.testinspectcreate', { data: params });        
     }
     clickNonconformance(row) {
         //Based on status.
@@ -433,6 +433,7 @@ class WostatusController extends ComponentController {
             ulPartNumber: row.ulPartNumber
         }
         params = this.setQueryParms(params);
+        params.fromState = 'app.wostatus';
         $log.info('navigateToTCDetail', params);        
         this.$state.go('app.traceableconfiguration.tcdetail', { data: params });
     }

@@ -67,3 +67,7 @@ testinspectcreate #resultsMemo {
     visibility: hidden;
     height: 0px;
 }
+
+testinspectcreate .dx-texteditor-input{
+    text-transform: uppercase
+} 

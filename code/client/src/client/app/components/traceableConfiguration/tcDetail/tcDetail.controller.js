@@ -13,7 +13,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcDetailService = tcDetailService;
         this.ipStateData = this.$stateParams.data.ipStateData;
         this.fromIP = this.ipStateData ? true : false;   
-        this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
+        this.fromState = this.$stateParams.data.fromState;
         this.recordIsViewOnly = true;
         this.showTCRemoveButton = true;
         
@@ -422,8 +422,8 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     navBack() {
-        if (this.fromWOStatus) {  //JPC 3/10/16 ID#31994
-            this.$state.go('app.wostatus');            
+        if (this.fromState) {  //JPC 3/10/16 ID#31994
+            this.$state.go(this.fromState);            
         } else {        
             if (this.fromIP) {
                 this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData });
