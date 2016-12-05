@@ -27,8 +27,8 @@ class NcReassignService {
                 caption: 'NC Escalation Email User'
             },{
                 alignment: "center",
-                dataField: 'busUnit',
-                caption: 'Buisiness Unit'
+                dataField: 'businessUnit',
+                caption: 'Business Unit'
             }
         ];
     }
