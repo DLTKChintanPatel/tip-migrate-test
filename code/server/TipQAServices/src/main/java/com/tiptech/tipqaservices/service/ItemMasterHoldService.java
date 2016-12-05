@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.dao.ItemMasterHoldDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -21,6 +22,9 @@ public class ItemMasterHoldService {
     final static Logger logger = LogManager.getLogger(ItemMasterHoldService.class);
     
     public ItemMasterHoldResponseDTO getItemMasterOnHold(ItemMasterHoldRequestDTO req) throws Exception {
+        if (isNull(req) || isNull(req.getHoldCheck())){
+            throw new IllegalArgumentException(DebugUtility.objToString(req, ItemMasterHoldRequestDTO.class));
+        }
         ItemMasterHoldResponseDTO response = new ItemMasterHoldResponseDTO();
         
         GItemMasterHold holdRecord = itemMasterHoldDAO.getItemMasterOnHold(req.getPartNumber(), req.getBusinessUnit(), req.getMasterBusinessUnit());

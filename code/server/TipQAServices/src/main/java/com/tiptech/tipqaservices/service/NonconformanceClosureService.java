@@ -37,6 +37,7 @@ import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -109,6 +110,10 @@ public class NonconformanceClosureService {
     private BusinessUnitDAO businessUnitDAO;    
         
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
+        if (isNull(request)){
+            throw new IllegalArgumentException(DebugUtility.objToString(request, NonconformCloseRequestDTO.class));
+        }
+        
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String loginId = request.getLoginId();
@@ -148,6 +153,10 @@ public class NonconformanceClosureService {
     }
     
     public NonconformCloseSaveResponseDTO nonconformanceClosureSave(NonconformCloseSaveRequestDTO request) throws Exception{
+        if (isNull(request)){
+            throw new IllegalArgumentException(DebugUtility.objToString(request, NonconformCloseSaveRequestDTO.class));
+        }
+        
         long ncLineClsPk = request.getNcLineClsPk();
         long ncsn = request.getNcsn();
         String businessUnit = request.getBusinessUnit();
@@ -195,6 +204,10 @@ public class NonconformanceClosureService {
     }
     
     public NonconformProcessToCloseResponseDTO processToClose(NonconformProcessToCloseRequestDTO request) throws Exception{
+        if (isNull(request)){
+            throw new IllegalArgumentException(DebugUtility.objToString(request, NonconformProcessToCloseRequestDTO.class));
+        }
+        
         NonconformProcessToCloseResponseDTO response = new NonconformProcessToCloseResponseDTO();
         Long ncLineClsPk = request.getNcLineClsPk();
         Long ncsn = request.getNcsn();
@@ -381,6 +394,13 @@ public class NonconformanceClosureService {
     }
     
     public BaseDTO WriteSnTestInspectRecord(Nonconform nonconform, IpRecord ipRecord, String masterBusinessUnit, String dispCode, String serialNum)  throws Exception {
+        if (isNull(nonconform)){
+            throw new IllegalArgumentException(DebugUtility.objToString(nonconform, Nonconform.class));
+        }
+        if (isNull(ipRecord)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ipRecord, IpRecord.class));
+        }
+        
         BaseDTO response = null;
         String businessUnit = nonconform.getBusinessUnit();
         long ncsn = nonconform.getNcsn();
@@ -453,6 +473,13 @@ public class NonconformanceClosureService {
     public void recordAgingInfo(){}//Stub to be implemented later.
     
     private void pushHeaderInfoToResponse(Nonconform nonconform, NonconformCloseResponseDTO response) throws Exception{
+        if (isNull(nonconform)){
+            throw new IllegalArgumentException(DebugUtility.objToString(nonconform, Nonconform.class));
+        }
+        if (isNull(response)){
+            throw new IllegalArgumentException(DebugUtility.objToString(response, NonconformCloseResponseDTO.class));
+        }
+        
         PropertyHelper.copyProperties(nonconform, response, PropertyHelper.getNullPropertyNames(nonconform));
         
         response.setNcPnDesc(nonconformanceService.getPartDescription(response.getNcPn(), response.getBusinessUnit()));
@@ -497,6 +524,10 @@ public class NonconformanceClosureService {
     }
 
     public boolean nonconformanceCheckTaskIsComplete(NonconformProcessToCloseRequestDTO params) throws Exception {
+        if (isNull(params)){
+            throw new IllegalArgumentException(DebugUtility.objToString(params, NonconformProcessToCloseRequestDTO.class));
+        }
+        
         String businessUnit = params.getBusinessUnit();
         String masterBusinessUnit = params.getMasterBusinessUnit();
         Long ncsn = params.getNcsn();

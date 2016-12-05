@@ -59,6 +59,7 @@ import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
 import com.tiptech.tipqaservices.enums.NonconformanceStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigDecimal;
@@ -154,6 +155,10 @@ public class NonconformanceService {
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
     public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{          
+        if (isNull(aPortalRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aPortalRequest, PortalRequestDTO.class));
+        }
+        
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> ncTypes = allowDenyMap.get("NCTypesView");
 //        return nonconformanceDAO.getPortalNonconformances(aPortalRequest, ncTypes);
@@ -180,6 +185,10 @@ public class NonconformanceService {
     }
     
     public NonconformanceDTO getNonconformance(NonconformanceGetRequestDTO aRequest) throws Exception {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NonconformanceGetRequestDTO.class));
+        }
+        
         NonconformanceDTO ncResponse = new NonconformanceDTO();
 //        Nonconform nonconformance = nonconformanceDAO.getNonconformance(aRequest.getNcsn(), aRequest.getBusinessUnit());
         Nonconform nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
@@ -285,6 +294,16 @@ public class NonconformanceService {
     }
     
     private void syncSerials(List<NcLineDTO> lines, List<TraceableElementDTO> traceableElements, List<NcSerialCreateDTO> serialCreates) {
+        if (isNull(lines)){
+            throw new IllegalArgumentException(DebugUtility.objToString(lines, List.class));
+        }
+        if (isNull(traceableElements)){
+            throw new IllegalArgumentException(DebugUtility.objToString(traceableElements, List.class));
+        }
+        if (isNull(serialCreates)){
+            throw new IllegalArgumentException(DebugUtility.objToString(serialCreates, List.class));
+        }
+        
         Map<Long, String> transactToSerial = new HashMap();
         Map<String, NcLineDTO> letterToLine = new HashMap(); 
         
@@ -305,6 +324,10 @@ public class NonconformanceService {
     }
     
     public NonconformanceDTO createNcFromOtherModule(NonconformanceLinkedCreateRequestDTO aRequest) throws Exception {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NonconformanceLinkedCreateRequestDTO.class));
+        }
+        
         NonconformanceDTO ncResponse = new NonconformanceDTO();
         BeanUtils.copyProperties(aRequest, ncResponse, PropertyHelper.getNullPropertyNames(aRequest));
 
@@ -340,6 +363,13 @@ public class NonconformanceService {
     }
     
     public void updateIpForNewNc(NonconformanceDTO ncRecord, NonconformanceLinkedCreateRequestDTO ipData) throws Exception {
+        if (isNull(ncRecord)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ncRecord, NonconformanceDTO.class));
+        }
+        if (isNull(ipData)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ipData, NonconformanceLinkedCreateRequestDTO.class));
+        }
+
         //Update IP Serials with NCSN  (ip_transact)
         //Update IP Criteria with NCSN  (ip_result)
         for (TraceableElementDTO row: ipData.getTraceableElements()) {
@@ -355,6 +385,10 @@ public class NonconformanceService {
     }
     
     public NonconformanceDTO createNonconformance(NonconformanceDTO aRequest) throws Exception {
+        if (isNull(aRequest) || isNull(aRequest.getSerialMaster())){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NonconformanceDTO.class));
+        }
+        
         boolean isNew = (aRequest.getNcsn() == 0);
         
         aRequest.setWhoModified(aRequest.getLoginId());
@@ -553,6 +587,10 @@ public class NonconformanceService {
     }
     
     public NonconformanceDTO updateNonconformance(NonconformanceDTO aRequest) throws Exception {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NonconformanceDTO.class));
+        }
+        
         if (aRequest.getNcsn() == 0) {
             return createNonconformance(aRequest);
         }
@@ -583,6 +621,10 @@ public class NonconformanceService {
     } 
     
     private long updateNonconformance(Nonconform updates, String... updateProperties) throws Exception {
+        if (isNull(updates)){
+            throw new IllegalArgumentException(DebugUtility.objToString(updates, Nonconform.class));
+        }
+        
         long revision = -1;
         
         Nonconform fetched = nonconformanceDAO.getNonconformance(updates.getNcsn(), updates.getBusinessUnit());
@@ -621,6 +663,9 @@ public class NonconformanceService {
     }
     
     private NonconformanceStatus getNextConfiguredStatus(NcType anNcType, NonconformanceStatus currentStatus) {
+        if (isNull(currentStatus)){
+            throw new IllegalArgumentException(DebugUtility.objToString(currentStatus, NonconformanceStatus.class));
+        }
         //TODO get status order from NC_STATUS table. Using standard order for now. Also hard coded, have to check NC_TYPE for allowed next status.
         NonconformanceStatus result = currentStatus;
         boolean isStatusFound = false;
@@ -634,6 +679,12 @@ public class NonconformanceService {
     }
     
     private Boolean statusIsConfigured(NcType anNcType, NonconformanceStatus aStatus) {
+        if (isNull(anNcType)){
+            throw new IllegalArgumentException(DebugUtility.objToString(anNcType, NcType.class));
+        }
+        if (isNull(aStatus)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aStatus, NonconformanceStatus.class));
+        }
         Boolean isStatusFound;    
         
         switch (aStatus) {
@@ -667,6 +718,10 @@ public class NonconformanceService {
     }
     
     public NonconformanceDTO processToNextStatus(NonconformanceDTO aRequest) throws Exception {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NonconformanceDTO.class));
+        }
+        
         NonconformanceDTO responseDTO = new NonconformanceDTO();
         BeanUtils.copyProperties(aRequest, responseDTO);
         
@@ -719,6 +774,10 @@ public class NonconformanceService {
     }
     
     private Nonconform processToSPR(Nonconform aNonconformance) throws Exception {       
+        if (isNull(aNonconformance)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
+        }
+        
         aNonconformance.setNcStatus("SPR");
         
         //TODO all other tasks to get to SPR
@@ -727,6 +786,10 @@ public class NonconformanceService {
     }
     
     private Nonconform processToWaitingCorrectiveAction(Nonconform aNonconformance) throws Exception {       
+        if (isNull(aNonconformance)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
+        }
+        
         aNonconformance.setNcStatus("WCA");
         aNonconformance.setNcDateCca(dateUtils.getCurrentDBDate());
         
@@ -736,6 +799,10 @@ public class NonconformanceService {
     }
     
     private Nonconform processToWaitingPreDisposition(Nonconform aNonconformance) throws Exception {
+        if (isNull(aNonconformance)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
+        }
+        
         aNonconformance.setNcStatus("WPD");
         aNonconformance.setNcDatePre(dateUtils.getCurrentDBDate());
         
@@ -745,6 +812,13 @@ public class NonconformanceService {
     }
     
     private Nonconform processToWaitingDisposition(Nonconform aNonconformance, NonconformanceDTO responseDTO) throws Exception {
+        if (isNull(aNonconformance)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
+        }
+        if (isNull(responseDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(responseDTO, NonconformanceDTO.class));
+        }
+        
         aNonconformance.setNcStatus("WD");
         
         NcType ncType = setupNcType(responseDTO);
@@ -771,6 +845,10 @@ public class NonconformanceService {
     }
     
     private Nonconform processToWaitingApproval(Nonconform aNonconformance) throws Exception {
+        if (isNull(aNonconformance)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
+        }
+        
         aNonconformance.setNcStatus("WA");
         
         //TODO all other tasks to get to WA
@@ -780,6 +858,13 @@ public class NonconformanceService {
     }
     
     private Nonconform processToWaitingClose(Nonconform aNonconformance, NonconformanceDTO responseDTO) throws Exception {
+        if (isNull(aNonconformance)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
+        }
+        if (isNull(responseDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(responseDTO, NonconformanceDTO.class));
+        }
+        
         aNonconformance.setNcStatus("WCL");
         
         NcType ncType = setupNcType(responseDTO);
@@ -803,6 +888,10 @@ public class NonconformanceService {
     }
     
     private Nonconform processToClosed(Nonconform aNonconformance) throws Exception {
+        if (isNull(aNonconformance)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
+        }
+        
         aNonconformance.setNcStatus("CLS");
         
         //TODO all other tasks to get to CLS such as updating NCLINE_CLS table
@@ -811,6 +900,10 @@ public class NonconformanceService {
     }
     
     private void createNcEmail(Nonconform aNonconformance) throws Exception{
+        if (isNull(aNonconformance)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
+        }
+        
         String customEmailValue = "";
         
         if (!isNullorEmpty(aNonconformance.getNcPn())) {
@@ -868,6 +961,10 @@ public class NonconformanceService {
 
     //Place the Hold At ("H") when processing from "NEW" to next status "WD". 
     public void doMrbUploadHold(Nonconform aNonconformance) throws Exception {
+        if (isNull(aNonconformance)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
+        }
+        
         NcType ncType = ncTypeDAO.getNcType(aNonconformance.getNcType(), aNonconformance.getNcTypeRev(), aNonconformance.getBusinessUnit());
 
         if (isNull(ncType)) {
@@ -880,6 +977,10 @@ public class NonconformanceService {
     }
 
     private NcType setupNcType(NonconformanceDTO aRequest) {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NonconformanceDTO.class));
+        }
+        
         NcType ncType = aRequest.getNcTypeObject();
         
         if (isNull(ncType)) {
@@ -892,6 +993,10 @@ public class NonconformanceService {
     }
     
     private NcPwadmin setupNcPwadmin(NonconformanceDTO aRequest) throws Exception {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NonconformanceDTO.class));
+        }
+        
         NcPwadmin ncPwadmin = aRequest.getNcPwadminObject();
         
         if (isNull(ncPwadmin)) {
@@ -905,6 +1010,10 @@ public class NonconformanceService {
     }
     
     private Nonconform constructNonconformRecordFromDTO(NonconformanceDTO aRequest) throws Exception {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NonconformanceDTO.class));
+        }
+        
         Nonconform nonconformance = new Nonconform();
         
         BeanUtils.copyProperties(aRequest, nonconformance, PropertyHelper.getNullPropertyNames(aRequest)); 
@@ -949,6 +1058,13 @@ public class NonconformanceService {
     }
     
     private String validateNonconformanceData(Nonconform aNonconformance, NcType aType) {
+        if (isNull(aNonconformance)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
+        }
+        if (isNull(aType)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aType, NcType.class));
+        }
+        
         ResultAndMessage resultPair;
         boolean pass = true;
         String tempMessage = "";
@@ -995,6 +1111,16 @@ public class NonconformanceService {
     }
     
     private void saveTraceableElements(List<NcLineDTO> nclines, List<TraceableElementDTO> elements, List<NcSerialCreateDTO> createRecords, long ncsn, String businessUnit) throws Exception {       
+        if (isNull(nclines)){
+            throw new IllegalArgumentException(DebugUtility.objToString(nclines, List.class));
+        }
+        if (isNull(elements)){
+            throw new IllegalArgumentException(DebugUtility.objToString(elements, List.class));
+        }
+        if (isNull(createRecords)){
+            throw new IllegalArgumentException(DebugUtility.objToString(createRecords, List.class));
+        }
+        
         for (TraceableElementDTO element: elements) {
             boolean isNew = false;
             NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
@@ -1079,6 +1205,10 @@ public class NonconformanceService {
     }
     
      private List<NcLineDTO> saveNcLines(List<NcLineDTO> dtos, long aNcsn, String loginId, String businessUnit) throws Exception {
+        if (isNull(dtos)){
+            throw new IllegalArgumentException(DebugUtility.objToString(dtos, List.class));
+        }
+
         //JPC 4/5/16 ID#32239 Check for deleted NC Lines
         //Get list of all NC Lines
         //Loop though and compare with dtos. 
@@ -1171,6 +1301,10 @@ public class NonconformanceService {
     }
     
     private void prependSummaryToNcLineDescription(List<NcLineDTO> ncLineDTOs, String aSummary) {
+        if (isNull(ncLineDTOs)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ncLineDTOs, List.class));
+        }
+        
         String tempDescription;
         String nl = System.lineSeparator();
         
@@ -1189,6 +1323,13 @@ public class NonconformanceService {
     }
     //mwi 6/6/2016 #31965 - added currentLineLetter and currentLines
     private List<NcLineDTO> getNcLines(List<DefectDTO> defects, String aBusinessUnit, String currentLineLetter, List<NcLineDTO> currentLines) {
+        if (isNull(defects)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defects, List.class));
+        }
+        if (isNull(currentLines)){
+            throw new IllegalArgumentException(DebugUtility.objToString(currentLines, List.class));
+        }
+        
         List<NcLineDTO> nclines = new ArrayList();
         //mwi 6/6/2016 #31965 - if we have existing NC lines, use them as the nclines array
         if(!isNull(currentLines)){
@@ -1243,6 +1384,13 @@ public class NonconformanceService {
     }
     
     private List<NcSerialCreateDTO> getSerialCreateRecords(List<NcLineDTO> nclines, List<TraceableElementDTO> elements) throws Exception {
+        if (isNull(nclines)){
+            throw new IllegalArgumentException(DebugUtility.objToString(nclines, List.class));
+        }
+        if (isNull(elements)){
+            throw new IllegalArgumentException(DebugUtility.objToString(elements, List.class));
+        }
+        
         List<NcSerialCreateDTO> createRecords = new ArrayList();
         Map<String, TraceableElementDTO> serials = new HashMap();
         
@@ -1270,11 +1418,19 @@ public class NonconformanceService {
     }
 
     public NcType getNcType(NcTypeRequestDTO aRequest) {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NcTypeRequestDTO.class));
+        }
+        
         return ncTypeDAO.getNcType(aRequest.getTypeCode(), aRequest.getTypeRev(), aRequest.getBusinessUnit());
     }
 
     public List<DefectCodeResponseDTO> getNcDefectCodes(SimpleCodeRequestDTO aRequest) {
-       List<DefectCodeResponseDTO> response = new ArrayList();
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, SimpleCodeRequestDTO.class));
+        }
+        
+        List<DefectCodeResponseDTO> response = new ArrayList();
        
        String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
        
@@ -1290,6 +1446,10 @@ public class NonconformanceService {
     }
     
     public List<DispositionCodeResponseDTO> getNcDispositionCodes(SimpleCodeRequestDTO aRequest) {
+       if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, SimpleCodeRequestDTO.class));
+        }
+        
        List<DispositionCodeResponseDTO> response = new ArrayList();
        
        String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
@@ -1306,6 +1466,10 @@ public class NonconformanceService {
     }
 
     public List<DefectLocationResponseDTO> getNcDefectLocations(SimpleCodeRequestDTO aRequest) {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, SimpleCodeRequestDTO.class));
+        }
+        
         List<DefectLocationResponseDTO> response = new ArrayList();
         
         String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
@@ -1322,6 +1486,10 @@ public class NonconformanceService {
     }
     //mwi 6/6/2016 #31965 - created method
     public boolean reverseNonconformance(NonconformanceGetRequestDTO params) throws Exception {
+        if (isNull(params)){
+            throw new IllegalArgumentException(DebugUtility.objToString(params, NonconformanceGetRequestDTO.class));
+        }
+        
         String businessUnit = params.getBusinessUnit();
         String ncNumber = params.getncnumber();
         //mwi 6/6/2016 #31965 - get the current nonconformance and update the values to for moving it back to status NEW
@@ -1363,6 +1531,10 @@ public class NonconformanceService {
     }
     //mwi 6/6/2016 #31965 - created method
     public boolean appendToNonconformance(NonconformanceLinkedCreateRequestDTO params) throws Exception {
+        if (isNull(params)){
+            throw new IllegalArgumentException(DebugUtility.objToString(params, NonconformanceLinkedCreateRequestDTO.class));
+        }
+        
         String businessUnit = params.getBusinessUnit();
         String ncNumber = params.getNcnumber();
         NonconformanceDTO ncResponse = new NonconformanceDTO();
@@ -1391,6 +1563,10 @@ public class NonconformanceService {
     }
     //mwi 6/6/2016 #31965 - created method
     private void saveTraceableElements(List<TraceableElementDTO> elements, long ncsn) throws Exception {       
+        if (isNull(elements)){
+            throw new IllegalArgumentException(DebugUtility.objToString(elements, List.class));
+        }
+        
         for (TraceableElementDTO element: elements) {
             NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(ncsn, element.getSerialNumber(), element.getBusinessUnit());
             
@@ -1410,6 +1586,13 @@ public class NonconformanceService {
     }
     //jpc 6/6/2016 #31965 - new method
     public void setNCEscalationInfo(NcType ncType, Nonconform nonconform) throws SQLException {
+        if (isNull(nonconform)){
+            throw new IllegalArgumentException(DebugUtility.objToString(nonconform, Nonconform.class));
+        }
+        if (isNull(ncType)){
+            throw new IllegalArgumentException(DebugUtility.objToString(ncType, NcType.class));
+        }
+        
         nonconform.setLastEscLoginid("");
         nonconform.setEscsn(null);
 
@@ -1487,6 +1670,10 @@ public class NonconformanceService {
     }
     
     public List<NcTypeResponseDTO> getAvailableNcTypes(NcTypeRequestDTO request) throws Exception{
+        if (isNull(request)){
+            throw new IllegalArgumentException(DebugUtility.objToString(request, NcTypeRequestDTO.class));
+        }
+        
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> ncTypes = allowDenyMap.get("NCTypesCreate");
         
