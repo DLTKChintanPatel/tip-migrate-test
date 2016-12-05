@@ -7,6 +7,7 @@ import './nonconformance/nonconformance';
 import traceableconfiguration from './traceableconfiguration/traceableconfiguration';
 import WoStatus from './wostatus/wostatus';
 import './woList/woList';
+import PartReplacement from './partReplacement/partReplacement';
 import DataService from '../common/dataservice/dataService';
 import waiting from './waiting/waiting';
 import error from './error/error';
@@ -17,6 +18,7 @@ export default angular.module('app.components', [
     traceableconfiguration.name,
     WoStatus.name,
     'woList',
+    PartReplacement.name,
     waiting.name,'ui.bootstrap',
     error.name
     ])

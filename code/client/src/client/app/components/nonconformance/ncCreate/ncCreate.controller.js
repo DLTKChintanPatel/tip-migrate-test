@@ -665,7 +665,7 @@ class NcCreateController extends NonConformanceController {
             //     "loginId" : this.loginId,
             //     "ncnumber" : this.ncData.ncnumber
             // });
-            if (this.ncData.message) {
+            // if (this.ncData.message) {
                 if(this.ncData.message == "Serial Numbers are forced and none associated")
                 {
                     angular.element('#NcNoSerials').modal('show');
@@ -679,7 +679,7 @@ class NcCreateController extends NonConformanceController {
                     this.ncDataLoaded = true;
                 }
                                            
-            }
+            // }
             
         });
     }

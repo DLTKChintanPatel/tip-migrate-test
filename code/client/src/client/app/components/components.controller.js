@@ -22,7 +22,7 @@ class ComponentController {
         this.leavingState;
         this.goingToState;
         this.stateTransitionList = ["app.ipinspection.ipinspectiondetail","app.nonconformance.nccreate","app.nonconformance.ncclosure","app.nonconformance.nctaskplan","app.traceableconfiguration.tcdetail"];
-        this.stateToList = ["app.wolist","app.nonconformance.nclist","app.traceableconfiguration.tclist","app.ipinspection.ipinspectionlist","app.wostatus"];
+        this.stateToList = ["app.wolist","app.partreplacement","app.nonconformance.nclist","app.traceableconfiguration.tclist","app.ipinspection.ipinspectionlist","app.wostatus"];
 
         
 
