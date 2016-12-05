@@ -5,7 +5,9 @@ import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.WOStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WOStatusResponseDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -18,7 +20,10 @@ public class WOStatusService {
     private WOStatusDAO woStatusDAO;
     
     public WOStatusResponseDTO getWOStatus(WOStatusRequestDTO request) throws Exception{
-        
+        if(isNull(request)){
+            throw new IllegalArgumentException(objToString(request, WOStatusRequestDTO.class));
+        }
+
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String orderNum = request.getOrderNum();

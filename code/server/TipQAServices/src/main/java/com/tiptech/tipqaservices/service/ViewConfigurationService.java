@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.dao.ViewConfigurationDAO;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqaservices.dto.ViewConfigurationRequestDTO;
 import com.tiptech.tipqaservices.dto.ViewConfigurationResponseDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -21,6 +23,9 @@ public class ViewConfigurationService {
     private SnSetupDAO snSetupDAO;
     
     public ViewConfigurationResponseDTO viewConfiguration(ViewConfigurationRequestDTO request) throws Exception{
+        if(isNull(request)){
+            throw new IllegalArgumentException(objToString(request, ViewConfigurationRequestDTO.class));
+        }
         String businessUnit = request.getBusinessUnit();
         String partNumber = request.getPartNumber();
         String serialNumber = request.getSerialNumber();
