@@ -62,8 +62,8 @@ class NcReassignController extends NonConformanceController {
                 }
             },
             onContentReady: (e) => {
-                $log.info('onContentReady', e);
-                e.component.refresh();
+                //$log.info('onContentReady', e);
+                //e.component.refresh();
             },
             stateStoring: {
                 enabled: true,
@@ -111,10 +111,10 @@ class NcReassignController extends NonConformanceController {
                     };
                 }
             },
-            onContentReady: (e) => {
-                $log.info('onContentReady', e);
-                e.component.refresh();
-            },
+            //onContentReady: (e) => {
+            //    $log.info('onContentReady', e);
+               // e.component.selection = e.component.element[0];
+            //},
             stateStoring: {
                 enabled: true,
                 savingTimeout: 5000,
