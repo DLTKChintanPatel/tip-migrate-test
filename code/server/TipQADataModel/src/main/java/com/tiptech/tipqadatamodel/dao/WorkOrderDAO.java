@@ -37,4 +37,7 @@ public class WorkOrderDAO extends BaseDAO {
         return gWorkOrderOperationStepsList;
     }
 
+    public Integer getGWorkOrderOperationStep(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String masterBusinessUnit) {
+        return null; //placeholder.
+    }
 }

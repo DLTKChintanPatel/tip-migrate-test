@@ -1,0 +1,89 @@
+//Matthew P. Menze, Saturn Systems - 2016
+package com.tiptech.tipqadatamodel.dto;
+
+import java.util.List;
+
+public class TestInspectValidationRequestDTO {
+    
+    private List<String> selectedSerials;
+    private List<TestInspectComponentsDTO> components;
+    private String workOrder;
+    private String operationCode;
+    private String stepOrder;
+    private String stepOrderSub;
+    private String businessUnit;
+    private String masterBusinessUnit;
+    private Boolean retestInsp;
+
+    public List<String> getSelectedSerials() {
+        return selectedSerials;
+    }
+
+    public void setSelectedSerials(List<String> selectedSerials) {
+        this.selectedSerials = selectedSerials;
+    }
+
+    public List<TestInspectComponentsDTO> getComponents() {
+        return components;
+    }
+
+    public void setComponents(List<TestInspectComponentsDTO> components) {
+        this.components = components;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public String getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(String stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public String getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(String stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
+    }
+
+    public Boolean getRetestInsp() {
+        return retestInsp;
+    }
+
+    public void setRetestInsp(Boolean retestInsp) {
+        this.retestInsp = retestInsp;
+    }
+}
