@@ -69,7 +69,7 @@ class AppController extends ComponentController {
         this.vari[0].SERIAL_NUMBERS = "LOADING...";
         this.headerBusinessUnitImage;
         this.userObj={};
-
+        this.isSFS = false;
         var self = this;
         // $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},10000);
 
@@ -129,6 +129,10 @@ class AppController extends ComponentController {
          $(document).on('WARN_USER', (e) => {
                 // this.hasSerials = true;
                 $('#warnEmptySerials').modal('show');
+        });
+        $(document).on('CLOSE_PART_REPLACEMENT', (e) => {
+                this.setURL('app.wolist');
+                this.isSFS = false;
         });
         //  var simpleProducts = [
         //     "HD Video Player",
@@ -620,7 +624,15 @@ class AppController extends ComponentController {
             this.allowSubmit = this.serialNumberList.some(element => element.Selected);
         }
         //this.workOrderData = this.dataService.returnWorkOrder();
-
+        this.setSFS= (isSFS) => {
+            console.log("setSFS clicked")
+            if(isSFS){
+                 this.isSFS = true;
+            }else{
+                this.isSFS = true;
+                this.setURL('app.partreplacement');
+            }
+        }
         this.logout = () =>{
             let loginId = this.dataService.getUser().getUserData().loginId;
             let businessUnit = this.dataService.getUser().getUserData().businessUnit;
@@ -667,10 +679,11 @@ class AppController extends ComponentController {
 
     updateBU(BU){
         this.newBU = BU;
-        
-        console.log("NEW BU",this.newBU);
-        
+    
+        console.log("NEW BU",this.newBU); 
     }
+
+    
 
     activate(){
         $log.info("Activate");
