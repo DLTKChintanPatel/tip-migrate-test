@@ -14,7 +14,9 @@ public class TestInspectValidationRequestDTO {
     private String businessUnit;
     private String masterBusinessUnit;
     private Boolean retestInsp;
-
+    private String partNumber;
+    private Boolean isPass;
+    
     public List<String> getSelectedSerials() {
         return selectedSerials;
     }
@@ -86,4 +88,21 @@ public class TestInspectValidationRequestDTO {
     public void setRetestInsp(Boolean retestInsp) {
         this.retestInsp = retestInsp;
     }
+
+    public String getPartNumber(){
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber){
+        this.partNumber = partNumber;
+    }
+    
+    public Boolean isIsPass(){
+        return isPass;
+    }
+
+    public void setIsPass(Boolean isPass){
+        this.isPass = isPass;
+    }
+
 }
