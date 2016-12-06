@@ -17,15 +17,21 @@ class PartReplacementController extends ComponentController {
         this.$state = $state;            
         
         this.self = this;
-        this.uniqSnPn = false;
-        this.partreplacementservice = PartReplacementService;                   
+        this.uniqSnPn = false;                  
         super.activate();
         this.ulSn = "";
         this.ulPn = "";
+        this.removedSn = "";
+        this.removedPn = "";
+        this.replacementSn = "";
+        this.replacementPn = "";
         this.closePartReplacement  = () =>{
             $element.trigger('CLOSE_PART_REPLACEMENT', {});
         }
       
+        this.activate();
+        this.bindTabKey();    
+     }   
 
      navToTCDetailConfig (){
          this.navFromPartReplacement = true;
@@ -37,18 +43,14 @@ class PartReplacementController extends ComponentController {
          }];
          this.$state.go("app.traceableconfiguration.tcdetailconfiguration",{data: params});
      }
-
-        this.activate();
-
-        this.bindTabKey();
-       
-     }   
     bindTabKey(){
         $(document).delegate('#partReplacement', 'keydown', (e) => {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
-                e.preventDefault();
-                this.getPnBySn();
+                // e.preventDefault();
+                if(this.uniqSnPn){
+                    this.getPnBySn();
+                }
             }
         });
     }
