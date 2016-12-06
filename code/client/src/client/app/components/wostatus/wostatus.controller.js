@@ -302,7 +302,7 @@ class WostatusController extends ComponentController {
             },{
                 alignment: "center",
                 dataField: 'dateCodeQuantity',
-                caption: 'lineQty'
+                caption: 'Insp. Qty'
             },{
                 alignment: "center",
                 dataField: 'defectQty',
