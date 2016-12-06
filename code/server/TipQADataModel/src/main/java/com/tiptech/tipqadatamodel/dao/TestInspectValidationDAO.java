@@ -1,6 +1,7 @@
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dao;
 
+import java.math.BigDecimal;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -27,14 +28,14 @@ public class TestInspectValidationDAO {
         
         sql.append("select count(*) as DEFECT_COUNT from SN_TRANS_HIST \n");
         sql.append("where (PART_NUMBER = :partNumber) \n");
-        sql.append("and (SERIALNUM = :serialNum) \n");
+        sql.append("and (SERIALNUM = :serialnum) \n");
         sql.append("and (DESIGNATE = :refDesig) \n");
         sql.append("and (BUSINESS_UNIT = :businessUnit) \n");
         sql.append("and (DEFECTNUM <> '0') \n");
         sql.append("UNION ALL \n");
         sql.append("select count(*) as DEFECT_COUNT from INT_SN_TRANS_TMP \n");
         sql.append("where (PART_NUMBER = :partNumber) \n");
-        sql.append("and (SERIALNUM = :serialNum) \n");
+        sql.append("and (SERIALNUM = :serialnum) \n");
         sql.append("and (DESIGNATE = :refDesig) \n");
         sql.append("and (BUSINESS_UNIT = :businessUnit) \n");
         sql.append("and (DEFECTNUM <> '0') \n");
@@ -47,18 +48,75 @@ public class TestInspectValidationDAO {
         List queryResponse = query.list();
         
         if (queryResponse.size() == 2){
-            response = (Long)queryResponse.get(0) + (Long)queryResponse.get(1);
+            response = ((BigDecimal)queryResponse.get(1)).longValueExact() + ((BigDecimal)queryResponse.get(0)).longValueExact();
         }
         
         return response;
     }
 
     public Boolean countDefectIfExecssiveDelidding(String defectCode, String businessUnit, String masterBusinessUnit) {
-        return null; //placeholder.
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(256);
+        
+        sql.append("select * from G_DEFECT_CODES \n");
+        sql.append("where (DEFECT_CODE = :defectCode) \n");
+        sql.append("and (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit)) \n");
+        sql.append("and (APPLIES_TO_SN = 'T') \n");
+        sql.append("and (USE_FOR_EXCESSIVE_DELIDDING = 'T') \n");
+        sql.append("and (R_STATUS = 'A') \n");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("defectCode", defectCode);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        
+        return !query.list().isEmpty();
     }
 
      public Long getDeliddingDefectCount(String partNumber, String serialnum, String refDesig, String businessUnit, String masterBusinessUnit) {
-        return null; //placeholder.
+        Long response = null;
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(256);
+        
+        sql.append("select count(*) as DEFECT_COUNT from SN_TRANS_HIST \n");
+        sql.append("where (PART_NUMBER = :partNumber) \n");
+        sql.append("and (SERIALNUM = :serialnum) \n");
+        sql.append("and (DESIGNATE = :refDesig) \n");
+        sql.append("and (BUSINESS_UNIT = :businessUnit) \n");
+        sql.append("and (DEFECTNUM <> '0') \n");
+        sql.append("and DEFECTNUM in ( \n");
+        sql.append("  select DEFECT_CODE from G_DEFECT_CODES \n");
+        sql.append("  where (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit)) \n");
+        sql.append("  and (USE_FOR_EXCESSIVE_DELIDDING = 'T') \n");
+        sql.append("  and (APPLIES_TO_SN = 'T') \n");
+        sql.append("  and (R_STATUS = 'A')) \n");
+        sql.append("UNION ALL \n");
+        sql.append("select count(*) as DEFECT_COUNT from INT_SN_TRANS_TMP \n");
+        sql.append("where (PART_NUMBER = :partNumber) \n");
+        sql.append("and (SERIALNUM = :serialnum) \n");
+        sql.append("and (DESIGNATE = :refDesig) \n");
+        sql.append("and (BUSINESS_UNIT = :businessUnit) \n");
+        sql.append("and (DEFECTNUM <> '0') \n");
+        sql.append("and DEFECTNUM in ( \n");
+        sql.append("  select DEFECT_CODE from G_DEFECT_CODES \n");
+        sql.append("  where (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit)) \n");
+        sql.append("  and (USE_FOR_EXCESSIVE_DELIDDING = 'T') \n");
+        sql.append("  and (APPLIES_TO_SN = 'T') \n");
+        sql.append("  and (R_STATUS = 'A')) \n");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("serialnum", serialnum);
+        query.setParameter("refDesig", refDesig);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        List queryResponse = query.list();
+        
+        if (queryResponse.size() == 2){
+            response = ((BigDecimal)queryResponse.get(1)).longValueExact() + ((BigDecimal)queryResponse.get(0)).longValueExact();
+        }
+        
+        return response;
      }
 
      public Boolean countDefectIfExecssiveRework(String defectCode, String businessUnit, String masterBusinessUnit) {
