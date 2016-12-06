@@ -2,10 +2,14 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -37,7 +41,25 @@ public class WorkOrderDAO extends BaseDAO {
         return gWorkOrderOperationStepsList;
     }
 
-    public Integer getGWorkOrderOperationStep(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String masterBusinessUnit) {
-        return null; //placeholder.
+    public Long getGWorkOrderOperationStep(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String masterBusinessUnit) {
+        Long response = null;
+        Session session = sessionFactory.getCurrentSession();
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(businessUnit);
+        businessUnitList.add(masterBusinessUnit);
+        
+        Criteria cr = session.createCriteria(GWorkOrderOperationSteps.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.eq("stepOrder", Long.parseLong(stepOrder)));
+        cr.add(Restrictions.eq("stepOrderSub", Long.parseLong(stepOrderSub)));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.addOrder(Order.desc("routeRev"));
+        List queryResponse = cr.list();
+        
+        if (!queryResponse.isEmpty()){
+            response = ((GWorkOrderOperationSteps)queryResponse.get(0)).getRouteRev();
+        }
+        return response;
     }
 }
