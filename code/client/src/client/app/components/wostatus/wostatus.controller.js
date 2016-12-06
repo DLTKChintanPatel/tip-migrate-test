@@ -374,7 +374,7 @@ class WostatusController extends ComponentController {
                     return this.dataService.getGridLayout(super.getUser(), 'wotestinspect');
                 },
                 customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'wotestinspect',e)                    ;
+                    return this.dataService.setGridLayout(super.getUser(), 'wotestinspect',e);
                 }
             }, 
 
@@ -451,41 +451,43 @@ class WostatusController extends ComponentController {
         this.getWOStatus(this.viewAll);
     }
     getWOStatus(viewAll){
-         return this.wostatusservice.getWOStatus(viewAll).then(data => {
-              if (data.message) {
-                  $log.info('Looks like an exception occured during WO Status request processing', data.message);
-                  this.$state.go('error', { data: data.message });
-              }
-             this.gridDataSourceInspections = {store: data.ip};
-             this.gridDataSourceNonconformance = {store: data.nc};
-             this.gridDataSourceTrace = {store: data.tc};
-             this.gridDataSourceTestInspect = {store: data.ti};
-             data.ip.forEach((element) => {
+        return this.wostatusservice.getWOStatus(viewAll).then(data => {
+            if (data.message) {
+                $log.info('Looks like an exception occured during WO Status request processing', data.message);
+                this.$state.go('error', { data: data.message });
+            }
+            this.gridDataSourceInspections = {store: data.ip};
+            this.gridDataSourceNonconformance = {store: data.nc};
+            this.gridDataSourceTrace = {store: data.tc};
+            this.gridDataSourceTestInspect = {store: data.ti};
+            this.showIpGrid = false;
+            this.showTiGrid = false;             
+            data.ip.forEach((element) => {
                 if (element.operationMethod !== "S"){
                     this.showIpGrid = true;
                 }
-             }, this);
-             
-             data.ti.forEach((element) => {
+            }, this);
+            
+            data.ti.forEach((element) => {
                 if (element.operationMethod === "S"){
                     this.showTiGrid = true;
                 }
-             }, this);
+            }, this);
 
-             if (angular.isArray(data.ip) && data.ip.length < 2) {
-                 $("#gridContainerInsp").dxDataGrid("instance").option('height', 120);                              
-             }
-             if (angular.isArray(data.nc) && data.nc.length < 2) {
-                 $("#gridContainerNC").dxDataGrid("instance").option('height', 120);                              
-             }
-             if (angular.isArray(data.tc) && data.tc.length < 2) {
-                 $("#gridContainerTrace").dxDataGrid("instance").option('height', 120);                              
-             }
-             if (angular.isArray(data.ti) && data.ti.length < 2) {
-                  $("#gridContainerTestInsp").dxDataGrid("instance").option('height', 120);                             
+            if (angular.isArray(data.ip) && data.ip.length < 2) {
+                $("#gridContainerInsp").dxDataGrid("instance").option('height', 120);                              
             }
-         });
-     }
+            if (angular.isArray(data.nc) && data.nc.length < 2) {
+                $("#gridContainerNC").dxDataGrid("instance").option('height', 120);                              
+            }
+            if (angular.isArray(data.tc) && data.tc.length < 2) {
+                $("#gridContainerTrace").dxDataGrid("instance").option('height', 120);                              
+            }
+            if (angular.isArray(data.ti) && data.ti.length < 2) {
+                $("#gridContainerTestInsp").dxDataGrid("instance").option('height', 120);                             
+            }
+        });
+    }
 }
 
 
