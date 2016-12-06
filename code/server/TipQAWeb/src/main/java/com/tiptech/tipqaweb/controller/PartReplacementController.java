@@ -6,6 +6,8 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqaservices.dto.PartReplacementPartNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.PartReplacementPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.PartReplacementSnParameterRequestDTO;
 import com.tiptech.tipqaservices.dto.PartReplacementSnParameterResponseDTO;
 import com.tiptech.tipqaservices.service.PartReplacementService;
@@ -33,6 +35,19 @@ public class PartReplacementController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new PartReplacementSnParameterResponseDTO();
+            responseDTO.setMessage("Service failed due to unexpected exception.");
+        }
+        return responseDTO;
+    }
+    
+    @RequestMapping(value = "/partReplacement/getPartNumberBySn", method = RequestMethod.PUT)
+    public PartReplacementPartNumberResponseDTO validateSnPrameter(@RequestBody PartReplacementPartNumberRequestDTO requestDTO) throws Exception {
+        PartReplacementPartNumberResponseDTO responseDTO = null;
+        try {
+            responseDTO = partReplacementService.getSNParameter(requestDTO);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new PartReplacementPartNumberResponseDTO();
             responseDTO.setMessage("Service failed due to unexpected exception.");
         }
         return responseDTO;
