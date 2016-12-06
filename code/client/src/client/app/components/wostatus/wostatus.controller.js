@@ -280,7 +280,7 @@ class WostatusController extends ComponentController {
                     return this.dataService.getGridLayout(super.getUser(), 'wotrace');
                 },
                 customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'wotrace',e)                    ;
+                    return this.dataService.setGridLayout(super.getUser(), 'wotrace',e);
                 }
             }, 
             wordWrapEnabled: false
