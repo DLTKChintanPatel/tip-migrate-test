@@ -207,7 +207,7 @@ public class WOStatusDAO extends BaseDAO{
     }
     public List<WOTIRecordsDTO> getWOTIRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
         List<WOTIRecordsDTO> response = new ArrayList();
-        if (businessUnit == null || orderNum == null || serials == null){
+        if (businessUnit == null || orderNum == null){
             return response;//Malformed input.
         }
          //Build the query string:
@@ -221,22 +221,45 @@ public class WOStatusDAO extends BaseDAO{
         sql.append("FROM SN_TRANS_HIST \n");
         sql.append("WHERE (BUSINESS_UNIT = :businessUnit) \n");
         sql.append("AND (WORK_ORDER = :orderNum) \n");
+        if (operation != null){
+            sql.append("AND (OPERATION = :operation) \n");
+        }
+        if (stepOrder != null){
+            sql.append("AND (STEP_ORDER = :stepOrder) \n");
+        }
+        if (subStepOrder != null){
+            sql.append("AND (STEP_ORDER_SUB = :subStepOrder) \n");
+        }
         if (partNum != null){
             sql.append("AND (PART_NUMBER = :partNum) \n");
         }
-        sql.append("AND (SERIALNUM in (").append(serials).append(")) \n");
+        if(serials != null){
+            sql.append("AND (SERIALNUM in (:serials)) \n");
+        }
         sql.append("AND (R_STATUS = 'A') \n");
         sql.append("ORDER BY SERIALNUM, SNSN \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
-        query.setParameter("orderNum", orderNum);
+        if (operation != null){
+            query.setParameter("operation", operation);
+        }
+        if (stepOrder != null){
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if (subStepOrder != null){
+            query.setParameter("subStepOrder", subStepOrder);
+        }
         if (partNum != null){
             query.setParameter("partNum", partNum);
         }
+        if (serials != null){
+            query.setParameter("serials", serials);
+        }
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
+        query.setParameter("orderNum", orderNum);
         //Get query response and convert it to required return object:
         List<Object[]> queryResponse = query.list();
         WOTIRecordsDTO woTIRecordsDTO = null;
