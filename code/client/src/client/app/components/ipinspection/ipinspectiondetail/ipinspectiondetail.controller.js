@@ -2594,7 +2594,7 @@ class IpinspectiondetailController extends IpInspectionController{
     getIPRecordToolsGridSettings(){
         $log.info('IpInspectionDetailController.getIPRecordToolsGridSettings()');
 
-        this.ipToolUsageGridConfiguration = this.ipDetailService.renderIPRecordToolsGrid();
+        this.ipToolUsageGridConfiguration = this.ipDetailService.renderIPRecordToolsGrid(super.getUser());
         //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
         //focus on the window is shown instead of using auto focus in the html
         $('#ipRecordTools').on('shown.bs.modal', function () {

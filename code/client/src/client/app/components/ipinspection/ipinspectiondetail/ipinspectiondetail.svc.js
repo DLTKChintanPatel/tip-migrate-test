@@ -472,7 +472,7 @@ class IpDetailService {
             }
         ];
     }
-    renderIPRecordToolsGrid() {
+    renderIPRecordToolsGrid(user) {
         var gridConfig = {
             bindingOptions: {
                 dataSource: 'vm.criteriaToolUsageData'
@@ -495,10 +495,10 @@ class IpDetailService {
                 savingTimeout: 5000,
                 type: 'custom',
                 customLoad: () => {
-                    return this.dataService.getGridLayout(super.getUser(), 'iprecordtools');
+                    return this.dataService.getGridLayout(user, 'iprecordtools');
                 },
                 customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'iprecordtools',e)                    ;
+                    return this.dataService.setGridLayout(user, 'iprecordtools',e);
                 }
             },         
             wordWrapEnabled: true,
