@@ -13,17 +13,31 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         this.tcDetailService = tcDetailService;
         this.tcdata = this.traceConfig.getTcData();   
         
-        this.serialNumber = this.tcdata.ulSerialNumber;
-        this.operation = this.tcdata.ulOperation;
-        this.partNumber = this.tcdata.ulPartNumber
+        this.$stateParams = $stateParams;
+        console.log($stateParams.data);
+        if($stateParams.data){
+            this.serialNumber = this.$stateParams.data[0].serialNumber;
+            this.partNumber = this.$stateParams.data[0].partNumber;
+            this.isFromPartReplacement = this.$stateParams.data[0].navFromPartReplacement;
+        }else{
+            this.serialNumber = this.tcdata.ulSerialNumber;
+            this.operation = this.tcdata.ulOperation;
+            this.partNumber = this.tcdata.ulPartNumber
+        }
+        
         this.isIncludeNonconformances = false;
         this.gridData = null;
         this.gridConfiguration = this.getGridConfiguration();
         this.gridContainer = 'gridContainer';
         this.clickOk = () =>{
             $log.info("clickOk");
-            $state.go("app.traceableconfiguration.tcdetail", { data: this.tcdata });
-        };
+            if(!this.isFromPartReplacement){
+                 $state.go('app.traceableconfiguration.tcdetail', { data: this.tcdata });
+            }
+            else{
+                $state.go('app.partreplacement');
+            }
+        }
 
         this.activate();
         this.vari;
@@ -41,9 +55,9 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
     }    
     getViewConfigurationData(includeNcs){
         let parms = {};
-        parms.businessUnit = this.tcdata.businessUnit;
-        parms.partNumber = this.tcdata.ulPartNumber;
-        parms.serialNumber = this.tcdata.ulSerialNumber;
+        parms.businessUnit = this.tcdata.businessUnit ? this.tcdata.businessUnit:this.$stateParams.data[0].businessUnit;
+        parms.partNumber = this.tcdata.ulPartNumber ? this.tcdata.ulPartNumber:this.$stateParams.data[0].partNumber;
+        parms.serialNumber = this.tcdata.ulSerialNumber ? this.tcdata.ulSerialNumber:this.$stateParams.data[0].serialNumber;
         parms.workOrder =  this.tcdata.ulOrderNum;
         parms.includeNCs = includeNcs;
         this.tcDetailService.getViewConfiguation(parms).then(result => { 

@@ -17,6 +17,7 @@ let tcDetailConfigurationModule = angular.module('tcDetailConfiguration', [
         $stateProvider
             .state('app.traceableconfiguration.tcdetailconfiguration', {
                 url: '/tcdetailconfiguration',
+                params: { data: null },
                 template: '<tcdetailconfiguration></tcdetailconfiguration>'
             });
     })
