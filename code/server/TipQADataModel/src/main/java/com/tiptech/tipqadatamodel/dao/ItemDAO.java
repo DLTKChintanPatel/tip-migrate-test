@@ -69,6 +69,19 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevel;
     }
     
+    //For part replacement - njp
+    public SnUpperLevel getPnBySnUpperLevel(String businessUnit, String serialNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnUpperLevel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
+
+        SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
+        
+        return snUpperLevel;
+    }
+    
     public SnUpperLevel getSnUpperLevelDrillUp(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder) {
         StringBuilder sb = new StringBuilder(2048);
 //        sb.append("SELECT SN_UPPER_LEVEL.ULSN, SN_UPPER_LEVEL.UL_REV, SN_UPPER_LEVEL.UL_SERIAL_NUMBER, SN_UPPER_LEVEL.UL_PART_NUMBER, ");
