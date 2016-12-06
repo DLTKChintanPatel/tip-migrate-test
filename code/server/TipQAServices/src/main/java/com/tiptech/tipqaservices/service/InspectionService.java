@@ -505,9 +505,9 @@ public class InspectionService {
         if (isNull(dto)){
             throw new IllegalArgumentException(DebugUtility.objToString(dto, InspectionCriteriaDTO.class));
         }
-        if (isNull(ipNumResult)){
-            throw new IllegalArgumentException(DebugUtility.objToString(ipNumResult, IpNumResult.class));
-        }
+//        if (isNull(ipNumResult)){
+//            throw new IllegalArgumentException(DebugUtility.objToString(ipNumResult, IpNumResult.class));
+//        }
         ipNumResult = new IpNumResult();
         ipNumResult.setIpsn(ipsn);
         ipNumResult.setCritCode(dto.getCritCode());
