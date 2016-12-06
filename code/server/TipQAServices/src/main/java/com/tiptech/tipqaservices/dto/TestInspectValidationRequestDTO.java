@@ -1,6 +1,7 @@
 //Matthew P. Menze, Saturn Systems - 2016
-package com.tiptech.tipqadatamodel.dto;
+package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import java.util.List;
 
 public class TestInspectValidationRequestDTO {

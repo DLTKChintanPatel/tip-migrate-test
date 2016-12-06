@@ -14,7 +14,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
-import com.tiptech.tipqadatamodel.dto.TestInspectValidationRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.TestInspectValidationDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationResponseDTO;
