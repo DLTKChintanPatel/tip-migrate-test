@@ -1,6 +1,7 @@
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -57,15 +58,59 @@ public class TestInspectValidationDAO {
         return null; //placeholder.
     }
 
-     public Long getDeliddingDefectCount(String partNumber, String serialnum, String refDesig, String businessUnit, String masterBusinessUnit) {
+    public Long getDeliddingDefectCount(String partNumber, String serialnum, String refDesig, String businessUnit, String masterBusinessUnit){
         return null; //placeholder.
-     }
+    }
 
-     public Boolean countDefectIfExecssiveRework(String defectCode, String businessUnit, String masterBusinessUnit) {
-        return null; //placeholder.
-     }
+    public Boolean countDefectIfExecssiveRework(String defectCode, String businessUnit, String masterBusinessUnit){
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("select * from G_DEFECT_CODES");
+        sql.append("where (DEFECT_CODE = :defectCode)");
+        sql.append("and (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit))");
+        sql.append("and (APPLIES_TO_SN = \"T\")");
+        sql.append("and (USE_FOR_EXCESSIVE_REWORK = \"T\")");
+        sql.append("and (R_STATUS = \"A\");");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("defectCode", defectCode);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        return !query.list().isEmpty();
+    }
 
-    public Long getReworkDefectCount(String partNumber, String serialnum, String refDesig, String businessUnit, String masterBusinessUnit) {
-        return null; //placeholder.
+    public Long getReworkDefectCount(String partNumber, String serialnum, String refDesig, String businessUnit, String masterBusinessUnit){
+        Long defectCount = 0L;
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("select count(*) as DEFECT_COUNT from SN_TRANS_HIST");
+        sql.append("where (PART_NUMBER = :partNumber)");
+        sql.append("and (SERIALNUM = :serialNum)");
+        sql.append("and (DESIGNATE = :refDesig)");
+        sql.append("and (BUSINESS_UNIT = :businessUnit)");
+        sql.append("and (DEFECTNUM <> '0')");
+        sql.append("and DEFECTNUM in (select DEFECT_CODE from G_DEFECT_CODES where (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit))");
+        sql.append("and (USE_FOR_EXCESSIVE_REWORK = \"T\") and (APPLIES_TO_SN = \"T\") and (R_STATUS = \"A\"))");
+        sql.append("UNION ALL");
+        sql.append("select count(*) as DEFECT_COUNT from INT_SN_TRANS_TMP");
+        sql.append("where (PART_NUMBER = :partNumber)");
+        sql.append("and (SERIALNUM = :serialNum)");
+        sql.append("and (DESIGNATE = :refDesig)");
+        sql.append("and (BUSINESS_UNIT = :businessUnit)");
+        sql.append("and (DEFECTNUM <> '0')");
+        sql.append("and DEFECTNUM in (select DEFECT_CODE from G_DEFECT_CODES where (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit))");
+        sql.append("and (USE_FOR_EXCESSIVE_REWORK = \"T\") and (APPLIES_TO_SN = \"T\") and (R_STATUS = \"A\"))");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("serialNum", serialnum);
+        query.setParameter("refDesig", refDesig);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        List<Object[]> result = query.list();
+        for(Object[] record : result){
+            defectCount += (int) record[0];
+        }
+        return defectCount;
     }
 }
