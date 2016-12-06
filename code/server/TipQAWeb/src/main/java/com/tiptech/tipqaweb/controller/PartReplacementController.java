@@ -6,10 +6,14 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqaservices.dto.PartChangeRequestDTO;
+import com.tiptech.tipqaservices.dto.PartChangeResponseDTO;
 import com.tiptech.tipqaservices.dto.PartReplacementPartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.PartReplacementPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.PartReplacementSnParameterRequestDTO;
 import com.tiptech.tipqaservices.dto.PartReplacementSnParameterResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdatePartChangeRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdatePartChangeResponseDTO;
 import com.tiptech.tipqaservices.service.PartReplacementService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -40,16 +44,32 @@ public class PartReplacementController {
         return responseDTO;
     }
     
-    @RequestMapping(value = "/partReplacement/getPartNumberBySn", method = RequestMethod.PUT)
-    public PartReplacementPartNumberResponseDTO validateSnPrameter(@RequestBody PartReplacementPartNumberRequestDTO requestDTO) throws Exception {
-        PartReplacementPartNumberResponseDTO responseDTO = null;
+    @RequestMapping(value = "/partReplacement/getRrecordToChangePart", method = RequestMethod.PUT)
+    public PartChangeResponseDTO getRecord(@RequestBody PartChangeRequestDTO requestDTO) throws Exception {
+        PartChangeResponseDTO responseDTO = null;
         try {
-            responseDTO = partReplacementService.getSNParameter(requestDTO);
+            responseDTO = partReplacementService.getRecordsToChangePart(requestDTO);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            responseDTO = new PartReplacementPartNumberResponseDTO();
+            responseDTO = new PartChangeResponseDTO();
             responseDTO.setMessage("Service failed due to unexpected exception.");
         }
         return responseDTO;
     }
+    
+    
+    @RequestMapping(value = "/partReplacement/updateRrecordToChangePart", method = RequestMethod.PUT)
+    public UpdatePartChangeResponseDTO updateRecord(@RequestBody UpdatePartChangeRequestDTO requestDTO) throws Exception {
+        UpdatePartChangeResponseDTO responseDTO = null;
+        try {
+            responseDTO = partReplacementService.updateRecordsToChangePart(requestDTO);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new UpdatePartChangeResponseDTO();
+            responseDTO.setMessage("Service failed due to unexpected exception.");
+        }
+        return responseDTO;
+    }
+    
+    
 }
