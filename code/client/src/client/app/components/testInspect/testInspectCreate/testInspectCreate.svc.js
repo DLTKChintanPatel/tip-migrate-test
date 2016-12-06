@@ -128,6 +128,29 @@ class testInspectCreateService {
         return this.dataService.getStandardRemarkMemo(parms).then(result => result.data);
     }
 
+    appendStandardRemarkModalValue(standardRemarkAttachSettings, resultAttachSettings, resultAttachmentGrp){
+            var copyAttachmentsDTO = {
+                copyFromAttachmentDTO: {},
+                copyToAttachmentDTO: {}
+            };
+            
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = standardRemarkAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = standardRemarkAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = standardRemarkAttachSettings.attachmentGrp;
+            
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = resultAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = resultAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = resultAttachSettings.attachmentGrp;
+            
+            this.dataService.copyAttachments(copyAttachmentsDTO)
+                .then(result => {
+                    resultAttachmentGrp = result.data;
+                    resultAttachSettings.attachmentGrp = result.data;
+                });
+    }
+
     static factory(dataService, $q) {
         return new testInspectCreateService(dataService, $q);
     }

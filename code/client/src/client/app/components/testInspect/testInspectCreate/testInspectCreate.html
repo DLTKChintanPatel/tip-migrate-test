@@ -3,7 +3,9 @@
         margin-right: 0px;
         margin-bottom: 0px;
     }
-    
+    .col-sm-6, .col-sm-12 {
+        padding-right: 2px;
+    }
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
         -webkit-appearance: none;
@@ -11,11 +13,17 @@
         appearance: none;
         margin: 0;
     }
+    .zeroRightPadding{
+        padding-right: 0px;
+    }
+    .zeroLeftPadding{
+        padding-left: 0px;
+    }
 </style>
 <div class="container-fluid" id="test-inspect-create-container" style="overflow-y:auto; height: 458px;">
     <div ng-hide="vm.upper">
         <!-- top row -->
-        <div class="row">
+        <div class="row" style="min-height: 35px;">
             <div class="col-sm-4">
                 <button class="btn btn-default btn-sm" type="submit" ng-click="vm.serialNumbersClick()">Serial Numbers</button>
                 <button class="btn btn-default btn-sm" type="submit" ng-click="vm.navToTCDetail()">Traceable Configuration</button>
@@ -39,13 +47,13 @@
                         <input type="radio" ng-show="vm.showSingleMultiple" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass" id="multiple" ng-value="true" ng-model="vm.isMultiple" ng-click="vm.defectToggle('multiple')"> Multiple Defects
                     </label>
                 <label>&nbsp;</label>
-                <label>
+                <label class="checkbox-inline">
                     <input type="checkbox" value="" ng-model="vm.isRetest" ng-disabled="vm.disableRetestCheckbox">
                     Retest/Reinspection
                 </label>
             </div>
             <div class="col-sm-1">
-                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.okButtonClick()">OK</button>
+                <button class="btn btn-default btn-block" type="submit" ng-click="vm.okButtonClick()">OK</button>
             </div>
         </div>
         <!-- Failure box -->
@@ -106,8 +114,8 @@
                     </div>
                     <div class="col-sm-3">
                         <span>
-                        <button class="btn btn-default btn-wordwrap btn-sm" style="height: 44px" data-toggle="modal" data-target="#standardRemark" ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton"> Standard Remark</button>
-                        <button class="btn btn-default btn-sm" style="height: 26px; width: 92.25px" data-toggle="modal" data-target="#tiRecordTools" ng-click="vm.tiRecordToolsClick()" ng-disabled="vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
+                        <button class="btn btn-default btn-wordwrap btn-sm btn-block" style="height: 44px" data-toggle="modal" data-target="#standardRemark" ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton"> Standard Remark</button>
+                        <button class="btn btn-default btn-sm btn-block" style="height: 26px; " data-toggle="modal" data-target="#tiRecordTools" ng-click="vm.tiRecordToolsClick()" ng-disabled="vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
                     </span>
                     </div>
                 </div>
@@ -119,25 +127,33 @@
             </div>
         </div>
         <!-- Revision Section -->
-        <div class="row form-horizontal panel panel-default" style="height: 42px">
+        <div class="row form-horizontal panel panel-default" style="height: 40px;padding-top:2px">
             <div class="form-group">
-                <label for="partRev" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.showItemMasterPartRev === 'F'">Part Revision</label>
-                <div class="col-sm-1">
-                    <input class="form-control" id="partRev" ng-model="vm.partRevision" ng-hide="vm.dataObject.snSetup.showItemMasterPartRev === 'F'"
-                        ng-class="{'required-field': vm.validations.inspPartRev.required}"></input>
+                <div class="col-sm-3">
+                    <label for="partRev" class="col-sm-6 text-left" style="padding-top:7px" ng-hide="vm.dataObject.snSetup.showItemMasterPartRev === 'F'">Part Revision</label>
+                    <div class="col-sm-6">
+                        <input class="form-control" id="partRev" size="20" ng-model="vm.partRevision" ng-hide="vm.dataObject.snSetup.showItemMasterPartRev === 'F'"
+                            ng-class="{'required-field': vm.validations.inspPartRev.required}"></input>
+                    </div>
                 </div>
-                <label for="woPartRev" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.showWoInfoOnInspection === 'F'">Work Order Part Rev.</label>
-                <div class="col-sm-1">
-                    <input class="form-control" id="woPartRev" ng-model="vm.woPartRevision" ng-hide="vm.dataObject.snSetup.showWoInfoOnInspection === 'F'"></input>
+                <div class="col-sm-3 zeroLeftPadding" >
+                    <label for="woPartRev" class="control-label col-sm-8" ng-hide="vm.dataObject.snSetup.showWoInfoOnInspection === 'F'">Work Order Part Rev.</label>
+                    <div class="col-sm-4">
+                        <input class="form-control" id="woPartRev" ng-model="vm.woPartRevision" ng-hide="vm.dataObject.snSetup.showWoInfoOnInspection === 'F'"></input>
+                    </div>
                 </div>
-                <label for="inspQty" class="control-label col-sm-2 text-right">Inpsection Qty</label>
-                <div class="col-sm-1 form-group">
-                    <input type="number" id="inspQty" class="form-control" ng-readonly="vm.recordIsViewOnly || !vm.serialsCount || vm.serialsCount < 1"
-                        ng-model="vm.serialsCount"></input>
+                <div class="col-sm-3">
+                    <label for="inspQty" class="control-label col-sm-6">Inpsection Qty</label>
+                    <div class="col-sm-6 form-group">
+                        <input type="number" id="inspQty" class="form-control" ng-readonly="vm.recordIsViewOnly || !vm.serialsCount || vm.serialsCount < 1"
+                            ng-model="vm.serialsCount"></input>
+                    </div>
                 </div>
-                <label for="inspRev" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">Inspection Part Rev.</label>
-                <div class="col-sm-1 form-group">
-                    <input class="form-control" id="inspRev" ng-model="vm.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'"></input>
+                <div class="col-sm-3 zeroLeftPadding">
+                    <label for="inspRev" class="col-sm-7 zeroLeftPadding"  style="padding-top:7px" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">Inpsection Part Rev.</label>
+                    <div class="col-sm-5 form-group">
+                        <input class="form-control" id="inspRev" ng-model="vm.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'"></input>
+                    </div>
                 </div>
             </div>
         </div>
@@ -237,83 +253,85 @@
         <!-- Single Defect -->
         <div class="row form-horizontal" id="singleDefect" ng-show="!vm.isMultiple && !vm.hideSingle">
             <div class="row form-group">
-                <label class="col-sm-6 text-center">Component Details</label>
+                <label class="col-sm-12 text-left" style="padding-left: 30px;">Component Details</label>
             </div>
-            <div class="row form-group">
+            <div class="row">
                 <label for="partNumber" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'">Part Number</label>
-                <div class="col-sm-4 form-group">
+                <div class="col-sm-4">
                     <input class="form-control  text-uppercase" id="partNumber" ng-model="vm.componentDetails.partNumber" ng-class="{'required-field': vm.validations.comPartNumber.required}"
                         ng-hide="vm.dataObject.snSetup.componentValidate === 'D'"></input>
                 </div>
                 <label for="serialNumber" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">Serial Number</label>
-                <div class="col-sm-4 form-group">
+                <div class="col-sm-4 ">
                     <input class="form-control text-uppercase" id="serialNumber" ng-model="vm.componentDetails.serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'"></input>
                 </div>
             </div>
-            <div class="row form-group">
+            <div class="row ">
                 <label for="refDes" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'">Ref Designator</label>
-                <div class="col-sm-9 form-group">
+                <div class="col-sm-10 ">
                     <input id="refDes" class="form-control text-uppercase" ng-model="vm.componentDetails.refDesignator" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'"
                         ng-class="{'required-field': vm.validations.comRefDes.required}"></input>
                 </div>
             </div>
-            <div class="row form-group">
+            <div class="row ">
                 <label for="dateCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'">Date Code</label>
-                <div class="col-sm-4 form-group">
+                <div class="col-sm-4 ">
                     <input class="form-control text-uppercase" id="dateCode" ng-model="vm.componentDetails.dateCode" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'"></input>
                 </div>
                 <label for="heatCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'">Heat Code</label>
-                <div class="col-sm-4 form-group">
+                <div class="col-sm-4 ">
                     <input class="form-control text-uppercase" id="heatCode" ng-model="vm.componentDetails.heatCode" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'"></input>
                 </div>
             </div>
-            <div class="row form-group">
+            <div class="row ">
                 <label for="lotCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'">Lot Code</label>
-                <div class="col-sm-4 form-group">
+                <div class="col-sm-4 ">
                     <input class="form-control text-uppercase" id="lotCode" ng-model="vm.componentDetails.lotCode" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'"></input>
                 </div>
                 <label for="traceCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'">Trace Code</label>
-                <div class="col-sm-4 form-group">
+                <div class="col-sm-4 ">
                     <input class="form-control text-uppercase" id="traceCode" ng-model="vm.componentDetails.traceCode" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'"></input>
                 </div>
             </div>
-            <div class="row form-group">
+            <div class="row ">
                 <label for="supplier" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'">Supplier</label>
-                <div class="col-sm-4 form-group">
+                <div class="col-sm-4 ">
                     <input class="form-control text-uppercase" id="supplier" ng-model="vm.componentDetails.supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'"
                         ng-class="{'required-field': vm.validations.comSupplier.required}"></input>
                 </div>
                 <label for="siteCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">Site Code</label>
-                <div class="col-sm-2 form-group">
+                <div class="col-sm-2 zeroRightPadding">
                     <input class="form-control text-uppercase" id="siteCode" ng-model="vm.componentDetails.siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' "></input>
                 </div>
                 <button class="btn btn-default btn-sm  col-sm-2" type="submit" ng-click="vm.CreateNCButtonClick()">Get Supplier from Receiver</button>
             </div>
-            <div class="row form-group">
-                <div class="col-sm-5 form-group">
+            <div class="row ">
+                <div class="col-sm-5 ">
                 </div>
                 <label for="operatorResp" class="control-label col-sm-3 text-right">Operator Responsible</label>
-                <div class="col-sm-4 form-group">
+                <div class="col-sm-4 ">
                     <input class="form-control text-lowercase" id="operatorResp" ng-model="vm.componentDetails.operatorResponsible"></input>
                 </div>
             </div>
         </div>
         <!-- Multiple Defect -->
         <div class="row form-horizontal" id="multipleDefects" ng-show="vm.isMultiple">
-            <div class="row form-group">
-                <label class="col-sm-6 text-center">Multiple Defect Entry</label>
-                <div class="col-sm-2">
+            <div class="row">
+                <div class="col-sm-4 text-right">
+                    <label>Multiple Defect Entry</label>
                 </div>
-                <div class="col-sm-2">
-                    <button class="btn btn-default btn-sm" type="submit" ng-click="vm.copyDefectButtonClick()">Copy Defect</button>
-                </div>
-                <div class="col-sm-2">
-                    <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickDefectPlus()">
-                        <span class='glyphicon glyphicon-plus'></span>
-                    </button>
-                    <button class="btn btn-default btn-sm" ng-click="vm.clickDefectMinus()">
-                        <span class='glyphicon glyphicon-minus'></span>
-                    </button>
+                <div class="col-sm-5">
+                    <div class="col-sm-8">
+                        <button class="btn btn-default btn-sm" type="submit" ng-click="vm.copyDefectButtonClick()">Copy Defect</button>
+                    </div>
+                    <div class="col-sm-4">
+                        <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickDefectPlus()">
+                            <span class='glyphicon glyphicon-plus'></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-click="vm.clickDefectMinus()">
+                            <span class='glyphicon glyphicon-minus'></span>
+                        </button>
+                    </div>
                 </div>
             </div>
             <div class="row">

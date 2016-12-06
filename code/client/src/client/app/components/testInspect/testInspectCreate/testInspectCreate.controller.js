@@ -14,10 +14,16 @@ class TestInspectCreateController extends TestInspectController {
 
         this.dataService = dataService;
         this.service = testCreateService;
-        this.isRetest = false;
-        this.inpsectImage = TRANSPARENT_IMAGE;
-        this.recordIsViewOnly = false;
 
+        this.initShowHideFlags();
+        this.initEnableDisableFlags();
+        this.initAttachSettingsObjects();
+        this.initValidationObject();
+        this.initMiscProperties();
+
+        this.activate();
+    }
+    initShowHideFlags(){
         //Show/Hide flags
         this.showFailureBox = false;
         this.showCustom = false;
@@ -25,40 +31,15 @@ class TestInspectCreateController extends TestInspectController {
         this.showImgPlus = false;
         this.showSingleMultiple = false;
         this.hideSingle = false;
-        
+    }
+    initEnableDisableFlags(){
         //Enable/Disable Flags
         this.operationPassFail = true;
         this.disallowDefectFreeComments = false;
         this.disableRetestCheckbox = false;
         this.disableStandardRemarkButton = false;
-
-        this.componentDetails = {
-            partNumber: null,
-            serialNumber: null,
-            refDesignator: null,
-            dateCode: null,
-            heatCode: null,
-            lotCode: null,
-            traceCode: null,
-            supplier: null,
-            siteCode: null,
-            operatorResponsible: null
-        };
-        this.miscValues = {
-
-        };
-        this.customPopupHtml = "<div></div>";
-        this.customPopup = {
-            
-        };
-
-        this.dataObject = null;
-        this.userData = null;
-        this.isMultiple = false;
-        this.serialsCount = null;
-        this.defectCodeDesc = null;
-        this.standardRemarkModalValue = null;
-
+    }
+    initAttachSettingsObjects(){
         this.instructionAttachSettings = {
             isViewOnly: true,
             moduleType: "SN",
@@ -92,8 +73,8 @@ class TestInspectCreateController extends TestInspectController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-        this.standardRemarkGridConfiguration = null;
-
+    }
+    initValidationObject(){
         this.validations = {
             inspPartRev: {
                 required: true,
@@ -116,44 +97,67 @@ class TestInspectCreateController extends TestInspectController {
                 tooltip: ""
             }
         }
+    }
+    initMiscProperties(){
+        this.dataObject = null;
+        this.userData = null;
+        this.isMultiple = false;
+        this.serialsCount = null;
+        this.defectCodeDesc = null;
+        this.standardRemarkModalValue = null;       
+        this.standardRemarkGridConfiguration = null;
+        this.isRetest = false;
+        this.inpsectImage = TRANSPARENT_IMAGE;
+        this.recordIsViewOnly = false;
 
-        this.activate();
+        this.componentDetails = {
+            partNumber: null,
+            serialNumber: null,
+            refDesignator: null,
+            dateCode: null,
+            heatCode: null,
+            lotCode: null,
+            traceCode: null,
+            supplier: null,
+            siteCode: null,
+            operatorResponsible: null
+        };
     }
 
     activate() {
         super.activate();
-        this.service.getTestInspectCreateSetup(this.domain).then(data => {
-
-            this.dataObject = data;
-            this.isMultiple = data.isSingleOrMultipleDefect !== 'single'
-            this.inpsectImage = data.attachment;
-            if (data.componentDetails === null){
-                data.componentDetails = this.componentDetails;
-           } else {
-               this.componentDetails = data.componentDetails;
-           }
-            if (data.selectedSerials && data.selectedSerials.length > 1) {
-                this.serialsCount = data.selectedSerials.length;
-            } else {
-                this.serialsCount = data.gWorkOrders.orderQty;
-            }
-            this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
-            this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
-            this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
-            this.showTestInspection = data.operation.snPopupType === "Test / Inspect Pop Up";
-            this.setVisibleComponent();
-            this.isOperationFail = data.operation.passFail === "F";
-            this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
-            this.disableRetestCheckbox = data.snSetup.setRetstReinspct === "F" && data.snSetup.alwRetstReinspct === "T";
-            this.setStandardButton();
-            this.gridConfiguration = this.getGridConfiguration();
-            this.setupRedborders();
-        });
+        this.service.getTestInspectCreateSetup(this.domain).then(data => { this.thenSetupData(data) });
         this.userData = this.dataService.getUser().getUserData();
         this.getStandardRemarkGridAndData();
         this.setupAttachBars(this.instructionAttachSettings);
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);
+    }
+    thenSetupData(data){
+        this.dataObject = data;
+        this.isMultiple = data.isSingleOrMultipleDefect !== 'single'
+        this.inpsectImage = data.attachment;
+        if (data.componentDetails === null){
+            data.componentDetails = this.componentDetails;
+        } else {
+            this.componentDetails = data.componentDetails;
+        }
+        if (data.selectedSerials && data.selectedSerials.length > 1) {
+            this.serialsCount = data.selectedSerials.length;
+        } else {
+            this.serialsCount = data.gWorkOrders.orderQty;
+        }
+        this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
+        this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
+        this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
+        this.showTestInspection = data.operation.snPopupType === "Test / Inspect Pop Up";
+        this.setVisibleComponent();
+        this.isOperationFail = data.operation.passFail === "F";
+        this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
+        this.disableRetestCheckbox = data.snSetup.setRetstReinspct === "F" && data.snSetup.alwRetstReinspct === "T";
+        this.setStandardButton();
+        this.gridConfiguration = this.getGridConfiguration();
+        this.setupRedborders();
     }
 
     getGridConfiguration() {
@@ -186,33 +190,8 @@ class TestInspectCreateController extends TestInspectController {
             editing: {
                 mode: 'batch'
             }, 
-            onCellPrepared: (e) => {
-                e.cellElement.mousemove( () => {
-                    if (e.rowType == 'data' && e.column.dataField == 'defectCode') {
-                        let found = false;
-                        let tooltip = "";
-                        for (let i=0; i < e.column.lookup.dataSource.length && !found; i++) {
-                            found = e.column.lookup.dataSource[i].defectCode === e.displayValue; 
-                            if (found) {
-                                tooltip = e.column.lookup.dataSource[i].defLongDesc;
-                            }
-                        }
-                        if (found) {
-                            e.cellElement.attr('title', tooltip);
-                        } 
-                    }
-                })
-            },
-            onEditorPreparing: (e) =>{
-                if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
-                    e.editorOptions.itemTemplate = (itemData, itemIndex, itemElement) => {
-                        $('<div>')
-                        .appendTo(itemElement)
-                        .text(itemData['defectCode'])
-                        .attr('title', itemData['defLongDesc']);  
-                    };
-                }
-            },
+            onCellPrepared: (e) => { this.cellPrepared(e) },
+            onEditorPreparing: (e) =>{ this.editorPreparing(e)},
             selection: 
             {
                 mode: 'single'
@@ -233,7 +212,33 @@ class TestInspectCreateController extends TestInspectController {
         };
         return gridConfiguration;
     }
-
+    cellPrepared(e){
+        e.cellElement.mousemove( () => {
+            if (e.rowType == 'data' && e.column.dataField == 'defectCode') {
+                let found = false;
+                let tooltip = "";
+                for (let i=0; i < e.column.lookup.dataSource.length && !found; i++) {
+                    found = e.column.lookup.dataSource[i].defectCode === e.displayValue; 
+                    if (found) {
+                        tooltip = e.column.lookup.dataSource[i].defLongDesc;
+                    }
+                }
+                if (found) {
+                    e.cellElement.attr('title', tooltip);
+                } 
+            }
+        });
+    }
+    editorPreparing(e){
+        if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
+            e.editorOptions.itemTemplate = (itemData, itemIndex, itemElement) => {
+                $('<div>')
+                .appendTo(itemElement)
+                .text(itemData['defectCode'])
+                .attr('title', itemData['defLongDesc']);  
+            };
+        }
+    }
     setQueryParms(data) {
         return angular.merge({}, super.getUser().getUserData(), data);
     }
@@ -292,28 +297,8 @@ class TestInspectCreateController extends TestInspectController {
     }
     appendStandardRemarkModalValue(){
         this.dataObject.resultRemarks = (this.dataObject.resultRemarks ? this.dataObject.resultRemarks : '') + '\n' + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
-        
         if (this.standardRemarkAttachSettings.attachmentGrp != 0) {
-            var copyAttachmentsDTO = {
-                copyFromAttachmentDTO: {},
-                copyToAttachmentDTO: {}
-            };
-            
-            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardRemarkAttachSettings.moduleType;
-            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
-            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardRemarkAttachSettings.businessUnit;
-            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardRemarkAttachSettings.attachmentGrp;
-            
-            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.resultAttachSettings.moduleType;
-            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
-            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.resultAttachSettings.businessUnit;
-            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.resultAttachSettings.attachmentGrp;
-            
-            this.dataService.copyAttachments(copyAttachmentsDTO)
-                .then(result => {
-                    this.saveResultAttachments(result.data);
-                    this.resultAttachSettings.attachmentGrp = result.data;
-                });
+            this.service.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, this.resultAttachSettings, this.dataObject.resultAttachmentGrp);
         }
     }
     getStandardRemarkGridAndData(){

@@ -42,13 +42,6 @@ activate(){
                 visible: true
             },
             rowAlternationEnabled: true,
-            onRowClick: (e) => {
-               // let onHold = e.data.partOnHold ? e.data.partOnHold : false;
-               // this.allSerialsHaveInspections = onHold;
-               // this.showOnHoldMessage = onHold;
-               // if (!onHold)
-               //     this.navToTestInspectDetail(e.data, false);
-            },
             onContentReady: (e) => {
                 e.component.selectRowsByIndexes(0);
 
@@ -103,14 +96,7 @@ activate(){
     }
     navToTestInspectDetail(data, autoNavigated) {
         let parms = {};
-        // if (angular.isObject(data)) {
-        //     parms = this.setQueryParms(data);
-        // } else {
-        //     parms = this.setQueryParms(this.results.availableSerials);
-        //     parms['serials'] = this.results.availableSerials;
-        // }        
         $log.info('navToTestInspectDetail');
-        parms.autoNavigated = autoNavigated;   //JPC 4/5/16 ID#31948 Tell IP Detail the navigation state
         this.$state.go('app.testinspect.testinspectcreate', { data: parms });
     }
 }
