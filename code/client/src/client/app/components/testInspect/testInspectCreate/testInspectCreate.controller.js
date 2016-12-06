@@ -337,7 +337,6 @@ class TestInspectCreateController extends TestInspectController {
     }
 
     launchTcDetail() {
-        debugger;
         let params = {
             fromState: 'app.testinspect.testinspectcreate',
             serials: this.dataObject.selectedSerials

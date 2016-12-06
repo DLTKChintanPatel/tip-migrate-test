@@ -12,7 +12,6 @@ class testInspectCreateService {
         var deferred = this.$q.defer();
         let data = domain.getData();
         if (data && data.gWorkOrders) {
-        debugger;
             deferred.resolve(data);
         } else {
             this.dataService.getTestInspectCreateSetup().then(result => {
@@ -39,7 +38,8 @@ class testInspectCreateService {
                 result.data.operationCustomPopup.textFields.forEach(function(item) { item.value = null;})
 
                 domain.addData(result.data);
-                deferred.resolve(result.data);
+                // It seems to create a different object so need to retrieve the new object and pass that back.
+                deferred.resolve(domain.getData());
                 });
         }
         
