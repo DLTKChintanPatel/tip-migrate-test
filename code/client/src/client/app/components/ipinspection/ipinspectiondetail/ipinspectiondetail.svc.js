@@ -34,7 +34,7 @@ class IpDetailService {
         return this.dataService.setInsertCommonCriteria(qryParms).then(result => result.data);                
     }        
     getStandardRemarkData(){
-        return this.dataService.getIpStandardRemarkData().then(result => result.data);
+        return this.dataService.getStandardRemarkData('IP').then(result => result.data);
     }
     getIpStandardRemarkMemo(qryParms){
         let parms = {

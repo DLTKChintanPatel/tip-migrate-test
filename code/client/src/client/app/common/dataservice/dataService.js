@@ -194,10 +194,11 @@ class DataService {
     validateLowerLevel(qryParms) {
         return this.doPut('traceableConfiguration/validateLowerLevel', qryParms);
     }
-    getIpStandardRemarkData() {
+    getStandardRemarkData(moduleType) {
         const params = {
             businessUnit: this.getUser().getUserData()['businessUnit'],
-            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit']
+            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit'],
+            module: moduleType
         };
         return this.doPut('getStandardRemarks', params);
     }
