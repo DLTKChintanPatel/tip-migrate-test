@@ -35,15 +35,16 @@ class NcReassignController extends NonConformanceController {
         this.columnsGroup = this.ncReassignService.getApprovalGridColumnDefinitions();
         this.gridConfigurationPerson = this.getGridConfigurationPerson();        
         this.gridConfigurationGroup = this.getGridConfigurationGroup();
-             
-                
+        this.gridLayout = null;   
+
         this.queryListTabActive = true;
         this.resultListTabActive = false;
     }
     getGridConfigurationPerson() {
+
         var gridConfig = {
             bindingOptions: {
-                dataSource: 'vm.queryResultsPerson'
+                dataSource: 'vm.queryResultsPerson',
             },
             columns: this.columnsPerson, 
             allowColumnReordering: true,
@@ -54,7 +55,7 @@ class NcReassignController extends NonConformanceController {
                 $log.info('onRowClick', e);
                 const data = e.data;
                 if (angular.isDefined(data)) {
-                    this.vm.resultParameters = {
+                    this.resultParameters = {
                         department: data.department,
                         loginId: data.loginId,
                         approvalGroup: data.approvalGroup
@@ -104,7 +105,7 @@ class NcReassignController extends NonConformanceController {
                 $log.info('onRowClick', e);
                 const data = e.data;
                 if (angular.isDefined(data)) {
-                    this.vm.resultParameters = {
+                    this.resultParameters = {
                         department: data.department,
                         loginId: data.loginId,
                         approvalGroup: data.approvalGroup
@@ -167,8 +168,9 @@ class NcReassignController extends NonConformanceController {
     }
     onClickQueryOk() {        
         $log.info('onClickQueryOk()');        
-        this.retrieveData(this.isPerson()); 
+        this.retrieveData(this.isPerson());        
         this.resultListTabActive = true;
+        this.queryListTabActive = false;
         this.showPerson = this.isPerson();
         this.showGroup = !this.showPerson;         
     }
@@ -230,7 +232,15 @@ class NcReassignController extends NonConformanceController {
     clickHideWarning() {
         $log.info('clickHideWarning');
         angular.element('#warningMess').modal('hide');
+    }  
+    onClickQueryTab() {
+        this.queryListTabActive = true;
+        this.resultListTabActive = false;    
     }
+    onClickResultsTab() {
+        this.queryListTabActive = false;
+        this.resultListTabActive = true; 
+    }  
 }
 
 
