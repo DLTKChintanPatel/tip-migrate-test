@@ -34,7 +34,7 @@ class testInspectListService {
             }, {
                 alignment: "center",
                 dataField: 'dateCodeQuantity',
-                caption: 'lineQty'
+                caption: 'Insp. Qty'
             }, {
                 alignment: "center",
                 dataField: 'defectQty',
