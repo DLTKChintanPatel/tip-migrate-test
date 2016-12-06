@@ -780,7 +780,11 @@ class DataService {
     getSnParameter(params){
         return this.doPut('/partReplacement/getSNParameter',params);
     }
-    
+
+    getPnBySn(params){
+        return this.doPut('/partReplacement/getPartNumberBySn',params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

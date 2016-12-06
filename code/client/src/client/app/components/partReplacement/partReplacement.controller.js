@@ -15,34 +15,62 @@ class PartReplacementController extends ComponentController {
         this.uniqSnPn = false;
         this.partreplacementservice = PartReplacementService;                   
         super.activate();
-
+        this.ulSn = "";
+        this.ulPn = "";
         this.closePartReplacement  = () =>{
             $element.trigger('CLOSE_PART_REPLACEMENT', {});
         }
 
         this.activate();
-     }   
 
-activate() {
-        let businessUnit = this.self.dataService.getUser().getUserData().businessUnit;
-        let request = {
-                        businessUnit: businessUnit    
-                    };
-        // this.partreplacementservice.getSnParameter(request).then(data => {
-            this.dataService.getSnParameter(request).then(result => { 
-            let data = result.data;
-            console.log('snParameter ', data);
-            if (data.uniqSnParameter) {
-                if(data.uniqSnParameter == 'P'){
-                    this.uniqSnPn = false;
-                }else if(data.uniqSnParameter == 'S'){
-                    this.uniqSnPn = true;
-                }
+        this.bindTabKey();
+       
+     }   
+    bindTabKey(){
+        $(document).delegate('#partReplacement', 'keydown', (e) => {
+            var keyCode = e.keyCode || e.which;
+            if (keyCode == 9 || keyCode == 13) {
+                e.preventDefault();
+                this.getPnBySn();
             }
         });
+    }
 
-        $("#ulSn").focus(); 
-    };
-}
+    getPnBySn(){
+        let businessUnit = this.self.dataService.getUser().getUserData().businessUnit;
+            let request = {
+                            serialNumber: this.ulSn.toUpperCase() ,
+                            businessUnit: businessUnit    
+                        };
+            // this.partreplacementservice.getSnParameter(request).then(data => {
+                this.dataService.getPnBySn(request).then(result => { 
+                let data = result.data;
+                console.log('getPnBySn ', data);
+                if(data.partNumber){
+                    this.ulPn = data.partNumber;
+                }
+        });
+    }
+    activate() {
+            let businessUnit = this.self.dataService.getUser().getUserData().businessUnit;
+            let request = {
+                            businessUnit: businessUnit    
+                        };
+            // this.partreplacementservice.getSnParameter(request).then(data => {
+                this.dataService.getSnParameter(request).then(result => { 
+                let data = result.data;
+                console.log('snParameter ', data);
+                if (data.uniqSnParameter) {
+                    if(data.uniqSnParameter == 'P'){
+                        this.uniqSnPn = false;
+                    }else if(data.uniqSnParameter == 'S'){
+                        this.uniqSnPn = true;
+                    }
+                }
+            });
+
+            $("#ulSn").focus(); 
+        };
+    }
 
 export default PartReplacementController;

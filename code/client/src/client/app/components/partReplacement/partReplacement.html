@@ -1,6 +1,6 @@
 
 <div class="row">
-        <div class="form-inline" id="staticDataHeader">
+        <div class="form-inline" id="partReplacement">
                     <div class="row" style="margin: 20px auto 10px;">
                         <div class='col-sm-12 col-md-offset-3'>
                                 <h1>UPPER LEVEL</h1>
@@ -9,11 +9,11 @@
                     <div class="row" style="margin: 20px auto 10px;">
                         <div class='col-sm-3 col-md-offset-3'>
                                 <label for="" ng-attr-title="{{vm.vari[0].WORK_CENTER }}"><div class="fixed-length" >SN</div></label>
-                                <input type="text" class="form-control" id="ulSn" >
+                                <input type="text" ng-model="vm.ulSn" class="form-control" id="ulSn" >
                        </div>
                        <div class='col-sm-6'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].FACTORY_CODE }}"><div class="fixed-length" >PN</div></label>
-                                <input type="text" ng-disabled="vm.uniqSnPn" class="form-control" id="ulPn" >
+                                <input type="text" ng-model="vm.ulPn" ng-disabled="vm.uniqSnPn" class="form-control" id="ulPn" >
                        </div>
                     </div>
                     <div class="row" style="margin: 20px auto 10px;">
@@ -24,11 +24,11 @@
                     <div class="row" style="margin: 20px auto 10px;">
                         <div class='col-sm-3 col-md-offset-3'>
                                 <label for="" ng-attr-title="{{vm.vari[0].WORK_CENTER }}"><div class="fixed-length" >SN</div></label>
-                                <input type="text" class="form-control" id="" >
+                                <input type="text" class="form-control" id="removedSn" >
                        </div>
                        <div class='col-sm-6'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].FACTORY_CODE }}"><div class="fixed-length" >PN</div></label>
-                                <input type="text" ng-disabled="vm.uniqSnPn" class="form-control" id="" >
+                                <input type="text" ng-disabled="vm.uniqSnPn" class="form-control" id="removedPn" >
                        </div>
                     </div>
                     <div class="row" style="margin: 20px auto 10px;">
@@ -39,11 +39,11 @@
                     <div class="row" style="margin: 20px auto 10px;">
                         <div class='col-sm-3 col-md-offset-3'>
                                 <label for="" ng-attr-title="{{vm.vari[0].WORK_CENTER }}"><div class="fixed-length" >SN</div></label>
-                                <input type="text" class="form-control" id="" >
+                                <input type="text" class="form-control" id="replacementSn" >
                        </div>
                        <div class='col-sm-6'>
                                 <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].FACTORY_CODE }}"><div class="fixed-length" >PN</div></label>
-                                <input type="text" ng-disabled="vm.uniqSnPn" class="form-control" id="" >
+                                <input type="text" ng-disabled="vm.uniqSnPn" class="form-control" id="replacementPn" >
                        </div>
                     </div>
             </div>
