@@ -194,16 +194,15 @@ class DataService {
     validateLowerLevel(qryParms) {
         return this.doPut('traceableConfiguration/validateLowerLevel', qryParms);
     }
-    getIpStandardRemarkData() {
+    getStandardRemarkData(moduleType) {
         const params = {
             businessUnit: this.getUser().getUserData()['businessUnit'],
-            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit']
+            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit'],
+            module: moduleType
         };
         return this.doPut('getStandardRemarks', params);
     }
-    getIpStandardRemarkMemo(qryParms) {
-        //qryParms['businessUnit'] = this.getUser().getUserData()['businessUnit'];   //JPC 3/8/16 Standard Remarks can be lbu or mbu.
-
+    getStandardRemarkMemo(qryParms) {
         return this.doPut('memo', qryParms, true);
     }
     getIPInstructionsTextList(qryParms) {
