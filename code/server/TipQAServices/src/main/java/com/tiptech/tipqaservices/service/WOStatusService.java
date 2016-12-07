@@ -64,27 +64,13 @@ public class WOStatusService {
         if (serialsList != null && serialsList.size() <=0) {
             serialsList = null;
         }
-        
-        //Convert serialsList to string format expected by DAO:
-        String serials = "";
 
-        if (serialsList != null) {
-            int noOfSerials = serialsList.size();
-            for (int i=0; i < noOfSerials; i++) {
-                serials = serials+"'"+serialsList.get(i)+"'";
-                if(i != (noOfSerials-1)) {
-                    serials = serials+", ";
-                }
-            }
-        } else {
-            serials = null;
-        }
         //Build response DTO:
         WOStatusResponseDTO response = new WOStatusResponseDTO();
-        response.setIp(woStatusDAO.getWOIPRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));
-        response.setNc(woStatusDAO.getWONCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));
-        response.setTc(woStatusDAO.getWOTCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));
-        response.setTi(woStatusDAO.getWOTIRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum));
+        response.setIp(woStatusDAO.getWOIPRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum));
+        response.setNc(woStatusDAO.getWONCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum));
+        response.setTc(woStatusDAO.getWOTCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum));
+        response.setTi(woStatusDAO.getWOTIRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum));
         
         return response;
     }
