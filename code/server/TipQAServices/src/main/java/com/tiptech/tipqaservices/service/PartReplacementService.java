@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -54,20 +55,34 @@ public class PartReplacementService {
         return response;
     }
     
+    public PartReplacementPartNumberResponseDTO getLlSNParameter(PartReplacementPartNumberRequestDTO request){
+        
+        SnLowerLevel snLowerLevel = itemDAO.getPnBySnLowerLevel(request.getBusinessUnit(), request.getSerialNumber());
+        PartReplacementPartNumberResponseDTO response = new PartReplacementPartNumberResponseDTO();
+        if(snLowerLevel !=null){
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }else{
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("Serial number is invalid or no part number associated to serial number"); 
+        }
+        response.setPartNumber(snLowerLevel.getLlPartNumber()); 
+        return response;
+    }
+    
     public PartChangeResponseDTO getRecordsToChangePart(PartChangeRequestDTO request){
         PartChangeResponseDTO response = new PartChangeResponseDTO();
         List<Object[]> queryResult = itemDAO.getRecordsToChangePart(request.getBusinessUnit(), request.getUlPartNumber(), request.getUlSerialNumber(),request.getLlPartNumber(),request.getLlSerailNumber());
         
         if(queryResult.size() > 1){
-            response.setMessage("Duplicate records found. Please Enter peoper data.");
+            response.setMessage("2");//Duplicate records found. Please Enter proper data.
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
         else if(queryResult.isEmpty()){
-            response.setMessage("No records found!");
+            response.setMessage("0"); //No records found!
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
         else{
-            response.setMessage("One record found");
+            response.setMessage("1"); //One record found
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             Object resultObj[] = queryResult.get(0);
             String ulSerialNumber = (String) (resultObj[0]);

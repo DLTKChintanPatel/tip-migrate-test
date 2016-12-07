@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -80,6 +81,16 @@ public class ItemDAO extends BaseDAO {
         SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
         
         return snUpperLevel;
+    }
+    
+    public SnLowerLevel getPnBySnLowerLevel(String businessUnit, String serialNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnLowerLevel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("llSerialNumber", serialNumber));
+        SnLowerLevel snlowerLevel = (SnLowerLevel) cr.uniqueResult();
+        
+        return snlowerLevel;
     }
     
     public SnUpperLevel getSnUpperLevelDrillUp(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder) {
