@@ -219,32 +219,32 @@ public class WOStatusDAO extends BaseDAO{
         }
          //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT SERIALNUM, SNSN, DATE_CODE_QUANTITY, DEFECT_QTY, DEFECTNUM, \n");
-        sql.append("RETEST_INSP, OPERATION, STEP_ORDER, STEP_ORDER_SUB, OPDATETIME, OPERATOR, ( \n");
-        sql.append("    SELECT LAUNCH_EXTERNAL_TYPE \n");
-        sql.append("    FROM G_OPERATION \n");
-        sql.append("    WHERE G_OPERATION.OPERATION_CODE = SN_TRANS_HIST.OPERATION \n");
-        sql.append("    AND BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit)) AS OPERATION_METHOD \n");
-        sql.append("FROM SN_TRANS_HIST \n");
-        sql.append("WHERE (BUSINESS_UNIT = :businessUnit) \n");
-        sql.append("AND (WORK_ORDER = :orderNum) \n");
+        sql.append("SELECT S.SERIALNUM, S.SNSN, S.DATE_CODE_QUANTITY, S.DEFECT_QTY, S.DEFECTNUM, \n");
+        sql.append("S.RETEST_INSP, S.OPERATION, S.STEP_ORDER, S.STEP_ORDER_SUB, S.OPDATETIME, S.OPERATOR, \n");
+        sql.append("G.LAUNCH_EXTERNAL_TYPE AS OPERATION_METHOD \n");
+        sql.append("FROM SN_TRANS_HIST S, G_OPERATION G \n");
+        sql.append("WHERE (S.BUSINESS_UNIT = :businessUnit) \n");
+        sql.append("AND (S.WORK_ORDER = :orderNum) \n");
+        sql.append("AND (G.OPERATION_CODE = S.OPERATION) \n");
+        sql.append("AND G.BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit) \n");
+        sql.append("AND G.LAUNCH_EXTERNAL_TYPE = 'S' \n"); //Only view Operation Method "S" records in WO Status Test / Inspection grid view.
         if (operation != null){
-            sql.append("AND (OPERATION = :operation) \n");
+            sql.append("AND (S.OPERATION = :operation) \n");
         }
         if (stepOrder != null){
-            sql.append("AND (STEP_ORDER = :stepOrder) \n");
+            sql.append("AND (S.STEP_ORDER = :stepOrder) \n");
         }
         if (subStepOrder != null){
-            sql.append("AND (STEP_ORDER_SUB = :subStepOrder) \n");
+            sql.append("AND (S.STEP_ORDER_SUB = :subStepOrder) \n");
         }
         if (partNum != null){
-            sql.append("AND (PART_NUMBER = :partNum) \n");
+            sql.append("AND (S.PART_NUMBER = :partNum) \n");
         }
         if(serials != null){
-            sql.append("AND (SERIALNUM in (:serials)) \n");
+            sql.append("AND (S.SERIALNUM in (:serials)) \n");
         }
-        sql.append("AND (R_STATUS = 'A') \n");
-        sql.append("ORDER BY SERIALNUM, SNSN \n");
+        sql.append("AND (S.R_STATUS = 'A') \n");
+        sql.append("ORDER BY S.SERIALNUM, S.SNSN \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
