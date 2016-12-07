@@ -69,7 +69,7 @@ public class TestInspectListService {
             List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(req.getLoginid(), req.getBusinessUnit());
             for (GOperationToSkill operation : gOperationToSkillList){
                 String match = validationService.validateSkillLevel(gSkillsToEmpList, operation.getSkillLevel());
-                if (match.compareTo("") != 0){
+                if (match.compareTo("") == 0){
                     return true;
                 }
             }

@@ -53,7 +53,7 @@ public List<TestInspectDTO> getTestInspectList(String workOrder, String operatio
         businessUnitList.add(masterBusinessUnit);
         
         Criteria cr = session.createCriteria(GOperationToSkill.class);
-        cr.add(Restrictions.eq("operation", operation));
+        cr.add(Restrictions.eq("operationCode", operation));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<GOperationToSkill> queryResponse = cr.list();
     
