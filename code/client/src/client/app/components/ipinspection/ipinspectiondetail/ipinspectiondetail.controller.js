@@ -2048,6 +2048,8 @@ class IpinspectiondetailController extends IpInspectionController{
                             //Override the visibleIndex and width to the user's settings
                             col.visibleIndex = matchingCol.visibleIndex;                    		
                             col.width = matchingCol.width || col.width;
+                            col.sortIndex = matchingCol.sortIndex || col.sortIndex;
+                            col.sortOrder = matchingCol.sortOrder || col.sortOrder;
                         }
                     } 	  
                 }); 
@@ -2254,9 +2256,11 @@ class IpinspectiondetailController extends IpInspectionController{
     }
     
     getGridLayout() {
-        //var grid = this;
         this.dataService.getGridLayout(super.getUser(), 'ipinspectiondetail').then(result => {
-            this.gridLayout = result;                
+            this.gridLayout = result; 
+            if (!result) {
+                $log.info("No grid layout data found for this user - IpInspectionDetail grid.");
+            }               
         });
     }
 
