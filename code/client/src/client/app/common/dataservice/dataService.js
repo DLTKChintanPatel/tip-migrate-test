@@ -789,7 +789,7 @@ class DataService {
         return this.doPut('partReplacement/getRrecordToChangePart',params);
     }
 
-    updateRecordToChangepart(params){
+    updateRecordToChangePart(params){
         return this.doPut('partReplacement/updateRrecordToChangePart',params);
     }
     static factory($q, $http, restService) {

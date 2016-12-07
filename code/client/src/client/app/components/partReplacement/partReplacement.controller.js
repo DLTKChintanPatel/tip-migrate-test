@@ -23,10 +23,11 @@ class PartReplacementController extends ComponentController {
         this.removedPn = "";
         this.replacementSn = "";
         this.replacementPn = "";
+        this.llPk = "";
         this.closePartReplacement  = () =>{
             $element.trigger('CLOSE_PART_REPLACEMENT', {});
         }
-      
+        this.objectToUpdate = {};
         this.activate();
         this.bindTabKey();    
      }   
@@ -35,8 +36,8 @@ class PartReplacementController extends ComponentController {
          this.navFromPartReplacement = true;
          let params = [{
              navFromPartReplacement :this.navFromPartReplacement,
-             partNumber: "JMW_PART_SN",
-             serialNumber: "J1075",
+             partNumber: this.ulPn.toUpperCase(),
+             serialNumber: this.ulSn.toUpperCase(),
              businessUnit: this.dataService.getUser().getUserData().businessUnit
          }];
          this.$state.go("app.traceableconfiguration.tcdetailconfiguration",{data: params});
@@ -68,17 +69,25 @@ class PartReplacementController extends ComponentController {
             this.dataService.getRecordToChangePart(request).then(result => { 
             let data = result.data;
             console.log('getRecordToChangePart ', data);
+            if(data.messageType == 'INFO'){
+                this.llPk = data.lowerLevelPK;
+                // this.objectToUpdate.llPartNumber = data.llPartNumber;
+                // this.objectToUpdate.llSerialNumber = data.llSerialNumber;
+                // this.objectToUpdate.lowerLevelPK = data.lowerLevelPK;
+                // this.objectToUpdate.ulPartNumber = data.ulPartNumber;
+                // this.objectToUpdate.llPartNumber = data.ulSerialNumber;
+            }
         });
     }
 
-    updateRecordToChangePart(){
+    updateRecordToChangePart(operation){
             let businessUnit = this.dataService.getUser().getUserData().businessUnit;
             let request = { 
                             ulSerialNumber: this.ulSn.toUpperCase() ,
                             ulPartNumber: this.ulPn.toUpperCase(),
                             llSerailNumber: this.removedSn.toUpperCase(),
                             llPartNumber: this.removedPn.toUpperCase(),
-                            llPk: this.removedSn.toUpperCase(),
+                            llPk: this.llPk,
                             newLLSerialNumber: this.replacementSn.toUpperCase(),
                             newLLPartNumber: this.replacementPn.toUpperCase(),
                             businessUnit: businessUnit 
@@ -86,6 +95,11 @@ class PartReplacementController extends ComponentController {
             this.dataService.updateRecordToChangePart(request).then(result => { 
             let data = result.data;
             console.log('updateRecordToChangePart ', data);
+            if(operation == 'view'){
+                this.navToTCDetailConfig();
+            }else{
+                this.closePartReplacement();
+            }
                 
         });
     }
