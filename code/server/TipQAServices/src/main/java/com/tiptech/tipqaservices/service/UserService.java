@@ -561,7 +561,7 @@ public class UserService {
         userChangePasswordResponseDTO.setIsSuccess(false);
         userChangePasswordResponseDTO.setMessage("Update failed");
         if (!validate(loginId, password, acIds)) {
-            userChangePasswordResponseDTO.setMessage("Invalid LoginID/Password");
+            userChangePasswordResponseDTO.setMessage("8");
             return userChangePasswordResponseDTO;
         }
         
