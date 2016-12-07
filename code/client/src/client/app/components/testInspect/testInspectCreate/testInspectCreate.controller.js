@@ -109,7 +109,9 @@ class TestInspectCreateController extends TestInspectController {
         this.isRetest = false;
         this.inpsectImage = TRANSPARENT_IMAGE;
         this.recordIsViewOnly = false;
+        this.uniqueId = 0
 
+        // for the single Defect
         this.componentDetails = {
             partNumber: null,
             serialNumber: null,
@@ -122,6 +124,19 @@ class TestInspectCreateController extends TestInspectController {
             siteCode: null,
             operatorResponsible: null
         };
+        // for multiple defect table
+        this.componentItem = {
+                    defectCode: 0,
+                    defectQty: null,
+                    refDesignator: null,
+                    partNumber: null,
+                    ncRequired: null,
+                    failChainRequired: null,
+                    serialNumber: null,
+                    lotCode: null,
+                    heatCode: null,
+                    dateCode: null
+                };
     }
 
     activate() {
@@ -162,26 +177,34 @@ class TestInspectCreateController extends TestInspectController {
 
     getGridConfiguration() {
          $log.info('getGridConfiguration');
-        var lookups = {
+        /*var lookups = {
                 dataSource: this.dataObject.defectCodeList,
                 valueExpr: 'defectCode',
                 displayExpr: 'defectCode'
-        };
+        };*/
+        let data = this.dataObject.defectCodeList;
 
         let gridConfiguration = {
             bindingOptions: {
-                dataSource: 'vm.dataObject.component'
+                dataSource: 'vm.dataObject.component',
+                'editing.allowUpdating': 'true'
             },
             allowColumnReordering: true,
             allowColumnResizing: true,
             columnAutoWidth: false,
-            columns: this.service.getMultDefectColumns(lookups),
+            columns: this.service.getMultDefectColumns(data),
             headerFilter: {
                 visible: true
             },
             rowAlternationEnabled: true,
-            onRowClick: (e) => {
-
+            onEditingStart: (e) => {
+                $log.info('onEditingStart');
+                let keys = this.grid().getSelectedRowKeys();
+                if (keys[0] !== e.key){
+                    this.grid().selectRows(e.key);
+                    this.grid().saveEditData();
+                }
+               //debugger;             
             },
             selection: { mode: 'single' },
             paging: {
@@ -217,7 +240,8 @@ class TestInspectCreateController extends TestInspectController {
             if (e.rowType == 'data' && e.column.dataField == 'defectCode') {
                 let found = false;
                 let tooltip = "";
-                for (let i=0; i < e.column.lookup.dataSource.length && !found; i++) {
+                // first Item in the list is an empty object. 
+                for (let i=1; i < e.column.lookup.dataSource.length && !found; i++) {
                     found = e.column.lookup.dataSource[i].defectCode === e.displayValue; 
                     if (found) {
                         tooltip = e.column.lookup.dataSource[i].defLongDesc;
@@ -239,10 +263,18 @@ class TestInspectCreateController extends TestInspectController {
             };
         }
     }
+    grid(){
+        return $("#gridContainer").dxDataGrid('instance');
+    }
     setQueryParms(data) {
         return angular.merge({}, super.getUser().getUserData(), data);
     }
-
+    newRowItem(toCopy){
+        this.uniqueId += 1;
+        let newCopy = angular.copy(toCopy);
+        newCopy.uniqueId = this.uniqueId;
+        return newCopy;
+    }
     saveResultAttachments(attachmentGrp) {
         $log.info('saveResultAttachments');
         this.dataObject.resultAttachmentGrp = attachmentGrp;
@@ -364,12 +396,32 @@ class TestInspectCreateController extends TestInspectController {
     }
     copyDefectButtonClick() {
         $log.info("copyDefectButtonClick");
+        this.grid().saveEditData();
+
+        let keys = this.grid().getSelectedRowKeys();
+        if (keys[0]){
+            let copiedDefect = this.newRowItem(keys[0]);
+            this.dataObject.component.push(copiedDefect);
+            this.grid().clearSelection();
+            this.grid().selectRows(this.grid().keyOf(copiedDefect));
+        }
     }
     clickDefectPlus() {
         $log.info("clickDefectPlus");
+        this.grid().saveEditData();
+        let newDefect = this.newRowItem(this.componentItem);
+        this.dataObject.component.push(newDefect);
+        this.grid().clearSelection();
+        this.grid().selectRows(this.grid().keyOf(newDefect));
     }
     clickDefectMinus() {
         $log.info("clickDefectMinus");
+
+        let keys = this.grid().getSelectedRowKeys();
+        if (keys[0]){
+            this.grid().deleteRow(this.grid().getRowIndexByKey(keys[0]));
+        }
+        this.grid().saveEditData();
     }
     resultToggle(selected) {
         $log.info("resultToggle::selected", selected);

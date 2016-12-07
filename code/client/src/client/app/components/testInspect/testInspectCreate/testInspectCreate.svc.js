@@ -23,7 +23,7 @@ class testInspectCreateService {
                 result.data.toolUsage = {};
                 result.data.component = [];
                 result.data.componentDetails = null;
-                let blankItem = null;
+                let blankItem = {defectCode:null, defLongDesc: null};
                 let defaultItem = {defectCode:'0', defLongDesc: 'No Defect'};
                 result.data.defectCodeList.unshift(defaultItem);
                 result.data.defectCodeList.unshift(blankItem);
@@ -60,15 +60,18 @@ class testInspectCreateService {
             }
         ];
     }
-    getMultDefectColumns(lookups) {
+    getMultDefectColumns(data) {
         return [
             {
                 alignment: "center",
                 dataField: 'defectCode',
-                lookup: lookups.defectCode,
+                lookup: {
+                        dataSource: data,
+                        valueExpr: 'defectCode',
+                        displayExpr: 'defectCode'
+                },
                 caption: 'Defect Code',
                 cellTemplate: function (container, options) {  //Hide for non complete row  #32371
-                    let o = options.data;
                     container[0].innerText = options.data.defectCode;
                 }      
             }, {
