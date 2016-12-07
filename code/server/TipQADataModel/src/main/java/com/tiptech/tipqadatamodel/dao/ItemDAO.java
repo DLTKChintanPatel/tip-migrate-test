@@ -439,14 +439,13 @@ public class ItemDAO extends BaseDAO {
     public List<Object[]> getRecordsToChangePart(String businessUnit, String ulPartNumber, String ulSerialNumber, String llPartNumber, String llSerialNumber) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
-        sql.append("Select * from SN_LOWER_LEVEL INNER JOIN SN_UPPER_LEVEL ON SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT ");
+        sql.append("Select SN_UPPER_LEVEL.UL_SERIAL_NUMBER, SN_UPPER_LEVEL.UL_PART_NUMBER, SN_LOWER_LEVEL.LL_PART_NUMBER, SN_LOWER_LEVEL.LL_SERIAL_NUMBER, SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK from SN_LOWER_LEVEL INNER JOIN SN_UPPER_LEVEL ON SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT ");
         sql.append("WHERE SN_UPPER_LEVEL.UL_SERIAL_NUMBER =  :ulSerialNumber ");
         sql.append("AND SN_UPPER_LEVEL.UL_PART_NUMBER = :ulPartNumber ");
         sql.append("AND SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit ");
         sql.append("AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
         sql.append("AND SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :llSerialNumber ");
         sql.append("AND SN_LOWER_LEVEL.LL_PART_NUMBER = :llPartNumber ");
-        
         
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("ulSerialNumber", ulSerialNumber);
@@ -464,25 +463,15 @@ public class ItemDAO extends BaseDAO {
     public Boolean updateRecordsToChangePart(String businessUnit, String ulPartNumber, String ulSerialNumber, String llPartNumber, String llSerialNumber, String llPk, String newllPartNumber, String newllSerialNumber) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
-        sql.append("UPDATE SN_UPPER_LEVEL ");
+        sql.append("UPDATE SN_LOWER_LEVEL ");
         sql.append("SET SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :newllSerialNumber, SN_LOWER_LEVEL.LL_PART_NUMBER = :newllPartNumber ");
-        sql.append("WHERE SN_UPPER_LEVEL.UL_SERIAL_NUMBER =  :ulSerialNumber ");
-        sql.append("AND SN_UPPER_LEVEL.UL_PART_NUMBER = :ulPartNumber ");
-        sql.append("AND SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit ");
-        sql.append("AND SN.UPPER_LEVEL.R_STATUS = 'A' ");
-        sql.append("AND SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :llSerialNumber ");
-        sql.append("AND SN_LOWER_LEVEL.LL_PART_NUMBER = :llPartNumber ");
-        sql.append("AND SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK = :llPk ");
+        sql.append("WHERE SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK = :llPk ");
         
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("ulSerialNumber", ulSerialNumber);
-        query.setParameter("ulPartNumber", ulPartNumber);
-        query.setParameter("llSerialNumber", llSerialNumber);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("llPartNumber", llPartNumber);
         query.setParameter("newllSerialNumber", newllSerialNumber);
         query.setParameter("newllPartNumber", newllPartNumber);
-        query.setParameter("llPk", llPk);
+        BigDecimal key = new BigDecimal(llPk);
+        query.setParameter("llPk", key); 
         
         int isSucess = query.executeUpdate();
         return (isSucess > 0)? true : false;

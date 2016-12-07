@@ -18,6 +18,7 @@ import com.tiptech.tipqaservices.dto.PartReplacementSnParameterRequestDTO;
 import com.tiptech.tipqaservices.dto.PartReplacementSnParameterResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdatePartChangeRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdatePartChangeResponseDTO;
+import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -66,17 +67,19 @@ public class PartReplacementService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
         else{
+            response.setMessage("One record found");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             Object resultObj[] = queryResult.get(0);
             String ulSerialNumber = (String) (resultObj[0]);
             String ulPartNumber = (String) (resultObj[1]);
             String llSerialNumber = (String) (resultObj[2]);
             String llPartNumber = (String) (resultObj[3]);
-            String llPk = (String) (resultObj[4]);
+            BigDecimal llPk = ((BigDecimal) (resultObj[4]));
             response.setUlSerialNumber(ulSerialNumber);
             response.setUlPartNumber(ulPartNumber);
             response.setLlSerialNumber(llSerialNumber);
             response.setLlPartNumber(llPartNumber);
-            response.setLowerLevelPK(llPk);
+            response.setLowerLevelPK(llPk.toString());
         }
 //        response.setPartNumber(snUpperLevel.getUlPartNumber()); 
         return response;
