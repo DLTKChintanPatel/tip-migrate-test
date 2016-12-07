@@ -64,7 +64,7 @@ activate(){
                     return this.dataService.getGridLayout(super.getUser(), 'testinspectlist');
                 },
                 customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'testinspectlist',e)                    ;
+                    return this.dataService.setGridLayout(super.getUser(), 'testinspectlist',e);
                 }
             },
             onSelectionChanged: (selectedItems) => {
@@ -82,7 +82,7 @@ activate(){
                 this.results = data;
                 this.selectedPartNumber = data.partNumber;
                 this.selectedDescription = data.partDescription;
-                this.selectedPartOnHold = data.partOnHold;
+                this.selectedPartOnHold = data.partIsOnHold;
                 this.userHasSkillLevel = data.userHasSkillLevel;
 
                 if (!this.userHasSkillLevel){
