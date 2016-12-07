@@ -6,11 +6,10 @@ class IpInspectionListController extends IpInspectionController {
     constructor(ipInspectionListService, dataService, $state, $stateParams, $q, ipInspection, $scope) {
         super('ipinspectionlist', dataService, $state, $stateParams, $q, ipInspection, true, $scope);
         this.hidden = true;
-        this.allSerialsHaveInspections = true;
         this.ipService = ipInspectionListService;
         this.onHoldMessage = "Part on Hold";
         this.dataService = dataService;
-
+        this.allSerialsHaveInspections = null;
         this.gridConfiguration = this.getGridConfiguration();;
         this.results = null;
         this.gridInstance = null;
@@ -88,22 +87,18 @@ class IpInspectionListController extends IpInspectionController {
             },
             rowAlternationEnabled: true,
             onRowClick: (e) => {
-                this.navToIpInspectionDetail(e.data, false);
+                let onHold = e.data.partIsOnHold === "T";
+             //   this.allSerialsHaveInspections = onHold;
+                this.showOnHoldMessage = onHold;
+                if (!onHold)
+                    this.navToIpInspectionDetail(e.data, false);
             },
             onContentReady: (e) => {
                 e.component.selectRowsByIndexes(0);
 
                 var selectedRowKey = e.component.getKeyByRowIndex(0);
                 $log.info('Selected row keys are : ', selectedRowKey);
-                //e.component.getSelectedRowKeys();
-                //e.component.getSelectedRowsData();
-                //this.selectedPartNumber = this.getKeysFromSelectedRow(selectedRowKey, 'partNumber');
-                //this.selectedDescription = this.getKeysFromSelectedRow(selectedRowKey, 'partDesc');
             },
-            //onInitialized: (e) => {
-            //    $log.info('Setting gridInstance to ', e.component);
-            //    this.gridInstance = e.component;
-            //},
             selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,
@@ -119,17 +114,12 @@ class IpInspectionListController extends IpInspectionController {
             paging: {
                 pageSize: 10
             },
-            // pager: {
-            //     showPageSizeSelector: true,
-            //     showNavigationButtons: true,
-            //     allowedPageSizes: [8],
-            //     showInfo: true
-            // },
             onSelectionChanged: (selectedItems) => {
                 $log.info('onSelectionChanged');
                 var data = selectedItems.selectedRowsData[0];
                 this.selectedPartNumber = data.partNumber;
                 this.selectedDescription = data.partDesc;
+                this.selectedPartOnHold = data.partIsOnHold === "T";
             },
             wordWrapEnabled: true
         };
