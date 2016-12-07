@@ -70,12 +70,9 @@ class PartReplacementController extends ComponentController {
             let data = result.data;
             console.log('getRecordToChangePart ', data);
             if(data.messageType == 'INFO'){
-                this.llPk = data.lowerLevelPK;
-                // this.objectToUpdate.llPartNumber = data.llPartNumber;
-                // this.objectToUpdate.llSerialNumber = data.llSerialNumber;
-                // this.objectToUpdate.lowerLevelPK = data.lowerLevelPK;
-                // this.objectToUpdate.ulPartNumber = data.ulPartNumber;
-                // this.objectToUpdate.llPartNumber = data.ulSerialNumber;
+                if(data.message == 'One record found'){
+                    this.llPk = data.lowerLevelPK;
+                }
             }
         });
     }
