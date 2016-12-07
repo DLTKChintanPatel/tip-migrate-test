@@ -24,6 +24,7 @@ class PartReplacementController extends ComponentController {
         this.replacementSn = "";
         this.replacementPn = "";
         this.llPk = "";
+        this.isValidConfig = false;
         this.closePartReplacement  = () =>{
             $element.trigger('CLOSE_PART_REPLACEMENT', {});
         }
@@ -34,22 +35,30 @@ class PartReplacementController extends ComponentController {
 
      navToTCDetailConfig (){
          this.navFromPartReplacement = true;
-         let params = [{
+         if(this.ulPn =='' || this.ulSn == ''){
+            this.userMessage = "Please enter upper level serial number and part number to view configuration.";
+            angular.element('#userMessage').modal('show');
+         }else{
+             let params = [{
              navFromPartReplacement :this.navFromPartReplacement,
              partNumber: this.ulPn.toUpperCase(),
              serialNumber: this.ulSn.toUpperCase(),
              businessUnit: this.dataService.getUser().getUserData().businessUnit
-         }];
-         this.$state.go("app.traceableconfiguration.tcdetailconfiguration",{data: params});
+            }];
+            this.$state.go("app.traceableconfiguration.tcdetailconfiguration",{data: params});
+         }
      }
     bindTabKey(){
         $(document).delegate('#partReplacement', 'keydown', (e) => {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
                 // e.preventDefault();
-                if(this.uniqSnPn){
-                    this.getPnBySn();
-                }
+                // if(this.uniqSnPn){
+                //     if(this.ulPn){
+                //         this.getPnBySn();
+                //     }
+                    
+                // }
                 if(this.ulSn != "" && this.ulPn != "" && this.removedSn != "" && this.removedPn != ""){
                     this.getRecordToChangePart();
                 }
@@ -70,8 +79,17 @@ class PartReplacementController extends ComponentController {
             let data = result.data;
             console.log('getRecordToChangePart ', data);
             if(data.messageType == 'INFO'){
-                if(data.message == 'One record found'){
+                if(data.message == '1'){
                     this.llPk = data.lowerLevelPK;
+                    this.isValidConfig = true;
+                }else if(data.message == '2'){
+                    this.isValidConfig = false;
+                    this.userMessage = "Duplicate records found. Please Enter peoper data.";
+                    angular.element('#userMessage').modal('show');
+                }else if(data.message == '0'){
+                    this.isValidConfig = false;
+                    this.userMessage = "No records found!";
+                    angular.element('#userMessage').modal('show');
                 }
             }
         });
@@ -89,19 +107,50 @@ class PartReplacementController extends ComponentController {
                             newLLPartNumber: this.replacementPn.toUpperCase(),
                             businessUnit: businessUnit 
                         };
-            this.dataService.updateRecordToChangePart(request).then(result => { 
-            let data = result.data;
-            console.log('updateRecordToChangePart ', data);
-            if(operation == 'view'){
-                this.navToTCDetailConfig();
+            if(this.ulSn == '' || this.ulPn == '' || this.removedSn == '' || this.removedPn == '' || this.llPk == '' || this.replacementSn == '' || this.replacementPn == ''){
+                if(operation == 'view'){
+                    this.navToTCDetailConfig();
+                }else{
+                    this.closePartReplacement();
+                }
             }else{
-                this.closePartReplacement();
-            }
-                
+                if(this.removedPn.toUpperCase() != this.replacementPn.toUpperCase()){
+                    this.userMessage = "Removed unit and replacement unit's part number does not match.";
+                    angular.element('#userMessage').modal('show');
+                }else{
+                    this.dataService.updateRecordToChangePart(request).then(result => { 
+                        let data = result.data;
+                        console.log('updateRecordToChangePart ', data);
+                        if(operation == 'view'){
+                            this.navToTCDetailConfig();
+                        }else{
+                            this.closePartReplacement();
+                        }
+                    });
+                }
+            }    
+    }
+
+    getllPnByllSn(){
+        let businessUnit = this.dataService.getUser().getUserData().businessUnit;
+            let request = {
+                            serialNumber: this.removedSn.toUpperCase() ,
+                            businessUnit: businessUnit    
+                        };
+            // this.partreplacementservice.getSnParameter(request).then(data => {
+                this.dataService.getllPnByllSn(request).then(result => { 
+                let data = result.data;
+                console.log('getllPnByllSn ', data);
+                if(data.partNumber){
+                    this.removedPn = data.partNumber;
+                }else{
+                    this.userMessage = "Invalid serial number.";
+                    angular.element('#userMessage').modal('show');
+                }
         });
     }
 
-    getPnBySn(){
+     getPnBySn(){
         let businessUnit = this.dataService.getUser().getUserData().businessUnit;
             let request = {
                             serialNumber: this.ulSn.toUpperCase() ,
@@ -113,9 +162,13 @@ class PartReplacementController extends ComponentController {
                 console.log('getPnBySn ', data);
                 if(data.partNumber){
                     this.ulPn = data.partNumber;
+                }else{
+                    this.userMessage = "Invalid serial number.";
+                    angular.element('#userMessage').modal('show');
                 }
         });
     }
+
     activate() {
             let businessUnit = this.dataService.getUser().getUserData().businessUnit;
             let request = {
@@ -136,6 +189,11 @@ class PartReplacementController extends ComponentController {
 
             $("#ulSn").focus(); 
         };
+
+        clickHideMessage(){
+            angular.element('#userMessage').modal('hide');
+            this.userMessage = "";
+        }
     }
 
 export default PartReplacementController;

@@ -785,6 +785,10 @@ class DataService {
         return this.doPut('partReplacement/getPartNumberBySn',params);
     }
 
+    getllPnByllSn(params){
+        return this.doPut('partReplacement/getllPartNumberByllSn',params);
+    }
+
     getRecordToChangePart(params){
         return this.doPut('partReplacement/getRrecordToChangePart',params);
     }
