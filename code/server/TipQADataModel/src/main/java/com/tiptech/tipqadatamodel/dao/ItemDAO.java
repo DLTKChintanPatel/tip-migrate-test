@@ -443,7 +443,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("WHERE SN_UPPER_LEVEL.UL_SERIAL_NUMBER =  :ulSerialNumber ");
         sql.append("AND SN_UPPER_LEVEL.UL_PART_NUMBER = :ulPartNumber ");
         sql.append("AND SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit ");
-        sql.append("AND SN.UPPER_LEVEL.R_STATUS = 'A' ");
+        sql.append("AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
         sql.append("AND SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :llSerialNumber ");
         sql.append("AND SN_LOWER_LEVEL.LL_PART_NUMBER = :llPartNumber ");
         
