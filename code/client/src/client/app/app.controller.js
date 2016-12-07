@@ -505,25 +505,28 @@ class AppController extends ComponentController {
                      if(message == "1"){
                          //get the error message from the lang file
                          //does not match
-                         this.error = "Invalid LoginId and Password";//"Password is empty";
+                         this.error =  this.vari[0].PASSWORD_EMPTY_ERROR;//"Password is empty";
                      }
                      else if (message == "2"){
-                         this.error = "Invalid LoginId and Password";//"Passwords does not match";
+                         this.error =  this.vari[0].PASSWORD_DOES_NOT_MATCH;//"Passwords does not match";
                      }
                      else if (message == "3"){
-                         this.error = "Invalid LoginId and Password";//"Password is same as current one";
+                         this.error =  this.vari[0].PASSWORD_SAME_AS_CURRENT_ONE;//"Password is same as current one";
                      }
                     else if (message == "4"){
-                         this.error = "Invalid LoginId and Password";//"Less than required length";
+                         this.error =  this.vari[0].PASSWORD_LESSTHAN_REQUIRED_LENGTH;//"Less than required length";
                      }
                     else if (message == "5"){
-                         this.error = "Invalid LoginId and Password";//"Same as Alias";
+                         this.error =  this.vari[0].PASSWORD_SAME_AS_ALIAS;//"Same as Alias";
                      }
                     else if (message == "6"){
-                         this.error = "Invalid LoginId and Password";//"One of the old passwords";
+                         this.error =  this.vari[0].PASSWORD_ONE_OF_THE_OLD_PASSWORD;//"One of the old passwords";
                      }
                     else if(message == "7"){
-                          this.error = "Invalid LoginId and Password";//"Constrains does not satisfy";
+                          this.error =  this.vari[0].PASSWORD_CONSTRAINS_NOT_SATISFIED;//"Constrains does not satisfy";
+                    }
+                    else if(message == "8"){
+                          this.error =  this.vari[0].INVALID_LOGINID_PASSWORD;//"Invalid LoginID/Password";
                     }
                     else{
                         this.error = message;
