@@ -25,6 +25,8 @@ class PartReplacementController extends ComponentController {
         this.replacementPn = "";
         this.llPk = "";
         this.isValidConfig = false;
+        $("#tc").addClass("active");
+        $("#woList").removeClass("active");
         this.closePartReplacement  = () =>{
             $element.trigger('CLOSE_PART_REPLACEMENT', {});
         }
