@@ -2041,13 +2041,15 @@ class IpinspectiondetailController extends IpInspectionController{
                         }
                     }
                     // Find the column in the list of columns (state) returned from 
-                    // the most recent saved state (for this user).                    
-                    let matchingCol = grid.gridLayout.columns.find(item => item.dataField == col.dataField);
-               	    if (matchingCol) {
-                           //Override the visibleIndex and width to the user's settings
-                          col.visibleIndex = matchingCol.visibleIndex;                    		
-                      	  col.width = matchingCol.width || col.width;
-               	    } 	  
+                    // the most recent saved state (for this user).   
+                    if (grid.gridLayout) {                 
+                        let matchingCol = grid.gridLayout.columns.find(item => item.dataField == col.dataField);
+                        if (matchingCol) {
+                            //Override the visibleIndex and width to the user's settings
+                            col.visibleIndex = matchingCol.visibleIndex;                    		
+                            col.width = matchingCol.width || col.width;
+                        }
+                    } 	  
                 }); 
             },	 
             allowColumnResizing: true,
@@ -2252,9 +2254,9 @@ class IpinspectiondetailController extends IpInspectionController{
     }
     
     getGridLayout() {
-        var grid = this;
+        //var grid = this;
         this.dataService.getGridLayout(super.getUser(), 'ipinspectiondetail').then(result => {
-            grid.gridLayout = result;                
+            this.gridLayout = result;                
         });
     }
 
