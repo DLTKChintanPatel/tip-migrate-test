@@ -44,6 +44,19 @@ public class PartReplacementController {
         return responseDTO;
     }
     
+     @RequestMapping(value = "/partReplacement/getPartNumberBySn", method = RequestMethod.PUT)
+    public PartReplacementPartNumberResponseDTO validateSnPrameter(@RequestBody PartReplacementPartNumberRequestDTO requestDTO) throws Exception {
+        PartReplacementPartNumberResponseDTO responseDTO = null;
+        try {
+            responseDTO = partReplacementService.getSNParameter(requestDTO);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new PartReplacementPartNumberResponseDTO();
+            responseDTO.setMessage("Service failed due to unexpected exception.");
+        }
+        return responseDTO;
+    }
+    
     @RequestMapping(value = "/partReplacement/getRrecordToChangePart", method = RequestMethod.PUT)
     public PartChangeResponseDTO getRecord(@RequestBody PartChangeRequestDTO requestDTO) throws Exception {
         PartChangeResponseDTO responseDTO = null;
@@ -56,7 +69,6 @@ public class PartReplacementController {
         }
         return responseDTO;
     }
-    
     
     @RequestMapping(value = "/partReplacement/updateRrecordToChangePart", method = RequestMethod.PUT)
     public UpdatePartChangeResponseDTO updateRecord(@RequestBody UpdatePartChangeRequestDTO requestDTO) throws Exception {
