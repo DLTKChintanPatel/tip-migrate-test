@@ -778,13 +778,20 @@ class DataService {
     }
 
     getSnParameter(params){
-        return this.doPut('/partReplacement/getSNParameter',params);
+        return this.doPut('partReplacement/getSNParameter',params);
     }
 
     getPnBySn(params){
-        return this.doPut('/partReplacement/getPartNumberBySn',params);
+        return this.doPut('partReplacement/getPartNumberBySn',params);
     }
 
+    getRecordToChangePart(params){
+        return this.doPut('partReplacement/getRrecordToChangePart',params);
+    }
+
+    updateRecordToChangepart(params){
+        return this.doPut('partReplacement/updateRrecordToChangePart',params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
