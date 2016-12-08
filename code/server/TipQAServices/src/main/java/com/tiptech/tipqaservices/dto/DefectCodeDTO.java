@@ -1,12 +1,13 @@
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
 public class DefectCodeDTO{
-    private long gDefectCodesPk;
+    private Long gDefectCodesPk;
     private String defectCode;
     private String defLongDesc;
     private String rStatus;
@@ -27,11 +28,15 @@ public class DefectCodeDTO{
     private String forceCompDetails;
     private String appliesToCh;
 
-    public long getgDefectCodesPk(){
+    public DefectCodeDTO(GDefectCodes gDefectCode){
+        
+    }
+    
+    public Long getgDefectCodesPk(){
         return gDefectCodesPk;
     }
 
-    public void setgDefectCodesPk(long gDefectCodesPk){
+    public void setgDefectCodesPk(Long gDefectCodesPk){
         this.gDefectCodesPk = gDefectCodesPk;
     }
 
