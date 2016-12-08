@@ -61,6 +61,9 @@ public class DefectCodesDAO {
         if ("NC".equals(moduleType)) {
             cr.add(Restrictions.eq("appliesToNc", "T"));
         }
+        if ("SN".equals(moduleType)) {
+            cr.add(Restrictions.eq("appliesToSn", "T"));
+        }
         
         return (GDefectCodes) cr.uniqueResult();
     }
