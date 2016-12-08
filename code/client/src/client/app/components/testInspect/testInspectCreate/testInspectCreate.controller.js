@@ -21,6 +21,8 @@ class TestInspectCreateController extends TestInspectController {
         this.initValidationObject();
         this.initMiscProperties();
 
+        this.hasSerials = true;
+
         this.activate();
     }
     initShowHideFlags(){
@@ -143,6 +145,9 @@ class TestInspectCreateController extends TestInspectController {
         super.activate();
         this.service.getTestInspectCreateSetup(this.domain).then(data => { this.thenSetupData(data) });
         this.userData = this.dataService.getUser().getUserData();
+        if (this.userData.serials.length === 0) {
+            angular.element("#serialButton").addClass("invisible");            
+        };
         this.getStandardRemarkGridAndData();
         this.setupAttachBars(this.instructionAttachSettings);
         this.setupAttachBars(this.resultAttachSettings);
@@ -157,6 +162,7 @@ class TestInspectCreateController extends TestInspectController {
         } else {
             this.componentDetails = data.componentDetails;
         }
+        debugger;
         if (data.selectedSerials && data.selectedSerials.length > 1) {
             this.serialsCount = data.selectedSerials.length;
         } else {
@@ -455,6 +461,9 @@ class TestInspectCreateController extends TestInspectController {
     clickCancelSN() {
         $log.info("clickCancelSN");
         angular.element('#selectSerials').modal('hide');
+    }
+    onclickAllSerialNumbersSN() {
+
     }
     clickSubmitSN() {
         $log.info("clickSubmitSN");
