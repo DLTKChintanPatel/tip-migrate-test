@@ -15,8 +15,7 @@ class IpInspectionListController extends IpInspectionController {
         this.gridInstance = null;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
-        this.showOnHoldMessage = false; 
-        this.selectedPartOnHold = null;        
+        this.onHold = false; 
         
         this.isSerialized = super.getUser().getIsSerialized();
 
@@ -87,9 +86,6 @@ class IpInspectionListController extends IpInspectionController {
             },
             rowAlternationEnabled: true,
             onRowClick: (e) => {
-                let onHold = e.data.partIsOnHold === "T";
-             //   this.allSerialsHaveInspections = onHold;
-                this.showOnHoldMessage = onHold;
                 if (!onHold)
                     this.navToIpInspectionDetail(e.data, false);
             },
@@ -108,7 +104,7 @@ class IpInspectionListController extends IpInspectionController {
                     return this.dataService.getGridLayout(super.getUser(), 'ipinspectionlist');
                 },
                 customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectionlist',e)                    ;
+                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectionlist',e);
                 }
             },
             paging: {
@@ -119,7 +115,7 @@ class IpInspectionListController extends IpInspectionController {
                 var data = selectedItems.selectedRowsData[0];
                 this.selectedPartNumber = data.partNumber;
                 this.selectedDescription = data.partDesc;
-                this.selectedPartOnHold = data.partIsOnHold === "T";
+                this.onHold = data.partIsOnHold === "T";
             },
             wordWrapEnabled: true
         };
