@@ -106,6 +106,7 @@ class TestInspectCreateController extends TestInspectController {
         this.defectCodeDesc = null;
         this.standardRemarkModalValue = null;       
         this.standardRemarkGridConfiguration = null;
+        this.tiToolUsageGridConfiguration = null;
         this.isRetest = false;
         this.inpsectImage = TRANSPARENT_IMAGE;
         this.recordIsViewOnly = false;
@@ -147,6 +148,7 @@ class TestInspectCreateController extends TestInspectController {
         this.setupAttachBars(this.instructionAttachSettings);
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);
+        this.getTIRecordToolsGridSettings();
     }
     thenSetupData(data){
         this.dataObject = data;
@@ -262,6 +264,7 @@ class TestInspectCreateController extends TestInspectController {
     grid(){
         return $("#gridContainer").dxDataGrid('instance');
     }
+
     setQueryParms(data) {
         return angular.merge({}, super.getUser().getUserData(), data);
     }
@@ -323,7 +326,7 @@ class TestInspectCreateController extends TestInspectController {
             this.grid().saveEditData();
         }
     }
-    
+
     // Standard Remarks functions
     renderStandardRemarkGrid() {
         var gridConfig = {
@@ -383,6 +386,7 @@ class TestInspectCreateController extends TestInspectController {
         return this.standardRemarkGridConfiguration;
     }
 
+    //settings that need the selected defect for correct calculations
     setVisibleComponent(selectedDefect){
         let compDefect = false;
         if (selectedDefect){
@@ -509,6 +513,52 @@ class TestInspectCreateController extends TestInspectController {
     }
     clickSubmitBOMRevition() {
         $log.info("clickSubmitBOMRevition");
+    }
+
+    // Record Tools events/functions
+    deleteTool(){
+        let rows = angular.element('#tiToolUsageGridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let toolRow = rows[0];
+        if (toolRow) {
+           // this.ipDetailService.deleteTool(toolRow.toolNum, this.criteriaToolUsageData, this.ipToolUsageData);
+        }
+    }
+    addTool(){ //Validate entered Tool Number and save.
+        if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
+            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+          //  this.validateAndSaveToolNumberEntry();
+        }
+    }
+    tiRecordToolsClick() {  
+        //JPC 8/18/16 ID#31946
+        //Filter by current criteria.
+  //      let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+  //      let currRow = rows[0];
+  //      this.criteriaToolUsageData = this.ipToolUsageData.filter(row => {
+  //          return (row.critCode === currRow.critCode) && (row.critSn === currRow.critSN) && (row.critType === currRow.critType);
+  //      });
+        $log.info("criteriaToolUsageData", this.criteriaToolUsageData);
+        //modal is already launched by button click.
+    }        
+    getTIRecordToolsGridSettings(){
+        $log.info('TestInspectCreateController.getTIRecordToolsGridSettings()');
+
+        this.tiToolUsageGridConfiguration = this.service.renderIPRecordToolsGrid(super.getUser());
+        //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
+        //focus on the window is shown instead of using auto focus in the html
+        $('#ipRecordTools').on('shown.bs.modal', function () {
+           $('#txtToolNumber').focus();
+           $('#ipToolUsageGridContainer').dxDataGrid('instance').option('height',300);
+        });
+        //mwi 4/15/2016 #31946 - if we are in the tool number text box, we want to tab (keyCode 9) and enter (keyCode 13)
+        //keys to process the tool number entered in the text box
+        $(document).delegate('#txtToolNumber', 'keydown', (e) => {
+            var keyCode = e.keyCode || e.which;
+            if (keyCode == 9 || keyCode == 13) {
+                e.preventDefault(); //stops the tab key from moving to the next field
+                this.addTool();
+            }
+        });
     }
 }
 
