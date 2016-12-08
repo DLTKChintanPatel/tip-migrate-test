@@ -170,6 +170,9 @@ class PartReplacementController extends ComponentController {
                 console.log('getllPnByllSn ', data);
                 if(data.partNumber){
                     this.removedPn = data.partNumber;
+                    if(this.ulSn != "" && this.ulPn != "" && this.removedSn != "" && this.removedPn != ""){
+                        this.getRecordToChangePart();
+                    }
                 }else{
                     this.userMessage = "Invalid serial number.";
                     angular.element('#userMessage').modal('show');
