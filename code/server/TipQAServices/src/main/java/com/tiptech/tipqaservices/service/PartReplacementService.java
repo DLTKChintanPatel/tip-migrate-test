@@ -85,11 +85,11 @@ public class PartReplacementService {
             response.setMessage("1"); //One record found
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             Object resultObj[] = queryResult.get(0);
-            String ulSerialNumber = (String) (resultObj[0]);
-            String ulPartNumber = (String) (resultObj[1]);
-            String llSerialNumber = (String) (resultObj[2]);
-            String llPartNumber = (String) (resultObj[3]);
-            BigDecimal llPk = ((BigDecimal) (resultObj[4]));
+            String ulSerialNumber = (String) (resultObj[3]);
+            String ulPartNumber = (String) (resultObj[2]);
+            String llSerialNumber = (String) (resultObj[6]);
+            String llPartNumber = (String) (resultObj[5]);
+            BigDecimal llPk = ((BigDecimal) (resultObj[7]));
             response.setUlSerialNumber(ulSerialNumber);
             response.setUlPartNumber(ulPartNumber);
             response.setLlSerialNumber(llSerialNumber);

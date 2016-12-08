@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController(value = "ViewConfigurationController")
 public class ViewConfigurationController {
     
-    final static Logger logger = LogManager.getLogger(FindPersonOrApprGrpController.class);
+    final static Logger logger = LogManager.getLogger(ViewConfigurationController.class);
     
     @Autowired
     VeiwConfigurationService viewConfigurationService;
