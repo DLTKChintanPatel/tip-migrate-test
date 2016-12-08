@@ -2,6 +2,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ItemMasterHoldDAO;
 import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
@@ -9,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectValidationDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -18,6 +20,7 @@ import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.TestInspectValidationDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationResponseDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.sql.SQLException;
@@ -56,6 +59,9 @@ public class TestInspectValidateService{
 
     @Autowired
     TestInspectValidationDAO testInspectValidationDAO;
+    
+    @Autowired
+    DefectCodesDAO defectCodesDAO;
 
     public TestInspectValidationResponseDTO validateTestInspect(TestInspectValidationRequestDTO requestDTO) throws SQLException{
         TestInspectValidationResponseDTO response = new TestInspectValidationResponseDTO();
@@ -145,7 +151,7 @@ public class TestInspectValidateService{
         return response;
     }
 
-    public TestInspectValidationDTO checkFailureNc(String partNumber, String operationCode, String businessUnit, String masterBusinessUnit, List<String> serialNums, List<TestInspectComponentsDTO> components){
+    public TestInspectValidationDTO checkFailureNc(String partNumber, String operationCode, String businessUnit, String masterBusinessUnit, List<String> serialNums, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList){
         GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnit, masterBusinessUnit);
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         TestInspectValidationDTO resultDTO;
@@ -169,7 +175,8 @@ public class TestInspectValidateService{
         }
 
         if(responseDTO.isIsSuccessful() && "T".equals(gBusinessUnit.getActivateExcessiveDelidding())){
-            resultDTO = forceExcessiveDeliddingNC(partNumber, operationCode, businessUnit, masterBusinessUnit, gItemMaster.getExcessiveDeliddingLimit(), serialNums, components);
+            //resultDTO = forceExcessiveDeliddingNC(partNumber, operationCode, businessUnit, masterBusinessUnit, gItemMaster.getExcessiveDeliddingLimit(), serialNums, components);
+            resultDTO = forceExcessiveDeliddingNC(partNumber, operationCode, businessUnit, masterBusinessUnit, gItemMaster.getExcessiveDeliddingLimit(), serialNums, components, defectCodeList);
             if(!resultDTO.isIsSuccessful()){
                 responseDTO.setIsSuccessful(false);
                 responseDTO.setMessage(resultDTO.getMessage());
@@ -341,4 +348,37 @@ public class TestInspectValidateService{
 
         return responseDTO;
     }
+    
+    public DefectCodeDTO getDefectCodeFromList(List<DefectCodeDTO> defectCodes, String value)  {
+        if (isNull(defectCodes)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodes, List.class));
+        }
+        
+        for (DefectCodeDTO defectCodeDTO : defectCodes) {
+            if (value.equals(defectCodeDTO.getDefectCode())) {
+                return defectCodeDTO;
+            }
+        }
+        return null;
+    }
+    
+    public List<DefectCodeDTO> getDefectCodeList (String businessUnit, String masterBusinessUnit, List<TestInspectComponentsDTO> components) {
+        List<DefectCodeDTO> resultList = new ArrayList();
+        DefectCodeDTO defectCodeDTO;
+  
+        for (TestInspectComponentsDTO component : components) {
+            defectCodeDTO = getDefectCodeFromList(resultList, component.getDefectCode());
+            if (defectCodeDTO == null) {
+                GDefectCodes getDefectCode = defectCodesDAO.getDefectCode("SN", component.getDefectCode(), businessUnit, masterBusinessUnit);
+
+                if (getDefectCode != null) {
+                    defectCodeDTO = new DefectCodeDTO();
+                    //.. assign gDefectCode values to defectCodeDTO .. via assign method in DTO?
+                    //resultList.append(defectCodeDTO);  
+                }
+            }
+        }
+        return resultList;
+    }
+    
 }
