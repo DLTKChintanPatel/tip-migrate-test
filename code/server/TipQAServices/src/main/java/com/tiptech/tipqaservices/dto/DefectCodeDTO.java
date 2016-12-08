@@ -4,8 +4,6 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
-@Transactional
 public class DefectCodeDTO{
     private Long gDefectCodesPk;
     private String defectCode;
