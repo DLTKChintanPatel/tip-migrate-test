@@ -24,7 +24,7 @@ public class WOTIRecordsDTO {
     private Long dateCodeQuantity;
     private Long defectQty;
     private String defectnum;
-    private String retestInsp;
+    private Boolean retestInsp;
     private String operation;
     private Long stepOrder;
     private Long stepOrderSub;
@@ -51,7 +51,7 @@ public class WOTIRecordsDTO {
         this.dateCodeQuantity = queryResponse[2] != null ? ((BigDecimal)queryResponse[2]).longValueExact() : null;
         this.defectQty = queryResponse[3] != null ? ((BigDecimal)queryResponse[3]).longValueExact() : null;
         this.defectnum = (String) queryResponse[4];
-        this.retestInsp = (String)queryResponse[5];
+        this.retestInsp = "T".equals((String)queryResponse[5]);
         this.operation = (String)queryResponse[6];
         this.stepOrder = queryResponse[7] != null ? ((BigDecimal)queryResponse[7]).longValueExact() : null;
         this.stepOrderSub = queryResponse[8] != null ? ((BigDecimal)queryResponse[8]).longValueExact() : null;
@@ -92,6 +92,14 @@ public class WOTIRecordsDTO {
         this.defectQty = defectQty;
     }
 
+    public Boolean getRetestInsp() {
+        return retestInsp;
+    }
+
+    public void setRetestInsp(Boolean retestInsp) {
+        this.retestInsp = retestInsp;
+    }
+    
     public String getDefectnum() {
         return defectnum;
     }
@@ -147,5 +155,4 @@ public class WOTIRecordsDTO {
     public void setOperationMethod(String operationMethod) {
         this.operationMethod = operationMethod;
     }
-
 }
