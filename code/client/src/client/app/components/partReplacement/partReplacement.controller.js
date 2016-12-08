@@ -35,7 +35,7 @@ class PartReplacementController extends ComponentController {
             this.replacementSn = "";
             this.replacementPn = "";
             this.llPk = "";
-            $element.trigger('CLOSE_PART_REPLACEMENT', {});
+            // $element.trigger('CLOSE_PART_REPLACEMENT', {});
         }
         this.objectToUpdate = {};
         this.activate();
@@ -75,7 +75,7 @@ class PartReplacementController extends ComponentController {
                 //     }
                     
                 // }
-                if(this.ulSn != "" && this.ulPn != "" && this.removedSn != "" && this.removedPn != ""){
+                if(this.ulSn != "" && this.ulPn != "" && this.removedSn != "" && this.removedPn != "" && this.llPk ==''){
                     this.getRecordToChangePart();
                 }
             }
@@ -125,14 +125,25 @@ class PartReplacementController extends ComponentController {
                         };
             if(this.ulSn == '' || this.ulPn == '' || this.removedSn == '' || this.removedPn == '' || this.llPk == '' || this.replacementSn == '' || this.replacementPn == ''){
                 if(operation == 'view'){
-                    this.navToTCDetailConfig();
+                    if(this.replacementSn != '' || this.replacementPn != ''){
+                        if(this.removedPn.toUpperCase() != this.replacementPn.toUpperCase()){
+                            this.showMessage("Removed unit and replacement unit's part number does not match.");
+                        }else{
+                            this.showMessage("Invalid data. Please fill all fields");
+                        }
+                    }else{ 
+                        this.navToTCDetailConfig();
+                    }
                 }else{
-                    this.closePartReplacement();
+                    if(this.removedPn.toUpperCase() != this.replacementPn.toUpperCase()){
+                        this.showMessage("Removed unit and replacement unit's part number does not match.");
+                    }else{
+                        this.showMessage("Invalid data. Please fill all fields");
+                    }
                 }
             }else{
                 if(this.removedPn.toUpperCase() != this.replacementPn.toUpperCase()){
-                    this.userMessage = "Removed unit and replacement unit's part number does not match.";
-                    angular.element('#userMessage').modal('show');
+                    this.showMessage("Removed unit and replacement unit's part number does not match.");
                 }else{
                     this.dataService.updateRecordToChangePart(request).then(result => { 
                         let data = result.data;
@@ -178,6 +189,9 @@ class PartReplacementController extends ComponentController {
                 console.log('getPnBySn ', data);
                 if(data.partNumber){
                     this.ulPn = data.partNumber;
+                    if(this.ulSn != "" && this.ulPn != "" && this.removedSn != "" && this.removedPn != ""){
+                        this.getRecordToChangePart();
+                    }
                 }else{
                     this.userMessage = "Invalid serial number.";
                     angular.element('#userMessage').modal('show');
@@ -205,6 +219,11 @@ class PartReplacementController extends ComponentController {
 
             $("#ulSn").focus(); 
         };
+
+        showMessage(message){
+            this.userMessage = message;
+            angular.element('#userMessage').modal('show');
+        }
 
         clickHideMessage(){
             angular.element('#userMessage').modal('hide');
