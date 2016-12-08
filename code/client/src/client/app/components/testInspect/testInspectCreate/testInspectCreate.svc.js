@@ -75,7 +75,7 @@ class testInspectCreateService {
                         displayExpr: 'defectCode'
                 },
                 caption: 'Defect Code',
-                cellTemplate: function (container, options) {  //Hide for non complete row  #32371
+                cellTemplate: function (container, options) {  
                     container[0].innerText = options.data.defectCode;
                 }      
             }, {
@@ -86,11 +86,17 @@ class testInspectCreateService {
             }, {
                 alignment: "center",
                 dataField: 'refDesignator',
-                caption: 'Ref Designator'
+                caption: 'Ref Designator',
+                cellTemplate: function (container, options) { 
+                    container[0].innerText = (options.data.refDesignator) ? options.data.refDesignator.toUpperCase() : "";
+                } 
             }, {
                 alignment: "center",
                 dataField: 'partNumber',
-                caption: 'Part Number'
+                caption: 'Part Number',
+                cellTemplate: function (container, options) {  
+                    container[0].innerText = (options.data.partNumber) ? options.data.partNumber.toUpperCase() : "";
+                } 
             }, {
                 alignment: "center",
                 dataField: 'ncRequired',
@@ -108,19 +114,31 @@ class testInspectCreateService {
             }, {
                 alignment: "center",
                 dataField: 'serialNumber',
-                caption: 'Serial Number'
+                caption: 'Serial Number',
+                cellTemplate: function (container, options) { 
+                    container[0].innerText = (options.data.serialNumber) ? options.data.serialNumber.toUpperCase() : "";
+                } 
             }, {
                 alignment: "center",
                 dataField: 'lotCode',
-                caption: 'Lot Code'
+                caption: 'Lot Code',
+                cellTemplate: function (container, options) {  
+                    container[0].innerText = (options.data.lotCode) ? options.data.lotCode.toUpperCase() : "";
+                } 
             }, {
                 alignment: "center",
                 dataField: 'heatCode',
-                caption: 'Heat Code'
+                caption: 'Heat Code',
+                cellTemplate: function (container, options) { 
+                    container[0].innerText = (options.data.heatCode) ? options.data.heatCode.toUpperCase() : "";
+                } 
             }, {
                 alignment: "center",
                 dataField: 'dateCode',
-                caption: 'Date Code'
+                caption: 'Date Code',
+                cellTemplate: function (container, options) {  
+                    container[0].innerText = (options.data.dateCode) ? options.data.dateCode.toUpperCase() : "";
+                } 
             }
         ];
     }
