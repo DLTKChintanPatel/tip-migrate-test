@@ -3,8 +3,6 @@ package com.tiptech.tipqaservices.dto;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
-@Transactional
 public class DefectCodeDTO{
     private long gDefectCodesPk;
     private String defectCode;
