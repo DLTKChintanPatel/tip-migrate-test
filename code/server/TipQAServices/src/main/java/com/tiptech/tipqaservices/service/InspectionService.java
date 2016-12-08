@@ -42,7 +42,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
-import com.tiptech.tipqaservices.dto.DefectCodeDTO;
+import com.tiptech.tipqaservices.dto.DefectCodeSubsetDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
@@ -222,15 +222,15 @@ public class InspectionService {
                         ipTypeDBObj.getUseDefectLocRel(),
                         inspectionResponseDTO.getProcessCodeList());  //mob 10/4/2016 #33271
 
-        List<DefectCodeDTO> defectCodeDTOList = new ArrayList();
+        List<DefectCodeSubsetDTO> defectCodeSubsetDTOList = new ArrayList();
         for (GDefectCodes dto : gDefectCodeList) {
-            DefectCodeDTO defectCodeDTO = new DefectCodeDTO();
-            defectCodeDTO.setBusinessUnit(dto.getBusinessUnit());
-            defectCodeDTO.setDefectCode(dto.getDefectCode());
-            defectCodeDTO.setDefLongDesc(dto.getDefLongDesc());
-            defectCodeDTOList.add(defectCodeDTO);
+            DefectCodeSubsetDTO defectCodeSubsetDTO = new DefectCodeSubsetDTO();
+            defectCodeSubsetDTO.setBusinessUnit(dto.getBusinessUnit());
+            defectCodeSubsetDTO.setDefectCode(dto.getDefectCode());
+            defectCodeSubsetDTO.setDefLongDesc(dto.getDefLongDesc());
+            defectCodeSubsetDTOList.add(defectCodeSubsetDTO);
         }
-        inspectionResponseDTO.setDefectCodeList(defectCodeDTOList);
+        inspectionResponseDTO.setDefectCodeList(defectCodeSubsetDTOList);
 
         String allowIpUseCriteriaStatus = inspectionListingRequestDTO.getConsolidatedSecurityGroup().getAllowIpUseCriteriaStatus();
         List<GOperationStatus> gOperationStatusList
