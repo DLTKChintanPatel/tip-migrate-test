@@ -194,12 +194,7 @@ class TestInspectCreateController extends TestInspectController {
     }
 
     getGridConfiguration() {
-         $log.info('getGridConfiguration');
-        /*var lookups = {
-                dataSource: this.dataObject.defectCodeList,
-                valueExpr: 'defectCode',
-                displayExpr: 'defectCode'
-        };*/
+        $log.info('getGridConfiguration');
         let data = this.dataObject.defectCodeList;
 
         let gridConfiguration = {
@@ -219,10 +214,11 @@ class TestInspectCreateController extends TestInspectController {
                 $log.info('onEditingStart');
                 let keys = this.grid().getSelectedRowKeys();
                 if (keys[0] !== e.key){
-                    this.grid().selectRows(e.key);
-                    this.grid().saveEditData();
+                    this.saveGridRowChanges();
                 }
-               //debugger;             
+                if (e.key && keys[0] !== e.key){
+                    this.grid().selectRows(e.key);
+                }
             },
             selection: { mode: 'single' },
             paging: {
@@ -287,17 +283,65 @@ class TestInspectCreateController extends TestInspectController {
     setQueryParms(data) {
         return angular.merge({}, super.getUser().getUserData(), data);
     }
-    newRowItem(toCopy){
+    newCopiedItem(toCopy){
         this.uniqueId += 1;
         let newCopy = angular.copy(toCopy);
         newCopy.uniqueId = this.uniqueId;
         return newCopy;
     }
+    addRowToGrid(item){
+        this.dataObject.component.push(item);
+        this.grid().clearSelection();
+        let pageNum = Math.ceil(this.dataObject.component.length / this.grid().pageSize()) -1;
+        this.grid().pageIndex(pageNum);
+        this.grid().selectRows(this.grid().keyOf(item));
+    }
+    defectToCase(item){
+        if (item.refDesignator){
+            item.refDesignator = item.refDesignator.toUpperCase();
+        }
+        if (item.partNumber){
+            item.partNumber = item.partNumber.toUpperCase();
+        }
+        if (item.serialNumber){
+            item.serialNumber = item.serialNumber.toUpperCase();
+        }
+        if (item.lotCode){
+            item.lotCode = item.lotCode.toUpperCase();
+        }
+        if (item.heatCode){
+            item.heatCode = item.heatCode.toUpperCase();
+        }
+        if (item.dateCode){
+            item.dateCode = item.dateCode.toUpperCase();
+        }
+        if (item.supplier){
+            item.supplier = item.supplier.toUpperCase();
+        }
+        if (item.traceCode){
+            item.traceCode = item.traceCode.toUpperCase();
+        }
+        if (item.siteCode){
+            item.siteCode = item.siteCode.toUpperCase();
+        }
+        if (item.operatorResponsible){
+            item.operatorResponsible = item.operatorResponsible.toLowerCase();
+        }
+    }
     saveResultAttachments(attachmentGrp) {
         $log.info('saveResultAttachments');
         this.dataObject.resultAttachmentGrp = attachmentGrp;
     }
-
+    saveGridRowChanges(){
+        //First save puts the data into the grid object 2nd save happens after any case changes are made.
+        this.grid().saveEditData();
+        let keys = this.grid().getSelectedRowKeys();
+        if (keys[0]){
+            this.defectToCase(keys[0])
+            this.grid().saveEditData();
+        }
+    }
+    
     // Standard Remarks functions
     renderStandardRemarkGrid() {
         var gridConfig = {
@@ -414,23 +458,16 @@ class TestInspectCreateController extends TestInspectController {
     }
     copyDefectButtonClick() {
         $log.info("copyDefectButtonClick");
-        this.grid().saveEditData();
-
+        this.saveGridRowChanges();
         let keys = this.grid().getSelectedRowKeys();
         if (keys[0]){
-            let copiedDefect = this.newRowItem(keys[0]);
-            this.dataObject.component.push(copiedDefect);
-            this.grid().clearSelection();
-            this.grid().selectRows(this.grid().keyOf(copiedDefect));
+            this.addRowToGrid(this.newCopiedItem(keys[0]));
         }
     }
     clickDefectPlus() {
         $log.info("clickDefectPlus");
-        this.grid().saveEditData();
-        let newDefect = this.newRowItem(this.componentItem);
-        this.dataObject.component.push(newDefect);
-        this.grid().clearSelection();
-        this.grid().selectRows(this.grid().keyOf(newDefect));
+        this.saveGridRowChanges();
+        this.addRowToGrid( this.newCopiedItem(this.componentItem));
     }
     clickDefectMinus() {
         $log.info("clickDefectMinus");
