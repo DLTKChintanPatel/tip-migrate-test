@@ -314,7 +314,8 @@ class WostatusController extends ComponentController {
             },{
                 alignment: "center",
                 dataField: 'retestInsp',
-                caption: 'Reinspection'
+                caption: 'Reinspection',
+                dataType: 'boolean'
             },{
                 alignment: "center",
                 dataField: 'operation',
