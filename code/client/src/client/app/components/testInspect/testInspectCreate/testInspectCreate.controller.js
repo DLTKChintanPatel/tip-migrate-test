@@ -20,8 +20,18 @@ class TestInspectCreateController extends TestInspectController {
         this.initAttachSettingsObjects();
         this.initValidationObject();
         this.initMiscProperties();
+        this.initSerialNumbersProperties();
+
+        this.hasSerials = true;
 
         this.activate();
+    }
+    initSerialNumbersProperties() {
+        this.pageSize = 50;
+        this.currentPage = 0;
+        this.allSelected = false;
+        this.allowSubmit = false;  
+        this.serialNumberList = null;        
     }
     initShowHideFlags(){
         //Show/Hide flags
@@ -163,7 +173,15 @@ class TestInspectCreateController extends TestInspectController {
             this.serialsCount = data.selectedSerials.length;
         } else {
             this.serialsCount = data.gWorkOrders.orderQty;
+            angular.element("#serialButton").addClass("invisible"); 
         }
+        this.serialNumberList = lodash.map(data.selectedSerials, function(serialNumber) {
+            return { SerialNumber: serialNumber, Selected: false };
+        });
+        if (serialNumbers && angular.isArray(serialNumbers) && serialNumbers.length == 1) {
+            this.onclickAllSerialNumbers();
+            this.clickSubmit();    
+        }; 
         this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
         this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
         this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
@@ -493,13 +511,36 @@ class TestInspectCreateController extends TestInspectController {
         this.setStandardButton(tempCode);
     }
     // Serials Screen events
+    numberOfPages() {
+        $log.info('number of pages in serial number dialog called');
+        return Math.ceil(this.serialNumberList.length / this.pageSize);
+    }
     clickCancelSN() {
         $log.info("clickCancelSN");
         angular.element('#selectSerials').modal('hide');
     }
+    onclickAllSerialNumbers() {
+        $log.info('Select All Numbers Onclick');
+        var toggle = !this.allSelected;
+        this.allSelected = toggle;
+        this.allowSubmit = toggle;
+        this.serialNumberList.forEach(function(element) {
+            element.Selected = toggle;
+        }, this);
+    }
+    clickSNSelected() {
+        this.allowSubmit = this.serialNumberList.some(element => element.Selected);
+    }
     clickSubmitSN() {
         $log.info("clickSubmitSN");
+        if (this.allowSubmit) {  
+            const selectedSerialNumbers = lodash.filter(
+                this.serialNumberList,
+                function (serialNumber) { return serialNumber.Selected });
+            this.navigateToCreate(null, null, selectedSerialNumbers, null);
+        }
     }
+    // end serial number screen events
     clickCancelBOMRef() {
         $log.info("clickCancelBOMRef");
         angular.element('#tiBomRefDes').modal('hide');
