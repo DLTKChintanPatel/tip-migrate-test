@@ -35,7 +35,7 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
                  $state.go('app.traceableconfiguration.tcdetail', { data: this.tcdata });
             }
             else{
-                $state.go('app.partreplacement');
+                $state.go('app.partreplacement', {}, { reload: 'app.partreplacement' });
             }
         }
 

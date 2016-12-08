@@ -28,6 +28,13 @@ class PartReplacementController extends ComponentController {
         $("#tc").addClass("active");
         $("#woList").removeClass("active");
         this.closePartReplacement  = () =>{
+            this.ulPn = "";
+            this.ulSn = "";
+            this.removedPn = "";
+            this.removedSn = "";
+            this.replacementSn = "";
+            this.replacementPn = "";
+            this.llPk = "";
             $element.trigger('CLOSE_PART_REPLACEMENT', {});
         }
         this.objectToUpdate = {};
@@ -47,6 +54,13 @@ class PartReplacementController extends ComponentController {
              serialNumber: this.ulSn.toUpperCase(),
              businessUnit: this.dataService.getUser().getUserData().businessUnit
             }];
+            this.ulPn = "";
+            this.ulSn = "";
+            this.removedPn = "";
+            this.removedSn = "";
+            this.replacementSn = "";
+            this.replacementPn = "";
+            this.llPk = "";
             this.$state.go("app.traceableconfiguration.tcdetailconfiguration",{data: params});
          }
      }
