@@ -55,25 +55,6 @@ public class TestInspectValidationDAO {
         return response;
     }
 
-    public Boolean countDefectIfExecssiveDelidding(String defectCode, String businessUnit, String masterBusinessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder(256);
-        
-        sql.append("select * from G_DEFECT_CODES \n");
-        sql.append("where (DEFECT_CODE = :defectCode) \n");
-        sql.append("and (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit)) \n");
-        sql.append("and (APPLIES_TO_SN = 'T') \n");
-        sql.append("and (USE_FOR_EXCESSIVE_DELIDDING = 'T') \n");
-        sql.append("and (R_STATUS = 'A') \n");
-        
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("defectCode", defectCode);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
-        
-        return !query.list().isEmpty();
-    }
-
     public Long getDeliddingDefectCount(String partNumber, String serialnum, String refDesig, String businessUnit, String masterBusinessUnit){
         Long response = null;
         Session session = sessionFactory.getCurrentSession();
@@ -118,23 +99,6 @@ public class TestInspectValidationDAO {
         }
         
         return response;
-    }
-
-    public Boolean countDefectIfExecssiveRework(String defectCode, String businessUnit, String masterBusinessUnit){
-        StringBuilder sql = new StringBuilder(256);
-        sql.append("select * from G_DEFECT_CODES");
-        sql.append("where (DEFECT_CODE = :defectCode)");
-        sql.append("and (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit))");
-        sql.append("and (APPLIES_TO_SN = \"T\")");
-        sql.append("and (USE_FOR_EXCESSIVE_REWORK = \"T\")");
-        sql.append("and (R_STATUS = \"A\");");
-        
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("defectCode", defectCode);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
-        return !query.list().isEmpty();
     }
 
     public Long getReworkDefectCount(String partNumber, String serialnum, String refDesig, String businessUnit, String masterBusinessUnit){
