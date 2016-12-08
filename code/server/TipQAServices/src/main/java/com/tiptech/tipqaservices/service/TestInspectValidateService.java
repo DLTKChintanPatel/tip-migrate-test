@@ -176,7 +176,6 @@ public class TestInspectValidateService{
         }
 
         if(responseDTO.isIsSuccessful() && "T".equals(gBusinessUnit.getActivateExcessiveDelidding())){
-            //resultDTO = forceExcessiveDeliddingNC(partNumber, operationCode, businessUnit, masterBusinessUnit, gItemMaster.getExcessiveDeliddingLimit(), serialNums, components);
             resultDTO = forceExcessiveDeliddingNC(partNumber, operationCode, businessUnit, masterBusinessUnit, gItemMaster.getExcessiveDeliddingLimit(), serialNums, components, defectCodeList);
             if(!resultDTO.isIsSuccessful()){
                 responseDTO.setIsSuccessful(false);
@@ -186,7 +185,7 @@ public class TestInspectValidateService{
         }
 
         if(responseDTO.isIsSuccessful() && "T".equals(gBusinessUnit.getActivateExcessiveRework())){
-            resultDTO = forceExcessiveReworkNC(partNumber, operationCode, businessUnit, masterBusinessUnit, gItemMaster.getExcessiveDeliddingLimit(), serialNums, components);
+            resultDTO = forceExcessiveReworkNC(partNumber, operationCode, businessUnit, masterBusinessUnit, gItemMaster.getExcessiveDeliddingLimit(), serialNums, components, defectCodeList);
             if(!resultDTO.isIsSuccessful()){
                 responseDTO.setIsSuccessful(false);
                 responseDTO.setMessage(resultDTO.getMessage());
@@ -240,7 +239,7 @@ public class TestInspectValidateService{
         return responseDTO;
     }
 
-    public TestInspectValidationDTO forceExcessiveDeliddingNC(String partNumber, String operationCode, String businessUnit, String masterBusinessUnit, Long thresholdLimit, List<String> serialNums, List<TestInspectComponentsDTO> components){
+    public TestInspectValidationDTO ForceExcessiveDeliddingNC(String partNumber, String operationCode, String businessUnit, String masterBusinessUnit, Long thresholdLimit, List<String> serialNums, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList) {
         TestInspectValidationDTO responseDTO = new TestInspectValidationDTO();
 
         int counter = 0;
@@ -260,12 +259,13 @@ public class TestInspectValidateService{
             if(!refDesignators.contains(component.getRefDesignator())){
                 refDesignators.add(component.getRefDesignator());
 
-                if(testInspectValidationDAO.countDefectIfExecssiveDelidding(component.getDefectCode(), businessUnit, masterBusinessUnit)){
-                    defectCnt = 1;
-                }
-                else{
-                    defectCnt = 0;
-                }
+                //if(testInspectValidationDAO.countDefectIfExecssiveDelidding(component.getDefectCode(), businessUnit, masterBusinessUnit)){
+                //    defectCnt = 1;
+                //}
+                //else{
+                //    defectCnt = 0;
+                //}
+                defectCnt = testInspectValidationDAO.countDefectIfExecssiveDelidding(component.defectCode, defectCodeList);
 
                 for(String aSerialNum : serialNums){
                     defectCnt = defectCnt + testInspectValidationDAO.getDeliddingDefectCount(partNumber, aSerialNum, component.getRefDesignator(), businessUnit, masterBusinessUnit);
@@ -371,11 +371,8 @@ public class TestInspectValidateService{
             defectCodeDTO = getDefectCodeFromList(resultList, component.getDefectCode());
             if (defectCodeDTO == null) {
                 GDefectCodes getDefectCode = defectCodesDAO.getDefectCode("SN", component.getDefectCode(), businessUnit, masterBusinessUnit);
-
                 if (getDefectCode != null) {
-                    defectCodeDTO = new DefectCodeDTO();
-                    //.. assign gDefectCode values to defectCodeDTO .. via assign method in DTO?
-                    //resultList.append(defectCodeDTO);  
+                    resultList.add(new DefectCodeDTO(getDefectCode));  
                 }
             }
         }

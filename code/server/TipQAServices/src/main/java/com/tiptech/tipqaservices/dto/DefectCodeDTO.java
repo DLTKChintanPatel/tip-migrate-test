@@ -27,7 +27,26 @@ public class DefectCodeDTO{
     private String appliesToCh;
 
     public DefectCodeDTO(GDefectCodes gDefectCode){
-        
+        this.gDefectCodesPk = gDefectCode.getGDefectCodesPk();
+        this.defectCode = gDefectCode.getDefectCode();
+        this.defLongDesc = gDefectCode.getDefLongDesc();
+        this.rStatus = gDefectCode.getRStatus();
+        this.excludeFromDpm = gDefectCode.getExcludeFromDpm();
+        this.businessUnit = gDefectCode.getBusinessUnit();
+        this.appliesToFracas = gDefectCode.getAppliesToFracas();
+        this.appliesToNc = gDefectCode.getAppliesToNc();
+        this.appliesToSn = gDefectCode.getAppliesToSn();
+        this.forceFailChain = gDefectCode.getForceFailChain();
+        this.componentDefect = gDefectCode.getComponentDefect();
+        this.assembly = gDefectCode.getAssembly();
+        this.operErrorDefect = gDefectCode.getOperErrorDefect();
+        this.forceNcCreation = gDefectCode.getForceNcCreation();
+        this.appliesToSpr = gDefectCode.getAppliesToSpr();
+        this.useForExcessiveRework = gDefectCode.getUseForExcessiveRework();
+        this.useForExcessiveDelidding = gDefectCode.getUseForExcessiveDelidding();
+        this.appliesToIp = gDefectCode.getAppliesToIp();
+        this.forceCompDetails = gDefectCode.getForceCompDetails();
+        this.appliesToCh = gDefectCode.getAppliesToCh();
     }
     
     public Long getgDefectCodesPk(){
