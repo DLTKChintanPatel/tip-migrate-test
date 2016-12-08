@@ -503,7 +503,7 @@ public class ItemDAO extends BaseDAO {
                     ")\n" +
                     "\n" +
                     "select  \n" +
-                    "SN_LOWER_LEVEL_PK \n" +
+                    "* \n" +
                     "from \n" +
                     "THIS \n" +
                     "where COMPUTEDLEVEL = (select max(COMPUTEDLEVEL) from THIS)");
