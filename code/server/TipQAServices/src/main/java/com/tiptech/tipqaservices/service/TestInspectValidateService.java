@@ -2,22 +2,30 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ItemMasterHoldDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectValidationDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.DefectCodeDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationResponseDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.sql.SQLException;
@@ -56,8 +64,20 @@ public class TestInspectValidateService{
 
     @Autowired
     TestInspectValidationDAO testInspectValidationDAO;
+    
+    @Autowired
+    DefectCodesDAO defectCodesDAO;
+    
+    @Autowired
+    OperationDAO operationDAO;
+    
+    @Autowired
+    ValidationService validationService;
 
     public TestInspectValidationResponseDTO validateTestInspect(TestInspectValidationRequestDTO requestDTO) throws SQLException{
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, TestInspectValidationRequestDTO.class));
+        }
         TestInspectValidationResponseDTO response = new TestInspectValidationResponseDTO();
         response.setValidated(false);
         response.setAskToContinue(false);
@@ -106,21 +126,27 @@ public class TestInspectValidateService{
 
         // Perform some checks only if it's a failure/defect
         if(isSuccessful && !requestDTO.isIsPass()){
+            if(isNull(requestDTO.getComponents())){
+                throw new IllegalArgumentException(objToString(requestDTO, TestInspectValidationRequestDTO.class));
+            }
+            List<DefectCodeDTO> defectCodeList = getDefectCodeList(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents());
+            TestInspectValidationDTO resultComp = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList);
             TestInspectComponentsDTO testInspectComponentsDTO = requestDTO.getComponents().get(0);
-
-            if(isNull(testInspectComponentsDTO)){
-                throw new IllegalArgumentException(objToString(testInspectComponentsDTO, TestInspectComponentsDTO.class));
+            
+            if (!resultComp.getIsSuccessful()) {
+                message.append(resultComp.getMessage());
+                isSuccessful = false;
             }
             
-            if("0".equals(testInspectComponentsDTO.getDefectCode())){
+            if (!resultComp.getIsSuccessful()) {
+                message.append(resultComp.getMessage());
                 isSuccessful = false;
-                message.append("Defect Code 0 (Zero) cannot be used with a Fail.");
             }
 
             if(isSuccessful){
-                TestInspectValidationDTO resultNC = checkFailureNc(requestDTO.getPartNumber(), requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getSelectedSerials(), requestDTO.getComponents());
+                TestInspectValidationDTO resultNC = checkFailureNc(requestDTO.getPartNumber(), requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getSelectedSerials(), requestDTO.getComponents(), defectCodeList);
                 // if any of the NC checks failed, don't perform any further validations as we cannot continue
-                if(!resultNC.isIsSuccessful()){
+                if(!resultNC.getIsSuccessful()){
                     isSuccessful = false;
                 }
                 else{
@@ -128,24 +154,69 @@ public class TestInspectValidateService{
                 }
                 message.append(resultNC.getMessage());
             }
-        }
 
-        if(isSuccessful){
-            response.setValidated(true);
-            if(message.length() > 0){
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                response.setMessage(message.toString());
-                response.setAskToContinue(true);
+            if (isSuccessful) {
+                if ("T".equals(snSetup.getShowInspectionPartRev()) && isNullorEmpty(requestDTO.getInspectionPartRev())) {
+                    isSuccessful = false;
+                    message.append("Please enter a valid Inspection Part Revision before continuing");
+                }
             }
-        }
-        else{
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage(message.toString());
+
+            if (isSuccessful) { 
+                ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate());  
+                ResultAndMessage resultPair = validationService.validatePart(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), validation);
+                if (!resultPair.isSuccessful) {
+                      message.append(resultPair.message);
+                      isSuccessful = false;
+                }
+            }
+
+            if (isSuccessful) {
+                if ("F".equals(snSetup.getDisableCompDetails())) {
+                TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList);
+                    if (!validateDTO.getIsSuccessful()) {
+                        message.append(validateDTO.getMessage());
+                        isSuccessful = false;
+                    }
+                }
+            }
+
+            if (isSuccessful) {
+                GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+                if (("T".equals(gOperation.getReqToolUsage())) && (!"N".equals(snSetup.getToolNumbersEntered())) && (requestDTO.getToolNums().size() < gOperation.getMinToolsRequired())) {
+                    message.append("Warning. The Test / Inspection does not have the minimum number of tools recorded as required by the Operation Code (").append(gOperation.getMinToolsRequired()).append(" tools are required). ");
+                    if ("P".equals(snSetup.getToolNumbersEntered())) {
+                      isSuccessful = false;
+                    }
+                }
+            }
+
+            if (isSuccessful) {
+                response.setValidated(true);
+                if(message.length() > 0){
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    response.setMessage(message.toString());
+                    response.setAskToContinue(true);
+                }
+            }
+            else{
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(message.toString());
+            }
         }
         return response;
     }
 
-    public TestInspectValidationDTO checkFailureNc(String partNumber, String operationCode, String businessUnit, String masterBusinessUnit, List<String> serialNums, List<TestInspectComponentsDTO> components){
+    public TestInspectValidationDTO checkFailureNc(String partNumber, String operationCode, String businessUnit, String masterBusinessUnit, List<String> serialNums, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList){
+        if (isNull(serialNums)){
+            throw new IllegalArgumentException(DebugUtility.objToString(serialNums, List.class));
+        }
+        if (isNull(components)){
+            throw new IllegalArgumentException(DebugUtility.objToString(components, List.class));
+        }
+        if (isNull(defectCodeList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodeList, List.class));
+        }
         GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnit, masterBusinessUnit);
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         TestInspectValidationDTO resultDTO;
@@ -161,25 +232,25 @@ public class TestInspectValidateService{
 
         if("T".equals(gBusinessUnit.getActivateClassKLevelQa())){
             resultDTO = forceClassKQaNC(partNumber, operationCode, businessUnit, gItemMaster.getClassKDefectLimit(), serialNums, refDesignators);
-            if(!resultDTO.isIsSuccessful()){
+            if(!resultDTO.getIsSuccessful()){
                 responseDTO.setIsSuccessful(false);
                 responseDTO.setMessage(resultDTO.getMessage());
             }
             responseDTO.setCreateNc(resultDTO.isCreateNc());
         }
 
-        if(responseDTO.isIsSuccessful() && "T".equals(gBusinessUnit.getActivateExcessiveDelidding())){
-            resultDTO = forceExcessiveDeliddingNC(partNumber, operationCode, businessUnit, masterBusinessUnit, gItemMaster.getExcessiveDeliddingLimit(), serialNums, components);
-            if(!resultDTO.isIsSuccessful()){
+        if(responseDTO.getIsSuccessful() && "T".equals(gBusinessUnit.getActivateExcessiveDelidding())){
+            resultDTO = forceExcessiveDeliddingNC(partNumber, operationCode, businessUnit, masterBusinessUnit, gItemMaster.getExcessiveDeliddingLimit(), serialNums, components, defectCodeList);
+            if(!resultDTO.getIsSuccessful()){
                 responseDTO.setIsSuccessful(false);
                 responseDTO.setMessage(resultDTO.getMessage());
             }
             responseDTO.setCreateNc(resultDTO.isCreateNc());
         }
 
-        if(responseDTO.isIsSuccessful() && "T".equals(gBusinessUnit.getActivateExcessiveRework())){
-            resultDTO = forceExcessiveReworkNC(partNumber, operationCode, businessUnit, masterBusinessUnit, gItemMaster.getExcessiveDeliddingLimit(), serialNums, components);
-            if(!resultDTO.isIsSuccessful()){
+        if(responseDTO.getIsSuccessful() && "T".equals(gBusinessUnit.getActivateExcessiveRework())){
+            resultDTO = forceExcessiveReworkNC(partNumber, operationCode, businessUnit, masterBusinessUnit, gItemMaster.getExcessiveDeliddingLimit(), serialNums, components, defectCodeList);
+            if(!resultDTO.getIsSuccessful()){
                 responseDTO.setIsSuccessful(false);
                 responseDTO.setMessage(resultDTO.getMessage());
             }
@@ -190,6 +261,13 @@ public class TestInspectValidateService{
     }
 
     public TestInspectValidationDTO forceClassKQaNC(String partNumber, String operationCode, String businessUnit, Long thresholdLimit, List<String> serialNums, List<String> refDesignators){
+        if (isNull(serialNums)){
+            throw new IllegalArgumentException(DebugUtility.objToString(serialNums, List.class));
+        }
+        if (isNull(refDesignators)){
+            throw new IllegalArgumentException(DebugUtility.objToString(refDesignators, List.class));
+        }
+        
         TestInspectValidationDTO responseDTO = new TestInspectValidationDTO();
 
         int counter = 0;
@@ -197,8 +275,8 @@ public class TestInspectValidateService{
 
         StringBuilder strBuilder = new StringBuilder(100);
 
-        strBuilder.append("The Test / Inspection Operation cannot be completed for Operation Code " + operationCode + "\n");
-        strBuilder.append("and Part Number " + partNumber + " using multiple Serial Numbers and/or multiple Defect Lines. \n");
+        strBuilder.append("The Test / Inspection Operation cannot be completed for Operation Code ").append(operationCode).append("\n");
+        strBuilder.append("and Part Number ").append(partNumber).append(" using multiple Serial Numbers and/or multiple Defect Lines. \n");
         strBuilder.append("The Maximum Class 'K' Quality Assurance defect count has been reached for one or more \n");
         strBuilder.append("Part Number, Serial Number, Reference Designator combinations, and due to multiple Serial Numbers \n");
         strBuilder.append("meeting the need for Class 'K' Quality Assurance Nonconformances, you must perform a separate Test / Inspection \n");
@@ -209,7 +287,7 @@ public class TestInspectValidateService{
                 defectCnt = testInspectValidationDAO.getKClassDefectCount(partNumber, aSerialNum, aRefDesignator, businessUnit);
                 if(defectCnt >= thresholdLimit){
                     counter++;
-                    strBuilder.append("Serial Number: " + aSerialNum + " / Reference Designator: " + aRefDesignator + " \n");
+                    strBuilder.append("Serial Number: ").append(aSerialNum).append(" / Reference Designator: ").append(aRefDesignator).append(" \n");
                 }
             }
         }
@@ -232,7 +310,17 @@ public class TestInspectValidateService{
         return responseDTO;
     }
 
-    public TestInspectValidationDTO forceExcessiveDeliddingNC(String partNumber, String operationCode, String businessUnit, String masterBusinessUnit, Long thresholdLimit, List<String> serialNums, List<TestInspectComponentsDTO> components){
+    public TestInspectValidationDTO forceExcessiveDeliddingNC(String partNumber, String operationCode, String businessUnit, String masterBusinessUnit, Long thresholdLimit, List<String> serialNums, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList) {
+        if (isNull(serialNums)){
+            throw new IllegalArgumentException(DebugUtility.objToString(serialNums, List.class));
+        }
+        if (isNull(components)){
+            throw new IllegalArgumentException(DebugUtility.objToString(components, List.class));
+        }
+        if (isNull(defectCodeList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodeList, List.class));
+        }
+        
         TestInspectValidationDTO responseDTO = new TestInspectValidationDTO();
 
         int counter = 0;
@@ -240,8 +328,8 @@ public class TestInspectValidateService{
         List<String> refDesignators = new ArrayList<>();
 
         StringBuilder strBuilder = new StringBuilder(100);
-        strBuilder.append("The Test / Inspection Operation cannot be completed for Operation Code " + operationCode + "\n");
-        strBuilder.append("and Part Number " + partNumber + " using multiple Serial Numbers and/or multiple Defect Lines. \n");
+        strBuilder.append("The Test / Inspection Operation cannot be completed for Operation Code ").append(operationCode).append("\n");
+        strBuilder.append("and Part Number ").append(partNumber).append(" using multiple Serial Numbers and/or multiple Defect Lines. \n");
         strBuilder.append("The Maximum Excessive Delidding defect count has been reached for one or more \n");
         strBuilder.append("Part Number, Serial Number, Reference Designator combinations, and due to multiple Serial Numbers \n");
         strBuilder.append("meeting the need for Excessive Delidding Nonconformances, you must perform a separate Test / Inspection \n");
@@ -252,18 +340,13 @@ public class TestInspectValidateService{
             if(!refDesignators.contains(component.getRefDesignator())){
                 refDesignators.add(component.getRefDesignator());
 
-                if(testInspectValidationDAO.countDefectIfExecssiveDelidding(component.getDefectCode(), businessUnit, masterBusinessUnit)){
-                    defectCnt = 1;
-                }
-                else{
-                    defectCnt = 0;
-                }
+                defectCnt = countDefectIfExecssiveDelidding(component.getDefectCode(), defectCodeList);
 
                 for(String aSerialNum : serialNums){
                     defectCnt = defectCnt + testInspectValidationDAO.getDeliddingDefectCount(partNumber, aSerialNum, component.getRefDesignator(), businessUnit, masterBusinessUnit);
                     if(defectCnt >= thresholdLimit){
                         counter++;
-                        strBuilder.append("Serial Number: " + aSerialNum + " / Reference Designator: " + component.getRefDesignator() + " \n");
+                        strBuilder.append("Serial Number: ").append(aSerialNum).append(" / Reference Designator: ").append(component.getRefDesignator()).append(" \n");
                     }
                 }
             }
@@ -287,7 +370,17 @@ public class TestInspectValidateService{
         return responseDTO;
     }
 
-    public TestInspectValidationDTO forceExcessiveReworkNC(String partNumber, String operationCode, String businessUnit, String masterBusinessUnit, Long thresholdLimit, List<String> serialNums, List<TestInspectComponentsDTO> components){
+    public TestInspectValidationDTO forceExcessiveReworkNC(String partNumber, String operationCode, String businessUnit, String masterBusinessUnit, Long thresholdLimit, List<String> serialNums, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList) {
+        if (isNull(serialNums)){
+            throw new IllegalArgumentException(DebugUtility.objToString(serialNums, List.class));
+        }
+        if (isNull(components)){
+            throw new IllegalArgumentException(DebugUtility.objToString(components, List.class));
+        }
+        if (isNull(defectCodeList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodeList, List.class));
+        }
+        
         TestInspectValidationDTO responseDTO = new TestInspectValidationDTO();
 
         int counter = 0;
@@ -295,8 +388,8 @@ public class TestInspectValidateService{
         List<String> refDesignators = new ArrayList<>();
 
         StringBuilder strBuilder = new StringBuilder(100);
-        strBuilder.append("The Test / Inspection Operation cannot be completed for Operation Code " + operationCode + "\n");
-        strBuilder.append("and Part Number " + partNumber + " using multiple Serial Numbers and/or multiple Defect Lines. \n");
+        strBuilder.append("The Test / Inspection Operation cannot be completed for Operation Code ").append(operationCode).append("\n");
+        strBuilder.append("and Part Number ").append(partNumber).append(" using multiple Serial Numbers and/or multiple Defect Lines. \n");
         strBuilder.append("The Maximum Excessive Rework defect count has been reached for one or more \n");
         strBuilder.append("Part Number, Serial Number, Reference Designator combinations, and due to multiple Serial Numbers \n");
         strBuilder.append("meeting the need for Excessive Rework Nonconformances, you must perform a separate Test / Inspection \n");
@@ -307,18 +400,13 @@ public class TestInspectValidateService{
             if(!refDesignators.contains(component.getRefDesignator())){
                 refDesignators.add(component.getRefDesignator());
 
-                if(testInspectValidationDAO.countDefectIfExecssiveRework(component.getDefectCode(), businessUnit, masterBusinessUnit)){
-                    defectCnt = 1;
-                }
-                else{
-                    defectCnt = 0;
-                }
-
+                defectCnt = countDefectIfExecssiveRework(component.getDefectCode(), defectCodeList);
+                
                 for(String aSerialNum : serialNums){
                     defectCnt = defectCnt + testInspectValidationDAO.getReworkDefectCount(partNumber, aSerialNum, component.getRefDesignator(), businessUnit, masterBusinessUnit);
                     if(defectCnt >= thresholdLimit){
                         counter++;
-                        strBuilder.append("Serial Number: " + aSerialNum + " / Reference Designator: " + component.getRefDesignator() + " \n");
+                        strBuilder.append("Serial Number: ").append(aSerialNum).append(" / Reference Designator: ").append(component.getRefDesignator()).append(" \n");
                     }
                 }
             }
@@ -340,5 +428,137 @@ public class TestInspectValidateService{
         }
 
         return responseDTO;
+    }
+    
+    public DefectCodeDTO getDefectCodeFromList(List<DefectCodeDTO> defectCodes, String value)  {
+        if (isNull(defectCodes)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodes, List.class));
+        }
+        
+        for (DefectCodeDTO defectCodeDTO : defectCodes) {
+            if (value.equals(defectCodeDTO.getDefectCode())) {
+                return defectCodeDTO;
+            }
+        }
+        return null;
+    }
+    
+    public List<DefectCodeDTO> getDefectCodeList (String businessUnit, String masterBusinessUnit, List<TestInspectComponentsDTO> components) {
+        if (isNull(components)){
+            throw new IllegalArgumentException(DebugUtility.objToString(components, List.class));
+        }
+        
+        List<DefectCodeDTO> resultList = new ArrayList();
+        DefectCodeDTO defectCodeDTO;
+  
+        for (TestInspectComponentsDTO component : components) {
+            defectCodeDTO = getDefectCodeFromList(resultList, component.getDefectCode());
+            if (defectCodeDTO == null) {
+                GDefectCodes getDefectCode = defectCodesDAO.getDefectCode("SN", component.getDefectCode(), businessUnit, masterBusinessUnit);
+                if (getDefectCode != null) {
+                    resultList.add(new DefectCodeDTO(getDefectCode));  
+                }
+            }
+        }
+        return resultList;
+    }
+    
+    public int countDefectIfExecssiveDelidding(String defectCode, List<DefectCodeDTO> defectCodeList) {
+        if (isNull(defectCodeList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodeList, List.class));
+        }
+        
+        int result = 0;
+
+        DefectCodeDTO defectCodeDTO = getDefectCodeFromList(defectCodeList, defectCode);
+        if ((defectCodeDTO != null) && "T".equals(defectCodeDTO.getUseForExcessiveDelidding())) {
+            result = 1;
+        }
+        return result;
+    }
+    
+    public int countDefectIfExecssiveRework(String defectCode, List<DefectCodeDTO> defectCodeList) {
+        if (isNull(defectCodeList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodeList, List.class));
+        }
+        
+        int result = 0;
+
+        DefectCodeDTO defectCodeDTO = getDefectCodeFromList(defectCodeList, defectCode);
+        if ((defectCodeDTO != null) && "T".equals(defectCodeDTO.getUseForExcessiveRework())) {
+            result = 1;
+        }
+        return result;
+    }
+   
+    public TestInspectValidationDTO validComponentDetails(SnSetup snSetup, String businessUnit, String masterBusinessUnit, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList) {
+        if (isNull(components)){
+            throw new IllegalArgumentException(DebugUtility.objToString(components, List.class));
+        }
+        if (isNull(defectCodeList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodeList, List.class));
+        }
+        
+        TestInspectValidationDTO responseDTO = new TestInspectValidationDTO();  
+        StringBuilder message = new StringBuilder(100);
+        DefectCodeDTO defectCode;
+
+        if ("T".equals(snSetup.getDisableCompDetails())) {
+            responseDTO.setIsSuccessful(true);
+            return responseDTO;
+        }  
+
+        for (TestInspectComponentsDTO component : components) {
+            if (("0".equals(component.getDefectCode())) || ("".equals(component.getDefectCode()))) {
+                responseDTO.setIsSuccessful(false);
+                responseDTO.setMessage("Defect Code 0 (Zero) cannot be used with a Fail");
+                return responseDTO;
+            }
+
+            defectCode = getDefectCodeFromList(defectCodeList, component.getDefectCode());
+
+            if (forceComponentDataEntry(defectCode)) {
+                if (("".equals(component.getPartNumber())) || ("".equals(component.getRefDesignator()))) {
+                    responseDTO.setIsSuccessful(false);
+                    responseDTO.setMessage("If you have used a Component Type Defect Code and its " +
+                        "Force Entry of Component Parts Parameter is true, then you must enter both a " +
+                        "Component Part Number and a Component Reference Designator.");
+                    return responseDTO;
+                }
+
+                ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate()); 
+                ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
+                if (!resultPair.isSuccessful) {
+                    responseDTO.setMessage(resultPair.message);
+                    responseDTO.setIsSuccessful(false);
+                }
+                if (!"".equals(component.getSupplier())) {
+                    validation = ValidationType.fromString(snSetup.getSupplierValidate()); 
+                    resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
+                    if (!resultPair.isSuccessful) {
+                        responseDTO.setMessage(resultPair.message);
+                        responseDTO.setIsSuccessful(false);
+                    }
+                }
+                if (!resultPair.isSuccessful) {
+                    return responseDTO;
+                }
+            }
+        }
+        return responseDTO;
+    }
+    
+    public Boolean forceComponentDataEntry(DefectCodeDTO defectCode)  {
+        if (isNull(defectCode)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCode, DefectCodeDTO.class));
+        }
+        
+        Boolean result;
+        if (defectCode == null) {
+            result = false;
+        } else {
+            result = (("T".equals(defectCode.getComponentDefect())) && ("T".equals(defectCode.getForceCompDetails())));
+        }
+        return result;
     }
 }

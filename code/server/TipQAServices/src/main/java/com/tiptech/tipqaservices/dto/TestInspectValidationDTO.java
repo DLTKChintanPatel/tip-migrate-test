@@ -15,7 +15,7 @@ public class TestInspectValidationDTO extends BaseDTO{
         
     }
 
-    public boolean isIsSuccessful() {
+    public boolean getIsSuccessful() {
         return isSuccessful;
     }
 

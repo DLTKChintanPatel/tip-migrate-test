@@ -17,7 +17,9 @@ public class TestInspectValidationRequestDTO {
     private Boolean retestInsp;
     private String partNumber;
     private Boolean isPass;
-    
+    private String inspectionPartRev;
+    private List<String> toolNums;
+
     public List<String> getSelectedSerials() {
         return selectedSerials;
     }
@@ -104,6 +106,22 @@ public class TestInspectValidationRequestDTO {
 
     public void setIsPass(Boolean isPass){
         this.isPass = isPass;
+    }
+
+    public String getInspectionPartRev() {
+        return inspectionPartRev;
+    }
+
+    public void setInspectionPartRev(String inspectionPartRev) {
+        this.inspectionPartRev = inspectionPartRev;
+    }
+
+    public List<String> getToolNums() {
+        return toolNums;
+    }
+
+    public void setToolNums(List<String> toolNum) {
+        this.toolNums = toolNum;
     }
 
 }

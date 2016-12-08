@@ -1,11 +1,14 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,5 +41,22 @@ public class SupplierDAO extends BaseDAO {
         }
         return responseList;
     }
+    
+    public GVendor getSupplier(String supplier, String businessUnit, String masterBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(businessUnit);
+        businessUnitList.add(masterBusinessUnit);
+
+        Criteria cr = session.createCriteria(GVendor.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("VNumber", supplier));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        GVendor gVendor = (GVendor) cr.uniqueResult();
+        return gVendor;
+}
+
 
 }

@@ -2,7 +2,7 @@
 package com.tiptech.tipqaservices.dto;
 
 
-public class DefectCodeDTO {
+public class DefectCodeSubsetDTO {
     private String businessUnit;
     private String defectCode;
     private String defLongDesc;
