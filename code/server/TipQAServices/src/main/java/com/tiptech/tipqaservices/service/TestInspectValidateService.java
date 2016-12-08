@@ -208,6 +208,15 @@ public class TestInspectValidateService{
     }
 
     public TestInspectValidationDTO checkFailureNc(String partNumber, String operationCode, String businessUnit, String masterBusinessUnit, List<String> serialNums, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList){
+        if (isNull(serialNums)){
+            throw new IllegalArgumentException(DebugUtility.objToString(serialNums, List.class));
+        }
+        if (isNull(components)){
+            throw new IllegalArgumentException(DebugUtility.objToString(components, List.class));
+        }
+        if (isNull(defectCodeList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodeList, List.class));
+        }
         GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnit, masterBusinessUnit);
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         TestInspectValidationDTO resultDTO;
@@ -252,6 +261,13 @@ public class TestInspectValidateService{
     }
 
     public TestInspectValidationDTO forceClassKQaNC(String partNumber, String operationCode, String businessUnit, Long thresholdLimit, List<String> serialNums, List<String> refDesignators){
+        if (isNull(serialNums)){
+            throw new IllegalArgumentException(DebugUtility.objToString(serialNums, List.class));
+        }
+        if (isNull(refDesignators)){
+            throw new IllegalArgumentException(DebugUtility.objToString(refDesignators, List.class));
+        }
+        
         TestInspectValidationDTO responseDTO = new TestInspectValidationDTO();
 
         int counter = 0;
@@ -295,6 +311,16 @@ public class TestInspectValidateService{
     }
 
     public TestInspectValidationDTO forceExcessiveDeliddingNC(String partNumber, String operationCode, String businessUnit, String masterBusinessUnit, Long thresholdLimit, List<String> serialNums, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList) {
+        if (isNull(serialNums)){
+            throw new IllegalArgumentException(DebugUtility.objToString(serialNums, List.class));
+        }
+        if (isNull(components)){
+            throw new IllegalArgumentException(DebugUtility.objToString(components, List.class));
+        }
+        if (isNull(defectCodeList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodeList, List.class));
+        }
+        
         TestInspectValidationDTO responseDTO = new TestInspectValidationDTO();
 
         int counter = 0;
@@ -345,6 +371,16 @@ public class TestInspectValidateService{
     }
 
     public TestInspectValidationDTO forceExcessiveReworkNC(String partNumber, String operationCode, String businessUnit, String masterBusinessUnit, Long thresholdLimit, List<String> serialNums, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList) {
+        if (isNull(serialNums)){
+            throw new IllegalArgumentException(DebugUtility.objToString(serialNums, List.class));
+        }
+        if (isNull(components)){
+            throw new IllegalArgumentException(DebugUtility.objToString(components, List.class));
+        }
+        if (isNull(defectCodeList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodeList, List.class));
+        }
+        
         TestInspectValidationDTO responseDTO = new TestInspectValidationDTO();
 
         int counter = 0;
@@ -408,6 +444,10 @@ public class TestInspectValidateService{
     }
     
     public List<DefectCodeDTO> getDefectCodeList (String businessUnit, String masterBusinessUnit, List<TestInspectComponentsDTO> components) {
+        if (isNull(components)){
+            throw new IllegalArgumentException(DebugUtility.objToString(components, List.class));
+        }
+        
         List<DefectCodeDTO> resultList = new ArrayList();
         DefectCodeDTO defectCodeDTO;
   
@@ -424,6 +464,10 @@ public class TestInspectValidateService{
     }
     
     public int countDefectIfExecssiveDelidding(String defectCode, List<DefectCodeDTO> defectCodeList) {
+        if (isNull(defectCodeList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodeList, List.class));
+        }
+        
         int result = 0;
 
         DefectCodeDTO defectCodeDTO = getDefectCodeFromList(defectCodeList, defectCode);
@@ -434,6 +478,10 @@ public class TestInspectValidateService{
     }
     
     public int countDefectIfExecssiveRework(String defectCode, List<DefectCodeDTO> defectCodeList) {
+        if (isNull(defectCodeList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodeList, List.class));
+        }
+        
         int result = 0;
 
         DefectCodeDTO defectCodeDTO = getDefectCodeFromList(defectCodeList, defectCode);
@@ -444,6 +492,13 @@ public class TestInspectValidateService{
     }
    
     public TestInspectValidationDTO validComponentDetails(SnSetup snSetup, String businessUnit, String masterBusinessUnit, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList) {
+        if (isNull(components)){
+            throw new IllegalArgumentException(DebugUtility.objToString(components, List.class));
+        }
+        if (isNull(defectCodeList)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCodeList, List.class));
+        }
+        
         TestInspectValidationDTO responseDTO = new TestInspectValidationDTO();  
         StringBuilder message = new StringBuilder(100);
         DefectCodeDTO defectCode;
@@ -494,6 +549,10 @@ public class TestInspectValidateService{
     }
     
     public Boolean forceComponentDataEntry(DefectCodeDTO defectCode)  {
+        if (isNull(defectCode)){
+            throw new IllegalArgumentException(DebugUtility.objToString(defectCode, DefectCodeDTO.class));
+        }
+        
         Boolean result;
         if (defectCode == null) {
             result = false;
