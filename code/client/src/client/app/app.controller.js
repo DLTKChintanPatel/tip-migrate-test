@@ -636,6 +636,10 @@ class AppController extends ComponentController {
                 this.setURL('app.partreplacement');
             }
         }
+        this.loadSFS = () =>{
+            this.isSFS = false;
+            this.setURL('app.wolist');  
+        }
         this.logout = () =>{
             let loginId = this.dataService.getUser().getUserData().loginId;
             let businessUnit = this.dataService.getUser().getUserData().businessUnit;
