@@ -446,13 +446,13 @@
 
 <!-- Serials pop up  -->
 <div class="modal fade" id="selectSerials" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 50px; margin-bottonm: 5px;">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottonm: 5px;width:900px;">
         <div class="modal-content">
-            <div class="modal-body">
+            <div class="modal-body" style="background-color:whitesmoke">
                 <div class="row">
                     <div class="col-xs-8 h3">Serial Number Select</div>
                     <div class="col-xs-4 text-right" style="margin-bottom:0">
-                        <button class="btn btn-default" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbersSN()">
+                        <button class="btn btn-default" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbers()">
                         All Serial Numbers
                         </button>
                     </div>
@@ -462,11 +462,11 @@
                         <hr>
                     </div>
                 </div>
-                <div class='row' ng-app="test">
+                <div class='row'>
                     <div class='col-xs-12 form-height'>
-                        <span ng-repeat="n in vm.dataObject.selectedSerials">
-                            <span ng-click="n.Selected = !n.Selected; vm.allSelected = false; vm.clickSNSelectedSN()">
-                                <label ng-class="{'selectedserial': n.Selected }" class="fixed-length trace-span-format clickable">{{n.SerialNumber}}</label>
+                        <span ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber">
+                            <span ng-click="n.Selected = !n.Selected; vm.allSelected = false; vm.clickSNSelected()">
+                                <label ng-class="{'selectedserial': n.Selected }" class="trace-span-format clickable">{{n.SerialNumber}}</label>
                             </span>
                         </span>
                     </div>
@@ -474,7 +474,7 @@
                 <div class='row'>
                     <div class='col-xs-12 text-right'>
                         <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1">Previous</button>
-                        &nbsp; {{vm.currentPage+1}}/{{vm.numberOfPagesSN}} &nbsp;
+                        &nbsp; {{vm.currentPage+1}}/{{vm.numberOfPages()}} &nbsp;
                         <button ng-disabled="vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1">
                             Next
                         </button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
