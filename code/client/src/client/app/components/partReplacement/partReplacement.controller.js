@@ -75,7 +75,7 @@ class PartReplacementController extends ComponentController {
                 //     }
                     
                 // }
-                if(this.ulSn != "" && this.ulPn != "" && this.removedSn != "" && this.removedPn != "" && this.llPk ==''){
+                if(this.ulSn != "" && this.ulPn != "" && this.removedSn != "" && this.removedPn != ""){
                     this.getRecordToChangePart();
                 }
             }
