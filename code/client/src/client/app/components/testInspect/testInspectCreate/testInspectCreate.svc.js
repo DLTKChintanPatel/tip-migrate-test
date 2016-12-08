@@ -34,8 +34,12 @@ class testInspectCreateService {
                 }
 
                 // Adding a value field to hold the input values for the custom popup screen.
-                result.data.operationCustomPopup.numericFields.forEach(function(item) { item.value = null;})
-                result.data.operationCustomPopup.textFields.forEach(function(item) { item.value = null;})
+                if (result.data.operationCustomPopup && result.data.operationCustomPopup.numericFields){
+                    result.data.operationCustomPopup.numericFields.forEach(function(item) { item.value = null;})
+                }
+                if (result.data.operationCustomPopup && result.data.operationCustomPopup.textFields){
+                    result.data.operationCustomPopup.textFields.forEach(function(item) { item.value = null;})
+                }
 
                 domain.addData(result.data);
                 // It seems to create a different object so need to retrieve the new object and pass that back.
