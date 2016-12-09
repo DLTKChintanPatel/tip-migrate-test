@@ -213,8 +213,11 @@ class NCDispositionManagerService {
                 return result.data});     
     }
     
-    saveDispositionManager(data) {
+    saveDispositionManager(data, cleanup) {
         $log.info('saveDispositionManagerData: data', data);
+        if(cleanup){
+            return this.dataService.saveDispositionManagerData(data, cleanup);
+        }else{ 
         return this.dataService.saveDispositionManagerData(data)
             .then(result => {
                 for (let i = 0; i < result.data.length; i++) {
@@ -228,7 +231,8 @@ class NCDispositionManagerService {
                     dispositionManager.inspectionCompleteOriginal = dispositionManager.inspectionComplete;
                     dispositionManager.updateDateInspected = false;
                 }                
-               return  result.data});    
+               return  result.data});
+        }    
     }
     
     saveExistingNonConformance(data, cleanup) {
