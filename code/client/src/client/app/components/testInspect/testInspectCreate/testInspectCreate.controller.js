@@ -31,7 +31,7 @@ class TestInspectCreateController extends TestInspectController {
         this.currentPage = 0;
         this.allSelected = false;
         this.allowSubmit = false;  
-        this.serialNumberList = null;        
+        this.serialNumberList = [];        
     }
     initShowHideFlags(){
         //Show/Hide flags
