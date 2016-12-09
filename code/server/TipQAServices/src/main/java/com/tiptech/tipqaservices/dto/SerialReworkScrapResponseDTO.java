@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class SerialReworkScrapResponseDTO extends BaseDTO{
     private Boolean scrapped;
     private Boolean rework;
+    private String serialNum;
 
     public Boolean getScrapped() {
         return scrapped;
@@ -20,5 +21,13 @@ public class SerialReworkScrapResponseDTO extends BaseDTO{
 
     public void setRework(Boolean rework) {
         this.rework = rework;
+    }
+
+    public String getSerialNum() {
+        return serialNum;
+    }
+
+    public void setSerialNum(String serialNum) {
+        this.serialNum = serialNum;
     }
 }

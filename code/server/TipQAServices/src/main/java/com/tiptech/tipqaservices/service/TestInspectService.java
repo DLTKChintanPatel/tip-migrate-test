@@ -27,8 +27,12 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCustomPopup;
 import com.tiptech.tipqaservices.dto.OperationCustomPopupField;
+import com.tiptech.tipqaservices.dto.SerialReworkRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialScrapRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
@@ -215,23 +219,25 @@ public class TestInspectService {
         if(isNull(responseDTO)){
             throw new IllegalArgumentException(objToString(responseDTO, SerialReworkScrapResponseDTO.class));
         }
+
         SnSetup snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
         boolean rework = false;
         boolean scrapped = false;
+        
         for(String serialNum : requestDTO.getSerialNums()){
             if(!rework){
                 rework = serialReworkOrScrapDAO.getSerialIsRework(requestDTO.getOperation(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), serialNum, requestDTO.getStepOrder(), requestDTO.getStepOrderSub());
                 responseDTO.setRework(rework);
-            }
-            if(!scrapped){
+            } 
+            if (!scrapped) {
                 scrapped = serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), serialNum, snSetup.getSnUniqueOrSnPn());
                 responseDTO.setScrapped(scrapped);
+                responseDTO.setSerialNum(serialNum);
             }
-            if(rework && scrapped){
+            if (rework && scrapped){
                 return;
             }
         }
-        
     }
     
     public ComponentRefDesFromBOMResponseDTO getComponentRefDesFromBOM(ComponentRefDesFromBOMRequestDTO requestDTO) {
@@ -336,5 +342,38 @@ public class TestInspectService {
         operationCustomPopup.setTextFields(textFields);
         
         return operationCustomPopup;
+    }
+    
+    public SerialReworkResponseDTO getReworkResponse(SerialReworkRequestDTO request){
+        SerialReworkResponseDTO response = new SerialReworkResponseDTO();
+        List<String> serialNums = request.getSerialNums();
+        
+        for (String serial : serialNums){
+            Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(request.getOperationCode(), request.getBusinessUnit(), request.getPartNumber(), serial, request.getStepOrder(), request.getStepOrderSub());
+            if (rework) {
+                response.setRework(true);
+                return response;
+            }
+        }
+        response.setRework(false);
+        return response;
+    }
+    
+    public SerialScrapResponseDTO getScrappedResponse(SerialScrapRequestDTO request){
+        SerialScrapResponseDTO response = new SerialScrapResponseDTO();
+        List<String> serialNums = request.getSerialNums();
+        List<String> scrappedSerials = new ArrayList();
+        SnSetup snSetup = snSetupDAO.getSnSetup(request.getBusinessUnit());
+        
+        response.setScrapped(false);
+        for (String serial : serialNums){
+            Boolean scrapped = serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), request.getBusinessUnit(), request.getPartNumber(), serial, snSetup.getSnUniqueOrSnPn());
+            if (scrapped) {
+               response.setScrapped(true);
+               scrappedSerials.add(serial);
+            }
+        }
+        response.setSerialNums(scrappedSerials);
+        return response;
     }
 }
