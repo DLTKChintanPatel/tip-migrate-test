@@ -91,6 +91,10 @@ activate(){
                     this.disabledMessage = "Part on hold";
                 }
 
+                if (data.testInspectList.length === 0) {
+                    this.navToTestInspectDetail(data, false);
+                }
+
                 return (this.hasMoreThanOneRow(data.testInspectList));
             });
     }
