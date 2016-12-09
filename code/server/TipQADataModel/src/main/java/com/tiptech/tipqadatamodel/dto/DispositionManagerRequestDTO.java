@@ -16,6 +16,7 @@ import java.util.Date;
  * @author mwi
  */
 public class DispositionManagerRequestDTO extends BaseDTO  {
+    private String loginId;
     private Long ncsn;
     private String ncLetter;
     private Long lineNumber;
@@ -50,6 +51,14 @@ public class DispositionManagerRequestDTO extends BaseDTO  {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateInspected;
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
 
     public Long getNcsn() {
         return ncsn;

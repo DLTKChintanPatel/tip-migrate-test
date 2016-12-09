@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -128,7 +129,13 @@ public class WOListService {
         SFSWorkListQueryResponseDTO response = new SFSWorkListQueryResponseDTO();
                 
           List<WorkListResults> woTempList = workOrderDAO.getWoList(partNumber,workOrder,workCenter,factoryCode,currentOperation,warehouse,lastOperation,serialNumber,dateReleased,workOrderStatus,businessUnit,maxRecordCount,masterBusinessUnit,projectAccess, activateProjAccs, signNumOfPrjCh, inclNullProjects, loginId);
-          
+          if(woTempList.size() == 1){
+              if(woTempList.get(0).getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)){
+                  response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                  response.setMessage("So many records");
+                  return response;
+              }
+          }
           List<WorkListResults> woListResults = new ArrayList();
           for(WorkListResults woListItem : woTempList){
               

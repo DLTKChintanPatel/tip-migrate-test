@@ -19,7 +19,7 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class WorkListResults {
+public class WorkListResults extends BaseDTO{
     
     private String workOrder;
     private String partNumber;

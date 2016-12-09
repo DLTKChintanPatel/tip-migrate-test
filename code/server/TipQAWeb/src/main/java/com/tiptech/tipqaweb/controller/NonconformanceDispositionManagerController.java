@@ -10,9 +10,14 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.NcDispositionManagerSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDispositionManagerDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceDispositionManagerService;
+import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.UserService;
 import java.util.ArrayList;
 import java.util.List;
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,13 +32,22 @@ import org.springframework.web.bind.annotation.ResponseBody;
  * @author lgh
  */
 
-@Controller
+@Controller(value = "NonconformanceDispositionManagerController")
 public class NonconformanceDispositionManagerController {
     
     final static Logger logger = LogManager.getLogger(NonconformanceDispositionManagerController.class);
     
     @Autowired
     private NonconformanceDispositionManagerService nonconformanceDispositionManagerService;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private UserService userService;
+    
+    @Autowired
+    private ServletContext context;
     
     @RequestMapping(value = "getDispositionManagerData", method = RequestMethod.PUT)
     public @ResponseBody List<NonconformanceDispositionManagerDTO> getDispositionManagerData(@RequestBody NonconformanceGetRequestDTO aRequest) {
@@ -85,6 +99,43 @@ public class NonconformanceDispositionManagerController {
             response.get(0).setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             return response;
         }
+    }
+    
+    @RequestMapping(value = "/saveDispositionManagerData/cleanup", method = RequestMethod.PUT)
+    public @ResponseBody List<NonconformanceDispositionManagerDTO> cleanup(@RequestBody DispositionManagerRequestDTO aRequest, HttpServletRequest request){
+        List<NonconformanceDispositionManagerDTO> response = null;
+        if(aRequest.getActionCompletedBy() != null){
+            try{
+                response = nonconformanceDispositionManagerService.saveDispositionManagerData(aRequest);
+            } catch (Exception e) {
+                logger.error(e.getMessage(), e);
+                response = new ArrayList();
+                response.add(new NonconformanceDispositionManagerDTO());
+                response.get(0).setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            }
+        }
+        try {
+            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""));
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ArrayList();
+            response.add(new NonconformanceDispositionManagerDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.get(0).setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        try {
+            recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ArrayList();
+            response.add(new NonconformanceDispositionManagerDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.get(0).setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }      
+        return response;
     }
     
     @RequestMapping(value = "/updateDispositionLine", method = RequestMethod.PUT)
