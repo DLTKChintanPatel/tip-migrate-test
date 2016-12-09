@@ -301,7 +301,7 @@ public class TestInspectService {
         if (resultDTO != null) {
             response.setSupplier(resultDTO.getSupplier());
             response.setSiteCode(resultDTO.getSiteCode());
-        };
+        }
         return response;
     }
     

@@ -22,7 +22,7 @@ public class TestInspectionValidateController {
     TestInspectValidateService testInspectValidateService;
     
     @RequestMapping(value = "testInspectValidate/validateTestInspect", method = RequestMethod.PUT)
-    public TestInspectValidationResponseDTO TestInspectList(@RequestBody TestInspectValidationRequestDTO request){
+    public TestInspectValidationResponseDTO testInspectList(@RequestBody TestInspectValidationRequestDTO request){
         TestInspectValidationResponseDTO response = new TestInspectValidationResponseDTO();
         try {
             response = testInspectValidateService.validateTestInspect(request);

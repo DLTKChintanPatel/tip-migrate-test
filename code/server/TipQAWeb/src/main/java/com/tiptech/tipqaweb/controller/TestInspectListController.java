@@ -23,7 +23,7 @@ public class TestInspectListController {
     TestInspectListService testInspectListService;
     
     @RequestMapping(value = "/testinspect/gettestinspectlist", method = RequestMethod.PUT)
-    public TestInspectListResponseDTO TestInspectList(@RequestBody TestInspectListRequestDTO req){
+    public TestInspectListResponseDTO testInspectList(@RequestBody TestInspectListRequestDTO req){
         TestInspectListResponseDTO response = new TestInspectListResponseDTO();
         try {
             response = testInspectListService.getTestInspectListRecords(req);

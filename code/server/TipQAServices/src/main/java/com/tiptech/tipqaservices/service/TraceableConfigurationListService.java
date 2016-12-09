@@ -91,18 +91,18 @@ public class TraceableConfigurationListService {
             orderNum = null;
         }
         //Convert serialsList to string format expected by DAO:
-        String serials = "";
-        if (serialsList != null) {
+        String serials = null;
+        StringBuffer serialsBuf = new StringBuffer();
+        if (serialsList != null && serialsList.size() > 0) {
             for (int i = 0; i < serialsList.size(); i++) {
                 if (i < serialsList.size() - 1) {
-                    serials = serials + "'" + serialsList.get(i) + "', ";
+                    serialsBuf = serialsBuf.append("'").append(serialsList.get(i)).append("', ");
                 } else {
-                    serials = serials + "'" + serialsList.get(i) + "'";
+                    serialsBuf = serialsBuf.append("'").append(serialsList.get(i)).append("'");
                 }
             }
-        } else {
-            serials = null;
-        }
+            serials = serialsBuf.toString();
+        }        
         TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
         response.setTCList(traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials));
         return response;
