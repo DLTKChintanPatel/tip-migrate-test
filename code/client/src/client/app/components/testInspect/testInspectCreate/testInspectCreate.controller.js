@@ -179,7 +179,7 @@ class TestInspectCreateController extends TestInspectController {
             return { SerialNumber: serialNumber, Selected: false };
         });
         this.numberOfPages = Math.ceil(this.serialNumberList.length / this.pageSize);
-        if (serialNumbers && angular.isArray(serialNumbers) && serialNumbers.length == 1) {
+        if (data.selectedSerials && angular.isArray(data.selectedSerials) && data.selectedSerials.length == 1) {
             this.onclickAllSerialNumbers();
             this.clickSubmit();    
         }; 
