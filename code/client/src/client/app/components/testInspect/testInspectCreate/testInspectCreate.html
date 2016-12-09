@@ -24,7 +24,7 @@
     <div ng-hide="vm.upper">
         <!-- top row -->
         <div class="row" style="min-height: 35px;">
-            <div class="col-sm-4">
+            <div class="col-sm-4 zeroLeftPadding">
                 <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#selectSerials" id="serialButton">Serial Numbers</button>
                 <button class="btn btn-default btn-sm" type="submit" ng-click="vm.navToTCDetail()">Traceable Configuration</button>
             </div>
@@ -51,7 +51,7 @@
                     Retest/Reinspection
                 </label>
             </div>
-            <div class="col-sm-1">
+            <div class="col-sm-1 zeroRightPadding zeroLeftPadding">
                 <button class="btn btn-default btn-block" type="submit" ng-click="vm.okButtonClick()">OK</button>
             </div>
         </div>
@@ -80,11 +80,11 @@
         <!--image and text boxes-->
         <div class="row" ng-show="vm.showImgPlus">
             <!-- left column-->
-            <div class="col-sm-6">
+            <div class="col-sm-6 zeroLeftPadding">
                 <img ng-src="data:image/*;base64,{{vm.inpsectImage}}" id="test-inspect-image" />
             </div>
             <!-- right column-->
-            <div class="col-sm-6">
+            <div class="col-sm-6 zeroRightPadding">
                 <div class="row">
                     <div class="col-sm-12">
                         <span>Specific Instructions</span>
@@ -111,10 +111,10 @@
                             ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-readonly="vm.recordIsViewOnly"
                             ng-disabled="vm.disallowDefectFreeComments" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                     </div>
-                    <div class="col-sm-3">
+                    <div class="col-sm-3 zeroRightPadding">
                         <span>
-                        <button class="btn btn-default btn-wordwrap btn-sm btn-block" style="height: 44px" data-toggle="modal" data-target="#standardRemark" ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton"> Standard Remark</button>
-                        <button class="btn btn-default btn-sm btn-block" style="height: 26px; " data-toggle="modal" data-target="#tiRecordTools" ng-disabled="vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
+                        <button class="btn btn-default btn-wordwrap btn-sm "  data-toggle="modal" data-target="#standardRemark" ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton"> Standard Remark</button>
+                        <button class="btn btn-default btn-sm" data-toggle="modal" style="height: 26px; width: 103.25px" data-target="#tiRecordTools" ng-disabled="vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
                     </span>
                     </div>
                 </div>
@@ -178,6 +178,7 @@
         </div>
         <!-- Test/Inspection Popup -->
         <div class="row form-horizontal" style="border:1px solid black" ng-show="vm.showTestInspection" id="testInspectionPopupDiv">
+            <div class="col-sm-12"><label>Test / Inspection Popup</label></div>
             <div class="row form-group">
                 <label for="chamber" class="control-label col-sm-2 text-right">Chamber</label>
                 <div class="col-sm-1">
@@ -230,8 +231,8 @@
             </div>
         </div>
         <!-- Defect Header -->
-        <div class="row form-horizontal" style="height: 40px">
-            <div class="form-group">
+        <div class="row form-horizontal  panel" style="height: 40px;">
+            <div class="row">
                 <label for="defQty" class="control-label col-sm-2 text-right">Defect Qty</label>
                 <div class="col-sm-1 form-group">
                     <input type="number" ng-disabled="vm.dataObject.isPass || vm.isMultiple" class="form-control" id="defQty" ng-model="vm.defectQty"></input>
@@ -244,9 +245,12 @@
                     </select>
                 </div>
                 <div class="col-sm-3 form-group">
-                    <input type="text" class="form-control input-sm" readonly ng-model="vm.defectCodeDesc">
+                    <input type="text" class="form-control" readonly ng-model="vm.defectCodeDesc">
                 </div>
-                <button class="btn btn-default btn-sm  col-sm-2" type="submit" ng-click="vm.CreateNCButtonClick()">Create NC</button>
+                <div class="col-sm-2">
+                    <div class="col-sm-3"  style="width: 23px"><label >&nbsp;</label></div>
+                    <div class="col-sm-9"><button class="btn btn-default" type="submit" ng-click="vm.CreateNCButtonClick()">Create NC</button></div>
+                </div>
             </div>
         </div>
         <!-- Single Defect -->
