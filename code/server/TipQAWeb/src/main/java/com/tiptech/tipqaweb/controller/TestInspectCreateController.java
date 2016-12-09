@@ -5,8 +5,12 @@ import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialScrapRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodesRequestDTO;
@@ -49,7 +53,7 @@ public class TestInspectCreateController {
         return response;
     }
 
-    @RequestMapping(value = "/testInspect/serialRework", method = RequestMethod.PUT)
+    @RequestMapping(value = "/testInspect/serialReworkScrap", method = RequestMethod.PUT)
     public SerialReworkScrapResponseDTO getSerialReworkOrScrap(@RequestBody SerialReworkScrapRequestDTO request){
         SerialReworkScrapResponseDTO response;
         try{
@@ -64,6 +68,34 @@ public class TestInspectCreateController {
         return response;
     }
 
+    @RequestMapping(value = "/testInspect/serialScrap", method = RequestMethod.PUT)
+    public SerialScrapResponseDTO getSerialScrap(@RequestBody SerialScrapRequestDTO request){
+        SerialScrapResponseDTO response;
+        try {
+            response = testInspectService.getScrappedResponse(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SerialScrapResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/testInspect/serialRework", method = RequestMethod.PUT)
+    public SerialReworkResponseDTO getSerialRework(@RequestBody SerialReworkRequestDTO request){
+        SerialReworkResponseDTO response;
+        try {
+            response = testInspectService.getReworkResponse(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SerialReworkResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/testInspect/getComponentRefDesFromBOM", method = RequestMethod.PUT)
     public ComponentRefDesFromBOMResponseDTO getSerialReworkOrScrap(@RequestBody ComponentRefDesFromBOMRequestDTO request){
         ComponentRefDesFromBOMResponseDTO response;
