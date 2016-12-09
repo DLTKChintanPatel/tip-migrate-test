@@ -450,7 +450,7 @@
         <div class="modal-content">
             <div class="modal-body" style="background-color:whitesmoke">
                 <div class="row">
-                    <div class="col-xs-8 h3">Serial Number Select</div>
+                    <div class="col-xs-8 h3">Test / Inspection - Serial Numbers</div>
                     <div class="col-xs-4 text-right" style="margin-bottom:0">
                         <button class="btn btn-default" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbers()">
                         All Serial Numbers
@@ -464,7 +464,7 @@
                 </div>
                 <div class='row'>
                     <div class='col-xs-12 form-height'>
-                        <span ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber">
+                        <span ng-repeat="n in vm.serialNumberList">
                             <span ng-click="n.Selected = !n.Selected; vm.allSelected = false; vm.clickSNSelected()">
                                 <label ng-class="{'selectedserial': n.Selected }" class="trace-span-format clickable">{{n.SerialNumber}}</label>
                             </span>
@@ -474,7 +474,7 @@
                 <div class='row'>
                     <div class='col-xs-12 text-right'>
                         <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1">Previous</button>
-                        &nbsp; {{vm.currentPage+1}}/{{vm.numberOfPages()}} &nbsp;
+                        &nbsp; {{vm.currentPage+1}}/{{vm.numberOfPages}} &nbsp;
                         <button ng-disabled="vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1">
                             Next
                         </button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
