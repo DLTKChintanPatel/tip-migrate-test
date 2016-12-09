@@ -32,7 +32,7 @@ class TestInspectCreateController extends TestInspectController {
         this.currentPage = 0;
         this.allSelected = false;
         this.allowSubmit = false;  
-        this.serialNumberList = null;        
+        this.serialNumberList = [];        
     }
     initShowHideFlags(){
         //Show/Hide flags
@@ -186,7 +186,7 @@ class TestInspectCreateController extends TestInspectController {
             return { SerialNumber: serialNumber, Selected: false };
         });
         this.numberOfPages = Math.ceil(this.serialNumberList.length / this.pageSize);
-        if (data.selectedSerials && angular.isArray(data.selectedSerials) && data.selectedSerials.length == 1) {
+        if (this.serialNumberList && angular.isArray(this.serialNumberList) && this.serialNumberList.length == 1) {
             this.onclickAllSerialNumbers();
             this.clickSubmit();    
         }; 
@@ -450,11 +450,7 @@ class TestInspectCreateController extends TestInspectController {
         };
         $log.info('navigateToTCList');  
         this.$state.go('app.traceableconfiguration.tclist', { data: params } );       
-    }
-    serialNumbersClick() {
-        $log.info("serialNumbersClick");
-        angular.element('#selectSerials').modal('show');
-    }
+    }    
     navToTCDetail() {
         $log.info("navToTCDetail");
          this.launchTcDetail();    
@@ -524,12 +520,7 @@ class TestInspectCreateController extends TestInspectController {
         this.setVisibleComponent(tempCode);
         this.setStandardButton(tempCode);
     }
-
-    // Serials Screen events    
-    clickCancelSN() {
-        $log.info("clickCancelSN");
-        angular.element('#selectSerials').modal('hide');
-    }
+    // Serials Screen events        
     onclickAllSerialNumbers() {
         $log.info('Select All Numbers Onclick');
         var toggle = !this.allSelected;
@@ -552,12 +543,15 @@ class TestInspectCreateController extends TestInspectController {
         }
     }
     selectedSerialNumberListUpdate(selectedSerialNumbers) {
-        this.serialsCount = this.serialNumberList.length;
-        let userData = this.dataService.getUserData();
-         if (this.dataObject.snSetup.setRetstReinspct === 'T') {
-             debugger;
+        this.serialsCount = selectedSerialNumbers.length;
+        let serials = [];
+        selectedSerialNumbers.forEach(serial => {
+            serials.push(serial.SerialNumber);
+        });
+        let userData = this.dataService.getUser().getUserData();
+        if (this.dataObject.snSetup.setRetstReinspct === 'T') {
              let parms = {
-                serialNums: selectedSerialNumbers,
+                serialNums: serials,
                 partNumber: this.dataObject.gWorkOrders.partNumber,
                 operation: userData.operation,
                 businessUnit: userData.businessUnit,
@@ -568,7 +562,8 @@ class TestInspectCreateController extends TestInspectController {
             this.service.getSerialReworkOrScrap(parms).then(result => {
                 this.isRetest = result.rework;
             });
-         }        
+        }
+        angular.element('#selectSerials').modal('hide');        
     }
     // end serial number screen events
 

@@ -249,15 +249,7 @@ class testInspectCreateService {
     }
 
     getSerialReworkOrScrap(qryParms) {
-        let parms = {
-            serialNums: '',
-            partNumber: '',
-            operation: '',
-            businessUnit: '',
-            stepOrder: '',
-            stepOrderSub: ''
-        }
-        return this.dataService.getSerialReworkOrScrap(parms);
+        return this.dataService.getSerialReworkOrScrap(qryParms).then(result => result.data);
     }
 
     static factory(dataService, $q) {

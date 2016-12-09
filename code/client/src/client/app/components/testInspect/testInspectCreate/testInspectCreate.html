@@ -25,7 +25,7 @@
         <!-- top row -->
         <div class="row" style="min-height: 35px;">
             <div class="col-sm-4">
-                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.serialNumbersClick()" id="serialButton">Serial Numbers</button>
+                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#selectSerials" id="serialButton">Serial Numbers</button>
                 <button class="btn btn-default btn-sm" type="submit" ng-click="vm.navToTCDetail()">Traceable Configuration</button>
             </div>
             <div class="col-sm-2">
@@ -464,7 +464,7 @@
                 </div>
                 <div class='row'>
                     <div class='col-xs-12 form-height'>
-                        <span ng-repeat="n in vm.serialNumberList">
+                        <span ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber"">
                             <span ng-click="n.Selected = !n.Selected; vm.allSelected = false; vm.clickSNSelected()">
                                 <label ng-class="{'selectedserial': n.Selected }" class="trace-span-format clickable">{{n.SerialNumber}}</label>
                             </span>
@@ -479,7 +479,7 @@
                             Next
                         </button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]"
-                            ng-click="vm.clickCancelSN()">Cancel</button>
+                             data-dismiss="modal">Cancel</button>
                         <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]"
                             ng-click="vm.clickSubmitSN()">Submit</button>
                     </div>
