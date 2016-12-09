@@ -12,7 +12,6 @@ class WoListController extends ComponentController {
         super('woList', dataService, $state, $q, $scope);
 
         this.woListService = WoListService;
-        
         this.domain = domain;
         this.$localStorage = $localStorage;
         this.result=[];
@@ -208,7 +207,7 @@ class WoListController extends ComponentController {
                 this.warehouseData =  temp["warehouse"];
                 this.lastOperationData =  temp["lastOperation"];
                 this.serialNumberData = temp["serialNumber"];
-                let date = new Date(temp["dateRelease"]);
+                let date = temp["dateRelease"];
                 this.dateReleaseData =  date;
                 switch (temp["workOrderStatus"]) {
                     case "REL":
@@ -235,14 +234,14 @@ class WoListController extends ComponentController {
         this.search = () => {
                 $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
                 super.hasSelectedSerials = false;
+                console.log("this.dateRelease",$('#dateRelease').val(),this.dateReleaseData,new Date($('#dateRelease').val()),new Date(this.dateReleaseData),(new Date($('#dateRelease').val())).getTime(),(new Date(this.dateReleaseData)).getTime())
                 // this.rowKeyToCollapse = -1;
                 let searchData = {
                     partNumber: this.partNumberData? this.partNumberData.toUpperCase() : this.partNumberData,
                     workOrder: this.workOrderData? this.workOrderData.toUpperCase() : this.workOrderData,
                     workCenter: this.workCenterData? this.workCenterData.toUpperCase() : this.workCenterData,
                     currentOperation: this.currentOperationData? this.currentOperationData.toUpperCase() : this.currentOperationData,                   
-                    lastOperation:  this.lastOperationData? this.lastOperationData.toUpperCase() : this.lastOperationData,                   
-                    dateRelease: this.dateReleaseData? this.dateReleaseData.getTime(): this.dateReleaseData,                  
+                    lastOperation:  this.lastOperationData? this.lastOperationData.toUpperCase() : this.lastOperationData,       
                     factoryCode: this.factoryCodeData? this.factoryCodeData.toUpperCase() : this.factoryCodeData,
                     warehouse: this.warehouseData? this.warehouseData.toUpperCase() : this.warehouseData,
                     serialNumber: this.serialNumberData? this.serialNumberData.toUpperCase() : this.serialNumberData,
@@ -253,7 +252,13 @@ class WoListController extends ComponentController {
                     inclNullProjects: this.dataService.getUser().getUserData().businessUnitObj.inclNullProjects,
                     loginId: this.dataService.getUser().getUserData().loginId
                 };
-
+            
+                if(this.dateReleaseData){
+                    searchData.dateRelease = (new Date(this.dateReleaseData)).getTime();
+                }
+                else{
+                    searchData.dateRelease = $('#dateRelease').val()? (new Date($('#dateRelease').val())).getTime():"";
+                }
             console.log("search called",searchData);
             // //this.dataService.storeWorkOrder(searchData.workOrder);
             var tempService= this.dataService;
