@@ -114,7 +114,7 @@
                     <div class="col-sm-3">
                         <span>
                         <button class="btn btn-default btn-wordwrap btn-sm btn-block" style="height: 44px" data-toggle="modal" data-target="#standardRemark" ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton"> Standard Remark</button>
-                        <button class="btn btn-default btn-sm btn-block" style="height: 26px; " data-toggle="modal" data-target="#tiRecordTools" ng-click="vm.tiRecordToolsClick()" ng-disabled="vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
+                        <button class="btn btn-default btn-sm btn-block" style="height: 26px; " data-toggle="modal" data-target="#tiRecordTools" ng-disabled="vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
                     </span>
                     </div>
                 </div>
@@ -355,7 +355,7 @@
                     </div>
                     <div class="col-sm-7">
                         <button type="button" class="btn-sm" ng-click="vm.deleteTool()">Delete Selected Tools</button>
-                        <button type="button" class="btn-sm" data-dismiss="modal">Test Create</button>
+                        <button type="button" class="btn-sm" data-dismiss="modal">Test / Inspection</button>
                     </div>
                 </div>
             </div>
@@ -387,7 +387,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()">OK</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
             </div>
         </div>
     </div>
@@ -400,7 +400,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" ng-click="vm.modalContinue()">Yes</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarningYesNo()">No</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">No</button>
             </div>
         </div>
     </div>

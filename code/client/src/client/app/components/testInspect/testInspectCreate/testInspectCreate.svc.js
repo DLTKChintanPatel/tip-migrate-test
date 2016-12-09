@@ -20,9 +20,10 @@ class testInspectCreateService {
                 result.data.isSingleOrMultipleDefect = 'single';
                 result.data.resultAttachmentGrp = 0;
                 result.data.resultRemarks = '';
-                result.data.toolUsage = {};
+               // result.data.toolUsage = {};
                 result.data.component = [];
                 result.data.componentDetails = null;
+                result.data.toolUsageData = [];
                 let blankItem = {defectCode:null, defLongDesc: null};
                 let defaultItem = {defectCode:'0', defLongDesc: 'No Defect'};
                 result.data.defectCodeList.unshift(defaultItem);
@@ -168,19 +169,16 @@ class testInspectCreateService {
             }
         ];
     }
-    renderIPRecordToolsGrid(user) {
+    renderTIRecordToolsGrid(user) {
         var gridConfig = {
             bindingOptions: {
-                dataSource: 'vm.criteriaToolUsageData'
+                dataSource: 'vm.dataObject.toolUsageData'
             },
             columns: this.getTiToolUsageColumns(),
             allowColumnReordering: true,
             allowColumnResizing: true,
             columnAutoWidth: true,
-            editing: {
-                mode: 'cell',
-                allowUpdating: false
-            },
+            editing: {mode: 'batch' },
             paging: {pageSize: 7},
             pager: {
                 showNavigationButtons: false,
@@ -199,10 +197,33 @@ class testInspectCreateService {
             },         
             wordWrapEnabled: true,
             selection: {mode: 'single'}
-            //height:"100%"
         };
         return gridConfig;
     }  
+    validateToolNumber(toolNum, toolUsage, skillsToEmpList, gageValidate) {
+        var deferred = this.$q.defer();        
+        let validation = {};
+        const dupExits = toolUsage.some(row => {
+            return (row.toolNum === toolNum);
+        });
+
+        if (dupExits){
+            validation.validated = false;
+            validation.message = "ERROR: The Tool, " + toolNum + ", has already been entered.";
+            validation.askToContinue = false; 
+            validation.toolNumDesc = "";
+            deferred.resolve(validation);
+        } else { 
+            this.dataService.validateToolNumber(toolNum, skillsToEmpList, gageValidate).then(result =>{
+            deferred.resolve({
+                validated: result.data.validated, 
+                message: result.data.message, 
+                askToContinue: result.data.askToContinue, 
+                toolNumDesc: result.data.toolNumDesc});
+            });
+        }
+        return deferred.promise;
+    }
 
     appendStandardRemarkModalValue(standardRemarkAttachSettings, resultAttachSettings, resultAttachmentGrp){
             var copyAttachmentsDTO = {

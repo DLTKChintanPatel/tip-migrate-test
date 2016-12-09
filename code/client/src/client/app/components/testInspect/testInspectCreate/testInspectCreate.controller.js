@@ -21,6 +21,7 @@ class TestInspectCreateController extends TestInspectController {
         this.initValidationObject();
         this.initMiscProperties();
         this.initSerialNumbersProperties();
+        this.initMiscObjects();
 
         this.hasSerials = true;
 
@@ -121,7 +122,8 @@ class TestInspectCreateController extends TestInspectController {
         this.inpsectImage = TRANSPARENT_IMAGE;
         this.recordIsViewOnly = false;
         this.uniqueId = 0
-
+    }
+    initMiscObjects(){
         // for the single Defect
         this.componentDetails = {
             partNumber: null,
@@ -148,6 +150,11 @@ class TestInspectCreateController extends TestInspectController {
                     heatCode: null,
                     dateCode: null
                 };
+        this.toolNumEntry = {
+            toolNum: "", 
+            toolNumDesc: "", 
+            toolBeingValidated: false
+        };
     }
 
     activate() {
@@ -497,7 +504,12 @@ class TestInspectCreateController extends TestInspectController {
         this.dataObject.isSingleOrMultipleDefect = e;
         $log.info("resultToggle::e", e);
     }
-
+    modalContinue() {
+        angular.element('#warningMessYesNo').modal('hide');
+        this.modalYesEvent();    
+        this.modalYesEvent = null; 
+        //this.doFocus();        
+    } 
     navBack() {
         this.$state.go('app.testinspect.testinspectlist');
     }
@@ -512,6 +524,7 @@ class TestInspectCreateController extends TestInspectController {
         this.setVisibleComponent(tempCode);
         this.setStandardButton(tempCode);
     }
+
     // Serials Screen events    
     clickCancelSN() {
         $log.info("clickCancelSN");
@@ -558,6 +571,7 @@ class TestInspectCreateController extends TestInspectController {
          }        
     }
     // end serial number screen events
+
     clickCancelBOMRef() {
         $log.info("clickCancelBOMRef");
         angular.element('#tiBomRefDes').modal('hide');
@@ -573,35 +587,29 @@ class TestInspectCreateController extends TestInspectController {
         $log.info("clickSubmitBOMRevition");
     }
 
+    //******************************************************************************
     // Record Tools events/functions
+    toolGrid(){
+        return $("#tiToolUsageGridContainer").dxDataGrid('instance');
+    }
     deleteTool(){
-        let rows = angular.element('#tiToolUsageGridContainer').dxDataGrid('instance').getSelectedRowsData();
-        let toolRow = rows[0];
-        if (toolRow) {
-           // this.ipDetailService.deleteTool(toolRow.toolNum, this.criteriaToolUsageData, this.ipToolUsageData);
+        let grid = this.toolGrid();
+        let keys = grid.getSelectedRowKeys();
+        if (keys[0]){
+            grid.deleteRow(grid.getRowIndexByKey(keys[0]));
         }
+        grid.saveEditData();
     }
     addTool(){ //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
             this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
-          //  this.validateAndSaveToolNumberEntry();
+            this.validateToolNumber();
         }
     }
-    tiRecordToolsClick() {  
-        //JPC 8/18/16 ID#31946
-        //Filter by current criteria.
-  //      let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-  //      let currRow = rows[0];
-  //      this.criteriaToolUsageData = this.ipToolUsageData.filter(row => {
-  //          return (row.critCode === currRow.critCode) && (row.critSn === currRow.critSN) && (row.critType === currRow.critType);
-  //      });
-        $log.info("criteriaToolUsageData", this.criteriaToolUsageData);
-        //modal is already launched by button click.
-    }        
     getTIRecordToolsGridSettings(){
         $log.info('TestInspectCreateController.getTIRecordToolsGridSettings()');
 
-        this.tiToolUsageGridConfiguration = this.service.renderIPRecordToolsGrid(super.getUser());
+        this.tiToolUsageGridConfiguration = this.service.renderTIRecordToolsGrid(super.getUser());
         //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
         //focus on the window is shown instead of using auto focus in the html
         $('#ipRecordTools').on('shown.bs.modal', function () {
@@ -618,6 +626,38 @@ class TestInspectCreateController extends TestInspectController {
             }
         });
     }
+    saveToolNumEntered() {
+        let newTool = angular.copy(this.toolNumEntry);
+        this.dataObject.toolUsageData.push(newTool);
+        this.toolNumEntry.toolNum = "";   //clear tool entered so the user can scan another tool.
+        this.toolNumEntry.toolNumDesc = "";                        
+    }
+    validateToolNumber() {
+        //Check for duplicate entry for this criteria.
+        this.toolNumEntry.toolBeingValidated = true;
+        this.service.validateToolNumber(this.toolNumEntry.toolNum, this.dataObject.toolUsageData, this.dataObject.skillsToEmpList, this.dataObject.snSetup.gageValidate).then(validation =>{
+            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            this.toolNumEntry.toolBeingValidated = false;            
+            $('#txtToolNumber').focus();  
+            this.focusId = "txtToolNumber";
+            if (!validation.validated) {
+                this.toolNumEntry.toolBeingValidated = false;
+                this.warningMessage = validation.message;
+                if (validation.askToContinue) {
+                    this.modalYesEvent = this.saveToolNumEntered;
+                    angular.element('#warningMessYesNo').modal('show');
+                } else {
+                    angular.element('#warningMess').modal('show');    
+                    this.toolNumEntry.toolNum = "";
+                    this.toolNumEntry.toolNumDesc = "";
+                } 
+            } else {
+                this.saveToolNumEntered();
+            }  
+        });
+    }  
+    // END Record Tool functions
+    //************************************************************************************
 }
 
 export default TestInspectCreateController;
