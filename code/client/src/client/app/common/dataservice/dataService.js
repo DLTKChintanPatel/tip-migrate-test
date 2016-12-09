@@ -627,6 +627,9 @@ class DataService {
     ipDeleteTool(params) {
         return this.doPut('IPInspection/deleteTool', params, true);
     }
+    getSerialReworkOrScrap(params) {
+	return this.doPut('testInspect/serialRework', params, true);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -176,6 +176,18 @@ class testInspectCreateService {
                 });
     }
 
+    getSerialReworkOrScrap(qryParms) {
+        let parms = {
+            serialNums: '',
+            partNumber: '',
+            operation: '',
+            businessUnit: '',
+            stepOrder: '',
+            stepOrderSub: ''
+        }
+        return this.dataService.getSerialReworkOrScrap(parms);
+    }
+
     static factory(dataService, $q) {
         return new testInspectCreateService(dataService, $q);
     }

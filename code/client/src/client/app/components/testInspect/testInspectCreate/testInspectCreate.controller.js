@@ -176,6 +176,7 @@ class TestInspectCreateController extends TestInspectController {
         this.serialNumberList = lodash.map(data.selectedSerials, function(serialNumber) {
             return { SerialNumber: serialNumber, Selected: false };
         });
+        this.numberOfPages = Math.ceil(this.serialNumberList.length / this.pageSize);
         if (serialNumbers && angular.isArray(serialNumbers) && serialNumbers.length == 1) {
             this.onclickAllSerialNumbers();
             this.clickSubmit();    
@@ -188,6 +189,7 @@ class TestInspectCreateController extends TestInspectController {
         this.isOperationFail = data.operation.passFail === "F";
         this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
         this.disableRetestCheckbox = data.snSetup.setRetstReinspct === "F" && data.snSetup.alwRetstReinspct === "T";
+        this.partNumber = data.gWorkOrders.partNumber;
         this.setStandardButton();
         this.gridConfiguration = this.getGridConfiguration();
         this.setupRedborders();
@@ -506,11 +508,7 @@ class TestInspectCreateController extends TestInspectController {
         this.setVisibleComponent(tempCode);
         this.setStandardButton(tempCode);
     }
-    // Serials Screen events
-    numberOfPages() {
-        $log.info('number of pages in serial number dialog called');
-        return Math.ceil(this.serialNumberList.length / this.pageSize);
-    }
+    // Serials Screen events    
     clickCancelSN() {
         $log.info("clickCancelSN");
         angular.element('#selectSerials').modal('hide');
@@ -533,8 +531,27 @@ class TestInspectCreateController extends TestInspectController {
             const selectedSerialNumbers = lodash.filter(
                 this.serialNumberList,
                 function (serialNumber) { return serialNumber.Selected });
-            this.navigateToCreate(null, null, selectedSerialNumbers, null);
+            this.selectedSerialNumberListUpdate(selectedSerialNumbers);
         }
+    }
+    selectedSerialNumberListUpdate(selectedSerialNumbers) {
+        this.serialsCount = this.serialNumberList.length;
+        let userData = this.dataService.getUserData();
+         if (this.dataObject.snSetup.setRetstReinspct === 'T') {
+             debugger;
+             let parms = {
+                serialNums: selectedSerialNumbers,
+                partNumber: this.dataObject.gWorkOrders.partNumber,
+                operation: userData.operation,
+                businessUnit: userData.businessUnit,
+                stepOrder: userData.stepOrder,
+                stepOrderSub: userData.stepOrderSub
+            }
+            userData = '';
+            this.service.getSerialReworkOrScrap(parms).then(result => {
+                this.isRetest = result.rework;
+            });
+         }        
     }
     // end serial number screen events
     clickCancelBOMRef() {
