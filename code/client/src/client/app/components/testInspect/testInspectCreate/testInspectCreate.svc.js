@@ -152,6 +152,57 @@ class testInspectCreateService {
         }
         return this.dataService.getStandardRemarkMemo(parms).then(result => result.data);
     }
+    
+    getTiToolUsageColumns(){
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Tool Number',
+                dataField: 'toolNum'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Description',
+                dataField: 'toolNumDesc'
+            }
+        ];
+    }
+    renderIPRecordToolsGrid(user) {
+        var gridConfig = {
+            bindingOptions: {
+                dataSource: 'vm.criteriaToolUsageData'
+            },
+            columns: this.getTiToolUsageColumns(),
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            editing: {
+                mode: 'cell',
+                allowUpdating: false
+            },
+            paging: {pageSize: 7},
+            pager: {
+                showNavigationButtons: false,
+                visible: true                                       
+            },   
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(user, 'tirecordtools');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(user, 'tirecordtools',e);
+                }
+            },         
+            wordWrapEnabled: true,
+            selection: {mode: 'single'}
+            //height:"100%"
+        };
+        return gridConfig;
+    }  
 
     appendStandardRemarkModalValue(standardRemarkAttachSettings, resultAttachSettings, resultAttachmentGrp){
             var copyAttachmentsDTO = {
