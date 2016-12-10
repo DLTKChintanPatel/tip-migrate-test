@@ -406,8 +406,14 @@ class DataService {
     
     //@RequestMapping(value = "/saveDispositionManagerData", method = RequestMethod.PUT)
     //public List<NonconformanceDispositionManagerDTO> saveDispositionManagerData(@RequestBody NcDispositionManagerSaveRequestDTO request){
-    saveDispositionManagerData(ncDispositionManagerSaveRequestDTO) {
-        return this.doPut('saveDispositionManagerData', ncDispositionManagerSaveRequestDTO);    
+    saveDispositionManagerData(ncDispositionManagerSaveRequestDTO, cleanup) {
+        if (cleanup) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            console.log("doSyncPut njp");
+            return this.doSyncPut('saveDispositionManagerData/cleanup', ncDispositionManagerSaveRequestDTO);  //cleanup performs closureSave, unlock and logout.
+        } else {
+            console.log("doPut njp");
+            return this.doPut('saveDispositionManagerData', ncDispositionManagerSaveRequestDTO);
+        }    
     }
     
     //@RequestMapping(value = "/updateDispositionManagerData", method = RequestMethod.PUT)

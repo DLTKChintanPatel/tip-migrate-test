@@ -418,7 +418,10 @@ class AppController extends ComponentController {
              };
              console.log(woNumber);
              this.dataService.woListGet(woNumber).then(data => {
-                                    
+                if(data.data.messageType == "INFO" && data.data.message == "So many records"){
+                    angular.element('#warnWorkOrderRecords').modal('show');
+                }else{
+            
                 if(data.data.workListResults.length <= 0){
                     $("#txtworkOrder").css("border-color","red");
                     
@@ -440,7 +443,7 @@ class AppController extends ComponentController {
                 this.hasSerials = false;
                 $element.trigger('LOAD_WOLIST', [data.data.workListResults]);
                 console.log("DATA FROM APP...............",data.data.workListResults);
-                 
+                }
             }); 
          }
 

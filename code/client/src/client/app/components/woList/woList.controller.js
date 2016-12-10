@@ -264,7 +264,11 @@ class WoListController extends ComponentController {
             var tempService= this.dataService;
             this.woListService.getData(searchData).then(data =>{
                 this.result = data.workListResults;
-
+                
+                if(data.messageType == "INFO" && data.message == "So many records"){
+                    angular.element('#warnWorkOrderRecords').modal('show');
+                }
+    
                 if (this.result && this.result.length > 0){
                     
                     this.findPageIndex(this.result);
