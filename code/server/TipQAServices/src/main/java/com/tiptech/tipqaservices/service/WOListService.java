@@ -97,7 +97,7 @@ public class WOListService {
             warehouse = null;
         }
         
-         if ((StringHelper.EMPTY_STRING).equals(String.valueOf(maxRecordCount))) {
+        if ((StringHelper.EMPTY_STRING).equals(String.valueOf(maxRecordCount))) {
             System.out.println("max"+maxRecordCount);
             maxRecordCount = -1000;
         }
@@ -132,7 +132,7 @@ public class WOListService {
           List<WorkListResults> woListResults = new ArrayList();
           for(WorkListResults woListItem : woTempList){
               
-               if (!exportLicenseSvc.exportRestricted(woListItem.getPartNumber(), "", false)) {
+               if (!exportLicenseSvc.exportRestricted(woListItem.getPartNumber(), "", true)) {
                 woListResults.add(woListItem);
             }
           }
