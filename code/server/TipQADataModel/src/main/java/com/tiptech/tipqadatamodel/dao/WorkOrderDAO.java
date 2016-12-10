@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.dto.WorkListRouting;  
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.text.ParseException;
@@ -110,6 +111,7 @@ public class WorkOrderDAO extends BaseDAO {
             "  G.ORDER_QTY,\n" +
             "  G.SCH_COMPLETE_DATE,\n" +
             "  G.ROUTE_REV,\n" +
+//            "  count(G.WORK_ORDER) AS record_count,\n" +
             "  COALESCE(\n" +
             "  (SELECT H.PART_IS_ON_HOLD\n" +
             "  FROM G_ITEM_MASTER_HOLD H\n" +
@@ -352,8 +354,15 @@ public class WorkOrderDAO extends BaseDAO {
             //Get query response and convert it to required return object:
             List<Object[]> mainQueryResponse = query.list();
             WorkListResults woList = null;
-            if (maxRecordCount > 0) {
-                query.setMaxResults((int) maxRecordCount);
+//            if (maxRecordCount > 0) {
+//                query.setMaxResults((int) maxRecordCount);
+//            }
+            if(mainQueryResponse.size() > 5000){
+                WorkListResults woItem = new WorkListResults();
+                woItem.setMessage("So many records");
+                woItem.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.add(woItem);
+                return response;
             }
            
             StringBuilder sql_sub_query = new StringBuilder(2048);

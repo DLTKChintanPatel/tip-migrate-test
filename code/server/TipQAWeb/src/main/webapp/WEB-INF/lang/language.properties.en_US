@@ -298,3 +298,4 @@ INVALID_LOGINID_PASSWORD = Invalid Loginid or Password
 PASSWORD_SUCCESSFULLY_CHANGED = Password successfully changed
 FORCE_PASSWORD_CHANGE = Please change your password in order to continue.
 NEW_PASSWORD_DID_NOT_MATCH_CONFIRM_PASSWORD = New password did not match confirm password
+SO_MANY_WORK_ORDER_WARNING = There are more than 5000 records. Please refine your search criteria.
