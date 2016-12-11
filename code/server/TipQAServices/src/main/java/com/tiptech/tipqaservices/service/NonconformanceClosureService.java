@@ -209,20 +209,12 @@ public class NonconformanceClosureService {
         }
         
         NonconformProcessToCloseResponseDTO response = new NonconformProcessToCloseResponseDTO();
-        Long ncLineClsPk = request.getNcLineClsPk();
         Long ncsn = request.getNcsn();
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
-        String closureText = request.getClosureText();
-        String isTextRevised = request.getIsTextRevised(); 
         String loginId = request.getLoginId();
-        Long revision = request.getRevision();
-        Long closeMtsn = request.getCloseMtsn();
-        Long attachmentGrp = request.getAttachmentGrp();
-        String ncStatus = request.getNcStatus();
         String notifyAuthorWhenCls = request.getNotifyAuthorWhenCls();
         String ncWhoResp = request.getNcWhoResp();
-        String ncInspector = request.getNcInspector();
         boolean canCloseIP = false;
         //If task plan is not complete, we can not continue.
         if (!nonconformanceClosureDAO.isTaskPlanComplete(businessUnit, masterBusinessUnit, ncsn)){
@@ -282,10 +274,10 @@ public class NonconformanceClosureService {
                             accept++;
                         }
                         if ("T".equals(ipTypeParameters[0])){//Index 0 of list corresponds to createSnTransRecord.
-                            BaseDTO snResponse = WriteSnTestInspectRecord(nonconformToUpdate, ipInspection, masterBusinessUnit,
-                                    affectedSerial[0].toString(), affectedSerial[1].toString());
+                            BaseDTO snResponse = writeSnTestInspectRecord(nonconformToUpdate, ipInspection, masterBusinessUnit,
+                                    affectedSerial[0], affectedSerial[1]);
                             
-                            if (snResponse != null && snResponse.getMessage() != null) {                               
+                            if (snResponse.getMessage() != null) {                               
                                 response.setSuccess("F");
                                 response.setErrorMessage("WriteSnTestInspectRecord failed: " + snResponse.getMessage());
                                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -393,7 +385,7 @@ public class NonconformanceClosureService {
         return response;
     }
     
-    public BaseDTO WriteSnTestInspectRecord(Nonconform nonconform, IpRecord ipRecord, String masterBusinessUnit, String dispCode, String serialNum)  throws Exception {
+    public BaseDTO writeSnTestInspectRecord(Nonconform nonconform, IpRecord ipRecord, String masterBusinessUnit, String dispCode, String serialNum)  throws Exception {
         if (isNull(nonconform)){
             throw new IllegalArgumentException(DebugUtility.objToString(nonconform, Nonconform.class));
         }
@@ -461,7 +453,7 @@ public class NonconformanceClosureService {
             
             nonconformanceClosureDAO.commitChanges(ipTransact);
             
-            inspectionService.WriteSnTestInspectRecord(ipRecord, ipTransact);
+            inspectionService.writeSnTestInspectRecord(ipRecord, ipTransact);
             
         }
         if (response == null) {

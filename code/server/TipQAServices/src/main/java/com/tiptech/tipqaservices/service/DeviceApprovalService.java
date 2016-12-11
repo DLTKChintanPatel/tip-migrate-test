@@ -22,9 +22,11 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -340,7 +342,7 @@ public class DeviceApprovalService {
         }
         
         List<String> resultList = new ArrayList();
-        List<String> checkList = new ArrayList();
+        List<String> checkList;
         SnUpperLevel lowerUpperLevel; // = new SnUpperLevel();
         DeviceApprovalRequestDTO newRequest = new DeviceApprovalRequestDTO();
 
@@ -365,7 +367,9 @@ public class DeviceApprovalService {
         }
         logger.log(Level.DEBUG, "Checking Upper Level Exceptions");
         resultList.addAll(checkUlExceptions(snUpperLevel, aRequest.getMasterBusinessUnit()));
-
+        if(isNull(snLowerLevelList)){
+            throw new IllegalArgumentException(objToString(snLowerLevelList, List.class));
+        }
         for (SnLowerLevel newSnLowerLevel : snLowerLevelList){
             indentLevel = indentLevel + 1;
 
@@ -606,11 +610,7 @@ public class DeviceApprovalService {
                     status = "Accept";
                     break;
                 case "R":
-                    status = "Reject";
-                    break;
                 case "N":
-                    status = "Reject";
-                    break;
                 case "S":
                     status = "Reject";
                     break;
@@ -752,11 +752,9 @@ public class DeviceApprovalService {
             logger.log(Level.DEBUG, "Missing T/I Operation found");
             resultList.add(getExcept(indentLevel, "MISSING T/I OPERATION: "));
             sbMsg.setLength(0);
-            Set keys = opMap.keySet();
-            for (Iterator i = keys.iterator(); i.hasNext();) {
-                Integer key = (Integer) i.next();
-                String value = (String) opMap.get(key);
-                resultList.add(getIndent(indentLevel) + "  -  " + value);
+            Collection<String> values = opMap.values();
+            for (Iterator<String> i = values.iterator(); i.hasNext();) {
+                resultList.add(getIndent(indentLevel) + "  -  " + i.next());
             }
         }
 

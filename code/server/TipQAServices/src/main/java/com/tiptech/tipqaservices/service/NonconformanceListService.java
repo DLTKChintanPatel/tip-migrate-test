@@ -49,7 +49,7 @@ public class NonconformanceListService {
                 if (i<serialsList.size()-1){
                     serials = serials+"'"+serialsList.get(i)+"', ";
                 } else {
-                    serials = serials+"'"+serialsList.get(i)+"'";
+                    serials = serials.concat("'"+serialsList.get(i)+"'");
                 }
             }
         } else {

@@ -381,6 +381,8 @@ public class UserService {
         }
     }
     
+    /* POSSIBLE REMOVAL
+     * Only use of this method is commented out
     // The default menu item access is false ("F").
     // If any of the user's security groups allow the user access to an item then we flag that item as true ("T").
     private Map consolidateSecurityGroups(List<AcSecurityGroup> securityGroups, GBusinessUnit gBusinessUnit) {
@@ -476,7 +478,8 @@ public class UserService {
         }
         return consolidatedSecurityGroupMap;
     }
-
+    */
+    
     private boolean validate(String user, String password, AcIds acIds) {
         if(isNull(acIds)){
             throw new IllegalArgumentException(objToString(acIds, AcIds.class));

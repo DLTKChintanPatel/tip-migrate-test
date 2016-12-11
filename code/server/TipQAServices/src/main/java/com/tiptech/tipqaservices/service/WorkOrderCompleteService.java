@@ -53,18 +53,17 @@ public class WorkOrderCompleteService {
     public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest workOrderCompleteRequest) {
         if(isNull(workOrderCompleteRequest)){
             throw new IllegalArgumentException(objToString(workOrderCompleteRequest, WorkOrderCompleteRequest.class));
-        }
-        
-        String defaultScrapOperation = new String();
-        Long routeRev = 0L;
-        BigDecimal orderQty = new BigDecimal(0L);
-        GBusinessUnit gBusinessUnit = null;
-        GItemMaster gItemMaster = null;
-        BigDecimal orderQtySN = new BigDecimal(0L);
-        BigDecimal orderQtySNScrapped = new BigDecimal(0L);
-        BigDecimal orderQtyIP = new BigDecimal(0L);
-        BigDecimal orderQtyIPAccept = new BigDecimal(0L);
-        BigDecimal orderQtyIPScrap = new BigDecimal(0L);
+        }        
+        String defaultScrapOperation;
+        Long routeRev;
+        BigDecimal orderQty;
+        GBusinessUnit gBusinessUnit;
+        GItemMaster gItemMaster;
+        BigDecimal orderQtySN;
+        BigDecimal orderQtySNScrapped;
+        BigDecimal orderQtyIP;
+        BigDecimal orderQtyIPAccept;
+        BigDecimal orderQtyIPScrap;
 
         WorkOrderCompleteResponse workOrderCompleteResponse = new WorkOrderCompleteResponse();
         SnSetup snSetup = snSetupDAO.getSnSetup(workOrderCompleteRequest.getBusinessUnit());

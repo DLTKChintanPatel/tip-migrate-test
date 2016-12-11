@@ -106,7 +106,7 @@ public class SnProcService {
             aRequest.setOpCodeRevision(1L);
         }
     }
-
+    
     private Boolean validateSnProcData (SnProcRequestDTO aRequest) {
         if(isNull(aRequest)){
             throw new IllegalArgumentException(objToString(aRequest, SnProcRequestDTO.class));

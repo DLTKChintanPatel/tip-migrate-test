@@ -15,7 +15,6 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
 import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
@@ -89,6 +88,10 @@ public class TestInspectValidateService{
 
         snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
 
+/*
+        POSSIBLE REMOVAL
+        None of this seems to be used anywhere. May need to be removed.
+
         long iOpCodeRevision = 1;
 // psuedo code here...
         if((requestDTO.getWorkOrder() != null) && (requestDTO.getOperationCode() != null) && (requestDTO.getStepOrder() != null && !"0".equals(requestDTO.getStepOrder())) && (requestDTO.getStepOrderSub() != null && !"0".equals(requestDTO.getStepOrderSub()))){
@@ -98,7 +101,7 @@ public class TestInspectValidateService{
                 iOpCodeRevision = woOpStepOpcodeRevision;
             }
         }
-
+*/
         // ToDo: Add Exclusion: not implementing this yet
         // If OperationCode > '' and BU.InterfaceType = 'DELTEK' and ActivateOutboundIpInspect then ...
         //  Check.. GET_OPERATION_CONTROL(_FROM_HIST)
@@ -131,7 +134,9 @@ public class TestInspectValidateService{
             }
             List<DefectCodeDTO> defectCodeList = getDefectCodeList(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents());
             TestInspectValidationDTO resultComp = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList);
-            TestInspectComponentsDTO testInspectComponentsDTO = requestDTO.getComponents().get(0);
+            
+            //POSSIBLE REMOVAL does not seem to be used anywhere
+            //TestInspectComponentsDTO testInspectComponentsDTO = requestDTO.getComponents().get(0); 
             
             if (!resultComp.getIsSuccessful()) {
                 message.append(resultComp.getMessage());
@@ -500,7 +505,6 @@ public class TestInspectValidateService{
         }
         
         TestInspectValidationDTO responseDTO = new TestInspectValidationDTO();  
-        StringBuilder message = new StringBuilder(100);
         DefectCodeDTO defectCode;
 
         if ("T".equals(snSetup.getDisableCompDetails())) {

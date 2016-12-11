@@ -141,6 +141,9 @@ public class MemoService {
         return memoResponseDTO;
     }
     
+    /* POSSIBLE REMOVAL 
+     * Referenced in comment in getMemoTextAuditData
+     * Future use seems possible
     private static String rtfToHtml(Clob rtfText) {
         if (isNull(rtfText)){
             throw new IllegalArgumentException(DebugUtility.objToString(rtfText, Clob.class));
@@ -176,6 +179,7 @@ public class MemoService {
         return htmlString;
 
     }
+    */
 
     public long saveMemo(String moduleType, String businessUnit, String text, Long mtsn) {
         mtsn = memosDAO.updateMemo(moduleType, text, businessUnit, mtsn);
