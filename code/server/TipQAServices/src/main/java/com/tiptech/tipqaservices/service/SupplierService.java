@@ -26,9 +26,9 @@ public class SupplierService {
         if(isNull(requestDTO)){
             throw new IllegalArgumentException(objToString(requestDTO, SupplierSiteCodesRequestDTO.class));            
         }
-        List<SupplierSiteDTO> resultList = supplierDAO.getSupplierSiteCodes(requestDTO.getSupplier(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+        List<String> resultList = supplierDAO.getSupplierSiteCodes(requestDTO.getSupplier(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
         SupplierSiteCodesResponseDTO responseList = new SupplierSiteCodesResponseDTO();
-        responseList.setSupplierSites(resultList);
+        responseList.setSiteCodes(resultList);
         return responseList;
     }
 }

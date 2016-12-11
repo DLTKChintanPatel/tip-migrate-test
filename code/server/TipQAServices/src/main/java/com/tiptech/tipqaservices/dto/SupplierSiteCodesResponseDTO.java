@@ -5,13 +5,14 @@ import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
 import java.util.List;
 
 public class SupplierSiteCodesResponseDTO extends BaseDTO{
-    List<SupplierSiteDTO> supplierSites;
+    List<String> siteCodes;
 
-    public List<SupplierSiteDTO> getSupplierSites() {
-        return supplierSites;
+    public List<String> getSiteCodes() {
+        return siteCodes;
     }
 
-    public void setSupplierSites(List<SupplierSiteDTO> supplierSites) {
-        this.supplierSites = supplierSites;
+    public void setSiteCodes(List<String> siteCodes) {
+        this.siteCodes = siteCodes;
     }
+
 }

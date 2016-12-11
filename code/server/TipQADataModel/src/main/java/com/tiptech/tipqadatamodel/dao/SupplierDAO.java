@@ -16,9 +16,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class SupplierDAO extends BaseDAO {
 
-    public List<SupplierSiteDTO> getSupplierSiteCodes(String supplier, String businessUnit, String masterBusinessUnit) {
+    public List<String> getSupplierSiteCodes(String supplier, String businessUnit, String masterBusinessUnit) {
         StringBuilder sql = new StringBuilder();
-        sql.append("Select V_NUMBER, SITE_CODE ");
+        sql.append("Select SITE_CODE ");
         sql.append("from G_VENDOR_SITES ");
         sql.append("where V_NUMBER = :supplier ");
         sql.append("and BUSINESS_UNIT in (:CBU, :MBU) ");
@@ -29,14 +29,11 @@ public class SupplierDAO extends BaseDAO {
         query.setParameter("MBU", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
 
         List<Object[]> queryResponse = query.list();
-        List<SupplierSiteDTO> responseList = new ArrayList(queryResponse.size());
+        List<String> responseList = new ArrayList(queryResponse.size());
 
         for(Object[] record : queryResponse) {
-            if(record != null && record.length == 2){
-                SupplierSiteDTO siteDTO = new SupplierSiteDTO();
-                siteDTO.setSupplier((String) record[0]);
-                siteDTO.setSiteCode((String) record[1]);
-                responseList.add(siteDTO);
+            if(record != null){
+                responseList.add((String) record[1]);
             }
         }
         return responseList;

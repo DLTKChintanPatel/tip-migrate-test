@@ -15,7 +15,7 @@ public class TestInspectDTO extends BaseDTO{
     private Long dateCodeQuantity;
     private Long defectQty;
     private String defectnum;
-    private String retestInsp;
+    private Boolean retestInsp;
     private String operation;
     private Long stepOrder;
     private Long stepOrderSub;
@@ -30,7 +30,7 @@ public class TestInspectDTO extends BaseDTO{
         this.dateCodeQuantity = record.getDateCodeQuantity();
         this.defectQty = record.getDefectQty();
         this.defectnum = record.getDefectnum();
-        this.retestInsp = record.getRetestInsp();
+        this.retestInsp = "T".equals(record.getRetestInsp());
         this.operation = record.getOperation();
         this.stepOrder = record.getStepOrder();
         this.stepOrderSub = record.getStepOrderSub();
@@ -78,11 +78,11 @@ public class TestInspectDTO extends BaseDTO{
         this.defectnum = defectnum;
     }
 
-    public String getRetestInsp() {
+    public Boolean getRetestInsp() {
         return retestInsp;
     }
 
-    public void setRetestInsp(String retestInsp) {
+    public void setRetestInsp(Boolean retestInsp) {
         this.retestInsp = retestInsp;
     }
 

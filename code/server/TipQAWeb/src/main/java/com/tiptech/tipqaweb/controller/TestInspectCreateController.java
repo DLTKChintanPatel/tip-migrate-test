@@ -97,7 +97,7 @@ public class TestInspectCreateController {
     }
     
     @RequestMapping(value = "/testInspect/getComponentRefDesFromBOM", method = RequestMethod.PUT)
-    public ComponentRefDesFromBOMResponseDTO getSerialReworkOrScrap(@RequestBody ComponentRefDesFromBOMRequestDTO request){
+    public ComponentRefDesFromBOMResponseDTO getComponentRefDesFromBOM(@RequestBody ComponentRefDesFromBOMRequestDTO request){
         ComponentRefDesFromBOMResponseDTO response;
         try{
             response = testInspectService.getComponentRefDesFromBOM(request);
