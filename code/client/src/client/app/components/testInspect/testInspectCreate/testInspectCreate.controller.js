@@ -465,8 +465,8 @@ class TestInspectCreateController extends TestInspectController {
         //TODO validation etc
         this.navBack();
     }
-    CreateNCButtonClick() {
-        $log.info("CreateNCButtonClick");
+    createNCButtonClick() {
+        $log.info("createNCButtonClick");
     }
     clickGetSupplierFromReceiver(){
         this.setSupplierFromReceiver();
@@ -479,13 +479,13 @@ class TestInspectCreateController extends TestInspectController {
     setSupplierFromReceiver(){
         if (this.componentDetails.serialNumber && this.componentDetails.serialNumber.length > 0 && this.componentDetails.partNumber && this.componentDetails.partNumber.length > 0){
              let params = {
-                serialnum: this.componentDetails.serialNumber,
-                partNumber: this.componentDetails.partNumber,
+                serialnum: this.componentDetails.serialNumber.toUpperCase(),
+                partNumber: this.componentDetails.partNumber.toUpperCase(),
                 businessUnit: this.userData.businessUnit
                 }
                 this.service.getSupplierFromReceiver(params).then( results => {
                     this.componentDetails.supplier = results.supplier;
-                    this.setSiteCodes();
+                    this.setSiteCodes(results.siteCode);
                 });
         } else{
              this.warningMessage = "You must enter both a Component Part Number and Component Serial Number to be able to pull in a Supplier and Supplier Site from a matching Receiver Number.";
@@ -494,7 +494,7 @@ class TestInspectCreateController extends TestInspectController {
             
         }
     }
-    setSiteCodes(){
+    setSiteCodes(selectSiteCode){
         this.lastSupplier = this.componentDetails.supplier;
         let parms =  {
             supplier: this.componentDetails.supplier,
@@ -503,10 +503,12 @@ class TestInspectCreateController extends TestInspectController {
             };
         this.service.getSupplierSiteCodes(parms).then( (results) => {
             this.siteCodesList = results.siteCodes;
-            if(list.indexOf(results.siteCode) === -1) {
-                this.siteCodesList.push(results.siteCode);
+            if (selectSiteCode){
+                if(this.siteCodesList.indexOf(selectSiteCode) === -1) {
+                    this.siteCodesList.push(selectSiteCode);
+                }
+                this.componentDetails.siteCode = selectSiteCode;
             }
-            this.componentDetails.siteCode = results.siteCode;
         });
     }
     setPartNumberSerialFocus(){
