@@ -107,6 +107,11 @@ class TestInspectCreateController extends TestInspectController {
                 required: true,
                 invalid: false,
                 tooltip: ""
+            },
+            defCode: {
+                required: false,
+                invalid: false,
+                tooltip: ""
             }
         }
     }
@@ -166,7 +171,6 @@ class TestInspectCreateController extends TestInspectController {
         this.service.getTestInspectCreateSetup(this.domain).then(data => { this.thenSetupData(data) });
         this.userData = this.dataService.getUser().getUserData();
         this.getStandardRemarkGridAndData();
-        this.setupAttachBars(this.instructionAttachSettings);
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);
         this.getTIRecordToolsGridSettings();
@@ -209,6 +213,9 @@ class TestInspectCreateController extends TestInspectController {
         this.setStandardButton();
         this.gridConfiguration = this.getGridConfiguration();
         this.setupRedborders();
+        this.instructionAttachSettings.attachmentGrp = this.dataObject.attachmentGrp;
+        this.setupAttachBars(this.instructionAttachSettings);
+
     }
 
     getGridConfiguration() {
@@ -435,7 +442,8 @@ class TestInspectCreateController extends TestInspectController {
     setupRedborders(selectedDefect) {
         let canEdit = !this.recordIsViewOnly;
         this.validations.inspPartRev.required = this.dataObject.snSetup.showInspectionPartRev === "T" && canEdit;
-        this.validations.comSupplier.required = this.dataObject.snSetup.supplierValidate === "T" && canEdit;
+        this.validations.comSupplier.required = this.dataObject.snSetup.supplierValidate === "V" && canEdit;
+        this.validations.defCode.required = this.dataObject.snSetup.defectValidate === "V" && canEdit;
 
         if (selectedDefect){
             this.validations.comPartNumber.required = (this.dataObject.snSetup.componentValidate === "V" || (selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T")) && canEdit;
@@ -460,7 +468,7 @@ class TestInspectCreateController extends TestInspectController {
     }
     okButtonClick() {
         $log.info("okButtonClick");
-        debugger;
+        //debugger;
         this.dataObject;
         //TODO validation etc
         this.navBack();
@@ -575,7 +583,7 @@ class TestInspectCreateController extends TestInspectController {
         let tempCode =  angular.fromJson(this.dataObject.selectedDefectCode);
         this.defectCodeDesc = tempCode.defLongDesc;
 
-        this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
+        this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
         this.setupRedborders(tempCode);
         this.setVisibleComponent(tempCode);
         this.setStandardButton(tempCode);
