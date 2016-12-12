@@ -252,6 +252,13 @@ class testInspectCreateService {
         return this.dataService.getSerialReworkOrScrap(qryParms).then(result => result.data);
     }
 
+    getSupplierFromReceiver (params){
+        return this.dataService.getSupplierFromReceiver(params).then(result => result.data);
+    }
+    getSupplierSiteCodes (params){
+        return this.dataService.getSupplierSiteCodes(params).then(result => result.data);
+    }
+
     static factory(dataService, $q) {
         return new testInspectCreateService(dataService, $q);
     }

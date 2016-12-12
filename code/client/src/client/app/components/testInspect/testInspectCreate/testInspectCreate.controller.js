@@ -121,7 +121,10 @@ class TestInspectCreateController extends TestInspectController {
         this.isRetest = false;
         this.inpsectImage = TRANSPARENT_IMAGE;
         this.recordIsViewOnly = false;
-        this.uniqueId = 0
+        this.uniqueId = 0;
+        this.siteCodesList = ["", " ", "  "];
+        this.lastSupplier = null;
+        this.modalOkEvent = null;
     }
     initMiscObjects(){
         // for the single Defect
@@ -461,6 +464,55 @@ class TestInspectCreateController extends TestInspectController {
     CreateNCButtonClick() {
         $log.info("CreateNCButtonClick");
     }
+    clickGetSupplierFromReceiver(){
+        this.setSupplierFromReceiver();
+    }
+    clickSelectSite(){
+        if (this.componentDetails.supplier && this.componentDetails.supplier.length > 0 && this.componentDetails.supplier !== this.lastSupplier){
+           this.setSiteCodes(); 
+        }
+    }
+    setSupplierFromReceiver(){
+        if (this.componentDetails.serialNumber && this.componentDetails.serialNumber.length > 0 && this.componentDetails.partNumber && this.componentDetails.partNumber.length > 0){
+             let params = {
+                serialnum: this.componentDetails.serialNumber,
+                partNumber: this.componentDetails.partNumber,
+                businessUnit: this.userData.businessUnit
+                }
+                this.service.getSupplierFromReceiver(params).then( results => {
+                    this.componentDetails.supplier = results.supplier;
+                    this.setSiteCodes();
+                });
+        } else{
+             this.warningMessage = "You must enter both a Component Part Number and Component Serial Number to be able to pull in a Supplier and Supplier Site from a matching Receiver Number.";
+            angular.element('#warningMess').modal('show'); 
+             this.modalOkEvent = this.setPartNumberSerialFocus;
+            
+        }
+    }
+    setSiteCodes(){
+        this.lastSupplier = this.componentDetails.supplier;
+        let parms =  {
+            supplier: this.componentDetails.supplier,
+            businessUnit: this.userData.businessUnit,
+            masterBusinessUnit: this.userData.masterBusinessUnit
+            };
+        this.service.getSupplierSiteCodes(parms).then( (results) => {
+            this.siteCodesList = results.siteCodes;
+            if(list.indexOf(results.siteCode) === -1) {
+                this.siteCodesList.push(results.siteCode);
+            }
+            this.componentDetails.siteCode = results.siteCode;
+        });
+    }
+    setPartNumberSerialFocus(){
+        debugger;
+        if (!this.componentDetails.serialNumber || this.componentDetails.serialNumbe.length === 0)  {
+            $('#partNumber').focus();
+        } else {
+            $('#serialNumber').focus();
+        }
+    }
     copyDefectButtonClick() {
         $log.info("copyDefectButtonClick");
         this.saveGridRowChanges();
@@ -501,6 +553,12 @@ class TestInspectCreateController extends TestInspectController {
         this.modalYesEvent();    
         this.modalYesEvent = null; 
         //this.doFocus();        
+    } 
+    okContinue() {
+        if (this.modalOkEvent){
+            this.modalOkEvent();    
+            this.modalOkEvent = null; 
+        }
     } 
     navBack() {
         this.$state.go('app.testinspect.testinspectlist');
