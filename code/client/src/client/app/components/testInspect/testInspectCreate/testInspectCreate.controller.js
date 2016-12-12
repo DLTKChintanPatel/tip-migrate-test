@@ -42,6 +42,7 @@ class TestInspectCreateController extends TestInspectController {
         this.showImgPlus = false;
         this.showSingleMultiple = false;
         this.hideSingle = false;
+        this.hideGetSupplierBtn = false;
     }
     initEnableDisableFlags(){
         //Enable/Disable Flags
@@ -181,7 +182,7 @@ class TestInspectCreateController extends TestInspectController {
         }
         if (data.selectedSerials && data.selectedSerials.length > 1) {
             this.serialsCount = data.selectedSerials.length;
-            this.setRetestReInspect(data.selectedSerials);
+            this.setRetestReinspect(data.selectedSerials);
         } else {
             this.serialsCount = data.gWorkOrders.orderQty;
             angular.element("#serialButton").addClass("invisible"); 
@@ -203,6 +204,8 @@ class TestInspectCreateController extends TestInspectController {
         this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
         this.disableRetestCheckbox = data.snSetup.setRetstReinspct === "F" && data.snSetup.alwRetstReinspct === "T";
         this.partNumber = data.gWorkOrders.partNumber;
+        this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" ||
+                                 this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
         this.setStandardButton();
         this.gridConfiguration = this.getGridConfiguration();
         this.setupRedborders();
@@ -595,25 +598,7 @@ class TestInspectCreateController extends TestInspectController {
     clickSNSelected() {
         this.allowSubmit = this.serialNumberList.some(element => element.Selected);
     }
-    clickSubmitSN() {
-        $log.info("clickSubmitSN");
-        if (this.allowSubmit) {  
-            const selectedSerialNumbers = lodash.filter(
-                this.serialNumberList,
-                function (serialNumber) { return serialNumber.Selected });
-            this.selectedSerialNumberListUpdate(selectedSerialNumbers);
-        }
-    }
-    selectedSerialNumberListUpdate(selectedSerialNumbers) {
-        this.serialsCount = selectedSerialNumbers.length;
-        let serials = [];
-        selectedSerialNumbers.forEach(serial => {
-            serials.push(serial.SerialNumber);
-        });
-        this.setRetestReinspect(serials);        
-        angular.element('#selectSerials').modal('hide');        
-    }
-    setRetestReInspect(serials) {
+    setRetestReinspect(serials) {
         let userData = this.dataService.getUser().getUserData();
         if (this.dataObject.snSetup.setRetstReinspct === 'T') {
              let parms = {
@@ -628,6 +613,24 @@ class TestInspectCreateController extends TestInspectController {
             this.service.getSerialRework(parms).then(result => {
                 this.isRetest = result.rework;
             });
+        }
+    }
+    selectedSerialNumberListUpdate(selectedSerialNumbers) {
+        this.serialsCount = selectedSerialNumbers.length;
+        let serials = [];
+        selectedSerialNumbers.forEach(serial => {
+            serials.push(serial.SerialNumber);
+        });
+        this.setRetestReinspect(serials);        
+        angular.element('#selectSerials').modal('hide');        
+    }
+    clickSubmitSN() {
+        $log.info("clickSubmitSN");
+        if (this.serialNumberList.some(element => element.Selected)) {  
+            const selectedSerialNumbers = lodash.filter(
+                this.serialNumberList,
+                 (serialNumber) => { return serialNumber.Selected });
+            this.selectedSerialNumberListUpdate(selectedSerialNumbers);
         }
     }
     // end serial number screen events

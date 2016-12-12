@@ -44,11 +44,11 @@
                 </div>
             </div>
             <div class="col-sm-5">
-                <label class="radio-inline">
-                        <input type="radio" ng-show="vm.showSingleMultiple" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass" id="single" ng-value="false" ng-model="vm.isMultiple" ng-click="vm.defectToggle('single')"> Single Defect
+                <label class="radio-inline" ng-show="vm.showSingleMultiple">
+                        <input type="radio"  name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass" id="single" ng-value="false" ng-model="vm.isMultiple" ng-click="vm.defectToggle('single')"> Single Defect
                     </label>
-                <label class="radio-inline">
-                        <input type="radio" ng-show="vm.showSingleMultiple" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass" id="multiple" ng-value="true" ng-model="vm.isMultiple" ng-click="vm.defectToggle('multiple')"> Multiple Defects
+                <label class="radio-inline" ng-show="vm.showSingleMultiple">
+                        <input type="radio" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass" id="multiple" ng-value="true" ng-model="vm.isMultiple" ng-click="vm.defectToggle('multiple')"> Multiple Defects
                     </label>
                 <label>&nbsp;</label>
                 <label class="checkbox-inline">
@@ -309,7 +309,7 @@
                         </select>
                     </div>
                     <div style="padding-top: 1px">
-                        <button class="btn btn-default btn-sm  col-sm-2" type="submit" ng-click="vm.clickGetSupplierFromReceiver()">Get Supplier from Receiver</button>
+                        <button class="btn btn-default btn-sm  col-sm-2" ng-hide="vm.hideGetSupplierBtn" type="submit" ng-click="vm.clickGetSupplierFromReceiver()">Get Supplier from Receiver</button>
                     </div>
                 </div>
                 <div class="row ">
