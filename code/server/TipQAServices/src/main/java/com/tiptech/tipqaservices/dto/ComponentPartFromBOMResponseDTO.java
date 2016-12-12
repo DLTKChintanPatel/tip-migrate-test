@@ -7,13 +7,13 @@ import java.util.List;
 
 public class ComponentPartFromBOMResponseDTO extends BaseDTO{
 
-    private List<ComponentPartFromBOMDTO> ComponentParts;
+    private List<ComponentPartFromBOMDTO> componentParts;
 
     public List<ComponentPartFromBOMDTO> getComponentParts() {
-        return ComponentParts;
+        return componentParts;
     }
 
-    public void setComponentParts(List<ComponentPartFromBOMDTO> ComponentParts) {
-        this.ComponentParts = ComponentParts;
+    public void setComponentParts(List<ComponentPartFromBOMDTO> componentParts) {
+        this.componentParts = componentParts;
     }
 }

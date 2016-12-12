@@ -1,6 +1,7 @@
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import java.io.Serializable;
 import java.util.Comparator;
 import static java.util.Objects.isNull;
  
@@ -11,7 +12,7 @@ import static java.util.Objects.isNull;
  */
 
 //Sort order is : Crit_Group_Order;Crit_Code_Order;Crit_Code;Crit_SN
-public class CriteriaComparator implements Comparator<InspectionCriteriaDTO> {
+public class CriteriaComparator implements Comparator<InspectionCriteriaDTO>, Serializable {
     public int compare(InspectionCriteriaDTO c1, InspectionCriteriaDTO c2) {
         if (isNull(c1) || isNull(c1.getCritGroupOrder()) || isNull(c1.getCritCodeOrder()) || isNull(c1.getCritCode()) || isNull(c1.getCritSN())) {
             throw new IllegalArgumentException(DebugUtility.objToString(c1, InspectionCriteriaDTO.class));
