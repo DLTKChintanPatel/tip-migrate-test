@@ -135,7 +135,7 @@
             <div class="col-sm-12">
                 <label for="" ng-hide="vm.dataObject.snSetup.showItemMasterPartRev === 'F'">Part Revision</label>
                 <input class="form-control input-sm" id="partRev" size="20" ng-model="vm.dataObject.itemMasterPartRev" ng-hide="vm.dataObject.snSetup.showItemMasterPartRev === 'F'"
-                    ng-class="{'required-field': vm.validations.inspPartRev.required}" style="width: 100px;"></input>
+                    style="width: 100px;"></input>
                 <label for="" style="padding-left: 10px" ng-hide="vm.dataObject.snSetup.showWoInfoOnInspection === 'F'">Work Order Part Rev.</label>
                 <input class="form-control input-sm" id="woPartRev" ng-model="vm.dataObject.gWorkOrders.partRevision" ng-hide="vm.dataObject.snSetup.showWoInfoOnInspection === 'F'"
                     style="width: 100px;x"></input>
@@ -144,7 +144,7 @@
                     ng-model="vm.serialsCount" style="width:100px;"></input>
                 <label for="" style="padding-left: 10px" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">Inspection Part Rev.</label>
                 <input class="form-control input-sm" id="inspRev" ng-model="vm.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'"
-                    style="width: 100px"></input>
+                    style="width: 100px"  ng-class="{'required-field': vm.validations.inspPartRev.required}"></input>
             </div>
         </div>
         <!-- Custom Popup -->
@@ -236,7 +236,7 @@
                     <div class="col-sm-2">
                         <select class="form-control input-sm" id="defCode" ng-model="vm.dataObject.selectedDefectCode" ng-change="vm.selectDefectCode()"
                             ng-readonly="vm.recordIsViewOnly || (vm.dataObject.snSetup.skipDefectNoPF === 'T' && vm.isOperationFail)"
-                            ng-disabled="vm.dataObject.isPass || vm.isMultiple">
+                            ng-disabled="vm.dataObject.isPass || vm.isMultiple" ng-class="{'required-field': vm.validations.defCode.required}">
                                 <option ng-repeat="option in vm.dataObject.defectCodeList" value="{{option}}" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
                             </select>
                     </div>
