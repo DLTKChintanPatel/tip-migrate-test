@@ -239,15 +239,15 @@ public class WorkOrderDAO extends BaseDAO {
                 }
                 sql.append("SELECT 1\n" +
                 "FROM G_WORK_ORDER_OPERATION_STEPS R0,\n" +
-                "  (SELECT MIN(R.STEP_ORDER) AS STEP_ORDER,\n" +
-                "    MIN(R.STEP_ORDER_SUB)   AS STEP_ORDER_SUB,\n" +
+                "  (SELECT MAX(R.STEP_ORDER) AS STEP_ORDER,\n" +
+                "    MAX(R.STEP_ORDER_SUB)   AS STEP_ORDER_SUB,\n" +
                 "    R.WORK_ORDER\n" +
                 "  FROM G_WORK_ORDER_OPERATION_STEPS R,\n" +
                 "    RV\n" +
                 "  WHERE R.BUSINESS_UNIT   = :businessUnit\n" +
                 "  AND RV.WORK_ORDER       = R.WORK_ORDER\n" +
                 "  AND R.STEP_SN           = RV.STEP_SN\n" +
-                "  AND R.OPERATION_STATUS <> 'C'\n" +
+                "  AND R.OPERATION_STATUS = 'C'\n" +
                 "  GROUP BY R.WORK_ORDER    \n" +
                 "  ) R1\n" +
                 "WHERE R0.STEP_ORDER      = R1.STEP_ORDER\n" +
@@ -255,11 +255,11 @@ public class WorkOrderDAO extends BaseDAO {
                 "AND R0.WORK_ORDER        = R1.WORK_ORDER\n" +
                 "AND R0.BUSINESS_UNIT     = :businessUnit\n" +
                 "AND R0.WORK_ORDER        = G.WORK_ORDER\n" +
-                "AND R0.OPERATION_STATUS <> 'C'\n");
+                "AND R0.OPERATION_STATUS = 'C'\n");
                 
                 if(lastOperation.contains("%") || lastOperation.contains("_") )
                 {
-                    sql.append("AND G.OPERATION_CODE like :lastOperation\n");
+                    sql.append("AND R0.OPERATION_CODE like :lastOperation\n");
                 }
                 else{
                     sql.append("AND R0.OPERATION_CODE = :lastOperation\n");
@@ -274,14 +274,14 @@ public class WorkOrderDAO extends BaseDAO {
                 
                 sql.append("SELECT 1\n" +
                 "FROM G_WORK_ORDER_OPERATION_STEPS R0,\n" +
-                "  (SELECT MAX(R.STEP_ORDER) AS STEP_ORDER,\n" +
-                "    MAX(R.STEP_ORDER_SUB)   AS STEP_ORDER_SUB, R.WORK_ORDER\n" +
+                "  (SELECT MIN(R.STEP_ORDER) AS STEP_ORDER,\n" +
+                "    MIN(R.STEP_ORDER_SUB)   AS STEP_ORDER_SUB, R.WORK_ORDER\n" +
                 "  FROM G_WORK_ORDER_OPERATION_STEPS R,\n" +
                 "    RV\n" +
                 "  WHERE R.BUSINESS_UNIT  = :businessUnit\n" +
                 "  AND RV.WORK_ORDER      = R.WORK_ORDER\n" +
                 "  AND R.STEP_SN          = RV.STEP_SN\n" +
-                "  AND R.OPERATION_STATUS = 'C'\n" +
+                "  AND R.OPERATION_STATUS <> 'C'\n" +
                 "  GROUP BY R.WORK_ORDER\n" +
                 "  ) R1\n" +
                 "WHERE R0.STEP_ORDER     = R1.STEP_ORDER\n" +
@@ -289,7 +289,7 @@ public class WorkOrderDAO extends BaseDAO {
                 "AND R0.WORK_ORDER       = R1.WORK_ORDER\n" +
                 "AND R0.BUSINESS_UNIT    = :businessUnit\n" +
                 "AND R0.WORK_ORDER       = G.WORK_ORDER\n" +
-                "AND R0.OPERATION_STATUS = 'C'\n");
+                "AND R0.OPERATION_STATUS <> 'C'\n");
                 
                 if(currentOperation.contains("%") || currentOperation.contains("_")){
                 
@@ -378,7 +378,7 @@ public class WorkOrderDAO extends BaseDAO {
                 "  AND ROUTE_REV    <= :route_rev\n" +
                 "  GROUP BY GROUP_ID\n" +
                 "  )");
-            
+            System.out.println("Subquery : "+sql_sub_query.toString());
             for (Object[] record : mainQueryResponse){
                 woList = new WorkListResults();
                 
