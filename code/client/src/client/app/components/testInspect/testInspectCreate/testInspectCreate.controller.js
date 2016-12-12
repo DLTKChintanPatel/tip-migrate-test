@@ -240,10 +240,6 @@ class TestInspectCreateController extends TestInspectController {
             }, 
             onCellPrepared: (e) => { this.cellPrepared(e) },
             onEditorPreparing: (e) =>{ this.editorPreparing(e)},
-            selection: 
-            {
-                mode: 'single'
-            },
             /*     stateStoring: {
                      enabled: true,
                      savingTimeout: 5000,
@@ -520,7 +516,15 @@ class TestInspectCreateController extends TestInspectController {
         this.setVisibleComponent(tempCode);
         this.setStandardButton(tempCode);
     }
-    // Serials Screen events        
+    // Serials Screen events  
+    showSerials() {
+        debugger;
+        this.serialNumberList.forEach(function(element) {
+            element.Selected = true;
+        }, this);
+        this.allSelected = true;
+        angular.element("#selectSerials").modal('show');
+    }      
     onclickAllSerialNumbers() {
         $log.info('Select All Numbers Onclick');
         var toggle = !this.allSelected;
