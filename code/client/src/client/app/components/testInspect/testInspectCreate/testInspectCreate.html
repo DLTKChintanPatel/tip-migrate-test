@@ -245,7 +245,7 @@
                     </div>
                     <div class="col-sm-2">
                         <div class="col-sm-3" style="width: 23px"><label>&nbsp;</label></div>
-                        <div class="col-sm-9"><button class="btn btn-default btn-sm" type="submit" ng-click="vm.CreateNCButtonClick()">Create NC</button></div>
+                        <div class="col-sm-9"><button class="btn btn-default btn-sm" type="submit" ng-click="vm.createNCButtonClick()">Create NC</button></div>
                     </div>
                 </div>
             </div>
@@ -297,14 +297,14 @@
                 <div class="row">
                     <label for="supplier" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'">Supplier</label>
                     <div class="col-sm-4 ">
-                        <input class="form-control text-uppercase text-sm input-sm" id="supplier" ng-model="vm.componentDetails.supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'"
+                        <input class="form-control text-uppercase text-sm input-sm" id="supplier" ng-model="vm.componentDetails.supplier" 
+                            ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'" ng-blur="vm.clickSelectSite()"
                             ng-class="{'required-field': vm.validations.comSupplier.required}"></input>
                     </div>
                     <label for="siteCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">Site Code</label>
                     <div class="col-sm-2 zeroRightPadding">
                         <select class="form-control text-uppercase input-sm" id="siteCode" ng-model="vm.componentDetails.siteCode" 
-                            ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' "
-                            ng-click="vm.clickSelectSite()">
+                            ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">
                             <option ng-repeat="option in vm.siteCodesList" value="{{option}}">{{option}}</option>
                         </select>
                     </div>
