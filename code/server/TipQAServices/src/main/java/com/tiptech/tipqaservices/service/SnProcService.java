@@ -107,6 +107,7 @@ public class SnProcService {
         }
     }
     
+    /* Unused until code above is uncommented.
     private Boolean validateSnProcData (SnProcRequestDTO aRequest) {
         if(isNull(aRequest)){
             throw new IllegalArgumentException(objToString(aRequest, SnProcRequestDTO.class));
@@ -156,14 +157,16 @@ public class SnProcService {
         
         return result;        
     }
-        
+    */
     private void insertOutBoundSnHeader(SnProcRequestDTO aRequest){
         if(isNull(aRequest)){
             throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
         }
+        /*
         if (activateOutboundTestInsp && inspectionOperation && "SNTI".equals(aRequest.getTransactionType())) {
             //TODO: rjw - Fill out stub method for SNTI headers, uUtilsSnProc.OutBoundSNHeader
         }
+        */
     }
 
     private boolean processSerialNumber(SnProcRequestDTO aRequest) throws Exception{        

@@ -78,6 +78,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.Locale;
 
 @Service
 @Scope("singleton")
@@ -727,7 +728,7 @@ public class NonconformanceService {
         
         Nonconform nonconformance = constructNonconformRecordFromDTO(aRequest);
         
-        NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformance.getNcStatus().toUpperCase());
+        NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformance.getNcStatus().toUpperCase(Locale.US));
         NonconformanceStatus finalStatus = getNextConfiguredStatus(responseDTO.getNcTypeObject(), originalStatus);
         NonconformanceStatus tempStatus = originalStatus;
         
@@ -1598,7 +1599,7 @@ public class NonconformanceService {
 
         Integer escDelay;
 
-        NonconformanceStatus currStatus = NonconformanceStatus.valueOf(nonconform.getNcStatus().toUpperCase());
+        NonconformanceStatus currStatus = NonconformanceStatus.valueOf(nonconform.getNcStatus().toUpperCase(Locale.US));
         
         switch (currStatus) {
             case NEW:

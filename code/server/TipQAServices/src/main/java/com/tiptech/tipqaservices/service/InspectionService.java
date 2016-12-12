@@ -86,6 +86,7 @@ import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import java.util.Locale;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
         
@@ -937,7 +938,7 @@ public class InspectionService {
                 inspectionType = "L";
             }
         }
-        inspectionType = inspectionType.toUpperCase();
+        inspectionType = inspectionType.toUpperCase(Locale.US);
         inspectionResponseDTO.setIpType(inspectionType);
         
         List<IpCriteriaIntfc> ipCriteriaList = inspectionDAO.getSpecificCriteria(
@@ -1723,9 +1724,12 @@ public class InspectionService {
         response = snProcService.executeSnProc(snProcRequestDTO);
 //        }
 
+        /*
+        Useless until above TODO is completed and code uncommented.
         if (response == null) {
             response = new BaseDTO();
         }
+        */
         return response;
     }
     

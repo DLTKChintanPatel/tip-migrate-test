@@ -30,6 +30,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import static java.util.Objects.isNull;
@@ -505,7 +506,7 @@ public class UserService {
         if(isNull(password)){
             throw new IllegalArgumentException(objToString(password, String.class));
         }
-        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
+        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase(Locale.US);
         return hashedPassword;
     }    
     

@@ -5,16 +5,16 @@ import java.util.List;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 public class InspectionListingResponseDTO extends BaseDTO{
-    private List<IPInspectionListDTO> IpList;
+    private List<IPInspectionListDTO> ipList;
     private List<String> availableSerials; 
     private Boolean partIsOnHold;
     
     public List<IPInspectionListDTO> getIpList() {
-        return IpList;
+        return ipList;
     }
 
-    public void setIpList(List<IPInspectionListDTO> IpList) {
-        this.IpList = IpList;
+    public void setIpList(List<IPInspectionListDTO> ipList) {
+        this.ipList = ipList;
     }   
     
     public List<String> getAvailableSerials(){
