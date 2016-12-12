@@ -259,7 +259,7 @@ public class WorkOrderDAO extends BaseDAO {
                 
                 if(lastOperation.contains("%") || lastOperation.contains("_") )
                 {
-                    sql.append("AND G.OPERATION_CODE like :lastOperation\n");
+                    sql.append("AND R0.OPERATION_CODE like :lastOperation\n");
                 }
                 else{
                     sql.append("AND R0.OPERATION_CODE = :lastOperation\n");
@@ -378,7 +378,7 @@ public class WorkOrderDAO extends BaseDAO {
                 "  AND ROUTE_REV    <= :route_rev\n" +
                 "  GROUP BY GROUP_ID\n" +
                 "  )");
-            
+            System.out.println("Subquery : "+sql_sub_query.toString());
             for (Object[] record : mainQueryResponse){
                 woList = new WorkListResults();
                 
