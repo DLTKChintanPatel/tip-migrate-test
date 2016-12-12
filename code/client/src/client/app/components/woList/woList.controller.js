@@ -289,7 +289,13 @@ class WoListController extends ComponentController {
             
         }
 
-
+        Globalize.addCultureInfo("en", {
+            messages: {
+                "dxList-selectAll": "Select all",
+                "dxDataGrid-headerFilterOK": "Ok",
+                "dxDataGrid-headerFilterCancel": "Cancel"
+            }
+        });
         var gridConfig = new GridController().getGridDefaultConfig();
         var customGridConfig = {
             dataSource: {
