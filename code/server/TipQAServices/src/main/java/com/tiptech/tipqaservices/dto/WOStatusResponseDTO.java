@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.WONCRecordsDTO;
 import java.util.ArrayList;
 import java.util.List;
 import com.tiptech.tipqadatamodel.dto.WOTIRecordsDTO;
+
 public class WOStatusResponseDTO extends BaseDTO{
     private List<WOIPRecordsDTO> ip;
     private List<WONCRecordsDTO> nc;
