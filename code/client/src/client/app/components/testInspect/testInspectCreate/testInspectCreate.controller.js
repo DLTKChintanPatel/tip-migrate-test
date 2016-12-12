@@ -518,7 +518,6 @@ class TestInspectCreateController extends TestInspectController {
     }
     // Serials Screen events  
     showSerials() {
-        debugger;
         this.serialNumberList.forEach(function(element) {
             element.Selected = true;
         }, this);
