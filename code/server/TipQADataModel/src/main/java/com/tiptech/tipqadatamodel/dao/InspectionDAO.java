@@ -860,7 +860,6 @@ public class InspectionDAO extends BaseDAO {
             boolean processUsesOperationCode,
             String inspectionType) {
 
-        List<IpCommCritIntfc> commonCriteriaList = new ArrayList();
         String tableName = new String();
         if ("T".equals(reqCritApproval)) {
             tableName = " IP_COMM_CRIT_HIST ";
@@ -895,8 +894,7 @@ public class InspectionDAO extends BaseDAO {
                 partGroup, 
                 processUsesOperationCode);
 
-        commonCriteriaList = query.list();
-        return commonCriteriaList;
+        return query.list();
     }
 
     private String buildQueryCriteriaForCommonCriteria(
@@ -1037,7 +1035,6 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<IpCriteriaIntfc> getDefaultCriteria(String businessUnit, String inspectionType) {
-        List<IpCriteriaIntfc> criteriaList = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpCriteria.class);
         
@@ -1060,8 +1057,7 @@ public class InspectionDAO extends BaseDAO {
                 break;
         }        
         
-        criteriaList = cr.list();
-        return criteriaList;
+        return cr.list();
     }
 
     public IpCommCritIntfc getCriteria(String critCode, Long critRev, String businessUnit) {

@@ -556,7 +556,7 @@ public class UserService {
         }
 
         final String hashedPassword = getHash(loginId, newpassword);
-        final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword);
+        final Boolean result = userDAO.updatePassword(loginId, hashedPassword);
         if (result) {
             userChangePasswordResponseDTO.setIsSuccess(true);
             userChangePasswordResponseDTO.setMessage("Success");            

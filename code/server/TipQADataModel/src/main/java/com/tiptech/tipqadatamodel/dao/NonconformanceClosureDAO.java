@@ -145,12 +145,12 @@ public class NonconformanceClosureDAO extends BaseDAO{
         if (businessUnit == null || securityGroupsList == null){
             return null;//Malformed input.
         }
-        String securityGroups = "";    
+        StringBuilder securityGroups = new StringBuilder(2048);   
         for (int i=0; i<securityGroupsList.size(); i++){
             if (i<securityGroupsList.size()-1){
-                securityGroups = securityGroups+"'"+securityGroupsList.get(i)+"', ";
+                securityGroups.append("'").append(securityGroupsList.get(i)).append("', ");
             } else {
-                securityGroups = securityGroups+"'"+securityGroupsList.get(i)+"'";
+                securityGroups.append("'").append(securityGroupsList.get(i)).append("'");
             }
         }
         //Build the query string:

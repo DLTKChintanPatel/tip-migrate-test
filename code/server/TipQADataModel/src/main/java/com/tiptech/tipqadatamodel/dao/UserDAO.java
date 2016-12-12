@@ -51,7 +51,7 @@ public class UserDAO extends BaseDAO {
         return response;        
     }
     
-    public Boolean UpdatePassword(String loginid, String password) {
+    public Boolean updatePassword(String loginid, String password) {
         Date chgDate = dateUtils.getDate();
         Boolean result = false;
 

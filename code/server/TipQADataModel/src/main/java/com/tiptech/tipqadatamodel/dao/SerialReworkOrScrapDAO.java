@@ -111,7 +111,7 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
         if(result == null || result.isEmpty()){
             return false;
         } else {
-            if(result.get(0)[0] == "T") {
+            if("T".equals(result.get(0)[0])) {
                 sqlQuery = new StringBuilder(200);
                 sqlQuery.append("select ri.risn, ri.receiver_num, ri.r_status,\n");
                 sqlQuery.append("ri.date_completed, rs.part_number, rs.beginning_sn,\n");

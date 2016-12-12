@@ -91,7 +91,7 @@ public class LicenseDAO extends BaseDAO {
             logger.debug("Company Id = " + gSetup.getCompanyId() + "; Version = " + gSetup.getDbUpdateRev() + "; DB Type = " + gSetup.getDbType());
         }
         else {  //For Business Unit Level license, which is not setup currently, but will be when we're ready
-            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+            //GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
             //if (gBusinessUnit.getSerialNum() != null) {
             //    licenseInString = gBusinessUnit.getSerialNum();
             //}
