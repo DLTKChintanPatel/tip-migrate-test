@@ -357,7 +357,7 @@ public class WorkOrderDAO extends BaseDAO {
 //            if (maxRecordCount > 0) {
 //                query.setMaxResults((int) maxRecordCount);
 //            }
-            if(mainQueryResponse.size() > 5000){
+            if(mainQueryResponse.size() > 1000){
                 WorkListResults woItem = new WorkListResults();
                 woItem.setMessage("So many records");
                 woItem.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
