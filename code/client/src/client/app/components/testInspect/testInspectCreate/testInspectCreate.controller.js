@@ -431,7 +431,7 @@ class TestInspectCreateController extends TestInspectController {
     }
     setupRedborders(selectedDefect) {
         let canEdit = !this.recordIsViewOnly;
-        this.validations.inspPartRev.required = this.dataObject.snSetup.componentValidate === "T" && canEdit;
+        this.validations.inspPartRev.required = this.dataObject.snSetup.showInspectionPartRev === "T" && canEdit;
         this.validations.comSupplier.required = this.dataObject.snSetup.supplierValidate === "T" && canEdit;
 
         if (selectedDefect){
