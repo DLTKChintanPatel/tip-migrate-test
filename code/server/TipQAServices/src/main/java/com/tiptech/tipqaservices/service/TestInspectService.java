@@ -143,26 +143,26 @@ public class TestInspectService {
         boolean attachmentGrpFound = false;
         boolean attachmentGrpViewableFound = false;
         responseDTO.setSnSpecialInstructionText("");
-        for(SnSpecInstructions snSpecInstructions : specInstList){
+        for(int i = 0; i < specInstList.size(); i++){
 
             SpecInstructionsDTO specInst = new SpecInstructionsDTO();
-            specInst.setSpecInstSn(snSpecInstructions.getSpecInstSn());
-            specInst.setSpecInstRev(snSpecInstructions.getSpecInstRev());
+            specInst.setSpecInstSn(specInstList.get(i).getSpecInstSn());
+            specInst.setSpecInstRev(specInstList.get(i).getSpecInstRev());
             responseDTO.getSpecialInstructions().add(specInst);
 
-            MemoRequestDTO memoReq = createMemoRequest(snSpecInstructions); 
+            MemoRequestDTO memoReq = createMemoRequest(specInstList.get(i)); 
 
             MemoResponseDTO memo = memoService.getMemoText(memoReq, requestDTO.getBusinessUnit());
-            responseDTO.setSnSpecialInstructionText(responseDTO.getSnSpecialInstructionText() + memo.getText() + "\n");
+            responseDTO.setSnSpecialInstructionText(responseDTO.getSnSpecialInstructionText() + memo.getText() + (i != specInstList.size()-1 ? "********************" : "") + "\n");
 
-            if(snSpecInstructions.getAttachmentGrp() > 0 && !attachmentGrpFound){
+            if(specInstList.get(i).getAttachmentGrp() > 0 && !attachmentGrpFound){
                 attachmentGrpFound = true;
-                responseDTO.setAttachmentGrp((Long) snSpecInstructions.getAttachmentGrp());
+                responseDTO.setAttachmentGrp((Long) specInstList.get(i).getAttachmentGrp());
             }
 
-            if(snSpecInstructions.getAttachmentGrpViewable() > 0 && !attachmentGrpViewableFound){
+            if(specInstList.get(i).getAttachmentGrpViewable() > 0 && !attachmentGrpViewableFound){
                 attachmentGrpViewableFound = true;
-                responseDTO.setAttachmentGrpViewable((Long) snSpecInstructions.getAttachmentGrpViewable());
+                responseDTO.setAttachmentGrpViewable((Long) specInstList.get(i).getAttachmentGrpViewable());
                 AttachmentResponseDTO attachmentResponseDTO = createAttachment(requestDTO, responseDTO);
                 if(attachmentResponseDTO != null){
                     responseDTO.setAttachment(attachmentResponseDTO.getAttachment());

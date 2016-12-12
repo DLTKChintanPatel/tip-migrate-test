@@ -25,6 +25,7 @@ public class SnSpecInstDAO extends BaseDAO{
         cr.add(Restrictions.in("workOrder", new String[]{workOrder, substWorkOrder}));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.in("partRevision", new String[]{partRev, substPartRev}));
+        cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.or(
                 Restrictions.isNull("stepOrder"),
                 Restrictions.eq("stepOrder", stepOrder)
