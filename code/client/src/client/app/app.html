@@ -14,7 +14,7 @@
             <div class="col-sm-4" style="padding-left:15px; padding-right:0px;">
                 <img data-ng-src="{{vm.headerBusinessUnitImage}}" alt=""  style="width:300px; height:100px;">
             </div>
-            <div ng-show="vm.isSFS" class="col-sm-8" style="padding:0px;">
+            <div class="col-sm-8" style="padding:0px;">
                 <div class="row" style="padding-bottom:1.5px;">
                     <div class="col-sm-12" style="padding-left:0px;">
                         <label for="txtDescription" ng-attr-title="{{vm.vari[0].WORK_ORDER }}"><div class="fixed-length" style="width:67px">{{vm.vari[0].WORK_ORDER }}</div></label>
@@ -49,7 +49,7 @@
             </div>
         </div>
     </div>
-    <div class="row" ng-show="vm.isSFS">
+    <div class="row">
             <div class="col-sm-12" style="padding-left:17px">
                 <div class="col-sm-7" style="padding:5px 1px">
                     <ul class="nav nav-pills">
@@ -95,20 +95,21 @@
         
     </div>
    
-    <div ui-view ng-show="vm.isSFS"></div>
-<div class="row" ng-hide="vm.isSFS" style="margin-top:180px; height:330px">
+    <div ui-view></div>
+<!--<div class="row" style="margin-top:180px; height:330px">
     <div class="col-sm-3 col-md-offset-3" >
         <a href="#"><img src="images/launch_sfs.png" ng-click="vm.setSFS(true)" width="200" height="110" /></a>
     </div>
     <div class="col-sm-6">
         <a href="#"><img src="images/launch_part_replacement.png" ng-click="vm.setSFS(false)" width="200" height="110" /></a>
     </div>
-</div>
+</div>-->
 <div class="footer-pos">
     <div class="row" style="margin:0px;">
         <div class="col-sm-4" style="padding-right: 0px; padding-top: 20px;">
-
-                <div class="footer-info fixed-length" style="width:25px;"><a href="#"><img class="img " ng-click="vm.loadSFS()" width="22" height="22" src="images/home.png" tabindex="0" style="outline: none;"></a></div><div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.loginId }}" style="width:35px; border-right: thin solid #0f2438;">{{vm.userObj.loginId}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnit }}" style="width:40px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnit}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnitDesc }}"  style="width:200px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnitDesc }}</div>
+                <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.loginId }}" style="width:60px; border-right: thin solid #0f2438;">{{vm.userObj.loginId}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnit }}" style="width:40px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnit}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnitDesc }}"  style="width:200px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnitDesc }}</div>
+            
+                <!--<div class="footer-info fixed-length" style="width:25px;"><a href="#"><img class="img " ng-click="vm.loadSFS()" width="22" height="22" src="images/home.png" tabindex="0" style="outline: none;"></a></div><div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.loginId }}" style="width:35px; border-right: thin solid #0f2438;">{{vm.userObj.loginId}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnit }}" style="width:40px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnit}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnitDesc }}"  style="width:200px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnitDesc }}</div>-->
             
         </div>
         <div class="col-sm-8" style="margin-top: 8px; padding: 5px 0px 13px;">

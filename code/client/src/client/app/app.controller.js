@@ -69,7 +69,7 @@ class AppController extends ComponentController {
         this.vari[0].SERIAL_NUMBERS = "LOADING...";
         this.headerBusinessUnitImage;
         this.userObj={};
-        this.isSFS = false;
+        // this.isSFS = false;
         var self = this;
         // $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},10000);
 
@@ -130,26 +130,10 @@ class AppController extends ComponentController {
                 // this.hasSerials = true;
                 $('#warnEmptySerials').modal('show');
         });
-        $(document).on('CLOSE_PART_REPLACEMENT', (e) => {
-                this.setURL('app.wolist');
-                this.isSFS = false;
-        });
-        //  var simpleProducts = [
-        //     "HD Video Player",
-        //     "SuperHD Video Player",
-        //     "SuperPlasma 50",
-        //     "SuperLED 50",
-        //     "SuperLED 42",
-        //     "SuperLCD 55",
-        //     "SuperLCD 42",
-        //     "SuperPlasma 65",
-        //     "SuperLCD 70",
-        //     "Projector Plus",
-        //     "Projector PlusHT",
-        //     "ExcelRemote IR",
-        //     "ExcelRemote BT",
-        //     "ExcelRemote IP"
-        // ];
+        // $(document).on('CLOSE_PART_REPLACEMENT', (e) => {
+        //         this.setURL('app.wolist');
+        //         this.isSFS = false;
+        // });
 
         this.changeLANG =() =>{
             this.dataService.getLanguageListFromServer().then(result =>{
@@ -630,19 +614,21 @@ class AppController extends ComponentController {
             this.allowSubmit = this.serialNumberList.some(element => element.Selected);
         }
         //this.workOrderData = this.dataService.returnWorkOrder();
-        this.setSFS= (isSFS) => {
-            console.log("setSFS clicked")
-            if(isSFS){
-                 this.isSFS = true;
-            }else{
-                this.isSFS = true;
-                this.setURL('app.partreplacement');
-            }
-        }
-        this.loadSFS = () =>{
-            this.isSFS = false;
-            this.setURL('app.wolist');  
-        }
+
+
+        // this.setSFS= (isSFS) => {
+        //     console.log("setSFS clicked")
+        //     if(isSFS){
+        //          this.isSFS = true;
+        //     }else{
+        //         this.isSFS = true;
+        //         this.setURL('app.partreplacement');
+        //     }
+        // }
+        // this.loadSFS = () =>{
+        //     this.isSFS = false;
+        //     this.setURL('app.wolist');  
+        // }
         this.logout = () =>{
             let loginId = this.dataService.getUser().getUserData().loginId;
             let businessUnit = this.dataService.getUser().getUserData().businessUnit;
