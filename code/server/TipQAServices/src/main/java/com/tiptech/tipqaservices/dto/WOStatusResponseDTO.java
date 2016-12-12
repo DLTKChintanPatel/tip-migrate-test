@@ -14,7 +14,8 @@ public class WOStatusResponseDTO extends BaseDTO{
     private List<WONCRecordsDTO> nc;
     private List<WOTCRecordsDTO> tc;
     private List<WOTIRecordsDTO> ti;
-            
+    private Boolean partIsOnHold;
+    
     public WOStatusResponseDTO() {
         super();
         this.ip = new ArrayList<>();
@@ -52,4 +53,14 @@ public class WOStatusResponseDTO extends BaseDTO{
     public void setTi(List<WOTIRecordsDTO> ti) {
         this.ti = ti;
     }
+
+    public Boolean getPartIsOnHold() {
+        return partIsOnHold;
+    }
+
+    public void setPartIsOnHold(Boolean partIsOnHold) {
+        this.partIsOnHold = partIsOnHold;
+    }
+    
+    
 }

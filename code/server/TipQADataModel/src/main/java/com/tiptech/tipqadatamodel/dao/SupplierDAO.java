@@ -28,12 +28,12 @@ public class SupplierDAO extends BaseDAO {
         query.setParameter("CBU", businessUnit);
         query.setParameter("MBU", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
 
-        List<Object[]> queryResponse = query.list();
+        List<String> queryResponse = query.list();
         List<String> responseList = new ArrayList(queryResponse.size());
 
-        for(Object[] record : queryResponse) {
+        for(String record : queryResponse) {
             if(record != null){
-                responseList.add((String) record[1]);
+                responseList.add(record);
             }
         }
         return responseList;
