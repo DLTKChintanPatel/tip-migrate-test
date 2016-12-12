@@ -934,10 +934,12 @@ class TcDetailController extends TraceableConfigurationController {
                 var rowdata = {};
                 gridByKey(this.gridContainer, e.key).then(result => {rowdata = result;
                     console.log("rowData",rowdata);
+                    if(rowdata.llSerialNumber){
                     if (rowdata.llSerialNumber.trim()) {  //JPC 8/2/16 ID#32909
                         this.checkDoubles(rowdata).then(rtn => {
                             this.checkDupCount(rtn, rowdata);
                         });
+                    }       
                     }
                 });
                 // $("#gridContainer").dxDataGrid('instance').byKey(e.key).then(result => {rowdata = result;});

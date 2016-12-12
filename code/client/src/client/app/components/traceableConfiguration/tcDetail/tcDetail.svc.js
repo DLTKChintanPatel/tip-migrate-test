@@ -114,7 +114,7 @@ class TcDetailService
                             //container.addClass('ge-blue-background');  Gets overridden every even row.
                             // container.css('background-color', '#01FFFF');
                         }
-                        container[0].innerText = options.displayValue;
+                        container[0].innerText = options.displayValue? options.displayValue : "";
                     },
                     dataField:'llSerialNumber'
                 },
@@ -128,7 +128,7 @@ class TcDetailService
                             //container.addClass('ge-blue-background');  Gets overridden every even row.
                             // container.css('background-color', '#01FFFF');
                         }
-                        container[0].innerText = options.displayValue;
+                        container[0].innerText = options.displayValue? options.displayValue : "";
                     },
                     dataField:'lotCode'
                 },
@@ -142,7 +142,7 @@ class TcDetailService
                             //container.addClass('ge-blue-background');  Gets overridden every even row.
                             // container.css('background-color', '#01FFFF');
                         }
-                        container[0].innerText = options.displayValue;
+                        container[0].innerText = options.displayValue? options.displayValue : "";
                     },
                     dataField:'heatCode'
                 },

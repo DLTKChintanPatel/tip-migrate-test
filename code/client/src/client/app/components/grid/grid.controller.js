@@ -22,6 +22,15 @@ class GridController{
                 pageSize: 10
             },
             wordWrapEnabled: true
+            // onCellPrepared: (info) => {
+            //         if(typeof info.value != 'undefined'){
+            //             if (info.value == null){
+            //             // info.displayValue = "";
+            //             // info.value = "";
+            //             // info.cellElement.html(" ");
+            //         }
+            //     }              
+            //  }
         };
         return this.gridDefaultConfig;
     }

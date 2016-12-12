@@ -85,7 +85,7 @@ class IpDetailService {
                         //container.css('background-color', '#D3D3D3');
                         container.addClass('readonly'); 
                     }                       
-                    container[0].innerText = options.data.serialNumber;
+                    container[0].innerText = options.data.serialNumber? options.data.serialNumber : "";
                 }                
             }, {
                 caption: 'Piece',
@@ -95,7 +95,7 @@ class IpDetailService {
                     if (options.data.serialAutoPop) {
                         container.addClass('readonly'); 
                     }
-                    container[0].innerText = options.data.piece;
+                    container[0].innerText = options.data.piece? options.data.piece : "";
                 }                
             }, {
                 caption: 'Variable Actual',
@@ -108,7 +108,7 @@ class IpDetailService {
                     } else {
                         container.addClass('readonly'); 
                     }
-                    container[0].innerText = this.handleMinimumDecimalPrecision(options.data.measure, options.data.minimumDecimalPrecision);
+                    container[0].innerText = this.handleMinimumDecimalPrecision(options.data.measure, options.data.minimumDecimalPrecision)? this.handleMinimumDecimalPrecision(options.data.measure, options.data.minimumDecimalPrecision) : "";
                 }
             }, {
                 caption: 'Pass/Fail',
@@ -123,7 +123,7 @@ class IpDetailService {
                         container.addClass('readonly'); 
                         //container.css('background-color', '#D3D3D3');                        
                     }
-                    container[0].innerText = options.data.attribute;
+                    container[0].innerText = options.data.attribute? options.data.attribute : "";
                 } 
             }, {
                 allowEditing: false,
@@ -133,7 +133,7 @@ class IpDetailService {
                 dataType: 'number',                
                 width: '51px',
                 cellTemplate: (container, options) => {
-                    container[0].innerText = this.handleMinimumDecimalPrecision(options.data.target, options.data.minimumDecimalPrecision);
+                    container[0].innerText = this.handleMinimumDecimalPrecision(options.data.target, options.data.minimumDecimalPrecision)? this.handleMinimumDecimalPrecision(options.data.target, options.data.minimumDecimalPrecision) : "";
                 }
             }, {
                 allowEditing: false,
@@ -169,7 +169,7 @@ class IpDetailService {
                 cellTemplate: function (container, options) {  //Hide for non complete row  #32371
                     let o = options.data;
                     if ((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure))) {
-                        container[0].innerText = options.data.operationStatus;
+                        container[0].innerText = options.data.operationStatus? options.data.operationStatus : "";
                     }
                 }
             }, {
@@ -180,7 +180,7 @@ class IpDetailService {
                 cellTemplate: function (container, options) {  //Hide for non complete row  #32371
                     let o = options.data;
                     if (((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure))) && (o.measureFailQty > 0)) {
-                        container[0].innerText = options.data.defectCode;
+                        container[0].innerText = options.data.defectCode? options.data.defectCode : "";
                     }
                 }                
             }, {
