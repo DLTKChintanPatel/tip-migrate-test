@@ -2,7 +2,10 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.WOStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WOStatusResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -18,6 +21,12 @@ public class WOStatusService {
     
     @Autowired
     private WOStatusDAO woStatusDAO;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
+
+    @Autowired
+    private ItemMasterHoldService itemMasterHoldService;
     
     public WOStatusResponseDTO getWOStatus(WOStatusRequestDTO request) throws Exception{
         if(isNull(request)){
@@ -65,8 +74,21 @@ public class WOStatusService {
             serialsList = null;
         }
 
+        String holdPartNum = "";
+        if(partNum == null || partNum.isEmpty()){
+            holdPartNum = workOrderDAO.getGWorkOrder(orderNum, businessUnit).getPartNumber();
+        }
+        
+        ItemMasterHoldRequestDTO itemMasterHoldRequestDTO = new ItemMasterHoldRequestDTO();
+        itemMasterHoldRequestDTO.setPartNumber(holdPartNum);
+        itemMasterHoldRequestDTO.setHoldCheck(ItemMasterHoldCheck.COMPLETEIPINSPECTION);
+        itemMasterHoldRequestDTO.setBusinessUnit(businessUnit);
+        itemMasterHoldRequestDTO.setMasterBusinessUnit(masterBusinessUnit);
+        Boolean partIsOnHold = itemMasterHoldService.getItemMasterOnHold(itemMasterHoldRequestDTO).isIsOnHold();
+
         //Build response DTO:
         WOStatusResponseDTO response = new WOStatusResponseDTO();
+        response.setPartIsOnHold(partIsOnHold);
         response.setIp(woStatusDAO.getWOIPRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum));
         response.setNc(woStatusDAO.getWONCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum));
         response.setTc(woStatusDAO.getWOTCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum));
