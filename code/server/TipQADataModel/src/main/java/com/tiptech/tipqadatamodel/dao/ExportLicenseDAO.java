@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.SQLQuery;
@@ -88,24 +89,36 @@ public class ExportLicenseDAO {
     public List<AcExportLicenseDetail> getLicenseDetails(String businessUnit, String masterBU) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select * from AC_EXPORT_LICENSE_DETAIL ");
-        sql.append("where BUSINESS_UNIT in  (:businessUnit, :masterBusinessUnit) ");
-        sql.append("and (exists (select ELSN from AC_EXPORT_LICENSE "); 
-        sql.append("  where ELSN = AC_EXPORT_LICENSE_DETAIL.ELSN ");
-        sql.append("  and BUSINESS_UNIT = AC_EXPORT_LICENSE_DETAIL.BUSINESS_UNIT and R_STATUS = 'A' ");
-        sql.append("  and (EXPORT_DATE_VALID is null or EXPORT_DATE_VALID >= :dateValid))) ");
-        sql.append("ORDER BY ELSN, BUSINESS_UNIT ");
+        sql.append("select AD.*, AE.EXPORT_DATE_VALID from AC_EXPORT_LICENSE_DETAIL AD, AC_EXPORT_LICENSE AE ");
+        sql.append("where AD.BUSINESS_UNIT in  (:businessUnit, :masterBusinessUnit) ");
+        sql.append("and AD.ELSN = AE.ELSN "); 
+        sql.append("and AD.BUSINESS_UNIT = AE.BUSINESS_UNIT ");
+        sql.append("and AE.R_STATUS = 'A' ");
+        sql.append("and AE.EXPORT_DATE_VALID IS NOT NULL ");
+        sql.append("ORDER BY AD.ELSN, AD.BUSINESS_UNIT ");
         
+        
+        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.addEntity(AcExportLicenseDetail.class);
+
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("masterBusinessUnit", masterBU);
-        LocalDate date = LocalDate.now();
-        Date saveDate = new Date(date.toEpochDay());
-        query.setParameter("dateValid", saveDate);
+
+        AcExportLicenseDetail tempObj = null;
+        List<Object[]> templist =  query.list();  
+        List<AcExportLicenseDetail> acExportLicenseDetail = new ArrayList();
+        Date currentDate = new Date();
+
+        for(Object[] record : templist){
+            if(currentDate.before((Date) record[13])){
+                tempObj = new AcExportLicenseDetail();
+                tempObj.updateObject(record);
+                acExportLicenseDetail.add(tempObj);
+            }
+        }
         
-        List acExportLicenseDetail =  query.list();        
         return acExportLicenseDetail;        
     }
 }

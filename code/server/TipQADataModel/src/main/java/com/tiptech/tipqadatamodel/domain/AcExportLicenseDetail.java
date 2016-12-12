@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -145,7 +146,25 @@ public class AcExportLicenseDetail  implements java.io.Serializable {
         this.whoModified = whoModified;
     }
 
-
+    public  void updateObject(Object[] queryResponse){
+        BigDecimal big1 = new BigDecimal(queryResponse[0].toString());
+        this.detailElsn = big1.longValueExact(); 
+        BigDecimal big2 = new BigDecimal(queryResponse[1].toString());
+        this.elsn = big2.longValueExact();
+        BigDecimal big3 = new BigDecimal(queryResponse[2].toString());
+        this.revision = big3.longValueExact();
+        this.recordType = (String) queryResponse[3];
+        this.partNumber = (String) queryResponse[4];
+        this.partType = (String) queryResponse[5];
+        this.loginid = (String) queryResponse[6];
+        this.permission = (String) queryResponse[7];
+        this.countryCode = (String) queryResponse[8];
+        this.businessUnit = (String) queryResponse[9];
+        this.dateModified = (Date) queryResponse[10];
+        this.whoModified = (String) queryResponse[11];
+        BigDecimal big4 = new BigDecimal(queryResponse[12].toString());
+        this.acExportLicenseDetailPk =  big4.longValueExact(); ;
+    }
 
 
 }
