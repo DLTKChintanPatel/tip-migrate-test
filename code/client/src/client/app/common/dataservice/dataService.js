@@ -182,6 +182,12 @@ class DataService {
     getOperation(qryParms) {
         return this.doPut('getOperationCode', qryParms);
     }
+    getSupplierFromReceiver (params){
+        return this.doPut('/testInspect/getSupplierFromReceiver', params, false);
+    }
+    getSupplierSiteCodes(params){
+        return this.doPut('/testInspect/getSupplierSiteCodes', params, false);
+    }
     getTestInspectList(qryParms) {
         return this.doPut('testinspect/gettestinspectlist', qryParms);
     }

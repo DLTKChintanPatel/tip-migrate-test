@@ -86,7 +86,7 @@
         <div class="row" ng-show="vm.showImgPlus">
             <!-- left column-->
             <div class="col-sm-6 zeroLeftPadding">
-                <img ng-src="data:image/*;base64,{{vm.inpsectImage}}" id="test-inspect-image" />
+                <img ng-src="data:image/*;base64,{{vm.inpsectImage}}" id="test-inspect-image" ng-show="vm.inpsectImage" />
             </div>
             <!-- right column-->
             <div class="col-sm-6 zeroRightPadding">
@@ -134,13 +134,13 @@
         <div class="row form-inline panel panel-default text-center" style="height: 40px;padding-top:4px">
             <div class="col-sm-12">
                 <label for="" ng-hide="vm.dataObject.snSetup.showItemMasterPartRev === 'F'">Part Revision</label>
-                <input class="form-control input-sm" id="partRev" size="20" ng-model="vm.partRevision" ng-hide="vm.dataObject.snSetup.showItemMasterPartRev === 'F'"
+                <input class="form-control input-sm" id="partRev" size="20" ng-model="vm.dataObject.itemMasterPartRev" ng-hide="vm.dataObject.snSetup.showItemMasterPartRev === 'F'"
                     ng-class="{'required-field': vm.validations.inspPartRev.required}" style="width: 100px;"></input>
                 <label for="" style="padding-left: 10px" ng-hide="vm.dataObject.snSetup.showWoInfoOnInspection === 'F'">Work Order Part Rev.</label>
-                <input class="form-control input-sm" id="woPartRev" ng-model="vm.woPartRevision" ng-hide="vm.dataObject.snSetup.showWoInfoOnInspection === 'F'"
+                <input class="form-control input-sm" id="woPartRev" ng-model="vm.dataObject.gWorkOrders.partRevision" ng-hide="vm.dataObject.snSetup.showWoInfoOnInspection === 'F'"
                     style="width: 100px;x"></input>
                 <label for="" style="padding-left: 10px">Inspection Qty</label>
-                <input type="number" id="inspQty" class="form-control input-sm" ng-readonly="vm.recordIsViewOnly || !vm.serialsCount || vm.serialsCount < 1"
+                <input type="number" id="inspQty" class="form-control input-sm" ng-readonly="vm.recordIsViewOnly || !vm.serialsCount || vm.serialsCount > 0"
                     ng-model="vm.serialsCount" style="width:100px;"></input>
                 <label for="" style="padding-left: 10px" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">Inspection Part Rev.</label>
                 <input class="form-control input-sm" id="inspRev" ng-model="vm.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'"
@@ -302,10 +302,14 @@
                     </div>
                     <label for="siteCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">Site Code</label>
                     <div class="col-sm-2 zeroRightPadding">
-                        <input class="form-control text-uppercase input-sm" id="siteCode" ng-model="vm.componentDetails.siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' "></input>
+                        <select class="form-control text-uppercase input-sm" id="siteCode" ng-model="vm.componentDetails.siteCode" 
+                            ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' "
+                            ng-click="vm.clickSelectSite()">
+                            <option ng-repeat="option in vm.siteCodesList" value="{{option}}">{{option}}</option>
+                        </select>
                     </div>
                     <div style="padding-top: 1px">
-                        <button class="btn btn-default btn-sm  col-sm-2" type="submit" ng-click="vm.CreateNCButtonClick()">Get Supplier from Receiver</button>
+                        <button class="btn btn-default btn-sm  col-sm-2" type="submit" ng-click="vm.clickGetSupplierFromReceiver()">Get Supplier from Receiver</button>
                     </div>
                 </div>
                 <div class="row ">
@@ -390,7 +394,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.okContinue()">OK</button>
             </div>
         </div>
     </div>

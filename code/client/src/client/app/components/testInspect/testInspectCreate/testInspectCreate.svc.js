@@ -252,10 +252,16 @@ class testInspectCreateService {
         return this.dataService.getSerialReworkOrScrap(qryParms).then(result => result.data);
     }
 
+    getSupplierFromReceiver (params){
+        return this.dataService.getSupplierFromReceiver(params).then(result => result.data);
+    }
+    getSupplierSiteCodes (params){
+        return this.dataService.getSupplierSiteCodes(params).then(result => result.data);
+    }
+
     getSerialRework(qryParams) {
         return this.dataService.getSerialRework(qryParams).then(result => result.data);
     }
-
     getSerialScrap(qryParams) {
         return this.dataService.getSerialScrap(qryParams).then(result => result.data);
     }
