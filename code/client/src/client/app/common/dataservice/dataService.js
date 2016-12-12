@@ -628,7 +628,13 @@ class DataService {
         return this.doPut('IPInspection/deleteTool', params, true);
     }
     getSerialReworkOrScrap(params) {
-	return this.doPut('testInspect/serialRework', params, true);
+	return this.doPut('testInspect/serialRework', params, false);
+    }
+    getSerialRework(params) {  
+	return this.doPut('testInspect/serialRework', params, false);
+    }
+    getSerialScrap(params) {
+    	return this.getSerialRework(params);
     }
 
     static factory($q, $http, restService) {

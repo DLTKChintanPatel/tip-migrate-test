@@ -178,6 +178,7 @@ class TestInspectCreateController extends TestInspectController {
         }
         if (data.selectedSerials && data.selectedSerials.length > 1) {
             this.serialsCount = data.selectedSerials.length;
+            this.setRetestReInspect(data.selectedSerials);
         } else {
             this.serialsCount = data.gWorkOrders.orderQty;
             angular.element("#serialButton").addClass("invisible"); 
@@ -189,7 +190,7 @@ class TestInspectCreateController extends TestInspectController {
         if (this.serialNumberList && angular.isArray(this.serialNumberList) && this.serialNumberList.length == 1) {
             this.onclickAllSerialNumbers();
             this.clickSubmit();    
-        }; 
+        };         
         this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
         this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
         this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
@@ -551,6 +552,10 @@ class TestInspectCreateController extends TestInspectController {
         selectedSerialNumbers.forEach(serial => {
             serials.push(serial.SerialNumber);
         });
+        this.setRetestReinspect(serials);        
+        angular.element('#selectSerials').modal('hide');        
+    }
+    setRetestReInspect(serials) {
         let userData = this.dataService.getUser().getUserData();
         if (this.dataObject.snSetup.setRetstReinspct === 'T') {
              let parms = {
@@ -562,11 +567,10 @@ class TestInspectCreateController extends TestInspectController {
                 stepOrderSub: userData.stepOrderSub
             }
             userData = '';
-            this.service.getSerialReworkOrScrap(parms).then(result => {
+            this.service.getSerialRework(parms).then(result => {
                 this.isRetest = result.rework;
             });
         }
-        angular.element('#selectSerials').modal('hide');        
     }
     // end serial number screen events
 
