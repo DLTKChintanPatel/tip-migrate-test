@@ -77,7 +77,7 @@ public class TestInspectListService {
         return false;
     }
 
-    private ItemMasterHoldRequestDTO createItemMasterHoldRequest(String partNumber, ItemMasterHoldCheck itemMasterHoldCheck, String businessUnit, String masterBusinessUnit) {
+    public ItemMasterHoldRequestDTO createItemMasterHoldRequest(String partNumber, ItemMasterHoldCheck itemMasterHoldCheck, String businessUnit, String masterBusinessUnit) {
         ItemMasterHoldRequestDTO dto = new ItemMasterHoldRequestDTO();
         dto.setPartNumber(partNumber);
         dto.setHoldCheck(itemMasterHoldCheck);
