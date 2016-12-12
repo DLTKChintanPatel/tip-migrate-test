@@ -269,7 +269,7 @@ public class InspectionService {
             IpRecord ipRecord = new IpRecord();
             BeanUtils.copyProperties(ipRecord, inspectionResponseDTO);
             ipRecord.setWorkOrder(inspectionResponseDTO.getOrderNum());
-            ipRecord.setStepOrderSub((Long) inspectionResponseDTO.getSubStepOrder());
+            ipRecord.setStepOrderSub(inspectionResponseDTO.getSubStepOrder());
             ipRecord.setOperationCode(inspectionResponseDTO.getOperation() == null ? "N/A" : inspectionResponseDTO.getOperation());
             ipRecord.setRStatus("A");
             ipRecord.setQtyRejected(BigDecimal.ZERO);
@@ -447,7 +447,7 @@ public class InspectionService {
         long displayNum = ((inputInspectionCriteriaDTO.getRowOrder() == 0) ? 1 : inputInspectionCriteriaDTO.getRowOrder());
         long sampleSize = ((inputInspectionCriteriaDTO.getSampleSize() == 0) ? 1 : inputInspectionCriteriaDTO.getSampleSize());
         
-        boolean fillSerialNumber = ((serialsList != null && serialsList.size() > 0) ? true : false);
+        boolean fillSerialNumber = ((serialsList != null && serialsList.size() > 0));
         String serialnum = "";
 
         List<InspectionSaveCritDTO> critList = new ArrayList();
@@ -708,7 +708,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setSpecMin(ipCriteria.getSpecMin());
                     inspectionCriteriaDTO.setTarget(ipCriteria.getTarget());
                     inspectionCriteriaDTO.setSpecMax(ipCriteria.getSpecMax());
-                    inspectionCriteriaDTO.setMeasurementRequired(ipCriteria.getMeasurementReq().equals("T") ? true : false);
+                    inspectionCriteriaDTO.setMeasurementRequired(ipCriteria.getMeasurementReq().equals("T"));
                     inspectionCriteriaDTO.setToleranceType(ipCriteria.getToleranceType());
                     inspectionCriteriaDTO.setMeasurementType(ipCriteria.getMeasurementType());
                     inspectionCriteriaDTO.setPreloadQtyType(ipCriteria.getPreloadQtyType());
@@ -740,7 +740,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setSpecMin(ipCommCrit.getSpecMin());
                     inspectionCriteriaDTO.setTarget(ipCommCrit.getTarget());
                     inspectionCriteriaDTO.setSpecMax(ipCommCrit.getSpecMax());
-                    inspectionCriteriaDTO.setMeasurementRequired(ipCommCrit.getMeasurementReq().equals("T") ? true : false);
+                    inspectionCriteriaDTO.setMeasurementRequired(ipCommCrit.getMeasurementReq().equals("T"));
                     inspectionCriteriaDTO.setToleranceType(ipCommCrit.getToleranceType());
                     inspectionCriteriaDTO.setMeasurementType(ipCommCrit.getMeasurementType());
                     inspectionCriteriaDTO.setPreloadQtyType(ipCommCrit.getPreloadQtyType());
@@ -1207,7 +1207,7 @@ public class InspectionService {
             inspectionCriteriaDTO.setOriginatingBusinessUnit(ipCriteriaIntfc.getBusinessUnit());
             inspectionCriteriaDTO.setBusinessUnit(businessUnit);  //JPC 4/6/16 ID#31948 Override with the current logged in business unit.
             inspectionCriteriaDTO.setCritType("D");
-            inspectionCriteriaDTO.setMeasurementRequired(ipCriteriaIntfc.getMeasurementReq().equals("Y") ? true : false);
+            inspectionCriteriaDTO.setMeasurementRequired(ipCriteriaIntfc.getMeasurementReq().equals("Y"));
             inspectionCriteriaDTO.setMinimumDecimalPrecision(ipCriteriaIntfc.getMinimumDecimalPrecision());
             inspectionCriteriaDTO.setCritGroupOrder(ipType.getSpecGrpOrd());
 

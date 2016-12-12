@@ -136,7 +136,7 @@ public class DeviceApprovalService {
 
                 //Update ULRev to newULRev on all lower rows and write audit trail.
                 List<SnLowerLevel> snLowerLevelList = deviceApprovalDAO.getSnLowerLevel(oldSnUpperLevel);
-                SnLowerLevel newSnLowerLevel = null;
+                SnLowerLevel newSnLowerLevel;
                 for (SnLowerLevel aSnLowerLevel : snLowerLevelList){
                     long llsn = traceableConfigurationListDAO.getLlsn(aRequest.getBusinessUnit());
                     newSnLowerLevel = new SnLowerLevel();
@@ -291,7 +291,7 @@ public class DeviceApprovalService {
         }
         StringBuilder sbMsg = new StringBuilder(200);
         if (indentLevel > 1) {
-            sbMsg.append(getIndent(indentLevel) + " --->");
+            sbMsg.append(getIndent(indentLevel)).append(" --->");
         }
         if (!nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
             sbMsg.append("  SN: ").append(snUpperLevel.getUlSerialNumber());

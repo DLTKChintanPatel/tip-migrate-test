@@ -16,7 +16,7 @@ public class DebugUtility {
             return " null object \n ENDS"; 
         }
         
-        Object fieldValueObject = null;
+        Object fieldValueObject;
         List<Field> allFields = getAllFields(new ArrayList(), obj.getClass());
         for (Field field : allFields){
             try {

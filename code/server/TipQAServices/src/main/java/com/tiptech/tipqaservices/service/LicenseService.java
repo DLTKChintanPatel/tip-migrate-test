@@ -182,7 +182,7 @@ public class LicenseService {
         TipQALicenseInfo licenseInfo = licenseDAO.getLicense(
                 businessUnit, qaVersion, absoluteContextPath);
 
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         
         //0. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption

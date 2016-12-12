@@ -88,11 +88,12 @@ public class WOStatusRequestDTO extends BaseDTO{
              * validated
              */
             if ((businessUnit == null) || (orderNum == null)) {
-                StringBuffer message = new StringBuffer(500)
+                StringBuffer message;
+                message = new StringBuffer(500)
                         .append("Work Order status functionality expects a value for Business Unit and WO number.")
                         .append("\nReceived the values :")
-                        .append("\nBusiness Unit : " + businessUnit)
-                        .append("\nWO Number : " + orderNum);
+                        .append("\nBusiness Unit : ").append(businessUnit)
+                        .append("\nWO Number : ").append(orderNum);
                 throw new IllegalArgumentException(message.toString());
 
             }

@@ -122,7 +122,7 @@ public class TestInspectValidateService{
                 Boolean isScrap = serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), aSerialNum, snSetup.getSnUniqueOrSnPn());
                 if(isScrap){
                     isSuccessful = false;
-                    message.append("Cannot perform a Test / Inspection for this Serial Number / Part Number combination ( " + requestDTO.getPartNumber() + " / " + aSerialNum + " ) as it has been scrapped.");
+                    message.append("Cannot perform a Test / Inspection for this Serial Number / Part Number combination ( ").append(requestDTO.getPartNumber()).append(" / ").append(aSerialNum).append(" ) as it has been scrapped.");
                 }
             }
         }

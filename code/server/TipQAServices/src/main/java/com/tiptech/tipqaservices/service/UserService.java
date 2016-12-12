@@ -522,7 +522,7 @@ public class UserService {
         List userDMTypesCreate = securityDAO.getUserDMTypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userDMTypesEdit = securityDAO.getUserDMTypesEdit(businessUnit, businessUnitList, securityGroupList);
 
-        Map<String, List<String>> allowDenyMap = new HashMap<String, List<String>>();
+        Map<String, List<String>> allowDenyMap = new HashMap<>();
         allowDenyMap.put("NCTypesView", userNCTypesView);
         allowDenyMap.put("NCTypesCreate", userNCTypesCreate);
         allowDenyMap.put("NCTypesEdit", userNCTypesEdit);
