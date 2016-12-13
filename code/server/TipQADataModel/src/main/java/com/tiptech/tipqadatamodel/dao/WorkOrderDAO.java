@@ -368,16 +368,15 @@ public class WorkOrderDAO extends BaseDAO {
             StringBuilder sql_sub_query = new StringBuilder(2048);
              sql_sub_query.append("SELECT OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB,OPERATION_STATUS, LAUNCH_EXTERNAL_TYPE, WORK_CENTER,WHO_MODIFIED_STEP,DATE_MODIFIED_STEP,OP_CONTROL_INSPECTION,OP_CONTROL_MANUFACTURING,OP_CONTROL_OSP, WORK_ORDER \n" +
                 "FROM G_WORK_ORDER_OPERATION_STEPS R\n" +
-                "WHERE R.BUSINESS_UNIT = :businessUnit\n" +
+                "WHERE R.BUSINESS_UNIT = :businessUnit AND R.R_STATUS = 'A'\n" +
                 "AND R.STEP_SN        IN\n" +
                 "  (SELECT MAX(STEP_SN) AS STEP_SN\n" +
                 "  FROM G_WORK_ORDER_OPERATION_STEPS A1\n" +
-                "  WHERE R_STATUS    = 'A'\n" +
-                "  AND WORK_ORDER    = :workOrder\n" +
+                "  WHERE WORK_ORDER = :workOrder\n" +
                 "  AND BUSINESS_UNIT = :businessUnit\n" +
                 "  AND ROUTE_REV    <= :route_rev\n" +
-                "  GROUP BY GROUP_ID\n" +
-                "  )");
+                "  GROUP BY GROUP_ID) \n" +
+                "  ORDER by STEP_ORDER, STEP_ORDER_SUB");
             System.out.println("Subquery : "+sql_sub_query.toString());
             for (Object[] record : mainQueryResponse){
                 woList = new WorkListResults();
