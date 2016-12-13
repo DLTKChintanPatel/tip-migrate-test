@@ -642,6 +642,12 @@ class DataService {
     getSerialScrap(params) {
     	return this.getSerialRework(params);
     }
+    getComponentRefDesFromBOM(params) {
+	return this.doPut('testInspect/getComponentRefDesFromBOM', params, false);
+    }
+    getComponentPartFromBOM(params) {
+	return this.doPut('testInspect/getComponentPartFromBOM', params, false);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

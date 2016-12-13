@@ -233,7 +233,7 @@
                     <label for="partNumber" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'">Part Number</label>
                     <div class="col-sm-4">
                         <input class="form-control  text-uppercase input-sm" id="partNumber" ng-model="vm.componentDetails.partNumber" ng-class="{'required-field': vm.validations.comPartNumber.required}"
-                            ng-hide="vm.dataObject.snSetup.componentValidate === 'D'"></input>
+                            ng-hide="vm.dataObject.snSetup.componentValidate === 'D'" ng-blur="vm.partNumberExit()"></input>
                     </div>
                     <label for="serialNumber" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">Serial Number</label>
                     <div class="col-sm-4 ">
@@ -244,7 +244,7 @@
                     <label for="refDes" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'">Ref Designator</label>
                     <div class="col-sm-10 ">
                         <input id="refDes" class="form-control text-uppercase input-sm" ng-model="vm.componentDetails.refDesignator" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'"
-                            ng-class="{'required-field': vm.validations.comRefDes.required}"></input>
+                            ng-class="{'required-field': vm.validations.comRefDes.required}" ng-blur="vm.refDesignatorExit()"></input>
                     </div>
                 </div>
                 <div class="row">
@@ -484,13 +484,13 @@
                 <div class="row">
                     <div class="col-sm-7">
                         <label for="txtPartNumber">Component Part Number:</label>
-                        <input type="text" class="text-uppercase" id="txtPartNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated">
+                        <input type="text" class="text-uppercase" id="txtPartNumber" ng-model="vm.dataObject.gWorkOrders.partNumber" ng-readonly="vm.toolNumEntry.toolBeingValidated">
                     </div>
                     <div class="col-sm-5">
-                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]"
+                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}"
                             ng-click="vm.clickCancelBOMRef()"><div class="fixed-length" style="width: 60px;">Cancel</div></button>
-                        <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]"
-                            ng-click="vm.clickSubmitBOMRef()"><div class="fixed-length" style="width: 70px;">Submit</div></button>
+                        <button type="button" class="btn input-sm" ng-class="{true: 'btn-primary', false: 'btn-default'}"
+                            ng-click="this[vm.tiBomRefDesSubmitFn]()" id="tiRefDesSubmit"><div class="fixed-length" style="width: 70px;">Submit</div></button>
                     </div>
                 </div>
                 <div class="row">
@@ -533,14 +533,14 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-7">
-                        <label for="txtPartNumber">Upper Level Part Revision:</label>
-                        <input type="text" class="text-uppercase" id="txtPartNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated">
+                        <label for="”txtulPartRev">Upper Level Part Revision:</label>
+                        <input type="text" class="text-uppercase" id="”txtulPartRev" ng-model="vvm.BOMulPartRev" ng-readonly="true">
                     </div>
                     <div class="col-sm-5">
-                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]"
+                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}"
                             ng-click="vm.clickCancelBOMRevision()"><div class="fixed-length" style="width: 60px;">Cancel</div></button>
-                        <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]"
-                            ng-click="vm.clickSubmitBOMRevition()"><div class="fixed-length" style="width: 70px;">Submit</div></button>
+                        <button type="button" class="btn input-sm" id="tiPartRevSubmit" ng-class="{true: 'btn-primary', false: 'btn-default'}"
+                            ng-click="this[vm.tiBomPartRevisionSubmitFn]()"><div class="fixed-length" style="width: 70px;">Submit</div></button>
                     </div>
                 </div>
                 <div class="row">
@@ -549,7 +549,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <div id="lblBOMRefDes">The Component Part Number selected has multiple BOM Part Revisions or doesn't match the Upper
+                                <div id="lblBOMPartRev">The Component Part Number selected has multiple BOM Part Revisions or doesn't match the Upper
                                     Level Part Revistion shown above. <br>Please select the correct BOM Part Revision from
                                     the list below. </div>
                             </div>
@@ -560,7 +560,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12" style="height: 300px">
-                                <div id="tiBOMGridContainer" dx-data-grid="vm.tiBOMRefDesGridConfiguration"></div>
+                                <div id="“tiBOMPartRevGrid" dx-data-grid="vm.tiBOMPartRevGridConfiguration"></div>
                             </div>
                         </div>
                     </div>
