@@ -1,36 +1,9 @@
-<style>
-    div.row {
-        margin-right: 0px;
-        margin-bottom: 0px;
-    }
-    
-    .col-sm-6,
-    .col-sm-12 {
-        padding-right: 2px;
-    }
-    
-    input[type=number]::-webkit-inner-spin-button,
-    input[type=number]::-webkit-outer-spin-button {
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        appearance: none;
-        margin: 0;
-    }
-    
-    .zeroRightPadding {
-        padding-right: 0px;
-    }
-    
-    .zeroLeftPadding {
-        padding-left: 0px;
-    }
-</style>
 <div class="container-fluid" id="test-inspect-create-container" style="overflow-y:auto; height: 458px;">
     <div ng-hide="vm.upper">
         <!-- top row -->
         <div class="row" style="min-height: 35px;">
             <div class="col-sm-4 zeroLeftPadding">
-                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.showSerials()" id="serialButton">Serial Numbers</button>
+                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#selectSerials" ng-click="vm.showSerials()" id="serialButton">Serial Numbers</button>
                 <button class="btn btn-default btn-sm" type="submit" ng-click="vm.navToTCDetail()">Traceable Configuration</button>
             </div>
             <div class="col-sm-2">
@@ -308,12 +281,12 @@
                             <option ng-repeat="option in vm.siteCodesList" value="{{option}}">{{option}}</option>
                         </select>
                     </div>
-                    <div style="padding-top: 1px">
-                        <button class="btn btn-default btn-sm  col-sm-2" ng-hide="vm.hideGetSupplierBtn" type="submit" ng-click="vm.clickGetSupplierFromReceiver()">Get Supplier from Receiver</button>
-                    </div>
                 </div>
                 <div class="row ">
-                    <div class="col-sm-5 ">
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-3 "  style="padding-top: 1px">
+                        <button class="btn btn-default btn-sm" ng-hide="vm.hideGetSupplierBtn" type="submit" ng-click="vm.clickGetSupplierFromReceiver()">Get Supplier from Receiver</button>
                     </div>
                     <label for="operatorResp" class="control-label col-sm-3 text-right">Operator Responsible</label>
                     <div class="col-sm-4 ">
@@ -459,7 +432,7 @@
                 <div class="row">
                     <div class="col-xs-8 h3">Test / Inspection - Serial Numbers</div>
                     <div class="col-xs-4 text-right" style="margin-bottom:0">
-                        <button class="btn btn-default" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbers()">
+                        <button id="selectAllSerialsBtn" class="btn btn-default" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbers()">
                         All Serial Numbers
                         </button>
                     </div>
@@ -486,7 +459,7 @@
                         - 1" ng-click="vm.currentPage=vm.currentPage+1"> Next
                         </button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]"
-                            data-dismiss="modal">Cancel</button>
+                            data-dismiss="modal" ng-click="vm.clickCancelSN()">Cancel</button>
                         <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]"
                             ng-click="vm.clickSubmitSN()">Submit</button>
                     </div>
