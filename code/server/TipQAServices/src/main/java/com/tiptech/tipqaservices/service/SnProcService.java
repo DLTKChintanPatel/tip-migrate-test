@@ -17,14 +17,23 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.SnCustomPopup;
+import com.tiptech.tipqadatamodel.domain.SnDefectPopup;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SnDefectPopupDTO;
+import com.tiptech.tipqaservices.dto.OperationCustomPopupDTO;
+import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
+import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -71,8 +80,10 @@ public class SnProcService {
     @Autowired
     ToolUsageService toolUsageService;
     @Autowired
+    MemoService memoService;
+    @Autowired
     NonconformanceDAO nonconformanceDAO;
-    
+
     final static Logger logger = LogManager.getLogger(SnProcService.class);
     private SnSetup snSetup;
     private Boolean inspectionOperation;    
@@ -94,29 +105,29 @@ public class SnProcService {
 //            return responseDTO;
 //        }
                 
-try {
+        try{
             Boolean doOutbound = insertOutbound;
             long currHostTransPk = 0;
-            for (String serialnum : aRequest.getSerialnum()) {
-                if (!processSerialNumber(aRequest, serialnum)) {
+            for(String serialnum : aRequest.getSerialnum()){
+                if(!processSerialNumber(aRequest, serialnum)){
                     responseDTO.setMessage(aRequest.getMessage());
                     return responseDTO;
                 }
                 // if it's the first serialnum in the list, and insertOutbound == true call insertOutBoundSnHeader
-                if (doOutbound == true) {
+                if(doOutbound == true){
                     currHostTransPk = insertOutBoundSnHeader(aRequest);
                     doOutbound = false;
                 }
-                if (insertOutbound == true) {
+                if(insertOutbound == true){
                     insertOutBoundSnDisp(aRequest, serialnum, currentSnsn, currHostTransPk);
                 }
             }
-        } catch (Throwable ex) {
+        } catch(Throwable ex){
             ex.printStackTrace();
             responseDTO.setMessage(ex.toString());
             java.util.logging.Logger.getLogger(SnProcService.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
-        return responseDTO;        
+        return responseDTO;
     }
     
     private void initializeSetup(SnProcRequestDTO aRequest){
@@ -342,8 +353,7 @@ try {
             throw exception;
         }
         if(currentSnsn != null){
-            // broken
-            // saveTransHist(currentSnsn, snTransCurr, aRequest);
+            //saveTransHist(currentSnsn, snTransCurr, aRequest, );
         }
             
         return true;
@@ -496,42 +506,113 @@ try {
         logger.log(Level.DEBUG, "save gHostTransDisp data");
         inspectionDAO.saveGHostTransDisp(gHostTransDisp);
     }
-/* Broken
-    public void saveTransHist(long currentSnsn, SnTransCurr snTransCurr, SnProcRequestDTO aRequest) {
-//        .. include the copied code from SnProcDAO
-//        .. call to SnProcDAO.saveSnTransHist now returns value
-        long histSnsn = snProcDAO.saveSnTransHist(snTransHist);
-        
+    
+    public void saveTransHist(long currentSnsn, SnTransCurr snTransCurr, SnProcRequestDTO aRequest, TestInspectSaveRequestDTO requestDTO) throws Exception{
+        try{
+            SnTransHist snTransHist = new SnTransHist();
+            PropertyHelper.copyProperties(snTransCurr, snTransHist);
+            snTransHist.setOperation(snTransCurr.getLastOperation());
+            snTransHist.setDefectnum(aRequest.getDefectCode());
+            snTransHist.setDefectQty(aRequest.getDefectQty());
+            snTransHist.setRetestInsp(aRequest.getReinspect() ? "T" : "F");
+
+            snProcDAO.saveSnTransHist(snTransHist);
+            long histSnsn = snProcDAO.saveSnTransHist(snTransHist);
+
 //        .. if snProcDAO.saveSnTransHist succesful, need to implement these new calls
+            if(histSnsn != 0){
+                if("SN".equals(aRequest.getTransactionType())){
+                    if(requestDTO.getToolNum() != null && requestDTO.getToolNum().size() > 0){
+                        for(String toolNum : requestDTO.getToolNum()){
+                            toolUsageService.updateToolUsageSN(histSnsn, aRequest.getBusinessUnit(), toolNum);
+                        }
+                    }
 
-        if ("SN".equals(aRequest.getTransactionType())) {
-            if (aRequest.getToolNum() != null && aRequest.getToolNum().size() > 0) {
-                for (String toolNum : aRequest.getToolNum()) {
-                    toolUsageService.updateToolUsageSN(histSnsn, aRequest.getBusinessUnit(), toolNum);
+                    if(requestDTO.getOperationCustomPopupDTO() != null){
+                        saveOperationCustomPopup(snTransCurr.getSnsn(), snTransCurr.getBusinessUnit(), requestDTO.getOperationCustomPopupDTO());
+                    }
+                    else if(requestDTO.getSnDefectPopupDTO() != null){
+                        saveSnDefectPopup(histSnsn, snTransCurr.getBusinessUnit(), requestDTO.getSnDefectPopupDTO());
+                    }
+
+                    if(requestDTO.getSpecialInstructions() != null){
+                        saveSnTransSpecInstRel(histSnsn, snTransCurr.getRevision(), snTransCurr.getBusinessUnit(), requestDTO.getSpecialInstructions());
+                    }
+
+                    if(snTransCurr.getNcsn() != null){
+                        Nonconform nonconform = nonconformanceDAO.getNonconformance(snTransCurr.getNcsn(), snTransCurr.getBusinessUnit());
+                        if(nonconform != null && (nonconform.getModLinkSn() == null || nonconform.getModLinkSn() == 0)){
+    //                    ... update nonconform object,
+                            nonconform.setModLinkSn(histSnsn);
+                            nonconform.setModLinkFrom("SN");
+                            //                  ... save to database
+                            nonconformanceDAO.saveNonconformance(nonconform);
+                        }
+                    }
                 }
             }
+        } catch(Throwable e){
+            throw e;
+        }
 
-            if (aRequest.operationCustomPopupDTO != null) {
-                saveOperationCustomPopup(snTransHist.getSnsn(), snTransHist.getBusinessUnit(), aRequest.operationCustomPopupDTO);
-            } else if (aRequest.snDefectPopupDTO != null) {
-                saveSnDefectPopup(histSnsn, snTransHist.getBusinessUnit(), aRequest.snDefectPopupDTO);
-            }
-
-            if (aRequest.getSpecialInstructions() != null) {
-                saveSnTransSpecInstRel(histSnsn, snTransHist.getBusinessUnit(), aRequest.snDefectPopupDTO);
-            }
-
-            if (snTransHist.getNcsn() != null) {
-                Nonconform nonconform = nonconformanceDAO.getNonconformance(snTransHist.getNcsn(), snTransHist.getBusinessUnit());
-                if (nonconform != null && (nonconform.getModLinkSn() == null || nonconform.getModLinkSn() == 0)) {
-//                    ... update nonconform object,
-                    nonconform.setModLinkSn(histSnsn);
-                    nonconform.setModLinkFrom("SN");                    
-      //                  ... save to database
-                    nonconformanceDAO.saveNonconformance(nonconform);
-                }
-            }
-        }           
     }
-    */
+    
+    private void saveSnDefectPopup(long snsn, String businessUnit, SnDefectPopupDTO popupDTO){
+        SnDefectPopup snDefectPopup = new SnDefectPopup();
+        long mtsn = memoService.saveMemo("SN", businessUnit, popupDTO.getNotes(), 0L);
+        snDefectPopup.setNotesMtsn(mtsn);
+        snDefectPopup.setSnsn(snsn);
+        snDefectPopup.setBusinessUnit(businessUnit);
+        snDefectPopup.setChamber(popupDTO.getChamber());
+        snDefectPopup.setChannel(popupDTO.getChannel());
+        snDefectPopup.setCycle(popupDTO.getCycle());
+        snDefectPopup.setStation(popupDTO.getStation());
+        snDefectPopup.setSystem(popupDTO.getSystem());
+        snDefectPopup.setTemp(popupDTO.getTemp());
+        snDefectPopup.setTestSet(popupDTO.getTestSet());
+        snDefectPopup.setVib(popupDTO.getVib());
+        snDefectPopup.setVoltage(popupDTO.getVoltage());
+    }
+
+    private void saveSnTransSpecInstRel(long snsn, long snrev, String businessUnit, List<SpecInstructionsDTO> specialInstructions){
+        SnTransSpecInstRel snTransSpecInstRel = new SnTransSpecInstRel();
+        for(SpecInstructionsDTO dto : specialInstructions){
+             snTransSpecInstRel.setSnsn(snsn);
+             snTransSpecInstRel.setSnrev(snrev);
+             snTransSpecInstRel.setBusinessUnit(businessUnit);
+             snTransSpecInstRel.setSpecInstSn(dto.getSpecInstSn());
+             snTransSpecInstRel.setSpecInstRev(dto.getSpecInstRev());
+        }
+        
+    }
+    
+    private void saveOperationCustomPopup(long snsn, String businessUnit, OperationCustomPopupDTO popupDTO){
+        SnCustomPopup customPopup = new SnCustomPopup();
+        customPopup.setSnsn(snsn);
+        customPopup.setBusinessUnit(businessUnit);
+        if(popupDTO.getDecimalFields().size() == 10){
+            customPopup.setField1(popupDTO.getDecimalFields().get(0));
+            customPopup.setField2(popupDTO.getDecimalFields().get(1));
+            customPopup.setField3(popupDTO.getDecimalFields().get(2));
+            customPopup.setField4(popupDTO.getDecimalFields().get(3));
+            customPopup.setField5(popupDTO.getDecimalFields().get(4));
+            customPopup.setField6(popupDTO.getDecimalFields().get(5));
+            customPopup.setField7(popupDTO.getDecimalFields().get(6));
+            customPopup.setField8(popupDTO.getDecimalFields().get(7));
+            customPopup.setField9(popupDTO.getDecimalFields().get(8));
+            customPopup.setField10(popupDTO.getDecimalFields().get(9));
+        }
+        if(popupDTO.getStringFields().size() == 10){
+            customPopup.setField11(popupDTO.getStringFields().get(0));
+            customPopup.setField12(popupDTO.getStringFields().get(1));
+            customPopup.setField13(popupDTO.getStringFields().get(2));
+            customPopup.setField14(popupDTO.getStringFields().get(3));
+            customPopup.setField15(popupDTO.getStringFields().get(4));
+            customPopup.setField16(popupDTO.getStringFields().get(5));
+            customPopup.setField17(popupDTO.getStringFields().get(6));
+            customPopup.setField18(popupDTO.getStringFields().get(7));
+            customPopup.setField19(popupDTO.getStringFields().get(8));
+            customPopup.setField20(popupDTO.getStringFields().get(9));
+        }
+    }
 }
