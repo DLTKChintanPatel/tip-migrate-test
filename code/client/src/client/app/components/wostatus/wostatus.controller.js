@@ -18,6 +18,7 @@ class WostatusController extends ComponentController {
         
         this.showIpGrid = false;
         this.showTiGrid = false;
+        this.partIsOnHold = false;
         this.gridIpInspectConfig = this.gridConfigurationInspections;
         this.gridNonconformanceConfig = this.gridConfigurationNonconformance;
         this.gridSourceTraceConfig = this.gridConfigurationTrace;
@@ -375,9 +376,14 @@ class WostatusController extends ComponentController {
         return result;
     }
     clickIPInspection(row) {
-        let params = this.setQueryParms(row);       
-        $log.info('navigateToIPDetail', params);
-        this.$state.go('app.ipinspection.ipinspectiondetail', { data: params });        
+        if (!this.partIsOnHold){
+            let params = this.setQueryParms(row);       
+            $log.info('navigateToIPDetail', params);
+            this.$state.go('app.ipinspection.ipinspectiondetail', { data: params });                    
+        } else {
+            this.warningMessage = "The Part is on Hold, editing the Inspection is not allowed.";
+            angular.element('#warningMess').modal('show'); 
+        }
     }
     clickTestInspect(row) {
         let params = this.setQueryParms(row);       
@@ -405,10 +411,6 @@ class WostatusController extends ComponentController {
                 break;
         }
     }
-    clickHideWarning(){
-        $log.info('clickHideWarning');
-        angular.element('#warningMess').modal('hide');
-    }   
     navToNCCreate(row) {
         var params = { ncCreateObj: null, nonconformanceListDto: row, ncSerial: null };
         $log.info('navigateToNCCreate', params);
@@ -452,7 +454,8 @@ class WostatusController extends ComponentController {
             this.gridDataSourceTrace = {store: data.tc};
             this.gridDataSourceTestInspect = {store: data.ti};
             this.showIpGrid = false;
-            this.showTiGrid = false;             
+            this.showTiGrid = false;   
+            this.partIsOnHold = data.partIsOnHold;          
             data.ip.forEach((element) => {
                 if (element.operationMethod !== "S"){
                     this.showIpGrid = true;
