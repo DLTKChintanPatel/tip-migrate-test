@@ -254,6 +254,7 @@ class TestInspectCreateController extends TestInspectController {
             },
             onCellPrepared: (e) => { this.cellPrepared(e) },
             onEditorPreparing: (e) => { this.editorPreparing(e) },
+            onEditorPrepared: (e) => { this.editorPrepared(e) },
             /*     stateStoring: {
                      enabled: true,
                      savingTimeout: 5000,
@@ -292,10 +293,20 @@ class TestInspectCreateController extends TestInspectController {
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
             e.editorOptions.itemTemplate = (itemData, itemIndex, itemElement) => {
                 $('<div>')
-                    .appendTo(itemElement)
-                    .text(itemData['defectCode'])
-                    .attr('title', itemData['defLongDesc']);
+                .appendTo(itemElement)
+                .text(itemData['defectCode'])
+                .attr('title', itemData['defLongDesc']);
             };
+        }
+    }
+    editorPrepared(e) {
+        if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
+            e.editorElement.dxSelectBox('instance').option('onValueChanged', (e) => {
+                let key = this.grid().getSelectedRowKeys()[0];
+                key.failChainRequired = e.selectedItem.forceFailChain === "T";
+                key.ncRequired = e.selectedItem.forceNcCreation === "T";
+                key.defectCode = e.selectedItem.defectCode;
+            });
         }
     }
     grid() {
