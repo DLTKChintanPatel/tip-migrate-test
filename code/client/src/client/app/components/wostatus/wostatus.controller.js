@@ -343,30 +343,21 @@ class WostatusController extends ComponentController {
             bindingOptions: {
                 dataSource: 'vm.gridDataSourceTestInspect'
             },
-
             allowColumnReordering: true,
             allowColumnResizing: true,
             columns: gridColumns,
             headerFilter: {
                 visible: true
             },
-
             rowAlternationEnabled: true,
-            onRowClick: (e) => {
-                this.clickTestInspect(e.data)
-            },
-
             selection: { mode: 'single' },
-
             pager: {
                 showNavigationButtons: false,
                 visible: true
             },
-
             paging: {
                 pageSize: 2
             },
-
             stateStoring: {
                 enabled: true,
                 savingTimeout: 5000,
@@ -378,7 +369,6 @@ class WostatusController extends ComponentController {
                     return this.dataService.setGridLayout(super.getUser(), 'wotestinspect',e);
                 }
             }, 
-
             wordWrapEnabled: false
         };
 

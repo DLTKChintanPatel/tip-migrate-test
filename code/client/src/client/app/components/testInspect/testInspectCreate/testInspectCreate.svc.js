@@ -29,10 +29,11 @@ class testInspectCreateService {
                 result.data.defectCodeList.unshift(defaultItem);
                 result.data.defectCodeList.unshift(blankItem);
 
-                result.data.selectedDefectCode = blankItem;
-                if (result.data.snSetup.skipDefectNoPF === "T" && result.data.operation.passFail === "F"){
-                    result.data.selectedDefectCode = JSON.stringify(defaultItem);
-                }
+                result.data.selectedDefectCode = JSON.stringify(defaultItem);
+                
+                // if (result.data.snSetup.skipDefectNoPF === "T" && result.data.operation.passFail === "F"){
+                //     result.data.selectedDefectCode = JSON.stringify(defaultItem);
+                // }
 
                 // Adding a value field to hold the input values for the custom popup screen.
                 if (result.data.operationCustomPopup && result.data.operationCustomPopup.numericFields){
