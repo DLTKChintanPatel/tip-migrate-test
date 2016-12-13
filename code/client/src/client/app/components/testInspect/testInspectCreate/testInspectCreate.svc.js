@@ -249,16 +249,36 @@ class testInspectCreateService {
     }
 
     getSerialReworkOrScrap(qryParms) {
-        return this.dataService.getSerialReworkOrScrap(qryParms).then(result => result.data);
+        var deferred = this.$q.defer();
+        this.dataService.getSerialReworkOrScrap(qryParms).then(result => {
+        deferred.resolve({ComponentParts: result.data});
+        });
+        return deferred.promise;
     }
 
     getSerialRework(qryParams) {
-        return this.dataService.getSerialRework(qryParams).then(result => result.data);
+        var deferred = this.$q.defer();
+        this.dataService.getSerialRework(qryParams).then(result => {
+        deferred.resolve({ComponentParts: result.data});
+        });
+        return deferred.promise;
     }
 
     getSerialScrap(qryParams) {
-        return this.dataService.getSerialScrap(qryParams).then(result => result.data);
+        var deferred = this.$q.defer();
+        this.dataService.getSerialScrap(qryParams).then(result => {
+        deferred.resolve({ComponentParts: result.data});
+        });
+        return deferred.promise;
     }
+
+    getComponentRefDesFromBOM(qryParams) {
+        return this.dataService.getComponentRefDesFromBOM(qryParams).then(result => result.data);
+    }
+
+    getComponentPartFromBOM(qryParams) {
+        return this.dataService. getComponentPartFromBOM(qryParams).then(result => result.data);
+    }   
 
     static factory(dataService, $q) {
         return new testInspectCreateService(dataService, $q);
