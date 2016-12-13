@@ -17,6 +17,7 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierService;
 import com.tiptech.tipqaservices.service.TestInspectService;
 import java.util.List;
@@ -29,7 +30,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class TestInspectCreateController {
+public class TestInspectController {
     final static Logger logger = LogManager.getLogger(StandardDispController.class);    
     
     @Autowired
@@ -38,6 +39,9 @@ public class TestInspectCreateController {
     @Autowired
     SupplierService supplierService;
     
+/*    @Autowired
+    TestInspectSaveService testInspectSaveService;
+*/
     @RequestMapping(value = "/testInspect/getSetup", method = RequestMethod.PUT)
     public TestInspectCreateSetupResponseDTO getSetup(@RequestBody TestInspectCreateSetupRequestDTO request){
         TestInspectCreateSetupResponseDTO response;
@@ -152,4 +156,20 @@ public class TestInspectCreateController {
         }
         return response;
     }
+    
+/*    @RequestMapping(value = "/testInspect/saveTestInspect", method = RequestMethod.PUT)
+    public TestInspectSaveResponseDTO saveTestInspect(@RequestBody TestInspectValidationRequestDTO request){
+        TestInspectSaveResponseDTO response;
+        try{
+            response = testInspectSaveService.saveTestInspect(request);
+        }
+        catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new TestInspectSaveResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    */
 }

@@ -1723,7 +1723,7 @@ public class InspectionService {
         } else {
             snProcRequestDTO.setDefectCode("0");
         }
-        response = snProcService.executeSnProc(snProcRequestDTO);
+        response = snProcService.executeSnProc(snProcRequestDTO, false);
 //        }
 
         /*

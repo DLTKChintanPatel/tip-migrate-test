@@ -87,21 +87,9 @@ public class TestInspectValidateService{
         SnSetup snSetup;
 
         snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
+        
+        // long iOpCodeRevision = getOpCodeRevision(requestDTO); Not used yet.
 
-/*
-        POSSIBLE REMOVAL
-        None of this seems to be used anywhere. May need to be removed.
-
-        long iOpCodeRevision = 1;
-// psuedo code here...
-        if((requestDTO.getWorkOrder() != null) && (requestDTO.getOperationCode() != null) && (requestDTO.getStepOrder() != null && !"0".equals(requestDTO.getStepOrder())) && (requestDTO.getStepOrderSub() != null && !"0".equals(requestDTO.getStepOrderSub()))){
-            Long woOpStepOpcodeRevision = workOrderDAO.getGWorkOrderOperationStep(requestDTO.getWorkOrder(), requestDTO.getOperationCode(), requestDTO.getStepOrder(), requestDTO.getStepOrderSub(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
-
-            if(woOpStepOpcodeRevision != null){
-                iOpCodeRevision = woOpStepOpcodeRevision;
-            }
-        }
-*/
         // ToDo: Add Exclusion: not implementing this yet
         // If OperationCode > '' and BU.InterfaceType = 'DELTEK' and ActivateOutboundIpInspect then ...
         //  Check.. GET_OPERATION_CONTROL(_FROM_HIST)
@@ -565,4 +553,20 @@ public class TestInspectValidateService{
         }
         return result;
     }
+    
+    /*  POSSIBLE REMOVAL
+        Doesn't seem to be used yet.
+    public long getOpCodeRevision(TestInspectValidationRequestDTO requestDTO){
+        long iOpCodeRevision = 1;
+// psuedo code here...
+        if((requestDTO.getWorkOrder() != null) && (requestDTO.getOperationCode() != null) && (requestDTO.getStepOrder() != null && !"0".equals(requestDTO.getStepOrder())) && (requestDTO.getStepOrderSub() != null && !"0".equals(requestDTO.getStepOrderSub()))){
+            Long woOpStepOpcodeRevision = workOrderDAO.getGWorkOrderOperationStep(requestDTO.getWorkOrder(), requestDTO.getOperationCode(), requestDTO.getStepOrder(), requestDTO.getStepOrderSub(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+
+            if(woOpStepOpcodeRevision != null){
+                iOpCodeRevision = woOpStepOpcodeRevision;
+            }
+        }
+        return iOpCodeRevision;
+    }
+    */
 }

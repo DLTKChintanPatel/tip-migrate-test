@@ -437,7 +437,7 @@ public class NonconformanceClosureService {
                     snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
                     snProcRequestDTO.setDefectCode(ncLetter.getDefectCode());
                     snProcRequestDTO.setDefectQty(ipTransact.getQuantity());
-                    response = snProcService.executeSnProc(snProcRequestDTO);
+                    response = snProcService.executeSnProc(snProcRequestDTO, false);
                 }
             } else {
                 if ("S".equals(ipTransact.getMrpStatus())) {
@@ -445,7 +445,7 @@ public class NonconformanceClosureService {
                 } else {
                     snProcRequestDTO.setDefectCode("0");
                 }
-                response = snProcService.executeSnProc(snProcRequestDTO);
+                response = snProcService.executeSnProc(snProcRequestDTO, false);
             }
             
             //If the dispCode is M set the mrpStatus to N otherwise set it to the dispCode
