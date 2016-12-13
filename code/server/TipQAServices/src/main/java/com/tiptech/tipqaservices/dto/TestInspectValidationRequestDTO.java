@@ -10,8 +10,8 @@ public class TestInspectValidationRequestDTO {
     private List<TestInspectComponentsDTO> components;
     private String workOrder;
     private String operationCode;
-    private String stepOrder;
-    private String stepOrderSub;
+    private Long stepOrder;
+    private Long stepOrderSub;
     private String businessUnit;
     private String masterBusinessUnit;
     private Boolean retestInsp;
@@ -52,19 +52,19 @@ public class TestInspectValidationRequestDTO {
         this.operationCode = operationCode;
     }
 
-    public String getStepOrder() {
+    public Long getStepOrder() {
         return stepOrder;
     }
 
-    public void setStepOrder(String stepOrder) {
+    public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
     }
 
-    public String getStepOrderSub() {
+    public Long getStepOrderSub() {
         return stepOrderSub;
     }
 
-    public void setStepOrderSub(String stepOrderSub) {
+    public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
     }
 

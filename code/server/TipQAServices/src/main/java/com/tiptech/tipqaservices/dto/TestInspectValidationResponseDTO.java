@@ -9,7 +9,7 @@ public class TestInspectValidationResponseDTO extends BaseDTO {
     private boolean askToContinue;
     private boolean createNc;
 
-    public boolean isValidated() {
+    public boolean getValidated() {
         return validated;
     }
 

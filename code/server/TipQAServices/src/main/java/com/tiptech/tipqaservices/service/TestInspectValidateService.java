@@ -554,13 +554,11 @@ public class TestInspectValidateService{
         return result;
     }
     
-    /*  POSSIBLE REMOVAL
-        Doesn't seem to be used yet.
-    public long getOpCodeRevision(TestInspectValidationRequestDTO requestDTO){
-        long iOpCodeRevision = 1;
-// psuedo code here...
+    public Long getOpCodeRevision(TestInspectValidationRequestDTO requestDTO){
+        Long iOpCodeRevision = new Long(1);
+        // psuedo code here...
         if((requestDTO.getWorkOrder() != null) && (requestDTO.getOperationCode() != null) && (requestDTO.getStepOrder() != null && !"0".equals(requestDTO.getStepOrder())) && (requestDTO.getStepOrderSub() != null && !"0".equals(requestDTO.getStepOrderSub()))){
-            Long woOpStepOpcodeRevision = workOrderDAO.getGWorkOrderOperationStep(requestDTO.getWorkOrder(), requestDTO.getOperationCode(), requestDTO.getStepOrder(), requestDTO.getStepOrderSub(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+            Long woOpStepOpcodeRevision = workOrderDAO.getGWorkOrderOperationStep(requestDTO.getWorkOrder(), requestDTO.getOperationCode(), requestDTO.getStepOrder().toString(), requestDTO.getStepOrderSub().toString(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
 
             if(woOpStepOpcodeRevision != null){
                 iOpCodeRevision = woOpStepOpcodeRevision;
@@ -568,5 +566,4 @@ public class TestInspectValidateService{
         }
         return iOpCodeRevision;
     }
-    */
 }

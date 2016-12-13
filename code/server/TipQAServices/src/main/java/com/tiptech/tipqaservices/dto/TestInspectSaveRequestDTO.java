@@ -7,12 +7,13 @@ import java.util.List;
 public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
 
     private String loginId;
-    private long ncsn;
+    private Long ncsn;
     private String workCenter;
     private List<SpecInstructionsDTO> specialInstructions;
     private OperationCustomPopupDTO operationCustomPopupDTO;
     private SnDefectPopupDTO snDefectPopupDTO;
     private List<String> toolNum;
+    private Boolean isPass;
 
     public String getLoginId() {
         return loginId;
@@ -22,11 +23,11 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
         this.loginId = loginId;
     }
 
-    public long getNcsn() {
+    public Long getNcsn() {
         return ncsn;
     }
 
-    public void setNcsn(long ncsn) {
+    public void setNcsn(Long ncsn) {
         this.ncsn = ncsn;
     }
 
@@ -68,5 +69,13 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
 
     public void setToolNum(List<String> toolNum) {
         this.toolNum = toolNum;
+    }
+
+    public Boolean getIsPass() {
+        return isPass;
+    }
+
+    public void setIsPass(Boolean isPass) {
+        this.isPass = isPass;
     }
 }
