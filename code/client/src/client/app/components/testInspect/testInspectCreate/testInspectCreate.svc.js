@@ -265,18 +265,10 @@ class testInspectCreateService {
     }
 
     getSerialRework(qryParams) {
-        var deferred = this.$q.defer();
-        this.dataService.getSerialRework(qryParams).then(result => {
-        deferred.resolve({ComponentParts: result.data});
-        });
-        return deferred.promise;
+        this.dataService.getSerialRework(qryParams).then(result => result.data);        
     }
     getSerialScrap(qryParams) {
-        var deferred = this.$q.defer();
-        this.dataService.getSerialScrap(qryParams).then(result => {
-        deferred.resolve({ComponentParts: result.data});
-        });
-        return deferred.promise;
+        return this.dataService.getSerialScrap(qryParams).then(result => result.data);
     }
 
     getComponentRefDesFromBOM(qryParams) {
