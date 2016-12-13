@@ -130,7 +130,7 @@ class TestInspectCreateController extends TestInspectController {
         this.uniqueId = 0;
         this.siteCodesList = ["", " ", "  "];
         this.lastSupplier = null;
-        this.modalOkEvent = null;
+        this.focusId = null;
     }
     initMiscObjects(){
         // for the single Defect
@@ -496,10 +496,11 @@ class TestInspectCreateController extends TestInspectController {
                     this.setSiteCodes(results.siteCode);
                 });
         } else{
-             this.warningMessage = "You must enter both a Component Part Number and Component Serial Number to be able to pull in a Supplier and Supplier Site from a matching Receiver Number.";
+            this.warningMessage = "You must enter both a Component Part Number and Component Serial Number to be able to pull in a Supplier and Supplier Site from a matching Receiver Number.";
+            angular.element('#warningMess').on('hidden.bs.modal', (e) => {
+                this.setPartNumberSerialFocus();
+            });
             angular.element('#warningMess').modal('show'); 
-             this.modalOkEvent = this.setPartNumberSerialFocus;
-            
         }
     }
     setSiteCodes(selectSiteCode){
@@ -520,8 +521,7 @@ class TestInspectCreateController extends TestInspectController {
         });
     }
     setPartNumberSerialFocus(){
-        debugger;
-        if (!this.componentDetails.serialNumber || this.componentDetails.serialNumbe.length === 0)  {
+        if (!this.componentDetails.partNumber || this.componentDetails.partNumber.length === 0)  {
             $('#partNumber').focus();
         } else {
             $('#serialNumber').focus();
@@ -566,13 +566,6 @@ class TestInspectCreateController extends TestInspectController {
         angular.element('#warningMessYesNo').modal('hide');
         this.modalYesEvent();    
         this.modalYesEvent = null; 
-        //this.doFocus();        
-    } 
-    okContinue() {
-        if (this.modalOkEvent){
-            this.modalOkEvent();    
-            this.modalOkEvent = null; 
-        }
     } 
     navBack() {
         this.$state.go('app.testinspect.testinspectlist');
