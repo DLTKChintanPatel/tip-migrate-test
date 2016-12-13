@@ -121,7 +121,12 @@ class TestInspectCreateController extends TestInspectController {
         this.isRetest = false;
         this.inpsectImage = TRANSPARENT_IMAGE;
         this.recordIsViewOnly = false;
-        this.uniqueId = 0
+        this.uniqueId = 0;
+        this.BOMRefDesList = null;
+        this.BOMPartRev = null;
+        this.BOMPartRevList = null;   
+        this.tiBomRefDesSubmitFn = 'componentRefDesModalSubmit'; 
+        this.tiBomPartRevisionSubmitFn = 'componentPartRevModalSubmit';    
     }
     initMiscObjects(){
         // for the single Defect
@@ -166,6 +171,8 @@ class TestInspectCreateController extends TestInspectController {
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);
         this.getTIRecordToolsGridSettings();
+        this.tiBOMRefDesGridConfiguration = this.gettiBOMRefDesGridConfiguration();
+        this.tiBOMPartRevGridConfiguration = this.gettiBOMPartRevGridConfiguration();
     }
     thenSetupData(data){
         this.dataObject = data;
@@ -190,7 +197,8 @@ class TestInspectCreateController extends TestInspectController {
         if (this.serialNumberList && angular.isArray(this.serialNumberList) && this.serialNumberList.length == 1) {
             this.onclickAllSerialNumbers();
             this.clickSubmit();    
-        };         
+        }; 
+        this.BOMulPartRev = data.snSetup.substPartRev;        
         this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
         this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
         this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
@@ -203,6 +211,8 @@ class TestInspectCreateController extends TestInspectController {
         this.setStandardButton();
         this.gridConfiguration = this.getGridConfiguration();
         this.setupRedborders();
+        /***************************** */
+        //this.dataObject.snSetup.useRefdesigCompFromBom = 'T';
     }
 
     getGridConfiguration() {
@@ -252,7 +262,92 @@ class TestInspectCreateController extends TestInspectController {
                          return this.dataService.setGridLayout(super.getUser(), 'testinspectcreate',e)                    ;
                      }
                  },*/
-            
+            onRowUpdating: (e) => { this.rowUpdating(e) },
+            wordWrapEnabled: false
+        };
+        return gridConfiguration;
+    }
+    gettiBOMRefDesGridConfiguration() {
+        $log.info('gettiBOMRefDesGridConfiguration');
+        let gridConfiguration = {
+            bindingOptions: {
+                datasource: 'vm.BOMRefDesList'
+            },
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            selection: { mode: 'single' },
+            rowAlternationEnabled: true,
+            columns: [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Part Number',
+                dataField: 'llPartNumber'          
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Reference Designator',
+                dataField: 'llRefDesignator'
+            }],       
+            onSelectionChanged: (e) => {
+                if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                    angular.element("#tiRefDesSubmit").attr('disabled', false);
+                }
+            },     
+            stateStoring: {   
+                 enabled: true,
+                 savingTimeout: 5000,
+                 type: 'custom',
+                 customLoad: () => {
+                     return this.dataService.getGridLayout(super.getUser(), 'tiBOMRefDes')
+                 },
+                 customSave: (e) => {
+                     return this.dataService.setGridLayout(super.getUser(), 'tiBOMRefDes',e)
+                 }
+            },
+            wordWrapEnabled: false
+        };
+        return gridConfiguration;
+    }
+    gettiBOMPartRevGridConfiguration () {
+        $log.info('gettiBOMPartRevGridConfiguration');
+        let gridConfiguration = {
+            bindingOptions: {
+                datasource: 'vm.BOMPartRevList'
+            },
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            selection: { mode: 'single' },
+            rowAlternationEnabled: true,
+            columnAutoWidth: false,
+            columns: [
+            {
+                alignment: 'center',
+                caption: 'Part Number',
+                allowEditing: false,
+                dataField: 'PartNumber'                    
+            }, {
+                alignment: 'center',
+                caption: 'Part Rev',
+                allowEditing: false,
+                dataField: 'partRev'                    
+            }],
+            onSelectionChanged: (e) => {
+                if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                    angular.element("#tiPartRevSubmit").attr('disabled', false);
+                }
+            },
+            stateStoring: {
+                 enabled: true,
+                 savingTimeout: 5000,
+                 type: 'custom',
+                 customLoad: () => {
+                     return this.dataService.getGridLayout(super.getUser(), 'tiBOMPartRev')
+                 },
+                 customSave: (e) => {
+                     return this.dataService.setGridLayout(super.getUser(), 'tiBOMPartRev',e)
+                 }
+            },
             wordWrapEnabled: false
         };
         return gridConfiguration;
@@ -512,7 +607,7 @@ class TestInspectCreateController extends TestInspectController {
         let tempCode =  angular.fromJson(this.dataObject.selectedDefectCode);
         this.defectCodeDesc = tempCode.defLongDesc;
 
-        this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
+        this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
         this.setupRedborders(tempCode);
         this.setVisibleComponent(tempCode);
         this.setStandardButton(tempCode);
@@ -574,19 +669,186 @@ class TestInspectCreateController extends TestInspectController {
     }
     // end serial number screen events
 
+    // start BOM events
+    partNumberExit() {
+        $log.info("partNumberExit");
+        this.setComponentRefDesFromBOM();
+    }
+    refDesGrid() {
+        return $('#tiBomRefDes').dxDataGrid('instance');
+    }
+    componentRefDesModalSubmit() {
+        $log.info("componentRefDesModalSubmit");
+        let keys = this.refDesGrid.getSelectedRowKeys();        
+        if (keys[0]) {
+            let selectedRow = this.refDesGrid.getRowIndexByKey(keys[0]);
+            this.componentDetails.refDesignator = this.refDesGrid.getRowCellValue(selectedRow, 'llRefDesignator');
+        }        
+        angular.element('#tiBomRefDes').modal('hide');
+    }
+    gridRefDesModalSubmit() {
+        $log.info("gridRefDesModalSubmit");
+        let keys = this.refDesGrid.getSelectedRowKeys();        
+        if (keys[0]) {
+            let selectedRow = this.refDesGrid.getRowIndexByKey(keys[0]);
+            this.currRow.refDesignator = this.refDesGrid.getRowCellValue(selectedRow, 'llRefDesignator');
+        }        
+        angular.element('#tiBomRefDes').modal('hide');
+    }
+    setComponentRefDesFromBOM() {
+        if ((this.componentDetails.partNumber) 
+            && (!this.componentDetails.refDesignator)
+            && (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
+            let qryParams = {
+                partNumber: this.dataObject.gWorkOrders.partNumber,
+                component: this.componentDetails.partNumber,
+                businessUnit: this.dataService.getUser().getUserData().businessUnit
+            };
+            this.service.getComponentRefDesFromBOM(qryParams).then(data => {
+                this.BOMRefDesList = data.snRefDesignators;
+                this.showBomRefDes();
+            });
+            this.tiBomRefDesSubmitFn = 'componentRefDesModalSubmit';            
+        }
+    }
+    showBomRefDes() {
+         angular.element("#tiBomRefDes").modal("show");
+    }
     clickCancelBOMRef() {
         $log.info("clickCancelBOMRef");
         angular.element('#tiBomRefDes').modal('hide');
+    }    
+    refDesignatorExit() {
+        $log.info("refDesignatorExit");
+        this.setComponentPartFromBOM();
     }
-    clickSubmitBOMRef() {
-        $log.info("clickSubmitBOMRef");
+    partRevGrid() {
+        $log.info("partRevGrid");
+        return $('#tiBOMPartRevGrid').dxDataGrid('instance');
     }
+    componentPartRevModalSubmit() {
+        $log.info("componentPartRevModalSubmit");
+        let keys = this.partRevGrid.getSelectedRowKeys();
+        angular.element('#tiBomPartRevision').modal('hide');         
+        if (keys[0]) {
+            let selectedRow = this.partRevGrid.getRowIndexByKey(keys[0]);
+            var partRevision = this.partRevGrid.getRowCellValue(selectedRow, 'partRevision');
+            let qryParams = {
+                serialnum: '',
+                partNumber: this.dataObject.gWorkOrders.partNumber, 
+                partRev: partRevision,
+                businessUnit: this.dataService.getUser().getUserData().businessUnit,
+                refDesignator: this.componentDetails.refDesignator
+            };
+            this.service.getComponentPartFromBOM(qryParams).then(data => {
+                if (data) {
+                    if (data.ComponentParts !== 'undefined') {
+                        this.componentDetails.partNumber = data.ComponentParts[0].partNumber;
+                    }
+                }
+            });
+        }             
+    }
+    gridPartRevModalSubmit() {
+        $log.info("gridPartRevModalSubmit");
+        let keys = this.partRevGrid.getSelectedRowKeys();   
+        angular.element('#tiBomPartRevision').modal('hide');  
+        var partRevision;    
+        if (keys[0]) {
+            let selectedRow = this.partRevGrid.getRowIndexByKey(keys[0]);
+            partRevision = this.partRevGrid.getRowCellValue(selectedRow, 'partRevision');
+            let qryParams = {
+                serialnum: '',
+                partNumber: this.dataObject.gWorkOrders.partNumber, 
+                partRev: partRevision,
+                businessUnit: this.dataService.getUser().getUserData().businessUnit,
+                refDesignator: this.currRow.refDesignator
+            };
+            this.service.getComponentPartFromBOM(qryParams).then(data => {
+                if (data) {
+                    if (data.ComponentParts !== 'undefined') {
+                        this.currRow.partNumber = data.ComponentParts[0].partNumber;
+                    }
+                }
+            });
+        }        
+    }
+    setComponentPartFromBOM() {
+        $log.info("setComponentPartFromBOM");
+        if ((this.componentDetails.refDesignator) &&
+            (!this.componentDetails.partNumber) &&
+            (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
+                let qryParams = {
+                    serialnum: this.serialNumberList && this.serialNumberList.length === 0 ? '' : this.serialNumberList[0].SerialNumber,
+                    partNumber: this.dataObject.gWorkOrders.partNumber,
+                    partRev: '',
+                    businessUnit: this.dataService.getUser().getUserData().businessUnit,
+                    refDesignator: this.componentDetails.refDesignator
+                };
+                this.service.getComponentPartFromBOM(qryParams).then(data => {
+                    if (data.componentParts.length !== 0)  {
+                        if (data.componentParts.length === 1) {
+                            this.componentDetails.partNumber = data.componentParts[0].partNumber;
+                        } else {
+                            this.BOMPartRevList = data.componentParts;
+                            this.tiBomPartRevisionSubmitFn = 'componentPartRevModalSubmit';     
+                            this.showPartRevision();                       
+                        }
+                    }                    
+                });
+        }
+    }
+    showPartRevision() {
+        angular.element("#tiBomPartRevision").modal('show');
+    }
+    setGridPartFromBOM(e) {
+        this.currRow = e;
+        let qryParams = {
+            partNumber: this.dataObject.gWorkOrders.partNumber,
+            omponent: e.newdata.partNumber,
+            businessUnit: this.dataService.getUser().getUserData().businessUnit
+        }
+        this.service.getComponentRefDesFromBOM(qryParams).then(data => {
+            this.BOMRefDesList = data.snRefDesignators;
+        });
+        this.tiBomRefDesSubmitFn = 'gridRefDesModalSubmit';
+        angular.element("#tiBomRefDes").modal('show');
+    }  
     clickCancelBOMRevision() {
         $log.info("clickCancelBOMRevision");
         angular.element('#tiBomPartRevision').modal('hide');
     }
-    clickSubmitBOMRevition() {
-        $log.info("clickSubmitBOMRevition");
+    setGridRefDesFromBOM(e) {
+        let qryParams = {
+            serialnum: this.serialNumberList && this.serialNumberList.length === 0 ? '' : this.serialNumberList[0].SerialNumber,
+            partNumber: this.dataObject.gWorkOrders.partNumber,
+            partRev: '',
+            businessUnit: this.dataService.getUser().getUserData().businessUnit,
+            refDesignator: e.newdata.refDesignator
+        }
+        this.service.getComponentPartFromBOM(qryParams).then(data => {
+            if (data) {
+                if (!data.ComponentParts === 'undefined') {
+                    if (data.ComponentParts.length === 1) {
+                        e.newdata.partNumber = data.ComponentParts[0].partNumber;
+                    } else {
+                        this.BOMPartRevList = data.ComponentParts;
+                    }
+                }
+            }
+            this.tiBomPartRevisionSubmitFn = 'gridPartRevModalSubmit';
+            angular.element("#tiBomPartRevision").modal('show');
+        });
+    }
+    rowUpdating(e) {
+        if ( this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
+            if((e.newdata.partNumber) && (!e.newdata.refDesignator) && (!e.olddata.refDesignator)) {
+                this.setGridPartFromBOM(e);
+            }
+            if ((e.newdata.refDesignator) && (!e.newdata.partNumber) && (!e.olddata.partNumber)) {
+                this.setGridRefDesFromBOM(e);
+            }
+        }
     }
 
     //******************************************************************************
