@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.SnTransHistTools;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -16,7 +17,6 @@ import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
-import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,8 +70,12 @@ public class ToolUsageService {
         return null;
     }
 
-    public RecordToolUsageResponseDTO updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
-        return null;
+    public void updateToolUsageSN(Long snsn, String businessUnit, String toolNumber) throws Exception {
+        SnTransHistTools snTransHistTools = new SnTransHistTools();
+        snTransHistTools.setSnsn(snsn);
+        snTransHistTools.setBusinessUnit(businessUnit);
+        snTransHistTools.setToolNum(toolNumber);
+        toolDAO.saveToolUsage(snTransHistTools);
     }
     
     private void update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception{
