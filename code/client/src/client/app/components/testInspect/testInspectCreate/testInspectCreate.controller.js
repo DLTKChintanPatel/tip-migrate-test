@@ -120,7 +120,7 @@ class TestInspectCreateController extends TestInspectController {
         this.userData = null;
         this.isMultiple = false;
         this.serialsCount = null;
-        this.defectCodeDesc = null;
+        this.defectCodeDesc = 'No Defect';
         this.standardRemarkModalValue = null;       
         this.standardRemarkGridConfiguration = null;
         this.tiToolUsageGridConfiguration = null;

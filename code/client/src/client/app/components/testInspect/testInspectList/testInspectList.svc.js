@@ -46,7 +46,8 @@ class testInspectListService {
             }, {
                 alignment: "center",
                 dataField: 'retestInsp',
-                caption: 'Reinspection'
+                caption: 'Reinspection',
+                dataType: 'boolean'
             }, {
                 alignment: "center",
                 dataField: 'operation',
