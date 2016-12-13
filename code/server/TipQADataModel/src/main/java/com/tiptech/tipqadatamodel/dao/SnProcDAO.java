@@ -49,16 +49,6 @@ public class SnProcDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(AttachmentsDAO.class);    
     
-    public GOperation getOperationCode(String operationCode, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GOperation.class);
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GOperation gOperation = (GOperation) cr.uniqueResult();
-        return gOperation;
-    }
-    
     public SnTransCurr getSnTransCurr(SnProcRequestDTO aRequest, String dfltReAsgnOpcde, String serialnum) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnTransCurr.class);

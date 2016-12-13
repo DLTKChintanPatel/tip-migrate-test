@@ -128,7 +128,7 @@ try {
         activateOutSnAssignments = "T".equals(gBusinessUnit.getActivateOutSnAssignments());
         activateOutboundTestInsp = "T".equals(gBusinessUnit.getActivateOutboundIpInspect());
 
-        GOperation gOperation = snProcDAO.getOperationCode(aRequest.getOperationCode(), aRequest.getBusinessUnit());
+        GOperation gOperation = operationDAO.getOperation(aRequest.getOperationCode(), aRequest.getBusinessUnit(), userService.getParentBusinessUnit(aRequest.getBusinessUnit())); 
         inspectionOperation = gOperation != null && Objects.equals(gOperation.getOpControlInspection(), "T");
         if ((gOperation != null) && (gOperation.getRevision() > 0)) {
             aRequest.setOpCodeRevision(gOperation.getRevision());

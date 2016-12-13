@@ -75,6 +75,10 @@ public class TestInspectSaveService {
     }
 
     public SnProcRequestDTO getSnProcRequest(TestInspectSaveRequestDTO requestDTO) {
+        if (isNull(requestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(requestDTO, TestInspectSaveRequestDTO.class));
+        }
+        
         SnProcRequestDTO snProcDTO = new SnProcRequestDTO();
 
         snProcDTO.setBusinessUnit(requestDTO.getBusinessUnit());
