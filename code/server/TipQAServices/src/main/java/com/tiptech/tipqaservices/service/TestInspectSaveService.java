@@ -50,7 +50,7 @@ public class TestInspectSaveService {
         
         BaseDTO response;
 
-        if (requestDTO.getIsPass() == true) {
+        if (requestDTO.isIsPass() == true) {
             response = snProcService.executeSnProc(snProcDTO, doOutbound);
             responseDTO.setMessage(response.getMessage());
             responseDTO.setMessageType(response.getMessageType());

@@ -17,8 +17,11 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierService;
+import com.tiptech.tipqaservices.service.TestInspectSaveService;
 import com.tiptech.tipqaservices.service.TestInspectService;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -39,9 +42,9 @@ public class TestInspectController {
     @Autowired
     SupplierService supplierService;
     
-/*    @Autowired
+    @Autowired
     TestInspectSaveService testInspectSaveService;
-*/
+
     @RequestMapping(value = "/testInspect/getSetup", method = RequestMethod.PUT)
     public TestInspectCreateSetupResponseDTO getSetup(@RequestBody TestInspectCreateSetupRequestDTO request){
         TestInspectCreateSetupResponseDTO response;
@@ -157,8 +160,8 @@ public class TestInspectController {
         return response;
     }
     
-/*    @RequestMapping(value = "/testInspect/saveTestInspect", method = RequestMethod.PUT)
-    public TestInspectSaveResponseDTO saveTestInspect(@RequestBody TestInspectValidationRequestDTO request){
+    @RequestMapping(value = "/testInspect/saveTestInspect", method = RequestMethod.PUT)
+    public TestInspectSaveResponseDTO saveTestInspect(@RequestBody TestInspectSaveRequestDTO request){
         TestInspectSaveResponseDTO response;
         try{
             response = testInspectSaveService.saveTestInspect(request);
@@ -171,5 +174,4 @@ public class TestInspectController {
         }
         return response;
     }
-    */
 }

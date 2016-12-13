@@ -13,7 +13,6 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
     private OperationCustomPopupDTO operationCustomPopupDTO;
     private SnDefectPopupDTO snDefectPopupDTO;
     private List<String> toolNum;
-    private Boolean isPass;
 
     public String getLoginId() {
         return loginId;
@@ -71,11 +70,4 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
         this.toolNum = toolNum;
     }
 
-    public Boolean getIsPass() {
-        return isPass;
-    }
-
-    public void setIsPass(Boolean isPass) {
-        this.isPass = isPass;
-    }
 }
