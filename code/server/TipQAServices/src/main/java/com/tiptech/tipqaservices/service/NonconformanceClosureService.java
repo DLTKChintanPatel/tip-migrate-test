@@ -425,7 +425,9 @@ public class NonconformanceClosureService {
             snProcRequestDTO.setDateCodeQuantity(ipTransact.getQuantity());
             snProcRequestDTO.setOperator(ipTransact.getWhoResp());
             snProcRequestDTO.setOperationCode(ipRecord.getOperationCode());
-            snProcRequestDTO.setSerialnum(ipTransact.getSerialNum());
+            if (!"".equals(ipTransact.getSerialNum())) {
+                snProcRequestDTO.getSerialnum().add(ipTransact.getSerialNum());
+            }
             
             if ("N".equals(ipTransact.getMrpStatus())) {
                 List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnit, masterBusinessUnit, ncsn);

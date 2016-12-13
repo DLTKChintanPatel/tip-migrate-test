@@ -1,0 +1,72 @@
+//Matthew P. Menze, Saturn Systems - 2016
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.SnDefectPopupDTO;
+import java.util.List;
+
+public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
+
+    private String loginId;
+    private long ncsn;
+    private String workCenter;
+    private List<SpecInstructionsDTO> specialInstructions;
+    private OperationCustomPopupDTO operationCustomPopupDTO;
+    private SnDefectPopupDTO snDefectPopupDTO;
+    private List<String> toolNum;
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public long getNcsn() {
+        return ncsn;
+    }
+
+    public void setNcsn(long ncsn) {
+        this.ncsn = ncsn;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public List<SpecInstructionsDTO> getSpecialInstructions() {
+        return specialInstructions;
+    }
+
+    public void setSpecialInstructions(List<SpecInstructionsDTO> specialInstructions) {
+        this.specialInstructions = specialInstructions;
+    }
+
+    public OperationCustomPopupDTO getOperationCustomPopupDTO() {
+        return operationCustomPopupDTO;
+    }
+
+    public void setOperationCustomPopupDTO(OperationCustomPopupDTO operationCustomPopupDTO) {
+        this.operationCustomPopupDTO = operationCustomPopupDTO;
+    }
+
+    public SnDefectPopupDTO getSnDefectPopupDTO() {
+        return snDefectPopupDTO;
+    }
+
+    public void setSnDefectPopupDTO(SnDefectPopupDTO snDefectPopupDTO) {
+        this.snDefectPopupDTO = snDefectPopupDTO;
+    }
+
+    public List<String> getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(List<String> toolNum) {
+        this.toolNum = toolNum;
+    }
+}

@@ -1676,7 +1676,9 @@ public class InspectionService {
 //        long ncsn = nonconform.getNcsn();
 
         SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
-        snProcRequestDTO.setSerialnum(ipTransact.getSerialNum());
+         if (!"".equals(ipTransact.getSerialNum())) {
+                snProcRequestDTO.getSerialnum().add(ipTransact.getSerialNum());
+         }
         snProcRequestDTO.setBusinessUnit(businessUnit);
         snProcRequestDTO.setPartNumber(ipRecord.getPartNumber());
         snProcRequestDTO.setWorkOrder(ipRecord.getWorkOrder());

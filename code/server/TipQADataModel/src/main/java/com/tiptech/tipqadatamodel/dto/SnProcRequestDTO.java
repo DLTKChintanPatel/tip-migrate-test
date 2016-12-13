@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -35,7 +36,7 @@ public class SnProcRequestDTO extends BaseDTO {
     private String whoModified;
     private String workCenter;
     private String componentPart;
-    private String serialnum;
+    private List<String> serialnum;
     private String partNumber;
     private String partRevision;
     private String fromHost;
@@ -43,7 +44,12 @@ public class SnProcRequestDTO extends BaseDTO {
     private Boolean reinspect;
     private Boolean accepted;
     private Long dateCodeQuantity;
-            
+    private String ncSummary;
+    
+    public SnProcRequestDTO () {
+        this.serialnum = new ArrayList(); 
+    }
+    
     public String getOperator() {
         return operator;
     }
@@ -220,11 +226,11 @@ public class SnProcRequestDTO extends BaseDTO {
         this.componentPart = componentPart;
     }
 
-    public String getSerialnum() {
+    public List<String> getSerialnum() {
         return serialnum;
     }
 
-    public void setSerialnum(String serialnum) {
+    public void setSerialnum(List<String> serialnum) {
         this.serialnum = serialnum;
     }
 
@@ -303,4 +309,12 @@ public class SnProcRequestDTO extends BaseDTO {
     public void setDateCodeQuantity(BigDecimal dateCodeQuantity) {
         this.dateCodeQuantity = dateCodeQuantity.longValue();
     }    
+
+    public String getNcSummary() {
+        return ncSummary;
+    }
+
+    public void setNcSummary(String ncSummary) {
+        this.ncSummary = ncSummary;
+    }
 }
