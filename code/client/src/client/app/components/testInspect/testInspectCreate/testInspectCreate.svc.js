@@ -29,10 +29,11 @@ class testInspectCreateService {
                 result.data.defectCodeList.unshift(defaultItem);
                 result.data.defectCodeList.unshift(blankItem);
 
-                result.data.selectedDefectCode = blankItem;
-                if (result.data.snSetup.skipDefectNoPF === "T" && result.data.operation.passFail === "F"){
-                    result.data.selectedDefectCode = JSON.stringify(defaultItem);
-                }
+                result.data.selectedDefectCode = JSON.stringify(defaultItem);
+                
+                // if (result.data.snSetup.skipDefectNoPF === "T" && result.data.operation.passFail === "F"){
+                //     result.data.selectedDefectCode = JSON.stringify(defaultItem);
+                // }
 
                 // Adding a value field to hold the input values for the custom popup screen.
                 if (result.data.operationCustomPopup && result.data.operationCustomPopup.numericFields){
@@ -256,6 +257,13 @@ class testInspectCreateService {
         return deferred.promise;
     }
 
+    getSupplierFromReceiver (params){
+        return this.dataService.getSupplierFromReceiver(params).then(result => result.data);
+    }
+    getSupplierSiteCodes (params){
+        return this.dataService.getSupplierSiteCodes(params).then(result => result.data);
+    }
+
     getSerialRework(qryParams) {
         var deferred = this.$q.defer();
         this.dataService.getSerialRework(qryParams).then(result => {
@@ -263,7 +271,6 @@ class testInspectCreateService {
         });
         return deferred.promise;
     }
-
     getSerialScrap(qryParams) {
         var deferred = this.$q.defer();
         this.dataService.getSerialScrap(qryParams).then(result => {
