@@ -126,7 +126,7 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
                 //]);
                 var data = options.displayValue;
                 var tableCell = container[0];
-                tableCell.innerText = data;
+                tableCell.innerText = data? data : "";
 
                 var cssClass = "";
                 if (data != null && data != "CLS" ) {
