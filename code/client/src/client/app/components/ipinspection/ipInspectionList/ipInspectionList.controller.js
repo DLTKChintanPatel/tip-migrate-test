@@ -86,8 +86,7 @@ class IpInspectionListController extends IpInspectionController {
             },
             rowAlternationEnabled: true,
             onRowClick: (e) => {
-                if (!onHold)
-                    this.navToIpInspectionDetail(e.data, false);
+                this.navToIpInspectionDetail(e.data, false);
             },
             onContentReady: (e) => {
                 e.component.selectRowsByIndexes(0);
@@ -115,7 +114,6 @@ class IpInspectionListController extends IpInspectionController {
                 var data = selectedItems.selectedRowsData[0];
                 this.selectedPartNumber = data.partNumber;
                 this.selectedDescription = data.partDesc;
-                this.onHold = data.partIsOnHold === "T";
             },
             wordWrapEnabled: true
         };
@@ -126,6 +124,7 @@ class IpInspectionListController extends IpInspectionController {
             .then(data => {
                 $log.info('Received: ', data);
                 this.results = data;
+                this.onHold = data.partIsOnHold
                 this.allSerialsHaveInspections = true;
                 if (angular.isObject(this.results.availableSerials)) {
                     if (this.results.availableSerials.length > 0) {
@@ -137,20 +136,21 @@ class IpInspectionListController extends IpInspectionController {
             });
     }
     navToIpInspectionDetail(data, autoNavigated) {
-        let parms = {};
-        if (angular.isObject(data)) {
-            parms = this.setQueryParms(data);
-        } else {
-            //parms = this.setQueryParms(this.results[0]);
-            //TODO : Sent the serial numbers that do not have inspection
+        if (!this.onHold){
+            let parms = {};
+            if (angular.isObject(data)) {
+                parms = this.setQueryParms(data);
+            } else {
+                //parms = this.setQueryParms(this.results[0]);
+                //TODO : Sent the serial numbers that do not have inspection
 
-            parms = this.setQueryParms(this.results.availableSerials);
-            //parms = super.getUser().getUserData();
-            parms['serials'] = this.results.availableSerials;
-        }        
-        $log.info('navToIpInspectionDetail');
-        parms.autoNavigated = autoNavigated;   //JPC 4/5/16 ID#31948 Tell IP Detail the navigation state
-        this.$state.go('app.ipinspection.ipinspectiondetail', { data: parms });
+                parms = this.setQueryParms(this.results.availableSerials);
+                parms['serials'] = this.results.availableSerials;
+            }        
+            $log.info('navToIpInspectionDetail');
+            parms.autoNavigated = autoNavigated;   //JPC 4/5/16 ID#31948 Tell IP Detail the navigation state
+            this.$state.go('app.ipinspection.ipinspectiondetail', { data: parms });
+        }
     }
     setQueryParms(data) {
         return angular.merge({}, super.getUser().getUserData(), data);
