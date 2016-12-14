@@ -254,10 +254,12 @@ class WoListController extends ComponentController {
                 };
             
                 if(this.dateReleaseData){
-                    searchData.dateRelease = "12/12/2016";
+                    let date = new Date(this.dateReleaseData);
+                    let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear()
+                    searchData.dateRelease = frmtDate; //(new Date(this.dateReleaseData)).getTime();
                 }
                 else{
-                    searchData.dateRelease = $('#dateRelease').val()? (new Date($('#dateRelease').val())).getTime():"";
+                    searchData.dateRelease = $('#dateRelease').val()? $('#dateRelease').val() : "";
                 }
             console.log("search called",searchData);
             // //this.dataService.storeWorkOrder(searchData.workOrder);
@@ -293,7 +295,8 @@ class WoListController extends ComponentController {
             messages: {
                 "dxList-selectAll": "Select all",
                 "dxDataGrid-headerFilterOK": "Ok",
-                "dxDataGrid-headerFilterCancel": "Cancel"
+                "dxDataGrid-headerFilterCancel": "Cancel",
+                "dxDataGrid-noDataText": "No data"
             }
         });
         var gridConfig = new GridController().getGridDefaultConfig();
