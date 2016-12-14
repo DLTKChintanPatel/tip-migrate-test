@@ -31,6 +31,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SnDefectPopupDTO;
+import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqaservices.dto.OperationCustomPopupDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
@@ -94,8 +96,8 @@ public class SnProcService {
     private Boolean activateOutSnAssignments;
     private Long currentSnsn;
 
-    public BaseDTO executeSnProc(SnProcRequestDTO aRequest, Boolean insertOutbound) throws SQLException {
-        BaseDTO responseDTO = new BaseDTO();
+    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, Boolean insertOutbound) throws SQLException {
+        SnProcResponseDTO responseDTO = new SnProcResponseDTO();
         initializeSetup(aRequest);
         
         //JPC 4/13/16 ID#32344 Per review with jmw at this point there is nothing the web user can do if a validation fails here.  
@@ -109,8 +111,17 @@ public class SnProcService {
             Boolean doOutbound = insertOutbound;
             long currHostTransPk = 0;
             for(String serialnum : aRequest.getSerialnum()){
-                if(!processSerialNumber(aRequest, serialnum)){
-                    responseDTO.setMessage(aRequest.getMessage());
+                try {
+                    responseDTO = processSerialNumber(aRequest, serialnum);
+                } catch (Throwable ex) {
+                    ex.printStackTrace();
+                    responseDTO = new SnProcResponseDTO();
+                    responseDTO.setIsSuccess(false);
+                    responseDTO.setMessage(ex.toString());
+                    responseDTO.setMessageType(MESSAGE_TYPE.ERROR);
+                    java.util.logging.Logger.getLogger(SnProcService.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+                }
+                if(!responseDTO.isIsSuccess()){
                     return responseDTO;
                 }
                 // if it's the first serialnum in the list, and insertOutbound == true call insertOutBoundSnHeader
@@ -259,10 +270,11 @@ public class SnProcService {
         return 0;
     }
 
-    private boolean processSerialNumber(SnProcRequestDTO aRequest, String serialNum) throws Exception{        
+    private SnProcResponseDTO processSerialNumber(SnProcRequestDTO aRequest, String serialNum) throws Exception{        
         if(isNull(aRequest)){
             throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
         }
+        SnProcResponseDTO responseDTO = new SnProcResponseDTO();
         String result;
 //        String nextOp;
         Long assetId = 0L;
@@ -276,21 +288,25 @@ public class SnProcService {
         if (Objects.equals(aRequest.getOperationCode(), snSetup.getDfltLabelOpCode())) {
             result = validateSNPNAssign(aRequest, serialNum);
             if (!result.isEmpty()) {
-                aRequest.setMessage(result);
-                return false;
+                responseDTO.setMessage(result);
+                responseDTO.setMessageType(MESSAGE_TYPE.ERROR);
+                responseDTO.setIsSuccess(false);
+                return responseDTO;
             }
             
             if (snProcDAO.isAssetManaged(aRequest)) {
                 assetId = snProcDAO.getAssetId(aRequest);
                 if (assetId == 0) {
-                    aRequest.setMessage("Warning: Unable to generate a random Asset Number due to "
+                    responseDTO.setMessage("Warning: Unable to generate a random Asset Number due to "
                             + "the upper and lower limits being too restrictive. " 
                             + " Please adjust your limits in the Business Unit Maintenance Screen."
                             + " Serial Number: " + serialNum
                             + " Part Number: " + aRequest.getPartNumber()
                             + " Business Unit: " + aRequest.getBusinessUnit()
                             + aRequest.getMessage());
-                    return false;
+                    responseDTO.setMessageType(MESSAGE_TYPE.ERROR);
+                    responseDTO.setIsSuccess(false);
+                    return responseDTO;
                 }
             }
             
@@ -353,10 +369,11 @@ public class SnProcService {
             throw exception;
         }
         if(currentSnsn != null){
-            //saveTransHist(currentSnsn, snTransCurr, aRequest, );
+            responseDTO.getSnTransCurrSn().add(currentSnsn);
+            responseDTO.getSnTransHistSn().add(saveTransHist(currentSnsn, snTransCurr, aRequest));
         }
-            
-        return true;
+        responseDTO.setIsSuccess(true);
+        return responseDTO;
     }
     
     private OperationStepDTO getNextOperation(SnProcRequestDTO aRequest, String overrideWorkOrder) {
@@ -507,7 +524,7 @@ public class SnProcService {
         inspectionDAO.saveGHostTransDisp(gHostTransDisp);
     }
     
-    public void saveTransHist(long currentSnsn, SnTransCurr snTransCurr, SnProcRequestDTO aRequest, TestInspectSaveRequestDTO requestDTO) throws Exception{
+    public long saveTransHist(long currentSnsn, SnTransCurr snTransCurr, SnProcRequestDTO aRequest) throws Exception{
         try{
             SnTransHist snTransHist = new SnTransHist();
             PropertyHelper.copyProperties(snTransCurr, snTransHist);
@@ -518,8 +535,9 @@ public class SnProcService {
 
             snProcDAO.saveSnTransHist(snTransHist);
             long histSnsn = snProcDAO.saveSnTransHist(snTransHist);
-
+            return histSnsn;
 //        .. if snProcDAO.saveSnTransHist succesful, need to implement these new calls
+/*            
             if(histSnsn != 0){
                 if("SN".equals(aRequest.getTransactionType())){
                     if(requestDTO.getToolNum() != null && requestDTO.getToolNum().size() > 0){
@@ -551,7 +569,9 @@ public class SnProcService {
                     }
                 }
             }
-        } catch(Throwable e){
+        */
+        }
+        catch(Throwable e){
             throw e;
         }
 
