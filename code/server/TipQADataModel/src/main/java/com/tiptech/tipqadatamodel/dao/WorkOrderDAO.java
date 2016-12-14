@@ -57,7 +57,8 @@ public class WorkOrderDAO extends BaseDAO {
     
     public List<WorkListResults> getWoList(String partNumber,String workOrder, String workCenter,String factoryCode,String currentOperation,String warehouse,String lastOperation,String serialNumber,String dateReleased1,String workOrderStatus,String businessUnit,long maxRecordCount, String masterBusinessUnit, String projectAccess1, String activateProjAccs, Long sigNumOfPrjCh, String inclNullProjects, String loginId) throws ParseException{
         Date dateReleased = null;
-        if(!dateReleased1.isEmpty()){
+        if(dateReleased1 != null){
+            if(!dateReleased1.isEmpty()){
             String startDateString = dateReleased1;
             DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
             try {
@@ -72,9 +73,11 @@ public class WorkOrderDAO extends BaseDAO {
 //            String dateRelease2 = new SimpleDateFormat("dd-MMM-yy").format(dateREL);
 //            System.out.println("dateRelease2 "+dateRelease2);
 //            dateReleased = new Date(dateReleased1); //asd.parse(dateRelease2);
+            }
         }
         
         
+       
         System.out.println("dateReleased "+dateReleased);
         System.out.println("projectAccess1 "+projectAccess1);
         System.out.println("activateProjAccs "+activateProjAccs);
