@@ -265,7 +265,7 @@ class testInspectCreateService {
     }
 
     getSerialRework(qryParams) {
-        this.dataService.getSerialRework(qryParams).then(result => result.data);        
+        return this.dataService.getSerialRework(qryParams).then(result => result.data);        
     }
     getSerialScrap(qryParams) {
         return this.dataService.getSerialScrap(qryParams).then(result => result.data);

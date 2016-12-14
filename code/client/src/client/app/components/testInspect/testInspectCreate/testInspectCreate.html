@@ -517,7 +517,13 @@
                         <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}"
                             ng-click="vm.clickCancelBOMRef()"><div class="fixed-length" style="width: 60px;">Cancel</div></button>
                         <button type="button" class="btn input-sm" ng-class="{true: 'btn-primary', false: 'btn-default'}"
-                            ng-click="this[vm.tiBomRefDesSubmitFn]()" id="tiRefDesSubmit"><div class="fixed-length" style="width: 70px;">Submit</div></button>
+                            ng-click="vm.componentRefDesModalSubmit()" ng-hide="vm.fromGridRefDes == 'true'" ng-disabled="vm.tiRefDesRowSelected == 'false'">
+                            <div class="fixed-length" style="width: 70px;">Submit</div>
+                        </button>
+                        <button type="button" class="btn input-sm" ng-class="{true: 'btn-primary', false: 'btn-default'}"
+                            ng-click="vm.gridRefDesModalSubmit()" ng-hide="vm.fromGridRefDes == 'false'" ng-disabled="vm.tiRefDesRowSelected == 'false'">
+                            <div class="fixed-length" style="width: 70px;">Submit</div>
+                        </button>
                     </div>
                 </div>
                 <div class="row">
@@ -561,13 +567,19 @@
                 <div class="row">
                     <div class="col-sm-7">
                         <label for="”txtulPartRev">Upper Level Part Revision:</label>
-                        <input type="text" class="text-uppercase" id="”txtulPartRev" ng-model="vvm.BOMulPartRev" ng-readonly="true">
+                        <input type="text" class="text-uppercase" id="”txtulPartRev" ng-model="vm.BOMulPartRev" ng-readonly="true">
                     </div>
                     <div class="col-sm-5">
                         <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}"
                             ng-click="vm.clickCancelBOMRevision()"><div class="fixed-length" style="width: 60px;">Cancel</div></button>
-                        <button type="button" class="btn input-sm" id="tiPartRevSubmit" ng-class="{true: 'btn-primary', false: 'btn-default'}"
-                            ng-click="this[vm.tiBomPartRevisionSubmitFn]()"><div class="fixed-length" style="width: 70px;">Submit</div></button>
+                        <button type="button" class="btn input-sm" ng-hide="vm.fromGridPartRev == 'true'" ng-class="{true: 'btn-primary', false: 'btn-default'}"
+                            ng-click="vm.componentPartRevModalSubmit()" ng-disabled="vm.tiPartRevSelected == 'false'">
+                            <div class="fixed-length" style="width: 70px;">Submit</div>
+                        </button>
+                        <button type="button" class="btn input-sm" ng-hide="vm.fromGridPartRev == 'false'" ng-class="{true: 'btn-primary', false: 'btn-default'}"
+                            ng-click="vm.gridPartRevModalSubmit()" ng-disabled="vm.tiPartRevSelected == 'false'">
+                            <div class="fixed-length" style="width: 70px;">Submit</div>
+                        </button>
                     </div>
                 </div>
                 <div class="row">
@@ -587,7 +599,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12" style="height: 300px">
-                                <div id="“tiBOMPartRevGrid" dx-data-grid="vm.tiBOMPartRevGridConfiguration"></div>
+                                <div id="tiBOMPartRevGridContainer" dx-data-grid="vm.tiBOMPartRevGridConfiguration"></div>
                             </div>
                         </div>
                     </div>
