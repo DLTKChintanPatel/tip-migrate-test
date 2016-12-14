@@ -51,6 +51,7 @@ class TestInspectCreateController extends TestInspectController {
         this.disallowDefectFreeComments = false;
         this.disableRetestCheckbox = false;
         this.disableStandardRemarkButton = false;
+        this.disabledNCCreate = true;
     }
     initAttachSettingsObjects() {
         this.instructionAttachSettings = {
@@ -210,7 +211,7 @@ class TestInspectCreateController extends TestInspectController {
         this.initSerialNumbersPopup(data);
 
         this.BOMulPartRev = data.snSetup.substPartRev;  
-        this.isSerialized = data.isSerialized;      
+        this.isSerialized = data.isSerialized;  
         this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
         this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
         this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
@@ -676,8 +677,10 @@ class TestInspectCreateController extends TestInspectController {
             this.defectCodeDesc = 'No Defect';
             this.isMultiple = false;
             this.componentItem.defectQty = null;
+            this.disabledNCCreate = true;
         } else {
             this.componentItem.defectQty = this.inspQty;
+            this.disabledNCCreate = this.dataObject.snSetup.usingNcTrace !== "T"; 
         }
     }
 
