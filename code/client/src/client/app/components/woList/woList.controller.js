@@ -207,7 +207,7 @@ class WoListController extends ComponentController {
                 this.warehouseData =  temp["warehouse"];
                 this.lastOperationData =  temp["lastOperation"];
                 this.serialNumberData = temp["serialNumber"];
-                let date = new Date(temp["dateRelease"]);
+                let date = temp["dateRelease"];
                 this.dateReleaseData =  date;
                 switch (temp["workOrderStatus"]) {
                     case "REL":
