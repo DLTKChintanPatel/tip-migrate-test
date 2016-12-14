@@ -59,30 +59,43 @@ import org.apache.logging.log4j.Logger;
 public class SnProcService {
     @Autowired
     private SnProcDAO snProcDAO;
+    
     @Autowired
     private ItemDAO itemDAO;
+    
     @Autowired
     private OperationDAO operationDAO;
+    
     @Autowired
     private ValidationService validationService;
+    
     @Autowired
     private UserService userService;
+    
     @Autowired
     DateUtils dateUtils;
+    
     @Autowired
     BusinessUnitDAO businessUnitDAO;
+    
     @Autowired
     SnSetupDAO snSetupDAO;
+    
     @Autowired
     SerialReworkOrScrapDAO serialReworkOrScrapDAO;
+    
     @Autowired
     WorkOrderDAO workOrderDAO;
+    
     @Autowired
     InspectionDAO inspectionDAO;
+    
     @Autowired
     ToolUsageService toolUsageService;
+    
     @Autowired
     MemoService memoService;
+    
     @Autowired
     NonconformanceDAO nonconformanceDAO;
 
@@ -577,62 +590,4 @@ public class SnProcService {
 
     }
     
-    private void saveSnDefectPopup(long snsn, String businessUnit, SnDefectPopupDTO popupDTO){
-        SnDefectPopup snDefectPopup = new SnDefectPopup();
-        long mtsn = memoService.saveMemo("SN", businessUnit, popupDTO.getNotes(), 0L);
-        snDefectPopup.setNotesMtsn(mtsn);
-        snDefectPopup.setSnsn(snsn);
-        snDefectPopup.setBusinessUnit(businessUnit);
-        snDefectPopup.setChamber(popupDTO.getChamber());
-        snDefectPopup.setChannel(popupDTO.getChannel());
-        snDefectPopup.setCycle(popupDTO.getCycle());
-        snDefectPopup.setStation(popupDTO.getStation());
-        snDefectPopup.setSystem(popupDTO.getSystem());
-        snDefectPopup.setTemp(popupDTO.getTemp());
-        snDefectPopup.setTestSet(popupDTO.getTestSet());
-        snDefectPopup.setVib(popupDTO.getVib());
-        snDefectPopup.setVoltage(popupDTO.getVoltage());
-    }
-
-    private void saveSnTransSpecInstRel(long snsn, long snrev, String businessUnit, List<SpecInstructionsDTO> specialInstructions){
-        SnTransSpecInstRel snTransSpecInstRel = new SnTransSpecInstRel();
-        for(SpecInstructionsDTO dto : specialInstructions){
-             snTransSpecInstRel.setSnsn(snsn);
-             snTransSpecInstRel.setSnrev(snrev);
-             snTransSpecInstRel.setBusinessUnit(businessUnit);
-             snTransSpecInstRel.setSpecInstSn(dto.getSpecInstSn());
-             snTransSpecInstRel.setSpecInstRev(dto.getSpecInstRev());
-        }
-        
-    }
-    
-    private void saveOperationCustomPopup(long snsn, String businessUnit, OperationCustomPopupDTO popupDTO){
-        SnCustomPopup customPopup = new SnCustomPopup();
-        customPopup.setSnsn(snsn);
-        customPopup.setBusinessUnit(businessUnit);
-        if(popupDTO.getDecimalFields().size() == 10){
-            customPopup.setField1(popupDTO.getDecimalFields().get(0));
-            customPopup.setField2(popupDTO.getDecimalFields().get(1));
-            customPopup.setField3(popupDTO.getDecimalFields().get(2));
-            customPopup.setField4(popupDTO.getDecimalFields().get(3));
-            customPopup.setField5(popupDTO.getDecimalFields().get(4));
-            customPopup.setField6(popupDTO.getDecimalFields().get(5));
-            customPopup.setField7(popupDTO.getDecimalFields().get(6));
-            customPopup.setField8(popupDTO.getDecimalFields().get(7));
-            customPopup.setField9(popupDTO.getDecimalFields().get(8));
-            customPopup.setField10(popupDTO.getDecimalFields().get(9));
-        }
-        if(popupDTO.getStringFields().size() == 10){
-            customPopup.setField11(popupDTO.getStringFields().get(0));
-            customPopup.setField12(popupDTO.getStringFields().get(1));
-            customPopup.setField13(popupDTO.getStringFields().get(2));
-            customPopup.setField14(popupDTO.getStringFields().get(3));
-            customPopup.setField15(popupDTO.getStringFields().get(4));
-            customPopup.setField16(popupDTO.getStringFields().get(5));
-            customPopup.setField17(popupDTO.getStringFields().get(6));
-            customPopup.setField18(popupDTO.getStringFields().get(7));
-            customPopup.setField19(popupDTO.getStringFields().get(8));
-            customPopup.setField20(popupDTO.getStringFields().get(9));
-        }
-    }
 }
