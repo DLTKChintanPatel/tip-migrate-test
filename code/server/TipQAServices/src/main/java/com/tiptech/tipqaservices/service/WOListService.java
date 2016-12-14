@@ -48,7 +48,7 @@ public class WOListService {
         String workCenter = request.getWorkCenter();
         String currentOperation = request.getCurrentOperation();
         String lastOperation = request.getLastOperation();
-        long dateReleased = request.getDateReleased();
+        String dateReleased = request.getDateReleased();
         String factoryCode = request.getFactoryCode();
         String warehouse = request.getWarehouse();
         String serialNumber = request.getSerialNumber();

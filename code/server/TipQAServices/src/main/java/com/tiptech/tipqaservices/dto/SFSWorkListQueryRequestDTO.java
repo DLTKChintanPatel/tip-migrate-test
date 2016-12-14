@@ -25,7 +25,7 @@ public class SFSWorkListQueryRequestDTO{
     private String lastOperation;
 //    @JsonSerialize(using=JsonDateSerializer.class)
 //    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private long dateReleased;
+    private String dateReleased;
     private String factoryCode;
     private String warehouse;
     private String serialNumber;
@@ -95,11 +95,11 @@ public class SFSWorkListQueryRequestDTO{
         this.lastOperation = lastOperation;
     }
 
-    public long getDateReleased() {
+    public String getDateReleased() {
         return dateReleased;
     }
 
-    public void setDateReleased(long dateReleased) {
+    public void setDateReleased(String dateReleased) {
         this.dateReleased = dateReleased;
     }
 

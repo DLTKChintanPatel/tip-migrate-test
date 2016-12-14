@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -54,14 +55,23 @@ public class WorkOrderDAO extends BaseDAO {
         return gWorkOrderOperationStepsList;
     }
     
-    public List<WorkListResults> getWoList(String partNumber,String workOrder, String workCenter,String factoryCode,String currentOperation,String warehouse,String lastOperation,String serialNumber,long dateReleased1,String workOrderStatus,String businessUnit,long maxRecordCount, String masterBusinessUnit, String projectAccess1, String activateProjAccs, Long sigNumOfPrjCh, String inclNullProjects, String loginId) throws ParseException{
+    public List<WorkListResults> getWoList(String partNumber,String workOrder, String workCenter,String factoryCode,String currentOperation,String warehouse,String lastOperation,String serialNumber,String dateReleased1,String workOrderStatus,String businessUnit,long maxRecordCount, String masterBusinessUnit, String projectAccess1, String activateProjAccs, Long sigNumOfPrjCh, String inclNullProjects, String loginId) throws ParseException{
         Date dateReleased = null;
-        if(dateReleased1 != 0){
-            System.out.println("dateReleased "+dateReleased1);
-            Date dateREL = new Date(dateReleased1);
-            SimpleDateFormat asd = new SimpleDateFormat("dd-MMM-yy");
-            String dateRelease2 = new SimpleDateFormat("dd-MMM-yy").format(dateREL);
-            dateReleased =  asd.parse(dateRelease2);
+        if(!dateReleased1.isEmpty()){
+            String startDateString = dateReleased1;
+            DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+            try {
+                dateReleased = df.parse(startDateString);
+            } catch (ParseException e) {
+                e.printStackTrace();
+            }
+//            System.out.println("dateReleased "+dateReleased1);
+//            Date dateREL = new Date(dateReleased1);
+//            System.out.println("dateREL "+dateREL);
+//            SimpleDateFormat asd = new SimpleDateFormat("dd-MMM-yy");
+//            String dateRelease2 = new SimpleDateFormat("dd-MMM-yy").format(dateREL);
+//            System.out.println("dateRelease2 "+dateRelease2);
+//            dateReleased = new Date(dateReleased1); //asd.parse(dateRelease2);
         }
         
         
