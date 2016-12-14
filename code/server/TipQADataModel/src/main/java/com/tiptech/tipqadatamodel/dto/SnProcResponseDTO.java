@@ -13,31 +13,22 @@ import java.util.List;
  * @author avmin
  */
 public class SnProcResponseDTO extends BaseDTO{
-    private List<Long> snTransCurrSn;
-    private List<Long> snTransHistSn;
+    private List<SnTransSnDTO> snTransSnDTOList;
     private boolean isSuccess;
     
     public SnProcResponseDTO(){
-        snTransCurrSn = new ArrayList<>();
-        snTransHistSn = new ArrayList<>();
+        snTransSnDTOList = new ArrayList<>();
         isSuccess = true;
     }
-    public List<Long> getSnTransCurrSn() {
-        return snTransCurrSn;
+
+    public List<SnTransSnDTO> getSnTransSnDTOList() {
+        return snTransSnDTOList;
     }
 
-    public void setSnTransCurrSn(List<Long> snTransCurrSn) {
-        this.snTransCurrSn = snTransCurrSn;
+    public void setSnTransSnDTOList(List<SnTransSnDTO> snTransSnDTOList) {
+        this.snTransSnDTOList = snTransSnDTOList;
     }
-
-    public List<Long> getSnTransHistSn() {
-        return snTransHistSn;
-    }
-
-    public void setSnTransHistSn(List<Long> snTransHistSn) {
-        this.snTransHistSn = snTransHistSn;
-    }
-
+    
     public boolean isIsSuccess() {
         return isSuccess;
     }

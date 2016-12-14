@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SnDefectPopupDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqaservices.dto.OperationCustomPopupDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
@@ -41,6 +42,7 @@ import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import static java.util.Objects.isNull;
@@ -112,7 +114,7 @@ public class SnProcService {
     public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, Boolean insertOutbound) throws SQLException {
         SnProcResponseDTO responseDTO = new SnProcResponseDTO();
         initializeSetup(aRequest);
-        
+        SnTransSnDTO snTransSnDTO = new SnTransSnDTO();
         //JPC 4/13/16 ID#32344 Per review with jmw at this point there is nothing the web user can do if a validation fails here.  
         // Plus all this data that is checked except defect code from NC is from Proficy. 
 //        if (!validateSnProcData(aRequest)) {
@@ -125,7 +127,7 @@ public class SnProcService {
             long currHostTransPk = 0;
             for(String serialnum : aRequest.getSerialnum()){
                 try {
-                    responseDTO = processSerialNumber(aRequest, serialnum);
+                    snTransSnDTO = processSerialNumber(aRequest, serialnum);
                 } catch (Throwable ex) {
                     ex.printStackTrace();
                     responseDTO = new SnProcResponseDTO();
@@ -134,8 +136,19 @@ public class SnProcService {
                     responseDTO.setMessageType(MESSAGE_TYPE.ERROR);
                     java.util.logging.Logger.getLogger(SnProcService.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
                 }
-                if(!responseDTO.isIsSuccess()){
+                if(!snTransSnDTO.getIsSuccess()){
+                    responseDTO.setIsSuccess(snTransSnDTO.getIsSuccess());
+                    responseDTO.setMessage(snTransSnDTO.getMessage());
+                    responseDTO.setMessageType(snTransSnDTO.getMessageType());
                     return responseDTO;
+                } else {
+                    if (isNull(responseDTO.getSnTransSnDTOList())){
+                        List<SnTransSnDTO> newList = new ArrayList();
+                        newList.add(snTransSnDTO);
+                        responseDTO.setSnTransSnDTOList(newList);
+                    } else {
+                        responseDTO.getSnTransSnDTOList().add(snTransSnDTO);
+                    }
                 }
                 // if it's the first serialnum in the list, and insertOutbound == true call insertOutBoundSnHeader
                 if(doOutbound == true){
@@ -283,11 +296,11 @@ public class SnProcService {
         return 0;
     }
 
-    private SnProcResponseDTO processSerialNumber(SnProcRequestDTO aRequest, String serialNum) throws Exception{        
+    private SnTransSnDTO processSerialNumber(SnProcRequestDTO aRequest, String serialNum) throws Exception{        
         if(isNull(aRequest)){
             throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
         }
-        SnProcResponseDTO responseDTO = new SnProcResponseDTO();
+        SnTransSnDTO responseDTO = new SnTransSnDTO();
         String result;
 //        String nextOp;
         Long assetId = 0L;
@@ -375,15 +388,15 @@ public class SnProcService {
         serialNum, aRequest.getStepOrder(), aRequest.getStepOrderSub());
         snTransCurr.setReworkStep(rework ? "T" : "F");
         try {
-            currentSnsn = snProcDAO.saveSnTransCurr(snTransCurr);
+            responseDTO = snProcDAO.saveSnTransCurr(snTransCurr);
         } catch (Throwable e) {
             e.printStackTrace();
             Exception exception = new Exception(e);
             throw exception;
         }
-        if(currentSnsn != null){
-            responseDTO.getSnTransCurrSn().add(currentSnsn);
-            responseDTO.getSnTransHistSn().add(saveTransHist(currentSnsn, snTransCurr, aRequest));
+        if(!isNull(responseDTO)){
+            currentSnsn = responseDTO.getSnTransCurrSn();
+            responseDTO.setSnTransHistSn(saveTransHist(currentSnsn, snTransCurr, aRequest));
         }
         responseDTO.setIsSuccess(true);
         return responseDTO;

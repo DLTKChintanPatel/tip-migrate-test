@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
@@ -147,28 +148,28 @@ public class TestInspectSaveService {
             throw new IllegalArgumentException(DebugUtility.objToString(requestDTO, TestInspectSaveRequestDTO.class));
         }
         
-        for (long histSnsn : procResponse.getSnTransHistSn() ) {
+        for (SnTransSnDTO snTransSnDTO : procResponse.getSnTransSnDTOList() ) {
             if (!isNull(requestDTO.getToolNum()) && (requestDTO.getToolNum().size() > 0)) {
                 for (String toolNum : requestDTO.getToolNum()) {
-                    toolUsageService.updateToolUsageSN(histSnsn, requestDTO.getBusinessUnit(), toolNum);
+                    toolUsageService.updateToolUsageSN(snTransSnDTO.getSnTransHistSn(), requestDTO.getBusinessUnit(), toolNum);
                 }
             }
             
             if (!isNull(requestDTO.getOperationCustomPopupDTO())) {
-                testInspectService.saveOperationCustomPopup(histSnsn, requestDTO.getBusinessUnit(), requestDTO.getOperationCustomPopupDTO());
+                testInspectService.saveOperationCustomPopup(snTransSnDTO.getSnTransHistSn(), requestDTO.getBusinessUnit(), requestDTO.getOperationCustomPopupDTO());
             } else if (requestDTO.getSnDefectPopupDTO() != null) {
-                testInspectService.saveSnDefectPopup(histSnsn, requestDTO.getBusinessUnit(), requestDTO.getSnDefectPopupDTO());
+                testInspectService.saveSnDefectPopup(snTransSnDTO.getSnTransHistSn(), requestDTO.getBusinessUnit(), requestDTO.getSnDefectPopupDTO());
             }
              
             if (!isNull(requestDTO.getSpecialInstructions())) {
          
-                //testInspectService.saveSnTransSpecInstRel(histSnsn, requestDTO.getBusinessUnit(), requestDTO.getSpecialInstructions());
+                testInspectService.saveSnTransSpecInstRel(snTransSnDTO.getSnTransHistSn(), snTransSnDTO.getRevision(), requestDTO.getBusinessUnit(), requestDTO.getSpecialInstructions());
             }
 
             if (requestDTO.getNcsn() != null) {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(requestDTO.getNcsn(), requestDTO.getBusinessUnit());
                 if ((nonconform != null) && (nonconform.getModLinkSn() == null || nonconform.getModLinkSn() == 0)) {
-                    nonconform.setModLinkSn(histSnsn);
+                    nonconform.setModLinkSn(snTransSnDTO.getSnTransHistSn());
                     nonconform.setModLinkFrom("SN");
                     nonconformanceDAO.updateNonconformance(nonconform);
                 }

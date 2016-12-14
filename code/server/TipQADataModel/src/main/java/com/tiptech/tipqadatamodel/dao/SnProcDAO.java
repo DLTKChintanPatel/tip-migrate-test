@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
@@ -93,8 +94,8 @@ public class SnProcDAO extends BaseDAO {
         return (SnTransCurr) cr.uniqueResult();        
     }
 
-    public Long saveSnTransCurr(SnTransCurr snTransCurr) throws Exception {
-        Long response = new Long(0);
+    public SnTransSnDTO saveSnTransCurr(SnTransCurr snTransCurr) throws Exception {
+        SnTransSnDTO response = new SnTransSnDTO();
         Session session = sessionFactory.getCurrentSession();
         ZNextId zNextId = null;
         snTransCurr.setRevision(snTransCurr.getRevision() + 1L);
@@ -138,7 +139,8 @@ public class SnProcDAO extends BaseDAO {
 
         try {
             session.saveOrUpdate(snTransCurr);
-            response = snTransCurr.getSnsn();
+            response.setSnTransCurrSn(snTransCurr.getSnsn());
+            response.setRevision(snTransCurr.getRevision());
         } catch (Throwable e) {            
             throw e;
         }
