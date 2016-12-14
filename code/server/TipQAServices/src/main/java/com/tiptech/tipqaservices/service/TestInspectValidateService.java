@@ -556,7 +556,6 @@ public class TestInspectValidateService{
     
     public Long getOpCodeRevision(TestInspectValidationRequestDTO requestDTO){
         Long iOpCodeRevision = new Long(1);
-        // psuedo code here...
         if((requestDTO.getWorkOrder() != null) && (requestDTO.getOperationCode() != null) && (requestDTO.getStepOrder() != null && !"0".equals(requestDTO.getStepOrder())) && (requestDTO.getStepOrderSub() != null && !"0".equals(requestDTO.getStepOrderSub()))){
             Long woOpStepOpcodeRevision = workOrderDAO.getGWorkOrderOperationStep(requestDTO.getWorkOrder(), requestDTO.getOperationCode(), requestDTO.getStepOrder().toString(), requestDTO.getStepOrderSub().toString(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
 
