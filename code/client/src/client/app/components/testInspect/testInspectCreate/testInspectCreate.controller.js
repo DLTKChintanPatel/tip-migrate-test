@@ -239,7 +239,7 @@ class TestInspectCreateController extends TestInspectController {
         this.numberOfPages = Math.ceil(this.serialNumberList.length / this.pageSize);
         if (this.serialNumberList && angular.isArray(this.serialNumberList) && this.serialNumberList.length == 1) {
             this.onclickAllSerialNumbers();
-            this.clickSubmit();
+            this.clickSubmitSN();
         };
     }
 
@@ -803,7 +803,6 @@ class TestInspectCreateController extends TestInspectController {
     }
     gridRefDesModalSubmit() {
         $log.info("gridRefDesModalSubmit");
-        debugger;
         let keys = this.refDesGrid().getSelectedRowKeys();        
         if (keys[0]) {
             let selectedRow = this.refDesGrid().getRowIndexByKey(keys[0]);
