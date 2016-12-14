@@ -563,27 +563,29 @@ public class UserService {
         String strPwErrorMessage = null;
         userChangePasswordResponseDTO.setIsSuccess(false);
         userChangePasswordResponseDTO.setMessage(strPwErrorMessage);
-        
-        if (!validate(loginId, password, acIds)) {
-            strPwErrorMessage = "8";
+        if(password == null || newpassword == null || confirmpassword == null){
+            strPwErrorMessage = "ALL_FIELDS_ARE_REQUIRED";
+        }
+        else if (!validate(loginId, password, acIds)) {
+            strPwErrorMessage = "INVALID_LOGINID_PASSWORD";
         } else if (!(newpassword.equals(confirmpassword))) {
-            strPwErrorMessage = "2";
+            strPwErrorMessage = "PASSWORD_DOES_NOT_MATCH";
         } else if (newpassword.isEmpty() || password.isEmpty()) {
-            strPwErrorMessage = "1";
+            strPwErrorMessage = "PASSWORD_EMPTY_ERROR";
         } else if (newpassword.equalsIgnoreCase(password)) {
-            strPwErrorMessage = "3";
+            strPwErrorMessage = "PASSWORD_SAME_AS_CURRENT_ONE";
         } else {
 
             GSetup gSetup = gSetupDAO.getGSetup();
             
             if (gSetup.getPasswdMinLength() > 0) {
                 if (newpassword.length() < gSetup.getPasswdMinLength()) {
-                    strPwErrorMessage = "4";
+                    strPwErrorMessage = "PASSWORD_LESSTHAN_REQUIRED_LENGTH";
                 }
             }
             if (strPwErrorMessage == null && "T".equals(gSetup.getPasswdDiffAlias())) {
                 if (password.equalsIgnoreCase(acIds.getLoginidAlias())) {
-                    strPwErrorMessage = "5";
+                    strPwErrorMessage = "PASSWORD_SAME_AS_ALIAS";
                 }
             }
 
@@ -591,7 +593,7 @@ public class UserService {
                 final List<Object> oldPwdList = userDAO.getOldPasswords(loginId, gSetup.getPasswdNumToRemember());
                 for (Object temp : oldPwdList) {
                     if (temp.equals(hashedPassword)) {
-                        strPwErrorMessage = "6";
+                        strPwErrorMessage = "PASSWORD_ONE_OF_THE_OLD_PASSWORD";
                         break;
                     }
                 }
@@ -623,7 +625,7 @@ public class UserService {
                 }
 
                 if (counter < 3) {
-                    strPwErrorMessage = "7";
+                    strPwErrorMessage = "PASSWORD_CONSTRAINS_NOT_SATISFIED";
                 }
             }
         }
@@ -631,7 +633,7 @@ public class UserService {
                 final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword);
                 if (result) {
                     userChangePasswordResponseDTO.setIsSuccess(true);
-                    userChangePasswordResponseDTO.setMessage("Success");
+                    userChangePasswordResponseDTO.setMessage("SUCCESS");
                 }
             } else {
                 userChangePasswordResponseDTO.setMessage(strPwErrorMessage);
