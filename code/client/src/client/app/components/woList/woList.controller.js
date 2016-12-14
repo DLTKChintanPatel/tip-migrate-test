@@ -207,7 +207,7 @@ class WoListController extends ComponentController {
                 this.warehouseData =  temp["warehouse"];
                 this.lastOperationData =  temp["lastOperation"];
                 this.serialNumberData = temp["serialNumber"];
-                let date = temp["dateRelease"];
+                let date = new Date(temp["dateRelease"]);
                 this.dateReleaseData =  date;
                 switch (temp["workOrderStatus"]) {
                     case "REL":
@@ -254,7 +254,7 @@ class WoListController extends ComponentController {
                 };
             
                 if(this.dateReleaseData){
-                    searchData.dateRelease = (new Date(this.dateReleaseData)).getTime();
+                    searchData.dateRelease = "12/12/2016";
                 }
                 else{
                     searchData.dateRelease = $('#dateRelease').val()? (new Date($('#dateRelease').val())).getTime():"";
