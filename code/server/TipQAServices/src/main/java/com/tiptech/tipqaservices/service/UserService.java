@@ -556,95 +556,88 @@ public class UserService {
         final String password = userLoginRequestDTO.getPassword();
         final String newpassword = userLoginRequestDTO.getNewpassword();
         final String confirmpassword = userLoginRequestDTO.getConfirmpassword();
-        AcIds acIds = businessUnitDAO.getAcIds(loginId);
-
-        userChangePasswordResponseDTO.setIsSuccess(false);
-        userChangePasswordResponseDTO.setMessage("Update failed");
-        if (!validate(loginId, password, acIds)) {
-            userChangePasswordResponseDTO.setMessage("8");
-            return userChangePasswordResponseDTO;
-        }
-        
-        if(!(newpassword.equals(confirmpassword))){
-            userChangePasswordResponseDTO.setMessage("2");
-            return userChangePasswordResponseDTO;
-        }
-        
-        if(newpassword.isEmpty() || password.isEmpty()){
-            userChangePasswordResponseDTO.setMessage("1");
-            return userChangePasswordResponseDTO;
-        }
-        
-        if(newpassword.equalsIgnoreCase(password)){
-            userChangePasswordResponseDTO.setMessage("3");
-            return userChangePasswordResponseDTO;
-        }
-        
-        GSetup gSetup = gSetupDAO.getGSetup();
-        
-        if(gSetup.getPasswdMinLength() > 0){
-            if(newpassword.length() < gSetup.getPasswdMinLength()){
-                userChangePasswordResponseDTO.setMessage("4");
-                return userChangePasswordResponseDTO;
-            }
-        }
-        
-        if("T".equals(gSetup.getPasswdDiffAlias())){
-            if(password.equalsIgnoreCase(acIds.getLoginidAlias())){
-                userChangePasswordResponseDTO.setMessage("5");
-                return userChangePasswordResponseDTO;
-            }
-        }
-        
         final String hashedPassword = getHash(loginId, newpassword);
-        if(gSetup.getPasswdNumToRemember() == 0){
-            final List<Object> oldPwdList = userDAO.getOldPasswords(loginId, gSetup.getPasswdNumToRemember());
-            for(Object temp :oldPwdList){
-                if (temp.equals(hashedPassword)){
-                    userChangePasswordResponseDTO.setMessage("6");
-                    return userChangePasswordResponseDTO;
+
+        AcIds acIds = businessUnitDAO.getAcIds(loginId);
+        
+        String strPwErrorMessage = null;
+        userChangePasswordResponseDTO.setIsSuccess(false);
+        userChangePasswordResponseDTO.setMessage(strPwErrorMessage);
+        
+        if (!validate(loginId, password, acIds)) {
+            strPwErrorMessage = "8";
+        } else if (!(newpassword.equals(confirmpassword))) {
+            strPwErrorMessage = "2";
+        } else if (newpassword.isEmpty() || password.isEmpty()) {
+            strPwErrorMessage = "1";
+        } else if (newpassword.equalsIgnoreCase(password)) {
+            strPwErrorMessage = "3";
+        } else {
+
+            GSetup gSetup = gSetupDAO.getGSetup();
+            
+            if (gSetup.getPasswdMinLength() > 0) {
+                if (newpassword.length() < gSetup.getPasswdMinLength()) {
+                    strPwErrorMessage = "4";
+                }
+            }
+            if (strPwErrorMessage == null && "T".equals(gSetup.getPasswdDiffAlias())) {
+                if (password.equalsIgnoreCase(acIds.getLoginidAlias())) {
+                    strPwErrorMessage = "5";
+                }
+            }
+
+            if (strPwErrorMessage == null && gSetup.getPasswdNumToRemember() > 0) {
+                final List<Object> oldPwdList = userDAO.getOldPasswords(loginId, gSetup.getPasswdNumToRemember());
+                for (Object temp : oldPwdList) {
+                    if (temp.equals(hashedPassword)) {
+                        strPwErrorMessage = "6";
+                        break;
+                    }
+                }
+            }
+            if (strPwErrorMessage == null && "T".equals(gSetup.getPasswdAllowAlpha())) {
+
+                int counter = 0;
+                List<Character> validOp = Arrays.asList('!', '@', '#', '$', '%', '^', '&', '*', '(', ')');
+                boolean lowerCase = false;
+                boolean upperCase = false;
+                boolean digit = false;
+                boolean specialChar = false;
+                for (char ch : newpassword.toCharArray()) {
+                    if (Character.isUpperCase(ch) && upperCase == false) {
+                        counter += 1;
+                        upperCase = true;
+                    } else if (Character.isLowerCase(ch) && lowerCase == false) {
+                        counter += 1;
+                        lowerCase = true;
+                    } else if (Character.isDigit(ch) && digit == false) {
+                        counter += 1;
+                        digit = true;
+                    } else if (validOp.contains(ch) && specialChar == false) {
+                        counter += 1;
+                        specialChar = true;
+                    } else {
+                        //do nothing
+                    }
+                }
+
+                if (counter < 3) {
+                    strPwErrorMessage = "7";
                 }
             }
         }
-        
-        int counter = 0;
-        List<Character> validOp = Arrays.asList('!','@','#','$','%','^','&','*','(',')');
-        boolean lowerCase =false;
-        boolean upperCase =false;
-        boolean digit =false;
-        boolean specialChar =false;
-        for(char ch : newpassword.toCharArray()){
-            if(Character.isUpperCase(ch) && upperCase == false){
-                counter +=1;
-                upperCase =true;
+        if (strPwErrorMessage == null) {
+                final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword);
+                if (result) {
+                    userChangePasswordResponseDTO.setIsSuccess(true);
+                    userChangePasswordResponseDTO.setMessage("Success");
+                }
+            } else {
+                userChangePasswordResponseDTO.setMessage(strPwErrorMessage);
             }
-            else if(Character.isLowerCase(ch) && lowerCase == false){
-                counter +=1;
-                lowerCase = true;
-            }
-            else if(Character.isDigit(ch) && digit == false){
-                counter +=1;
-                digit = true;
-            }
-            else if(validOp.contains(ch) && specialChar == false){
-                counter += 1;
-                specialChar =true;
-            }
-            else{}
-        }
-        
-        if(counter < 3){
-            userChangePasswordResponseDTO.setMessage("7");
-            return userChangePasswordResponseDTO;
-        }
+        return userChangePasswordResponseDTO;
 
-        
-        final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword);
-        if (result) {
-            userChangePasswordResponseDTO.setIsSuccess(true);
-            userChangePasswordResponseDTO.setMessage("Success");            
-        }
-       return userChangePasswordResponseDTO;
     }
 
     public ChangeBUResponseDTO getBU(ChangeBURequestDTO changeBURequestDTO) {
