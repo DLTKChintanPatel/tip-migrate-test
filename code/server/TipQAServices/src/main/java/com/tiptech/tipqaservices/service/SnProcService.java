@@ -245,7 +245,7 @@ public class SnProcService {
             gHostTrans.setQtyScrap(new BigDecimal(0L));
             gHostTrans.setQtyDestroyed(new BigDecimal(0L));
 
-            if ((aRequest.getDefectCode() != null) && (aRequest.getDefectCode() != "0")){
+            if (aRequest.getDefectCode() != null && !aRequest.getDefectCode().equals("0")){
                 if (aRequest.getNcsn() != 0){
                     gHostTrans.setNcsn(aRequest.getNcsn());
                     gHostTrans.setNcnumber(aRequest.getNcnumber());
