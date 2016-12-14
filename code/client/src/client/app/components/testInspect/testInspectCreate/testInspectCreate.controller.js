@@ -43,6 +43,7 @@ class TestInspectCreateController extends TestInspectController {
         this.showSingleMultiple = false;
         this.hideSingle = false;
         this.hideGetSupplierBtn = false;
+        this.hideSerialBtn = false;
     }
     initEnableDisableFlags() {
         //Enable/Disable Flags
@@ -119,7 +120,8 @@ class TestInspectCreateController extends TestInspectController {
         this.dataObject = null;
         this.userData = null;
         this.isMultiple = false;
-        this.serialsCount = null;
+        this.isSerialized = false;
+        this.inspQty = null;
         this.defectCodeDesc = 'No Defect';
         this.standardRemarkModalValue = null;
         this.standardRemarkGridConfiguration = null;
@@ -198,16 +200,17 @@ class TestInspectCreateController extends TestInspectController {
             this.componentDetails = data.componentDetails;
         }
         if (data.selectedSerials && data.selectedSerials.length > 0) {
-            this.serialsCount = data.selectedSerials.length;
+            this.inspQty = data.selectedSerials.length;
             this.setRetestReinspect(data.selectedSerials);
         } else {
-            this.serialsCount = data.gWorkOrders.orderQty;
-            angular.element("#serialButton").addClass("invisible");
+            this.inspQty = data.gWorkOrders.orderQty;
+            this.hideSerialBtn = true;
         }
 
         this.initSerialNumbersPopup(data);
 
-        this.BOMulPartRev = data.snSetup.substPartRev;        
+        this.BOMulPartRev = data.snSetup.substPartRev;  
+        this.isSerialized = data.isSerialized;      
         this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
         this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
         this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
@@ -674,7 +677,7 @@ class TestInspectCreateController extends TestInspectController {
             this.isMultiple = false;
             this.componentItem.defectQty = null;
         } else {
-            this.componentItem.defectQty = this.serialsCount;
+            this.componentItem.defectQty = this.inspQty;
         }
     }
 
@@ -768,7 +771,7 @@ class TestInspectCreateController extends TestInspectController {
         }
     }
     selectedSerialNumberListUpdate(selectedSerialNumbers) {
-        this.serialsCount = selectedSerialNumbers.length;
+        this.inspQty = selectedSerialNumbers.length;
         let serials = [];
         selectedSerialNumbers.forEach(serial => {
             serials.push(serial.SerialNumber);

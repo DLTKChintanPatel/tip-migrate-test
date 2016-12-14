@@ -15,12 +15,12 @@ class testInspectCreateService {
             deferred.resolve(data);
         } else {
             this.dataService.getTestInspectCreateSetup().then(result => {
-                result.data.selectedSerials = this.dataService.getUser().getUserData().serials;    
+                result.data.selectedSerials = this.dataService.getUser().getUserData().serials;  
+                result.data.isSerialized = this.dataService.getUser().getIsSerialized();
                 result.data.isPass = true;
                 result.data.isSingleOrMultipleDefect = 'single';
                 result.data.resultAttachmentGrp = 0;
                 result.data.resultRemarks = '';
-               // result.data.toolUsage = {};
                 result.data.component = [];
                 result.data.componentDetails = null;
                 result.data.toolUsageData = [];
