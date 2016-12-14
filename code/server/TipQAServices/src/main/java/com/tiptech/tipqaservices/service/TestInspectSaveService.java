@@ -111,9 +111,9 @@ public class TestInspectSaveService {
         snProcDTO.setPartRevision(requestDTO.getInspectionPartRev());
         snProcDTO.setOperator(requestDTO.getLoginId());
         if (requestDTO.getSelectedSerials() == null) {
-            snProcDTO.setDateCodeQuantity(new Long(1));
+            snProcDTO.setDateCodeQuantity(Long.valueOf(1));
         } else {
-            snProcDTO.setDateCodeQuantity(new Long(requestDTO.getSelectedSerials().size()));
+            snProcDTO.setDateCodeQuantity(Long.valueOf(requestDTO.getSelectedSerials().size()));
         }
 
         if (!isNull(requestDTO.getSelectedSerials())) {
