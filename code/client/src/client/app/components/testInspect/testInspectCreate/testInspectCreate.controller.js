@@ -193,7 +193,7 @@ class TestInspectCreateController extends TestInspectController {
         } else {
             this.componentDetails = data.componentDetails;
         }
-        if (data.selectedSerials && data.selectedSerials.length > 1) {
+        if (data.selectedSerials && data.selectedSerials.length > 0) {
             this.serialsCount = data.selectedSerials.length;
             this.setRetestReinspect(data.selectedSerials);
         } else {
@@ -672,12 +672,15 @@ class TestInspectCreateController extends TestInspectController {
             this.dataObject.selectedDefectCode = JSON.stringify({ defectCode: '0', defLongDesc: 'No Defect' });
             this.defectCodeDesc = 'No Defect';
             this.isMultiple = false;
+            this.componentItem.defectQty = null;
+        } else {
+            this.componentItem.defectQty = this.serialsCount;
         }
     }
 
     defectToggle(e) {
         this.dataObject.isSingleOrMultipleDefect = e;
-        $log.info("resultToggle::e", e);
+        $log.info("defectToggle::e", e);
     }
     modalContinue() {
         angular.element('#warningMessYesNo').modal('hide');
@@ -756,7 +759,7 @@ class TestInspectCreateController extends TestInspectController {
                 operation: userData.operation,
                 businessUnit: userData.businessUnit,
                 stepOrder: userData.stepOrder,
-                stepOrderSub: userData.stepOrderSub
+                stepOrderSub: userData.subStepOrder
             }
             userData = '';
             this.service.getSerialRework(parms).then(result => {
