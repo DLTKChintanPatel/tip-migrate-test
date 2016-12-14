@@ -105,3 +105,29 @@ testinspectcreate .selectedserial{
 testinspectcreate .clickable{
  cursor: pointer;
 }
+
+ testinspectcreate div.row {
+        margin-right: 0px;
+        margin-bottom: 0px;
+    }
+    
+testinspectcreate    .col-sm-6,
+testinspectcreate    .col-sm-12 {
+        padding-right: 2px;
+    }
+    
+ testinspectcreate   input[type=number]::-webkit-inner-spin-button,
+ testinspectcreate   input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        margin: 0;
+    }
+    
+ testinspectcreate   .zeroRightPadding {
+        padding-right: 0px;
+    }
+    
+ testinspectcreate   .zeroLeftPadding {
+        padding-left: 0px;
+    }

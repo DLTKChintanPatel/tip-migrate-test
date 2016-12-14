@@ -131,6 +131,7 @@ class TestInspectCreateController extends TestInspectController {
         this.siteCodesList = ["", " ", "  "];
         this.lastSupplier = null;
         this.focusId = null;
+        this.tempSerialListSelection = null;
         this.BOMRefDesList = null;
         this.BOMPartRev = null;
         this.BOMPartRevList = null;   
@@ -203,14 +204,9 @@ class TestInspectCreateController extends TestInspectController {
             this.serialsCount = data.gWorkOrders.orderQty;
             angular.element("#serialButton").addClass("invisible");
         }
-        this.serialNumberList = lodash.map(data.selectedSerials, function (serialNumber) {
-            return { SerialNumber: serialNumber, Selected: false };
-        });
-        this.numberOfPages = Math.ceil(this.serialNumberList.length / this.pageSize);
-        if (this.serialNumberList && angular.isArray(this.serialNumberList) && this.serialNumberList.length == 1) {
-            this.onclickAllSerialNumbers();
-            this.clickSubmit();
-        };
+
+        this.initSerialNumbersPopup(data);
+
         this.BOMulPartRev = data.snSetup.substPartRev;        
         this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
         this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
@@ -229,6 +225,22 @@ class TestInspectCreateController extends TestInspectController {
         this.instructionAttachSettings.attachmentGrp = this.dataObject.attachmentGrp;
         this.setupAttachBars(this.instructionAttachSettings);
 
+    }
+
+    initSerialNumbersPopup(data){
+        //initial all serial numbers as selected
+        this.serialNumberList = lodash.map(data.selectedSerials, function (serialNumber) {
+            return { SerialNumber: serialNumber, Selected: true };
+        });
+        // since all serials are selected, then both these values need to init to true.
+        this.allSelected = true;
+        this.allowSubmit = true;
+
+        this.numberOfPages = Math.ceil(this.serialNumberList.length / this.pageSize);
+        if (this.serialNumberList && angular.isArray(this.serialNumberList) && this.serialNumberList.length == 1) {
+            this.onclickAllSerialNumbers();
+            this.clickSubmit();
+        };
     }
 
     getGridConfiguration() {
@@ -714,16 +726,17 @@ class TestInspectCreateController extends TestInspectController {
     }
 
     // Serials Screen events  
-    showSerials() {
-        this.serialNumberList.forEach(function (element) {
-            element.Selected = true;
-        }, this);
-        this.allSelected = true;
-        angular.element("#selectSerials").modal('show');
+    showSerials(){
+        this.tempSerialListSelection = angular.copy(this.serialNumberList);
+    }
+    clickCancelSN(){
+        this.serialNumberList = this.tempSerialListSelection;
+        this.tempSerialListSelection = null;
     }
     onclickAllSerialNumbers() {
         $log.info('Select All Numbers Onclick');
         var toggle = !this.allSelected;
+        $("#selectAllSerialsBtn").blur();
         this.allSelected = toggle;
         this.allowSubmit = toggle;
         this.serialNumberList.forEach(function (element) {
@@ -732,6 +745,7 @@ class TestInspectCreateController extends TestInspectController {
     }
     clickSNSelected() {
         this.allowSubmit = this.serialNumberList.some(element => element.Selected);
+        this.allSelected = this.serialNumberList.every(element => element.Selected);
     }
     setRetestReinspect(serials) {
         let userData = this.dataService.getUser().getUserData();
