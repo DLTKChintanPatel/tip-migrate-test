@@ -8,7 +8,7 @@ public class SerialReworkRequestDTO extends BaseDTO{
     
     private List<String> serialNums;
     private String partNumber;
-    private String operationCode;
+    private String operation;
     private String businessUnit;
     private Long stepOrder;
     private Long stepOrderSub;   
@@ -29,12 +29,12 @@ public class SerialReworkRequestDTO extends BaseDTO{
         this.partNumber = partNumber;
     }
 
-    public String getOperationCode() {
-        return operationCode;
+    public String getOperation() {
+        return operation;
     }
 
-    public void setOperationCode(String operation) {
-        this.operationCode = operation;
+    public void setOperation(String operation) {
+        this.operation = operation;
     }
 
     public String getBusinessUnit() {

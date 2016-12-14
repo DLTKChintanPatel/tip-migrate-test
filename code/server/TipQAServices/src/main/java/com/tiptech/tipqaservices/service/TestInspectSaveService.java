@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
@@ -28,9 +29,12 @@ public class TestInspectSaveService {
     SnProcService snProcService;
     
     @Autowired
+    ToolUsageService toolUsageService;
+    
+    @Autowired
     NonconformanceDAO nonconformanceDAO;
     
-    public TestInspectSaveResponseDTO saveTestInspect(TestInspectSaveRequestDTO requestDTO) throws SQLException{
+    public TestInspectSaveResponseDTO saveTestInspect(TestInspectSaveRequestDTO requestDTO) throws Exception{
 
         TestInspectSaveResponseDTO responseDTO = new TestInspectSaveResponseDTO();
         Boolean doOutbound = true;
@@ -47,25 +51,29 @@ public class TestInspectSaveService {
         }
 
         SnProcRequestDTO snProcDTO = getSnProcRequest(requestDTO);
-        
-        BaseDTO response;
+        SnProcResponseDTO procResponse;
 
         if (requestDTO.isIsPass() == true) {
-            response = snProcService.executeSnProc(snProcDTO, doOutbound);
-            responseDTO.setMessage(response.getMessage());
-            responseDTO.setMessageType(response.getMessageType());
-            return responseDTO;
-
+            procResponse = snProcService.executeSnProc(snProcDTO, doOutbound);
+            if (procResponse.isIsSuccess()) {
+                ;//saveProcDetails(requestDTO, procResponse);
+            } else {
+                responseDTO.setMessage(procResponse.getMessage());
+                responseDTO.setMessageType(procResponse.getMessageType());
+                return responseDTO;
+            }
         } else {
             for (TestInspectComponentsDTO component : requestDTO.getComponents()) {
                 snProcDTO.setDefectCode(component.getDefectCode());
                 snProcDTO.setDefectQty(component.getDefectQty());
                 snProcDTO.setComponentPart(component.getPartNumber());
 
-                response = snProcService.executeSnProc(snProcDTO, doOutbound);
-                if (response.getMessageType() == MESSAGE_TYPE.ERROR) {
-                    responseDTO.setMessage(response.getMessage());
-                    responseDTO.setMessageType(response.getMessageType());
+                procResponse = snProcService.executeSnProc(snProcDTO, doOutbound);
+                if (procResponse.isIsSuccess()) {
+                    ;//saveProcDetails(requestDTO, procResponse);
+                } else {
+                    responseDTO.setMessage(procResponse.getMessage());
+                    responseDTO.setMessageType(procResponse.getMessageType());
                     return responseDTO;
                 }
                 doOutbound = false;
@@ -133,4 +141,34 @@ public class TestInspectSaveService {
           //  snProcDTO.setReinspect; ?? where is this from/used in legacy?
 
       }
+    
+    /*private void saveProcDetails(TestInspectSaveRequestDTO requestDTO, SnProcResponseDTO procResponse) throws Exception{
+        for (long histSnsn : procResponse.getSnTransHistSn() ) {
+            if ((requestDTO.getToolNum() != null) && (requestDTO.getToolNum().size() > 0)) {
+                for (String toolNum : requestDTO.getToolNum()) {
+                    toolUsageService.updateToolUsageSN(histSnsn, requestDTO.getBusinessUnit(), toolNum);
+                }
+            }
+
+            if (!isNull(requestDTO.getOperationCustomPopupDTO())) {
+                saveOperationCustomPopup(snTransHist.getSnsn(), requestDTO.getBusinessUnit(), requestDTO.getOperationCustomPopupDTO());
+            } else if (requestDTO.getSnDefectPopupDTO() != null) {
+                saveSnDefectPopup(histSnsn, requestDTO.getBusinessUnit(), requestDTO.getSnDefectPopupDTO());
+            }
+
+            if (requestDTO.getSpecialInstructions() != null) {
+                saveSnTransSpecInstRel(histSnsn, requestDTO.getBusinessUnit(), requestDTO.getSnDefectPopupDTO());
+            };
+
+            if (requestDTO.getNcsn() != null) {
+                Nonconform nonconform = nonconformanceDAO.getNonconformance(requestDTO.getNcsn(), requestDTO.getBusinessUnit());
+                if ((nonconform != null) && (nonconform.getModLinkSn() == null || nonconform.getModLinkSn() == 0)) {
+                    ... update nonconform object,
+                    ... nonconform.setModLinkSn(histSnsn);
+                    ... nonconform.setModLinkFrom("SN");
+                    ... save to database
+                }
+            }
+        }           
+    }*/
 }

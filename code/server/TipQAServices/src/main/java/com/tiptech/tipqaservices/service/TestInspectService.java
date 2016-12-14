@@ -349,7 +349,7 @@ public class TestInspectService {
         List<String> serialNums = request.getSerialNums();
         
         for (String serial : serialNums){
-            Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(request.getOperationCode(), request.getBusinessUnit(), request.getPartNumber(), serial, request.getStepOrder(), request.getStepOrderSub());
+            Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(request.getOperation(), request.getBusinessUnit(), request.getPartNumber(), serial, request.getStepOrder(), request.getStepOrderSub());
             if (rework) {
                 response.setRework(true);
                 return response;
