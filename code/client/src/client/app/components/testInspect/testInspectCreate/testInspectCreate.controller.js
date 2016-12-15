@@ -960,29 +960,31 @@ class TestInspectCreateController extends TestInspectController {
         angular.element('#tiBomPartRevision').modal('hide');
     }
     setGridPartFromBOM(e) {
-        let qryParams = {
-            serialnum: this.serialNumberList && this.serialNumberList.length === 0 ? '' : this.serialNumberList[0].SerialNumber,
-            partNumber: this.dataObject.gWorkOrders.partNumber,
-            partRev: '',
-            businessUnit: this.dataService.getUser().getUserData().businessUnit,
-            refDesignator: e.row.data.refDesignator.toUpperCase()
-        }
-        this.service.getComponentPartFromBOM(qryParams).then(data => {
-            if (data) {
-                if (data.componentParts.length === 1) {
-                    let keys = this.grid().getSelectedRowKeys();
-                    if (keys[0]) {
-                        keys[0].partNumber = data.componentParts[0].partNumber;
+        if (e.row.data.refDesignator) {
+            let qryParams = {
+                serialnum: this.serialNumberList && this.serialNumberList.length === 0 ? '' : this.serialNumberList[0].SerialNumber,
+                partNumber: this.dataObject.gWorkOrders.partNumber,
+                partRev: '',
+                businessUnit: this.dataService.getUser().getUserData().businessUnit,
+                refDesignator: e.row.data.refDesignator.toUpperCase()
+            }
+            this.service.getComponentPartFromBOM(qryParams).then(data => {
+                if (data) {
+                    if (data.componentParts.length === 1) {
+                        let keys = this.grid().getSelectedRowKeys();
+                        if (keys[0]) {
+                            keys[0].partNumber = data.componentParts[0].partNumber;
+                        }
+                    } else {
+                        this.fromGridPartRev = 'true';
+                        this.initializePartRevision();
+                        this.BOMPartRevList = data.componentParts;                    
+                        angular.element("#tiBOMPartRevGridContainer").dxDataGrid('instance').option('dataSource', this.BOMPartRevList); 
+                        angular.element("#tiBomPartRevision").modal('show');
                     }
-                } else {
-                    this.fromGridPartRev = 'true';
-                    this.initializePartRevision();
-                    this.BOMPartRevList = data.componentParts;                    
-                    angular.element("#tiBOMPartRevGridContainer").dxDataGrid('instance').option('dataSource', this.BOMPartRevList); 
-                    angular.element("#tiBomPartRevision").modal('show');
-                }
-            }            
-        });
+                }            
+            });
+        }
     }
     // end of BOM
 
