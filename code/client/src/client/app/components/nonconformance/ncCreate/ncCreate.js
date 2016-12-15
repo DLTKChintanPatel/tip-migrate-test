@@ -24,7 +24,8 @@ let ncCreateModule = angular.module('ncCreate', [
                                         The original intent was to save the current state of ncCreate screen across multiple screens within the create workflow. */
                     nonconformanceListDto: null,      /*This parameter is intended to be used to pull or create a new Nonconformance.*/
                     ncSerial: [],
-                    ipStateData: null    //Stores the state of IP Criteria Select for multiple generation of NC from IP looping.
+                    ipStateData: null,    //Stores the state of IP Criteria Select for multiple generation of NC from IP looping.
+                    fromState: null
                 }
             });
     })

@@ -22,10 +22,9 @@ let ncDispositionManagerModule = angular.module('ncDispositionManager', [
                 params: { 
                     nonconformanceListDto: null,
                     ncData: null,
-                    linkFromIP: false,
-                    linkFromWO: false,
-                    linkFromNCList: false,
-                    ipStateData: null                    
+                    linkFromIP: false,                    
+                    ipStateData: null,
+                    fromState: null                    
                 }                
             });
     })

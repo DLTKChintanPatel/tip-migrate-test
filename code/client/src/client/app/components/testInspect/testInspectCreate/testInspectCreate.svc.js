@@ -8,10 +8,11 @@ class testInspectCreateService {
         this.$q = $q;
     }
 
-    getTestInspectCreateSetup(domain) {
+    getTestInspectCreateSetup(domain, entryStateParams){
         var deferred = this.$q.defer();
         let data = domain.getData();
         if (data && data.gWorkOrders) {
+            data.ncsn = entryStateParams.ncsn;
             deferred.resolve(data);
         } else {
             this.dataService.getTestInspectCreateSetup().then(result => {

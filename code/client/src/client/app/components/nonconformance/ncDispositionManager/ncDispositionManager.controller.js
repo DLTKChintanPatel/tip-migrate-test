@@ -151,8 +151,7 @@ class NcDispositionManagerController extends NonConformanceController {
         }
         
         this.fromIP = $stateParams.linkFromIP;
-        this.fromWOStatus = $stateParams.linkFromWO;
-        this.fromNCList = $stateParams.linkFromNCList;
+        this.fromState = $stateParams.fromState;
         this.ipStateData = $stateParams.ipStateData;
         
         this.ncDescriptionMemoIsReadOnly = true;
@@ -755,13 +754,13 @@ class NcDispositionManagerController extends NonConformanceController {
                 .then(data => {
                     this.ncDispositionManagerService.process(this.ncData)
                         .then(data => {
-                            this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, navToWOStatus: this.fromWOStatus, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
+                            this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, fromState: this.fromState, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
                         });
                 });
         } else {
             this.ncDispositionManagerService.process(this.ncData)
                 .then(data => {
-                    this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, navToWOStatus: this.fromWOStatus, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
+                    this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, fromState: this.fromState, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
                 });    
         }
     }
@@ -994,15 +993,13 @@ class NcDispositionManagerController extends NonConformanceController {
     };
     
     navBack() { 
-        if(this.fromWOStatus) {
-            this.navigateBacktoWOStatus();            
+        if (this.fromIP) {
+            this.navigateBackToIP(this.ipStateData);
+        } else if (this.fromState) {
+            this.navigateBackTo(this.fromState, {ncsn: this.ncsn});
         } else {
-            if(this.fromIP){
-                this.navigateBackToIP(this.ipStateData);
-            } else {
-                this.navigateToList();            
-            }                             
-        }
+            this.navigateToList();
+        }        
     }
     
     unlockNC(data) {
