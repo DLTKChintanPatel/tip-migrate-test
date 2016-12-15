@@ -2,15 +2,21 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import java.math.BigDecimal;
+import java.util.List;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -34,6 +40,9 @@ public class TestInspectSaveService {
     
     @Autowired
     NonconformanceDAO nonconformanceDAO;
+    
+    @Autowired
+    WorkOrderDAO workOrderDAO;
     
     public TestInspectSaveResponseDTO saveTestInspect(TestInspectSaveRequestDTO requestDTO) throws Exception{
 
@@ -80,6 +89,7 @@ public class TestInspectSaveService {
                 doOutbound = false;
             }
         }
+        updateWoRoutingStep(requestDTO);
         return responseDTO;
     }
 
@@ -176,4 +186,61 @@ public class TestInspectSaveService {
             }
         }           
     }
+    
+    private void updateWoRoutingStep(TestInspectSaveRequestDTO requestDTO) throws Exception {
+        //.. add validations, each of these must pass or return;
+        if(StringHelper.isNullorEmpty(requestDTO.getWorkOrder()) ||
+                StringHelper.isNullorEmpty(requestDTO.getBusinessUnit()) ||
+                StringHelper.isNullorEmpty(requestDTO.getOperationCode()) ||
+                requestDTO.getStepOrder() == null || requestDTO.getStepOrder() == 0 ||
+                requestDTO.getStepOrderSub() == null || requestDTO.getStepOrderSub() == 0){
+            return;
+        }
+        String workOrder = requestDTO.getWorkOrder();
+        String businessUnit = requestDTO.getBusinessUnit();
+        String operactionCode = requestDTO.getOperationCode();
+        long stepOrder = requestDTO.getStepOrder();
+        long stepOrderSub = requestDTO.getStepOrderSub();
+        boolean updatedStep = false;
+
+        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
+        if(gWorkOrders != null){
+            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operactionCode, Long.toString(stepOrder), Long.toString(stepOrderSub),businessUnit, "");
+            if(gWorkOrderOperationSteps != null){
+                if("REL".equals(gWorkOrders.getWorkOrderStatus())){
+                    gWorkOrders.setWorkOrderStatus("WIP");
+                    workOrderDAO.saveGWorkOrders(gWorkOrders);
+                }
+                if(!requestDTO.getRetestInsp() && requestDTO.isIsPass()){
+                    gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(requestDTO.getInspectionQty()));
+                    updatedStep = true;
+                }
+                String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, gWorkOrders.getOrderQty());
+                if(!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())){
+                    gWorkOrderOperationSteps.setOperationStatus(newStatus);
+                    updatedStep = true;
+                }
+
+                if(updatedStep){
+                    workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+                }
+            }
+        }
+    }
+    
+    private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty) {
+        String response = "S";
+        if(("T".equals(operationStep.getOpControlManufacturing()) && operationStep.getQtyMfg().compareTo(orderQty) == 0) && "F".equals(operationStep.getOpControlInspection())){
+            response = "C";
+        }
+        else if("F".equals(operationStep.getOpControlManufacturing()) && operationStep.getQtyAccepted().add(operationStep.getQtyScrap()).compareTo(orderQty) == 0 && "T".equals(operationStep.getOpControlInspection())){
+            response = "C";
+        }
+        else if("T".equals(operationStep.getOpControlManufacturing()) && operationStep.getQtyMfg().compareTo(orderQty) == 0 && "T".equals(operationStep.getOpControlInspection()) && operationStep.getQtyAccepted().add(operationStep.getQtyScrap()).compareTo(orderQty) == 0){
+            response = "C";
+        }
+        return response;
+    }
+    
+    
 }
