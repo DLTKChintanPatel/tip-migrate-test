@@ -66,18 +66,20 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
             sql.append(") ");
         } 
         sql.append("SELECT :NCSN, :NC_LETTER, :NC_LINE, :BUSINESS_UNIT, :ACTION_COMPLETE, :INSPECTION_COMPLETE, :REVISION, ");
-        sql.append(":ATTACHMENT_GRP_ACTION_NEEDED, :ATTACHMENT_GRP_ACTION_TAKEN, :WHO_MODIFIED, :DATE_MODIFIED");
+        sql.append(":ATTACHMENT_GRP_ACTION_NEEDED, :ATTACHMENT_GRP_ACTION_TAKEN, :WHO_MODIFIED, :DATE_MODIFIED ");
         if (disposition != null){
                 sql.append(", :LINE_NUMBER, :DISPOSITION, :TASK_CODE ");
             }
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             
-                sql.append("FROM DUAL ");
+                sql.append(" FROM DUAL ");
             }
         
         if (ncLine.length() == 1) {
-            sql.append("WHERE NOT EXISTS (SELECT 1 FROM NC_DISP_MANAGER WHERE NCSN = :NCSN AND NC_LETTER = :NC_LINE AND BUSINESS_UNIT = :BUSINESS_UNIT)");
+            sql.append(" WHERE NOT EXISTS (SELECT 1 FROM NC_DISP_MANAGER WHERE NCSN = :NCSN AND NC_LETTER = :NC_LINE AND BUSINESS_UNIT = :BUSINESS_UNIT)");
         }
+        System.out.println("ncDManager query: "+sql.toString());
+        
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("NC_LETTER", ncLetter);
