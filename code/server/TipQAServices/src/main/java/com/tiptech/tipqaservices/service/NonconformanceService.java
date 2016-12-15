@@ -1327,10 +1327,6 @@ public class NonconformanceService {
         if (isNull(defects)){
             throw new IllegalArgumentException(DebugUtility.objToString(defects, List.class));
         }
-        if (isNull(currentLines)){
-            throw new IllegalArgumentException(DebugUtility.objToString(currentLines, List.class));
-        }
-        
         List<NcLineDTO> nclines = new ArrayList();
         //mwi 6/6/2016 #31965 - if we have existing NC lines, use them as the nclines array
         if(!isNull(currentLines)){
