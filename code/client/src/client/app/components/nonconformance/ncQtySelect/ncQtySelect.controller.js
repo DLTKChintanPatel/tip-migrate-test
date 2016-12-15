@@ -12,6 +12,7 @@ class NcQtySelectController extends NonConformanceController {
         this.ipStateData = $stateParams.ipStateData;
         this.processMode = this.ipStateData ? this.ipStateData.processMode : ""; // bk 6/10/2016 ID#32845
         this.fromIP = $stateParams.ipStateData != null;
+        this.fromState = $stateParams.fromState;
         
         //mwi 6/7/2016 #31965 - change the Create NC label caption to Update Nc if we are updating an existing nonconformance
         if(this.processMode == "update"){
@@ -57,6 +58,8 @@ class NcQtySelectController extends NonConformanceController {
         $log.info('Cancel Onclick');
         if (this.fromIP) {  //JPC 4/7/16 ID#31949 go back to ip detail.
             this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData.ipDetailEntryStateParameters });
+        } else if (this.fromState) {
+            this.navigateBackTo(this.fromState, {ncsn: 0});
         } else {
             this.navigateToList();
         }
@@ -95,7 +98,7 @@ class NcQtySelectController extends NonConformanceController {
             if(this.processMode == "update"){
                 super.updateNC(this.nonconformanceListDto.defects, this.nonconformanceListDto.traceableElements, this.nonconformanceListDto, this.ipStateData.ncStatus, this.ipStateData.ncNumber, this.ipStateData.businessUnit, this.ipStateData.ipsn, this.ipStateData);    
             } else{       
-                this.navigateToCreate(null, this.nonconformanceListDto, null, this.ipStateData);
+                this.navigateToCreate(null, this.nonconformanceListDto, null, this.ipStateData, this.fromState);
             }
         } else {
             angular.element('#errorMess').modal('show');        

@@ -52,14 +52,16 @@ class NcCreateController extends NonConformanceController {
             this.hostData = this.$state.$current.locals.globals.user.getUserData();
             $log.info('PostMessageData', this.hostData);
             this.recordIsViewOnly = false; 
-            this.fromNCList = this.$state.previousState.name === 'app.nonconformance.nclist';
-            this.fromNCSerial = this.$state.previousState.name === 'app.nonconformance.ncserialnumbersassign';
-            this.fromNcQtySelect = this.$state.previousState.name === 'app.nonconformance.ncqtyselect'; 
+            this.fromState = $stateParams.fromState ? $stateParams.fromState : this.$state.previousState.name;
+            this.fromNCList = this.fromState === 'app.nonconformance.nclist';
+            this.fromNCSerial = this.fromState === 'app.nonconformance.ncserialnumbersassign';
+            this.fromNcQtySelect = this.fromState === 'app.nonconformance.ncqtyselect'; 
             this.ipStateData = this.$stateParams.ipStateData;  
             this.fromIP = this.ipStateData ? true : false;  //this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
+            this.fromWOStatus = this.fromState === 'app.wostatus';
             this.processMode = this.ipStateData ? this.ipStateData.processMode : ""; //mwi 6/9/2016 #31965
-            this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
-            if (this.fromIP) {
+            this.createFromLinked = (this.fromIP || this.ncParam.modLinkFrom) && (!this.fromNCList && this.fromWOStatus && !(this.processMode == 'update'))
+            if (this.createFromLinked) {
                 this.isSerialized = this.ncParam.isSerialized;
                 this.NumberOfSerials = this.ncParam.traceableElements.length;
             } else {
@@ -195,7 +197,7 @@ class NcCreateController extends NonConformanceController {
                 this.ncData.workCenter = this.hostData.workCenter;
                 this.ncData.loginId = this.loginId;
                 this.ncData.ncWhoResp = this.loginId;
-                if (this.fromIP) {
+                if (this.createFromLinked) {
                     // if (this.ncParam.isSerialized === false) {
                     //     this.ncData.ncLotQty = this.ncParam.lotQty;
                     //     this.ncData.ncQtyNc = this.ncParam.lotQty;
@@ -280,7 +282,7 @@ class NcCreateController extends NonConformanceController {
                     if (data.length == 1){
                         $log.info('One available NC Type');
                         this.ncData.ncType = data.ncType;
-                        if (this.fromIP) {
+                        if (this.createFromLinked) {
                             this.createNCDataFromLinked(this.ncData);
                         } else if (this.fromNCSerial || this.fromNcQtySelect) {
                             this.createNCData(this.ncData);     
@@ -415,15 +417,13 @@ class NcCreateController extends NonConformanceController {
         });
     }
     navBack() {  //JPC 3/10/16 ID#31994 
-        if(this.fromWOStatus) {
-            this.navigateBacktoWOStatus();            
+        if (this.fromIP) {
+            this.navigateBackToIP(this.ipStateData);
+        } else if (this.fromState) {
+            this.navigateBackTo(this.fromState, {ncsn: this.ncData.ncsn});
         } else {
-            if(this.fromIP){
-                this.navigateBackToIP(this.ipStateData);
-            } else {
-                this.navigateToList();            
-            }                             
-        }
+            this.navigateToList();
+        }        
     }
     clickProcess() {
         $log.info('clickProcess');
@@ -439,9 +439,9 @@ class NcCreateController extends NonConformanceController {
                             //     "ncsn": this.ncData.ncsn
                             // });
                             if (data.ncTypeObject.activateDispositionManager == "T" && data.ncStatus == "WD"){
-                                this.navigateToDispositionManager(null, data, this.fromIP, this.fromWOStatus, this.fromNCList, this.ipStateData );    
+                                this.navigateToDispositionManager(null, data, this.fromIP, this.fromState, this.ipStateData );    
                             } else {
-                                this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, navToWOStatus: this.fromWOStatus, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
+                                this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, fromState: this.fromState, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
                             }
                         });
                 });
@@ -1139,7 +1139,7 @@ class NcCreateController extends NonConformanceController {
         let rows = $('#NcTypeSelectGridContainer').dxDataGrid('instance').getSelectedRowsData();
         let currentRow = rows[0];
         this.ncData.ncType = currentRow.ncTypeCode;
-        if (this.fromIP) {
+        if (this.createFromLinked) {
             this.createNCDataFromLinked(this.ncData);
         } else if (this.fromNCSerial || this.fromNcQtySelect) {
             this.createNCData(this.ncData);     

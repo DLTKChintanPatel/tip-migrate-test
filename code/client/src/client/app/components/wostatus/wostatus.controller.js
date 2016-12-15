@@ -412,7 +412,7 @@ class WostatusController extends ComponentController {
         }
     }
     navToNCCreate(row) {
-        var params = { ncCreateObj: null, nonconformanceListDto: row, ncSerial: null };
+        var params = { ncCreateObj: null, nonconformanceListDto: row, ncSerial: null, fromState: 'app.wostatus' };
         $log.info('navigateToNCCreate', params);
         this.$state.go('app.nonconformance.nccreate', params);               
     }        

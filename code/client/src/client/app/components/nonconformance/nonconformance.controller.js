@@ -16,9 +16,9 @@ class NonConformanceController extends ComponentController {
                 closureComments: closureComments, 
                 originalClosureComments: originalClosureComments });
         };
-        this.navigateToCreate = (ncCreateObj, nonconformanceListDto, ncSerial, ipStateData) => {
-            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData };
-            $log.info('navigateToCreate', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData]);
+        this.navigateToCreate = (ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState) => {
+            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData, fromState };
+            $log.info('navigateToCreate', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState]);
             this.$state.go('app.nonconformance.nccreate', params);
         };
         this.navigateToHeader = (nonconformCloseResponseDto, ncCreateObj) => {
@@ -37,10 +37,12 @@ class NonConformanceController extends ComponentController {
                 this.$state.go('app.ipinspection.ipnccriteriaselect', { data: data });                
             }
         };
-        this.navigateBacktoWOStatus = () => {  //JPC 3/10/16 ID#31994 
-            $log.info('navigateBackToWOStatus');
-            this.$state.go('app.wostatus');            
-        }
+        this.navigateBackTo = (fromState, ncResults) => {
+            if (fromState) {
+                $log.info('navBackTo --' + fromState);
+                this.$state.go(fromState, ncResults);
+            }
+        };        
         this.navigateToReassign = (data) => {
             $log.info('navigateToReassign', data);
             this.$state.go('app.nonconformance.ncreassign', { data: data });
@@ -75,22 +77,20 @@ class NonConformanceController extends ComponentController {
             $log.info('navigateToTaskPlan', param);
             this.$state.go('app.nonconformance.nctaskplan', param);
         };
-        this.navigateToQtySelect = (nonconformanceListDto, ipStateData) => {
-            $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData]);
-            this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData });
+        this.navigateToQtySelect = (nonconformanceListDto, ipStateData, fromState) => {
+            $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData, fromState]);
+            this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData, fromState });
         };
-        this.navigateToDispositionManager = (nonconformanceListDto, ncData, linkFromIP, linkFromWO, linkFromNCList, ipStateData) => {
+        this.navigateToDispositionManager = (nonconformanceListDto, ncData, fromStatus, ipStateData) => {
             var param = { 
                 nonconformanceListDto: nonconformanceListDto, 
                 ncData: ncData,
-                linkFromIP: linkFromIP, 
-                linkFromWO: linkFromWO,
-                linkFromNCList: linkFromNCList,
+                fromStatus: fromStatus,
                 ipStateData: ipStateData
             };
             $log.info('navigateToDispositionManager', [nonconformanceListDto, ncData, linkFromIP, linkFromWO, linkFromNCList, ipStateData]);
             this.$state.go('app.nonconformance.ncdispositionmanager', param);
-        };
+        };        
     }
     
     //mwi 6/6/2016
