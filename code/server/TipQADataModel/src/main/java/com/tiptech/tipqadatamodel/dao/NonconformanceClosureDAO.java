@@ -409,5 +409,8 @@ public class NonconformanceClosureDAO extends BaseDAO{
         return count;
                 
     }
+    
+    private void getNcClsSerialDisp(){}//Placeholder
+    private void getNcClsNonserialDisp(){}//Placeholder
 
 }
