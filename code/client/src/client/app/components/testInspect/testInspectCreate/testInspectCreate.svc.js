@@ -23,6 +23,7 @@ class testInspectCreateService {
                 result.data.resultRemarks = '';
                 result.data.component = [];
                 result.data.componentDetails = null;
+                result.data.inspPartRevision = null;
                 result.data.toolUsageData = [];
                 let blankItem = {defectCode:null, defLongDesc: null};
                 let defaultItem = {defectCode:'0', defLongDesc: 'No Defect'};
@@ -30,11 +31,21 @@ class testInspectCreateService {
                 result.data.defectCodeList.unshift(blankItem);
 
                 result.data.selectedDefectCode = JSON.stringify(defaultItem);
+                result.data.defectQty = null;
+                result.data.defectCodeDesc = 'No Defect';
+                result.data.tIPopup = {
+                            chamber: null,
+                            station: null,
+                            temp: null,
+                            testSet: null,
+                            channel: null,
+                            voltage: null,
+                            system: null,
+                            cycle: null,
+                            vib: null,
+                            notes: null
+                        };
                 
-                // if (result.data.snSetup.skipDefectNoPF === "T" && result.data.operation.passFail === "F"){
-                //     result.data.selectedDefectCode = JSON.stringify(defaultItem);
-                // }
-
                 // Adding a value field to hold the input values for the custom popup screen.
                 if (result.data.operationCustomPopup && result.data.operationCustomPopup.numericFields){
                     result.data.operationCustomPopup.numericFields.forEach(function(item) { item.value = null;})
@@ -278,6 +289,31 @@ class testInspectCreateService {
     getComponentPartFromBOM(qryParams) {
         return this.dataService. getComponentPartFromBOM(qryParams).then(result => result.data);
     }   
+
+    validateTestInspect(params){
+        return this.dataService.validateTestInspect(params);
+    }
+    createNCDefectRecord(params)
+    {
+        return {
+            critCode: null,
+            critSN: null,
+            critType: null,
+            defectCode: params.defectCode,
+            failQty: params.defectQty,
+            instructions: params.snSpecialInstructionText,
+            defectLocation: "",
+            remarks: params.resultRemarks,
+            measurementText: "",
+            loginId: params.loginId,
+            modLinkFrom: "SN",
+            modLinkSn: 0,
+            serials: [],
+            componentPart: params.partNumber,
+            componentSerial: params.serialNumber,
+            refDesignator: params.refDesignator,
+        };
+    }
 
     static factory(dataService, $q) {
         return new testInspectCreateService(dataService, $q);

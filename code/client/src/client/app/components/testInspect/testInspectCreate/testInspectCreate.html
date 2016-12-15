@@ -116,7 +116,7 @@
                 <input type="number" id="inspQty" class="form-control input-sm" ng-readonly="vm.recordIsViewOnly || !vm.inspQty || vm.inspQty > 0"
                     ng-model="vm.inspQty" style="width:100px;"></input>
                 <label for="" style="padding-left: 10px" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">Inspection Part Rev.</label>
-                <input class="form-control input-sm" id="inspRev" ng-model="vm.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'"
+                <input class="form-control input-sm" id="inspRev" ng-model="vm.dataObject.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'"
                     style="width: 100px"  ng-class="{'required-field': vm.validations.inspPartRev.required}"></input>
             </div>
         </div>
@@ -149,23 +149,23 @@
             <div class="row form-group">
                 <label for="chamber" class="control-label col-sm-2 text-right">Chamber</label>
                 <div class="col-sm-1">
-                    <input class="form-control input-sm" id="chamber" ng-model="vm.chamber"></input>
+                    <input class="form-control input-sm" id="chamber" ng-model="vm.dataObject.tIPopup.chamber"></input>
                 </div>
                 <label for="station" class="control-label col-sm-1 text-right">Station</label>
                 <div class="col-sm-1">
-                    <input class="form-control input-sm" id="station" ng-model="vm.station"></input>
+                    <input class="form-control input-sm" id="station" ng-model="vm.dataObject.tIPopup.station"></input>
                 </div>
                 <label for="temp" class="control-label col-sm-1 text-right">Temp</label>
                 <div class="col-sm-1">
-                    <input type="number" id="temp" class="form-control input-sm" ng-model="vm.temp"></input>
+                    <input type="number" id="temp" class="form-control input-sm" ng-model="vm.dataObject.tIPopup.temp"></input>
                 </div>
                 <label for="testset" class="control-label col-sm-1 text-right">Test Set</label>
                 <div class="col-sm-1">
-                    <input class="form-control input-sm" id="testset" ng-model="vm.testset"></input>
+                    <input class="form-control input-sm" id="testset" ng-model="vm.dataObject.tIPopup.testSet"></input>
                 </div>
                 <label for="channel" class="control-label col-sm-1 text-right">Channel</label>
                 <div class="col-sm-1">
-                    <input class="form-control input-sm" id="channel" ng-model="vm.channel"></input>
+                    <input class="form-control input-sm" id="channel" ng-model="vm.dataObject.tIPopup.channel"></input>
                 </div>
                 <div class="col-sm-1">
                 </div>
@@ -173,19 +173,19 @@
             <div class="row form-group">
                 <label for="voltage" class="control-label col-sm-2 text-right">Voltage</label>
                 <div class="col-sm-1">
-                    <input class="form-control input-sm" id="voltage" ng-model="vm.voltage"></input>
+                    <input class="form-control input-sm" id="voltage" ng-model="vm.dataObject.tIPopup.voltage"></input>
                 </div>
                 <label for="system" class="control-label col-sm-1 text-right">System</label>
                 <div class="col-sm-1">
-                    <input type="number" id="system" class="form-control input-sm" ng-model="vm.system"></input>
+                    <input type="number" id="system" class="form-control input-sm" ng-model="vm.dataObject.tIPopup.system"></input>
                 </div>
                 <label for="cycle" class="control-label col-sm-1 text-right">Cycle</label>
                 <div class="col-sm-1">
-                    <input class="form-control input-sm" id="cycle" ng-model="vm.cycle"></input>
+                    <input class="form-control input-sm" id="cycle" ng-model="vm.dataObject.tIPopup.cycle"></input>
                 </div>
                 <label for="vib" class="control-label col-sm-1 text-right">VIB</label>
                 <div class="col-sm-1">
-                    <input class="form-control input-sm" id="vib" ng-model="vm.vib"></input>
+                    <input class="form-control input-sm" id="vib" ng-model="vm.dataObject.tIPopup.vib"></input>
                 </div>
                 <div class="col-sm-3">
                 </div>
@@ -193,7 +193,7 @@
             <div class="row form-group" style="padding-top: 5px">
                 <label for="testNotes" class="control-label col-sm-2 text-right">Notes</label>
                 <div class="col-sm-10" style="margin-bottom: 3px">
-                    <textarea id="testNotes" class="form-control textarea-smaller" rows="3" ng-model="vm.notes"></textarea>
+                    <textarea id="testNotes" class="form-control textarea-smaller" rows="3" ng-model="vm.dataObject.tIPopup.notes"></textarea>
                 </div>
             </div>
         </div>
@@ -203,7 +203,7 @@
                 <div class="form-group">
                     <label for="defQty" class="control-label col-sm-2 text-right">Defect Qty</label>
                     <div class="col-sm-1 form-group">
-                        <input type="number" ng-disabled="vm.dataObject.isPass || vm.isMultiple" class="form-control input-sm" id="defQty" ng-model="vm.componentItem.defectQty"></input>
+                        <input type="number" ng-disabled="vm.dataObject.isPass || vm.isMultiple" class="form-control input-sm" id="defQty" ng-model="vm.dataObject.defectQty"></input>
                     </div>
                     <label for="defCode" class="control-label col-sm-2 text-right">Defect Code</label>
                     <div class="col-sm-2">
@@ -214,7 +214,7 @@
                             </select>
                     </div>
                     <div class="col-sm-3 form-group">
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.defectCodeDesc">
+                        <input type="text" class="form-control input-sm" readonly ng-model="vm.dataObject.defectCodeDesc">
                     </div>
                     <div class="col-sm-2">
                         <div class="col-sm-3" style="width: 23px"><label>&nbsp;</label></div>
