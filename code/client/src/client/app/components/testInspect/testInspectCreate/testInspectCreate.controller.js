@@ -23,8 +23,6 @@ class TestInspectCreateController extends TestInspectController {
         this.initSerialNumbersProperties();
         this.initMiscObjects();
 
-        this.hasSerials = true;
-
         this.activate();
     }
     initSerialNumbersProperties() {
@@ -123,7 +121,8 @@ class TestInspectCreateController extends TestInspectController {
         this.isMultiple = false;
         this.isSerialized = false;
         this.inspQty = null;
-        this.defectCodeDesc = 'No Defect';
+//        this.inspPartRevision = null;
+ //       this.defectCodeDesc = 'No Defect';
         this.standardRemarkModalValue = null;
         this.standardRemarkGridConfiguration = null;
         this.tiToolUsageGridConfiguration = null;
@@ -608,6 +607,124 @@ class TestInspectCreateController extends TestInspectController {
         $log.info("navToTCDetail");
         this.launchTcDetail();
     }
+
+    //******************************************************************************************
+    // NC Create Functions
+    navigateToCreateNC(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData){
+            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData };
+            $log.info('navigateToCreateNC', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData]);
+            this.$state.go('app.nonconformance.nccreate', params);
+    }
+    navigateToQtySelect(nonconformanceListDto, ipStateData) {
+            $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData]);
+            this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData });
+    }
+    doCreateNC(){
+        var traceableElements = [];
+        if (this.isSerialized){
+            this.dataObject.selectedSerials.forEach( serial => {
+                traceableElements.push({
+                businessUnit: this.userData.businessUnit,
+                transactSn: 0,
+                serialNumber: serial,
+                dateCode: null,
+                heatCode: null,
+                lotCode: null,
+                traceCode: null,
+                quantity: 1,
+                modLinkTransactSn: 0,
+                modLinkFrom: "SN"
+                })  
+            });
+        }
+
+        let defects = [];
+        if (this.isMultiple){
+            this.dataObject.component.forEach(row =>{
+                let param = {
+                    defectCode: row.defectCode,
+                    defectQty: row.defectQty,
+                    snSpecialInstructionText: this.dataObject.snSpecialInstructionText,
+                    resultRemarks: this.dataObject.resultRemarks,
+                    loginId: this.dataService.getUser().getLoginId(),
+                    partNumber: row.partNumber,
+                    serialNumber: row.serialNumber,
+                    refDesignator: row.refDesignator
+                }
+                Defects.push(this.service.createNCDefectRecord(param));
+            });
+        } else {
+            let param = {
+            defectCode: this.dataObject.defectCode,
+            defectQty: this.dataObject.defectQty,
+            snSpecialInstructionText: this.dataObject.snSpecialInstructionText,
+            resultRemarks: this.dataObject.resultRemarks,
+            loginId: this.dataService.getUser().getLoginId(),
+            partNumber: this.componentDetails.partNumber,
+            serialNumber: this.componentDetails.serialNumber,
+            refDesignator: this.componentDetails.refDesignator
+            }
+            Defects.push(this.service.createNCDefectRecord(param));
+        }
+
+        let nonconformanceListDto = {
+                modLinkSn: null,
+                modLinkFrom: "SN",
+                isSerialized: this.isSerialized,
+                lotQty: this.inspQty,
+                ncQtyNc: this.inspQty,
+                ncQtyInsp: this.inspQty,
+                traceableElements: traceableElements,
+                defects: defects
+        }
+        if (this.isSerialized){
+            this.navigateToCreateNC(null, nonconformanceListDto, null, null);
+        } else {
+            this.navigateToQtySelect(nonconformanceListDto, null);
+        }
+    }
+    createNC(){
+        let componentArr = this.dataObject.component;
+        if (!this.isMultiple){
+            componentArr = [this.componentDetails];
+        }
+        let params = {
+            selectedSerials: this.dataObject.selectedSerials,
+            components: componentArr,
+            workOrder: this.userData.orderNum,
+            operationCode: this.userData.operation,
+            stepOrder: this.userData.stepOrder,
+            stepOrderSub: this.userData.subStepOrder,
+            businessUnit: this.userData.businessUnit,
+            masterBusinessUnit: this.userData.masterBusinessUnit,
+            retestInsp: this.isRetest,
+            partNumber: this.dataObject.gWorkOrders.partRevision,
+            isPass: this.dataObject.isPass,
+            inspectionPartRev: this.dataObject.inspPartRevision,
+            toolNums: this.dataObject.toolUsageData
+        }
+
+        this.service.validateTestInspect(params).then(validRtn => {
+            if (!validRtn.data.validated) {
+                this.warningMessage = validRtn.data.message;
+                angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
+                angular.element('#warningMess').modal('show');
+            } else if (validRtn.data.validated && validRtn.data.askToContinue) {
+                this.warningMessage = validRtn.data.message;
+                this.modalYesEvent = this.doCreateNC;
+                angular.element('#warningMessYesNo').modal('show');
+            } else {
+                this.doCreateNC();
+            }
+        });
+    }
+    createNCButtonClick() {
+        $log.info("createNCButtonClick");
+        this.createNC();
+    }
+    // End NC Create Functions
+    //******************************************************************************************
+
     okButtonClick() {
         $log.info("okButtonClick");
         //debugger;
@@ -615,9 +732,7 @@ class TestInspectCreateController extends TestInspectController {
         //TODO validation etc
         this.navBack();
     }
-    createNCButtonClick() {
-        $log.info("createNCButtonClick");
-    }
+    
     clickGetSupplierFromReceiver() {
         this.setSupplierFromReceiver();
     }
@@ -695,12 +810,12 @@ class TestInspectCreateController extends TestInspectController {
         $log.info("resultToggle::selected", selected);
         if (selected === "Pass") {
             this.dataObject.selectedDefectCode = JSON.stringify({ defectCode: '0', defLongDesc: 'No Defect' });
-            this.defectCodeDesc = 'No Defect';
+            this.dataObject.defectCodeDesc = 'No Defect';
             this.isMultiple = false;
-            this.componentItem.defectQty = null;
+            this.dataObject.defectQty = null;
             this.disabledNCCreate = true;
         } else {
-            this.componentItem.defectQty = this.inspQty;
+            this.dataObject.defectQty = this.inspQty;
             this.disabledNCCreate = this.dataObject.snSetup.usingNcTrace !== "T"; 
         }
     }
@@ -721,7 +836,7 @@ class TestInspectCreateController extends TestInspectController {
     selectDefectCode() {
         $log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
         let tempCode =  angular.fromJson(this.dataObject.selectedDefectCode);
-        this.defectCodeDesc = tempCode.defLongDesc;
+        this.dataObject.defectCodeDesc = tempCode.defLongDesc;
 
         this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
         this.setupRedborders(tempCode);
@@ -984,6 +1099,17 @@ class TestInspectCreateController extends TestInspectController {
                     }
                 }            
             });
+        }
+    }
+    rowUpdating(e) {
+        if ( this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
+            debugger;
+            if((e.newdata.partNumber) && (!e.newdata.refDesignator) && (!e.olddata.refDesignator)) {
+                this.setGridPartFromBOM(e);
+            }
+            if ((e.newdata.refDesignator) && (!e.newdata.partNumber) && (!e.olddata.partNumber)) {
+                this.setGridRefDesFromBOM(e);
+            }
         }
     }
     // end of BOM

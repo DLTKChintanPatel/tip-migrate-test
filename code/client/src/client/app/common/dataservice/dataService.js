@@ -627,6 +627,9 @@ class DataService {
         };
         return this.doPut('tools/validateToolNumberEntered', params, false);
     }
+    validateTestInspect(params){
+        return this.doPut('testInspectValidate/validateTestInspect', params, false);
+    }
     ipSaveTool(params) {
         return this.doPut('IPInspection/saveTool', params, true);
     }
