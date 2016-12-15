@@ -131,7 +131,7 @@ public class UserDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmPersonnel.class);
         cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("RStatus", 'A'));
+        cr.add(Restrictions.eq("RStatus", "A"));
         TmPersonnel personnel = (TmPersonnel) cr.uniqueResult();
         if(personnel == null){
             return "";
