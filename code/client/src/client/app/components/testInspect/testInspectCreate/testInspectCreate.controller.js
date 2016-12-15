@@ -295,7 +295,6 @@ class TestInspectCreateController extends TestInspectController {
                          return this.dataService.setGridLayout(super.getUser(), 'testinspectcreate',e)                    ;
                      }
                  },*/
-            onRowUpdating: (e) => { this.rowUpdating(e) },
             wordWrapEnabled: false
         };
         return gridConfiguration;
@@ -416,6 +415,28 @@ class TestInspectCreateController extends TestInspectController {
                 key.failChainRequired = e.selectedItem.forceFailChain === "T";
                 key.ncRequired = e.selectedItem.forceNcCreation === "T";
                 key.defectCode = e.selectedItem.defectCode;
+            });
+        }
+        // if user enters a part number and leaves the refDesignator field blank,
+        // a modal dialog will prompt the user to select one from a list.
+        if (e.parentType == 'dataRow' && e.dataField == 'partNumber') {
+            e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
+                let key = this.grid().getSelectedRowKeys()[0];
+                key.partNumber = evt.value;
+                if ((!e.row.data.refDesignator) && (evt.value)) {                    
+                    this.setGridRefDesFromBOM(e);                    
+                }
+            });
+        }
+        // if user enters a refDesignator and leaves the part number field blank,
+        // a modal dialog will prompt the user to select one from a list.
+        if (e.parentType == 'dataRow' && e.dataField == 'refDesignator') {
+            e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
+                let key = this.grid().getSelectedRowKeys()[0];
+                key.refDesignator = evt.value;
+                if ((!e.row.data.partNumber) && (evt.value)) {                    
+                    this.setGridPartFromBOM(e);                    
+                }
             });
         }
     }
@@ -812,12 +833,12 @@ class TestInspectCreateController extends TestInspectController {
     }
     gridRefDesModalSubmit() {
         $log.info("gridRefDesModalSubmit");
-        let keys = this.refDesGrid().getSelectedRowKeys();        
-        if (keys[0]) {
-            let selectedRow = this.refDesGrid().getRowIndexByKey(keys[0]);
-            this.currRow.refDesignator = this.refDesGrid().cellValue(selectedRow, 'llRefDesignator');
-        }        
         angular.element('#tiBomRefDes').modal('hide');
+        let keys = this.refDesGrid().getSelectedRowKeys(); // selected keys from modal grid
+        let gridKeys = this.grid().getSelectedRowKeys();  // selected keys from primary grid     
+        if (keys[0] && gridKeys[0]) {           
+            gridKeys[0].refDesignator = keys[0].llRefDesignator;
+        }
     }
     setComponentRefDesFromBOM() {
         if ((this.componentDetails.partNumber) 
@@ -838,7 +859,6 @@ class TestInspectCreateController extends TestInspectController {
         }
     }
     initializeRefDesModal() {
-        this.tiBOMRefDesGridConfiguration = this.gettiBOMRefDesGridConfiguration();
         this.BOMRefDesList = [];
         this.tiRefDesRowSelected = 'false';
     }
@@ -879,26 +899,12 @@ class TestInspectCreateController extends TestInspectController {
     }
     gridPartRevModalSubmit() {
         $log.info("gridPartRevModalSubmit");
-        let keys = this.partRevGrid().getSelectedRowKeys();   
+        let keys = this.partRevGrid().getSelectedRowKeys();  
+        let gridKeys = this.grid().getSelectedRowKeys(); 
         angular.element('#tiBomPartRevision').modal('hide');  
         var partRevision;    
-        if (keys[0]) {
-            let selectedRow = this.partRevGrid().getRowIndexByKey(keys[0]);
-            partRevision = this.partRevGrid().cellValue(selectedRow, 'partRev');
-            let qryParams = {
-                serialnum: '',
-                partNumber: this.dataObject.gWorkOrders.partNumber, 
-                partRev: partRevision.toUpperCase(),
-                businessUnit: this.dataService.getUser().getUserData().businessUnit,
-                refDesignator: this.currRow.refDesignator.toUpperCase()
-            };
-            this.service.getComponentPartFromBOM(qryParams).then(data => {
-                if (data) {
-                    if (data.componentParts !== 'undefined') {
-                        this.currRow.partNumber = data.componentParts[0].partNumber;
-                    }
-                }
-            });
+        if (keys[0] && gridKeys[0]) {
+            gridKeys[0].partNumber = keys[0].partNumber;
         }        
     }
     setComponentPartFromBOM() {
@@ -929,23 +935,25 @@ class TestInspectCreateController extends TestInspectController {
         }
     }
     initializePartRevision() {
-        this.tiBOMPartRevGridConfiguration = this.gettiBOMPartRevGridConfiguration();
         this.BOMPartRevList = [];
         this.tiPartRevSelected = 'false';
 
     }
     setGridRefDesFromBOM(e) {
-        this.currRow = e;
         let qryParams = {
             partNumber: this.dataObject.gWorkOrders.partNumber,
-            omponent: e.newdata.partNumber.toUpperCase(),
+            component: e.row.data.partNumber.toUpperCase(),
             businessUnit: this.dataService.getUser().getUserData().businessUnit
         }
-        this.service.getComponentRefDesFromBOM(qryParams).then(data => {
-            this.BOMRefDesList = data.snRefDesignators;
-        });
         this.fromGridRefDes = 'true';
-        angular.element("#tiBomRefDes").modal('show');
+        this.service.getComponentRefDesFromBOM(qryParams).then(data => {
+            if (data.snRefDesignators.length !== 0) {
+                this.initializeRefDesModal();
+                this.BOMRefDesList = data.snRefDesignators;     
+                angular.element("#tiBOMGridContainer").dxDataGrid('instance').option('dataSource', this.BOMRefDesList);           
+                angular.element("#tiBomRefDes").modal("show");
+            }
+        });
     }  
     clickCancelBOMRevision() {
         $log.info("clickCancelBOMRevision");
@@ -957,29 +965,32 @@ class TestInspectCreateController extends TestInspectController {
             partNumber: this.dataObject.gWorkOrders.partNumber,
             partRev: '',
             businessUnit: this.dataService.getUser().getUserData().businessUnit,
-            refDesignator: e.newdata.refDesignator.toUpperCase()
+            refDesignator: e.row.data.refDesignator.toUpperCase()
         }
         this.service.getComponentPartFromBOM(qryParams).then(data => {
             if (data) {
-                if (!data.componentParts === 'undefined') {
-                    if (data.componentParts.length === 1) {
-                        e.newdata.partNumber = data.componentParts[0].partNumber;
-                    } else {
-                        this.BOMPartRevList = data.componentParts;
+                if (data.componentParts.length === 1) {
+                    let keys = this.grid().getSelectedRowKeys();
+                    if (keys[0]) {
+                        keys[0].partNumber = data.componentParts[0].partNumber;
                     }
+                } else {
+                    this.fromGridPartRev = 'true';
+                    this.initializePartRevision();
+                    this.BOMPartRevList = data.componentParts;                    
+                    angular.element("#tiBOMPartRevGridContainer").dxDataGrid('instance').option('dataSource', this.BOMPartRevList); 
+                    angular.element("#tiBomPartRevision").modal('show');
                 }
-            }
-            this.fromGridPartRev = 'true';
-            angular.element("#tiBomPartRevision").modal('show');
+            }            
         });
     }
     rowUpdating(e) {
         if ( this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
-            if((e.newdata.partNumber) && (!e.newdata.refDesignator) && (!e.olddata.refDesignator)) {
-                this.setGridPartFromBOM(e);
-            }
-            if ((e.newdata.refDesignator) && (!e.newdata.partNumber) && (!e.olddata.partNumber)) {
+            if((e.newData.partNumber) && (!e.newData.refDesignator) && (!e.oldData.refDesignator)) {
                 this.setGridRefDesFromBOM(e);
+            }
+            if ((e.newData.refDesignator) && (!e.newData.partNumber) && (!e.oldData.partNumber)) {
+                this.setGridPartFromBOM(e);
             }
         }
     }
