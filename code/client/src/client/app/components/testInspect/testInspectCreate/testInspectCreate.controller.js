@@ -18,19 +18,12 @@ class TestInspectCreateController extends TestInspectController {
         this.initShowHideFlags();
         this.initEnableDisableFlags();
         this.initAttachSettingsObjects();
-        this.initValidationObject();
+        this.validations = this.service.getValidationOjbect();
         this.initMiscProperties();
         this.initSerialNumbersProperties();
         this.initMiscObjects();
 
         this.activate();
-    }
-    initSerialNumbersProperties() {
-        this.pageSize = 50;
-        this.currentPage = 0;
-        this.allSelected = false;
-        this.allowSubmit = false;
-        this.serialNumberList = [];
     }
     initShowHideFlags() {
         //Show/Hide flags
@@ -45,75 +38,23 @@ class TestInspectCreateController extends TestInspectController {
     }
     initEnableDisableFlags() {
         //Enable/Disable Flags
-        this.operationPassFail = true;
         this.disallowDefectFreeComments = false;
         this.disableRetestCheckbox = false;
         this.disableStandardRemarkButton = false;
         this.disabledNCCreate = true;
     }
-    initAttachSettingsObjects() {
-        this.instructionAttachSettings = {
-            isViewOnly: true,
-            moduleType: "SN",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
-        };
-        this.resultAttachSettings = {
-            isViewOnly: false,
-            moduleType: "SN",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
-        };
-        this.standardRemarkAttachSettings = {
-            isViewOnly: true,
-            moduleType: "G",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
-        };
+    initSerialNumbersProperties() {
+        this.pageSize = 50;
+        this.currentPage = 0;
+        this.allSelected = false;
+        this.allowSubmit = false;
+        this.serialNumberList = [];
     }
-    initValidationObject() {
-        this.validations = {
-            inspPartRev: {
-                required: true,
-                invalid: false,
-                tooltip: ""
-            },
-            comPartNumber: {
-                required: true,
-                invalid: false,
-                tooltip: ""
-            },
-            comSupplier: {
-                required: false,
-                invalid: false,
-                tooltip: ""
-            },
-            comRefDes: {
-                required: true,
-                invalid: false,
-                tooltip: ""
-            },
-            defCode: {
-                required: false,
-                invalid: false,
-                tooltip: ""
-            }
-        }
+    initAttachSettingsObjects(){
+        let attachSettings = this.service.getAttachSettings()
+        this.instructionAttachSettings = attachSettings.instructionAttachSettings;
+        this.resultAttachSettings = attachSettings.resultAttachSettings;
+        this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
     }
     initMiscProperties() {
         this.dataObject = null;
@@ -121,8 +62,6 @@ class TestInspectCreateController extends TestInspectController {
         this.isMultiple = false;
         this.isSerialized = false;
         this.inspQty = null;
-//        this.inspPartRevision = null;
- //       this.defectCodeDesc = 'No Defect';
         this.standardRemarkModalValue = null;
         this.standardRemarkGridConfiguration = null;
         this.tiToolUsageGridConfiguration = null;
@@ -144,41 +83,14 @@ class TestInspectCreateController extends TestInspectController {
         this.fromGridRefDes = 'false';
         this.fromGridPartRev = 'false';
     }
-    initMiscObjects() {
-        // for the single Defect
-        this.componentDetails = {
-            partNumber: null,
-            serialNumber: null,
-            refDesignator: null,
-            dateCode: null,
-            heatCode: null,
-            lotCode: null,
-            traceCode: null,
-            supplier: null,
-            siteCode: null,
-            operatorResponsible: null
-        };
-        // for multiple defect table
-        this.componentItem = {
-                    defectCode: 0,
-                    defectQty: null,
-                    refDesignator: null,
-                    partNumber: null,
-                    ncRequired: null,
-                    failChainRequired: null,
-                    serialNumber: null,
-                    lotCode: null,
-                    heatCode: null,
-                    dateCode: null
-                };
-        this.toolNumEntry = {
-            toolNumDesc: "", 
-            toolNum: "",
-
-            toolBeingValidated: false
-        };
+    initMiscObjects(){
+        let miscObjects = this.service.getMiscObjects()
+        this.componentDetails = miscObjects.componentDetails;
+        this.componentItem = miscObjects.componentItem;
+        this.toolNumEntry = miscObjects.toolNumEntry;
     }
 
+    
     activate() {
         super.activate();
         this.service.getTestInspectCreateSetup(this.domain).then(data => { this.thenSetupData(data) });
@@ -229,7 +141,6 @@ class TestInspectCreateController extends TestInspectController {
         this.setupAttachBars(this.instructionAttachSettings);
 
     }
-
     initSerialNumbersPopup(data){
         //initial all serial numbers as selected
         this.serialNumberList = lodash.map(data.selectedSerials, function (serialNumber) {
@@ -443,9 +354,6 @@ class TestInspectCreateController extends TestInspectController {
         return $("#gridContainer").dxDataGrid('instance');
     }
 
-    setQueryParms(data) {
-        return angular.merge({}, super.getUser().getUserData(), data);
-    }
     newCopiedItem(toCopy) {
         this.uniqueId += 1;
         let newCopy = angular.copy(toCopy);
@@ -459,38 +367,7 @@ class TestInspectCreateController extends TestInspectController {
         this.grid().pageIndex(pageNum);
         this.grid().selectRows(this.grid().keyOf(item));
     }
-    defectToCase(item) {
-        if (item.refDesignator) {
-            item.refDesignator = item.refDesignator.toUpperCase();
-        }
-        if (item.partNumber) {
-            item.partNumber = item.partNumber.toUpperCase();
-        }
-        if (item.serialNumber) {
-            item.serialNumber = item.serialNumber.toUpperCase();
-        }
-        if (item.lotCode) {
-            item.lotCode = item.lotCode.toUpperCase();
-        }
-        if (item.heatCode) {
-            item.heatCode = item.heatCode.toUpperCase();
-        }
-        if (item.dateCode) {
-            item.dateCode = item.dateCode.toUpperCase();
-        }
-        if (item.supplier) {
-            item.supplier = item.supplier.toUpperCase();
-        }
-        if (item.traceCode) {
-            item.traceCode = item.traceCode.toUpperCase();
-        }
-        if (item.siteCode) {
-            item.siteCode = item.siteCode.toUpperCase();
-        }
-        if (item.operatorResponsible) {
-            item.operatorResponsible = item.operatorResponsible.toLowerCase();
-        }
-    }
+    
     saveResultAttachments(attachmentGrp) {
         $log.info('saveResultAttachments');
         this.dataObject.resultAttachmentGrp = attachmentGrp;
@@ -500,7 +377,7 @@ class TestInspectCreateController extends TestInspectController {
         this.grid().saveEditData();
         let keys = this.grid().getSelectedRowKeys();
         if (keys[0]) {
-            this.defectToCase(keys[0])
+            this.service.defectToCase(keys[0])
             this.grid().saveEditData();
         }
     }
@@ -1101,7 +978,6 @@ class TestInspectCreateController extends TestInspectController {
     }
     rowUpdating(e) {
         if ( this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
-            debugger;
             if((e.newdata.partNumber) && (!e.newdata.refDesignator) && (!e.olddata.refDesignator)) {
                 this.setGridPartFromBOM(e);
             }

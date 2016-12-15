@@ -8,14 +8,14 @@ class testInspectCreateService {
         this.$q = $q;
     }
 
-    getTestInspectCreateSetup(domain){
+    getTestInspectCreateSetup(domain) {
         var deferred = this.$q.defer();
         let data = domain.getData();
         if (data && data.gWorkOrders) {
             deferred.resolve(data);
         } else {
             this.dataService.getTestInspectCreateSetup().then(result => {
-                result.data.selectedSerials = this.dataService.getUser().getUserData().serials;  
+                result.data.selectedSerials = this.dataService.getUser().getUserData().serials;
                 result.data.isSerialized = this.dataService.getUser().getIsSerialized();
                 result.data.isPass = true;
                 result.data.isSingleOrMultipleDefect = 'single';
@@ -25,8 +25,8 @@ class testInspectCreateService {
                 result.data.componentDetails = null;
                 result.data.inspPartRevision = null;
                 result.data.toolUsageData = [];
-                let blankItem = {defectCode:null, defLongDesc: null};
-                let defaultItem = {defectCode:'0', defLongDesc: 'No Defect'};
+                let blankItem = { defectCode: null, defLongDesc: null };
+                let defaultItem = { defectCode: '0', defLongDesc: 'No Defect' };
                 result.data.defectCodeList.unshift(defaultItem);
                 result.data.defectCodeList.unshift(blankItem);
 
@@ -34,35 +34,35 @@ class testInspectCreateService {
                 result.data.defectQty = null;
                 result.data.defectCodeDesc = 'No Defect';
                 result.data.tIPopup = {
-                            chamber: null,
-                            station: null,
-                            temp: null,
-                            testSet: null,
-                            channel: null,
-                            voltage: null,
-                            system: null,
-                            cycle: null,
-                            vib: null,
-                            notes: null
-                        };
-                
+                    chamber: null,
+                    station: null,
+                    temp: null,
+                    testSet: null,
+                    channel: null,
+                    voltage: null,
+                    system: null,
+                    cycle: null,
+                    vib: null,
+                    notes: null
+                };
+
                 // Adding a value field to hold the input values for the custom popup screen.
-                if (result.data.operationCustomPopup && result.data.operationCustomPopup.numericFields){
-                    result.data.operationCustomPopup.numericFields.forEach(function(item) { item.value = null;})
+                if (result.data.operationCustomPopup && result.data.operationCustomPopup.numericFields) {
+                    result.data.operationCustomPopup.numericFields.forEach(function (item) { item.value = null; })
                 }
-                if (result.data.operationCustomPopup && result.data.operationCustomPopup.textFields){
-                    result.data.operationCustomPopup.textFields.forEach(function(item) { item.value = null;})
+                if (result.data.operationCustomPopup && result.data.operationCustomPopup.textFields) {
+                    result.data.operationCustomPopup.textFields.forEach(function (item) { item.value = null; })
                 }
 
                 domain.addData(result.data);
                 // It seems to create a different object so need to retrieve the new object and pass that back.
                 deferred.resolve(domain.getData());
-                });
+            });
         }
-        
+
         return deferred.promise;
     }
-    getStandardRemarkColumns(){
+    getStandardRemarkColumns() {
         return [
             {
                 alignment: "center",
@@ -83,14 +83,14 @@ class testInspectCreateService {
                 alignment: "center",
                 dataField: 'defectCode',
                 lookup: {
-                        dataSource: data,
-                        valueExpr: 'defectCode',
-                        displayExpr: 'defectCode'
+                    dataSource: data,
+                    valueExpr: 'defectCode',
+                    displayExpr: 'defectCode'
                 },
                 caption: 'Defect Code',
-                cellTemplate: function (container, options) {  
+                cellTemplate: function (container, options) {
                     container[0].innerText = options.data.defectCode;
-                }      
+                }
             }, {
                 alignment: "center",
                 dataField: 'defectQty',
@@ -100,16 +100,16 @@ class testInspectCreateService {
                 alignment: "center",
                 dataField: 'refDesignator',
                 caption: 'Ref Designator',
-                cellTemplate: function (container, options) { 
+                cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.refDesignator) ? options.data.refDesignator.toUpperCase() : "";
-                } 
+                }
             }, {
                 alignment: "center",
                 dataField: 'partNumber',
                 caption: 'Part Number',
-                cellTemplate: function (container, options) {  
+                cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.partNumber) ? options.data.partNumber.toUpperCase() : "";
-                } 
+                }
             }, {
                 alignment: "center",
                 dataField: 'ncRequired',
@@ -117,7 +117,7 @@ class testInspectCreateService {
                 allowEditing: false,
                 cssClass: 'readonly',
                 dataType: 'boolean'
-            },  {
+            }, {
                 alignment: "center",
                 dataField: 'failChainRequired',
                 caption: 'Require Fail Chain',
@@ -128,35 +128,35 @@ class testInspectCreateService {
                 alignment: "center",
                 dataField: 'serialNumber',
                 caption: 'Serial Number',
-                cellTemplate: function (container, options) { 
+                cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.serialNumber) ? options.data.serialNumber.toUpperCase() : "";
-                } 
+                }
             }, {
                 alignment: "center",
                 dataField: 'lotCode',
                 caption: 'Lot Code',
-                cellTemplate: function (container, options) {  
+                cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.lotCode) ? options.data.lotCode.toUpperCase() : "";
-                } 
+                }
             }, {
                 alignment: "center",
                 dataField: 'heatCode',
                 caption: 'Heat Code',
-                cellTemplate: function (container, options) { 
+                cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.heatCode) ? options.data.heatCode.toUpperCase() : "";
-                } 
+                }
             }, {
                 alignment: "center",
                 dataField: 'dateCode',
                 caption: 'Date Code',
-                cellTemplate: function (container, options) {  
+                cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.dateCode) ? options.data.dateCode.toUpperCase() : "";
-                } 
+                }
             }
         ];
     }
-    
-    getStandardRemarkMemo(qryParms){
+
+    getStandardRemarkMemo(qryParms) {
         let parms = {
             rStatus: 'A',
             mtsn: qryParms.standardTextMtsn,
@@ -165,8 +165,8 @@ class testInspectCreateService {
         }
         return this.dataService.getStandardRemarkMemo(parms).then(result => result.data);
     }
-    
-    getTiToolUsageColumns(){
+
+    getTiToolUsageColumns() {
         return [
             {
                 alignment: "center",
@@ -190,12 +190,12 @@ class testInspectCreateService {
             allowColumnReordering: true,
             allowColumnResizing: true,
             columnAutoWidth: true,
-            editing: {mode: 'batch' },
-            paging: {pageSize: 7},
+            editing: { mode: 'batch' },
+            paging: { pageSize: 7 },
             pager: {
                 showNavigationButtons: false,
-                visible: true                                       
-            },   
+                visible: true
+            },
             stateStoring: {
                 enabled: true,
                 savingTimeout: 5000,
@@ -204,79 +204,80 @@ class testInspectCreateService {
                     return this.dataService.getGridLayout(user, 'tirecordtools');
                 },
                 customSave: (e) => {
-                    return this.dataService.setGridLayout(user, 'tirecordtools',e);
+                    return this.dataService.setGridLayout(user, 'tirecordtools', e);
                 }
-            },         
+            },
             wordWrapEnabled: true,
-            selection: {mode: 'single'}
+            selection: { mode: 'single' }
         };
         return gridConfig;
-    }  
+    }
     validateToolNumber(toolNum, toolUsage, skillsToEmpList, gageValidate) {
-        var deferred = this.$q.defer();        
+        var deferred = this.$q.defer();
         let validation = {};
         const dupExits = toolUsage.some(row => {
             return (row.toolNum === toolNum);
         });
 
-        if (dupExits){
+        if (dupExits) {
             validation.validated = false;
             validation.message = "ERROR: The Tool, " + toolNum + ", has already been entered.";
-            validation.askToContinue = false; 
+            validation.askToContinue = false;
             validation.toolNumDesc = "";
             deferred.resolve(validation);
-        } else { 
-            this.dataService.validateToolNumber(toolNum, skillsToEmpList, gageValidate).then(result =>{
-            deferred.resolve({
-                validated: result.data.validated, 
-                message: result.data.message, 
-                askToContinue: result.data.askToContinue, 
-                toolNumDesc: result.data.toolNumDesc});
+        } else {
+            this.dataService.validateToolNumber(toolNum, skillsToEmpList, gageValidate).then(result => {
+                deferred.resolve({
+                    validated: result.data.validated,
+                    message: result.data.message,
+                    askToContinue: result.data.askToContinue,
+                    toolNumDesc: result.data.toolNumDesc
+                });
             });
         }
         return deferred.promise;
     }
 
-    appendStandardRemarkModalValue(standardRemarkAttachSettings, resultAttachSettings, resultAttachmentGrp){
-            var copyAttachmentsDTO = {
-                copyFromAttachmentDTO: {},
-                copyToAttachmentDTO: {}
-            };
-            
-            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = standardRemarkAttachSettings.moduleType;
-            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
-            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = standardRemarkAttachSettings.businessUnit;
-            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = standardRemarkAttachSettings.attachmentGrp;
-            
-            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = resultAttachSettings.moduleType;
-            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
-            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = resultAttachSettings.businessUnit;
-            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = resultAttachSettings.attachmentGrp;
-            
-            this.dataService.copyAttachments(copyAttachmentsDTO)
-                .then(result => {
-                    resultAttachmentGrp = result.data;
-                    resultAttachSettings.attachmentGrp = result.data;
-                });
+    appendStandardRemarkModalValue(standardRemarkAttachSettings, resultAttachSettings, resultAttachmentGrp) {
+        var copyAttachmentsDTO = {
+            copyFromAttachmentDTO: {},
+            copyToAttachmentDTO: {}
+        };
+
+        copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = standardRemarkAttachSettings.moduleType;
+        copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+        copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = standardRemarkAttachSettings.businessUnit;
+        copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = standardRemarkAttachSettings.attachmentGrp;
+
+        copyAttachmentsDTO.copyToAttachmentDTO.moduleType = resultAttachSettings.moduleType;
+        copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+        copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = resultAttachSettings.businessUnit;
+        copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = resultAttachSettings.attachmentGrp;
+
+        this.dataService.copyAttachments(copyAttachmentsDTO)
+            .then(result => {
+                resultAttachmentGrp = result.data;
+                resultAttachSettings.attachmentGrp = result.data;
+            });
     }
 
     getSerialReworkOrScrap(qryParms) {
         var deferred = this.$q.defer();
         this.dataService.getSerialReworkOrScrap(qryParms).then(result => {
-        deferred.resolve({ComponentParts: result.data});
+            deferred.resolve({ ComponentParts: result.data });
         });
         return deferred.promise;
     }
 
-    getSupplierFromReceiver (params){
+    getSupplierFromReceiver(params) {
         return this.dataService.getSupplierFromReceiver(params).then(result => result.data);
     }
-    getSupplierSiteCodes (params){
+    getSupplierSiteCodes(params) {
         return this.dataService.getSupplierSiteCodes(params).then(result => result.data);
     }
 
     getSerialRework(qryParams) {
-        return this.dataService.getSerialRework(qryParams).then(result => result.data);        
+        return this.dataService.getSerialRework(qryParams).then(result => result.data);
     }
     getSerialScrap(qryParams) {
         return this.dataService.getSerialScrap(qryParams).then(result => result.data);
@@ -287,14 +288,13 @@ class testInspectCreateService {
     }
 
     getComponentPartFromBOM(qryParams) {
-        return this.dataService. getComponentPartFromBOM(qryParams).then(result => result.data);
-    }   
+        return this.dataService.getComponentPartFromBOM(qryParams).then(result => result.data);
+    }
 
-    validateTestInspect(params){
+    validateTestInspect(params) {
         return this.dataService.validateTestInspect(params);
     }
-    createNCDefectRecord(params)
-    {
+    createNCDefectRecord(params) {
         return {
             critCode: null,
             critSN: null,
@@ -314,7 +314,148 @@ class testInspectCreateService {
             refDesignator: params.refDesignator,
         };
     }
+    
+    //******************************************************************************************************
+    // misc functions from controller
+    defectToCase(item) {
+        if (item.refDesignator) {
+            item.refDesignator = item.refDesignator.toUpperCase();
+        }
+        if (item.partNumber) {
+            item.partNumber = item.partNumber.toUpperCase();
+        }
+        if (item.serialNumber) {
+            item.serialNumber = item.serialNumber.toUpperCase();
+        }
+        if (item.lotCode) {
+            item.lotCode = item.lotCode.toUpperCase();
+        }
+        if (item.heatCode) {
+            item.heatCode = item.heatCode.toUpperCase();
+        }
+        if (item.dateCode) {
+            item.dateCode = item.dateCode.toUpperCase();
+        }
+        if (item.supplier) {
+            item.supplier = item.supplier.toUpperCase();
+        }
+        if (item.traceCode) {
+            item.traceCode = item.traceCode.toUpperCase();
+        }
+        if (item.siteCode) {
+            item.siteCode = item.siteCode.toUpperCase();
+        }
+        if (item.operatorResponsible) {
+            item.operatorResponsible = item.operatorResponsible.toLowerCase();
+        }
+    }
+    // end  misc functions from controller
+    //******************************************************************************************************
+    // controller init functions
 
+    getAttachSettings() {
+        return {
+            instructionAttachSettings: {
+                isViewOnly: true,
+                moduleType: "SN",
+                canInsertAttachment: false,
+                maxAttachmentSize: 0,
+                allowProprietary: false,
+                canShowProprietary: false,
+                businessUnit: "",
+                attachmentGrp: 0,
+                viewingDoc: false
+            },
+            resultAttachSettings: {
+                isViewOnly: false,
+                moduleType: "SN",
+                canInsertAttachment: false,
+                maxAttachmentSize: 0,
+                allowProprietary: false,
+                canShowProprietary: false,
+                businessUnit: "",
+                attachmentGrp: 0,
+                viewingDoc: false
+            },
+            standardRemarkAttachSettings: {
+                isViewOnly: true,
+                moduleType: "G",
+                canInsertAttachment: false,
+                maxAttachmentSize: 0,
+                allowProprietary: false,
+                canShowProprietary: false,
+                businessUnit: "",
+                attachmentGrp: 0,
+                viewingDoc: false
+            }
+        };
+    }
+    getValidationOjbect() {
+        return {
+            inspPartRev: {
+                required: true,
+                invalid: false,
+                tooltip: ""
+            },
+            comPartNumber: {
+                required: true,
+                invalid: false,
+                tooltip: ""
+            },
+            comSupplier: {
+                required: false,
+                invalid: false,
+                tooltip: ""
+            },
+            comRefDes: {
+                required: true,
+                invalid: false,
+                tooltip: ""
+            },
+            defCode: {
+                required: false,
+                invalid: false,
+                tooltip: ""
+            }
+        }
+    }
+    getMiscObjects() {
+        // for the single Defect
+        return {
+            componentDetails: {
+                partNumber: null,
+                serialNumber: null,
+                refDesignator: null,
+                dateCode: null,
+                heatCode: null,
+                lotCode: null,
+                traceCode: null,
+                supplier: null,
+                siteCode: null,
+                operatorResponsible: null
+            },
+            // for multiple defect table
+            componentItem: {
+                defectCode: 0,
+                defectQty: null,
+                refDesignator: null,
+                partNumber: null,
+                ncRequired: null,
+                failChainRequired: null,
+                serialNumber: null,
+                lotCode: null,
+                heatCode: null,
+                dateCode: null
+            },
+            toolNumEntry: {
+                toolNumDesc: "",
+                toolNum: "",
+                toolBeingValidated: false
+            }
+        };
+    }
+    // End controller init functions
+    //******************************************************************************************
     static factory(dataService, $q) {
         return new testInspectCreateService(dataService, $q);
     }
