@@ -479,7 +479,7 @@ class AppController extends ComponentController {
              this.dataService.changePassword(userInfo).then(result =>{
                  let message = result.data.message;
                  console.log(message);
-                 if(message == "Success"){
+                 if(message == "SUCCESS"){
                      this.frcPasswordChange = false;
                      angular.element('#changePassword').modal('hide');
                      angular.element('#successUpdate').modal('show');
