@@ -414,4 +414,15 @@ public class SnProcDAO extends BaseDAO {
         }
     }
     
+    public SnTransHist getSnTransHistWithoutFailChain(long snsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnTransHist.class);
+        cr.add(Restrictions.eq("snsn", snsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.or(Restrictions.isNull("failureParent"), Restrictions.eq("failureParent", 0L)));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        SnTransHist hist = (SnTransHist) cr.uniqueResult();
+        return hist;
+    }
+
 }

@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.util.ArrayList;
@@ -125,4 +126,17 @@ public class UserDAO extends BaseDAO {
         String response = (String)query.uniqueResult();
         return response;
     }
+    
+    public String getPersonnelId(String loginId){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnel.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("RStatus", 'A'));
+        TmPersonnel personnel = (TmPersonnel) cr.uniqueResult();
+        if(personnel == null){
+            return "";
+        }
+        return personnel.getPersonnelId();
+    }
+
 }
