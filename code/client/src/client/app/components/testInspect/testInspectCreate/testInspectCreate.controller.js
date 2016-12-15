@@ -11,6 +11,7 @@ class TestInspectCreateController extends TestInspectController {
         this.$compile = $compile;
         this.$state = $state;
         this.domain = testInspectDomain;
+        this.entryStateParams = $stateParams.data;
 
         this.dataService = dataService;
         this.service = testCreateService;
@@ -181,7 +182,7 @@ class TestInspectCreateController extends TestInspectController {
 
     activate() {
         super.activate();
-        this.service.getTestInspectCreateSetup(this.domain).then(data => { this.thenSetupData(data) });
+        this.service.getTestInspectCreateSetup(this.domain, this.entryStateParams).then(data => { this.thenSetupData(data) });
         this.userData = this.dataService.getUser().getUserData();
         this.getStandardRemarkGridAndData();
         this.setupAttachBars(this.resultAttachSettings);
@@ -227,7 +228,16 @@ class TestInspectCreateController extends TestInspectController {
         this.setupRedborders();
         this.instructionAttachSettings.attachmentGrp = this.dataObject.attachmentGrp;
         this.setupAttachBars(this.instructionAttachSettings);
-
+        if (this.dataObject.ncsn) {
+            if (this.dataObject.ncsn == 0 && (!this.isMultiple)) {
+                this.warningMessage = `The Test/Inspection record requires that a Nonconformance be created. \n 
+                                       Please create a Nonconformance for this Test/Inspection.`
+                angular.element('#warningMess').modal('show');
+            }
+            if (this.dataObject.ncsn > 0) {
+                this.okButtonClick();
+            }
+        }
     }
 
     initSerialNumbersPopup(data){
@@ -610,14 +620,14 @@ class TestInspectCreateController extends TestInspectController {
 
     //******************************************************************************************
     // NC Create Functions
-    navigateToCreateNC(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData){
-            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData };
-            $log.info('navigateToCreateNC', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData]);
+    navigateToCreateNC(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState){
+            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData, fromState };
+            $log.info('navigateToCreateNC', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState]);
             this.$state.go('app.nonconformance.nccreate', params);
     }
-    navigateToQtySelect(nonconformanceListDto, ipStateData) {
-            $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData]);
-            this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData });
+    navigateToQtySelect(nonconformanceListDto, ipStateData, fromState) {
+            $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData, fromState]);
+            this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData, fromState });
     }
     doCreateNC(){
         var traceableElements = [];
@@ -678,9 +688,9 @@ class TestInspectCreateController extends TestInspectController {
                 defects: defects
         }
         if (this.isSerialized){
-            this.navigateToCreateNC(null, nonconformanceListDto, null, null);
+            this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.testinspect.testinspectcreate');
         } else {
-            this.navigateToQtySelect(nonconformanceListDto, null);
+            this.navigateToQtySelect(nonconformanceListDto, null, 'app.testinspect.testinspectcreate');
         }
     }
     createNC(){
