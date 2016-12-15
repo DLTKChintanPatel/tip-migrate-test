@@ -984,16 +984,7 @@ class TestInspectCreateController extends TestInspectController {
             }            
         });
     }
-    rowUpdating(e) {
-        if ( this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
-            if((e.newData.partNumber) && (!e.newData.refDesignator) && (!e.oldData.refDesignator)) {
-                this.setGridRefDesFromBOM(e);
-            }
-            if ((e.newData.refDesignator) && (!e.newData.partNumber) && (!e.oldData.partNumber)) {
-                this.setGridPartFromBOM(e);
-            }
-        }
-    }
+    // end of BOM
 
     //******************************************************************************
     // Record Tools events/functions
