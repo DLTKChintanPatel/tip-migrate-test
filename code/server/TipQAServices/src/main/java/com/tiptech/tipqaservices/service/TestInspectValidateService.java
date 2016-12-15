@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
@@ -555,12 +556,12 @@ public class TestInspectValidateService{
     }
     
     public Long getOpCodeRevision(TestInspectValidationRequestDTO requestDTO){
-        Long iOpCodeRevision = Long.valueOf(1);
+        Long iOpCodeRevision = (long) 1;
         if((requestDTO.getWorkOrder() != null) && (requestDTO.getOperationCode() != null) && (requestDTO.getStepOrder() != null && !"0".equals(Long.toString(requestDTO.getStepOrder()))) && (requestDTO.getStepOrderSub() != null && !"0".equals(Long.toString(requestDTO.getStepOrderSub())))){
-            Long woOpStepOpcodeRevision = workOrderDAO.getGWorkOrderOperationStep(requestDTO.getWorkOrder(), requestDTO.getOperationCode(), requestDTO.getStepOrder().toString(), requestDTO.getStepOrderSub().toString(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+            GWorkOrderOperationSteps woOpStepOpcodeRevision = workOrderDAO.getGWorkOrderOperationStep(requestDTO.getWorkOrder(), requestDTO.getOperationCode(), requestDTO.getStepOrder().toString(), requestDTO.getStepOrderSub().toString(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
 
             if(woOpStepOpcodeRevision != null){
-                iOpCodeRevision = woOpStepOpcodeRevision;
+                iOpCodeRevision = woOpStepOpcodeRevision.getRouteRev();
             }
         }
         return iOpCodeRevision;

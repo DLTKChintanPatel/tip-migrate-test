@@ -55,6 +55,48 @@ public class GWorkOrderOperationSteps  implements java.io.Serializable {
     public GWorkOrderOperationSteps() {
     }
 
+    public GWorkOrderOperationSteps(Object[] queryResponse) {
+        this.GWorkOrderOperStepsPk = (long)queryResponse[0];
+        this.workOrder = (String)queryResponse[1];
+        this.stepSn = (long)queryResponse[2];
+        this.groupId = (long)queryResponse[3];
+        this.routeRev = (long)queryResponse[4];
+        this.operationCode = (String)queryResponse[5];
+        this.stepOrder = (long)queryResponse[6];
+        this.altOperation = (String)queryResponse[7];
+        this.operationHours = (BigDecimal)queryResponse[8];
+        this.businessUnit = (String)queryResponse[9];
+        this.workCenter = (String)queryResponse[10];
+        this.operationStatus = (String)queryResponse[12];
+        this.deptCode = (String)queryResponse[13];
+        this.reworkType = (String)queryResponse[14];
+        this.processCode = (String)queryResponse[15];
+        this.toolNum = (String)queryResponse[16];
+        this.priorityOverrideType = (String)queryResponse[17];
+        this.skillLevel = (String)queryResponse[18];
+        this.launchExternalType = (String)queryResponse[19];
+        this.stepOrderDesc = (String)queryResponse[20];
+        this.RStatus = (String)queryResponse[21];
+        this.whoModifiedStep = (String)queryResponse[22];
+        this.dateModifiedStep = (Date)queryResponse[23];
+        this.hostMrpType = (String)queryResponse[24];
+        this.hostOrganization = (String)queryResponse[25];
+        this.hostLastImportDate = (Date)queryResponse[26];
+        this.hostItemid = (long)queryResponse[27];
+        this.stepOrderSub = (long)queryResponse[28];
+        this.fromHost = (String)queryResponse[29];
+        this.reworkStep = (String)queryResponse[30];
+        this.stepOrderMtsn = (long)queryResponse[31];
+        this.stepOrderAttachmentGrp = (long)queryResponse[32];
+        this.opControlInspection = (String)queryResponse[33];
+        this.opControlManufacturing = (String)queryResponse[34];
+        this.opControlOsp = (String)queryResponse[35];
+        this.qtyAccepted = (BigDecimal)queryResponse[36];
+        this.qtyScrap = (BigDecimal)queryResponse[37];
+        this.qtyNcr = (BigDecimal)queryResponse[38];
+        this.qtyMfg = (BigDecimal)queryResponse[39];
+        this.opcodeRevision = (long)queryResponse[40];
+    }
 	
     public GWorkOrderOperationSteps(long GWorkOrderOperStepsPk, String workOrder, long stepSn, long groupId, long routeRev, String operationCode, long stepOrder, String altOperation, String businessUnit, String operationStatus, String launchExternalType, String RStatus, long hostItemid, long stepOrderSub, String fromHost, String reworkStep, long stepOrderMtsn, long stepOrderAttachmentGrp, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision) {
         this.GWorkOrderOperStepsPk = GWorkOrderOperStepsPk;

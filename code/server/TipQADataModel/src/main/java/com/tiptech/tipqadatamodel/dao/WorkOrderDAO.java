@@ -5,8 +5,10 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
@@ -41,25 +43,75 @@ public class WorkOrderDAO extends BaseDAO {
         return gWorkOrderOperationStepsList;
     }
 
-    public Long getGWorkOrderOperationStep(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String masterBusinessUnit) {
-        Long response = null;
+    public GWorkOrderOperationSteps getGWorkOrderOperationStep(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String masterBusinessUnit) {
+        GWorkOrderOperationSteps response;
         Session session = sessionFactory.getCurrentSession();
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(masterBusinessUnit);
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("Select * \n");
+        sql.append("from G_WORK_ORDER_OPERATION_STEPS \n");
+        sql.append("where STEP_SN = ( \n");
+        sql.append("  Select Max(STEP_SN) \n");
+        sql.append("  from G_WORK_ORDER_OPERATION_STEPS \n");
+        sql.append("  where (WORK_ORDER = :workOrder) \n");
+        sql.append("  and (OPERATION_CODE = :operation) \n");
+        sql.append("  and (STEP_ORDER = :stepOrder) \n");
+        sql.append("  and (STEP_ORDER_SUB = :stepOrderSub) \n");
+        sql.append("  and business_unit in (:businessUnit, :masterBusinessUnit) \n");
+        sql.append("  ) \n");
+        sql.append("and business_unit in (:businessUnit, :masterBusinessUnit) \n");
         
-        Criteria cr = session.createCriteria(GWorkOrderOperationSteps.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.eq("stepOrder", Long.parseLong(stepOrder)));
-        cr.add(Restrictions.eq("stepOrderSub", Long.parseLong(stepOrderSub)));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.addOrder(Order.desc("routeRev"));
-        List queryResponse = cr.list();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("operation", operationCode);
+        query.setParameter("stepOrder", Long.parseLong(stepOrder));
+        query.setParameter("stepOrderSub", Long.parseLong(stepOrderSub));
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
         
-        if (!queryResponse.isEmpty()){
-            response = ((GWorkOrderOperationSteps)queryResponse.get(0)).getRouteRev();
-        }
+        Object[] queryResponse = (Object[])query.uniqueResult();
+        response = new GWorkOrderOperationSteps(queryResponse);
+        
         return response;
+    }
+    
+    public void saveGWorkOrders(GWorkOrders gWorkOrders) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gWorkOrders);
+            tx.commit();
+            session.close();
+            
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveGWorkOrderOperationSteps(GWorkOrderOperationSteps gWorkOrderOperationSteps){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gWorkOrderOperationSteps);
+            tx.commit();
+            session.close();
+            
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }

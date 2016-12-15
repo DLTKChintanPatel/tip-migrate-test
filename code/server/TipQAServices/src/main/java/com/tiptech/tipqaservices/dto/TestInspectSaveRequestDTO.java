@@ -2,6 +2,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.SnDefectPopupDTO;
+import java.math.BigDecimal;
 import java.util.List;
 
 public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
@@ -13,6 +14,7 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
     private OperationCustomPopupDTO operationCustomPopupDTO;
     private SnDefectPopupDTO snDefectPopupDTO;
     private List<String> toolNum;
+    private BigDecimal inspectionQty;
 
     public String getLoginId() {
         return loginId;
@@ -68,6 +70,14 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
 
     public void setToolNum(List<String> toolNum) {
         this.toolNum = toolNum;
+    }
+
+    public BigDecimal getInspectionQty() {
+        return inspectionQty;
+    }
+
+    public void setInspectionQty(BigDecimal inspectionQty) {
+        this.inspectionQty = inspectionQty;
     }
 
 }
