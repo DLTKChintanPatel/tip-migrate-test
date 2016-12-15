@@ -1377,7 +1377,9 @@ public class NonconformanceService {
             ncline.setDefectLocation(defect.getDefectLocation());
             ncline.setModLinkFrom(defect.getModLinkFrom());
             ncline.setModLinkSn(defect.getModLinkSn());
-            
+            ncline.setDispPn(defect.getComponentPart());
+            ncline.setDispPnSn(defect.getComponentSerial());
+            ncline.setReferenceDesignator(defect.getRefDesignator());
             nclines.add(ncline);
         }
 
