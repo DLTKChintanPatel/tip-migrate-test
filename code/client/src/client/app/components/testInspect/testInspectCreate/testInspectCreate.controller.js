@@ -28,7 +28,6 @@ class TestInspectCreateController extends TestInspectController {
     }
     initShowHideFlags() {
         //Show/Hide flags
-        this.showFailureBox = false;
         this.showCustom = false;
         this.showTestInspection = true;
         this.showImgPlus = false;
@@ -132,6 +131,7 @@ class TestInspectCreateController extends TestInspectController {
         this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
         this.disableRetestCheckbox = data.snSetup.setRetstReinspct === "F" && data.snSetup.alwRetstReinspct === "T";
         this.partNumber = data.gWorkOrders.partNumber;
+        this.orderNum = this.dataService.getUser().getUserData().orderNum;
         this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" ||
             this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
         this.setStandardButton();
@@ -412,9 +412,25 @@ class TestInspectCreateController extends TestInspectController {
         $log.info("navToTCDetail");
         this.launchTcDetail();
     }
+    getDefectsForceFailChain(){
+        if (this.isMultiple){
+            return this.dataObject.component.some(item => item.failChainRequired);
+        } else {
+            let tempCode =  angular.fromJson(this.dataObject.selectedDefectCode);
+            return tempCode.forceFailChain === 'T';
+        }
+    }
 
     //******************************************************************************************
     // NC Create Functions
+    getDefectsForceNC(){
+        if (this.isMultiple){
+            return this.dataObject.component.some(item => item.ncRequired);
+        } else {
+            let tempCode =  angular.fromJson(this.dataObject.selectedDefectCode);
+            return tempCode.forceNcCreation === 'T';
+        }
+    }
     navigateToCreateNC(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState){
             var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData, fromState };
             $log.info('navigateToCreateNC', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState]);
@@ -489,25 +505,7 @@ class TestInspectCreateController extends TestInspectController {
         }
     }
     createNC(){
-        let componentArr = this.dataObject.component;
-        if (!this.isMultiple){
-            componentArr = [this.componentDetails];
-        }
-        let params = {
-            selectedSerials: this.dataObject.selectedSerials,
-            components: componentArr,
-            workOrder: this.userData.orderNum,
-            operationCode: this.userData.operation,
-            stepOrder: this.userData.stepOrder,
-            stepOrderSub: this.userData.subStepOrder,
-            businessUnit: this.userData.businessUnit,
-            masterBusinessUnit: this.userData.masterBusinessUnit,
-            retestInsp: this.isRetest,
-            partNumber: this.dataObject.gWorkOrders.partRevision,
-            isPass: this.dataObject.isPass,
-            inspectionPartRev: this.dataObject.inspPartRevision,
-            toolNums: this.dataObject.toolUsageData
-        }
+        let params = this.setBaseParams();
 
         this.service.validateTestInspect(params).then(validRtn => {
             if (!validRtn.data.validated) {
@@ -529,12 +527,85 @@ class TestInspectCreateController extends TestInspectController {
     }
     // End NC Create Functions
     //******************************************************************************************
+    setBaseParams(){
+        let componentArr = this.dataObject.component;
+        if (!this.isMultiple){
+            componentArr = [this.componentDetails];
+        }
+        return {
+            selectedSerials: this.dataObject.selectedSerials,
+            components: componentArr,
+            workOrder: this.orderNum,
+            operationCode: this.userData.operation,
+            stepOrder: this.userData.stepOrder,
+            stepOrderSub: this.userData.subStepOrder,
+            businessUnit: this.userData.businessUnit,
+            masterBusinessUnit: this.userData.masterBusinessUnit,
+            retestInsp: this.isRetest,
+            partNumber: this.partNumber,
+            isPass: this.dataObject.isPass,
+            inspectionPartRev: this.dataObject.inspPartRevision,
+            toolNums: this.dataObject.toolUsageData
+        };
+    }
+    doTestInspectComplete(){
+        let decimalFields = [];
+        let stringFields = [];
+        if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.numericFields) {
+            decimalFields = this.dataObject.operationCustomPopup.numericFields.map(item => {item.value;});
+        }
+        if (result.data.operationCustomPopup && result.data.operationCustomPopup.textFields) {
+            stringFields = this.dataObject.operationCustomPopup.textFields.map(item => {item.value;});
+        }
+        
+        let customPopupData = {
+                decimalFields: decimalFields,
+                stringFields: stringFields
+            };
+        
+        let needsFailChain = (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 1 && this.getDefectsForceFailChain())
+        
+        let params = this.setBaseParams();
+        let extendParms = {
+            isFailChain: this.dataObject.isFailChain,
+            needsFailChain: needsFailChain,
+            failureSn: this.dataObject.failureSn,
+            failureGrouping: this.dataObject.failureGrouping,
+            loginId: this.dataService.getUser().getLoginId(),
+            ncsn: this.dataObject.ncsn,
+            workCenter: "",
+            specialInstructions: this.dataObject.snSpecialInstructionText,
+            attachmentGrp: this.dataObject.resultAttachmentGrp,
+            isAttachmentRevised: (this.dataObject.resultAttachmentGrp > 0),
+            resultsMemo: this.dataObject.resultRemarks,
+            operationCustomPopupDTO: customPopupData,
+            snDefectPopupDTO: dataObject.tIPopup,
+            inspectionQty: this.inspQty
+        }
+        params = angular.merge(params, extendParmss);
 
+        this.saveTestInspect(params);
+    }
     okButtonClick() {
         $log.info("okButtonClick");
-        //debugger;
-        this.dataObject;
-        //TODO validation etc
+        let params = this.setBaseParams();
+        
+        this.service.validateTestInspect(params).then(validRtn => {
+            if (validRtn.createNc || this.getDefectsForceNC()){
+                this.doCreate();
+            } else if (!validRtn.data.validated) {
+                this.warningMessage = validRtn.data.message;
+                angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
+                angular.element('#warningMess').modal('show');
+            } else if (validRtn.data.validated && validRtn.data.askToContinue) {
+                this.warningMessage = validRtn.data.message;
+                this.modalYesEvent = this.doTestInspectComplete;
+                angular.element('#warningMessYesNo').modal('show');
+            } else {
+                this.doTestInspectComplete();
+            }
+        });
+
         this.navBack();
     }
     
@@ -698,7 +769,7 @@ class TestInspectCreateController extends TestInspectController {
         this.allSelected = this.serialNumberList.every(element => element.Selected);
     }
     setRetestReinspect(serials) {
-        this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject.gWorkOrders.partNumber).then(result => {
+        this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.partNumber).then(result => {
                 this.isRetest = result;
             });
     }
@@ -753,7 +824,7 @@ class TestInspectCreateController extends TestInspectController {
             && (!this.componentDetails.refDesignator)
             && (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
             let qryParams = {
-                partNumber: this.dataObject.gWorkOrders.partNumber.toUpperCase(),
+                partNumber: this.partNumber.toUpperCase(),
                 component: this.componentDetails.partNumber.toUpperCase(),
                 businessUnit: this.dataService.getUser().getUserData().businessUnit
             };
@@ -784,7 +855,7 @@ class TestInspectCreateController extends TestInspectController {
     }
     componentPartRevModalSubmit() {
         $log.info("componentPartRevModalSubmit");
-        this.service.componentPartRevModalSubmit(this.partRevGrid(), this.dataObject.gWorkOrders.partNumber, this.componentDetails.refDesignator).then( data => {
+        this.service.componentPartRevModalSubmit(this.partRevGrid(), this.partNumber, this.componentDetails.refDesignator).then( data => {
             this.componentDetails.partNumber = data;
         });
         angular.element('#tiBomPartRevision').modal('hide');         
@@ -806,7 +877,7 @@ class TestInspectCreateController extends TestInspectController {
             (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
             let qryParams = {
                 serialnum: this.serialNumberList && this.serialNumberList.length === 0 ? '' : this.serialNumberList[0].SerialNumber,
-                partNumber: this.dataObject.gWorkOrders.partNumber.toUpperCase(),
+                partNumber: this.partNumber.toUpperCase(),
                 partRev: '',
                 businessUnit: this.dataService.getUser().getUserData().businessUnit,
                 refDesignator: this.componentDetails.refDesignator.toUpperCase()
@@ -833,7 +904,7 @@ class TestInspectCreateController extends TestInspectController {
     }
     setGridRefDesFromBOM(e) {
         let qryParams = {
-            partNumber: this.dataObject.gWorkOrders.partNumber,
+            partNumber: this.partNumber,
             component: e.row.data.partNumber.toUpperCase(),
             businessUnit: this.dataService.getUser().getUserData().businessUnit
         }
@@ -855,7 +926,7 @@ class TestInspectCreateController extends TestInspectController {
         if (e.row.data.refDesignator) {
             let qryParams = {
                 serialnum: this.serialNumberList && this.serialNumberList.length === 0 ? '' : this.serialNumberList[0].SerialNumber,
-                partNumber: this.dataObject.gWorkOrders.partNumber,
+                partNumber: this.partNumber,
                 partRev: '',
                 businessUnit: this.dataService.getUser().getUserData().businessUnit,
                 refDesignator: e.row.data.refDesignator.toUpperCase()

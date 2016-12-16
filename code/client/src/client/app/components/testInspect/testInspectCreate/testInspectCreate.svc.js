@@ -24,6 +24,9 @@ class testInspectCreateService {
                 result.data.resultRemarks = '';
                 result.data.component = [];
                 result.data.componentDetails = null;
+                result.data.failureSn = 0; 
+                result.data.failureGrouping = 0;
+                result.data.isFailChain = false;
                 result.data.inspPartRevision = null;
                 result.data.toolUsageData = [];
                 let blankItem = { defectCode: null, defLongDesc: null };
@@ -398,6 +401,9 @@ class testInspectCreateService {
             componentSerial: params.serialNumber,
             refDesignator: params.refDesignator,
         };
+    }
+    saveTestInspect(params){
+        this.dataService.saveTestInspect(params);
     }
     
     //******************************************************************************************************
