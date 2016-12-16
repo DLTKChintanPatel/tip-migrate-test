@@ -13,7 +13,6 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
     private List<SpecInstructionsDTO> specialInstructions;
     private OperationCustomPopupDTO operationCustomPopupDTO;
     private SnDefectPopupDTO snDefectPopupDTO;
-    private List<String> toolNum;
     private BigDecimal inspectionQty;
     private long attachmentGrp;
     private boolean isAttachmentRevised;
@@ -65,14 +64,6 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
 
     public void setSnDefectPopupDTO(SnDefectPopupDTO snDefectPopupDTO) {
         this.snDefectPopupDTO = snDefectPopupDTO;
-    }
-
-    public List<String> getToolNum() {
-        return toolNum;
-    }
-
-    public void setToolNum(List<String> toolNum) {
-        this.toolNum = toolNum;
     }
 
     public BigDecimal getInspectionQty() {

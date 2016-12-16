@@ -13,14 +13,10 @@ import com.tiptech.tipqadatamodel.dao.TestInspectDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
-import com.tiptech.tipqadatamodel.domain.SnCustomPopup;
-import com.tiptech.tipqadatamodel.domain.SnDefectPopup;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SnDefectPopupDTO;
 import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
@@ -30,7 +26,6 @@ import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCustomPopup;
-import com.tiptech.tipqaservices.dto.OperationCustomPopupDTO;
 import com.tiptech.tipqaservices.dto.OperationCustomPopupField;
 import com.tiptech.tipqaservices.dto.SerialReworkRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkResponseDTO;
@@ -381,62 +376,5 @@ public class TestInspectService {
         response.setSerialNums(scrappedSerials);
         return response;
     }
-    
-    public void saveOperationCustomPopup(long snsn, String businessUnit, OperationCustomPopupDTO popupDTO){
-        SnCustomPopup customPopup = new SnCustomPopup();
-        customPopup.setSnsn(snsn);
-        customPopup.setBusinessUnit(businessUnit);
-        if(popupDTO.getDecimalFields().size() == 10){
-            customPopup.setField1(popupDTO.getDecimalFields().get(0));
-            customPopup.setField2(popupDTO.getDecimalFields().get(1));
-            customPopup.setField3(popupDTO.getDecimalFields().get(2));
-            customPopup.setField4(popupDTO.getDecimalFields().get(3));
-            customPopup.setField5(popupDTO.getDecimalFields().get(4));
-            customPopup.setField6(popupDTO.getDecimalFields().get(5));
-            customPopup.setField7(popupDTO.getDecimalFields().get(6));
-            customPopup.setField8(popupDTO.getDecimalFields().get(7));
-            customPopup.setField9(popupDTO.getDecimalFields().get(8));
-            customPopup.setField10(popupDTO.getDecimalFields().get(9));
-        }
-        if(popupDTO.getStringFields().size() == 10){
-            customPopup.setField11(popupDTO.getStringFields().get(0));
-            customPopup.setField12(popupDTO.getStringFields().get(1));
-            customPopup.setField13(popupDTO.getStringFields().get(2));
-            customPopup.setField14(popupDTO.getStringFields().get(3));
-            customPopup.setField15(popupDTO.getStringFields().get(4));
-            customPopup.setField16(popupDTO.getStringFields().get(5));
-            customPopup.setField17(popupDTO.getStringFields().get(6));
-            customPopup.setField18(popupDTO.getStringFields().get(7));
-            customPopup.setField19(popupDTO.getStringFields().get(8));
-            customPopup.setField20(popupDTO.getStringFields().get(9));
-        }
-    }
-    
-    public void saveSnDefectPopup(long snsn, String businessUnit, SnDefectPopupDTO popupDTO){
-        SnDefectPopup snDefectPopup = new SnDefectPopup();
-        long mtsn = memoService.saveMemo("SN", businessUnit, popupDTO.getNotes(), 0L);
-        snDefectPopup.setNotesMtsn(mtsn);
-        snDefectPopup.setSnsn(snsn);
-        snDefectPopup.setBusinessUnit(businessUnit);
-        snDefectPopup.setChamber(popupDTO.getChamber());
-        snDefectPopup.setChannel(popupDTO.getChannel());
-        snDefectPopup.setCycle(popupDTO.getCycle());
-        snDefectPopup.setStation(popupDTO.getStation());
-        snDefectPopup.setSystem(popupDTO.getSystem());
-        snDefectPopup.setTemp(popupDTO.getTemp());
-        snDefectPopup.setTestSet(popupDTO.getTestSet());
-        snDefectPopup.setVib(popupDTO.getVib());
-        snDefectPopup.setVoltage(popupDTO.getVoltage());
-    }
-        
-    public void saveSnTransSpecInstRel(long snsn, long snrev, String businessUnit, List<SpecInstructionsDTO> specialInstructions){
-        SnTransSpecInstRel snTransSpecInstRel = new SnTransSpecInstRel();
-        for (SpecInstructionsDTO dto : specialInstructions){
-             snTransSpecInstRel.setSnsn(snsn);
-             snTransSpecInstRel.setSnrev(snrev);
-             snTransSpecInstRel.setBusinessUnit(businessUnit);
-             snTransSpecInstRel.setSpecInstSn(dto.getSpecInstSn());
-             snTransSpecInstRel.setSpecInstRev(dto.getSpecInstRev());
-        }    
-    }
+
 }
