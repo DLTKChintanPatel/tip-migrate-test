@@ -217,35 +217,35 @@ public class GHostTransDisp  implements java.io.Serializable {
         this.ncsn = ncsn;
     }
 
-    public Long getgHostTransPk() {
+    public Long getGHostTransPk() {
         return gHostTransPk;
     }
 
-    public void setgHostTransPk(Long gHostTransPk) {
+    public void setGHostTransPk(Long gHostTransPk) {
         this.gHostTransPk = gHostTransPk;
     }
 
-    public Date getdateModified() {
+    public Date getDateModified() {
         return dateModified;
     }
 
-    public void setdateModified(Date dateModified) {
+    public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
     }
     
-    public String getheatCode() {
+    public String getHeatCode() {
         return heatCode;
     }
 
-    public void setheatCode(String heatCode) {
+    public void setHeatCode(String heatCode) {
         this.heatCode = heatCode;
     }
     
-    public Long getinspId() {
+    public Long getInspId() {
         return inspId;
     }
 
-    public void setinspId(Long inspId) {
+    public void setInspId(Long inspId) {
         this.inspId = inspId;
     }
 }

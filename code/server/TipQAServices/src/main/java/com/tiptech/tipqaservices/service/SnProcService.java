@@ -544,8 +544,8 @@ public class SnProcService {
             gHostTransDisp.setDisposition("A");
         }
         gHostTransDisp.setQuantity(new BigDecimal(1L));
-        gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
-        gHostTransDisp.setgHostTransPk(gHostTransPk);
+        gHostTransDisp.setDateModified(dateUtils.getCurrentSQLDate());
+        gHostTransDisp.setGHostTransPk(gHostTransPk);
         logger.log(Level.DEBUG, "save gHostTransDisp data");
         inspectionDAO.saveGHostTransDisp(gHostTransDisp);
     }
