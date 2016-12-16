@@ -45,7 +45,10 @@ public class SnProcRequestDTO extends BaseDTO {
     private Boolean accepted;
     private Long dateCodeQuantity;
     private String ncSummary;
-    
+    private long attachmentGrp;
+    private boolean isAttachmentRevised;
+    private String resultsMemo;
+
     public SnProcRequestDTO () {
         this.serialnum = new ArrayList(); 
     }
@@ -316,5 +319,29 @@ public class SnProcRequestDTO extends BaseDTO {
 
     public void setNcSummary(String ncSummary) {
         this.ncSummary = ncSummary;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public boolean isIsAttachmentRevised() {
+        return isAttachmentRevised;
+    }
+
+    public void setIsAttachmentRevised(boolean isAttachmentRevised) {
+        this.isAttachmentRevised = isAttachmentRevised;
+    }
+
+    public String getResultsMemo() {
+        return resultsMemo;
+    }
+
+    public void setResultsMemo(String resultsMemo) {
+        this.resultsMemo = resultsMemo;
     }
 }
