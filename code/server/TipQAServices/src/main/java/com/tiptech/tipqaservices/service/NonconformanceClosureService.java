@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -545,7 +546,7 @@ public class NonconformanceClosureService {
         }
     }
     
-    private void processClosingSN(Nonconform nonconform, String masterBusinessUnit){
+    private void processClosingSN(Nonconform nonconform, String masterBusinessUnit) throws Exception{
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(nonconform.getBusinessUnit());
         if ("F".equals(gBusinessUnit.getActivateOutboundTestInsp())){
             return;
@@ -602,11 +603,86 @@ public class NonconformanceClosureService {
         }
     }
     
-    private void writeSerializedSNOutboundRecord(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit){
+    private void writeSerializedSNOutboundRecord(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit) throws Exception{
+        Long ncsn = nonconform.getNcsn();
+        String businessUnit = nonconform.getBusinessUnit();
         
+        List<Object[]> queryResponse = nonconformanceClosureDAO.getNcClsSerialDisp(businessUnit, masterBusinessUnit, ncsn);
+        
+        if (queryResponse.isEmpty()){
+            return;
+        }
+        
+        long accept = 0;
+        long reject = 0;
+        long scrap = 0;
+        long destroy = 0;
+        for (Object[] row : queryResponse){
+            if (isNull(row[1])) {
+                return;
+            }
+            else if ("A".equals(row[1])){
+                accept++;
+            }
+            else if ("R".equals(row[1])){
+                reject++;
+            }
+            else if ("S".equals(row[1])){
+                scrap++;
+            }
+            else if ("D".equals(row[1])){
+                destroy++;
+            }
+        }
+        
+        saveSnGHostTrans(nonconform, snTransHist, masterBusinessUnit, accept, reject, scrap, destroy);
+        
+        for (Object[] row : queryResponse){
+            GHostTransDisp gHostTransDisp = new GHostTransDisp();
+            gHostTransDisp.setModuleCode("SN");
+            gHostTransDisp.setTranstat("R");
+            gHostTransDisp.setQaOrderNumber(snTransHist.getWorkOrder());
+            gHostTransDisp.setBusinessUnit(snTransHist.getBusinessUnit());
+            gHostTransDisp.setSerialNum((String)row[0]);
+            gHostTransDisp.setDisposition((String)row[1]);
+            gHostTransDisp.setQuantity(new BigDecimal(1L));
+            gHostTransDisp.setDateModified(dateUtils.getCurrentSQLDate());
+            inspectionDAO.saveGHostTransDisp(gHostTransDisp);
+        }
     }
     
-    private void  writeNonSerializedSNOutboundRecord(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit){
+    private void  writeNonSerializedSNOutboundRecord(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit) throws Exception{
+        Long ncsn = nonconform.getNcsn();
+        String businessUnit = nonconform.getBusinessUnit();
         
+        List<Object[]> queryResponse = nonconformanceClosureDAO.getNcClsNonserialDisp(businessUnit, masterBusinessUnit, ncsn);
+        
+        if (queryResponse.isEmpty()){
+            return;
+        }
+        
+        long accept = 0;
+        long reject = 0;
+        long scrap = 0;
+        long destroy = 0;
+        for (Object[] row : queryResponse){
+            if (isNull(row[1]) && (Long)row[0] > 0) {
+                return;
+            }
+            else if ("A".equals(row[1])){
+                accept = accept + (Long)row[0];
+            }
+            else if ("R".equals(row[1])){
+                reject = reject + (Long)row[0];
+            }
+            else if ("S".equals(row[1])){
+                scrap = scrap + (Long)row[0];
+            }
+            else if ("D".equals(row[1])){
+                destroy = destroy + (Long)row[0];
+            }
+        }
+        
+        saveSnGHostTrans(nonconform, snTransHist, masterBusinessUnit, accept, reject, scrap, destroy);
     }
 }

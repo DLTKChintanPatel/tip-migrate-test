@@ -15,6 +15,9 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
     private SnDefectPopupDTO snDefectPopupDTO;
     private List<String> toolNum;
     private BigDecimal inspectionQty;
+    private long attachmentGrp;
+    private boolean isAttachmentRevised;
+    private String resultsMemo;
 
     public String getLoginId() {
         return loginId;
@@ -80,4 +83,27 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
         this.inspectionQty = inspectionQty;
     }
 
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public boolean isIsAttachmentRevised() {
+        return isAttachmentRevised;
+    }
+
+    public void setIsAttachmentRevised(boolean isAttachmentRevised) {
+        this.isAttachmentRevised = isAttachmentRevised;
+    }
+
+    public String getResultsMemo() {
+        return resultsMemo;
+    }
+
+    public void setResultsMemo(String resultsMemo) {
+        this.resultsMemo = resultsMemo;
+    }
 }

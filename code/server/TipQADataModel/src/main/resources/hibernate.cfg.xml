@@ -108,5 +108,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GOperationCustomPopup.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GOperationToSkill.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnTransSpecInstRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/TmPersonnel.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

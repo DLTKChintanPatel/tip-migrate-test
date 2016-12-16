@@ -394,10 +394,8 @@ public class SnProcService {
             Exception exception = new Exception(e);
             throw exception;
         }
-        if(!isNull(responseDTO)){
-            currentSnsn = responseDTO.getSnTransCurrSn();
-            responseDTO.setSnTransHistSn(saveTransHist(currentSnsn, snTransCurr, aRequest));
-        }
+        currentSnsn = responseDTO.getSnTransCurrSn();
+        responseDTO.setSnTransHistSn(saveTransHist(currentSnsn, snTransCurr, aRequest));
         responseDTO.setIsSuccess(true);
         return responseDTO;
     }
@@ -544,8 +542,8 @@ public class SnProcService {
             gHostTransDisp.setDisposition("A");
         }
         gHostTransDisp.setQuantity(new BigDecimal(1L));
-        gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
-        gHostTransDisp.setgHostTransPk(gHostTransPk);
+        gHostTransDisp.setDateModified(dateUtils.getCurrentSQLDate());
+        gHostTransDisp.setGHostTransPk(gHostTransPk);
         logger.log(Level.DEBUG, "save gHostTransDisp data");
         inspectionDAO.saveGHostTransDisp(gHostTransDisp);
     }
@@ -558,6 +556,10 @@ public class SnProcService {
             snTransHist.setDefectnum(aRequest.getDefectCode());
             snTransHist.setDefectQty(aRequest.getDefectQty());
             snTransHist.setRetestInsp(aRequest.getReinspect() ? "T" : "F");
+            snTransHist.setAttachmentGrp(aRequest.getAttachmentGrp());
+            snTransHist.setIsAttachmentRevised(aRequest.isIsAttachmentRevised() ? "T" : "F");
+            long mtsn = memoService.saveMemo("SN", aRequest.getBusinessUnit(), aRequest.getResultsMemo(), 0L);
+            snTransHist.setTransHistMtsn(mtsn);
 
             snProcDAO.saveSnTransHist(snTransHist);
             long histSnsn = snProcDAO.saveSnTransHist(snTransHist);
