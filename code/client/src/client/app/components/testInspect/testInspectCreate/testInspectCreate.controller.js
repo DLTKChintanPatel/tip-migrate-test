@@ -91,7 +91,6 @@ class TestInspectCreateController extends TestInspectController {
         this.toolNumEntry = miscObjects.toolNumEntry;
     }
 
-    
     activate() {
         super.activate();
         this.service.getTestInspectCreateSetup(this.domain, this.entryStateParams).then(data => { this.thenSetupData(data) });
@@ -100,8 +99,8 @@ class TestInspectCreateController extends TestInspectController {
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);
         this.getTIRecordToolsGridSettings();
-        this.tiBOMRefDesGridConfiguration = this.gettiBOMRefDesGridConfiguration();
-        this.tiBOMPartRevGridConfiguration = this.gettiBOMPartRevGridConfiguration();
+        this.tiBOMRefDesGridConfiguration = this.service.gettiBOMRefDesGridConfiguration(this);
+        this.tiBOMPartRevGridConfiguration = this.service.gettiBOMPartRevGridConfiguration(this);
     }
     thenSetupData(data) {
         this.dataObject = data;
@@ -215,87 +214,6 @@ class TestInspectCreateController extends TestInspectController {
                          return this.dataService.setGridLayout(super.getUser(), 'testinspectcreate',e)                    ;
                      }
                  },*/
-            wordWrapEnabled: false
-        };
-        return gridConfiguration;
-    }
-    gettiBOMRefDesGridConfiguration() {
-        $log.info('gettiBOMRefDesGridConfiguration');
-        let gridConfiguration = {
-            bindingOptions: {
-                datasource: 'vm.BOMRefDesList'
-            },
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            selection: { mode: 'single' },
-            rowAlternationEnabled: true,
-            columns: [
-            {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Part Number',
-                dataField: 'llPartNumber'          
-            }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Reference Designator',
-                dataField: 'llRefDesignator'
-            }],       
-            onSelectionChanged: (e) => {
-                this.tiRefDesRowSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0])
-            },     
-            stateStoring: {   
-                 enabled: true,
-                 savingTimeout: 5000,
-                 type: 'custom',
-                 customLoad: () => {
-                     return this.dataService.getGridLayout(super.getUser(), 'tiBOMRefDes')
-                 },
-                 customSave: (e) => {
-                     return this.dataService.setGridLayout(super.getUser(), 'tiBOMRefDes',e)
-                 }
-            },
-            wordWrapEnabled: false
-        };
-        return gridConfiguration;
-    }
-    gettiBOMPartRevGridConfiguration () {
-        $log.info('gettiBOMPartRevGridConfiguration');
-        let gridConfiguration = {
-            bindingOptions: {
-                datasource: 'vm.BOMPartRevList'
-            },
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            selection: { mode: 'single' },
-            rowAlternationEnabled: true,
-            columnAutoWidth: false,
-            columns: [
-            {
-                alignment: 'center',
-                caption: 'Part Number',
-                allowEditing: false,
-                dataField: 'partNumber'                    
-            }, {
-                alignment: 'center',
-                caption: 'Part Rev',
-                allowEditing: false,
-                dataField: 'partRev'                    
-            }],
-            onSelectionChanged: (e) => {
-                this.tiPartRevSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0])
-            },
-            stateStoring: {
-                 enabled: true,
-                 savingTimeout: 5000,
-                 type: 'custom',
-                 customLoad: () => {
-                     return this.dataService.getGridLayout(super.getUser(), 'tiBOMPartRev')
-                 },
-                 customSave: (e) => {
-                     return this.dataService.setGridLayout(super.getUser(), 'tiBOMPartRev',e)
-                 }
-            },
             wordWrapEnabled: false
         };
         return gridConfiguration;
@@ -780,21 +698,9 @@ class TestInspectCreateController extends TestInspectController {
         this.allSelected = this.serialNumberList.every(element => element.Selected);
     }
     setRetestReinspect(serials) {
-        let userData = this.dataService.getUser().getUserData();
-        if (this.dataObject.snSetup.setRetstReinspct === 'T') {
-             let parms = {
-                serialNums: serials,
-                partNumber: this.dataObject.gWorkOrders.partNumber,
-                operation: userData.operation,
-                businessUnit: userData.businessUnit,
-                stepOrder: userData.stepOrder,
-                stepOrderSub: userData.subStepOrder
-            }
-            userData = '';
-            this.service.getSerialRework(parms).then(result => {
-                this.isRetest = result.rework;
+        this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject.gWorkOrders.partNumber).then(result => {
+                this.isRetest = result;
             });
-        }
     }
     selectedSerialNumberListUpdate(selectedSerialNumbers) {
         this.inspQty = selectedSerialNumbers.length;
@@ -878,26 +784,10 @@ class TestInspectCreateController extends TestInspectController {
     }
     componentPartRevModalSubmit() {
         $log.info("componentPartRevModalSubmit");
-        let keys = this.partRevGrid().getSelectedRowKeys();
+        this.service.componentPartRevModalSubmit(this.partRevGrid(), this.dataObject.gWorkOrders.partNumber, this.componentDetails.refDesignator).then( data => {
+            this.componentDetails.partNumber = data;
+        });
         angular.element('#tiBomPartRevision').modal('hide');         
-        if (keys[0]) {
-            let selectedRow = this.partRevGrid().getRowIndexByKey(keys[0]);
-            var partRevision = this.partRevGrid().cellValue(selectedRow, 'partRev');
-            let qryParams = {
-                serialnum: '',
-                partNumber: this.dataObject.gWorkOrders.partNumber, 
-                partRev: partRevision.toUpperCase(),
-                businessUnit: this.dataService.getUser().getUserData().businessUnit,
-                refDesignator: this.componentDetails.refDesignator.toUpperCase()
-            };
-            this.service.getComponentPartFromBOM(qryParams).then(data => {
-                if (data) {
-                    if (data.componentParts !== 'undefined') {
-                        this.componentDetails.partNumber = data.componentParts[0].partNumber;
-                    }
-                }
-            });
-        }             
     }
     gridPartRevModalSubmit() {
         $log.info("gridPartRevModalSubmit");

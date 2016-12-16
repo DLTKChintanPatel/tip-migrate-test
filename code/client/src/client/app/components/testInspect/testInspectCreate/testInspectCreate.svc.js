@@ -63,6 +63,9 @@ class testInspectCreateService {
 
         return deferred.promise;
     }
+
+    //******************************************************************************************
+    // grid configurations
     getStandardRemarkColumns() {
         return [
             {
@@ -156,17 +159,6 @@ class testInspectCreateService {
             }
         ];
     }
-
-    getStandardRemarkMemo(qryParms) {
-        let parms = {
-            rStatus: 'A',
-            mtsn: qryParms.standardTextMtsn,
-            moduleType: 'G',
-            businessUnit: qryParms.businessUnit  //JPC 3/8/16 Standard Remarks can be lbu or mbu. 
-        }
-        return this.dataService.getStandardRemarkMemo(parms).then(result => result.data);
-    }
-
     getTiToolUsageColumns() {
         return [
             {
@@ -212,6 +204,98 @@ class testInspectCreateService {
             selection: { mode: 'single' }
         };
         return gridConfig;
+    }
+    gettiBOMRefDesGridConfiguration(me) {
+        $log.info('gettiBOMRefDesGridConfiguration');
+        let gridConfiguration = {
+            bindingOptions: {
+                datasource: 'vm.BOMRefDesList'
+            },
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            selection: { mode: 'single' },
+            rowAlternationEnabled: true,
+            columns: [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Part Number',
+                dataField: 'llPartNumber'          
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Reference Designator',
+                dataField: 'llRefDesignator'
+            }],       
+            onSelectionChanged: (e) => {
+               me.tiRefDesRowSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0])
+            },     
+            stateStoring: {   
+                 enabled: true,
+                 savingTimeout: 5000,
+                 type: 'custom',
+                 customLoad: () => {
+                     return this.dataService.getGridLayout(this.dataService.getUser(), 'tiBOMRefDes')
+                 },
+                 customSave: (e) => {
+                     return this.dataService.setGridLayout(this.dataService.getUser(), 'tiBOMRefDes',e)
+                 }
+            },
+            wordWrapEnabled: false
+        };
+        return gridConfiguration;
+    }
+    gettiBOMPartRevGridConfiguration (me) {
+        $log.info('gettiBOMPartRevGridConfiguration');
+        let gridConfiguration = {
+            bindingOptions: {
+                datasource: 'vm.BOMPartRevList'
+            },
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            selection: { mode: 'single' },
+            rowAlternationEnabled: true,
+            columnAutoWidth: false,
+            columns: [
+            {
+                alignment: 'center',
+                caption: 'Part Number',
+                allowEditing: false,
+                dataField: 'partNumber'                    
+            }, {
+                alignment: 'center',
+                caption: 'Part Rev',
+                allowEditing: false,
+                dataField: 'partRev'                    
+            }],
+            onSelectionChanged: (e) => {
+                me.tiPartRevSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0])
+            },
+            stateStoring: {
+                 enabled: true,
+                 savingTimeout: 5000,
+                 type: 'custom',
+                 customLoad: () => {
+                     return this.dataService.getGridLayout(this.dataService.getUser(), 'tiBOMPartRev')
+                 },
+                 customSave: (e) => {
+                     return this.dataService.setGridLayout(this.dataService.getUser(), 'tiBOMPartRev',e)
+                 }
+            },
+            wordWrapEnabled: false
+        };
+        return gridConfiguration;
+    }
+    // end grid configurations
+    //********************************************************************************************
+    getStandardRemarkMemo(qryParms) {
+        let parms = {
+            rStatus: 'A',
+            mtsn: qryParms.standardTextMtsn,
+            moduleType: 'G',
+            businessUnit: qryParms.businessUnit  //JPC 3/8/16 Standard Remarks can be lbu or mbu. 
+        }
+        return this.dataService.getStandardRemarkMemo(parms).then(result => result.data);
     }
     validateToolNumber(toolNum, toolUsage, skillsToEmpList, gageValidate) {
         var deferred = this.$q.defer();
@@ -349,6 +433,54 @@ class testInspectCreateService {
         if (item.operatorResponsible) {
             item.operatorResponsible = item.operatorResponsible.toLowerCase();
         }
+    }
+    setRetestReinspect(serials, setRetstReinspct, partNumber) {
+        var deferred = this.$q.defer();
+        let userData = this.dataService.getUser().getUserData();
+        if (setRetstReinspct === 'T') {
+             let parms = {
+                serialNums: serials,
+                partNumber: partNumber,
+                operation: userData.operation,
+                businessUnit: userData.businessUnit,
+                stepOrder: userData.stepOrder,
+                stepOrderSub: userData.subStepOrder
+            }
+            userData = '';
+            this.getSerialRework(parms).then(result => {
+                deferred.resolve(result.rework);
+            });
+        } else {
+            deferred.resolve(false);
+        };
+
+        return deferred.promise;
+    }
+    componentPartRevModalSubmit(partGrid, partNumber, refDesignator) {
+        $log.info("svc::componentPartRevModalSubmit");
+        var deferred = this.$q.defer();
+        let keys = partGrid.getSelectedRowKeys();
+        if (keys[0]) {
+            let selectedRow = partGrid.getRowIndexByKey(keys[0]);
+            var partRevision = partGrid.cellValue(selectedRow, 'partRev');
+            let qryParams = {
+                serialnum: '',
+                partNumber: partNumber, 
+                partRev: partRevision.toUpperCase(),
+                businessUnit: this.dataService.getUser().getUserData().businessUnit,
+                refDesignator: refDesignator.toUpperCase()
+            };
+            this.getComponentPartFromBOM(qryParams).then(data => {
+                if (data && data.componentParts !== 'undefined') {
+                        deferred.resolve(data.componentParts[0].partNumber);
+                } else{
+                    deferred.resolve("");
+                }
+            });
+        } else {
+            deferred.resolve("");
+        }    
+         return deferred.promise;       
     }
     // end  misc functions from controller
     //******************************************************************************************************
