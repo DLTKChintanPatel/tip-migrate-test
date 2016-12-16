@@ -864,7 +864,7 @@ class TcDetailController extends TraceableConfigurationController {
                 if (!this.skipRowValidation) {
                     var rowdata = {};
                     $("#gridContainer").dxDataGrid('instance').byKey(e.key).then(result => {rowdata = result;});
-                    if (rowdata.llSerialNumber.trim()) {  //JPC 8/2/16 ID#32909
+                    if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) {  //JPC 8/2/16 ID#32909
                         this.checkDoubles(rowdata).then(rtn =>{
                             this.checkDupCount(rtn, rowdata);                    
                         });

@@ -60,7 +60,7 @@ class NcCreateController extends NonConformanceController {
             this.fromIP = this.ipStateData ? true : false;  //this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
             this.fromWOStatus = this.fromState === 'app.wostatus';
             this.processMode = this.ipStateData ? this.ipStateData.processMode : ""; //mwi 6/9/2016 #31965
-            this.createFromLinked = (this.fromIP || this.ncParam.modLinkFrom) && (!this.fromNCList && this.fromWOStatus && !(this.processMode == 'update'))
+            this.createFromLinked = (this.fromIP || (this.ncParam) && this.ncParam.modLinkFrom) && (!this.fromNCList && this.fromWOStatus && !(this.processMode == 'update'))
             if (this.createFromLinked) {
                 this.isSerialized = this.ncParam.isSerialized;
                 this.NumberOfSerials = this.ncParam.traceableElements.length;
