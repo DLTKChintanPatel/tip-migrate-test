@@ -107,6 +107,9 @@ public class TestInspectSaveService {
         snProcDTO.setStepOrderSub(requestDTO.getStepOrderSub());
         snProcDTO.setWorkOrder(requestDTO.getWorkOrder());
         snProcDTO.setOpCodeRevision(testInspectValidateService.getOpCodeRevision(requestDTO));
+        snProcDTO.setAttachmentGrp(requestDTO.getAttachmentGrp());
+        snProcDTO.setIsAttachmentRevised(requestDTO.isIsAttachmentRevised());
+        snProcDTO.setResultsMemo(requestDTO.getResultsMemo());
         if (!isNull(requestDTO.getNcsn())) {
             snProcDTO.setNcsn(requestDTO.getNcsn());
             Nonconform nonconform = nonconformanceDAO.getNonconformance(requestDTO.getNcsn(), requestDTO.getBusinessUnit());
