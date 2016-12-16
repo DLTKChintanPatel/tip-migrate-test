@@ -8,11 +8,16 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceClosureDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.TipqaNotificationsDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
@@ -20,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.dto.NCTypeDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
@@ -107,7 +113,13 @@ public class NonconformanceClosureService {
     private ContractDAO contractDAO;    
     
     @Autowired
-    private BusinessUnitDAO businessUnitDAO;    
+    private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private SnProcDAO snProcDAO;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
         
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
         if (isNull(request)){
@@ -245,133 +257,11 @@ public class NonconformanceClosureService {
             //TODO: rjw - Only did IP for the GE iFrame, need to implement the 
             //  close functionality for RI also.
             if ("IP".equals(nonconformToUpdate.getModLinkFrom())){
-                String[] ipTypeParameters = nonconformanceClosureDAO.lookupIPTypeParameters(businessUnit, nonconformToUpdate.getModLinkSn());
-                //Lock the record:
-                recordLockingService.lockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
-                IpRecord ipInspection = inspectionDAO.getIpRecord(businessUnit, nonconformToUpdate.getModLinkSn());
-                //mwi 6/9/2015 #31965 - If the inspection is not already completed, check to see if we can complete it
-                if(!"C".equals(ipInspection.getInspStatus())){
-                    BigDecimal openNcCount = nonconformanceClosureDAO.getOpenCriteriaCount(nonconformToUpdate.getModLinkSn(), businessUnit, ipTypeParameters[3]);
-                    if(openNcCount.compareTo(new BigDecimal(0)) == 0){
-                        canCloseIP = true;
-                    }
-                }
-                if ("T".equals(ipInspection.getIsSerialized())){
-                    List<String[]> affectedSerials = nonconformanceClosureDAO.getAffectedNCSerials(businessUnit, masterBusinessUnit, ncsn);
-                    long scrap = 0, accept = 0, mrb = 0;
-                    for (String[] affectedSerial : affectedSerials){
-                        if (affectedSerial[0] == null || "".equals(affectedSerial[0])){//Error, method failed, clean up:
-                            //Record must be unlocked.
-                            recordLockingService.unLockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
-                            response.setSuccess("F");
-                            response.setErrorMessage("Missing MRP Disposition on serial number {"+affectedSerial[1]+"}");
-                            return response;
-                        }
-                        if ("S".equals(affectedSerial[0]) || "R".equals(affectedSerial[0])){
-                            scrap++;
-                        }
-                        if ("A".equals(affectedSerial[0])){
-                            accept++;
-                        }
-                        if ("T".equals(ipTypeParameters[0])){//Index 0 of list corresponds to createSnTransRecord.
-                            BaseDTO snResponse = writeSnTestInspectRecord(nonconformToUpdate, ipInspection, masterBusinessUnit,
-                                    affectedSerial[0], affectedSerial[1]);
-                            
-                            if (snResponse.getMessage() != null) {                               
-                                response.setSuccess("F");
-                                response.setErrorMessage("WriteSnTestInspectRecord failed: " + snResponse.getMessage());
-                                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                                return response;
-                            }
-                        }
-
-                    }
-                    //TODO: rjw - we still need to fill in "writeSnTestInspect" records for onserialized & LotControlled
-                    mrb = scrap+accept;
-                    //Update the previously aquired IP Inspection:
-                    ipInspection.setQtyAccepted(ipInspection.getQtyAccepted().add(new BigDecimal(accept)));//Update accepted qty.
-                    ipInspection.setQtyScrap(ipInspection.getQtyScrap().add(new BigDecimal(scrap)));//Update scrap qty.
-                    ipInspection.setQtyMrb(ipInspection.getQtyMrb().subtract(new BigDecimal(mrb)));//Update mrb qty.
-                    ipInspection.setRevision(ipInspection.getRevision()+1);//Increment revision.
-                    ipInspection.setWhoModified(loginId);
-                    ipInspection.setInspBy(loginId);
-                    ipInspection.setDateModified(utilDAO.getDBCurrentDate());
-                }else{
-                    //mwi 5/1/2016 #32450 - we need to update the inspected by and related
-                    //record modification fields for linked non-serialized inspections.
-                    ipInspection.setRevision(ipInspection.getRevision()+1);//Increment revision.
-                    ipInspection.setWhoModified(loginId);
-                    ipInspection.setInspBy(loginId);
-                    ipInspection.setDateModified(utilDAO.getDBCurrentDate());      
-                }
-                //mwi 6/9/2016 #31965 - if we can complete the inspection, set the Date Completed and the Inspection Status
-                if(canCloseIP){
-                    ipInspection.setDateCompleted(utilDAO.getDBCurrentDate());
-                    ipInspection.setInspStatus("C");
-                }
-                //Commit any changed to ipInspection.
-                nonconformanceClosureDAO.commitChanges(ipInspection);
-                if (nonconformanceClosureDAO.queryRecordAudit(businessUnit, nonconformToUpdate.getModLinkSn(), ipInspection.getRevision()) == null){
-                    nonconformanceClosureDAO.updateRecordAudit(ipInspection);
-                }
-                recordLockingService.unLockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
-                recordAgingInfo();//Unimplemented stub.
-                
-                //mwi 6/9/2016 #31965 - if we can complete the inspection, set up the data objects and write out a G_HOST_TRANS/DISP record.
-                if(canCloseIP){
-                    SaveInspectionRowRequestDTO inspectionRow = new SaveInspectionRowRequestDTO();
-                    List<IpTransact> ipTransacts = inspectionDAO.getIpTransactsByMRP(ipInspection.getIpsn(), ipInspection.getBusinessUnit(), "");
-                    List<SerialNumberSaveDTO> snList = new ArrayList();
-                    for (IpTransact ipTransact: ipTransacts) {
-                        SerialNumberSaveDTO serialNumberDto = new SerialNumberSaveDTO();
-                        serialNumberDto.setSerialNum(ipTransact.getSerialNum());
-                        serialNumberDto.setMrpStatus(ipTransact.getMrpStatus());
-                        serialNumberDto.setIpTransactSn(ipTransact.getIpTransactSn());
-                        snList.add(serialNumberDto);
-                    }
-                    inspectionRow.setIpsn(ipInspection.getIpsn());
-                    inspectionRow.setIsCompleting(true);
-                    inspectionRow.setIsSaving(true);
-                    inspectionRow.setIsCriteriaRowSaving(false);
-                    inspectionRow.setInspStatus(ipInspection.getInspStatus());
-                    inspectionRow.setQtyAccepted(ipInspection.getQtyAccepted());
-                    inspectionRow.setQtyRejected(ipInspection.getQtyRejected());
-                    inspectionRow.setQtyMrb(ipInspection.getQtyMrb());
-                    inspectionRow.setWhoModified(ipInspection.getWhoModified());
-                    inspectionRow.setDateModified(ipInspection.getDateModified());
-                    inspectionRow.setHostOrderNumber(ipInspection.getHostOrderNumber());
-                    inspectionRow.setInspBy(ipInspection.getInspBy());
-                    inspectionRow.setSerialNumbers(snList);
-       
-                    inspectionService.saveGHostTrans(inspectionRow, ipInspection);
-                    
-                    //Call ToolUsage service to record tool usage on this completed Inspection.
-                    RecordToolUsageRequestDTO req = new RecordToolUsageRequestDTO();
-                    req.setModuleSn(ipInspection.getIpsn());
-                    req.setWhoModified(loginId);
-                    req.setBusinessUnit(businessUnit);
-                    req.setMasterBusinessUnit(masterBusinessUnit);
-                    req.setWorkOrder(ipInspection.getWorkOrder());
-                    req.setPartNumber(ipInspection.getPartNumber());
-                    req.setOperation(ipInspection.getOperationCode());
-                    req.setFactoryCode(ipInspection.getFactoryCode());
-                    req.setLocationCode(ipInspection.getLocation());
-                    req.setWorkCenter(ipInspection.getWorkCenter());
-                    req.setProgramCode(ipInspection.getProgramCode());
-                    req.setProject(ipInspection.getProject());
-                    req.setStepOrder(ipInspection.getStepOrder());
-                    req.setStepOrderSub(ipInspection.getStepOrderSub());
-                    GContract contract = contractDAO.getContract(ipInspection.getProject(), businessUnit);
-                    if(!isNull(contract)) {
-                        req.setContract(contract.getContract());
-                    }
-                    AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnit);
-                    if(!isNull(acIdsBum)) {
-                        req.setDeptNumber(acIdsBum.getDeptNum());
-                    }              
-                    toolUsageService.updateToolUsageIP(req);                    
-                }
-            }       
+                processingClosingIP(response, nonconformToUpdate, businessUnit, masterBusinessUnit, ncsn, loginId, canCloseIP);
+            }
+            if ("SN".equals(nonconformToUpdate.getModLinkFrom())){
+                processClosingSN(nonconformToUpdate, masterBusinessUnit);
+            }
         }
         nonconformToUpdate.setLastEscLoginid("");
         nonconformToUpdate.setEscsn(null);
@@ -526,5 +416,197 @@ public class NonconformanceClosureService {
         String masterBusinessUnit = params.getMasterBusinessUnit();
         Long ncsn = params.getNcsn();
         return nonconformanceClosureDAO.isTaskPlanComplete(businessUnit, masterBusinessUnit, ncsn);
+    }
+    
+    private void processingClosingIP(NonconformProcessToCloseResponseDTO response, Nonconform nonconformToUpdate, String businessUnit, String masterBusinessUnit, Long ncsn, String loginId, Boolean canCloseIP) throws Exception{
+        String[] ipTypeParameters = nonconformanceClosureDAO.lookupIPTypeParameters(businessUnit, nonconformToUpdate.getModLinkSn());
+        //Lock the record:
+        recordLockingService.lockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
+        IpRecord ipInspection = inspectionDAO.getIpRecord(businessUnit, nonconformToUpdate.getModLinkSn());
+        //mwi 6/9/2015 #31965 - If the inspection is not already completed, check to see if we can complete it
+        if(!"C".equals(ipInspection.getInspStatus())){
+            BigDecimal openNcCount = nonconformanceClosureDAO.getOpenCriteriaCount(nonconformToUpdate.getModLinkSn(), businessUnit, ipTypeParameters[3]);
+            if(openNcCount.compareTo(new BigDecimal(0)) == 0){
+                canCloseIP = true;
+            }
+        }
+        if ("T".equals(ipInspection.getIsSerialized())){
+            List<String[]> affectedSerials = nonconformanceClosureDAO.getAffectedNCSerials(businessUnit, masterBusinessUnit, ncsn);
+            long scrap = 0, accept = 0, mrb = 0;
+            for (String[] affectedSerial : affectedSerials){
+                if (affectedSerial[0] == null || "".equals(affectedSerial[0])){//Error, method failed, clean up:
+                    //Record must be unlocked.
+                    recordLockingService.unLockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
+                    response.setSuccess("F");
+                    response.setErrorMessage("Missing MRP Disposition on serial number {"+affectedSerial[1]+"}");
+                }
+                if ("S".equals(affectedSerial[0]) || "R".equals(affectedSerial[0])){
+                    scrap++;
+                }
+                if ("A".equals(affectedSerial[0])){
+                    accept++;
+                }
+                if ("T".equals(ipTypeParameters[0])){//Index 0 of list corresponds to createSnTransRecord.
+                    BaseDTO snResponse = writeSnTestInspectRecord(nonconformToUpdate, ipInspection, masterBusinessUnit,
+                            affectedSerial[0], affectedSerial[1]);
+
+                    if (snResponse.getMessage() != null) {                               
+                        response.setSuccess("F");
+                        response.setErrorMessage("WriteSnTestInspectRecord failed: " + snResponse.getMessage());
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    }
+                }
+
+            }
+            //TODO: rjw - we still need to fill in "writeSnTestInspect" records for onserialized & LotControlled
+            mrb = scrap+accept;
+            //Update the previously aquired IP Inspection:
+            ipInspection.setQtyAccepted(ipInspection.getQtyAccepted().add(new BigDecimal(accept)));//Update accepted qty.
+            ipInspection.setQtyScrap(ipInspection.getQtyScrap().add(new BigDecimal(scrap)));//Update scrap qty.
+            ipInspection.setQtyMrb(ipInspection.getQtyMrb().subtract(new BigDecimal(mrb)));//Update mrb qty.
+            ipInspection.setRevision(ipInspection.getRevision()+1);//Increment revision.
+            ipInspection.setWhoModified(loginId);
+            ipInspection.setInspBy(loginId);
+            ipInspection.setDateModified(utilDAO.getDBCurrentDate());
+        }else{
+            //mwi 5/1/2016 #32450 - we need to update the inspected by and related
+            //record modification fields for linked non-serialized inspections.
+            ipInspection.setRevision(ipInspection.getRevision()+1);//Increment revision.
+            ipInspection.setWhoModified(loginId);
+            ipInspection.setInspBy(loginId);
+            ipInspection.setDateModified(utilDAO.getDBCurrentDate());      
+        }
+        //mwi 6/9/2016 #31965 - if we can complete the inspection, set the Date Completed and the Inspection Status
+        if(canCloseIP){
+            ipInspection.setDateCompleted(utilDAO.getDBCurrentDate());
+            ipInspection.setInspStatus("C");
+        }
+        //Commit any changed to ipInspection.
+        nonconformanceClosureDAO.commitChanges(ipInspection);
+        if (nonconformanceClosureDAO.queryRecordAudit(businessUnit, nonconformToUpdate.getModLinkSn(), ipInspection.getRevision()) == null){
+            nonconformanceClosureDAO.updateRecordAudit(ipInspection);
+        }
+        recordLockingService.unLockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit);
+        recordAgingInfo();//Unimplemented stub.
+
+        //mwi 6/9/2016 #31965 - if we can complete the inspection, set up the data objects and write out a G_HOST_TRANS/DISP record.
+        if(canCloseIP){
+            SaveInspectionRowRequestDTO inspectionRow = new SaveInspectionRowRequestDTO();
+            List<IpTransact> ipTransacts = inspectionDAO.getIpTransactsByMRP(ipInspection.getIpsn(), ipInspection.getBusinessUnit(), "");
+            List<SerialNumberSaveDTO> snList = new ArrayList();
+            for (IpTransact ipTransact: ipTransacts) {
+                SerialNumberSaveDTO serialNumberDto = new SerialNumberSaveDTO();
+                serialNumberDto.setSerialNum(ipTransact.getSerialNum());
+                serialNumberDto.setMrpStatus(ipTransact.getMrpStatus());
+                serialNumberDto.setIpTransactSn(ipTransact.getIpTransactSn());
+                snList.add(serialNumberDto);
+            }
+            inspectionRow.setIpsn(ipInspection.getIpsn());
+            inspectionRow.setIsCompleting(true);
+            inspectionRow.setIsSaving(true);
+            inspectionRow.setIsCriteriaRowSaving(false);
+            inspectionRow.setInspStatus(ipInspection.getInspStatus());
+            inspectionRow.setQtyAccepted(ipInspection.getQtyAccepted());
+            inspectionRow.setQtyRejected(ipInspection.getQtyRejected());
+            inspectionRow.setQtyMrb(ipInspection.getQtyMrb());
+            inspectionRow.setWhoModified(ipInspection.getWhoModified());
+            inspectionRow.setDateModified(ipInspection.getDateModified());
+            inspectionRow.setHostOrderNumber(ipInspection.getHostOrderNumber());
+            inspectionRow.setInspBy(ipInspection.getInspBy());
+            inspectionRow.setSerialNumbers(snList);
+
+            inspectionService.saveGHostTrans(inspectionRow, ipInspection);
+
+            //Call ToolUsage service to record tool usage on this completed Inspection.
+            RecordToolUsageRequestDTO req = new RecordToolUsageRequestDTO();
+            req.setModuleSn(ipInspection.getIpsn());
+            req.setWhoModified(loginId);
+            req.setBusinessUnit(businessUnit);
+            req.setMasterBusinessUnit(masterBusinessUnit);
+            req.setWorkOrder(ipInspection.getWorkOrder());
+            req.setPartNumber(ipInspection.getPartNumber());
+            req.setOperation(ipInspection.getOperationCode());
+            req.setFactoryCode(ipInspection.getFactoryCode());
+            req.setLocationCode(ipInspection.getLocation());
+            req.setWorkCenter(ipInspection.getWorkCenter());
+            req.setProgramCode(ipInspection.getProgramCode());
+            req.setProject(ipInspection.getProject());
+            req.setStepOrder(ipInspection.getStepOrder());
+            req.setStepOrderSub(ipInspection.getStepOrderSub());
+            GContract contract = contractDAO.getContract(ipInspection.getProject(), businessUnit);
+            if(!isNull(contract)) {
+                req.setContract(contract.getContract());
+            }
+            AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnit);
+            if(!isNull(acIdsBum)) {
+                req.setDeptNumber(acIdsBum.getDeptNum());
+            }              
+            toolUsageService.updateToolUsageIP(req);                    
+        }
+    }
+    
+    private void processClosingSN(Nonconform nonconform, String masterBusinessUnit){
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(nonconform.getBusinessUnit());
+        if ("F".equals(gBusinessUnit.getActivateOutboundTestInsp())){
+            return;
+        }
+        if ("TIPQA".equals(gBusinessUnit.getInterfaceType()) || "TIPQA".equals(gBusinessUnit.getSecInterfaceType())){
+            SnTransHist snTransHist = snProcDAO.getSnTransHistWithoutFailChain(nonconform.getModLinkSn(), nonconform.getBusinessUnit());
+            if (!isNull(snTransHist) && !"".equals(snTransHist.getWorkOrder())){
+                if (isNull(snTransHist.getSerialnum()) || "".equals(snTransHist.getSerialnum())) {
+                    writeNonSerializedSNOutboundRecord(nonconform, snTransHist, masterBusinessUnit);
+                } else {
+                    writeSerializedSNOutboundRecord(nonconform, snTransHist, masterBusinessUnit);
+                }   
+            }
+        }
+    }
+    
+    private void saveSnGHostTrans(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit, long accept, long reject, long scrap, long destroy) throws Exception{
+        if (accept + scrap + reject + destroy != 0){
+            GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(snTransHist.getWorkOrder(), snTransHist.getOperation(), Long.toString(snTransHist.getStepOrder()), Long.toString(snTransHist.getStepOrderSub()), snTransHist.getBusinessUnit(), masterBusinessUnit);
+
+            GHostTrans gHostTrans = new GHostTrans();
+            gHostTrans.setModuleCode("SN");
+            gHostTrans.setTranstat("R");
+
+            gHostTrans.setInspId(snTransHist.getSnsn());
+            gHostTrans.setQaOrderNumber(snTransHist.getWorkOrder());
+            gHostTrans.setBusinessUnit(snTransHist.getBusinessUnit());
+            gHostTrans.setOperationCode(snTransHist.getOperation());
+            gHostTrans.setStepOrder(snTransHist.getStepOrder());
+            gHostTrans.setStepOrderSub(snTransHist.getStepOrderSub());
+            gHostTrans.setHostOrganization(snTransHist.getHostOrganization());
+            gHostTrans.setOpControlInspection(snTransHist.getOpControlInspection());
+            gHostTrans.setOpControlManufacturing(snTransHist.getOpControlManufacturing());
+            gHostTrans.setOpControlOsp(snTransHist.getOpControlOsp());
+
+            gHostTrans.setDateModified(dateUtils.getCurrentSQLDate());
+            gHostTrans.setDateCompleted(dateUtils.getCurrentSQLDate());
+
+            gHostTrans.setQtyAccepted(new BigDecimal(accept));
+            gHostTrans.setQtyMrb(new BigDecimal(0L));
+            gHostTrans.setQtyRejected(new BigDecimal(reject));
+            gHostTrans.setQtyScrap(new BigDecimal(scrap));
+            gHostTrans.setQtyDestroyed(new BigDecimal(destroy));
+
+            gHostTrans.setNcsn(nonconform.getNcsn());
+            gHostTrans.setInspBy(nonconform.getWhoModified());
+            gHostTrans.setNcSummary(nonconform.getNcSummary());
+            gHostTrans.setPartNumber(nonconform.getNcPn());
+            gHostTrans.setPartRevision(nonconform.getNcPnRev());
+            gHostTrans.setNcReferenceDoc(nonconform.getNcReferenceDoc());
+            gHostTrans.setPersonnelId(userDAO.getPersonnelId(nonconform.getWhoModified()));
+            gHostTrans.setOrigLotQty(nonconform.getNcLotQty());
+            inspectionDAO.saveGHostTrans(gHostTrans);
+        }
+    }
+    
+    private void writeSerializedSNOutboundRecord(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit){
+        
+    }
+    
+    private void  writeNonSerializedSNOutboundRecord(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit){
+        
     }
 }

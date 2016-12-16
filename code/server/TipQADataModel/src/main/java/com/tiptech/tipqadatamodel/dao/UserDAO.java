@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.util.ArrayList;
@@ -125,4 +126,31 @@ public class UserDAO extends BaseDAO {
         String response = (String)query.uniqueResult();
         return response;
     }
+    
+    public String getPersonnelId(String loginId){
+        Session session = sessionFactory.getCurrentSession();
+        /*
+        Criteria cr = session.createCriteria(TmPersonnel.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        */
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT * FROM TM_PERSONNEL\n");
+        sql.append("WHERE LOGINID = :loginId\n");
+        sql.append("AND R_STATUS = :RStatus\n");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.setParameter("RStatus", "A");
+        
+        Object[] object = (Object[]) query.uniqueResult();
+        TmPersonnel personnel = null;
+        if(object == null){
+            return "";
+        }
+        else{
+            personnel = new TmPersonnel(object);
+            return personnel.getPersonnelId();
+        }
+    }
+
 }

@@ -58,6 +58,9 @@ public class NonconformanceDAO extends BaseDAO {
     
     @Autowired
     private MemosDAO memosDAO;
+
+    @Autowired
+    private UserDAO userDAO;
     
     //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
     public List<Nonconform> getPortalNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) throws Exception {
@@ -678,7 +681,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
         query.setParameter("HOST_ORGANIZATION", hostOrg);
         query.setParameter("ORIG_LOT_QTY", aNonconformance.getNcLotQty());
-        query.setParameter("PERSONNEL_ID", ""); // aNonconformance.getWhoModified()); //TODO: get personnel id instead
+        query.setParameter("PERSONNEL_ID", userDAO.getPersonnelId(aNonconformance.getWhoModified()));
         query.setParameter("OP_CONTROL_INSPECTION", opControlInspection);
         query.setParameter("OP_CONTROL_MANUFACTURING", opControlManufacturing);
         query.setParameter("OP_CONTROL_OSP", opControlOsp);

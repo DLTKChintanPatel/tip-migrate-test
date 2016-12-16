@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -11,7 +12,6 @@ import java.util.Date;
 public class TmPersonnel  implements java.io.Serializable {
 
 
-     private long tmPersonnelPk;
      private long pisn;
      private String personnelId;
      private String loginid;
@@ -37,10 +37,41 @@ public class TmPersonnel  implements java.io.Serializable {
      private String whoModified;
      private Date dateModified;
      private Clob commentsText;
+     private long tmPersonnelPk;
 
     public TmPersonnel() {
     }
 
+    public TmPersonnel(Object[] o) {
+        if(o != null && o.length == 26){
+            pisn = ((BigDecimal) o[0]).longValue();
+            personnelId = (String) o[1];
+            loginid = (String) o[2];
+            RStatus = (String) o[3];
+            firstname = (String) o[4];
+            firstInitial = (String) o[5];
+            lastname = (String) o[6];
+            phone = (String) o[7];
+            phoneExtension = (String) o[8];
+            email = (String) o[9];
+            personnelType = (String) o[10];
+            personnelClass = (String) o[11];
+            dateHired = (Date) o[12];
+            dateAssigned = (Date) o[13];
+            validDl = (String) o[14];
+            devPlanCreated = (String) o[15];
+            inspStampId = (String) o[16];
+            workCenter = (String) o[17];
+            assessedBy = (String) o[18];
+            dateAssessed = (Date) o[19];
+            nextAssessmentDate = (Date) o[20];
+            revision = ((BigDecimal) o[21]).longValue();
+            whoModified = (String) o[22];
+            dateModified = (Date) o[23];
+            commentsText = (Clob) o[24];
+            tmPersonnelPk = ((BigDecimal) o[25]).longValue();
+        }
+    }
 	
     public TmPersonnel(long tmPersonnelPk, long pisn, String RStatus, String validDl, String devPlanCreated, long revision) {
         this.tmPersonnelPk = tmPersonnelPk;
@@ -79,13 +110,6 @@ public class TmPersonnel  implements java.io.Serializable {
        this.commentsText = commentsText;
     }
    
-    public long getTmPersonnelPk() {
-        return this.tmPersonnelPk;
-    }
-    
-    public void setTmPersonnelPk(long tmPersonnelPk) {
-        this.tmPersonnelPk = tmPersonnelPk;
-    }
     public long getPisn() {
         return this.pisn;
     }
@@ -261,10 +285,15 @@ public class TmPersonnel  implements java.io.Serializable {
     public void setCommentsText(Clob commentsText) {
         this.commentsText = commentsText;
     }
-
-
-
-
+    
+    public long getTmPersonnelPk() {
+        return this.tmPersonnelPk;
+    }
+    
+    public void setTmPersonnelPk(long tmPersonnelPk) {
+        this.tmPersonnelPk = tmPersonnelPk;
+    }
+    
 }
 
 
