@@ -33,7 +33,7 @@ class NcCreateController extends NonConformanceController {
         this.isSerialized = false;
         this.ncTypeData = null;
         this.ncTypeSelectGridConfiguration = null;
-        
+
         if ($stateParams.ncCreateObj == null) {
 
             this.name = 'nccreate';
@@ -55,12 +55,13 @@ class NcCreateController extends NonConformanceController {
             this.fromState = $stateParams.fromState ? $stateParams.fromState : this.$state.previousState.name;
             this.fromNCList = this.fromState === 'app.nonconformance.nclist';
             this.fromNCSerial = this.fromState === 'app.nonconformance.ncserialnumbersassign';
-            this.fromNcQtySelect = this.fromState === 'app.nonconformance.ncqtyselect'; 
+            this.fromNcQtySelect = this.fromState === 'app.nonconformance.ncqtyselect';
+            this.fromWOStatus = this.fromState === 'app.wostatus'; 
             this.ipStateData = this.$stateParams.ipStateData;  
-            this.fromIP = this.ipStateData ? true : false;  //this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
-            this.fromWOStatus = this.fromState === 'app.wostatus';
             this.processMode = this.ipStateData ? this.ipStateData.processMode : ""; //mwi 6/9/2016 #31965
-            this.createFromLinked = (this.fromIP || (this.ncParam) && this.ncParam.modLinkFrom) && (!this.fromNCList && this.fromWOStatus && !(this.processMode == 'update'))
+            this.fromIP = this.ipStateData ? true : false;  //this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
+            this.createFromLinked = (((this.ncParam) && this.ncParam.modLinkFrom) || this.fromIP) 
+                && (!this.fromNCList && !this.fromWOStatus && !(this.processMode == 'update'))
             if (this.createFromLinked) {
                 this.isSerialized = this.ncParam.isSerialized;
                 this.NumberOfSerials = this.ncParam.traceableElements.length;
