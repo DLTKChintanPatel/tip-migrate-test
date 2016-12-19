@@ -106,11 +106,11 @@
         <!-- Revision Section -->
         <div class="row form-inline panel panel-default text-center" style="height: 40px;padding-top:4px">
             <div class="col-sm-12">
-                <label for="" ng-hide="vm.dataObject.snSetup.showItemMasterPartRev === 'F'">Part Revision</label>
-                <input class="form-control input-sm" id="partRev" size="20" ng-model="vm.dataObject.itemMasterPartRev" readonly ng-hide="vm.dataObject.snSetup.showItemMasterPartRev === 'F'"
+                <label for="" ng-hide="vm.hidePartRevision">Part Revision</label>
+                <input class="form-control input-sm" id="partRev" size="20" ng-model="vm.dataObject.itemMasterPartRev" readonly ng-hide="vm.hidePartRevision"
                     style="width: 100px;"></input>
-                <label for="" style="padding-left: 10px" ng-hide="vm.dataObject.snSetup.showWoInfoOnInspection === 'F'">Work Order Part Rev.</label>
-                <input class="form-control input-sm" id="woPartRev" ng-model="vm.dataObject.gWorkOrders.partRevision" readonly ng-hide="vm.dataObject.snSetup.showWoInfoOnInspection === 'F'"
+                <label for="" style="padding-left: 10px" ng-hide="vm.hideWorkOrderPartRev">Work Order Part Rev.</label>
+                <input class="form-control input-sm" id="woPartRev" ng-model="vm.dataObject.gWorkOrders.partRevision" readonly ng-hide="vm.hideWorkOrderPartRev"
                     style="width: 100px;x"></input>
                 <label for="" style="padding-left: 10px">Inspection Qty</label>
                 <input type="number" id="inspQty" class="form-control input-sm" ng-readonly="vm.recordIsViewOnly || !vm.inspQty || vm.inspQty > 0"

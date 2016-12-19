@@ -35,6 +35,8 @@ class TestInspectCreateController extends TestInspectController {
         this.hideSingle = false;
         this.hideGetSupplierBtn = false;
         this.hideSerialBtn = false;
+        this.hideWorkOrderPartRev = false;
+        this.hidePartRevision = false;
     }
     initEnableDisableFlags() {
         //Enable/Disable Flags
@@ -65,6 +67,7 @@ class TestInspectCreateController extends TestInspectController {
         this.standardRemarkModalValue = null;
         this.standardRemarkGridConfiguration = null;
         this.tiToolUsageGridConfiguration = null;
+        this.parentSerialNumber = null;
         this.isRetest = false;
         this.inpsectImage = TRANSPARENT_IMAGE;
         this.recordIsViewOnly = false;
@@ -126,6 +129,8 @@ class TestInspectCreateController extends TestInspectController {
         this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
         this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
         this.showTestInspection = data.operation.snPopupType === "Test / Inspect Pop Up";
+        this.hideWorkOrderPartRev = data.snSetup.showWoInfoOnInspection === 'F';
+        this.hidePartRevision = data.snSetup.showItemMasterPartRev === 'F';
         this.setVisibleComponent();
         this.isOperationFail = data.operation.passFail === "F";
         this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
@@ -146,7 +151,7 @@ class TestInspectCreateController extends TestInspectController {
                 angular.element('#warningMess').modal('show');
             }
             if (this.dataObject.ncsn > 0) {
-                this.okButtonClick();
+                this.doTestInspectComplete();
             }
         }
     }
@@ -554,10 +559,9 @@ class TestInspectCreateController extends TestInspectController {
         if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.numericFields) {
             decimalFields = this.dataObject.operationCustomPopup.numericFields.map(item => {item.value;});
         }
-        if (result.data.operationCustomPopup && result.data.operationCustomPopup.textFields) {
+        if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.textFields) {
             stringFields = this.dataObject.operationCustomPopup.textFields.map(item => {item.value;});
         }
-        
         let customPopupData = {
                 decimalFields: decimalFields,
                 stringFields: stringFields
@@ -579,23 +583,23 @@ class TestInspectCreateController extends TestInspectController {
             isAttachmentRevised: (this.dataObject.resultAttachmentGrp > 0),
             resultsMemo: this.dataObject.resultRemarks,
             operationCustomPopupDTO: customPopupData,
-            snDefectPopupDTO: dataObject.tIPopup,
+            snDefectPopupDTO: this.dataObject.tIPopup,
             inspectionQty: this.inspQty
         }
-        params = angular.merge(params, extendParmss);
+        params = angular.merge(params, extendParms);
 
         this.saveTestInspect(params);
     }
     okButtonClick() {
         $log.info("okButtonClick");
         let params = this.setBaseParams();
-        
         this.service.validateTestInspect(params).then(validRtn => {
-            if (validRtn.createNc || this.getDefectsForceNC()){
-                this.doCreate();
+            if (validRtn.data.createNc || this.getDefectsForceNC()){
+                this.doCreateNC();
             } else if (!validRtn.data.validated) {
+debugger;        
                 this.warningMessage = validRtn.data.message;
-                angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
+               // angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
                 angular.element('#warningMess').modal('show');
             } else if (validRtn.data.validated && validRtn.data.askToContinue) {
                 this.warningMessage = validRtn.data.message;
@@ -725,7 +729,7 @@ class TestInspectCreateController extends TestInspectController {
         var doLogout = true;
         if (eventType === "messageHandler") {
             super.cleanup();
-            this.saveTestInspect()
+       //     this.saveTestInspect();
         }
         if (eventType === "unloadHandler") {
             if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc || this.standardRemarkAttachSettings.viewingDoc) {
@@ -736,14 +740,75 @@ class TestInspectCreateController extends TestInspectController {
             }
             else {
                 super.cleanup();
-                this.saveTestInspect(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+             //   this.saveTestInspect(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
                 doLogout = false;
             }
         }
         return doLogout;
     }
-    saveTestInspect(){
-        // TODO Later
+    saveTestInspect(params){
+        this.service.saveTestInspect(params).then( data => {
+            debugger;
+            if (data.needsFailChain){
+                let componentSerialNumber = this.componentDetails.serialNumber;
+                if (this.isMultiple){
+                    // TODO will need to update for doing multiple chains 
+                    // componentSerialNumber = from grid
+                } 
+
+                this.dataOject.isFailChain = true;
+                this.dataOject.resultAttachmentGrp = 0;
+                this.dataOject.resultRemarks = '';
+                this.dataOject.selectedSerials = [componentSerialNumber];
+                this.dataOject.parentSerialNumber = componentSerialNumber;
+                this.orderNum = '';
+                this.dataObject.inspPartRevision = '';
+                this.clearComponents();
+                this.clearPopups();
+                this.dataObject.toolUsageData = [];
+                this.hidePartRevision = true;
+                this.hideWorkOrderPartRev = true;
+                this.dataObject.failureSn = data.failureSn;
+                this.dataObject.failureGrouping = data.failureGrouping;
+//xh.       Now the user will see the Create Test / Inspect screen with the “Failure Chain Test/Inspection Transaction” section shown, populated with the component Serial and Part number, and empty fields to enter in data.
+            } else {
+                this.navBack();
+            }
+        });
+    }
+    clearComponents(){
+        this.componentDetails.partNumber = null;
+        this.componentDetails.serialNumber = null;
+        this.componentDetails.refDesignator = null;
+        this.componentDetails.dateCode = null;
+        this.componentDetails.heatCode = null;
+        this.componentDetails.lotCode = null;
+        this.componentDetails.traceCode = null;
+        this.componentDetails.supplier = null;
+        this.componentDetails.siteCode = null;
+        this.componentDetails.operatorResponsible = null;
+
+        this.dataObject.component = [];
+    }
+    clearPopups(){
+        if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.numericFields) {
+            this.dataObject.operationCustomPopup.numericFields.forEach(function (item) { item.value = null; })
+        }
+        if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.textFields) {
+            this.dataObject.operationCustomPopup.textFields.forEach(function (item) { item.value = null; })
+        }
+        this.dataOject.tIPopup = {
+                    chamber: null,
+                    station: null,
+                    temp: null,
+                    testSet: null,
+                    channel: null,
+                    voltage: null,
+                    system: null,
+                    cycle: null,
+                    vib: null,
+                    notes: null
+                };
     }
 
     // Serials Screen events  
