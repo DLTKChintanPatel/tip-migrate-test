@@ -147,7 +147,7 @@ public class SecurityDAO extends BaseDAO {
             securityBlock.append("          where SECURITY_GROUP = '").append(securityGroup).append("' \n");
             securityBlock.append("          and (").append(allowTypeField).append("='T') \n");
             securityBlock.append("          and (BUSINESS_UNIT=:BUSINESS_UNIT))");
-            if (i<securityGroupList.size()-1){
+            if ( i < (securityGroupList.size()-1)) {
                 securityBlock.append("      or ");
             }
         }
@@ -166,7 +166,7 @@ public class SecurityDAO extends BaseDAO {
         StringBuilder businessUnitListStr = new StringBuilder();
         for (int i=0; i<businessUnitList.size(); i++){
             businessUnitListStr.append(" '").append(businessUnitList.get(i)).append("'");
-            if (i<businessUnitList.size()-1){
+            if (i < (businessUnitList.size()-1)) {
                 businessUnitListStr.append(",");
             }
         }
@@ -189,12 +189,12 @@ public class SecurityDAO extends BaseDAO {
             securityBlock.append("     select SECURITY_GROUP\n");
             securityBlock.append("     from AC_SECURITY_GROUP\n");
             securityBlock.append("     where (").append(allowDenyField).append("='D')\n");
-            securityBlock.append("     and (BUSINESS_UNIT = :BUSINESS_UNIT))\n");
+            securityBlock.append("     and (BUSINESS_UNIT = :BUSINESS_UNIT)))\n");
             securityBlock.append("     and 'D' in (\n");
             securityBlock.append("         select ").append(allowDenyField).append("\n");
             securityBlock.append("         from AC_SECURITY_GROUP\n");
             securityBlock.append("         where (SECURITY_GROUP = '").append(securityGroup).append("')\n");
-            securityBlock.append("         and BUSINESS_UNIT = :BUSINESS_UNIT))");
+            securityBlock.append("         and BUSINESS_UNIT = :BUSINESS_UNIT)");
             if (i<securityGroupList.size()-1){
                 securityBlock.append("      or ");
             }

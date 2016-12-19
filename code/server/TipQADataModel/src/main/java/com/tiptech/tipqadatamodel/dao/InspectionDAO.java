@@ -37,6 +37,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
@@ -533,6 +534,38 @@ public class InspectionDAO extends BaseDAO {
         } catch (Exception e) {
             throw e;
         }
+    }
+    
+    public List<Long> getIpSnList(String businessUnit, String workOrder, String operation, Long stepOrder, Long subStepOrder) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpRecord.class);
+
+        cr.setProjection(Projections.property("ipsn"));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("operationCode", operation));
+        cr.add(Restrictions.eq("stepOrder", stepOrder));
+        cr.add(Restrictions.eq("stepOrderSub", subStepOrder));
+        cr.add(Restrictions.ne("inspStatus", "C"));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        List<Long> inspections = cr.list();  
+        
+        return inspections;
+    }
+    
+    public List<IpResult> getIpTransactCriteria(String businessUnit, Long ipsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpResult.class);
+
+        //cr.setProjection(Projections.property("critCode"));
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ipsn", ipsn));
+    
+        List<IpResult> criteria = cr.list();  
+        
+        return criteria;       
     }
 
     public BigDecimal getNonConformCount(String workOrder, String businessUnit) {

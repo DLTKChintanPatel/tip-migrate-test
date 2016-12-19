@@ -34,15 +34,21 @@ public class NonconformanceListDTO {
     private String activateDispositionManager;
     
 
-    public NonconformanceListDTO(Object[] queryResponse){
+    public NonconformanceListDTO(Object[] queryResponse) {
+        
+        if ((queryResponse != null) && (queryResponse.length != 17)) {
+            throw new UnsupportedOperationException("Supports only 17 elements.");
+        }
         this.sn = (String)queryResponse[0];
         this.ncnumber = (String)queryResponse[1];
         this.ncStatus = (String)queryResponse[2];
         this.operationCode = (String)queryResponse[3];
-        if (queryResponse[4] != null)
+        if (queryResponse[4] != null) {
             this.stepOrder = ((BigDecimal)queryResponse[4]).longValueExact();
-        if (queryResponse[5] != null)
+        }
+        if (queryResponse[5] != null) {
             this.subStepOrder = ((BigDecimal)queryResponse[5]).longValueExact();
+        }
         this.ncDateCreat = (Timestamp)queryResponse[6];
         this.ncInspector = (String)queryResponse[7];
         this.ncDateCls = (Timestamp)queryResponse[8];

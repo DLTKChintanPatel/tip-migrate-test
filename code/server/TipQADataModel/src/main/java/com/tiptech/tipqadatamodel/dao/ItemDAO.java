@@ -179,6 +179,23 @@ public class ItemDAO extends BaseDAO {
         return lowerLevelResponseDTO;
     }
 
+    public SnSetup getSnSetup(String businessUnit) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("SELECT * ");
+        sb.append("from SN_SETUP  ");
+        sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+        sb.append("and SNSETUP_SN = (select Max(SNSETUP_SN)  ");
+        sb.append("        	      from SN_SETUP  ");
+        sb.append("		     where BUSINESS_UNIT = :BUSINESS_UNIT) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(SnSetup.class);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        SnSetup snSetup = (SnSetup) query.uniqueResult();
+        return snSetup;
+    }
+
     public GItemMaster getItemMasterWithMatchingWorkOrder(String workOrder, String businessUnit, String masterBusinessUnit) {
         StringBuilder sb = new StringBuilder(256);
         sb.append("Select * ");

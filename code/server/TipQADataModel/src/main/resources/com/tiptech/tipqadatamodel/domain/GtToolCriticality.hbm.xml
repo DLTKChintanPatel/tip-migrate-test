@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GtToolCriticality" optimistic-lock="version" table="GT_TOOL_CRITICALITY">
+    <comment>GT Tool Criticality Table.</comment>
+    <id name="gtToolCriticalityPk" type="long">
+      <column name="GT_TOOL_CRITICALITY_PK" precision="10" scale="0"/>
+      <generator class="assigned"/>
+    </id>
+    <property name="toolCriticalityCode" type="string">
+      <column length="20" name="TOOL_CRITICALITY_CODE" not-null="true">
+        <comment>Tool Criticality Code.</comment>
+      </column>
+    </property>
+    <property name="toolCriticalityDesc" type="string">
+      <column length="40" name="TOOL_CRITICALITY_DESC">
+        <comment>Tool Criticality Description.</comment>
+      </column>
+    </property>
+    <property name="priority" type="java.lang.Long">
+      <column name="PRIORITY" precision="10" scale="0">
+        <comment>Priority.</comment>
+      </column>
+    </property>
+    <property name="RStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
+    <property name="isDefault" type="string">
+      <column length="1" name="IS_DEFAULT" not-null="true"/>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>

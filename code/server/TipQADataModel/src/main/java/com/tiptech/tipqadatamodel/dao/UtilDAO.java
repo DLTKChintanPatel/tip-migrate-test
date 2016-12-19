@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -11,7 +12,7 @@ import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "UtilDAO")
 @Transactional
 public class UtilDAO extends BaseDAO {
 
@@ -34,7 +35,11 @@ public class UtilDAO extends BaseDAO {
     
     public Date getDBCurrentDate() throws SQLException {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append(" SELECT TO_CHAR(systimestamp, 'YYYY-MM-DD HH24:MI:SS') FROM DUAL ");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append(" SELECT TO_CHAR(systimestamp, 'YYYY-MM-DD HH24:MI:SS') FROM DUAL ");
+        }else{
+            sql.append(" SELECT CONVERT(VARCHAR(19), GETDATE(), 20) ");
+        }        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 	

@@ -78,12 +78,22 @@ public class ToolUsageService {
         toolDAO.saveToolUsage(snTransHistTools);
     }
     
+    //mob 11/6/2016 #32049
+    public RecordToolUsageResponseDTO updateToolUsageWO(RecordToolUsageRequestDTO req) throws Exception {
+        req.setModule("GT");        
+        update(ToolUpdateType.Inspection, req);            
+        RecordToolUsageResponseDTO resp = new RecordToolUsageResponseDTO();
+        resp.setIsMasterUdpated(req.getIsMasterUpdated());
+        
+        return resp;
+    }    
+
     private void update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception{
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
         writeNewToolUsageRecord(req);
-        GtMaster gtMaster = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit());
+        GtMaster gtMaster = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
         GtPreventMaintenance gtPM = toolDAO.getGtPM(req.getToolNum(), req.getBusinessUnit());
         GtType gtType = null;
         if(!isNull(gtMaster)){           
@@ -110,12 +120,22 @@ public class ToolUsageService {
             throw new IllegalArgumentException(objToString(req,RecordToolUsageRequestDTO.class));
         }
         GtMasterUsage gtMasterUsage = new GtMasterUsage();
-        gtMasterUsage.setModuleSn(req.getModuleSn());
+        
+        if (!isNull(req.getModuleSn())) {
+            gtMasterUsage.setModuleSn(req.getModuleSn());
+        }
+        
         gtMasterUsage.setModule(req.getModule());
         gtMasterUsage.setToolNum(req.getToolNum());
         gtMasterUsage.setReceiverNum(req.getReceiverNum());
         gtMasterUsage.setPartNumber(req.getPartNumber());
-        gtMasterUsage.setDateUsed(req.getDateUsed());
+        
+        if (!isNull(req.getDateUsed())) {
+            gtMasterUsage.setDateUsed(req.getDateUsed());
+        } else {
+            gtMasterUsage.setDateUsed(dateUtils.getCurrentSQLDate());
+        }
+        
         gtMasterUsage.setLoginid(req.getLoginid());
         gtMasterUsage.setCritCode(req.getCritCode());
         gtMasterUsage.setBusinessUnit(req.getBusinessUnit());

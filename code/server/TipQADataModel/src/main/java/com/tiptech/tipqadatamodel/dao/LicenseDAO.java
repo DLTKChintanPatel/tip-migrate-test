@@ -20,6 +20,7 @@ import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
 import com.tiptech.tipqadatamodel.domain.GAudit;
 import com.tiptech.tipqadatamodel.domain.GAuditHourlyCnt;
+import java.io.File;
 import java.math.BigDecimal;
 import java.net.InetAddress;
 import org.hibernate.Criteria;
@@ -32,14 +33,14 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import com.chilkatsoft.CkCrypt2;
-import java.io.File;
+
 
 /**
  *
  * @author mob
  */
 
-@Repository
+@Repository(value = "LicenseDAO")
 @Transactional
 public class LicenseDAO extends BaseDAO {
     

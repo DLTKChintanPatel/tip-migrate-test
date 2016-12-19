@@ -68,7 +68,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 import org.apache.commons.lang.ArrayUtils;
@@ -76,14 +75,17 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import java.util.Arrays;
 import java.util.Date;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import java.util.Locale;
 
 @Service
 @Scope("singleton")
 public class NonconformanceService {
   
+    final static Logger logger = LogManager.getLogger(NonconformanceService.class);
+    
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
     
@@ -708,7 +710,7 @@ public class NonconformanceService {
                 isStatusFound = "T".equals(anNcType.getActivateCls()); //??
                 break;
             case CLS: 
-                isStatusFound = "T".equals(anNcType.getActivateCls()); //??
+                isStatusFound = true; //based on JPC's comments"T".equals(anNcType.getActivateCls()); //??
                 break;
             default: 
                 isStatusFound = false;
@@ -985,6 +987,7 @@ public class NonconformanceService {
         NcType ncType = aRequest.getNcTypeObject();
         
         if (isNull(ncType)) {
+            logger.debug("Nonconformance Request for Setting UP NC type is : " + aRequest);
             ncType = ncTypeDAO.getNcType(aRequest.getNcType(), aRequest.getNcTypeRev(), aRequest.getBusinessUnit());
             aRequest.setNcTypeObject(ncType);            
             aRequest.setNcTypeRev(ncType.getTypeRev());

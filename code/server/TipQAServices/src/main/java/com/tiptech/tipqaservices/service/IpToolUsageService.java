@@ -26,7 +26,7 @@ public class IpToolUsageService {
 
     @Autowired
     private DateUtils dateUtils;
-    
+        
     public IpToolUsageResponseDTO getIpToolUsage(IpToolUsageRequestDTO request) throws Exception{
         if (isNull(request)){
             throw new IllegalArgumentException(DebugUtility.objToString(request, IpToolUsageRequestDTO.class));

@@ -17,7 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "UserDAO")
 @Transactional
 public class UserDAO extends BaseDAO {
     @Autowired
@@ -104,6 +104,20 @@ public class UserDAO extends BaseDAO {
 //        int rowCount=query.executeUpdate();
 //        return rowCount;
     }
+    
+    
+    public List<Object> getOldPasswords(String loginId, int maxNumPasswords){
+        
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT PASSWD FROM AC_IDS_AUDIT WHERE LOGINID = :loginId AND PASSWORD_CHGED='T' ORDER BY REVISION DESC");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.setMaxResults(maxNumPasswords);
+        System.out.println(query.list());
+        List<Object> response = query.list();
+        return response;
+     }
         
     public String getDeptForUser(String businessUnit, String loginId){
         if (businessUnit == null || loginId == null){
@@ -141,4 +155,18 @@ public class UserDAO extends BaseDAO {
         }
     }
 
+
+    public boolean setDefaultBU(String loginId, String defaultBU) {
+        
+         StringBuilder sql = new StringBuilder(2048);
+         sql.append("UPDATE AC_IDS SET DFLT_BUSINESS_UNIT = :defaultBU WHERE LOGINID = :loginId");
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+         query.setParameter("loginId", loginId);
+         query.setParameter("defaultBU", defaultBU);
+         int result = query.executeUpdate();
+         
+        return result > 0;
+         
+    }
 }

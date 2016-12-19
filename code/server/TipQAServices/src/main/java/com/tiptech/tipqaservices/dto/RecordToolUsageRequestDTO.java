@@ -15,6 +15,8 @@ public class RecordToolUsageRequestDTO {
     private String workOrder;
     private String receiverNum;
     private String critCode;
+    private String critType;
+    private Long critSn;
     private String partNumber;
     private String operation;
     private String whoModified;
@@ -252,5 +254,21 @@ public class RecordToolUsageRequestDTO {
 
     public void setRequiresRevUpdate(Boolean requiresRevUpdate) {
         this.requiresRevUpdate = requiresRevUpdate;
+    }
+
+    public String getCritType() {
+        return critType;
+    }
+
+    public void setCritType(String critType) {
+        this.critType = critType;
+    }
+
+    public Long getCritSn() {
+        return critSn;
+    }
+
+    public void setCritSn(Long critSn) {
+        this.critSn = critSn;
     }
 }

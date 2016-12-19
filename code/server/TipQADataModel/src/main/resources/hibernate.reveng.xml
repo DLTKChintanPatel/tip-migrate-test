@@ -840,4 +840,5 @@
   <table-filter match-name="GT_COMM_CRIT_HIST"/>
   <table-filter match-name="IP_MEMO_TEXT"/>
   <table-filter match-name="NC_DETAIL_POP9"/>
+  <table-filter match-name="GT_TOOL_CRITICALITY"/>
 </hibernate-reverse-engineering>
