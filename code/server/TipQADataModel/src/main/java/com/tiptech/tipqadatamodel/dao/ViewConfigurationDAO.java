@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class ViewConfigurationDAO extends BaseDAO{
     
-    public List<ViewConfigurationDTO> getViewConfig(String businessUnit, String partNumber, String serialNumber, String workOrder, String substWorkOrder, String snUniqueOrSnPn, Boolean showAllNC, Boolean includeNC) throws Exception{
+    public List<ViewConfigurationDTO> getViewConfig(String businessUnit, String partNumber, String serialNumber, String workOrder, String substWorkOrder, String snUniqueOrSnPn, Boolean showAllNC, Boolean includeNC, String ulLotCode, Boolean isSerialised) throws Exception{
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT * \n");
@@ -23,16 +23,27 @@ public class ViewConfigurationDAO extends BaseDAO{
         sql.append("WHERE UL_PART_NUMBER = :partNumber \n");
         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
         sql.append("AND R_STATUS = 'A' \n");
-        if (serialNumber == null){//If serial number is blank:
-            sql.append("AND ((UL_SERIAL_NUMBER IS NULL) OR (UL_SERIAL_NUMBER = '')) \n");
-            if (workOrder == null){//If serial number AND work order are blank:
-                sql.append("AND ((WORK_ORDER IS NULL) OR (WORK_ORDER = '') OR (WORK_ORDER = :substWorkOrder)) \n");
-            } else {//If serial number is blank, but work order is not blank:
-                sql.append("AND WORK_ORDER = :workOrder \n");
+        if(isSerialised){
+            if (serialNumber == null){//If serial number is blank:
+                sql.append("AND ((UL_SERIAL_NUMBER IS NULL) OR (UL_SERIAL_NUMBER = '')) \n");
+                if (workOrder == null){//If serial number AND work order are blank:
+                    sql.append("AND ((WORK_ORDER IS NULL) OR (WORK_ORDER = '') OR (WORK_ORDER = :substWorkOrder)) \n");
+                } else {//If serial number is blank, but work order is not blank:
+                    sql.append("AND WORK_ORDER = :workOrder \n");
+                }
+            } else {//Is serial number is not blank:
+                sql.append("AND UL_SERIAL_NUMBER = :serialNumber \n");
             }
-        } else {//Is serial number is not blank:
-            sql.append("AND UL_SERIAL_NUMBER = :serialNumber \n");
         }
+        else{
+             if (ulLotCode == null){//If serial number AND work order are blank:
+                    sql.append("AND ((UL_LOT_CODE IS NULL) OR (UL_LOT_CODE = '')) \n");
+                } else {//If serial number is blank, but work order is not blank:
+                    sql.append("AND UL_LOT_CODE = :ulLotCode \n");
+                }
+            
+        }
+        
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -41,6 +52,9 @@ public class ViewConfigurationDAO extends BaseDAO{
         query.setParameter("partNumber", partNumber);
         if (serialNumber != null){
             query.setParameter("serialNumber", serialNumber);
+        }
+        if (!isSerialised){
+            query.setParameter("ulLotCode", ulLotCode);
         }
         if (serialNumber == null && workOrder !=null){
             query.setParameter("workOrder", workOrder);
