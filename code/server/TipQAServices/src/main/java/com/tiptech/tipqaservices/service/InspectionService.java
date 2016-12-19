@@ -581,15 +581,15 @@ public class InspectionService {
             logger.log(Level.DEBUG, "set gHostTransDisp data");
             gHostTransDisp.setTranstat("R");
             gHostTransDisp.setModuleCode("IP");
-            gHostTransDisp.setInspId(ipsn);
+            gHostTransDisp.setinspId(ipsn);
             gHostTransDisp.setDisposition(serialDTO.getMrpStatus());
             gHostTransDisp.setQuantity(new BigDecimal(1L));
             gHostTransDisp.setBusinessUnit(inspectionResponseDTO.getBusinessUnit());
             gHostTransDisp.setQaOrderNumber(inspectionResponseDTO.getOrderNum());
             gHostTransDisp.setSerialNum(serialDTO.getSerialNum());
             gHostTransDisp.setHostOrderNumber(hostOrderNumber);
-            gHostTransDisp.setDateModified(dateUtils.getCurrentSQLDate());
-            gHostTransDisp.setGHostTransPk(gHostTransPk);
+            gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
+            gHostTransDisp.setgHostTransPk(gHostTransPk);
             logger.log(Level.DEBUG, "save gHostTransDisp data");
             inspectionDAO.saveGHostTransDisp(gHostTransDisp);
         }

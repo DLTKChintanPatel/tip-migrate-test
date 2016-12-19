@@ -646,7 +646,7 @@ public class NonconformanceClosureService {
             gHostTransDisp.setSerialNum((String)row[0]);
             gHostTransDisp.setDisposition((String)row[1]);
             gHostTransDisp.setQuantity(new BigDecimal(1L));
-            gHostTransDisp.setDateModified(dateUtils.getCurrentSQLDate());
+            gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
             inspectionDAO.saveGHostTransDisp(gHostTransDisp);
         }
     }
