@@ -48,7 +48,10 @@ public class SnProcRequestDTO extends BaseDTO {
     private long attachmentGrp;
     private boolean isAttachmentRevised;
     private String resultsMemo;
-
+    private Long failureSn; 
+    private Long failureGrouping; 
+    private Long failureParent;
+    
     public SnProcRequestDTO () {
         this.serialnum = new ArrayList(); 
     }
@@ -343,5 +346,29 @@ public class SnProcRequestDTO extends BaseDTO {
 
     public void setResultsMemo(String resultsMemo) {
         this.resultsMemo = resultsMemo;
+    }
+
+    public Long getFailureSn() {
+        return failureSn;
+    }
+
+    public void setFailureSn(Long failureSn) {
+        this.failureSn = failureSn;
+    }
+
+    public Long getFailureGrouping() {
+        return failureGrouping;
+    }
+
+    public void setFailureGrouping(Long failureGrouping) {
+        this.failureGrouping = failureGrouping;
+    }
+
+    public Long getFailureParent() {
+        return failureParent;
+    }
+
+    public void setFailureParent(Long failureParent) {
+        this.failureParent = failureParent;
     }
 }

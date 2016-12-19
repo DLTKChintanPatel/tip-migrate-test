@@ -17,7 +17,12 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
     private long attachmentGrp;
     private boolean isAttachmentRevised;
     private String resultsMemo;
-
+    private boolean isFailChain;
+    private boolean needsFailChain;
+    private Long failureSn;
+    private Long failureGrouping;
+    private Long failureParent;
+    
     public String getLoginId() {
         return loginId;
     }
@@ -97,4 +102,45 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
     public void setResultsMemo(String resultsMemo) {
         this.resultsMemo = resultsMemo;
     }
+
+    public boolean isIsFailChain() {
+        return isFailChain;
+    }
+
+    public void setIsFailChain(boolean isFailChain) {
+        this.isFailChain = isFailChain;
+    }
+
+    public boolean isNeedsFailChain() {
+        return needsFailChain;
+    }
+
+    public void setNeedsFailChain(boolean needsFailChain) {
+        this.needsFailChain = needsFailChain;
+    }
+
+    public Long getFailureSn() {
+        return failureSn;
+    }
+
+    public void setFailureSn(Long failureSn) {
+        this.failureSn = failureSn;
+    }
+
+    public Long getFailureGrouping() {
+        return failureGrouping;
+    }
+
+    public void setFailureGrouping(Long failureGrouping) {
+        this.failureGrouping = failureGrouping;
+    }
+
+    public Long getFailureParent() {
+        return failureParent;
+    }
+
+    public void setFailureParent(Long failureParent) {
+        this.failureParent = failureParent;
+    }
+    
 }
