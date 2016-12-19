@@ -477,11 +477,11 @@ class TestInspectCreateController extends TestInspectController {
                     serialNumber: row.serialNumber,
                     refDesignator: row.refDesignator
                 }
-                Defects.push(this.service.createNCDefectRecord(param));
+                defects.push(this.service.createNCDefectRecord(param));
             });
         } else {
             let param = {
-            defectCode: this.dataObject.defectCode,
+            defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode,
             defectQty: this.dataObject.defectQty,
             snSpecialInstructionText: this.dataObject.snSpecialInstructionText,
             resultRemarks: this.dataObject.resultRemarks,
@@ -490,7 +490,7 @@ class TestInspectCreateController extends TestInspectController {
             serialNumber: this.componentDetails.serialNumber,
             refDesignator: this.componentDetails.refDesignator
             }
-            Defects.push(this.service.createNCDefectRecord(param));
+            defects.push(this.service.createNCDefectRecord(param));
         }
 
         let nonconformanceListDto = {
@@ -542,6 +542,7 @@ class TestInspectCreateController extends TestInspectController {
             components: componentArr,
             workOrder: this.orderNum,
             operationCode: this.userData.operation,
+            defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode,
             stepOrder: this.userData.stepOrder,
             stepOrderSub: this.userData.subStepOrder,
             businessUnit: this.userData.businessUnit,
@@ -596,8 +597,7 @@ class TestInspectCreateController extends TestInspectController {
         this.service.validateTestInspect(params).then(validRtn => {
             if (validRtn.data.createNc || this.getDefectsForceNC()){
                 this.doCreateNC();
-            } else if (!validRtn.data.validated) {
-        debugger;        
+            } else if (!validRtn.data.validated) {      
                 this.warningMessage = validRtn.data.message;
                // angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
                 angular.element('#warningMess').modal('show');
@@ -607,10 +607,9 @@ class TestInspectCreateController extends TestInspectController {
                 angular.element('#warningMessYesNo').modal('show');
             } else {
                 this.doTestInspectComplete();
+                this.navBack();
             }
-        });
-
-        this.navBack();
+        });        
     }
     
     clickGetSupplierFromReceiver() {
@@ -748,7 +747,6 @@ class TestInspectCreateController extends TestInspectController {
     }
     saveTestInspect(params){
         this.service.saveTestInspect(params).then( data => {
-            debugger;
             if (data.needsFailChain){
                 if (this.isMultiple && !this.isMultipleDefectFC){
                     this.isMultipleDefectFC = true;
