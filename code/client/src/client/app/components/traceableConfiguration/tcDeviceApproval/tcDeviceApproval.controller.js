@@ -8,8 +8,11 @@ class TcDeviceApprovalController extends TraceableConfigurationController {
         super('tcdeviceapproval', dataService, $state, $stateParams, $q, traceConfig, $scope);    
         this.tcdata = this.traceConfig.getTcData();     
         this.tcDetailService = tcDetailService;   
-
+        this.isSerialized = super.getUser().getIsSerialized();
         this.exceptionTxt = '';
+        this.ulLotCode = dataService.getUser().getUserData().ulLotCode;
+        this.tcdata.ulLotCode = this.ulLotCode;
+        this.tcdata.isSerialized = this.isSerialized; 
         this.useDeviceHistoryRecordsOnly = this.tcdata.useDevHistRecsOnly === 'T'; //JPC 5/3/16 ID#32538
         this.deviceApproved = this.tcdata.deviceApproved === 'T';
         this.approveDeviceHistoryButtonDisabled = !this.deviceApproved; //If approved then enable it so it can be disapproved. 
@@ -40,7 +43,7 @@ class TcDeviceApprovalController extends TraceableConfigurationController {
             serialNumber: this.tcdata.ulSerialNumber,
             dateCode: null,
             heatCode: null, 
-            lotCode: null, 
+            lotCode: this.isSerialized? null : this.ulLotCode, 
             traceCode: null,
             checkException: true,
             useDeviceHistoryRecordsOnly: this.useDeviceHistoryRecordsOnly            
@@ -68,7 +71,7 @@ class TcDeviceApprovalController extends TraceableConfigurationController {
             serialNumber: this.tcdata.ulSerialNumber,
             dateCode: null,
             heatCode: null, 
-            lotCode: null, 
+            lotCode: this.isSerialized? null : this.ulLotCode, 
             traceCode: null,
             approved: !this.deviceApproved            
         };       

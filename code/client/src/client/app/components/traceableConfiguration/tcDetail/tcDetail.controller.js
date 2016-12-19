@@ -13,9 +13,11 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcDetailService = tcDetailService;
         this.ipStateData = this.$stateParams.data.ipStateData;
         this.fromIP = this.ipStateData ? true : false;   
-        this.fromState = this.$stateParams.data.fromState;
+        this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
         this.recordIsViewOnly = true;
         this.showTCRemoveButton = true;
+        this.lotCode ="";
+        this.isSerialized = super.getUser().getIsSerialized();
         
         this.upperLevelAttachSettings = {
             isViewOnly: false,
@@ -134,6 +136,8 @@ class TcDetailController extends TraceableConfigurationController {
     clickDrillUp(){
         $log.info("clickDrillUp", this.$stateParams.data);
         let queryData = this.dataService.getUser().getUserData();  //Pass down login data and it will come back up in the response. 
+        queryData.isSerialized = queryData.isSerialised;
+        queryData.ulLotCode = queryData.ulLotCode;
         queryData.serialNumber = this.serialNumber;
         queryData.partNumber = this.partNumber;
         queryData.workOrder = this.$stateParams.data.orderNum;
@@ -158,6 +162,8 @@ class TcDetailController extends TraceableConfigurationController {
         if (angular.isObject(queryData)){                
             $log.info("clickDrillDown:queryData", queryData);
             this.unLockRecord();
+            queryData.isSerialized = this.isSerialized;
+            queryData.ulLotCode = queryData.lotCode;
             queryData.ulSerialNumber = queryData.llSerialNumber;
             queryData.ulPartNumber = queryData.llPartNumber;
             queryData.orderNum = queryData.workOrder;
@@ -357,6 +363,8 @@ class TcDetailController extends TraceableConfigurationController {
             if (result) {
                 let parms = {};
                 parms.businessUnit = this.$stateParams.data.businessUnit;
+                parms.isSerialised = this.isSerialized;
+                parms.ulLotCode = this.getUser().getUserData().ulLotCode;
                 parms.partNumber = this.partNumber;
                 parms.serialNumber = this.serialNumber;
                 parms.workOrder = this.$stateParams.data.orderNum;
@@ -422,8 +430,8 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     navBack() {
-        if (this.fromState) {  //JPC 3/10/16 ID#31994
-            this.$state.go(this.fromState);            
+        if (this.fromWOStatus) {  //JPC 3/10/16 ID#31994
+            this.$state.go('app.wostatus');            
         } else {        
             if (this.fromIP) {
                 this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData });
@@ -820,14 +828,13 @@ class TcDetailController extends TraceableConfigurationController {
     RenderGrid(){                           
         let result = {
             allowColumnResizing: true,
-            allowColumnReordering: true,
             rowAlternationEnabled:true,
             wordWrapEnabled: false,
             bindingOptions: {
                 dataSource: 'vm.store',
                 'editing.allowUpdating': '!vm.isComplete && !vm.recordIsViewOnly'
             },
-            columns:this.tcDetailService.getTcDetailsColumns(),
+            columns:this.tcDetailService.getTcDetailsColumns(this.$stateParams.data.isSerialized),
             selection: {mode: 'single'},
             paging:{pageSize:4},
             onInitialized: (e) => {
@@ -836,17 +843,6 @@ class TcDetailController extends TraceableConfigurationController {
             },
             editing: {
                 mode: 'batch'  //mwi 4/29/2016 #32430 - changed from cell to batch so we don't lose changes when moving between grid pages
-            },
-            stateStoring: {
-                enabled: true,
-                savingTimeout: 5000,
-                type: 'custom',
-                customLoad: () => {
-                    return this.dataService.getGridLayout(super.getUser(), 'tcdetail');
-                },
-                customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'tcdetail',e)                    ;
-                }
             },
             onSelectionChanged: (e) => {
                 this.rowSelectionChanged(e);
@@ -864,7 +860,7 @@ class TcDetailController extends TraceableConfigurationController {
                 if (!this.skipRowValidation) {
                     var rowdata = {};
                     $("#gridContainer").dxDataGrid('instance').byKey(e.key).then(result => {rowdata = result;});
-                    if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) {  //JPC 8/2/16 ID#32909
+                    if (rowdata.llSerialNumber.trim()) {  //JPC 8/2/16 ID#32909
                         this.checkDoubles(rowdata).then(rtn =>{
                             this.checkDupCount(rtn, rowdata);                    
                         });
@@ -1037,6 +1033,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.isDeviceApproval = data.deviceApproved === 'T';
 
             this.lowerConfigurationList = data.lowerConfigurationList;
+            this.lotCode = this.lowerConfigurationList[0].lotCode;
             $log.info('lowerConfigurationList', this.lowerConfigurationList);
 
             this.store = new DevExpress.data.ArrayStore({
