@@ -185,6 +185,39 @@ class NcDispositionManagerController extends NonConformanceController {
               
         super.activate();
 	}
+    cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if(eventType === "stateChange")
+        {
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            if(super.checkStates() && super.getGoingToState() != "app.nonconformance.nclist"){
+                this.saveAndUnlock();
+            }
+            
+            doLogout = false;
+        }
+        if (eventType === "messageHandler") {
+            super.cleanup();
+            this.saveAndUnlock();         
+        }
+        if (eventType === "unloadHandler") {
+            if (this.ncDescriptionAttachSettings.viewingDoc || this.actionNeededAttachSettings.viewingDoc || this.actionTakenAttachSettings.viewingDoc) {
+                this.ncDescriptionAttachSettings.viewingDoc = false; 
+                this.actionNeededAttachSettings.viewingDoc = false;
+                this.actionTakenAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+                //There can be only one call to the server, so the unlock and logout will be done with the saveNCData call. 
+                this.saveAndUnlock(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event. 
+                doLogout = false;
+            }
+        }        
+        return doLogout;        
+    }
     
     getNCData(data) {
         return this.ncDispositionManagerService.getNonConformances(data).then(data => {
@@ -383,11 +416,15 @@ class NcDispositionManagerController extends NonConformanceController {
     
     saveExistingNCData(data, cleanup) {
         $log.info('saveExistingNCData: beginning', data);
+        if(cleanup){
+            return this.ncDispositionManagerService.saveExistingNonConformance(data, cleanup);
+        }else{
         return this.ncDispositionManagerService.saveExistingNonConformance(data, cleanup)
             .then(data => {
                 $log.info('saveExistingNCData: end', data);
                 this.ncData = data;
             });
+        }
     }
     
     addDispositionButtonClick() {
@@ -757,7 +794,7 @@ class NcDispositionManagerController extends NonConformanceController {
                             this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, fromState: this.fromState, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
                         });
                 });
-        } else {
+        } else {        
             this.ncDispositionManagerService.process(this.ncData)
                 .then(data => {
                     this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, fromState: this.fromState, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
@@ -765,6 +802,37 @@ class NcDispositionManagerController extends NonConformanceController {
         }
     }
     
+    saveAndUnlock(cleanup){
+        $log.info('saveAndUnlock');
+        if((this.isRowUpdated)
+            || (this.originalActionNeededMemo !== this.actionNeededMemo) 
+            || (this.originalActionTakenMemo !== this.actionTakenMemo)
+            || (this.originalncDescriptionMemo !== this.ncDescription)) {
+                if (angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0].ncLine.length == 1) {
+                    this.saveNcLine(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0], cleanup);
+                } else {
+                    this.saveDispositionManager(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0], cleanup);
+                }
+                if(!cleanup){
+                    this.unlockNC({
+                        "businessUnit": this.userData.businessUnit,
+                        "loginId": this.userData.loginId,
+                        "ncsn": this.ncData.ncsn
+                    });
+                }
+        } else {
+             if(!cleanup){
+                this.unlockNC({
+                    "businessUnit": this.userData.businessUnit,
+                    "loginId": this.userData.loginId,
+                    "ncsn": this.ncData.ncsn
+                });
+             }else{
+                this.saveDispositionManager(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0], cleanup); 
+             }     
+        }
+    }
+
     saveButtonClick() {
         $log.info('saveButtonClick');
         if((this.isRowUpdated)
@@ -803,7 +871,7 @@ class NcDispositionManagerController extends NonConformanceController {
         }
     }
     
-    saveNcLine(data) {
+    saveNcLine(data, cleanup) {
         $log.info('saveNcLine');
         this.ncData.ncline.forEach(c =>{
             if (c.ncLetter === data.ncLetter){
@@ -812,7 +880,7 @@ class NcDispositionManagerController extends NonConformanceController {
                 c.attachmentGrp = this.ncDescriptionAttachSettings.attachmentGrp; 
             }
         }); 
-        return this.saveExistingNCData(this.ncData, false);   
+        return this.saveExistingNCData(this.ncData, cleanup);   
     }
     
     saveData(rowData) {
@@ -823,8 +891,9 @@ class NcDispositionManagerController extends NonConformanceController {
             });
     }
     
-    saveDispositionManager(data) {
+    saveDispositionManager(data, cleanup) {
         const dispositionSaveRequest = new NcDispositionManagerSaveRequestDto();
+        dispositionSaveRequest.loginId = this.userData.loginId;
         dispositionSaveRequest.ncsn = data.ncsn;
         dispositionSaveRequest.ncLine =data.ncLine; 
         dispositionSaveRequest.businessUnit = this.userData.businessUnit;
@@ -847,7 +916,7 @@ class NcDispositionManagerController extends NonConformanceController {
         dispositionSaveRequest.updateDateInspected = data.updateDateInspected;
         dispositionSaveRequest.dateActionCompleted = data.dateActionCompleted;
         dispositionSaveRequest.dateInspected = data.dateInspected;
-        return this.ncDispositionManagerService.saveDispositionManager(dispositionSaveRequest) ;   
+        return this.ncDispositionManagerService.saveDispositionManager(dispositionSaveRequest, cleanup) ;   
     }
     
     saveNcDescriptionAttachments(attachmentGrp) {

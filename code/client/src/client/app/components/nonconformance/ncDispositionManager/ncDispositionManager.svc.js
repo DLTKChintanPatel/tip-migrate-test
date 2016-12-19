@@ -213,8 +213,11 @@ class NCDispositionManagerService {
                 return result.data});     
     }
     
-    saveDispositionManager(data) {
+    saveDispositionManager(data, cleanup) {
         $log.info('saveDispositionManagerData: data', data);
+        if(cleanup){
+            return this.dataService.saveDispositionManagerData(data, cleanup);
+        }else{ 
         return this.dataService.saveDispositionManagerData(data)
             .then(result => {
                 for (let i = 0; i < result.data.length; i++) {
@@ -228,11 +231,16 @@ class NCDispositionManagerService {
                     dispositionManager.inspectionCompleteOriginal = dispositionManager.inspectionComplete;
                     dispositionManager.updateDateInspected = false;
                 }                
-               return  result.data});    
+               return  result.data});
+        }    
     }
     
     saveExistingNonConformance(data, cleanup) {
-        return this.dataService.nonconformanceUpdate(data, cleanup).then(result => result.data);
+        if(cleanup){
+            return this.dataService.nonconformanceUpdate(data, cleanup);
+        }else{
+            return this.dataService.nonconformanceUpdate(data, cleanup).then(result => result.data);
+        }
         // const url = REST.get(this).getUrl() + '/Nonconformances/Update';
         // return HTTP.get(this).put(url, data).then(result => result.data);
     }

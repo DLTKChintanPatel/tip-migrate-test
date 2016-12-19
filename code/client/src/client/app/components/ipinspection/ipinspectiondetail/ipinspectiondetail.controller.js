@@ -79,6 +79,7 @@ class IpinspectiondetailController extends IpInspectionController{
         this.isCollapsed = true;  //Insert Criteria insert instructions box. 
         
         this.StopNav = false;
+        this.criteriaErrorModalAllowsUserToContinue = false;
         this.upper = false;
         this.isRecordToolsHidden = true;
         this.ipToolUsageData = [];
@@ -227,7 +228,7 @@ class IpinspectiondetailController extends IpInspectionController{
             this.saveInspection().then(result => {
                 //mwi 6/7/2016 #31965 - check to see if we are already displaying a modal.  
                 //We don't want to display another modal or navigate the screen if a modal is already showing
-                if(!(angular.element('#warningMess').data('bs.modal') || {}).isShown){
+                if(!this.criteriaErrorModalAllowsUserToContinue && !(angular.element('#warningMess').data('bs.modal') || {}).isShown){
                     //mwi 6/6/2016 #31965 - after we save the record, check to see
                     //if we have any valid criteria with defect codes assigned.
                     //if so, ask the user if they want t create a nonconformance.
@@ -562,7 +563,9 @@ class IpinspectiondetailController extends IpInspectionController{
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
             this.saveInspectionRowRequestDTO.ipCrit = [];
             param.saveInspectionRowRequestDTO = this.saveInspectionRowRequestDTO;
+            console.log(param);
             this.$state.go('app.ipinspection.ipnccriteriaselect', {data: param}); 
+
         });
     }
     //mwi 6/6/2016 - broke out from doInspectionComplete so the code could be called from multiple places
@@ -801,7 +804,6 @@ class IpinspectiondetailController extends IpInspectionController{
                 rowData.isSuppressedCriteriaClearing = false; 
                 
             this.processResultsRemarks(rowData); 
-
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
             //rowData = angular.merge({}, saveChecks, rowData);  //set some defaults. 
@@ -1415,6 +1417,7 @@ class IpinspectiondetailController extends IpInspectionController{
         this.warningMessage = "";
         let showMessageDialog = false;
         let keepUserOnRow = false;
+        let allowUserToContinue = false;
         if(angular.isDefined(e.newData.attribute)) {
             newAttribute = true;            
             if (e.newData.attribute.toUpperCase() === 'PASS') {
@@ -1636,10 +1639,12 @@ class IpinspectiondetailController extends IpInspectionController{
                             this.warningMessage = this.warningMessage.concat("This criteria does not have the required minimum number of tools recorded (".concat(e.key.minimumNumberToolsRequired).concat(").  Please record tools before continuing.  \n"));
                             showMessageDialog = true;
                             keepUserOnRow = true;
+                            allowUserToContinue = false;
                             break;
                         case "M":
                             this.warningMessage = this.warningMessage.concat("Warning: This criteria does not have the required minimum number of tools recorded (".concat(e.key.minimumNumberToolsRequired).concat(").  Press OK to continue.  \n"));
-                            showMessageDialog = true;
+                            showMessageDialog = true;                            
+                            allowUserToContinue = true;
                             break;
                         default:
                             $log.warn("invalid ipSetup.toolNumbersEntered value, displaing number of tools validation on RowUpdating() for new operationStatus.");
@@ -1708,6 +1713,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 this.isRowUpdated = true;
                 this.warningMessage = this.warningMessage.concat("A Defect Code is required for this Criteria.  \n");
                 showMessageDialog = true;
+                allowUserToContinue = false;
             }
         }
         if (showMessageDialog) {
@@ -1716,6 +1722,7 @@ class IpinspectiondetailController extends IpInspectionController{
                     $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
                 }, 100);
             }
+            this.criteriaErrorModalAllowsUserToContinue = allowUserToContinue;
             angular.element('#warningMess').modal('show');
         }
         $log.info("Changed Row data", e.key);
@@ -1783,7 +1790,7 @@ class IpinspectiondetailController extends IpInspectionController{
                                                     row.failed = true;
                                                 } else {
                                                     if (!this.ipDetailService.validateNumberOfToolsForCriteria(row, this.ipToolUsageData, this.data.ipSetup)) {
-                                                        row.failed = true;
+                                                        row.failed = false;
                                                     } else {
                                                         if ((this.data.ipTypeObj.reqResultText != "N") && !row.result) {
                                                             row.failed = true;
@@ -2242,9 +2249,13 @@ class IpinspectiondetailController extends IpInspectionController{
                 $("#gridContainer").dxDataGrid('instance').selectRows(ourRow.currentRow);                       
             }, 250);
         }
-        if(!this.recordIsViewOnly) {
-             this.saveInspection()
-        }   //bk 6/03/16 ID#32570     
+        if (!this.recordIsViewOnly) {
+            this.saveInspectionRowRequestDTO.isSaving = false;
+            const hideLoadPanel = true;
+            this.saveRow(ourRow.currentRow, hideLoadPanel, false).then(result => {
+                this.saveInspectionRowRequestDTO.isSaving = false;
+            });
+        }
     }
     //bk 6/03/16 ID#32570 
     rememberSelectedCritRow(){
@@ -2506,10 +2517,10 @@ class IpinspectiondetailController extends IpInspectionController{
         angular.element('#CreateNcQuestion').modal('hide');
         if(this.ncExists){
           this.ipDetailService.getOpenNcData(this.data.ipsn, this.data.businessUnit).then(result => {
-              if(result.nonconformanceList.length > 0){
+              if (result.nonconformanceList && result.nonconformanceList.length > 0) {
                    this.openNcData = result.nonconformanceList;
                    this.promptForNcCreation("save");    
-              } else{
+              } else {
                     setTimeout(()=>{
                         this.openIpNcCriteriaSelect("save", null, null, "save");
                     }, 250);    
@@ -2572,6 +2583,7 @@ class IpinspectiondetailController extends IpInspectionController{
         $log.info('clickHideWarning');
         angular.element('#warningMess').modal('hide');
         this.StopNav = false;
+        this.criteriaErrorModalAllowsUserToContinue = false;
         this.doFocus();
     }
     clickHideWarningYesNo(){
