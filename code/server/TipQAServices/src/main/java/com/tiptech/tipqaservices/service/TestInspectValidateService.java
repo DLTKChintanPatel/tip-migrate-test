@@ -541,11 +541,7 @@ public class TestInspectValidateService{
         return responseDTO;
     }
     
-    public Boolean forceComponentDataEntry(DefectCodeDTO defectCode)  {
-        if (isNull(defectCode)){
-            throw new IllegalArgumentException(DebugUtility.objToString(defectCode, DefectCodeDTO.class));
-        }
-        
+    public Boolean forceComponentDataEntry(DefectCodeDTO defectCode)  { 
         Boolean result;
         if (defectCode == null) {
             result = false;
