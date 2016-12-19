@@ -748,17 +748,27 @@ class TestInspectCreateController extends TestInspectController {
     saveTestInspect(params){
         this.service.saveTestInspect(params).then( data => {
             if (data.needsFailChain){
-                let componentSerialNumber = this.componentDetails.serialNumber;
-                if (this.isMultiple){
-                    // TODO will need to update for doing multiple chains 
-                    // componentSerialNumber = from grid
-                } 
+                if (this.isMultiple && !this.isMultipleDefectFC){
+                    this.isMultipleDefectFC = true;
+                    this.multipleDefectFCList = angular.copy(this.dataObject.component.filter(item => {item.failChainRequired;}));
+                   // this.dataObject.defectFCChildNum = 1;
+                    this.dataObject.multipleDefectFailureParentSN = data.failureSn;
+                    this.parentSerialNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber;
+                    this.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber;
+                    this.data.defectFCChildNum++;
+                    this.dataObject.selectedSerials.length = 0;
+                    this.dataObject.selectedSerials.push(this.parentSerialNumber);
+
+                } else {
+                    this.parentSerialNumber = this.componentDetails.serialNumber;
+                    this.partNumber = this.componentDetails.partNumber;
+                }
+                this.dataObject.failureSn = data.failureSn;
+                this.dataObject.failureGrouping = data.failureGrouping;
 
                 this.dataOject.isFailChain = true;
                 this.dataOject.resultAttachmentGrp = 0;
                 this.dataOject.resultRemarks = '';
-                this.dataOject.selectedSerials = [componentSerialNumber];
-                this.dataOject.parentSerialNumber = componentSerialNumber;
                 this.orderNum = '';
                 this.dataObject.inspPartRevision = '';
                 this.clearComponents();
@@ -766,11 +776,19 @@ class TestInspectCreateController extends TestInspectController {
                 this.dataObject.toolUsageData = [];
                 this.hidePartRevision = true;
                 this.hideWorkOrderPartRev = true;
-                this.dataObject.failureSn = data.failureSn;
-                this.dataObject.failureGrouping = data.failureGrouping;
-//xh.       Now the user will see the Create Test / Inspect screen with the “Failure Chain Test/Inspection Transaction” section shown, populated with the component Serial and Part number, and empty fields to enter in data.
             } else {
-                this.navBack();
+                if (this.dataObject.isMultipleDefectFC &&  this.dataObject.defectFCChildNum <= this.dataObject.multipleFCList.length){
+                    this.parentSerialNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber;
+                    this.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber;
+                    this.data.defectFCChildNum++;
+                    this.dataObject.selectedSerials.length = 0;
+                    this.dataObject.selectedSerials.push(this.parentSerialNumber);
+                    this.dataObject.failureSn = data.failureSn;
+                    this.dataObject.failureGrouping = data.failureGrouping;
+                } else {
+                    this.dataObject = null;
+                    this.navBack();
+                }
             }
         });
     }
