@@ -70,6 +70,7 @@ public class TestInspectSaveService {
         }
 
         SnProcRequestDTO snProcDTO = getSnProcRequest(requestDTO);
+        setFailChainValues(requestDTO, responseDTO, snProcDTO); 
         SnProcResponseDTO procResponse;
 
         if (requestDTO.isIsPass() == true) {
@@ -119,6 +120,9 @@ public class TestInspectSaveService {
         snProcDTO.setAttachmentGrp(requestDTO.getAttachmentGrp());
         snProcDTO.setIsAttachmentRevised(requestDTO.isIsAttachmentRevised());
         snProcDTO.setResultsMemo(requestDTO.getResultsMemo());
+        snProcDTO.setFailureSn(requestDTO.getFailureSn());
+        snProcDTO.setFailureGrouping(requestDTO.getFailureGrouping());
+        snProcDTO.setFailureParent(requestDTO.getFailureParent());
         if (!isNull(requestDTO.getNcsn())) {
             snProcDTO.setNcsn(requestDTO.getNcsn());
             Nonconform nonconform = nonconformanceDAO.getNonconformance(requestDTO.getNcsn(), requestDTO.getBusinessUnit());
@@ -199,7 +203,9 @@ public class TestInspectSaveService {
     }
     
     private void updateWoRoutingStep(TestInspectSaveRequestDTO requestDTO) throws Exception {
-        //.. add validations, each of these must pass or return;
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(requestDTO, TestInspectSaveRequestDTO.class));
+        }
         if(StringHelper.isNullorEmpty(requestDTO.getWorkOrder()) ||
                 StringHelper.isNullorEmpty(requestDTO.getBusinessUnit()) ||
                 StringHelper.isNullorEmpty(requestDTO.getOperationCode()) ||
@@ -223,7 +229,7 @@ public class TestInspectSaveService {
                     workOrderDAO.saveGWorkOrders(gWorkOrders);
                 }
                 if(!requestDTO.getRetestInsp() && requestDTO.isIsPass()){
-                    gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(requestDTO.getInspectionQty()));
+                    gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(requestDTO.getInspectionQty() != null ? requestDTO.getInspectionQty() : BigDecimal.ZERO));
                     updatedStep = true;
                 }
                 String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, gWorkOrders.getOrderQty());
@@ -310,5 +316,33 @@ public class TestInspectSaveService {
              snTransSpecInstRel.setSpecInstSn(dto.getSpecInstSn());
              snTransSpecInstRel.setSpecInstRev(dto.getSpecInstRev());
         }    
-    }    
+    }
+    
+    private void setFailChainValues(TestInspectSaveRequestDTO requestDTO, TestInspectSaveResponseDTO responseDTO, SnProcRequestDTO snProcDTO) {
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(requestDTO, TestInspectSaveRequestDTO.class));
+        }
+        if(isNull(responseDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(responseDTO, TestInspectSaveResponseDTO.class));
+        }
+        if(isNull(snProcDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(snProcDTO, SnProcRequestDTO.class));
+        }
+        
+        if(requestDTO.isNeedsFailChain() && !requestDTO.isIsFailChain()) {
+            Long failureSn = snProcService.getNextFailureSn(requestDTO.getBusinessUnit());
+            responseDTO.setFailureSn(failureSn);
+            snProcDTO.setFailureSn(failureSn);
+            responseDTO.setFailureGrouping(failureSn);
+            snProcDTO.setFailureGrouping(failureSn);
+            snProcDTO.setFailureParent(0L);
+        } else if(requestDTO.isIsFailChain()) {
+            Long failureSn = snProcService.getNextFailureSn(requestDTO.getBusinessUnit());
+            responseDTO.setFailureSn(failureSn);
+            snProcDTO.setFailureSn(failureSn);
+            responseDTO.setFailureGrouping(requestDTO.getFailureGrouping());
+            snProcDTO.setFailureGrouping(requestDTO.getFailureGrouping());
+            snProcDTO.setFailureParent(requestDTO.getFailureSn());
+        }
+    }
 }

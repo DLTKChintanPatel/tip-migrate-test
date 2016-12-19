@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqaservices.dto.OperationCustomPopupDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -555,13 +556,14 @@ public class SnProcService {
             snTransHist.setOperation(snTransCurr.getLastOperation());
             snTransHist.setDefectnum(aRequest.getDefectCode());
             snTransHist.setDefectQty(aRequest.getDefectQty());
-            snTransHist.setRetestInsp(aRequest.getReinspect() ? "T" : "F");
+            snTransHist.setRetestInsp(aRequest.getReinspect() != null && aRequest.getReinspect() ? "T" : "F");
             snTransHist.setAttachmentGrp(aRequest.getAttachmentGrp());
             snTransHist.setIsAttachmentRevised(aRequest.isIsAttachmentRevised() ? "T" : "F");
+            snTransHist.setFailureSn(aRequest.getFailureSn());
+            snTransHist.setFailureGrouping(aRequest.getFailureGrouping());
+            snTransHist.setFailureParent(aRequest.getFailureParent());
             long mtsn = memoService.saveMemo("SN", aRequest.getBusinessUnit(), aRequest.getResultsMemo(), 0L);
             snTransHist.setTransHistMtsn(mtsn);
-
-            snProcDAO.saveSnTransHist(snTransHist);
             long histSnsn = snProcDAO.saveSnTransHist(snTransHist);
             return histSnsn;
 //        .. if snProcDAO.saveSnTransHist succesful, need to implement these new calls
@@ -605,4 +607,7 @@ public class SnProcService {
 
     }
     
+    public long getNextFailureSn(String businessUnit){
+        return snProcDAO.getNextFailureSn(businessUnit);
+    }
 }

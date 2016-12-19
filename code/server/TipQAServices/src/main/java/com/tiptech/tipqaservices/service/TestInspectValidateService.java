@@ -123,10 +123,7 @@ public class TestInspectValidateService{
             }
             List<DefectCodeDTO> defectCodeList = getDefectCodeList(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents());
             TestInspectValidationDTO resultComp = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList);
-            
-            //POSSIBLE REMOVAL does not seem to be used anywhere
-            //TestInspectComponentsDTO testInspectComponentsDTO = requestDTO.getComponents().get(0); 
-            
+
             if (!resultComp.getIsSuccessful()) {
                 message.append(resultComp.getMessage());
                 isSuccessful = false;
@@ -197,6 +194,9 @@ public class TestInspectValidateService{
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage(message.toString());
             }
+        }
+        if(isSuccessful){
+            response.setValidated(true);
         }
         return response;
     }

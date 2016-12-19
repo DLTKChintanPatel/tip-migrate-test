@@ -425,4 +425,8 @@ public class SnProcDAO extends BaseDAO {
         return hist;
     }
 
+    public long getNextFailureSn(String businessUnit){
+        ZNextId zNextId = getNext("SN_TRANS_HIST", businessUnit, "FAILURE_SN");
+        return zNextId.getNextId();
+    }
 }
