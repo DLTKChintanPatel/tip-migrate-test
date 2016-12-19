@@ -597,8 +597,7 @@ class TestInspectCreateController extends TestInspectController {
         this.service.validateTestInspect(params).then(validRtn => {
             if (validRtn.data.createNc || this.getDefectsForceNC()){
                 this.doCreateNC();
-            } else if (!validRtn.data.validated) {
-debugger;        
+            } else if (!validRtn.data.validated) {      
                 this.warningMessage = validRtn.data.message;
                // angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
                 angular.element('#warningMess').modal('show');
@@ -608,10 +607,9 @@ debugger;
                 angular.element('#warningMessYesNo').modal('show');
             } else {
                 this.doTestInspectComplete();
+                this.navBack();
             }
-        });
-
-        this.navBack();
+        });        
     }
     
     clickGetSupplierFromReceiver() {
@@ -749,7 +747,6 @@ debugger;
     }
     saveTestInspect(params){
         this.service.saveTestInspect(params).then( data => {
-            debugger;
             if (data.needsFailChain){
                 let componentSerialNumber = this.componentDetails.serialNumber;
                 if (this.isMultiple){
