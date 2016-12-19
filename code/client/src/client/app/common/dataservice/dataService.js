@@ -471,6 +471,9 @@ class DataService {
     getAdhocAttachment(attachmentRequest) {
         return this.doPut('getAttachment', attachmentRequest, true);
     }
+    saveTestInspect(params){
+        return this.doPut('/testInspect/saveTestInspect', params, false);
+    }
     saveInspection(saveRequest, hideLoadPanel, sync) {
         if (sync) {   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut('IPInspection/cleanup', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.   

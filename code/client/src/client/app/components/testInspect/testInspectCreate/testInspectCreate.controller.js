@@ -28,7 +28,6 @@ class TestInspectCreateController extends TestInspectController {
     }
     initShowHideFlags() {
         //Show/Hide flags
-        this.showFailureBox = false;
         this.showCustom = false;
         this.showTestInspection = true;
         this.showImgPlus = false;
@@ -36,6 +35,8 @@ class TestInspectCreateController extends TestInspectController {
         this.hideSingle = false;
         this.hideGetSupplierBtn = false;
         this.hideSerialBtn = false;
+        this.hideWorkOrderPartRev = false;
+        this.hidePartRevision = false;
     }
     initEnableDisableFlags() {
         //Enable/Disable Flags
@@ -66,6 +67,7 @@ class TestInspectCreateController extends TestInspectController {
         this.standardRemarkModalValue = null;
         this.standardRemarkGridConfiguration = null;
         this.tiToolUsageGridConfiguration = null;
+        this.parentSerialNumber = null;
         this.isRetest = false;
         this.inpsectImage = TRANSPARENT_IMAGE;
         this.recordIsViewOnly = false;
@@ -91,7 +93,6 @@ class TestInspectCreateController extends TestInspectController {
         this.toolNumEntry = miscObjects.toolNumEntry;
     }
 
-    
     activate() {
         super.activate();
         this.service.getTestInspectCreateSetup(this.domain, this.entryStateParams).then(data => { this.thenSetupData(data) });
@@ -100,8 +101,8 @@ class TestInspectCreateController extends TestInspectController {
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);
         this.getTIRecordToolsGridSettings();
-        this.tiBOMRefDesGridConfiguration = this.gettiBOMRefDesGridConfiguration();
-        this.tiBOMPartRevGridConfiguration = this.gettiBOMPartRevGridConfiguration();
+        this.tiBOMRefDesGridConfiguration = this.service.gettiBOMRefDesGridConfiguration(this);
+        this.tiBOMPartRevGridConfiguration = this.service.gettiBOMPartRevGridConfiguration(this);
     }
     thenSetupData(data) {
         this.dataObject = data;
@@ -128,11 +129,14 @@ class TestInspectCreateController extends TestInspectController {
         this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
         this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
         this.showTestInspection = data.operation.snPopupType === "Test / Inspect Pop Up";
+        this.hideWorkOrderPartRev = data.snSetup.showWoInfoOnInspection === 'F';
+        this.hidePartRevision = data.snSetup.showItemMasterPartRev === 'F';
         this.setVisibleComponent();
         this.isOperationFail = data.operation.passFail === "F";
         this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
         this.disableRetestCheckbox = data.snSetup.setRetstReinspct === "F" && data.snSetup.alwRetstReinspct === "T";
         this.partNumber = data.gWorkOrders.partNumber;
+        this.orderNum = this.dataService.getUser().getUserData().orderNum;
         this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" ||
             this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
         this.setStandardButton();
@@ -147,7 +151,7 @@ class TestInspectCreateController extends TestInspectController {
                 angular.element('#warningMess').modal('show');
             }
             if (this.dataObject.ncsn > 0) {
-                this.okButtonClick();
+                this.doTestInspectComplete();
             }
         }
     }
@@ -215,87 +219,6 @@ class TestInspectCreateController extends TestInspectController {
                          return this.dataService.setGridLayout(super.getUser(), 'testinspectcreate',e)                    ;
                      }
                  },*/
-            wordWrapEnabled: false
-        };
-        return gridConfiguration;
-    }
-    gettiBOMRefDesGridConfiguration() {
-        $log.info('gettiBOMRefDesGridConfiguration');
-        let gridConfiguration = {
-            bindingOptions: {
-                datasource: 'vm.BOMRefDesList'
-            },
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            selection: { mode: 'single' },
-            rowAlternationEnabled: true,
-            columns: [
-            {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Part Number',
-                dataField: 'llPartNumber'          
-            }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Reference Designator',
-                dataField: 'llRefDesignator'
-            }],       
-            onSelectionChanged: (e) => {
-                this.tiRefDesRowSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0])
-            },     
-            stateStoring: {   
-                 enabled: true,
-                 savingTimeout: 5000,
-                 type: 'custom',
-                 customLoad: () => {
-                     return this.dataService.getGridLayout(super.getUser(), 'tiBOMRefDes')
-                 },
-                 customSave: (e) => {
-                     return this.dataService.setGridLayout(super.getUser(), 'tiBOMRefDes',e)
-                 }
-            },
-            wordWrapEnabled: false
-        };
-        return gridConfiguration;
-    }
-    gettiBOMPartRevGridConfiguration () {
-        $log.info('gettiBOMPartRevGridConfiguration');
-        let gridConfiguration = {
-            bindingOptions: {
-                datasource: 'vm.BOMPartRevList'
-            },
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            selection: { mode: 'single' },
-            rowAlternationEnabled: true,
-            columnAutoWidth: false,
-            columns: [
-            {
-                alignment: 'center',
-                caption: 'Part Number',
-                allowEditing: false,
-                dataField: 'partNumber'                    
-            }, {
-                alignment: 'center',
-                caption: 'Part Rev',
-                allowEditing: false,
-                dataField: 'partRev'                    
-            }],
-            onSelectionChanged: (e) => {
-                this.tiPartRevSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0])
-            },
-            stateStoring: {
-                 enabled: true,
-                 savingTimeout: 5000,
-                 type: 'custom',
-                 customLoad: () => {
-                     return this.dataService.getGridLayout(super.getUser(), 'tiBOMPartRev')
-                 },
-                 customSave: (e) => {
-                     return this.dataService.setGridLayout(super.getUser(), 'tiBOMPartRev',e)
-                 }
-            },
             wordWrapEnabled: false
         };
         return gridConfiguration;
@@ -494,9 +417,25 @@ class TestInspectCreateController extends TestInspectController {
         $log.info("navToTCDetail");
         this.launchTcDetail();
     }
+    getDefectsForceFailChain(){
+        if (this.isMultiple){
+            return this.dataObject.component.some(item => item.failChainRequired);
+        } else {
+            let tempCode =  angular.fromJson(this.dataObject.selectedDefectCode);
+            return tempCode.forceFailChain === 'T';
+        }
+    }
 
     //******************************************************************************************
     // NC Create Functions
+    getDefectsForceNC(){
+        if (this.isMultiple){
+            return this.dataObject.component.some(item => item.ncRequired);
+        } else {
+            let tempCode =  angular.fromJson(this.dataObject.selectedDefectCode);
+            return tempCode.forceNcCreation === 'T';
+        }
+    }
     navigateToCreateNC(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState){
             var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData, fromState };
             $log.info('navigateToCreateNC', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState]);
@@ -571,26 +510,7 @@ class TestInspectCreateController extends TestInspectController {
         }
     }
     createNC(){
-        let componentArr = this.dataObject.component;
-        if (!this.isMultiple){
-            componentArr = [this.componentDetails];
-        }
-        let params = {
-            selectedSerials: this.dataObject.selectedSerials,
-            components: componentArr,
-            workOrder: this.userData.orderNum,
-            operationCode: this.userData.operation,
-            defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode,
-            stepOrder: this.userData.stepOrder,
-            stepOrderSub: this.userData.subStepOrder,
-            businessUnit: this.userData.businessUnit,
-            masterBusinessUnit: this.userData.masterBusinessUnit,
-            retestInsp: this.isRetest,
-            partNumber: this.dataObject.gWorkOrders.partRevision,
-            isPass: this.dataObject.isPass,
-            inspectionPartRev: this.dataObject.inspPartRevision,
-            toolNums: this.dataObject.toolUsageData
-        }
+        let params = this.setBaseParams();
 
         this.service.validateTestInspect(params).then(validRtn => {
             if (!validRtn.data.validated) {
@@ -612,12 +532,85 @@ class TestInspectCreateController extends TestInspectController {
     }
     // End NC Create Functions
     //******************************************************************************************
+    setBaseParams(){
+        let componentArr = this.dataObject.component;
+        if (!this.isMultiple){
+            componentArr = [this.componentDetails];
+        }
+        return {
+            selectedSerials: this.dataObject.selectedSerials,
+            components: componentArr,
+            workOrder: this.orderNum,
+            operationCode: this.userData.operation,
+            defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode,
+            stepOrder: this.userData.stepOrder,
+            stepOrderSub: this.userData.subStepOrder,
+            businessUnit: this.userData.businessUnit,
+            masterBusinessUnit: this.userData.masterBusinessUnit,
+            retestInsp: this.isRetest,
+            partNumber: this.partNumber,
+            isPass: this.dataObject.isPass,
+            inspectionPartRev: this.dataObject.inspPartRevision,
+            toolNums: this.dataObject.toolUsageData
+        };
+    }
+    doTestInspectComplete(){
+        let decimalFields = [];
+        let stringFields = [];
+        if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.numericFields) {
+            decimalFields = this.dataObject.operationCustomPopup.numericFields.map(item => {item.value;});
+        }
+        if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.textFields) {
+            stringFields = this.dataObject.operationCustomPopup.textFields.map(item => {item.value;});
+        }
+        let customPopupData = {
+                decimalFields: decimalFields,
+                stringFields: stringFields
+            };
+        
+        let needsFailChain = (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 1 && this.getDefectsForceFailChain())
+        
+        let params = this.setBaseParams();
+        let extendParms = {
+            isFailChain: this.dataObject.isFailChain,
+            needsFailChain: needsFailChain,
+            failureSn: this.dataObject.failureSn,
+            failureGrouping: this.dataObject.failureGrouping,
+            loginId: this.dataService.getUser().getLoginId(),
+            ncsn: this.dataObject.ncsn,
+            workCenter: "",
+            specialInstructions: this.dataObject.snSpecialInstructionText,
+            attachmentGrp: this.dataObject.resultAttachmentGrp,
+            isAttachmentRevised: (this.dataObject.resultAttachmentGrp > 0),
+            resultsMemo: this.dataObject.resultRemarks,
+            operationCustomPopupDTO: customPopupData,
+            snDefectPopupDTO: this.dataObject.tIPopup,
+            inspectionQty: this.inspQty
+        }
+        params = angular.merge(params, extendParms);
 
+        this.saveTestInspect(params);
+    }
     okButtonClick() {
         $log.info("okButtonClick");
-        //debugger;
-        this.dataObject;
-        //TODO validation etc
+        let params = this.setBaseParams();
+        this.service.validateTestInspect(params).then(validRtn => {
+            if (validRtn.data.createNc || this.getDefectsForceNC()){
+                this.doCreateNC();
+            } else if (!validRtn.data.validated) {
+debugger;        
+                this.warningMessage = validRtn.data.message;
+               // angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
+                angular.element('#warningMess').modal('show');
+            } else if (validRtn.data.validated && validRtn.data.askToContinue) {
+                this.warningMessage = validRtn.data.message;
+                this.modalYesEvent = this.doTestInspectComplete;
+                angular.element('#warningMessYesNo').modal('show');
+            } else {
+                this.doTestInspectComplete();
+            }
+        });
+
         this.navBack();
     }
     
@@ -737,7 +730,7 @@ class TestInspectCreateController extends TestInspectController {
         var doLogout = true;
         if (eventType === "messageHandler") {
             super.cleanup();
-            this.saveTestInspect()
+       //     this.saveTestInspect();
         }
         if (eventType === "unloadHandler") {
             if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc || this.standardRemarkAttachSettings.viewingDoc) {
@@ -748,14 +741,75 @@ class TestInspectCreateController extends TestInspectController {
             }
             else {
                 super.cleanup();
-                this.saveTestInspect(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+             //   this.saveTestInspect(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
                 doLogout = false;
             }
         }
         return doLogout;
     }
-    saveTestInspect(){
-        // TODO Later
+    saveTestInspect(params){
+        this.service.saveTestInspect(params).then( data => {
+            debugger;
+            if (data.needsFailChain){
+                let componentSerialNumber = this.componentDetails.serialNumber;
+                if (this.isMultiple){
+                    // TODO will need to update for doing multiple chains 
+                    // componentSerialNumber = from grid
+                } 
+
+                this.dataOject.isFailChain = true;
+                this.dataOject.resultAttachmentGrp = 0;
+                this.dataOject.resultRemarks = '';
+                this.dataOject.selectedSerials = [componentSerialNumber];
+                this.dataOject.parentSerialNumber = componentSerialNumber;
+                this.orderNum = '';
+                this.dataObject.inspPartRevision = '';
+                this.clearComponents();
+                this.clearPopups();
+                this.dataObject.toolUsageData = [];
+                this.hidePartRevision = true;
+                this.hideWorkOrderPartRev = true;
+                this.dataObject.failureSn = data.failureSn;
+                this.dataObject.failureGrouping = data.failureGrouping;
+//xh.       Now the user will see the Create Test / Inspect screen with the “Failure Chain Test/Inspection Transaction” section shown, populated with the component Serial and Part number, and empty fields to enter in data.
+            } else {
+                this.navBack();
+            }
+        });
+    }
+    clearComponents(){
+        this.componentDetails.partNumber = null;
+        this.componentDetails.serialNumber = null;
+        this.componentDetails.refDesignator = null;
+        this.componentDetails.dateCode = null;
+        this.componentDetails.heatCode = null;
+        this.componentDetails.lotCode = null;
+        this.componentDetails.traceCode = null;
+        this.componentDetails.supplier = null;
+        this.componentDetails.siteCode = null;
+        this.componentDetails.operatorResponsible = null;
+
+        this.dataObject.component = [];
+    }
+    clearPopups(){
+        if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.numericFields) {
+            this.dataObject.operationCustomPopup.numericFields.forEach(function (item) { item.value = null; })
+        }
+        if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.textFields) {
+            this.dataObject.operationCustomPopup.textFields.forEach(function (item) { item.value = null; })
+        }
+        this.dataOject.tIPopup = {
+                    chamber: null,
+                    station: null,
+                    temp: null,
+                    testSet: null,
+                    channel: null,
+                    voltage: null,
+                    system: null,
+                    cycle: null,
+                    vib: null,
+                    notes: null
+                };
     }
 
     // Serials Screen events  
@@ -781,21 +835,9 @@ class TestInspectCreateController extends TestInspectController {
         this.allSelected = this.serialNumberList.every(element => element.Selected);
     }
     setRetestReinspect(serials) {
-        let userData = this.dataService.getUser().getUserData();
-        if (this.dataObject.snSetup.setRetstReinspct === 'T') {
-             let parms = {
-                serialNums: serials,
-                partNumber: this.dataObject.gWorkOrders.partNumber,
-                operation: userData.operation,
-                businessUnit: userData.businessUnit,
-                stepOrder: userData.stepOrder,
-                stepOrderSub: userData.subStepOrder
-            }
-            userData = '';
-            this.service.getSerialRework(parms).then(result => {
-                this.isRetest = result.rework;
+        this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.partNumber).then(result => {
+                this.isRetest = result;
             });
-        }
     }
     selectedSerialNumberListUpdate(selectedSerialNumbers) {
         this.inspQty = selectedSerialNumbers.length;
@@ -848,7 +890,7 @@ class TestInspectCreateController extends TestInspectController {
             && (!this.componentDetails.refDesignator)
             && (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
             let qryParams = {
-                partNumber: this.dataObject.gWorkOrders.partNumber.toUpperCase(),
+                partNumber: this.partNumber.toUpperCase(),
                 component: this.componentDetails.partNumber.toUpperCase(),
                 businessUnit: this.dataService.getUser().getUserData().businessUnit
             };
@@ -879,26 +921,10 @@ class TestInspectCreateController extends TestInspectController {
     }
     componentPartRevModalSubmit() {
         $log.info("componentPartRevModalSubmit");
-        let keys = this.partRevGrid().getSelectedRowKeys();
+        this.service.componentPartRevModalSubmit(this.partRevGrid(), this.partNumber, this.componentDetails.refDesignator).then( data => {
+            this.componentDetails.partNumber = data;
+        });
         angular.element('#tiBomPartRevision').modal('hide');         
-        if (keys[0]) {
-            let selectedRow = this.partRevGrid().getRowIndexByKey(keys[0]);
-            var partRevision = this.partRevGrid().cellValue(selectedRow, 'partRev');
-            let qryParams = {
-                serialnum: '',
-                partNumber: this.dataObject.gWorkOrders.partNumber, 
-                partRev: partRevision.toUpperCase(),
-                businessUnit: this.dataService.getUser().getUserData().businessUnit,
-                refDesignator: this.componentDetails.refDesignator.toUpperCase()
-            };
-            this.service.getComponentPartFromBOM(qryParams).then(data => {
-                if (data) {
-                    if (data.componentParts !== 'undefined') {
-                        this.componentDetails.partNumber = data.componentParts[0].partNumber;
-                    }
-                }
-            });
-        }             
     }
     gridPartRevModalSubmit() {
         $log.info("gridPartRevModalSubmit");
@@ -917,7 +943,7 @@ class TestInspectCreateController extends TestInspectController {
             (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
             let qryParams = {
                 serialnum: this.serialNumberList && this.serialNumberList.length === 0 ? '' : this.serialNumberList[0].SerialNumber,
-                partNumber: this.dataObject.gWorkOrders.partNumber.toUpperCase(),
+                partNumber: this.partNumber.toUpperCase(),
                 partRev: '',
                 businessUnit: this.dataService.getUser().getUserData().businessUnit,
                 refDesignator: this.componentDetails.refDesignator.toUpperCase()
@@ -944,7 +970,7 @@ class TestInspectCreateController extends TestInspectController {
     }
     setGridRefDesFromBOM(e) {
         let qryParams = {
-            partNumber: this.dataObject.gWorkOrders.partNumber,
+            partNumber: this.partNumber,
             component: e.row.data.partNumber.toUpperCase(),
             businessUnit: this.dataService.getUser().getUserData().businessUnit
         }
@@ -966,7 +992,7 @@ class TestInspectCreateController extends TestInspectController {
         if (e.row.data.refDesignator) {
             let qryParams = {
                 serialnum: this.serialNumberList && this.serialNumberList.length === 0 ? '' : this.serialNumberList[0].SerialNumber,
-                partNumber: this.dataObject.gWorkOrders.partNumber,
+                partNumber: this.partNumber,
                 partRev: '',
                 businessUnit: this.dataService.getUser().getUserData().businessUnit,
                 refDesignator: e.row.data.refDesignator.toUpperCase()
