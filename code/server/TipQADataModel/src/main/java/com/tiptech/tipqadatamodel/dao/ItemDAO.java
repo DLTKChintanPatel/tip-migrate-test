@@ -41,29 +41,36 @@ public class ItemDAO extends BaseDAO {
         return approvalList;
     }
 
-    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder) {
+    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder, Boolean isSrialised, String ulLotCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ulPartNumber", partNumber));
         cr.add(Restrictions.eq("RStatus", "A"));
-        if (!StringUtils.isEmpty(serialNumber)) {
-            cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
-        } else {
-            if ("T".equals(traceBySerialNumber)) {
-                cr.add(Restrictions.isNull("ulSerialNumber"));
+        if(isSrialised){
+            if (!StringUtils.isEmpty(serialNumber)) {
+                cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
             } else {
-                if ("F".equals(traceBySerialNumber)) {
-                    if (!StringUtils.isEmpty(workOrder)) {
-                        cr.add(Restrictions.eq("workOrder", workOrder));
-                    } else if (!StringUtils.isEmpty(substWorkOrder)) {
-                        cr.add(Restrictions.eq("workOrder", substWorkOrder));
+                if ("T".equals(traceBySerialNumber)) {
+                    cr.add(Restrictions.isNull("ulSerialNumber"));
+                } else {
+                    if ("F".equals(traceBySerialNumber)) {
+                        if (!StringUtils.isEmpty(workOrder)) {
+                            cr.add(Restrictions.eq("workOrder", workOrder));
+                        } else if (!StringUtils.isEmpty(substWorkOrder)) {
+                            cr.add(Restrictions.eq("workOrder", substWorkOrder));
+                            cr.addOrder(Order.asc("ulSerialNumber"));
+                        }
                     }
                 }
             }
         }
+        else{
+             cr.add(Restrictions.eq("ulLotCode", ulLotCode));
+             cr.addOrder(Order.asc("ulLotCode"));
+        }
         cr.addOrder(Order.asc("ulPartNumber"));
-        cr.addOrder(Order.asc("ulSerialNumber"));
+        
 
         SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
         return snUpperLevel;
