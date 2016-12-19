@@ -538,11 +538,11 @@ class TestInspectCreateController extends TestInspectController {
                     serialNumber: row.serialNumber,
                     refDesignator: row.refDesignator
                 }
-                Defects.push(this.service.createNCDefectRecord(param));
+                defects.push(this.service.createNCDefectRecord(param));
             });
         } else {
             let param = {
-            defectCode: this.dataObject.defectCode,
+            defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode,
             defectQty: this.dataObject.defectQty,
             snSpecialInstructionText: this.dataObject.snSpecialInstructionText,
             resultRemarks: this.dataObject.resultRemarks,
@@ -551,7 +551,7 @@ class TestInspectCreateController extends TestInspectController {
             serialNumber: this.componentDetails.serialNumber,
             refDesignator: this.componentDetails.refDesignator
             }
-            Defects.push(this.service.createNCDefectRecord(param));
+            defects.push(this.service.createNCDefectRecord(param));
         }
 
         let nonconformanceListDto = {
@@ -580,6 +580,7 @@ class TestInspectCreateController extends TestInspectController {
             components: componentArr,
             workOrder: this.userData.orderNum,
             operationCode: this.userData.operation,
+            defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode,
             stepOrder: this.userData.stepOrder,
             stepOrderSub: this.userData.subStepOrder,
             businessUnit: this.userData.businessUnit,

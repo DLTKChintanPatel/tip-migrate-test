@@ -376,7 +376,8 @@ class testInspectCreateService {
                 canShowProprietary: false,
                 businessUnit: "",
                 attachmentGrp: 0,
-                viewingDoc: false
+                viewingDoc: false,
+                reuseAttachGrp: true
             },
             standardRemarkAttachSettings: {
                 isViewOnly: true,
