@@ -27,6 +27,10 @@ class testInspectCreateService {
                 result.data.failureSn = 0; 
                 result.data.failureGrouping = 0;
                 result.data.isFailChain = false;
+                result.data.isMultipleDefectFC = false;
+                result.data.multipleDefectFailureParentSN = null;
+                result.data.multipleDefectFCList = null;
+                result.data.defectFCChildNum = 0;
                 result.data.inspPartRevision = null;
                 result.data.toolUsageData = [];
                 let blankItem = { defectCode: null, defLongDesc: null };
@@ -403,7 +407,6 @@ class testInspectCreateService {
         };
     }
     saveTestInspect(params){
-        debugger;
         return this.dataService.saveTestInspect(params);
     }
     
