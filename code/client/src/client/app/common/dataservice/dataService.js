@@ -76,6 +76,8 @@ class DataService {
     doPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
+        //if (api === '/testInspect/saveTestInspect')
+        //    debugger;
         $log.info('DataService::doPut Url and parameters: ', [url, queryData]);
         this.updateRequests(hideLoadPanel);
         return HTTP.get(this).put(url, queryJson).then(data => {

@@ -535,23 +535,25 @@ class TestInspectCreateController extends TestInspectController {
     setBaseParams(){
         let componentArr = this.dataObject.component;
         if (!this.isMultiple){
+            this.componentDetails.defCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode;
             componentArr = [this.componentDetails];
         }
         return {
-            selectedSerials: this.dataObject.selectedSerials,
-            components: componentArr,
-            workOrder: this.orderNum,
-            operationCode: this.userData.operation,
-            defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode,
-            stepOrder: this.userData.stepOrder,
-            stepOrderSub: this.userData.subStepOrder,
             businessUnit: this.userData.businessUnit,
             masterBusinessUnit: this.userData.masterBusinessUnit,
+            workOrder: this.orderNum,
+            operationCode: this.userData.operation,
+            stepOrder: this.userData.stepOrder,
+            stepOrderSub: this.userData.subStepOrder,
+            selectedSerials: this.dataObject.selectedSerials,
+            components: componentArr,
             retestInsp: this.isRetest,
             partNumber: this.partNumber,
             isPass: this.dataObject.isPass,
             inspectionPartRev: this.dataObject.inspPartRevision,
-            toolNums: this.dataObject.toolUsageData
+            toolNums: this.dataObject.toolUsageData,
+            //Not sure if this last line is needed.
+            defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode
         };
     }
     doTestInspectComplete(){
@@ -572,24 +574,24 @@ class TestInspectCreateController extends TestInspectController {
         
         let params = this.setBaseParams();
         let extendParms = {
+            loginId: this.dataService.getUser().getLoginId(),
+            ncsn: this.dataObject.ncsn,
+            workCenter: "",
+            specialInstructions: this.dataObject.specialInstructions,
+            operationCustomPopupDTO: customPopupData,
+            snDefectPopupDTO: this.dataObject.tIPopup,
             isFailChain: this.dataObject.isFailChain,
             needsFailChain: needsFailChain,
             failureSn: this.dataObject.failureSn,
             failureGrouping: this.dataObject.failureGrouping,
-            loginId: this.dataService.getUser().getLoginId(),
-            ncsn: this.dataObject.ncsn,
-            workCenter: "",
-            specialInstructions: this.dataObject.snSpecialInstructionText,
+
             attachmentGrp: this.dataObject.resultAttachmentGrp,
             isAttachmentRevised: (this.dataObject.resultAttachmentGrp > 0),
             resultsMemo: this.dataObject.resultRemarks,
-            operationCustomPopupDTO: customPopupData,
-            snDefectPopupDTO: this.dataObject.tIPopup,
             inspectionQty: this.inspQty
         }
-        params = angular.merge(params, extendParms);
-
-        this.saveTestInspect(params);
+        let fullParams = angular.merge(params, extendParms);
+        this.saveTestInspect(fullParams);
     }
     okButtonClick() {
         $log.info("okButtonClick");
