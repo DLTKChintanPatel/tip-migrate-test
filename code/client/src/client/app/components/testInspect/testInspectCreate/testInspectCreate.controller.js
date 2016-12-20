@@ -358,12 +358,12 @@ class TestInspectCreateController extends TestInspectController {
         $log.info('TestInspectCreateController::getStandardRemarkMemo()', angular.toJson(selectedRowData));
         this.service.getStandardRemarkMemo(selectedRowData)
         .then(data => {
-           this.standardRemarkModalValue = (data.text ? data.text : '');
+           this.standardRemarkModalValue = (data.text || '');
         });
-        this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp ? selectedRowData.attachmentGrp : 0;
+        this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
     appendStandardRemarkModalValue() {
-        this.dataObject.resultRemarks = (this.dataObject.resultRemarks ? this.dataObject.resultRemarks : '') + '\n' + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
+        this.dataObject.resultRemarks = (this.dataObject.resultRemarks ||'') + '\n' + (this.standardRemarkModalValue || '');
         if (this.standardRemarkAttachSettings.attachmentGrp != 0) {
             this.service.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, this.resultAttachSettings, this.dataObject.resultAttachmentGrp);
         }
@@ -826,7 +826,12 @@ class TestInspectCreateController extends TestInspectController {
                     notes: null
                 };
     }
-
+    createTimeStamp(){
+        let currentTime = moment().format("MMM DD, YYYY") + " at " + moment().format("h:mm:ss A");
+        let userData = super.getUser().getUserData();
+        var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
+        this.dataObject.resultRemarks = timeStamp+"\n"+this.dataObject.resultRemarks;
+    }
     // Serials Screen events  
     showSerials(){
         this.tempSerialListSelection = angular.copy(this.serialNumberList);

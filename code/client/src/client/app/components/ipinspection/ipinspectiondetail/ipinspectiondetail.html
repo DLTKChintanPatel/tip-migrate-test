@@ -85,6 +85,44 @@
                     </div>
                 </div>
                 <div class="row">
+                    <div class="col-sm-9">
+                        <div class="row">
+                            <div class="col-sm-12" id="resultRemarksContainer">
+                                <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks" ng-class="{'required-field': vm.validations.resultRemarks.required}" 
+                                    ng-disabled="vm.recordIsViewOnly" ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly || vm.suppressCriteria"
+                                    ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 zeroRightPadding">
+                                <attachmentbar  style="width:361px" settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"></attachmentbar>
+                            </div>           
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="row text-right">
+                            <div class="col-sm-12">
+                                <button class="btn btn-default btn-sm" data-toggle="modal" data-target="#standardRemark" style="width:87px" 
+                                    ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Std Remark</button>
+                            </div>
+                        </div>
+                        <div class="row text-right">
+                            <div class="col-sm-12">
+                                <!-- bk 18/10/16 ID#32787-->
+                                <button class="btn btn-default btn-sm" style="margin-top:10px; margin-bottom:7px;width:87px" 
+                                    ng-click="vm.createTimeStamp()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Timestamp</button>
+                            </div>
+                        </div>
+                        <div class="row text-right">
+                            <div class="col-sm-12">    
+                                <button class="btn btn-default btn-sm" data-toggle="modal" data-target="#ipRecordTools" style="width:87px" 
+                                ng-click="vm.ipRecordToolsClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly"ng-hide="vm.isRecordToolsHidden">RecordTools</button>
+                            </div>
+                        </div>    
+                    </div>                    
+                </div> 
+                <!--   
+                <div class="row">
                     <div class="col-sm-9" id="resultRemarksContainer">
                         <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks" ng-class="{'required-field': vm.validations.resultRemarks.required}" 
                             ng-disabled="vm.recordIsViewOnly" ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly || vm.suppressCriteria"
@@ -93,8 +131,8 @@
                     <div class="col-sm-3">
                     <span>
                         <button class="btn btn-default btn-wordwrap btn-sm" style="height: 44px" data-toggle="modal" data-target="#standardRemark" ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Standard Remark</button>
-                        <!-- bk 18/10/16 ID#32787->
-                        <button class="btn btn-default btn-wordwrap btn-sm" style="height: 30px;  margin-top:10px; margi-bottom:7px; width: 92.25px" ng-click="vm.createTimeStamp()" ng-disabled=""vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria""> Stamp</button--> 
+                        
+                        <button class="btn btn-default btn-wordwrap btn-sm" style="height: 30px;  margin-top:10px; margi-bottom:7px; width: 92.25px" ng-click="vm.createTimeStamp()" ng-disabled=""vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria""> Timestamp</button
                         <button class="btn btn-default btn-sm" style="height: 26px; width: 92.25px" data-toggle="modal" data-target="#ipRecordTools" ng-click="vm.ipRecordToolsClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
                     </span>
                     </div>
@@ -104,6 +142,7 @@
                         <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"></attachmentbar>
                     </div>           
                 </div>
+                -->
             </div>
         </div>
     </div>

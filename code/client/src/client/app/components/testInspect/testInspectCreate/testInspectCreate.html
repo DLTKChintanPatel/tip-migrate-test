@@ -85,22 +85,30 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-9" id="resultRemarksContainer">
-                        <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.dataObject.resultRemarks"
-                            ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-readonly="vm.recordIsViewOnly"
-                            ng-disabled="vm.disallowDefectFreeComments" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                        <div class="row">
+                            <div class"col-sm-12" style="padding-left:15px">
+                                <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.dataObject.resultRemarks"
+                                    ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-readonly="vm.recordIsViewOnly"
+                                    ng-disabled="vm.disallowDefectFreeComments" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 zeroRightPadding">
+                                <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.recordIsViewOnly"></attachmentbar>
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-sm-3 zeroRightPadding">
+                    <div class="col-sm-3 zeroRightPadding text-right">
                         <span>
-                        <button class="btn btn-default btn-wordwrap btn-sm "  data-toggle="modal" data-target="#standardRemark" ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton"> Standard Remark</button>
-                        <button class="btn btn-default btn-sm" data-toggle="modal" style="height: 26px; width: 103.25px" data-target="#tiRecordTools" ng-disabled="vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
+                        <button class="btn btn-default btn-sm "  data-toggle="modal" data-target="#standardRemark" style="width:98px"
+                            ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton"> Std Remark</button>
+                        <button class="btn btn-default btn-sm" style="width:98px" 
+                            ng-click="vm.createTimeStamp()" ng-disabled="vm.recordIsViewOnly"> Timestamp</button>
+                        <button class="btn btn-default btn-sm" data-toggle="modal" style="width: 98px" data-target="#tiRecordTools" 
+                            ng-disabled="vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
                     </span>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.recordIsViewOnly"></attachmentbar>
-                    </div>
-                </div>
+                </div>                
             </div>
         </div>
         <!-- Revision Section -->

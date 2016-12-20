@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import IpInspectionController from '../ipinspection.controller';
+import moment from 'moment';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -1889,15 +1890,15 @@ class IpinspectiondetailController extends IpInspectionController{
 
         this.ipDetailService.getIpStandardRemarkMemo(selectedRowData)
         .then(data => {
-           this.standardRemarkModalValue = (data.text ? data.text : '');
+           this.standardRemarkModalValue = (data.text || '');
         });
 
-        this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp ? selectedRowData.attachmentGrp : 0;
+        this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
     appendStandardRemarkModalValue(){
         //this.standardRemark = (this.standardRemark ? this.standardRemark : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
-        this.resultRemarks = (this.resultRemarks ? this.resultRemarks : '') + '\n' + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
+        this.resultRemarks = (this.resultRemarks || '') + '\n' + (this.standardRemarkModalValue || '');
         if(this.isRowUpdated === false){
             this.isRowUpdated = (this.initialRemarks != this.resultRemarks)
         };
@@ -1932,34 +1933,13 @@ class IpinspectiondetailController extends IpInspectionController{
     setupFirstRowHighlightClick(){
         $("#standardRemarkGridContainer").dxDataGrid('instance').selectRowsByIndexes(0); //bk 6/10/16 ID#32272
     }
-    //bk 10/18/2016 ID#32787//
     createTimeStamp(){
-        var mL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-        // var myText = $("#resultsMemo").GetText;
-       //  alert(myText);
-    function displayCurrentTime() {
-        var date = new Date();
-        var hours = date.getHours() > 12 ? date.getHours() - 12 : date.getHours();
-        var am_pm = date.getHours() >= 12 ? "PM" : "AM";
-        hours = ((hours < 10) ? ("0" + hours) : hours);
-        var minutes = date.getMinutes() < 10 ? "0" + date.getMinutes() : date.getMinutes();
-        var seconds = date.getSeconds() < 10 ? "0" + date.getSeconds() : date.getSeconds();
-        var time = hours + ":" + minutes + ":" + seconds + " " + am_pm;
-        return time;
-    };
-        var ct = new Date();
-        var timeStamp = mL[ct.getMonth()]+" "+ct.getDate()+", "+ct.getFullYear()+" at "+ displayCurrentTime();
-       // if ($("#resultsMemo").val() == null);
-        $("#resultsMemo").val(timeStamp+"\n"+$("#resultsMemo").val());
-      //  $("#resultsMemo").val($("#resultsMemo").val() + timeStamp.toString()); 
+        let currentTime = moment().format("MMM DD, YYYY") + " at " + moment().format("h:mm:ss A");
+
+        let userData = super.getUser().getUserData();
+        var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
+        this.resultRemarks = timeStamp+"\n"+(this.resultRemarks || '')
     }
-
-    // getCursorPosition(){
-    //     alert();
-    // }
-    
-
-
     renderStandardRemarkGrid() {
 
         var gridConfig = {
