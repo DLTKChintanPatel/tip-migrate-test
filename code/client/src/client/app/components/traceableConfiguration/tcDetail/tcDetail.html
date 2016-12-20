@@ -3,17 +3,9 @@
         <div class="col-sm-6">
             <form class="form-horizontal">
                 <div class="form-group form-group-sm">
-                    <div ng-show="vm.isSerialized">
-                        <label for="" class="col-sm-3 control-label" >Serial Number</label>
-                        <div class="col-sm-4">
-                            <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.serialNumber">
-                        </div>
-                    </div>
-                    <div ng-hide="vm.isSerialized">
-                        <label for="" class="col-sm-3 control-label" >Lot Code</label>
-                        <div class="col-sm-4">
-                            <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.lotCode">
-                        </div>
+                    <label for="" class="col-sm-3 control-label">Serial Number</label>
+                    <div class="col-sm-4">
+                        <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.serialNumber">
                     </div>
                     <label for="" class="col-sm-2 control-label">Operation Code</label>
                     <div class="col-sm-3">

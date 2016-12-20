@@ -29,8 +29,6 @@ class TcDetailService
   
    getTcDetail (data) {
       let queryData = this.dataService.getUser().getUserData();
-      queryData.ulLotCode = data.ulLotCode;
-      queryData.isSerialised = data.isSerialized;
       queryData.serialNumber = data.ulSerialNumber;
       queryData.partNumber = data.ulPartNumber;
       queryData.workOrder = data.orderNum;
@@ -102,7 +100,7 @@ class TcDetailService
       return rtn;
   }
 
-   getTcDetailsColumns(isSerialized) {
+   getTcDetailsColumns() {
         return [
                 {
                     alignment: "center",
@@ -118,8 +116,7 @@ class TcDetailService
                         }
                         container[0].innerText = options.displayValue;
                     },
-                    dataField:'llSerialNumber',
-                    visible: isSerialized
+                    dataField:'llSerialNumber'
                 },
                 {
                     alignment: "center",
@@ -133,8 +130,7 @@ class TcDetailService
                         }
                         container[0].innerText = options.displayValue;
                     },
-                    dataField:'lotCode',
-                    allowEditing: isSerialized? false:true
+                    dataField:'lotCode'
                 },
                 {
                     alignment: "center",
@@ -148,8 +144,7 @@ class TcDetailService
                         }
                         container[0].innerText = options.displayValue;
                     },
-                    dataField:'heatCode',
-                    allowEditing: isSerialized? false:true
+                    dataField:'heatCode'
                 },
                 {
                     alignment: "center",
