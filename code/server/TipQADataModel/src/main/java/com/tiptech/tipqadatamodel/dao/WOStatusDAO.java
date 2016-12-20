@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dto.WOIPRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WONCRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WOTCRecordsDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.WOTIRecordsDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.SQLQuery;
@@ -16,7 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class WOStatusDAO extends BaseDAO{
     
-    public List<WOIPRecordsDTO> getWOIPRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+    public List<WOIPRecordsDTO> getWOIPRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, List<String> serials, String partNum){
         
         List<WOIPRecordsDTO> response = new ArrayList();
         
@@ -34,7 +35,11 @@ public class WOStatusDAO extends BaseDAO{
             sql.append("    FROM G_ITEM_MASTER \n");
             sql.append("    WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
             sql.append("    AND BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit)) \n");
-            sql.append("    AS PART_DESC, N.NCNUMBER, N.NC_STATUS, IP.TYPE_CODE \n");
+            sql.append("    AS PART_DESC, N.NCNUMBER, N.NC_STATUS, IP.TYPE_CODE, ( \n");
+            sql.append("    SELECT LAUNCH_EXTERNAL_TYPE \n");
+            sql.append("    FROM G_OPERATION \n");
+            sql.append("    WHERE OPERATION_CODE = IP.OPERATION_CODE \n");
+            sql.append("    AND BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit)) AS OPERATION_METHOD \n");
             sql.append("FROM IP_RECORD IP \n");
             if (serials != null){
                 sql.append("INNER JOIN IP_TRANSACT T ON (IP.IPSN = T.IPSN AND IP.BUSINESS_UNIT = T.BUSINESS_UNIT) \n");
@@ -61,7 +66,7 @@ public class WOStatusDAO extends BaseDAO{
                 sql.append("AND IP.PART_NUMBER = :partNum \n");
             }
             if (serials != null){
-                sql.append("AND T.SERIAL_NUM IN (").append(serials).append(") \n");
+                sql.append("AND T.SERIAL_NUM IN (:serials) \n");
             }
             sql.append("ORDER BY IP.IPSN \n");
             //Get current session and create query:
@@ -71,6 +76,9 @@ public class WOStatusDAO extends BaseDAO{
             query.setParameter("businessUnit", businessUnit);
             query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
             query.setParameter("orderNum", orderNum);
+            if (serials != null){
+                query.setParameterList("serials", serials);
+            }
             if (operation != null){
                 query.setParameter("operation", operation);
             }
@@ -96,7 +104,7 @@ public class WOStatusDAO extends BaseDAO{
         return response;
     }
     
-    public List<WONCRecordsDTO> getWONCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+    public List<WONCRecordsDTO> getWONCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, List<String> serials, String partNum){
         List<WONCRecordsDTO> response = new ArrayList();
         if (businessUnit == null || orderNum == null) {
             return response;//Malformed input.
@@ -107,7 +115,7 @@ public class WOStatusDAO extends BaseDAO{
         if (serials != null){
             sql.append("SELECT S.SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED \n");
             sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S \n");
-            sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT AND S.SN IN (").append(serials).append(") \n");
+            sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT AND S.SN IN (:serials) \n");
             sql.append("AND ( \n");
         } else {
             sql.append("SELECT '' as SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED \n");
@@ -152,6 +160,9 @@ public class WOStatusDAO extends BaseDAO{
         if (partNum != null){
             query.setParameter("partNum", partNum);
         }
+        if (serials != null){
+            query.setParameterList("serials", serials);            
+        }
         //Get query response and convert it to required return object:
         List<Object[]> queryResponse = query.list();
         WONCRecordsDTO woNCRecordsDTO = null;
@@ -163,50 +174,31 @@ public class WOStatusDAO extends BaseDAO{
         return response;
     }
         
-    public List<WOTCRecordsDTO> getWOTCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+    public List<WOTCRecordsDTO> getWOTCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, List<String> serials, String partNum){
         List<WOTCRecordsDTO> response = new ArrayList();
-        Boolean isSerailized = (serials == null) ? false: true;
-        if (businessUnit == null || orderNum == null){
+        
+        if (businessUnit == null || orderNum == null || serials == null){
             return response;//Malformed input.
         }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        
-        if(isSerailized){
-            sql.append("SELECT UL_SERIAL_NUMBER, UL_PART_NUMBER, IS_CONFIG_COMPLETE, DEVICE_APPROVED, UL_OPERATION, DATE_MODIFIED, WHO_MODIFIED \n");
-        }
-        else{
-             sql.append("SELECT UL_SERIAL_NUMBER, UL_PART_NUMBER, IS_CONFIG_COMPLETE, DEVICE_APPROVED, UL_OPERATION, DATE_MODIFIED, WHO_MODIFIED, UL_LOT_CODE  \n");
-
-        }
+        sql.append("SELECT UL_SERIAL_NUMBER, UL_PART_NUMBER, IS_CONFIG_COMPLETE, DEVICE_APPROVED, UL_OPERATION, DATE_MODIFIED, WHO_MODIFIED \n");
         sql.append("FROM SN_UPPER_LEVEL \n");
         sql.append("WHERE (BUSINESS_UNIT = :businessUnit) \n");
-        if(isSerailized){
-            sql.append("AND (WORK_ORDER = :orderNum) \n");
-        }
-        else{
-            sql.append("AND (UL_LOT_CODE = :orderNum) \n");
-        }
+        sql.append("AND (WORK_ORDER = :orderNum) \n");
         if (partNum != null){
             sql.append("AND (UL_PART_NUMBER = :partNum) \n");
         }
-        if(isSerailized){
-            sql.append("AND (UL_SERIAL_NUMBER in (").append(serials).append(")) \n");
-        }
+        sql.append("AND (UL_SERIAL_NUMBER in (:serials)) \n");
         sql.append("AND (SN_UPPER_LEVEL.R_STATUS = 'A') \n");
-        
-        if(isSerailized){
-            sql.append("ORDER BY UL_PART_NUMBER, UL_SERIAL_NUMBER \n");
-        }
-        else{
-            sql.append("ORDER BY UL_PART_NUMBER, UL_LOT_CODE \n");
-        }
+        sql.append("ORDER BY UL_PART_NUMBER, UL_SERIAL_NUMBER \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("orderNum", orderNum);
+        query.setParameterList("serials", serials);            
         if (partNum != null){
             query.setParameter("partNum", partNum);
         }
@@ -215,8 +207,73 @@ public class WOStatusDAO extends BaseDAO{
         WOTCRecordsDTO woTCRecordsDTO = null;
             for (Object[] record : queryResponse){
                 woTCRecordsDTO = new WOTCRecordsDTO();
-                woTCRecordsDTO.updateObject(record, isSerailized);
+                woTCRecordsDTO.updateObject(record);
                 response.add(woTCRecordsDTO);
+            }
+        return response;
+    }
+    public List<WOTIRecordsDTO> getWOTIRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, List<String> serials, String partNum){
+        List<WOTIRecordsDTO> response = new ArrayList();
+        if (businessUnit == null || orderNum == null){
+            return response;//Malformed input.
+        }
+         //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT S.SERIALNUM, S.SNSN, S.DATE_CODE_QUANTITY, S.DEFECT_QTY, S.DEFECTNUM, \n");
+        sql.append("S.RETEST_INSP, S.OPERATION, S.STEP_ORDER, S.STEP_ORDER_SUB, S.OPDATETIME, S.OPERATOR, \n");
+        sql.append("G.LAUNCH_EXTERNAL_TYPE AS OPERATION_METHOD \n");
+        sql.append("FROM SN_TRANS_HIST S, G_OPERATION G \n");
+        sql.append("WHERE (S.BUSINESS_UNIT = :businessUnit) \n");
+        sql.append("AND (S.WORK_ORDER = :orderNum) \n");
+        sql.append("AND (G.OPERATION_CODE = S.OPERATION) \n");
+        sql.append("AND G.BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit) \n");
+        sql.append("AND G.LAUNCH_EXTERNAL_TYPE = 'S' \n"); //Only view Operation Method "S" records in WO Status Test / Inspection grid view.
+        if (operation != null){
+            sql.append("AND (S.OPERATION = :operation) \n");
+        }
+        if (stepOrder != null){
+            sql.append("AND (S.STEP_ORDER = :stepOrder) \n");
+        }
+        if (subStepOrder != null){
+            sql.append("AND (S.STEP_ORDER_SUB = :subStepOrder) \n");
+        }
+        if (partNum != null){
+            sql.append("AND (S.PART_NUMBER = :partNum) \n");
+        }
+        if(serials != null){
+            sql.append("AND (S.SERIALNUM in (:serials)) \n");
+        }
+        sql.append("AND (S.R_STATUS = 'A') \n");
+        sql.append("ORDER BY S.SERIALNUM, S.SNSN \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        if (operation != null){
+            query.setParameter("operation", operation);
+        }
+        if (stepOrder != null){
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if (subStepOrder != null){
+            query.setParameter("subStepOrder", subStepOrder);
+        }
+        if (partNum != null){
+            query.setParameter("partNum", partNum);
+        }
+        if (serials != null){
+            query.setParameterList("serials", serials);
+        }
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
+        query.setParameter("orderNum", orderNum);
+        //Get query response and convert it to required return object:
+        List<Object[]> queryResponse = query.list();
+        WOTIRecordsDTO woTIRecordsDTO = null;
+            for (Object[] record : queryResponse){
+                woTIRecordsDTO = new WOTIRecordsDTO();
+                woTIRecordsDTO.updateObject(record);
+                response.add(woTIRecordsDTO);
             }
         return response;
     }

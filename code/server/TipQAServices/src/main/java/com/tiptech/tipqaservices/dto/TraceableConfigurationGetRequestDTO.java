@@ -2,14 +2,12 @@ package com.tiptech.tipqaservices.dto;
 
 public class TraceableConfigurationGetRequestDTO extends UserLoginResponseDTO {
 
-    private String ulLotCode;
     private long ulsn;
     private String serialNumber;
     private String partNumber;
     private String workOrder;
     private String substWorkOrder;
     private String traceBySerialNumber;
-    private Boolean isSerialised;
 
     public long getUlsn() {
         return ulsn;
@@ -57,22 +55,6 @@ public class TraceableConfigurationGetRequestDTO extends UserLoginResponseDTO {
 
     public void setTraceBySerialNumber(String traceBySerialNumber) {
         this.traceBySerialNumber = traceBySerialNumber;
-    }
-
-    public Boolean getIsSerialised() {
-        return isSerialised;
-    }
-
-    public void setIsSerialised(Boolean isSerialised) {
-        this.isSerialised = isSerialised;
-    }
-
-    public String getUlLotCode() {
-        return ulLotCode;
-    }
-
-    public void setUlLotCode(String ulLotCode) {
-        this.ulLotCode = ulLotCode;
     }
 
 }

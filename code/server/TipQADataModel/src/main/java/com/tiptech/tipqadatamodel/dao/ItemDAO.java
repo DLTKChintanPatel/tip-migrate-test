@@ -41,36 +41,29 @@ public class ItemDAO extends BaseDAO {
         return approvalList;
     }
 
-    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder, Boolean isSrialised, String ulLotCode) {
+    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ulPartNumber", partNumber));
         cr.add(Restrictions.eq("RStatus", "A"));
-        if(isSrialised){
-            if (!StringUtils.isEmpty(serialNumber)) {
-                cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
+        if (!StringUtils.isEmpty(serialNumber)) {
+            cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
+        } else {
+            if ("T".equals(traceBySerialNumber)) {
+                cr.add(Restrictions.isNull("ulSerialNumber"));
             } else {
-                if ("T".equals(traceBySerialNumber)) {
-                    cr.add(Restrictions.isNull("ulSerialNumber"));
-                } else {
-                    if ("F".equals(traceBySerialNumber)) {
-                        if (!StringUtils.isEmpty(workOrder)) {
-                            cr.add(Restrictions.eq("workOrder", workOrder));
-                        } else if (!StringUtils.isEmpty(substWorkOrder)) {
-                            cr.add(Restrictions.eq("workOrder", substWorkOrder));
-                            cr.addOrder(Order.asc("ulSerialNumber"));
-                        }
+                if ("F".equals(traceBySerialNumber)) {
+                    if (!StringUtils.isEmpty(workOrder)) {
+                        cr.add(Restrictions.eq("workOrder", workOrder));
+                    } else if (!StringUtils.isEmpty(substWorkOrder)) {
+                        cr.add(Restrictions.eq("workOrder", substWorkOrder));
                     }
                 }
             }
         }
-        else{
-             cr.add(Restrictions.eq("ulLotCode", ulLotCode));
-             cr.addOrder(Order.asc("ulLotCode"));
-        }
         cr.addOrder(Order.asc("ulPartNumber"));
-        
+        cr.addOrder(Order.asc("ulSerialNumber"));
 
         SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
         return snUpperLevel;

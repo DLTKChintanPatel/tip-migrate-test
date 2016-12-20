@@ -20,7 +20,6 @@ public class TraceableConfigurationListDTO {
     private String whoModified;
     private String ulPartNumber;
     private String partDesc;
-    private String ulLotCode;
     
     public TraceableConfigurationListDTO(Object[] queryResult){
         this.ulSerialNumber = (String)queryResult[0];
@@ -31,7 +30,6 @@ public class TraceableConfigurationListDTO {
         this.whoModified = (String)queryResult[5];
         this.ulPartNumber = (String)queryResult[6];
         this.partDesc = (String)queryResult[7];
-        this.ulLotCode = (String)queryResult[8];
     }
 
     public String getUlSerialNumber() {
@@ -97,14 +95,5 @@ public class TraceableConfigurationListDTO {
     public void setPartDesc(String partDesc) {
         this.partDesc = partDesc;
     }
-
-    public String getUlLotCode() {
-        return ulLotCode;
-    }
-
-    public void setUlLotCode(String ulLotCode) {
-        this.ulLotCode = ulLotCode;
-    }
-    
 } 
 
