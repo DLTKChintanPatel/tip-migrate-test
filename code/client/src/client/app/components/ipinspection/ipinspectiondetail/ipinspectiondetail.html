@@ -258,12 +258,12 @@
                                 <div class="form-group">
                                     <label class="control-label col-sm-3">Common Criteria</label>
                                     <div class="col-sm-3">
-                                        <select class="form-control" ng-model="vm.insertCriteria.selectedCommonCriteria" 
-                                            ng-options="option.critCode for option in vm.insertCriteria.commonCriteriaList track by option.critCode">
+                                        <select class="form-control" ng-model="vm.insertCriteria.selectedCommonCriteria" ng-change="vm.selectCritCode()">
+                                            <option ng-repeat="option in vm.insertCriteria.commonCriteriaList" value="{{option}}" title="{{option.critDesc}}">{{option.critCode}}</option>
                                         </select>
                                     </div>
                                     <div class="col-sm-6">
-                                        <input type="text" readonly class="form-control" ng-model="vm.insertCriteria.selectedCommonCriteria.critDesc"></input>
+                                        <input type="text" readonly class="form-control" ng-model="vm.selectedCritCodeDesc"></input>
                                     </div>
                                 </div>
                             </form>

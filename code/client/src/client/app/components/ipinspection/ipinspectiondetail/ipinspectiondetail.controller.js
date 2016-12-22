@@ -81,6 +81,7 @@ class IpinspectiondetailController extends IpInspectionController{
         
         this.StopNav = false;
         this.criteriaErrorModalAllowsUserToContinue = false;
+        this.selectedCritCodeDesc = '';
         this.upper = false;
         this.isRecordToolsHidden = true;
         this.ipToolUsageData = [];
@@ -841,7 +842,7 @@ class IpinspectiondetailController extends IpInspectionController{
     }
     showHeaderClick() {
         $log.info("showHeaderClick");
-//		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
+        //		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
         //this.entryStateParameters.ipsn = this.ipInspection.ipsn;
         if(!this.recordIsViewOnly){   //Don't save a completed inspection.   
             this.saveInspection().then(result =>{
@@ -993,6 +994,11 @@ class IpinspectiondetailController extends IpInspectionController{
         }
         //Show modal?
     }    
+    selectCritCode(){
+        $log.info("selectCritCode::insertCriteria.selectedCommonCriteria", angular.fromJson(this.insertCriteria.selectedCommonCriteria));
+        let tempCode =  angular.fromJson(this.insertCriteria.selectedCommonCriteria);
+        this.selectedCritCodeDesc = tempCode.critDesc;
+    }
     insertCriteriaOkClick() {
         $log.info("Insert Criteria Selection: ", this.insertCriteria.insertCriteriaSelection);  
         switch (this.insertCriteria.insertCriteriaSelection.toLowerCase()) {
