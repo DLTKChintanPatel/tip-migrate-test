@@ -20,6 +20,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -236,7 +237,8 @@ public class EmailService {
     }
     
     private boolean isApprovalGroup(String aValue) {
-        return aValue.equals(aValue.toUpperCase(Locale.US));
+        // Approval Groups cannot be Numeric Only strings
+        return aValue.equals(aValue.toUpperCase(Locale.US)) && !StringUtils.isNumeric(aValue.trim());
     }
     
     private String generateNcEmailText(String documentNumber, String value, BigDecimal qtyNc, String status, String businessUnit, 
