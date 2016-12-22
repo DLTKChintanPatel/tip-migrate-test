@@ -780,8 +780,8 @@ public class InspectionService {
                         inspectionCriteriaDTO.getCritType().equals(ipNumResult.getCritType())) {
                     measurementWasFound = true;
                     InspectionCriteriaDTO inspectionCriteriaWithMeasurementDTO = new InspectionCriteriaDTO();
-                    BeanUtils.copyProperties(inspectionCriteriaWithMeasurementDTO, inspectionCriteriaDTO);
-                    BeanUtils.copyProperties(inspectionCriteriaWithMeasurementDTO, ipNumResult);
+                    PropertyHelper.copyProperties(inspectionCriteriaDTO, inspectionCriteriaWithMeasurementDTO, PropertyHelper.getNullPropertyNames(inspectionCriteriaDTO));
+                    PropertyHelper.copyProperties(ipNumResult, inspectionCriteriaWithMeasurementDTO, PropertyHelper.getNullPropertyNames(ipNumResult));
                     inspectionCriteriaWithMeasurementDTO.setSerialNumber(ipNumResult.getSerialNum());
 
 //                    inspectionCriteriaWithMeasurementDTO.setRowOrder(ipNumResult.getDisplayNumber() == null ? rowOrder :ipNumResult.getDisplayNumber());
@@ -1115,7 +1115,7 @@ public class InspectionService {
             specificCriteriaDTOList = new ArrayList<>();
         }
         InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
-        BeanUtils.copyProperties(inspectionCriteriaDTO, ipCriteria);
+        PropertyHelper.copyProperties(ipCriteria, inspectionCriteriaDTO, PropertyHelper.getNullPropertyNames(ipCriteria));
 
         inspectionCriteriaDTO.setCritSN(ipCriteria.getCritSn());
 
@@ -1202,7 +1202,7 @@ public class InspectionService {
         for (IpCriteriaIntfc ipCriteriaIntfc : ipDefaultCriteriaList) {
             InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
 
-            BeanUtils.copyProperties(inspectionCriteriaDTO, ipCriteriaIntfc);
+            PropertyHelper.copyProperties(ipCriteriaIntfc, inspectionCriteriaDTO, PropertyHelper.getNullPropertyNames(ipCriteriaIntfc));
 
             inspectionCriteriaDTO.setCritSN(ipCriteriaIntfc.getCritSn());
             inspectionCriteriaDTO.setOriginatingBusinessUnit(ipCriteriaIntfc.getBusinessUnit());
