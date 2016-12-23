@@ -6,7 +6,6 @@ import lodash from 'lodash';
 class NcSerialNumbersAssignController extends NonConformanceController {
     constructor(dataService, $state, $stateParams, $q, domain, $scope) {
         super('ncSerialNumbersAssign', dataService, $state, $q, $scope);
-
         this.currentPage = 0;
         this.pageSize = 50;
         this.allSelected = false;
@@ -23,7 +22,7 @@ class NcSerialNumbersAssignController extends NonConformanceController {
 
         if (serialNumbers && angular.isArray(serialNumbers) && serialNumbers.length == 1) {
             this.onclickAllSerialNumbers();
-            this.clickSubmit();    
+            this.clickSubmit(this.$state.current.name + this.$state.previousState.name);    
         }            
     } // end of constructor
     numberOfPages() {
@@ -43,13 +42,13 @@ class NcSerialNumbersAssignController extends NonConformanceController {
         $log.info('Create NC Cancel Onclick');
         this.navigateToList();
     }
-    clickSubmit() {
+    clickSubmit(fromState) {
         $log.info('Create NC Cancel Onclick');
         if (this.allowSubmit) {  //mob 4/1/16 #32255: Create NC only if SN selected
             const selectedSerialNumbers = lodash.filter(
                 this.serialNumberList,
                 function (serialNumber) { return serialNumber.Selected });
-            this.navigateToCreate(null, null, selectedSerialNumbers, null);
+            this.navigateToCreate(null, null, selectedSerialNumbers, null, fromState);
         }
     }
     clickSNSelected() {  //mob 4/1/16 #32255
