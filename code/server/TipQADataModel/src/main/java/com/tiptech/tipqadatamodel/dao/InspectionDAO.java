@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -73,7 +74,7 @@ public class InspectionDAO extends BaseDAO {
             throw e;
         }
         IpRecordAudit ipRecordAudit = new IpRecordAudit();        
-        BeanUtils.copyProperties(ipRecordAudit, ipRecord);
+        PropertyHelper.copyProperties(ipRecord, ipRecordAudit, PropertyHelper.getNullPropertyNames(ipRecord));
         IpRecordAudit auditCheck = getIpRecordAudit(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getRevision());        
         boolean saveAuditTrail = auditCheck == null;
         if (!saveAuditTrail) {
