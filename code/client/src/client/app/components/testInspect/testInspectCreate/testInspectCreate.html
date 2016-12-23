@@ -124,7 +124,7 @@
                 <input type="number" id="inspQty" class="form-control input-sm" ng-readonly="vm.recordIsViewOnly || !vm.inspQty || vm.inspQty > 0"
                     ng-model="vm.inspQty" style="width:100px;"></input>
                 <label for="" style="padding-left: 10px" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">Inspection Part Rev.</label>
-                <input class="form-control input-sm" id="inspRev" ng-model="vm.dataObject.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'"
+                <input class="form-control text-uppercase input-sm" id="inspRev" ng-model="vm.dataObject.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'"
                     style="width: 100px"  ng-class="{'required-field': vm.validations.inspPartRev.required}"></input>
             </div>
         </div>
