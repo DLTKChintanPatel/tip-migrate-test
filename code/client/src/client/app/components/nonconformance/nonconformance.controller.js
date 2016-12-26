@@ -17,7 +17,7 @@ class NonConformanceController extends ComponentController {
                 originalClosureComments: originalClosureComments });
         };
         this.navigateToCreate = (ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState) => {
-            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData, fromState };
+            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData, fromState: fromState };
             $log.info('navigateToCreate', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState]);
             this.$state.go('app.nonconformance.nccreate', params);
         };
