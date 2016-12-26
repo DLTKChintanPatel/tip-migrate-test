@@ -27,15 +27,17 @@
 </style>
 <script>
     var ipInspectionPostMessage = {
-        loginID: "pre",
+        loginID: "sat",
         businessUnit: "ORA",
-        orderNum: "PRE12.20.16",
-        operation: "T/I NO POP",
-        stepOrder: "50",
+        orderNum: "SAT-TESTINSP-001",
+        operation: "BURN-IN",
+        stepOrder: "25",
+//        operation: "SDAS",
+//        stepOrder: "10",
         subStepOrder: "1",
-        serials: ["J1290", "J1291", "J1292", "J1293", "J1294"],
+        serials: ["EDL-00002", "EDL-00003", "EDL-00004", "EDL-00005", "EDL-00006", "EDL-00007", "EDL-00008", "EDL-00009", "EDL-00010", "EDL-0011"],
         ipType: "DEFAULT",
-        lotQty: "5",
+        lotQty: "9",
         location: "TEST",
         factory: "MAIN",
         workCenter: "27760",
@@ -44,8 +46,7 @@
         warehouse: null,
         programCode: "PROGRAM",
         processCodes: null
-    };	
-          
+    };
 
  /* ipInspectionPostMessage = {
         loginID: "jmw",
@@ -67,8 +68,6 @@
         processCodes: null
     };	 
 */
-
-//, "EDL-00002", "EDL-00003", "EDL-00004", "EDL-00005", "EDL-00006", "EDL-00007", "EDL-00008", "EDL-00009", "EDL-0010", "EDL-0011"
     var nonconformancePostMessage = {
         atRework: "N",
         businessUnit: "ORA",	
@@ -76,8 +75,8 @@
         orderNum: "SAT-TESTINSP-001",
         stepOrder: "10",
         subStepOrder: "1",
-        serials: ["EDL-00007"],
-        lotQty: "1",
+        serials: ["EDL-00002", "EDL-00003", "EDL-00004", "EDL-00005", "EDL-00006", "EDL-00007", "EDL-00008", "EDL-00009", "EDL-0010", "EDL-0011"],
+        lotQty: "9",
         buyer: null,
         commodity: null,
         contract: null,
@@ -89,7 +88,7 @@
         location: "SWISS HQ",
         loginID: "sat",
         ncQty: null,
-        ncType: 'DC',
+        ncType: 'J1',
         partCost: null,
         partNum: null,
         partRev: null,
@@ -109,17 +108,17 @@
         loginID: "sat"
     };
 
+	
 	var woPostMessage = {
-        loginID: "sat",
+        loginID: "jmw",
 		businessUnit: "ORA",
-      	orderNum: "SAT-TESTINSP-001",
-        serials: ["EDL-00007"],
-        operation: "SDAS",
+      	orderNum: "JMW12.12.16.3",
+        serials: ["JH1001", "JH1002", "JH1003", "JH1004", "JH1005"],
+        operation: "ASSY",
         stepOrder: "10",
         subStepOrder: "1",
         ipType: "DEFAULT",
-	}; 
-	
+    }
 	
 	
     //listener for postmessage
