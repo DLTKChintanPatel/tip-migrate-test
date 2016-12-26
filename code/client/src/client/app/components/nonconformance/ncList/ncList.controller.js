@@ -143,8 +143,10 @@ class NcListController extends NonConformanceController {
             onSelectionChanged: (selectedItems) => {
                 // currently the rowclick is doing nav
                 var data = selectedItems.selectedRowsData[0];
-                this.selectedPartNumber = data.ncPn;
-                this.selectedDescription = data.partDesc;
+                if (data) {
+                    this.selectedPartNumber = data.ncPn;
+                    this.selectedDescription = data.partDesc;
+                }
             },            
             onCellPrepared: (e) => {
                 //JPC 3/9/16 ID#31952 Add NC Summary tool tip 
@@ -172,7 +174,7 @@ class NcListController extends NonConformanceController {
                     return this.dataService.getGridLayout(super.getUser(), 'nclist');
                 },
                 customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'nclist',e)                    ;
+                    return this.dataService.setGridLayout(super.getUser(), 'nclist',e);
                 }
             },
             // pager: {

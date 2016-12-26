@@ -88,7 +88,7 @@ class NonConformanceController extends ComponentController {
                 fromStatus: fromStatus,
                 ipStateData: ipStateData
             };
-            $log.info('navigateToDispositionManager', [nonconformanceListDto, ncData, linkFromIP, linkFromWO, linkFromNCList, ipStateData]);
+            $log.info('navigateToDispositionManager', [nonconformanceListDto, ncData, fromStatus, ipStateData]);
             this.$state.go('app.nonconformance.ncdispositionmanager', param);
         };        
     }
