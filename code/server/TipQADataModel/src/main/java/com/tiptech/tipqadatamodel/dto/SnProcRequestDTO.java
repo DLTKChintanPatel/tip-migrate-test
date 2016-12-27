@@ -205,7 +205,12 @@ public class SnProcRequestDTO extends BaseDTO {
     }
     
     public void setDefectQty(BigDecimal defectQty) {
-        this.defectQty = defectQty.longValue();
+        if(defectQty != null){
+            this.defectQty = defectQty.longValue();
+        }
+        else{
+            this.defectQty = null;
+        }
     }
 
     public String getWhoModified() {

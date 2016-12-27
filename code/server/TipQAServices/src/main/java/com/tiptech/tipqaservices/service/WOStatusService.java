@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
@@ -76,7 +77,11 @@ public class WOStatusService {
 
         String holdPartNum = "";
         if(partNum == null || partNum.isEmpty()){
-            holdPartNum = workOrderDAO.getGWorkOrder(orderNum, businessUnit).getPartNumber();
+            GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(orderNum, businessUnit);
+            if(isNull(gWorkOrder)){
+                throw new IllegalArgumentException(objToString(gWorkOrder, GWorkOrders.class));
+            }
+            holdPartNum = gWorkOrder.getPartNumber();
         }
         
         ItemMasterHoldRequestDTO itemMasterHoldRequestDTO = new ItemMasterHoldRequestDTO();

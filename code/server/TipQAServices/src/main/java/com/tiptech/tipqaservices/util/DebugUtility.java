@@ -13,7 +13,7 @@ public class DebugUtility {
         strBuilder.append(objClass.getCanonicalName());
         strBuilder.append(" STARTS \n");   
         if (isNull(obj)){ //Handles is a null object is passed to function.
-            return " null object \n ENDS"; 
+            return " null object " + objClass.getCanonicalName() + " \n ENDS"; 
         }
         
         Object fieldValueObject;

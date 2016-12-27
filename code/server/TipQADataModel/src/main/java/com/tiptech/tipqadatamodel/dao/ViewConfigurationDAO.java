@@ -354,7 +354,7 @@ public class ViewConfigurationDAO extends BaseDAO{
     private String getIUlsn(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder) throws Exception{
         //Create new query:
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT ULSN \n");
+        sql.append("SELECT DISTINCT ULSN \n");
         sql.append("FROM SN_UPPER_LEVEL \n");
         sql.append("WHERE (R_STATUS = 'A') \n");
         sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
