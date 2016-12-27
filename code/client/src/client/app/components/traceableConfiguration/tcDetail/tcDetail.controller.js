@@ -136,7 +136,7 @@ class TcDetailController extends TraceableConfigurationController {
     clickDrillUp(){
         $log.info("clickDrillUp", this.$stateParams.data);
         let queryData = this.dataService.getUser().getUserData();  //Pass down login data and it will come back up in the response. 
-        $log.info("dddddddddddddqueryData", queryData);
+        $log.info("queryData clickDrillUp", queryData);
         queryData.ulLotCode = this.lotCode
         queryData.serialNumber = this.serialNumber;
         queryData.partNumber = this.partNumber;
