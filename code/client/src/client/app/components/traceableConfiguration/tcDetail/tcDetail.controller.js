@@ -16,6 +16,8 @@ class TcDetailController extends TraceableConfigurationController {
         this.fromState = this.$stateParams.data.fromState;
         this.recordIsViewOnly = true;
         this.showTCRemoveButton = true;
+        this.lotCode ="";
+        this.isSerialized = super.getUser().getIsSerialized();
         
         this.upperLevelAttachSettings = {
             isViewOnly: false,
@@ -134,6 +136,8 @@ class TcDetailController extends TraceableConfigurationController {
     clickDrillUp(){
         $log.info("clickDrillUp", this.$stateParams.data);
         let queryData = this.dataService.getUser().getUserData();  //Pass down login data and it will come back up in the response. 
+        $log.info("queryData clickDrillUp", queryData);
+        queryData.ulLotCode = this.lotCode
         queryData.serialNumber = this.serialNumber;
         queryData.partNumber = this.partNumber;
         queryData.workOrder = this.$stateParams.data.orderNum;
@@ -158,6 +162,8 @@ class TcDetailController extends TraceableConfigurationController {
         if (angular.isObject(queryData)){                
             $log.info("clickDrillDown:queryData", queryData);
             this.unLockRecord();
+            queryData.isSerialized = (queryData.traceBySerialNumber == "F" && queryData.traceByLotCode =="T")? false: true;
+            queryData.ulLotCode = queryData.lotCode;
             queryData.ulSerialNumber = queryData.llSerialNumber;
             queryData.ulPartNumber = queryData.llPartNumber;
             queryData.orderNum = queryData.workOrder;
@@ -357,6 +363,8 @@ class TcDetailController extends TraceableConfigurationController {
             if (result) {
                 let parms = {};
                 parms.businessUnit = this.$stateParams.data.businessUnit;
+                parms.isSerialised = !this.noSerial;
+                parms.ulLotCode = this.lotCode;
                 parms.partNumber = this.partNumber;
                 parms.serialNumber = this.serialNumber;
                 parms.workOrder = this.$stateParams.data.orderNum;
@@ -827,7 +835,7 @@ class TcDetailController extends TraceableConfigurationController {
                 dataSource: 'vm.store',
                 'editing.allowUpdating': '!vm.isComplete && !vm.recordIsViewOnly'
             },
-            columns:this.tcDetailService.getTcDetailsColumns(),
+            columns:this.tcDetailService.getTcDetailsColumns(this.isSerialized),
             selection: {mode: 'single'},
             paging:{pageSize:4},
             onInitialized: (e) => {
@@ -1021,6 +1029,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.data.orderNum = queryData.orderNum; //Make orderNum part of the TC domain. querydata is stateparam.data. 
             this.data.fromIP = this.fromIP;
             this.data.ipStateData = this.ipStateData; 
+            this.lotCode = queryData.ulLotCode;
             this.traceConfig.addTcData(this.data);
             var setupData = this.traceConfig.getTcData();
             $log.warn('setupData', setupData);
@@ -1035,6 +1044,8 @@ class TcDetailController extends TraceableConfigurationController {
             this.partNumber = data.ulPartNumber;
             this.isComplete = data.isConfigComplete === 'T';
             this.isDeviceApproval = data.deviceApproved === 'T';
+            this.noSerial = this.serialNumber? false:true;
+            setupData.ulLotCode = this.lotCode;
 
             this.lowerConfigurationList = data.lowerConfigurationList;
             $log.info('lowerConfigurationList', this.lowerConfigurationList);

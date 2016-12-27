@@ -8,12 +8,17 @@ class TcDeviceApprovalController extends TraceableConfigurationController {
         super('tcdeviceapproval', dataService, $state, $stateParams, $q, traceConfig, $scope);    
         this.tcdata = this.traceConfig.getTcData();     
         this.tcDetailService = tcDetailService;   
-
         this.exceptionTxt = '';
+        this.ulLotCode = dataService.getUser().getUserData().ulLotCode;
+        this.tcdata.ulLotCode = this.ulLotCode;
+        this.tcdata.isSerialized = dataService.getUser().getUserData().isSerialised; 
         this.useDeviceHistoryRecordsOnly = this.tcdata.useDevHistRecsOnly === 'T'; //JPC 5/3/16 ID#32538
         this.deviceApproved = this.tcdata.deviceApproved === 'T';
         this.approveDeviceHistoryButtonDisabled = !this.deviceApproved; //If approved then enable it so it can be disapproved. 
         this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
+        console.log('getUser().getUserData()',dataService.getUser().getUserData());
+        console.log('tcdata',this.tcdata);
+
         super.activate();
     }
     setApproveDeviceHistoryButtonLabel(deviceApproved) {
@@ -40,10 +45,11 @@ class TcDeviceApprovalController extends TraceableConfigurationController {
             serialNumber: this.tcdata.ulSerialNumber,
             dateCode: null,
             heatCode: null, 
-            lotCode: null, 
+            lotCode: this.tcdata.isSerialized? null : this.ulLotCode, 
             traceCode: null,
             checkException: true,
-            useDeviceHistoryRecordsOnly: this.useDeviceHistoryRecordsOnly            
+            useDeviceHistoryRecordsOnly: this.useDeviceHistoryRecordsOnly,
+            isSerialised : this.tcdata.isSerialized            
         };
         this.tcDetailService.getCheckDeviceApproval(param).then(response =>{
             // private Boolean deviceHistoryExists;
@@ -68,7 +74,7 @@ class TcDeviceApprovalController extends TraceableConfigurationController {
             serialNumber: this.tcdata.ulSerialNumber,
             dateCode: null,
             heatCode: null, 
-            lotCode: null, 
+            lotCode: this.tcdata.isSerialized? null : this.ulLotCode, 
             traceCode: null,
             approved: !this.deviceApproved            
         };       
