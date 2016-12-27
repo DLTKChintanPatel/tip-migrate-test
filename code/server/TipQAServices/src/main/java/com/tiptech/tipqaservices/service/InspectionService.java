@@ -461,7 +461,7 @@ public class InspectionService {
                 if (serialsList != null && serialsList.size() > 0) {
                     //Let case "M" run instead. 
                 } else {
-                    ipNumResult = appendMeasurement(dto, serialnum, ipsn, 0, displayNum + 1);
+                    ipNumResult = appendMeasurement(dto, serialnum, ipsn, 0, ++displayNum);
                     critList.add(mergeBackIpNumResult(dto,ipNumResult));
                     break;
                 }
@@ -475,7 +475,7 @@ public class InspectionService {
                             serialnum = serialsList.get(i-1);
                         }
                     }                        
-                    ipNumResult = appendMeasurement(dto, serialnum, ipsn, i, displayNum + 1);
+                    ipNumResult = appendMeasurement(dto, serialnum, ipsn, i, ++displayNum);
                     critList.add(mergeBackIpNumResult(dto,ipNumResult));
                 }
                 break;
@@ -490,7 +490,7 @@ public class InspectionService {
                         }
                     }                         
                     for (int j = 1; j <= numRows; j++) {
-                        ipNumResult = appendMeasurement(dto, serialnum, ipsn, i, displayNum + 1);
+                        ipNumResult = appendMeasurement(dto, serialnum, ipsn, i, ++displayNum);
                         critList.add(mergeBackIpNumResult(dto,ipNumResult));
                     }
                 }
