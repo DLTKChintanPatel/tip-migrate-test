@@ -101,7 +101,7 @@ public class ItemDAO extends BaseDAO {
             snAdded = true;
         } else {
             if ("F".equals(traceBySerialNumber)) {
-               // sb.append(" AND (UL_SERIAL_NUMBER IS NULL) ");                
+                sb.append(" AND (UL_SERIAL_NUMBER IS NULL) ");                
             } 
             if ("T".equals(traceBySerialNumber) && !substWorkOrder.equals(workOrder)) {
                 sb.append(" AND (SN_LOWER_LEVEL.WORK_ORDER = :WORK_ORDER) ");

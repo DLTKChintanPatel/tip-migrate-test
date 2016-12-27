@@ -43,15 +43,15 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         if(isSerialized){
             if (serials.length() > 0) { 
-                sql.append("AND (SN_UPPER_LEVEL.UL_SERIAL_NUMBER IN (").append(serials).append("))");
+                sql.append("AND (SN_UPPER_LEVEL.UL_SERIAL_NUMBER IN (").append(serials).append(")) ");
             }  
         }
-        sql.append("AND (SN_UPPER_LEVEL.R_STATUS = 'A')");
+        sql.append(" AND (SN_UPPER_LEVEL.R_STATUS = 'A') ");
         if(isSerialized){
-            sql.append("ORDER BY SN_UPPER_LEVEL.UL_PART_NUMBER, SN_UPPER_LEVEL.UL_SERIAL_NUMBER");
+            sql.append("ORDER BY SN_UPPER_LEVEL.UL_PART_NUMBER, SN_UPPER_LEVEL.UL_SERIAL_NUMBER ");
         }
         else{
-            sql.append("ORDER BY SN_UPPER_LEVEL.UL_PART_NUMBER, SN_UPPER_LEVEL.UL_LOT_CODE");
+            sql.append("ORDER BY SN_UPPER_LEVEL.UL_PART_NUMBER, SN_UPPER_LEVEL.UL_LOT_CODE ");
         }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
