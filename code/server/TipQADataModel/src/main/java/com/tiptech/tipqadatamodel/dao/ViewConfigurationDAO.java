@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.ViewConfigurationDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
@@ -95,8 +96,8 @@ public class ViewConfigurationDAO extends BaseDAO{
             response.addAll(getNonconformanceData(ulsn, businessUnit, serialNumber, partNumber, workOrder, substWorkOrder, upperLotCode, upperHeatCode, receiverNumber, snOrSnPn, includeNC, showAllNC));
         }
         
-        String iUlsn = getIUlsn(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder);
-        String iUlRev = getIUlRev(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder);
+        String iUlsn = getIUlsn(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder, upperLotCode);
+        String iUlRev = getIUlRev(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder, upperLotCode);
         
         //Create new query:
         Session session = sessionFactory.getCurrentSession();
@@ -351,16 +352,19 @@ public class ViewConfigurationDAO extends BaseDAO{
         return (String)query.uniqueResult();
     }
     
-    private String getIUlsn(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder) throws Exception{
+    private String getIUlsn(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder, String upperLotCode) throws Exception{
         //Create new query:
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT DISTINCT ULSN \n");
+        sql.append("SELECT ULSN \n");
         sql.append("FROM SN_UPPER_LEVEL \n");
         sql.append("WHERE (R_STATUS = 'A') \n");
         sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
         sql.append("AND (UL_PART_NUMBER = :partNumber) \n");
         if (serialNumber == null){
             sql.append("AND ((UL_SERIAL_NUMBER IS NULL) OR (UL_SERIAL_NUMBER = '')) \n");
+            if (!isNull(upperLotCode)){
+                sql.append("AND (UL_LOT_CODE = :upperLotCode) \n");
+            }
             if (workOrder == null){
                 sql.append("AND ((WORK_ORDER IS NULL) OR (WORK_ORDER = '') OR (WORK_ORDER = :substWorkOrder)) \n");
             } else {
@@ -388,12 +392,15 @@ public class ViewConfigurationDAO extends BaseDAO{
         if (sql.toString().contains("substWorkOrder")){
             query.setParameter("substWorkOrder", substWorkOrder);
         }
+        if (sql.toString().contains("upperLotCode")){
+            query.setParameter("upperLotCode", upperLotCode);
+        }
         Object tmpQueryResult = query.uniqueResult();
         String ulsn = (tmpQueryResult != null) ? ((BigDecimal)tmpQueryResult).toString() : "0";
         return ulsn;
     }
     
-    private String getIUlRev(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder) throws Exception{
+    private String getIUlRev(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder, String upperLotCode) throws Exception{
         //Create new query:
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT UL_REV \n");
@@ -403,6 +410,9 @@ public class ViewConfigurationDAO extends BaseDAO{
         sql.append("AND (UL_PART_NUMBER = :partNumber) \n");
         if (serialNumber == null){
             sql.append("AND ((UL_SERIAL_NUMBER IS NULL) OR (UL_SERIAL_NUMBER = '')) \n");
+            if (!isNull(upperLotCode)){
+                sql.append("AND (UL_LOT_CODE = :upperLotCode) \n");
+            }
             if (workOrder == null){
                 sql.append("AND ((WORK_ORDER IS NULL) OR (WORK_ORDER = '') OR (WORK_ORDER = :substWorkOrder)) \n");
             } else {
@@ -429,6 +439,9 @@ public class ViewConfigurationDAO extends BaseDAO{
         }
         if (sql.toString().contains("substWorkOrder")){
             query.setParameter("substWorkOrder", substWorkOrder);
+        }
+        if (sql.toString().contains("upperLotCode")){
+            query.setParameter("upperLotCode", upperLotCode);
         }
         Object tmpQueryResult = query.uniqueResult();
         String ulRev = (tmpQueryResult != null) ? ((BigDecimal)tmpQueryResult).toString() : "0";
