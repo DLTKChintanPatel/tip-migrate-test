@@ -95,7 +95,7 @@ class WostatusController extends ComponentController {
                     visible: true                
                 },
                 paging: {
-                    pageSize: this.isSerailized == true ? 2 : 4
+                    pageSize: 2
                 },
                 wordWrapEnabled: false
             };
@@ -174,7 +174,7 @@ class WostatusController extends ComponentController {
             //                 type: 'localStorage',
             //                 storageKey: 'wo_insp' },
             paging: { 
-                pageSize: this.isSerailized == true ? 2 : 4 
+                pageSize:  2 
             },
             pager: {
                 showNavigationButtons: false,
@@ -191,7 +191,13 @@ class WostatusController extends ComponentController {
             {
                 alignment: "center",
                 dataField: 'ulSerialNumber',
-                caption: 'Serial Number'
+                caption: 'Serial Number',
+                visible : this.isSerailized
+            },{
+                alignment: "center",
+                dataField: 'lotCode',
+                caption: 'Lot Code',
+                visible : !this.isSerailized
             },{
                 alignment: "center",
                 dataField: 'isConfigComplete',
@@ -293,8 +299,10 @@ class WostatusController extends ComponentController {
     }        
     clickTraceableConfig(row) {
         let params = {
+            ulLotCode: row.lotCode,
             ulSerialNumber: row.ulSerialNumber,
-            ulPartNumber: row.ulPartNumber
+            ulPartNumber: row.ulPartNumber,
+            isSerialized: this.isSerailized
         }
         params = this.setQueryParms(params);
         $log.info('navigateToTCDetail', params);        
@@ -322,6 +330,7 @@ class WostatusController extends ComponentController {
              this.gridDataSourceInspections = {store: data.ip};
              this.gridDataSourceNonconformance = {store: data.nc};
              this.gridDataSourceTrace = {store: data.tc};
+             console.log(data.tc);
              
              if (angular.isArray(data.ip) && data.ip.length < 2) {
                  $("#gridContainerInsp").dxDataGrid("instance").option('height', 120);                              
