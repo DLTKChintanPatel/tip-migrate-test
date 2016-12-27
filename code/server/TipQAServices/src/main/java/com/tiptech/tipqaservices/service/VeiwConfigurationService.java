@@ -30,6 +30,8 @@ public class VeiwConfigurationService {
         String partNumber = request.getPartNumber();
         String serialNumber = request.getSerialNumber();
         String workOrder = request.getWorkOrder();
+        Boolean isSerialised = request.getIsSerialised();
+        String ulLotCode = request.getUlLotCode();
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) businessUnit = null;
         if ("".equals(partNumber)) partNumber = null;
@@ -47,7 +49,7 @@ public class VeiwConfigurationService {
             showAllNC = false;
         }
         ViewConfigurationResponseDTO response = new ViewConfigurationResponseDTO();
-        response.setViewConfigurationList(viewConfigurationDAO.getViewConfig(businessUnit, partNumber, serialNumber, workOrder, substWorkOrder, snUniqueOrSnPn, showAllNC, includeNCs));
+        response.setViewConfigurationList(viewConfigurationDAO.getViewConfig(businessUnit, partNumber, serialNumber, workOrder, substWorkOrder, snUniqueOrSnPn, showAllNC, includeNCs, ulLotCode, isSerialised));
         return response;
     }
 }
