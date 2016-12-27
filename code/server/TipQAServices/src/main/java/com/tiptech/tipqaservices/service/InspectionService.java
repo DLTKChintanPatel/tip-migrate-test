@@ -453,7 +453,7 @@ public class InspectionService {
 
         List<InspectionSaveCritDTO> critList = new ArrayList();
         InspectionCriteriaDTO dto = new InspectionCriteriaDTO();
-        BeanUtils.copyProperties(dto, inputInspectionCriteriaDTO);
+        PropertyHelper.copyProperties(inputInspectionCriteriaDTO, dto, PropertyHelper.getNullPropertyNames(inputInspectionCriteriaDTO)); 
         IpNumResult ipNumResult = null;
         switch (inputInspectionCriteriaDTO.getPreloadQtyType()) {
             case "1":
