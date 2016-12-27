@@ -27,6 +27,7 @@ public class LowerConfigurationDTO {
     private boolean isDeleted;
     private boolean isModified;
     private boolean isInserted;
+    private long totalQuantity;
 
     public String getLlSerialNumber() {
         return llSerialNumber;
@@ -209,5 +210,14 @@ public class LowerConfigurationDTO {
     public void setIsInserted(boolean isInserted) {
         this.isInserted = isInserted;
     }
+
+    public long getTotalQuantity() {
+        return totalQuantity;
+    }
+
+    public void setTotalQuantity(long totalQuantity) {
+        this.totalQuantity = totalQuantity;
+    }
+      
 
 }

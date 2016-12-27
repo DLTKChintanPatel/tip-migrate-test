@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.sun.corba.se.spi.presentation.rmi.StubAdapter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
@@ -65,7 +66,9 @@ public class DeviceApprovalDAO {
             if (nullOrEmpty(aRequest.getOrderNum())) {
                 cr.add(Restrictions.or(Restrictions.isNull("workOrder"), Restrictions.eq("workOrder", "")));
             } else {
-                cr.add(Restrictions.eq("workOrder", aRequest.getOrderNum()));
+                if(aRequest.getIsSerialised()){
+                    cr.add(Restrictions.eq("workOrder", aRequest.getOrderNum()));
+                }
             }
         }
         if (nullOrEmpty(aRequest.getSerialNumber())) {

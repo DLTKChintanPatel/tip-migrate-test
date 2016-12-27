@@ -71,6 +71,7 @@ public class TraceableConfigurationListService {
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String orderNum = request.getOrderNum();
         List<String> serialsList = request.getSerials();
+        Boolean isSerialized = request.getIsSerialized();
         //DAO expects null, not empty parameters.
         if ("".equals(businessUnit)) {
             businessUnit = null;
@@ -95,7 +96,7 @@ public class TraceableConfigurationListService {
             serials = null;
         }
         TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
-        response.setTCList(traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials));
+        response.setTCList(traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials,isSerialized));
         return response;
     }
 
@@ -157,7 +158,7 @@ public class TraceableConfigurationListService {
     public TraceableConfigurationGetResponseDTO getTraceableConfiguration(TraceableConfigurationGetRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException {
         TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = new TraceableConfigurationGetResponseDTO();
         BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, requestDTO);
-        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder());
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder(), requestDTO.getIsSerialised(),requestDTO.getUlLotCode());
 
         if (snUpperLevel == null) {
             return traceableConfigurationGetResponseDTO;
@@ -176,7 +177,7 @@ public class TraceableConfigurationListService {
         TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = new TraceableConfigurationGetResponseDTO();
         BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, requestDTO);
         //SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder());
-        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevelDrillUp(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder());
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevelDrillUp(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder(),requestDTO.getUlLotCode());
         
         if (snUpperLevel == null) {
             return traceableConfigurationGetResponseDTO;

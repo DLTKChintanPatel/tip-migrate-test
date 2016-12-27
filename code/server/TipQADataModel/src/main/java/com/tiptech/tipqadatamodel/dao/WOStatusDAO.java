@@ -165,22 +165,42 @@ public class WOStatusDAO extends BaseDAO{
         
     public List<WOTCRecordsDTO> getWOTCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
         List<WOTCRecordsDTO> response = new ArrayList();
-        
-        if (businessUnit == null || orderNum == null || serials == null){
+        Boolean isSerailized = (serials == null) ? false: true;
+        if (businessUnit == null || orderNum == null){
             return response;//Malformed input.
         }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT UL_SERIAL_NUMBER, UL_PART_NUMBER, IS_CONFIG_COMPLETE, DEVICE_APPROVED, UL_OPERATION, DATE_MODIFIED, WHO_MODIFIED \n");
+        
+        if(isSerailized){
+            sql.append("SELECT UL_SERIAL_NUMBER, UL_PART_NUMBER, IS_CONFIG_COMPLETE, DEVICE_APPROVED, UL_OPERATION, DATE_MODIFIED, WHO_MODIFIED \n");
+        }
+        else{
+             sql.append("SELECT UL_SERIAL_NUMBER, UL_PART_NUMBER, IS_CONFIG_COMPLETE, DEVICE_APPROVED, UL_OPERATION, DATE_MODIFIED, WHO_MODIFIED, UL_LOT_CODE  \n");
+
+        }
         sql.append("FROM SN_UPPER_LEVEL \n");
         sql.append("WHERE (BUSINESS_UNIT = :businessUnit) \n");
-        sql.append("AND (WORK_ORDER = :orderNum) \n");
+        if(isSerailized){
+            sql.append("AND (WORK_ORDER = :orderNum) \n");
+        }
+        else{
+            sql.append("AND (UL_LOT_CODE = :orderNum) \n");
+        }
         if (partNum != null){
             sql.append("AND (UL_PART_NUMBER = :partNum) \n");
         }
-        sql.append("AND (UL_SERIAL_NUMBER in (").append(serials).append(")) \n");
+        if(isSerailized){
+            sql.append("AND (UL_SERIAL_NUMBER in (").append(serials).append(")) \n");
+        }
         sql.append("AND (SN_UPPER_LEVEL.R_STATUS = 'A') \n");
-        sql.append("ORDER BY UL_PART_NUMBER, UL_SERIAL_NUMBER \n");
+        
+        if(isSerailized){
+            sql.append("ORDER BY UL_PART_NUMBER, UL_SERIAL_NUMBER \n");
+        }
+        else{
+            sql.append("ORDER BY UL_PART_NUMBER, UL_LOT_CODE \n");
+        }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -195,7 +215,7 @@ public class WOStatusDAO extends BaseDAO{
         WOTCRecordsDTO woTCRecordsDTO = null;
             for (Object[] record : queryResponse){
                 woTCRecordsDTO = new WOTCRecordsDTO();
-                woTCRecordsDTO.updateObject(record);
+                woTCRecordsDTO.updateObject(record, isSerailized);
                 response.add(woTCRecordsDTO);
             }
         return response;

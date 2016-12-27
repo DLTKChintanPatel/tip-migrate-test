@@ -10,6 +10,7 @@ public class TraceableConfigurationListRequestDTO extends BaseDTO{
     private String masterBusinessUnit;
     private String orderNum;
     private List<String> serials;
+    private Boolean isSerialized;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -42,4 +43,13 @@ public class TraceableConfigurationListRequestDTO extends BaseDTO{
     public void setSerials(List<String> serials) {
         this.serials = serials;
     }
+
+    public Boolean getIsSerialized() {
+        return isSerialized;
+    }
+
+    public void setIsSerialized(Boolean isSerialized) {
+        this.isSerialized = isSerialized;
+    }
+    
 }

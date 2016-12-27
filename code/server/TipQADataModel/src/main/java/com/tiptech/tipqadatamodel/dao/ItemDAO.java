@@ -41,35 +41,44 @@ public class ItemDAO extends BaseDAO {
         return approvalList;
     }
 
-    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder) {
+    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder, Boolean isSrialised, String ulLotCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ulPartNumber", partNumber));
         cr.add(Restrictions.eq("RStatus", "A"));
-        if (!StringUtils.isEmpty(serialNumber)) {
-            cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
-        } else {
-            if ("T".equals(traceBySerialNumber)) {
-                cr.add(Restrictions.isNull("ulSerialNumber"));
+        if(isSrialised){
+            if (!StringUtils.isEmpty(serialNumber)) {
+                cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
             } else {
-                if ("F".equals(traceBySerialNumber)) {
-                    if (!StringUtils.isEmpty(workOrder)) {
-                        cr.add(Restrictions.eq("workOrder", workOrder));
-                    } else if (!StringUtils.isEmpty(substWorkOrder)) {
-                        cr.add(Restrictions.eq("workOrder", substWorkOrder));
+                if ("T".equals(traceBySerialNumber)) {
+                    cr.add(Restrictions.isNull("ulSerialNumber"));
+                } else {
+                    if ("F".equals(traceBySerialNumber)) {
+                        if (!StringUtils.isEmpty(workOrder)) {
+                            cr.add(Restrictions.eq("workOrder", workOrder));
+                        } else if (!StringUtils.isEmpty(substWorkOrder)) {
+                            cr.add(Restrictions.eq("workOrder", substWorkOrder));
+                            cr.addOrder(Order.asc("ulSerialNumber"));
+                        }
                     }
                 }
             }
         }
+        else{
+			if(ulLotCode != null){
+             cr.add(Restrictions.eq("ulLotCode", ulLotCode));
+             cr.addOrder(Order.asc("ulLotCode"));
+			}
+        }
         cr.addOrder(Order.asc("ulPartNumber"));
-        cr.addOrder(Order.asc("ulSerialNumber"));
+        
 
         SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
         return snUpperLevel;
     }
     
-    public SnUpperLevel getSnUpperLevelDrillUp(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder) {
+    public SnUpperLevel getSnUpperLevelDrillUp(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder, String ulLotCode) {
         StringBuilder sb = new StringBuilder(2048);
 //        sb.append("SELECT SN_UPPER_LEVEL.ULSN, SN_UPPER_LEVEL.UL_REV, SN_UPPER_LEVEL.UL_SERIAL_NUMBER, SN_UPPER_LEVEL.UL_PART_NUMBER, ");
 //        sb.append(" SN_UPPER_LEVEL.UL_OPERATION, SN_UPPER_LEVEL.IS_CONFIG_COMPLETE, SN_UPPER_LEVEL.DEVICE_APPROVED, SN_UPPER_LEVEL.WHO_MODIFIED, ");
@@ -85,17 +94,22 @@ public class ItemDAO extends BaseDAO {
         
         boolean snAdded = false;
         boolean workOrderAdded = false;
+        boolean lotCodeAdded = false;
         
         if (!StringUtils.isEmpty(serialNumber)) {
             sb.append(" AND (SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :SERIAL_NUMBER) ");
             snAdded = true;
         } else {
             if ("F".equals(traceBySerialNumber)) {
-                sb.append(" AND (UL_SERIAL_NUMBER IS NULL) ");                
+               // sb.append(" AND (UL_SERIAL_NUMBER IS NULL) ");                
             } 
             if ("T".equals(traceBySerialNumber) && !substWorkOrder.equals(workOrder)) {
                 sb.append(" AND (SN_LOWER_LEVEL.WORK_ORDER = :WORK_ORDER) ");
                 workOrderAdded = true; 
+            }
+            if(ulLotCode != null)
+            {   sb.append(" AND (SN_LOWER_LEVEL.LOT_CODE = :ulLotCode) ");
+                lotCodeAdded = true; 
             }
         } 
         sb.append("ORDER BY UL_PART_NUMBER, UL_SERIAL_NUMBER");
@@ -111,7 +125,9 @@ public class ItemDAO extends BaseDAO {
         if(workOrderAdded){
             query.setParameter("WORK_ORDER", workOrder);
         }
-
+        if(lotCodeAdded){
+            query.setParameter("ulLotCode", ulLotCode);
+        }
         SnUpperLevel snUpperLevel = (SnUpperLevel) query.uniqueResult();
        
         return snUpperLevel;
@@ -153,7 +169,7 @@ public class ItemDAO extends BaseDAO {
         sb.append(" SN_LOWER_LEVEL.DATE_QA_CONFIRMED, SN_LOWER_LEVEL.WHO_QA_CONFIRMED, SN_LOWER_LEVEL.DRAWING_REV, ");
         sb.append(" SN_LOWER_LEVEL.DRAWING_NUMBER, SN_LOWER_LEVEL.SUPPLIER, SN_LOWER_LEVEL.FAI_NUMBER, ");
         sb.append(" SN_LOWER_LEVEL.CUSTOMER_REPORTABLE, SN_LOWER_LEVEL.LL_PART_PLANNER, SN_LOWER_LEVEL.PHANTOM_NEXT_ASSEMBLY, ");
-        sb.append(" SN_LOWER_LEVEL.ECP_NUMBER, SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK, G_ITEM_MASTER.PART_DESC ");
+        sb.append(" SN_LOWER_LEVEL.ECP_NUMBER, SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK, G_ITEM_MASTER.PART_DESC, SN_LOWER_LEVEL.TOTAL_QUANTITY ");
         sb.append(" FROM SN_LOWER_LEVEL  ");
         sb.append(" LEFT JOIN G_ITEM_MASTER ");
         sb.append("        ON (SN_LOWER_LEVEL.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)  ");

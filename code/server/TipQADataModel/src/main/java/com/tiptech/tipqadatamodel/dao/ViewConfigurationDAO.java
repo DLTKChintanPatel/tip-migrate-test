@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class ViewConfigurationDAO extends BaseDAO{
     
-    public List<ViewConfigurationDTO> getViewConfig(String businessUnit, String partNumber, String serialNumber, String workOrder, String substWorkOrder, String snUniqueOrSnPn, Boolean showAllNC, Boolean includeNC) throws Exception{
+    public List<ViewConfigurationDTO> getViewConfig(String businessUnit, String partNumber, String serialNumber, String workOrder, String substWorkOrder, String snUniqueOrSnPn, Boolean showAllNC, Boolean includeNC, String ulLotCode, Boolean isSerialised) throws Exception{
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT * \n");
@@ -23,16 +23,19 @@ public class ViewConfigurationDAO extends BaseDAO{
         sql.append("WHERE UL_PART_NUMBER = :partNumber \n");
         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
         sql.append("AND R_STATUS = 'A' \n");
-        if (serialNumber == null){//If serial number is blank:
-            sql.append("AND ((UL_SERIAL_NUMBER IS NULL) OR (UL_SERIAL_NUMBER = '')) \n");
-            if (workOrder == null){//If serial number AND work order are blank:
+        if (serialNumber == null) {//If serial number is blank:
+        sql.append("AND ((UL_SERIAL_NUMBER IS NULL) OR (UL_SERIAL_NUMBER = '')) \n");
+            if (workOrder == null) {//If serial number AND work order are blank:
                 sql.append("AND ((WORK_ORDER IS NULL) OR (WORK_ORDER = '') OR (WORK_ORDER = :substWorkOrder)) \n");
             } else {//If serial number is blank, but work order is not blank:
                 sql.append("AND WORK_ORDER = :workOrder \n");
             }
+            if (ulLotCode != null) {//If serial number AND work order are blank:
+                sql.append("AND UL_LOT_CODE = :ulLotCode \n");
+            }
         } else {//Is serial number is not blank:
             sql.append("AND UL_SERIAL_NUMBER = :serialNumber \n");
-        }
+        }        
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -41,6 +44,9 @@ public class ViewConfigurationDAO extends BaseDAO{
         query.setParameter("partNumber", partNumber);
         if (serialNumber != null){
             query.setParameter("serialNumber", serialNumber);
+        }
+        if (serialNumber == null && ulLotCode != null){
+            query.setParameter("ulLotCode", ulLotCode);
         }
         if (serialNumber == null && workOrder !=null){
             query.setParameter("workOrder", workOrder);
@@ -95,8 +101,8 @@ public class ViewConfigurationDAO extends BaseDAO{
             response.addAll(getNonconformanceData(ulsn, businessUnit, serialNumber, partNumber, workOrder, substWorkOrder, upperLotCode, upperHeatCode, receiverNumber, snOrSnPn, includeNC, showAllNC));
         }
         
-        String iUlsn = getIUlsn(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder);
-        String iUlRev = getIUlRev(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder);
+        String iUlsn = getIUlsn(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder, upperLotCode);
+        String iUlRev = getIUlRev(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder, upperLotCode);
         
         //Create new query:
         Session session = sessionFactory.getCurrentSession();
@@ -351,7 +357,7 @@ public class ViewConfigurationDAO extends BaseDAO{
         return (String)query.uniqueResult();
     }
     
-    private String getIUlsn(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder) throws Exception{
+    private String getIUlsn(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder , String upperLotCode) throws Exception{
         //Create new query:
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT ULSN \n");
@@ -366,47 +372,8 @@ public class ViewConfigurationDAO extends BaseDAO{
             } else {
                 sql.append("AND WORK_ORDER = :workOrder \n");
             }
-        } else {
-            sql.append("and (UL_SERIAL_NUMBER = :serialNumber) \n");
-        }
-        //Get current session and create query:
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        //Add parameters in:
-        if (sql.toString().contains("serialNumber")){
-            query.setParameter("serialNumber", serialNumber);
-        }
-        if (sql.toString().contains("businessUnit")){
-            query.setParameter("businessUnit", businessUnit);
-        }
-        if (sql.toString().contains("partNumber")){
-            query.setParameter("partNumber", partNumber);
-        }
-        if (sql.toString().contains("workOrder")){
-            query.setParameter("workOrder", workOrder);
-        }
-        if (sql.toString().contains("substWorkOrder")){
-            query.setParameter("substWorkOrder", substWorkOrder);
-        }
-        Object tmpQueryResult = query.uniqueResult();
-        String ulsn = (tmpQueryResult != null) ? ((BigDecimal)tmpQueryResult).toString() : "0";
-        return ulsn;
-    }
-    
-    private String getIUlRev(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder) throws Exception{
-        //Create new query:
-        StringBuilder sql = new StringBuilder();
-        sql.append("SELECT UL_REV \n");
-        sql.append("FROM SN_UPPER_LEVEL \n");
-        sql.append("WHERE (R_STATUS = 'A') \n");
-        sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
-        sql.append("AND (UL_PART_NUMBER = :partNumber) \n");
-        if (serialNumber == null){
-            sql.append("AND ((UL_SERIAL_NUMBER IS NULL) OR (UL_SERIAL_NUMBER = '')) \n");
-            if (workOrder == null){
-                sql.append("AND ((WORK_ORDER IS NULL) OR (WORK_ORDER = '') OR (WORK_ORDER = :substWorkOrder)) \n");
-            } else {
-                sql.append("AND WORK_ORDER = :workOrder \n");
+            if (upperLotCode != null){
+                sql.append("AND UL_LOT_CODE = :upperLotCode \n");
             }
         } else {
             sql.append("and (UL_SERIAL_NUMBER = :serialNumber) \n");
@@ -426,6 +393,57 @@ public class ViewConfigurationDAO extends BaseDAO{
         }
         if (sql.toString().contains("workOrder")){
             query.setParameter("workOrder", workOrder);
+        }
+        if (sql.toString().contains("upperLotCode")){
+            query.setParameter("upperLotCode", upperLotCode);
+        }
+        if (sql.toString().contains("substWorkOrder")){
+            query.setParameter("substWorkOrder", substWorkOrder);
+        }
+        Object tmpQueryResult = query.uniqueResult();
+        String ulsn = (tmpQueryResult != null) ? ((BigDecimal)tmpQueryResult).toString() : "0";
+        return ulsn;
+    }
+    
+    private String getIUlRev(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder,String upperLotCode) throws Exception{
+        //Create new query:
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT UL_REV \n");
+        sql.append("FROM SN_UPPER_LEVEL \n");
+        sql.append("WHERE (R_STATUS = 'A') \n");
+        sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
+        sql.append("AND (UL_PART_NUMBER = :partNumber) \n");
+        if (serialNumber == null){
+            sql.append("AND ((UL_SERIAL_NUMBER IS NULL) OR (UL_SERIAL_NUMBER = '')) \n");
+            if (workOrder == null){
+                sql.append("AND ((WORK_ORDER IS NULL) OR (WORK_ORDER = '') OR (WORK_ORDER = :substWorkOrder)) \n");
+            } else {
+                sql.append("AND WORK_ORDER = :workOrder \n");
+            }
+            if (upperLotCode != null){
+                sql.append("AND UL_LOT_CODE = :upperLotCode \n");
+            }
+        } else {
+            sql.append("and (UL_SERIAL_NUMBER = :serialNumber) \n");
+        }
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        if (sql.toString().contains("serialNumber")){
+            query.setParameter("serialNumber", serialNumber);
+        }
+        if (sql.toString().contains("businessUnit")){
+            query.setParameter("businessUnit", businessUnit);
+        }
+        if (sql.toString().contains("partNumber")){
+            query.setParameter("partNumber", partNumber);
+        }
+        if (sql.toString().contains("workOrder")){
+            query.setParameter("workOrder", workOrder);
+        }
+        if (sql.toString().contains("upperLotCode")){
+            query.setParameter("upperLotCode", upperLotCode);
         }
         if (sql.toString().contains("substWorkOrder")){
             query.setParameter("substWorkOrder", substWorkOrder);
