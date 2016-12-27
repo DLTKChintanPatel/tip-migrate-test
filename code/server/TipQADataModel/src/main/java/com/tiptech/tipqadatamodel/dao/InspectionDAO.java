@@ -136,7 +136,7 @@ public class InspectionDAO extends BaseDAO {
             tx.setTimeout(1000);
 
             IpResultAudit ipResultAudit = new IpResultAudit();
-            PropertyHelper.copyProperties(ipResult, ipResultAudit, PropertyHelper.getNullPropertyNames(ipResultAudit)); 
+            PropertyHelper.copyProperties(ipResult, ipResultAudit, PropertyHelper.getNullPropertyNames(ipResult)); 
             session.saveOrUpdate(ipResult);
             session.save(ipResultAudit);
             tx.commit();
