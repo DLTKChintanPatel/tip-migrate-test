@@ -535,8 +535,10 @@ public class InspectionService {
             throw new IllegalArgumentException(DebugUtility.objToString(ipNumResult, IpNumResult.class));
         }
         InspectionSaveCritDTO c = new InspectionSaveCritDTO();
-        BeanUtils.copyProperties(c, dto);
-        BeanUtils.copyProperties(c, ipNumResult);
+        logger.debug("InspectionCriteriaDTO :" + DebugUtility.objToString(dto, InspectionCriteriaDTO.class));
+        logger.debug("IpNumResult :" + DebugUtility.objToString(ipNumResult, IpNumResult.class));
+        PropertyHelper.copyProperties(dto, c, PropertyHelper.getNullPropertyNames(dto));
+        PropertyHelper.copyProperties(ipNumResult, c, PropertyHelper.getNullPropertyNames(ipNumResult));
         c.setRowOrder(ipNumResult.getDisplayNumber());
         c.setSerialNumber(ipNumResult.getSerialNum());
         return c;
