@@ -15,7 +15,8 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         this.isIncludeNonconformances = false;
         this.gridData = null;
         this.gridConfiguration = this.getGridConfiguration();
-        
+        this.tcdata.isSerialized = (!this.tcdata.ulSerialNumber) ? false: true;
+        $log.info('tcData',  this.tcdata);  
         this.clickOk = () =>{
             $log.info("clickOk");
             $state.go("app.traceableconfiguration.tcdetail", { data: this.tcdata });
@@ -37,6 +38,7 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         parms.serialNumber = this.tcdata.ulSerialNumber;
         parms.workOrder =  this.tcdata.ulOrderNum;
         parms.includeNCs = includeNcs;
+        parms.ulLotCode = this.tcdata.ulLotCode;
         this.tcDetailService.getViewConfiguation(parms).then(result => { 
             $log.info('getViewConfiguation returned result:',  result);   
             if (result.message != null) {

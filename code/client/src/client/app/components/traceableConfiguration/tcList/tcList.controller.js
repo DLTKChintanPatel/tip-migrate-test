@@ -8,6 +8,7 @@ class TcListController extends TraceableConfigurationController {
         this.hidden = true;
         this.tcListService = tcListService;
 
+        this.isSerialized = super.getUser().getIsSerialized();
         $log.info('tcList controller', $state.current);
         this.gridConfiguration = this.getGridConfiguration();
         this.results = null;
@@ -66,7 +67,7 @@ class TcListController extends TraceableConfigurationController {
             },
             allowColumnReordering: true,
             allowColumnResizing: true,
-            columns: this.tcListService.getTcListingColumnDefinitions(),
+            columns: this.tcListService.getTcListingColumnDefinitions(this.isSerialized),
             headerFilter: {
                 visible: true
             },
@@ -118,6 +119,7 @@ class TcListController extends TraceableConfigurationController {
 
     getGridAndData() {
         let qryParms = angular.merge({}, this.getUser().getUserData());
+        qryParms.isSerialized = this.isSerialized;
         if (this.fromIP || this.fromState) {
             qryParms.serials = this.ipSerials
         }
@@ -142,6 +144,10 @@ class TcListController extends TraceableConfigurationController {
                 parms.fromState = this.fromState;
             }
         }
+        parms.ulLotCode = parms.orderNum;
+        parms.isSerialized = this.isSerialized;
+        $log.info('parms', parms);
+        this.$state.go("app.traceableconfiguration.tcdetail", {data: parms});
         this.$state.go("app.traceableconfiguration.tcdetail", { data: parms });
     }
 
@@ -153,7 +159,7 @@ class TcListController extends TraceableConfigurationController {
             this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData });
         } else {
             if (this.fromState) {
-                $log.info('navBackTo â€“ ' + this.fromState);
+                $log.info('navBackTo – ' + this.fromState);
                 this.$state.go(this.fromState);
             }
         }

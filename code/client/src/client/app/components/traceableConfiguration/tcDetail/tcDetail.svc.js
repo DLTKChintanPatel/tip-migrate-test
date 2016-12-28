@@ -29,6 +29,8 @@ class TcDetailService
   
    getTcDetail (data) {
       let queryData = this.dataService.getUser().getUserData();
+      queryData.ulLotCode = data.ulLotCode;
+      queryData.isSerialised = data.isSerialized;
       queryData.serialNumber = data.ulSerialNumber;
       queryData.partNumber = data.ulPartNumber;
       queryData.workOrder = data.orderNum;
@@ -100,7 +102,7 @@ class TcDetailService
       return rtn;
   }
 
-   getTcDetailsColumns() {
+   getTcDetailsColumns(isSerialized) {
         return [
                 {
                     alignment: "center",
@@ -116,7 +118,8 @@ class TcDetailService
                         }
                         container[0].innerText = options.displayValue;
                     },
-                    dataField:'llSerialNumber'
+                    dataField:'llSerialNumber',
+                    visible: isSerialized
                 },
                 {
                     alignment: "center",
@@ -162,6 +165,14 @@ class TcDetailService
                     allowEditing: false,
                     visible: false,
                     sortOrder: 'asc'
+                },
+                {
+                    alignment: "center",
+                    caption:"Total Quantity",
+                    cssClass: 'readonly',
+                    dataField: 'totalQuantity',
+                    allowEditing: false,
+                    visible: !isSerialized
                 },
                 {
                     alignment: "center",

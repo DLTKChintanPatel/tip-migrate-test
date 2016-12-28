@@ -17,7 +17,7 @@ class NonConformanceController extends ComponentController {
                 originalClosureComments: originalClosureComments });
         };
         this.navigateToCreate = (ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState) => {
-            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData, fromState };
+            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData, fromState: fromState };
             $log.info('navigateToCreate', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState]);
             this.$state.go('app.nonconformance.nccreate', params);
         };
@@ -81,14 +81,15 @@ class NonConformanceController extends ComponentController {
             $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData, fromState]);
             this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData, fromState });
         };
-        this.navigateToDispositionManager = (nonconformanceListDto, ncData, fromStatus, ipStateData) => {
+        this.navigateToDispositionManager = (nonconformanceListDto, ncData, fromIP, ipStateData, fromState) => {
             var param = { 
                 nonconformanceListDto: nonconformanceListDto, 
                 ncData: ncData,
-                fromStatus: fromStatus,
-                ipStateData: ipStateData
+                linkFromIP: fromIP,
+                ipStateData: ipStateData,
+                fromState: fromState
             };
-            $log.info('navigateToDispositionManager', [nonconformanceListDto, ncData, linkFromIP, linkFromWO, linkFromNCList, ipStateData]);
+            $log.info('navigateToDispositionManager', [nonconformanceListDto, ncData, fromIP, ipStateData, fromState]);
             this.$state.go('app.nonconformance.ncdispositionmanager', param);
         };        
     }

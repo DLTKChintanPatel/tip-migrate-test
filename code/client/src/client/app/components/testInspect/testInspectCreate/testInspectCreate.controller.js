@@ -144,6 +144,7 @@ class TestInspectCreateController extends TestInspectController {
         this.setupRedborders();
         this.instructionAttachSettings.attachmentGrp = this.dataObject.attachmentGrp;
         this.setupAttachBars(this.instructionAttachSettings);
+        this.disabledNCCreate = this.dataObject.isPass || this.dataObject.snSetup.usingNcTrace !== "T";
         if (this.dataObject.ncsn) {
             if (this.dataObject.ncsn == 0 && (!this.isMultiple)) {
                 this.warningMessage = `The Test/Inspection record requires that a Nonconformance be created. \n 
@@ -156,13 +157,19 @@ class TestInspectCreateController extends TestInspectController {
         }
     }
     initSerialNumbersPopup(data){
-        //initial all serial numbers as selected
-        this.serialNumberList = lodash.map(data.selectedSerials, function (serialNumber) {
-            return { SerialNumber: serialNumber, Selected: true };
+        let allSerials = [];
+        if (data.isFailChain) {
+            allSerials = data.selectedSerials;  //Fail Chain is limited to one serial number only.
+        } else {
+            allSerials = this.dataService.getUser().getUserData().serials; //All Serial Numbers the user is able to pick from.(The clocked on serial numbers from Proficy)
+        };
+        this.serialNumberList = lodash.map(allSerials, function (serialNumber) {
+            return { SerialNumber: serialNumber, Selected: false };
         });
-        // since all serials are selected, then both these values need to init to true.
-        this.allSelected = true;
-        this.allowSubmit = true;
+        data.selectedSerials.forEach(sn =>{
+            lodash.find(this.serialNumberList, {'SerialNumber': sn}).Selected = true;
+        });
+        this.setSNSelectControls();
 
         this.numberOfPages = Math.ceil(this.serialNumberList.length / this.pageSize);
         if (this.serialNumberList && angular.isArray(this.serialNumberList) && this.serialNumberList.length == 1) {
@@ -535,9 +542,11 @@ class TestInspectCreateController extends TestInspectController {
     setBaseParams(){
         let componentArr = this.dataObject.component;
         if (!this.isMultiple){
-            this.componentDetails.defCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode;
+            this.componentDetails.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode;
+            this.componentDetails.defectQty = this.dataObject.defectQty;
             componentArr = [this.componentDetails];
         }
+        this.dataObject.inspPartRevision = this.dataObject.inspPartRevision ? this.dataObject.inspPartRevision.toUpperCase() : "";
         return {
             businessUnit: this.userData.businessUnit,
             masterBusinessUnit: this.userData.masterBusinessUnit,
@@ -609,7 +618,6 @@ class TestInspectCreateController extends TestInspectController {
                 angular.element('#warningMessYesNo').modal('show');
             } else {
                 this.doTestInspectComplete();
-                this.navBack();
             }
         });        
     }
@@ -852,9 +860,12 @@ class TestInspectCreateController extends TestInspectController {
             element.Selected = toggle;
         }, this);
     }
-    clickSNSelected() {
+    setSNSelectControls() {
         this.allowSubmit = this.serialNumberList.some(element => element.Selected);
         this.allSelected = this.serialNumberList.every(element => element.Selected);
+    }
+    clickSNSelected() {
+        this.setSNSelectControls();
     }
     setRetestReinspect(serials) {
         this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.partNumber).then(result => {
@@ -863,11 +874,11 @@ class TestInspectCreateController extends TestInspectController {
     }
     selectedSerialNumberListUpdate(selectedSerialNumbers) {
         this.inspQty = selectedSerialNumbers.length;
-        let serials = [];
+        this.dataObject.selectedSerials = [];
         selectedSerialNumbers.forEach(serial => {
-            serials.push(serial.SerialNumber);
+            this.dataObject.selectedSerials.push(serial.SerialNumber);
         });
-        this.setRetestReinspect(serials);
+        this.setRetestReinspect(this.dataObject.selectedSerials);
         angular.element('#selectSerials').modal('hide');
     }
     clickSubmitSN() {
@@ -964,7 +975,7 @@ class TestInspectCreateController extends TestInspectController {
             (!this.componentDetails.partNumber) &&
             (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
             let qryParams = {
-                serialnum: this.serialNumberList && this.serialNumberList.length === 0 ? '' : this.serialNumberList[0].SerialNumber,
+                serialnum: this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0].SerialNumber,
                 partNumber: this.partNumber.toUpperCase(),
                 partRev: '',
                 businessUnit: this.dataService.getUser().getUserData().businessUnit,
@@ -1013,7 +1024,7 @@ class TestInspectCreateController extends TestInspectController {
     setGridPartFromBOM(e) {
         if (e.row.data.refDesignator) {
             let qryParams = {
-                serialnum: this.serialNumberList && this.serialNumberList.length === 0 ? '' : this.serialNumberList[0].SerialNumber,
+                serialnum: this.dataObjectselectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0].SerialNumber,
                 partNumber: this.partNumber,
                 partRev: '',
                 businessUnit: this.dataService.getUser().getUserData().businessUnit,

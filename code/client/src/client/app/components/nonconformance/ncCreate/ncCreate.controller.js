@@ -57,6 +57,7 @@ class NcCreateController extends NonConformanceController {
             this.fromNCSerial = this.fromState === 'app.nonconformance.ncserialnumbersassign';
             this.fromNcQtySelect = this.fromState === 'app.nonconformance.ncqtyselect';
             this.fromWOStatus = this.fromState === 'app.wostatus'; 
+            this.fromNCListPassthrouhNCSerial = this.fromState === 'app.nonconformance.ncserialnumbersassignapp.nonconformance.nclist';
             this.ipStateData = this.$stateParams.ipStateData;  
             this.processMode = this.ipStateData ? this.ipStateData.processMode : ""; //mwi 6/9/2016 #31965
             this.fromIP = this.ipStateData ? true : false;  //this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
@@ -66,6 +67,7 @@ class NcCreateController extends NonConformanceController {
                 this.isSerialized = this.ncParam.isSerialized;
                 this.NumberOfSerials = this.ncParam.traceableElements.length;
             } else {
+//debugger;
                 if (this.ncSerial) {
                     this.isSerialized = this.ncSerial.length > 0;
                     this.NumberOfSerials = this.ncSerial.length;
@@ -147,7 +149,7 @@ class NcCreateController extends NonConformanceController {
             };
             //mwi 6/6/2016 #31965 - added processMode check.  If we are trying to update an existing NC, we do not need
             //to populate all of the NC creation fields.
-            if (!this.fromNCList && !this.fromWOStatus && !(this.processMode == "update")) {
+           if (!this.fromNCList && !this.fromWOStatus && !(this.processMode == "update")) {
                 //Only some fields need to be filled in.  The server create method populates many.
                 this.ncData.businessUnit = this.businessUnit;
                 //this.ncData.ncType = this.hostData.ncType;
@@ -198,7 +200,8 @@ class NcCreateController extends NonConformanceController {
                 this.ncData.workCenter = this.hostData.workCenter;
                 this.ncData.loginId = this.loginId;
                 this.ncData.ncWhoResp = this.loginId;
-                if (this.createFromLinked) {
+
+               if (this.createFromLinked) {
                     // if (this.ncParam.isSerialized === false) {
                     //     this.ncData.ncLotQty = this.ncParam.lotQty;
                     //     this.ncData.ncQtyNc = this.ncParam.lotQty;
@@ -219,8 +222,9 @@ class NcCreateController extends NonConformanceController {
                     this.ncData.ncPartCriticality = this.ncParam.partCriticalityCode;
                     this.ncData.ncDrawRev = this.ncParam.drawingRev;
                     //this.createNCDataFromLinked(this.ncData);
-                } else if (this.fromNCSerial || this.fromNcQtySelect) {
-                    this.ncData.serialCreate = [];
+                } else if (this.fromNCSerial || this.fromNcQtySelect || this.fromNCListPassthrouhNCSerial) {
+// debugger;
+                   this.ncData.serialCreate = [];
                     this.ncData.ncline = [
                         {
                             "ncsn": 0,
@@ -243,7 +247,6 @@ class NcCreateController extends NonConformanceController {
                             "lineQty": 0
                         }
                     ];
-                    
                     if (this.ncSerial.length === 1) {
                         this.ncLineItem.serials.push(this.ncSerial[0].SerialNumber);
                         this.ncLineItem.lineQty = 1;
@@ -316,14 +319,8 @@ class NcCreateController extends NonConformanceController {
                     });
                 }
             } else {
-                // this.lockNC({
-                //     "businessUnit" : this.businessUnit,
-                //     "loginId" : this.loginId,
-                //     "ncnumber" : this.ncParam.ncnumber
-                // }).then(data =>{
-                //     if(data.success){
                 //mwi 6/6/2016 #31965 - populate the ncnumber based on where we have the value    
-                var ncnumber = this.ncParam.ncnumber == null ? this.ipStateData.ncNumber : this.ncParam.ncnumber;     
+               var ncnumber = this.ncParam.ncnumber == null ? this.ipStateData.ncNumber : this.ncParam.ncnumber;     
                 this.getNCData({
                     "businessUnit": this.businessUnit,
                     "loginId": this.loginId,
@@ -334,7 +331,7 @@ class NcCreateController extends NonConformanceController {
                 //     }
                 // });
             }
-        } else {
+       } else {
             for (var obj in $stateParams.ncCreateObj) {
                 this[obj] = $stateParams.ncCreateObj[obj];
             }
@@ -420,6 +417,8 @@ class NcCreateController extends NonConformanceController {
     navBack() {  //JPC 3/10/16 ID#31994 
         if (this.fromIP) {
             this.navigateBackToIP(this.ipStateData);
+        } else if (this.fromNCListPassthrouhNCSerial) {
+            this.navigateToList();
         } else if (this.fromState) {
             this.navigateBackTo(this.fromState, {ncsn: this.ncData.ncsn});
         } else {
@@ -440,7 +439,7 @@ class NcCreateController extends NonConformanceController {
                             //     "ncsn": this.ncData.ncsn
                             // });
                             if (data.ncTypeObject.activateDispositionManager == "T" && data.ncStatus == "WD"){
-                                this.navigateToDispositionManager(null, data, this.fromIP, this.fromState, this.ipStateData );    
+                                this.navigateToDispositionManager(null, data, this.fromIP, this.ipStateData, this.fromState);    
                             } else {
                                 this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, fromState: this.fromState, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
                             }
