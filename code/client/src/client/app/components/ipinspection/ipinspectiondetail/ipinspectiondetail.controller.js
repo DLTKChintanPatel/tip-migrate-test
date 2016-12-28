@@ -210,7 +210,7 @@ class IpinspectiondetailController extends IpInspectionController{
         if (angular.isObject(this.$stateParams.data)) {
             //make sure we have these
             this.entryStateParameters = this.$stateParams.data;
-            //these are called in parrallel
+            //these are called in parallel
 
             this.setupAttachBars(this.instructionAttachSettings);
             this.setupAttachBars(this.resultAttachSettings);
@@ -1938,7 +1938,43 @@ class IpinspectiondetailController extends IpInspectionController{
 
         let userData = super.getUser().getUserData();
         var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
-        this.resultRemarks = timeStamp+"\n"+(this.resultRemarks || '')
+        var input = angular.element("#resultsMemo");
+        $log.info(input);
+        if (input == undefined) { return; }
+        var scrollPos = input.scrollTop;
+        var pos = 0;
+        var browser = ((input.selectionStart || input.selectionStart == "0") ? 
+                   "ff" : (document.selection ? "ie" : false ) );
+         if (browser == "ie") { 
+            input.focus();
+            var range = document.selection.createRange();
+            range.moveStart ("character", -input.value.length);
+            pos = range.text.length;
+         }
+         else if (browser == "ff") { pos = input.selectionStart };
+
+        var front = this.resultRemarks ? (this.resultRemarks).substring(0, pos) : '';  
+        var back = this.resultRemarks ? (this.resultRemarks).substring(pos, this.resultRemarks.length) : ''; 
+        input.value = front+timeStamp+"\n"+back;
+        debugger;
+        pos = pos + timeStamp.length;
+        if (browser == "ie") { 
+            input.focus();
+            var range = document.selection.createRange();
+            range.moveStart ("character", -input.value.length);
+            range.moveStart ("character", pos);
+            range.moveEnd ("character", 0);
+            range.select();
+        }
+        else if (browser == "ff") {
+        input.selectionStart = pos;
+        input.selectionEnd = pos;
+        input.focus();
+        }
+        input.scrollTop = scrollPos;
+        $log.info(angular.element(input).val());
+        //angular.element(input).trigger('input');
+        this.resultRemarks = input.value || ''
     }
     renderStandardRemarkGrid() {
 
@@ -2256,8 +2292,7 @@ class IpinspectiondetailController extends IpInspectionController{
     }
 
     getGridAndData() {
-        $log.info('ip details getData()');
-        
+        $log.info('ip details getData()');       
         return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
             .then(data => {
                 this.recordIsLocked = false; 
