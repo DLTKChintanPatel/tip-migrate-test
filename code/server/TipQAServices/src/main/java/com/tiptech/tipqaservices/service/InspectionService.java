@@ -147,7 +147,7 @@ public class InspectionService {
         }
         
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
-        BeanUtils.copyProperties(inspectionResponseDTO, inspectionListingRequestDTO);
+        PropertyHelper.copyProperties(inspectionListingRequestDTO, inspectionResponseDTO, PropertyHelper.getNullPropertyNames(inspectionListingRequestDTO));
         inspectionResponseDTO.setMessage("");
         
         IpType ipTypeDBObj = null;
@@ -197,7 +197,7 @@ public class InspectionService {
             if (!isNull(errorMessage) && !"".equals(errorMessage)) {
                 inspectionResponseDTO.setMessage(inspectionResponseDTO.getMessage() + ". " + errorMessage);
             }
-            BeanUtils.copyProperties(inspectionResponseDTO, ipRecord);
+            PropertyHelper.copyProperties(ipRecord, inspectionResponseDTO, PropertyHelper.getNullPropertyNames(ipRecord));
             inspectionResponseDTO.setIpType(ipRecord.getIptype()); //ipRecord iptype is all lower case and doesn't copy. 
             //If ipTypeDBObj == null return error. 
             inspectionResponseDTO.setIpTypeObj(ipTypeDBObj);
@@ -268,7 +268,7 @@ public class InspectionService {
         //JPC 3/8/16 If no criteria have been generated then skip creation of the inspection. 
         if (!inspectionResponseDTO.getSpecificCriteriaDTOList().isEmpty()) {
             IpRecord ipRecord = new IpRecord();
-            BeanUtils.copyProperties(ipRecord, inspectionResponseDTO);
+            PropertyHelper.copyProperties(inspectionResponseDTO, ipRecord, PropertyHelper.getNullPropertyNames(inspectionResponseDTO));
             ipRecord.setWorkOrder(inspectionResponseDTO.getOrderNum());
             ipRecord.setStepOrderSub(inspectionResponseDTO.getSubStepOrder());
             ipRecord.setOperationCode(inspectionResponseDTO.getOperation() == null ? "N/A" : inspectionResponseDTO.getOperation());
@@ -393,14 +393,14 @@ public class InspectionService {
 
                         if (isHistorical) {
                             IpCriteriaHist ipCriteriaHist = new IpCriteriaHist();
-                            BeanUtils.copyProperties(ipCriteriaHist, ipCriteriaIntfc);
+                            PropertyHelper.copyProperties(ipCriteriaIntfc, ipCriteriaHist, PropertyHelper.getNullPropertyNames(ipCriteriaIntfc));
                             inspectionDAO.saveIpCriteriaHist(ipCriteriaHist);
                         } else {
                             IpCriteria ipCriteria = new IpCriteria();
-                            BeanUtils.copyProperties(ipCriteria, ipCriteriaIntfc);
+                            PropertyHelper.copyProperties(ipCriteriaIntfc, ipCriteria, PropertyHelper.getNullPropertyNames(ipCriteriaIntfc));
                             inspectionDAO.saveIpCriteria(ipCriteria);
                         }
-                        BeanUtils.copyProperties(dto, ipCriteriaIntfc);
+                        PropertyHelper.copyProperties(ipCriteriaIntfc, dto, PropertyHelper.getNullPropertyNames(ipCriteriaIntfc));
                     }
                 }
                 //Loop based on number of samples. 
@@ -550,7 +550,7 @@ public class InspectionService {
         }
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
-        BeanUtils.copyProperties(gHostTrans, inspectionResponseDTO);
+        PropertyHelper.copyProperties(inspectionResponseDTO, gHostTrans, PropertyHelper.getNullPropertyNames(inspectionResponseDTO));
         logger.log(Level.DEBUG, "set gHostTrans data");
         gHostTrans.setTranstat("R");
         gHostTrans.setModuleCode("IP");
@@ -664,8 +664,8 @@ public class InspectionService {
             IpCriteriaIntfc ipCriteria = null;
             IpCommCritIntfc ipCommCrit = null;
 
-            BeanUtils.copyProperties(inspectionCriteriaDTO, ipResult);
-
+            PropertyHelper.copyProperties(ipResult, inspectionCriteriaDTO, PropertyHelper.getNullPropertyNames(ipResult));
+            
             inspectionCriteriaDTO.setPk(ipResult.getIpResultPk());
             inspectionCriteriaDTO.setLoginID(ipResult.getLoginId());
             inspectionCriteriaDTO.setCritSN(ipResult.getCritSn());
@@ -841,7 +841,7 @@ public class InspectionService {
          * Copying properties and then setting the values to response
          * individually does not make sense. TODO !!
          */
-        BeanUtils.copyProperties(inspectionResponseDTO, gWorkOrders);
+        PropertyHelper.copyProperties(gWorkOrders, inspectionResponseDTO, PropertyHelper.getNullPropertyNames(gWorkOrders));
 
         inspectionResponseDTO.setOrderNum(gWorkOrders.getWorkOrder());
         inspectionResponseDTO.setDueDate(gWorkOrders.getSchCompleteDate());
@@ -895,7 +895,7 @@ public class InspectionService {
         SerialDTO serialDTO = null;
         for (String serialNum : inspectionListingRequestDTO.getSerials()) {
             serialDTO = new SerialDTO();
-            BeanUtils.copyProperties(serialDTO, inspectionResponseDTO);
+            PropertyHelper.copyProperties(inspectionResponseDTO, serialDTO, PropertyHelper.getNullPropertyNames(inspectionResponseDTO));
             serialDTO.setSerialNum(serialNum);
             inspectionResponseDTO.getSerialList().add(serialDTO);
         }
@@ -1032,7 +1032,7 @@ public class InspectionService {
                 attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
                 attachmentCopyRequestDTO.setCopyFromAttachmentDTO(copyFromRequestDTO);
                 
-                BeanUtils.copyProperties(copyToRequestDTO, copyFromRequestDTO);
+                PropertyHelper.copyProperties(copyFromRequestDTO, copyToRequestDTO, PropertyHelper.getNullPropertyNames(copyFromRequestDTO));
                 copyToRequestDTO.setBusinessUnit(responseDTO.getBusinessUnit());
                 attachmentCopyRequestDTO.setCopyToAttachmentDTO(copyToRequestDTO);
 
@@ -1163,7 +1163,7 @@ public class InspectionService {
         for (IpCommCritIntfc ipCommCritIntfc : ipCommonCriteriaList) {
             InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
 
-            BeanUtils.copyProperties(inspectionCriteriaDTO, ipCommCritIntfc);
+            PropertyHelper.copyProperties(ipCommCritIntfc, inspectionCriteriaDTO, PropertyHelper.getNullPropertyNames(ipCommCritIntfc));
 
             inspectionCriteriaDTO.setCritSN(0L);
             inspectionCriteriaDTO.setOriginatingBusinessUnit(ipCommCritIntfc.getBusinessUnit());
@@ -1328,7 +1328,7 @@ public class InspectionService {
         for (InspectionMemoRequestDTO row : req.getInstructions()) {
             memoResponse = getMemoText(row);
             listResponse = new IPInstructionsListResponseDTO.InstructionsTextResponse();
-            BeanUtils.copyProperties(listResponse, row);
+            PropertyHelper.copyProperties(row, listResponse, PropertyHelper.getNullPropertyNames(row));
             listResponse.setText(memoResponse.getText());
             response.getInstructions().add(listResponse);
         }
@@ -1372,8 +1372,8 @@ public class InspectionService {
                 if (ipTransact == null) {
                     ipTransact = new IpTransact();
                 }
-                BeanUtils.copyProperties(ipTransact, ipRecord);
-                BeanUtils.copyProperties(ipTransact, serialNumberSaveDTO);
+                PropertyHelper.copyProperties(ipRecord, ipTransact, PropertyHelper.getNullPropertyNames(ipRecord));
+                PropertyHelper.copyProperties(serialNumberSaveDTO, ipTransact, PropertyHelper.getNullPropertyNames(serialNumberSaveDTO));
                 ipTransact.setDateTransact(currentDBDate);
                 ipTransact.setMrpStatus(serialNumberSaveDTO.getMrpStatus());
                 ipTransact.setWhoResp(saveInspectionRowRequestDTO.getInspBy());
@@ -1442,8 +1442,7 @@ public class InspectionService {
                     }
                 }
 
-                BeanUtils.copyProperties(ipResult, inspectionSaveCritDTO);
-
+                PropertyHelper.copyProperties(inspectionSaveCritDTO, ipResult, PropertyHelper.getNullPropertyNames(inspectionSaveCritDTO));
                 if (inspectionSaveCritDTO.isIsNewCriteriaRow()) {
                     ipResult.setRevisionDate(null);
                     ipResult.setSampleSize(BigDecimal.ZERO);
@@ -1495,7 +1494,7 @@ public class InspectionService {
                     }
                     //todo: if serials, attribute, measure, piece change then:
                     ipNumResult.setDateModified(currentDBDate);
-                    BeanUtils.copyProperties(ipNumResult, inspectionSaveCritDTO);
+                    PropertyHelper.copyProperties(inspectionSaveCritDTO, ipNumResult, PropertyHelper.getNullPropertyNames(inspectionSaveCritDTO));
                     if (inspectionSaveCritDTO.isIsNewMeasurement()) {
                         ipNumResult.setNumResultSn(0);
                         ipNumResult.setCritSn(inspectionSaveCritDTO.getCritSN());
@@ -1533,8 +1532,8 @@ public class InspectionService {
         
         logger.log(Level.DEBUG, "saveGHostTrans");
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
-        BeanUtils.copyProperties(inspectionResponseDTO, saveInspectionRowRequestDTO);
-        BeanUtils.copyProperties(inspectionResponseDTO, ipRecord);
+        PropertyHelper.copyProperties(saveInspectionRowRequestDTO, inspectionResponseDTO, PropertyHelper.getNullPropertyNames(saveInspectionRowRequestDTO));
+        PropertyHelper.copyProperties(ipRecord, inspectionResponseDTO, PropertyHelper.getNullPropertyNames(ipRecord));
         inspectionResponseDTO.setOrderNum(ipRecord.getWorkOrder());
         inspectionResponseDTO.setOperation(ipRecord.getOperationCode());
         inspectionResponseDTO.setSubStepOrder(ipRecord.getStepOrderSub());
@@ -1606,7 +1605,7 @@ public class InspectionService {
         Date currentDBDate = dateUtils.getCurrentDBDate();
 
         IpResult ipResult = new IpResult();
-        BeanUtils.copyProperties(ipResult, inspectionSaveCritDTO);
+        PropertyHelper.copyProperties(inspectionSaveCritDTO, ipResult, PropertyHelper.getNullPropertyNames(inspectionSaveCritDTO));
 
         ipResult.setRevisionDate(null);
         ipResult.setRevision(1L);
