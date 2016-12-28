@@ -67,7 +67,6 @@ class NcCreateController extends NonConformanceController {
                 this.isSerialized = this.ncParam.isSerialized;
                 this.NumberOfSerials = this.ncParam.traceableElements.length;
             } else {
-//debugger;
                 if (this.ncSerial) {
                     this.isSerialized = this.ncSerial.length > 0;
                     this.NumberOfSerials = this.ncSerial.length;
@@ -223,7 +222,6 @@ class NcCreateController extends NonConformanceController {
                     this.ncData.ncDrawRev = this.ncParam.drawingRev;
                     //this.createNCDataFromLinked(this.ncData);
                 } else if (this.fromNCSerial || this.fromNcQtySelect || this.fromNCListPassthrouhNCSerial) {
-// debugger;
                    this.ncData.serialCreate = [];
                     this.ncData.ncline = [
                         {
@@ -1141,7 +1139,7 @@ class NcCreateController extends NonConformanceController {
         this.ncData.ncType = currentRow.ncTypeCode;
         if (this.createFromLinked) {
             this.createNCDataFromLinked(this.ncData);
-        } else if (this.fromNCSerial || this.fromNcQtySelect) {
+        } else if (this.fromNCSerial || this.fromNcQtySelect || this.fromNCListPassthrouhNCSerial) {
             this.createNCData(this.ncData);     
         }
     }
