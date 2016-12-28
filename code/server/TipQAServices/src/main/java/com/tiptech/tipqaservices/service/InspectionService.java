@@ -461,7 +461,7 @@ public class InspectionService {
                 if (serialsList != null && serialsList.size() > 0) {
                     //Let case "M" run instead. 
                 } else {
-                    ipNumResult = appendMeasurement(dto, serialnum, ipsn, 0, ++displayNum);
+                    ipNumResult = appendMeasurement(dto, serialnum, ipsn, 0, displayNum++);
                     critList.add(mergeBackIpNumResult(dto,ipNumResult));
                     break;
                 }
@@ -475,7 +475,7 @@ public class InspectionService {
                             serialnum = serialsList.get(i-1);
                         }
                     }                        
-                    ipNumResult = appendMeasurement(dto, serialnum, ipsn, i, ++displayNum);
+                    ipNumResult = appendMeasurement(dto, serialnum, ipsn, i, displayNum++);
                     critList.add(mergeBackIpNumResult(dto,ipNumResult));
                 }
                 break;
@@ -490,7 +490,7 @@ public class InspectionService {
                         }
                     }                         
                     for (int j = 1; j <= numRows; j++) {
-                        ipNumResult = appendMeasurement(dto, serialnum, ipsn, i, ++displayNum);
+                        ipNumResult = appendMeasurement(dto, serialnum, ipsn, i, displayNum++);
                         critList.add(mergeBackIpNumResult(dto,ipNumResult));
                     }
                 }
@@ -803,7 +803,14 @@ public class InspectionService {
                         serials.add(sn.getSerialNum());
                     }
                 }
-                criteriaAndMeasurementCombinedList.addAll(generateRequiredMeasurementRows(inspectionCriteriaDTO, serials, inspectionResponseDTO.getIpsn()));
+                List<InspectionSaveCritDTO> inspSaveCritDTO = generateRequiredMeasurementRows(inspectionCriteriaDTO, serials, inspectionResponseDTO.getIpsn());
+                if(inspSaveCritDTO != null && inspSaveCritDTO.size() > 0){
+                    criteriaAndMeasurementCombinedList.addAll(inspSaveCritDTO);
+                }
+                else{
+                    //Nothing was added to the list. Decrement rowOrder back to previous value.
+                    rowOrder--;
+                }
             }
         }
         return criteriaAndMeasurementCombinedList;
