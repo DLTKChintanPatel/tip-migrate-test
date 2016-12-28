@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
@@ -54,6 +55,8 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformProcessToCloseRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformProcessToCloseResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
@@ -103,6 +106,9 @@ public class NonconformanceService {
     
     @Autowired
     private ValidationService validationService;
+    
+    @Autowired
+    NonconformanceClosureService nonconformanceClosureService;
     
     @Autowired
     private DateUtils dateUtils;
@@ -694,7 +700,7 @@ public class NonconformanceService {
             case SPR:
                 isStatusFound = "T".equals(anNcType.getActivateSpr());
                 break;
-            case WCA: 
+            case WCA1: 
                 isStatusFound = "T".equals(anNcType.getActivateNca());
                 break;
             case WPD:
@@ -707,7 +713,7 @@ public class NonconformanceService {
                 isStatusFound = "T".equals(anNcType.getActivateApp());
                 break;
             case WCL: 
-                isStatusFound = "T".equals(anNcType.getActivateCls()); //??
+                isStatusFound = "T".equals(anNcType.getActivateCls()); //? No changes or adding of WCA2?
                 break;
             case CLS: 
                 isStatusFound = true; //based on JPC's comments"T".equals(anNcType.getActivateCls()); //??
@@ -727,56 +733,70 @@ public class NonconformanceService {
         
         NonconformanceDTO responseDTO = new NonconformanceDTO();
         BeanUtils.copyProperties(aRequest, responseDTO);
+        Boolean done = false;
         
         Nonconform nonconformance = constructNonconformRecordFromDTO(aRequest);
         
         NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformance.getNcStatus().toUpperCase(Locale.US));
-        NonconformanceStatus finalStatus = getNextConfiguredStatus(responseDTO.getNcTypeObject(), originalStatus);
+        //NonconformanceStatus finalStatus = getNextConfiguredStatus(responseDTO.getNcTypeObject(), originalStatus);
         NonconformanceStatus tempStatus = originalStatus;
+        NcType anNcType = setupNcType(responseDTO);
+        NcPwadmin ncPwadminObject = setupNcPwadmin(responseDTO);
         
         do {
             tempStatus = tempStatus.getNext();
             switch (tempStatus) {
-                case SPR: 
-                    nonconformance = processToSPR(nonconformance);
+                case SPR:
+                    if ("T".equals(anNcType.getActivateSpr()) && "T".equals(ncPwadminObject.getSprvsrApprReq()))
+                        done = processToSPR(nonconformance);
                     break;
-                case WCA: 
-                    nonconformance = processToWaitingCorrectiveAction(nonconformance);
+                case WCA1:
+                    if ("T".equals(anNcType.getActivateNca()) && !"T".equals(anNcType.getMoveCcaToCls()))
+                        done = processToWaitingCorrectiveAction(nonconformance);
                     break;
-                case WPD: 
-                    nonconformance = processToWaitingPreDisposition(nonconformance);
+                case WPD:
+                    if ("T".equals(anNcType.getActivatePre()))
+                        done = processToWaitingPreDisposition(nonconformance);
                     break;
-                case WD: 
-                    nonconformance = processToWaitingDisposition(nonconformance, responseDTO);
+                case WD:
+                    if ("T".equals(anNcType.getActivateDis()))
+                        done = processToWaitingDisposition(nonconformance, responseDTO);
                     break;
-                case WA: 
-                    nonconformance = processToWaitingApproval(nonconformance);
+                case WA:
+                    if ("T".equals(anNcType.getActivateApp()))
+                        done = processToWaitingApproval(nonconformance, responseDTO);
                     break;
-                case WCL: 
-                    nonconformance = processToWaitingClose(nonconformance, responseDTO);
+                case WCA2:
+                    if ("T".equals(anNcType.getActivateNca()) && "T".equals(anNcType.getMoveCcaToCls()))
+                        done = true;
+                    break;
+                case WCL:
+                    if ("T".equals(anNcType.getActivateCls()))
+                        done = processToWaitingClose(nonconformance, responseDTO);
                     break;
                 case CLS: 
-                    nonconformance = processToClosed(nonconformance);
+                        nonconformance = processToClosed(nonconformance, responseDTO);
+                        done = true;
                     break;
                 default: 
                     aRequest.setMessage("Could not process to next status!");
                     return aRequest;
             }            
-        } while (!tempStatus.equals(finalStatus));
+        } while (!done);
 
-        
-        if (updateNonconformance(nonconformance, PropertyHelper.getAllPropertyNames(aRequest)) > -1) {           
-            doMrbUploadHold(nonconformance);   //JPC 12/27/15       
-            
-            BeanUtils.copyProperties(nonconformance, responseDTO);
-        } else {
-            responseDTO.setMessage("Could not update to next status.");
+        if (!"CLS".equals(tempStatus)){
+            if (updateNonconformance(nonconformance, PropertyHelper.getAllPropertyNames(aRequest)) > -1) {           
+                doMrbUploadHold(nonconformance);   //JPC 12/27/15       
+
+                BeanUtils.copyProperties(nonconformance, responseDTO);
+            } else {
+                responseDTO.setMessage("Could not update to next status.");
+            }
         }
-        
         return responseDTO;
     }
     
-    private Nonconform processToSPR(Nonconform aNonconformance) throws Exception {       
+    private Boolean processToSPR(Nonconform aNonconformance) throws Exception {       
         if (isNull(aNonconformance)){
             throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
         }
@@ -785,10 +805,10 @@ public class NonconformanceService {
         
         //TODO all other tasks to get to SPR
         
-        return aNonconformance;
+        return true;
     }
     
-    private Nonconform processToWaitingCorrectiveAction(Nonconform aNonconformance) throws Exception {       
+    private Boolean processToWaitingCorrectiveAction(Nonconform aNonconformance) throws Exception {       
         if (isNull(aNonconformance)){
             throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
         }
@@ -798,10 +818,10 @@ public class NonconformanceService {
         
         //TODO all other tasks to get to WCA
         
-        return aNonconformance;
+        return true;
     }
     
-    private Nonconform processToWaitingPreDisposition(Nonconform aNonconformance) throws Exception {
+    private Boolean processToWaitingPreDisposition(Nonconform aNonconformance) throws Exception {
         if (isNull(aNonconformance)){
             throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
         }
@@ -811,10 +831,10 @@ public class NonconformanceService {
         
         //TODO all other tasks to get to WPD
 
-        return aNonconformance;
+        return true;
     }
     
-    private Nonconform processToWaitingDisposition(Nonconform aNonconformance, NonconformanceDTO responseDTO) throws Exception {
+    private Boolean processToWaitingDisposition(Nonconform aNonconformance, NonconformanceDTO responseDTO) throws Exception {
         if (isNull(aNonconformance)){
             throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
         }
@@ -844,23 +864,28 @@ public class NonconformanceService {
             }
         }
         
-        return aNonconformance;
+        return true;
     }
     
-    private Nonconform processToWaitingApproval(Nonconform aNonconformance) throws Exception {
+    private Boolean processToWaitingApproval(Nonconform aNonconformance, NonconformanceDTO responseDTO) throws Exception {
         if (isNull(aNonconformance)){
             throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
         }
+        Boolean response = true;
+        NcType anNcType = setupNcType(responseDTO);
+       
+        NcApprovalResultListDTO ncApprovalResultListDTO = nonconformanceDAO.getNcApprovals(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit(), anNcType.getTypeCode(), "T".equals(anNcType.getEnableApprovalRelation()));
+        if (!ncApprovalResultListDTO.getNcApprovalResultList().isEmpty() & "T".equals(anNcType.getBypassStatusWa())){
+            response = false;
+        } else {
+            responseDTO.setMessage("Processing to status WA is not supported.  Processing has been canceled.");
+        }
         
-        aNonconformance.setNcStatus("WA");
-        
-        //TODO all other tasks to get to WA
-        
-
-        return aNonconformance;
+        aNonconformance.setNcStatus("WD");
+        return response;
     }
     
-    private Nonconform processToWaitingClose(Nonconform aNonconformance, NonconformanceDTO responseDTO) throws Exception {
+    private Boolean processToWaitingClose(Nonconform aNonconformance, NonconformanceDTO responseDTO) throws Exception {
         if (isNull(aNonconformance)){
             throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
         }
@@ -887,18 +912,40 @@ public class NonconformanceService {
             }
         }
         
-        return aNonconformance;
+        return true;
     }
     
-    private Nonconform processToClosed(Nonconform aNonconformance) throws Exception {
+    private Nonconform processToClosed(Nonconform aNonconformance, NonconformanceDTO responseDTO) throws Exception {
         if (isNull(aNonconformance)){
             throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
+        }
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(aNonconformance.getBusinessUnit());
+        NcType anNcType = setupNcType(responseDTO);
+        
+        NonconformProcessToCloseRequestDTO nonconformProcessToCloseRequestDTO = new NonconformProcessToCloseRequestDTO();
+        nonconformProcessToCloseRequestDTO.setNcLineClsPk(null);
+        nonconformProcessToCloseRequestDTO.setNcsn(aNonconformance.getNcsn());
+        nonconformProcessToCloseRequestDTO.setBusinessUnit(aNonconformance.getBusinessUnit());
+        nonconformProcessToCloseRequestDTO.setMasterBusinessUnit(gBusinessUnit.getParentBu());
+        nonconformProcessToCloseRequestDTO.setClosureText("");
+        nonconformProcessToCloseRequestDTO.setIsTextRevised("F");
+        nonconformProcessToCloseRequestDTO.setLoginId(responseDTO.getLoginId());
+        nonconformProcessToCloseRequestDTO.setRevision(aNonconformance.getRevision());
+        nonconformProcessToCloseRequestDTO.setCloseMtsn(null);
+        nonconformProcessToCloseRequestDTO.setAttachmentGrp(new Long(0));
+        nonconformProcessToCloseRequestDTO.setNcStatus("CLS");
+        nonconformProcessToCloseRequestDTO.setNotifyAuthorWhenCls(anNcType.getNotifyAuthorWhenCls());
+        nonconformProcessToCloseRequestDTO.setNcWhoResp(aNonconformance.getNcWhoResp());
+        nonconformProcessToCloseRequestDTO.setNcInspector(aNonconformance.getNcInspector());
+        
+        NonconformProcessToCloseResponseDTO nonconformProcessToCloseResponseDTO = nonconformanceClosureService.processToClose(nonconformProcessToCloseRequestDTO);
+        if (!"T".equals(nonconformProcessToCloseResponseDTO.getSuccess())){
+            responseDTO.setMessage(nonconformProcessToCloseResponseDTO.getErrorMessage());
         }
         
         aNonconformance.setNcStatus("CLS");
         
         //TODO all other tasks to get to CLS such as updating NCLINE_CLS table
-        
         return aNonconformance;
     }
     
@@ -1617,7 +1664,7 @@ public class NonconformanceService {
                     escDelay = ncType.getEscOverdueSpr();
                 }
                 break;
-            case WCA: 
+            case WCA1:
                 if (ncType.getEscNotifyWca()> 0) {
                     escDelay = ncType.getEscNotifyWca();
                 } else {

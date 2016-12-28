@@ -12,10 +12,11 @@ package com.tiptech.tipqaservices.enums;
 public enum NonconformanceStatus {
     NEW,
     SPR,
-    WCA,
+    WCA1,
     WPD,
     WD,
     WA,
+    WCA2,
     WCL,
     CLS,
     VD;
