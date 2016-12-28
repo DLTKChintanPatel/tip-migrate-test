@@ -268,7 +268,7 @@ public class InspectionService {
         //JPC 3/8/16 If no criteria have been generated then skip creation of the inspection. 
         if (!inspectionResponseDTO.getSpecificCriteriaDTOList().isEmpty()) {
             IpRecord ipRecord = new IpRecord();
-            PropertyHelper.copyProperties(inspectionResponseDTO, ipRecord, PropertyHelper.getNullPropertyNames(inspectionResponseDTO));
+            BeanUtils.copyProperties(ipRecord, inspectionResponseDTO);
             ipRecord.setWorkOrder(inspectionResponseDTO.getOrderNum());
             ipRecord.setStepOrderSub(inspectionResponseDTO.getSubStepOrder());
             ipRecord.setOperationCode(inspectionResponseDTO.getOperation() == null ? "N/A" : inspectionResponseDTO.getOperation());
