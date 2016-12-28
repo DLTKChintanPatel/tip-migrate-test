@@ -803,7 +803,14 @@ public class InspectionService {
                         serials.add(sn.getSerialNum());
                     }
                 }
-                criteriaAndMeasurementCombinedList.addAll(generateRequiredMeasurementRows(inspectionCriteriaDTO, serials, inspectionResponseDTO.getIpsn()));
+                List<InspectionSaveCritDTO> inspSaveCritDTO = generateRequiredMeasurementRows(inspectionCriteriaDTO, serials, inspectionResponseDTO.getIpsn());
+                if(inspSaveCritDTO != null && inspSaveCritDTO.size() > 0){
+                    criteriaAndMeasurementCombinedList.addAll(inspSaveCritDTO);
+                }
+                else{
+                    //Nothing was added to the list. Decrement rowOrder back to previous value.
+                    rowOrder--;
+                }
             }
         }
         return criteriaAndMeasurementCombinedList;
