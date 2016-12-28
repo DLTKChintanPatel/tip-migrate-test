@@ -118,13 +118,13 @@ public class WOStatusDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(2048);
         
         if (serials != null){
-            sql.append("SELECT S.SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED  \n");
-            sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S \n");
+            sql.append("SELECT S.SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED NT.ACTIVATE_DISPOSITION_MANAGER \n");
+            sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S, NC_TYPE_HIST NT \n");
             sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT AND S.SN IN (:serials) \n");
             sql.append("AND ( \n");
         } else {
-            sql.append("SELECT '' as SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED  \n");
-            sql.append("FROM NONCONFORM N \n");
+            sql.append("SELECT '' as SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED NT.ACTIVATE_DISPOSITION_MANAGER \n");
+            sql.append("FROM NONCONFORM N, NC_TYPE_HIST NT\n");
             sql.append("WHERE ( ");            
         }
         sql.append("    (N.WORK_ORDER = :orderNum) \n");
@@ -134,7 +134,7 @@ public class WOStatusDAO extends BaseDAO{
         sql.append("            FROM NC_MULTIPLE_WORK_ORDERS NMWO \n");
         sql.append("            WHERE NMWO.WORK_ORDER = :orderNum \n");
         sql.append("            AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
-        //sql.append("AND N.NC_TYPE = NT.TYPE_CODE AND N.NC_TYPE_REV = NT.TYPE_REV AND NT.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND N.NC_TYPE = NT.TYPE_CODE AND N.NC_TYPE_REV = NT.TYPE_REV AND NT.BUSINESS_UNIT = :businessUnit \n");
         if (operation != null && stepOrder != null && subStepOrder != null){
             sql.append("AND ((NC_STATUS = 'NEW' AND OPERATION_CODE = :operation AND STEP_ORDER = :stepOrder AND STEP_ORDER_SUB = :subStepOrder) ");
             sql.append("OR ");

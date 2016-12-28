@@ -25,6 +25,7 @@ public class WONCRecordsDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date ncDateCls;
     private String whoModified;
+    private String activateDispositionManager;
     
     public WONCRecordsDTO(){
        super();
@@ -126,5 +127,12 @@ public class WONCRecordsDTO {
         this.whoModified = whoModified;
     }
 
+    public String getActivateDispositionManager() {
+        return activateDispositionManager;
+    }
+
+    public void setActivateDispositionManager(String activateDispositionManager) {
+        this.activateDispositionManager = activateDispositionManager;
+    }
     
 }
