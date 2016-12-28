@@ -439,7 +439,7 @@ class NcCreateController extends NonConformanceController {
                             //     "ncsn": this.ncData.ncsn
                             // });
                             if (data.ncTypeObject.activateDispositionManager == "T" && data.ncStatus == "WD"){
-                                this.navigateToDispositionManager(null, data, this.fromIP, this.fromState, this.ipStateData );    
+                                this.navigateToDispositionManager(null, data, this.fromIP, this.fromState, this.ipStateData);    
                             } else {
                                 this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, fromState: this.fromState, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
                             }

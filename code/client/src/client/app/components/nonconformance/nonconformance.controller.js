@@ -81,14 +81,15 @@ class NonConformanceController extends ComponentController {
             $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData, fromState]);
             this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData, fromState });
         };
-        this.navigateToDispositionManager = (nonconformanceListDto, ncData, fromStatus, ipStateData) => {
+        this.navigateToDispositionManager = (nonconformanceListDto, ncData, fromIP, fromStatus, ipStateData) => {
             var param = { 
                 nonconformanceListDto: nonconformanceListDto, 
                 ncData: ncData,
-                fromStatus: fromStatus,
-                ipStateData: ipStateData
+                linkFromIP: fromIP,
+                ipStateData: ipStateData,
+                fromStatus: fromStatus
             };
-            $log.info('navigateToDispositionManager', [nonconformanceListDto, ncData, fromStatus, ipStateData]);
+            $log.info('navigateToDispositionManager', [nonconformanceListDto, ncData, fromIP, fromStatus, ipStateData]);
             this.$state.go('app.nonconformance.ncdispositionmanager', param);
         };        
     }

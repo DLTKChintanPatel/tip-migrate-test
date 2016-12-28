@@ -33,7 +33,7 @@ class NcListController extends NonConformanceController {
                     break;
                 case 'wd':
                     if (nonconformanceListDto.activateDispositionManager == 'T') {
-                        this.navigateToDispositionManager(nonconformanceListDto, null, false, false, true, null);
+                        this.navigateToDispositionManager(nonconformanceListDto, null, false, null, null);
                     } else{
                         $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
                     }
