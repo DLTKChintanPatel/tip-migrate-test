@@ -26,7 +26,10 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         if (businessUnit == null || orderNum == null){
             return null;//Malformed input.
         }
-        serials = serials.trim();
+        if(serials != null){
+            serials = serials.trim();
+        }
+        
         masterBusinessUnit = ((masterBusinessUnit == null) ? "" : masterBusinessUnit);
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);

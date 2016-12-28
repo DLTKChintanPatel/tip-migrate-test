@@ -8,6 +8,9 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.WOTIRecordsDTO;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
@@ -16,6 +19,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository
 @Transactional
 public class WOStatusDAO extends BaseDAO{
+    
+    final static Logger logger = LogManager.getLogger(WOStatusDAO.class);
     
     public List<WOIPRecordsDTO> getWOIPRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, List<String> serials, String partNum){
         
@@ -113,13 +118,13 @@ public class WOStatusDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(2048);
         
         if (serials != null){
-            sql.append("SELECT S.SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED \n");
-            sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S \n");
+            sql.append("SELECT S.SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, NT.ACTIVATE_DISPOSITION_MANAGER \n");
+            sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S, NC_TYPE_HIST NT \n");
             sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT AND S.SN IN (:serials) \n");
             sql.append("AND ( \n");
         } else {
-            sql.append("SELECT '' as SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED \n");
-            sql.append("FROM NONCONFORM N \n");
+            sql.append("SELECT '' as SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, NT.ACTIVATE_DISPOSITION_MANAGER \n");
+            sql.append("FROM NONCONFORM N, NC_TYPE_HIST NT \n");
             sql.append("WHERE ( ");            
         }
         sql.append("    (N.WORK_ORDER = :orderNum) \n");
@@ -129,6 +134,7 @@ public class WOStatusDAO extends BaseDAO{
         sql.append("            FROM NC_MULTIPLE_WORK_ORDERS NMWO \n");
         sql.append("            WHERE NMWO.WORK_ORDER = :orderNum \n");
         sql.append("            AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
+        //sql.append("AND N.NC_TYPE = NT.TYPE_CODE AND N.NC_TYPE_REV = NT.TYPE_REV AND NT.BUSINESS_UNIT = :businessUnit \n");
         if (operation != null && stepOrder != null && subStepOrder != null){
             sql.append("AND ((NC_STATUS = 'NEW' AND OPERATION_CODE = :operation AND STEP_ORDER = :stepOrder AND STEP_ORDER_SUB = :subStepOrder) ");
             sql.append("OR ");
@@ -149,6 +155,7 @@ public class WOStatusDAO extends BaseDAO{
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
+        logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("orderNum", orderNum);
@@ -218,7 +225,9 @@ public class WOStatusDAO extends BaseDAO{
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("orderNum", orderNum);
-        query.setParameterList("serials", serials);            
+        if(isSerailized){
+            query.setParameterList("serials", serials); 
+        }
         if (partNum != null){
             query.setParameter("partNum", partNum);
         }
