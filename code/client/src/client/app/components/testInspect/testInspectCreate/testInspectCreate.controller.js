@@ -144,6 +144,7 @@ class TestInspectCreateController extends TestInspectController {
         this.setupRedborders();
         this.instructionAttachSettings.attachmentGrp = this.dataObject.attachmentGrp;
         this.setupAttachBars(this.instructionAttachSettings);
+        this.disabledNCCreate = this.dataObject.isPass || this.dataObject.snSetup.usingNcTrace !== "T";
         if (this.dataObject.ncsn) {
             if (this.dataObject.ncsn == 0 && (!this.isMultiple)) {
                 this.warningMessage = `The Test/Inspection record requires that a Nonconformance be created. \n 
