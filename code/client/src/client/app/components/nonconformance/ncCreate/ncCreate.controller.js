@@ -431,13 +431,8 @@ class NcCreateController extends NonConformanceController {
                 .then(data => {
                     this.ncCreateService.process(this.ncData)
                         .then(data => {
-                            // this.unlockNC({  //Will be unlocked by ncsecuritygrouploginid
-                            //     "businessUnit": this.businessUnit,
-                            //     "loginId": this.loginId,
-                            //     "ncsn": this.ncData.ncsn
-                            // });
                             if (data.ncTypeObject.activateDispositionManager == "T" && data.ncStatus == "WD"){
-                                this.navigateToDispositionManager(null, data, this.fromIP, this.ipStateData, this.fromState);    
+                                this.navigateToDispositionManager(null, data, this.fromIP, this.ipStateData, 'app.nonconformance.ncstatus.wd');    
                             } else {
                                 this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, fromState: this.fromState, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
                             }
@@ -1141,6 +1136,8 @@ class NcCreateController extends NonConformanceController {
             this.createNCDataFromLinked(this.ncData);
         } else if (this.fromNCSerial || this.fromNcQtySelect || this.fromNCListPassthrouhNCSerial) {
             this.createNCData(this.ncData);     
+        } else if (currentRow.ncTypeCode === 'DC') {
+            this.createNCData(this.ncData);
         }
     }
     

@@ -801,6 +801,7 @@ class NcDispositionManagerController extends NonConformanceController {
                     let message = response.message;
                     angular.element('#userMessage').modal('show');
                 } else {
+                    this.unlockNC();
                     this.navBack();
                 }
             });
@@ -818,19 +819,11 @@ class NcDispositionManagerController extends NonConformanceController {
                 this.saveDispositionManager(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0], cleanup);
             }
             if (!cleanup) {
-                this.unlockNC({
-                    "businessUnit": this.userData.businessUnit,
-                    "loginId": this.userData.loginId,
-                    "ncsn": this.ncData.ncsn
-                });
+                this.unlockNC();
             }
         } else {
             if (!cleanup) {
-                this.unlockNC({
-                    "businessUnit": this.userData.businessUnit,
-                    "loginId": this.userData.loginId,
-                    "ncsn": this.ncData.ncsn
-                });
+                this.unlockNC();
             } else {
                 this.saveDispositionManager(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0], cleanup);
             }
@@ -846,31 +839,19 @@ class NcDispositionManagerController extends NonConformanceController {
             if (angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0].ncLine.length == 1) {
                 this.saveNcLine(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0])
                     .then(data => {
-                        this.unlockNC({
-                            "businessUnit": this.userData.businessUnit,
-                            "loginId": this.userData.loginId,
-                            "ncsn": this.ncData.ncsn
-                        });
+                        this.unlockNC();
                         this.navBack();
 
                     })
             } else {
                 this.saveDispositionManager(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0])
                     .then(data => {
-                        this.unlockNC({
-                            "businessUnit": this.userData.businessUnit,
-                            "loginId": this.userData.loginId,
-                            "ncsn": this.ncData.ncsn
-                        });
+                        this.unlockNC();
                         this.navBack();
                     });
             }
         } else {
-            this.unlockNC({
-                "businessUnit": this.userData.businessUnit,
-                "loginId": this.userData.loginId,
-                "ncsn": this.ncData.ncsn
-            });
+            this.unlockNC();
             this.navBack();
         }
     }
@@ -1068,6 +1049,8 @@ class NcDispositionManagerController extends NonConformanceController {
     navBack() {
         if (this.fromIP) {
             this.navigateBackToIP(this.ipStateData);
+        } else if (this.fromState === 'app.nonconformance.ncstatus.wd') {
+            this.navigateToList();
         } else if (this.fromState) {
             this.navigateBackTo(this.fromState, { ncsn: this.ncsn });
         } else {
@@ -1075,7 +1058,12 @@ class NcDispositionManagerController extends NonConformanceController {
         }
     }
 
-    unlockNC(data) {
+    unlockNC() {
+        let data = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "ncsn": this.ncData.ncsn
+        }
         this.ncDispositionManagerService.unlock(data);
     }
 }
