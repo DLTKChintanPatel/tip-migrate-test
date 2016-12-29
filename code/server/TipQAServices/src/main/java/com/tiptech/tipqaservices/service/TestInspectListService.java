@@ -48,7 +48,10 @@ public class TestInspectListService {
         }
        
         String partNumber = gItemMaster.getPartNumber();
-        String partDesc = gItemMaster.getPartDesc() + gItemMaster.getPartDesc2();
+        String partDesc = gItemMaster.getPartDesc();
+        if (!isNull(gItemMaster.getPartDesc2())){
+            partDesc+=gItemMaster.getPartDesc2();
+        }
         
         ItemMasterHoldRequestDTO itemMasterHoldRequestDTO = createItemMasterHoldRequest(partNumber, ItemMasterHoldCheck.GIVEWARNING, req.getBusinessUnit(), req.getMasterBusinessUnit());
 
