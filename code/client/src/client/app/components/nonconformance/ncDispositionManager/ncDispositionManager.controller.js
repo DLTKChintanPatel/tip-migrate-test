@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
-import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/NonconformanceGetRequestDto';
+import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/nonconformanceGetRequestDTO';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'
 import NcDispositionManagerSaveRequestDto from '../../../common/dataservice/dataTransferObject/ncDispositionManagerSaveRequestDto';
 
@@ -99,7 +99,7 @@ class NcDispositionManagerController extends NonConformanceController {
 
         if ($state.params.nonconformanceListDto) {
             this.ncParam = $stateParams.nonconformanceListDto;
-            this.ncnumber = this.ncParam.ncnumber;
+            this.ncnumber = this.ncParam.ncnumber || '';
             this.ncStatus = this.ncParam.ncStatus;
             this.ncsn = this.ncParam.ncsn;
             this.serialNumber = this.ncParam.sn;
@@ -108,12 +108,14 @@ class NcDispositionManagerController extends NonConformanceController {
             nonconformanceGetRequestDto.businessUnit = this.userData.businessUnit;
             nonconformanceGetRequestDto.loginId = this.userData.loginId;
             nonconformanceGetRequestDto.ncsn = this.ncsn;
+            nonconformanceGetRequestDto.ncnumber = this.ncnumber;
             this.getNCData({
                 "businessUnit": this.userData.businessUnit,
                 "loginId": this.userData.loginId,
                 "ncnumber": this.ncnumber
             }).then(data => {
                 this.isLoaded = true;
+                debugger;
                 this.getDispositionManagerData(nonconformanceGetRequestDto);
                 this.getDispositionCodes(this.ncData.ncTypeObject.useDisToTypRel).then(data => {
                     if (data && data.length) {
