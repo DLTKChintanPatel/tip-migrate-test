@@ -110,24 +110,6 @@ public class SnProcDAO extends BaseDAO {
         if (snTransCurr.getOpControlInspection() == null) {snTransCurr.setOpControlInspection("F");}
         if (snTransCurr.getOpControlManufacturing() == null) {snTransCurr.setOpControlManufacturing("F");}
         if (snTransCurr.getOpControlOsp() == null) {snTransCurr.setOpControlOsp("F");}
-        if (snTransCurr.getSpecInstSn()== null) {snTransCurr.setSpecInstSn(0L);}
-        if (snTransCurr.getSpecInstRev()== null) {snTransCurr.setSpecInstRev(0L);}
-        if (snTransCurr.getGenericInstSn()== null) {snTransCurr.setGenericInstSn(0L);}
-        if (snTransCurr.getGenericInstRev()== null) {snTransCurr.setGenericInstRev(0L);}
-        if (snTransCurr.getSpecInstRouteSn()== null) {snTransCurr.setSpecInstRouteSn(0L);}
-        if (snTransCurr.getSpecInstRouteRev()== null) {snTransCurr.setSpecInstRouteRev(0L);}
-        if (snTransCurr.getSpecInstPnRouteSn()== null) {snTransCurr.setSpecInstPnRouteSn(0L);}
-        if (snTransCurr.getSpecInstPnRouteRev()== null) {snTransCurr.setSpecInstPnRouteRev(0L);}      
-        if (snTransCurr.getSpecInstOpPrSn()== null) {snTransCurr.setSpecInstOpPrSn(0L);}
-        if (snTransCurr.getSpecInstOpPrRev()== null) {snTransCurr.setSpecInstOpPrRev(0L);}
-        if (snTransCurr.getSpecInstOpWoPrSn()== null) {snTransCurr.setSpecInstOpWoPrSn(0L);}
-        if (snTransCurr.getSpecInstOpWoPrRev()== null) {snTransCurr.setSpecInstOpWoPrRev(0L);}
-        if (snTransCurr.getSpecInstOpWoPrSn()== null) {snTransCurr.setSpecInstOpWoPrSn(0L);}
-        if (snTransCurr.getSpecInstOpWoPrRev()== null) {snTransCurr.setSpecInstOpWoPrRev(0L);}
-        if (snTransCurr.getSpecInstOpPnPrSn()== null) {snTransCurr.setSpecInstOpPnPrSn(0L);}
-        if (snTransCurr.getSpecInstOpPnPrRev()== null) {snTransCurr.setSpecInstOpPnPrRev(0L);}
-        if (snTransCurr.getSpecInstOpPnWoPrSn()== null) {snTransCurr.setSpecInstOpPnWoPrSn(0L);}
-        if (snTransCurr.getSpecInstOpPnWoPrRev()== null) {snTransCurr.setSpecInstOpPnWoPrRev(0L);}
 
         if (snTransCurr.getSnsn()== 0) {
             zNextId = getNext("SN_TRANS_CURR", snTransCurr.getBusinessUnit(), "SNSN");
