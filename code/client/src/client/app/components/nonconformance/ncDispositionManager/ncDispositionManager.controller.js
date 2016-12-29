@@ -101,7 +101,7 @@ class NcDispositionManagerController extends NonConformanceController {
             this.ncParam = $stateParams.nonconformanceListDto;
             this.ncnumber = this.ncParam.ncnumber || '';
             this.ncStatus = this.ncParam.ncStatus;
-            this.ncsn = this.ncParam.ncsn;
+            this.ncsn = this.ncParam.ncsn || 0;
             this.serialNumber = this.ncParam.sn;
             var nonconformanceGetRequestDto = new NonconformanceGetRequestDto();
 
