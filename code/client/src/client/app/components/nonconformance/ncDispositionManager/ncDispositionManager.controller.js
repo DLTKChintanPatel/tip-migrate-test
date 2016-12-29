@@ -115,7 +115,6 @@ class NcDispositionManagerController extends NonConformanceController {
                 "ncnumber": this.ncnumber
             }).then(data => {
                 this.isLoaded = true;
-                debugger;
                 this.getDispositionManagerData(nonconformanceGetRequestDto);
                 this.getDispositionCodes(this.ncData.ncTypeObject.useDisToTypRel).then(data => {
                     if (data && data.length) {
