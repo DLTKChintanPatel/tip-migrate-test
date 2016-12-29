@@ -81,6 +81,7 @@ class TcDetailService
       rtn.llSerialNumber = '';
       rtn.lotCode = '';
       rtn.heatCode = '';
+      rtn.totalQuantity = 1*data.ulQuantity;
       rtn.llQuantity = 1;
       rtn.llPartNumber = '';
       rtn.llPartDesc = null;

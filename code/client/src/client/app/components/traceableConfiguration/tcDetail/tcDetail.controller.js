@@ -97,8 +97,8 @@ class TcDetailController extends TraceableConfigurationController {
         };
 
         //load grid
+        
         this.gridConfiguration = this.RenderGrid();
-
         this.activate();
     }
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout
@@ -626,9 +626,12 @@ class TcDetailController extends TraceableConfigurationController {
                     value: e.value,
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
-                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
-                    e.cancel = true;                    
+                if(!this.noSerial){
+                    if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
+                        e.cancel = true;                    
+                    }
                 }
+                
                 $log.info('onEditorPreparing:LotCode', e.row.data.lotCodeList);
             }
             if (e.parentType === 'dataRow' && e.dataField === "heatCode") {
@@ -637,8 +640,10 @@ class TcDetailController extends TraceableConfigurationController {
                     value: e.value,
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
-                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
-                    e.cancel = true;                    
+                if(!this.noSerial){
+                    if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
+                        e.cancel = true;                    
+                    }
                 }
                 $log.info('onEditorPreparing:HeatCode', e.row.data.heatCodeList);
             }
@@ -843,7 +848,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.gridInstance = e.component;
             },
             editing: {
-                mode: 'batch'  //mwi 4/29/2016 #32430 - changed from cell to batch so we don't lose changes when moving between grid pages
+                mode: 'batch' //mwi 4/29/2016 #32430 - changed from cell to batch so we don't lose changes when moving between grid pages
             },
             stateStoring: {
                 enabled: true,
@@ -853,7 +858,7 @@ class TcDetailController extends TraceableConfigurationController {
                     return this.dataService.getGridLayout(super.getUser(), 'tcdetail');
                 },
                 customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'tcdetail',e)                    ;
+                    return this.dataService.setGridLayout(super.getUser(), 'tcdetail',e);
                 }
             },
             onSelectionChanged: (e) => {
@@ -985,6 +990,7 @@ class TcDetailController extends TraceableConfigurationController {
     
     setDataElements(data, queryData){
         this.data = data;
+       
         $log.info('tc tcDetailService.getTcDetail', data);
                 
         if (angular.isObject(data.lowerConfigurationList)){
@@ -1045,8 +1051,8 @@ class TcDetailController extends TraceableConfigurationController {
             this.isComplete = data.isConfigComplete === 'T';
             this.isDeviceApproval = data.deviceApproved === 'T';
             this.noSerial = this.serialNumber? false:true;
+            let isSerialised = !this.noSerial;
             setupData.ulLotCode = this.lotCode;
-
             this.lowerConfigurationList = data.lowerConfigurationList;
             $log.info('lowerConfigurationList', this.lowerConfigurationList);
 
@@ -1055,6 +1061,7 @@ class TcDetailController extends TraceableConfigurationController {
                 key: "id"
             });
             //This is a hack.
+            $('#gridContainer').dxDataGrid('instance').option('columns', this.tcDetailService.getTcDetailsColumns(isSerialised));
             $('#gridContainer').dxDataGrid('instance').option('dataSource', this.store);
 
             //$log.warn('data', data);
