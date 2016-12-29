@@ -548,6 +548,9 @@ class TestInspectCreateController extends TestInspectController {
             this.componentDetails.defectQty = this.dataObject.defectQty;
             componentArr = [this.componentDetails];
         }
+        let temp = [];
+        this.dataObject.toolUsageData.forEach(function (item) { temp.push(item.toolNum); })
+
         this.dataObject.inspPartRevision = this.dataObject.inspPartRevision ? this.dataObject.inspPartRevision.toUpperCase() : "";
         return {
             businessUnit: this.userData.businessUnit,
@@ -562,9 +565,7 @@ class TestInspectCreateController extends TestInspectController {
             partNumber: this.partNumber,
             isPass: this.dataObject.isPass,
             inspectionPartRev: this.dataObject.inspPartRevision,
-            toolNums: this.dataObject.toolUsageData,
-            //Not sure if this last line is needed.
-            defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode
+            toolNums: temp
         };
     }
     doTestInspectComplete(){
