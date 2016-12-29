@@ -560,6 +560,11 @@ class testInspectCreateService {
                 required: false,
                 invalid: false,
                 tooltip: ""
+            },
+            reqTool: {
+                required:false,
+                invalid: false,
+                tooltip: ""
             }
         }
     }
