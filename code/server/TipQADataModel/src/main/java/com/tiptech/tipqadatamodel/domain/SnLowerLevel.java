@@ -87,6 +87,7 @@ public class SnLowerLevel implements java.io.Serializable, TipQADataModelIF {
      private String llPartPlanner;
      private String phantomNextAssembly;
      private String ecpNumber;
+     private BigDecimal totalQuantity;
 
     public SnLowerLevel() {
     }
@@ -123,7 +124,7 @@ public class SnLowerLevel implements java.io.Serializable, TipQADataModelIF {
         this.qaConfirmed = qaConfirmed;
         this.customerReportable = customerReportable;
     }
-    public SnLowerLevel(long snLowerLevelPk, long llUlsn, String llSerialNumber, String llPartNumber, String llCustCode, long llsn, String llPartRevision, BigDecimal ulRev, Long risn, Long llCustMtsn, String llRefDesignator, String businessUnit, long llOrder, long attachmentGrp, String lotCode, String dateCode, String receiverNumber, String traceBySerialNumber, String traceByLotCode, String traceByDateCode, String traceByReceiverNumber, String heatCode, String traceCode, String traceByHeatCode, String traceByTraceCode, String uidConfirmed, Date dateConfirmed, String whoConfirmed, String storedUid, BigDecimal llQuantity, String llQtyType, String llComponentFindNumber, Long llComponentLnNumber, String llComponentType, String llMakeBuy, Date llEffectStartDate, Date llEffectEndDate, String llComponentRelease, Date llComponentReleaseDate, String llComponentBomConfigId, String traceByUid, String rawUid, String concatenatedUid, String traceByWorkOrder, String workOrder, String llDesignRevision, String allowRevDifference, String shelfLifeTimeSensitive, Long lifeCycleDuration, String timeControlledItem, String softwareRequired, String itemType, String softwareType, String softwareCscName, String softwareVersion, String removedLlSerialNumber, String buildComment, String lineReplaceableUnit, long componentId, long componentRev, String whoModified, Date dateModified, String qaConfirmed, Date dateQaConfirmed, String whoQaConfirmed, String drawingRev, String drawingNumber, String supplier, Long faiNumber, String customerReportable, String llPartPlanner, String phantomNextAssembly, String ecpNumber) {
+    public SnLowerLevel(long snLowerLevelPk, long llUlsn, String llSerialNumber, String llPartNumber, String llCustCode, long llsn, String llPartRevision, BigDecimal ulRev, Long risn, Long llCustMtsn, String llRefDesignator, String businessUnit, long llOrder, long attachmentGrp, String lotCode, String dateCode, String receiverNumber, String traceBySerialNumber, String traceByLotCode, String traceByDateCode, String traceByReceiverNumber, String heatCode, String traceCode, String traceByHeatCode, String traceByTraceCode, String uidConfirmed, Date dateConfirmed, String whoConfirmed, String storedUid, BigDecimal llQuantity, String llQtyType, String llComponentFindNumber, Long llComponentLnNumber, String llComponentType, String llMakeBuy, Date llEffectStartDate, Date llEffectEndDate, String llComponentRelease, Date llComponentReleaseDate, String llComponentBomConfigId, String traceByUid, String rawUid, String concatenatedUid, String traceByWorkOrder, String workOrder, String llDesignRevision, String allowRevDifference, String shelfLifeTimeSensitive, Long lifeCycleDuration, String timeControlledItem, String softwareRequired, String itemType, String softwareType, String softwareCscName, String softwareVersion, String removedLlSerialNumber, String buildComment, String lineReplaceableUnit, long componentId, long componentRev, String whoModified, Date dateModified, String qaConfirmed, Date dateQaConfirmed, String whoQaConfirmed, String drawingRev, String drawingNumber, String supplier, Long faiNumber, String customerReportable, String llPartPlanner, String phantomNextAssembly, String ecpNumber, BigDecimal totalQuantity) {
        this.snLowerLevelPk = snLowerLevelPk;
        this.llUlsn = llUlsn;
        this.llSerialNumber = llSerialNumber;
@@ -197,6 +198,7 @@ public class SnLowerLevel implements java.io.Serializable, TipQADataModelIF {
        this.llPartPlanner = llPartPlanner;
        this.phantomNextAssembly = phantomNextAssembly;
        this.ecpNumber = ecpNumber;
+       this.totalQuantity = totalQuantity;
     }
    
     public long getSnLowerLevelPk() {
@@ -711,6 +713,16 @@ public class SnLowerLevel implements java.io.Serializable, TipQADataModelIF {
         this.ecpNumber = ecpNumber;
     }
 
+    public BigDecimal getTotalQuantity() {
+        return totalQuantity;
+    }
+
+    public void setTotalQuantity(BigDecimal totalQuantity) {
+        this.totalQuantity = totalQuantity;
+    }
+    
+    
+    
     @Override
     public String toString() {
         StringBuilder strBuilder = new StringBuilder(100);
