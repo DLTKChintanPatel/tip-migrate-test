@@ -118,12 +118,12 @@ public class WOStatusDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(2048);
         
         if (serials != null){
-            sql.append("SELECT S.SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED NT.ACTIVATE_DISPOSITION_MANAGER \n");
+            sql.append("SELECT S.SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, NT.ACTIVATE_DISPOSITION_MANAGER \n");
             sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S, NC_TYPE_HIST NT \n");
             sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT AND S.SN IN (:serials) \n");
             sql.append("AND ( \n");
         } else {
-            sql.append("SELECT '' as SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED NT.ACTIVATE_DISPOSITION_MANAGER \n");
+            sql.append("SELECT '' as SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, NT.ACTIVATE_DISPOSITION_MANAGER \n");
             sql.append("FROM NONCONFORM N, NC_TYPE_HIST NT\n");
             sql.append("WHERE ( ");            
         }
