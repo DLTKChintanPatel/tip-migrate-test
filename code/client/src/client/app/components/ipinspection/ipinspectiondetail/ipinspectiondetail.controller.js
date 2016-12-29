@@ -211,7 +211,7 @@ class IpinspectiondetailController extends IpInspectionController{
         if (angular.isObject(this.$stateParams.data)) {
             //make sure we have these
             this.entryStateParameters = this.$stateParams.data;
-            //these are called in parrallel
+            //these are called in parallel
 
             this.setupAttachBars(this.instructionAttachSettings);
             this.setupAttachBars(this.resultAttachSettings);
@@ -1940,11 +1940,57 @@ class IpinspectiondetailController extends IpInspectionController{
         $("#standardRemarkGridContainer").dxDataGrid('instance').selectRowsByIndexes(0); //bk 6/10/16 ID#32272
     }
     createTimeStamp(){
+        $log.info('createTimeStamp()');
         let currentTime = moment().format("MMM DD, YYYY") + " at " + moment().format("h:mm:ss A");
 
         let userData = super.getUser().getUserData();
         var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
-        this.resultRemarks = timeStamp+"\n"+(this.resultRemarks || '')
+        var input = document.getElementById("resultsMemo");
+
+        if (input == undefined) { return; }
+        var scrollPos = input.scrollTop;
+        var pos = 0; // holds current cursor position
+        var browser = ((input.selectionStart || input.selectionStart == "0") ? 
+                   "ff" : (document.selection ? "ie" : false ) );
+         if (browser == "ie") { // pre IE9
+            input.focus();
+            var range = document.selection.createRange();
+            range.moveStart ("character", -input.value.length);
+            pos = range.text.length;
+         }
+         else  { pos = input.selectionStart };
+
+         // if the text in this.resultRemarks does not have a line break 
+         // at the end, put one there.
+         let remarks = this.resultRemarks;
+         if (remarks && remarks.indexOf('\n') < remarks.length - 1) {
+             remarks = remarks + '\n';
+             if (pos != 0) {
+                 pos++; // add 1 to the cursor position for the line break
+             }
+         }
+        var front = remarks ? remarks.substring(0, pos) : '';  // text before the cursor (plus \n)
+        var back = remarks ? remarks.substring(pos, remarks.length) : '';  // text after the cursor
+        input.value = front + timeStamp + "\n" + back; // new text with time stamp
+
+        pos = pos + timeStamp.length;
+        if (browser == "ie") { // pre IE9
+            input.focus();
+            var range = document.selection.createRange();
+            range.moveStart ("character", -input.value.length);
+            range.moveStart ("character", pos);
+            range.moveEnd ("character", 0);
+            range.select();
+        }
+        else {
+            // put cursor at next position after time stamp
+            input.selectionStart = pos + 1;
+            input.selectionEnd = pos + 1;
+            input.focus();
+        }
+        input.scrollTop = scrollPos;
+        $log.info(angular.element(input).val());
+        this.resultRemarks = input.value || ''
     }
     renderStandardRemarkGrid() {
 
@@ -2262,8 +2308,7 @@ class IpinspectiondetailController extends IpInspectionController{
     }
 
     getGridAndData() {
-        $log.info('ip details getData()');
-        
+        $log.info('ip details getData()');       
         return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
             .then(data => {
                 this.recordIsLocked = false; 

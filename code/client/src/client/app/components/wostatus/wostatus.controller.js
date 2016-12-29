@@ -37,6 +37,11 @@ class WostatusController extends ComponentController {
                 visible: this.isSerailized
             },{
                 alignment: "center",
+                dataField: 'ncsn',
+                caption: 'Ncsn',
+                visible: false
+            },{
+                alignment: "center",
                 dataField: 'operationCode',
                 caption: 'Operation Code'
             },{
@@ -406,17 +411,32 @@ class WostatusController extends ComponentController {
             case 'cls':
                 this.navToNCClosure(row);
                 break;
-            case 'wd':
-                const message = "Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation. The status is WD.";
-                $log.error(message);
-                this.warningMessage = message;
-                angular.element('#warningMess').modal('show'); 
+            case 'wd':         
+                if (row.activateDispositionManager == 'T') {
+                    this.navigateToDispositionManager(row, null, false, null, null);
+                } else{
+                    $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
+                    const message = "Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation. The status is WD.";
+                    this.warningMessage = message;
+                    angular.element('#warningMess').modal('show'); 
+                }
                 break;
             default:
                 $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
                 break;
         }
     }
+    navigateToDispositionManager(row, ncData, fromIP, ipStateData, fromState) {
+        var param = { 
+            nonconformanceListDto: row, 
+            ncData: ncData,
+            linkFromIP: fromIP,
+            ipStateData: ipStateData,
+            fromState: fromState
+        };
+        $log.info('navigateToDispositionManager', [row, ncData, fromIP, ipStateData, fromState]);
+        this.$state.go('app.nonconformance.ncdispositionmanager', param);
+    }    
     navToNCCreate(row) {
         var params = { ncCreateObj: null, nonconformanceListDto: row, ncSerial: null, fromState: 'app.wostatus' };
         $log.info('navigateToNCCreate', params);

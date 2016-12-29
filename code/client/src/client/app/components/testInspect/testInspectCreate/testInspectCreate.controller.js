@@ -144,6 +144,7 @@ class TestInspectCreateController extends TestInspectController {
         this.setupRedborders();
         this.instructionAttachSettings.attachmentGrp = this.dataObject.attachmentGrp;
         this.setupAttachBars(this.instructionAttachSettings);
+        this.disabledNCCreate = this.dataObject.isPass || this.dataObject.snSetup.usingNcTrace !== "T";
         if (this.dataObject.ncsn) {
             if (this.dataObject.ncsn == 0 && (!this.isMultiple)) {
                 this.warningMessage = `The Test/Inspection record requires that a Nonconformance be created. \n 
@@ -401,6 +402,8 @@ class TestInspectCreateController extends TestInspectController {
         this.validations.inspPartRev.required = this.dataObject.snSetup.showInspectionPartRev === "T" && canEdit;
         this.validations.comSupplier.required = this.dataObject.snSetup.supplierValidate === "V" && canEdit;
         this.validations.defCode.required = this.dataObject.snSetup.defectValidate === "V" && canEdit;
+        //TODO FInish this line.
+        // this.validations.reqTool.required = this.dataObject.snSetup.something === "V" && canEdit;
 
         if (selectedDefect) {
             this.validations.comPartNumber.required = (this.dataObject.snSetup.componentValidate === "V" || (selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T")) && canEdit;

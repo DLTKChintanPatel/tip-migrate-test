@@ -67,7 +67,6 @@ class NcCreateController extends NonConformanceController {
                 this.isSerialized = this.ncParam.isSerialized;
                 this.NumberOfSerials = this.ncParam.traceableElements.length;
             } else {
-//debugger;
                 if (this.ncSerial) {
                     this.isSerialized = this.ncSerial.length > 0;
                     this.NumberOfSerials = this.ncSerial.length;
@@ -223,7 +222,6 @@ class NcCreateController extends NonConformanceController {
                     this.ncData.ncDrawRev = this.ncParam.drawingRev;
                     //this.createNCDataFromLinked(this.ncData);
                 } else if (this.fromNCSerial || this.fromNcQtySelect || this.fromNCListPassthrouhNCSerial) {
-// debugger;
                    this.ncData.serialCreate = [];
                     this.ncData.ncline = [
                         {
@@ -433,13 +431,8 @@ class NcCreateController extends NonConformanceController {
                 .then(data => {
                     this.ncCreateService.process(this.ncData)
                         .then(data => {
-                            // this.unlockNC({  //Will be unlocked by ncsecuritygrouploginid
-                            //     "businessUnit": this.businessUnit,
-                            //     "loginId": this.loginId,
-                            //     "ncsn": this.ncData.ncsn
-                            // });
                             if (data.ncTypeObject.activateDispositionManager == "T" && data.ncStatus == "WD"){
-                                this.navigateToDispositionManager(null, data, this.fromIP, this.fromState, this.ipStateData);    
+                                this.navigateToDispositionManager(null, data, this.fromIP, this.ipStateData, 'app.nonconformance.ncstatus.wd');    
                             } else {
                                 this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, fromState: this.fromState, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
                             }
@@ -1141,8 +1134,10 @@ class NcCreateController extends NonConformanceController {
         this.ncData.ncType = currentRow.ncTypeCode;
         if (this.createFromLinked) {
             this.createNCDataFromLinked(this.ncData);
-        } else if (this.fromNCSerial || this.fromNcQtySelect) {
+        } else if (this.fromNCSerial || this.fromNcQtySelect || this.fromNCListPassthrouhNCSerial) {
             this.createNCData(this.ncData);     
+        } else if (currentRow.ncTypeCode === 'DC') {
+            this.createNCData(this.ncData);
         }
     }
     
