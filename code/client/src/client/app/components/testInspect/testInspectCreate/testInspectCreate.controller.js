@@ -85,6 +85,7 @@ class TestInspectCreateController extends TestInspectController {
         this.tiPartRevSelected = 'false';
         this.fromGridRefDes = 'false';
         this.fromGridPartRev = 'false';
+        this.needsFailChain = false;
     }
     initMiscObjects(){
         let miscObjects = this.service.getMiscObjects()
@@ -548,6 +549,9 @@ class TestInspectCreateController extends TestInspectController {
             this.componentDetails.defectQty = this.dataObject.defectQty;
             componentArr = [this.componentDetails];
         }
+        let temp = [];
+        this.dataObject.toolUsageData.forEach(function (item) { temp.push(item.toolNum); })
+
         this.dataObject.inspPartRevision = this.dataObject.inspPartRevision ? this.dataObject.inspPartRevision.toUpperCase() : "";
         return {
             businessUnit: this.userData.businessUnit,
@@ -562,9 +566,7 @@ class TestInspectCreateController extends TestInspectController {
             partNumber: this.partNumber,
             isPass: this.dataObject.isPass,
             inspectionPartRev: this.dataObject.inspPartRevision,
-            toolNums: this.dataObject.toolUsageData,
-            //Not sure if this last line is needed.
-            defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode
+            toolNums: temp
         };
     }
     doTestInspectComplete(){
@@ -581,7 +583,7 @@ class TestInspectCreateController extends TestInspectController {
                 stringFields: stringFields
             };
         
-        let needsFailChain = (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 1 && this.getDefectsForceFailChain())
+        this.needsFailChain = (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 1 && this.getDefectsForceFailChain())
         
         let params = this.setBaseParams();
         let extendParms = {
@@ -592,7 +594,7 @@ class TestInspectCreateController extends TestInspectController {
             operationCustomPopupDTO: customPopupData,
             snDefectPopupDTO: this.dataObject.tIPopup,
             isFailChain: this.dataObject.isFailChain,
-            needsFailChain: needsFailChain,
+            needsFailChain: this.needsFailChain,
             failureSn: this.dataObject.failureSn,
             failureGrouping: this.dataObject.failureGrouping,
 
@@ -612,10 +614,9 @@ class TestInspectCreateController extends TestInspectController {
                 this.doCreateNC();
             } else if (!validRtn.data.validated) {      
                 this.warningMessage = validRtn.data.message;
-               // angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
                 angular.element('#warningMess').modal('show');
             } else if (validRtn.data.validated && validRtn.data.askToContinue) {
-                this.warningMessage = validRtn.data.message;
+                this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
                 this.modalYesEvent = this.doTestInspectComplete;
                 angular.element('#warningMessYesNo').modal('show');
             } else {
@@ -740,7 +741,6 @@ class TestInspectCreateController extends TestInspectController {
         var doLogout = true;
         if (eventType === "messageHandler") {
             super.cleanup();
-       //     this.saveTestInspect();
         }
         if (eventType === "unloadHandler") {
             if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc || this.standardRemarkAttachSettings.viewingDoc) {
@@ -751,23 +751,21 @@ class TestInspectCreateController extends TestInspectController {
             }
             else {
                 super.cleanup();
-             //   this.saveTestInspect(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
                 doLogout = false;
             }
         }
         return doLogout;
     }
     saveTestInspect(params){
-        this.service.saveTestInspect(params).then( data => {
-            if (data.needsFailChain){
+        this.service.saveTestInspect(params).then( response => {
+            if (this.needsFailChain){
                 if (this.isMultiple && !this.isMultipleDefectFC){
                     this.isMultipleDefectFC = true;
                     this.multipleDefectFCList = angular.copy(this.dataObject.component.filter(item => {item.failChainRequired;}));
-                   // this.dataObject.defectFCChildNum = 1;
-                    this.dataObject.multipleDefectFailureParentSN = data.failureSn;
+                    this.dataObject.multipleDefectFailureParentSN = response.data.failureSn;
                     this.parentSerialNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber;
                     this.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber;
-                    this.data.defectFCChildNum++;
+                    this.dataObject.defectFCChildNum++;
                     this.dataObject.selectedSerials.length = 0;
                     this.dataObject.selectedSerials.push(this.parentSerialNumber);
 
@@ -775,12 +773,12 @@ class TestInspectCreateController extends TestInspectController {
                     this.parentSerialNumber = this.componentDetails.serialNumber;
                     this.partNumber = this.componentDetails.partNumber;
                 }
-                this.dataObject.failureSn = data.failureSn;
-                this.dataObject.failureGrouping = data.failureGrouping;
+                this.dataObject.failureSn = response.data.failureSn;
+                this.dataObject.failureGrouping = response.data.failureGrouping;
 
-                this.dataOject.isFailChain = true;
-                this.dataOject.resultAttachmentGrp = 0;
-                this.dataOject.resultRemarks = '';
+                this.dataObject.isFailChain = true;
+                this.dataObject.resultAttachmentGrp = 0;
+                this.dataObject.resultRemarks = '';
                 this.orderNum = '';
                 this.dataObject.inspPartRevision = '';
                 this.clearComponents();
@@ -792,11 +790,11 @@ class TestInspectCreateController extends TestInspectController {
                 if (this.dataObject.isMultipleDefectFC &&  this.dataObject.defectFCChildNum <= this.dataObject.multipleFCList.length){
                     this.parentSerialNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber;
                     this.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber;
-                    this.data.defectFCChildNum++;
+                    this.dataObject.defectFCChildNum++;
                     this.dataObject.selectedSerials.length = 0;
                     this.dataObject.selectedSerials.push(this.parentSerialNumber);
-                    this.dataObject.failureSn = data.failureSn;
-                    this.dataObject.failureGrouping = data.failureGrouping;
+                    this.dataObject.failureSn = response.data.failureSn;
+                    this.dataObject.failureGrouping = response.data.failureGrouping;
                 } else {
                     this.dataObject = null;
                     this.navBack();
@@ -825,7 +823,7 @@ class TestInspectCreateController extends TestInspectController {
         if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.textFields) {
             this.dataObject.operationCustomPopup.textFields.forEach(function (item) { item.value = null; })
         }
-        this.dataOject.tIPopup = {
+        this.dataObject.tIPopup = {
                     chamber: null,
                     station: null,
                     temp: null,
