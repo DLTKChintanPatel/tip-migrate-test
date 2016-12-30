@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
@@ -68,17 +69,26 @@ public class DefectCodesDAO {
         return (GDefectCodes) cr.uniqueResult();
     }
     
-    public List<GDefectCodes> getDefectCodesSN(SnSetup snSetup){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDefectCodes.class, "gdefectcodes");
-        cr.add(Restrictions.eq("appliesToSn", "T"));
-        cr.add(Restrictions.eq("businessUnit", snSetup.getBusinessUnit()));
+    public List<GDefectCodes> getDefectCodesSN(SnSetup snSetup, String operationCode){
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("SELECT * FROM G_DEFECT_CODES \n");
+        sql.append("WHERE BUSINESS_UNIT = :businessUnit and APPLIES_TO_SN = 'T'\n");
         if("T".equals(snSetup.getUseOperationToDefectRel())){
-            cr.createAlias("gdefectcodes.businessUnit", "businessUnit", JoinType.INNER_JOIN);
-            cr.createAlias("gdefectcodes.operationCode", "operationCode", JoinType.INNER_JOIN);
+                sql.append(" AND DEFECT_CODE IN (  \n");
+                sql.append("     SELECT DEFECT_CODE   \n");
+                sql.append("     FROM G_OPERATION_TO_SN_DEFECT   \n");
+                sql.append("     WHERE OPERATION_CODE = :operationCode\n");
+                sql.append("       AND BUSINESS_UNIT = :businessUnit)  \n");            
         }
-        
-        return cr.list();
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        if("T".equals(snSetup.getUseOperationToDefectRel())){
+            query.setParameter("businessUnit", snSetup.getBusinessUnit());
+            query.setParameter("operationCode", operationCode);
+        } 
+        List<GDefectCodes> obj = (List<GDefectCodes>) query.list();
+        return obj;
     }
 
 
